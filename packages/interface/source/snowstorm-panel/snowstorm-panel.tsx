@@ -1,5 +1,6 @@
 import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { LessonPage } from './lesson-page.tsx';
@@ -14,7 +15,8 @@ interface SnowstormPanelProps {
 }
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
-  const { commands, loadArt, snowstorm } = props.controls;
+  const { commands, snowstorm } = props.controls;
+  loadPanelArt('snowstorm');
   const [pageName, setPageName] = createSignal<SnowstormPageName>('start');
   const lobby = followSource(snowstorm, (source) => source.lobby);
   const showStart = (): void => {
@@ -24,10 +26,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
     if (lobby()) commands.leave();
     props.onClose();
   };
-  onSettled(() => {
-    loadArt();
-    commands.request();
-  });
+  onSettled(() => commands.request());
   return (
     <Panel title="SnowStorm" onClose={close}>
       <div class={styles['snowstorm']}>

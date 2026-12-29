@@ -1,5 +1,6 @@
 import { createSignal, Loading, Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
@@ -11,6 +12,7 @@ import { ManagePage } from './manage-page.tsx';
 import { MemberBrowser } from './member-browser.tsx';
 
 export const GroupPanel = (props: GroupPanelProps) => {
+  loadPanelArt('groups', 'people');
   const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
   const [chosenPage, setChosenPage] = createSignal<GroupPanelPage>((previous) =>
     wantedMembers() ? 'members' : (previous ?? 'summary'),

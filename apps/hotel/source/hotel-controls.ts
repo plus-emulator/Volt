@@ -35,11 +35,11 @@ export interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
-const createHotelTextControls = ({
+const createHotelFileControls = ({
   settings,
   stage,
   world,
-}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages'> => ({
+}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages' | 'loadPanelArt'> => ({
   announcements: {
     announcements: world.announcements,
     links: stage.links,
@@ -50,6 +50,7 @@ const createHotelTextControls = ({
     links: stage.links,
     loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
   },
+  loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
 });
 
 const createSafetyControls = ({
@@ -66,7 +67,6 @@ const createSafetyControls = ({
   commands: session.safety,
   loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
-  loadArt: () => addStylesheet(`${settings.assetUrl}/packed/help.css`),
 });
 
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
@@ -82,12 +82,8 @@ const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelCo
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
-const createAvatarControls = ({
-  session,
-  settings,
-}: ControlSources): Pick<HotelControls, 'avatar' | 'loadSignArt'> => ({
+const createAvatarControls = ({ session }: ControlSources): Pick<HotelControls, 'avatar'> => ({
   avatar: session.avatar,
-  loadSignArt: () => addStylesheet(`${settings.assetUrl}/packed/signs.css`),
 });
 
 const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatField' | 'readChatCommand'> => ({
@@ -117,7 +113,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const preferences = createPreferenceControls(session, settings, createArrowWalking(sources));
   const profile = createProfileControls(sources);
   return {
-    ...createHotelTextControls(sources),
+    ...createHotelFileControls(sources),
     ...createAvatarControls(sources),
     badges,
     building: stage.building,

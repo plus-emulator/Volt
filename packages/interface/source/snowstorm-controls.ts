@@ -56,6 +56,5 @@ export interface SnowstormControls {
   readonly profile: ProfileControls;
   readonly commands: SnowstormCommands;
   readonly openArena: (container: Element) => Promise<Arena>;
-  readonly loadArt: () => void;
   readonly loadPortrait: RoomView['loadPortrait'];
 }

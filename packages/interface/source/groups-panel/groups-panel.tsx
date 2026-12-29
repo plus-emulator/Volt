@@ -3,6 +3,7 @@ import { createSignal, onCleanup, Show } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { GROUP_LISTS } from './group-lists.ts';
 import { GroupNavigation } from './group-navigation.tsx';
@@ -17,6 +18,7 @@ interface GroupsPanelProps {
 }
 
 export const GroupsPanel = (props: GroupsPanelProps) => {
+  loadPanelArt('groups', 'people');
   const { commands, groups } = props.controls;
   const [list, setList] = createSignal<GroupListName>(groups.invitationCount > 0 ? 'invitations' : 'joined');
   const [order, setOrder] = createSignal<GroupOrder>('name');

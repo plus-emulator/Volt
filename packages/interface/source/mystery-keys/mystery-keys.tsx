@@ -2,6 +2,7 @@ import type { Purse } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import styles from './mystery-keys.module.css';
+import { loadPanelArt } from '../panel-art.ts';
 
 const COLORS: Readonly<Record<string, string>> = {
   purple: '#903b62',
@@ -43,6 +44,7 @@ const HeldThing = (props: HeldThingProps) => (
 );
 
 export const MysteryKeys = (props: MysteryKeysProps) => {
+  loadPanelArt('mystery-keys');
   const keys = followSource(props.purse, ({ mysteryKeys }) => mysteryKeys);
   const [isFolded, setIsFolded] = createSignal(false);
   return (

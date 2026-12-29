@@ -10,6 +10,7 @@ import styles from './figure-editor.module.css';
 import { SavedFigures } from './saved-figures.tsx';
 import { Tailor } from './tailor.ts';
 import { WearButton } from './wear-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 
 interface FigureEditorProps {
   readonly controls: FigureControls;
@@ -37,6 +38,7 @@ const Nameplate = (props: NameplateProps) => (
 );
 
 export const FigureEditor = (props: FigureEditorProps) => {
+  loadPanelArt('clothes', 'clothes-editor');
   const { closet, commands, loadFigureRules, openPainter, player } = props.controls;
   const painter = openPainter();
   const rules = createMemo(async () => readFigureRules(await loadFigureRules()));
@@ -52,7 +54,6 @@ export const FigureEditor = (props: FigureEditorProps) => {
   const [chosen, setChosen] = createSignal<ChosenFigure>(() => worn());
   const [isWardrobeOpen, setIsWardrobeOpen] = createSignal(true);
   const chosenFigure = createMemo(() => tailor().describe(chosen()));
-
   return (
     <div class={styles['editor']}>
       <div class={styles['stage']}>

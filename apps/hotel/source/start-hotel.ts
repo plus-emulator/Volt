@@ -1,7 +1,6 @@
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession, type HotelWorld } from '@volt/session';
 import { createSignal } from 'solid-js';
-import { addPanelArt } from './add-panel-art.ts';
 import { addStylesheet } from './add-stylesheet.ts';
 import { announceModeration } from './announce-moderation.ts';
 import type { Connection } from './connection.ts';
@@ -39,7 +38,6 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const world = createHotelWorld();
   void loader.failure.then(() => announceMissingArt(world));
-  addPanelArt(world, `${assetUrl}/packed`);
   announceModeration(world);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);

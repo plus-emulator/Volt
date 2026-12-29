@@ -1,6 +1,7 @@
 import { type Avatar, findCompanionPermissions } from '@volt/world';
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
@@ -36,7 +37,7 @@ const CompanionFacts = (props: CompanionCardProps) => {
 };
 
 export const CompanionCard = (props: CompanionCardProps) => {
-  const { companions, contributions, player, room, selection } = props.controls;
+  const { contributions, player, room, selection } = props.controls;
   const [task, setTask] = createSignal<CompanionTask | undefined>();
   const closeTask = (): void => {
     setTask(undefined);
@@ -44,7 +45,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
   const kind = () => (props.target.kind === 'pet' ? 'pet' : 'bot');
   const isPet = () => kind() === 'pet';
   const permissions = followSource(room, () => findCompanionPermissions(room, player, props.target));
-  onSettled(() => companions.loadArt());
+  loadPanelArt('companions');
   return (
     <>
       <SelectionCard

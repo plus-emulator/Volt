@@ -1,5 +1,6 @@
 import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
 import { ArenaChat } from './arena-chat.tsx';
 import { ArenaLoading } from './arena-loading.tsx';
@@ -13,7 +14,8 @@ interface ArenaScreenProps {
 }
 
 export const ArenaScreen = (props: ArenaScreenProps) => {
-  const { commands, loadArt, openArena, snowstorm } = props.controls;
+  const { commands, openArena, snowstorm } = props.controls;
+  loadPanelArt('snowstorm');
   const [stage, setStage] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [arena, setArena] = createSignal<Arena>();
   const opened = followSource(snowstorm, (source) => source.arena);
@@ -21,7 +23,6 @@ export const ArenaScreen = (props: ArenaScreenProps) => {
   const playedArena = () => (opened()?.isLoading === false ? arena() : undefined);
 
   onSettled(() => {
-    loadArt();
     const element = stage();
     const opening = element && openArena(element);
     void opening?.then(setArena);

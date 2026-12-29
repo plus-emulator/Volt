@@ -1,5 +1,6 @@
 import { Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { ForumBrowser } from './forum-browser.tsx';
 import { ForumPage } from './forum-page.tsx';
@@ -8,6 +9,7 @@ import styles from './forums-panel.module.css';
 import { ThreadPage } from './thread-page.tsx';
 
 export const ForumsPanel = (props: ForumsPanelProps) => {
+  loadPanelArt('forums');
   const { commands, openForum } = props.groups.forums;
   const groupId = followSource(openForum, (source) => source.groupId);
   const forum = followSource(openForum, (source) => source.forum);

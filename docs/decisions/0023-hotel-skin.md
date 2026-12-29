@@ -22,7 +22,7 @@ Controls are 24 pixels high for a mouse, as in the official client, and 44 pixel
 
 ## Panels bring their own art
 
-`pnpm pack:panel-art <folder with bundles> <output folder>` writes one stylesheet for each kind of panel, such as `wired.css` and `forums.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.
+`pnpm pack:panel-art <folder with bundles> <output folder>` writes one stylesheet for each kind of panel, such as `wired.css` and `forums.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. Each kind is one file in `tools/asset-packer/source/panel-art/` and one line in its `index.ts`, so agents who add art do not edit the same list. The panel that shows the art calls `loadPanelArt` with the stylesheet's name when it is first drawn; the app turns the name into an address, so the interface never knows where the hotel keeps its files. The client does not guess from the state of the hotel whether a panel is open: such guesses loaded art for closed panels, such as the Progress art in every first room because the purse asks for earnings.
 
 ## Cards use the pixel font of the official client
 

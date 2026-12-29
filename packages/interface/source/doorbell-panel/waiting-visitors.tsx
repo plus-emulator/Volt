@@ -1,5 +1,6 @@
 import type { Room } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { DoorbellPanel } from './doorbell-panel.tsx';
 import styles from './waiting-visitors.module.css';
@@ -11,6 +12,7 @@ interface WaitingVisitorsProps {
 }
 
 export const WaitingVisitors = (props: WaitingVisitorsProps) => {
+  loadPanelArt('doorbell');
   const [isHidden, setIsHidden] = createSignal(false);
   onCleanup(
     props.room.subscribe(({ kind }) => {

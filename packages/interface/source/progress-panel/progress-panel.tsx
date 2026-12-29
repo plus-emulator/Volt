@@ -4,6 +4,7 @@ import { countReady, type ReadyCounts } from '@volt/world';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { AchievementSection } from './achievement-section.tsx';
@@ -41,6 +42,7 @@ const SECTIONS: readonly Section[] = [
 ];
 
 export const ProgressPanel = (props: ProgressPanelProps) => {
+  loadPanelArt('progress');
   const [openSection, setOpenSection] = createSignal<Section>(
     (previous) => SECTIONS.find(({ name }) => name === props.wantedSection) ?? previous ?? ACHIEVEMENTS,
   );

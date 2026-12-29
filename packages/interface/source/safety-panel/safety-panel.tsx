@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
-import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, Match, Show, Switch } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { QuizPage } from '../quiz-page/quiz-page.tsx';
@@ -28,7 +29,7 @@ const TABS: readonly SelectOption<SafetyTab>[] = [
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const [tab, setTab] = createSignal<SafetyTab>();
-  onSettled(() => props.controls.loadArt());
+  loadPanelArt('help');
   return (
     <Panel title="Help" onClose={props.onClose}>
       <Show when={tab()} fallback={<HelpStart onChoose={setTab} />}>

@@ -6,6 +6,7 @@ import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { describeDuration } from '../describe-duration.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -78,16 +79,15 @@ const ClubBenefits = () => (
 );
 
 export const ClubCenter = (props: ClubCenterProps) => {
+  loadPanelArt('club-center');
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const payday = followSource(club, (source) => source.payday);
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
   const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
-  onSettled(() => {
-    commands.requestOffers();
-    commands.requestGifts();
-  });
+  onSettled(() => commands.requestOffers());
+  onSettled(() => commands.requestGifts());
   return (
     <Panel title="HC Center" onClose={props.onClose}>
       <div class={styles['center']}>

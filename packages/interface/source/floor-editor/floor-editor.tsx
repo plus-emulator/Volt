@@ -11,6 +11,7 @@ import { createMemo, createSignal, createUniqueId, onSettled } from 'solid-js';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { BrushBar } from './brush-bar.tsx';
@@ -38,6 +39,7 @@ const readDraft = ({ appearance, entryTile, floorPlan }: Room): FloorPlanDraft =
 });
 
 export const FloorEditor = (props: FloorEditorProps) => {
+  loadPanelArt('floor-editor');
   const hintId = createUniqueId();
   const [draft, setDraft] = createSignal(readDraft(props.room));
   const [brush, setBrush] = createSignal<FloorBrush>({ kind: 'draw', height: 0 });
@@ -50,8 +52,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
   };
   const paint = (area: TileArea): void => {
     const tiles = listAreaTiles(area);
-    const isDoor = brush().kind === 'door';
-    const freeTiles = isDoor ? tiles : tiles.filter((tile) => !occupiedKeys().has(writeTileKey(tile)));
+    const freeTiles = brush().kind === 'door' ? tiles : tiles.filter((tile) => !occupiedKeys().has(writeTileKey(tile)));
     setDraft((previous) => paintDraft(previous, brush(), freeTiles));
   };
 

@@ -8,6 +8,7 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { PetPackagePanel } from '../pet-package-panel/pet-package-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
@@ -29,6 +30,7 @@ const hasKind = <Kind extends FurnitureContent['kind']>(
 ): content is ContentOfKind<Kind> => content.kind === kind;
 
 export const ContentPanel = (props: ContentPanelProps) => {
+  loadPanelArt('furniture');
   const { building, contents, room, view } = props.controls;
   const { close } = contents.contents;
   const find = <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined =>

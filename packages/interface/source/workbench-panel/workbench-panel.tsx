@@ -1,6 +1,7 @@
 import type { WorkbenchContent } from '@volt/world';
 import { Loading, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { RoomControls } from '../room-controls.ts';
@@ -66,10 +67,13 @@ const Workbench = (props: WorkbenchPanelProps) => {
   );
 };
 
-export const WorkbenchPanel = (props: WorkbenchPanelProps) => (
-  <Panel title="Crafting table" onClose={props.controls.contents.contents.close}>
-    <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
-      <Workbench workbench={props.workbench} controls={props.controls} />
-    </Loading>
-  </Panel>
-);
+export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
+  loadPanelArt('crafting');
+  return (
+    <Panel title="Crafting table" onClose={props.controls.contents.contents.close}>
+      <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
+        <Workbench workbench={props.workbench} controls={props.controls} />
+      </Loading>
+    </Panel>
+  );
+};

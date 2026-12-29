@@ -1,5 +1,4 @@
 import type { CameraControls, HotelControls } from '@volt/interface';
-import { addStylesheet } from './add-stylesheet.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { keepText } from './keep-loaded.ts';
 import { PLAIN_ZOOM_LEVEL } from './room-zoom.ts';
@@ -16,7 +15,6 @@ export const createCameraControls = (
     viewfinder: {
       pixelSize: stage.pixelSize,
       open: (frame) => {
-        addStylesheet(`${settings.assetUrl}/packed/camera.css`);
         stage.zoom.show(PLAIN_ZOOM_LEVEL);
         commands.open(stage.canvas.locateViewpoint(frame));
       },

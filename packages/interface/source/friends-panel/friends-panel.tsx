@@ -1,6 +1,7 @@
 import { onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { RoomView } from '../room-view.ts';
 import { FoldingSection } from './folding-section.tsx';
@@ -20,6 +21,7 @@ interface FriendsPanelProps {
 }
 
 export const FriendsPanel = (props: FriendsPanelProps) => {
+  loadPanelArt('friends');
   const { friends } = props.controls;
   const friendsById = followSource(friends, (source) => source.friendsById);
   const categories = followSource(friends, (source) => source.categories);

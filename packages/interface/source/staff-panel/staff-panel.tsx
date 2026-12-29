@@ -2,6 +2,7 @@ import type { StaffPage } from '@volt/world';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ChatRecord } from './chat-record.tsx';
@@ -23,6 +24,7 @@ const isOfKind = <Kind extends StaffPage['kind']>(page: StaffPage, kind: Kind): 
   page.kind === kind;
 
 export const StaffPanel = (props: StaffPanelProps) => {
+  loadPanelArt('staff');
   const { commands, desk } = props.controls.staff;
   const hasEarlierPage = followSource(desk, (source) => source.hasEarlierPage);
   const visit = followSource(props.controls.room, (room) => room.visit);

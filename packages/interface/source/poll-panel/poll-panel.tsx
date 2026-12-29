@@ -2,6 +2,7 @@ import { countQuestions, findNextQuestion, type Poll, type PollAnswers } from '@
 import { createSignal, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { PollControls } from '../poll-controls.ts';
 import { FarewellCard } from './farewell-card.tsx';
@@ -15,6 +16,7 @@ interface PollPanelProps {
 }
 
 export const PollPanel = (props: PollPanelProps) => {
+  loadPanelArt('polls');
   const { closePoll } = props.controls.roomPolls;
   const [answers, setAnswers] = createSignal<PollAnswers>(new Map());
   const [isStopping, setIsStopping] = createSignal(false);

@@ -5,6 +5,7 @@ import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -27,6 +28,7 @@ interface ConversationPanelProps {
 }
 
 export const ConversationPanel = (props: ConversationPanelProps) => {
+  loadPanelArt('people');
   const { conversations, follow, leaveConversation } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
   return (

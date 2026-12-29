@@ -2,6 +2,7 @@ import type { PlayerProfile } from '@volt/world';
 import { Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -20,6 +21,7 @@ interface ProfilePanelProps {
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
+  loadPanelArt('people');
   const isOwnProfile = followSource(props.people.player, ({ details }) => details?.id === props.shown.accountId);
   const isBlocked = followSource(props.people.safety.blockList, ({ blockedIds }) =>
     blockedIds.has(props.shown.accountId),

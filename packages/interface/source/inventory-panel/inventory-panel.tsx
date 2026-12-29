@@ -8,6 +8,7 @@ import type { Contributions } from '../contributions.ts';
 import { EffectChooser } from '../effect-chooser/effect-chooser.tsx';
 import type { EffectControls } from '../effect-controls.ts';
 import styles from './inventory-panel.module.css';
+import { loadPanelArt } from '../panel-art.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { MusicControls } from '../music-controls.ts';
@@ -49,6 +50,7 @@ const SECTIONS = [
 const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('furniture');
 
 export const InventoryPanel = (props: InventoryPanelProps) => {
+  loadPanelArt('inventory');
   createEffect(
     () => SECTIONS.find(({ value }) => value === props.wantedSection)?.value,
     (wanted) => {

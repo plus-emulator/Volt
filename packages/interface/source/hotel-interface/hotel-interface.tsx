@@ -31,6 +31,7 @@ import { OpenReport } from './open-report.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
+import { PanelArtLoader } from '../panel-art.ts';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
@@ -53,6 +54,7 @@ export interface HotelControls extends RoomControls {
   readonly camera: CameraControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly habboPages: HabboPageControls;
+  readonly loadPanelArt: (name: string) => void;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
@@ -184,7 +186,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
           );
         }}
       >
-        <HotelInterface {...controls} />
+        <PanelArtLoader value={controls.loadPanelArt}>
+          <HotelInterface {...controls} />
+        </PanelArtLoader>
       </Errored>
     ),
     container,

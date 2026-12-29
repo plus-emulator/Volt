@@ -2,6 +2,7 @@ import type { WiredBox } from '@volt/world';
 import { createEffect, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findDescription } from '../wired-boxes/find-description.ts';
@@ -22,6 +23,7 @@ interface WiredPanelProps {
 }
 
 export const WiredPanel = (props: WiredPanelProps) => {
+  loadPanelArt('wired');
   const { controls, picking } = props;
   const { wired } = controls;
   const { box, description } = describeServerBox(props.box, controls.readServerForms()) ?? {

@@ -22,7 +22,6 @@ export interface PeopleControls {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
-  readonly loadSignArt: () => void;
   readonly moderation: ModerationControls;
   readonly profile: ProfileControls;
   readonly safety: SafetyControls;
