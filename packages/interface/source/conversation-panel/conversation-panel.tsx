@@ -9,6 +9,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { ConversationClock, createConversationClock } from './conversation-clock.ts';
 import { ConversationFaces } from './conversation-faces.tsx';
 import { ConversationLines } from './conversation-lines.tsx';
 import styles from './conversation-panel.module.css';
@@ -27,12 +28,20 @@ interface ConversationPanelProps {
 
 export const ConversationPanel = (props: ConversationPanelProps) => {
   loadPanelArt('people');
+  const now = createConversationClock();
   const { conversations, follow, leaveConversation } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
   return (
-    <Panel title={`Your open chats (${friendIds().length})`} onClose={() => conversations.close()}>
+    <Panel
+      title={`Your open chats (${friendIds().length})`}
+      art="conversation"
+      hasTitle
+      onClose={() => conversations.close()}
+    >
       <div class={styles['conversation']}>
-        <ConversationFaces {...props} friendIds={friendIds()} />
+        <div class={styles['faces']}>
+          <ConversationFaces {...props} friendIds={friendIds()} />
+        </div>
         <h3 class={styles['partner']}>
           You + {props.friend.name}
           {props.friend.isOnline ? '' : ' (Offline)'}
@@ -51,11 +60,13 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
           </PushButton>
           <TargetButtons buttons={props.contributions.buttons.friend} target={props.friend} />
           <PushButton label="Close this chat" onPress={() => leaveConversation(props.friend.id)}>
-            ✕
+            ✖
           </PushButton>
         </div>
         <Show when={props.friend.id} keyed>
-          <ConversationLines {...props} />
+          <ConversationClock value={now}>
+            <ConversationLines {...props} />
+          </ConversationClock>
           <MessageForm {...props} />
         </Show>
       </div>

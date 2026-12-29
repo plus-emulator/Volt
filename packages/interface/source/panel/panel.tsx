@@ -10,6 +10,7 @@ interface PanelProps {
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
   readonly art?: string;
+  readonly hasTitle?: boolean;
   readonly onClose: () => void;
 }
 
@@ -45,6 +46,7 @@ export const Panel = (props: PanelProps) => {
       aria-label={props.title}
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
+      data-titled={props.hasTitle ? '' : undefined}
       style={{
         ...shift.style(),
         'z-index': layer(),

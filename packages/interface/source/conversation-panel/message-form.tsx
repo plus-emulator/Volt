@@ -29,22 +29,22 @@ export const MessageForm = (props: MessageFormProps) => {
     <>
       <PlacedParts parts={props.contributions.parts.conversation} place={{ friend: props.friend, text: text() }} />
       <div class={styles['form']}>
-        <TextField
-          type="text"
-          label={`Click here to type to ${props.friend.name}`}
-          text={text()}
-          longestText={LONGEST_MESSAGE}
-          onInput={setText}
-          onEnter={send}
-        />
+        <div class={styles['entry']}>
+          <TextField
+            type="text"
+            label={`Click here to type to ${props.friend.name}`}
+            text={text()}
+            longestText={LONGEST_MESSAGE}
+            onInput={setText}
+            onEnter={send}
+          />
+          <PushButton onPress={send}>Say</PushButton>
+        </div>
         <OpenHabbiconPicker
           look="field"
           controls={props.habbicons}
           onChoose={(habbiconId) => props.controls.sendHabbicon(props.friend.id, habbiconId)}
         />
-        <PushButton isDisabled={text().trim() === ''} onPress={send}>
-          Say
-        </PushButton>
       </div>
     </>
   );

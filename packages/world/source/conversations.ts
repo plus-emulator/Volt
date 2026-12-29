@@ -13,6 +13,7 @@ export interface ConversationLine {
   readonly habbiconId: number;
   readonly isOwn: boolean;
   readonly isWaiting: boolean;
+  readonly isSentOffline: boolean;
   readonly sentAt: number;
   readonly refusal: MessageRefusal | undefined;
 }
@@ -68,7 +69,7 @@ export class Conversations extends Subscribable {
     this.announce();
   }
 
-  startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId'>): number {
+  startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId' | 'isSentOffline'>): number {
     this.#lastConfirmationId += 1;
     this.#append(friendId, {
       ...content,
@@ -88,7 +89,9 @@ export class Conversations extends Subscribable {
     const isConfirmation = ({ confirmationId, isOwn }: ConversationLine): boolean =>
       isOwn && line.isOwn && confirmationId > 0 && confirmationId === line.confirmationId;
     if (lines.some(isConfirmation)) {
-      this.#change(friendId, { lines: lines.map((known) => (isConfirmation(known) ? line : known)) });
+      this.#change(friendId, {
+        lines: lines.map((known) => (isConfirmation(known) ? { ...line, isSentOffline: known.isSentOffline } : known)),
+      });
       return;
     }
     const isUnread = !line.isOwn && friendId !== this.#openFriendId;

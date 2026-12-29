@@ -66,6 +66,7 @@ const readLine = ({ content, id, secondsAgo, senderId }: MessageEntry, friendId:
   habbiconId: content.habbiconId,
   isOwn: senderId !== friendId,
   isWaiting: false,
+  isSentOffline: false,
   sentAt: addSeconds(Date.now(), -secondsAgo),
   refusal: undefined,
 });
@@ -139,6 +140,7 @@ export const applyFriendsPacket = createApplier<FriendsWorld>({
       habbiconId: 0,
       isOwn: false,
       isWaiting: false,
+      isSentOffline: false,
       sentAt: Date.now(),
       refusal: undefined,
     }),

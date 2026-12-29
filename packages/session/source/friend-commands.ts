@@ -123,14 +123,26 @@ export class FriendCommands {
   };
 
   readonly sendMessage = (friendId: number, text: string): void => {
-    const confirmationId = this.conversations.startMessage(friendId, { text, habbiconId: 0 });
+    const confirmationId = this.conversations.startMessage(friendId, {
+      text,
+      habbiconId: 0,
+      isSentOffline: this.#isOffline(friendId),
+    });
     this.#send(encodeSendPrivateMessage({ friendId, text, confirmationId }));
   };
 
   readonly sendHabbicon = (friendId: number, habbiconId: number): void => {
-    const confirmationId = this.conversations.startMessage(friendId, { text: '', habbiconId });
+    const confirmationId = this.conversations.startMessage(friendId, {
+      text: '',
+      habbiconId,
+      isSentOffline: this.#isOffline(friendId),
+    });
     this.#send(encodeSendHabbicon({ friendId, habbiconId, confirmationId }));
   };
+
+  #isOffline(friendId: number): boolean {
+    return this.friends.friendsById.get(friendId)?.isOnline === false;
+  }
 
   #refuse(reason: FriendRefusal): void {
     this.#announcements.add({ kind: 'friendRefused', reason });
