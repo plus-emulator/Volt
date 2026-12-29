@@ -5,6 +5,8 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './front-page.module.css';
 
+const LONGEST_CODE = 45;
+
 interface FrontPageProps {
   readonly page: CataloguePage;
   readonly controls: CatalogueControls;
@@ -38,7 +40,7 @@ export const FrontPage = (props: FrontPageProps) => {
         </For>
       </div>
       <div class={styles['voucher']}>
-        <TextField type="text" label="Voucher code" onInput={setCode} onEnter={redeem} />
+        <TextField type="text" label="Voucher code" longestText={LONGEST_CODE} onInput={setCode} onEnter={redeem} />
         <PushButton isDisabled={code().trim() === ''} onPress={redeem}>
           Redeem
         </PushButton>

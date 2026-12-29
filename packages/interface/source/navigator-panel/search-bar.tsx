@@ -6,6 +6,8 @@ import { SelectField, type SelectOption } from '../select-field/select-field.tsx
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './navigator-panel.module.css';
 
+const LONGEST_QUERY = 100;
+
 interface SearchBarProps {
   readonly controls: NavigatorControls;
 }
@@ -36,7 +38,13 @@ export const SearchBar = (props: SearchBarProps) => {
         value={wanted().filter}
         onChange={(filter) => changeQuery({ filter })}
       />
-      <TextField type="search" label="Search rooms" text={wanted().text} onInput={(text) => changeQuery({ text })} />
+      <TextField
+        type="search"
+        label="Search rooms"
+        longestText={LONGEST_QUERY}
+        text={wanted().text}
+        onInput={(text) => changeQuery({ text })}
+      />
       <PushButton isDisabled={wanted().text === '' || isSaved()} onPress={() => choices.saveSearch(search())}>
         Save
       </PushButton>

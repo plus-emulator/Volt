@@ -9,6 +9,8 @@ import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { MemberRow } from './member-row.tsx';
 
+const LONGEST_NAME = 125;
+
 const PUBLIC_FILTERS: readonly SelectOption<MemberFilter>[] = [
   { value: 'everyone', title: 'All members' },
   { value: 'administrators', title: 'Administrators' },
@@ -47,7 +49,7 @@ export const MemberBrowser = (props: GroupPanelProps) => {
           value={filter()}
           onChange={setFilter}
         />
-        <TextField type="search" label="Search members" onInput={setQuery} />
+        <TextField type="search" label="Search members" longestText={LONGEST_NAME} onInput={setQuery} />
       </div>
       <Show when={shownPage()} fallback={<p class={styles['text']}>Loading members…</p>}>
         {(page) => (

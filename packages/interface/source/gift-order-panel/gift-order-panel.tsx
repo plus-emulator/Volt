@@ -12,6 +12,8 @@ import styles from './gift-order-panel.module.css';
 import { WrappingFields } from './wrapping-fields.tsx';
 import { WrappingPicture } from './wrapping-picture.tsx';
 
+const LONGEST_NAME = 125;
+
 interface GiftOrderPanelProps {
   readonly order: GiftOrder;
   readonly controls: CatalogueControls;
@@ -29,7 +31,13 @@ const GiftForm = (props: GiftFormProps) => {
     <>
       <strong>{describer()(props.order.offer).title}</strong>
       <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
-        <TextField type="text" label="Who gets it?" text={recipientName()} onInput={gift.setRecipientName} />
+        <TextField
+          type="text"
+          label="Who gets it?"
+          longestText={LONGEST_NAME}
+          text={recipientName()}
+          onInput={gift.setRecipientName}
+        />
         <textarea
           class={styles['message']}
           aria-label="Message"

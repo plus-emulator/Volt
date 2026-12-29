@@ -4,6 +4,8 @@ import { SelectField, type SelectOption } from '../select-field/select-field.tsx
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './market-filters.module.css';
 
+const LONGEST_QUERY = 56;
+
 const ORDERS: readonly SelectOption<MarketSearch['order']>[] = [
   { value: 'cheapest', title: 'Cheapest' },
   { value: 'dearest', title: 'Dearest' },
@@ -18,7 +20,12 @@ interface MarketFiltersProps {
 export const MarketFilters = (props: MarketFiltersProps) => (
   <div class={styles['filters']}>
     <div class={styles['name']}>
-      <TextField type="search" label="Search the marketplace" onInput={(query) => props.onChange({ query })} />
+      <TextField
+        type="search"
+        label="Search the marketplace"
+        longestText={LONGEST_QUERY}
+        onInput={(query) => props.onChange({ query })}
+      />
     </div>
     <NumberField
       title="From"

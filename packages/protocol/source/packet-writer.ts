@@ -1,6 +1,7 @@
 const UTF8_ENCODER = new TextEncoder();
 const FRAME_SIZE_BYTES = 4;
 const INITIAL_CAPACITY = 64;
+const LARGEST_STRING_BYTES = 0xffff;
 
 export interface SpokenText {
   readonly accountId: number;
@@ -49,6 +50,9 @@ export class PacketWriter {
 
   writeString(text: string): this {
     const encodedText = UTF8_ENCODER.encode(text);
+    if (encodedText.byteLength > LARGEST_STRING_BYTES) {
+      throw new RangeError(`A packet string cannot hold ${encodedText.byteLength} bytes`);
+    }
     const start = this.#reserve(2 + encodedText.byteLength);
     this.#view.setUint16(start, encodedText.byteLength);
     this.#bytes.set(encodedText, start + 2);

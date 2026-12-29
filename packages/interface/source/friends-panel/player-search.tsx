@@ -12,6 +12,8 @@ import footerStyles from './friend-list-footer.module.css';
 import { MeetingOffer } from './meeting-offer.tsx';
 import styles from './player-row.module.css';
 
+const LONGEST_NAME = 125;
+
 interface PlayerSearchProps {
   readonly controls: FriendsControls;
   readonly friendsById: ReadonlyMap<number, Friend>;
@@ -44,7 +46,13 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
       </div>
       <footer class={footerStyles['footer']}>
         <div class={footerStyles['search']}>
-          <TextField type="search" label="Name of a player" text={query()} onInput={setQuery} />
+          <TextField
+            type="search"
+            label="Name of a player"
+            longestText={LONGEST_NAME}
+            text={query()}
+            onInput={setQuery}
+          />
           <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
             <ArtIcon name="friend-search" title="" />
             Search

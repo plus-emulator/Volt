@@ -6,6 +6,8 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './entry-panel.module.css';
 
+const LONGEST_PASSWORD = 30;
+
 interface PasswordPanelProps {
   readonly roomName: string;
   readonly isRetry: boolean;
@@ -34,7 +36,13 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
           </output>
           <div ref={setField} class={styles['field']}>
             Enter password
-            <TextField type="password" label="Enter password" onInput={setPassword} onEnter={tryPassword} />
+            <TextField
+              type="password"
+              label="Enter password"
+              longestText={LONGEST_PASSWORD}
+              onInput={setPassword}
+              onEnter={tryPassword}
+            />
           </div>
           <div class={styles['commands']}>
             <LinkButton onPress={props.onClose}>Cancel</LinkButton>
