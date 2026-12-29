@@ -1,6 +1,6 @@
 import type { BundleLoader } from '@volt/assets';
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
-import { HotelSession } from '@volt/session';
+import { HotelSession, type HotelWorld } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addPanelArt } from './add-panel-art.ts';
 import { addStylesheet } from './add-stylesheet.ts';
@@ -34,11 +34,22 @@ const takeTicket = (address: URL): string => {
   return ticket;
 };
 
+const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>
+  announcements.add({
+    kind: 'message',
+    topic: '',
+    title: 'The art could not be loaded',
+    text: 'Furniture and avatars are drawn as plain shapes. Open the hotel from the website again to retry.',
+    linkUrl: '',
+    linkTitle: '',
+  });
+
 export const startHotel = async (container: Element, { loader, settings, socket }: HotelSources): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URL(location.href);
   const world = createHotelWorld();
+  void loader.failure.then(() => announceMissingArt(world));
   addPanelArt(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);
