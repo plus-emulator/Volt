@@ -24,11 +24,12 @@
 
     & > fieldset {
       gap: 0.1875rem;
+      margin-block-start: 0.0625rem;
     }
 
     & > fieldset > button {
-      inline-size: 0.625rem;
-      block-size: 0.625rem;
+      inline-size: 0.5625rem;
+      block-size: 0.5625rem;
       border-radius: 0;
 
       &[aria-pressed="true"],
