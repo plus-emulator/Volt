@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createDraft } from '../create-draft.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
@@ -11,7 +11,7 @@ interface BotNameFormProps {
 }
 
 export const BotNameForm = (props: BotNameFormProps) => {
-  const [draft, setDraft] = createSignal(() => props.name);
+  const [draft, setDraft] = createDraft(() => props.name);
   const save = (): void => {
     props.onRename(draft().trim());
     props.onClose();

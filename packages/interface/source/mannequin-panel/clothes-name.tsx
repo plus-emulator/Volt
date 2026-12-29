@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createDraft } from '../create-draft.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
@@ -10,7 +10,7 @@ interface ClothesNameProps {
 const LONGEST_NAME = 50;
 
 export const ClothesName = (props: ClothesNameProps) => {
-  const [draft, setDraft] = createSignal(() => props.name);
+  const [draft, setDraft] = createDraft(() => props.name);
   const rename = (): void => {
     if (draft() !== props.name) props.onRename(draft());
   };

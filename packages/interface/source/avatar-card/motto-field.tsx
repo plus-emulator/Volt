@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createDraft } from '../create-draft.ts';
 import { TextField } from '../text-field/text-field.tsx';
 
 const LONGEST_MOTTO = 38;
@@ -9,7 +9,7 @@ interface MottoFieldProps {
 }
 
 export const MottoField = (props: MottoFieldProps) => {
-  const [draft, setDraft] = createSignal(() => props.motto);
+  const [draft, setDraft] = createDraft(() => props.motto);
   return (
     <TextField
       type="text"
