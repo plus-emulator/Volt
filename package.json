@@ -18,6 +18,7 @@
     "pack:room-art": "node tools/asset-packer/source/pack-room-art.ts",
     "pack:panel-art": "node tools/asset-packer/source/pack-panel-art.ts",
     "pack:photo-effects": "node tools/asset-packer/source/pack-photo-effects.ts",
+    "pack:pictures": "node tools/asset-packer/source/pack-pictures.ts",
     "pack:habbicons": "node tools/asset-packer/source/pack-habbicons.ts",
     "pack:snowstorm": "node tools/asset-packer/source/pack-snowstorm.ts",
     "build:plugins": "node tools/plugin-builder/source/build-plugins.ts",

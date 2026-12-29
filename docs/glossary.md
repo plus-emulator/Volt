@@ -303,3 +303,20 @@ Use these words in names. Do not use the words in the last column for the same t
 | ray gun         | Furniture that fires seven snowballs at once       | cannon             |
 | rematch         | Another match for the same players                 | replay             |
 | match ranking   | The best SnowStorm scores by week or of all time   | leaderboard        |
+| disguise        | The transparency and highlight of a holder         | look, effect       |
+| highlight       | A glow or colour around or over a holder           | aura, selection    |
+| label           | A text a player writes above a piece of furniture  | tag, note          |
+| picture         | A bar, heart or number that shows a variable       | effect, fx         |
+| holder menu     | The buttons Wired adds above a clicked holder      | context menu       |
+| Wired screen    | A window that a player builds with Wired furniture | UI, dialog         |
+| picture pile    | The pictures above one holder                      | stack              |
+| cinematic       | A scene that Wired directs with the room view      | cutscene, movie    |
+| director        | The part that moves the room view in a cinematic   | camera controller  |
+| screen effect   | A flash, blur or colour over the whole room        | camera fx          |
+| darkness        | The black that Wired puts around a lit spot        | spotlight, night   |
+| speech card     | A text card beside a speaker in a cinematic        | dialogue, bubble   |
+| Wired link      | Furniture that lets Wired of several rooms talk    | connector, portal  |
+| network         | A named group of Wired links of one player         | channel            |
+| connection      | One Wired link that uses a network                 | endpoint, member   |
+| ranking         | A board that sorts players by a variable           | leaderboard        |
+| ranking part    | Up to 50 rows of a ranking, sent together          | chunk              |

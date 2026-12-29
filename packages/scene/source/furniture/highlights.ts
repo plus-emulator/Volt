@@ -1,12 +1,10 @@
-import type { FurnitureReference } from '@volt/world';
+import { type FurnitureReference, nameHolder } from '@volt/world';
 import type { HighlightColor, Sprite } from '../sprite.ts';
 
 interface Highlight {
   readonly furniture: readonly FurnitureReference[];
   readonly color: HighlightColor;
 }
-
-const nameFurniture = ({ id, kind }: FurnitureReference): string => `${kind}:${id}`;
 
 export class Highlights {
   readonly #highlights = new Set<Highlight>();
@@ -29,12 +27,12 @@ export class Highlights {
     if (this.#highlights.size === 0) return sprites;
     const colors = new Map(
       [...this.#highlights].flatMap(({ color, furniture }) =>
-        furniture.map((reference) => [nameFurniture(reference), color]),
+        furniture.map((reference) => [nameHolder(reference), color]),
       ),
     );
     return sprites.map((sprite) => {
       const { owner } = sprite;
-      const highlight = owner && owner.kind !== 'avatar' ? colors.get(nameFurniture(owner)) : undefined;
+      const highlight = owner && owner.kind !== 'avatar' ? colors.get(nameHolder(owner)) : undefined;
       return highlight ? { ...sprite, highlight } : sprite;
     });
   }

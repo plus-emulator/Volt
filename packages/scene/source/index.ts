@@ -18,6 +18,7 @@ export { drawFurniture, listStates } from './furniture/draw-furniture.ts';
 export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furniture/furniture-display.ts';
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
 export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
+export type { DarkArea } from './dark-area.ts';
 export { findTile } from './find-tile.ts';
 export {
   type Lamp,

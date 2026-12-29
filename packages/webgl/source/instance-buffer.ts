@@ -1,5 +1,6 @@
 import type {
   Blend,
+  DarkArea,
   Frame,
   HighlightColor,
   Lamp,
@@ -27,12 +28,14 @@ const SHAPE_FLOAT = 14;
 const INITIAL_CAPACITY = 256;
 const OPAQUE = 0xff;
 const GLOW_FLAG = 1;
+const OWN_LIGHT_SHIFT = 8;
 const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
 
 const UNLIT: readonly number[] = [0, 0, 0, LIGHT_KINDS.unlit, 0, 0, 0, 0];
 
 export interface Picture {
   readonly backdrop: number;
+  readonly darkArea: DarkArea | undefined;
   readonly layers: readonly SceneLayer[];
   readonly light: number;
   readonly lampLight: LampLight | undefined;
@@ -144,7 +147,8 @@ export class InstanceBuffer {
     for (const image of sprite.images) this.#addImage(sprite, image, { atlas, shape });
   }
 
-  #addImage({ highlight, x, y }: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
+  #addImage(sprite: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
+    const { highlight, opacity = 1, ownLight = 0, x, y } = sprite;
     const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
     const area = atlas.locate(frame);
     if (!area) return;
@@ -159,9 +163,10 @@ export class InstanceBuffer {
     floats.fill(0, start + 6, start + 8);
     floats[start + 8] = frame.width;
     floats[start + 9] = frame.height;
-    this.#setAtlasArea(frame, area, (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0));
+    const flags = (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0);
+    this.#setAtlasArea(frame, area, flags | (Math.round(ownLight * OPAQUE) << OWN_LIGHT_SHIFT));
     this.#setShape(shape);
-    this.#finishInstance(packTint(tint, alpha), chooseBlendGroup(blend));
+    this.#finishInstance(packTint(tint, alpha * opacity), chooseBlendGroup(blend));
   }
 
   get #atlasShort(): number {

@@ -1,0 +1,77 @@
+import { type Disguise, type Disguises, type Highlight, type HolderReference, isFading, readFade } from '@volt/world';
+import { findFrameStart, readClockFrame } from '../animation-clock.ts';
+import type { Dresser } from '../dressers.ts';
+import type { Sprite } from '../sprite.ts';
+import { HIGHLIGHT_GLOWS } from './highlight-glows.ts';
+import { Silhouettes } from './silhouettes.ts';
+
+const FULL_STRENGTH = 100;
+const PULSE_MILLISECONDS = 1000;
+const DEPTH_STEP = 0.0005;
+
+const readStrength = (
+  { pulseStartedAt, strength }: Pick<Highlight, 'pulseStartedAt' | 'strength'>,
+  now: number,
+): number => {
+  const share = readFade(strength, now) / FULL_STRENGTH;
+  if (pulseStartedAt === undefined) return share;
+  return (share * (1 - Math.cos(((now - pulseStartedAt) / PULSE_MILLISECONDS) * Math.PI * 2))) / 2;
+};
+
+const findNextChange = ({ highlight, transparency }: Disguise, now: number): number => {
+  if (isFading(transparency, now) || (highlight && isFading(highlight.strength, now))) return now;
+  const isPulsing = highlight?.pulseStartedAt !== undefined && highlight.strength.to > 0;
+  return isPulsing ? findFrameStart(readClockFrame(now) + 1) : Number.POSITIVE_INFINITY;
+};
+
+export class DisguiseDresser implements Dresser {
+  readonly #disguises: Disguises;
+  readonly #silhouettes = new Silhouettes();
+  #now = 0;
+  #nextChangeAt = Number.POSITIVE_INFINITY;
+
+  constructor(disguises: Disguises) {
+    this.#disguises = disguises;
+  }
+
+  get nextChangeAt(): number {
+    return this.#nextChangeAt;
+  }
+
+  prepare(now: number): void {
+    this.#now = now;
+    this.#nextChangeAt = this.#disguises.all.reduce(
+      (earliest, disguise) => Math.min(earliest, findNextChange(disguise, now)),
+      Number.POSITIVE_INFINITY,
+    );
+  }
+
+  dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
+    const disguise = this.#disguises.find(holder);
+    if (!disguise) return sprites;
+    const { highlight, isClickThrough, transparency } = disguise;
+    const visibility = 1 - readFade(transparency, this.#now) / FULL_STRENGTH;
+    return (highlight ? this.#shine(highlight, sprites) : sprites).map((sprite) => ({
+      ...sprite,
+      opacity: visibility,
+      owner: isClickThrough ? undefined : sprite.owner,
+    }));
+  }
+
+  #shine({ color, style, ...highlight }: Highlight, sprites: readonly Sprite[]): readonly Sprite[] {
+    const alpha = readStrength(highlight, this.#now);
+    const [farthest, ...nearer] = sprites
+      .filter(({ owner }) => owner !== undefined)
+      .toSorted((first, second) => second.depth - first.depth);
+    if (alpha === 0 || !farthest) return sprites;
+    const nearest = nearer.at(-1) ?? farthest;
+    const glows = HIGHLIGHT_GLOWS[style].flatMap((glow, layer): readonly Sprite[] => {
+      const silhouette = this.#silhouettes.draw([farthest, ...nearer], glow);
+      if (!silhouette) return [];
+      const depth = glow.isInFront ? nearest.depth - DEPTH_STEP : farthest.depth + DEPTH_STEP * (2 - layer);
+      const tint = glow.color ?? color;
+      return [{ ...farthest, depth, images: [{ ...silhouette, tint, alpha, blend: 'normal' }], owner: undefined }];
+    });
+    return [...sprites, ...glows];
+  }
+}

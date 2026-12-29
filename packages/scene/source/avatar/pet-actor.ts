@@ -39,6 +39,10 @@ export class PetActor {
     return this.#pet;
   }
 
+  get roomIndex(): number {
+    return this.#pet.roomIndex;
+  }
+
   get position(): Position {
     return this.#position;
   }

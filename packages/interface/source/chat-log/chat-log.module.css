@@ -6,4 +6,8 @@
     block-size: 25%;
     pointer-events: none;
   }
+
+  .hidden {
+    display: none;
+  }
 }

@@ -1,0 +1,57 @@
+import type { Avatar, HolderReference } from '@volt/world';
+import { createMemo, Loading, Show } from 'solid-js';
+import { PaintedImage } from '../painted-image/painted-image.tsx';
+import type { RoomControls } from '../room-controls.ts';
+import styles from './speech-card.module.css';
+
+interface SpeakerSignProps {
+  readonly speaker: HolderReference;
+  readonly controls: RoomControls;
+}
+
+const AvatarSign = (props: { readonly avatar: Avatar; readonly view: RoomControls['view'] }) => {
+  const portrait = createMemo(() => props.view.loadPortrait(props.avatar));
+  return (
+    <>
+      <span class={styles['face']}>
+        <PaintedImage image={portrait()?.face} />
+      </span>
+      <strong class={styles['name']}>{props.avatar.name}</strong>
+    </>
+  );
+};
+
+const FurnitureSign = (props: SpeakerSignProps) => {
+  const describer = createMemo(() => props.controls.building.loadDescriber());
+  const description = () => {
+    const { id, kind } = props.speaker;
+    const furniture = kind === 'avatar' ? undefined : props.controls.room.findFurniture({ id, kind });
+    return furniture && kind !== 'avatar' ? describer()({ ...furniture, kind }) : undefined;
+  };
+  return (
+    <Show when={description()}>
+      {(shown) => (
+        <>
+          <span class={styles['face']}>
+            <img src={shown().iconUrl} alt="" />
+          </span>
+          <strong class={styles['name']}>{shown().title}</strong>
+        </>
+      )}
+    </Show>
+  );
+};
+
+export const SpeakerSign = (props: SpeakerSignProps) => {
+  const avatar = createMemo(() => {
+    const { id, kind } = props.speaker;
+    return kind === 'avatar' ? props.controls.room.avatars.get(id) : undefined;
+  });
+  return (
+    <Loading>
+      <Show when={avatar()} fallback={<FurnitureSign {...props} />}>
+        {(shown) => <AvatarSign avatar={shown()} view={props.controls.view} />}
+      </Show>
+    </Loading>
+  );
+};

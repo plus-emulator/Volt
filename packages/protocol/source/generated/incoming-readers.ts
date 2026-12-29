@@ -5,6 +5,7 @@ import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
 import { readCompletedTransaction } from '../completed-transaction.ts';
+import { readCinematicOrder } from '../cinematic-order.ts';
 import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
@@ -16,10 +17,15 @@ import { readHashedVariable } from '../wired-variable.ts';
 import { readInspectedObject } from '../inspected-object.ts';
 import { readMarketFurniture } from '../market-furniture.ts';
 import { readMessageContent } from '../message-content.ts';
+import { readLongNumber } from '../long-number.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
+import { readOptionalLinkChoice } from '../link-choice.ts';
 import { readOptionalRider } from '../roller-rider.ts';
+import { readOptionalText } from '../optional-text.ts';
 import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readPictureOption } from '../picture-value.ts';
+import { readPictureValue } from '../picture-value.ts';
 import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
@@ -32,6 +38,7 @@ import { readWiredContract } from '../wired-contract.ts';
 import { readWiredMove } from '../wired-move.ts';
 import { readWiredTradeTerms } from '../wired-trade-terms.ts';
 import { readWiredVariable } from '../wired-variable.ts';
+import { readWiredScreen } from '../wired-screen.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
@@ -80,6 +87,17 @@ import type {
   WiredSources,
   WiredRules,
   WiredBox,
+  RankingColumn,
+  RankingChoice,
+  Ranking,
+  RankingRow,
+  LinkNetwork,
+  LinkConnection,
+  HolderMenuEntry,
+  VariablePicture,
+  FurnitureLabel,
+  FadedHolder,
+  HighlightedHolder,
   Song,
   MusicTrack,
   Achievement,
@@ -490,6 +508,108 @@ const readWiredBox = (reader: PacketReader): WiredBox => ({
   furnitureSources: reader.readList((entry) => entry.readInteger()),
   playerSources: reader.readList((entry) => entry.readInteger()),
   code: reader.readInteger(),
+});
+
+const readRankingColumn = (reader: PacketReader): RankingColumn => ({
+  type: reader.readInteger(),
+  title: reader.readString(),
+  width: reader.readInteger(),
+});
+
+const readRankingChoice = (reader: PacketReader): RankingChoice => ({
+  variableId: reader.readString(),
+  name: reader.readString(),
+});
+
+const readRanking = (reader: PacketReader): Ranking => ({
+  id: reader.readInteger(),
+  revision: reader.readInteger(),
+  title: reader.readString(),
+  description: reader.readString(),
+  tileX: reader.readInteger(),
+  tileY: reader.readInteger(),
+  shiftX: reader.readInteger(),
+  altitude: reader.readInteger(),
+  order: reader.readInteger(),
+  columns: reader.readList(readRankingColumn),
+  choices: reader.readList(readRankingChoice),
+  firstVariableId: reader.readString(),
+  pageSize: reader.readInteger(),
+});
+
+const readRankingRow = (reader: PacketReader): RankingRow => ({
+  rank: reader.readInteger(),
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  value: reader.readString(),
+  createdAt: readLongNumber(reader),
+  changedAt: readLongNumber(reader),
+  level: readOptionalText(reader),
+  valueText: readOptionalText(reader),
+});
+
+const readLinkNetwork = (reader: PacketReader): LinkNetwork => ({
+  id: reader.readString(),
+  name: reader.readString(),
+  connectionCount: reader.readInteger(),
+  isUsedInRoom: reader.readBoolean(),
+});
+
+const readLinkConnection = (reader: PacketReader): LinkConnection => ({
+  roomId: reader.readInteger(),
+  roomName: reader.readString(),
+  furnitureId: reader.readInteger(),
+  isFromWarehouse: reader.readBoolean(),
+  isHearingOwnRoom: reader.readBoolean(),
+});
+
+const readHolderMenuEntry = (reader: PacketReader): HolderMenuEntry => ({
+  id: reader.readInteger(),
+  text: reader.readString(),
+  isEnabled: reader.readBoolean(),
+});
+
+const readVariablePicture = (reader: PacketReader): VariablePicture => ({
+  id: reader.readInteger(),
+  isForAvatars: reader.readBoolean(),
+  moment: reader.readInteger(),
+  changeKinds: reader.readInteger(),
+  isShownWhenPointedAt: reader.readBoolean(),
+  milliseconds: reader.readInteger(),
+  category: reader.readInteger(),
+  style: reader.readInteger(),
+  color: reader.readInteger(),
+  size: reader.readInteger(),
+  shape: reader.readInteger(),
+  lowest: readLongNumber(reader),
+  highest: readLongNumber(reader),
+  options: reader.readList(readPictureOption),
+});
+
+const readFurnitureLabel = (reader: PacketReader): FurnitureLabel => ({
+  kind: reader.readInteger(),
+  furnitureId: reader.readInteger(),
+  text: reader.readString(),
+  color: reader.readInteger(),
+  audience: reader.readInteger(),
+  isAlwaysOpen: reader.readBoolean(),
+});
+
+const readFadedHolder = (reader: PacketReader): FadedHolder => ({
+  id: reader.readInteger(),
+  transparency: reader.readInteger(),
+  isClickThrough: reader.readBoolean(),
+  easing: reader.readInteger(),
+});
+
+const readHighlightedHolder = (reader: PacketReader): HighlightedHolder => ({
+  id: reader.readInteger(),
+  style: reader.readInteger(),
+  strength: reader.readInteger(),
+  color: reader.readInteger(),
+  animation: reader.readInteger(),
+  easing: reader.readInteger(),
 });
 
 const readSong = (reader: PacketReader): Song => ({
@@ -2340,6 +2460,237 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [2401, (reader) => ({ kind: 'wiredMoved', moves: reader.readList(readWiredMove) })],
+
+    [
+      2517,
+      (reader) => ({
+        kind: 'furnitureFaded',
+        ids: reader.readList((entry) => entry.readInteger()),
+        transparency: reader.readInteger(),
+        isClickThrough: reader.readBoolean(),
+        easing: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2693,
+      (reader) => ({
+        kind: 'avatarsFaded',
+        ids: reader.readList((entry) => entry.readInteger()),
+        transparency: reader.readInteger(),
+        isClickThrough: reader.readBoolean(),
+        easing: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1476,
+      (reader) => ({
+        kind: 'furnitureHighlighted',
+        ids: reader.readList((entry) => entry.readInteger()),
+        style: reader.readInteger(),
+        strength: reader.readInteger(),
+        color: reader.readInteger(),
+        animation: reader.readInteger(),
+        easing: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2073,
+      (reader) => ({
+        kind: 'avatarsHighlighted',
+        ids: reader.readList((entry) => entry.readInteger()),
+        style: reader.readInteger(),
+        strength: reader.readInteger(),
+        color: reader.readInteger(),
+        animation: reader.readInteger(),
+        easing: reader.readInteger(),
+      }),
+    ],
+
+    [
+      429,
+      (reader) => ({
+        kind: 'furnitureDisguisesListed',
+        faded: reader.readList(readFadedHolder),
+        highlighted: reader.readList(readHighlightedHolder),
+      }),
+    ],
+
+    [
+      3926,
+      (reader) => ({
+        kind: 'avatarDisguisesListed',
+        faded: reader.readList(readFadedHolder),
+        highlighted: reader.readList(readHighlightedHolder),
+      }),
+    ],
+
+    [1889, (reader) => ({ kind: 'labelsListed', labels: reader.readList(readFurnitureLabel) })],
+
+    [
+      3965,
+      (reader) => ({
+        kind: 'labelsChanged',
+        changed: reader.readList(readFurnitureLabel),
+        removedIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [3007, (reader) => ({ kind: 'variablePicturesListed', pictures: reader.readList(readVariablePicture) })],
+
+    [1178, (reader) => ({ kind: 'variablePicturesRemoved', ids: reader.readList((entry) => entry.readInteger()) })],
+
+    [
+      3951,
+      (reader) => ({
+        kind: 'pictureValuesChanged',
+        isFirstList: reader.readBoolean(),
+        values: reader.readList(readPictureValue),
+      }),
+    ],
+
+    [1703, (reader) => ({ kind: 'pictureValuesRemoved', names: reader.readList((entry) => entry.readString()) })],
+
+    [
+      1164,
+      (reader) => ({
+        kind: 'wiredEnvironmentChanged',
+        isAnsweringClicks: reader.readBoolean(),
+        achievements: reader.readList((entry) => entry.readString()),
+        screenInputs: reader.readList((entry) => entry.readString()),
+        hasScreens: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2495,
+      (reader) => ({
+        kind: 'clickRulesChanged',
+        avatarClicks: reader.readInteger(),
+        furnitureClicks: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3102,
+      (reader) => ({
+        kind: 'avatarClickAnswered',
+        roomIndex: reader.readInteger(),
+        canSelect: reader.readBoolean(),
+        entries: reader.readList(readHolderMenuEntry),
+      }),
+    ],
+
+    [
+      670,
+      (reader) => ({
+        kind: 'furnitureClickAnswered',
+        furnitureId: reader.readInteger(),
+        entries: reader.readList(readHolderMenuEntry),
+      }),
+    ],
+
+    [1148, (reader) => ({ kind: 'screenSetupOffered', furnitureId: reader.readInteger() })],
+
+    [3878, (reader) => ({ kind: 'screenSetupOpened', screen: readWiredScreen(reader) })],
+
+    [
+      2001,
+      (reader) => ({ kind: 'screenSetupAnswered', furnitureId: reader.readInteger(), problem: reader.readInteger() }),
+    ],
+
+    [3169, (reader) => ({ kind: 'screenShown', screen: readWiredScreen(reader) })],
+
+    [1101, (reader) => ({ kind: 'screenClosed', furnitureId: reader.readInteger() })],
+
+    [
+      725,
+      (reader) => ({
+        kind: 'screenInputAnswered',
+        furnitureId: reader.readInteger(),
+        requestId: reader.readInteger(),
+        input: reader.readString(),
+        result: reader.readInteger(),
+        value: reader.readString(),
+      }),
+    ],
+
+    [
+      891,
+      (reader) => ({
+        kind: 'cinematicOrdered',
+        roomId: reader.readInteger(),
+        orders: reader.readList(readCinematicOrder),
+      }),
+    ],
+
+    [2590, (reader) => ({ kind: 'linkOpened', furnitureId: reader.readInteger() })],
+
+    [
+      1174,
+      (reader) => ({
+        kind: 'linkListed',
+        roomId: reader.readInteger(),
+        furnitureId: reader.readInteger(),
+        networkId: reader.readString(),
+        isHearingOwnRoom: reader.readBoolean(),
+        networks: reader.readList(readLinkNetwork),
+      }),
+    ],
+
+    [
+      2915,
+      (reader) => ({
+        kind: 'linkAnswered',
+        roomId: reader.readInteger(),
+        furnitureId: reader.readInteger(),
+        operation: reader.readInteger(),
+        problem: reader.readInteger(),
+        choice: readOptionalLinkChoice(reader),
+        removedNetworkId: reader.readString(),
+        networks: reader.readList(readLinkNetwork),
+      }),
+    ],
+
+    [
+      3118,
+      (reader) => ({
+        kind: 'linkConnectionsListed',
+        roomId: reader.readInteger(),
+        furnitureId: reader.readInteger(),
+        networkId: reader.readString(),
+        connections: reader.readList(readLinkConnection),
+      }),
+    ],
+
+    [
+      3679,
+      (reader) => ({
+        kind: 'linkNetworkRemoved',
+        roomId: reader.readInteger(),
+        furnitureId: reader.readInteger(),
+        networkId: reader.readString(),
+      }),
+    ],
+
+    [1559, (reader) => ({ kind: 'rankingsListed', rankings: reader.readList(readRanking) })],
+
+    [
+      3251,
+      (reader) => ({
+        kind: 'rankingRowsListed',
+        rankingId: reader.readInteger(),
+        revision: reader.readInteger(),
+        variableId: reader.readString(),
+        part: reader.readInteger(),
+        rowCount: reader.readInteger(),
+        rows: reader.readList(readRankingRow),
+      }),
+    ],
+
+    [503, (reader) => ({ kind: 'wiredRewardGiven', result: reader.readInteger() })],
 
     [
       981,

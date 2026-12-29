@@ -11,6 +11,7 @@ import {
   Companions,
   Conversations,
   Effects,
+  createWiredRoom,
   Friends,
   Forums,
   FurnitureContents,
@@ -56,10 +57,11 @@ const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'report
   reports: new Reports(),
 });
 
-const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' | 'wiredMenu'> => ({
+const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => ({
   wired: new Wired(room),
   wiredChests: new WiredChests(room),
   wiredMenu: new WiredMenu(room),
+  wiredRoom: createWiredRoom(room),
 });
 
 export const createHotelWorld = (): HotelWorld => {

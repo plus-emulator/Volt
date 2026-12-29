@@ -70,8 +70,8 @@ export const LOOK_ACTION_BOXES: WiredDescriptions = {
     'Show or hide things',
     target(4),
     choice(1, 'Make them', [
-      { value: 0, title: 'Invisible' },
-      { value: 100, title: 'Visible' },
+      { value: 0, title: 'Visible' },
+      { value: 100, title: 'Invisible' },
     ]),
     check(2, 'Clicks pass through'),
     choice(3, 'Change', EASINGS),

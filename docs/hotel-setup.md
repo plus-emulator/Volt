@@ -35,6 +35,7 @@ These commands fill the folder `packed` in the asset folder. Run them again when
 | `pnpm pack:skin <window manager bundle> <packed>`              | `habbo-window-manager-com.hab` of the official client                         |
 | `pnpm pack:bubbles <chat bundle> <packed>/bubbles`             | `habbo-free-flow-chat-com.hab` of the official client                         |
 | `pnpm pack:photo-effects <ui settings> <hotel texts> <packed>` | The camera effects in Volt's `ui-config`                                      |
+| `pnpm pack:pictures <room object bundle> <packed>/pictures`    | `habbo-room-object-visualization-lib.hab` of the official client              |
 | `pnpm pack:habbicons <habbicon folder> <hotel texts> <packed>` | The habbicon art                                                              |
 | `pnpm pack:snowstorm <folder with bundles> <asset folder>`     | `habbo-games-com.hab` and `habbo-room-object-visualization-lib.hab`           |
 

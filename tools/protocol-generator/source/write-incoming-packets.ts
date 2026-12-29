@@ -23,6 +23,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   CataloguePromotion: '../catalogue-promotion.ts',
   ChatRecord: '../chat-record.ts',
   CompletedTransaction: '../completed-transaction.ts',
+  CinematicOrder: '../cinematic-order.ts',
   Friend: '../friend.ts',
   FriendChange: '../friend-change.ts',
   FurnitureState: '../furniture-state.ts',
@@ -34,10 +35,15 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   InspectedObject: '../inspected-object.ts',
   MarketFurniture: '../market-furniture.ts',
   MessageContent: '../message-content.ts',
+  LongNumber: '../long-number.ts',
   MoodLightSettings: '../mood-light-settings.ts',
+  OptionalLinkChoice: '../link-choice.ts',
   OptionalRider: '../roller-rider.ts',
+  OptionalText: '../optional-text.ts',
   OwnMarketOffer: '../own-market-offer.ts',
   OwnedFurniture: '../owned-furniture.ts',
+  PictureOption: '../picture-value.ts',
+  PictureValue: '../picture-value.ts',
   Quest: '../quest.ts',
   RewardTrack: '../reward-track.ts',
   RoomListing: '../room-listing.ts',
@@ -50,6 +56,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   WiredMove: '../wired-move.ts',
   WiredTradeTerms: '../wired-trade-terms.ts',
   WiredVariable: '../wired-variable.ts',
+  WiredScreen: '../wired-screen.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

@@ -22,14 +22,16 @@ export interface AvatarArtSource {
 }
 
 export interface CastMember {
+  readonly roomIndex: number;
   readonly position: Position;
   readonly sprites: readonly Sprite[];
 }
 
 const FADED_OPACITY = 0.5;
 
-const fade = ({ position, sprites }: CastMember): CastMember => ({
+const fade = ({ position, roomIndex, sprites }: CastMember): CastMember => ({
   position,
+  roomIndex,
   sprites: sprites.map((sprite) => ({
     ...sprite,
     images: sprite.images.map((image) => ({ ...image, alpha: image.alpha * FADED_OPACITY })),

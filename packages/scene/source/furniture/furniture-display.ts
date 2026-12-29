@@ -1,5 +1,6 @@
 import { type FurnitureReference, type GroupLook, isMoving, locate, type Posture, type Tile } from '@volt/world';
 import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
+import { outline } from '../outline.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
@@ -54,6 +55,7 @@ interface DisplayOptions {
 }
 
 const PREVIEW_OPACITY = 0.5;
+const HALF_VISIBLE = 0.5;
 
 export class FurnitureDisplay {
   readonly #options: DisplayOptions;
@@ -62,10 +64,6 @@ export class FurnitureDisplay {
 
   constructor(options: DisplayOptions) {
     this.#options = options;
-  }
-
-  get sprites(): IteratorObject<Sprite> {
-    return this.#placedFurniture.values().flatMap(({ sprites }) => sprites);
   }
 
   get placedFurniture(): IteratorObject<PlacedFurniture> {
@@ -108,6 +106,19 @@ export class FurnitureDisplay {
 
   findArt(id: number): FurnitureArt | undefined {
     return this.#placedFurniture.get(id)?.look.art;
+  }
+
+  findPoint(id: number): Point | undefined {
+    const sprite = this.#placedFurniture.get(id)?.sprites[0];
+    return sprite && { x: sprite.x, y: sprite.y };
+  }
+
+  findTop(id: number): Point | undefined {
+    const placed = this.#placedFurniture.get(id);
+    const sprite = placed?.sprites[0];
+    if (!sprite) return undefined;
+    const { left, right, top } = outline(placed.sprites, placed.furniture.position, HALF_VISIBLE);
+    return { x: sprite.x + (left + right) / 2, y: sprite.y + top };
   }
 
   findSeatTile(id: number, point: Point): Tile | undefined {

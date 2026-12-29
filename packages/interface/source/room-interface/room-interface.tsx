@@ -1,9 +1,11 @@
+import { Show } from 'solid-js';
 import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
@@ -11,6 +13,7 @@ import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenChest } from './open-chest.tsx';
 import { OpenContract } from './open-contract.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
+import { OpenWiredRoom } from '../wired-room/open-wired-room.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenPolls } from './open-polls.tsx';
 import { OpenTrade } from './open-trade.tsx';
@@ -28,26 +31,37 @@ interface RoomInterfaceProps extends RoomControls {
 
 const NO_PLACE = {};
 
-export const RoomInterface = (props: RoomInterfaceProps) => (
-  <>
-    <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
-    <ChatLog room={props.room} preferences={props.preferences.preferences} view={props.view} />
-    <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
-    <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
-    <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />
-    <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
-      <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
-      <OpenBubblePicker controls={props.preferences} />
-    </ChatBar>
-    <OpenPolls {...props} />
-    <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
-    <SelectionCards {...props} />
-    <OpenTrade {...props} />
-    <ShownContent controls={props} canBuild={props.canBuild} />
-    <OpenWired controls={props.wired} picking={props.picking} />
-    <OpenChest controls={props.wiredChests} />
-    <OpenWiredTrade controls={props.wiredChests} />
-    <OpenContract controls={props.wiredChests} />
-    <OpenHighScores room={props.room} view={props.view} />
-  </>
-);
+export const RoomInterface = (props: RoomInterfaceProps) => {
+  const cinematicRules = followSource(props.wiredRoom.state.cinematic, ({ rules }) => rules);
+  return (
+    <>
+      <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
+      <ChatLog
+        isHidden={cinematicRules()?.hasRoomChat === false}
+        room={props.room}
+        preferences={props.preferences.preferences}
+        view={props.view}
+      />
+      <OpenWiredRoom {...props} />
+      <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
+      <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
+      <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />
+      <Show when={cinematicRules()?.canChat !== false}>
+        <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
+          <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
+          <OpenBubblePicker controls={props.preferences} />
+        </ChatBar>
+      </Show>
+      <OpenPolls {...props} />
+      <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
+      <SelectionCards {...props} />
+      <OpenTrade {...props} />
+      <ShownContent controls={props} canBuild={props.canBuild} />
+      <OpenWired controls={props.wired} picking={props.picking} />
+      <OpenChest controls={props.wiredChests} />
+      <OpenWiredTrade controls={props.wiredChests} />
+      <OpenContract controls={props.wiredChests} />
+      <OpenHighScores room={props.room} view={props.view} />
+    </>
+  );
+};

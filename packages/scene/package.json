@@ -5,7 +5,8 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./wired": "./source/wired/index.ts"
   },
   "dependencies": {
     "@volt/world": "workspace:*"

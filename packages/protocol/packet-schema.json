@@ -308,6 +308,97 @@
       "playerSources": "integer[]",
       "code": "integer"
     },
+    "RankingColumn": {
+      "type": "integer",
+      "title": "string",
+      "width": "integer"
+    },
+    "RankingChoice": {
+      "variableId": "string",
+      "name": "string"
+    },
+    "Ranking": {
+      "id": "integer",
+      "revision": "integer",
+      "title": "string",
+      "description": "string",
+      "tileX": "integer",
+      "tileY": "integer",
+      "shiftX": "integer",
+      "altitude": "integer",
+      "order": "integer",
+      "columns": "RankingColumn[]",
+      "choices": "RankingChoice[]",
+      "firstVariableId": "string",
+      "pageSize": "integer"
+    },
+    "RankingRow": {
+      "rank": "integer",
+      "accountId": "integer",
+      "name": "string",
+      "figure": "string",
+      "value": "string",
+      "createdAt": "LongNumber",
+      "changedAt": "LongNumber",
+      "level": "OptionalText",
+      "valueText": "OptionalText"
+    },
+    "LinkNetwork": {
+      "id": "string",
+      "name": "string",
+      "connectionCount": "integer",
+      "isUsedInRoom": "boolean"
+    },
+    "LinkConnection": {
+      "roomId": "integer",
+      "roomName": "string",
+      "furnitureId": "integer",
+      "isFromWarehouse": "boolean",
+      "isHearingOwnRoom": "boolean"
+    },
+    "HolderMenuEntry": {
+      "id": "integer",
+      "text": "string",
+      "isEnabled": "boolean"
+    },
+    "VariablePicture": {
+      "id": "integer",
+      "isForAvatars": "boolean",
+      "moment": "integer",
+      "changeKinds": "integer",
+      "isShownWhenPointedAt": "boolean",
+      "milliseconds": "integer",
+      "category": "integer",
+      "style": "integer",
+      "color": "integer",
+      "size": "integer",
+      "shape": "integer",
+      "lowest": "LongNumber",
+      "highest": "LongNumber",
+      "options": "PictureOption[]"
+    },
+    "FurnitureLabel": {
+      "kind": "integer",
+      "furnitureId": "integer",
+      "text": "string",
+      "color": "integer",
+      "audience": "integer",
+      "isAlwaysOpen": "boolean"
+    },
+    "FadedHolder": {
+      "id": "integer",
+      "transparency": "integer",
+      "isClickThrough": "boolean",
+      "easing": "integer"
+    },
+    "HighlightedHolder": {
+      "id": "integer",
+      "style": "integer",
+      "strength": "integer",
+      "color": "integer",
+      "animation": "integer",
+      "easing": "integer"
+    },
     "Song": {
       "id": "integer",
       "code": "string",
@@ -2331,6 +2422,245 @@
       "header": 2401,
       "fields": {
         "moves": "WiredMove[]"
+      }
+    },
+    "furnitureFaded": {
+      "header": 2517,
+      "fields": {
+        "ids": "integer[]",
+        "transparency": "integer",
+        "isClickThrough": "boolean",
+        "easing": "integer"
+      }
+    },
+    "avatarsFaded": {
+      "header": 2693,
+      "fields": {
+        "ids": "integer[]",
+        "transparency": "integer",
+        "isClickThrough": "boolean",
+        "easing": "integer"
+      }
+    },
+    "furnitureHighlighted": {
+      "header": 1476,
+      "fields": {
+        "ids": "integer[]",
+        "style": "integer",
+        "strength": "integer",
+        "color": "integer",
+        "animation": "integer",
+        "easing": "integer"
+      }
+    },
+    "avatarsHighlighted": {
+      "header": 2073,
+      "fields": {
+        "ids": "integer[]",
+        "style": "integer",
+        "strength": "integer",
+        "color": "integer",
+        "animation": "integer",
+        "easing": "integer"
+      }
+    },
+    "furnitureDisguisesListed": {
+      "header": 429,
+      "fields": {
+        "faded": "FadedHolder[]",
+        "highlighted": "HighlightedHolder[]"
+      }
+    },
+    "avatarDisguisesListed": {
+      "header": 3926,
+      "fields": {
+        "faded": "FadedHolder[]",
+        "highlighted": "HighlightedHolder[]"
+      }
+    },
+    "labelsListed": {
+      "header": 1889,
+      "fields": {
+        "labels": "FurnitureLabel[]"
+      }
+    },
+    "labelsChanged": {
+      "header": 3965,
+      "fields": {
+        "changed": "FurnitureLabel[]",
+        "removedIds": "integer[]"
+      }
+    },
+    "variablePicturesListed": {
+      "header": 3007,
+      "fields": {
+        "pictures": "VariablePicture[]"
+      }
+    },
+    "variablePicturesRemoved": {
+      "header": 1178,
+      "fields": {
+        "ids": "integer[]"
+      }
+    },
+    "pictureValuesChanged": {
+      "header": 3951,
+      "fields": {
+        "isFirstList": "boolean",
+        "values": "PictureValue[]"
+      }
+    },
+    "pictureValuesRemoved": {
+      "header": 1703,
+      "fields": {
+        "names": "string[]"
+      }
+    },
+    "wiredEnvironmentChanged": {
+      "header": 1164,
+      "fields": {
+        "isAnsweringClicks": "boolean",
+        "achievements": "string[]",
+        "screenInputs": "string[]",
+        "hasScreens": "boolean"
+      }
+    },
+    "clickRulesChanged": {
+      "header": 2495,
+      "fields": {
+        "avatarClicks": "integer",
+        "furnitureClicks": "integer"
+      }
+    },
+    "avatarClickAnswered": {
+      "header": 3102,
+      "fields": {
+        "roomIndex": "integer",
+        "canSelect": "boolean",
+        "entries": "HolderMenuEntry[]"
+      }
+    },
+    "furnitureClickAnswered": {
+      "header": 670,
+      "fields": {
+        "furnitureId": "integer",
+        "entries": "HolderMenuEntry[]"
+      }
+    },
+    "screenSetupOffered": {
+      "header": 1148,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "screenSetupOpened": {
+      "header": 3878,
+      "fields": {
+        "screen": "WiredScreen"
+      }
+    },
+    "screenSetupAnswered": {
+      "header": 2001,
+      "fields": {
+        "furnitureId": "integer",
+        "problem": "integer"
+      }
+    },
+    "screenShown": {
+      "header": 3169,
+      "fields": {
+        "screen": "WiredScreen"
+      }
+    },
+    "screenClosed": {
+      "header": 1101,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "screenInputAnswered": {
+      "header": 725,
+      "fields": {
+        "furnitureId": "integer",
+        "requestId": "integer",
+        "input": "string",
+        "result": "integer",
+        "value": "string"
+      }
+    },
+    "cinematicOrdered": {
+      "header": 891,
+      "fields": {
+        "roomId": "integer",
+        "orders": "CinematicOrder[]"
+      }
+    },
+    "linkOpened": {
+      "header": 2590,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "linkListed": {
+      "header": 1174,
+      "fields": {
+        "roomId": "integer",
+        "furnitureId": "integer",
+        "networkId": "string",
+        "isHearingOwnRoom": "boolean",
+        "networks": "LinkNetwork[]"
+      }
+    },
+    "linkAnswered": {
+      "header": 2915,
+      "fields": {
+        "roomId": "integer",
+        "furnitureId": "integer",
+        "operation": "integer",
+        "problem": "integer",
+        "choice": "OptionalLinkChoice",
+        "removedNetworkId": "string",
+        "networks": "LinkNetwork[]"
+      }
+    },
+    "linkConnectionsListed": {
+      "header": 3118,
+      "fields": {
+        "roomId": "integer",
+        "furnitureId": "integer",
+        "networkId": "string",
+        "connections": "LinkConnection[]"
+      }
+    },
+    "linkNetworkRemoved": {
+      "header": 3679,
+      "fields": {
+        "roomId": "integer",
+        "furnitureId": "integer",
+        "networkId": "string"
+      }
+    },
+    "rankingsListed": {
+      "header": 1559,
+      "fields": {
+        "rankings": "Ranking[]"
+      }
+    },
+    "rankingRowsListed": {
+      "header": 3251,
+      "fields": {
+        "rankingId": "integer",
+        "revision": "integer",
+        "variableId": "string",
+        "part": "integer",
+        "rowCount": "integer",
+        "rows": "RankingRow[]"
+      }
+    },
+    "wiredRewardGiven": {
+      "header": 503,
+      "fields": {
+        "result": "integer"
       }
     },
     "preferencesListed": {
@@ -4935,6 +5265,134 @@
       "fields": {
         "furnitureId": "integer",
         "isReadKey": "boolean"
+      }
+    },
+    "writeLabel": {
+      "header": 1463,
+      "fields": {
+        "furnitureId": "integer",
+        "text": "string"
+      }
+    },
+    "styleLabel": {
+      "header": 131,
+      "fields": {
+        "furnitureId": "integer",
+        "color": "integer",
+        "audience": "integer",
+        "isAlwaysOpen": "boolean"
+      }
+    },
+    "clickFurniture": {
+      "header": 3313,
+      "fields": {
+        "furnitureId": "integer",
+        "category": "integer"
+      }
+    },
+    "clickAvatar": {
+      "header": 3952,
+      "fields": {
+        "roomIndex": "integer"
+      }
+    },
+    "chooseMenuEntry": {
+      "header": 3843,
+      "fields": {
+        "isForAvatar": "boolean",
+        "holderId": "integer",
+        "entryId": "integer"
+      }
+    },
+    "requestScreenSetup": {
+      "header": 3069,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "saveScreen": {
+      "header": 3092,
+      "fields": {
+        "screen": "WiredScreen"
+      }
+    },
+    "answerScreen": {
+      "header": 1916,
+      "fields": {
+        "furnitureId": "integer",
+        "requestId": "integer",
+        "input": "string",
+        "value": "string"
+      }
+    },
+    "closeScreen": {
+      "header": 2285,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "finishSpeechCard": {
+      "header": 3993,
+      "fields": {
+        "roomId": "integer",
+        "speechId": "integer",
+        "ending": "integer"
+      }
+    },
+    "skipCinematic": {
+      "header": 681,
+      "fields": {}
+    },
+    "requestLink": {
+      "header": 1965,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "chooseLinkNetwork": {
+      "header": 3982,
+      "fields": {
+        "furnitureId": "integer",
+        "networkId": "string",
+        "isHearingOwnRoom": "boolean"
+      }
+    },
+    "createLinkNetwork": {
+      "header": 2278,
+      "fields": {
+        "furnitureId": "integer",
+        "name": "string"
+      }
+    },
+    "renameLinkNetwork": {
+      "header": 2854,
+      "fields": {
+        "furnitureId": "integer",
+        "networkId": "string",
+        "name": "string"
+      }
+    },
+    "deleteLinkNetwork": {
+      "header": 1223,
+      "fields": {
+        "furnitureId": "integer",
+        "networkId": "string"
+      }
+    },
+    "requestLinkConnections": {
+      "header": 3329,
+      "fields": {
+        "furnitureId": "integer",
+        "networkId": "string"
+      }
+    },
+    "followRanking": {
+      "header": 1978,
+      "fields": {
+        "rankingId": "integer",
+        "revision": "integer",
+        "variableId": "string",
+        "parts": "integer[]"
       }
     },
     "requestPreferences": {

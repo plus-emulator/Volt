@@ -13,6 +13,7 @@ import type { RoomSelection } from './room-selection.ts';
 import type { RoomView } from './room-view.ts';
 import type { WiredChestControls } from './wired-chest-controls.ts';
 import type { WiredControls } from './wired-controls.ts';
+import type { WiredRoomControls } from './wired-room-controls.ts';
 
 export interface RoomControls extends PeopleControls {
   readonly building: BuildingControls;
@@ -29,4 +30,5 @@ export interface RoomControls extends PeopleControls {
   readonly view: RoomView;
   readonly wired: WiredControls;
   readonly wiredChests: WiredChestControls;
+  readonly wiredRoom: WiredRoomControls;
 }

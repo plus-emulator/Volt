@@ -11,7 +11,7 @@
       conic-gradient(from -45deg at 50% 100%, currentcolor 90deg, transparent 0) right 0.5rem center / 0.5rem 0.25rem
       no-repeat,
       var(--color-field-hovered);
-    color: inherit;
+    color: var(--color-text-on-field);
     font: inherit;
     image-rendering: pixelated;
     appearance: none;

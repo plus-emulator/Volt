@@ -20,8 +20,8 @@ void main() {
   vec4 shaded = texel * frameTint;
   if (shaded.a == 0.0) discard;
   vec3 lit = shaded.rgb * findLight();
-  uint highlight = framePageAndFlags.y >> 1;
+  uint highlight = (framePageAndFlags.y >> 1) & 3u;
   if (highlight > 0u) lit = mix(lit, HIGHLIGHTS[highlight - 1u], HIGHLIGHT_STRENGTH);
   bool isGlowing = (framePageAndFlags.y & 1u) == 1u;
-  color = vec4(lit * shaded.a, isGlowing ? 0.0 : shaded.a);
+  color = vec4(darken(lit, framePageAndFlags.y >> 8) * shaded.a, isGlowing ? 0.0 : shaded.a);
 }

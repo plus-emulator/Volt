@@ -9,6 +9,7 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
+import { describeWiredReward } from './describe-wired-reward.ts';
 
 export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'reportAnswered' }>;
 
@@ -48,6 +49,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
+  wiredReward: ({ result }) => ({ message: describeWiredReward(result) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),
   achieved: async ({ badgeCode }, { badges }) => {
     const { title } = (await badges.loadDescriber())(badgeCode);

@@ -64,6 +64,7 @@ export type { DailyTask } from './daily-task.ts';
 export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
 export type { NestRefusal, PetNews, PlantTreatment } from './pet-news.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
+export { type Easing, type Fade, isFading, readFade } from './fade.ts';
 export {
   changeTiles,
   changeWallHeight,
@@ -137,6 +138,7 @@ export * from './habbicons.ts';
 export { type GateGender, readGateFigure } from './gate-figures.ts';
 export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts';
 export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
+export { type HolderReference, nameHolder } from './holder.ts';
 export { type BonusRare, HotelNews, type HotelPromotion } from './hotel-news.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
@@ -233,6 +235,7 @@ export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
+export * from './wired-room.ts';
 export * from './wired.ts';
 export * from './chest-rights.ts';
 export * from './chest-settings.ts';

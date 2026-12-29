@@ -1,4 +1,4 @@
-import { MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
+import { type DarkArea, MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
 import { INSTANCE_BYTES } from './instance-buffer.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import fragmentSource from './sprite.frag?raw';
@@ -30,12 +30,14 @@ export class SpriteProgram {
   readonly #viewportSize: WebGLUniformLocation | null;
   readonly #cameraOffset: WebGLUniformLocation | null;
   readonly #roomLight: WebGLUniformLocation | null;
+  readonly #darkPlace: WebGLUniformLocation | null;
+  readonly #darkness: WebGLUniformLocation | null;
 
-  constructor(gl: WebGL2RenderingContext, lightSource: string) {
+  constructor(gl: WebGL2RenderingContext, lightingSource: string) {
     this.#gl = gl;
     this.#program = gl.createProgram();
     gl.attachShader(this.#program, compileShader(gl, gl.VERTEX_SHADER, vertexSource));
-    gl.attachShader(this.#program, compileShader(gl, gl.FRAGMENT_SHADER, lightSource + fragmentSource));
+    gl.attachShader(this.#program, compileShader(gl, gl.FRAGMENT_SHADER, lightingSource + fragmentSource));
     gl.linkProgram(this.#program);
     if (!gl.getProgramParameter(this.#program, gl.LINK_STATUS) && !gl.isContextLost()) {
       throw new Error(gl.getProgramInfoLog(this.#program) ?? 'The sprite program does not link');
@@ -43,18 +45,29 @@ export class SpriteProgram {
     this.#viewportSize = this.locateUniform('viewportSize');
     this.#cameraOffset = this.locateUniform('cameraOffset');
     this.#roomLight = this.locateUniform('roomLight');
+    this.#darkPlace = this.locateUniform('darkPlace');
+    this.#darkness = this.locateUniform('darkness');
   }
 
   locateUniform(name: string): WebGLUniformLocation | null {
     return this.#gl.getUniformLocation(this.#program, name);
   }
 
-  use({ x, y }: Camera, roomLight: number): void {
+  use(camera: Camera, { darkArea, light }: Lighting): void {
     const { height, width } = this.#gl.canvas;
+    const { x, y, zoom } = camera;
     this.#gl.useProgram(this.#program);
-    this.#gl.uniform2f(this.#viewportSize, width, height);
+    this.#gl.uniform2f(this.#viewportSize, width / zoom, height / zoom);
     this.#gl.uniform2f(this.#cameraOffset, x, y);
-    this.#gl.uniform3f(this.#roomLight, ...splitColor(roomLight));
+    this.#gl.uniform3f(this.#roomLight, ...splitColor(light));
+    if (darkArea) this.#placeDarkness(camera, darkArea);
+  }
+
+  #placeDarkness({ x, y, zoom }: Camera, { center, depth, edge, radius }: DarkArea): void {
+    const { height } = this.#gl.canvas;
+    const [left, bottom] = [(center.x + x) * zoom, height - (center.y + y) * zoom];
+    this.#gl.uniform2f(this.#darkness, depth, edge);
+    this.#gl.uniform4f(this.#darkPlace, left, bottom, radius.x * zoom, radius.y * zoom);
   }
 }
 
@@ -74,4 +87,10 @@ export const describeInstances = (gl: WebGL2RenderingContext, firstInstance: num
 export interface Camera {
   readonly x: number;
   readonly y: number;
+  readonly zoom: number;
+}
+
+export interface Lighting {
+  readonly darkArea: DarkArea | undefined;
+  readonly light: number;
 }

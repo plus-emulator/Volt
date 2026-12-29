@@ -8,6 +8,7 @@ import { describeChatDisplay } from './describe-chat-display.ts';
 import styles from './chat-log.module.css';
 
 interface ChatLogProps {
+  readonly isHidden: boolean;
   readonly room: Room;
   readonly preferences: Preferences;
   readonly view: RoomView;
@@ -33,7 +34,7 @@ export const ChatLog = (props: ChatLogProps) => {
   return (
     <div
       ref={setLog}
-      class={styles['log']}
+      class={[styles['log'], props.isHidden && styles['hidden']]}
       role="log"
       aria-label="Chat"
       style={{ ...describeChatDisplay(display()), translate: `${props.view.cameraShift().x}px` }}

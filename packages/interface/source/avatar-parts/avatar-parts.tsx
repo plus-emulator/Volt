@@ -1,9 +1,9 @@
 import { For } from 'solid-js';
-import { AvatarFrame } from '../avatar-frame/avatar-frame.tsx';
-import { placeInView, placeOnHead } from '../avatar-frame/place-frame.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { AvatarPart } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
+import { FollowingFrame } from '../following-frame/following-frame.tsx';
+import { placeInView, placeOnHead } from '../following-frame/place-frame.ts';
 import type { RoomView } from '../room-view.ts';
 
 interface AvatarPartsProps {
@@ -16,13 +16,12 @@ export const AvatarParts = (props: AvatarPartsProps) => {
   return (
     <For each={parts()}>
       {({ component: Part, isKeptInView, playerId }) => (
-        <AvatarFrame
-          avatar={{ accountId: playerId, kind: 'player' }}
-          followAvatar={props.followAvatar}
+        <FollowingFrame
+          follow={(onMove) => props.followAvatar({ accountId: playerId, kind: 'player' }, onMove)}
           place={isKeptInView ? placeInView : placeOnHead}
         >
           <Part />
-        </AvatarFrame>
+        </FollowingFrame>
       )}
     </For>
   );

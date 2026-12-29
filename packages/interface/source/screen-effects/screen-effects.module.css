@@ -1,0 +1,130 @@
+@layer components {
+  .layer {
+    --band: 24vmin;
+
+    position: absolute;
+    inset: 0;
+    opacity: var(--strength);
+    pointer-events: none;
+    transition: opacity var(--fade) linear;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    & > * {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(var(--edge), transparent var(--band)),
+        linear-gradient(0deg, var(--edge), transparent var(--band)),
+        linear-gradient(90deg, var(--edge), transparent var(--band)),
+        linear-gradient(-90deg, var(--edge), transparent var(--band)), var(--veil, transparent);
+    }
+  }
+
+  .blurring {
+    opacity: 1;
+    backdrop-filter: blur(calc(var(--strength) * 20px));
+    transition: backdrop-filter var(--fade) linear;
+
+    @starting-style {
+      backdrop-filter: blur(0);
+    }
+  }
+
+  .damage {
+    --edge: rgb(212 16 16 / 90%);
+
+    animation: fade var(--duration) cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  .poison {
+    --edge: rgb(48 176 36 / 65%);
+    --veil: rgb(104 165 35 / 15%);
+
+    animation: breathe 0.63s ease-in-out infinite alternate;
+  }
+
+  .flash {
+    --edge: transparent;
+    --veil: rgb(255 255 255 / 70%);
+
+    animation: fade var(--duration) cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  .healing {
+    --edge: rgb(178 255 211 / 70%);
+    --veil: rgb(216 255 222 / 15%);
+
+    animation: swell var(--duration) both;
+  }
+
+  .shock {
+    --edge: rgb(126 234 255);
+    --veil: rgb(201 249 255 / 20%);
+
+    animation:
+      fade var(--duration) cubic-bezier(0.33, 1, 0.68, 1) both,
+      crackle 0.12s infinite alternate;
+  }
+
+  .lowHealth {
+    --edge: rgb(155 0 20);
+
+    animation: heartbeat 1s infinite;
+  }
+
+  .blur {
+    --edge: transparent;
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes breathe {
+    from {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes swell {
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes crackle {
+    from {
+      filter: opacity(0.3);
+    }
+  }
+
+  @keyframes heartbeat {
+    0%,
+    12%,
+    60%,
+    100% {
+      opacity: 0.18;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    34% {
+      opacity: 0.3;
+    }
+
+    44% {
+      opacity: 0.8;
+    }
+  }
+}

@@ -13,10 +13,12 @@ const OUTGOING_TYPES: Readonly<Record<string, string>> = {
   string: 'string',
   'string[]': 'readonly string[]',
   WiredContract: 'WiredContract',
+  WiredScreen: 'WiredScreen',
 };
 
 const HANDWRITTEN_WRITERS: Readonly<Record<string, string>> = {
   WiredContract: '../wired-contract.ts',
+  WiredScreen: '../wired-screen.ts',
 };
 
 const writeFieldType = (type: string): string => {

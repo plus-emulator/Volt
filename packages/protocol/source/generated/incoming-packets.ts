@@ -5,6 +5,7 @@ import type { CatalogueProduct } from '../catalogue-product.ts';
 import type { CataloguePromotion } from '../catalogue-promotion.ts';
 import type { ChatRecord } from '../chat-record.ts';
 import type { CompletedTransaction } from '../completed-transaction.ts';
+import type { CinematicOrder } from '../cinematic-order.ts';
 import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
@@ -16,10 +17,15 @@ import type { HashedVariable } from '../wired-variable.ts';
 import type { InspectedObject } from '../inspected-object.ts';
 import type { MarketFurniture } from '../market-furniture.ts';
 import type { MessageContent } from '../message-content.ts';
+import type { LongNumber } from '../long-number.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
+import type { OptionalLinkChoice } from '../link-choice.ts';
 import type { OptionalRider } from '../roller-rider.ts';
+import type { OptionalText } from '../optional-text.ts';
 import type { OwnMarketOffer } from '../own-market-offer.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { PictureOption } from '../picture-value.ts';
+import type { PictureValue } from '../picture-value.ts';
 import type { Quest } from '../quest.ts';
 import type { RewardTrack } from '../reward-track.ts';
 import type { RoomListing } from '../room-listing.ts';
@@ -32,6 +38,7 @@ import type { WiredContract } from '../wired-contract.ts';
 import type { WiredMove } from '../wired-move.ts';
 import type { WiredTradeTerms } from '../wired-trade-terms.ts';
 import type { WiredVariable } from '../wired-variable.ts';
+import type { WiredScreen } from '../wired-screen.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -384,6 +391,108 @@ export interface WiredBox {
   readonly furnitureSources: readonly number[];
   readonly playerSources: readonly number[];
   readonly code: number;
+}
+
+export interface RankingColumn {
+  readonly type: number;
+  readonly title: string;
+  readonly width: number;
+}
+
+export interface RankingChoice {
+  readonly variableId: string;
+  readonly name: string;
+}
+
+export interface Ranking {
+  readonly id: number;
+  readonly revision: number;
+  readonly title: string;
+  readonly description: string;
+  readonly tileX: number;
+  readonly tileY: number;
+  readonly shiftX: number;
+  readonly altitude: number;
+  readonly order: number;
+  readonly columns: readonly RankingColumn[];
+  readonly choices: readonly RankingChoice[];
+  readonly firstVariableId: string;
+  readonly pageSize: number;
+}
+
+export interface RankingRow {
+  readonly rank: number;
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly value: string;
+  readonly createdAt: LongNumber;
+  readonly changedAt: LongNumber;
+  readonly level: OptionalText;
+  readonly valueText: OptionalText;
+}
+
+export interface LinkNetwork {
+  readonly id: string;
+  readonly name: string;
+  readonly connectionCount: number;
+  readonly isUsedInRoom: boolean;
+}
+
+export interface LinkConnection {
+  readonly roomId: number;
+  readonly roomName: string;
+  readonly furnitureId: number;
+  readonly isFromWarehouse: boolean;
+  readonly isHearingOwnRoom: boolean;
+}
+
+export interface HolderMenuEntry {
+  readonly id: number;
+  readonly text: string;
+  readonly isEnabled: boolean;
+}
+
+export interface VariablePicture {
+  readonly id: number;
+  readonly isForAvatars: boolean;
+  readonly moment: number;
+  readonly changeKinds: number;
+  readonly isShownWhenPointedAt: boolean;
+  readonly milliseconds: number;
+  readonly category: number;
+  readonly style: number;
+  readonly color: number;
+  readonly size: number;
+  readonly shape: number;
+  readonly lowest: LongNumber;
+  readonly highest: LongNumber;
+  readonly options: readonly PictureOption[];
+}
+
+export interface FurnitureLabel {
+  readonly kind: number;
+  readonly furnitureId: number;
+  readonly text: string;
+  readonly color: number;
+  readonly audience: number;
+  readonly isAlwaysOpen: boolean;
+}
+
+export interface FadedHolder {
+  readonly id: number;
+  readonly transparency: number;
+  readonly isClickThrough: boolean;
+  readonly easing: number;
+}
+
+export interface HighlightedHolder {
+  readonly id: number;
+  readonly style: number;
+  readonly strength: number;
+  readonly color: number;
+  readonly animation: number;
+  readonly easing: number;
 }
 
 export interface Song {
@@ -2282,6 +2391,214 @@ export interface WiredMovedPacket {
   readonly moves: readonly WiredMove[];
 }
 
+export interface FurnitureFadedPacket {
+  readonly kind: 'furnitureFaded';
+  readonly ids: readonly number[];
+  readonly transparency: number;
+  readonly isClickThrough: boolean;
+  readonly easing: number;
+}
+
+export interface AvatarsFadedPacket {
+  readonly kind: 'avatarsFaded';
+  readonly ids: readonly number[];
+  readonly transparency: number;
+  readonly isClickThrough: boolean;
+  readonly easing: number;
+}
+
+export interface FurnitureHighlightedPacket {
+  readonly kind: 'furnitureHighlighted';
+  readonly ids: readonly number[];
+  readonly style: number;
+  readonly strength: number;
+  readonly color: number;
+  readonly animation: number;
+  readonly easing: number;
+}
+
+export interface AvatarsHighlightedPacket {
+  readonly kind: 'avatarsHighlighted';
+  readonly ids: readonly number[];
+  readonly style: number;
+  readonly strength: number;
+  readonly color: number;
+  readonly animation: number;
+  readonly easing: number;
+}
+
+export interface FurnitureDisguisesListedPacket {
+  readonly kind: 'furnitureDisguisesListed';
+  readonly faded: readonly FadedHolder[];
+  readonly highlighted: readonly HighlightedHolder[];
+}
+
+export interface AvatarDisguisesListedPacket {
+  readonly kind: 'avatarDisguisesListed';
+  readonly faded: readonly FadedHolder[];
+  readonly highlighted: readonly HighlightedHolder[];
+}
+
+export interface LabelsListedPacket {
+  readonly kind: 'labelsListed';
+  readonly labels: readonly FurnitureLabel[];
+}
+
+export interface LabelsChangedPacket {
+  readonly kind: 'labelsChanged';
+  readonly changed: readonly FurnitureLabel[];
+  readonly removedIds: readonly number[];
+}
+
+export interface VariablePicturesListedPacket {
+  readonly kind: 'variablePicturesListed';
+  readonly pictures: readonly VariablePicture[];
+}
+
+export interface VariablePicturesRemovedPacket {
+  readonly kind: 'variablePicturesRemoved';
+  readonly ids: readonly number[];
+}
+
+export interface PictureValuesChangedPacket {
+  readonly kind: 'pictureValuesChanged';
+  readonly isFirstList: boolean;
+  readonly values: readonly PictureValue[];
+}
+
+export interface PictureValuesRemovedPacket {
+  readonly kind: 'pictureValuesRemoved';
+  readonly names: readonly string[];
+}
+
+export interface WiredEnvironmentChangedPacket {
+  readonly kind: 'wiredEnvironmentChanged';
+  readonly isAnsweringClicks: boolean;
+  readonly achievements: readonly string[];
+  readonly screenInputs: readonly string[];
+  readonly hasScreens: boolean;
+}
+
+export interface ClickRulesChangedPacket {
+  readonly kind: 'clickRulesChanged';
+  readonly avatarClicks: number;
+  readonly furnitureClicks: number;
+}
+
+export interface AvatarClickAnsweredPacket {
+  readonly kind: 'avatarClickAnswered';
+  readonly roomIndex: number;
+  readonly canSelect: boolean;
+  readonly entries: readonly HolderMenuEntry[];
+}
+
+export interface FurnitureClickAnsweredPacket {
+  readonly kind: 'furnitureClickAnswered';
+  readonly furnitureId: number;
+  readonly entries: readonly HolderMenuEntry[];
+}
+
+export interface ScreenSetupOfferedPacket {
+  readonly kind: 'screenSetupOffered';
+  readonly furnitureId: number;
+}
+
+export interface ScreenSetupOpenedPacket {
+  readonly kind: 'screenSetupOpened';
+  readonly screen: WiredScreen;
+}
+
+export interface ScreenSetupAnsweredPacket {
+  readonly kind: 'screenSetupAnswered';
+  readonly furnitureId: number;
+  readonly problem: number;
+}
+
+export interface ScreenShownPacket {
+  readonly kind: 'screenShown';
+  readonly screen: WiredScreen;
+}
+
+export interface ScreenClosedPacket {
+  readonly kind: 'screenClosed';
+  readonly furnitureId: number;
+}
+
+export interface ScreenInputAnsweredPacket {
+  readonly kind: 'screenInputAnswered';
+  readonly furnitureId: number;
+  readonly requestId: number;
+  readonly input: string;
+  readonly result: number;
+  readonly value: string;
+}
+
+export interface CinematicOrderedPacket {
+  readonly kind: 'cinematicOrdered';
+  readonly roomId: number;
+  readonly orders: readonly CinematicOrder[];
+}
+
+export interface LinkOpenedPacket {
+  readonly kind: 'linkOpened';
+  readonly furnitureId: number;
+}
+
+export interface LinkListedPacket {
+  readonly kind: 'linkListed';
+  readonly roomId: number;
+  readonly furnitureId: number;
+  readonly networkId: string;
+  readonly isHearingOwnRoom: boolean;
+  readonly networks: readonly LinkNetwork[];
+}
+
+export interface LinkAnsweredPacket {
+  readonly kind: 'linkAnswered';
+  readonly roomId: number;
+  readonly furnitureId: number;
+  readonly operation: number;
+  readonly problem: number;
+  readonly choice: OptionalLinkChoice;
+  readonly removedNetworkId: string;
+  readonly networks: readonly LinkNetwork[];
+}
+
+export interface LinkConnectionsListedPacket {
+  readonly kind: 'linkConnectionsListed';
+  readonly roomId: number;
+  readonly furnitureId: number;
+  readonly networkId: string;
+  readonly connections: readonly LinkConnection[];
+}
+
+export interface LinkNetworkRemovedPacket {
+  readonly kind: 'linkNetworkRemoved';
+  readonly roomId: number;
+  readonly furnitureId: number;
+  readonly networkId: string;
+}
+
+export interface RankingsListedPacket {
+  readonly kind: 'rankingsListed';
+  readonly rankings: readonly Ranking[];
+}
+
+export interface RankingRowsListedPacket {
+  readonly kind: 'rankingRowsListed';
+  readonly rankingId: number;
+  readonly revision: number;
+  readonly variableId: string;
+  readonly part: number;
+  readonly rowCount: number;
+  readonly rows: readonly RankingRow[];
+}
+
+export interface WiredRewardGivenPacket {
+  readonly kind: 'wiredRewardGiven';
+  readonly result: number;
+}
+
 export interface PreferencesListedPacket {
   readonly kind: 'preferencesListed';
   readonly hotelVolume: number;
@@ -3685,6 +4002,37 @@ export type IncomingPacket =
   | WiredVariablesChangedPacket
   | WiredKeyCreatedPacket
   | WiredMovedPacket
+  | FurnitureFadedPacket
+  | AvatarsFadedPacket
+  | FurnitureHighlightedPacket
+  | AvatarsHighlightedPacket
+  | FurnitureDisguisesListedPacket
+  | AvatarDisguisesListedPacket
+  | LabelsListedPacket
+  | LabelsChangedPacket
+  | VariablePicturesListedPacket
+  | VariablePicturesRemovedPacket
+  | PictureValuesChangedPacket
+  | PictureValuesRemovedPacket
+  | WiredEnvironmentChangedPacket
+  | ClickRulesChangedPacket
+  | AvatarClickAnsweredPacket
+  | FurnitureClickAnsweredPacket
+  | ScreenSetupOfferedPacket
+  | ScreenSetupOpenedPacket
+  | ScreenSetupAnsweredPacket
+  | ScreenShownPacket
+  | ScreenClosedPacket
+  | ScreenInputAnsweredPacket
+  | CinematicOrderedPacket
+  | LinkOpenedPacket
+  | LinkListedPacket
+  | LinkAnsweredPacket
+  | LinkConnectionsListedPacket
+  | LinkNetworkRemovedPacket
+  | RankingsListedPacket
+  | RankingRowsListedPacket
+  | WiredRewardGivenPacket
   | PreferencesListedPacket
   | SongsDescribedPacket
   | PlaylistListedPacket

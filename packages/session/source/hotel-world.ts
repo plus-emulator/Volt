@@ -35,6 +35,7 @@ import type {
   Wired,
   WiredChests,
   WiredMenu,
+  WiredRoom,
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { ForumsWorld } from './apply-forums-packet.ts';
@@ -88,4 +89,5 @@ export interface HotelWorld
   readonly wired: Wired;
   readonly wiredChests: WiredChests;
   readonly wiredMenu: WiredMenu;
+  readonly wiredRoom: WiredRoom;
 }

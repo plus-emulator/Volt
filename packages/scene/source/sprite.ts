@@ -41,4 +41,6 @@ export interface Sprite {
   readonly images: readonly SpriteImage[];
   readonly owner: SpriteOwner | undefined;
   readonly highlight?: HighlightColor;
+  readonly opacity?: number;
+  readonly ownLight?: number;
 }

@@ -1,7 +1,8 @@
 import type { Position } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureSize } from '../furniture/furniture-art.ts';
-import { HEIGHT_UNIT, projectPosition, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
+import { HEIGHT_UNIT, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
+import { outline } from '../outline.ts';
 import type { Sprite } from '../sprite.ts';
 import type { LightShape } from './lamp-light.ts';
 
@@ -18,30 +19,7 @@ const FACING_UP: Position = { x: 0, y: 0, z: 1 };
 const FACING_EAST: Position = { x: 1, y: 0, z: 0 };
 const FACING_SOUTH: Position = { x: 0, y: 1, z: 0 };
 
-interface Outline {
-  readonly left: number;
-  readonly right: number;
-  readonly top: number;
-}
-
 const clamp = (value: number, lowest: number, highest: number): number => Math.min(Math.max(value, lowest), highest);
-
-const outline = (sprites: readonly Sprite[], position: Position, faintestAlpha: number): Outline => {
-  const anchor = projectPosition(position);
-  let left = 0;
-  let right = 0;
-  let top = 0;
-  for (const { images, x, y } of sprites) {
-    for (const { alpha, blend, frame, offsetX, offsetY } of images) {
-      if (alpha < faintestAlpha || blend === 'add') continue;
-      const start = x - anchor.x + offsetX;
-      left = Math.min(left, start);
-      right = Math.max(right, start + frame.width);
-      top = Math.min(top, y - anchor.y + offsetY);
-    }
-  }
-  return { left, right, top };
-};
 
 const centerFurniture = ({ x, y, z }: Position, width: number, length: number): Position => ({
   x: x + (width - 1) / 2,

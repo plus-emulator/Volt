@@ -52,6 +52,10 @@ export class AvatarActor {
     return this.#effects.effectNumber;
   }
 
+  get roomIndex(): number {
+    return this.#avatar.roomIndex;
+  }
+
   get position(): Position {
     return this.#position;
   }

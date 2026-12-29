@@ -1,7 +1,7 @@
 import type { Player, QuickPoll } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { AvatarFrame } from '../avatar-frame/avatar-frame.tsx';
-import { placeOnHead } from '../avatar-frame/place-frame.ts';
+import { FollowingFrame } from '../following-frame/following-frame.tsx';
+import { placeOnHead } from '../following-frame/place-frame.ts';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { createCountdown } from '../create-countdown.ts';
 import type { PollControls } from '../poll-controls.ts';
@@ -49,15 +49,14 @@ export const QuickPollCard = (props: QuickPollCardProps) => {
       </aside>
       <For each={[...props.quickPoll.votes]} keyed={([accountId]) => accountId}>
         {(cast) => (
-          <AvatarFrame
-            avatar={{ accountId: cast()[0], kind: 'player' }}
-            followAvatar={props.view.followAvatar}
+          <FollowingFrame
+            follow={(onMove) => props.view.followAvatar({ accountId: cast()[0], kind: 'player' }, onMove)}
             place={placeOnHead}
           >
             <span class={styles['vote']} data-vote={cast()[1]}>
               {cast()[1] === 'yes' ? 'Yes' : 'No'}
             </span>
-          </AvatarFrame>
+          </FollowingFrame>
         )}
       </For>
     </>

@@ -1,6 +1,6 @@
 import { type LampLight, MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
 import lampLightSource from './lamp-light.glsl?raw';
-import { type Camera, SpriteProgram, splitColor } from './sprite-program.ts';
+import { type Camera, type Lighting, SpriteProgram, splitColor } from './sprite-program.ts';
 
 const TILES_PER_HEIGHT = 0.8165;
 const LAMP_STRENGTH = 3;
@@ -27,15 +27,15 @@ export class LampProgram {
   readonly #blockerPlaces = new Float32Array(MOST_BLOCKERS * 4);
   readonly #blockerSizes = new Float32Array(MOST_BLOCKERS * 3);
 
-  constructor(gl: WebGL2RenderingContext) {
+  constructor(gl: WebGL2RenderingContext, darknessSource: string) {
     this.#gl = gl;
-    this.#program = new SpriteProgram(gl, lampLightSource);
+    this.#program = new SpriteProgram(gl, lampLightSource + darknessSource);
     this.#uniforms = locateUniforms(this.#program);
   }
 
-  use(camera: Camera, roomLight: number, lampLight: LampLight): void {
-    this.#program.use(camera, roomLight);
-    this.#dimRoom(roomLight, lampLight);
+  use(camera: Camera, lighting: Lighting, lampLight: LampLight): void {
+    this.#program.use(camera, lighting);
+    this.#dimRoom(lighting.light, lampLight);
     this.#placeLamps(lampLight);
     this.#placeBlockers(lampLight);
   }

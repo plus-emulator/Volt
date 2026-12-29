@@ -4,7 +4,7 @@ import type { Frame, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';
 const HALF_OPAQUE = 128;
 const ALPHA_SHIFT = 24;
 
-const isOpaque = ({ sheet, x: left, y: top }: Frame, x: number, y: number): boolean => {
+export const isOpaque = ({ sheet, x: left, y: top }: Frame, x: number, y: number): boolean => {
   const colorIndex = sheet.colorIndexes[(top + y) * sheet.width + left + x] ?? 0;
   return (sheet.palette[colorIndex] ?? 0) >>> ALPHA_SHIFT >= HALF_OPAQUE;
 };

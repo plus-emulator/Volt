@@ -1,4 +1,12 @@
-import type { Announcement, Announcements, Conversations, HotelMessage, Player, Room } from '@volt/world';
+import type {
+  Announcement,
+  Announcements,
+  Conversations,
+  HotelMessage,
+  Player,
+  Room,
+  WiredRewardResult,
+} from '@volt/world';
 import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
@@ -10,6 +18,13 @@ export interface AnnouncementsWorld {
 }
 
 const PLUGIN_TOPIC = 'plugin';
+const REWARD_RESULTS: ReadonlyMap<number, WiredRewardResult> = new Map([
+  [1, 'allGiven'],
+  [2, 'tooSoon'],
+  [3, 'unlucky'],
+  [4, 'won'],
+  [5, 'won'],
+]);
 
 const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
   kind: 'message',
@@ -57,6 +72,8 @@ const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
     announcements.add({ kind: 'itemReceived', giverName: giver.name, itemId });
   },
   nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
+  wiredRewardGiven: ({ announcements }, { result }) =>
+    announcements.add({ kind: 'wiredReward', result: REWARD_RESULTS.get(result) ?? 'unavailable' }),
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
 };
 

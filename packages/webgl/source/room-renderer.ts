@@ -1,18 +1,22 @@
+import darknessSource from './darkness.glsl?raw';
 import { FrameAtlas } from './frame-atlas.ts';
+import fullViewSource from './full-view.glsl?raw';
 import { type BlendGroup, InstanceBuffer, type Picture } from './instance-buffer.ts';
-import { LampProgram } from './lamp-program.ts';
-import roomLightSource from './room-light.glsl?raw';
-import { type Camera, describeInstances, splitColor, SpriteProgram } from './sprite-program.ts';
+import { RoomPrograms } from './room-programs.ts';
+import { type Camera, describeInstances, splitColor } from './sprite-program.ts';
 
 const ATTRIBUTE_COUNT = 9;
 const QUAD_VERTICES = 4;
 const ATLAS_GROWTHS = [1, 2, 2, 2, 2];
 
 interface GraphicsState {
-  readonly program: SpriteProgram;
+  readonly programs: RoomPrograms;
   readonly atlas: FrameAtlas;
-  lampProgram: LampProgram | undefined;
+  darkPrograms: RoomPrograms | undefined;
 }
+
+const isSameCamera = (camera: Camera, drawn: Camera | undefined): boolean =>
+  camera.x === drawn?.x && camera.y === drawn.y && camera.zoom === drawn.zoom;
 
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
@@ -56,15 +60,14 @@ export class RoomRenderer {
   }
 
   draw(picture: Picture, camera: Camera): void {
-    const hasSameCamera = camera.x === this.#drawnCamera?.x && camera.y === this.#drawnCamera.y;
-    if (hasSameCamera && this.#isDrawn(picture)) return;
-    const { backdrop, lampLight, layers, light } = picture;
+    if (isSameCamera(camera, this.#drawnCamera) && this.#isDrawn(picture)) return;
+    const { backdrop, darkArea, lampLight, layers, light } = picture;
     if (layers !== this.#drawnPicture?.layers) this.#uploadInstances(picture);
     this.#drawnCamera = camera;
-    this.#drawnPicture = { backdrop, lampLight, layers, light };
+    this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-    this.#chooseBackdrop(backdrop);
+    this.#chooseBackdrop(backdrop, 1 - (darkArea?.depth ?? 0));
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#chooseProgram(picture, camera);
     for (const { blendGroup, count, start } of this.#instances.runs) {
@@ -80,14 +83,11 @@ export class RoomRenderer {
     return layers === drawn?.layers && light === drawn.light && backdrop === drawn.backdrop;
   }
 
-  #chooseProgram({ lampLight, light }: Picture, camera: Camera): void {
+  #chooseProgram({ darkArea, lampLight, light }: Picture, camera: Camera): void {
     const graphics = this.#graphics;
-    if (!lampLight) {
-      graphics.program.use(camera, light);
-      return;
-    }
-    graphics.lampProgram ??= new LampProgram(this.#gl);
-    graphics.lampProgram.use(camera, light, lampLight);
+    if (darkArea) graphics.darkPrograms ??= new RoomPrograms(this.#gl, darknessSource);
+    const programs = (darkArea && graphics.darkPrograms) ?? graphics.programs;
+    programs.use(camera, { darkArea, light }, lampLight);
   }
 
   #uploadInstances(picture: Picture): void {
@@ -101,9 +101,10 @@ export class RoomRenderer {
     this.#gl.bufferData(this.#gl.ARRAY_BUFFER, this.#instances.bytes, this.#gl.DYNAMIC_DRAW);
   }
 
-  #chooseBackdrop(color: number): void {
+  #chooseBackdrop(color: number, brightness: number): void {
+    const [red, green, blue] = splitColor(color);
     if (this.#isSeeThrough) this.#gl.clearColor(0, 0, 0, 0);
-    else this.#gl.clearColor(...splitColor(color), 1);
+    else this.#gl.clearColor(red * brightness, green * brightness, blue * brightness, 1);
   }
 
   #chooseBlending(blendGroup: BlendGroup): void {
@@ -125,9 +126,9 @@ export class RoomRenderer {
   #createGraphics(): GraphicsState {
     const gl = this.#gl;
     const graphics = {
-      program: new SpriteProgram(gl, roomLightSource),
+      programs: new RoomPrograms(gl, fullViewSource),
       atlas: new FrameAtlas(gl),
-      lampProgram: undefined,
+      darkPrograms: undefined,
     };
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     for (let attribute = 0; attribute < ATTRIBUTE_COUNT; attribute += 1) {

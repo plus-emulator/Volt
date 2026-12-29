@@ -1,0 +1,144 @@
+@layer components {
+  .card {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.25rem 0.75rem;
+    box-sizing: border-box;
+    inline-size: min(26rem, 100vi - 1.5rem);
+    min-block-size: 6rem;
+    margin-block: 1rem 0.875rem;
+    padding: 1.25rem 1rem 0.75rem;
+    border: 0.125rem solid var(--color-bubble-border);
+    border-radius: var(--radius-window);
+    background: var(--color-bubble-shine);
+    box-shadow: 0.1875rem 0.1875rem var(--color-shadow);
+    color: var(--color-text-on-bubble);
+    pointer-events: auto;
+    transition:
+      opacity 0.16s,
+      translate 0.16s;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.3125rem;
+    }
+
+    &::after {
+      position: absolute;
+      inset-block-end: 0.5rem;
+      inset-inline-start: 50%;
+      box-sizing: border-box;
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      border: solid var(--color-bubble-border);
+      border-width: 0 0.125rem 0.125rem 0;
+      background: linear-gradient(-45deg, var(--color-bubble-shine) 50%, transparent 50%);
+      content: "";
+      rotate: 45deg;
+      translate: -50% 0;
+    }
+  }
+
+  .mirrored {
+    grid-template-columns: 1fr 3.5rem;
+  }
+
+  .face {
+    display: grid;
+    grid-row: 1;
+    grid-column: 1;
+    place-content: center;
+
+    .mirrored & {
+      grid-column: 2;
+    }
+  }
+
+  .name {
+    position: absolute;
+    inset-block-start: var(--safe-top, 0);
+    inset-inline-start: 0.75rem;
+    max-inline-size: calc(100% - 3rem);
+    padding: 0.25rem 0.625rem;
+    overflow: hidden;
+    border-radius: var(--radius-field);
+    background: var(--color-panel-header);
+    color: var(--color-text-on-backdrop);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .mirrored & {
+      inset-inline: auto 0.75rem;
+    }
+  }
+
+  .text {
+    grid-row: 1;
+    grid-column: 2;
+    max-block-size: 40vb;
+    margin: 0;
+    overflow-y: auto;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 8;
+
+    .mirrored & {
+      grid-column: 1;
+    }
+  }
+
+  .next {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .untyped {
+    visibility: hidden;
+  }
+
+  .b {
+    font-weight: bold;
+  }
+
+  .i {
+    font-style: italic;
+  }
+
+  .u {
+    text-decoration: underline;
+  }
+
+  .red {
+    color: #8b1919;
+  }
+
+  .orange {
+    color: #9c3b00;
+  }
+
+  .yellow {
+    color: #6f5b00;
+  }
+
+  .green {
+    color: #008000;
+  }
+
+  .cyan {
+    color: #007f7f;
+  }
+
+  .blue {
+    color: #004c99;
+  }
+
+  .purple {
+    color: #4c004c;
+  }
+
+  .pink {
+    color: #9c145b;
+  }
+}

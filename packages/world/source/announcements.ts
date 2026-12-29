@@ -2,6 +2,7 @@ import type { FriendRefusal } from './friends.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
+import type { WiredRewardResult } from './wired-reward.ts';
 import type { ReportNews, ReportVerdict } from './reports.ts';
 
 export interface HotelMessage {
@@ -33,6 +34,7 @@ export type Announcement =
   | { readonly kind: 'achieved'; readonly badgeCode: string }
   | { readonly kind: 'pet'; readonly news: PetNews }
   | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string }
+  | { readonly kind: 'wiredReward'; readonly result: WiredRewardResult }
   | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };
 
 export class Announcements {

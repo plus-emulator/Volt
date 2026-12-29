@@ -1,0 +1,80 @@
+import type { Point, RoomScene, SpriteOwner, TouchedFurniture } from '@volt/scene';
+import type { HotelSession } from '@volt/session';
+import type { Room, Tile, WiredRoom } from '@volt/world';
+import type { FurnitureUser } from './furniture-user.ts';
+import type { RoomSelection } from './room-selection.ts';
+
+interface ClickSources {
+  readonly wiredRoom: WiredRoom;
+  readonly room: Room;
+  readonly scene: RoomScene;
+  readonly selection: RoomSelection;
+  readonly session: HotelSession;
+  readonly user: FurnitureUser;
+}
+
+const findTileBehind = (room: Room, roomIndex: number): Tile | undefined => {
+  const avatar = room.avatars.get(roomIndex);
+  if (!avatar) return undefined;
+  const angle = (avatar.bodyRotation * Math.PI) / 4;
+  const { x, y } = avatar.position;
+  return { x: x - Math.round(Math.sin(angle)), y: y + Math.round(Math.cos(angle)) };
+};
+
+export class RoomClicks {
+  readonly #sources: ClickSources;
+  #awaited: Extract<SpriteOwner, { kind: 'avatar' }> | undefined;
+
+  constructor(sources: ClickSources) {
+    this.#sources = sources;
+    sources.wiredRoom.clicks.subscribe(() => this.#readAnswer());
+  }
+
+  readonly isPassedThrough = (owner: SpriteOwner): boolean => {
+    const { cinematic, clicks } = this.#sources.wiredRoom;
+    const { avatars, furniture } = clicks.rules;
+    if (owner.kind === 'avatar') return avatars === 'passThrough' || cinematic.rules?.canClickAvatars === false;
+    return (furniture === 'passThrough' && owner.kind === 'floor') || cinematic.rules?.canClickFurniture === false;
+  };
+
+  canMoveView(): boolean {
+    return !this.#sources.wiredRoom.cinematic.rules;
+  }
+
+  readonly findWalkTile = (owner: SpriteOwner | undefined, point: Point): Tile | undefined => {
+    const { room, scene, wiredRoom } = this.#sources;
+    if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
+    if (owner?.kind !== 'avatar') return scene.findWalkTile(point, this.#findReached(owner));
+    if (wiredRoom.clicks.rules.avatars === 'walkBehind') return findTileBehind(room, owner.roomIndex);
+    return this.isPassedThrough(owner) ? room.avatars.get(owner.roomIndex)?.position : undefined;
+  };
+
+  readonly click = (touched: SpriteOwner | undefined): void => {
+    const { selection, session, wiredRoom } = this.#sources;
+    const { clicks } = wiredRoom;
+    const owner = this.#findReached(touched);
+    clicks.closeMenu();
+    this.#awaited = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
+    selection.select(this.#awaited ? undefined : owner);
+    if (this.#awaited) session.wired.room.clicks.clickAvatar(this.#awaited.roomIndex);
+    if (owner && owner.kind !== 'avatar') this.#press(owner);
+  };
+
+  #findReached(owner: SpriteOwner | undefined): SpriteOwner | undefined {
+    return owner && this.isPassedThrough(owner) ? undefined : owner;
+  }
+
+  #press(furniture: TouchedFurniture): void {
+    const { session, user } = this.#sources;
+    session.wired.room.clicks.clickFurniture(furniture);
+    user.press(furniture);
+  }
+
+  #readAnswer(): void {
+    const { selection, wiredRoom } = this.#sources;
+    const { answer } = wiredRoom.clicks;
+    if (!answer || answer.roomIndex !== this.#awaited?.roomIndex) return;
+    if (answer.canSelect) selection.select(this.#awaited);
+    this.#awaited = undefined;
+  }
+}

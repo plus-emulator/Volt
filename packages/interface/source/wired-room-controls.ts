@@ -1,0 +1,50 @@
+import type {
+  HolderReference,
+  LabelStyle,
+  ShownRanking,
+  SpeechEnding,
+  WiredLink,
+  WiredRoom,
+  WiredScreen,
+} from '@volt/world';
+
+interface LabelControls {
+  readonly write: (furnitureId: number, text: string) => void;
+  readonly style: (furnitureId: number, style: LabelStyle) => void;
+}
+
+interface CinematicControls {
+  readonly skip: () => void;
+  readonly finishSpeechCard: (roomId: number, speechId: number, ending: SpeechEnding) => void;
+}
+
+export interface LinkControls {
+  readonly request: (furnitureId: number) => void;
+  readonly choose: (choice: Pick<WiredLink, 'furnitureId' | 'isHearingOwnRoom' | 'networkId'>) => void;
+  readonly createNetwork: (furnitureId: number, name: string) => void;
+  readonly renameNetwork: (furnitureId: number, networkId: string, name: string) => void;
+  readonly deleteNetwork: (furnitureId: number, networkId: string) => void;
+  readonly requestConnections: (furnitureId: number, networkId: string) => void;
+}
+
+interface RankingControls {
+  readonly follow: (ranking: ShownRanking, parts: readonly number[]) => void;
+}
+
+export interface ScreenControls {
+  readonly answer: (furnitureId: number, input: string) => void;
+  readonly close: (furnitureId: number) => void;
+  readonly requestSetup: (furnitureId: number) => void;
+  readonly save: (screen: WiredScreen) => void;
+}
+
+export interface WiredRoomControls {
+  readonly state: WiredRoom;
+  readonly cinematic: CinematicControls;
+  readonly labels: LabelControls;
+  readonly links: LinkControls;
+  readonly rankings: RankingControls;
+  readonly screens: ScreenControls;
+  readonly chooseMenuEntry: (holder: HolderReference, entryId: number) => void;
+  readonly pictureArtUrl: string;
+}

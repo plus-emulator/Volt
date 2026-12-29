@@ -22,10 +22,12 @@ import type {
   Player,
   Preferences,
   Room,
+  WiredRoom,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
+import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
 import { createLinkFollower } from './link-follower.ts';
 import { RoomBuilder } from './room-builder.ts';
@@ -33,8 +35,11 @@ import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
 import { RoomPointer } from './room-pointer.ts';
 import { RoomSelection } from './room-selection.ts';
+import { RoomClicks } from './room-clicks.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import { createRoomView } from './room-view.ts';
+
+const NO_PLAYER = 0;
 
 interface StageSources {
   readonly announcements: Announcements;
@@ -48,6 +53,7 @@ interface StageSources {
   readonly session: HotelSession;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly wiredRoom: WiredRoom;
 }
 
 export interface RoomStage {
@@ -78,12 +84,15 @@ const createPainterLoader =
   };
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
-  const { artSources, inventory, player, preferences, room, session } = sources;
+  const { artSources, inventory, player, preferences, room, session, wiredRoom } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const art = new RoomArt(artSources);
   const { roomCanvas, view } = createRoomView(room, art);
   const { scene } = roomCanvas;
-  roomCanvas.keepInView(() => (preferences.isCameraStill ? 0 : (player.details?.id ?? 0)));
+  dressRoom(roomCanvas, wiredRoom);
+  roomCanvas.keepInView(() =>
+    preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
+  );
   const builder = new RoomBuilder({ room, inventory, session, scene });
   const openPanel = (name: PanelName): void => {
     setPanelRequest({ name });
@@ -94,13 +103,13 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const picker = new RoomPicker(room, scene);
   const pointer = new RoomPointer({
     room,
+    clicks: new RoomClicks({ ...sources, scene, selection, user }),
     picker,
     roomCanvas,
     builder,
     walkTo: (tile) => session.avatar.walkTo(tile),
     useFurniture: (furniture) => user.use(furniture),
-    pressFurniture: (furniture) => user.press(furniture),
-    select: (owner) => selection.select(owner),
+    pointAt: (owner) => selection.pointAt(owner),
   });
   return {
     building: createBuildingControls({ ...sources, builder, user, loadFurniturePainter: createPainterLoader(art) }),

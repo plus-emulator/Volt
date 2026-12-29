@@ -3,6 +3,7 @@ import type { FurnitureReference, Room, Tile } from '@volt/world';
 import { followGesture, type Gesture } from './pointer-gesture.ts';
 import type { RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
+import type { RoomClicks } from './room-clicks.ts';
 import type { RoomPicker } from './room-picker.ts';
 
 const MILLISECONDS_BETWEEN_TURNS = 150;
@@ -11,11 +12,11 @@ interface PointerOptions {
   readonly room: Room;
   readonly roomCanvas: RoomCanvas;
   readonly builder: RoomBuilder;
+  readonly clicks: RoomClicks;
   readonly picker: RoomPicker;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: TouchedFurniture) => void;
-  readonly pressFurniture: (furniture: TouchedFurniture) => void;
-  readonly select: (owner: SpriteOwner | undefined) => void;
+  readonly pointAt: (owner: SpriteOwner | undefined) => void;
 }
 
 export class RoomPointer {
@@ -33,7 +34,10 @@ export class RoomPointer {
     element.addEventListener('pointermove', (event) => {
       if (event.buttons === 0) this.#hover(event);
     });
-    element.addEventListener('pointerleave', () => scene.pointAt(undefined));
+    element.addEventListener('pointerleave', () => {
+      scene.pointAt(undefined);
+      this.#options.pointAt(undefined);
+    });
     element.addEventListener('dblclick', (event) => this.#use(event));
     element.addEventListener('wheel', ({ timeStamp }) => this.#turnCarried(timeStamp), { passive: true });
     element.addEventListener('contextmenu', (event) => event.preventDefault());
@@ -73,11 +77,13 @@ export class RoomPointer {
   }
 
   #startPanning(start: PointerEvent): Gesture {
-    const { roomCanvas } = this.#options;
+    const { clicks, roomCanvas } = this.#options;
     const startPan = roomCanvas.pan;
     return {
-      move: ({ clientX, clientY }) =>
-        roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY }),
+      move: ({ clientX, clientY }) => {
+        if (!clicks.canMoveView()) return;
+        roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY });
+      },
       finish: (event, isClick) => {
         if (isClick) this.#click(event);
       },
@@ -91,25 +97,24 @@ export class RoomPointer {
   }
 
   #hover(event: PointerEvent): void {
-    const { scene } = this.#options.roomCanvas;
-    scene.pointAt(this.#options.roomCanvas.locatePointer(event));
+    const { pointAt, roomCanvas } = this.#options;
+    roomCanvas.scene.pointAt(roomCanvas.locatePointer(event));
+    pointAt(roomCanvas.scene.pointedOwner);
   }
 
   #click(event: PointerEvent): void {
-    const { roomCanvas, select, walkTo } = this.#options;
+    const { clicks, roomCanvas, walkTo } = this.#options;
     const owner = this.#findOwner(event);
     if (owner && this.#hasTakenClick(owner, event)) return;
-    select(owner);
-    const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
+    clicks.click(owner);
+    const tile = clicks.findWalkTile(owner, roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
-    const { picker, pressFurniture, room } = this.#options;
+    const { picker, room } = this.#options;
     if (owner.kind === 'avatar') return picker.hasPickedAvatar(owner.roomIndex);
-    if (picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event))) return true;
-    pressFurniture(owner);
-    return false;
+    return picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event));
   }
 
   #build(furniture: FurnitureReference, { altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): boolean {
@@ -122,8 +127,10 @@ export class RoomPointer {
   }
 
   #use(event: MouseEvent): void {
+    const { builder, clicks, useFurniture } = this.#options;
     const owner = this.#findOwner(event);
-    if (owner && owner.kind !== 'avatar' && !this.#options.builder.isCarrying()) this.#options.useFurniture(owner);
+    if (!owner || owner.kind === 'avatar' || builder.isCarrying() || clicks.isPassedThrough(owner)) return;
+    useFurniture(owner);
   }
 
   #findOwner(event: MouseEvent): SpriteOwner | undefined {
