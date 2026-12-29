@@ -7,6 +7,19 @@
   </head>
   <body>
     <div class="hotel"></div>
+    <script>
+      (function () {
+        var isRecent = 'Iterator' in window && window.CSS && CSS.supports('width', 'round(1px, 1px)');
+        var problem = !isRecent
+          ? 'This browser is too old for the hotel. Use Chrome 125, Firefox 131, Safari 18.4 or a newer version.'
+          : !document.createElement('canvas').getContext('webgl2') &&
+            'This browser cannot draw the hotel, because WebGL 2 is off. Turn on hardware acceleration in its settings, or use another browser.';
+        if (!problem) return;
+        var hotel = document.querySelector('.hotel');
+        hotel.className = 'refusal';
+        hotel.textContent = problem;
+      })();
+    </script>
     <script type="module" src="/source/main.tsx"></script>
   </body>
 </html>

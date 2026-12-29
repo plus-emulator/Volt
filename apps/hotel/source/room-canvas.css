@@ -4,6 +4,12 @@
   overflow: hidden;
 }
 
+.refusal {
+  padding: 2rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
 canvas {
   image-rendering: pixelated;
 }

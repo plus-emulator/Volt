@@ -15,7 +15,7 @@ const bundlePlugin = async (path: string, outputFolder: string): Promise<Rolldow
     logLevel: 'warn',
     plugins: [solid()],
     build: {
-      target: 'baseline-widely-available',
+      target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'],
       outDir: resolve(outputFolder),
       emptyOutDir: true,
       modulePreload: false,
