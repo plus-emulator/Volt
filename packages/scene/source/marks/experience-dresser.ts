@@ -40,8 +40,8 @@ export class ExperienceDresser implements Dresser {
 
   dress({ id, kind }: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
     const shown = kind === 'avatar' ? this.#shown.get(id) : undefined;
-    const body = sprites.find(({ owner }) => owner?.kind === 'avatar');
-    if (!shown || !body) return sprites;
+    const body = shown && sprites.find(({ owner }) => owner?.kind === 'avatar');
+    if (!body) return sprites;
     const { bubble, startedAt = this.#now } = shown;
     const alpha = Math.sin(((this.#now - startedAt) / SHOWN_MILLISECONDS) * Math.PI);
     const image = { ...bubble, ...PLACE, tint: 0xffffff, alpha, blend: 'normal' } as const;

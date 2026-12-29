@@ -1,4 +1,4 @@
-import { type Cinematic, type Darkness, type HolderReference, isFading, nameHolder, readFade } from '@volt/world';
+import { type Cinematic, type Darkness, type HolderReference, isFading, readFade } from '@volt/world';
 import type { DarkArea } from '../dark-area.ts';
 import type { Dresser } from '../dressers.ts';
 import type { Point } from '../projection.ts';
@@ -7,6 +7,11 @@ import type { Sprite } from '../sprite.ts';
 export interface HolderPlace {
   readonly foot: Point;
   readonly center: Point;
+}
+
+interface LitSprites {
+  readonly ownLight: number;
+  readonly sprites: readonly Sprite[];
 }
 
 export type HolderLocator = (holder: HolderReference) => HolderPlace | undefined;
@@ -32,10 +37,25 @@ const measureArea = (darkness: Darkness, now: number, place: HolderPlace | undef
   };
 };
 
+const listMeasures = ({ center, depth, edge, radius }: DarkArea): readonly number[] => [
+  depth,
+  edge,
+  center.x,
+  center.y,
+  radius.x,
+  radius.y,
+];
+
+const isSameArea = (first: DarkArea, second: DarkArea): boolean => {
+  const measures = listMeasures(second);
+  return listMeasures(first).every((measure, place) => measure === measures[place]);
+};
+
 export class DarknessDresser implements Dresser {
   readonly canDressFurniture = true;
   readonly #cinematic: Cinematic;
   readonly #locate: HolderLocator;
+  readonly #litSprites = new WeakMap<readonly Sprite[], LitSprites>();
   #darkArea: DarkArea | undefined;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
@@ -55,12 +75,19 @@ export class DarknessDresser implements Dresser {
   prepare(now: number): void {
     const { darkness } = this.#cinematic;
     this.#nextChangeAt = darkness && isFading(darkness.depth, now) ? now : Number.POSITIVE_INFINITY;
-    this.#darkArea = darkness && this.#measureArea(darkness, now);
+    const darkArea = darkness && this.#measureArea(darkness, now);
+    const isUnchanged = darkArea && this.#darkArea && isSameArea(darkArea, this.#darkArea);
+    if (!isUnchanged) this.#darkArea = darkArea;
   }
 
   dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
     const ownLight = this.#darkArea ? this.#findOwnLight(holder, this.#darkArea) : 0;
-    return ownLight > 0 ? sprites.map((sprite) => ({ ...sprite, ownLight })) : sprites;
+    if (ownLight <= 0) return sprites;
+    const known = this.#litSprites.get(sprites);
+    if (known?.ownLight === ownLight) return known.sprites;
+    const litSprites = sprites.map((sprite) => ({ ...sprite, ownLight }));
+    this.#litSprites.set(sprites, { ownLight, sprites: litSprites });
+    return litSprites;
   }
 
   #measureArea(darkness: Darkness, now: number): DarkArea | undefined {
@@ -71,7 +98,7 @@ export class DarknessDresser implements Dresser {
   #findOwnLight(holder: HolderReference, darkArea: DarkArea): number {
     const { litHolders = 'none', target } = this.#cinematic.darkness ?? {};
     if (!target || litHolders === 'none') return 0;
-    if (litHolders === 'target') return Number(nameHolder(holder) === nameHolder(target));
+    if (litHolders === 'target') return Number(holder.kind === target.kind && holder.id === target.id);
     const place = this.#locate(holder);
     return place ? measureLight(darkArea, place.foot) : 0;
   }

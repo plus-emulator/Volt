@@ -5,6 +5,13 @@ import type { Sprite } from '../sprite.ts';
 import { HIGHLIGHT_GLOWS } from './highlight-glows.ts';
 import { Silhouettes } from './silhouettes.ts';
 
+interface DisguisedSprites {
+  readonly disguise: Disguise;
+  readonly visibility: number;
+  readonly strength: number;
+  readonly sprites: readonly Sprite[];
+}
+
 const FULL_STRENGTH = 100;
 const PULSE_MILLISECONDS = 1000;
 const DEPTH_STEP = 0.0005;
@@ -28,6 +35,7 @@ export class DisguiseDresser implements Dresser {
   readonly canDressFurniture = true;
   readonly #disguises: Disguises;
   readonly #silhouettes = new Silhouettes();
+  readonly #disguisedSprites = new WeakMap<readonly Sprite[], DisguisedSprites>();
   #now = 0;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
@@ -52,15 +60,21 @@ export class DisguiseDresser implements Dresser {
     if (!disguise) return sprites;
     const { highlight, isClickThrough, transparency } = disguise;
     const visibility = 1 - readFade(transparency, this.#now) / FULL_STRENGTH;
-    return (highlight ? this.#shine(highlight, sprites) : sprites).map((sprite) => ({
+    const strength = highlight ? readStrength(highlight, this.#now) : 0;
+    const known = this.#disguisedSprites.get(sprites);
+    if (known?.disguise === disguise && known.visibility === visibility && known.strength === strength) {
+      return known.sprites;
+    }
+    const disguisedSprites = (highlight ? this.#shine(highlight, strength, sprites) : sprites).map((sprite) => ({
       ...sprite,
       opacity: visibility,
       owner: isClickThrough ? undefined : sprite.owner,
     }));
+    this.#disguisedSprites.set(sprites, { disguise, visibility, strength, sprites: disguisedSprites });
+    return disguisedSprites;
   }
 
-  #shine({ color, style, ...highlight }: Highlight, sprites: readonly Sprite[]): readonly Sprite[] {
-    const alpha = readStrength(highlight, this.#now);
+  #shine({ color, style }: Highlight, alpha: number, sprites: readonly Sprite[]): readonly Sprite[] {
     const [farthest, ...nearer] = sprites
       .filter(({ images, owner }) => owner !== undefined && images.length > 0)
       .toSorted((first, second) => second.depth - first.depth);

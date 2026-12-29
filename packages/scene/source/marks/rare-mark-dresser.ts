@@ -61,8 +61,8 @@ export class RareMarkDresser implements Dresser {
 
   dress({ id, kind }: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
     const avatar = kind === 'avatar' ? this.#room.avatars.get(id) : undefined;
-    const body = sprites.find(({ owner }) => owner?.kind === 'avatar');
-    if (!avatar || !body) return sprites;
+    const body = avatar && sprites.find(({ owner }) => owner?.kind === 'avatar');
+    if (!body) return sprites;
     const images = [...this.#markIgnored(avatar), ...this.#markNumber(id)];
     if (images.length === 0) return sprites;
     const shift = shiftMark(avatar, STANDARD_LAYING_DROP);
