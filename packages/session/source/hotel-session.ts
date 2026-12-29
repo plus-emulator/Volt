@@ -1,4 +1,5 @@
 import {
+  decodePacket,
   type DoorOpenedPacket,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
@@ -159,8 +160,20 @@ export class HotelSession {
   }
 
   #receive(chunk: ArrayBuffer): void {
-    for (const packet of this.#packets.decode(new Uint8Array(chunk))) {
-      if (!this.#isBlockedName(packet)) this.#handle(packet);
+    try {
+      for (const frame of this.#packets.split(new Uint8Array(chunk))) this.#receiveFrame(frame);
+    } catch (error) {
+      reportError(error);
+      this.disconnect();
+    }
+  }
+
+  #receiveFrame(frame: Uint8Array): void {
+    try {
+      const packet = decodePacket(frame);
+      if (packet && !this.#isBlockedName(packet)) this.#handle(packet);
+    } catch (error) {
+      reportError(error);
     }
   }
 
