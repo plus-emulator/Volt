@@ -1,8 +1,9 @@
-import { createSignal, Match, onCleanup, Show, Switch } from 'solid-js';
+import { Match, Show, Switch } from 'solid-js';
+import { createCountdown } from '../create-countdown.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { TradeControls } from '../trade-controls.ts';
 
-const SECONDS_TO_CHECK = 3;
+const CHECKING_MILLISECONDS = 3000;
 
 interface TradeCommandsProps {
   readonly commands: Omit<TradeControls['commands'], 'start' | 'offer' | 'withdraw'>;
@@ -18,9 +19,8 @@ interface ConfirmButtonProps {
 }
 
 const ConfirmButton = (props: ConfirmButtonProps) => {
-  const [secondsLeft, setSecondsLeft] = createSignal(SECONDS_TO_CHECK);
-  const countdown = setInterval(() => setSecondsLeft((seconds) => Math.max(0, seconds - 1)), 1000);
-  onCleanup(() => clearInterval(countdown));
+  const readyAt = performance.now() + CHECKING_MILLISECONDS;
+  const secondsLeft = createCountdown(() => readyAt);
   return (
     <PushButton isMainAction isDisabled={props.hasConfirmed || secondsLeft() > 0} onPress={props.onConfirm}>
       {secondsLeft() > 0 ? `Please wait... ${secondsLeft()}` : 'Confirm'}
