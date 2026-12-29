@@ -11,16 +11,12 @@ interface NeededControls {
 export const createSnowstormControls = (sources: ControlSources, controls: NeededControls): SnowstormControls => {
   const { artSources, session, settings, stage, world } = sources;
   const { buyMatches, contestant, join, leave, request, requestRanking, requestRematch } = session.snowstorm;
-  let hasArt = false;
   return {
     ...controls,
     snowstorm: world.snowstorm,
     player: world.player,
     commands: { buyMatches, join, leave, request, requestRanking, requestRematch, say: contestant.say },
-    loadArt: () => {
-      if (!hasArt) addStylesheet(`${settings.assetUrl}/packed/snowstorm.css`);
-      hasArt = true;
-    },
+    loadArt: () => addStylesheet(`${settings.assetUrl}/packed/snowstorm.css`),
     loadPortrait: stage.view.loadPortrait,
     openArena: async (container) => {
       const { openArena } = await import('./arena/open-arena.ts');

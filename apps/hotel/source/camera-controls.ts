@@ -9,7 +9,6 @@ export const createCameraControls = (
   { locateImage }: Pick<HotelControls['shop'], 'locateImage'>,
 ): CameraControls => {
   const { camera: commands } = session;
-  let isArtAdded = false;
   return {
     camera: world.camera,
     progress: world.progress,
@@ -17,8 +16,7 @@ export const createCameraControls = (
     viewfinder: {
       pixelSize: stage.pixelSize,
       open: (frame) => {
-        if (!isArtAdded) addStylesheet(`${settings.assetUrl}/packed/camera.css`);
-        isArtAdded = true;
+        addStylesheet(`${settings.assetUrl}/packed/camera.css`);
         stage.zoom.show(PLAIN_ZOOM_LEVEL);
         commands.open(stage.canvas.locateViewpoint(frame));
       },
