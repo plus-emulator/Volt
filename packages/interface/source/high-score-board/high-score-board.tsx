@@ -35,7 +35,7 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
         <h2 class={styles['title']}>
           {RULE_TITLES[props.highScores.rule]} – {PERIOD_TITLES[props.highScores.period]}
         </h2>
-        <p class={styles['row']}>
+        <p class={styles['header']}>
           <span>Players</span>
           <span>{isTimed(props.highScores.rule) ? 'Time' : 'Score'}</span>
         </p>

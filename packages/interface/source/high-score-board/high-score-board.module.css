@@ -12,7 +12,8 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    inline-size: 16.5rem;
+    inline-size: 17.1875rem;
+    padding: 0.5rem 0.5rem 0.6875rem;
     max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     border: 0.0625rem solid var(--color-bubble-border);
     border-radius: var(--radius-bubble);
@@ -33,7 +34,9 @@
   }
 
   .title {
-    margin: 0.1875rem;
+    box-sizing: border-box;
+    block-size: 1.25rem;
+    margin: 0 0 0.125rem 0.0625rem;
     padding: 0.125rem;
     border-radius: 0.1875rem 0.1875rem 0 0;
     background: #3f3f3f;
@@ -42,20 +45,36 @@
     text-align: center;
   }
 
-  .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .row,
+  .header {
+    display: grid;
+    grid-template-columns: 11.75rem 1fr;
     margin: 0;
-    padding: 0.125rem 0.5rem;
+  }
+
+  .row {
+    padding: 0.125rem;
+  }
+
+  .header {
+    & span {
+      box-sizing: border-box;
+      block-size: 1.4375rem;
+      padding: 0.1875rem 0.125rem;
+      border: 0.0625rem solid var(--color-well-edge);
+      background: var(--color-field);
+    }
+
+    & span + span {
+      margin-inline-start: -0.125rem;
+      text-align: center;
+    }
   }
 
   .scores {
     box-sizing: border-box;
-    min-block-size: 4rem;
-    max-block-size: 15.875rem;
+    block-size: 15.9375rem;
     margin: 0;
-    margin-inline: 0.1875rem;
     padding: 0;
     overflow-y: auto;
     background: #676767;
@@ -70,7 +89,8 @@
   }
 
   .praise {
-    margin: 0.25rem;
+    block-size: 1.0625rem;
+    margin: 0.1875rem 0 0;
     text-align: center;
   }
 }
