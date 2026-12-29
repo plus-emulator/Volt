@@ -8,6 +8,7 @@ import type {
   Companions,
   FurnitureContents,
   Habbicons,
+  HotelNews,
   Inventory,
   Music,
   Marketplace,
@@ -53,6 +54,7 @@ export interface HotelWorld
   readonly companions: Companions;
   readonly contents: FurnitureContents;
   readonly habbicons: Habbicons;
+  readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;
   readonly marketplace: Marketplace;

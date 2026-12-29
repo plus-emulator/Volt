@@ -487,6 +487,15 @@
       "name": "string",
       "isUnavailable": "boolean"
     },
+    "HotelPromotion": {
+      "id": "integer",
+      "title": "string",
+      "text": "string",
+      "buttonText": "string",
+      "linkType": "integer",
+      "link": "string",
+      "imagePath": "string"
+    },
     "EventCategory": {
       "id": "integer",
       "name": "string",
@@ -2669,6 +2678,21 @@
         "freeBoxTypeIds": "integer[]"
       }
     },
+    "hotelPromotionsListed": {
+      "header": 27,
+      "fields": {
+        "promotions": "HotelPromotion[]"
+      }
+    },
+    "bonusRareShown": {
+      "header": 2031,
+      "fields": {
+        "className": "string",
+        "typeId": "integer",
+        "credits": "integer",
+        "creditsLeft": "integer"
+      }
+    },
     "targetedOfferShown": {
       "header": 1087,
       "fields": {
@@ -4505,6 +4529,14 @@
     },
     "requestWrappings": {
       "header": 3711,
+      "fields": {}
+    },
+    "requestHotelPromotions": {
+      "header": 2099,
+      "fields": {}
+    },
+    "requestBonusRare": {
+      "header": 478,
       "fields": {}
     },
     "requestTargetedOffer": {

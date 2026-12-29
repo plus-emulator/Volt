@@ -581,6 +581,16 @@ export interface PromotableRoom {
   readonly isUnavailable: boolean;
 }
 
+export interface HotelPromotion {
+  readonly id: number;
+  readonly title: string;
+  readonly text: string;
+  readonly buttonText: string;
+  readonly linkType: number;
+  readonly link: string;
+  readonly imagePath: string;
+}
+
 export interface EventCategory {
   readonly id: number;
   readonly name: string;
@@ -2526,6 +2536,19 @@ export interface WrappingsListedPacket {
   readonly freeBoxTypeIds: readonly number[];
 }
 
+export interface HotelPromotionsListedPacket {
+  readonly kind: 'hotelPromotionsListed';
+  readonly promotions: readonly HotelPromotion[];
+}
+
+export interface BonusRareShownPacket {
+  readonly kind: 'bonusRareShown';
+  readonly className: string;
+  readonly typeId: number;
+  readonly credits: number;
+  readonly creditsLeft: number;
+}
+
 export interface TargetedOfferShownPacket {
   readonly kind: 'targetedOfferShown';
   readonly trackingState: number;
@@ -2946,6 +2969,8 @@ export type IncomingPacket =
   | RecyclingFinishedPacket
   | RecyclerPrizesListedPacket
   | WrappingsListedPacket
+  | HotelPromotionsListedPacket
+  | BonusRareShownPacket
   | TargetedOfferShownPacket
   | TargetedOfferMissingPacket
   | PromotableRoomsListedPacket

@@ -42,6 +42,7 @@ interface StageSources {
 
 export interface RoomStage {
   readonly furnitureSounds: RoomScene['furnitureSounds'];
+  readonly followLink: (link: string) => void;
   readonly openPanel: (name: PanelName) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly building: BuildingControls;
@@ -68,7 +69,7 @@ const createPainterLoader =
   };
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
-  const { announcements, artSources, inventory, loadDescriber, room, session } = sources;
+  const { artSources, inventory, loadDescriber, room, session } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const art = new RoomArt(artSources);
   const { roomCanvas, view } = createRoomView(room, art);
@@ -77,11 +78,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const openPanel = (name: PanelName): void => {
     setPanelRequest({ name });
   };
-  const followLink = createLinkFollower({
-    announcements,
-    enterRoom: (roomId) => session.enterRoom(roomId),
-    openPanel,
-  });
+  const followLink = createLinkFollower({ ...sources, openPanel });
   const user = new FurnitureUser({ ...sources, scene, followLink });
   const selection = new RoomSelection(room);
   const picker = new RoomPicker(room, scene);
@@ -97,6 +94,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
+    followLink,
     openPanel,
     panelRequest,
     furnitureSounds: scene.furnitureSounds,

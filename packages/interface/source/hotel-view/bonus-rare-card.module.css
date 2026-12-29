@@ -1,0 +1,21 @@
+@layer components {
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-field);
+    background: var(--color-shade);
+  }
+
+  .offer {
+    flex: 1;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}

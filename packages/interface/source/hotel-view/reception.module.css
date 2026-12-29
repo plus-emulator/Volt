@@ -1,0 +1,50 @@
+@layer components {
+  .reception {
+    position: absolute;
+    inset: 0;
+    inset-block-end: calc(var(--size-bar) - 0.5rem + env(safe-area-inset-bottom));
+    background:
+      var(--sky) bottom / 100% max(100%, 64rem),
+      linear-gradient(#28287f, #130f44);
+    overflow: hidden;
+    image-rendering: pixelated;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .left,
+  .right {
+    position: absolute;
+    inset-block-end: 0;
+  }
+
+  .left {
+    inset-inline-start: 0;
+  }
+
+  .right {
+    inset-inline-end: 0;
+  }
+
+  .logo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 6.25rem;
+  }
+
+  .avatar {
+    position: absolute;
+    inset-block-end: 2.125rem;
+    inset-inline-start: 7.375rem;
+  }
+
+  @media (width < 40rem) {
+    .logo {
+      inset-inline-start: 0.5rem;
+    }
+
+    .right {
+      display: none;
+    }
+  }
+}

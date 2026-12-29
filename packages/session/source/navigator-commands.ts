@@ -3,6 +3,8 @@ import {
   encodeChooseHomeRoom,
   encodeCreateRoom,
   encodeRemoveFavourite,
+  encodeRequestBonusRare,
+  encodeRequestHotelPromotions,
   encodeRequestOwnRoomLimit,
   encodeRequestRoomCategories,
   encodeSearchRooms,
@@ -20,6 +22,11 @@ export class NavigatorCommands {
 
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
     this.#send(encodeSearchRooms({ category, query }));
+  };
+
+  readonly requestHotelNews = (): void => {
+    this.#send(encodeRequestHotelPromotions());
+    this.#send(encodeRequestBonusRare());
   };
 
   readonly prepareRoom = (): void => {

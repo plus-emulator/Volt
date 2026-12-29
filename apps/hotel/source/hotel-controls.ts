@@ -5,6 +5,7 @@ import { createCameraControls } from './camera-controls.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
+import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
@@ -37,6 +38,12 @@ const createSafetyControls = ({ session, settings, world }: ControlSources): Hot
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
 });
 
+const createProfileControls = ({ session, world }: ControlSources): HotelControls['profile'] => ({
+  profile: world.profile,
+  open: session.profile.open,
+  requestRelationships: session.profile.requestRelationships,
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
@@ -65,17 +72,14 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     moderation: session.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),
+    news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: (container) => openFloorPreview(container, { artSources, room: world.room }),
     ownership: session.ownership,
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
     preferences: createPreferenceControls({ session, bubbleUrl: `${assetUrl}/packed/bubbles` }),
-    profile: {
-      profile: world.profile,
-      open: session.profile.open,
-      requestRelationships: session.profile.requestRelationships,
-    },
+    profile: createProfileControls(sources),
     room: world.room,
     safety: createSafetyControls(sources),
     selection: stage.selection,

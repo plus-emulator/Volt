@@ -49,6 +49,7 @@ export {
   type RewardSources,
 } from './load-reward-describer.ts';
 export type { MarketplaceControls } from './marketplace-controls.ts';
+export type { HotelNewsControls } from './hotel-news-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { PreferenceControls } from './preference-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';

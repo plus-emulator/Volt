@@ -1,0 +1,61 @@
+@layer components {
+  .browser {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem 0.75rem;
+    border-radius: var(--radius-field);
+    background: var(--color-shade);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.75rem;
+
+    &::after {
+      flex: 1;
+      block-size: 0.125rem;
+      background: currentcolor;
+      content: "";
+      opacity: 0.4;
+    }
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .choice {
+    display: grid;
+    place-items: center;
+    inline-size: var(--size-control);
+    block-size: var(--size-control);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      background: var(--color-text-on-backdrop);
+      content: "";
+      opacity: 0.4;
+    }
+
+    &:hover::before,
+    &[aria-pressed="true"]::before {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

@@ -1399,6 +1399,10 @@ export const encodeRecycle = (packet: { readonly furnitureIds: readonly number[]
 
 export const encodeRequestWrappings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3711).finish();
 
+export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
+
+export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
+
 export const encodeRequestTargetedOffer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1032).finish();
 
 export const encodeBuyTargetedOffer = (packet: {

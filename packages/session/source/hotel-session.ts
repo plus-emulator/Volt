@@ -170,7 +170,6 @@ export class HotelSession {
     this.preferences.request();
     if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
     this.progress.requestEarnings();
-    this.#changeStatus('signedIn');
   }
 
   #receive(chunk: ArrayBuffer): void {
@@ -198,7 +197,7 @@ export class HotelSession {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
-    if (packet.kind === 'homeRoomChosen') this.#arriveAtHome(packet.homeRoomId);
+    if (packet.kind === 'homeRoomChosen') this.#arrive(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
     this.community.follow(packet);
@@ -207,10 +206,11 @@ export class HotelSession {
     this.progress.follow(packet.kind);
   }
 
-  #arriveAtHome(homeRoomId: number): void {
-    const canGoHome = this.#isArriving && this.#options.firstRoomId === 0 && homeRoomId > 0;
+  #arrive(homeRoomId: number): void {
+    if (!this.#isArriving) return;
     this.#isArriving = false;
-    if (canGoHome) this.enterRoom(homeRoomId);
+    if (this.#options.firstRoomId === 0 && homeRoomId > 0) this.enterRoom(homeRoomId);
+    this.#changeStatus('signedIn');
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

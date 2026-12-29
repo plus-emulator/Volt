@@ -16,7 +16,7 @@ const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);
 
 export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
-    props.visit.phase === 'outside' ? new Set(panels).add('navigator') : new Set(panels).difference(NAVIGATOR_ONLY),
+    props.visit.phase === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
   );
   createEffect(props.panelRequest, (request) => {
     if (request) setOpenPanels((panels) => new Set(panels).add(request.name));

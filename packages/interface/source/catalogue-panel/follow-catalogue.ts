@@ -26,16 +26,20 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
     if (wantedPath) follow(wantedPath, chosenOfferId);
   };
+  const findWantedPath = (): CataloguePath | undefined => {
+    const pageLink = catalogue.takeWantedPageLink();
+    return pageLink === '' ? undefined : findPath(catalogue.nodes ?? [], ({ link }) => link === pageLink);
+  };
   const showNodes = (): void => {
     const shownTabs = listVisibleChildren(catalogue.nodes ?? []);
     const shownPath = findPath(shownTabs, ({ pageId }) => pageId === catalogue.page?.id);
     setTabs(shownTabs);
-    follow(shownPath ?? shownTabs.slice(0, 1));
+    follow(findWantedPath() ?? shownPath ?? shownTabs.slice(0, 1));
   };
 
   onCleanup(
     catalogue.subscribe(({ kind }) => {
-      if (kind === 'listed') showNodes();
+      if (kind === 'listed' || (kind === 'pageWanted' && catalogue.nodes)) showNodes();
       else if (kind === 'pageOpened') setPage(catalogue.page);
     }),
   );

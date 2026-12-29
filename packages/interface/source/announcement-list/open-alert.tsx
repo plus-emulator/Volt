@@ -1,6 +1,7 @@
 import type { Announcement } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
+import { isWebAddress } from '../is-web-address.ts';
 import { type AlertDescription, AlertCard } from './alert-card.tsx';
 import { describeVerdict } from './describe-safety-news.ts';
 import { describeMessage } from './describe-message.ts';
@@ -13,8 +14,6 @@ interface OpenAlertProps {
   readonly onClose: () => void;
 }
 
-const WEB_LINK = /^https?:\/\//;
-
 export const OpenAlert = (props: OpenAlertProps) => {
   const describe = async (alert: AlertContent): Promise<AlertDescription> => {
     if (alert.kind === 'closing') {
@@ -26,7 +25,7 @@ export const OpenAlert = (props: OpenAlertProps) => {
     const { linkTitle, linkUrl } = alert;
     return {
       ...describeMessage(alert, await props.controls.loadMessageTexts()),
-      link: WEB_LINK.test(linkUrl) ? { url: linkUrl, title: linkTitle || 'Read more' } : undefined,
+      link: isWebAddress(linkUrl) ? { url: linkUrl, title: linkTitle || 'Read more' } : undefined,
     };
   };
   const description = createMemo(() => describe(props.alert));

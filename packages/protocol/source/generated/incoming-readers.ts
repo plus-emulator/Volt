@@ -96,6 +96,7 @@ import type {
   RecyclerProduct,
   RecyclerLevel,
   PromotableRoom,
+  HotelPromotion,
   EventCategory,
   Forum,
   ForumThread,
@@ -658,6 +659,16 @@ const readPromotableRoom = (reader: PacketReader): PromotableRoom => ({
   id: reader.readInteger(),
   name: reader.readString(),
   isUnavailable: reader.readBoolean(),
+});
+
+const readHotelPromotion = (reader: PacketReader): HotelPromotion => ({
+  id: reader.readInteger(),
+  title: reader.readString(),
+  text: reader.readString(),
+  buttonText: reader.readString(),
+  linkType: reader.readInteger(),
+  link: reader.readString(),
+  imagePath: reader.readString(),
 });
 
 const readEventCategory = (reader: PacketReader): EventCategory => ({
@@ -2545,6 +2556,19 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         boxNumbers: reader.readList((entry) => entry.readInteger()),
         ribbonNumbers: reader.readList((entry) => entry.readInteger()),
         freeBoxTypeIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [27, (reader) => ({ kind: 'hotelPromotionsListed', promotions: reader.readList(readHotelPromotion) })],
+
+    [
+      2031,
+      (reader) => ({
+        kind: 'bonusRareShown',
+        className: reader.readString(),
+        typeId: reader.readInteger(),
+        credits: reader.readInteger(),
+        creditsLeft: reader.readInteger(),
       }),
     ],
 

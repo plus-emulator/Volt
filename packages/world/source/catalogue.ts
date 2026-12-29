@@ -63,6 +63,7 @@ export interface PetNameRefusal {
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
+  | { readonly kind: 'pageWanted' }
   | { readonly kind: 'recipientChosen' }
   | { readonly kind: 'giftOrdered' }
   | { readonly kind: 'wrappingsListed' }
@@ -84,6 +85,7 @@ export const priceOffer = ({ credits, points, pointsType }: Price, quantity: num
 export class Catalogue {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
+  #wantedPageLink = '';
   #recipientName = '';
   #giftOrder: GiftOrder | undefined;
   #wrappingOptions: WrappingOptions | undefined;
@@ -137,6 +139,17 @@ export class Catalogue {
   openPage(page: CataloguePage): void {
     this.#page = page;
     this.#announce({ kind: 'pageOpened' });
+  }
+
+  wantPage(pageLink: string): void {
+    this.#wantedPageLink = pageLink;
+    this.#announce({ kind: 'pageWanted' });
+  }
+
+  takeWantedPageLink(): string {
+    const pageLink = this.#wantedPageLink;
+    this.#wantedPageLink = '';
+    return pageLink;
   }
 
   listBreeds(productCode: string, breeds: readonly Breed[]): void {

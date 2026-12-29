@@ -12,6 +12,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | furniture       | An object placed in a room                         | furni, item        |
 | navigator       | The searchable list of rooms                       | browser            |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
+| reception       | The picture behind the hotel view                  | landing, backdrop  |
+| hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
+| bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
 | model           | A floor plan that a new room can start from        | layout, template   |
 | capacity        | The most visitors a room lets in                   | limit, max users   |
 | access          | How the door lets visitors in                      | door mode, lock    |
@@ -45,7 +48,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | catalogue       | The pages of offers a hotel sells, shown as Shop   | store, catalog     |
 | offer           | One thing a player can buy, with its price         | deal, item         |
 | product         | What an offer delivers                             | article            |
-| promotion       | A picture on the front page that opens a page      | advert             |
+| promotion       | News with a picture that can open a page           | advert, article    |
 | purse           | The credits and points a player owns               | wallet             |
 | points          | Any currency besides credits, chosen by type       | activity points    |
 | voucher         | A code that gives a player something               | coupon             |

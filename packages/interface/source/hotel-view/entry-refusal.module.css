@@ -1,0 +1,15 @@
+@layer components {
+  .refusal {
+    display: grid;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.75rem;
+    border-radius: var(--radius-field);
+    background: var(--color-panel);
+    color: var(--color-text-on-field);
+  }
+
+  .message {
+    margin: 0;
+  }
+}

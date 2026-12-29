@@ -12,6 +12,7 @@ import { applyFriendsPacket } from './apply-friends-packet.ts';
 import { applyFurniturePacket } from './apply-furniture-packet.ts';
 import { applyGroupsPacket } from './apply-groups-packet.ts';
 import { applyHabbiconsPacket } from './apply-habbicons-packet.ts';
+import { applyHotelNewsPacket } from './apply-hotel-news-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyMusicPacket } from './apply-music-packet.ts';
 import { applyMarketplacePacket } from './apply-marketplace-packet.ts';
@@ -55,6 +56,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyFriendsPacket(world, packet.kind, packet);
   applyGroupsPacket(world, packet.kind, packet);
   applyHabbiconsPacket(world.habbicons, packet.kind, packet);
+  applyHotelNewsPacket(world.hotelNews, packet.kind, packet);
   applyInventoryPacket(world.inventory, packet.kind, packet);
   applyMarketplacePacket(world.marketplace, packet.kind, packet);
   applyRecyclerPacket(world.recycler, packet.kind, packet);

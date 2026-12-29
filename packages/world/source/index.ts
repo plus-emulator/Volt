@@ -30,13 +30,7 @@ export {
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
-export {
-  type AvatarPermissions,
-  canInviteToRoomGroup,
-  canUseWarehouse,
-  findAvatarPermissions,
-  isRoomOwner,
-} from './avatar-permissions.ts';
+export * from './avatar-permissions.ts';
 export { BlockList } from './block-list.ts';
 export { ChatHistory, type PastSpeech } from './chat-history.ts';
 export { Camera, MOST_SHOTS, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';
@@ -145,6 +139,7 @@ export * from './habbicons.ts';
 export { type GateGender, readGateFigure } from './gate-figures.ts';
 export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts';
 export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
+export { type BonusRare, HotelNews, type HotelPromotion } from './hotel-news.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
 export { Music, type MusicTrack, type Playback, type Playlist, type Song } from './music.ts';

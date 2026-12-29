@@ -1,6 +1,6 @@
 import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
-import { type Accessor, Match, Show, Switch } from 'solid-js';
+import { type Accessor, lazy, Loading, Match, Show, Switch } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
@@ -10,7 +10,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import type { PanelRequest } from '../hotel-panels/panel-names.ts';
-import { HotelView } from '../hotel-view/hotel-view.tsx';
+import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -27,6 +27,8 @@ import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
 
+const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
+
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 export interface HotelControls extends RoomControls {
@@ -35,6 +37,7 @@ export interface HotelControls extends RoomControls {
   readonly connection: Accessor<ConnectionStatus>;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
+  readonly news: HotelNewsControls;
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
@@ -70,11 +73,16 @@ const HotelStage = (props: HotelStageProps) => (
       <LoadingScreen message="You rang the doorbell. Waiting for someone to open the door…" />
     </Match>
     <Match when={props.visit.phase === 'outside'}>
-      <HotelView
-        visit={props.visit}
-        parts={props.contributions.parts.hotelView}
-        onEnterRoom={props.navigation.enterRoom}
-      />
+      <Loading>
+        <HotelView
+          visit={props.visit}
+          news={props.news}
+          player={props.player}
+          parts={props.contributions.parts.hotelView}
+          loadFigureImage={props.view.loadFigureImage}
+          onEnterRoom={props.navigation.enterRoom}
+        />
+      </Loading>
     </Match>
   </Switch>
 );

@@ -1,9 +1,11 @@
 import type { PanelName } from '@volt/interface';
-import type { Announcements } from '@volt/world';
+import type { HotelSession } from '@volt/session';
+import type { Announcements, Catalogue } from '@volt/world';
 
 interface LinkTargets {
   readonly announcements: Announcements;
-  readonly enterRoom: (roomId: number) => void;
+  readonly catalogue: Catalogue;
+  readonly session: HotelSession;
   readonly openPanel: (name: PanelName) => void;
 }
 
@@ -24,12 +26,14 @@ const PANELS_BY_SECTION: Readonly<Record<string, PanelName>> = {
 };
 
 export const createLinkFollower =
-  ({ announcements, enterRoom, openPanel }: LinkTargets) =>
+  ({ announcements, catalogue, openPanel, session }: LinkTargets) =>
   (link: string): void => {
     if (link === '') return;
+    const [section = '', , pageLink] = link.split('/');
     const [, roomId] = ROOM_LINK.exec(link) ?? [];
-    const panelName = PANELS_BY_SECTION[link.split('/')[0] ?? ''];
-    if (roomId) enterRoom(Number(roomId));
+    const panelName = PANELS_BY_SECTION[section];
+    if (panelName === 'catalogue' && pageLink) catalogue.wantPage(pageLink);
+    if (roomId) session.enterRoom(Number(roomId));
     else if (panelName) openPanel(panelName);
     else {
       announcements.add({
