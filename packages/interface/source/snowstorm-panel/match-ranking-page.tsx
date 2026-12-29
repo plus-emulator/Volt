@@ -32,9 +32,11 @@ const RankingList = (props: Pick<MatchRankingPageProps, 'controls'> & { readonly
   <>
     <div class={styles['rows']}>
       <Show when={props.ranking.entries.length > 0} fallback={<p>Nobody has scored yet.</p>}>
-        <VirtualGrid entries={props.ranking.entries} cellHeight={ROW_HEIGHT}>
-          {(entry) => <RankedRow entry={entry()} scope={props.ranking.scope} controls={props.controls} />}
-        </VirtualGrid>
+        <div class={styles['onField']}>
+          <VirtualGrid entries={props.ranking.entries} cellHeight={ROW_HEIGHT}>
+            {(entry) => <RankedRow entry={entry()} scope={props.ranking.scope} controls={props.controls} />}
+          </VirtualGrid>
+        </div>
       </Show>
     </div>
     <Show when={props.ranking.week?.weeksAgo === 0 && props.ranking.week}>
@@ -66,12 +68,14 @@ export const MatchRankingPage = (props: MatchRankingPageProps) => {
   onSettled(() => commands.requestRanking(request()));
   return (
     <>
-      <TabBar tabs={SCOPES} chosen={request().scope} onChoose={(scope) => change({ scope })} />
-      <TabBar
-        tabs={PERIODS}
-        chosen={request().weeksAgo === undefined ? 'total' : 'weekly'}
-        onChoose={(period) => change({ weeksAgo: period === 'weekly' ? 0 : undefined })}
-      />
+      <div class={styles['onField']}>
+        <TabBar tabs={SCOPES} chosen={request().scope} onChoose={(scope) => change({ scope })} />
+        <TabBar
+          tabs={PERIODS}
+          chosen={request().weeksAgo === undefined ? 'total' : 'weekly'}
+          onChoose={(period) => change({ weeksAgo: period === 'weekly' ? 0 : undefined })}
+        />
+      </div>
       <Show when={shown()} fallback={<p class={styles['rows']}>Loading the leaderboard…</p>}>
         {(listed) => (
           <>

@@ -1,4 +1,9 @@
 @layer components {
+  .onField {
+    display: contents;
+    color: var(--color-text-on-field);
+  }
+
   .rows {
     flex: 1;
     min-block-size: 8rem;
