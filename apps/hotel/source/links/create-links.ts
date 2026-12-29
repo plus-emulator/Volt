@@ -6,9 +6,7 @@ export const createLinks = (sources: LinkSources): LinkControls => ({
     const { findLinkTarget } = await import('./find-link-target.ts');
     return (link) => findLinkTarget(link, sources) !== undefined;
   },
-  follow: async (link) => {
-    if (link === '') return;
-    const { followLink } = await import('./follow-link.ts');
-    followLink(link, sources);
+  follow: (link) => {
+    if (link !== '') void import('./follow-link.ts').then(({ followLink }) => followLink(link, sources));
   },
 });
