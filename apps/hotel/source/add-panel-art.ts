@@ -36,7 +36,11 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
   );
   addArtWhenShown(world.contents, ({ shown }) => shown?.kind === 'gift', `${packedUrl}/furniture-warnings.css`);
   addArtWhenShown(world.contents, ({ shown }) => shown?.kind === 'workbench', `${packedUrl}/crafting.css`);
-  addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
+  addArtWhenShown(
+    world.progress,
+    ({ achievements, earnings }) => achievements !== undefined || earnings !== undefined,
+    `${packedUrl}/progress.css`,
+  );
   addArtWhenShown(world.staffDesk, ({ page }) => page !== undefined, `${packedUrl}/staff.css`);
   addArtWhenShown(world.profile, ({ shown }) => shown !== undefined, `${packedUrl}/people.css`);
   addArtWhenShown(world.groups, ({ page }) => page !== undefined, `${packedUrl}/groups.css`);

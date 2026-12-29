@@ -29,6 +29,22 @@ const GARMENT_TABS = {
 const PET_GAUGES = ['happiness', 'experience', 'energy', 'wellbeing'];
 const SKILL_LEVELS = [0, 1, 2, 3, 4];
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
+const EARNING_SHEETS: Readonly<Record<string, string>> = {
+  tutorial: 'tutorial',
+  dailyGift: 'dailygift',
+  achievements: 'achievements',
+  marketplace: 'marketplace',
+  club: 'hcpayday',
+  levels: 'levelprogression',
+  roomBundles: 'roombundle',
+  bonusBag: 'bonusbag',
+  donations: 'donations',
+  surpriseBoxes: 'surprise',
+  snowstorm: 'snowstorm',
+  games: 'games',
+  wiredChests: 'chests',
+  agencies: 'rpgs',
+};
 
 export const PANEL_ART: readonly PanelArt[] = [
   {
@@ -215,6 +231,10 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'talents', sheet: 'me_menu_me_talents' },
       { name: 'calendar', sheet: 'vault_icon_calendar' },
       { name: 'badge-ranking', sheet: 'prog_menu_leaderboards' },
+      ...Object.entries(EARNING_SHEETS).map(([source, sheet]) => ({
+        name: `earning-${source}`,
+        sheet: `vault_earnings_icon_${sheet}`,
+      })),
     ],
   },
 ];

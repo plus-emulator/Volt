@@ -1,57 +1,89 @@
 import { type Achievement, countReachedLevels } from '@volt/world';
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
+import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
 import { followSource } from '../follow-source.ts';
-import { SelectField } from '../select-field/select-field.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { AchievementRow } from './achievement-row.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';
 
-const EVERY_CATEGORY = '';
 const ROW_HEIGHT = 100;
 
-const countLevels = (achievements: readonly Achievement[]): string => {
-  const reachedCount = achievements.reduce((count, achievement) => count + countReachedLevels(achievement), 0);
-  const levelCount = achievements.reduce((count, achievement) => count + achievement.levelCount, 0);
-  return `${reachedCount} of ${levelCount}`;
-};
+const countReached = (achievements: readonly Achievement[]): number =>
+  achievements.reduce((count, achievement) => count + countReachedLevels(achievement), 0);
+
+const countLevels = (achievements: readonly Achievement[]): number =>
+  achievements.reduce((count, achievement) => count + achievement.levelCount, 0);
+
+interface CategoryAchievementsProps {
+  readonly title: string;
+  readonly achievements: readonly Achievement[];
+  readonly controls: SectionProps['controls'];
+  readonly onBack: () => void;
+}
+
+const CategoryAchievements = (props: CategoryAchievementsProps) => (
+  <>
+    <header class={styles['category']}>
+      <PushButton label="Back to the categories" onPress={() => props.onBack()}>
+        ‹
+      </PushButton>
+      <strong>{props.title}</strong>
+    </header>
+    <div class={styles['list']}>
+      <VirtualGrid entries={props.achievements} cellHeight={ROW_HEIGHT}>
+        {(achievement) => <AchievementRow achievement={achievement()} controls={props.controls} />}
+      </VirtualGrid>
+    </div>
+  </>
+);
 
 export const AchievementSection = (props: SectionProps) => {
   const { commands, loadDescriber, progress } = props.controls;
   const achievements = followSource(progress, (source) => source.achievements);
   const score = followSource(progress, (source) => source.achievementScore);
-  const [chosenCategory, setChosenCategory] = createSignal(EVERY_CATEGORY);
+  const [chosenCategory, setChosenCategory] = createSignal<string>();
   const describer = createMemo(() => loadDescriber());
   const listed = createMemo(() => [...(achievements()?.values() ?? [])]);
-  const shown = () =>
-    listed().filter(({ category }) => chosenCategory() === EVERY_CATEGORY || category === chosenCategory());
-  const categories = () => [
-    { value: EVERY_CATEGORY, title: `Everything (${countLevels(listed())})` },
-    ...Array.from(
-      Map.groupBy(listed(), ({ category }) => category),
-      ([category, grouped]) => ({
-        value: category,
-        title: `${describer()(`quests.${category}`).title} (${countLevels(grouped)})`,
-      }),
-    ),
-  ];
+  const categories = createMemo(() => [...Map.groupBy(listed(), ({ category }) => category)]);
+  const describeCategory = (category: string) => describer()(`quests.${category}`).title;
   onSettled(commands.requestAchievements);
   return (
     <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
-      <p>
-        Your achievement score: <b>{score().toLocaleString()}</b>
-      </p>
-      <SelectField
-        title="Levels reached"
-        options={categories()}
-        value={chosenCategory()}
-        onChange={setChosenCategory}
-      />
-      <div class={styles['list']}>
-        <VirtualGrid entries={shown()} cellHeight={ROW_HEIGHT}>
-          {(achievement) => <AchievementRow achievement={achievement()} controls={props.controls} />}
-        </VirtualGrid>
-      </div>
+      <Show
+        when={chosenCategory()}
+        fallback={
+          <>
+            <div class={styles['categories']}>
+              <For each={categories()}>
+                {([category, grouped]) => (
+                  <AchievementCategory
+                    title={describeCategory(category)}
+                    pictureUrl={props.controls.badges.locateBadge(grouped[0]?.badgeCode ?? '')}
+                    reachedCount={countReached(grouped)}
+                    levelCount={countLevels(grouped)}
+                    onPress={() => setChosenCategory(category)}
+                  />
+                )}
+              </For>
+            </div>
+            <p class={styles['total']}>
+              Total achievements: {countReached(listed())}/{countLevels(listed())}
+            </p>
+          </>
+        }
+      >
+        {(category) => (
+          <CategoryAchievements
+            title={describeCategory(category())}
+            achievements={listed().filter((entry) => entry.category === category())}
+            controls={props.controls}
+            onBack={() => setChosenCategory()}
+          />
+        )}
+      </Show>
+      <p class={styles['score']}>Achievement score: {score().toLocaleString()}</p>
     </Show>
   );
 };

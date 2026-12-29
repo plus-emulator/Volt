@@ -1,0 +1,41 @@
+@layer components {
+  .row {
+    display: grid;
+    grid-template-columns: 11.5625rem minmax(0, 1fr) 3.75rem;
+    gap: 0.25rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 2.125rem;
+    margin-block-end: 0.1875rem;
+    padding-inline-end: 0.25rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.25rem;
+    background: var(--color-well);
+    color: var(--color-text-on-field);
+  }
+
+  .source {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 0.0625rem;
+    border-inline-end: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.25rem;
+    background: var(--color-field);
+    font-size: 0.8125rem;
+
+    & > span {
+      flex: none;
+      inline-size: 2rem;
+      block-size: 2rem;
+      object-fit: contain;
+    }
+  }
+
+  .amounts {
+    padding-inline-start: 0.75rem;
+    font-weight: bold;
+  }
+}

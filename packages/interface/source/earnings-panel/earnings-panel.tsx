@@ -1,9 +1,8 @@
-import type { EarningSource } from '@volt/world';
-import { For, onSettled, Show } from 'solid-js';
+import type { Earning, EarningSource } from '@volt/world';
+import { For, onSettled } from 'solid-js';
+import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
-import { ProgressRow } from '../progress-row/progress-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import { RewardOffer } from '../reward-offer/reward-offer.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import styles from './earnings-panel.module.css';
@@ -30,33 +29,49 @@ const SOURCE_TITLES: Readonly<Record<EarningSource, string>> = {
   agencies: 'Agencies',
 };
 
+const OFFICIAL_ORDER: readonly EarningSource[] = [
+  'dailyGift',
+  'games',
+  'wiredChests',
+  'achievements',
+  'marketplace',
+  'club',
+  'levels',
+  'donations',
+  'bonusBag',
+  'surpriseBoxes',
+  'snowstorm',
+  'agencies',
+];
+
+const listSources = (earnings: readonly Earning[]): readonly EarningSource[] => [
+  ...OFFICIAL_ORDER,
+  ...earnings.map(({ source }) => source).filter((source) => !OFFICIAL_ORDER.includes(source)),
+];
+
 export const EarningsPanel = (props: EarningsPanelProps) => {
   const { commands, progress } = props.controls;
   const earnings = followSource(progress, (source) => source.earnings ?? []);
+  const findRewards = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.rewards ?? [];
   onSettled(commands.requestEarnings);
   return (
     <Panel title="Earnings" onClose={props.onClose}>
       <div class={styles['earnings']}>
-        <span>What you earn waits here until you claim it.</span>
         <div class={styles['sources']}>
-          <For each={earnings()} fallback="Nothing is waiting for you.">
-            {({ rewards, source }) => (
-              <ProgressRow title={SOURCE_TITLES[source]} text="">
-                <RewardOffer
-                  rewards={rewards}
-                  status="ready"
-                  controls={props.controls}
-                  onClaim={() => commands.claimEarnings(source)}
-                />
-              </ProgressRow>
+          <For each={listSources(earnings())}>
+            {(source) => (
+              <EarningRow
+                source={source}
+                title={SOURCE_TITLES[source]}
+                rewards={findRewards(source)}
+                controls={props.controls}
+              />
             )}
           </For>
         </div>
-        <Show when={earnings().length > 1}>
-          <PushButton isMainAction onPress={() => commands.claimEarnings()}>
-            Claim everything
-          </PushButton>
-        </Show>
+        <PushButton isDisabled={earnings().length === 0} onPress={() => commands.claimEarnings()}>
+          Claim All
+        </PushButton>
       </div>
     </Panel>
   );

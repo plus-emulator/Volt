@@ -10,7 +10,7 @@ interface FigurePanelProps {
 }
 
 export const FigurePanel = (props: FigurePanelProps) => (
-  <Panel title="Your clothes" onClose={props.onClose}>
+  <Panel title="Change Your Looks" onClose={props.onClose}>
     <div class={styles['figure']}>
       <Loading fallback={<p class={styles['notice']}>Loading your clothes…</p>}>
         <FigureEditor controls={props.controls} />

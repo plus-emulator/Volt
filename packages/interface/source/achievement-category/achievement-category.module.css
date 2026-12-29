@@ -1,0 +1,52 @@
+@layer components {
+  .category {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    box-sizing: border-box;
+    block-size: 6.5625rem;
+    padding: 0.375rem 0.25rem 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.1875rem;
+    background: linear-gradient(var(--color-field) 47%, var(--color-well-rim) 47%);
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+
+    &:hover {
+      background: linear-gradient(var(--color-field-hovered) 47%, var(--color-field) 47%);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.0625rem;
+    }
+  }
+
+  .title {
+    white-space: nowrap;
+  }
+
+  .picture {
+    align-self: center;
+    max-block-size: 2.75rem;
+    filter: grayscale(1);
+    opacity: 0.6;
+
+    [data-reached] > & {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  .count {
+    min-inline-size: 4.25rem;
+    padding: 0.0625rem 0.375rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.1875rem;
+    background: var(--color-accepted);
+    color: var(--color-text-on-backdrop);
+    font-weight: bold;
+  }
+}

@@ -2,16 +2,17 @@
   .earnings {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6875rem;
+    align-items: center;
     box-sizing: border-box;
-    inline-size: 24rem;
+    inline-size: 26.375rem;
     max-inline-size: 100%;
-    padding: 0.5rem;
+    padding: 0.3125rem 0.5rem 0.75rem;
   }
 
   .sources {
-    block-size: 20rem;
-    min-block-size: 9rem;
+    align-self: stretch;
+    max-block-size: 27.5625rem;
     overflow-y: auto;
   }
 }
