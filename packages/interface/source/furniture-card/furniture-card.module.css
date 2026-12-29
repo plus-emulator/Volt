@@ -1,6 +1,7 @@
 @layer components {
   .picture {
     display: grid;
+    grid-template: 100% / 100%;
     place-items: center;
     block-size: 8.125rem;
 
