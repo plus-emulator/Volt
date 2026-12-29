@@ -32,9 +32,8 @@ export const QuestCard = (props: QuestCardProps) => {
             <aside class={styles['card']} aria-label="Your quest">
               <img class={styles['image']} src={locateImage(findQuestImagePath(quest()))} alt="" />
               <div class={styles['words']}>
-                <strong>{nameQuest(quest())}</strong>
+                <LinkButton onPress={() => props.links.follow(QUESTS_LINK)}>{nameQuest(quest())}</LinkButton>
                 <ProgressBar label={nameQuest(quest())} progress={quest().progress} goal={quest().goal} />
-                <LinkButton onPress={() => props.links.follow(QUESTS_LINK)}>Details</LinkButton>
               </div>
             </aside>
           )}

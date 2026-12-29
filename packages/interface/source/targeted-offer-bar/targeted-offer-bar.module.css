@@ -1,0 +1,45 @@
+@layer components {
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    inline-size: 12rem;
+    min-block-size: 2.125rem;
+    padding: 0.4375rem 0.5rem 0.5rem;
+    border: 0.0625rem solid #8a4b16;
+    border-image: var(--art-offer-bar);
+    border-radius: 0.375rem;
+    background: #44250b;
+    color: #fff;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+    image-rendering: pixelated;
+    pointer-events: auto;
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+
+    &:active {
+      filter: brightness(0.8);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .image {
+    flex: none;
+    max-inline-size: 1.75rem;
+    max-block-size: 1.75rem;
+  }
+
+  .title {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+}

@@ -23,7 +23,6 @@ import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { ContributedButtons } from './contributed-buttons.tsx';
-import { TargetedOfferButton } from './open-targeted-offer.tsx';
 import { OwnMenu } from './own-menu.tsx';
 import { PanelButton } from './panel-button.tsx';
 import type { PanelToggles } from './panel-names.ts';
@@ -99,7 +98,6 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
         <Show when={isInRoom()}>
           <PanelButton name="camera" title="Camera" toggles={props} />
         </Show>
-        <TargetedOfferButton controls={props.shop.targeted} />
         <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
         <StaffButton player={props.player} staff={props.staff} />
       </Toolbar>
