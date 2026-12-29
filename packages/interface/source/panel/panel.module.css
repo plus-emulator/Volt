@@ -108,6 +108,8 @@
 
     position: relative;
     display: grid;
+    grid-column: 3;
+    grid-row: 1;
     place-items: center;
     padding: 0;
     border: 0;
@@ -135,6 +137,20 @@
 
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .help {
+    --icon: var(--icon-panel-help);
+
+    translate: calc(-1 * max(1.5rem, var(--size-control)));
+
+    &:hover {
+      --icon: var(--icon-panel-help-hovered);
+    }
+
+    &:active {
+      --icon: var(--icon-panel-help-pressed);
     }
   }
 
@@ -167,6 +183,8 @@
 
     & .close {
       --icon: var(--panel-art-close);
+
+      grid-column: 2;
     }
   }
 

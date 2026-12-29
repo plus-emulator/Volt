@@ -1,0 +1,25 @@
+const NAMES: Readonly<Record<string, string>> = {
+  official_view: 'Public',
+  hotel_view: 'All Rooms',
+  roomads_view: 'Events',
+  myworld_view: 'My World',
+  'official-root': 'Public rooms',
+  official: 'Public Rooms',
+  my: 'My Rooms',
+  favorites: 'My Favorite Rooms',
+  my_groups: 'My Groups',
+  history: 'My Room Visit History',
+  history_freq: 'Frequently Visited Rooms',
+  friends_rooms: "My Friends' Rooms",
+  with_friends: 'Rooms with my friends',
+  with_rights: 'Rooms Where I Have Rights',
+  popular: 'Most populated rooms',
+  highest_score: 'Top Rated Rooms',
+  recommended: 'Recommended For You',
+  staffpicks: 'Staff Picks',
+  new_ads: 'New Events',
+  top_promotions: 'Top Promotions',
+  query: 'Text Search',
+};
+
+export const nameSection = (code: string): string => NAMES[code] ?? code.replace(/^category__/, '');

@@ -1,36 +1,47 @@
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import styles from './room-sections.module.css';
+import { nameSection } from './name-section.ts';
+import styles from './saved-searches.module.css';
 
-interface SavedSearchesProps {
-  readonly controls: NavigatorControls;
-  readonly nameCategory: (category: string) => string | undefined;
-}
-
-export const SavedSearches = (props: SavedSearchesProps) => {
+export const SavedSearches = (props: { readonly controls: NavigatorControls }) => {
   const { choices, navigator } = props.controls;
   const searches = followSource(navigator, (source) => source.savedSearches);
   return (
-    <Show when={searches().length > 0}>
-      <details class={styles['section']} open>
-        <summary class={styles['title']}>Saved searches</summary>
-        <ul class={styles['searches']}>
-          <For each={searches()}>
-            {({ category, id, query }) => (
+    <section class={styles['pane']}>
+      <h3 class={styles['title']}>
+        <ArtIcon name="save-search" title="" />
+        Saved Searches
+      </h3>
+      <ul class={styles['searches']}>
+        <For each={searches()} keyed={({ id }) => id}>
+          {(search) => {
+            const name = () => [nameSection(search().category), search().query].filter(Boolean).join(' - ');
+            return (
               <li class={styles['search']}>
-                <PushButton onPress={() => navigator.changeSearch({ category, query })}>
-                  {[query, props.nameCategory(category) ?? category].filter(Boolean).join(' in ')}
-                </PushButton>
-                <PushButton label={`Forget the search ${query}`} onPress={() => choices.forgetSearch(id)}>
-                  ×
-                </PushButton>
+                <button
+                  class={styles['open']}
+                  type="button"
+                  title={name()}
+                  onClick={() => navigator.changeSearch(search())}
+                >
+                  {name()}
+                </button>
+                <button
+                  class={styles['forget']}
+                  type="button"
+                  title="Remove this saved search"
+                  aria-label={`Forget the search ${name()}`}
+                  onClick={() => choices.forgetSearch(search().id)}
+                >
+                  <ArtIcon name="forget-search" title="×" />
+                </button>
               </li>
-            )}
-          </For>
-        </ul>
-      </details>
-    </Show>
+            );
+          }}
+        </For>
+      </ul>
+    </section>
   );
 };

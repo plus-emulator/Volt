@@ -53,7 +53,7 @@ export const createNavigatorControls = ({
   reports,
   room,
   session,
-  settings: { imageUrl },
+  settings: { habboPagesUrl, imageUrl },
 }: NavigatorSources): NavigatorControls => ({
   buttons: contributions.buttons.roomListing,
   navigator,
@@ -63,6 +63,7 @@ export const createNavigatorControls = ({
   ...createBrowsing(navigator, openPanel),
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
+  openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,
   openSettings: (listing) => {
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room');
     else navigator.edit(listing);

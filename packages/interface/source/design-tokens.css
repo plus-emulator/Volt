@@ -9,6 +9,8 @@
     --color-field-hovered: #fff;
     --color-panel: #ece9e0;
     --color-strip: #eaece8;
+    --color-tab-shelf: #fff;
+    --color-room-row: #d6eeff;
     --color-panel-header: #367897;
     --color-title-bar: var(--color-panel-header);
     --color-text-on-field: #151515;

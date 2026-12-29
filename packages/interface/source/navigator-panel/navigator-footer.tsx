@@ -1,29 +1,35 @@
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import styles from './navigator-panel.module.css';
+import styles from './navigator-footer.module.css';
 
 interface NavigatorFooterProps {
   readonly controls: NavigatorControls;
   readonly onCreate: () => void;
 }
 
+const EVENT_CATEGORIES = new Set(['roomads_view', 'myworld_view']);
+
 export const NavigatorFooter = (props: NavigatorFooterProps) => {
-  const { enterRandomRoom, enterRoom, navigator, openEventShop } = props.controls;
-  const homeRoomId = followSource(navigator, (source) => source.homeRoomId);
+  const { enterRandomRoom, navigator, openEventShop } = props.controls;
+  const hasEvents = followSource(navigator, ({ search }) => EVENT_CATEGORIES.has(search.category));
   return (
     <div class={styles['footer']}>
       <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
-        Create a room
+        Create Room
       </button>
-      <div class={styles['buttons']}>
-        <PushButton onPress={openEventShop}>Start an event</PushButton>
-        <PushButton onPress={enterRandomRoom}>Random room</PushButton>
-        <Show when={homeRoomId() > 0}>
-          <PushButton onPress={() => enterRoom(homeRoomId())}>Go home</PushButton>
-        </Show>
-      </div>
+      <Show
+        when={hasEvents()}
+        fallback={
+          <button class={styles['random']} type="button" onClick={enterRandomRoom}>
+            Somewhere new
+          </button>
+        }
+      >
+        <button class={styles['promote']} type="button" onClick={openEventShop}>
+          Promote event
+        </button>
+      </Show>
     </div>
   );
 };

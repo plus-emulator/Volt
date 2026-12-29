@@ -169,7 +169,6 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'report', sheet: 'newnavigator_report_room' },
   { name: 'room-card', sheet: 'newnavigator_button_show_room_info' },
   { name: 'group-room', sheet: 'newnavigator_icon_group' },
-  { name: 'create-room', sheet: 'newnavigator_create_room' },
   { name: 'relationship-heart', sheet: 'relationship_status_heart' },
   { name: 'relationship-smile', sheet: 'relationship_status_smile' },
   { name: 'relationship-skull', sheet: 'relationship_status_bobba' },

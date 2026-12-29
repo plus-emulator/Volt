@@ -1,0 +1,39 @@
+@layer components {
+  .buttons {
+    display: flex;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0.1875rem;
+  }
+
+  .button {
+    display: grid;
+    place-items: center;
+    inline-size: 1rem;
+    block-size: max(1.875rem, var(--size-control));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-heading);
+    font: inherit;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      inline-size: var(--size-control);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+
+    &:last-child:not(:first-child) {
+      min-inline-size: 1.5rem;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@layer components {
+  .footer {
+    display: flex;
+    flex: none;
+    gap: 1rem;
+  }
+
+  .create,
+  .random,
+  .promote {
+    box-sizing: border-box;
+    flex: 0 1 11.8125rem;
+    min-inline-size: 0;
+    block-size: 3.75rem;
+    padding: 0 0 0 3.6875rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-button);
+    background: var(--footer-art) var(--footer-color) no-repeat;
+    color: var(--color-text-on-backdrop);
+    font: inherit;
+    font-weight: bold;
+    text-shadow: 0.0625rem 0.0625rem 0 var(--color-shadow);
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.0625rem;
+    }
+  }
+
+  .create {
+    --footer-art: var(--icon-create-room);
+    --footer-color: var(--color-create-room);
+  }
+
+  .random {
+    --footer-art: var(--icon-random-room);
+    --footer-color: var(--color-random-room);
+  }
+
+  .promote {
+    --footer-art: var(--icon-promote-room);
+    --footer-color: var(--color-promote-room);
+  }
+}

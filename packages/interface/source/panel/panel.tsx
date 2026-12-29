@@ -11,6 +11,7 @@ interface PanelProps {
   readonly isSeeThrough?: boolean;
   readonly art?: string;
   readonly hasTitle?: boolean;
+  readonly onHelp?: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
@@ -58,7 +59,7 @@ export const Panel = (props: PanelProps) => {
       onPointerDown={raise}
       onFocusIn={raise}
     >
-      <PanelHeader title={props.title} onDrag={shift.drag} onClose={props.onClose} />
+      <PanelHeader title={props.title} onDrag={shift.drag} onHelp={props.onHelp} onClose={props.onClose} />
       {props.children}
     </section>
   );

@@ -5,6 +5,8 @@
     --color-field-hovered: #3b3f48;
     --color-panel: #24262b;
     --color-strip: #2b2e34;
+    --color-tab-shelf: #1b1d21;
+    --color-room-row: #2b3b46;
     --color-panel-header: #1c4a61;
     --color-title-bar: var(--color-panel-header);
     --color-text-on-field: #e9e9e6;
@@ -45,6 +47,18 @@
     --color-buy-hovered: #3b3f48;
     --color-buy-text: #e9e9e6;
     --color-focus: #ffd94a;
+    --color-tooltip: #30333a;
+    --color-picture-backdrop: #3b3f48;
+    --color-tag: #946600;
+    --color-event: #c9973a;
+    --color-report: #3b3f48;
+    --color-report-low: #30333a;
+    --color-report-edge: #55585f;
+    --color-report-pressed: #24262b;
+    --color-crowd-none: #4a4e57;
+    --color-crowd-quiet: #3f8a3c;
+    --color-crowd-busy: #a86a00;
+    --color-crowd-nearly-full: #a3261f;
     --color-alert-text: #ff8a80;
     --art-window: initial;
     --art-field: initial;

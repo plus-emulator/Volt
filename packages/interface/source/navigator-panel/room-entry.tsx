@@ -1,0 +1,65 @@
+import type { RoomListing } from '@volt/world';
+import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import type { NavigatorControls } from '../navigator-controls.ts';
+import { RoomPicture } from '../room-picture/room-picture.tsx';
+import { findRowStyles } from './find-row-styles.ts';
+import { PlayerCount } from './player-count.tsx';
+
+export interface RoomEntryProps {
+  readonly listing: RoomListing;
+  readonly title: string;
+  readonly hasPicture: boolean;
+  readonly controls: NavigatorControls;
+}
+
+const ACCESS_LABELS: Readonly<Record<RoomListing['access'], string>> = {
+  open: '',
+  doorbell: 'Doorbell',
+  password: 'Password',
+  hidden: 'Hidden',
+};
+
+export const RoomEntry = (props: RoomEntryProps) => {
+  const { enterRoom, locatePicture } = props.controls;
+  const styles = () => findRowStyles(props.hasPicture);
+  return (
+    <button
+      class={styles()['entry']}
+      type="button"
+      title={props.listing.description}
+      onClick={() => enterRoom(props.listing.id)}
+    >
+      <Show when={props.hasPicture}>
+        <span class={styles()['picture']}>
+          <RoomPicture
+            roomId={props.listing.id}
+            url={props.listing.picturePath && locatePicture(props.listing.picturePath)}
+          />
+        </span>
+      </Show>
+      <span class={styles()['players']}>
+        <PlayerCount listing={props.listing} />
+      </span>
+      <span class={styles()['name']}>{props.title}</span>
+      <span class={styles()['owner']}>{props.listing.ownerName}</span>
+      <Show when={ACCESS_LABELS[props.listing.access]}>
+        {(label) => (
+          <span class={styles()['access']}>
+            <ArtIcon name={props.listing.access} title={label()} />
+          </span>
+        )}
+      </Show>
+      <Show when={props.listing.group}>
+        {(group) => (
+          <span class={styles()['group']}>
+            <Show when={props.hasPicture} fallback={<ArtIcon name="group-room" title={`Room of ${group().name}`} />}>
+              <GroupBadgeImage code={group().badge} />
+            </Show>
+          </span>
+        )}
+      </Show>
+    </button>
+  );
+};
