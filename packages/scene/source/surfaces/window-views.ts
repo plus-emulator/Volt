@@ -18,15 +18,15 @@ export interface RoomWindow {
 }
 
 interface ViewOptions {
-  readonly floorPlan: FloorPlan;
+  readonly walls: readonly ViewedWall[];
   readonly masks: ReadonlyMap<string, SidedAsset>;
   readonly landscape: Landscape;
   readonly now: number;
 }
 
-interface ViewedWall {
+export interface ViewedWall {
+  readonly run: WallRun;
   readonly face: Surface;
-  readonly side: WallSide;
   readonly distance: number;
   readonly landscapeWidth: number;
 }
@@ -46,7 +46,10 @@ const placeOnWall = (corner: Point, side: WallSide, { frame, isFlipped, offsetX,
   };
 };
 
-const alignToFloor = ({ distance, face, side }: ViewedWall, assets: SidedAsset | undefined): readonly Surface[] => {
+const alignToFloor = (
+  { distance, face, run: { side } }: ViewedWall,
+  assets: SidedAsset | undefined,
+): readonly Surface[] => {
   const asset = assets?.[side];
   if (!asset) return [];
   const { frame, isFlipped } = asset;
@@ -67,7 +70,7 @@ const alignToFloor = ({ distance, face, side }: ViewedWall, assets: SidedAsset |
 };
 
 const floatClouds = (
-  { distance, face, landscapeWidth, side }: ViewedWall,
+  { distance, face, landscapeWidth, run: { side } }: ViewedWall,
   { clouds }: Landscape,
   now: number,
 ): readonly Surface[] =>
@@ -87,28 +90,30 @@ const hasWindow = ({ length, line, side, start }: WallRun, windows: readonly Roo
     return side === windowSide && across === line - TILE_RADIUS && along >= first && along <= first + length;
   });
 
-export const buildWindowViews = (
-  windows: readonly RoomWindow[],
-  { floorPlan, landscape, masks, now }: ViewOptions,
-): WindowViews => {
+export const findViewedWalls = (floorPlan: FloorPlan): readonly ViewedWall[] => {
   const top = findWallTop(floorPlan);
   const runs = [...findWallRuns(floorPlan, 'west').toReversed(), ...findWallRuns(floorPlan, 'north')];
   const landscapeWidth = runs.reduce((width, { length }) => width + length * PIXELS_PER_TILE, 0);
-  const views: Surface[] = [];
   let distance = 0;
-  for (const run of runs) {
-    const face = buildFace(run, top, PLAIN_PATTERN);
-    if (hasWindow(run, windows)) {
-      const viewedWall = { face, side: run.side, distance, landscapeWidth };
-      views.push(
-        { ...face, tint: landscape.tint },
-        ...alignToFloor(viewedWall, landscape.sky),
-        ...floatClouds(viewedWall, landscape, now),
-        ...alignToFloor(viewedWall, landscape.skyline),
-      );
-    }
-    distance += face.textureWidth;
-  }
+  return runs.map((run) => {
+    const wall = { run, face: buildFace(run, top, PLAIN_PATTERN), distance, landscapeWidth };
+    distance += wall.face.textureWidth;
+    return wall;
+  });
+};
+
+export const buildWindowViews = (
+  windows: readonly RoomWindow[],
+  { landscape, masks, now, walls }: ViewOptions,
+): WindowViews => {
+  const views = walls
+    .filter(({ run }) => hasWindow(run, windows))
+    .flatMap((wall) => [
+      { ...wall.face, tint: landscape.tint },
+      ...alignToFloor(wall, landscape.sky),
+      ...floatClouds(wall, landscape, now),
+      ...alignToFloor(wall, landscape.skyline),
+    ]);
   const openings = windows.flatMap(({ maskName, position, side }) => {
     const mask = masks.get(maskName)?.[side];
     return mask ? [placeOnWall(projectPosition(position), side, mask)] : [];
