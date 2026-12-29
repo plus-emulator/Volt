@@ -1,7 +1,8 @@
 @layer components {
   .chooser {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+    gap: 0.5rem 0.75rem;
     padding: 0.5rem;
   }
 
@@ -14,12 +15,23 @@
     text-align: center;
   }
 
+  .list {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-body);
+  }
+
   .effects {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
     grid-auto-rows: 3rem;
     align-content: start;
-    block-size: 14.375rem;
+    block-size: 9.8125rem;
     overflow-y: auto;
   }
 
@@ -31,9 +43,29 @@
   }
 
   .chosen {
+    grid-column: 1 / -1;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.625rem;
+    min-block-size: 3.4375rem;
+    margin: 0;
+    padding-inline: 0.9375rem 0;
+
+    & > button {
+      flex: none;
+      min-inline-size: 4.125rem;
+    }
+  }
+
+  .picture {
+    flex: none;
+    inline-size: 3.125rem;
+    block-size: 3.125rem;
+    object-fit: none;
+  }
+
+  .words {
+    flex: 1;
+    min-inline-size: 0;
   }
 }

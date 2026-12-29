@@ -34,7 +34,7 @@ const GiftForm = (props: GiftFormProps) => {
           class={styles['message']}
           aria-label="Message"
           placeholder="Write a message"
-          rows="2"
+          rows="4"
           maxlength={LONGEST_GIFT_MESSAGE}
           value={message()}
           onInput={(event) => gift.setMessage(event.currentTarget.value)}

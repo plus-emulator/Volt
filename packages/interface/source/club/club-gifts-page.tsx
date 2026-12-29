@@ -7,11 +7,11 @@ import { type Confirmation, createConfirmation } from '../create-confirmation.ts
 import { describeDuration } from '../describe-duration.ts';
 import { followSource } from '../follow-source.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
-import { SelectableRow } from '../selectable-row/selectable-row.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './club-gifts-page.module.css';
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 62;
 const MINUTES_PER_DAY = 1440;
 
 const SILENCE_NOTICE = 'The hotel did not answer.';
@@ -35,19 +35,20 @@ interface GiftListProps {
   readonly gifts: readonly ClubGift[];
   readonly describe: OfferDescriber;
   readonly selectedId: number | undefined;
-  readonly onSelect: (offerId: number) => void;
+  readonly canTake: (gift: ClubGift) => boolean;
+  readonly onTake: (offerId: number) => void;
 }
 
 const GiftList = (props: GiftListProps) => (
   <VirtualGrid entries={props.gifts} cellHeight={ROW_HEIGHT}>
     {(gift) => (
-      <SelectableRow
-        label={props.describe(gift().offer).title}
-        isSelected={gift().offer.id === props.selectedId}
-        onSelect={() => props.onSelect(gift().offer.id)}
-      >
-        <FurnitureRow {...props.describe(gift().offer)} note={describeRule(gift())} />
-      </SelectableRow>
+      <div class={styles['gift']} aria-current={gift().offer.id === props.selectedId ? 'true' : undefined}>
+        <FurnitureRow {...props.describe(gift().offer)} note={describeRule(gift())}>
+          <PushButton isDisabled={!props.canTake(gift())} onPress={() => props.onTake(gift().offer.id)}>
+            Choose
+          </PushButton>
+        </FurnitureRow>
+      </div>
     )}
   </VirtualGrid>
 );
@@ -74,11 +75,11 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
   const listed = followSource(club, ({ gifts }) => gifts);
   const selected = () => listed()?.gifts.find(({ offer }) => offer.id === selectedId());
   const confirmation = confirmTaking(props.controls);
-  const canTake = () => (listed()?.availableCount ?? 0) > 0 && selected()?.isUnlocked === true;
-  const select = (offerId: number): void => {
+  const canTake = (gift: ClubGift) => (listed()?.availableCount ?? 0) > 0 && gift.isUnlocked;
+  const ask = (offerId: number): void => {
     if (confirmation.stage() === 'waiting') return;
-    confirmation.cancel();
     setSelectedId(offerId);
+    confirmation.ask();
   };
   const take = (): void => {
     const gift = selected();
@@ -91,20 +92,27 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
         <div class={styles['gifts']}>
           <strong>{describeAvailable(gifts().availableCount, gifts().daysUntilNext)}</strong>
           <div class={styles['rows']}>
-            <GiftList gifts={gifts().gifts} describe={describer()} selectedId={selectedId()} onSelect={select} />
+            <GiftList
+              gifts={gifts().gifts}
+              describe={describer()}
+              selectedId={selectedId()}
+              canTake={canTake}
+              onTake={ask}
+            />
           </div>
           <output>
             {confirmation.stage() === 'confirming' ? 'Take this as your gift of the month?' : confirmation.notice()}
           </output>
-          <div class={styles['buttons']}>
-            <ConfirmationButtons
-              title="Choose"
-              confirmation={confirmation}
-              canStart={canTake()}
-              onStart={() => confirmation.ask()}
-              onConfirm={take}
-            />
-          </div>
+          <Show when={confirmation.stage() !== 'choosing'}>
+            <div class={styles['buttons']}>
+              <ConfirmationButtons
+                title="Choose"
+                confirmation={confirmation}
+                onStart={() => confirmation.ask()}
+                onConfirm={take}
+              />
+            </div>
+          </Show>
         </div>
       )}
     </Show>

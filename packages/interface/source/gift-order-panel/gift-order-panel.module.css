@@ -1,11 +1,16 @@
 @layer components {
   .fields {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: 5.125rem minmax(0, 1fr);
+    gap: 0.5rem 0.625rem;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
+
+    & > :not(.picture, .shape) {
+      grid-column: 1 / -1;
+    }
   }
 
   .message {
@@ -17,6 +22,7 @@
     background: var(--color-bubble);
     color: inherit;
     font: inherit;
+    min-block-size: 6.25rem;
     font-size: 1rem;
     resize: none;
   }
@@ -24,16 +30,18 @@
   .picture {
     display: grid;
     place-items: center;
-    block-size: 6rem;
+    box-sizing: border-box;
+    block-size: 5.125rem;
+    border: 0.0625rem solid var(--color-well);
     border-radius: 0.25rem;
     background: var(--color-field);
+    overflow: hidden;
   }
 
   .shape {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    gap: 0.5rem;
+    align-content: start;
+    gap: 0.25rem;
   }
 
   .purchase {

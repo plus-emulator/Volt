@@ -9,6 +9,7 @@ import styles from './effect-chooser.module.css';
 interface ChosenEffectProps {
   readonly effect: OwnedEffect;
   readonly title: string;
+  readonly iconUrl: string;
   readonly isWorn: boolean;
   readonly commands: EffectControls['commands'];
 }
@@ -33,7 +34,8 @@ export const ChosenEffect = (props: ChosenEffectProps) => {
   };
   return (
     <div class={styles['chosen']}>
-      <span>
+      <img class={styles['picture']} src={props.iconUrl} alt="" decoding="async" />
+      <span class={styles['words']}>
         <strong>{props.title}</strong>
         <br />
         {describeTime()}

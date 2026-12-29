@@ -1,11 +1,10 @@
 import { findPlayerAvatar, type OwnedEffect, type Player, type Room } from '@volt/world';
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { EffectControls } from '../effect-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
-import { Well } from '../well/well.tsx';
 import { ChosenEffect } from './chosen-effect.tsx';
 import styles from './effect-chooser.module.css';
+import { EffectList } from './effect-list.tsx';
 
 interface EffectChooserProps {
   readonly controls: EffectControls;
@@ -13,7 +12,11 @@ interface EffectChooserProps {
   readonly room: Room;
 }
 
-const countEffect = ({ endsAt, unusedCount }: OwnedEffect): number => unusedCount + (endsAt === undefined ? 0 : 1);
+const listUnused = (owned: ReadonlyMap<number, OwnedEffect>): OwnedEffect[] =>
+  [...owned.values()].filter(({ unusedCount }) => unusedCount > 0);
+
+const listActive = (owned: ReadonlyMap<number, OwnedEffect>): OwnedEffect[] =>
+  [...owned.values()].filter(({ endsAt }) => endsAt !== undefined);
 
 export const EffectChooser = (props: EffectChooserProps) => {
   const { commands, effects, loadTitles, locateIcon } = props.controls;
@@ -32,30 +35,30 @@ export const EffectChooser = (props: EffectChooserProps) => {
       fallback={<p class={styles['notice']}>You have no effects. The shop sells them.</p>}
     >
       <div class={styles['chooser']}>
-        <Well>
-          <div class={styles['effects']}>
-            <For each={[...ownedById().values()]} keyed={({ id }) => id}>
-              {(effect) => (
-                <IconCell
-                  title={nameEffect(effect().id)}
-                  label={nameEffect(effect().id)}
-                  iconUrl={locateIcon(effect().id)}
-                  isSelected={effect().id === chosen()?.id}
-                  onSelect={() => setChosenId(effect().id)}
-                >
-                  <Show when={countEffect(effect()) > 1}>
-                    <span class={styles['count']}>{countEffect(effect())}</span>
-                  </Show>
-                </IconCell>
-              )}
-            </For>
-          </div>
-        </Well>
-        <Show when={chosen()}>
+        <EffectList
+          title="My effects"
+          effects={listUnused(ownedById())}
+          chosenId={chosen()?.id}
+          countEffect={({ unusedCount }) => unusedCount}
+          nameEffect={nameEffect}
+          locateIcon={locateIcon}
+          onChoose={setChosenId}
+        />
+        <EffectList
+          title="Active"
+          effects={listActive(ownedById())}
+          chosenId={chosen()?.id}
+          countEffect={() => 0}
+          nameEffect={nameEffect}
+          locateIcon={locateIcon}
+          onChoose={setChosenId}
+        />
+        <Show when={chosen()} fallback={<p class={styles['chosen']}>Choose an effect to see how long it lasts.</p>}>
           {(effect) => (
             <ChosenEffect
               effect={effect()}
               title={nameEffect(effect().id)}
+              iconUrl={locateIcon(effect().id)}
               isWorn={effect().id === wornId()}
               commands={commands}
             />
