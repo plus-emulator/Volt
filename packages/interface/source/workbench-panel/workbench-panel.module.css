@@ -75,6 +75,16 @@
       grid-row: 4;
       block-size: 1.875rem;
     }
+
+    @media (width < 34rem) {
+      grid-template-rows: none;
+      gap: 0.5rem;
+
+      & > p:first-child {
+        grid-row: auto;
+        margin-block-start: 0;
+      }
+    }
   }
 
   .note {
