@@ -1,10 +1,8 @@
 import { type BackdropTone, mixTone, readBackdrop } from '@volt/world';
 import { createSignal, For } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SliderField } from '../slider-field/slider-field.tsx';
 import { writeHexColor } from '../write-color.ts';
@@ -23,30 +21,32 @@ export const BackdropPanel = (props: LivePanelProps) => {
   const [tone, setTone] = createSignal<BackdropTone>(() => readBackdrop(furniture()).tone);
   return (
     <Panel title="Background colour" onClose={props.onClose}>
-      <PanelBody>
-        <div class={styles['preview']}>
-          <p>This colours everything around the room.</p>
-          <span class={styles['swatch']} style={{ '--tone': writeHexColor(mixTone(tone())) }} />
+      <div class={styles['backdrop']}>
+        <div class={styles['box']}>
+          <div class={styles['preview']}>
+            <p>This colours everything around the room.</p>
+            <span class={styles['swatch']} style={{ '--tone': writeHexColor(mixTone(tone())) }} />
+          </div>
+          <For each={TONES}>
+            {({ name, title }) => (
+              <SliderField
+                title={title}
+                value={tone()[name]}
+                most={HIGHEST_TONE}
+                onChange={(value) => setTone((current) => ({ ...current, [name]: value }))}
+              />
+            )}
+          </For>
         </div>
-        <For each={TONES}>
-          {({ name, title }) => (
-            <SliderField
-              title={title}
-              value={tone()[name]}
-              most={HIGHEST_TONE}
-              onChange={(value) => setTone((current) => ({ ...current, [name]: value }))}
-            />
-          )}
-        </For>
-        <ButtonRow>
-          <PushButton onPress={() => switchFurniture(props.furnitureId)}>
-            {readBackdrop(furniture()).isOn ? 'Switch off' : 'Switch on'}
-          </PushButton>
+        <div class={styles['buttons']}>
           <PushButton isMainAction onPress={() => settings.changeBackdrop(props.furnitureId, tone())}>
             Apply to the room
           </PushButton>
-        </ButtonRow>
-      </PanelBody>
+          <PushButton onPress={() => switchFurniture(props.furnitureId)}>
+            {readBackdrop(furniture()).isOn ? 'Switch off' : 'Switch on'}
+          </PushButton>
+        </div>
+      </div>
     </Panel>
   );
 };
