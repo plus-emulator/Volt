@@ -180,6 +180,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | source          | Where a box finds its furniture or avatars         | input              |
 | pick            | Furniture chosen for a box by clicking it          | selection          |
 | placeholder     | A name in a text that Wired replaces               | token              |
+| stand-in        | The plain drawing shown where art is missing       | placeholder, dummy |
 | signal          | What one stack sends to start another              | event              |
 | Wired menu      | The panel with the tools for all Wired in a room   | creator tools      |
 | Wired load      | How much Wired a room runs, against its limits     | usage, cost        |

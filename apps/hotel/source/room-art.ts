@@ -27,7 +27,7 @@ import {
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
-import { type FurnitureNames, nameFurnitureIcon } from './furniture-names.ts';
+import { type FurnitureName, type FurnitureNames, nameFurnitureIcon, UNKNOWN_FURNITURE } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
@@ -62,9 +62,13 @@ export interface ArtSources {
   readonly habbicons: HabbiconLoader;
 }
 
+const loadStandIns = () => import('./stand-in-art.ts');
+
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
 const readLines = (text: string): readonly string[] => text.split('\n');
+
+const dressPlainly = (figure: string): EquippedFigure => ({ figure, carriedItemId: 0, signNumber: undefined });
 
 export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
   new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
@@ -78,7 +82,7 @@ export class RoomArt {
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
   readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
-  readonly #figureArt = new RecentArt<Promise<FigureArt>>();
+  readonly #figureArt = new RecentArt<Promise<FigureArt | undefined>>();
   readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
   readonly #petArt = new RecentArt<Promise<PetArt | undefined>>();
   readonly #effects = new RecentArt<Promise<AvatarEffect | undefined>>();
@@ -150,11 +154,12 @@ export class RoomArt {
   readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
     this.#petArt.find(String(typeId), async () => {
       const name = (await this.#loadPetNames())[typeId];
-      return name ? readPetArt(name, await this.#loadBundle('pet', name)) : undefined;
+      const art = name && readPetArt(name, await this.#loadBundle('pet', name));
+      return art || (await loadStandIns()).STAND_IN_PET;
     });
 
-  readonly loadFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt> =>
-    this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
+  readonly loadFigureArt = async (equippedFigure: EquippedFigure): Promise<FigureArt> =>
+    (await this.#findFigureArt(equippedFigure)) ?? (await loadStandIns()).STAND_IN_FIGURE;
 
   readonly loadPortrait = async ({ figure, kind }: Likeness): Promise<Portrait | undefined> => {
     if (kind === 'pet') {
@@ -179,43 +184,50 @@ export class RoomArt {
   };
 
   readonly loadGarmentImage = async (garment: string): Promise<ImageData | undefined> => {
-    const art = await this.#loadPlainFigure(garment);
-    const image = garment.startsWith(FACE_PREFIX) ? art.portray()?.head : art.drawGarment();
+    const art = await this.#findFigureArt(dressPlainly(garment));
+    const image = garment.startsWith(FACE_PREFIX) ? art?.portray()?.head : art?.drawGarment();
     return image && paintImage(image);
   };
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
-    const names = await this.#names;
-    const name = names[kind].get(typeId);
-    if (!name) return undefined;
-    const { colorNumber, posture } = name;
-    const artName = name.artName === POSTER_NAME ? `${POSTER_NAME}${state}` : name.artName;
-    const art = await this.#furnitureArt.find(artName, async () =>
-      readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
-    );
+    const name = (await this.#names)[kind].get(typeId) ?? UNKNOWN_FURNITURE;
+    const art = (await this.#findFurnitureArt(name, state)) ?? (await loadStandIns()).STAND_IN_FURNITURE[kind];
     if (!art) return undefined;
     return {
       art,
-      colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber,
-      posture,
+      colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : name.colorNumber,
+      posture: name.posture,
     };
   };
+
+  #findFurnitureArt({ artName: plainName }: FurnitureName, state: string): Promise<FurnitureArt | undefined> {
+    const artName = plainName === POSTER_NAME ? `${POSTER_NAME}${state}` : plainName;
+    return this.#furnitureArt.find(artName, async () =>
+      readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
+    );
+  }
 
   #loadPetOf(figure: string): Promise<PetArt | undefined> {
     return this.loadPetArt(readPetFigure(figure).typeId);
   }
 
   #loadPlainFigure(figure: string): Promise<FigureArt> {
-    return this.loadFigureArt({ figure, carriedItemId: 0, signNumber: undefined });
+    return this.loadFigureArt(dressPlainly(figure));
   }
 
-  async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt> {
+  #findFigureArt(equippedFigure: EquippedFigure): Promise<FigureArt | undefined> {
+    return this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
+  }
+
+  async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt | undefined> {
     const parts = (await this.#wardrobe).dress(equippedFigure);
     const bundleNames = new Set(parts.map(({ bundleName }) => bundleName)).add(BODY_BUNDLE);
     const bundles = await Promise.all(
       [...bundleNames].map(async (bundleName) => [bundleName, await this.#findFigureAssets(bundleName)] as const),
     );
-    return new FigureArt(parts, new Map(bundles));
+    const assetsByBundle = new Map(bundles);
+    const hasArt = parts.some(({ bundleName, id }) => id !== '' && assetsByBundle.get(bundleName)?.size);
+    return hasArt ? new FigureArt(parts, assetsByBundle) : undefined;
   }
 
   #findFigureAssets(bundleName: string): Promise<FigureAssets> {
