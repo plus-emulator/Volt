@@ -25,8 +25,10 @@ export const TextField = (props: TextFieldProps) => (
     disabled={props.isDisabled}
     onInput={(event) => props.onInput(event.currentTarget.value)}
     onBlur={() => props.onLeave?.()}
-    onKeyDown={({ isComposing, key }) => {
-      if (key === 'Enter' && !isComposing) props.onEnter?.();
+    onKeyDown={(event) => {
+      if (event.key !== 'Enter' || event.isComposing || !props.onEnter) return;
+      event.preventDefault();
+      props.onEnter();
     }}
   />
 );
