@@ -33,6 +33,11 @@
     padding: 0;
     border: 0;
     aspect-ratio: 1;
+
+    @media (pointer: coarse) {
+      grid-template: repeat(21, var(--size-control)) / repeat(21, var(--size-control));
+      overflow: auto;
+    }
   }
 
   .tile {

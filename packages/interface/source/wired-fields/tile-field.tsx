@@ -1,4 +1,4 @@
-import { For } from 'solid-js';
+import { For, onSettled } from 'solid-js';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import styles from './wired-fields.module.css';
 
@@ -34,9 +34,14 @@ const locateBit = (at: number, { number }: NearbyTile) => ({
   bit: 1 << (number % BITS_PER_WORD),
 });
 
+const scrollToMiddle = (grid: HTMLElement | undefined): void => {
+  grid?.scrollTo((grid.scrollWidth - grid.clientWidth) / 2, (grid.scrollHeight - grid.clientHeight) / 2);
+};
+
 export const nearbyTiles =
   (at: number): WiredField =>
   (props) => {
+    let grid: HTMLElement | undefined;
     const isChosen = (tile: NearbyTile): boolean => {
       const { bit, word } = locateBit(at, tile);
       return (props.form.readNumber(word) & bit) !== 0;
@@ -45,8 +50,16 @@ export const nearbyTiles =
       const { bit, word } = locateBit(at, tile);
       props.form.writeNumber(word, props.form.readNumber(word) ^ bit);
     };
+    onSettled(() => scrollToMiddle(grid));
     return (
-      <fieldset class={styles['tiles']} aria-label="Tiles around the middle" data-wide>
+      <fieldset
+        ref={(element) => {
+          grid = element;
+        }}
+        class={styles['tiles']}
+        aria-label="Tiles around the middle"
+        data-wide
+      >
         <For each={TILES}>
           {(tile) => (
             <button
