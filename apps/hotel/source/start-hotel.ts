@@ -21,8 +21,7 @@ import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
 
-interface HotelSources {
-  readonly connection: Promise<Connection>;
+interface HotelSources extends Connection {
   readonly loader: BundleLoader;
 }
 
@@ -34,8 +33,7 @@ const createDescriberLoader =
     return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
   };
 
-export const startHotel = async (container: Element, { connection, loader }: HotelSources): Promise<void> => {
-  const { settings, socket } = await connection;
+export const startHotel = async (container: Element, { loader, settings, socket }: HotelSources): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);

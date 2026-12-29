@@ -18,7 +18,12 @@ export type {
 } from './building-controls.ts';
 export type { ProductPreview, StagedProduct } from './product-preview.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
-export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
+export {
+  type ConnectionStatus,
+  type HotelControls,
+  showHotelInterface,
+  showHotelMessage,
+} from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
 export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export type { EffectControls } from './effect-controls.ts';

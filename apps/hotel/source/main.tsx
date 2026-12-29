@@ -4,10 +4,17 @@ import '@fontsource/ubuntu/700.css';
 import '@fontsource/ubuntu/700-italic.css';
 import '@volt/interface/design-tokens.css';
 import './room-canvas.css';
+import { showHotelMessage } from '@volt/interface';
 import { connection, loader } from './connection.ts';
 import { startHotel } from './start-hotel.ts';
 
 const hotelElement = document.querySelector('.hotel');
 if (!hotelElement) throw new Error('The page has no hotel element');
 
-void startHotel(hotelElement, { connection, loader });
+void connection.then(
+  (openConnection) => startHotel(hotelElement, { ...openConnection, loader }),
+  (error: unknown) => {
+    reportError(error);
+    showHotelMessage(hotelElement, 'The hotel could not be opened. Please try again later.');
+  },
+);

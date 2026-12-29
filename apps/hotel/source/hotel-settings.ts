@@ -12,6 +12,7 @@ export interface HotelSettings {
   readonly recycler: RecyclerSettings;
 }
 
+const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
 
 const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
@@ -46,7 +47,8 @@ const isHotelSettings = (value: unknown): value is HotelSettings => {
 };
 
 export const loadHotelSettings = async (): Promise<HotelSettings> => {
-  const response = await fetch('hotel-settings.json');
+  const response = await fetch('hotel-settings.json', { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
+  if (!response.ok) throw new Error(`hotel-settings.json is missing, the server answered ${response.status}`);
   const settings: unknown = await response.json();
   if (!isHotelSettings(settings)) throw new Error('hotel-settings.json is incomplete');
   return settings;

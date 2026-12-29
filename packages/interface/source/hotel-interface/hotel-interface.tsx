@@ -147,3 +147,7 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
     container,
   );
 };
+
+export const showHotelMessage = (container: Element, message: string): void => {
+  render(() => <LoadingScreen message={message} />, container);
+};
