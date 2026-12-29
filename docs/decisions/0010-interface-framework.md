@@ -24,3 +24,9 @@ Svelte is the more mature project. Version 5 has been stable since October 2024,
 The framework hardly matters in a room, because our own renderer draws it. In a profile of the client, Solid took no measurable time while the player stood still, 0.3% of the time while chatting and 1.4% while opening five panels.
 
 Compare again when a framework saves more than 1 ms per action and has a stable, maintained release, or when Solid loses its lead developer.
+
+## A lazy panel gets a boundary of its own
+
+A Solid `Loading` boundary that has already shown something keeps it on screen while new content under it loads, and holds every change made together with that content until the load ends. A boundary that is new shows its fallback instead. So a `Show` inside an always mounted `LoadedPanel` held the whole interface whenever its lazy panel loaded for the first time: the chat of a room that was just entered, the opening of each panel, and a close pressed meanwhile, which was lost on a slow network.
+
+`LoadedPanel` therefore takes the condition as `when` and builds the boundary inside it, so a boundary is always as new as its content. The code rule `lazy-panel-boundary` fails the check when a lazy component of the same file sits under a condition inside its boundary, or when a condition is a direct child of a `LoadedPanel`. It cannot see a lazy component that another file hides behind a condition. A `Loading` with `on` is allowed around a condition, because it shows its fallback again when `on` changes.
