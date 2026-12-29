@@ -1,5 +1,5 @@
 import type { MemberFilter } from '@volt/world';
-import { createSignal, For, onCleanup, Show } from 'solid-js';
+import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
@@ -20,16 +20,17 @@ const ADMINISTRATOR_FILTERS: readonly SelectOption<MemberFilter>[] = [
 ];
 
 export const MemberBrowser = (props: GroupPanelProps) => {
+  const groupId = createMemo(() => props.details.id);
   const canManage = () => props.details.role === 'owner' || props.details.role === 'administrator';
   const [filter, setFilter] = createSignal<MemberFilter>(props.details.requestCount > 0 ? 'requested' : 'everyone');
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);
   const shownPage = () => (memberPage()?.filter === filter() ? memberPage() : undefined);
   const search = (pageNumber: number): void =>
-    props.controls.members.search({ groupId: props.details.id, filter: filter(), query: query(), pageNumber });
+    props.controls.members.search({ groupId: groupId(), filter: filter(), query: query(), pageNumber });
 
   followSearch(
-    () => ({ groupId: props.details.id, filter: filter(), query: query(), pageNumber: 0 }),
+    () => ({ groupId: groupId(), filter: filter(), query: query(), pageNumber: 0 }),
     props.controls.members.search,
   );
   onCleanup(props.controls.openGroup.forgetRemoval);
