@@ -14,7 +14,7 @@
     border-image: var(--art-tab);
     border-radius: var(--radius-field) var(--radius-field) 0 0;
     background: var(--color-bubble);
-    color: inherit;
+    color: var(--color-text-on-field);
     font: inherit;
     white-space: nowrap;
     image-rendering: pixelated;
