@@ -1,5 +1,5 @@
 import type { LampSettings, PluginApi } from '@volt/plugin-api';
-import { createEffect, createSignal, type Accessor } from 'solid-js';
+import { createEffect, createMemo, createSignal, type Accessor } from 'solid-js';
 import { askLamps, type LampsAnswer } from './generated/messages.ts';
 
 const GATHERING_MILLISECONDS = 250;
@@ -16,6 +16,7 @@ const readSettings = ({ brightness, lamps, reach, reversedLamps, roomDim }: Lamp
 
 export const findLamps = ({ messages, state, wait, watchRoom }: PluginApi): Accessor<LampSettings | undefined> => {
   const [settings, setSettings] = createSignal<LampSettings>();
+  const visitedRoomId = createMemo(() => state.visit().roomId);
   const knownTypes = new Set<number>();
   let stopWaiting: (() => void) | undefined;
 
@@ -32,13 +33,10 @@ export const findLamps = ({ messages, state, wait, watchRoom }: PluginApi): Acce
     else askSoon(RETRY_MILLISECONDS);
   };
 
-  createEffect(
-    () => state.visit().roomId,
-    () => {
-      knownTypes.clear();
-      setSettings(undefined);
-    },
-  );
+  createEffect(visitedRoomId, () => {
+    knownTypes.clear();
+    setSettings(undefined);
+  });
   watchRoom('floorFurniture', {
     onChange: ({ typeId }) => {
       if (knownTypes.has(typeId)) return;
