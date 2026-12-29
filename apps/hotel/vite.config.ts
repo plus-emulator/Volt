@@ -5,6 +5,7 @@ import { shareModules } from './share-modules.ts';
 import { startEarly } from './start-early.ts';
 
 export default defineConfig({
+  base: './',
   plugins: [solid(), shareModules(), startEarly(), hideAddress()],
   build: { assetsDir: 'client', manifest: true, target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'] },
   server: {

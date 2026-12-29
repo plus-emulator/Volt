@@ -11,7 +11,7 @@ export const startEarly = (): Plugin => ({
       const chunk = Object.values(bundle ?? {}).find(
         (output) => output.type === 'chunk' && output.moduleIds.some((id) => id.endsWith(`/${EARLY_MODULE}`)),
       );
-      const src = `/${chunk?.fileName ?? EARLY_MODULE}`;
+      const src = `./${chunk?.fileName ?? EARLY_MODULE}`;
       return [{ tag: 'script', attrs: { type: 'module', crossorigin: true, src }, injectTo: 'head-prepend' }];
     },
   },
