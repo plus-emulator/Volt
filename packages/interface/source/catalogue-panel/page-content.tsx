@@ -4,6 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { FrontPage } from './front-page.tsx';
+import { NOTES_LAYOUTS, NotesPage } from './notes-page.tsx';
 import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.tsx';
 import { OfferBrowser } from './offer-browser.tsx';
 import styles from './page-content.module.css';
@@ -53,6 +54,9 @@ export const PageContent = (props: PageContentProps) => {
       </Match>
       <Match when={props.page.offers.length > 0}>
         <OfferBrowser page={props.page} controls={props.controls} />
+      </Match>
+      <Match when={NOTES_LAYOUTS.has(props.page.layout)}>
+        <NotesPage page={props.page} controls={props.controls} />
       </Match>
       <Match when={true}>
         <article class={styles['article']}>

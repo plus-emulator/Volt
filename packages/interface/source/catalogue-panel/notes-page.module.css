@@ -1,0 +1,42 @@
+@layer components {
+  .notes {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 3.5625rem minmax(0, 1fr);
+    align-content: start;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    margin: 0.625rem;
+    padding: 0.625rem 0.75rem 0.75rem 1.25rem;
+    border-radius: var(--radius-field);
+    background: var(--color-notes-panel);
+    color: var(--color-text-on-backdrop);
+    overflow-y: auto;
+  }
+
+  .image {
+    place-self: center;
+    image-rendering: pixelated;
+  }
+
+  .title {
+    align-self: center;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .text,
+  .closing {
+    grid-column: 1 / -1;
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .closing {
+    margin-block-start: 0.5rem;
+  }
+
+  .notes[data-layout="pets3"] .closing {
+    font-weight: bold;
+  }
+}

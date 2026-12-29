@@ -4,11 +4,13 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { createPurchase } from './create-purchase.ts';
+import styles from './pet-order.module.css';
 import { PurchaseFooter } from './purchase-footer.tsx';
 
 const LONGEST_NAME = 15;
 
 interface PetPurchaseBarProps {
+  readonly typeName: string;
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly controls: CatalogueControls;
@@ -36,16 +38,20 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
     }),
   );
   return (
-    <PurchaseFooter
-      purchase={purchase}
-      notice={notice()}
-      price={props.offer}
-      canStart={name() !== ''}
-      locateImage={locateImage}
-      onStart={() => checkPetName(name())}
-      onConfirm={() => purchase.confirm({ quantity: 1, request: `${name()}\n${props.appearance}` })}
-    >
-      <TextField type="text" label="Name of your pet" longestText={LONGEST_NAME} text={name()} onInput={rename} />
-    </PurchaseFooter>
+    <>
+      <label class={styles['name']}>
+        Name your {props.typeName.toLowerCase()}:
+        <TextField type="text" label="Name of your pet" longestText={LONGEST_NAME} text={name()} onInput={rename} />
+      </label>
+      <PurchaseFooter
+        purchase={purchase}
+        notice={notice()}
+        canStart={name() !== ''}
+        isStretched
+        locateImage={locateImage}
+        onStart={() => checkPetName(name())}
+        onConfirm={() => purchase.confirm({ quantity: 1, request: `${name()}\n${props.appearance}` })}
+      />
+    </>
   );
 };
