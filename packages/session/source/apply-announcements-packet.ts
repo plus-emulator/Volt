@@ -7,7 +7,7 @@ import type {
   Room,
   WiredRewardResult,
 } from '@volt/world';
-import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
+import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 
 export interface AnnouncementsWorld {

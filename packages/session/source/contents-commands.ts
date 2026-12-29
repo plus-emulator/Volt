@@ -16,12 +16,11 @@ import {
   encodeWriteNote,
 } from '@volt/protocol';
 import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent, VideoScreen } from '@volt/world';
-import { SURFACES_COVERAGE } from './apply-contents-packet.ts';
 import type { HotelWorld } from './hotel-world.ts';
+import { EVERYTHING_COVERAGE, SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
 
-const EVERYTHING_COVERAGE = 1;
 const COLOR_DIGITS = 6;
 const EVERY_OWNER = -1;
 const NEXT_VIDEO = 1;

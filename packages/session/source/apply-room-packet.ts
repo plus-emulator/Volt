@@ -9,6 +9,7 @@ import {
   type RoomRefusal,
   StackingMap,
 } from '@volt/world';
+import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
@@ -18,7 +19,6 @@ import { readSpeech } from './read-speech.ts';
 const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
-export const PLACEMENT_TOPIC = 'furni_placement_error';
 const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.cant_set_item}': 'blocked',
   '${room.error.cant_set_not_owner}': 'forbidden',

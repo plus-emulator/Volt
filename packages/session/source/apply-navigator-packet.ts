@@ -2,8 +2,7 @@ import type { RoomListing as ListingEntry } from '@volt/protocol';
 import type { Navigator, RoomListing, SectionExtent } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 import { ACCESS_BY_NUMBER, TRADE_POLICIES } from './room-policy-numbers.ts';
-
-export const PICTURE_VIEW = 1;
+import { PICTURE_VIEW } from './section-views.ts';
 
 const SECTION_EXTENTS: readonly SectionExtent[] = ['complete', 'shortened', 'expanded'];
 

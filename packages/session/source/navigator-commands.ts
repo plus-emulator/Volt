@@ -17,11 +17,9 @@ import {
   encodeUnfoldSection,
 } from '@volt/protocol';
 import { type Navigator, type NewRoom, type RoomSearch, splitRoomQuery } from '@volt/world';
-import { PICTURE_VIEW } from './apply-navigator-packet.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
-
-const LIST_VIEW = 0;
+import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
 export class NavigatorCommands {
   readonly #navigator: Navigator;

@@ -1,8 +1,8 @@
 import type { FurnitureContents, FurnitureReference, MoodLightPreset, WorkbenchContent } from '@volt/world';
+import { SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import { createApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
-export const SURFACES_COVERAGE = 2;
 const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
 const DEFAULT_NOTE_COLOR = 'FFFF33';
 const UNKNOWN_FURNITURE = 0;
