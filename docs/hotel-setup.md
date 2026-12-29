@@ -71,3 +71,55 @@ To put the page on a hotel's website, serve `tools/benchmark/dist` from the same
 - The display rate is measured once, before the first room. Frames also count as dropped when a display lowers its rate to save power.
 - The first run downloads the art, so its rooms open later than in the next run.
 - The panels of the client are not part of the page.
+
+## 7. Tell browsers what the page may load
+
+A Content-Security-Policy limits the damage of a fault in the client or in a plugin, and keeps the pictures of strangers out. Send this header with `index.html` only, on one line:
+
+```
+Content-Security-Policy:
+  default-src 'none';
+  script-src 'self' <hashes>;
+  style-src 'self';
+  img-src 'self' data:;
+  font-src 'self';
+  connect-src 'self';
+  media-src 'self';
+  worker-src 'self';
+  frame-src https://www.youtube-nocookie.com;
+  base-uri 'none';
+  form-action 'none';
+  frame-ancestors 'self'
+```
+
+`<hashes>` allows the two scripts inside `index.html`. They change with a build, so print them again after each one. The web server must not rewrite the page.
+
+```
+node -e "const { createHash } = require('node:crypto'); const page = require('node:fs').readFileSync('apps/hotel/dist/index.html', 'utf8'); console.log([...page.matchAll(/<script(?: type=.importmap.)?>([^]*?)<\/script>/g)].map(([, code]) => '\'sha256-' + createHash('sha256').update(code).digest('base64') + '\'').join(' '))"
+```
+
+Add what your hotel keeps elsewhere:
+
+| What                                           | Add it to                                                               |
+| ---------------------------------------------- | ----------------------------------------------------------------------- |
+| `socketUrl` on another host                    | `connect-src`, as `wss://<host>`                                        |
+| `assetUrl` on another host                     | `connect-src`, `img-src`, `style-src` and `media-src`                   |
+| Icons and images on another host               | `img-src` and `connect-src`                                             |
+| Sounds and songs on another host               | `media-src` and `connect-src`                                           |
+| Plugins on another host                        | `script-src`, `style-src`, `img-src` and `connect-src`                  |
+| Themes on another host                         | `style-src`, and `img-src` for their pictures                           |
+| Hosts of billboard pictures                    | `img-src`                                                               |
+| The plugin HabboRetros                         | `frame-src 'self' https://habboretros.com`, next to the YouTube address |
+| A website on another host that frames the page | `frame-ancestors`                                                       |
+
+`data:` stays, because the packed stylesheets hold small pictures. `require-trusted-types-for 'script'` is not possible: Solid makes its elements from HTML text, and the client then does not start.
+
+### Pictures from other websites
+
+A billboard loads its picture from the address that a member of staff gave it. The host of that picture sees the IP address of every player in the room, and can change the picture later. The emulator allows every host until you name some. List them, separated by commas, in the row `room.background.allowed_hosts` of the table `server_settings`, and put the same hosts in `img-src`. The hosts must send `Access-Control-Allow-Origin`.
+
+The client does not draw a picture file of more than 16 million pixels. The billboards of one room share 8 million drawn pixels, which is four pictures of 1920 by 1080. A picture that no longer fits is left out.
+
+### The ticket
+
+The client takes the ticket out of the address as soon as it has read it. The first request still carries it, so keep `sso` out of the access logs and let tickets expire soon.
