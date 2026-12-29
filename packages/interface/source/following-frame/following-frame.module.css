@@ -7,7 +7,7 @@
     padding-block-start: var(--edge-top);
     pointer-events: none;
 
-    &:has(> nav) {
+    &:has(> nav, > section) {
       z-index: 1;
     }
   }
