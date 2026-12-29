@@ -1,18 +1,29 @@
 @layer components {
+  .engraving {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    justify-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 23.0625rem;
+    min-block-size: 10.75rem;
+    max-inline-size: 100%;
+    padding: 0.4375rem 1.1875rem 0.75rem;
+  }
+
   .friends {
     display: flex;
-    justify-content: space-around;
-    padding-block: 0.5rem;
-    background: var(--color-field-hovered);
-    text-align: center;
+    align-items: end;
+    gap: 0.0625rem;
   }
 
-  .friend {
+  .names {
     display: grid;
-    justify-items: center;
-  }
+    grid-template-columns: 1fr 1fr;
+    justify-self: stretch;
 
-  .date {
-    text-align: center;
+    & > :last-child {
+      text-align: end;
+    }
   }
 }
