@@ -15,8 +15,10 @@ export interface VoteFlow {
 
 const LINK_MILLISECONDS = 480_000;
 
+const isSecureAddress = (url: string): boolean => URL.canParse(url) && new URL(url).protocol === 'https:';
+
 const readLink = (answer: LinkAnswer | undefined): VoteView => {
-  if (answer?.ok) return { kind: 'page', url: answer.url };
+  if (answer?.ok && isSecureAddress(answer.url)) return { kind: 'page', url: answer.url };
   return { kind: 'problem', code: answer?.error === 'not_configured' ? 'NotConfigured' : 'link_failed' };
 };
 

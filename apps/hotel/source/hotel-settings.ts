@@ -17,6 +17,12 @@ export interface HotelSettings {
 const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
 const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'habboPagesUrl'];
+const WEB_PROTOCOLS = new Set(['http:', 'https:']);
+
+const isWebPath = (value: unknown): boolean =>
+  typeof value === 'string' &&
+  URL.canParse(value, location.href) &&
+  WEB_PROTOCOLS.has(new URL(value, location.href).protocol);
 
 const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
   typeof value === 'object' &&
@@ -36,7 +42,8 @@ const isTheme = (value: unknown): value is Theme =>
 
 const hasTexts = (settings: ReadonlyMap<string, unknown>): boolean =>
   SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
-  OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name)));
+  OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name))) &&
+  (settings.get('logoutUrl') === undefined || isWebPath(settings.get('logoutUrl')));
 
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;
