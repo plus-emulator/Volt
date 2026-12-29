@@ -50,7 +50,9 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
         </Show>
       </div>
       <div class={styles['buttons']}>
-        <PushButton onPress={props.onCreate}>Create a room</PushButton>
+        <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
+          Create a room
+        </button>
         <Show when={homeRoomId() > 0}>
           <PushButton onPress={() => enterRoom(homeRoomId())}>Go home</PushButton>
         </Show>

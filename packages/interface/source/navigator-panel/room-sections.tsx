@@ -1,5 +1,5 @@
 import type { RoomSection } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
 import { RoomRow } from './room-row.tsx';
 import styles from './room-sections.module.css';
 
@@ -23,10 +23,8 @@ export const RoomSections = (props: RoomSectionsProps) => {
   return (
     <For each={findFilledSections()} fallback={<p>No rooms found.</p>}>
       {(section) => (
-        <section>
-          <Show when={section.title || TITLES_BY_CODE[section.code]}>
-            {(title) => <h3 class={styles['title']}>{title()}</h3>}
-          </Show>
+        <details class={styles['section']} open>
+          <summary class={styles['title']}>{section.title || TITLES_BY_CODE[section.code] || 'Rooms'}</summary>
           <ul class={styles['rooms']}>
             <For each={section.rooms}>
               {(listing) => (
@@ -40,7 +38,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
               )}
             </For>
           </ul>
-        </section>
+        </details>
       )}
     </For>
   );

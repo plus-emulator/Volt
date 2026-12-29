@@ -83,6 +83,13 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'staff', sheet: 'me_menu_me_guide' },
   { name: 'room', sheet: 'roomtools_gear' },
   { name: 'settings', sheet: 'pursearea_settings_icon' },
+  { name: 'fold', sheet: 'newnavigator_button_category_collapse' },
+  { name: 'unfold', sheet: 'newnavigator_button_category_expand' },
+  { name: 'visitors', sheet: 'newnavigator_icon_usercount' },
+  { name: 'doorbell', sheet: 'newnavigator_doormode_doorbell_small' },
+  { name: 'password', sheet: 'newnavigator_doormode_password_small' },
+  { name: 'hidden', sheet: 'newnavigator_doormode_invisible_small' },
+  { name: 'create-room', sheet: 'newnavigator_create_room' },
   { name: 'habbicon-picker', sheet: 'icon_habbicon_fav' },
   { name: 'bubble-picker', sheet: 'common_chat_styles' },
 ];

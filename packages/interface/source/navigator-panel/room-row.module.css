@@ -4,7 +4,7 @@
     align-items: center;
     gap: 0.5rem;
     inline-size: 100%;
-    min-block-size: 2.75rem;
+    min-block-size: max(1.5rem, var(--size-control));
     padding-inline: 0.5rem;
     border: 0;
     border-radius: 0.25rem;
@@ -25,11 +25,32 @@
   }
 
   .players {
-    min-inline-size: 3.5rem;
-    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    box-sizing: border-box;
+    min-inline-size: 2.5rem;
+    block-size: 1.125rem;
+    padding-inline: 0.1875rem;
+    border-radius: 0.1875rem;
+    background: #cbcac1;
+    color: var(--color-text-on-backdrop);
+    font-weight: bold;
 
-    &[data-occupied] {
-      font-weight: bold;
+    &::before {
+      content: var(--icon-visitors, "");
+    }
+
+    &[data-crowd="quiet"] {
+      background: #63b162;
+    }
+
+    &[data-crowd="busy"] {
+      background: #ffb11b;
+    }
+
+    &[data-crowd="nearlyFull"] {
+      background: #c2332c;
     }
   }
 
