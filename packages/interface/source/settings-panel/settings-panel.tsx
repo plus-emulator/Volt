@@ -10,6 +10,7 @@ import type { PreferenceControls } from '../preference-controls.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { SettingsGroup } from './settings-group.tsx';
 import { ChatSettings } from './chat-settings.tsx';
+import { ScreenWarningField } from './screen-warning-field.tsx';
 import { ThemeField } from './theme-field.tsx';
 import { VolumeFields } from './volume-fields.tsx';
 
@@ -52,6 +53,7 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
             onChange={(isMoving) => keepCameraStill(!isMoving)}
           />
           <CheckField title="Walk with the arrow keys" isChecked={arrowWalking.isOn()} onChange={arrowWalking.turn} />
+          <ScreenWarningField controls={props.controls} />
         </SettingsGroup>
         <SettingsGroup title="Friends">
           <SelectField

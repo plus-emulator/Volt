@@ -1269,6 +1269,9 @@ export const encodeRequestDiscs = (): Uint8Array<ArrayBuffer> => new PacketWrite
 
 export const encodeRequestCurrentSong = (): Uint8Array<ArrayBuffer> => new PacketWriter(2384).finish();
 
+export const encodeChangeInterfaceFlags = (packet: { readonly flags: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3451).writeInteger(packet.flags).finish();
+
 export const encodeChooseOnlineNotice = (packet: { readonly choice: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3054).writeInteger(packet.choice).finish();
 

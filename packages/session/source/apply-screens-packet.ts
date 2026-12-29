@@ -4,6 +4,7 @@ import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 const REFUSED_INPUT = 2;
 
 const SCREEN_PACKET_APPLIERS: PacketAppliers<WiredScreens> = {
+  wiredEnvironmentChanged: (screens, { hasScreens }) => screens.expectScreens(hasScreens),
   screenShown: (screens, { screen }) => screens.show(screen),
   screenClosed: (screens, { furnitureId }) => screens.close(furnitureId),
   screenInputAnswered: (screens, { furnitureId, result }) => {

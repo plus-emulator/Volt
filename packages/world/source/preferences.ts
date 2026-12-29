@@ -36,7 +36,10 @@ export interface WiredPreferences {
   readonly wiredStyle: string;
 }
 
+const SILENT_SCREENS_FLAG = 4;
+
 export class Preferences {
+  #interfaceFlags = 0;
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
@@ -83,6 +86,14 @@ export class Preferences {
     return this.#bubbleStyle;
   }
 
+  get interfaceFlags(): number {
+    return this.#interfaceFlags;
+  }
+
+  get isWarningAboutScreens(): boolean {
+    return (this.#interfaceFlags & SILENT_SCREENS_FLAG) === 0;
+  }
+
   get wired(): WiredPreferences {
     return this.#wired;
   }
@@ -125,6 +136,16 @@ export class Preferences {
   chooseBubbleStyle(bubbleStyle: number): void {
     this.#bubbleStyle = bubbleStyle;
     this.#announce();
+  }
+
+  changeInterfaceFlags(flags: number): void {
+    this.#interfaceFlags = flags;
+    this.#announce();
+  }
+
+  warnAboutScreens(isWarning: boolean): void {
+    const otherFlags = this.#interfaceFlags & ~SILENT_SCREENS_FLAG;
+    this.changeInterfaceFlags(isWarning ? otherFlags : otherFlags | SILENT_SCREENS_FLAG);
   }
 
   changeWired(wired: WiredPreferences): void {

@@ -1,5 +1,6 @@
 import {
   encodeChangeChatDisplay,
+  encodeChangeInterfaceFlags,
   encodeChangeVolumes,
   encodeChangeWiredPreferences,
   encodeChooseBubbleStyle,
@@ -74,6 +75,11 @@ export class PreferenceCommands {
     const wired = { ...this.preferences.wired, isWiredPlayTest };
     this.preferences.changeWired(wired);
     this.#send(encodeChangeWiredPreferences(wired));
+  };
+
+  readonly warnAboutScreens = (isWarning: boolean): void => {
+    this.preferences.warnAboutScreens(isWarning);
+    this.#send(encodeChangeInterfaceFlags({ flags: this.preferences.interfaceFlags }));
   };
 
   readonly ignoreInvitations = (isIgnoring: boolean): void => {

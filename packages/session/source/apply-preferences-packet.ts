@@ -12,6 +12,7 @@ const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
       music: musicVolume,
       wired: wiredVolume < 0 ? furnitureVolume : wiredVolume,
     });
+    preferences.changeInterfaceFlags(packet.interfaceFlags);
     preferences.keepCameraStill(packet.isCameraStill);
     preferences.ignoreInvitations(isIgnoringInvitations);
     preferences.chooseOnlineNotice(ONLINE_NOTICES[onlineNotice] ?? 'everyone');

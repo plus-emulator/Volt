@@ -2,21 +2,18 @@ import { lazy, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
+import { OpenScreens, type OpenScreensProps } from './open-screens.tsx';
 
 const CinematicStage = lazy(() => import('../cinematic-stage/cinematic-stage.tsx'), { export: 'CinematicStage' });
 const FurnitureLabels = lazy(() => import('../furniture-labels/furniture-labels.tsx'), { export: 'FurnitureLabels' });
 const HolderMenu = lazy(() => import('../holder-menu/holder-menu.tsx'), { export: 'HolderMenu' });
 const LinkPanel = lazy(() => import('../link-panel/link-panel.tsx'), { export: 'LinkPanel' });
 const RankingBoards = lazy(() => import('../ranking-boards/ranking-boards.tsx'), { export: 'RankingBoards' });
-const ScreenSetupPanel = lazy(() => import('../screen-setup-panel/screen-setup-panel.tsx'), {
-  export: 'ScreenSetupPanel',
-});
-const WiredScreens = lazy(() => import('../wired-screens/wired-screens.tsx'), { export: 'WiredScreens' });
 const VariablePictures = lazy(() => import('../variable-pictures/variable-pictures.tsx'), {
   export: 'VariablePictures',
 });
 
-interface OpenWiredRoomProps extends RoomControls {
+interface OpenWiredRoomProps extends RoomControls, OpenScreensProps {
   readonly navigation: NavigatorControls;
 }
 
@@ -27,8 +24,6 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
   const hasRankings = followSource(props.wiredRoom.state.rankings, ({ shown }) => shown.length > 0);
   const link = followSource(props.wiredRoom.state.links, ({ open }) => open);
   const menu = followSource(props.wiredRoom.state.clicks, (clicks) => clicks.menu);
-  const hasScreens = followSource(props.wiredRoom.state.screens, ({ shown }) => shown.length > 0);
-  const setup = followSource(props.wiredRoom.state.screens, (screens) => screens.setup);
   return (
     <Loading>
       <Show when={hasCinematic()}>
@@ -44,9 +39,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
         <FurnitureLabels {...props} />
       </Show>
       <Show when={menu()}>{(shown) => <HolderMenu menu={shown()} controls={props.wiredRoom} view={props.view} />}</Show>
-      <Show when={hasScreens()}>
-        <WiredScreens state={props.wiredRoom.state.screens} controls={props.wiredRoom.screens} />
-      </Show>
+      <OpenScreens {...props} />
       <Show when={link()}>
         {(open) => (
           <LinkPanel
@@ -54,15 +47,6 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
             links={props.wiredRoom.state.links}
             controls={props.wiredRoom.links}
             onVisit={props.navigation.enterRoom}
-          />
-        )}
-      </Show>
-      <Show when={setup()}>
-        {(opened) => (
-          <ScreenSetupPanel
-            setup={opened()}
-            controls={props.wiredRoom.screens}
-            onClose={props.wiredRoom.state.screens.closeSetup}
           />
         )}
       </Show>

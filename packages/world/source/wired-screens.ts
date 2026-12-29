@@ -44,6 +44,8 @@ export class WiredScreens {
   readonly #listeners = new Set<() => void>();
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
+  #isExpectingScreens = false;
+  #isWarningUnderstood = false;
 
   constructor(room: Room) {
     room.subscribe(({ kind }) => {
@@ -57,6 +59,11 @@ export class WiredScreens {
     return this.#shown;
   }
 
+  get needsWarning(): boolean {
+    if (this.#isWarningUnderstood) return false;
+    return this.#isExpectingScreens || this.#shown.some(({ content }) => content.kind !== 'keyboard');
+  }
+
   get setup(): ScreenSetup | undefined {
     return this.#setup;
   }
@@ -65,6 +72,16 @@ export class WiredScreens {
     this.#listeners.add(listener);
     return () => this.#listeners.delete(listener);
   }
+
+  expectScreens(isExpecting: boolean): void {
+    this.#isExpectingScreens = isExpecting;
+    this.#notify();
+  }
+
+  readonly understandWarning = (): void => {
+    this.#isWarningUnderstood = true;
+    this.#notify();
+  };
 
   show(screen: WiredScreen): void {
     this.#shown = [...this.#omit(screen.furnitureId), screen];

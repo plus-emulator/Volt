@@ -5470,6 +5470,12 @@
       "header": 2384,
       "fields": {}
     },
+    "changeInterfaceFlags": {
+      "header": 3451,
+      "fields": {
+        "flags": "integer"
+      }
+    },
     "chooseOnlineNotice": {
       "header": 3054,
       "fields": {
