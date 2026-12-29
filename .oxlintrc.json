@@ -86,6 +86,10 @@
       "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
     },
     {
+      "files": ["tools/plugin-builder/source/message-contract.ts"],
+      "rules": { "code-rules/boolean-name-prefix": "off" }
+    },
+    {
       "files": ["*.config.{js,ts}", "tools/code-rules/source/lint-plugin.ts"],
       "rules": { "import/no-default-export": "off" }
     },

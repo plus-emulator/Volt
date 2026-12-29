@@ -18,14 +18,14 @@ export interface OpenScreensProps {
 export const OpenScreens = (props: OpenScreensProps) => {
   const hasScreens = followSource(props.wiredRoom.state.screens, ({ shown }) => shown.length > 0);
   const isWarning = followSource(props.preferences.preferences, (preferences) => preferences.isWarningAboutScreens);
-  const needsWarning = followSource(props.wiredRoom.state.screens, (screens) => screens.needsWarning);
+  const isWarningNeeded = followSource(props.wiredRoom.state.screens, (screens) => screens.isWarningNeeded);
   const setup = followSource(props.wiredRoom.state.screens, (screens) => screens.setup);
   return (
     <>
       <LoadedPanel when={hasScreens()}>
         <WiredScreens state={props.wiredRoom.state.screens} controls={props.wiredRoom.screens} />
       </LoadedPanel>
-      <LoadedPanel when={isWarning() && needsWarning()}>
+      <LoadedPanel when={isWarning() && isWarningNeeded()}>
         <ScreenWarning onUnderstand={props.wiredRoom.state.screens.understandWarning} />
       </LoadedPanel>
       <LoadedPanel when={setup()}>

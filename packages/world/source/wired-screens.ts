@@ -44,14 +44,14 @@ const NO_PROBLEM = 0;
 export class WiredScreens extends Subscribable {
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
-  #needsWarning = false;
+  #isWarningNeeded = false;
   #isWarningUnderstood = false;
 
   constructor(room: Room) {
     super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      if (this.#needsWarning) this.#withdrawWarning();
+      if (this.#isWarningNeeded) this.#withdrawWarning();
       if (this.#shown.length === 0 && !this.#setup) return;
       this.#shown = [];
       this.closeSetup();
@@ -62,8 +62,8 @@ export class WiredScreens extends Subscribable {
     return this.#shown;
   }
 
-  get needsWarning(): boolean {
-    return this.#needsWarning;
+  get isWarningNeeded(): boolean {
+    return this.#isWarningNeeded;
   }
 
   get setup(): ScreenSetup | undefined {
@@ -77,7 +77,7 @@ export class WiredScreens extends Subscribable {
 
   readonly understandWarning = (): void => {
     this.#isWarningUnderstood = true;
-    this.#needsWarning = false;
+    this.#isWarningNeeded = false;
     this.announce();
   };
 
@@ -110,11 +110,11 @@ export class WiredScreens extends Subscribable {
   readonly closeSetup = (): void => this.#changeSetup(undefined);
 
   #requestWarning(): void {
-    if (!this.#isWarningUnderstood) this.#needsWarning = true;
+    if (!this.#isWarningUnderstood) this.#isWarningNeeded = true;
   }
 
   #withdrawWarning(): void {
-    this.#needsWarning = false;
+    this.#isWarningNeeded = false;
     this.announce();
   }
 

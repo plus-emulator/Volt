@@ -2,15 +2,26 @@ import { defineRule, type ESTree } from '@oxlint/plugins';
 
 const BOOLEAN_NAME = /^_?(?:(?:is|has|can)(?=[A-Z\d])|(?:IS|HAS|CAN)_)/;
 const BOOLEAN_OPERATORS = new Set(['==', '!=', '===', '!==', '<', '<=', '>', '>=', 'in', 'instanceof']);
+const BOOLEAN_TYPES = new Set(['TSBooleanKeyword', 'TSTypePredicate']);
+const EMPTY_TYPES = new Set(['TSNullKeyword', 'TSUndefinedKeyword']);
 
 const isBooleanExpression = (expression: ESTree.Expression): boolean => {
   if (expression.type === 'Literal') return typeof expression.value === 'boolean';
   if (expression.type === 'UnaryExpression') return expression.operator === '!';
+  if (expression.type === 'LogicalExpression') {
+    return isBooleanExpression(expression.left) && isBooleanExpression(expression.right);
+  }
   return expression.type === 'BinaryExpression' && BOOLEAN_OPERATORS.has(expression.operator);
 };
 
+const isBooleanType = (type: ESTree.TSType | undefined): boolean => {
+  const types = type?.type === 'TSUnionType' ? type.types : [type];
+  const valueTypes = types.filter((part) => part && !EMPTY_TYPES.has(part.type));
+  return valueTypes.length > 0 && valueTypes.every((part) => part && BOOLEAN_TYPES.has(part.type));
+};
+
 const isBooleanAnnotation = (annotation: ESTree.TSTypeAnnotation | null | undefined): boolean =>
-  annotation?.typeAnnotation.type === 'TSBooleanKeyword';
+  isBooleanType(annotation?.typeAnnotation);
 
 const isBooleanFunction = (expression: ESTree.Expression): boolean => {
   if (expression.type !== 'ArrowFunctionExpression' && expression.type !== 'FunctionExpression') return false;
@@ -27,7 +38,8 @@ const isBooleanSignal = (expression: ESTree.Expression): boolean => {
 export const booleanNamePrefix = defineRule({
   create(context) {
     const checkName = (node: ESTree.Node | null | undefined): void => {
-      if (node?.type !== 'Identifier' || BOOLEAN_NAME.test(node.name)) return;
+      if (node?.type !== 'Identifier' && node?.type !== 'PrivateIdentifier') return;
+      if (BOOLEAN_NAME.test(node.name)) return;
       context.report({ node, message: `Boolean "${node.name}" must start with is, has or can.` });
     };
 
@@ -44,8 +56,14 @@ export const booleanNamePrefix = defineRule({
       FunctionDeclaration({ id, returnType }) {
         if (isBooleanAnnotation(returnType)) checkName(id);
       },
-      PropertyDefinition({ key, typeAnnotation }) {
-        if (isBooleanAnnotation(typeAnnotation)) checkName(key);
+      AssignmentPattern({ left, right }) {
+        if (isBooleanExpression(right)) checkName(left);
+      },
+      MethodDefinition({ key, kind, value }) {
+        if (kind === 'get' && isBooleanAnnotation(value.returnType)) checkName(key);
+      },
+      PropertyDefinition({ key, typeAnnotation, value }) {
+        if (isBooleanAnnotation(typeAnnotation) || (value && isBooleanExpression(value))) checkName(key);
       },
       TSPropertySignature({ key, typeAnnotation }) {
         if (isBooleanAnnotation(typeAnnotation)) checkName(key);
