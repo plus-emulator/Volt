@@ -1,5 +1,5 @@
 import type { Player } from '@volt/world';
-import { createUniqueId, type Element as SolidElement } from 'solid-js';
+import { createUniqueId, type Element as SolidElement, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -16,7 +16,7 @@ export const MeMenu = (props: MeMenuProps) => {
   const menuId = createUniqueId();
   const openerId = createUniqueId();
   const countId = createUniqueId();
-  const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
+  const figure = followSource(props.player, ({ details }) => details?.figure);
   return (
     <>
       <button
@@ -30,7 +30,9 @@ export const MeMenu = (props: MeMenuProps) => {
         popovertarget={menuId}
       >
         <span class={styles['portrait']}>
-          <PlayerFace figure={figure()} loadPortrait={props.loadPortrait} />
+          <Show when={figure()}>
+            {(ownFigure) => <PlayerFace figure={ownFigure()} loadPortrait={props.loadPortrait} />}
+          </Show>
         </span>
         <span id={countId} class={styles['count']}>
           {props.count}
