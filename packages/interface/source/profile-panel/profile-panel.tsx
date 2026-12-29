@@ -1,4 +1,5 @@
 import type { PlayerProfile } from '@volt/world';
+import { Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -19,9 +20,17 @@ interface ProfilePanelProps {
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
   const isOwnProfile = followSource(props.people.player, ({ details }) => details?.id === props.shown.accountId);
+  const isBlocked = followSource(props.people.safety.blockList, ({ blockedIds }) =>
+    blockedIds.has(props.shown.accountId),
+  );
   return (
     <Panel title="User Profile" onClose={() => props.people.profile.profile.close()}>
       <div class={styles['profile']}>
+        <Show when={isBlocked()}>
+          <p class={styles['blocked']}>
+            You blocked this player. They cannot enter your rooms, send you gifts or friend requests, or trade with you.
+          </p>
+        </Show>
         <div class={styles['person']}>
           <section class={styles['self']}>
             <ProfileIdentity
