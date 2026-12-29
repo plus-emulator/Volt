@@ -25,6 +25,8 @@
   }
 
   .frame {
+    --color-placeholder: #5a6066;
+
     box-sizing: border-box;
     flex: 1;
     display: flex;
