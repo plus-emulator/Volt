@@ -100,4 +100,4 @@ export const createFurnitureFinder = (names: FurnitureNames): FurnitureFinder =>
 };
 
 export const nameFurnitureIcon = (className: string, state = ''): string =>
-  `${className === POSTER_CLASS ? `${POSTER_CLASS}${state}` : className.replace('*', '_')}_icon.png`;
+  `${className === POSTER_CLASS ? `${POSTER_CLASS}${state.replaceAll(/\W/g, '')}` : className.replace('*', '_')}_icon.png`;
