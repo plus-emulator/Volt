@@ -2,7 +2,7 @@ import { spanTiles, type Tile, type TileArea } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface TileCursorOptions {
-  readonly firstTile: Tile;
+  readonly firstTile: Accessor<Tile>;
   readonly tilesPerSide: Accessor<number>;
   readonly onPaint: (area: TileArea) => void;
 }
@@ -12,6 +12,11 @@ interface TileCursor {
   readonly tile: Accessor<Tile>;
   readonly place: (tileNumber: number) => void;
   readonly takeKey: (event: KeyboardEvent) => void;
+}
+
+interface TileSpan {
+  readonly start: Tile;
+  readonly end: Tile;
 }
 
 const STEPS: Readonly<Record<string, Tile>> = {
@@ -25,7 +30,8 @@ const PAINT_KEYS: ReadonlySet<string> = new Set([' ', 'Enter']);
 const hasShortcut = ({ altKey, ctrlKey, metaKey }: KeyboardEvent): boolean => altKey || ctrlKey || metaKey;
 
 export const createTileCursor = ({ firstTile, onPaint, tilesPerSide }: TileCursorOptions): TileCursor => {
-  const [span, setSpan] = createSignal({ start: firstTile, end: firstTile });
+  const [chosenSpan, setSpan] = createSignal<TileSpan | undefined>(undefined);
+  const span = (): TileSpan => chosenSpan() ?? { start: firstTile(), end: firstTile() };
   const fit = ({ x, y }: Tile): Tile => {
     const last = tilesPerSide() - 1;
     return { x: Math.min(last, Math.max(0, x)), y: Math.min(last, Math.max(0, y)) };

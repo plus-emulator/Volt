@@ -24,7 +24,7 @@ export const FloorMapField = (props: FloorMapFieldProps) => {
     return Math.min(LONGEST_FLOOR, Math.ceil(longestSide / GROWTH_STEP) * GROWTH_STEP);
   });
   const cursor = createTileCursor({
-    firstTile: props.draft.entryTile,
+    firstTile: () => props.draft.entryTile,
     tilesPerSide,
     onPaint: (area) => props.onPaint(area),
   });
