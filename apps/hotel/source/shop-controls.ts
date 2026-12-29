@@ -1,19 +1,21 @@
-import type { CompanionControls, GroupControls, HotelControls } from '@volt/interface';
+import type { BadgeControls, CompanionControls, GroupControls, HotelControls } from '@volt/interface';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { createWarehouseControls } from './warehouse-controls.ts';
 
 interface ShopSurroundings {
+  readonly badges: BadgeControls;
   readonly groups: GroupControls;
   readonly loadPetNames: CompanionControls['loadPetNames'];
 }
 
 export const createShopControls = (
   { artSources, contributions, loadDescriber, session, settings, stage, world }: ControlSources,
-  { groups, loadPetNames }: ShopSurroundings,
+  { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'shop' | 'warehouse'> => {
   const shop = createCatalogueControls({
     ...world,
+    badges,
     groups,
     session,
     artSources,

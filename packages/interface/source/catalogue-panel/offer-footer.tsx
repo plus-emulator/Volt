@@ -5,7 +5,7 @@ import type { GroupChoice } from './choose-group.ts';
 import { PlacementBar } from './placement-bar.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
 
-const UNSOLD_LAYOUTS = new Set(['badge_display', 'guild_forum', 'recolorable_furniture', 'roomads']);
+const UNSOLD_LAYOUTS = new Set(['guild_forum', 'roomads']);
 
 interface OfferFooterProps {
   readonly page: CataloguePage;

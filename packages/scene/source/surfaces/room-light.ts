@@ -1,10 +1,11 @@
-import { type MoodLightPreset, readMoodLight, type Room, type RoomChange } from '@volt/world';
+import { type Backdrop, mixTone, type MoodLightPreset, readMoodLight, type Room, type RoomChange } from '@volt/world';
 import type { RoomSurfaces } from './build-surfaces.ts';
 import { shade, type Surface } from './surface.ts';
 
 interface LightColors {
   readonly surfaces: number;
   readonly everything: number;
+  readonly backdrop: number;
 }
 
 interface LitSurfaces {
@@ -16,7 +17,8 @@ interface LitSurfaces {
 const FADE_MILLISECONDS = 1500;
 const FULL_CHANNEL = 0xff;
 const WHITE = 0xffffff;
-const DAYLIGHT: LightColors = { surfaces: WHITE, everything: WHITE };
+const BLACK = 0x000000;
+const DAYLIGHT: LightColors = { surfaces: WHITE, everything: WHITE, backdrop: BLACK };
 const CHANNEL_SHIFTS = [16, 8, 0];
 
 const mapChannels = (color: number, change: (channel: number, shift: number) => number): number =>
@@ -34,7 +36,7 @@ const changeLightness = (color: number, lightness: number): number => {
 const mixColors = (first: number, second: number, share: number): number =>
   mapChannels(first, (channel, shift) => channel + (((second >> shift) & 0xff) - channel) * share);
 
-const castLight = ({ color, intensity, isForSurfacesOnly }: MoodLightPreset): LightColors => {
+const castLight = ({ color, intensity, isForSurfacesOnly }: MoodLightPreset): Omit<LightColors, 'backdrop'> => {
   const light = changeLightness(color, intensity);
   return isForSurfacesOnly ? { surfaces: light, everything: WHITE } : { surfaces: WHITE, everything: light };
 };
@@ -47,8 +49,12 @@ const findMoodLight = (room: Room): MoodLightPreset | undefined => {
   return undefined;
 };
 
+const isSameLight = (first: LightColors, second: LightColors): boolean =>
+  first.surfaces === second.surfaces && first.everything === second.everything && first.backdrop === second.backdrop;
+
 export class RoomLight {
   readonly #room: Room;
+  readonly #findBackdrop: () => Backdrop | undefined;
   #preview: MoodLightPreset | undefined;
   #isOutdated = false;
   #start = DAYLIGHT;
@@ -57,12 +63,17 @@ export class RoomLight {
   #changedAt = Number.NEGATIVE_INFINITY;
   #litSurfaces: LitSurfaces | undefined;
 
-  constructor(room: Room) {
+  constructor(room: Room, findBackdrop: () => Backdrop | undefined) {
     this.#room = room;
+    this.#findBackdrop = findBackdrop;
   }
 
   get color(): number {
     return this.#colors.everything;
+  }
+
+  get backdrop(): number {
+    return this.#colors.backdrop;
   }
 
   get nextChangeAt(): number {
@@ -71,11 +82,15 @@ export class RoomLight {
 
   show(preview: MoodLightPreset | undefined): void {
     this.#preview = preview;
+    this.lookAgain();
+  }
+
+  lookAgain(): void {
     this.#isOutdated = true;
   }
 
   follow(change: RoomChange): void {
-    if (change.kind === 'furniture' && change.furniture.kind === 'wall') this.#isOutdated = true;
+    if (change.kind === 'furniture') this.lookAgain();
     if (change.kind !== 'cleared') return;
     this.#preview = undefined;
     this.#target = DAYLIGHT;
@@ -92,6 +107,7 @@ export class RoomLight {
         : {
             surfaces: mixColors(this.#start.surfaces, this.#target.surfaces, share),
             everything: mixColors(this.#start.everything, this.#target.everything, share),
+            backdrop: mixColors(this.#start.backdrop, this.#target.backdrop, share),
           };
     return true;
   }
@@ -108,8 +124,13 @@ export class RoomLight {
 
   #aim(preset: MoodLightPreset | undefined, now: number): void {
     this.#isOutdated = false;
-    const target = preset ? castLight(preset) : DAYLIGHT;
-    if (target.surfaces === this.#target.surfaces && target.everything === this.#target.everything) return;
+    const backdrop = this.#findBackdrop();
+    const target = {
+      ...DAYLIGHT,
+      ...(preset && castLight(preset)),
+      ...(backdrop?.isOn && { backdrop: mixTone(backdrop.tone) }),
+    };
+    if (isSameLight(target, this.#target)) return;
     this.#start = this.#colors;
     this.#target = target;
     this.#changedAt = now;

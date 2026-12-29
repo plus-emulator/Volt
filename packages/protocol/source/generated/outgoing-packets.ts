@@ -739,3 +739,167 @@ export const encodeInviteFriendToGroup = (packet: {
 
 export const encodeInviteAvatarToGroup = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(4).writeInteger(packet.accountId).finish();
+
+export const encodeChangeStackHeight = (packet: {
+  readonly furnitureId: number;
+  readonly height: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2673).writeInteger(packet.furnitureId).writeInteger(packet.height).finish();
+
+export const encodeChangeWalkHeight = (packet: {
+  readonly furnitureId: number;
+  readonly height: number;
+  readonly canWalkUnder: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2673)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.height)
+    .writeBoolean(packet.canWalkUnder)
+    .finish();
+
+export const encodeNudgeStackHeight = (packet: {
+  readonly furnitureId: number;
+  readonly isDown: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3218).writeInteger(packet.furnitureId).writeBoolean(packet.isDown).finish();
+
+export const encodeDressMannequin = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3121).writeInteger(packet.furnitureId).finish();
+
+export const encodeNameMannequin = (packet: {
+  readonly furnitureId: number;
+  readonly name: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(457).writeInteger(packet.furnitureId).writeString(packet.name).finish();
+
+export const encodeChangeGateFigure = (packet: {
+  readonly furnitureId: number;
+  readonly gender: string;
+  readonly figure: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(389).writeInteger(packet.furnitureId).writeString(packet.gender).writeString(packet.figure).finish();
+
+export const encodeChangeBackdrop = (packet: {
+  readonly furnitureId: number;
+  readonly hue: number;
+  readonly saturation: number;
+  readonly lightness: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1964)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.hue)
+    .writeInteger(packet.saturation)
+    .writeInteger(packet.lightness)
+    .finish();
+
+export const encodeChangeHiddenArea = (packet: {
+  readonly furnitureId: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly length: number;
+  readonly isInvisible: boolean;
+  readonly hasWallFurniture: boolean;
+  readonly isInverted: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1868)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.width)
+    .writeInteger(packet.length)
+    .writeBoolean(packet.isInvisible)
+    .writeBoolean(packet.hasWallFurniture)
+    .writeBoolean(packet.isInverted)
+    .finish();
+
+export const encodeRecolorFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly scope: number;
+  readonly red: number;
+  readonly green: number;
+  readonly blue: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2402)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.scope)
+    .writeInteger(packet.red)
+    .writeInteger(packet.green)
+    .writeInteger(packet.blue)
+    .finish();
+
+export const encodeAnswerFriendLock = (packet: {
+  readonly furnitureId: number;
+  readonly isConfirmed: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(90).writeInteger(packet.furnitureId).writeBoolean(packet.isConfirmed).finish();
+
+export const encodeRequestCraftables = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1912).writeInteger(packet.furnitureId).finish();
+
+export const encodeRequestRecipe = (packet: { readonly recipeCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3638).writeString(packet.recipeCode).finish();
+
+export const encodeCountRecipes = (packet: {
+  readonly furnitureId: number;
+  readonly ingredientIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2157).writeInteger(packet.furnitureId).writeIntegerList(packet.ingredientIds).finish();
+
+export const encodeCraft = (packet: {
+  readonly furnitureId: number;
+  readonly recipeCode: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1990).writeInteger(packet.furnitureId).writeString(packet.recipeCode).finish();
+
+export const encodeCraftMixture = (packet: {
+  readonly furnitureId: number;
+  readonly ingredientIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2545).writeInteger(packet.furnitureId).writeIntegerList(packet.ingredientIds).finish();
+
+export const encodeReleaseMysteryBox = (packet: { readonly ownerId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3806).writeInteger(packet.ownerId).finish();
+
+export const encodeRequestVideos = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1586).writeInteger(packet.furnitureId).finish();
+
+export const encodeChooseVideo = (packet: {
+  readonly furnitureId: number;
+  readonly videoId: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2644).writeInteger(packet.furnitureId).writeString(packet.videoId).finish();
+
+export const encodeSkipVideo = (packet: {
+  readonly furnitureId: number;
+  readonly direction: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2930).writeInteger(packet.furnitureId).writeInteger(packet.direction).finish();
+
+export const encodeUnpackGarment = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1870).writeInteger(packet.furnitureId).finish();
+
+export const encodeSpinWheel = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(919).writeInteger(packet.furnitureId).finish();
+
+export const encodeGiveOffer = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly request: string;
+  readonly recipientName: string;
+  readonly message: string;
+  readonly boxTypeId: number;
+  readonly boxNumber: number;
+  readonly ribbonNumber: number;
+  readonly isSenderShown: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2708)
+    .writeInteger(packet.pageId)
+    .writeInteger(packet.offerId)
+    .writeString(packet.request)
+    .writeString(packet.recipientName)
+    .writeString(packet.message)
+    .writeInteger(packet.boxTypeId)
+    .writeInteger(packet.boxNumber)
+    .writeInteger(packet.ribbonNumber)
+    .writeBoolean(packet.isSenderShown)
+    .finish();

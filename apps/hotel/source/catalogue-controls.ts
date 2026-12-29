@@ -1,4 +1,5 @@
 import type {
+  BadgeControls,
   CatalogueControls,
   FurnitureDescriber,
   GroupControls,
@@ -8,11 +9,13 @@ import type {
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, Player, Purse } from '@volt/world';
+import { createPaletteLoader } from './contents-controls.ts';
 import { loadOfferDescriber } from './offer-describer.ts';
 import { openProductPreview } from './product-preview.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
+  readonly badges: BadgeControls;
   readonly catalogue: Catalogue;
   readonly groups: GroupControls;
   readonly purse: Purse;
@@ -39,7 +42,12 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     locateImage,
     requestCatalogue: () => session.catalogue.request(),
     openPage: (pageId) => session.catalogue.openPage(pageId),
-    buy: (purchase) => session.catalogue.buy(purchase),
+    buy: (purchase) => {
+      if (catalogue.recipientName) session.catalogue.give(purchase, catalogue.recipientName);
+      else session.catalogue.buy(purchase);
+    },
+    badges: sources.badges,
+    loadRecolorPalette: createPaletteLoader(artSources.names),
     requestBreeds: (productCode) => session.catalogue.requestBreeds(productCode),
     checkPetName: (name) => session.catalogue.checkPetName(name),
     loadPetNames: sources.loadPetNames,

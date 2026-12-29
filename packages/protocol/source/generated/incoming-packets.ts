@@ -309,6 +309,30 @@ export interface FoundingRoom {
   readonly hasRightsHolders: boolean;
 }
 
+export interface Craftable {
+  readonly recipeCode: string;
+  readonly productCode: string;
+  readonly className: string;
+}
+
+export interface Ingredient {
+  readonly amount: number;
+  readonly className: string;
+}
+
+export interface Video {
+  readonly id: string;
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface Recoloring {
+  readonly furnitureIds: readonly number[];
+  readonly red: number;
+  readonly green: number;
+  readonly blue: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1458,6 +1482,110 @@ export interface GroupInvitationSentPacket {
   readonly result: number;
 }
 
+export interface FloorFurnitureConcealedPacket {
+  readonly kind: 'floorFurnitureConcealed';
+  readonly furnitureIds: readonly number[];
+  readonly playerId: number;
+  readonly isHidden: boolean;
+}
+
+export interface WallFurnitureConcealedPacket {
+  readonly kind: 'wallFurnitureConcealed';
+  readonly furnitureIds: readonly number[];
+  readonly playerId: number;
+  readonly isHidden: boolean;
+}
+
+export interface AreaHiddenPacket {
+  readonly kind: 'areaHidden';
+  readonly furnitureId: number;
+  readonly isOn: boolean;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly length: number;
+  readonly isInverted: boolean;
+}
+
+export interface FurnitureRecoloredPacket {
+  readonly kind: 'furnitureRecolored';
+  readonly recolorings: readonly Recoloring[];
+}
+
+export interface FriendLockStartedPacket {
+  readonly kind: 'friendLockStarted';
+  readonly furnitureId: number;
+  readonly isStarting: boolean;
+}
+
+export interface FriendLockClosedPacket {
+  readonly kind: 'friendLockClosed';
+  readonly furnitureId: number;
+}
+
+export interface CraftablesListedPacket {
+  readonly kind: 'craftablesListed';
+  readonly craftables: readonly Craftable[];
+  readonly ingredients: readonly string[];
+}
+
+export interface RecipeDescribedPacket {
+  readonly kind: 'recipeDescribed';
+  readonly ingredients: readonly Ingredient[];
+}
+
+export interface RecipesCountedPacket {
+  readonly kind: 'recipesCounted';
+  readonly otherRecipeCount: number;
+  readonly isComplete: boolean;
+}
+
+export interface CraftingFinishedPacket {
+  readonly kind: 'craftingFinished';
+  readonly isSuccessful: boolean;
+  readonly product: Craftable;
+}
+
+export interface MysteryBoxWaitsPacket {
+  readonly kind: 'mysteryBoxWaits';
+}
+
+export interface MysteryBoxReleasedPacket {
+  readonly kind: 'mysteryBoxReleased';
+}
+
+export interface MysteryPrizeWonPacket {
+  readonly kind: 'mysteryPrizeWon';
+  readonly productKind: string;
+  readonly typeId: number;
+}
+
+export interface VideoStartedPacket {
+  readonly kind: 'videoStarted';
+  readonly furnitureId: number;
+  readonly videoId: string;
+  readonly startSeconds: number;
+  readonly endSeconds: number;
+  readonly playback: number;
+}
+
+export interface VideosListedPacket {
+  readonly kind: 'videosListed';
+  readonly furnitureId: number;
+  readonly videos: readonly Video[];
+  readonly chosenVideoId: string;
+}
+
+export interface RecipientUnknownPacket {
+  readonly kind: 'recipientUnknown';
+}
+
+export interface GiftUnaffordablePacket {
+  readonly kind: 'giftUnaffordable';
+  readonly isMissingCredits: boolean;
+  readonly isMissingPoints: boolean;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1618,4 +1746,21 @@ export type IncomingPacket =
   | GroupInvitationChangedPacket
   | GroupBadgesListedPacket
   | GroupInvitationPolicyShownPacket
-  | GroupInvitationSentPacket;
+  | GroupInvitationSentPacket
+  | FloorFurnitureConcealedPacket
+  | WallFurnitureConcealedPacket
+  | AreaHiddenPacket
+  | FurnitureRecoloredPacket
+  | FriendLockStartedPacket
+  | FriendLockClosedPacket
+  | CraftablesListedPacket
+  | RecipeDescribedPacket
+  | RecipesCountedPacket
+  | CraftingFinishedPacket
+  | MysteryBoxWaitsPacket
+  | MysteryBoxReleasedPacket
+  | MysteryPrizeWonPacket
+  | VideoStartedPacket
+  | VideosListedPacket
+  | RecipientUnknownPacket
+  | GiftUnaffordablePacket;

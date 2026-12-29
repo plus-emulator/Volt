@@ -17,7 +17,8 @@ export type {
 } from './building-controls.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
-export type { ContentsControls } from './contents-controls.ts';
+export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
+export type { PanelName, PanelRequest } from './hotel-panels/panel-buttons.tsx';
 export type { FigureControls, TurnedFigure } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';
@@ -37,7 +38,7 @@ export type { FurniturePainter, FurniturePainterLoader } from './furniture-paint
 export type { GroupControls } from './group-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
-export type { HighlightColor, RoomPicking } from './room-picking.ts';
+export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
 export type { Portrait, RoomView } from './room-view.ts';

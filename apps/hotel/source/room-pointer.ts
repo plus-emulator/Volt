@@ -14,6 +14,7 @@ interface PointerOptions {
   readonly picker: RoomPicker;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: TouchedFurniture) => void;
+  readonly pressFurniture: (furniture: TouchedFurniture) => void;
   readonly select: (owner: SpriteOwner | undefined) => void;
 }
 
@@ -82,14 +83,15 @@ export class RoomPointer {
 
   #startArea(start: PointerEvent): Gesture | undefined {
     const { picker, roomCanvas } = this.#options;
-    const drag = start.shiftKey ? picker.startArea(roomCanvas.locatePointer(start)) : undefined;
+    const drag = picker.startArea(roomCanvas.locatePointer(start), start.shiftKey);
     return (
       drag && {
         move: (event) => drag.extend(roomCanvas.locatePointer(event)),
         finish: (event, isClick) => {
-          if (isClick) drag.cancel();
+          const isPlainClick = isClick && start.shiftKey;
+          if (isPlainClick) drag.cancel();
           else drag.finish();
-          if (isClick) this.#click(event);
+          if (isPlainClick) this.#click(event);
         },
         cancel: drag.cancel,
       }
@@ -120,14 +122,19 @@ export class RoomPointer {
   }
 
   #click(event: PointerEvent): void {
-    const { picker, room, roomCanvas, select, walkTo } = this.#options;
+    const { roomCanvas, select, walkTo } = this.#options;
     const owner = this.#findOwner(event);
-    if (owner && owner.kind !== 'avatar') {
-      if (picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event))) return;
-    }
+    if (owner && owner.kind !== 'avatar' && this.#hasTakenClick(owner, event)) return;
     select(owner);
     const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);
+  }
+
+  #hasTakenClick(furniture: TouchedFurniture, event: PointerEvent): boolean {
+    const { picker, pressFurniture, room } = this.#options;
+    if (picker.hasPicked(furniture) || (room.canBuild && this.#build(furniture, event))) return true;
+    pressFurniture(furniture);
+    return false;
   }
 
   #build(furniture: FurnitureReference, { altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): boolean {

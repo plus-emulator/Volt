@@ -17,6 +17,10 @@ export type PanelName =
   | 'settings'
   | 'warehouse';
 
+export interface PanelRequest {
+  readonly name: PanelName;
+}
+
 interface PanelButtonsProps {
   readonly friends: FriendsControls;
   readonly groups: GroupControls;

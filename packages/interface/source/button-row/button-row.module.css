@@ -1,0 +1,8 @@
+@layer components {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+}

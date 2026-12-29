@@ -1,0 +1,57 @@
+export type FurniturePurpose =
+  | 'areaHider'
+  | 'backdrop'
+  | 'badgeDisplay'
+  | 'counterClock'
+  | 'credits'
+  | 'dice'
+  | 'figureGate'
+  | 'friendLock'
+  | 'gate'
+  | 'gift'
+  | 'link'
+  | 'mannequin'
+  | 'moodLight'
+  | 'note'
+  | 'oneTimeUse'
+  | 'photo'
+  | 'recolorable'
+  | 'recyclerBox'
+  | 'scoreboard'
+  | 'stackHeight'
+  | 'trophy'
+  | 'video'
+  | 'wheel'
+  | 'workbench';
+
+export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
+  furniture_area_hide: 'areaHider',
+  furniture_background_color: 'backdrop',
+  furniture_badge_display: 'badgeDisplay',
+  furniture_clothing_change: 'figureGate',
+  furniture_counter_clock: 'counterClock',
+  furniture_crafting_gizmo: 'workbench',
+  furniture_credit: 'credits',
+  furniture_custom_stack_height: 'stackHeight',
+  furniture_dice: 'dice',
+  furniture_ecotron_box: 'recyclerBox',
+  furniture_editable_internal_link: 'link',
+  furniture_editable_room_link: 'link',
+  furniture_effectbox: 'oneTimeUse',
+  furniture_external_image_wallitem: 'photo',
+  furniture_friendfurni: 'friendLock',
+  furniture_habbowheel: 'wheel',
+  furniture_hockey_score: 'scoreboard',
+  furniture_hween_lovelock: 'friendLock',
+  furniture_internal_link: 'link',
+  furniture_lovelock: 'friendLock',
+  furniture_mannequin: 'mannequin',
+  furniture_one_way_door: 'gate',
+  furniture_present: 'gift',
+  furniture_purchasable_clothing: 'oneTimeUse',
+  furniture_recolorable: 'recolorable',
+  furniture_roomdimmer: 'moodLight',
+  furniture_stickie: 'note',
+  furniture_trophy: 'trophy',
+  furniture_youtube: 'video',
+};

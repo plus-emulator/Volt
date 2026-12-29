@@ -24,6 +24,7 @@ export interface OngoingPurchase {
 }
 
 const ANSWER_TIMEOUT_MILLISECONDS = 10_000;
+const GIFT_MESSAGE = 'Bought. Your gift is on its way.';
 const SUCCESS_MESSAGE = 'Bought. You find it in your inventory.';
 const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal | 'unanswered', string>> = {
   unavailable: 'This offer is not available right now.',
@@ -32,6 +33,7 @@ const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal | 'unanswered', string>>
   points: 'You do not have enough points.',
   owned: 'You already own this.',
   undelivered: 'The hotel could not deliver this.',
+  recipient: 'A gift only reaches a player who is online.',
   unanswered: 'The hotel did not sell this to you.',
 };
 
@@ -45,6 +47,11 @@ export const createPurchase = (controls: CatalogueControls, { offer, pageId }: P
     answerTimer = undefined;
     setStage('choosing');
     setNotice(message);
+  };
+  const succeed = (): void => {
+    const isGift = controls.catalogue.recipientName !== '';
+    finish(isGift ? GIFT_MESSAGE : SUCCESS_MESSAGE);
+    if (isGift) controls.catalogue.chooseRecipient('');
   };
   const start = (quantity: number): void => {
     const shortage = controls.purse.findShortage(priceOffer(offer, quantity));
@@ -62,7 +69,7 @@ export const createPurchase = (controls: CatalogueControls, { offer, pageId }: P
   onCleanup(
     controls.catalogue.subscribe((change) => {
       if (answerTimer === undefined) return;
-      if (change.kind === 'purchaseCompleted') finish(SUCCESS_MESSAGE);
+      if (change.kind === 'purchaseCompleted') succeed();
       else if (change.kind === 'purchaseRefused') finish(REFUSAL_MESSAGES[change.reason]);
     }),
   );

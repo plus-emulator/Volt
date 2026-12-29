@@ -1,6 +1,7 @@
 import {
   encodeBuyOffer,
   encodeCheckPetName,
+  encodeGiveOffer,
   encodeOpenCataloguePage,
   encodeRequestBreeds,
   encodeRedeemVoucher,
@@ -8,6 +9,8 @@ import {
 } from '@volt/protocol';
 import { NO_CHOSEN_OFFER, SHOP_MODE } from './catalogue-modes.ts';
 import type { PacketSender } from './packet-sender.ts';
+
+const PLAIN_WRAPPING = { boxTypeId: 187, boxNumber: 0, ribbonNumber: 0 };
 
 export interface Purchase {
   readonly pageId: number;
@@ -33,6 +36,12 @@ export class CatalogueCommands {
 
   buy({ offerId, pageId, quantity, request }: Purchase): void {
     this.#send(encodeBuyOffer({ pageId, offerId, request, quantity }));
+  }
+
+  give({ offerId, pageId, request }: Purchase, recipientName: string): void {
+    this.#send(
+      encodeGiveOffer({ pageId, offerId, request, recipientName, message: '', ...PLAIN_WRAPPING, isSenderShown: true }),
+    );
   }
 
   requestBreeds(productCode: string): void {

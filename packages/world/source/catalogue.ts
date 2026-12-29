@@ -23,6 +23,7 @@ export interface CatalogueOffer extends Price {
   readonly productCode: string;
   readonly products: readonly CatalogueProduct[];
   readonly clubLevel: number;
+  readonly canGift: boolean;
   readonly canChooseQuantity: boolean;
   readonly imagePath: string;
 }
@@ -43,7 +44,7 @@ export interface CataloguePage {
   readonly promotions: readonly CataloguePromotion[];
 }
 
-export type PurchaseRefusal = 'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered';
+export type PurchaseRefusal = 'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered' | 'recipient';
 
 export interface Breed {
   readonly typeId: number;
@@ -59,6 +60,7 @@ export interface PetNameRefusal {
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
+  | { readonly kind: 'recipientChosen' }
   | { readonly kind: 'breedsListed' }
   | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
   | { readonly kind: 'purchaseCompleted' }
@@ -77,6 +79,7 @@ export const priceOffer = ({ credits, points, pointsType }: Price, quantity: num
 export class Catalogue {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
+  #recipientName = '';
   readonly #breedsByProduct = new Map<string, readonly Breed[]>();
   readonly #listeners = new Set<(change: CatalogueChange) => void>();
 
@@ -87,6 +90,15 @@ export class Catalogue {
   get page(): CataloguePage | undefined {
     return this.#page;
   }
+
+  get recipientName(): string {
+    return this.#recipientName;
+  }
+
+  readonly chooseRecipient = (recipientName: string): void => {
+    this.#recipientName = recipientName;
+    this.#announce({ kind: 'recipientChosen' });
+  };
 
   findBreeds(productCode: string): readonly Breed[] | undefined {
     return this.#breedsByProduct.get(productCode);

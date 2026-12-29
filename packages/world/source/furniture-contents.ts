@@ -1,6 +1,7 @@
 import type { FurnitureReference } from './furniture.ts';
 import type { MoodLightPreset } from './mood-light.ts';
 import type { Room } from './room.ts';
+import type { WorkbenchContent } from './workbench.ts';
 
 export interface NoteContent {
   readonly kind: 'note';
@@ -44,14 +45,64 @@ export interface GiftContent {
 export interface OpenedGiftContent {
   readonly kind: 'openedGift';
   readonly furnitureId: number;
+  readonly senderName: string;
   readonly product: { readonly kind: FurnitureReference['kind']; readonly typeId: number };
   readonly isInRoom: boolean;
 }
 
+export interface FriendLockContent {
+  readonly kind: 'friendLock';
+  readonly furnitureId: number;
+  readonly isConfirmed: boolean;
+}
+
+interface MysteryBoxContent {
+  readonly kind: 'mysteryBox';
+  readonly furnitureId: number;
+}
+
+export interface VideoContent {
+  readonly kind: 'video';
+  readonly furnitureId: number;
+  readonly videoId: string;
+  readonly videos: readonly { readonly id: string; readonly title: string; readonly text: string }[];
+}
+
+export type LiveTopic =
+  | 'areaHider'
+  | 'backdrop'
+  | 'badgeDisplay'
+  | 'engraving'
+  | 'figureGate'
+  | 'mannequin'
+  | 'oneTimeUse'
+  | 'photo'
+  | 'recolorable'
+  | 'recyclerBox'
+  | 'stackHeight'
+  | 'walkHeight';
+
+export interface LiveContent {
+  readonly kind: 'live';
+  readonly topic: LiveTopic;
+  readonly furnitureId: number;
+}
+
 export type FurnitureContent =
-  NoteContent | TrophyContent | MoodLightContent | CreditsContent | GiftContent | OpenedGiftContent;
+  | NoteContent
+  | TrophyContent
+  | MoodLightContent
+  | CreditsContent
+  | GiftContent
+  | OpenedGiftContent
+  | FriendLockContent
+  | MysteryBoxContent
+  | VideoContent
+  | WorkbenchContent
+  | LiveContent;
 
 export class FurnitureContents {
+  lastSenderName = '';
   readonly #listeners = new Set<() => void>();
   #shown: FurnitureContent | undefined;
 

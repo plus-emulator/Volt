@@ -9,6 +9,7 @@ import styles from './opened-gift-panel.module.css';
 interface OpenedGiftPanelProps {
   readonly gift: OpenedGiftContent;
   readonly building: BuildingControls;
+  readonly onGiveBack: (recipientName: string) => void;
   readonly onClose: () => void;
 }
 
@@ -18,6 +19,10 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   const owned = followSource(props.building.inventory, ({ furniture }) => furniture?.get(props.gift.furnitureId));
   const store = (): void => {
     props.building.pickUp({ kind: props.gift.product.kind, id: props.gift.furnitureId });
+    props.onClose();
+  };
+  const giveBack = (senderName: string): void => {
+    props.onGiveBack(senderName);
     props.onClose();
   };
   onSettled(() => {
@@ -48,6 +53,9 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
                 Place in room
               </PushButton>
             )}
+          </Show>
+          <Show when={props.gift.senderName}>
+            {(senderName) => <PushButton onPress={() => giveBack(senderName())}>Give one back</PushButton>}
           </Show>
           <PushButton onPress={props.onClose}>{props.gift.isInRoom ? 'Leave it here' : 'Close'}</PushButton>
         </div>

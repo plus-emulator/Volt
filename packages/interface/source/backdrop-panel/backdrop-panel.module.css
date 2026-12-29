@@ -1,0 +1,8 @@
+@layer components {
+  .swatch {
+    block-size: 3rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--tone);
+  }
+}

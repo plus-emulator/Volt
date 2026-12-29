@@ -16,6 +16,7 @@ export interface FigurePainter {
 
 export interface FigureControls {
   readonly closet: Closet;
+  readonly hasFixedGender?: boolean;
   readonly player: Player;
   readonly commands: {
     readonly wear: (figure: SavedFigure) => void;

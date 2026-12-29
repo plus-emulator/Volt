@@ -1,3 +1,4 @@
+import { indexPixels } from '../index-pixels.ts';
 import type { SpriteImage } from '../sprite.ts';
 
 const FULL_CHANNEL = 0xff;
@@ -39,11 +40,8 @@ export const mergeImages = (images: readonly SpriteImage[]): SpriteImage => {
   const height = Math.max(...images.map(({ frame, offsetY }) => offsetY + frame.height)) - top;
   const pixels = new Uint32Array(width * height);
   for (const image of images) stampImage({ pixels, left, top, width }, image);
-  const palette = [...new Set(pixels)];
-  const indexByColor = new Map(palette.map((color, colorIndex) => [color, colorIndex]));
-  const colorIndexes = Uint16Array.from(pixels, (color) => indexByColor.get(color) ?? 0);
   return {
-    frame: { sheet: { width, colorIndexes, palette }, x: 0, y: 0, width, height },
+    frame: indexPixels(pixels, width),
     offsetX: left,
     offsetY: top,
     isFlipped: false,

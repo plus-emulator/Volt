@@ -1,5 +1,8 @@
 export { type Announcement, Announcements, type HotelMessage } from './announcements.ts';
 export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
+export { type Backdrop, type BackdropTone, mixTone, readBackdrop } from './backdrop.ts';
+export { readBadgeDisplay } from './badge-display.ts';
+export { type Billboard, readBillboard } from './billboard.ts';
 export {
   type Badge,
   BADGE_RARITIES,
@@ -29,6 +32,7 @@ export {
   canInviteToRoomGroup,
   canUseWarehouse,
   findAvatarPermissions,
+  isRoomOwner,
 } from './avatar-permissions.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
@@ -58,6 +62,7 @@ export {
   type Relationship,
   RELATIONSHIPS,
 } from './friends.ts';
+export { type Engraving, readEngraving } from './friend-lock.ts';
 export {
   type FloorFurniture,
   type FurnitureReference,
@@ -67,13 +72,17 @@ export {
 } from './furniture.ts';
 export {
   type CreditsContent,
+  type FriendLockContent,
   type FurnitureContent,
   FurnitureContents,
   type GiftContent,
+  type LiveContent,
+  type LiveTopic,
   type MoodLightContent,
   type NoteContent,
   type OpenedGiftContent,
   type TrophyContent,
+  type VideoContent,
 } from './furniture-contents.ts';
 export type {
   FoundingOptions,
@@ -107,7 +116,11 @@ export {
   writePieceCode,
 } from './group-badge.ts';
 export { Groups, type OwnGroup } from './groups.ts';
+export { type GateGender, readGateFigure } from './gate-figures.ts';
+export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts';
+export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
+export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
 export {
@@ -119,10 +132,12 @@ export {
   type RoomSection,
 } from './navigator.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
+export { findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
+export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';
 export { Room } from './room.ts';
 export type {
   PlacementRefusal,
@@ -135,6 +150,8 @@ export type {
 } from './room-change.ts';
 export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './room-settings.ts';
 export { StackingMap } from './stacking-map.ts';
+export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
+export { canWalkUnder } from './walk-height.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';

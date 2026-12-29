@@ -1,8 +1,6 @@
 import type { CreditsContent } from '@volt/world';
 import type { ContentsControls } from '../contents-controls.ts';
-import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import styles from './credits-panel.module.css';
+import { QuestionPanel } from '../question-panel/question-panel.tsx';
 
 interface CreditsPanelProps {
   readonly offer: CreditsContent;
@@ -16,16 +14,14 @@ export const CreditsPanel = (props: CreditsPanelProps) => {
     close();
   };
   return (
-    <Panel title="Exchange for credits" onClose={close}>
-      <div class={styles['offer']}>
-        <p class={styles['question']}>
-          Exchange this furniture for <b>{props.offer.credits} credits</b>? It leaves the room for good.
-        </p>
-        <div class={styles['commands']}>
-          <PushButton onPress={close}>Keep it</PushButton>
-          <PushButton onPress={redeem}>Exchange</PushButton>
-        </div>
-      </div>
-    </Panel>
+    <QuestionPanel
+      title="Exchange for credits"
+      refusal="Keep it"
+      consent="Exchange"
+      onRefuse={close}
+      onConsent={redeem}
+    >
+      Exchange this furniture for <b>{props.offer.credits} credits</b>? It leaves the room for good.
+    </QuestionPanel>
   );
 };

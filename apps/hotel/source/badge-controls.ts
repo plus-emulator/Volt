@@ -7,14 +7,14 @@ interface BadgeSources {
   readonly badges: Badges;
   readonly session: HotelSession;
   readonly assetUrl: string;
-  readonly imageUrl: string;
+  readonly locateBadge: (code: string) => string;
 }
 
-export const createBadgeControls = ({ assetUrl, badges, imageUrl, session }: BadgeSources): BadgeControls => {
+export const createBadgeControls = ({ assetUrl, badges, locateBadge, session }: BadgeSources): BadgeControls => {
   let describer: Promise<BadgeDescriber> | undefined;
   return {
     badges,
-    locateBadge: (code) => `${imageUrl}/album1584/${encodeURIComponent(code)}.gif`,
+    locateBadge,
     loadDescriber: () => {
       describer ??= loadBadgeDescriber(`${assetUrl}/packed/badge-texts.txt`, badges);
       return describer;

@@ -1,0 +1,16 @@
+@layer components {
+  .badges {
+    block-size: 6.5rem;
+    margin-block-end: 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-bubble);
+  }
+
+  .colors {
+    max-block-size: 5.5rem;
+    margin-block-end: 0.5rem;
+    padding: 0.1875rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

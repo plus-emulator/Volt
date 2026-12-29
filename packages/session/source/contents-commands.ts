@@ -1,19 +1,27 @@
 import {
+  encodeAnswerFriendLock,
   encodeChangeMoodLight,
+  encodeChooseVideo,
   encodeOpenGift,
   encodeOpenMoodLight,
   encodeOpenNote,
   encodeRedeemCredits,
+  encodeReleaseMysteryBox,
   encodeRemoveNote,
+  encodeRequestVideos,
+  encodeSkipVideo,
   encodeSwitchMoodLight,
+  encodeUnpackGarment,
   encodeWriteNote,
 } from '@volt/protocol';
-import type { FurnitureContents, MoodLightPreset, NoteContent } from '@volt/world';
+import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent } from '@volt/world';
 import { SURFACES_COVERAGE } from './apply-contents-packet.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const EVERYTHING_COVERAGE = 1;
 const COLOR_DIGITS = 6;
+const EVERY_OWNER = -1;
+const NEXT_VIDEO = 1;
 
 const writeColor = (color: number): string => `#${color.toString(16).padStart(COLOR_DIGITS, '0').toUpperCase()}`;
 
@@ -63,7 +71,35 @@ export class ContentsCommands {
     this.#send(encodeRedeemCredits({ furnitureId }));
   };
 
-  readonly openGift = (furnitureId: number): void => {
+  readonly openGift = (furnitureId: number, senderName: string): void => {
+    this.contents.lastSenderName = senderName;
     this.#send(encodeOpenGift({ furnitureId }));
+  };
+
+  readonly unpackGarment = (furnitureId: number): void => {
+    this.#send(encodeUnpackGarment({ furnitureId }));
+  };
+
+  readonly answerFriendLock = (lock: FriendLockContent, isConfirmed: boolean): void => {
+    this.#send(encodeAnswerFriendLock({ furnitureId: lock.furnitureId, isConfirmed }));
+    this.contents.show(isConfirmed ? { ...lock, isConfirmed } : undefined);
+  };
+
+  readonly releaseMysteryBox = (): void => {
+    this.#send(encodeReleaseMysteryBox({ ownerId: EVERY_OWNER }));
+    this.contents.close();
+  };
+
+  openVideos(furnitureId: number): void {
+    this.contents.show({ kind: 'video', furnitureId, videoId: '', videos: [] });
+    this.#send(encodeRequestVideos({ furnitureId }));
+  }
+
+  readonly chooseVideo = (furnitureId: number, videoId: string): void => {
+    this.#send(encodeChooseVideo({ furnitureId, videoId }));
+  };
+
+  readonly skipVideo = (furnitureId: number): void => {
+    this.#send(encodeSkipVideo({ furnitureId, direction: NEXT_VIDEO }));
   };
 }

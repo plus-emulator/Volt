@@ -1,5 +1,5 @@
 @layer components {
-  .trophy {
+  .plaque {
     display: grid;
     gap: 0.75rem;
     box-sizing: border-box;
@@ -9,6 +9,10 @@
     padding: 1rem;
     overflow-y: auto;
     text-align: center;
+  }
+
+  .image {
+    justify-self: center;
   }
 
   .text {

@@ -5,6 +5,8 @@ const WHITE = 0xffffff;
 const HELD_ITEM_BUNDLE = 'hh_human_item';
 const PLAIN_HELD_ITEM = '1';
 export const BODY_BUNDLE = 'hh_human_body';
+export const BARE_BODY = 'hd-99999-99998';
+const BARE_BODY_TINT = 0xfafafa;
 
 export interface EquippedFigure {
   readonly figure: string;
@@ -27,6 +29,14 @@ const holdItem = (type: 'ri' | 'li', id: string): FigurePart => ({
   alpha: 1,
   bundleName: HELD_ITEM_BUNDLE,
 });
+
+const BARE_BODY_PARTS: readonly FigurePart[] = ['bd', 'hd', 'lh', 'rh'].map((type) => ({
+  type,
+  id: '1',
+  tint: BARE_BODY_TINT,
+  alpha: 1,
+  bundleName: BODY_BUNDLE,
+}));
 
 export class Wardrobe {
   readonly #bundleNames: JsonObject;
@@ -53,6 +63,7 @@ export class Wardrobe {
   }
 
   #findGarment(garment: string): { readonly parts: readonly FigurePart[]; readonly hiddenTypes: readonly string[] } {
+    if (garment === BARE_BODY) return { parts: BARE_BODY_PARTS, hiddenTypes: [] };
     const [garmentType = '', garmentId = '', ...colorIds] = garment.split('-');
     const [parts = '', hiddenTypes = ''] = readText(this.#clothing[`${garmentType}-${garmentId}`], '').split('/');
     const palette = readObject(this.#palettes[garmentType]);

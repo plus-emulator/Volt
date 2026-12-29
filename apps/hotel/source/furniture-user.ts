@@ -1,6 +1,6 @@
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, Player, Room } from '@volt/world';
+import { type FurnitureContents, type LiveTopic, type Player, readEngraving, type Room } from '@volt/world';
 
 interface UserOptions {
   readonly room: Room;
@@ -8,12 +8,18 @@ interface UserOptions {
   readonly contents: FurnitureContents;
   readonly session: HotelSession;
   readonly scene: RoomScene;
+  readonly followLink: (link: string) => void;
 }
 
 type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
 
 const RESTING_DICE_STATES = new Set(['', '0', '100']);
 const TROPHY_LINE_SEPARATOR = '\t';
+const WALK_HEIGHT_CLASS = 'tile_walkmagic';
+const SCORE_STEPS: Readonly<Record<string, number>> = { dec: 1, inc: 2 };
+const RESET_SCORE = 3;
+const START_CLOCK = 1;
+const RESET_CLOCK = 2;
 
 export class FurnitureUser {
   readonly #options: UserOptions;
@@ -21,15 +27,37 @@ export class FurnitureUser {
 
   constructor(options: UserOptions) {
     this.#options = options;
-    const { contents, furniture } = options.session;
+    const { contents, furniture, workbench } = options.session;
     this.#uses = {
-      note: ({ id }) => contents.openNote(id),
-      moodLight: () => contents.openMoodLight(),
-      trophy: ({ id }) => this.#readTrophy(id),
+      areaHider: this.#showToBuilders('areaHider'),
+      backdrop: this.#showToBuilders('backdrop'),
+      badgeDisplay: this.#show('badgeDisplay'),
+      counterClock: (clock) => furniture.use(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
       credits: ({ id }, { credits }) => this.#offerCredits(id, credits),
-      gift: ({ id }) => this.#lookAtGift(id),
       dice: (dice) => this.#playDice(dice),
+      figureGate: this.#showToBuilders('figureGate'),
+      friendLock: (lock) => this.#useFriendLock(lock),
       gate: ({ id }) => furniture.enterGate(id),
+      gift: ({ id }) => this.#lookAtGift(id),
+      link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
+      mannequin: this.#show('mannequin'),
+      moodLight: () => contents.openMoodLight(),
+      note: ({ id }) => contents.openNote(id),
+      oneTimeUse: (box) => {
+        if (this.#isOwn(box.id)) this.#show('oneTimeUse')(box);
+      },
+      photo: this.#show('photo'),
+      recolorable: this.#showToBuilders('recolorable'),
+      recyclerBox: this.#show('recyclerBox'),
+      scoreboard: (scoreboard) => {
+        if (!(scoreboard.layerTag in SCORE_STEPS)) furniture.use(scoreboard, RESET_SCORE);
+      },
+      stackHeight: (tile, { name }) =>
+        this.#showToBuilders(name.startsWith(WALK_HEIGHT_CLASS) ? 'walkHeight' : 'stackHeight')(tile),
+      trophy: ({ id }) => this.#readTrophy(id),
+      video: ({ id }) => contents.openVideos(id),
+      wheel: ({ id }) => furniture.spinWheel(id),
+      workbench: ({ id }) => workbench.open(id),
     };
   }
 
@@ -38,6 +66,36 @@ export class FurnitureUser {
     const art = scene.findFurnitureArt(furniture);
     if (art?.purpose) this.#uses[art.purpose](furniture, art);
     else session.furniture.use(furniture);
+  }
+
+  press(furniture: TouchedFurniture): void {
+    const { scene, session } = this.#options;
+    const step = SCORE_STEPS[furniture.layerTag];
+    if (step && scene.findFurnitureArt(furniture)?.purpose === 'scoreboard') session.furniture.use(furniture, step);
+  }
+
+  readonly consume = (id: number): void => {
+    const { scene, session } = this.#options;
+    const box = { kind: 'floor', id } as const;
+    if (scene.findFurnitureArt(box)?.isGarmentBox) session.contents.unpackGarment(id);
+    else session.furniture.use(box);
+  };
+
+  #show(topic: LiveTopic): (furniture: TouchedFurniture) => void {
+    return ({ id }) => this.#options.contents.show({ kind: 'live', topic, furnitureId: id });
+  }
+
+  #showToBuilders(topic: LiveTopic): (furniture: TouchedFurniture) => void {
+    return (furniture) => {
+      if (this.#options.room.canBuild) this.#show(topic)(furniture);
+    };
+  }
+
+  #useFriendLock(lock: TouchedFurniture): void {
+    const { room, session } = this.#options;
+    const furniture = room.floorFurniture.get(lock.id);
+    if (furniture && readEngraving(furniture)) this.#show('engraving')(lock);
+    else session.furniture.use(lock);
   }
 
   #readTrophy(id: number): void {
@@ -54,16 +112,13 @@ export class FurnitureUser {
   }
 
   #lookAtGift(id: number): void {
-    const { contents, room } = this.#options;
-    const properties = room.floorFurniture.get(id)?.properties;
-    const read = (name: string): string => properties?.get(name) ?? '';
-    contents.show({
+    this.#options.contents.show({
       kind: 'gift',
       furnitureId: id,
-      message: read('MESSAGE'),
-      senderName: read('PURCHASER_NAME'),
-      senderFigure: read('PURCHASER_FIGURE'),
-      isFromStaff: read('TRUSTED_SENDER') === 'true',
+      message: this.#readProperty(id, 'MESSAGE'),
+      senderName: this.#readProperty(id, 'PURCHASER_NAME'),
+      senderFigure: this.#readProperty(id, 'PURCHASER_FIGURE'),
+      isFromStaff: this.#readProperty(id, 'TRUSTED_SENDER') === 'true',
       canOpen: this.#isOwn(id),
     });
   }
@@ -73,6 +128,10 @@ export class FurnitureUser {
     const isResting = RESTING_DICE_STATES.has(room.floorFurniture.get(id)?.state ?? '');
     if (layerTag === 'deactivate' && !isResting) session.furniture.clearDice(id);
     else session.furniture.throwDice(id);
+  }
+
+  #readProperty(id: number, name: string): string {
+    return this.#options.room.floorFurniture.get(id)?.properties.get(name) ?? '';
   }
 
   #isOwn(id: number): boolean {

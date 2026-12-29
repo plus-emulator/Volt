@@ -1,6 +1,6 @@
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import type { Room } from '@volt/world';
+import type { Position, Room } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
 import type { RoomArt } from './room-art.ts';
 
@@ -9,13 +9,13 @@ export class RoomCanvas {
   readonly scene: RoomScene;
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
-  readonly #onCameraMove: (cameraShift: number) => void;
+  readonly #onCameraMove: (cameraShift: Point) => void;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   #pan: Point = { x: 0, y: 0 };
   #cssPixelsPerPixel = 1;
 
-  constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: number) => void) {
+  constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: Point) => void) {
     this.element.className = 'roomCanvas';
     this.#room = room;
     this.#onCameraMove = onCameraMove;
@@ -64,6 +64,11 @@ export class RoomCanvas {
     return (this.scene.findAvatarPoint(roomIndex)?.x ?? 0) * this.#cssPixelsPerPixel;
   }
 
+  locatePosition(position: Position): Point {
+    const { x, y } = projectPosition(position);
+    return { x: x * this.#cssPixelsPerPixel, y: y * this.#cssPixelsPerPixel };
+  }
+
   #leaveRoom(art: RoomArt): void {
     this.#pan = { x: 0, y: 0 };
     this.#renderer.forgetFrames();
@@ -86,7 +91,7 @@ export class RoomCanvas {
     this.scene.update(now);
     const camera = this.#placeCamera();
     this.#renderer.draw(this.scene, camera);
-    this.#onCameraMove(camera.x * this.#cssPixelsPerPixel);
+    this.#onCameraMove({ x: camera.x * this.#cssPixelsPerPixel, y: camera.y * this.#cssPixelsPerPixel });
     return this.scene.nextChangeAt;
   }
 

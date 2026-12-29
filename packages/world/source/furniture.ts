@@ -1,4 +1,5 @@
 import type { GroupLook } from './group.ts';
+import type { HighScores } from './high-scores.ts';
 import type { Movement } from './movement.ts';
 
 export interface FurnitureReference {
@@ -16,6 +17,9 @@ export interface FloorFurniture extends Movement {
   readonly wrapping: number;
   readonly properties: ReadonlyMap<string, string>;
   readonly groupLook: GroupLook | undefined;
+  readonly texts: readonly string[];
+  readonly numbers: readonly number[];
+  readonly highScores: HighScores | undefined;
 }
 
 export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' | 'rotation' | 'state'> = {
@@ -25,6 +29,9 @@ export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' 
   wrapping: 0,
   properties: new Map(),
   groupLook: undefined,
+  texts: [],
+  numbers: [],
+  highScores: undefined,
 };
 
 export interface WallSpot {

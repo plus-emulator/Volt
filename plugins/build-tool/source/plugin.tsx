@@ -34,7 +34,7 @@ export const plugin: Plugin = {
         const stopFurniture = picking.pickFurniture(({ id, kind }) => {
           if (kind === 'floor') void tool.run(askSelect({ furni: id }));
         });
-        const stopArea = picking.pickArea((area) => void tool.run(askSelectArea(area)));
+        const stopArea = picking.pickArea((area) => void tool.run(askSelectArea(area)), 'shiftDrag');
         return () => {
           stopFurniture();
           stopArea();

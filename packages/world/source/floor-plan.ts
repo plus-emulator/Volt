@@ -46,8 +46,17 @@ export class FloorPlan {
   }
 
   withoutTile({ x, y }: Tile): FloorPlan {
+    return this.withoutTiles((tile) => tile.x === x && tile.y === y);
+  }
+
+  withoutTiles(isRemoved: (tile: Tile) => boolean): FloorPlan {
     const reducedPlan = new FloorPlan(this.#heightmap, this.#fixedWallHeight);
-    reducedPlan.#heights[y * this.width + x] = VOID_HEIGHT;
+    reducedPlan.#heights.set(
+      this.#heights.map((height, position) => {
+        const tile = { x: position % this.width, y: Math.floor(position / this.width) };
+        return isRemoved(tile) ? VOID_HEIGHT : height;
+      }),
+    );
     return reducedPlan;
   }
 

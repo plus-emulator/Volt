@@ -6,6 +6,7 @@ import {
   encodeMoveWallFurniture,
   encodePickUpFurniture,
   encodePlaceFurniture,
+  encodeSpinWheel,
   encodeThrowDice,
   encodeUseFurniture,
   encodeUseWallFurniture,
@@ -25,8 +26,8 @@ export class FurnitureCommands {
     this.#send = send;
   }
 
-  use({ id, kind }: FurnitureReference): void {
-    const use = { furnitureId: id, parameter: 0 };
+  use({ id, kind }: FurnitureReference, parameter = 0): void {
+    const use = { furnitureId: id, parameter };
     this.#send(kind === 'floor' ? encodeUseFurniture(use) : encodeUseWallFurniture(use));
   }
 
@@ -36,6 +37,10 @@ export class FurnitureCommands {
 
   clearDice(furnitureId: number): void {
     this.#send(encodeClearDice({ furnitureId }));
+  }
+
+  spinWheel(furnitureId: number): void {
+    this.#send(encodeSpinWheel({ furnitureId }));
   }
 
   enterGate(furnitureId: number): void {

@@ -1,4 +1,5 @@
 import { type Animation, readAnimations } from './furniture-animation.ts';
+import { type FurniturePurpose, PURPOSES_BY_LOGIC } from './furniture-purpose.ts';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Blend } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
@@ -25,14 +26,14 @@ export interface FurnitureSize {
   readonly height: number;
 }
 
-export type FurniturePurpose = 'note' | 'trophy' | 'moodLight' | 'credits' | 'gift' | 'dice' | 'gate';
-
 export interface FurnitureArt {
   readonly name: string;
   readonly purpose: FurniturePurpose | undefined;
+  readonly isGarmentBox: boolean;
   readonly credits: number;
-  readonly isWrapping: boolean;
   readonly hasGroupBadge: boolean;
+  readonly link: string;
+  readonly visualization: string;
   readonly angle: number;
   readonly size: FurnitureSize;
   readonly rotations: readonly number[];
@@ -43,19 +44,10 @@ export interface FurnitureArt {
   readonly assets: ReadonlyMap<string, SpriteAsset>;
 }
 
-const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
-  furniture_stickie: 'note',
-  furniture_trophy: 'trophy',
-  furniture_roomdimmer: 'moodLight',
-  furniture_credit: 'credits',
-  furniture_present: 'gift',
-  furniture_dice: 'dice',
-  furniture_one_way_door: 'gate',
-};
-const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
 const GROUP_VISUALIZATION = 'furniture_guild_customized';
 export const GROUP_BADGE_TAG = 'BADGE';
 const DEFAULT_NOTE_COLOR_NUMBER = 4;
+const GARMENT_BOX_LOGIC = 'furniture_purchasable_clothing';
 
 const BLENDS_BY_INK: Readonly<Record<string, Blend>> = {
   ADD: 'add',
@@ -112,9 +104,11 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
   return {
     name: readText(ownName, name),
     purpose: PURPOSES_BY_LOGIC[readText(logicType, '')],
+    isGarmentBox: logicType === GARMENT_BOX_LOGIC,
     credits: Number(readObject(logic)['credits']) || 0,
-    isWrapping: readText(visualizationType, '').startsWith(WRAPPING_VISUALIZATION),
     hasGroupBadge: visualizationType === GROUP_VISUALIZATION && commonLayers.some(({ tag }) => tag === GROUP_BADGE_TAG),
+    link: readText(readObject(readObject(logic)['action'])['link'], ''),
+    visualization: readText(visualizationType, ''),
     angle: readNumber(angle, FULL_TURN),
     size: readSize(logic),
     rotations: readRotations(logic),

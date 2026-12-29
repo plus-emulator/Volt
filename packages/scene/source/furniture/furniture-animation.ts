@@ -1,4 +1,4 @@
-import { type FloorFurniture, readMoodLight } from '@volt/world';
+import { readMoodLight } from '@volt/world';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from '../json-object.ts';
 
 interface Shift {
@@ -6,7 +6,7 @@ interface Shift {
   readonly y: number;
 }
 
-interface AnimationFrame extends Shift {
+export interface AnimationFrame extends Shift {
   readonly frameNumber: number;
 }
 
@@ -22,8 +22,8 @@ export interface LayerAnimation {
 
 export type Animation = ReadonlyMap<number, LayerAnimation>;
 
-const ROLLING_ANIMATION = 2;
-const ROLLING_FRAMES = 15;
+const TRANSITION_TO = 1_000_000;
+const TRANSITION_FROM = 2_000_000;
 const FIRST_FRAME: AnimationFrame = { frameNumber: 0, x: 0, y: 0 };
 
 const readShift = ({ x, y }: JsonObject): Shift => ({ x: readNumber(x, 0), y: readNumber(y, 0) });
@@ -45,16 +45,36 @@ const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObje
   frameRepeat: Math.max(1, readNumber(frameRepeat, 1)),
 });
 
-export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
-  mapNumberedEntries(animations, ({ layers }) => mapNumberedEntries(readObject(layers), readLayerAnimation));
+export const findTransitions = (oldState: number, newState: number): readonly number[] => [
+  TRANSITION_FROM + oldState,
+  TRANSITION_TO + newState,
+];
 
 export const readStateNumber = (state: string): number => {
   const moodLight = readMoodLight(state);
   return moodLight ? Number(moodLight.isOn) : Number.parseInt(state, 10) || 0;
 };
 
-export const chooseAnimationNumber = ({ rolledAt, state }: FloorFurniture, elapsedFrames: number): number =>
-  rolledAt !== undefined && elapsedFrames < ROLLING_FRAMES ? ROLLING_ANIMATION : readStateNumber(state);
+const readAnimationNumber = (name: string, { transitionFrom, transitionTo }: JsonObject): number => {
+  if (typeof transitionFrom === 'number') return TRANSITION_FROM + transitionFrom;
+  return typeof transitionTo === 'number' ? TRANSITION_TO + transitionTo : Number.parseInt(name, 10);
+};
+
+export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
+  new Map(
+    Object.entries(readObject(animations)).map(([name, value]) => {
+      const entry = readObject(value);
+      return [readAnimationNumber(name, entry), mapNumberedEntries(entry['layers'], readLayerAnimation)];
+    }),
+  );
+
+export const measureAnimation = (animation: Animation | undefined): number =>
+  Math.max(
+    0,
+    ...(animation?.values() ?? []).map(({ frameRepeat, frames, loopCount }) =>
+      frames.length > 1 ? frames.length * frameRepeat * Math.max(1, loopCount) : 0,
+    ),
+  );
 
 export const findAnimationFrame = (
   layer: LayerAnimation | undefined,

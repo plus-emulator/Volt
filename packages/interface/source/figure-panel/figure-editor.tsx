@@ -1,4 +1,4 @@
-import { createMemo, createSignal } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { FigureControls } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -36,7 +36,9 @@ export const FigureEditor = (props: FigureEditorProps) => {
       <section class={styles['fitting']} aria-label="Preview">
         <FigurePreview figure={chosenFigure().figure} loadTurnedFigure={painter.loadTurnedFigure} />
         <div class={styles['commands']}>
-          <GenderButtons chosen={chosen()} tailor={tailor()} onChoose={setChosen} />
+          <Show when={!props.controls.hasFixedGender}>
+            <GenderButtons chosen={chosen()} tailor={tailor()} onChoose={setChosen} />
+          </Show>
           <PushButton onPress={() => setChosen(randomizeFigure(tailor(), chosen().gender))}>Random</PushButton>
           <PushButton onPress={() => setChosen(worn())}>Undo</PushButton>
           <WearButton worn={tailor().describe(worn())} chosen={chosenFigure()} onWear={commands.wear} />

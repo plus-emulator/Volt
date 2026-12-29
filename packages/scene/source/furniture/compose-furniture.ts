@@ -1,10 +1,19 @@
-import type { FloorFurniture, FurnitureReference } from '@volt/world';
-import { type Animation, findAnimationFrame } from './furniture-animation.ts';
-import { chooseDirection, type FurnitureArt, GROUP_BADGE_TAG, LAYER_LETTERS, type Layer } from './furniture-art.ts';
+import { type FloorFurniture, type FurnitureReference, readBillboard, readChosenColor } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
-import type { SpriteAsset } from '../sprite-asset.ts';
+import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
+import { findDigit, isDigit } from './digits.ts';
+import { type Animation, type AnimationFrame, findAnimationFrame } from './furniture-animation.ts';
+import { chooseDirection, type FurnitureArt, GROUP_BADGE_TAG, LAYER_LETTERS, type Layer } from './furniture-art.ts';
 import { findGroupTint } from './group-tint.ts';
-import type { Sprite, SpriteImage } from '../sprite.ts';
+import {
+  BACKGROUND_VISUALIZATION,
+  BOARD_VISUALIZATION,
+  isPictureLayer,
+  type LayerPicture,
+  moveBoard,
+  placePicture,
+} from './layer-picture.ts';
+import { swingBeam } from './party-beam.ts';
 
 const DEPTH_UNITS_PER_TILE = 1000;
 const OPAQUE = 255;
@@ -12,6 +21,9 @@ const SHADOW_ALPHA = 48 / OPAQUE;
 const WHITE = 0xffffff;
 const RIBBON_LAYER = 2;
 const RIBBONS_PER_BOX = 1000;
+const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
+const BILLBOARD_LAYER = 'branded_image';
+const RECOLORABLE_LAYER = 'recolorable';
 
 export type PositionedFurniture = FloorFurniture;
 
@@ -19,11 +31,20 @@ export interface FurniturePose {
   readonly kind: FurnitureReference['kind'];
   readonly furniture: PositionedFurniture;
   readonly art: FurnitureArt;
+  readonly picture: LayerPicture | undefined;
   readonly colorNumber: number;
   readonly groupBadge: SpriteImage | undefined;
   readonly animation: Animation | undefined;
   readonly elapsedFrames: number;
   readonly opacity: number;
+}
+
+type LayerImage = Omit<SpriteImage, 'tint' | 'alpha' | 'blend'>;
+
+interface PosedLayer {
+  readonly layer: Layer;
+  readonly layerIndex: number;
+  readonly direction: number;
 }
 
 const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | undefined => {
@@ -43,44 +64,74 @@ const wrapLayer = (wrapping: number, layerIndex: number, animatedFrame: number):
   return layerIndex === RIBBON_LAYER ? wrapping % RIBBONS_PER_BOX : Math.floor(wrapping / RIBBONS_PER_BOX);
 };
 
-const findAsset = (
-  { art, groupBadge }: FurniturePose,
-  { tag }: Layer,
-  frameName: string,
-): SpriteAsset | SpriteImage | undefined =>
-  art.hasGroupBadge && tag === GROUP_BADGE_TAG ? groupBadge : art.assets.get(`${art.name}_64_${frameName}`);
+const animateLayer = (
+  { animation, art, elapsedFrames, furniture }: FurniturePose,
+  { direction, layer, layerIndex }: PosedLayer,
+): AnimationFrame => {
+  const frame = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
+  if (isDigit(layer.tag)) return { ...frame, frameNumber: findDigit(layer.tag, furniture) };
+  if (art.visualization.startsWith(WRAPPING_VISUALIZATION)) {
+    return { ...frame, frameNumber: wrapLayer(furniture.wrapping, layerIndex, frame.frameNumber) };
+  }
+  return { ...frame, ...swingBeam(art.visualization, layerIndex, elapsedFrames) };
+};
 
-const findTint = ({ art, colorNumber, furniture }: FurniturePose, layer: Layer, layerIndex: number): number =>
-  findGroupTint(layer.tag, furniture.groupLook) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE;
+const findLayerImages = (pose: FurniturePose, posedLayer: PosedLayer): readonly LayerImage[] => {
+  const { art, furniture, groupBadge, picture } = pose;
+  const { direction, layer, layerIndex } = posedLayer;
+  const { frameNumber, x, y } = animateLayer(pose, posedLayer);
+  const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
+  if (picture && isPictureLayer(layer)) return placePicture({ art, furniture, picture, layer, asset });
+  const image = art.hasGroupBadge && layer.tag === GROUP_BADGE_TAG ? groupBadge : asset;
+  if (!image) return [];
+  const shift = moveBoard(art, furniture);
+  return [
+    {
+      ...image,
+      offsetX: image.offsetX + layer.x + x + shift.x,
+      offsetY: image.offsetY + layer.y + y + shift.y,
+    },
+  ];
+};
 
-const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
-  const { animation, art, elapsedFrames, furniture, kind, opacity } = pose;
-  const direction = chooseDirection(art, furniture.rotation);
-  const { frameNumber: animatedFrame, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
-  const frameNumber = art.isWrapping ? wrapLayer(furniture.wrapping, layerIndex, animatedFrame) : animatedFrame;
-  const asset = findAsset(pose, layer, `${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
-  if (!asset) return undefined;
-  const layerDepth = -(layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
+const findBillboardDepth = ({ art, furniture }: FurniturePose, { tag }: Layer): number => {
+  if (art.visualization === BACKGROUND_VISUALIZATION) return -readBillboard(furniture).offsetZ;
+  if (art.visualization !== BOARD_VISUALIZATION) return 0;
+  const { offsetZ } = readBillboard(furniture);
+  return tag === BILLBOARD_LAYER ? 2 * offsetZ : offsetZ;
+};
+
+const findTint = ({ art, colorNumber, furniture }: FurniturePose, { layer, layerIndex }: PosedLayer): number =>
+  layer.tag === RECOLORABLE_LAYER
+    ? readChosenColor(furniture)
+    : (findGroupTint(layer.tag, furniture.groupLook) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE);
+
+const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): SpriteOwner | undefined =>
+  layer.isClickThrough || art.visualization === BACKGROUND_VISUALIZATION
+    ? undefined
+    : { kind, id: furniture.id, layerTag: layer.tag };
+
+const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite | undefined => {
+  const { furniture, opacity } = pose;
+  const { layer, layerIndex } = posedLayer;
+  const images = findLayerImages(pose, posedLayer);
+  if (images.length === 0) return undefined;
+  const layerDepth = findBillboardDepth(pose, layer) - (layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
+  const tint = findTint(pose, posedLayer);
+  const layerOpacity = layer.tag === BILLBOARD_LAYER ? readBillboard(furniture).opacity : layer.alpha / OPAQUE;
   return {
     ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + layerDepth * DEPTH_PER_TILE,
-    images: [
-      {
-        ...asset,
-        offsetX: asset.offsetX + layer.x + x,
-        offsetY: asset.offsetY + layer.y + y,
-        tint: findTint(pose, layer, layerIndex),
-        alpha: (layer.alpha / OPAQUE) * opacity,
-        blend: layer.blend,
-      },
-    ],
-    owner: layer.isClickThrough ? undefined : { kind, id: furniture.id, layerTag: layer.tag },
+    images: images.map((image) => ({ ...image, tint, alpha: layerOpacity * opacity, blend: layer.blend })),
+    owner: findOwner(pose, layer),
   };
 };
 
 export const composeFurniture = (pose: FurniturePose): readonly Sprite[] => {
-  const layers = pose.art.directions.get(chooseDirection(pose.art, pose.furniture.rotation)) ?? [];
-  return [composeShadow(pose), ...layers.map((layer, layerIndex) => composeLayer(pose, layer, layerIndex))].filter(
-    (sprite) => sprite !== undefined,
-  );
+  const direction = chooseDirection(pose.art, pose.furniture.rotation);
+  const layers = pose.art.directions.get(direction) ?? [];
+  return [
+    composeShadow(pose),
+    ...layers.map((layer, layerIndex) => composeLayer(pose, { layer, layerIndex, direction })),
+  ].filter((sprite) => sprite !== undefined);
 };

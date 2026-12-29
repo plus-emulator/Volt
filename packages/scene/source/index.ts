@@ -4,16 +4,18 @@ export { type Dance, readDance } from './avatar/dance.ts';
 export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figure-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { readPetFigure } from './avatar/pet-figure.ts';
-export { BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
+export { BARE_BODY, BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
 export {
+  chooseDirection,
   findNoteColorNumber,
   type FurnitureArt,
-  type FurniturePurpose,
   readFurnitureArt,
 } from './furniture/furniture-art.ts';
 export { type BadgePartAssets, composeGroupBadge } from './group-badge/compose-group-badge.ts';
 export { drawFurniture, listStates } from './furniture/draw-furniture.ts';
-export type { FurnitureLook, FurnitureLookLoader } from './furniture/furniture-display.ts';
+export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furniture/furniture-display.ts';
+export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
+export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
 export { findTile } from './find-tile.ts';
 export {
   type Lamp,
@@ -25,6 +27,7 @@ export {
   MOST_LAMPS,
 } from './lamps/lamp-light.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
+export { indexPixels } from './index-pixels.ts';
 export { RoomScene } from './room-scene.ts';
 export type {
   Blend,

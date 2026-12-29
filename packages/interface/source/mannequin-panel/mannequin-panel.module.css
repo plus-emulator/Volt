@@ -1,0 +1,14 @@
+@layer components {
+  .outfit {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .name {
+    display: grid;
+    flex: 1;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+}

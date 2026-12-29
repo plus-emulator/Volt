@@ -14,6 +14,7 @@ import {
   type Landscape,
   type PetArt,
   type EquippedFigure,
+  type PictureLoader,
   readAvatarEffect,
   readAvatarMarks,
   readDance,
@@ -29,6 +30,7 @@ import {
 } from '@volt/scene';
 import { loadArtNames } from './art-names.ts';
 import type { FurnitureNames } from './furniture-names.ts';
+import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
@@ -45,6 +47,7 @@ const EMPTY_BUNDLE: AssetBundle = {
 
 export interface ArtSources {
   readonly assetUrl: string;
+  readonly locateBadge: (code: string) => string;
   readonly loader: BundleLoader;
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
@@ -56,6 +59,8 @@ type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 export const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
 export class RoomArt {
+  readonly loadPicture: PictureLoader;
+  readonly #pictures: FurniturePictures;
   readonly #assetUrl: string;
   readonly #loader: BundleLoader;
   readonly #names: Promise<FurnitureNames>;
@@ -72,7 +77,9 @@ export class RoomArt {
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
 
-  constructor({ assetUrl, badgeComposer, loader, names, wardrobe }: ArtSources) {
+  constructor({ assetUrl, badgeComposer, loader, locateBadge, names, wardrobe }: ArtSources) {
+    this.#pictures = new FurniturePictures({ locateBadge, loadFigure: (figure) => this.#loadPlainFigure(figure) });
+    this.loadPicture = this.#pictures.load;
     this.#assetUrl = assetUrl;
     this.#badgeComposer = badgeComposer;
     this.#loader = loader;
@@ -89,6 +96,7 @@ export class RoomArt {
       this.#petArt,
       this.#effects,
       this.#dances,
+      this.#pictures,
     ]) {
       art.leaveRoom();
     }

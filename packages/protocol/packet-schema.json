@@ -255,6 +255,26 @@
       "id": "integer",
       "name": "string",
       "hasRightsHolders": "boolean"
+    },
+    "Craftable": {
+      "recipeCode": "string",
+      "productCode": "string",
+      "className": "string"
+    },
+    "Ingredient": {
+      "amount": "integer",
+      "className": "string"
+    },
+    "Video": {
+      "id": "string",
+      "title": "string",
+      "text": "string"
+    },
+    "Recoloring": {
+      "furnitureIds": "integer[]",
+      "red": "short",
+      "green": "short",
+      "blue": "short"
     }
   },
   "incoming": {
@@ -1558,6 +1578,124 @@
         "accountId": "integer",
         "result": "integer"
       }
+    },
+    "floorFurnitureConcealed": {
+      "header": 3804,
+      "fields": {
+        "furnitureIds": "integer[]",
+        "playerId": "integer",
+        "isHidden": "boolean"
+      }
+    },
+    "wallFurnitureConcealed": {
+      "header": 261,
+      "fields": {
+        "furnitureIds": "integer[]",
+        "playerId": "integer",
+        "isHidden": "boolean"
+      }
+    },
+    "areaHidden": {
+      "header": 664,
+      "fields": {
+        "furnitureId": "integer",
+        "isOn": "boolean",
+        "x": "integer",
+        "y": "integer",
+        "width": "integer",
+        "length": "integer",
+        "isInverted": "boolean"
+      }
+    },
+    "furnitureRecolored": {
+      "header": 1059,
+      "fields": {
+        "recolorings": "Recoloring[]"
+      }
+    },
+    "friendLockStarted": {
+      "header": 2241,
+      "fields": {
+        "furnitureId": "integer",
+        "isStarting": "boolean"
+      }
+    },
+    "friendLockClosed": {
+      "header": 2896,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "craftablesListed": {
+      "header": 3015,
+      "fields": {
+        "craftables": "Craftable[]",
+        "ingredients": "string[]"
+      }
+    },
+    "recipeDescribed": {
+      "header": 2913,
+      "fields": {
+        "ingredients": "Ingredient[]"
+      }
+    },
+    "recipesCounted": {
+      "header": 2125,
+      "fields": {
+        "otherRecipeCount": "integer",
+        "isComplete": "boolean"
+      }
+    },
+    "craftingFinished": {
+      "header": 2783,
+      "fields": {
+        "isSuccessful": "boolean",
+        "product": "Craftable"
+      }
+    },
+    "mysteryBoxWaits": {
+      "header": 3692,
+      "fields": {}
+    },
+    "mysteryBoxReleased": {
+      "header": 2638,
+      "fields": {}
+    },
+    "mysteryPrizeWon": {
+      "header": 3220,
+      "fields": {
+        "productKind": "string",
+        "typeId": "integer"
+      }
+    },
+    "videoStarted": {
+      "header": 1350,
+      "fields": {
+        "furnitureId": "integer",
+        "videoId": "string",
+        "startSeconds": "integer",
+        "endSeconds": "integer",
+        "playback": "integer"
+      }
+    },
+    "videosListed": {
+      "header": 112,
+      "fields": {
+        "furnitureId": "integer",
+        "videos": "Video[]",
+        "chosenVideoId": "string"
+      }
+    },
+    "recipientUnknown": {
+      "header": 1851,
+      "fields": {}
+    },
+    "giftUnaffordable": {
+      "header": 2824,
+      "fields": {
+        "isMissingCredits": "boolean",
+        "isMissingPoints": "boolean"
+      }
     }
   },
   "outgoing": {
@@ -2482,6 +2620,173 @@
       "header": 4,
       "fields": {
         "accountId": "integer"
+      }
+    },
+    "changeStackHeight": {
+      "header": 2673,
+      "fields": {
+        "furnitureId": "integer",
+        "height": "integer"
+      }
+    },
+    "changeWalkHeight": {
+      "header": 2673,
+      "fields": {
+        "furnitureId": "integer",
+        "height": "integer",
+        "canWalkUnder": "boolean"
+      }
+    },
+    "nudgeStackHeight": {
+      "header": 3218,
+      "fields": {
+        "furnitureId": "integer",
+        "isDown": "boolean"
+      }
+    },
+    "dressMannequin": {
+      "header": 3121,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "nameMannequin": {
+      "header": 457,
+      "fields": {
+        "furnitureId": "integer",
+        "name": "string"
+      }
+    },
+    "changeGateFigure": {
+      "header": 389,
+      "fields": {
+        "furnitureId": "integer",
+        "gender": "string",
+        "figure": "string"
+      }
+    },
+    "changeBackdrop": {
+      "header": 1964,
+      "fields": {
+        "furnitureId": "integer",
+        "hue": "integer",
+        "saturation": "integer",
+        "lightness": "integer"
+      }
+    },
+    "changeHiddenArea": {
+      "header": 1868,
+      "fields": {
+        "furnitureId": "integer",
+        "x": "integer",
+        "y": "integer",
+        "width": "integer",
+        "length": "integer",
+        "isInvisible": "boolean",
+        "hasWallFurniture": "boolean",
+        "isInverted": "boolean"
+      }
+    },
+    "recolorFurniture": {
+      "header": 2402,
+      "fields": {
+        "furnitureId": "integer",
+        "scope": "integer",
+        "red": "integer",
+        "green": "integer",
+        "blue": "integer"
+      }
+    },
+    "answerFriendLock": {
+      "header": 90,
+      "fields": {
+        "furnitureId": "integer",
+        "isConfirmed": "boolean"
+      }
+    },
+    "requestCraftables": {
+      "header": 1912,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "requestRecipe": {
+      "header": 3638,
+      "fields": {
+        "recipeCode": "string"
+      }
+    },
+    "countRecipes": {
+      "header": 2157,
+      "fields": {
+        "furnitureId": "integer",
+        "ingredientIds": "integer[]"
+      }
+    },
+    "craft": {
+      "header": 1990,
+      "fields": {
+        "furnitureId": "integer",
+        "recipeCode": "string"
+      }
+    },
+    "craftMixture": {
+      "header": 2545,
+      "fields": {
+        "furnitureId": "integer",
+        "ingredientIds": "integer[]"
+      }
+    },
+    "releaseMysteryBox": {
+      "header": 3806,
+      "fields": {
+        "ownerId": "integer"
+      }
+    },
+    "requestVideos": {
+      "header": 1586,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "chooseVideo": {
+      "header": 2644,
+      "fields": {
+        "furnitureId": "integer",
+        "videoId": "string"
+      }
+    },
+    "skipVideo": {
+      "header": 2930,
+      "fields": {
+        "furnitureId": "integer",
+        "direction": "integer"
+      }
+    },
+    "unpackGarment": {
+      "header": 1870,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "spinWheel": {
+      "header": 919,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "giveOffer": {
+      "header": 2708,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "request": "string",
+        "recipientName": "string",
+        "message": "string",
+        "boxTypeId": "integer",
+        "boxNumber": "integer",
+        "ribbonNumber": "integer",
+        "isSenderShown": "boolean"
       }
     }
   }

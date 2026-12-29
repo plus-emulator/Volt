@@ -32,6 +32,7 @@ const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, bl
 const UNLIT: readonly number[] = [0, 0, 0, LIGHT_KINDS.unlit, 0, 0, 0, 0];
 
 export interface Picture {
+  readonly backdrop: number;
   readonly layers: readonly SceneLayer[];
   readonly light: number;
   readonly lampLight: LampLight | undefined;

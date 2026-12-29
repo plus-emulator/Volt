@@ -1,0 +1,24 @@
+@layer components {
+  .photo {
+    display: grid;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 22rem;
+    max-inline-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .image {
+    inline-size: 100%;
+    max-block-size: 60dvb;
+    background: var(--color-shade);
+    object-fit: contain;
+  }
+
+  .origin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}

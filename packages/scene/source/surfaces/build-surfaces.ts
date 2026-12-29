@@ -14,7 +14,8 @@ const findEntrance = (entryTile: Tile | undefined, floorPlan: FloorPlan): Entran
   return entryTile && height !== undefined ? { ...entryTile, height } : undefined;
 };
 
-export const buildSurfaces = ({ appearance, entryTile, floorPlan }: Room, patterns: SurfacePatterns): RoomSurfaces => {
+export const buildSurfaces = (room: Room, patterns: SurfacePatterns): RoomSurfaces => {
+  const { appearance, entryTile, floorPlan, shownFloor } = room;
   const floorPattern = patterns.floors.get(appearance.floor) ?? PLAIN_PATTERN;
   const floorThickness = measureThickness(appearance.floorThickness);
   const entrance = findEntrance(entryTile, floorPlan);
@@ -23,13 +24,15 @@ export const buildSurfaces = ({ appearance, entryTile, floorPlan }: Room, patter
     thickness: measureThickness(appearance.wallThickness),
     floorThickness,
     entrance,
+    shownFloor,
   };
-  const interiorFloor = entryTile ? floorPlan.withoutTile(entryTile) : floorPlan;
+  const shownEntrance = findEntrance(entryTile, shownFloor);
+  const leaveEntrance = (plan: FloorPlan): FloorPlan => (entryTile ? plan.withoutTile(entryTile) : plan);
   return {
-    doorway: entrance ? [buildTile(entrance, entrance.height, floorPattern)] : [],
+    doorway: shownEntrance ? [buildTile(shownEntrance, shownEntrance.height, floorPattern)] : [],
     interior: [
-      ...(appearance.hasHiddenWalls ? [] : buildWallSurfaces(interiorFloor, wallStyle)),
-      ...buildFloorSurfaces(interiorFloor, floorPattern, floorThickness),
+      ...(appearance.hasHiddenWalls ? [] : buildWallSurfaces(leaveEntrance(floorPlan), wallStyle)),
+      ...buildFloorSurfaces(leaveEntrance(shownFloor), floorPattern, floorThickness),
     ],
   };
 };

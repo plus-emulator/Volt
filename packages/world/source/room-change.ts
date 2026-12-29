@@ -19,6 +19,23 @@ export interface RoomPolicies {
   readonly group: RoomGroup | undefined;
 }
 
+export const DEFAULT_APPEARANCE: RoomAppearance = {
+  floor: '101',
+  wallpaper: '101',
+  landscape: '1.1',
+  hasHiddenWalls: false,
+  wallThickness: 0,
+  floorThickness: 0,
+};
+
+export const STRICT_POLICIES: RoomPolicies = {
+  trade: 'nobody',
+  kick: 'rightsHolders',
+  mute: 'owner',
+  ban: 'owner',
+  group: undefined,
+};
+
 export interface Speech {
   readonly speaker: Avatar;
   readonly text: string;

@@ -29,7 +29,7 @@ export const ChatLog = (props: ChatLogProps) => {
       class={styles['log']}
       role="log"
       aria-label="Chat"
-      style={{ translate: `${props.view.cameraShift()}px` }}
+      style={{ translate: `${props.view.cameraShift().x}px` }}
     >
       <For each={flow.speeches()}>
         {(speech) => (

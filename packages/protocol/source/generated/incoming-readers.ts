@@ -55,6 +55,10 @@ import type {
   GroupBadge,
   NumberedColor,
   FoundingRoom,
+  Craftable,
+  Ingredient,
+  Video,
+  Recoloring,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -348,6 +352,30 @@ const readFoundingRoom = (reader: PacketReader): FoundingRoom => ({
   id: reader.readInteger(),
   name: reader.readString(),
   hasRightsHolders: reader.readBoolean(),
+});
+
+const readCraftable = (reader: PacketReader): Craftable => ({
+  recipeCode: reader.readString(),
+  productCode: reader.readString(),
+  className: reader.readString(),
+});
+
+const readIngredient = (reader: PacketReader): Ingredient => ({
+  amount: reader.readInteger(),
+  className: reader.readString(),
+});
+
+const readVideo = (reader: PacketReader): Video => ({
+  id: reader.readString(),
+  title: reader.readString(),
+  text: reader.readString(),
+});
+
+const readRecoloring = (reader: PacketReader): Recoloring => ({
+  furnitureIds: reader.readList((entry) => entry.readInteger()),
+  red: reader.readShort(),
+  green: reader.readShort(),
+  blue: reader.readShort(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1429,6 +1457,113 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         groupId: reader.readInteger(),
         accountId: reader.readInteger(),
         result: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3804,
+      (reader) => ({
+        kind: 'floorFurnitureConcealed',
+        furnitureIds: reader.readList((entry) => entry.readInteger()),
+        playerId: reader.readInteger(),
+        isHidden: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      261,
+      (reader) => ({
+        kind: 'wallFurnitureConcealed',
+        furnitureIds: reader.readList((entry) => entry.readInteger()),
+        playerId: reader.readInteger(),
+        isHidden: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      664,
+      (reader) => ({
+        kind: 'areaHidden',
+        furnitureId: reader.readInteger(),
+        isOn: reader.readBoolean(),
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        width: reader.readInteger(),
+        length: reader.readInteger(),
+        isInverted: reader.readBoolean(),
+      }),
+    ],
+
+    [1059, (reader) => ({ kind: 'furnitureRecolored', recolorings: reader.readList(readRecoloring) })],
+
+    [
+      2241,
+      (reader) => ({ kind: 'friendLockStarted', furnitureId: reader.readInteger(), isStarting: reader.readBoolean() }),
+    ],
+
+    [2896, (reader) => ({ kind: 'friendLockClosed', furnitureId: reader.readInteger() })],
+
+    [
+      3015,
+      (reader) => ({
+        kind: 'craftablesListed',
+        craftables: reader.readList(readCraftable),
+        ingredients: reader.readList((entry) => entry.readString()),
+      }),
+    ],
+
+    [2913, (reader) => ({ kind: 'recipeDescribed', ingredients: reader.readList(readIngredient) })],
+
+    [
+      2125,
+      (reader) => ({
+        kind: 'recipesCounted',
+        otherRecipeCount: reader.readInteger(),
+        isComplete: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2783,
+      (reader) => ({ kind: 'craftingFinished', isSuccessful: reader.readBoolean(), product: readCraftable(reader) }),
+    ],
+
+    [3692, () => ({ kind: 'mysteryBoxWaits' })],
+
+    [2638, () => ({ kind: 'mysteryBoxReleased' })],
+
+    [3220, (reader) => ({ kind: 'mysteryPrizeWon', productKind: reader.readString(), typeId: reader.readInteger() })],
+
+    [
+      1350,
+      (reader) => ({
+        kind: 'videoStarted',
+        furnitureId: reader.readInteger(),
+        videoId: reader.readString(),
+        startSeconds: reader.readInteger(),
+        endSeconds: reader.readInteger(),
+        playback: reader.readInteger(),
+      }),
+    ],
+
+    [
+      112,
+      (reader) => ({
+        kind: 'videosListed',
+        furnitureId: reader.readInteger(),
+        videos: reader.readList(readVideo),
+        chosenVideoId: reader.readString(),
+      }),
+    ],
+
+    [1851, () => ({ kind: 'recipientUnknown' })],
+
+    [
+      2824,
+      (reader) => ({
+        kind: 'giftUnaffordable',
+        isMissingCredits: reader.readBoolean(),
+        isMissingPoints: reader.readBoolean(),
       }),
     ],
   ],

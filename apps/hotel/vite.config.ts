@@ -8,6 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/assets': 'http://127.0.0.1:8099',
+      '/camera': 'http://127.0.0.1:8099',
       '/socket': { target: process.env['HOTEL_SOCKET'] ?? 'ws://127.0.0.1:2096', ws: true },
     },
   },

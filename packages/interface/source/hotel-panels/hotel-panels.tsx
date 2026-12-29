@@ -1,5 +1,5 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
-import { createSignal, lazy, Loading, Show } from 'solid-js';
+import { type Accessor, lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
@@ -16,7 +16,8 @@ import type { RoomView } from '../room-view.ts';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenSettings } from './open-settings.tsx';
-import type { PanelName } from './panel-buttons.tsx';
+import { createOpenPanels } from './create-open-panels.ts';
+import type { PanelName, PanelRequest } from './panel-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
@@ -36,6 +37,7 @@ interface HotelPanelsProps {
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
+  readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly player: Player;
   readonly profile: ProfileControls;
   readonly room: Room;
@@ -46,16 +48,9 @@ interface HotelPanelsProps {
   readonly warehouse: WarehouseCatalogueControls;
 }
 
-const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);
-
 export const HotelPanels = (props: HotelPanelsProps) => {
-  const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
-    props.visit.phase === 'outside' ? new Set(panels).add('navigator') : new Set(panels).difference(NAVIGATOR_ONLY),
-  );
+  const { openPanels, toggle } = createOpenPanels(props);
   const isOpen = (name: PanelName): boolean => openPanels().has(name);
-  const toggle = (name: PanelName): void => {
-    setOpenPanels((panels) => panels.symmetricDifference(new Set([name])));
-  };
   return (
     <>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} />

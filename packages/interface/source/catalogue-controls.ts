@@ -8,6 +8,7 @@ import type {
   WarehouseFurniture,
 } from '@volt/world';
 import type { Accessor } from 'solid-js';
+import type { BadgeControls } from './badge-controls.ts';
 import type { PetNames } from './companion-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { RoomView } from './room-view.ts';
@@ -49,6 +50,8 @@ export interface CatalogueControls {
   readonly catalogue: Catalogue;
   readonly groups: GroupControls;
   readonly purse: Purse;
+  readonly badges: BadgeControls;
+  readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
   readonly requestCatalogue: () => void;
   readonly openPage: (pageId: number) => void;
   readonly buy: (purchase: Purchase) => void;

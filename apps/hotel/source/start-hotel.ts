@@ -2,6 +2,7 @@ import { ChatField, type ConnectionStatus, createContributions, showHotelInterfa
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { createArtSources } from './create-art-sources.ts';
+import { createFigureControls } from './figure-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
@@ -12,7 +13,7 @@ import { createRoomStage } from './room-stage.ts';
 
 export const startHotel = async (container: Element): Promise<void> => {
   const settings = await loadHotelSettings();
-  const { assetUrl, furnitureIconUrl, socketUrl } = settings;
+  const { assetUrl, furnitureIconUrl, imageUrl, socketUrl } = settings;
   const address = new URLSearchParams(location.search);
   const firstRoomId = Number(address.get('room'));
   const world = createHotelWorld();
@@ -29,8 +30,9 @@ export const startHotel = async (container: Element): Promise<void> => {
       setConnection(status);
     },
   });
-  const artSources = createArtSources({ assetUrl, groups: world.groups, names, session });
-  const stage = createRoomStage({ ...world, session, artSources, loadDescriber });
+  const artSources = createArtSources({ assetUrl, imageUrl, groups: world.groups, names, session });
+  const figure = createFigureControls({ ...world, session, artSources });
+  const stage = createRoomStage({ ...world, session, artSources, figure, loadDescriber });
   const chatField = new ChatField();
   const contributions = createContributions();
   const controls = createHotelControls({
@@ -38,6 +40,7 @@ export const startHotel = async (container: Element): Promise<void> => {
     session,
     settings,
     artSources,
+    figure,
     stage,
     connection,
     loadDescriber,

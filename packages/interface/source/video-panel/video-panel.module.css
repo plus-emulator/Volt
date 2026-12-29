@@ -1,0 +1,29 @@
+@layer components {
+  .video {
+    display: grid;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 32rem;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvb - 11rem);
+    padding: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .screen {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #000;
+    color: var(--color-text-on-backdrop);
+  }
+
+  .videos {
+    display: grid;
+    gap: 0.25rem;
+    max-block-size: 8rem;
+    overflow-y: auto;
+  }
+}

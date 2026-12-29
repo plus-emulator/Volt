@@ -1,9 +1,8 @@
-import type { SceneLayer } from '@volt/scene';
 import { FrameAtlas } from './frame-atlas.ts';
 import { type BlendGroup, InstanceBuffer, type Picture } from './instance-buffer.ts';
 import { LampProgram } from './lamp-program.ts';
 import roomLightSource from './room-light.glsl?raw';
-import { type Camera, describeInstances, SpriteProgram } from './sprite-program.ts';
+import { type Camera, describeInstances, splitColor, SpriteProgram } from './sprite-program.ts';
 
 const ATTRIBUTE_COUNT = 9;
 const QUAD_VERTICES = 4;
@@ -19,9 +18,8 @@ export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
   readonly #instances = new InstanceBuffer();
   #graphics: GraphicsState;
-  #uploadedLayers: readonly SceneLayer[] | undefined;
+  #drawnPicture: Picture | undefined;
   #drawnCamera: Camera | undefined;
-  #drawnLight: number | undefined;
 
   constructor(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: true });
@@ -36,7 +34,7 @@ export class RoomRenderer {
 
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
-    this.#uploadedLayers = undefined;
+    this.#drawnPicture = undefined;
   }
 
   release(): void {
@@ -45,7 +43,7 @@ export class RoomRenderer {
 
   forgetFrames(): void {
     this.#graphics.atlas.restart(1);
-    this.#uploadedLayers = undefined;
+    this.#drawnPicture = undefined;
   }
 
   resize(width: number, height: number): void {
@@ -56,15 +54,15 @@ export class RoomRenderer {
   }
 
   draw(picture: Picture, camera: Camera): void {
-    const { layers, light } = picture;
-    const hasNewLayers = layers !== this.#uploadedLayers;
     const hasSameCamera = camera.x === this.#drawnCamera?.x && camera.y === this.#drawnCamera.y;
-    if (!hasNewLayers && hasSameCamera && light === this.#drawnLight) return;
-    if (hasNewLayers) this.#uploadInstances(picture);
+    if (hasSameCamera && this.#isDrawn(picture)) return;
+    const { backdrop, lampLight, layers, light } = picture;
+    if (layers !== this.#drawnPicture?.layers) this.#uploadInstances(picture);
     this.#drawnCamera = camera;
-    this.#drawnLight = light;
+    this.#drawnPicture = { backdrop, lampLight, layers, light };
     const gl = this.#gl;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+    this.#chooseBackdrop(backdrop);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#chooseProgram(picture, camera);
     for (const { blendGroup, count, start } of this.#instances.runs) {
@@ -73,6 +71,11 @@ export class RoomRenderer {
       describeInstances(gl, start);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, QUAD_VERTICES, count);
     }
+  }
+
+  #isDrawn({ backdrop, layers, light }: Picture): boolean {
+    const drawn = this.#drawnPicture;
+    return layers === drawn?.layers && light === drawn.light && backdrop === drawn.backdrop;
   }
 
   #chooseProgram({ lampLight, light }: Picture, camera: Camera): void {
@@ -94,7 +97,10 @@ export class RoomRenderer {
       this.#instances.fill(picture, atlas);
     }
     this.#gl.bufferData(this.#gl.ARRAY_BUFFER, this.#instances.bytes, this.#gl.DYNAMIC_DRAW);
-    this.#uploadedLayers = picture.layers;
+  }
+
+  #chooseBackdrop(color: number): void {
+    this.#gl.clearColor(...splitColor(color), 1);
   }
 
   #chooseBlending(blendGroup: BlendGroup): void {
@@ -127,7 +133,6 @@ export class RoomRenderer {
     }
     gl.enable(gl.BLEND);
     gl.enable(gl.STENCIL_TEST);
-    gl.clearColor(0, 0, 0, 1);
     return graphics;
   }
 }

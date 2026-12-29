@@ -8,7 +8,14 @@ export interface FurnitureState {
   readonly properties: ReadonlyMap<string, string>;
   readonly texts: readonly string[];
   readonly numbers: readonly number[];
+  readonly highScores: HighScores | undefined;
   readonly limitedEdition: LimitedEdition | undefined;
+}
+
+interface HighScores {
+  readonly ruleNumber: number;
+  readonly periodNumber: number;
+  readonly scores: readonly { readonly score: number; readonly playerNames: readonly string[] }[];
 }
 
 interface LimitedEdition {
@@ -18,7 +25,13 @@ interface LimitedEdition {
 
 type FurnitureContent = Omit<FurnitureState, 'limitedEdition'>;
 
-const EMPTY_CONTENT: FurnitureContent = { value: '', properties: new Map(), texts: [], numbers: [] };
+const EMPTY_CONTENT: FurnitureContent = {
+  value: '',
+  properties: new Map(),
+  texts: [],
+  numbers: [],
+  highScores: undefined,
+};
 
 const readString = (reader: PacketReader): string => reader.readString();
 const readInteger = (reader: PacketReader): number => reader.readInteger();
@@ -29,16 +42,20 @@ const readProperties = (reader: PacketReader): FurnitureContent => {
   return { ...EMPTY_CONTENT, value: properties.get('state') ?? '', properties };
 };
 
-const readHighScoreEntry = (reader: PacketReader): string => {
-  const score = reader.readInteger();
-  return `${score}\t${reader.readList(readString).join(', ')}`;
-};
+const readHighScore = (reader: PacketReader): HighScores['scores'][number] => ({
+  score: reader.readInteger(),
+  playerNames: reader.readList(readString),
+});
 
-const readHighScore = (reader: PacketReader): FurnitureContent => {
-  const value = reader.readString();
-  const numbers = [reader.readInteger(), reader.readInteger()];
-  return { ...EMPTY_CONTENT, value, numbers, texts: reader.readList(readHighScoreEntry) };
-};
+const readHighScores = (reader: PacketReader): FurnitureContent => ({
+  ...EMPTY_CONTENT,
+  value: reader.readString(),
+  highScores: {
+    ruleNumber: reader.readInteger(),
+    periodNumber: reader.readInteger(),
+    scores: reader.readList(readHighScore),
+  },
+});
 
 const readCrackable = (reader: PacketReader): FurnitureContent => ({
   ...EMPTY_CONTENT,
@@ -63,7 +80,7 @@ const CONTENT_READERS: ReadonlyMap<number, (reader: PacketReader) => FurnitureCo
   [3, (reader: PacketReader) => ({ ...EMPTY_CONTENT, value: reader.readString(), numbers: [reader.readInteger()] })],
   [4, () => EMPTY_CONTENT],
   [5, readNumbers],
-  [6, readHighScore],
+  [6, readHighScores],
   [7, readCrackable],
 ]);
 

@@ -63,10 +63,10 @@ const followHotel = ({ inventory, player, purse, room }: HostSources): HotelStat
   ownedFurniture: followSource(inventory, ({ furniture }) => furniture),
 });
 
-const createPluginPicking = (run: PluginRun, picking: RoomPicking): RoomPicking => ({
+const createPluginPicking = (run: PluginRun, picking: RoomPicking): PluginApi['picking'] => ({
   highlight: (furniture, color) => run.keep(picking.highlight(furniture, color)),
   pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
-  pickArea: (onPick) => run.keep(picking.pickArea(run.protect(onPick))),
+  pickArea: (onPick, gesture) => run.keep(picking.pickArea(run.protect(onPick), gesture)),
 });
 
 const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => {

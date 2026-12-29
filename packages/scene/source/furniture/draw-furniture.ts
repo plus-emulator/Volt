@@ -18,6 +18,7 @@ export const drawFurniture = (look: FurnitureLook, rotation: number, state: stri
   composeFurniture({
     ...look,
     kind: 'floor',
+    picture: undefined,
     furniture: { ...PLAIN_FURNITURE, id: 0, typeId: 0, rotation, state, position: { x: 0, y: 0, z: 0 } },
     animation: look.art.animations.get(readStateNumber(state)),
     elapsedFrames: FRAMES_UNTIL_SETTLED,

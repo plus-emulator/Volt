@@ -35,7 +35,9 @@ export const GiftPanel = (props: GiftPanelProps) => (
           : 'Never visit a website that a gift message links to. It may steal your account.'}
       </p>
       <Show when={props.gift.canOpen}>
-        <PushButton onPress={() => props.controls.openGift(props.gift.furnitureId)}>Open the gift</PushButton>
+        <PushButton onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}>
+          Open the gift
+        </PushButton>
       </Show>
     </div>
   </Panel>

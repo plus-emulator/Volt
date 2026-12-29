@@ -7,6 +7,7 @@ import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
+import type { PanelRequest } from '../hotel-panels/panel-buttons.tsx';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -26,6 +27,7 @@ export interface HotelControls extends RoomControls {
   readonly connection: Accessor<ConnectionStatus>;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
+  readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly shop: CatalogueControls;
   readonly figure: FigureControls;
   readonly friends: FriendsControls;

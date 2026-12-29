@@ -31,9 +31,10 @@ export class TileMarks {
       const z = floorPlan.heightAt(tile);
       return z === undefined ? [] : [placeTileCursor({ ...tile, z }, tileCursor)];
     };
-    if (!this.#area) return this.#pointedTile ? placeCursor(this.#pointedTile) : [];
-    return listAreaTiles(this.#area)
-      .flatMap(placeCursor)
-      .map((cursor) => ({ ...cursor, depth: AREA_DEPTH }));
+    const areaTiles = this.#area ? listAreaTiles(this.#area) : [];
+    return [
+      ...(this.#pointedTile ? placeCursor(this.#pointedTile) : []),
+      ...areaTiles.flatMap(placeCursor).map((cursor) => ({ ...cursor, depth: AREA_DEPTH })),
+    ];
   }
 }

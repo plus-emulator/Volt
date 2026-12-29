@@ -55,6 +55,7 @@ const readOffer = (entry: OfferEntry): CatalogueOffer => ({
   pointsType: entry.pointsType,
   products: readProducts(entry.products),
   clubLevel: entry.clubLevel,
+  canGift: entry.canGift,
   canChooseQuantity: entry.canChooseQuantity,
   imagePath: entry.imagePath,
 });
@@ -84,6 +85,9 @@ const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
   },
   purchaseCompleted: ({ catalogue }) => catalogue.completePurchase(),
   purchaseRefused: ({ catalogue }, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
+  recipientUnknown: ({ catalogue }) => catalogue.refusePurchase('recipient'),
+  giftUnaffordable: ({ catalogue }, { isMissingCredits }) =>
+    catalogue.refusePurchase(isMissingCredits ? 'credits' : 'points'),
   voucherAccepted: ({ catalogue }) => catalogue.answerVoucher(true),
   voucherRefused: ({ catalogue }) => catalogue.answerVoucher(false),
 };

@@ -1,0 +1,26 @@
+@layer components {
+  .editor {
+    display: flex;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 40rem;
+    max-inline-size: 100%;
+    block-size: 30rem;
+    max-block-size: calc(100dvb - 14.5rem);
+    padding: 0.5rem;
+  }
+
+  .wearers {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.5rem 0;
+  }
+
+  @media (width < 40rem) {
+    .editor {
+      flex-direction: column;
+      block-size: calc(100dvb - 13.75rem);
+      max-block-size: none;
+    }
+  }
+}

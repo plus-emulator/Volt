@@ -1,20 +1,25 @@
-import type { RoomPicking } from '@volt/interface';
+import type { AreaGesture, RoomPicking } from '@volt/interface';
 import { findTile, type Point, type RoomScene } from '@volt/scene';
 import { type FurnitureReference, type Room, spanTiles, type TileArea } from '@volt/world';
 
 type Pick<Target> = (target: Target) => void;
 
-class Pickers<Target> {
-  readonly #picks = new Map<symbol, Pick<Target>>();
+interface AreaPicker {
+  readonly pick: Pick<TileArea>;
+  readonly gesture: AreaGesture;
+}
 
-  get newest(): Pick<Target> | undefined {
-    return [...this.#picks.values()].at(-1);
+class Pickers<Picker> {
+  readonly #pickers = new Map<symbol, Picker>();
+
+  get newest(): Picker | undefined {
+    return [...this.#pickers.values()].at(-1);
   }
 
-  readonly add = (pick: Pick<Target>): (() => void) => {
-    const key = Symbol('pick');
-    this.#picks.set(key, pick);
-    return () => this.#picks.delete(key);
+  readonly add = (picker: Picker): (() => void) => {
+    const key = Symbol('picker');
+    this.#pickers.set(key, picker);
+    return () => this.#pickers.delete(key);
   };
 }
 
@@ -26,18 +31,19 @@ export interface AreaDrag {
 
 export class RoomPicker implements RoomPicking {
   readonly highlight: RoomPicking['highlight'];
+  readonly showArea: RoomPicking['showArea'];
   readonly #room: Room;
-  readonly #scene: RoomScene;
-  readonly #furniturePickers = new Pickers<FurnitureReference>();
-  readonly #areaPickers = new Pickers<TileArea>();
+  readonly #furniturePickers = new Pickers<Pick<FurnitureReference>>();
+  readonly #areaPickers = new Pickers<AreaPicker>();
   readonly pickFurniture = this.#furniturePickers.add;
-  readonly pickArea = this.#areaPickers.add;
 
   constructor(room: Room, scene: RoomScene) {
     this.#room = room;
-    this.#scene = scene;
     this.highlight = scene.highlights.show;
+    this.showArea = (area) => scene.tileMarks.markArea(area);
   }
+
+  readonly pickArea: RoomPicking['pickArea'] = (pick, gesture) => this.#areaPickers.add({ pick, gesture });
 
   hasPicked({ id, kind }: FurnitureReference): boolean {
     const pick = this.#furniturePickers.newest;
@@ -45,23 +51,24 @@ export class RoomPicker implements RoomPicking {
     return pick !== undefined;
   }
 
-  startArea(point: Point): AreaDrag | undefined {
-    const pick = this.#areaPickers.newest;
-    const start = pick && findTile(point, this.#room.floorPlan);
+  startArea(point: Point, hasShift: boolean): AreaDrag | undefined {
+    const picker = this.#areaPickers.newest;
+    if (!picker || (picker.gesture === 'shiftDrag' && !hasShift)) return undefined;
+    const start = findTile(point, this.#room.floorPlan);
     if (!start) return undefined;
     let area = spanTiles(start, start);
-    this.#scene.tileMarks.markArea(area);
+    this.showArea(area);
     return {
       extend: (end) => {
         const tile = findTile(end, this.#room.floorPlan);
         if (tile) area = spanTiles(start, tile);
-        this.#scene.tileMarks.markArea(area);
+        this.showArea(area);
       },
       finish: () => {
-        this.#scene.tileMarks.markArea(undefined);
-        pick(area);
+        this.showArea(undefined);
+        picker.pick(area);
       },
-      cancel: () => this.#scene.tileMarks.markArea(undefined),
+      cancel: () => this.showArea(undefined),
     };
   }
 }

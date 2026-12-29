@@ -1,0 +1,16 @@
+@layer components {
+  .friends {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+  }
+
+  .friend {
+    display: grid;
+    justify-items: center;
+  }
+
+  .date {
+    text-align: center;
+  }
+}

@@ -18,6 +18,7 @@ interface WallStyle {
   readonly thickness: number;
   readonly floorThickness: number;
   readonly entrance: Entrance | undefined;
+  readonly shownFloor: FloorPlan;
 }
 
 export const buildFace = (
@@ -87,8 +88,8 @@ const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly Wal
 
 export const buildWallSurfaces = (floorPlan: FloorPlan, style: WallStyle): readonly Surface[] => {
   const top = findWallTop(floorPlan);
-  const westRuns = findWallRuns(floorPlan, 'west');
-  const northRuns = findWallRuns(floorPlan, 'north');
+  const westRuns = findWallRuns(floorPlan, 'west', style.shownFloor);
+  const northRuns = findWallRuns(floorPlan, 'north', style.shownFloor);
   return [
     ...northRuns.map((run) => buildCap(coverCorner(run, westRuns, style.thickness), top, style)),
     ...westRuns.map((run) => buildCap(run, top, style)),

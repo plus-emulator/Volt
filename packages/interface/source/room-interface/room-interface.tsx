@@ -5,6 +5,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
+import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenTrade } from './open-trade.tsx';
 import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
@@ -24,7 +25,8 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField} />
     <SelectionCards {...props} />
     <OpenTrade {...props} />
-    <ShownContent {...props} />
+    <ShownContent controls={props} canBuild={props.canBuild} />
+    <OpenHighScores room={props.room} view={props.view} />
     <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
   </>
 );

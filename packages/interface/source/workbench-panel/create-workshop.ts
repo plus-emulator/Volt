@@ -1,0 +1,72 @@
+import type { WorkbenchContent } from '@volt/world';
+import { type Accessor, createMemo, createSignal } from 'solid-js';
+import type { RoomControls } from '../room-controls.ts';
+import { followStock, type Material, type MaterialFinder } from './follow-stock.ts';
+
+export interface ShownMaterial extends Material {
+  readonly isSelected?: boolean;
+  readonly note?: string;
+}
+
+interface Workshop {
+  readonly findMaterial: Accessor<MaterialFinder>;
+  readonly recipeCode: Accessor<string>;
+  readonly recipes: Accessor<readonly ShownMaterial[]>;
+  readonly stock: Accessor<readonly ShownMaterial[]>;
+  readonly mixture: Accessor<readonly { readonly id: number; readonly material: Material }[]>;
+  readonly openRecipe: (position: number) => void;
+  readonly addIngredient: (position: number) => void;
+  readonly removeIngredient: (position: number) => void;
+}
+
+const MOST_INGREDIENTS = 10;
+
+export const createWorkshop = (controls: RoomControls, workbench: Accessor<WorkbenchContent>): Workshop => {
+  const { workbench: commands } = controls.contents;
+  const findMaterial = followStock(controls);
+  const [recipeCode, setRecipeCode] = createSignal('');
+  const [chosenIds, setChosenIds] = createSignal<readonly number[]>([]);
+  const materials = createMemo(() => workbench().ingredients.map(findMaterial()));
+  const mixture = createMemo(() =>
+    chosenIds().flatMap((id) => {
+      const material = materials().find(({ ownedIds }) => ownedIds.includes(id));
+      return material ? [{ id, material }] : [];
+    }),
+  );
+  const stock = createMemo(() => {
+    const mixedIds = new Set(mixture().map(({ id }) => id));
+    return materials().map((material) => {
+      const ownedIds = material.ownedIds.filter((id) => !mixedIds.has(id));
+      return { ...material, ownedIds, note: String(ownedIds.length) };
+    });
+  });
+  const mix = (furnitureIds: readonly number[]): void => {
+    setRecipeCode('');
+    setChosenIds(furnitureIds);
+    commands.mix(workbench(), furnitureIds);
+  };
+  const listMixed = () => mixture().map(({ id }) => id);
+  return {
+    findMaterial,
+    recipeCode,
+    recipes: () =>
+      (workbench().craftables ?? []).map((craftable) => ({
+        ...findMaterial()(craftable.className),
+        isSelected: craftable.recipeCode === recipeCode(),
+      })),
+    stock,
+    mixture,
+    openRecipe: (position) => {
+      const code = workbench().craftables?.[position]?.recipeCode;
+      if (!code) return;
+      setRecipeCode(code);
+      setChosenIds([]);
+      commands.openRecipe(workbench(), code);
+    },
+    addIngredient: (position) => {
+      const [id] = stock()[position]?.ownedIds ?? [];
+      if (id !== undefined && mixture().length < MOST_INGREDIENTS) mix([...listMixed(), id]);
+    },
+    removeIngredient: (position) => mix(listMixed().toSpliced(position, 1)),
+  };
+};

@@ -1,3 +1,4 @@
+import type { FurnitureFinder } from '@volt/interface';
 import type { Posture } from '@volt/world';
 
 interface FurnitureName {
@@ -41,4 +42,12 @@ export const loadFurnitureNames = async (url: string): Promise<FurnitureNames> =
   const response = await fetch(url);
   const [floorList = '', wallList = ''] = (await response.text()).split('\n\n');
   return { floor: parseNames(floorList), wall: parseNames(wallList) };
+};
+
+export const createFurnitureFinder = (names: FurnitureNames): FurnitureFinder => {
+  const furnitureByClass = new Map<string, ReturnType<FurnitureFinder>>();
+  for (const kind of ['wall', 'floor'] as const) {
+    for (const [typeId, { className }] of names[kind]) furnitureByClass.set(className, { kind, typeId });
+  }
+  return (className) => furnitureByClass.get(className);
 };

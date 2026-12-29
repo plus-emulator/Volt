@@ -120,3 +120,23 @@ Use these words in names. Do not use the words in the last column for the same t
 | vote            | A choice for the hotel on a list site, once a day  | like               |
 | streak          | The days in a row on which a player voted          | series, combo      |
 | bonus           | Extra rewards on set days of a streak              | milestone          |
+| mannequin       | Furniture that holds clothes for visitors          | dummy              |
+| clothes         | The garments of a figure without head and hair     | outfit, look       |
+| figure gate     | A gate that dresses who walks through it           | football gate      |
+| stack height    | How high a tile lifts what is placed on it         | magic tile         |
+| walk height     | How high avatars walk on a tile                    | magic tile         |
+| backdrop        | The colour behind the room                         | toner              |
+| area hider      | Furniture that hides a part of the room            | area hide          |
+| billboard       | Furniture that shows a picture from the web        | ad, branding       |
+| badge display   | Furniture that shows a badge of its owner          | badge case         |
+| photo           | Wall furniture with a picture a player took        | external image     |
+| high scores     | The best results of a game, shown in the room      | leaderboard        |
+| friend lock     | Furniture that two friends close together          | love lock          |
+| engraving       | The names and date on a closed friend lock         | inscription        |
+| mystery box     | A box its owner opens with a player with a key     | surprise box       |
+| recycler box    | A box with furniture that the recycler made        | ecotron            |
+| workbench       | Furniture at which its owner crafts products       | crafting table     |
+| recipe          | The ingredients that make one product              | formula            |
+| ingredient      | Furniture that crafting uses up                    | component          |
+| mixture         | Ingredients a player combines to find a recipe     | secret recipe      |
+| recipient       | The player a bought gift goes to                   | receiver, target   |

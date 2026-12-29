@@ -18,7 +18,7 @@ export interface AvatarArtSource {
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
 }
 
-interface CastMember {
+export interface CastMember {
   readonly position: Position;
   readonly sprites: readonly Sprite[];
 }

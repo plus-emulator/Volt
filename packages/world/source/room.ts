@@ -1,39 +1,26 @@
 import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
-import type {
-  PlacementRefusal,
-  RoomAppearance,
-  RoomChange,
-  RoomPolicies,
-  RoomRefusal,
-  RoomVisit,
-  Speech,
+import { concealAreas, type HiddenArea } from './hidden-area.ts';
+import {
+  DEFAULT_APPEARANCE,
+  type PlacementRefusal,
+  type RoomAppearance,
+  type RoomChange,
+  type RoomPolicies,
+  type RoomRefusal,
+  type RoomVisit,
+  type Speech,
+  STRICT_POLICIES,
 } from './room-change.ts';
 import { StackingMap } from './stacking-map.ts';
 
 type RoomListener = (change: RoomChange) => void;
 
-const DEFAULT_APPEARANCE: RoomAppearance = {
-  floor: '101',
-  wallpaper: '101',
-  landscape: '1.1',
-  hasHiddenWalls: false,
-  wallThickness: 0,
-  floorThickness: 0,
-};
-
-const STRICT_POLICIES: RoomPolicies = {
-  trade: 'nobody',
-  kick: 'rightsHolders',
-  mute: 'owner',
-  ban: 'owner',
-  group: undefined,
-};
-
 export class Room {
   #visit: RoomVisit = { phase: 'outside', roomId: 0, refusal: undefined };
   #floorPlan = new FloorPlan('');
+  readonly #hiddenAreas = new Map<number, HiddenArea>();
   #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: Tile | undefined;
@@ -52,6 +39,10 @@ export class Room {
 
   get floorPlan(): FloorPlan {
     return this.#floorPlan;
+  }
+
+  get shownFloor(): FloorPlan {
+    return concealAreas(this.#floorPlan, this.#hiddenAreas.values());
   }
 
   get stackingMap(): StackingMap {
@@ -109,6 +100,7 @@ export class Room {
 
   clear(): void {
     this.#floorPlan = new FloorPlan('');
+    this.#hiddenAreas.clear();
     this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
     this.#entryTile = undefined;
@@ -149,6 +141,12 @@ export class Room {
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
     this.#wallStepsPerTile = wallStepsPerTile;
     this.#floorPlan = floorPlan;
+    this.#announce({ kind: 'surfaces' });
+  }
+
+  hideArea(furnitureId: number, area: HiddenArea | undefined): void {
+    if (area) this.#hiddenAreas.set(furnitureId, area);
+    else this.#hiddenAreas.delete(furnitureId);
     this.#announce({ kind: 'surfaces' });
   }
 

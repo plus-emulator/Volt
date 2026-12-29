@@ -1,15 +1,22 @@
 import type { FurnitureContent } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { lazy, Match, Switch } from 'solid-js';
 import { CreditsPanel } from '../credits-panel/credits-panel.tsx';
+import { FriendLockPanel } from '../friend-lock-panel/friend-lock-panel.tsx';
 import { GiftPanel } from '../gift-panel/gift-panel.tsx';
 import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
+import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 
-interface ContentPanelProps extends Pick<RoomControls, 'building' | 'contents' | 'room' | 'view'> {
+const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
+const VideoPanel = lazy(() => import('../video-panel/video-panel.tsx'), { export: 'VideoPanel' });
+const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx'), { export: 'WorkbenchPanel' });
+
+interface ContentPanelProps {
   readonly content: FurnitureContent;
+  readonly controls: RoomControls;
   readonly canBuild: boolean;
 }
 
@@ -21,26 +28,38 @@ const hasKind = <Kind extends FurnitureContent['kind']>(
 ): content is ContentOfKind<Kind> => content.kind === kind;
 
 export const ContentPanel = (props: ContentPanelProps) => {
-  const { close } = props.contents.contents;
+  const { building, contents, room, view } = props.controls;
+  const { close } = contents.contents;
   const find = <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined =>
     hasKind(props.content, kind) ? props.content : undefined;
   return (
     <Switch>
       <Match when={find('note')}>
-        {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={props.contents} />}
+        {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={contents} />}
       </Match>
       <Match when={find('trophy')}>
-        {(trophy) => <TrophyPanel trophy={trophy()} building={props.building} onClose={close} />}
+        {(trophy) => <TrophyPanel trophy={trophy()} building={building} onClose={close} />}
       </Match>
       <Match when={find('moodLight')}>
-        {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={props.room} controls={props.contents} />}
+        {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
       </Match>
-      <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={props.contents} />}</Match>
+      <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
       <Match when={find('gift')}>
-        {(gift) => <GiftPanel gift={gift()} controls={props.contents} loadFigureImage={props.view.loadFigureImage} />}
+        {(gift) => <GiftPanel gift={gift()} controls={contents} loadFigureImage={view.loadFigureImage} />}
       </Match>
       <Match when={find('openedGift')}>
-        {(gift) => <OpenedGiftPanel gift={gift()} building={props.building} onClose={close} />}
+        {(gift) => <OpenedGiftPanel gift={gift()} building={building} onGiveBack={contents.giveBack} onClose={close} />}
+      </Match>
+      <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
+      <Match when={find('mysteryBox')}>
+        <MysteryBoxPanel controls={contents} />
+      </Match>
+      <Match when={find('video')}>{(video) => <VideoPanel video={video()} controls={contents} />}</Match>
+      <Match when={find('workbench')}>
+        {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}
+      </Match>
+      <Match when={find('live')}>
+        {(live) => <LivePanels content={live()} controls={props.controls} canBuild={props.canBuild} onClose={close} />}
       </Match>
     </Switch>
   );

@@ -1,16 +1,21 @@
 import type {
   Avatar as AvatarEntry,
   FloorFurniture as FurnitureEntry,
+  FurnitureState,
+  Recoloring,
   WallFurniture as WallEntry,
 } from '@volt/protocol';
 import {
   type Avatar,
   type FloorFurniture,
   FloorPlan,
+  type HighScores,
   PLAIN_FURNITURE,
   type PlacementRefusal,
   type Room,
   type RoomRefusal,
+  SCORE_PERIODS,
+  SCORE_RULES,
   StackingMap,
   type WallFurniture,
 } from '@volt/world';
@@ -34,6 +39,25 @@ const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbi
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
+const readHighScores = ({
+  periodNumber,
+  ruleNumber,
+  scores,
+}: NonNullable<FurnitureState['highScores']>): HighScores => ({
+  rule: SCORE_RULES[ruleNumber] ?? 'classic',
+  period: SCORE_PERIODS[periodNumber] ?? 'allTime',
+  scores,
+});
+
+const readState = (state: FurnitureState) => ({
+  state: state.value,
+  properties: state.properties,
+  texts: state.texts,
+  numbers: state.numbers,
+  highScores: state.highScores && readHighScores(state.highScores),
+  groupLook: readGroupLook(state),
+});
+
 const readFloorFurniture = ({
   extra,
   id,
@@ -50,9 +74,7 @@ const readFloorFurniture = ({
   typeId,
   position: { x, y, z },
   rotation,
-  state: state.value,
-  properties: state.properties,
-  groupLook: readGroupLook(state),
+  ...readState(state),
   wrapping: extra,
   ownerId,
 });
@@ -109,6 +131,14 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
   return { ...avatar, carriedItemId, danceNumber, effectNumber, rightsLevel };
 };
 
+const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recoloring): void => {
+  for (const id of furnitureIds) {
+    const properties = new Map(room.floorFurniture.get(id)?.properties);
+    properties.set('r', String(red)).set('g', String(green)).set('b', String(blue));
+    room.changeFloorFurniture(id, { properties });
+  }
+};
+
 const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomReady: (room, { roomId }) => {
     room.clear();
@@ -138,8 +168,11 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     if (description.room.id === room.visit.roomId) room.applyPolicies(readRoomPolicies(description));
   },
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
-  floorPlan: (room, { heightmap, isZoomedIn, wallHeight }) =>
-    room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS),
+  floorPlan: (room, { heightmap, hiddenAreas, isZoomedIn, wallHeight }) => {
+    room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS);
+    for (const area of hiddenAreas) room.hideArea(area.furnitureId, area.isOn ? area : undefined);
+  },
+  areaHidden: (room, area) => room.hideArea(area.furnitureId, area.isOn ? area : undefined),
   buildingAllowed: (room, { rightsLevel }) => room.grantRights(rightsLevel),
   buildingForbidden: (room) => room.grantRights(0),
   stackingListed: (room, { stackingCodes, width }) => room.receiveStackingMap(new StackingMap(width, stackingCodes)),
@@ -155,13 +188,18 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurniture(furnitureId, {
-      state: state.value,
-      properties: state.properties,
-      groupLook: readGroupLook(state),
-    }),
+    room.changeFloorFurniture(furnitureId, readState(state)),
   gateMoved: (room, { furnitureId, isOpen }) => room.changeFloorFurniture(furnitureId, { state: String(isOpen) }),
   floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
+  floorFurnitureConcealed: (room, { furnitureIds }) => {
+    for (const id of furnitureIds) room.removeFloorFurniture(id);
+  },
+  wallFurnitureConcealed: (room, { furnitureIds }) => {
+    for (const id of furnitureIds) room.removeWallFurniture(id);
+  },
+  furnitureRecolored: (room, { recolorings }) => {
+    for (const recoloring of recolorings) recolorFurniture(room, recoloring);
+  },
   objectsRolled: applyRoll,
   wallFurnitureListed: (room, { furniture }) => {
     for (const entry of furniture) room.placeWallFurniture(readWallFurniture(entry));

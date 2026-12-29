@@ -31,12 +31,16 @@ const joinRuns = (first: WallRun | undefined, second: WallRun): WallRun | undefi
     ? { ...first, length: first.length + second.length, bottom: Math.min(first.bottom, second.bottom) }
     : undefined;
 
-export const findWallRuns = (floorPlan: FloorPlan, side: WallSide): readonly WallRun[] => {
+export const findWallRuns = (
+  floorPlan: FloorPlan,
+  side: WallSide,
+  shownFloor: FloorPlan = floorPlan,
+): readonly WallRun[] => {
   const runs: WallRun[] = [];
   const extent = side === 'west' ? floorPlan.length : floorPlan.width;
   for (let along = 0; along < extent; along += 1) {
     const run = findRunStart(floorPlan, along, side);
-    if (!run) continue;
+    if (!run || shownFloor.heightAt(locateTile(side, run.line, along)) === undefined) continue;
     const joinedRun = joinRuns(runs.at(-1), run);
     if (joinedRun) runs.pop();
     runs.push(joinedRun ?? run);
