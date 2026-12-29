@@ -30,7 +30,7 @@
     "check:format": "biome format .",
     "check:types": "pnpm --recursive exec tsc",
     "check:lint": "oxlint",
-    "check:styles": "stylelint \"{apps,packages,plugins,tools}/*/source/**/*.css\"",
+    "check:styles": "stylelint \"{apps,packages,plugins,tools}/*/{public,source}/**/*.css\"",
     "check:unused": "node --env-file=tools/knip.env node_modules/knip/bin/knip.js",
     "check:protocol": "pnpm generate:protocol --check",
     "check:messages": "pnpm generate:messages --check",
