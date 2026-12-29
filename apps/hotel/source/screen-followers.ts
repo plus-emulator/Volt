@@ -25,11 +25,15 @@ export class ScreenFollowers {
     this.#surroundings = surroundings;
   }
 
-  readonly followAvatar: RoomView['followAvatar'] = ({ accountId, kind }, onMove) =>
-    this.#follow(() => {
-      const avatars = this.#surroundings.room.avatars.values();
-      return this.#findHead(avatars.find((avatar) => avatar.kind === kind && avatar.accountId === accountId));
+  readonly followAvatar: RoomView['followAvatar'] = ({ accountId, kind }, onMove) => {
+    const isFollowed = (avatar: Avatar | undefined): boolean => avatar?.kind === kind && avatar.accountId === accountId;
+    let roomIndex = -1;
+    return this.#follow(() => {
+      const { avatars } = this.#surroundings.room;
+      if (!isFollowed(avatars.get(roomIndex))) roomIndex = avatars.values().find(isFollowed)?.roomIndex ?? -1;
+      return this.#findHead(avatars.get(roomIndex));
     }, onMove);
+  };
 
   readonly followHolder: RoomView['followHolder'] = ({ id, kind }, onMove) => {
     const { room, scene } = this.#surroundings;
