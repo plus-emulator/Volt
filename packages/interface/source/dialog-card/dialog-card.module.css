@@ -34,6 +34,10 @@
     & > span + p {
       margin-inline: 0 0.6875rem;
     }
+
+    & > input {
+      inline-size: auto;
+    }
   }
 
   .title {
