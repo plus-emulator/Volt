@@ -13,4 +13,8 @@ export class FurnitureOwners {
   remember(owners: readonly FurnitureOwner[]): void {
     for (const { ownerId, ownerName } of owners) this.#namesById.set(ownerId, ownerName);
   }
+
+  forget(): void {
+    this.#namesById.clear();
+  }
 }

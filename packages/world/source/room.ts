@@ -112,6 +112,7 @@ export class Room extends Subscribable<[RoomChange]> {
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
     this.#avatars.clear();
+    this.furnitureOwners.forget();
     this.announce({ kind: 'cleared' });
   }
 
