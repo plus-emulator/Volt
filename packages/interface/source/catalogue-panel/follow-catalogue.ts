@@ -3,6 +3,8 @@ import { type Accessor, createSignal, onCleanup, onSettled } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type CataloguePath, findPath, listVisibleChildren } from './catalogue-path.ts';
 
+const OFFER_LINK = /^offerId\/(\d+)$/;
+
 interface CatalogueVisit {
   readonly tabs: Accessor<readonly CatalogueNode[]>;
   readonly page: Accessor<CataloguePage | undefined>;
@@ -26,15 +28,22 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
     if (wantedPath) follow(wantedPath, chosenOfferId);
   };
-  const findWantedPath = (): CataloguePath | undefined => {
-    const pageLink = catalogue.takeWantedPageLink();
-    return pageLink === '' ? undefined : findPath(catalogue.nodes ?? [], ({ link }) => link === pageLink);
+  const openLink = (wantedLink: string, fallback: CataloguePath): void => {
+    const [, digits] = OFFER_LINK.exec(wantedLink) ?? [];
+    const offerId = digits === undefined ? undefined : Number(digits);
+    const wantedPath = findPath(catalogue.nodes ?? [], ({ link, offerIds, pageId }) =>
+      offerId === undefined ? [link, `${pageId}`].includes(wantedLink) : offerIds.includes(offerId),
+    );
+    follow(wantedPath ?? fallback, offerId);
   };
   const showNodes = (): void => {
     const shownTabs = listVisibleChildren(catalogue.nodes ?? []);
     const shownPath = findPath(shownTabs, ({ pageId }) => pageId === catalogue.page?.id);
     setTabs(shownTabs);
-    follow(findWantedPath() ?? shownPath ?? shownTabs.slice(0, 1));
+    const shownPage = shownPath ?? shownTabs.slice(0, 1);
+    const wantedLink = catalogue.takeWantedPageLink();
+    if (wantedLink === '') follow(shownPage);
+    else openLink(wantedLink, shownPage);
   };
 
   onCleanup(
