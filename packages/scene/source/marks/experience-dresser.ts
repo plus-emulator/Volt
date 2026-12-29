@@ -14,6 +14,7 @@ interface ShownExperience {
 }
 
 export class ExperienceDresser implements Dresser {
+  readonly canDressFurniture = false;
   readonly #shown = new Map<number, ShownExperience>();
   #now = 0;
 

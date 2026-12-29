@@ -43,10 +43,15 @@ const placeLamp = ({ bulb, level }: LampSwitch, position: Position, place: Posit
 };
 
 export class RoomLamps {
+  readonly #onChange: () => void;
   readonly #switches = new LampSwitches();
   readonly #knownShapes = new WeakMap<readonly Sprite[], LightShape>();
   #settings: LampSettings | undefined;
   #light: LampLight | undefined;
+
+  constructor(onChange: () => void) {
+    this.#onChange = onChange;
+  }
 
   get light(): LampLight | undefined {
     return this.#light;
@@ -56,9 +61,10 @@ export class RoomLamps {
     return this.#switches.isFading ? 0 : Number.POSITIVE_INFINITY;
   }
 
-  show(settings: LampSettings | undefined): void {
-    this.#settings = settings;
-  }
+  readonly showLamps = (settings: LampSettings): (() => void) => {
+    this.#follow(settings);
+    return () => this.#follow(undefined);
+  };
 
   update({ avatars, floorFurniture, wallFurniture }: RoomContents, now: number): void {
     if (!this.#settings) {
@@ -71,6 +77,11 @@ export class RoomLamps {
     this.#light = this.#switches.hasLight
       ? this.#cast({ avatars, wallFurniture, floorFurniture: placedFurniture }, this.#settings, now)
       : undefined;
+  }
+
+  #follow(settings: LampSettings | undefined): void {
+    this.#settings = settings;
+    this.#onChange();
   }
 
   #cast({ avatars, floorFurniture, wallFurniture }: RoomContents, settings: LampSettings, now: number): LampLight {

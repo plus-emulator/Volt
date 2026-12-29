@@ -25,6 +25,7 @@ interface ShownNumber {
 }
 
 export class RareMarkDresser implements Dresser {
+  readonly canDressFurniture = false;
   readonly #room: Room;
   readonly #player: Player;
   readonly #marks: AvatarMarks;

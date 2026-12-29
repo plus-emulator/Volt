@@ -4,8 +4,10 @@ export class DepthOrder {
   #sprites: readonly Sprite[] = [];
   #depths: number[] = [];
   #places: number[] = [];
+  #arranged: readonly Sprite[] = [];
 
   arrange(sprites: readonly Sprite[]): readonly Sprite[] {
+    if (sprites === this.#sprites) return this.#arranged;
     if (this.#hasNewDepths(sprites)) this.#sort(sprites.length);
     this.#sprites = sprites;
     const arranged: Sprite[] = [];
@@ -13,7 +15,24 @@ export class DepthOrder {
       const sprite = sprites[place];
       if (sprite) arranged.push(sprite);
     }
+    this.#arranged = arranged;
     return arranged;
+  }
+
+  countBehind(depth: number, knownCount: number): number {
+    let lowest = knownCount;
+    let highest = this.#places.length;
+    if (this.#depthAt(lowest) < depth) return lowest;
+    while (lowest < highest) {
+      const middle = Math.floor((lowest + highest) / 2);
+      if (this.#depthAt(middle) >= depth) lowest = middle + 1;
+      else highest = middle;
+    }
+    return lowest;
+  }
+
+  #depthAt(rank: number): number {
+    return this.#depths[this.#places[rank] ?? 0] ?? 0;
   }
 
   #hasNewDepths(sprites: readonly Sprite[]): boolean {

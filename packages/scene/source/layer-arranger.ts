@@ -9,6 +9,7 @@ import type { SceneLayer } from './surfaces/surface.ts';
 interface SceneParts extends Pick<SceneLayer, 'windowViews'> {
   readonly surfaces: RoomSurfaces;
   readonly furnishings: readonly Sprite[];
+  readonly tileMarks: readonly Sprite[];
   readonly avatars: Iterable<CastMember>;
 }
 
@@ -18,17 +19,38 @@ const BEHIND_ROOM_DEPTH = 2000 * DEPTH_PER_TILE;
 const isInDoorway = ({ appearance, entryTile }: Room, { x, y }: Position): boolean =>
   !appearance.hasHiddenWalls && entryTile?.y === Math.round(y) && x < entryTile.x + DOORSTEP;
 
+const mergeByDepth = (
+  furnitureOrder: DepthOrder,
+  furnishings: readonly Sprite[],
+  movingSprites: readonly Sprite[],
+): readonly Sprite[] => {
+  const arrangedFurniture = furnitureOrder.arrange(furnishings);
+  const runs: (readonly Sprite[])[] = [];
+  let furnitureCount = 0;
+  let movingCount = 0;
+  for (const [place, { depth }] of movingSprites.entries()) {
+    const behindCount = furnitureOrder.countBehind(depth, furnitureCount);
+    if (behindCount === furnitureCount) continue;
+    runs.push(movingSprites.slice(movingCount, place), arrangedFurniture.slice(furnitureCount, behindCount));
+    furnitureCount = behindCount;
+    movingCount = place;
+  }
+  const merged: Sprite[] = [];
+  return merged.concat(...runs, movingSprites.slice(movingCount), arrangedFurniture.slice(furnitureCount));
+};
+
 export class LayerArranger {
-  readonly #order = new DepthOrder();
+  readonly #furnitureOrder = new DepthOrder();
+  readonly #movingOrder = new DepthOrder();
 
   arrange(
     room: Room,
-    { avatars, furnishings, surfaces: { doorway, interior }, windowViews }: SceneParts,
+    { avatars, furnishings, surfaces: { doorway, interior }, tileMarks, windowViews }: SceneParts,
   ): readonly SceneLayer[] {
     const inDoorway: Sprite[] = [];
-    const inRoom = [...furnishings];
+    const inRoom = [...tileMarks];
     for (const { position, sprites } of avatars) (isInDoorway(room, position) ? inDoorway : inRoom).push(...sprites);
-    const arranged = this.#order.arrange(inRoom);
+    const arranged = mergeByDepth(this.#furnitureOrder, furnishings, this.#movingOrder.arrange(inRoom));
     const behindCount = arranged.findIndex(({ depth }) => depth <= BEHIND_ROOM_DEPTH);
     return [
       { surfaces: [], windowViews: undefined, sprites: behindCount < 0 ? arranged : arranged.slice(0, behindCount) },

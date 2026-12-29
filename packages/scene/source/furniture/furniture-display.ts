@@ -82,6 +82,7 @@ export class FurnitureDisplay {
 
   clear(): void {
     this.#placedFurniture.clear();
+    this.#options.onChange();
   }
 
   async follow(id: number): Promise<void> {

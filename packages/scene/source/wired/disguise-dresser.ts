@@ -25,6 +25,7 @@ const findNextChange = ({ highlight, transparency }: Disguise, now: number): num
 };
 
 export class DisguiseDresser implements Dresser {
+  readonly canDressFurniture = true;
   readonly #disguises: Disguises;
   readonly #silhouettes = new Silhouettes();
   #now = 0;

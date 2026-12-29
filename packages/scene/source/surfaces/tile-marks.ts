@@ -7,6 +7,12 @@ import { placeSeatRing, placeTileCursor } from './tile-cursor.ts';
 const LOWEST_RAISED_SEAT = 0.8;
 const AREA_DEPTH = Number.NEGATIVE_INFINITY;
 
+interface PlacedMarks {
+  readonly floorPlan: FloorPlan;
+  readonly tileCursor: SpriteAsset;
+  readonly sprites: readonly Sprite[];
+}
+
 export class TileMarks {
   readonly #onChange: () => void;
   readonly #loadRareMarks: () => Promise<AvatarMarks>;
@@ -15,6 +21,7 @@ export class TileMarks {
   #ring: SpriteAsset | undefined;
   #hasAskedForRing = false;
   #area: TileArea | undefined;
+  #placed: PlacedMarks | undefined;
 
   constructor(loadRareMarks: () => Promise<AvatarMarks>, onChange: () => void) {
     this.#loadRareMarks = loadRareMarks;
@@ -26,16 +33,28 @@ export class TileMarks {
     if (isSameTile && seatHeight === this.#seatHeight) return;
     this.#pointedTile = tile;
     this.#seatHeight = seatHeight;
-    this.#onChange();
+    this.#change();
   }
 
   markArea(area: TileArea | undefined): void {
     this.#area = area;
-    this.#onChange();
+    this.#change();
   }
 
   place(floorPlan: FloorPlan, tileCursor: SpriteAsset | undefined): readonly Sprite[] {
     if (!tileCursor) return [];
+    if (this.#placed?.floorPlan !== floorPlan || this.#placed.tileCursor !== tileCursor) {
+      this.#placed = { floorPlan, tileCursor, sprites: this.#compose(floorPlan, tileCursor) };
+    }
+    return this.#placed.sprites;
+  }
+
+  #change(): void {
+    this.#placed = undefined;
+    this.#onChange();
+  }
+
+  #compose(floorPlan: FloorPlan, tileCursor: SpriteAsset): readonly Sprite[] {
     const placeCursor = (tile: Tile): readonly Sprite[] => {
       const z = floorPlan.heightAt(tile);
       return z === undefined ? [] : [placeTileCursor({ ...tile, z }, tileCursor)];
@@ -61,6 +80,6 @@ export class TileMarks {
     if (this.#hasAskedForRing) return;
     this.#hasAskedForRing = true;
     this.#ring = (await this.#loadRareMarks()).get('seat_ring');
-    this.#onChange();
+    this.#change();
   }
 }

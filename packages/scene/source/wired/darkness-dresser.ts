@@ -33,6 +33,7 @@ const measureArea = (darkness: Darkness, now: number, place: HolderPlace | undef
 };
 
 export class DarknessDresser implements Dresser {
+  readonly canDressFurniture = true;
   readonly #cinematic: Cinematic;
   readonly #locate: HolderLocator;
   #darkArea: DarkArea | undefined;
