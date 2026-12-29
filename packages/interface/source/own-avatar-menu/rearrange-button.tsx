@@ -12,5 +12,7 @@ export const RearrangeButton = (props: RearrangeButtonProps) => {
     props.building.rearrange(!props.building.isRearranging());
     props.selection.deselect();
   };
-  return <PushButton onPress={toggle}>{props.building.isRearranging() ? 'Stop decorating' : 'Decorate'}</PushButton>;
+  return (
+    <PushButton onPress={toggle}>{props.building.isRearranging() ? 'Stop Decorating' : 'Decorate Room'}</PushButton>
+  );
 };

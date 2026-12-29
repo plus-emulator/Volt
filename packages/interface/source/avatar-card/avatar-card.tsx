@@ -15,6 +15,7 @@ import { MottoField } from './motto-field.tsx';
 interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
+  readonly isChangingName: boolean;
   readonly people: PeopleControls;
   readonly onClose: () => void;
 }
@@ -56,7 +57,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
           <MottoField motto={props.target.motto} onChange={avatar.changeMotto} />
         </Show>
       </div>
-      <Show when={props.isOwnAvatar}>
+      <Show when={props.isChangingName}>
         <ChangeName avatar={avatar} player={props.people.player} />
       </Show>
       <AvatarFacts avatar={props.target} announcements={props.people.announcements} />

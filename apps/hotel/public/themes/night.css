@@ -15,6 +15,12 @@
     --color-well-rim: #2b2e34;
     --color-chosen: #2a7fa3;
     --color-chosen-edge: #3a97bf;
+    --color-command: #24262b;
+    --color-command-hovered: #2a7fa3;
+    --color-command-pressed: #1c4a61;
+    --color-command-off: #1b1d21;
+    --color-text-on-command-off: #5a6066;
+    --color-link-hovered: #7fc8ea;
     --color-bubble: #3b3f48;
     --color-own-message: #1f4a5c;
     --color-focus: #ffd94a;

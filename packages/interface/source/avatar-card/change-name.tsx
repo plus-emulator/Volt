@@ -65,12 +65,9 @@ const NameForm = (props: ChangeNameProps) => {
 
 export const ChangeName = (props: ChangeNameProps) => {
   const canChange = followSource(props.player, ({ details }) => details?.canChangeName ?? false);
-  const [isChoosing, setIsChoosing] = createSignal(false);
   return (
     <Show when={canChange()}>
-      <Show when={isChoosing()} fallback={<PushButton onPress={() => setIsChoosing(true)}>Change name</PushButton>}>
-        <NameForm {...props} />
-      </Show>
+      <NameForm {...props} />
     </Show>
   );
 };

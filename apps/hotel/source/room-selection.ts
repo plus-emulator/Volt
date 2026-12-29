@@ -31,6 +31,8 @@ export class RoomSelection implements SelectionControls {
   readonly furniture: Accessor<SelectedFurniture | undefined>;
   readonly avatar: Accessor<Avatar | undefined>;
   readonly pointed: Accessor<HolderReference | undefined>;
+  readonly isMenuOpen: Accessor<boolean>;
+  readonly #setMenuOpen: Setter<boolean>;
   readonly #setFurniture: Setter<SelectedFurniture | undefined>;
   readonly #setAvatar: Setter<Avatar | undefined>;
   readonly #setPointed: Setter<HolderReference | undefined>;
@@ -43,6 +45,7 @@ export class RoomSelection implements SelectionControls {
     [this.furniture, this.#setFurniture] = createSignal<SelectedFurniture>();
     [this.avatar, this.#setAvatar] = createSignal<Avatar>();
     [this.pointed, this.#setPointed] = createSignal<HolderReference | undefined>(undefined, { equals: isSameHolder });
+    [this.isMenuOpen, this.#setMenuOpen] = createSignal(false);
     room.subscribe((change) => {
       if (change.kind === 'cleared' || change.kind === 'furniture') this.#followFurniture();
       if (change.kind === 'cleared' || change.kind === 'avatar') this.#followAvatar();
@@ -52,6 +55,7 @@ export class RoomSelection implements SelectionControls {
   select(owner: SpriteOwner | undefined): void {
     this.#owner = owner;
     this.#setFurniture(owner && owner.kind !== 'avatar' ? this.#describeFurniture(owner) : undefined);
+    this.#setMenuOpen(owner?.kind === 'avatar');
     this.#followAvatar();
   }
 
@@ -60,6 +64,10 @@ export class RoomSelection implements SelectionControls {
   }
 
   readonly deselect = (): void => this.select(undefined);
+
+  readonly closeMenu = (): void => {
+    this.#setMenuOpen(false);
+  };
 
   readonly selectHolder = ({ id, kind }: HolderReference): void =>
     this.select(kind === 'avatar' ? { kind, roomIndex: id } : { kind, id, layerTag: '' });

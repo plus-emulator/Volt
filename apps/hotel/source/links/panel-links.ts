@@ -10,6 +10,11 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['effects', 'effect'],
 ]);
 
+const CLUB_WINDOWS: ReadonlyMap<string, PanelName> = new Map<string, PanelName>([
+  ['hccenter', 'club'],
+  ['vault', 'earnings'],
+]);
+
 const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['variable_overview', 'variables'],
   ['inspection', 'inspection'],
@@ -103,7 +108,10 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     dailytasks: openProgress('daily-tasks'),
     friends: openFriends,
     'friends-messenger': openFriends,
-    habboUI: ([, window]) => (window === 'vault' ? () => openPanel('earnings') : openShop(CLUB_PAGE_LINK)),
+    habboUI: ([, window = '']) => {
+      const panel = CLUB_WINDOWS.get(window);
+      return panel ? () => openPanel(panel) : openShop(CLUB_PAGE_LINK);
+    },
     help: ([action]) =>
       action === 'report' && room.visit.phase === 'inside'
         ? () => reports.start({ kind: 'room', roomId: room.visit.roomId })

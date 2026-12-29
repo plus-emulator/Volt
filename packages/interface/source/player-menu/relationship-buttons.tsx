@@ -1,9 +1,9 @@
 import { RELATIONSHIPS } from '@volt/world';
 import { For } from 'solid-js';
+import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { MenuGroup } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
 
 interface RelationshipButtonsProps {
@@ -23,22 +23,19 @@ export const RelationshipButtons = (props: RelationshipButtonsProps) => {
       <MenuGroup>
         <For each={CHOOSABLE_RELATIONSHIPS}>
           {(relationship) => (
-            <PushButton
+            <MenuCommand
               label={relationship}
               isPressed={chosen() === relationship}
               onPress={() => props.controls.changeRelationship(props.friendId, relationship)}
             >
               <RelationshipIcon relationship={relationship} />
-            </PushButton>
+            </MenuCommand>
           )}
         </For>
       </MenuGroup>
-      <PushButton
-        isDisabled={chosen() === 'none'}
-        onPress={() => props.controls.changeRelationship(props.friendId, 'none')}
-      >
+      <MenuCommand onPress={() => props.controls.changeRelationship(props.friendId, 'none')}>
         Clear relationship
-      </PushButton>
+      </MenuCommand>
     </>
   );
 };

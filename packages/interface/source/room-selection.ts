@@ -8,5 +8,7 @@ export interface RoomSelection {
   readonly selectPlayer: (playerId: number) => void;
   readonly selectHolder: (holder: HolderReference) => void;
   readonly pointed: Accessor<HolderReference | undefined>;
+  readonly isMenuOpen: Accessor<boolean>;
+  readonly closeMenu: () => void;
   readonly deselect: () => void;
 }

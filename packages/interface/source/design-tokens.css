@@ -20,6 +20,12 @@
     --color-well-rim: #f4f4f0;
     --color-chosen: #63c5e9;
     --color-chosen-edge: #82d1ed;
+    --color-command: #2a2825;
+    --color-command-hovered: #48a4cd;
+    --color-command-pressed: #2e6883;
+    --color-command-off: #201e1c;
+    --color-text-on-command-off: #585553;
+    --color-link-hovered: #91c2ff;
     --color-shop-header: #0e3f52;
     --color-group-header: #235061;
     --color-group-header-edge: #486f81;

@@ -1,1 +1,1 @@
-export type PlayerSubmenu = 'ban' | 'moderation' | 'mute' | 'relationship';
+export type PlayerSubmenu = 'ambassador' | 'ambassador-mute' | 'ban' | 'moderation' | 'mute' | 'relationship';

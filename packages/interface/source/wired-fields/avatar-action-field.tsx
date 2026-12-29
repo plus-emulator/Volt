@@ -1,4 +1,4 @@
-import { CLUB_DANCES, PLAIN_DANCE, SIGNS } from '../avatar-moves.ts';
+import { DANCES, SIGNS } from '../avatar-moves.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { group, listOptions, when } from './plain-fields.tsx';
@@ -25,7 +25,7 @@ const ACTIONS = [
 ];
 
 const SIGN_CHOICES = SIGNS.map(({ title }, signNumber) => ({ value: `${signNumber}`, title }));
-const DANCE_CHOICES = [PLAIN_DANCE, ...CLUB_DANCES].map(({ danceNumber, title }) => ({
+const DANCE_CHOICES = DANCES.map(({ danceNumber, title }) => ({
   value: `dance ${danceNumber}`,
   title,
 }));

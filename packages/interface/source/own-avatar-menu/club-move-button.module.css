@@ -1,0 +1,8 @@
+@layer components {
+  .mark {
+    position: absolute;
+    inset-block-start: calc(50% - 0.4375rem);
+    inset-inline-end: 0.1875rem;
+    block-size: 0.9375rem;
+  }
+}
