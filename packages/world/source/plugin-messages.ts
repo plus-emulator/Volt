@@ -7,6 +7,7 @@ export interface PluginMessage {
 type MessageListener = (message: PluginMessage) => void;
 
 const WIRED_FORMS_NAME = 'volt.wired';
+const MOST_WAITING_MESSAGES = 100;
 
 export class PluginMessages {
   #waitingMessages: readonly PluginMessage[] = [];
@@ -26,6 +27,6 @@ export class PluginMessages {
   receive(message: PluginMessage): void {
     if (message.name === WIRED_FORMS_NAME) this.#wiredForms = message.content;
     else if (this.#listener) this.#listener(message);
-    else this.#waitingMessages = [...this.#waitingMessages, message];
+    else this.#waitingMessages = [...this.#waitingMessages.slice(1 - MOST_WAITING_MESSAGES), message];
   }
 }

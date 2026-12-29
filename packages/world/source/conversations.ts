@@ -23,6 +23,8 @@ export interface Conversation {
   readonly history: 'unasked' | 'loading' | 'partial' | 'complete';
 }
 
+const LONGEST_CONVERSATION = 500;
+
 const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
 
 const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
@@ -128,7 +130,12 @@ export class Conversations extends Subscribable {
   }
 
   #append(friendId: number, line: ConversationLine): void {
-    this.#change(friendId, { lines: [...this.find(friendId).lines, line] });
+    const { history, lines } = this.find(friendId);
+    const isFull = lines.length >= LONGEST_CONVERSATION;
+    this.#change(friendId, {
+      lines: [...lines.slice(1 - LONGEST_CONVERSATION), line],
+      history: isFull && history === 'complete' ? 'partial' : history,
+    });
   }
 
   #change(friendId: number, change: Partial<Conversation>): void {
