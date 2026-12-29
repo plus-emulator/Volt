@@ -3,6 +3,7 @@ import type { Accessor } from 'solid-js';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ClubControls } from './club-controls.ts';
 import type { PetNames } from './companion-controls.ts';
+import type { DragonAdoptionControls } from './dragon-adoption-controls.ts';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { LinkControls } from './link-controls.ts';
@@ -50,6 +51,7 @@ export interface CatalogueControls {
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
   readonly club: ClubControls;
+  readonly dragonAdoption: DragonAdoptionControls;
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly market: MarketplaceControls;

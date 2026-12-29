@@ -137,6 +137,14 @@ export const encodeBuyOffer = (packet: {
     .writeInteger(packet.quantity)
     .finish();
 
+export const encodeCheckProductClaim = (packet: { readonly claimName: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3178).writeString(packet.claimName).finish();
+
+export const encodeClaimProduct = (packet: {
+  readonly claimName: string;
+  readonly choice: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(211).writeString(packet.claimName).writeInteger(packet.choice).finish();
+
 export const encodeRedeemVoucher = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(588).writeString(packet.code).finish();
 

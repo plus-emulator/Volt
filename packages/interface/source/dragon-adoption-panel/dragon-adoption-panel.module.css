@@ -1,0 +1,6 @@
+@layer components {
+  .stage {
+    display: grid;
+    block-size: 12rem;
+  }
+}

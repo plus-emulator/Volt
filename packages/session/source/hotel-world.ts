@@ -6,6 +6,7 @@ import type {
   Closet,
   Club,
   Companions,
+  DragonAdoption,
   Effects,
   FurnitureContents,
   Habbicons,
@@ -61,6 +62,7 @@ export interface HotelWorld
   readonly closet: Closet;
   readonly companions: Companions;
   readonly contents: FurnitureContents;
+  readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
   readonly habbicons: Habbicons;
   readonly hotelNews: HotelNews;

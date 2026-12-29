@@ -1406,6 +1406,20 @@
         "reason": "integer"
       }
     },
+    "productClaimChecked": {
+      "header": 2658,
+      "fields": {
+        "claimName": "string",
+        "isClaimed": "boolean"
+      }
+    },
+    "productClaimAnswered": {
+      "header": 3458,
+      "fields": {
+        "claimName": "string",
+        "answer": "integer"
+      }
+    },
     "voucherAccepted": {
       "header": 2083,
       "fields": {}
@@ -4273,6 +4287,19 @@
         "offerId": "integer",
         "request": "string",
         "quantity": "integer"
+      }
+    },
+    "checkProductClaim": {
+      "header": 3178,
+      "fields": {
+        "claimName": "string"
+      }
+    },
+    "claimProduct": {
+      "header": 211,
+      "fields": {
+        "claimName": "string",
+        "choice": "integer"
       }
     },
     "redeemVoucher": {

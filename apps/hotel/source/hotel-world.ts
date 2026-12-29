@@ -10,6 +10,7 @@ import {
   Club,
   Companions,
   Conversations,
+  DragonAdoption,
   Effects,
   createWiredRoom,
   Friends,
@@ -57,6 +58,18 @@ const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'report
   reports: new Reports(),
 });
 
+const createShopWorld = (): Pick<
+  HotelWorld,
+  'catalogue' | 'dragonAdoption' | 'marketplace' | 'recycler' | 'targetedOffers' | 'warehouse'
+> => ({
+  catalogue: new Catalogue(),
+  dragonAdoption: new DragonAdoption(),
+  marketplace: new Marketplace(),
+  recycler: new Recycler(),
+  targetedOffers: new TargetedOffers(),
+  warehouse: new Warehouse(),
+});
+
 const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => ({
   wired: new Wired(room),
   wiredChests: new WiredChests(room),
@@ -69,11 +82,11 @@ export const createHotelWorld = (): HotelWorld => {
   const room = new Room();
   return {
     ...createSafetyWorld(),
+    ...createShopWorld(),
     ...createWiredWorld(room),
     announcements: new Announcements(),
     badges: new Badges(),
     camera: new Camera(room),
-    catalogue: new Catalogue(),
     chatHistory: new ChatHistory(room),
     club: new Club(),
     closet: new Closet(),
@@ -88,7 +101,6 @@ export const createHotelWorld = (): HotelWorld => {
     hotelNews: new HotelNews(),
     inventory: new Inventory(),
     music: new Music(room),
-    marketplace: new Marketplace(),
     navigator: new Navigator(),
     newThings: new NewThings(),
     openForum: new OpenForum(),
@@ -104,13 +116,10 @@ export const createHotelWorld = (): HotelWorld => {
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
     staffDesk: new StaffDesk(),
-    recycler: new Recycler(),
     roomEvents: new RoomEvents(),
     roomPolls: new RoomPolls(room),
     roomReputation: new RoomReputation(),
-    targetedOffers: new TargetedOffers(),
     trade: new Trade(player),
     videoScreen: new VideoScreen(room),
-    warehouse: new Warehouse(),
   };
 };

@@ -23,6 +23,7 @@ export {
   removeBadge,
   wearBadge,
 } from './badges.ts';
+export { type AdoptionStatus, DRAGON_COLORS, DragonAdoption, type DragonColor } from './dragon-adoption.ts';
 export { type Calendar, type DoorStatus, listDoors } from './calendar.ts';
 export {
   type Breed,

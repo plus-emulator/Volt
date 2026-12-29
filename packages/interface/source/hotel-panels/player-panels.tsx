@@ -1,6 +1,7 @@
 import type { Player } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
@@ -12,6 +13,9 @@ import { OpenProgress } from './open-progress.tsx';
 import { OpenSnowstorm } from './open-snowstorm.tsx';
 import type { PanelName, PanelToggles } from './panel-names.ts';
 
+const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-adoption-panel.tsx'), {
+  export: 'DragonAdoptionPanel',
+});
 const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'), { export: 'EarningsPanel' });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
@@ -24,6 +28,7 @@ interface PlayerPanelsProps extends PanelToggles {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly safety: SafetyControls;
+  readonly shop: CatalogueControls;
   readonly snowstorm: SnowstormControls;
   readonly view: RoomView;
   readonly findSection: (name: PanelName) => string | undefined;
@@ -55,6 +60,11 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <LoadedPanel>
       <Show when={props.openPanels.has('safety')}>
         <SafetyPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('safety')} />
+      </Show>
+    </LoadedPanel>
+    <LoadedPanel>
+      <Show when={props.openPanels.has('dragon-adoption')}>
+        <DragonAdoptionPanel controls={props.shop} onClose={() => props.onToggle('dragon-adoption')} />
       </Show>
     </LoadedPanel>
     <OpenSnowstorm

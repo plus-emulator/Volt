@@ -1581,6 +1581,16 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [3594, (reader) => ({ kind: 'purchaseRefused', reason: reader.readInteger() })],
 
+    [
+      2658,
+      (reader) => ({ kind: 'productClaimChecked', claimName: reader.readString(), isClaimed: reader.readBoolean() }),
+    ],
+
+    [
+      3458,
+      (reader) => ({ kind: 'productClaimAnswered', claimName: reader.readString(), answer: reader.readInteger() }),
+    ],
+
     [2083, () => ({ kind: 'voucherAccepted' })],
 
     [1367, () => ({ kind: 'voucherRefused' })],

@@ -1487,6 +1487,18 @@ export interface PurchaseRefusedPacket {
   readonly reason: number;
 }
 
+export interface ProductClaimCheckedPacket {
+  readonly kind: 'productClaimChecked';
+  readonly claimName: string;
+  readonly isClaimed: boolean;
+}
+
+export interface ProductClaimAnsweredPacket {
+  readonly kind: 'productClaimAnswered';
+  readonly claimName: string;
+  readonly answer: number;
+}
+
 export interface VoucherAcceptedPacket {
   readonly kind: 'voucherAccepted';
 }
@@ -3907,6 +3919,8 @@ export type IncomingPacket =
   | CatalogueChangedPacket
   | PurchaseCompletedPacket
   | PurchaseRefusedPacket
+  | ProductClaimCheckedPacket
+  | ProductClaimAnsweredPacket
   | VoucherAcceptedPacket
   | VoucherRefusedPacket
   | PlayerDescribedPacket

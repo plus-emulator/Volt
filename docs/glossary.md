@@ -60,6 +60,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | offer           | One thing a player can buy, with its price         | deal, item         |
 | product         | What an offer delivers                             | article            |
 | promotion       | News with a picture that can open a page           | advert, article    |
+| dragon adoption | The one free cursed dragon a player may take       | claim              |
 | purse           | The credits and points a player owns               | wallet             |
 | points          | Any currency besides credits, chosen by type       | activity points    |
 | new thing       | Something a player got and has not looked at yet   | unseen item        |
