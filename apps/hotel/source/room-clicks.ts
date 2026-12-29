@@ -59,6 +59,9 @@ export class RoomClicks {
     return this.isPassedThrough(owner) ? room.avatars.get(owner.roomIndex)?.position : undefined;
   };
 
+  readonly findMarkedTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined =>
+    this.findWalkTile(point, owner) ?? this.findWalkTile(point, undefined);
+
   readonly click = (touched: SpriteOwner | undefined): void => {
     const { session, wiredRoom } = this.#sources;
     const { clicks } = wiredRoom;

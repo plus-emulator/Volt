@@ -37,6 +37,7 @@ import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
+import { applyTypingPacket } from './apply-typing-packet.ts';
 import { applyVideoPacket } from './apply-video-packet.ts';
 import { applyWarehousePacket } from './apply-warehouse-packet.ts';
 import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
@@ -81,6 +82,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyAnnouncementsPacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
   applyProgressPacket(world, packet.kind, packet);
+  applyTypingPacket(world, packet.kind, packet);
   applyVideoPacket(world.videoScreen, packet.kind, packet);
   applyWarehousePacket(world.warehouse, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);

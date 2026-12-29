@@ -156,7 +156,6 @@ export const applyRoomPacket = createApplier<Room>({
     room.changeAvatar(roomIndex, { effectNumber: effect, effectDelay: delay }),
   avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),
   avatarCarriedItem: (room, { itemId, roomIndex }) => room.changeAvatar(roomIndex, { carriedItemId: itemId }),
-  avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
   avatarChangedFigure: (room, { achievementScore, badgesRank, figure, gender, motto, roomIndex }) =>
     room.changeAvatar(roomIndex, { achievementScore, badgeRank: readBadgeRank(badgesRank), figure, gender, motto }),
   avatarChangedGroup: (room, { groupId, groupName, roomIndex }) => room.changeAvatar(roomIndex, { groupId, groupName }),

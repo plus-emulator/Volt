@@ -102,7 +102,7 @@ export class RoomPointer {
   #hover(event: PointerEvent): void {
     const { clicks, pointAt, roomCanvas } = this.#options;
     const { element, scene } = roomCanvas;
-    scene.pointAt(roomCanvas.locatePointer(event), clicks.findWalkTile);
+    scene.pointAt(roomCanvas.locatePointer(event), clicks.findMarkedTile);
     element.style.cursor = clicks.canPress(scene.pointedOwner) ? 'pointer' : '';
     pointAt(scene.pointedOwner);
   }

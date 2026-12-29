@@ -7,8 +7,8 @@ import { shiftMark, STANDARD_LAYING_DROP } from './place-avatar.ts';
 const TYPING_PLACE = { offsetX: 14, offsetY: -83 };
 const HEAD_SIDE_HEIGHT = -70;
 const NAP_LAYING_DROP = 45;
-const RIGHT_FACING = new Set([3, 4, 5, 6]);
-const SIDE_ON = new Set([2, 6]);
+const RIGHT_FACING = new Set([0, 1, 2, 3]);
+const DEPTH_ALIGNED = new Set([3, 7]);
 const NAP_FRAME_MILLISECONDS = 2000;
 const HEART_DELAY = 300;
 const HEART_FADE_MILLISECONDS = 420;
@@ -56,7 +56,7 @@ export const placeHeart = (marks: AvatarMarks, avatar: Avatar, elapsed: number):
   const shown = limitShare((elapsed - HEART_DELAY) / HEART_FADE_MILLISECONDS) ** HEART_EASING;
   const risen = limitShare((elapsed - HEART_DELAY - HEART_FADE_MILLISECONDS) / HEART_RISE_MILLISECONDS) ** HEART_EASING;
   return placeMark(marks.get('heart'), shiftMark(avatar, STANDARD_LAYING_DROP), {
-    offsetX: SIDE_ON.has(direction) ? -3 : placeBesideHead(direction),
+    offsetX: DEPTH_ALIGNED.has(direction) ? -3 : placeBesideHead(direction),
     offsetY: Math.round(HEAD_SIDE_HEIGHT - risen * HEART_RISE),
     alpha: shown * (1 - risen),
   });

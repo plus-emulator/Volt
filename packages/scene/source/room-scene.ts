@@ -176,12 +176,13 @@ export class RoomScene {
     return floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined || companionCarrier.isCarrying;
   }
 
-  pointAt(point: Point | undefined, findWalkTile = this.findWalkTile): void {
+  pointAt(point: Point | undefined, findMarkedTile = this.findWalkTile): void {
     const tile = point && findTile(point, this.#room.stackingMap);
     const freePoint = this.#isCarrying ? undefined : point;
     this.#pointedOwner = freePoint && this.findOwnerAt(freePoint);
-    const seatHeight = this.#furnishings.findSeatHeight(this.#pointedOwner);
-    this.tileMarks.pointAt(freePoint && findWalkTile(freePoint, this.#pointedOwner), seatHeight);
+    const isOverSeat = freePoint && this.findWalkTile(freePoint, this.#pointedOwner) !== undefined;
+    const seatHeight = isOverSeat ? this.#furnishings.findSeatHeight(this.#pointedOwner) : undefined;
+    this.tileMarks.pointAt(freePoint && findMarkedTile(freePoint, this.#pointedOwner), seatHeight);
     this.floorCarrier.pointAt(tile);
     this.companionCarrier.pointAt(tile);
     this.wallCarrier.pointAt(point);
