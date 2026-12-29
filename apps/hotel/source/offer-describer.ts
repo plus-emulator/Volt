@@ -1,7 +1,6 @@
 import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
 import type { CatalogueProduct } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
-import { loadFurnitureTexts } from './furniture-texts.ts';
 import { loadText } from './load-text.ts';
 import { readMessageTexts } from './message-texts.ts';
 
@@ -47,11 +46,10 @@ const createIconLocator = (
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
   const { locateImage, packedUrl } = sources;
-  const [names, describeFurniture, productTitles, texts] = await Promise.all([
+  const [names, describeFurniture, productTitles] = await Promise.all([
     sources.names,
     sources.loadDescriber(),
     loadText(`${packedUrl}/product-titles.txt`),
-    sources.names.then((loadedNames) => loadFurnitureTexts(`${packedUrl}/furniture-descriptions.txt`, loadedNames)),
   ]);
   const titles = readMessageTexts(productTitles, '|');
   const locateIcon = createIconLocator(names, describeFurniture, locateImage);
@@ -61,7 +59,6 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
     const productTitle = furniture ? describeFurniture(furniture).title : productCode;
     return {
       title: titles.get(productCode) ?? (products.length > 1 ? 'Bundle' : productTitle),
-      text: (furniture && texts[furniture.kind].get(furniture.typeId)) ?? '',
       iconUrl: imagePath || !product ? locateImage(imagePath) : locateIcon(product),
     };
   };

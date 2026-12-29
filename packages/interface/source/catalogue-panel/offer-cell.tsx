@@ -28,6 +28,9 @@ export const OfferCell = (props: OfferCellProps) => (
         <ArtIcon name="club" title="Club" />
       </span>
     </Show>
+    <Show when={props.offer.products.length === 1 && (props.offer.products[0]?.quantity ?? 1) > 1}>
+      <span class={styles['count']}>×{props.offer.products[0]?.quantity}</span>
+    </Show>
     <Show when={props.hasPrice}>
       <span class={styles['price']}>
         <PriceTag price={props.offer} locateImage={props.locateImage} />

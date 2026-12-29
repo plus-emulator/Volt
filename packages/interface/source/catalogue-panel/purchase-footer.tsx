@@ -1,5 +1,5 @@
 import type { Price } from '@volt/world';
-import type { Element as SolidElement } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import type { Confirmation } from '../create-confirmation.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -9,8 +9,9 @@ interface PurchaseFooterProps {
   readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
   readonly title?: string;
   readonly notice: string;
-  readonly price: Price;
+  readonly price?: Price | undefined;
   readonly canStart: boolean;
+  readonly isStretched?: boolean;
   readonly children?: SolidElement;
   readonly locateImage: (path: string) => string;
   readonly onStart: () => void;
@@ -20,11 +21,15 @@ interface PurchaseFooterProps {
 export const PurchaseFooter = (props: PurchaseFooterProps) => (
   <footer>
     <output class={styles['notice']}>{props.notice}</output>
-    <div class={styles['purchase']}>
+    <div class={styles['purchase']} data-stretched={props.isStretched ? '' : undefined}>
       {props.children}
-      <strong class={styles['price']}>
-        <PriceTag price={props.price} locateImage={props.locateImage} />
-      </strong>
+      <Show when={props.price}>
+        {(price) => (
+          <strong class={styles['price']}>
+            <PriceTag price={price()} locateImage={props.locateImage} />
+          </strong>
+        )}
+      </Show>
       <ConfirmationButtons
         title={props.title ?? 'Buy'}
         confirmation={props.purchase}

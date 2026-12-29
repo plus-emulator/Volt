@@ -16,6 +16,15 @@
     & > :last-child {
       min-inline-size: 8rem;
     }
+
+    &[data-stretched] {
+      gap: 0.6875rem;
+      padding-inline: 0.3125rem 0.375rem;
+    }
+
+    &[data-stretched] > button {
+      flex: 1 1 0;
+    }
   }
 
   .price {

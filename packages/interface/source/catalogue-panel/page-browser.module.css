@@ -7,6 +7,19 @@
     min-block-size: 0;
   }
 
+  .search {
+    position: relative;
+    display: grid;
+
+    & > :last-child {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0.25rem;
+      translate: 0 -50%;
+      pointer-events: none;
+    }
+  }
+
   .pages {
     block-size: 100%;
     overflow-y: auto;

@@ -13,7 +13,7 @@ import { OfferPreview } from './offer-preview.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
 const CELL_WIDTH = 55;
-const CELL_HEIGHT = 64;
+const CELL_HEIGHT = 74;
 
 interface OfferBrowserProps {
   readonly page: CataloguePage;
@@ -27,7 +27,7 @@ const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueCont
       {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
     </Show>
     <p>
-      <LinkedText markup={props.page.texts[1] || 'Choose something to see it here.'} links={props.links} />
+      <LinkedText markup={props.page.texts[1] ?? ''} links={props.links} />
     </p>
   </div>
 );
@@ -48,6 +48,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
             controls={props.controls}
             groupLook={props.groupChoice?.group()}
             songKey={props.page.layout === SONG_LAYOUT ? shownOffer().products[0]?.variant : undefined}
+            price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
           />
         )}
       </Show>

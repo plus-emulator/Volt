@@ -1,6 +1,7 @@
 import type { CatalogueNode } from '@volt/world';
 import { createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { Well } from '../well/well.tsx';
 import type { CataloguePath } from './catalogue-path.ts';
@@ -22,7 +23,10 @@ export const PageBrowser = (props: PageBrowserProps) => {
   return (
     <Show when={nodes().length > 0}>
       <nav class={styles['browser']} aria-label="Pages">
-        <TextField type="search" label="Search the shop" onInput={setSearchText} />
+        <div class={styles['search']}>
+          <TextField type="search" label="Search here" onInput={setSearchText} />
+          <ArtIcon name="pen" title="" />
+        </div>
         <Well>
           <Show
             when={searchText().trim().toLowerCase()}

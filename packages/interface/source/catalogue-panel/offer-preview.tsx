@@ -1,6 +1,7 @@
-import type { CatalogueOffer, CatalogueProduct, GroupLook } from '@volt/world';
+import type { CatalogueOffer, CatalogueProduct, GroupLook, Price } from '@volt/world';
 import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
+import { PriceTag } from '../price-tag/price-tag.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
 import styles from './offer-preview.module.css';
@@ -11,8 +12,16 @@ interface OfferPreviewProps {
   readonly description: OfferDescription;
   readonly contents?: SolidElement;
   readonly songKey?: string | undefined;
+  readonly price?: Price | undefined;
   readonly controls: CatalogueControls;
 }
+
+const DUCKETS = 0;
+
+const findCurrency = ({ credits, pointsType }: Price): string => {
+  if (credits > 0) return 'credits';
+  return pointsType === DUCKETS ? 'duckets' : 'points';
+};
 
 const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'pet', 'effect']);
 
@@ -33,7 +42,6 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       </Show>
       <div class={styles['description']}>
         <strong>{props.description.title}</strong>
-        <span>{props.description.text}</span>
         <Show when={props.songKey}>
           {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
         </Show>
@@ -49,6 +57,13 @@ export const OfferPreview = (props: OfferPreviewProps) => {
           )}
         </For>
       </div>
+      <Show when={props.price}>
+        {(price) => (
+          <strong class={styles['price']} data-currency={findCurrency(price())}>
+            <PriceTag price={price()} locateImage={props.controls.locateImage} />
+          </strong>
+        )}
+      </Show>
     </section>
   );
 };

@@ -45,16 +45,17 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
       <PurchaseFooter
         purchase={purchase}
         notice={purchase.notice()}
-        price={priceOffer(props.offer, quantity())}
+        price={props.offer.canChooseQuantity ? priceOffer(props.offer, quantity()) : undefined}
         canStart={canStart()}
+        isStretched
         locateImage={props.controls.locateImage}
         onStart={() => purchase.start(quantity())}
         onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
       >
         <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} />}</Show>
-        <Show when={props.offer.canGift && !props.groupChoice && isChoosing()}>
-          <PushButton isDisabled={!canStart()} onPress={orderGift}>
-            {recipientName() ? `Give to ${recipientName()}` : 'Give'}
+        <Show when={!props.groupChoice && isChoosing()}>
+          <PushButton isDisabled={!props.offer.canGift || !canStart()} onPress={orderGift}>
+            {recipientName() ? `Give to ${recipientName()}` : 'Buy as gift'}
           </PushButton>
         </Show>
         <Show when={props.offer.canChooseQuantity}>

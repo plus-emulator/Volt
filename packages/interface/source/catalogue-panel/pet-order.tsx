@@ -55,7 +55,7 @@ const BreedOrder = (props: BreedOrderProps) => {
     <>
       <OfferPreview
         offer={previewOffer()}
-        description={{ title: chosenFigure()?.name ?? '', text: petNames().nameType(breed().typeId), iconUrl: '' }}
+        description={{ title: chosenFigure()?.name ?? '', iconUrl: '' }}
         controls={props.controls}
       />
       <div class={styles['breeds']}>
