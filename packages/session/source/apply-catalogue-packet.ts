@@ -1,4 +1,4 @@
-import type { Catalogue, PurchaseRefusal, Warehouse } from '@volt/world';
+import type { Catalogue, CatalogueOffer, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
 import { createApplier } from './packet-appliers.ts';
 import { readCatalogueOffer } from './read-catalogue-offer.ts';
@@ -22,18 +22,25 @@ const REFUSALS_BY_NUMBER: Readonly<Record<number, PurchaseRefusal>> = {
 const chooseCatalogue = ({ catalogue, warehouse }: CatalogueWorld, mode: string): Catalogue =>
   mode === WAREHOUSE_MODE ? warehouse.stock : catalogue;
 
+const findChosenOfferId = (mode: string, chosenOfferId: number, offers: readonly CatalogueOffer[]): number => {
+  const hasChosenOffer = offers.some(({ id }) => id === chosenOfferId);
+  return mode === WAREHOUSE_MODE && !hasChosenOffer ? (offers[0]?.id ?? chosenOfferId) : chosenOfferId;
+};
+
 export const applyCataloguePacket = createApplier<CatalogueWorld>({
   catalogueListed: (world, { mode, root }) => chooseCatalogue(world, mode).receiveNodes(root.children),
-  cataloguePageOpened: (world, { chosenOfferId, images, layout, mode, offers, pageId, promotions, texts }) =>
+  cataloguePageOpened: (world, { chosenOfferId, images, layout, mode, offers, pageId, promotions, texts }) => {
+    const pageOffers = offers.map(readCatalogueOffer);
     chooseCatalogue(world, mode).openPage({
       id: pageId,
       layout,
       images,
       texts,
       promotions,
-      offers: offers.map(readCatalogueOffer),
-      chosenOfferId,
-    }),
+      offers: pageOffers,
+      chosenOfferId: findChosenOfferId(mode, chosenOfferId, pageOffers),
+    });
+  },
   breedsListed: ({ catalogue }, { breeds, productCode }) =>
     catalogue.listBreeds(
       productCode,
