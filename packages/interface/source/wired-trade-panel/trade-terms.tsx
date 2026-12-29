@@ -37,11 +37,14 @@ export const TradeTerms = (props: TradeTermsProps) => {
           )}
         </For>
       </div>
-      <Show when={props.trade.terms.reward.length > 0 || props.trade.terms.text}>
+      <Show when={props.trade.terms.reward.length > 0}>
         <div class={styles['line']}>
-          You get {props.trade.terms.text}
+          You get
           <ExchangeParts parts={props.trade.terms.reward} describe={describer()} />
         </div>
+      </Show>
+      <Show when={props.trade.terms.text}>
+        {(text) => <p class={styles['text']}>A player wrote this, and the hotel does not check it: “{text()}”</p>}
       </Show>
       <Show when={describeRepetition(props.trade)}>{(text) => <p class={styles['text']}>{text()}</p>}</Show>
     </div>
