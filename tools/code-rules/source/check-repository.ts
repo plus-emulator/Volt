@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
 import { findComments } from './find-comments.ts';
 import { findEscapes } from './find-escapes.ts';
+import { findUnmatchedProperties } from './find-unmatched-properties.ts';
 import { isTestPackage, isTestPath } from './find-test-usage.ts';
 import { findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
 import { readPackageManifest, readTypeConfiguration } from './package-manifest.ts';
@@ -63,16 +64,15 @@ const findContentViolations = (path: string, content: string): readonly string[]
   ];
 };
 
-const findFileViolations = (path: string): readonly string[] => {
-  const content = readFileSync(path, 'utf8');
-  return [
+const findFileViolations = ([path, content]: readonly [path: string, content: string]): readonly string[] =>
+  [
     ...findPathViolations(path),
     ...findComments(path, content).map((comment) => `comment "${comment}"`),
     ...findContentViolations(path, content),
     ...(basename(path) === 'package.json' ? findManifestViolations(path) : []),
   ].map((violation) => `${path}: ${violation}`);
-};
 
-const violations = listRepositoryFiles().flatMap(findFileViolations);
+const contents = new Map(listRepositoryFiles().map((path) => [path, readFileSync(path, 'utf8')]));
+const violations = [...[...contents].flatMap(findFileViolations), ...findUnmatchedProperties(contents)];
 for (const violation of violations) console.error(violation);
 if (violations.length > 0) process.exitCode = 1;
