@@ -1,4 +1,5 @@
 import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
+import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
 import type { FurnitureTexts } from './furniture-texts.ts';
@@ -14,6 +15,7 @@ interface ControlSources {
   readonly artSources: Pick<ArtSources, 'assetUrl' | 'names'>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly art: RoomArt;
+  readonly scene: RoomScene;
   readonly followLink: (link: string) => void;
   readonly openPanel: (name: PanelName) => void;
 }
@@ -54,6 +56,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     pickUp: (furniture) => builder.pickUp(furniture),
     use: ({ id, kind }) => user.use({ id, kind, layerTag: '' }),
     hasPurposeForPlayer: (furniture) => user.hasPurposeForPlayer(furniture),
+    isMusicPlayer: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'musicPlayer',
     loadShopOffer: async ({ kind, typeId }) => {
       shopOffers ??= loadShopOffers();
       const offers = await shopOffers;

@@ -6,6 +6,7 @@ import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { describePlayingSong } from './describe-playing-song.ts';
 import styles from './music-panel.module.css';
 import { OwnDiscs } from './own-discs.tsx';
 import { PlayerDiscs } from './player-discs.tsx';
@@ -20,16 +21,13 @@ export const MusicPanel = (props: LivePanelProps) => {
   const songs = followSource(music, (source) => source.songs);
   const playlist = followSource(music, (source) => source.playlist ?? UNKNOWN_PLAYLIST);
   const playback = followSource(music, (source) => source.playback);
-  const describePlayback = (): string => {
-    const song = songs().get(playback()?.songId ?? 0);
-    return song ? `Now playing ${song.title} by ${song.creator}` : 'No song is playing.';
-  };
+  const playingSong = followSource(music, describePlayingSong);
   onSettled(requestTracks);
   return (
     <Panel title="Music player" onClose={props.onClose}>
       <PanelBody>
         <div class={styles['playback']}>
-          <p aria-live="polite">{describePlayback()}</p>
+          <p aria-live="polite">{playingSong()}</p>
           <Show when={props.canBuild && playback()}>
             <PushButton onPress={() => stop(props.furnitureId)}>Stop the music</PushButton>
           </Show>

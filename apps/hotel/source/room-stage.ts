@@ -106,7 +106,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     ...viewing,
-    building: createBuildingControls({ ...sources, art, builder, followLink, openPanel, user }),
+    building: createBuildingControls({ ...sources, art, builder, followLink, openPanel, scene, user }),
     followLink,
     openPanel,
     panelRequest,

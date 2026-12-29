@@ -10,6 +10,7 @@ import { FurnitureCommands } from './furniture-commands.tsx';
 import { FurnitureFacts } from './furniture-facts.tsx';
 import { FurnitureOrigin } from './furniture-origin.tsx';
 import { FurniturePicture } from './furniture-picture.tsx';
+import { PlayingSong } from './playing-song.tsx';
 
 interface FurnitureCardProps {
   readonly furniture: SelectedFurniture;
@@ -17,7 +18,7 @@ interface FurnitureCardProps {
 }
 
 export const FurnitureCard = (props: FurnitureCardProps) => {
-  const { building, groups, player, profile, room, selection } = props.controls;
+  const { building, groups, music, player, profile, room, selection } = props.controls;
   const describer = createMemo(() => building.loadDescriber());
   const rightsLevel = followSource(room, (followedRoom) => followedRoom.rightsLevel);
   const permissions = createMemo(() => {
@@ -42,6 +43,9 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
         onOpenWarehouse={building.openWarehouse}
       />
       <FurnitureFacts furniture={props.furniture} permissions={permissions()} />
+      <Show when={building.isMusicPlayer(props.furniture)}>
+        <PlayingSong music={music.music} />
+      </Show>
       <Show when={props.furniture.groupId}>
         {(groupId) => (
           <GroupBadgeButton groupId={groupId()} title="Click here to open Group Info" controls={groups}>

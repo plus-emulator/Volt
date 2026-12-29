@@ -41,6 +41,7 @@ export interface BuildingControls {
   readonly pickUp: (furniture: FurnitureReference) => void;
   readonly use: (furniture: FurnitureReference) => void;
   readonly hasPurposeForPlayer: (furniture: FurnitureReference) => boolean;
+  readonly isMusicPlayer: (furniture: FurnitureReference) => boolean;
   readonly loadShopOffer: (
     furniture: FurnitureReference & Pick<OwnedFurniture, 'typeId'>,
   ) => Promise<number | undefined>;
