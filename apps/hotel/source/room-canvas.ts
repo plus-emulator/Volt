@@ -1,8 +1,11 @@
+import type { RoomView } from '@volt/interface';
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import type { Position, Room } from '@volt/world';
+import { findPlayerAvatar, type Position, type Room } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
 import type { RoomArt } from './room-art.ts';
+
+const HEAD_HEIGHT = 92;
 
 export class RoomCanvas {
   readonly element = document.createElement('canvas');
@@ -12,6 +15,7 @@ export class RoomCanvas {
   readonly #onCameraMove: (cameraShift: Point) => void;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
+  readonly #followers = new Set<() => void>();
   #pan: Point = { x: 0, y: 0 };
   #cssPixelsPerPixel = 1;
 
@@ -69,6 +73,29 @@ export class RoomCanvas {
     return { x: x * this.#cssPixelsPerPixel, y: y * this.#cssPixelsPerPixel };
   }
 
+  readonly followAvatar: RoomView['followAvatar'] = (playerId, onMove) => {
+    let shownHead: Point | undefined;
+    const follow = (): void => {
+      const head = this.#locateHead(playerId);
+      if (head?.x !== shownHead?.x || head?.y !== shownHead?.y) onMove(head);
+      shownHead = head;
+    };
+    this.#followers.add(follow);
+    follow();
+    return () => this.#followers.delete(follow);
+  };
+
+  #locateHead(playerId: number): Point | undefined {
+    const avatar = findPlayerAvatar(this.#room.avatars, playerId);
+    const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
+    if (!point) return undefined;
+    const camera = this.#placeCamera();
+    return {
+      x: (point.x + camera.x) * this.#cssPixelsPerPixel,
+      y: (point.y + camera.y - HEAD_HEIGHT) * this.#cssPixelsPerPixel,
+    };
+  }
+
   #leaveRoom(art: RoomArt): void {
     this.#pan = { x: 0, y: 0 };
     this.#renderer.forgetFrames();
@@ -92,6 +119,7 @@ export class RoomCanvas {
     const camera = this.#placeCamera();
     this.#renderer.draw(this.scene, camera);
     this.#onCameraMove({ x: camera.x * this.#cssPixelsPerPixel, y: camera.y * this.#cssPixelsPerPixel });
+    for (const follow of this.#followers) follow();
     return this.scene.nextChangeAt;
   }
 

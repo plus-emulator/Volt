@@ -1,0 +1,32 @@
+@layer components {
+  .bucket {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    inline-size: min(33rem, 100dvi - 3.25rem);
+    block-size: min(32rem, 100dvb - 18rem);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0;
+
+    & dt {
+      font-size: 0.75rem;
+    }
+
+    & dd {
+      margin: 0;
+      font-weight: bold;
+    }
+  }
+
+  .fish {
+    flex: 1;
+    min-block-size: 0;
+  }
+}

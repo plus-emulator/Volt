@@ -20,6 +20,7 @@ import {
 } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
+import { describeCurrency } from './describe-currency.ts';
 import { loadRewardDescriber, type RewardSources } from './load-reward-describer.ts';
 import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
@@ -34,6 +35,8 @@ export interface HostSources extends RewardSources {
   readonly contributions: Contributions;
   readonly inventory: Inventory;
   readonly loadFurniturePainter: FurniturePainterLoader;
+  readonly loadFurnitureType: PluginApi['loadFurnitureType'];
+  readonly turnAvatar: PluginApi['turnAvatar'];
   readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
   readonly loadFurnitureSearch: () => Promise<FurnitureSearch>;
@@ -102,6 +105,8 @@ const handleKeys = (handler: (event: KeyboardEvent) => boolean): (() => void) =>
 const createContributionMethods = (run: PluginRun, contributions: Contributions) => {
   const nameEntry = (id: string): string => `${run.id}.${id}`;
   return {
+    addAvatarPart: ({ component, id, ...part }) =>
+      run.keep(contributions.avatarParts.add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
     addButton: (place, button) =>
       run.keep(
         contributions.buttons[place].add({
@@ -174,7 +179,10 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     loadFurniturePainter: sources.loadFurniturePainter,
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
     loadFurnitureSearch: sources.loadFurnitureSearch,
+    loadFurnitureType: sources.loadFurnitureType,
     loadRewardDescriber: () => loadRewardDescriber(sources),
+    describeCurrency: (pointsType) => describeCurrency(sources.locateImage, pointsType),
+    turnAvatar: sources.turnAvatar,
     locateFile: (path) => `${files.folderUrl}/${path}`,
     wait: (milliseconds, onEnd) => {
       const stop = run.keep(() => clearTimeout(timer));

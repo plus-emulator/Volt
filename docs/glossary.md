@@ -155,3 +155,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | placeholder     | A name in a text that Wired replaces               | token              |
 | signal          | What one stack sends to start another              | event              |
 | refusal         | The reason the hotel does not accept a request     | error              |
+| cast            | Throwing a fishing line into deep water            | throw              |
+| float           | The red and white part of a line that shows a bite | bobber             |
+| bite            | The moment a fish takes the line                   | nibble             |
+| strike          | Pulling the line in time after a bite              | hook, catch        |
+| fight           | Holding a fish in the light until it is landed     | minigame           |
+| light           | The beam that a player keeps over a fish           | zone, cursor       |
+| reel            | How far a fish is on its way to land               | progress           |
+| strain          | How close a line is to letting a fish escape       | tension, damage    |
+| angler          | A player with a line in the water                  | fisher             |
+| fish bucket     | The fish that a player caught and can sell         | inventory          |
+| avatar part     | A part that stays above the head of a player       | overlay, tooltip   |

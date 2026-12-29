@@ -25,6 +25,12 @@ The client shares a chosen list of Solid's functions. The list costs about 3 KB 
 - `plugin-host` loads, starts and stops plugins and carries their messages.
 - A package in `plugins` may import only `plugin-api`.
 
+## Parts in the room
+
+A `room` part lies above the room and below the rest of the interface. A plugin that must catch every click in the room, such as the fishing fight, places a full-size part there. The chat bar and the panels keep working.
+
+An avatar part stays above the head of one player. The room canvas tells it the new place after a draw, and only when the place changed. A plugin adds the part when it has something to show and removes it after, so nothing runs for the other avatars.
+
 ## When a plugin fails
 
 The host catches errors in handlers, components and messages, and reports them to the server part. After three errors it stops the plugin and removes everything the plugin added. A question that the hotel does not answer within five seconds gives `undefined`, and that is not an error.

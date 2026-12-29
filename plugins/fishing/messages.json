@@ -1,0 +1,398 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "fishing",
+  "messages": 2,
+  "toClient": [
+    {
+      "name": "fishing.angler",
+      "type": "AnglerMessage"
+    },
+    {
+      "name": "fishing.bucket",
+      "type": "BucketMessage"
+    },
+    {
+      "name": "fishing.fish",
+      "type": "FishList"
+    },
+    {
+      "name": "fishing.spot",
+      "type": "SpotMessage"
+    }
+  ],
+  "fromClient": [
+    {
+      "name": "fishing.reel",
+      "type": "ReelMessage"
+    }
+  ],
+  "requests": [
+    {
+      "name": "fishing.cast",
+      "type": "CastRequest",
+      "answer": "CastAnswer"
+    },
+    {
+      "name": "fishing.land",
+      "type": "LandRequest",
+      "answer": "LandAnswer"
+    },
+    {
+      "name": "fishing.sell",
+      "type": "SellRequest",
+      "answer": "SellAnswer"
+    },
+    {
+      "name": "fishing.strike",
+      "type": "StrikeRequest",
+      "answer": "StrikeAnswer"
+    }
+  ],
+  "types": {
+    "AnglerMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "player",
+          "type": "PlayerId"
+        },
+        {
+          "name": "phase",
+          "type": "AnglerPhase"
+        },
+        {
+          "name": "fishId",
+          "type": "int"
+        },
+        {
+          "name": "grams",
+          "type": "int"
+        }
+      ]
+    },
+    "AnglerPhase": {
+      "kind": "enum",
+      "members": ["None", "Waiting", "Fighting", "Caught", "Escaped"]
+    },
+    "BucketMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "rows",
+          "type": "BucketRow[]"
+        }
+      ]
+    },
+    "BucketRow": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "fishId",
+          "type": "int"
+        },
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "bestGrams",
+          "type": "int"
+        },
+        {
+          "name": "caught",
+          "type": "long"
+        }
+      ]
+    },
+    "CastAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "cast",
+          "type": "int"
+        },
+        {
+          "name": "biteInMs",
+          "type": "int"
+        },
+        {
+          "name": "strikeMs",
+          "type": "int"
+        },
+        {
+          "name": "waterX",
+          "type": "int"
+        },
+        {
+          "name": "waterY",
+          "type": "int"
+        }
+      ]
+    },
+    "CastRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "CatchView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "fishId",
+          "type": "int"
+        },
+        {
+          "name": "grams",
+          "type": "int"
+        },
+        {
+          "name": "newSpecies",
+          "type": "bool"
+        },
+        {
+          "name": "record",
+          "type": "bool"
+        }
+      ]
+    },
+    "FightView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "cast",
+          "type": "int"
+        },
+        {
+          "name": "rarity",
+          "type": "Rarity"
+        },
+        {
+          "name": "shape",
+          "type": "FishShape"
+        },
+        {
+          "name": "difficulty",
+          "type": "int"
+        },
+        {
+          "name": "seed",
+          "type": "int"
+        },
+        {
+          "name": "fillMs",
+          "type": "int"
+        },
+        {
+          "name": "escapeMs",
+          "type": "int"
+        },
+        {
+          "name": "zone",
+          "type": "double"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        }
+      ]
+    },
+    "FishList": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "fish",
+          "type": "FishView[]"
+        }
+      ]
+    },
+    "FishPattern": {
+      "kind": "enum",
+      "members": ["Plain", "Stripes", "Spots", "Scales", "Glow"]
+    },
+    "FishShape": {
+      "kind": "enum",
+      "members": ["Slim", "Round", "Long", "Eel", "Flat"]
+    },
+    "FishView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "rarity",
+          "type": "Rarity"
+        },
+        {
+          "name": "shape",
+          "type": "FishShape"
+        },
+        {
+          "name": "pattern",
+          "type": "FishPattern"
+        },
+        {
+          "name": "colors",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "minGrams",
+          "type": "int"
+        },
+        {
+          "name": "maxGrams",
+          "type": "int"
+        },
+        {
+          "name": "difficulty",
+          "type": "int"
+        },
+        {
+          "name": "price",
+          "type": "Price"
+        },
+        {
+          "name": "catchable",
+          "type": "bool"
+        }
+      ]
+    },
+    "LandAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "catch",
+          "type": "CatchView"
+        }
+      ]
+    },
+    "LandRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "cast",
+          "type": "int"
+        },
+        {
+          "name": "caught",
+          "type": "bool"
+        }
+      ]
+    },
+    "Price": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "currency",
+          "type": "int"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ]
+    },
+    "Rarity": {
+      "kind": "enum",
+      "members": ["Common", "Uncommon", "Rare", "Epic", "Legendary"]
+    },
+    "ReelMessage": {
+      "kind": "record",
+      "fields": []
+    },
+    "SellAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "sold",
+          "type": "int"
+        },
+        {
+          "name": "paid",
+          "type": "Price[]"
+        }
+      ]
+    },
+    "SellRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "fishId",
+          "type": "int"
+        }
+      ]
+    },
+    "SpotMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "near",
+          "type": "bool"
+        },
+        {
+          "name": "rodOut",
+          "type": "bool"
+        }
+      ]
+    },
+    "StrikeAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "fight",
+          "type": "FightView"
+        }
+      ]
+    },
+    "StrikeRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "cast",
+          "type": "int"
+        }
+      ]
+    }
+  }
+}

@@ -1896,6 +1896,13 @@
         "y": "integer"
       }
     },
+    "turnTo": {
+      "header": 254,
+      "fields": {
+        "x": "integer",
+        "y": "integer"
+      }
+    },
     "useFurniture": {
       "header": 3922,
       "fields": {

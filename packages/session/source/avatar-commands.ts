@@ -11,6 +11,7 @@ import {
   encodeShowSign,
   encodeStartTyping,
   encodeStopTyping,
+  encodeTurnTo,
   encodeWalk,
   encodeWhisper,
 } from '@volt/protocol';
@@ -32,6 +33,10 @@ export class AvatarCommands {
 
   readonly walkTo = ({ x, y }: Tile): void => {
     this.#send(encodeWalk({ x, y }));
+  };
+
+  readonly turnTo = ({ x, y }: Tile): void => {
+    this.#send(encodeTurnTo({ x, y }));
   };
 
   readonly speak = (text: string, volume: Speech['volume']): void => {

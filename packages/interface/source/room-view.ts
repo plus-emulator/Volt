@@ -5,12 +5,13 @@ export interface Portrait {
   readonly shirtColor: string;
 }
 
-interface ScreenPoint {
+export interface ScreenPoint {
   readonly x: number;
   readonly y: number;
 }
 
 export interface RoomView {
+  readonly followAvatar: (playerId: number, onMove: (head: ScreenPoint | undefined) => void) => () => void;
   readonly cameraShift: () => ScreenPoint;
   readonly locatePosition: (position: Position) => ScreenPoint;
   readonly locateSpeaker: (roomIndex: number) => number;

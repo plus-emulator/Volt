@@ -6,3 +6,4 @@ export { LabelledField } from './labelled-field/labelled-field.tsx';
 export { PushButton } from './push-button/push-button.tsx';
 export { SelectField } from './select-field/select-field.tsx';
 export { TextField } from './text-field/text-field.tsx';
+export { VirtualGrid } from './virtual-grid/virtual-grid.tsx';

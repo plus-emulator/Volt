@@ -28,6 +28,7 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/build-tool': PLUGIN_BOUNDARY,
   '@volt/command-list': PLUGIN_BOUNDARY,
   '@volt/delete-furniture': PLUGIN_BOUNDARY,
+  '@volt/fishing': PLUGIN_BOUNDARY,
   '@volt/friend-categories': PLUGIN_BOUNDARY,
   '@volt/habbo-retros': PLUGIN_BOUNDARY,
   '@volt/lamp-glow': PLUGIN_BOUNDARY,

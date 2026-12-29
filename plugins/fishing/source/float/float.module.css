@@ -1,0 +1,9 @@
+@layer components {
+  .float {
+    display: block;
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 1rem;
+    background: url("./float.svg") center / contain no-repeat;
+  }
+}

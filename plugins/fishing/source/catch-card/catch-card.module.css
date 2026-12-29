@@ -1,0 +1,84 @@
+@layer components {
+  .catch {
+    --rarity: #7d97a5;
+
+    display: grid;
+    justify-items: center;
+    margin-block-end: 0.5rem;
+
+    &[data-rarity="Uncommon"] {
+      --rarity: #3f9d6b;
+    }
+
+    &[data-rarity="Rare"] {
+      --rarity: #3b82d6;
+    }
+
+    &[data-rarity="Epic"] {
+      --rarity: #a04fd8;
+    }
+
+    &[data-rarity="Legendary"] {
+      --rarity: #e08a1e;
+    }
+  }
+
+  .picture {
+    position: relative;
+    zoom: 2;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    animation: jump 0.6s ease-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1rem;
+      background: repeating-conic-gradient(var(--rarity) 0 10deg, transparent 10deg 30deg);
+      mask: radial-gradient(closest-side, #000, transparent);
+      opacity: 0.6;
+    }
+
+    & > * {
+      position: relative;
+    }
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-shade);
+  }
+
+  .mark {
+    color: var(--color-focus);
+  }
+
+  .facts {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .rarity {
+    padding-inline: 0.375rem;
+    border-radius: 0.5rem;
+    background: var(--rarity);
+    font-weight: bold;
+  }
+
+  @keyframes jump {
+    0% {
+      transform: translateY(6rem) scale(0.3) rotate(-40deg);
+    }
+
+    60% {
+      transform: translateY(-1rem) rotate(8deg);
+    }
+  }
+}

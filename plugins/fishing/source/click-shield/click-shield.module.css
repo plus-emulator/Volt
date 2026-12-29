@@ -1,0 +1,8 @@
+@layer components {
+  .shield {
+    position: absolute;
+    inset: 0;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+}

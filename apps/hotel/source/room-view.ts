@@ -17,6 +17,7 @@ export const createRoomView = (
     roomCanvas,
     view: {
       cameraShift,
+      followAvatar: roomCanvas.followAvatar,
       locatePosition: (position) => roomCanvas.locatePosition(position),
       locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
       loadPortrait: art.loadPortrait,

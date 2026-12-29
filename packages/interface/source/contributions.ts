@@ -23,6 +23,11 @@ export interface PlacedPart<Place extends object> extends Contribution {
   readonly component: Component<Place>;
 }
 
+export interface AvatarPart extends PlacedPart<object> {
+  readonly playerId: number;
+  readonly isKeptInView?: boolean;
+}
+
 export interface TargetButton<Target> extends Contribution {
   readonly title: string;
   readonly isVisible?: (target: Target) => boolean;
@@ -69,6 +74,7 @@ export interface Question extends Contribution {
 }
 
 export interface Contributions {
+  readonly avatarParts: ContributionList<AvatarPart>;
   readonly chatCommands: ContributionList<ChatCommand>;
   readonly panels: ContributionList<ContributedPanel>;
   readonly questions: ContributionList<Question>;
@@ -79,6 +85,7 @@ export interface Contributions {
 }
 
 export const createContributions = (): Contributions => ({
+  avatarParts: new ContributionList(),
   chatCommands: new ContributionList(),
   panels: new ContributionList(),
   questions: new ContributionList(),

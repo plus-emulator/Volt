@@ -1,5 +1,6 @@
-import { type BadgeControls, findPointsName, type FurnitureDescriber, locatePointsImage } from '@volt/interface';
+import type { BadgeControls, FurnitureDescriber } from '@volt/interface';
 import type { RewardDescriber } from '@volt/plugin-api';
+import { describeCurrency } from './describe-currency.ts';
 
 export interface RewardSources {
   readonly badgeControls: Pick<BadgeControls, 'loadDescriber' | 'locateBadge'>;
@@ -23,9 +24,8 @@ export const loadRewardDescriber = async (sources: RewardSources): Promise<Rewar
     }
     const { amount } = reward;
     if (reward.kind === 'currency') {
-      const { pointsType } = reward;
-      const title = `${amount.toLocaleString()} ${findPointsName(pointsType)}`;
-      return { title, iconUrl: locateImage(locatePointsImage(pointsType)) };
+      const { imageUrl, name } = describeCurrency(locateImage, reward.pointsType);
+      return { title: `${amount.toLocaleString()} ${name}`, iconUrl: imageUrl };
     }
     const { iconUrl, title } = describeFurniture(reward);
     return { title: amount > 1 ? `${amount} × ${title}` : title, iconUrl };

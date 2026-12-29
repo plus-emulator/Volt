@@ -24,6 +24,7 @@ export { ChatField, type SuggestionList } from './chat-field.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';
 export { type Contribution, ContributionList } from './contribution-list.ts';
 export {
+  type AvatarPart,
   type ButtonTargets,
   type Contributions,
   createContributions,
@@ -41,5 +42,5 @@ export type { ProfileControls } from './profile-controls.ts';
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
-export type { Portrait, RoomView } from './room-view.ts';
+export type { Portrait, RoomView, ScreenPoint } from './room-view.ts';
 export type { WiredControls } from './wired-controls.ts';

@@ -7,8 +7,10 @@ export {
   PushButton,
   SelectField,
   TextField,
+  VirtualGrid,
 } from '@volt/interface/parts';
 export type {
+  AvatarPart,
   ButtonTargets,
   FurniturePainter,
   LampSettings,

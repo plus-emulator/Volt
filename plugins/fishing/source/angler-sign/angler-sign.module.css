@@ -1,0 +1,56 @@
+@layer components {
+  .sign {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .bobbing {
+    animation: bob 1.6s ease-in-out infinite alternate;
+  }
+
+  .alarm {
+    color: var(--color-focus);
+    font-size: 1.75rem;
+    line-height: 1;
+    text-shadow: 0 0 0.25rem var(--color-field-border);
+    animation: bob 0.25s ease-in-out infinite alternate;
+  }
+
+  .picture {
+    inline-size: 5rem;
+    block-size: 5rem;
+  }
+
+  .label {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-field);
+    background: var(--color-shade);
+    font-weight: bold;
+  }
+
+  .splash {
+    inline-size: 2.5rem;
+    block-size: 1.25rem;
+    border: 0.1875rem solid #8fd4ff;
+    border-radius: 50%;
+    animation: spread 0.8s ease-out 3 both;
+  }
+
+  @keyframes bob {
+    to {
+      transform: translateY(0.25rem);
+    }
+  }
+
+  @keyframes spread {
+    from {
+      transform: scale(0.1);
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+}

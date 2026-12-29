@@ -1,3 +1,4 @@
+import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { DoorbellCard } from '../doorbell-card/doorbell-card.tsx';
@@ -20,7 +21,9 @@ const NO_PLACE = {};
 
 export const RoomInterface = (props: RoomInterfaceProps) => (
   <>
+    <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
     <ChatLog room={props.room} view={props.view} />
+    <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
     <DoorbellCard room={props.room} onAnswer={props.navigation.answerDoorbell} />
     <RoomNotices room={props.room} trade={props.trade.trade} />
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField} />
@@ -29,6 +32,5 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ShownContent controls={props} canBuild={props.canBuild} />
     <OpenWired controls={props.wired} picking={props.picking} />
     <OpenHighScores room={props.room} view={props.view} />
-    <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
   </>
 );

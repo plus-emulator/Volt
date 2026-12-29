@@ -1,4 +1,5 @@
 import type {
+  AvatarPart,
   ButtonTargets,
   ChatField,
   Contribution,
@@ -12,7 +13,7 @@ import type {
   TargetButton,
   WarehouseControls,
 } from '@volt/interface';
-import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
+import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit, Tile } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { Guard } from './guards.ts';
 import type { PluginMessenger } from './messages.ts';
@@ -69,6 +70,11 @@ export interface PluginNotices {
   readonly askText: (question: PluginTextQuestion) => Promise<string | undefined>;
 }
 
+export interface Currency {
+  readonly name: string;
+  readonly imageUrl: string;
+}
+
 export interface PluginStorage {
   readonly read: <Value>(key: string, isValue: Guard<Value>) => Value | undefined;
   readonly write: (key: string, value: unknown) => boolean;
@@ -104,7 +110,10 @@ export interface PluginApi {
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadFurnitureSearch: () => Promise<FurnitureSearch>;
   readonly loadRewardDescriber: () => Promise<RewardDescriber>;
+  readonly describeCurrency: (pointsType: number) => Currency;
+  readonly loadFurnitureType: (className: string) => Promise<number | undefined>;
   readonly locateFile: (path: string) => string;
+  readonly addAvatarPart: (part: AvatarPart) => () => void;
   readonly addButton: <Name extends keyof ButtonTargets>(
     place: Name,
     button: PluginButton<ButtonTargets[Name]>,
@@ -114,6 +123,7 @@ export interface PluginApi {
   readonly addPart: <Name extends keyof PartPlaces>(place: Name, part: PlacedPart<PartPlaces[Name]>) => () => void;
   readonly addSetting: (setting: PluginSetting) => Accessor<boolean>;
   readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
+  readonly turnAvatar: (tile: Tile) => void;
   readonly watchFurniture: (onPlace: (furniture: FloorFurniture) => void) => () => void;
   readonly warehouse: PluginWarehouse;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;

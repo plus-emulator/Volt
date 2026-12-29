@@ -47,6 +47,9 @@ export const encodeSearchRooms = (packet: {
 export const encodeWalk = (packet: { readonly x: number; readonly y: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1106).writeInteger(packet.x).writeInteger(packet.y).finish();
 
+export const encodeTurnTo = (packet: { readonly x: number; readonly y: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(254).writeInteger(packet.x).writeInteger(packet.y).finish();
+
 export const encodeUseFurniture = (packet: {
   readonly furnitureId: number;
   readonly parameter: number;
