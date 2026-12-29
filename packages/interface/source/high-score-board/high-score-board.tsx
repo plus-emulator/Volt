@@ -1,5 +1,6 @@
 import type { FloorFurniture, HighScores } from '@volt/world';
 import { For } from 'solid-js';
+import { pinAbove } from '../pin-above.ts';
 import type { RoomView } from '../room-view.ts';
 import styles from './high-score-board.module.css';
 import { isTimed, writeScore } from './write-score.ts';
@@ -25,13 +26,11 @@ const PERIOD_TITLES: Readonly<Record<HighScores['period'], string>> = {
 };
 
 export const HighScoreBoard = (props: HighScoreBoardProps) => {
-  const place = () => {
-    const camera = props.view.cameraShift();
-    const spot = props.view.locatePosition(props.position);
-    return `${camera.x + spot.x}px ${camera.y + spot.y}px`;
-  };
   return (
-    <div class={styles['anchor']} style={{ translate: place() }}>
+    <div
+      class={styles['place']}
+      style={{ translate: pinAbove(props.view.cameraShift(), props.view.locatePosition(props.position)) }}
+    >
       <section class={styles['board']} aria-label="High scores">
         <h2 class={styles['title']}>
           {RULE_TITLES[props.highScores.rule]} – {PERIOD_TITLES[props.highScores.period]}

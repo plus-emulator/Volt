@@ -1,6 +1,7 @@
 import { listRankingParts, type ShownRanking } from '@volt/world';
 import { createEffect, createMemo, For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { pinAbove } from '../pin-above.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RankingBoard } from './ranking-board.tsx';
 import styles from './ranking-boards.module.css';
@@ -18,9 +19,8 @@ const hasSameRows = (one: ShownRanking, other: ShownRanking): boolean =>
 const PlacedRanking = (props: PlacedRankingProps) => {
   const { rankings, state } = props.controls.wiredRoom;
   const place = (): string => {
-    const camera = props.controls.view.cameraShift();
-    const spot = props.controls.view.locatePosition(props.ranking.position);
-    return `calc(${camera.x + spot.x}px - 50%) calc(${camera.y + spot.y}px - 100%)`;
+    const { cameraShift, locatePosition } = props.controls.view;
+    return pinAbove(cameraShift(), locatePosition(props.ranking.position));
   };
   const followed = createMemo(() => props.ranking, { equals: hasSameRows });
   createEffect(followed, (ranking) => rankings.follow(ranking, listRankingParts(ranking)));

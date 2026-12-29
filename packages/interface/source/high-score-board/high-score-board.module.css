@@ -1,25 +1,26 @@
 @layer components {
-  .anchor {
+  .place {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
-    inline-size: 0;
-    block-size: 0;
+    padding-block-end: 4.1875rem;
+    pointer-events: none;
   }
 
   .board {
-    position: absolute;
-    inset-block-end: 4.1875rem;
-    display: grid;
+    position: relative;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
     inline-size: 16.5rem;
+    max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     border: 0.0625rem solid var(--color-bubble-border);
     border-radius: var(--radius-bubble);
     background: var(--color-field);
     box-shadow: inset 0 0 0 0.0625rem var(--color-bubble-shine);
-    color: var(--color-text-on-bubble);
+    color: var(--color-text-on-field);
     font-size: 0.75rem;
-    translate: -50%;
+    pointer-events: auto;
 
     &::after {
       position: absolute;
@@ -51,7 +52,7 @@
 
   .scores {
     box-sizing: border-box;
-    min-block-size: 6rem;
+    min-block-size: 4rem;
     max-block-size: 15.875rem;
     margin: 0;
     margin-inline: 0.1875rem;

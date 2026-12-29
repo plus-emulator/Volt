@@ -6,7 +6,7 @@
 
     position: absolute;
     inset-block-start: clamp(
-      0.5rem,
+      calc(var(--edge-top) + 0.5rem),
       calc(var(--screen-y) - 0.6 * var(--card-height)),
       calc(100% - var(--card-height) - 8rem)
     );
