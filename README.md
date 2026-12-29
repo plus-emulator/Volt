@@ -1,4 +1,4 @@
-# Volt Next
+# Volt 2
 
 A browser client for [PlusEMU](https://github.com/plus-emulator/PlusEMU) hotels, written from scratch in TypeScript with Solid 2 and its own WebGL2 room renderer. Players can walk, chat, decorate, shop, trade, and manage rooms, groups, pets and bots. They earn achievements, finish quests and claim rewards. Hotels add features with plugins.
 
