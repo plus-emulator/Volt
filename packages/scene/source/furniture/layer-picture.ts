@@ -36,9 +36,12 @@ const BACKGROUND_ANCHORS: Readonly<Record<number, readonly [number, number]>> = 
 };
 
 const placeBackground = ({ art, furniture, picture }: PicturedLayer): Point => {
-  const { offsetX, offsetY } = readBillboard(furniture);
+  const { offsetX, offsetY, scale } = readBillboard(furniture);
   const [across, down] = BACKGROUND_ANCHORS[chooseDirection(art, furniture.rotation)] ?? ON_CORNER;
-  return { x: offsetX - picture.width * across, y: offsetY - picture.height * down };
+  return {
+    x: offsetX - Math.round(picture.width / scale) * across,
+    y: offsetY - Math.round(picture.height / scale) * down,
+  };
 };
 
 export const moveBoard = ({ visualization }: FurnitureArt, furniture: FloorFurniture): Point => {
