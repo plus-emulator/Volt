@@ -10,6 +10,7 @@ interface LinkTargets {
 }
 
 const ROOM_LINK = /^(?:navigator\/goto\/)?(\d+)$/;
+const FORUM_LINK = /^groupforum\/(\d+)$/;
 const PANELS_BY_SECTION: Readonly<Record<string, PanelName>> = {
   achievements: 'progress',
   'avatar-editor': 'figure',
@@ -25,16 +26,26 @@ const PANELS_BY_SECTION: Readonly<Record<string, PanelName>> = {
   talent: 'progress',
 };
 
+const findDestination = (link: string, session: HotelSession): (() => void) | undefined => {
+  const [, roomId] = ROOM_LINK.exec(link) ?? [];
+  if (roomId) return () => session.enterRoom(Number(roomId));
+  const [, groupId] = FORUM_LINK.exec(link) ?? [];
+  return groupId ? () => session.community.forums.open(Number(groupId)) : undefined;
+};
+
 export const createLinkFollower =
   ({ announcements, catalogue, openPanel, session }: LinkTargets) =>
   (link: string): void => {
     if (link === '') return;
+    const visit = findDestination(link, session);
+    if (visit) {
+      visit();
+      return;
+    }
     const [section = '', , ...page] = link.split('/');
-    const [, roomId] = ROOM_LINK.exec(link) ?? [];
     const panelName = PANELS_BY_SECTION[section];
     if (panelName === 'catalogue' && page.length > 0) catalogue.wantPage(page.join('/'));
-    if (roomId) session.enterRoom(Number(roomId));
-    else if (panelName) openPanel(panelName);
+    if (panelName) openPanel(panelName);
     else {
       announcements.add({
         kind: 'message',

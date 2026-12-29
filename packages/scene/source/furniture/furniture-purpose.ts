@@ -6,6 +6,7 @@ export type FurniturePurpose =
   | 'credits'
   | 'dice'
   | 'figureGate'
+  | 'forum'
   | 'friendLock'
   | 'gate'
   | 'gift'
@@ -43,6 +44,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_effectbox: 'oneTimeUse',
   furniture_external_image_wallitem: 'photo',
   furniture_friendfurni: 'friendLock',
+  furniture_group_forum_terminal: 'forum',
   furniture_habbowheel: 'wheel',
   furniture_hockey_score: 'scoreboard',
   furniture_hween_lovelock: 'friendLock',

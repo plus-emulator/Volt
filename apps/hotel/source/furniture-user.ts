@@ -52,6 +52,7 @@ export class FurnitureUser {
       credits: ({ id }, { credits }) => this.#offerCredits(id, credits),
       dice: (dice) => this.#playDice(dice),
       figureGate: this.#showToBuilders('figureGate'),
+      forum: ({ id }) => this.#openForum(id),
       friendLock: (lock) => this.#useFriendLock(lock),
       gate: ({ id }) => furniture.enterGate(id),
       gift: ({ id }) => this.#lookAtGift(id),
@@ -125,6 +126,12 @@ export class FurnitureUser {
     return (furniture) => {
       if (this.#isOwn(furniture.id)) this.#show(topic)(furniture);
     };
+  }
+
+  #openForum(id: number): void {
+    const { room, session } = this.#options;
+    const groupId = room.floorFurniture.get(id)?.groupLook?.id;
+    if (groupId) session.community.forums.open(groupId);
   }
 
   #useFriendLock(lock: TouchedFurniture): void {
