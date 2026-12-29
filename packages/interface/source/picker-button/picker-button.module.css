@@ -1,5 +1,7 @@
 @layer components {
   .opener {
+    min-inline-size: var(--size-control);
+    min-block-size: var(--size-control);
     padding-inline: 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
@@ -21,7 +23,7 @@
   }
 
   .picker {
-    inset-block: auto calc(env(safe-area-inset-bottom) + var(--size-bar) + 3.5rem);
+    inset-block: auto calc(var(--edge-bottom) + 3.5rem);
     box-sizing: border-box;
     inline-size: min(25rem, 100% - 2rem);
     padding: 0;
@@ -30,10 +32,12 @@
     background: var(--color-panel);
     overflow: hidden;
 
-    @supports (position-area: block-start) {
-      inset: 0;
-      margin: 0;
-      position-area: block-start;
+    @media (width >= 48rem) {
+      @supports (position-area: block-start) {
+        inset: 0;
+        margin: 0;
+        position-area: block-start;
+      }
     }
   }
 }

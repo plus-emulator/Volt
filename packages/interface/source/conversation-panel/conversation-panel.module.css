@@ -6,8 +6,7 @@
     box-sizing: border-box;
     inline-size: 20rem;
     max-inline-size: 100%;
-    block-size: min(25rem, 100dvb - 14rem);
-    min-block-size: 14rem;
+    block-size: 25rem;
     padding: 0.5rem;
   }
 

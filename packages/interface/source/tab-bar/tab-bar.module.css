@@ -1,16 +1,13 @@
 @layer components {
   .tabs {
     flex: none;
-    display: flex;
     padding-inline: 0.5rem;
     box-shadow: inset 0 -0.0625rem 0 var(--color-field-border);
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
   .tab {
     flex: var(--tab-growth, 0) 0 auto;
-    block-size: 2rem;
+    block-size: max(2rem, var(--size-control));
     padding-inline: 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-tab);

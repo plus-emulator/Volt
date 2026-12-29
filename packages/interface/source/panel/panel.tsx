@@ -34,7 +34,8 @@ export const Panel = (props: PanelProps) => {
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
       style={{
-        translate: `${offset().x}px ${offset().y}px`,
+        '--shift-x': `${offset().x}px`,
+        '--shift-y': `${offset().y}px`,
         'z-index': layer(),
         ...(props.art && {
           '--panel-art': `var(--icon-${props.art})`,

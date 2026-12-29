@@ -11,6 +11,7 @@
     background: var(--color-field-hovered);
     color: inherit;
     font: inherit;
+    text-overflow: ellipsis;
     image-rendering: pixelated;
 
     @media (pointer: coarse) {

@@ -1,6 +1,12 @@
 @layer components {
   .friends {
+    display: flex;
+    flex-direction: column;
     inline-size: 18rem;
     max-inline-size: 100%;
+
+    @media (pointer: coarse) {
+      inline-size: 21rem;
+    }
   }
 }

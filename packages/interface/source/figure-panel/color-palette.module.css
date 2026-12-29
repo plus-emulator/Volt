@@ -1,16 +1,17 @@
 @layer components {
   .palette {
+    --size-color: max(1.75rem, var(--size-control));
+
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(auto-fill, 1.75rem);
-    grid-auto-rows: 1.75rem;
+    grid-template-columns: repeat(auto-fill, var(--size-color));
+    grid-auto-rows: var(--size-color);
     place-content: start center;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-gutter: stable;
   }
 

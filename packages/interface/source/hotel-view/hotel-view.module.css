@@ -7,7 +7,7 @@
 
   .content {
     position: absolute;
-    inset-block: 0.75rem calc(var(--size-bar) + 0.75rem + env(safe-area-inset-bottom));
+    inset-block: calc(var(--edge-top) + 0.75rem) calc(var(--edge-bottom) + 0.75rem);
     inset-inline-start: 16rem;
     display: grid;
     align-content: start;

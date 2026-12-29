@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: end;
     gap: 0.125rem;
-    min-inline-size: 1.875rem;
+    min-inline-size: max(1.875rem, var(--size-control));
     min-block-size: var(--size-control);
     padding: 0;
     border: 0;

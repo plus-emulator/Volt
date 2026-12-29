@@ -7,7 +7,6 @@
     inline-size: 36rem;
     max-inline-size: 100%;
     block-size: 28rem;
-    max-block-size: calc(100dvb - 13rem);
     padding: 0.5rem;
   }
 
@@ -17,7 +16,7 @@
     flex-direction: column;
     gap: 0.5rem;
     min-inline-size: 0;
-    min-block-size: 0;
+    min-block-size: 16rem;
   }
 
   .scroll {
@@ -27,7 +26,6 @@
     gap: 0.5rem;
     min-block-size: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .columns {
@@ -129,7 +127,6 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
     list-style: none;
   }
 

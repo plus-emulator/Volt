@@ -1,5 +1,7 @@
 @layer components {
   .group {
+    display: flex;
+    flex-direction: column;
     inline-size: 26.75rem;
     max-inline-size: 100%;
   }
@@ -10,7 +12,7 @@
     gap: 0.5rem;
     box-sizing: border-box;
     block-size: 32rem;
-    max-block-size: calc(100dvb - 10rem);
+    min-block-size: 18rem;
     padding: 0.5rem;
   }
 
@@ -65,7 +67,6 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-gutter: stable;
     list-style: none;
   }

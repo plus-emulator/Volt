@@ -1,6 +1,7 @@
 @layer components {
   .earnings {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
     box-sizing: border-box;
     inline-size: 24rem;
@@ -10,8 +11,7 @@
 
   .sources {
     block-size: 20rem;
-    max-block-size: calc(100dvb - 15rem);
+    min-block-size: 9rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 }

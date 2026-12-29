@@ -2,7 +2,6 @@
   .content {
     box-sizing: border-box;
     min-inline-size: min(20rem, 100dvi - 2rem);
-    max-block-size: calc(100dvb - 15rem);
     padding: 0.5rem;
     overflow-y: auto;
   }

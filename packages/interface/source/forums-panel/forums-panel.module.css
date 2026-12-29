@@ -11,7 +11,6 @@
     inline-size: 34rem;
     max-inline-size: 100%;
     block-size: 34rem;
-    max-block-size: calc(100dvb - 9rem);
     padding: 0.5rem;
 
     & p {
@@ -93,7 +92,7 @@
   .list {
     flex: 1;
     display: grid;
-    min-block-size: 0;
+    min-block-size: 9rem;
   }
 
   .rows {
@@ -104,7 +103,6 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
     list-style: none;
   }
 

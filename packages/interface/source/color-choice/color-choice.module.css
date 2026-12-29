@@ -10,8 +10,8 @@
   }
 
   .color {
-    inline-size: var(--choice-size, 2.25rem);
-    block-size: var(--choice-size, 2.25rem);
+    inline-size: max(var(--choice-size, 2.25rem), var(--size-control));
+    block-size: max(var(--choice-size, 2.25rem), var(--size-control));
     padding: 0;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: 0.25rem;

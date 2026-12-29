@@ -1,13 +1,17 @@
 @layer components {
   .notices {
     position: absolute;
-    inset-block-start: calc(env(safe-area-inset-top) + 7rem);
-    inset-inline-end: 1rem;
+    inset-block-start: calc(var(--edge-top) + 7rem);
+    inset-inline-end: calc(var(--edge-end) + 1rem);
     display: grid;
     gap: 0.5rem;
     justify-items: end;
     max-inline-size: min(20rem, 100% - 2rem);
     z-index: var(--layer-notices);
     pointer-events: none;
+
+    @media (width < 60rem) or (height < 30rem) {
+      inset-block-start: calc(var(--edge-top) + 0.5rem);
+    }
   }
 }

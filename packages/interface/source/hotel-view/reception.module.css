@@ -2,7 +2,7 @@
   .reception {
     position: absolute;
     inset: 0;
-    inset-block-end: calc(var(--size-bar) - 0.5rem + env(safe-area-inset-bottom));
+    inset-block-end: calc(var(--edge-bottom) - 0.5rem);
     background:
       var(--sky) bottom / 100% max(100%, 64rem),
       linear-gradient(#28287f, #130f44);

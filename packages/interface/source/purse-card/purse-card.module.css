@@ -2,10 +2,18 @@
   .corner {
     position: absolute;
     inset-block-start: env(safe-area-inset-top);
-    inset-inline-end: 0.25rem;
+    inset-inline-end: calc(var(--edge-end) + 0.25rem);
     display: grid;
     gap: 0.25rem;
     justify-items: end;
+
+    @media (width < 48rem) {
+      inset-inline: var(--edge-start) var(--edge-end);
+    }
+
+    @media (height < 16rem) {
+      display: none;
+    }
   }
 
   .purse {
@@ -17,12 +25,32 @@
     border-radius: 0 0 var(--radius-field) var(--radius-field);
     background: var(--color-bar);
     font-weight: bold;
+
+    @media (width < 60rem) or (height < 30rem) {
+      align-items: center;
+      box-sizing: border-box;
+      block-size: var(--size-purse);
+      padding: 0 0.25rem;
+    }
+
+    @media (width < 48rem) {
+      inline-size: 100%;
+      justify-content: end;
+      border-inline: 0;
+      border-radius: 0;
+    }
   }
 
-  .offers {
+  .offers,
+  .commands {
+    flex: none;
     display: grid;
     align-content: start;
     gap: 0.25rem;
+
+    @media (width < 60rem) or (height < 30rem) {
+      grid-auto-flow: column;
+    }
   }
 
   .offer {
@@ -56,12 +84,17 @@
     & > :first-child {
       justify-self: center;
     }
+
+    @media (width < 48rem) {
+      grid-template-columns: 100% auto;
+      inline-size: 2.75rem;
+      min-inline-size: 0;
+      padding: 0;
+      overflow: hidden;
+    }
   }
 
   .commands {
-    display: grid;
-    align-content: start;
-    gap: 0.25rem;
     padding-inline-start: 0.5rem;
     border-inline-start: 0.0625rem solid var(--color-bar-edge);
   }

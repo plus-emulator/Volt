@@ -1,7 +1,7 @@
 @layer components {
   .card {
     position: absolute;
-    inset-block-start: calc(env(safe-area-inset-top) + 1rem);
+    inset-block-start: calc(var(--edge-top) + 1rem);
     inset-inline: 0;
     display: grid;
     gap: 0.5rem;
@@ -17,10 +17,6 @@
     color: var(--color-text-on-field);
     overflow-wrap: anywhere;
     text-align: center;
-
-    @media (width < 48rem) {
-      inset-block-start: calc(env(safe-area-inset-top) + 7rem);
-    }
   }
 
   .counts {

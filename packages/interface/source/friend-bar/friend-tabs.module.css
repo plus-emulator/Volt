@@ -7,8 +7,8 @@
 
   .arrow {
     flex: none;
-    inline-size: 1.8125rem;
-    block-size: 1.9375rem;
+    inline-size: max(1.8125rem, var(--size-control));
+    block-size: max(1.9375rem, var(--size-control));
     padding: 0;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);

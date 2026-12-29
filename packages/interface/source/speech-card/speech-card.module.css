@@ -56,7 +56,7 @@
 
   .name {
     position: absolute;
-    inset-block-start: var(--safe-top, 0);
+    inset-block-start: var(--edge-top);
     inset-inline-start: 0.75rem;
     max-inline-size: calc(100% - 3rem);
     padding: 0.25rem 0.625rem;

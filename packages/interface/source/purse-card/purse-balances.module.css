@@ -6,6 +6,12 @@
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @media (width < 60rem) or (height < 30rem) {
+      grid-template-rows: repeat(2, 1.25rem);
+      grid-auto-flow: column;
+      gap: 0 0.5rem;
+    }
   }
 
   .balance {

@@ -10,7 +10,8 @@
 
   .teaser {
     display: grid;
-    flex: 0 0 13rem;
+    flex: 0 1 13rem;
+    min-block-size: 6rem;
     place-content: center;
     justify-items: center;
     overflow: hidden;

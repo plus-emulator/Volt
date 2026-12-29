@@ -2,7 +2,7 @@
   .fitting {
     display: grid;
     flex: 0 0 10rem;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(9rem, 1fr) auto;
     gap: 0.5rem;
   }
 

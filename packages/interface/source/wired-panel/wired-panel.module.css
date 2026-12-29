@@ -1,6 +1,7 @@
 @layer components {
   .box {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
     box-sizing: border-box;
     inline-size: 17rem;
@@ -31,16 +32,20 @@
     font-size: 0.875rem;
   }
 
-  .fields {
-    display: grid;
-    min-inline-size: 0;
-    max-block-size: min(32rem, 100dvb - 18rem);
-    margin: 0;
-    padding: 0;
-    border: 0;
+  .scroll {
+    min-block-size: 10rem;
+    max-block-size: 32rem;
     border-block: 0.0625rem solid var(--color-well-edge);
     box-shadow: 0 0.0625rem 0 var(--color-well-rim);
     overflow: hidden auto;
+  }
+
+  .fields {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 
     & > * {
       min-inline-size: 0;

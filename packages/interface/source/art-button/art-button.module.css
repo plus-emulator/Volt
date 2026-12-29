@@ -14,7 +14,7 @@
     cursor: pointer;
 
     @media (pointer: coarse) {
-      min-inline-size: 2.5rem;
+      min-inline-size: var(--size-control);
       min-block-size: var(--size-control);
     }
 

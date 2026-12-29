@@ -6,7 +6,6 @@
     inline-size: 26.75rem;
     max-inline-size: 100%;
     block-size: 32rem;
-    max-block-size: calc(100dvb - 10rem);
   }
 
   .hint {

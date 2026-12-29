@@ -3,7 +3,7 @@
     position: absolute;
     display: flex;
     gap: 0.25rem;
-    inset-block-end: calc(env(safe-area-inset-bottom) + var(--size-bar) + 0.75rem);
+    inset-block-end: calc(var(--edge-bottom) + 0.75rem);
     inset-inline: 0;
     inline-size: min(25rem, 100% - 2rem);
     margin-inline: auto;
@@ -19,6 +19,7 @@
     box-sizing: border-box;
     flex: 1;
     min-inline-size: 0;
+    min-block-size: var(--size-control);
     padding: 0.5rem 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);

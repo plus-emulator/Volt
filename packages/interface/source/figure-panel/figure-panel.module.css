@@ -6,7 +6,6 @@
     inline-size: 40rem;
     max-inline-size: 100%;
     block-size: 30rem;
-    max-block-size: calc(100dvb - 11.5rem);
     padding: 0.5rem;
   }
 
@@ -17,8 +16,7 @@
   @media (width < 40rem) {
     .figure {
       flex-direction: column;
-      block-size: calc(100dvb - 10.75rem);
-      max-block-size: none;
+      block-size: 100dvb;
     }
   }
 }

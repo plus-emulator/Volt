@@ -5,6 +5,7 @@ import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { Panel } from '../panel/panel.tsx';
+import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { AchievementSection } from './achievement-section.tsx';
 import { CalendarSection } from './calendar-section.tsx';
 import { DailyTaskSection } from './daily-task-section.tsx';
@@ -47,18 +48,20 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
     <Panel title="Progress" onClose={props.onClose}>
       <div class={styles['progress']}>
         <nav class={styles['sections']} aria-label="Sections">
-          <For each={sections()}>
-            {(section) => (
-              <IconChoice
-                icon={section.icon}
-                title={section.title}
-                isChosen={section === openSection()}
-                onPress={() => setOpenSection(section)}
-              >
-                <CountBadge count={section.readyName ? readyCounts()[section.readyName] : 0} label="ready to claim" />
-              </IconChoice>
-            )}
-          </For>
+          <ScrollRow>
+            <For each={sections()}>
+              {(section) => (
+                <IconChoice
+                  icon={section.icon}
+                  title={section.title}
+                  isChosen={section === openSection()}
+                  onPress={() => setOpenSection(section)}
+                >
+                  <CountBadge count={section.readyName ? readyCounts()[section.readyName] : 0} label="ready to claim" />
+                </IconChoice>
+              )}
+            </For>
+          </ScrollRow>
         </nav>
         <section class={styles['section']} aria-label={openSection().title}>
           <Loading fallback={<p>Loading…</p>}>

@@ -15,13 +15,13 @@
     white-space: nowrap;
 
     @media (pointer: coarse) {
-      min-block-size: 2rem;
+      min-block-size: var(--size-control);
     }
   }
 
   .friend {
+    align-self: stretch;
     min-inline-size: 0;
-    min-block-size: 100%;
     padding: 0;
     border: 0;
     background: none;

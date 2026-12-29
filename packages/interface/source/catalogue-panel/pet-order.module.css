@@ -21,6 +21,5 @@
     max-block-size: 4rem;
     padding: 0.1875rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 }

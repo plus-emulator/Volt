@@ -35,11 +35,13 @@ export const WiredPanel = (props: WiredPanelProps) => {
     <Panel title="Wired" onClose={wired.close}>
       <div class={styles['box']}>
         <WiredHeading category={box.category} title={description.title} />
-        <fieldset class={styles['fields']} disabled={!canChange()}>
-          <For each={description.fields}>{(Field) => <Field form={form} />}</For>
-          <PickFields form={form} description={description} canChange={canChange()} />
-          <CategoryFields form={form} description={description} />
-        </fieldset>
+        <div class={styles['scroll']}>
+          <fieldset class={styles['fields']} disabled={!canChange()}>
+            <For each={description.fields}>{(Field) => <Field form={form} />}</For>
+            <PickFields form={form} description={description} canChange={canChange()} />
+            <CategoryFields form={form} description={description} />
+          </fieldset>
+        </div>
         <WiredRefusalText reply={reply()} />
         <Show when={canChange()} fallback={<p class={styles['hint']}>You can look at this box but not change it.</p>}>
           <LinkButton onPress={() => form.change(box.usualSettings)}>Usual settings</LinkButton>

@@ -13,6 +13,14 @@
       color: var(--color-text-on-backdrop);
       max-inline-size: 20rem;
     }
+
+    @media (height < 45rem) {
+      padding-block: 0.25rem;
+    }
+
+    @media (height < 30rem) {
+      grid-template: auto auto 1fr / auto 20rem;
+    }
   }
 
   .frame {
@@ -20,6 +28,10 @@
     z-index: -1;
     outline: 0.125rem solid var(--color-field-border);
     box-shadow: 0 0 0 100vmax var(--color-camera);
+
+    @media (height < 30rem) {
+      grid-row: 1 / 6;
+    }
   }
 
   .photo::after {
@@ -75,9 +87,7 @@
     gap: 0.75rem;
     box-sizing: border-box;
     max-inline-size: 100%;
-    max-block-size: calc(100dvb - 13.5rem);
     padding: 0.75rem;
-    overflow-y: auto;
 
     & p {
       margin: 0;

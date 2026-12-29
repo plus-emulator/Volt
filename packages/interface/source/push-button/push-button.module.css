@@ -13,6 +13,12 @@
     image-rendering: pixelated;
     cursor: pointer;
 
+    &::after {
+      display: block;
+      inline-size: calc(var(--size-control) - 1.375rem);
+      content: "";
+    }
+
     &:hover {
       border-image: var(--art-button-hovered);
       background: var(--color-field-hovered);

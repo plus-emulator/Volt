@@ -35,26 +35,28 @@ export const ContractPanel = (props: ContractPanelProps) => {
   return (
     <Panel title={CONTRACT_TITLES[draft().kind]} onClose={trading.closeContract}>
       <Loading>
-        <fieldset class={styles['contract']} disabled={!canChange()}>
-          <Show when={draft().kind === 'payment'}>
-            <PaymentFields {...fields()} />
-          </Show>
-          <Show when={draft().kind === 'trade'}>
-            <PaymentRules {...fields()} />
-          </Show>
-          <Show when={draft().kind !== 'payment'}>
-            <RuleEditor
-              title="Players get"
-              rule={draft().reward}
-              building={building}
-              canChange={canChange()}
-              onChange={(reward) => change({ reward })}
-            />
-          </Show>
-          <Show when={draft().kind === 'reward'}>
-            <RewardFields {...fields()} />
-          </Show>
-        </fieldset>
+        <div>
+          <fieldset class={styles['contract']} disabled={!canChange()}>
+            <Show when={draft().kind === 'payment'}>
+              <PaymentFields {...fields()} />
+            </Show>
+            <Show when={draft().kind === 'trade'}>
+              <PaymentRules {...fields()} />
+            </Show>
+            <Show when={draft().kind !== 'payment'}>
+              <RuleEditor
+                title="Players get"
+                rule={draft().reward}
+                building={building}
+                canChange={canChange()}
+                onChange={(reward) => change({ reward })}
+              />
+            </Show>
+            <Show when={draft().kind === 'reward'}>
+              <RewardFields {...fields()} />
+            </Show>
+          </fieldset>
+        </div>
         <Show when={canChange()} fallback={<p class={styles['notice']}>You may look at this contract only.</p>}>
           <div class={styles['commands']}>
             <ButtonRow>

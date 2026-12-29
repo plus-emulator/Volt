@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
@@ -42,13 +43,15 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
       <TabBar tabs={groupTabs()} chosen={groupTitle()} onChoose={open} />
       <Show when={types().length > 1}>
         <nav class={styles['kinds']} aria-label="Kinds">
-          <For each={types()}>
-            {({ title, type }) => (
-              <PushButton isPressed={shownType() === type} onPress={() => setChosenType(type)}>
-                {title}
-              </PushButton>
-            )}
-          </For>
+          <ScrollRow>
+            <For each={types()}>
+              {({ title, type }) => (
+                <PushButton isPressed={shownType() === type} onPress={() => setChosenType(type)}>
+                  {title}
+                </PushButton>
+              )}
+            </For>
+          </ScrollRow>
         </nav>
       </Show>
       <Show when={shownType()} keyed fallback={<SavedFigures {...props} />}>

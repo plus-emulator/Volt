@@ -18,7 +18,7 @@ interface FriendBarProps {
 
 const ARRIVAL_PAUSE_MILLISECONDS = 1000;
 const BUTTONS_WIDTH = 106;
-const ARROWS_WIDTH = 64;
+const ARROWS_WIDTH = matchMedia('(pointer: coarse)').matches ? 94 : 64;
 const TAB_WIDTH = 130;
 
 export const FriendBar = (props: FriendBarProps) => {

@@ -10,7 +10,6 @@
     grid-auto-rows: minmax(3rem, auto);
     block-size: 9.5rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .picked {

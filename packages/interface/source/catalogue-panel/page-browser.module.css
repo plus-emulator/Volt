@@ -10,12 +10,12 @@
   .pages {
     block-size: 100%;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   @media (width < 40rem) {
     .browser {
-      flex-basis: 9rem;
+      flex: 0 1 9rem;
+      min-block-size: 7rem;
     }
   }
 }

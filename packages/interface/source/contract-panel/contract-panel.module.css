@@ -7,12 +7,9 @@
     inline-size: 26rem;
     min-inline-size: 0;
     max-inline-size: 100%;
-    max-block-size: calc(100dvb - 15rem);
     margin: 0;
     padding: 0.5rem;
     border: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .rule {
@@ -43,6 +40,7 @@
 
   .commands,
   .notice {
+    flex: none;
     padding: 0.5rem;
   }
 }

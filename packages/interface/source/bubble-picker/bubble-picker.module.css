@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
     gap: 0.25rem;
-    max-block-size: min(20rem, 100dvb - 9rem);
+    max-block-size: min(20rem, 100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     padding: 0.5rem;
     overflow-y: auto;
   }

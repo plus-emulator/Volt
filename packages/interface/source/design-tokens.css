@@ -21,6 +21,7 @@
     --color-chosen-edge: #82d1ed;
     --color-shop-header: #0e3f52;
     --color-bubble: #dfdfdf;
+    --color-speech: #dfdfdf;
     --color-bubble-shine: #fff;
     --color-bubble-border: #000;
     --color-text-on-bubble: #000;
@@ -39,6 +40,12 @@
     --radius-bubble: 0.3125rem;
     --size-control: 1.5rem;
     --size-bar: 2.875rem;
+    --edge-top: env(safe-area-inset-top);
+    --edge-bottom: calc(env(safe-area-inset-bottom) + var(--size-bar));
+    --edge-start: env(safe-area-inset-left);
+    --edge-end: env(safe-area-inset-right);
+    --panel-top: calc(var(--edge-top) + 3rem);
+    --panel-bottom: calc(var(--edge-bottom) + 3.5rem);
     --font-interface: ubuntu, system-ui, sans-serif;
     --font-size-body: 0.75rem;
 
@@ -46,10 +53,26 @@
       --size-control: 2.75rem;
       --font-size-body: 0.875rem;
     }
+
+    @media (width < 60rem) or (height < 30rem) {
+      --size-purse: 3.25rem;
+      --edge-top: calc(env(safe-area-inset-top) + var(--size-purse));
+      --panel-top: calc(var(--edge-top) + 0.25rem);
+      --panel-bottom: calc(var(--edge-bottom) + 0.25rem);
+    }
+
+    @media (height < 16rem) {
+      --size-purse: 0rem;
+      --size-bar: 0rem;
+    }
   }
 }
 
 @layer foundation {
+  :root {
+    overscroll-behavior: none;
+  }
+
   body {
     margin: 0;
     background: var(--color-hotel-backdrop);

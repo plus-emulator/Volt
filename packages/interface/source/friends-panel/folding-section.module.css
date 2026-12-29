@@ -41,8 +41,8 @@
   .body {
     display: flex;
     flex-direction: column;
-    block-size: min(20rem, 100dvb - 17rem);
-    min-block-size: 8rem;
+    block-size: 20rem;
+    min-block-size: 9rem;
     border-block-end: 0.0625rem solid var(--color-field-border);
     background: var(--color-field-hovered);
   }

@@ -9,6 +9,11 @@
     overflow-wrap: anywhere;
     cursor: pointer;
 
+    @media (pointer: coarse) {
+      min-inline-size: var(--size-control);
+      min-block-size: var(--size-control);
+    }
+
     &:hover {
       text-decoration: underline;
     }

@@ -8,18 +8,17 @@
     box-sizing: border-box;
     inline-size: 30rem;
     max-inline-size: 100%;
-    max-block-size: calc(100dvb - 11rem);
     padding: 0.5rem;
   }
 
   .page,
   .fields {
     display: grid;
+    grid-auto-rows: max-content;
     align-content: start;
     gap: 0.5rem;
     min-block-size: 0;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .text {

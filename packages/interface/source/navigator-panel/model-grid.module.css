@@ -19,7 +19,6 @@
     gap: 0.125rem;
     block-size: 20rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
 
     @media (width < 40rem) {
       block-size: 11.5rem;

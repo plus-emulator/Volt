@@ -1,12 +1,4 @@
 @layer components {
-  .faces {
-    flex: none;
-    display: flex;
-    gap: 0.125rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
   .choice {
     position: relative;
     flex: none;

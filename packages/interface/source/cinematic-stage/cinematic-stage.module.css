@@ -4,7 +4,7 @@
   }
 
   .directed {
-    --safe-top: calc(var(--size-cinema-bar) + 0.5rem);
+    --edge-top: calc(var(--size-cinema-bar) + 0.5rem);
   }
 
   .bar {

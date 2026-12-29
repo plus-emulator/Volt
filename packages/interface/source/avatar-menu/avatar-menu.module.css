@@ -42,6 +42,10 @@
     &:is(button) {
       cursor: pointer;
 
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+
       &:hover {
         text-decoration: underline;
       }
@@ -56,11 +60,10 @@
   .commands {
     display: grid;
     gap: 0.0625rem;
-    max-block-size: calc(100dvb - 7rem);
+    max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     border-block-start: 0.0625rem solid var(--color-field-border);
     background: var(--color-field-border);
     overflow-y: auto;
-    overscroll-behavior: contain;
 
     & button {
       position: relative;

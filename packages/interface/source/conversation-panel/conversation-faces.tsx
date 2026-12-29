@@ -5,6 +5,7 @@ import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import type { RoomView } from '../room-view.ts';
+import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import styles from './conversation-faces.module.css';
 
 interface ConversationFacesProps {
@@ -19,7 +20,7 @@ export const ConversationFaces = (props: ConversationFacesProps) => {
   const countUnread = followUnreadCounts(props.controls.conversations);
   const friends = () => props.friendIds.flatMap((friendId) => props.friendsById.get(friendId) ?? []);
   return (
-    <div class={styles['faces']}>
+    <ScrollRow>
       <For each={friends()} keyed={({ id }) => id}>
         {(friend) => (
           <button
@@ -37,6 +38,6 @@ export const ConversationFaces = (props: ConversationFacesProps) => {
           </button>
         )}
       </For>
-    </div>
+    </ScrollRow>
   );
 };
