@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
 import { hideAddress } from './hide-address.ts';
+import { orderLayers } from './order-layers.ts';
 import { shareModules } from './share-modules.ts';
 import { startEarly } from './start-early.ts';
 
@@ -16,7 +17,7 @@ const readBuild = (): string => {
 export default defineConfig({
   base: './',
   define: { 'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()) },
-  plugins: [solid(), shareModules(), startEarly(), hideAddress()],
+  plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers()],
   build: { assetsDir: 'client', manifest: true, target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'] },
   server: {
     proxy: {
