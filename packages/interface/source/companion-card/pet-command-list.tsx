@@ -46,6 +46,9 @@ export const PetCommandList = (props: PetCommandListProps) => {
       <Show when={isCarrying()}>
         <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>Give item</PushButton>
       </Show>
+      <Show when={species() !== 'plant'}>
+        <PushButton onPress={companions.openFoodShop}>Buy food</PushButton>
+      </Show>
       <Show when={props.isOwn && species() !== 'other'}>
         <PushButton onPress={() => props.onStart('treatment')}>
           {species() === 'horse' ? 'Style' : 'Potions'}

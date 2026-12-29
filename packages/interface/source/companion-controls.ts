@@ -40,5 +40,6 @@ export interface CompanionControls {
   readonly carry: (companion: OwnedCompanion) => void;
   readonly move: (companion: Avatar) => void;
   readonly turn: (companion: Avatar) => void;
+  readonly openFoodShop: () => void;
   readonly loadPetNames: () => Promise<PetNames>;
 }
