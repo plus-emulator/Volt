@@ -24,6 +24,7 @@ import type {
   Preferences,
   Reports,
   Room,
+  StaffDesk,
   WiredRoom,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
@@ -57,6 +58,7 @@ interface StageSources {
   readonly navigator: Navigator;
   readonly reports: Reports;
   readonly session: HotelSession;
+  readonly staffDesk: StaffDesk;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly wiredRoom: WiredRoom;

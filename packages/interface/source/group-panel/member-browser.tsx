@@ -22,7 +22,10 @@ const ADMINISTRATOR_FILTERS: readonly SelectOption<MemberFilter>[] = [
 export const MemberBrowser = (props: GroupPanelProps) => {
   const groupId = createMemo(() => props.details.id);
   const canManage = () => props.details.role === 'owner' || props.details.role === 'administrator';
-  const [filter, setFilter] = createSignal<MemberFilter>(props.details.requestCount > 0 ? 'requested' : 'everyone');
+  const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
+  const [filter, setFilter] = createSignal<MemberFilter>(
+    (previous) => wantedMembers()?.filter ?? previous ?? (props.details.requestCount > 0 ? 'requested' : 'everyone'),
+  );
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);
   const shownPage = () => (memberPage()?.filter === filter() ? memberPage() : undefined);

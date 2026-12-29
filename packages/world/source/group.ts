@@ -76,6 +76,11 @@ export interface GroupMember {
 
 export type MemberFilter = 'everyone' | 'administrators' | 'requested' | 'invited';
 
+export interface WantedMembers {
+  readonly groupId: number;
+  readonly filter: MemberFilter;
+}
+
 export interface MemberSearch {
   readonly groupId: number;
   readonly filter: MemberFilter;

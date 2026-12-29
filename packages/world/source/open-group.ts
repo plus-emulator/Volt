@@ -1,4 +1,4 @@
-import type { GroupDetails, GroupManagement, MemberPage, MemberRemoval } from './group.ts';
+import type { GroupDetails, GroupManagement, MemberPage, MemberRemoval, WantedMembers } from './group.ts';
 import { Subscribable } from './subscribable.ts';
 
 export class OpenGroup extends Subscribable {
@@ -6,6 +6,7 @@ export class OpenGroup extends Subscribable {
   #management: GroupManagement | undefined;
   #memberPage: MemberPage | undefined;
   #removal: MemberRemoval | undefined;
+  #wantedMembers: WantedMembers | undefined;
 
   get details(): GroupDetails | undefined {
     return this.#details;
@@ -17,6 +18,10 @@ export class OpenGroup extends Subscribable {
 
   get memberPage(): MemberPage | undefined {
     return this.#memberPage?.groupId === this.#details?.id ? this.#memberPage : undefined;
+  }
+
+  get wantedMembers(): WantedMembers | undefined {
+    return this.#wantedMembers?.groupId === this.#details?.id ? this.#wantedMembers : undefined;
   }
 
   get removal(): MemberRemoval | undefined {
@@ -31,6 +36,11 @@ export class OpenGroup extends Subscribable {
 
   refresh(details: GroupDetails): void {
     if (this.#details?.id === details.id) this.open(details);
+  }
+
+  wantMembers(wanted: WantedMembers): void {
+    this.#wantedMembers = wanted;
+    this.announce();
   }
 
   manage(management: GroupManagement): void {
@@ -57,6 +67,7 @@ export class OpenGroup extends Subscribable {
     this.#details = undefined;
     this.#management = undefined;
     this.#memberPage = undefined;
+    this.#wantedMembers = undefined;
     this.forgetRemoval();
   };
 }

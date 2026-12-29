@@ -15,7 +15,7 @@ const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['inspection', 'inspection'],
 ]);
 
-export const createToolLinks = ({ openPanel, room }: LinkSources): LinkReaders => {
+export const createToolLinks = ({ openPanel, player, room, staffDesk }: LinkSources): LinkReaders => {
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
@@ -25,6 +25,15 @@ export const createToolLinks = ({ openPanel, room }: LinkSources): LinkReaders =
     'chat-history': open('safety'),
     'floor-editor': open('floor', isRoomOwner(room)),
     'furni-chooser': open('furniture'),
+    'mod-tools': ([action]) => {
+      if (!player.permissions.has('moderation.tool')) return undefined;
+      const isOpen = staffDesk.page !== undefined;
+      return action === 'hide' || (action === 'toggle' && isOpen)
+        ? staffDesk.close
+        : () => {
+            if (staffDesk.page === undefined) staffDesk.open({ kind: 'reports' });
+          };
+    },
     games: open('snowstorm'),
     habbicons: open('habbicons'),
     habbopages: (path) => () => openPanel('habbo-page', path.join('/')),

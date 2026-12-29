@@ -25,6 +25,7 @@ import {
   type GroupSearch,
   type NewGroup,
   type OpenGroup,
+  type WantedMembers,
 } from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -69,6 +70,11 @@ export class GroupCommands {
 
   readonly open = (groupId: number): void => {
     this.#send(encodeRequestGroup({ groupId, isOpening: true }));
+  };
+
+  readonly openMembers = (wanted: WantedMembers): void => {
+    this.#openGroup.wantMembers({ ...wanted });
+    this.open(wanted.groupId);
   };
 
   readonly describe = (groupId: number): void => {
