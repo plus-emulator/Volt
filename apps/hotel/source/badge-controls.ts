@@ -12,12 +12,17 @@ interface BadgeSources {
 
 export const createBadgeControls = ({ assetUrl, badges, locateBadge, session }: BadgeSources): BadgeControls => {
   let describer: Promise<BadgeDescriber> | undefined;
+  let achievementDescriber: Promise<BadgeDescriber> | undefined;
   return {
     badges,
     locateBadge,
     loadDescriber: () => {
       describer ??= loadBadgeDescriber(`${assetUrl}/packed/badge-texts.txt`, badges);
       return describer;
+    },
+    loadAchievementDescriber: () => {
+      achievementDescriber ??= loadBadgeDescriber(`${assetUrl}/packed/achievement-texts.txt`, badges);
+      return achievementDescriber;
     },
     requestOwned: session.belongings.badges.requestOwned,
     requestWorn: session.belongings.badges.requestWorn,

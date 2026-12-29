@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { packBadgeTexts } from './pack-badge-texts.ts';
+import { keepAchievementTexts, packBadgeTexts } from './pack-badge-texts.ts';
 import {
   packCarriedItemTitles,
   packEffectTitles,
@@ -54,6 +54,7 @@ const isComplete =
   hotelTexts;
 if (!isComplete) throw new Error('The gamedata folder is incomplete');
 
+const badgeTexts = packBadgeTexts(hotelTexts);
 await mkdir(outputFolder, { recursive: true });
 await Promise.all([
   writeFile(join(outputFolder, 'furniture-names.txt'), packFurnitureNames(furnitureCatalogue)),
@@ -62,7 +63,8 @@ await Promise.all([
   writeFile(join(outputFolder, 'shop-offer-ids.txt'), packShopOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'warehouse-offer-ids.txt'), packWarehouseOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'product-titles.txt'), packProductTitles(productCatalogue, furnitureCatalogue)),
-  writeFile(join(outputFolder, 'badge-texts.txt'), packBadgeTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'badge-texts.txt'), badgeTexts),
+  writeFile(join(outputFolder, 'achievement-texts.txt'), keepAchievementTexts(badgeTexts)),
   writeFile(join(outputFolder, 'message-texts.txt'), packMessageTexts(hotelTexts)),
   writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),

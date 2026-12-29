@@ -58,7 +58,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   wiredReward: ({ result }) => ({ message: describeWiredReward(result) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),
   achieved: async ({ badgeCode }, { badges }) => {
-    const { title } = (await badges.loadDescriber())(badgeCode);
+    const { title } = (await badges.loadAchievementDescriber())(badgeCode);
     return { message: `You earned ${title}!`, imageUrl: badges.locateBadge(badgeCode) };
   },
 };

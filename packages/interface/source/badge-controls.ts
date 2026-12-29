@@ -6,6 +6,7 @@ export interface BadgeControls {
   readonly badges: Badges;
   readonly locateBadge: (code: string) => string;
   readonly loadDescriber: () => Promise<BadgeDescriber>;
+  readonly loadAchievementDescriber: () => Promise<BadgeDescriber>;
   readonly requestOwned: () => void;
   readonly requestWorn: (accountId: number) => void;
   readonly wear: (slots: BadgeSlots) => void;
