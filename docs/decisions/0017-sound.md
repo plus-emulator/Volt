@@ -23,3 +23,7 @@ The emulator announces the next song up to half a second late, and it announces 
 ## Memory
 
 A decoded sample takes up to 0.7 MB. The player keeps the 8 sounds it used last and the samples of the current song, and it prepares the next song 10 seconds early. It forgets the songs when the player leaves the room. Music at volume zero downloads no samples. The audio engine sleeps while nothing plays.
+
+## When the browser takes the audio away
+
+A phone call, another app or the browser itself can suspend the audio engine. The audio clock then stands still, and nothing starts it again. The player asks for the engine back at once, when the page is shown again and at each click or key press. When it returns, the song goes on where it would have been. Other sounds of that time are not made up for.

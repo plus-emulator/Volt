@@ -22,7 +22,7 @@ export class SoundPlayer {
 
   constructor(context: AudioContext, addresses: SoundAddresses) {
     this.#addresses = addresses;
-    this.#mixer = new SoundMixer(context);
+    this.#mixer = new SoundMixer(context, () => this.#songPlayer.resume());
     this.#library = new SoundLibrary(this.#mixer.decode);
     this.#songPlayer = new SongPlayer(this.#mixer, (sampleId) => this.#loadSample(sampleId));
   }
@@ -32,16 +32,9 @@ export class SoundPlayer {
   }
 
   async play(cue: SoundCue): Promise<void> {
-    if (cue.kind === 'sample') {
-      await this.#playSample(cue);
-      return;
-    }
-    const sound = await this.#library.load(cue.kind === 'file' ? cue.url : this.#locateHotelSound(cue.name));
-    const { owner } = cue;
-    if (!sound || owner?.isSilenced) return;
-    const source = this.#mixer.start(sound, { channel: 'hotel' });
-    const release = owner?.hold(() => source.stop());
-    if (release) source.addEventListener('ended', release);
+    if (this.#mixer.isInterrupted) return;
+    if (cue.kind === 'sample') await this.#playSample(cue);
+    else await this.#playFile(cue);
   }
 
   prepareSong(song: Song): void {
@@ -60,6 +53,15 @@ export class SoundPlayer {
     this.#visitNumber += 1;
     this.#songPlayer.clear();
     for (const source of this.#samples) source.stop();
+  }
+
+  async #playFile(cue: Exclude<SoundCue, { readonly kind: 'sample' }>): Promise<void> {
+    const sound = await this.#library.load(cue.kind === 'file' ? cue.url : this.#locateHotelSound(cue.name));
+    const { owner } = cue;
+    if (!sound || owner?.isSilenced) return;
+    const source = this.#mixer.start(sound, { channel: 'hotel' });
+    const release = owner?.hold(() => source.stop());
+    if (release) source.addEventListener('ended', release);
   }
 
   async #playSample({ channel, sampleId, speed }: Extract<SoundCue, { readonly kind: 'sample' }>): Promise<void> {

@@ -10,6 +10,10 @@ interface PreparedSong {
   readonly samples: Promise<Samples>;
 }
 
+interface PlayingSong extends PreparedSong {
+  readonly playback: Playback | SongPreview;
+}
+
 interface SongEntry {
   readonly beginsAt: number;
   readonly elapsedSeconds: number;
@@ -36,7 +40,7 @@ export class SongPlayer {
   readonly #mixer: SoundMixer;
   readonly #loadSample: (sampleId: number) => Promise<AudioBuffer | undefined>;
   #prepared: PreparedSong | undefined;
-  #playing: PreparedSong | undefined;
+  #playing: PlayingSong | undefined;
   #sources: readonly AudioBufferSourceNode[] = [];
 
   constructor(mixer: SoundMixer, loadSample: (sampleId: number) => Promise<AudioBuffer | undefined>) {
@@ -52,16 +56,11 @@ export class SongPlayer {
   }
 
   async play(song: Song, playback: Playback | SongPreview): Promise<void> {
-    const playing = { ...this.prepare(song) };
-    this.#playing = playing;
-    const samples = await playing.samples;
-    await this.#mixer.wake();
-    if (this.#playing !== playing) return;
-    const beginsAt = this.#mixer.now + LEAD_SECONDS;
-    this.#silence(beginsAt);
-    const elapsedSeconds = (performance.now() - playback.startedAt) / MILLISECONDS_PER_SECOND;
-    const fader = 'endsAt' in playback ? this.#fade(beginsAt, playback) : undefined;
-    this.#sources = this.#schedule(playing.clips, samples, { beginsAt, elapsedSeconds, fader });
+    await this.#enter({ ...this.prepare(song), playback });
+  }
+
+  resume(): void {
+    if (this.#playing) void this.#enter({ ...this.#playing });
   }
 
   stop(): void {
@@ -74,13 +73,26 @@ export class SongPlayer {
     this.#prepared = undefined;
   }
 
+  async #enter(playing: PlayingSong): Promise<void> {
+    this.#playing = playing;
+    const { clips, playback } = playing;
+    const samples = await playing.samples;
+    await this.#mixer.wake();
+    if (this.#playing !== playing) return;
+    const beginsAt = this.#mixer.now + LEAD_SECONDS;
+    this.#silence(beginsAt);
+    const elapsedSeconds = (performance.now() - playback.startedAt) / MILLISECONDS_PER_SECOND;
+    const fader = 'endsAt' in playback ? this.#fade(beginsAt, playback) : undefined;
+    this.#sources = this.#schedule(clips, samples, { beginsAt, elapsedSeconds, fader });
+  }
+
   #fade(beginsAt: number, { endsAt }: SongPreview): GainNode {
     const fader = this.#mixer.createFader('music');
     const silentAt = beginsAt + (endsAt - performance.now()) / MILLISECONDS_PER_SECOND;
     fader.gain
       .setValueAtTime(0, beginsAt)
       .linearRampToValueAtTime(1, beginsAt + FADE_IN_SECONDS)
-      .setValueAtTime(1, silentAt - FADE_OUT_SECONDS)
+      .setValueAtTime(1, Math.max(beginsAt, silentAt - FADE_OUT_SECONDS))
       .linearRampToValueAtTime(0, silentAt);
     return fader;
   }
