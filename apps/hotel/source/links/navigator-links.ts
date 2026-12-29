@@ -31,6 +31,9 @@ export const createNavigatorLinks = ({ navigator, openPanel, session }: LinkSour
     },
   };
   return {
-    navigator: ([action = '', ...path]) => (readers[action] ? readers[action](path) : () => openPanel('navigator')),
+    navigator: ([action = '', ...path]) => {
+      const read = Object.hasOwn(readers, action) ? readers[action] : undefined;
+      return read ? read(path) : () => openPanel('navigator');
+    },
   };
 };

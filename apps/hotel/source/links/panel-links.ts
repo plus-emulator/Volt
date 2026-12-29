@@ -1,13 +1,13 @@
 import { CLUB_PAGE_LINK } from '@volt/interface';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
-const INVENTORY_SECTIONS: Readonly<Record<string, string>> = {
-  furni: 'furniture',
-  pets: 'pet',
-  bots: 'bot',
-  badges: 'badge',
-  effects: 'effect',
-};
+const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
+  ['furni', 'furniture'],
+  ['pets', 'pet'],
+  ['bots', 'bot'],
+  ['badges', 'badge'],
+  ['effects', 'effect'],
+]);
 
 export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSources): LinkReaders => {
   const openShop = (pageLink: string) => (): void => {
@@ -40,7 +40,7 @@ export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSo
     inventory:
       ([, tab = '']) =>
       () =>
-        openPanel('inventory', INVENTORY_SECTIONS[tab]),
+        openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
     openView: ([view]) => (view === 'calendar' ? () => openPanel('progress', 'calendar') : undefined),
     questengine:
       ([section]) =>
