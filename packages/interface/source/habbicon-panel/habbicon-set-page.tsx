@@ -1,4 +1,4 @@
-import { type Habbicon, type HabbiconSet, type NewThingId, isOwnedHabbicon, listHabbicons } from '@volt/world';
+import { type HabbiconSet, listHabbicons, type NewThingId } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';

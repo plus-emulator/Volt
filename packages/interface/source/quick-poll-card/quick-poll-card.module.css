@@ -17,6 +17,10 @@
     color: var(--color-text-on-field);
     overflow-wrap: anywhere;
     text-align: center;
+
+    @media (width < 48rem) {
+      inset-block-start: calc(env(safe-area-inset-top) + 7rem);
+    }
   }
 
   .counts {

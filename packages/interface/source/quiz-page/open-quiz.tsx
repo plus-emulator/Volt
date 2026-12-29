@@ -28,7 +28,7 @@ export const OpenQuiz = (props: OpenQuizProps) => {
   return (
     <Switch fallback="Checking your answers…">
       <Match when={props.quiz.questionIds.length === 0}>
-        You gave a wrong answer not long ago. Come back later to try again.
+        You took this quiz not long ago. Come back later to take it again.
       </Match>
       <Match when={wrongIds()}>
         {(wrong) => <QuizResult quiz={props.quiz} wrongIds={wrong()} answers={answers()} texts={props.texts} />}

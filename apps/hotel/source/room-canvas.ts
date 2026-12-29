@@ -112,9 +112,13 @@ export class RoomCanvas {
     return () => this.#followers.delete(follow);
   };
 
+  #findPlayerPoint(playerId: number): Point | undefined {
+    const avatar = findPlayerAvatar(this.#room.avatars, playerId);
+    return avatar && this.scene.findAvatarPoint(avatar.roomIndex);
+  }
+
   #followKeptPlayer(): void {
-    const avatar = findPlayerAvatar(this.#room.avatars, this.#findKeptPlayer());
-    const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
+    const point = this.#findPlayerPoint(this.#findKeptPlayer());
     const hasMoved = point?.x !== this.#keptPoint?.x || point?.y !== this.#keptPoint?.y;
     this.#keptPoint = point;
     if (!point || !hasMoved) return;

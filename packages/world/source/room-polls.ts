@@ -28,6 +28,10 @@ export class RoomPolls {
     });
   }
 
+  get hasPoll(): boolean {
+    return [this.#offer, this.#poll, this.#quickPoll].some((shown) => shown !== undefined);
+  }
+
   get offer(): PollOffer | undefined {
     return this.#offer;
   }
