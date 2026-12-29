@@ -55,6 +55,7 @@ const createSafetyControls = ({
   commands: session.safety,
   loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
+  loadArt: () => addStylesheet(`${settings.assetUrl}/packed/help.css`),
 });
 
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({

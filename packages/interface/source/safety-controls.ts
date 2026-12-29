@@ -21,4 +21,5 @@ export interface SafetyControls {
   readonly commands: SafetyCommands;
   readonly loadQuizTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly loadTopicTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly loadArt: () => void;
 }

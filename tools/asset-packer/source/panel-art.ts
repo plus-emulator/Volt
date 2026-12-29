@@ -148,6 +148,14 @@ export const PANEL_ART: readonly PanelArt[] = [
     ],
   },
   {
+    fileName: 'help.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'help-duck', sheet: 'help_help_duck' },
+      { name: 'help-link', sheet: 'icons_link_icon' },
+    ],
+  },
+  {
     fileName: 'staff.css',
     bundle: 'habbo-window-manager-com.hab',
     icons: [
