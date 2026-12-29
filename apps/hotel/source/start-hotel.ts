@@ -2,6 +2,7 @@ import { BundleLoader } from '@volt/assets';
 import { type ConnectionStatus, showHotelInterface } from '@volt/interface';
 import { HotelSession, type HotelWorld } from '@volt/session';
 import {
+  Announcements,
   Badges,
   Catalogue,
   Conversations,
@@ -20,6 +21,7 @@ import { createCatalogueControls } from './catalogue-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
 import { loadHotelSettings } from './hotel-settings.ts';
+import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import { type ArtSources, loadWardrobe } from './room-art.ts';
 import { createRoomStage } from './room-stage.ts';
@@ -35,6 +37,7 @@ const createWorld = (player: Player): HotelWorld => ({
   purse: new Purse(),
   trade: new Trade(player),
   badges: new Badges(),
+  announcements: new Announcements(),
   profile: new Profile(),
 });
 
@@ -64,6 +67,10 @@ export const startHotel = async (container: Element): Promise<void> => {
   };
   const { attachTo, building, selection, view } = createRoomStage({ ...world, session, artSources, loadDescriber });
   showHotelInterface(container, {
+    announcements: {
+      announcements: world.announcements,
+      loadMessageTexts: () => loadMessageTexts(`${assetUrl}/packed/message-texts.txt`),
+    },
     room: world.room,
     connection,
     player: world.player,

@@ -817,6 +817,53 @@ export interface ProfileOpenedPacket {
   readonly badgeRank: number;
 }
 
+export interface MessagesOfTheDayShownPacket {
+  readonly kind: 'messagesOfTheDayShown';
+  readonly texts: readonly string[];
+}
+
+export interface ModeratorSpokePacket {
+  readonly kind: 'moderatorSpoke';
+  readonly text: string;
+  readonly linkUrl: string;
+}
+
+export interface HotelClosesPacket {
+  readonly kind: 'hotelCloses';
+  readonly minutes: number;
+}
+
+export interface MaintenanceAnnouncedPacket {
+  readonly kind: 'maintenanceAnnounced';
+  readonly isUnderMaintenance: boolean;
+  readonly minutes: number;
+  readonly duration: number;
+}
+
+export interface PlayerRespectedPacket {
+  readonly kind: 'playerRespected';
+  readonly accountId: number;
+  readonly respectCount: number;
+}
+
+export interface AchievementReachedPacket {
+  readonly kind: 'achievementReached';
+  readonly id: number;
+  readonly level: number;
+  readonly badgeId: number;
+  readonly badgeCode: string;
+  readonly score: number;
+  readonly points: number;
+  readonly pointsType: number;
+  readonly bonusPoints: number;
+  readonly achievementId: number;
+  readonly replacedBadgeCode: string;
+  readonly category: string;
+  readonly canShowDialog: boolean;
+  readonly ownerCount: number;
+  readonly rarity: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -906,4 +953,10 @@ export type IncomingPacket =
   | WornBadgesListedPacket
   | BadgeRequirementsListedPacket
   | RelationshipsListedPacket
-  | ProfileOpenedPacket;
+  | ProfileOpenedPacket
+  | MessagesOfTheDayShownPacket
+  | ModeratorSpokePacket
+  | HotelClosesPacket
+  | MaintenanceAnnouncedPacket
+  | PlayerRespectedPacket
+  | AchievementReachedPacket;

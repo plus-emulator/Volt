@@ -1,0 +1,41 @@
+export interface HotelMessage {
+  readonly kind: 'message';
+  readonly topic: string;
+  readonly title: string;
+  readonly text: string;
+  readonly linkUrl: string;
+  readonly linkTitle: string;
+}
+
+export type Announcement =
+  | HotelMessage
+  | { readonly kind: 'closing'; readonly minutes: number }
+  | { readonly kind: 'respected'; readonly respectCount: number }
+  | { readonly kind: 'achieved'; readonly badgeCode: string };
+
+export class Announcements {
+  #shown: readonly Announcement[] = [];
+  readonly #listeners = new Set<() => void>();
+
+  get shown(): readonly Announcement[] {
+    return this.#shown;
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  add(announcement: Announcement): void {
+    this.#replace([...this.#shown, announcement]);
+  }
+
+  readonly dismiss = (announcement: Announcement): void => {
+    this.#replace(this.#shown.filter((shown) => shown !== announcement));
+  };
+
+  #replace(announcements: readonly Announcement[]): void {
+    this.#shown = announcements;
+    for (const listener of this.#listeners) listener();
+  }
+}

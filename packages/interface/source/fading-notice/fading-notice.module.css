@@ -1,6 +1,8 @@
 @layer components {
   .notice {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);

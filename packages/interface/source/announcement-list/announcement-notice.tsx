@@ -1,0 +1,32 @@
+import type { Announcement } from '@volt/world';
+import { createMemo, Loading } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { BadgeControls } from '../badge-controls.ts';
+import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
+import { describeMessage } from './describe-message.ts';
+
+export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' }>;
+
+interface AnnouncementNoticeProps {
+  readonly notice: NoticeContent;
+  readonly controls: AnnouncementControls;
+  readonly badges: BadgeControls;
+  readonly onFade: () => void;
+}
+
+export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
+  const describe = async (content: NoticeContent): Promise<Notice> => {
+    if (content.kind === 'respected') return { message: `You were respected! That makes ${content.respectCount}.` };
+    if (content.kind === 'message') {
+      return { message: describeMessage(content, await props.controls.loadMessageTexts()).text };
+    }
+    const { title } = (await props.badges.loadDescriber())(content.badgeCode);
+    return { message: `You earned ${title}!`, imageUrl: props.badges.locateBadge(content.badgeCode) };
+  };
+  const notice = createMemo(() => describe(props.notice));
+  return (
+    <Loading>
+      <FadingNotice notice={notice()} onFade={props.onFade} />
+    </Loading>
+  );
+};

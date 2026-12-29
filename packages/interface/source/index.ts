@@ -1,3 +1,4 @@
+export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
 export type { BuildingControls, FurnitureDescriber, SelectedFurniture } from './building-controls.ts';
 export type { CatalogueControls, OfferDescriber, OfferDescription, ProductPreview } from './catalogue-controls.ts';

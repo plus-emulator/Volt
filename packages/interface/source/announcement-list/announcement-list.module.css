@@ -1,0 +1,12 @@
+@layer components {
+  .notices {
+    position: absolute;
+    inset-block-start: calc(env(safe-area-inset-top) + 7rem);
+    inset-inline-end: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: end;
+    max-inline-size: min(20rem, 100% - 2rem);
+    pointer-events: none;
+  }
+}

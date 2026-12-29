@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -12,10 +13,12 @@ import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
 import { OpenProfile } from './open-profile.tsx';
+import { ShownAnnouncements } from './shown-announcements.tsx';
 
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 export interface HotelControls extends RoomControls {
+  readonly announcements: AnnouncementControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly navigation: NavigatorControls;
   readonly shop: CatalogueControls;
@@ -60,6 +63,7 @@ const SignedInInterface = (props: HotelControls) => {
       <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
       <OpenProfile {...props} />
+      <ShownAnnouncements announcements={props.announcements} badges={props.badges} />
     </>
   );
 };

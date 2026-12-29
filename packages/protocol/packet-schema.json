@@ -866,6 +866,59 @@
         "rarityCounts": "BadgeRarityCount[]",
         "badgeRank": "integer"
       }
+    },
+    "messagesOfTheDayShown": {
+      "header": 1578,
+      "fields": {
+        "texts": "string[]"
+      }
+    },
+    "moderatorSpoke": {
+      "header": 2508,
+      "fields": {
+        "text": "string",
+        "linkUrl": "string"
+      }
+    },
+    "hotelCloses": {
+      "header": 385,
+      "fields": {
+        "minutes": "integer"
+      }
+    },
+    "maintenanceAnnounced": {
+      "header": 1597,
+      "fields": {
+        "isUnderMaintenance": "boolean",
+        "minutes": "integer",
+        "duration": "integer"
+      }
+    },
+    "playerRespected": {
+      "header": 364,
+      "fields": {
+        "accountId": "integer",
+        "respectCount": "integer"
+      }
+    },
+    "achievementReached": {
+      "header": 2888,
+      "fields": {
+        "id": "integer",
+        "level": "integer",
+        "badgeId": "integer",
+        "badgeCode": "string",
+        "score": "integer",
+        "points": "integer",
+        "pointsType": "integer",
+        "bonusPoints": "integer",
+        "achievementId": "integer",
+        "replacedBadgeCode": "string",
+        "category": "string",
+        "canShowDialog": "boolean",
+        "ownerCount": "integer",
+        "rarity": "integer"
+      }
     }
   },
   "outgoing": {

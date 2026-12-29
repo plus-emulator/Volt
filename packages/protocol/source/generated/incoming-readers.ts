@@ -812,5 +812,47 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         badgeRank: reader.readInteger(),
       }),
     ],
+
+    [1578, (reader) => ({ kind: 'messagesOfTheDayShown', texts: reader.readList((entry) => entry.readString()) })],
+
+    [2508, (reader) => ({ kind: 'moderatorSpoke', text: reader.readString(), linkUrl: reader.readString() })],
+
+    [385, (reader) => ({ kind: 'hotelCloses', minutes: reader.readInteger() })],
+
+    [
+      1597,
+      (reader) => ({
+        kind: 'maintenanceAnnounced',
+        isUnderMaintenance: reader.readBoolean(),
+        minutes: reader.readInteger(),
+        duration: reader.readInteger(),
+      }),
+    ],
+
+    [
+      364,
+      (reader) => ({ kind: 'playerRespected', accountId: reader.readInteger(), respectCount: reader.readInteger() }),
+    ],
+
+    [
+      2888,
+      (reader) => ({
+        kind: 'achievementReached',
+        id: reader.readInteger(),
+        level: reader.readInteger(),
+        badgeId: reader.readInteger(),
+        badgeCode: reader.readString(),
+        score: reader.readInteger(),
+        points: reader.readInteger(),
+        pointsType: reader.readInteger(),
+        bonusPoints: reader.readInteger(),
+        achievementId: reader.readInteger(),
+        replacedBadgeCode: reader.readString(),
+        category: reader.readString(),
+        canShowDialog: reader.readBoolean(),
+        ownerCount: reader.readInteger(),
+        rarity: reader.readInteger(),
+      }),
+    ],
   ],
 );

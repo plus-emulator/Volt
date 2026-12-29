@@ -1,0 +1,36 @@
+import type { Announcement } from '@volt/world';
+import { createMemo, Loading, Show } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
+import { type AlertDescription, AlertCard } from './alert-card.tsx';
+import { describeMessage } from './describe-message.ts';
+
+export type AlertContent = Extract<Announcement, { readonly kind: 'closing' | 'message' }>;
+
+interface OpenAlertProps {
+  readonly alert: AlertContent;
+  readonly controls: AnnouncementControls;
+  readonly onClose: () => void;
+}
+
+const WEB_LINK = /^https?:\/\//;
+
+export const OpenAlert = (props: OpenAlertProps) => {
+  const describe = async (alert: AlertContent): Promise<AlertDescription> => {
+    if (alert.kind === 'closing') {
+      return { title: 'The hotel is closing', text: `The hotel closes in ${alert.minutes} minutes.`, link: undefined };
+    }
+    const { linkTitle, linkUrl } = alert;
+    return {
+      ...describeMessage(alert, await props.controls.loadMessageTexts()),
+      link: WEB_LINK.test(linkUrl) ? { url: linkUrl, title: linkTitle || 'Read more' } : undefined,
+    };
+  };
+  const description = createMemo(() => describe(props.alert));
+  return (
+    <Loading>
+      <Show when={description()} keyed>
+        {(shown) => <AlertCard description={shown} onClose={props.onClose} />}
+      </Show>
+    </Loading>
+  );
+};

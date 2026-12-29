@@ -3,6 +3,7 @@ import styles from './fading-notice.module.css';
 
 export interface Notice {
   readonly message: string;
+  readonly imageUrl?: string;
 }
 
 interface FadingNoticeProps {
@@ -15,6 +16,7 @@ export const FadingNotice = (props: FadingNoticeProps) => (
     <Show when={props.notice} keyed>
       {(shown) => (
         <span class={styles['notice']} onAnimationEnd={() => props.onFade()}>
+          <Show when={shown.imageUrl}>{(imageUrl) => <img src={imageUrl()} alt="" />}</Show>
           {shown.message}
         </span>
       )}

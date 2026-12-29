@@ -22,7 +22,7 @@ import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
-const PLACEMENT_TOPIC = 'furni_placement_error';
+export const PLACEMENT_TOPIC = 'furni_placement_error';
 const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.cant_set_item}': 'blocked',
   '${room.error.cant_set_not_owner}': 'forbidden',

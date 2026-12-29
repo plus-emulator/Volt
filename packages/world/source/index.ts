@@ -1,3 +1,4 @@
+export { type Announcement, Announcements, type HotelMessage } from './announcements.ts';
 export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
 export {
   type Badge,

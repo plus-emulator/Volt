@@ -30,6 +30,7 @@ import type {
   RoomSearch,
   Trade,
 } from '@volt/world';
+import { type AnnouncementsWorld, applyAnnouncementsPacket } from './apply-announcements-packet.ts';
 import { applyBadgesPacket } from './apply-badges-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
@@ -55,7 +56,7 @@ const BROWSER_DEVICE = 1;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
-export interface HotelWorld extends FriendsWorld {
+export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
   readonly room: Room;
   readonly inventory: Inventory;
   readonly navigator: Navigator;
@@ -179,6 +180,7 @@ export class HotelSession {
     applyInventoryPacket(this.#options.world.inventory, packet.kind, packet);
     applyTradePacket(this.#options.world.trade, packet.kind, packet);
     applyBadgesPacket(this.#options.world.badges, packet.kind, packet);
+    applyAnnouncementsPacket(this.#options.world, packet.kind, packet);
     applyProfilePacket(this.#options.world.profile, packet.kind, packet);
   }
 

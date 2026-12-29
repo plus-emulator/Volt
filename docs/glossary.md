@@ -54,4 +54,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | rarity          | How few players own a badge, in seven steps      | tier             |
 | profile         | What a player shows about themselves             | account, card    |
 | group           | Players who joined under one name and badge      | guild            |
+| announcement    | News from the hotel, shown as an alert or notice | notification     |
+| alert           | An announcement that stays until it is closed    | dialog, popup    |
+| notice          | A short text that fades by itself                | toast, bubble    |
 | bundle          | One file with the art and description of a thing | package, library |
