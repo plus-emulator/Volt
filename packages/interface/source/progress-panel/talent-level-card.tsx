@@ -38,20 +38,24 @@ export const TalentLevelCard = (props: TalentLevelCardProps) => {
           />
         </ProgressRow>
       </Show>
-      <For each={props.level.tasks}>
+      <For each={props.level.tasks} keyed={({ badgeCode }) => badgeCode}>
         {(task) => (
           <ProgressRow
-            iconUrl={badges.locateBadge(task.badgeCode)}
-            isAhead={task.status !== 'finished'}
-            title={describeBadge()(task.badgeCode).title}
-            text={describeBadge()(task.badgeCode).text}
+            iconUrl={badges.locateBadge(task().badgeCode)}
+            isAhead={task().status !== 'finished'}
+            title={describeBadge()(task().badgeCode).title}
+            text={describeBadge()(task().badgeCode).text}
             bar={
-              <Show when={task.status === 'open'}>
-                <ProgressBar label={describeBadge()(task.badgeCode).title} progress={task.progress} goal={task.goal} />
+              <Show when={task().status === 'open'}>
+                <ProgressBar
+                  label={describeBadge()(task().badgeCode).title}
+                  progress={task().progress}
+                  goal={task().goal}
+                />
               </Show>
             }
           >
-            <Show when={task.status === 'finished'}>✓ Done</Show>
+            <Show when={task().status === 'finished'}>✓ Done</Show>
           </ProgressRow>
         )}
       </For>

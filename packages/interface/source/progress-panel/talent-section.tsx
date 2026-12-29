@@ -8,18 +8,21 @@ export const TalentSection = (props: SectionProps) => {
   const { commands, loadDescriber, progress } = props.controls;
   const tracks = followSource(progress, ({ talentTracks }) => talentTracks);
   const describer = createMemo(() => loadDescriber());
-  const levels = () =>
-    Array.from(tracks(), ([trackName, listed]) => listed.map((level) => ({ trackName, level }))).flat();
+  const trackNames = () => [...tracks()].filter(([, levels]) => levels.length > 0).map(([trackName]) => trackName);
   onSettled(commands.requestTalentTracks);
   return (
     <div class={styles['rows']}>
-      <For each={levels()} fallback={<p>There are no talent tracks now.</p>}>
-        {({ level, trackName }) => (
-          <TalentLevelCard
-            level={level}
-            description={describer()(`talent.track.${trackName}.level.${level.level}`)}
-            controls={props.controls}
-          />
+      <For each={trackNames()} fallback={<p>There are no talent tracks now.</p>}>
+        {(trackName) => (
+          <For each={tracks().get(trackName)} keyed={({ level }) => level}>
+            {(level) => (
+              <TalentLevelCard
+                level={level()}
+                description={describer()(`talent.track.${trackName}.level.${level().level}`)}
+                controls={props.controls}
+              />
+            )}
+          </For>
         )}
       </For>
     </div>
