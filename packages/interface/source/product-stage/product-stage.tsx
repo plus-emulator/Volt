@@ -1,5 +1,5 @@
 import type { GroupLook } from '@volt/world';
-import { createEffect, onCleanup, Show } from 'solid-js';
+import { createEffect, createMemo, onCleanup, Show } from 'solid-js';
 import type { ProductPreview, ProductPreviewOpener, StagedProduct } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './product-stage.module.css';
@@ -10,10 +10,20 @@ interface ProductStageProps {
   readonly openPreview: ProductPreviewOpener;
 }
 
+const isSameProduct = (first: StagedProduct, second: StagedProduct): boolean =>
+  first.kind === second.kind && first.typeId === second.typeId && first.variant === second.variant;
+
+const LOOK_FIELDS: readonly (keyof GroupLook)[] = ['id', 'badge', 'firstColor', 'secondColor'];
+
+const isSameLook = (first: GroupLook | undefined, second: GroupLook | undefined): boolean =>
+  LOOK_FIELDS.every((field) => first?.[field] === second?.[field]);
+
 export const ProductStage = (props: ProductStageProps) => {
   let preview: Promise<ProductPreview> | undefined;
+  const shownProduct = createMemo(() => props.product, { equals: isSameProduct });
+  const shownLook = createMemo(() => props.groupLook, { equals: isSameLook });
   createEffect(
-    () => ({ product: props.product, groupLook: props.groupLook }),
+    () => ({ product: shownProduct(), groupLook: shownLook() }),
     ({ groupLook, product }) => void preview?.then(({ show }) => show(product, groupLook)),
   );
   onCleanup(() => void preview?.then(({ close }) => close()));
