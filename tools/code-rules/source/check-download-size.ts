@@ -40,10 +40,12 @@ const downloads = listDownloads(
   readStrings(firstRoomModules),
 );
 
-for (const [extension, budget] of Object.entries(brotliKilobytes)) {
+for (const extension of new Set([...downloads].map((download) => extname(download)))) {
+  const budget = brotliKilobytes[extension.slice(1)];
+  if (typeof budget !== 'number') throw new Error(`${extension} files have no download budget`);
   const kilobytes = [...downloads]
-    .filter((download) => extname(download) === `.${extension}`)
+    .filter((download) => extname(download) === extension)
     .reduce((total, download) => total + measureBrotliKilobytes(download), 0);
-  console.log(`${extension}: ${kilobytes.toFixed(1)} KB of ${String(budget)} KB`);
-  if (kilobytes > Number(budget)) process.exitCode = 1;
+  console.log(`${extension}: ${kilobytes.toFixed(1)} KB of ${budget} KB`);
+  if (kilobytes > budget) process.exitCode = 1;
 }
