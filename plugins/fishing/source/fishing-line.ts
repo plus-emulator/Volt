@@ -11,7 +11,7 @@ import {
   tellReel,
 } from './generated/messages.ts';
 
-type LineState =
+export type LineState =
   | { readonly phase: 'resting' | 'casting' }
   | { readonly phase: 'waiting' | 'striking'; readonly cast: number }
   | { readonly phase: 'biting'; readonly cast: number; readonly strikeMilliseconds: number }

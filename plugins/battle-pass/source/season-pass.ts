@@ -46,7 +46,7 @@ const planNextTier = (text: PluginApi['text'], { progress, season }: PassNews): 
 };
 
 export const createSeasonPass = (hotel: PluginApi, openPanel: () => void): SeasonPass => {
-  const { messages, notices, text } = hotel;
+  const { messages, notices, sounds, text } = hotel;
   const news = followPassNews(hotel, openPanel);
   const [isBusy, setIsBusy] = createSignal(false);
 
@@ -55,7 +55,8 @@ export const createSeasonPass = (hotel: PluginApi, openPanel: () => void): Seaso
 
   const ask = async (question: ServerQuestion<PurchaseResult>): Promise<void> => {
     const answer = await messages.ask(question);
-    if (!answer?.ok) await showError(answer?.error ?? 'no_answer');
+    if (answer?.ok) sounds.play('credits');
+    else await showError(answer?.error ?? 'no_answer');
   };
 
   const buy = async (plan: typeof planNextTier): Promise<void> => {

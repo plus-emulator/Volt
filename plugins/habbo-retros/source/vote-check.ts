@@ -17,7 +17,7 @@ const readAnswer = (answer: VerifyAnswer): VoteView => {
 };
 
 export const createVoteCheck = (
-  { messages, wait }: PluginApi,
+  { messages, sounds, wait }: PluginApi,
   show: (view: VoteView) => void,
 ): ((token?: string) => void) => {
   let checkedToken = '';
@@ -26,6 +26,7 @@ export const createVoteCheck = (
   messages.listen(verifiedMessage, (answer) => {
     if (answer.token !== checkedToken) return;
     stopTimer?.();
+    if (answer.outcome === 'Granted') sounds.play('credits');
     show(readAnswer(answer));
   });
 

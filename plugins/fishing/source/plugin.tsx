@@ -9,6 +9,7 @@ import { createFishPainter, type FishPainter } from './fish-painter.ts';
 import { hasTakenKey } from './fishing-keys.ts';
 import { FishingLine } from './fishing-line.ts';
 import { LinePrompt } from './line-prompt/line-prompt.tsx';
+import { playLineSounds } from './play-line-sounds.ts';
 import { showAnglers } from './show-anglers.tsx';
 
 interface OwnLine {
@@ -79,6 +80,8 @@ export const plugin: Plugin = {
       id: 'line',
       component: () => <LinePrompt line={line} hotel={hotel} onOpenBucket={panel.open} />,
     });
+    hotel.links.handle('bucket', panel.open);
+    playLineSounds(hotel, line);
     showOwnLine(hotel, { line, findFish: bucket.findFish, painter });
     showAnglers(hotel, bucket.findFish, painter);
   },

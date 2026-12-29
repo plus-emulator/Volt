@@ -56,7 +56,7 @@ export const sumPrices = (entries: readonly BucketEntry[]): readonly Price[] => 
 };
 
 export const createFishBucket = (hotel: PluginApi): FishBucket => {
-  const { describeCurrency, locateFile, messages, notices, text } = hotel;
+  const { describeCurrency, locateFile, messages, notices, sounds, text } = hotel;
   const [allFish, setAllFish] = createSignal<readonly FishView[]>([]);
   const [rows, setRows] = createSignal<readonly BucketRow[]>([]);
   const [isSelling, setIsSelling] = createSignal(false);
@@ -66,6 +66,7 @@ export const createFishBucket = (hotel: PluginApi): FishBucket => {
   const report = async (answer: SellAnswer | undefined): Promise<void> => {
     const { error = 'no_answer', paid = [], sold = 0 } = answer ?? {};
     if (sold > 0) {
+      sounds.play('credits');
       const prices = paid.map(
         ({ amount, currency }) => `${amount.toLocaleString()} ${describeCurrency(currency).name}`,
       );

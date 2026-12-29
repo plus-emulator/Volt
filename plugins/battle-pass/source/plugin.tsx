@@ -10,6 +10,7 @@ export const plugin: Plugin = {
     const panel = hotel.addPanel({ id: 'pass', title, component: () => <PassPanel pass={pass} hotel={hotel} /> });
     const pass = createSeasonPass(hotel, panel.open);
 
+    hotel.links.handle('open', panel.open);
     hotel.addToolbarButton({
       id: 'open',
       title,
