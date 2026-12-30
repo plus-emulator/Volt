@@ -128,6 +128,7 @@
     inset-inline: 0;
     display: grid;
     align-content: start;
+    gap: 0.4375rem;
     box-sizing: border-box;
     block-size: 26.1875rem;
     margin: 0;
