@@ -14,8 +14,8 @@ interface HabbiconSection {
 
 const ROW_LENGTH = 5;
 const MOST_RECENT = 10;
-export const TITLE_HEIGHT = 20;
-export const SECTION_GAP = 4;
+const TITLE_HEIGHT = 20;
+const SECTION_GAP = 4;
 export const ROW_HEIGHT = 44;
 
 const splitRows = ({ key, title, habbicons }: HabbiconSection): readonly HabbiconRow[] => [
