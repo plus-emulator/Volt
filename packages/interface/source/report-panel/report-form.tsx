@@ -4,6 +4,7 @@ import { ButtonRow } from '../button-row/button-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { EvidenceField } from './evidence-field.tsx';
 import styles from './report-panel.module.css';
 
@@ -21,6 +22,7 @@ const chooseFirstEvidence = (subject: ReportSubject): ReadonlySet<number> =>
 
 export const ReportForm = (props: ReportFormProps) => {
   const { chatHistory, commands } = props.controls;
+  const readText = useWindowTexts();
   const [text, setText] = createSignal('');
   const [chosenIds, setChosenIds] = createSignal<ReadonlySet<number>>(chooseFirstEvidence(props.subject));
   const evidence = props.subject.kind === 'player' ? chatHistory.listSpeechesOf(props.subject.accountId) : [];
@@ -33,8 +35,8 @@ export const ReportForm = (props: ReportFormProps) => {
     });
   return (
     <>
-      <h3 class={styles['heading']}>Tell us what happened</h3>
-      <p>Please tell us what happened. The more detailed report we get, the faster we can help you.</p>
+      <h3 class={styles['heading']}>{readText('guide.help.request.emergency.heading')}</h3>
+      <p>{readText('guide.help.request.emergency.desc')}</p>
       <LongTextField label="What happened?" text={text()} longestText={LONGEST_TEXT} onInput={setText} />
       <EvidenceField evidence={evidence} chosenIds={chosenIds()} onChange={setChosenIds} />
       <Show when={props.subject.kind === 'friend'}>
@@ -43,7 +45,7 @@ export const ReportForm = (props: ReportFormProps) => {
       <ButtonRow>
         <PushButton onPress={props.onChangeTopic}>« Back</PushButton>
         <PushButton isMainAction isDisabled={text().trim() === ''} onPress={send}>
-          Send help request
+          {readText('guide.help.request.emergency.submit.button')}
         </PushButton>
       </ButtonRow>
     </>
