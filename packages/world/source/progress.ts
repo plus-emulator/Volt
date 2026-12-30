@@ -25,6 +25,7 @@ export class Progress extends Subscribable {
   #talentTracks: ReadonlyMap<string, readonly TalentLevel[]> = new Map();
   #calendar: Calendar | undefined;
   #openingDay: number | undefined;
+  #premiumTrackId: string | undefined;
   #doorReward: DoorReward | undefined;
   #badgeRanking: BadgeRanking | undefined;
   #earnings: readonly Earning[] | undefined;
@@ -67,6 +68,10 @@ export class Progress extends Subscribable {
 
   get doorReward(): DoorReward | undefined {
     return this.#doorReward;
+  }
+
+  get premiumTrackId(): string | undefined {
+    return this.#premiumTrackId;
   }
 
   get isOpeningDoor(): boolean {
@@ -164,6 +169,11 @@ export class Progress extends Subscribable {
 
   showCalendar(calendar: Calendar): void {
     this.#calendar = calendar;
+    this.announce();
+  }
+
+  awaitPremium(trackId: string | undefined): void {
+    this.#premiumTrackId = trackId;
     this.announce();
   }
 

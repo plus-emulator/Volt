@@ -63,6 +63,8 @@ export class ProgressCommands {
   };
 
   readonly buyPremium = (trackId: string): void => {
+    if (this.#progress.premiumTrackId !== undefined) return;
+    this.#progress.awaitPremium(trackId);
     this.#send(encodeBuyPremium({ trackId }));
   };
 

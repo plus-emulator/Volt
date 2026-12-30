@@ -1,6 +1,7 @@
 import { Portal } from '@solidjs/web';
 import type { RewardTrack } from '@volt/world';
-import { createSignal, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -20,18 +21,20 @@ const UNLOCK_DELAY = 500;
 
 export const PremiumCard = (props: PremiumCardProps) => {
   const text = useWindowTexts();
-  const { commands, locateImage } = props.controls;
-  const [isLocked, setIsLocked] = createSignal(false);
-  let unlock: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(unlock));
+  const { commands, locateImage, progress } = props.controls;
+  const isWaiting = followSource(progress, ({ premiumTrackId }) => premiumTrackId !== undefined);
+  const [isLocked, setIsLocked] = createSignal(false, { ownedWrite: true });
+  createEffect(isWaiting, (waiting) => {
+    if (waiting) {
+      setIsLocked(true);
+      return undefined;
+    }
+    const unlock = setTimeout(() => setIsLocked(false), UNLOCK_DELAY);
+    return () => clearTimeout(unlock);
+  });
   const offer = () => (props.track.hasPremium ? undefined : props.track.premiumOffer);
   const close = (): void => {
     if (!isLocked()) props.onClose();
-  };
-  const buy = (): void => {
-    setIsLocked(true);
-    commands.buyPremium(props.track.id);
-    unlock = setTimeout(() => setIsLocked(false), UNLOCK_DELAY);
   };
   return (
     <Show when={offer()}>
@@ -49,7 +52,7 @@ export const PremiumCard = (props: PremiumCardProps) => {
                 <PushButton isDisabled={isLocked()} onPress={close}>
                   {text('reward_track.premium.confirm.cancel')}
                 </PushButton>
-                <PushButton isDisabled={isLocked()} isMainAction onPress={buy}>
+                <PushButton isDisabled={isLocked()} isMainAction onPress={() => commands.buyPremium(props.track.id)}>
                   {text('reward_track.premium.confirm.buy')}
                 </PushButton>
               </div>
