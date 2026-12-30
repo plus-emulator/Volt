@@ -104,6 +104,15 @@
     }
   }
 
+  @media not (pointer: coarse) {
+    .toolbar [data-label]:hover:not(:focus-visible)::before {
+      position-area: none;
+      inset: 0 auto auto 0;
+      margin: 0;
+      translate: min(var(--pointer-x) + 1.25rem, 100vw - 100%) min(var(--pointer-y) + 1.25rem, 100vh - 100%);
+    }
+  }
+
   .buttons {
     display: contents;
 

@@ -10,10 +10,19 @@ interface ToolbarProps {
   readonly end: SolidElement;
 }
 
+const placeLabel = ({
+  clientX,
+  clientY,
+  currentTarget,
+}: PointerEvent & { readonly currentTarget: HTMLElement }): void => {
+  currentTarget.style.setProperty('--pointer-x', `${clientX}px`);
+  currentTarget.style.setProperty('--pointer-y', `${clientY}px`);
+};
+
 export const Toolbar = (props: ToolbarProps) => {
   const [isFolded, setIsFolded] = createSignal(false);
   return (
-    <nav class={styles['toolbar']} aria-label="Hotel">
+    <nav class={styles['toolbar']} aria-label="Hotel" onPointerMove={placeLabel}>
       <FoldArrow
         side="start"
         label={isFolded() ? 'Show the hotel buttons' : 'Hide the hotel buttons'}

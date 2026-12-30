@@ -20,18 +20,18 @@ export const NavigatorFooter = (props: NavigatorFooterProps) => {
   const hasEvents = followSource(navigator, ({ search }) => EVENT_CATEGORIES.has(search.category));
   return (
     <div class={styles['footer']}>
-      <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
+      <button class={styles['create']} type="button" title="Make a new room" onClick={() => props.onCreate()}>
         Create Room
       </button>
       <Show
         when={hasEvents()}
         fallback={
-          <button class={styles['random']} type="button" onClick={enterRandomly}>
+          <button class={styles['random']} type="button" title="Go to a random room" onClick={enterRandomly}>
             Somewhere new
           </button>
         }
       >
-        <button class={styles['promote']} type="button" onClick={openEventShop}>
+        <button class={styles['promote']} type="button" title="Advertise an event in your room" onClick={openEventShop}>
           Promote event
         </button>
       </Show>
