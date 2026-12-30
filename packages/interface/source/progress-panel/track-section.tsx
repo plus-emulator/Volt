@@ -1,4 +1,4 @@
-import type { RewardTrack } from '@volt/world';
+import type { PremiumOffer, RewardTrack } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -20,7 +20,7 @@ export const TrackSection = (props: SectionProps) => {
   const text = useWindowTexts();
   const tracks = followSource(progress, ({ rewardTracks }) => rewardTracks);
   const describer = createMemo(() => loadDescriber());
-  const [isUpgrading, setIsUpgrading] = createSignal(false);
+  const [upgradingOffer, setUpgradingOffer] = createSignal<PremiumOffer>();
   const shown = (): RewardTrack | undefined => tracks().get(props.section ?? '') ?? tracks().values().next().value;
   return (
     <SectionWindow title={text('reward_track.title')} rules={TRACK_RULES} frame="track-blue" onClose={props.onClose}>
@@ -33,11 +33,19 @@ export const TrackSection = (props: SectionProps) => {
                 description={describer()(`reward_track.${track().id}`)}
                 controls={props.controls}
               />
-              <TrackPrizes track={track()} controls={props.controls} onUpgrade={() => setIsUpgrading(true)} />
+              <TrackPrizes
+                track={track()}
+                controls={props.controls}
+                onUpgrade={() => setUpgradingOffer(track().premiumOffer)}
+              />
             </header>
-            <TrackTasks track={track()} describe={describer()} onUpgrade={() => setIsUpgrading(true)} />
-            <Show when={isUpgrading()}>
-              <PremiumCard track={track()} controls={props.controls} onClose={() => setIsUpgrading(false)} />
+            <TrackTasks
+              track={track()}
+              describe={describer()}
+              onUpgrade={() => setUpgradingOffer(track().premiumOffer)}
+            />
+            <Show when={upgradingOffer() !== undefined && upgradingOffer() === track().premiumOffer}>
+              <PremiumCard track={track()} controls={props.controls} onClose={() => setUpgradingOffer(undefined)} />
             </Show>
           </div>
         )}
