@@ -37,7 +37,7 @@
     margin-block-start: 0.625rem;
 
     & > button {
-      min-block-size: 1.75rem;
+      min-block-size: max(1.75rem, var(--size-control));
     }
   }
 
@@ -51,7 +51,7 @@
     & > button {
       inline-size: 15.375rem;
       max-inline-size: 100%;
-      min-block-size: 1.75rem;
+      min-block-size: max(1.75rem, var(--size-control));
     }
   }
 }
