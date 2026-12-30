@@ -88,11 +88,11 @@
       margin-block-start: 0.8125rem;
 
       & > button {
-        min-inline-size: 10.4375rem;
+        min-inline-size: var(--button-width, auto);
       }
 
       & > button:first-of-type {
-        min-inline-size: var(--first-button-width, 11.25rem);
+        min-inline-size: var(--first-button-width, auto);
       }
     }
   }

@@ -1,5 +1,8 @@
 @layer components {
   .inventory {
+    --button-width: 10.4375rem;
+    --first-button-width: 11.25rem;
+
     inline-size: 30.25rem;
     max-inline-size: 100%;
     min-block-size: 18.875rem;
