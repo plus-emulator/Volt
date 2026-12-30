@@ -16,7 +16,8 @@ type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
 export interface Painters {
   readonly loadPortrait: (speaker: Likeness) => Promise<Portrait | undefined>;
-  readonly loadFigureImage: (avatar: Likeness) => Promise<ImageData | undefined>;
+  readonly loadCompanionHead: (companion: Likeness) => Promise<ImageData | undefined>;
+  readonly loadFigureImage: (avatar: Likeness, direction?: number) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
   readonly loadHabbiconImage: (habbiconId: number) => Promise<ImageData | undefined>;

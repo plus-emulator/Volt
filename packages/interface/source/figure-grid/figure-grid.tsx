@@ -1,8 +1,9 @@
 import type { Avatar, NewThingId } from '@volt/world';
-import { Show } from 'solid-js';
+import { Show, useContext } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { PainterProvider } from '../painters.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './figure-grid.module.css';
 
@@ -23,29 +24,32 @@ interface FigureGridProps<Figure> {
   readonly onChoose?: (figure: Figure) => void;
 }
 
-export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Figure>) => (
-  <VirtualGrid
-    entries={props.figures}
-    cellWidth={props.isFramed ? FRAMED_SIZE : CELL_WIDTH}
-    cellHeight={props.isFramed ? FRAMED_SIZE : CELL_HEIGHT}
-  >
-    {(entry) => (
-      <IconCell
-        title={entry().name}
-        label={entry().name}
-        isFramed={props.isFramed}
-        isNew={props.newIds?.has(entry().id)}
-        isSelected={entry().id === props.selectedId}
-        onSelect={() => props.onSelect(entry().id)}
-        onChoose={() => props.onChoose?.(entry())}
-      >
-        <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
-          <FigureImage avatar={entry()} />
-        </span>
-        <Show when={entry().kind === 'pet' && entry().level}>
-          <span class={styles['level']}>{entry().level}</span>
-        </Show>
-      </IconCell>
-    )}
-  </VirtualGrid>
-);
+export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Figure>) => {
+  const { loadCompanionHead } = useContext(PainterProvider);
+  return (
+    <VirtualGrid
+      entries={props.figures}
+      cellWidth={props.isFramed ? FRAMED_SIZE : CELL_WIDTH}
+      cellHeight={props.isFramed ? FRAMED_SIZE : CELL_HEIGHT}
+    >
+      {(entry) => (
+        <IconCell
+          title={entry().name}
+          label={entry().name}
+          isFramed={props.isFramed}
+          isNew={props.newIds?.has(entry().id)}
+          isSelected={entry().id === props.selectedId}
+          onSelect={() => props.onSelect(entry().id)}
+          onChoose={() => props.onChoose?.(entry())}
+        >
+          <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
+            <FigureImage avatar={entry()} loadFigureImage={props.isFramed ? loadCompanionHead : undefined} />
+          </span>
+          <Show when={entry().kind === 'pet' && entry().level}>
+            <span class={styles['level']}>{entry().level}</span>
+          </Show>
+        </IconCell>
+      )}
+    </VirtualGrid>
+  );
+};

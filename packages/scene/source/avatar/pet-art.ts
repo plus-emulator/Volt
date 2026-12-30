@@ -74,14 +74,14 @@ export class PetArt {
     return asset && { ...asset, ...SHADOW };
   }
 
-  portray(figure: string): SpriteImage | undefined {
-    const layers = this.#poseStill(figure);
+  portray(figure: string, direction?: number): SpriteImage | undefined {
+    const layers = this.#poseStill(figure, direction);
     const headLayers = layers.filter(({ isHead }) => isHead);
     return mergeLayers(headLayers.length > 0 ? headLayers : layers);
   }
 
-  drawFullFigure(figure: string): SpriteImage | undefined {
-    return mergeLayers(this.#poseStill(figure));
+  drawFullFigure(figure: string, direction?: number): SpriteImage | undefined {
+    return mergeLayers(this.#poseStill(figure, direction));
   }
 
   pose(pose: PetPose): PosedPet {
@@ -102,12 +102,12 @@ export class PetArt {
     );
   }
 
-  #poseStill(figure: string): readonly PosedLayer[] {
+  #poseStill(figure: string, direction = PORTRAIT_ROTATION): readonly PosedLayer[] {
     return this.#poseLayers({
       figure: readPetFigure(figure),
       pet: {
-        bodyRotation: PORTRAIT_ROTATION,
-        headRotation: PORTRAIT_ROTATION,
+        bodyRotation: direction,
+        headRotation: direction,
         isRidden: false,
         petPosture: STILL_POSTURE,
       },

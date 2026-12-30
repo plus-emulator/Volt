@@ -6,7 +6,7 @@ import styles from './figure-image.module.css';
 
 interface FigureImageProps {
   readonly avatar: Pick<Avatar, 'figure' | 'kind'>;
-  readonly loadFigureImage?: Painters['loadFigureImage'];
+  readonly loadFigureImage?: Painters['loadFigureImage'] | undefined;
 }
 
 export const FigureImage = (props: FigureImageProps) => {

@@ -58,6 +58,7 @@ const createHotelFileControls = ({
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
   painters: {
     loadPortrait: art.loadPortrait,
+    loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),

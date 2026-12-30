@@ -68,7 +68,7 @@ type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
 const readLines = (text: string): readonly string[] => text.split('\n');
 
-const dressPlainly = (figure: string): EquippedFigure => ({ figure, carriedItemId: 0, signNumber: undefined });
+export const dressPlainly = (figure: string): EquippedFigure => ({ figure, carriedItemId: 0, signNumber: undefined });
 
 export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
   new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
@@ -178,11 +178,11 @@ export class RoomArt {
     return portrait && paintPortrait(portrait);
   };
 
-  readonly loadFigureImage = async ({ figure, kind }: Likeness): Promise<ImageData | undefined> => {
+  readonly loadFigureImage = async ({ figure, kind }: Likeness, direction?: number): Promise<ImageData | undefined> => {
     const image =
       kind === 'pet'
-        ? (await this.#loadPetOf(figure))?.drawFullFigure(figure)
-        : (await this.#loadPlainFigure(figure)).drawFullFigure();
+        ? (await this.#loadPetOf(figure))?.drawFullFigure(figure, direction)
+        : (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
     return image && paintImage(image);
   };
 

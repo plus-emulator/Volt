@@ -48,7 +48,7 @@ const faceToward = (direction: number): FigurePose => ({
   effect: undefined,
 });
 
-const PORTRAIT_POSE = faceToward(2);
+const PORTRAIT_DIRECTION = 2;
 const FULL_FIGURE_DIRECTION = 4;
 const GARMENT_DIRECTIONS = [2, 6, 0, 4, 3, 1];
 
@@ -150,8 +150,8 @@ export class FigureArt {
     return figure;
   }
 
-  portray(): FigurePortrait | undefined {
-    const images = this.#poseParts(PORTRAIT_POSE, ['head']).flatMap((posedPart) => this.#findImage(posedPart));
+  portray(direction = PORTRAIT_DIRECTION): FigurePortrait | undefined {
+    const images = this.#poseParts(faceToward(direction), ['head']).flatMap((posedPart) => this.#findImage(posedPart));
     const shirt = this.#parts.find(({ type }) => type === 'ch');
     return images.length > 0 ? { head: mergeImages(images), shirtTint: shirt?.tint ?? WHITE } : undefined;
   }

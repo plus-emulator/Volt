@@ -5,21 +5,17 @@
     display: grid;
 
     & > span {
+      grid-template: 100% / 100%;
       place-items: center;
       inline-size: 100%;
       block-size: 100%;
     }
-
-    & canvas {
-      max-inline-size: 100%;
-      max-block-size: 100%;
-      object-fit: none;
-      object-position: top;
-    }
   }
 
   .figure[data-framed="pet"] canvas {
-    object-position: right top;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: scale-down;
   }
 
   .level {
