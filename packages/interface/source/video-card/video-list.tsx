@@ -28,7 +28,7 @@ export const VideoList = (props: VideoListProps) => {
       </div>
       <h3 class={styles['heading']}>{readText('widget.furni.video_viewer.playlists')}</h3>
       <div class={styles['videos']}>
-        <For each={props.videos} fallback={<p>{readText('widget.furni.video_viewer.no_videos')}</p>}>
+        <For each={props.videos}>
           {({ id, title }) => (
             <IconCell
               title={title}

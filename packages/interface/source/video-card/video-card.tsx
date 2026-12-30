@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { RoomView } from '../room-view.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './video-card.module.css';
 import { VideoList } from './video-list.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -26,6 +27,7 @@ const locatePlayer = ({ endSeconds, id, startSeconds }: RunningVideo): string =>
 
 export const VideoCard = (props: VideoCardProps) => {
   loadPanelArt('music');
+  const readText = useWindowTexts();
   const { chooseVideo, skipVideo, videoScreen } = props.controls;
   const running = followSource(videoScreen, (screen) => screen.running);
   const videos = followSource(videoScreen, (screen) => screen.videos);
@@ -43,7 +45,10 @@ export const VideoCard = (props: VideoCardProps) => {
   };
   return (
     <section class={styles['card']} style={place()} aria-label="Video">
-      <Show when={player()} fallback={<p class={styles['player']}>No video is playing.</p>}>
+      <Show
+        when={player()}
+        fallback={<p class={styles['player']}>{readText('widget.furni.video_viewer.no_videos')}</p>}
+      >
         {(address) => (
           <iframe
             class={styles['player']}
