@@ -1,6 +1,8 @@
 import type { RoomModel } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { loadPanelArt } from '../panel-art.ts';
+import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubOffer } from './club-offer.tsx';
 import styles from './model-grid.module.css';
@@ -15,11 +17,12 @@ interface ModelGridProps {
 }
 
 export const ModelGrid = (props: ModelGridProps) => {
+  loadPanelArt('plain-scrollbar');
   const readText = useWindowTexts();
   return (
     <fieldset class={styles['models']}>
       <legend class={styles['title']}>{readText('navigator.createroom.chooselayoutcaption')}</legend>
-      <div class={styles['list']}>
+      <div class={[styles['list'], scrollStyles['plain']]}>
         <For each={props.models}>
           {({ name, requiredClubLevel, tileCount }) => (
             <button

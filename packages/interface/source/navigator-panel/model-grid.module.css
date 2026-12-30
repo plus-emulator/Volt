@@ -42,7 +42,11 @@
     image-rendering: pixelated;
 
     & > img {
+      position: relative;
+      inset-inline-start: calc(50% - 0.0313rem);
+      justify-self: start;
       margin-block-end: 0.0625rem;
+      translate: round(up, -50%, 0.0625rem);
     }
 
     &[aria-pressed="true"] {
