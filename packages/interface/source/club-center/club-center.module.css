@@ -300,5 +300,11 @@
     .breakdownLink {
       justify-content: start;
     }
+
+    .breakdown {
+      position: static;
+      inline-size: auto;
+      margin-block-start: 0.5rem;
+    }
   }
 }
