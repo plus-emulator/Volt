@@ -20,7 +20,7 @@ export const applySafetyPacket = createApplier<SafetyWorld>({
     const [waiting] = packet.reports;
     if (!waiting) return;
     reports.awaitAnswer(waiting.text);
-    reports.showAnswer('waiting');
+    reports.receiveAnswer('waiting');
     for (const shown of announcements.shown) {
       if (shown.kind === 'reportSent') announcements.dismiss(shown);
     }

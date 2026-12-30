@@ -183,6 +183,7 @@ export {
 export {
   type BullyReportOutcome,
   type Report,
+  type ReportAnswer,
   type ReportNews,
   Reports,
   type ReportSubject,

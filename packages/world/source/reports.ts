@@ -42,7 +42,9 @@ export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
 export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported';
 
-export type ReportAnswer = 'waiting' | BullyReportOutcome;
+export interface ReportAnswer {
+  readonly outcome: 'waiting' | BullyReportOutcome;
+}
 
 export class Reports extends Subscribable {
   #topicGroups: readonly ReportTopicGroup[] = [];
@@ -66,15 +68,10 @@ export class Reports extends Subscribable {
     return this.#answer;
   }
 
-  showAnswer(answer: ReportAnswer): void {
-    this.#answer = answer;
+  receiveAnswer(outcome: ReportAnswer['outcome']): void {
+    this.#answer = { outcome };
     this.announce();
   }
-
-  readonly dismissAnswer = (): void => {
-    this.#answer = undefined;
-    this.announce();
-  };
 
   listTopics(topicGroups: readonly ReportTopicGroup[]): void {
     this.#topicGroups = topicGroups;
@@ -92,7 +89,7 @@ export class Reports extends Subscribable {
 
   finish(): void {
     this.#waitingText = undefined;
-    if (this.#answer === 'waiting') this.#answer = undefined;
+    if (this.#answer?.outcome === 'waiting') this.#answer = undefined;
     this.announce();
   }
 
