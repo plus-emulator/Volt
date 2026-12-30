@@ -1,6 +1,7 @@
-import { onSettled, Show } from 'solid-js';
+import { createMemo, onSettled, Show } from 'solid-js';
 import { PurchaseFooter } from '../catalogue-panel/purchase-footer.tsx';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { createRoomEvent, type RoomEventPageProps } from './create-room-event.ts';
 import { RoomEventFields } from './room-event-fields.tsx';
 import styles from './room-event-page.module.css';
@@ -11,6 +12,8 @@ export const RoomEventPage = (props: RoomEventPageProps) => {
   const rooms = followSource(roomEvents, (source) => source.rooms ?? []);
   const isRoomMissing = followSource(roomEvents, (source) => source.rooms?.length === 0);
   const categories = followSource(roomEvents, (source) => source.categories);
+  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  loadPanelArt('room-event');
   onSettled(() => {
     commands.requestRooms();
     commands.requestCategories();
@@ -30,6 +33,7 @@ export const RoomEventPage = (props: RoomEventPageProps) => {
         purchase={confirmation}
         notice={confirmation.notice()}
         price={props.offer}
+        summary={{ title: describer()(props.offer).title, artName: 'room-event-purchase', price: props.offer }}
         canStart={canStart()}
         locateImage={props.controls.locateImage}
         onStart={ask}

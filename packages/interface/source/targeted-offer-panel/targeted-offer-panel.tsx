@@ -17,6 +17,7 @@ interface TargetedOfferPanelProps {
 
 const END_FORMAT = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const AMOUNT_LEFT = '%itemsleft%';
+const TARGETED_PICTURE = 'targetedoffers/coins_diamonds_icon.png';
 
 export const TargetedOfferPanel = (props: TargetedOfferPanelProps) => {
   const { catalogue, purse, targeted } = props.controls;
@@ -43,6 +44,13 @@ export const TargetedOfferPanel = (props: TargetedOfferPanelProps) => {
           purchase={confirmation}
           notice={confirmation.notice()}
           price={price()}
+          summary={{
+            title: describe(props.offer.title),
+            iconUrl: props.controls.locateImage(TARGETED_PICTURE),
+            quantity: quantity(),
+            price: price(),
+            layout: 'targeted',
+          }}
           canStart
           locateImage={props.controls.locateImage}
           onStart={() => confirmation.ask(describeShortage(purse, price()))}

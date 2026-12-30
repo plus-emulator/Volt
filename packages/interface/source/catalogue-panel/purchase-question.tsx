@@ -2,6 +2,7 @@ import type { Price } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -13,6 +14,8 @@ export interface PurchaseSummary extends Partial<OfferDescription> {
   readonly quantity?: number;
   readonly price?: Price | undefined;
   readonly paint?: OfferPainting | undefined;
+  readonly artName?: string;
+  readonly layout?: 'targeted';
 }
 
 interface PurchaseQuestionProps {
@@ -31,13 +34,19 @@ const OfferPicture = (props: { readonly paint: OfferPainting }) => {
   );
 };
 
+const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
+  <Show
+    when={props.summary.artName}
+    fallback={<Show when={props.summary.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>}
+  >
+    {(artName) => <ArtIcon name={artName()} title="" />}
+  </Show>
+);
+
 const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => (
-  <div class={styles['details']}>
+  <div class={styles['details']} data-layout={props.summary.layout}>
     <div class={styles['picture']}>
-      <Show
-        when={props.summary.paint}
-        fallback={<Show when={props.summary.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>}
-      >
+      <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
         {(paint) => <OfferPicture paint={paint()} />}
       </Show>
     </div>

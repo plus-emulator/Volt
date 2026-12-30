@@ -26,6 +26,24 @@
     font-weight: bold;
   }
 
+  .details[data-layout="targeted"] {
+    grid-template-columns: 4.25rem minmax(0, 11rem);
+    gap: 1.3125rem;
+    padding-inline-start: 0.8125rem;
+
+    & > .picture {
+      place-items: start;
+      block-size: auto;
+      margin-block-start: 1.4375rem;
+      border: 0;
+      background: none;
+    }
+
+    & > .properties {
+      margin-block-start: 2.8125rem;
+    }
+  }
+
   .name {
     block-size: 2.1875rem;
     overflow: hidden;
