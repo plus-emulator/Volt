@@ -47,13 +47,7 @@ const MarketBrowser = (props: MarketPageProps) => {
       <output class={styles['status']}>
         {notice() || describeStatus(readText, offers() && marketplace.offerCount)}
       </output>
-      <MarketOffers
-        offers={offers() ?? []}
-        describe={describer()}
-        selectedId={selectedId()}
-        locateImage={props.controls.locateImage}
-        onSelect={select}
-      />
+      <MarketOffers offers={offers() ?? []} describe={describer()} selectedId={selectedId()} onSelect={select} />
       <Show when={selected()} keyed>
         {(offer) => (
           <MarketPurchase

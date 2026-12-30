@@ -1,20 +1,17 @@
 import type { MarketOffer } from '@volt/world';
-import { createMemo } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
-import { priceInCredits } from '../price-in-credits.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
-import { SelectableRow } from '../selectable-row/selectable-row.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { Well } from '../well/well.tsx';
-import styles from './marketplace.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './market-offers.module.css';
 
 const ROW_HEIGHT = 59;
+const NO_AVERAGE = ' - ';
 
 interface OfferListing {
   readonly describe: FurnitureDescriber;
   readonly selectedId: number | undefined;
-  readonly locateImage: (path: string) => string;
   readonly onSelect: (offerId: number) => void;
 }
 
@@ -26,40 +23,40 @@ interface OfferRowProps extends OfferListing {
   readonly offer: MarketOffer;
 }
 
-const describeCount = ({ furniture, offerCount }: MarketOffer): string =>
-  furniture.editionNumber > 0 ? `Limited edition number ${furniture.editionNumber}` : `${offerCount} on sale`;
-
 const OfferRow = (props: OfferRowProps) => {
+  const readText = useWindowTexts();
   const description = createMemo(() => props.describe(props.offer.furniture));
   return (
-    <SelectableRow
-      label={`${description().title}, ${props.offer.price} credits`}
-      isSelected={props.offer.id === props.selectedId}
-      onSelect={() => props.onSelect(props.offer.id)}
-    >
-      <FurnitureRow title={description().title} iconUrl={description().iconUrl} note={describeCount(props.offer)}>
-        <strong>
-          <PriceTag price={priceInCredits(props.offer.price)} locateImage={props.locateImage} />
-        </strong>
-      </FurnitureRow>
-    </SelectableRow>
+    <article class={styles['row']} aria-current={props.offer.id === props.selectedId ? 'true' : undefined}>
+      <span class={styles['image']}>
+        <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
+      </span>
+      <strong class={styles['name']}>{description().title}</strong>
+      <span class={styles['price']}>
+        {readText('catalog.marketplace.offer.price_public_item.currency', {
+          price: props.offer.price,
+          average: props.offer.averagePrice || NO_AVERAGE,
+          currency: readText('catalog.marketplace.offer.credits'),
+        })}
+      </span>
+      <span class={styles['count']}>
+        {readText('catalog.marketplace.offer_count', { count: props.offer.offerCount })}
+      </span>
+      <span class={styles['buy']}>
+        <PushButton label={`${readText('buy')} ${description().title}`} onPress={() => props.onSelect(props.offer.id)}>
+          {readText('buy')}
+        </PushButton>
+      </span>
+    </article>
   );
 };
 
 export const MarketOffers = (props: MarketOffersProps) => (
   <div class={styles['offers']}>
-    <Well>
-      <VirtualGrid entries={props.offers} cellHeight={ROW_HEIGHT}>
-        {(offer) => (
-          <OfferRow
-            offer={offer()}
-            describe={props.describe}
-            selectedId={props.selectedId}
-            locateImage={props.locateImage}
-            onSelect={props.onSelect}
-          />
-        )}
-      </VirtualGrid>
-    </Well>
+    <VirtualGrid entries={props.offers} cellHeight={ROW_HEIGHT}>
+      {(offer) => (
+        <OfferRow offer={offer()} describe={props.describe} selectedId={props.selectedId} onSelect={props.onSelect} />
+      )}
+    </VirtualGrid>
   </div>
 );

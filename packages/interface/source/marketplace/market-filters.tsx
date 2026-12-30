@@ -1,5 +1,6 @@
 import type { MarketSearch } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
+import { CheckField } from '../check-field/check-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -20,11 +21,19 @@ type SearchMode = (typeof SEARCH_MODES)[number];
 
 const ADVANCED_MODE = SEARCH_MODES[2];
 
+const OFFER_TYPES = [
+  { value: 0, title: 'All' },
+  { value: 1, title: 'Collectibles' },
+  { value: 2, title: 'Furni' },
+];
+
 export const FIRST_SEARCH: MarketSearch = {
   query: '',
   lowestPrice: undefined,
   highestPrice: undefined,
   order: SEARCH_MODES[0].orders[0],
+  isCombined: false,
+  offerType: 0,
 };
 
 const readPrice = (text: string): number | undefined => (WHOLE_NUMBER.test(text) ? Number(text) : undefined);
@@ -87,6 +96,51 @@ const AdvancedFields = (props: AdvancedFieldsProps) => {
   );
 };
 
+interface SharedFieldsProps extends AdvancedFieldsProps {
+  readonly mode: SearchMode;
+  readonly search: MarketSearch;
+}
+
+const SharedFields = (props: SharedFieldsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <>
+      <span class={styles['typeTitle']}>Type</span>
+      <span class={styles['type']}>
+        <SelectField
+          look="boxed"
+          title="Type"
+          isTitleHidden
+          options={OFFER_TYPES}
+          value={props.search.offerType}
+          onChange={(offerType) => props.onChange({ offerType })}
+        />
+      </span>
+      <span class={styles['orderTitle']}>{readText('catalog.marketplace.sort_order')}</span>
+      <span class={styles['order']}>
+        <SelectField
+          look="boxed"
+          title={readText('catalog.marketplace.sort_order')}
+          isTitleHidden
+          options={props.mode.orders.map((order) => ({
+            value: order,
+            title: readText(`catalog.marketplace.sort.${order}`),
+          }))}
+          value={props.search.order}
+          onChange={(order) => props.onChange({ order })}
+        />
+      </span>
+      <span class={styles['combine']}>
+        <CheckField
+          title={readText('catalog.marketplace.combine_uniques')}
+          isChecked={props.search.isCombined}
+          onChange={(isCombined) => props.onChange({ isCombined })}
+        />
+      </span>
+    </>
+  );
+};
+
 interface MarketFiltersProps {
   readonly onSearch: (search: MarketSearch) => void;
 }
@@ -103,7 +157,8 @@ export const MarketFilters = (props: MarketFiltersProps) => {
   };
   const choose = (chosen: SearchMode): void => {
     setMode(chosen);
-    const next = { ...FIRST_SEARCH, order: chosen.orders[0] };
+    const { isCombined, offerType } = draft();
+    const next = { ...FIRST_SEARCH, isCombined, offerType, order: chosen.orders[0] };
     setDraft(next);
     if (chosen !== ADVANCED_MODE) props.onSearch(next);
   };
@@ -117,20 +172,7 @@ export const MarketFilters = (props: MarketFiltersProps) => {
             <PushButton onPress={() => props.onSearch(draft())}>{readText('generic.search')}</PushButton>
           </span>
         </Show>
-        <span class={styles['orderTitle']}>{readText('catalog.marketplace.sort_order')}</span>
-        <span class={styles['order']}>
-          <SelectField
-            look="boxed"
-            title={readText('catalog.marketplace.sort_order')}
-            isTitleHidden
-            options={mode().orders.map((order) => ({
-              value: order,
-              title: readText(`catalog.marketplace.sort.${order}`),
-            }))}
-            value={draft().order}
-            onChange={(order) => change({ order })}
-          />
-        </span>
+        <SharedFields mode={mode()} search={draft()} onChange={change} />
       </div>
     </>
   );

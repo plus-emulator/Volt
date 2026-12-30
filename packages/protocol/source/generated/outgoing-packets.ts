@@ -1524,12 +1524,16 @@ export const encodeSearchMarketOffers = (packet: {
   readonly highestPrice: number;
   readonly query: string;
   readonly order: number;
+  readonly isCombined: boolean;
+  readonly offerType: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(543)
     .writeInteger(packet.lowestPrice)
     .writeInteger(packet.highestPrice)
     .writeString(packet.query)
     .writeInteger(packet.order)
+    .writeBoolean(packet.isCombined)
+    .writeInteger(packet.offerType)
     .finish();
 
 export const encodeBuyMarketOffer = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>

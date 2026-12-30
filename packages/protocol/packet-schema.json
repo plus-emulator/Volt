@@ -6105,7 +6105,9 @@
         "lowestPrice": "integer",
         "highestPrice": "integer",
         "query": "string",
-        "order": "integer"
+        "order": "integer",
+        "isCombined": "boolean",
+        "offerType": "integer"
       }
     },
     "buyMarketOffer": {

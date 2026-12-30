@@ -10,10 +10,11 @@
     overflow-y: auto;
   }
 
-  .offers {
+  .ownOffers {
     flex: 1;
     display: grid;
     min-block-size: 6rem;
+    margin-block-end: 2.25rem;
   }
 
   .status {

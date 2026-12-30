@@ -27,13 +27,12 @@ export class MarketplaceCommands {
 
   readonly requestRules = (): void => this.#send(encodeRequestMarketplace());
 
-  readonly search = ({ highestPrice, lowestPrice, order, query }: MarketSearch): void =>
+  readonly search = ({ highestPrice, lowestPrice, ...search }: MarketSearch): void =>
     this.#send(
       encodeSearchMarketOffers({
         lowestPrice: lowestPrice ?? ANY_PRICE,
         highestPrice: highestPrice ?? ANY_PRICE,
-        query,
-        order,
+        ...search,
       }),
     );
 

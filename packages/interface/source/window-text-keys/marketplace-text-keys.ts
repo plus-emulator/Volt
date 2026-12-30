@@ -1,6 +1,11 @@
 export const MARKETPLACE_TEXT_KEYS = [
+  'buy',
+  'catalog.marketplace.combine_uniques',
   'catalog.marketplace.items_found',
   'catalog.marketplace.no_items',
+  'catalog.marketplace.offer.credits',
+  'catalog.marketplace.offer.price_public_item.currency',
+  'catalog.marketplace.offer_count',
   'catalog.marketplace.search_advanced',
   'catalog.marketplace.search_by_activity',
   'catalog.marketplace.search_by_value',

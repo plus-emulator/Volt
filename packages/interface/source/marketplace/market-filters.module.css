@@ -40,6 +40,7 @@
 
   .nameTitle,
   .priceTitle,
+  .typeTitle,
   .orderTitle {
     inset-inline-start: 0.625rem;
     inline-size: 6.375rem;
@@ -72,8 +73,21 @@
     inset-inline-start: 17.5rem;
   }
 
+  .typeTitle {
+    inset-block-start: 3.9375rem;
+  }
+
+  .type {
+    inset: 3.75rem auto auto 8.125rem;
+    inline-size: 13.75rem;
+  }
+
   .orderTitle {
     inset-block-start: 5.75rem;
+  }
+
+  .combine {
+    inset: 7.5625rem auto auto 0.625rem;
   }
 
   .order {
@@ -82,6 +96,22 @@
   }
 
   .filters[data-mode="simple"] {
+    & > .typeTitle,
+    & > .orderTitle {
+      inline-size: 5.3125rem;
+      text-align: end;
+    }
+
+    & > .typeTitle {
+      inset-block-start: 2.375rem;
+      inset-inline-start: 1.25rem;
+    }
+
+    & > .type {
+      inset-block-start: 2.1875rem;
+      inset-inline-start: 7.375rem;
+    }
+
     & > .orderTitle {
       inset-block-start: 4.5625rem;
       inset-inline-start: 1.25rem;

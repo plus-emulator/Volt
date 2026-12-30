@@ -77,7 +77,7 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
         when={offers()?.length}
         fallback={<p class={styles['notice']}>{offers() ? 'You sell furniture from your inventory.' : 'Loading…'}</p>}
       >
-        <div class={styles['offers']}>
+        <div class={styles['ownOffers']}>
           <Well>
             <VirtualGrid entries={offers() ?? []} cellHeight={ROW_HEIGHT}>
               {(offer) => <OwnOfferRow offer={offer()} describe={describer()} controls={props.controls} />}
