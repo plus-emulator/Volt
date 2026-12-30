@@ -101,7 +101,7 @@ export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
   return (
     <Panel
       title="Customize your gift"
-      rules={{ place: 'center', dragArea: 'window' }}
+      rules={{ size: [342, 482], place: 'center', margins: [35, 6, 7], dragArea: 'window' }}
       onClose={() => catalogue.orderGift(undefined)}
     >
       <Show when={options()} fallback="Loading…">
