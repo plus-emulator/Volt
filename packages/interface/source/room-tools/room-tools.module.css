@@ -51,7 +51,7 @@
     }
 
     @media (pointer: coarse) {
-      min-block-size: 6.75rem;
+      min-block-size: var(--size-control);
       inline-size: var(--size-control);
     }
   }
