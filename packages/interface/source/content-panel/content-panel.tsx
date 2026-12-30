@@ -16,6 +16,8 @@ import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
 const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx'), { export: 'WorkbenchPanel' });
 
+const STAR_PATH = 'Quests/ach_receive_star.png';
+
 interface ContentPanelProps {
   readonly content: FurnitureContent;
   readonly controls: RoomControls;
@@ -59,6 +61,8 @@ export const ContentPanel = (props: ContentPanelProps) => {
           {(box) => (
             <MysteryBoxPanel
               isOwn={room.floorFurniture.get(box().furnitureId)?.ownerId === player.details?.id}
+              keys={contents.readMysteryKeys()}
+              starUrl={contents.locateImage(STAR_PATH)}
               onRelease={contents.releaseMysteryBox}
             />
           )}

@@ -64,10 +64,6 @@
   .small {
     display: grid;
     place-items: center;
-
-    & > * {
-      grid-area: 1 / 1;
-    }
   }
 
   .slot {
@@ -75,59 +71,6 @@
     block-size: 2.4375rem;
     border-radius: var(--radius-inner);
     background: var(--icon-mystery-tracker-border, var(--color-bar-edge)) center no-repeat;
-  }
-
-  .base {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    background-color: var(--tint);
-
-    [data-thing] > & {
-      mask: var(--icon-mystery-box-base, none) center no-repeat;
-      background:
-        var(--icon-mystery-box-base, none) center no-repeat,
-        var(--tint);
-      background-blend-mode: multiply;
-    }
-
-    .slot[data-thing="box"] > & {
-      inline-size: 1.9375rem;
-      block-size: 2.25rem;
-    }
-
-    .slot[data-thing="key"] > & {
-      inline-size: 2.4375rem;
-      block-size: 2.4375rem;
-      mask-image: var(--icon-mystery-key-base, none);
-      background-image: var(--icon-mystery-key-base, none);
-    }
-
-    .small[data-thing="box"] > & {
-      inline-size: 1.1875rem;
-      block-size: 1.25rem;
-      mask-image: var(--icon-mystery-box-small, none);
-      background-image: var(--icon-mystery-box-small, none);
-    }
-
-    .small[data-thing="key"] > & {
-      inline-size: 1.25rem;
-      block-size: 1.1875rem;
-      mask-image: var(--icon-mystery-key-small, none);
-      background-image: var(--icon-mystery-key-small, none);
-    }
-  }
-
-  .overlay {
-    inline-size: 100%;
-    block-size: 100%;
-
-    .slot[data-thing="box"] > & {
-      background: var(--icon-mystery-box-overlay, none) center no-repeat;
-    }
-
-    .slot[data-thing="key"] > & {
-      background: var(--icon-mystery-key-overlay, none) center no-repeat;
-    }
   }
 
   .held {

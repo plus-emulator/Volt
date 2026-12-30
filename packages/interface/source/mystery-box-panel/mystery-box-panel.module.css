@@ -1,0 +1,55 @@
+@layer components {
+  .dialog {
+    --needed-edge: #bebebe;
+    --needed-top: #d3d3d3;
+    --needed-fill: #e2e2e2;
+
+    position: relative;
+    min-block-size: 15rem;
+
+    & > :last-child {
+      position: absolute;
+      inset-block-start: 12.5rem;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+    }
+  }
+
+  .reward {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.4375rem;
+    display: grid;
+    place-items: center;
+    inline-size: 6.8125rem;
+    block-size: 6.8125rem;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .subtitle {
+    position: absolute;
+    inset-block-start: 2.125rem;
+    inset-inline-start: 7.1875rem;
+    inset-inline-end: 0.5rem;
+  }
+
+  .needed {
+    position: absolute;
+    inset-block-start: 7.6875rem;
+    inset-inline-start: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    inline-size: 19.375rem;
+    block-size: 3.75rem;
+    margin: 0;
+    padding-inline-start: 0.875rem;
+    border: 0.0625rem solid var(--needed-edge);
+    border-radius: var(--radius-inner);
+    background: linear-gradient(var(--needed-top), var(--needed-fill) 0.25rem);
+  }
+}

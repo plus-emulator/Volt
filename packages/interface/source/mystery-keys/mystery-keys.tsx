@@ -2,23 +2,9 @@ import type { Purse } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import { isMysteryColor, MysteryThing } from '../mystery-thing/mystery-thing.tsx';
 import styles from './mystery-keys.module.css';
 import { loadPanelArt } from '../panel-art.ts';
-
-const COLORS = {
-  purple: '#903b62',
-  blue: '#3b6290',
-  green: '#62903b',
-  yellow: '#a2a129',
-  lilac: '#693f8c',
-  orange: '#a56c25',
-  turquoise: '#289aa2',
-  red: '#9a3031',
-} as const;
-
-const UNKNOWN_COLOR = '#000';
-
-const isNamedColor = (color: string): color is keyof typeof COLORS => Object.hasOwn(COLORS, color);
 
 interface MysteryKeysProps {
   readonly purse: Purse;
@@ -32,23 +18,13 @@ interface HeldThingProps {
 
 const HeldThing = (props: HeldThingProps) => {
   const readText = useFirstRoomTexts();
-  const look = () => {
+  const title = () => {
     const color = props.color.toLowerCase();
-    return isNamedColor(color)
-      ? { tint: COLORS[color], title: readText(`mysterybox.tracker.${props.thing}.${color}`) }
-      : { tint: UNKNOWN_COLOR, title: undefined };
+    return isMysteryColor(color) ? readText(`mysterybox.tracker.${props.thing}.${color}`) : undefined;
   };
   return (
-    <span
-      class={props.isSmall ? styles['small'] : styles['slot']}
-      data-thing={props.thing}
-      title={look().title}
-      style={{ '--tint': look().tint }}
-    >
-      <Show when={props.color}>
-        <span class={styles['base']} />
-        <span class={styles['overlay']} />
-      </Show>
+    <span class={props.isSmall ? styles['small'] : styles['slot']} title={title()}>
+      <MysteryThing thing={props.thing} color={props.color} isSmall={props.isSmall} />
     </span>
   );
 };

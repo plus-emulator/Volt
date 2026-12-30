@@ -4,6 +4,7 @@ import type {
   FurnitureContents,
   GateGender,
   MoodLightPreset,
+  MysteryKeys,
   NoteContent,
   OwnedFurniture,
   VideoScreen,
@@ -39,6 +40,8 @@ export interface ContentsControls {
   readonly unpackPet: (furnitureId: number, name: string) => void;
   readonly answerFriendLock: (lock: FriendLockContent, isConfirmed: boolean) => void;
   readonly releaseMysteryBox: () => void;
+  readonly readMysteryKeys: () => MysteryKeys;
+  readonly locateImage: (path: string) => string;
   readonly videoScreen: VideoScreen;
   readonly chooseVideo: (furnitureId: number, videoId: string) => void;
   readonly skipVideo: (furnitureId: number) => void;

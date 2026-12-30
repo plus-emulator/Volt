@@ -1,0 +1,64 @@
+@layer components {
+  .thing {
+    display: grid;
+    place-items: center;
+    inline-size: 2.4375rem;
+    block-size: 2.4375rem;
+    image-rendering: pixelated;
+
+    &[data-small] {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+    }
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .base {
+    --base: var(--icon-mystery-box-base, none);
+
+    inline-size: 1.9375rem;
+    block-size: 2.25rem;
+    mask: var(--base) center no-repeat;
+    background:
+      var(--base) center no-repeat,
+      var(--tint);
+    background-blend-mode: multiply;
+
+    [data-thing="key"] > & {
+      --base: var(--icon-mystery-key-base, none);
+
+      inline-size: 2.4375rem;
+      block-size: 2.4375rem;
+    }
+
+    [data-small][data-thing="box"] > & {
+      --base: var(--icon-mystery-box-small, none);
+
+      inline-size: 1.1875rem;
+      block-size: 1.25rem;
+    }
+
+    [data-small][data-thing="key"] > & {
+      --base: var(--icon-mystery-key-small, none);
+
+      inline-size: 1.25rem;
+      block-size: 1.1875rem;
+    }
+  }
+
+  .overlay {
+    inline-size: 100%;
+    block-size: 100%;
+
+    .thing:not([data-small])[data-thing="box"] > & {
+      background: var(--icon-mystery-box-overlay, none) center no-repeat;
+    }
+
+    .thing:not([data-small])[data-thing="key"] > & {
+      background: var(--icon-mystery-key-overlay, none) center no-repeat;
+    }
+  }
+}
