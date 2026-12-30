@@ -26,6 +26,7 @@
 
   .profile {
     position: relative;
+    z-index: 1;
     flex: none;
     inline-size: 16.5rem;
     box-sizing: border-box;
@@ -35,6 +36,10 @@
   }
 
   .avatar {
+    --middle: 50%;
+    --floor: 6.75rem;
+    --zoom: 0.0625rem;
+
     position: absolute;
     inset: -0.9375rem auto auto -0.1875rem;
     inline-size: 5.625rem;
@@ -44,24 +49,25 @@
 
   .about {
     position: absolute;
-    inset: 1.5625rem auto auto 5.4375rem;
+    inset: 0 auto auto 5.4375rem;
     display: grid;
-    grid-template-rows: 1.75rem 1.0625rem 1.75rem;
+    align-content: center;
+    gap: 0.25rem;
     inline-size: 10rem;
+    block-size: 7.625rem;
 
     & > * {
+      display: -webkit-box;
       overflow: hidden;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
     & small {
-      display: -webkit-box;
       inline-size: 9.8125rem;
       font-size: var(--font-size-dense);
       line-height: 0.875rem;
-      white-space: normal;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
     }
   }
 
@@ -98,7 +104,7 @@
     box-sizing: border-box;
     padding: 0.5rem 0 0 1.4375rem;
     border-block-start: 0.125rem solid var(--color-track-box);
-    background: var(--icon-track-checkmark) no-repeat 0 0.875rem;
+    background: var(--icon-track-checkmark) no-repeat 0 0.5rem;
   }
 
   @media (width < 60rem) {

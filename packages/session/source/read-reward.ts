@@ -10,7 +10,11 @@ const REWARD_READERS: Readonly<Record<number, RewardReader>> = {
   6: ({ amount }) => ({ kind: 'bot', amount }),
   8: ({ amount, code }) => ({ kind: 'currency', pointsType: Number(code), amount }),
   10: ({ amount }) => ({ kind: 'pet', amount }),
-  12: ({ amount }) => ({ kind: 'habbicon', amount }),
+  12: ({ amount, code }) => ({
+    kind: 'habbicon',
+    habbiconId: /^[1-9]\d{0,8}$/.test(code) ? Number(code) : undefined,
+    amount,
+  }),
 };
 
 export const readReward = (sent: SentReward): Reward | undefined => REWARD_READERS[sent.productType]?.(sent);
