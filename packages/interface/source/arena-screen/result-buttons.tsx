@@ -32,13 +32,11 @@ export const ResultButtons = (props: ResultButtonsProps) => {
           <p>
             {readText('snowwar.games_left')} <b class={styles['matchesCount']}>{matchesLeft()}</b>
           </p>
-          <button
-            class={styles['club']}
-            type="button"
-            onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
-          >
-            {readText('snowwar.get_more_games')}
-          </button>
+          <span class={styles['club']}>
+            <LinkButton onPress={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}>
+              {readText('snowwar.get_more_games')}
+            </LinkButton>
+          </span>
         </Show>
       </div>
       <LinkButton onPress={commands.leave}>{readText('snowwar.leave_game')}</LinkButton>

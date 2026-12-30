@@ -205,10 +205,11 @@
 
   .club {
     font-size: 0.8125rem;
-    text-decoration: underline;
 
-    @media (pointer: coarse) {
-      min-block-size: var(--size-control);
+    @media (pointer: fine) {
+      & > button {
+        min-block-size: 0;
+      }
     }
   }
 
