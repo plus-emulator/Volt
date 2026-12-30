@@ -11,6 +11,7 @@ interface ConversationBubbleProps {
   readonly line: ConversationLine;
   readonly speaker: { readonly name: string; readonly figure: string };
   readonly isContinued: boolean;
+  readonly hasContinuation: boolean;
 }
 
 const REFUSAL_MESSAGES: Readonly<Record<MessageRefusal['reason'], string>> = {
@@ -26,7 +27,14 @@ const REFUSAL_MESSAGES: Readonly<Record<MessageRefusal['reason'], string>> = {
 const Message = (props: ConversationBubbleProps) => {
   const isKeptForLater = () => props.line.isSentOffline && !props.line.isWaiting && !props.line.refusal;
   return (
-    <div class={[styles['line'], !props.line.isOwn && styles['friend'], props.isContinued && styles['continued']]}>
+    <div
+      class={[
+        styles['line'],
+        !props.line.isOwn && styles['friend'],
+        props.isContinued && styles['continued'],
+        props.hasContinuation && styles['unfinished'],
+      ]}
+    >
       <span class={styles['face']}>
         <Show when={!props.isContinued}>
           <PlayerFace figure={props.speaker.figure} />
@@ -49,7 +57,9 @@ const Message = (props: ConversationBubbleProps) => {
             </figure>
           </Show>
         </div>
-        <MessageAge sentAt={props.line.sentAt} />
+        <Show when={!props.hasContinuation}>
+          <MessageAge sentAt={props.line.sentAt} />
+        </Show>
         <Show when={isKeptForLater()}>
           <span class={styles['time']}>Offline message sent.</span>
         </Show>

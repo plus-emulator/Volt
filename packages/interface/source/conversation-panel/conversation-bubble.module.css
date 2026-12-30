@@ -83,22 +83,10 @@
     border-start-end-radius: 0;
   }
 
-  .invitation + .line .bubble {
-    padding-block-start: 0.4375rem;
-    border-start-start-radius: var(--radius-field);
-    border-start-end-radius: var(--radius-field);
-  }
-
-  .line:has(+ .continued) {
-    & .bubble {
-      padding-block-end: 0;
-      border-end-start-radius: 0;
-      border-end-end-radius: 0;
-    }
-
-    & .time {
-      display: none;
-    }
+  .unfinished .bubble {
+    padding-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
 
   .invitation {

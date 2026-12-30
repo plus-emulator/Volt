@@ -1,4 +1,4 @@
-import type { Friend, Player } from '@volt/world';
+import type { ConversationLine, Friend, Player } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -14,6 +14,13 @@ interface ConversationLinesProps {
 }
 
 const LIKELY_LINE_HEIGHT = 40;
+const LONGEST_PAUSE = 600_000;
+
+const isContinuing = (line: ConversationLine | undefined, earlier: ConversationLine | undefined): boolean =>
+  line?.kind === 'message' &&
+  earlier?.kind === 'message' &&
+  line.isOwn === earlier.isOwn &&
+  line.sentAt - earlier.sentAt < LONGEST_PAUSE;
 
 const Advice = (props: { readonly isEmpty: boolean; readonly onShown: () => void }) => {
   onSettled(() => props.onShown());
@@ -58,7 +65,8 @@ export const ConversationLines = (props: ConversationLinesProps) => {
               <ConversationBubble
                 line={line}
                 speaker={line.isOwn ? speakers().own : speakers().friend}
-                isContinued={lines()[position - 2]?.isOwn === line.isOwn}
+                isContinued={isContinuing(line, lines()[position - 2])}
+                hasContinuation={isContinuing(lines()[position], line)}
               />
             )}
           </Show>
