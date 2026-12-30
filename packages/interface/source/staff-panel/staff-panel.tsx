@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ChatRecord } from './chat-record.tsx';
 import { PastVisits } from './past-visits.tsx';
@@ -17,6 +18,19 @@ import styles from './staff-panel.module.css';
 interface StaffPanelProps extends StaffPageProps {
   readonly page: StaffPage;
 }
+
+const CHAT_RULES: WindowRules = { size: [480, 565], resize: { width: [150], height: [100] } };
+
+const PAGE_RULES: Readonly<Record<StaffPage['kind'], WindowRules>> = {
+  reports: { size: [585, 273] },
+  report: { size: [750, 650], resize: { height: [390] } },
+  player: { size: [292, 225] },
+  visits: { size: [292, 224], resize: { width: [150], height: [100] } },
+  room: { size: [240, 437] },
+  playerChat: CHAT_RULES,
+  reportChat: CHAT_RULES,
+  roomChat: CHAT_RULES,
+};
 
 type PageOf<Kind> = Extract<StaffPage, { readonly kind: Kind }>;
 
@@ -34,7 +48,7 @@ export const StaffPanel = (props: StaffPanelProps) => {
       isOfKind(props.page, kind) ? props.page : undefined;
   const chatPage = () => pageOf('playerChat')() ?? pageOf('reportChat')() ?? pageOf('roomChat')();
   return (
-    <Panel title="Staff" frame="blue" onClose={desk.close}>
+    <Panel title="Staff" frame="blue" rules={PAGE_RULES[props.page.kind]} onClose={desk.close}>
       <div class={styles['staff']}>
         <div class={styles['buttons']}>
           <PushButton isDisabled={!hasEarlierPage()} onPress={desk.goBack}>
