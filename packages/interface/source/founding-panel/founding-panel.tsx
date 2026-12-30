@@ -57,7 +57,13 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
             }
             onChange={change}
           >
-            <FoundingSummary badgeKit={badgeKit()} draft={draft()} word={word} player={props.player} />
+            <FoundingSummary
+              badgeKit={badgeKit()}
+              draft={draft()}
+              word={word}
+              player={props.player}
+              links={props.links}
+            />
           </GroupForm>
         </Loading>
         <FoundingCommands draft={draft()} stepIndex={stepIndex()} word={word} onChangeStep={setStepIndex} {...props} />
