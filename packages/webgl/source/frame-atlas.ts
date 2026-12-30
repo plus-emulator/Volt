@@ -42,6 +42,7 @@ export class FrameAtlas {
   #pageCount = 1;
   #packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
   #areas = new Map<Frame, PageArea>();
+  #lastRoomAreas = new Map<Frame, PageArea>();
   #waitingShelves = new Map<number, Placement[]>();
   readonly #bandPixels = new Uint32Array(MOST_PIXELS_PER_UPLOAD);
   #texture: WebGLTexture | null = null;
@@ -56,7 +57,7 @@ export class FrameAtlas {
   }
 
   locate(frame: Frame): PageArea | undefined {
-    return this.#areas.get(frame) ?? this.#add(frame);
+    return this.#areas.get(frame) ?? this.#keepFromLastRoom(frame) ?? this.#add(frame);
   }
 
   get isFull(): boolean {
@@ -65,10 +66,6 @@ export class FrameAtlas {
 
   get pageCount(): number {
     return this.#pageCount;
-  }
-
-  get usedPageCount(): number {
-    return this.#packer.usedPageCount;
   }
 
   restart(pageCount: number): void {
@@ -81,7 +78,13 @@ export class FrameAtlas {
     this.#pageCount = nextPageCount;
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
+    this.#lastRoomAreas = new Map();
     this.#waitingShelves = new Map();
+  }
+
+  changeRoom(): void {
+    this.#lastRoomAreas = this.#areas;
+    this.#areas = new Map();
   }
 
   get hasWaitingFrames(): boolean {
@@ -98,6 +101,12 @@ export class FrameAtlas {
       if (finishedAt + lastUploadTime > deadline) return;
       startedAt = finishedAt;
     }
+  }
+
+  #keepFromLastRoom(frame: Frame): PageArea | undefined {
+    const area = this.#lastRoomAreas.get(frame);
+    if (area) this.#areas.set(frame, area);
+    return area;
   }
 
   #add(frame: Frame): PageArea | undefined {

@@ -23,10 +23,6 @@ export class ShelfPacker {
     this.#usedHeights = Array.from({ length: pageCount }, () => 0);
   }
 
-  get usedPageCount(): number {
-    return this.#usedHeights.filter((usedHeight) => usedHeight > 0).length;
-  }
-
   pack(width: number, height: number): PageArea | undefined {
     const shelfHeight = Math.min(this.#pageSize, Math.ceil(height / SHELF_STEP) * SHELF_STEP);
     const shelf = this.#findShelf(width, shelfHeight) ?? this.#addShelf(shelfHeight);

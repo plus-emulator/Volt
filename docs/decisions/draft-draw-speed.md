@@ -31,3 +31,11 @@ The frames of each asset name are listed once per bundle, in a weak map keyed by
 ## The atlas clears a new texture itself
 
 Firefox fills a texture with zeros before the first upload that covers only part of it, and warns that this may be slow. For the atlas that is 4 MB for each page. The atlas now clears each page of a new texture through a framebuffer, which the graphics card does, and Firefox no longer warns. The draw list texture uploads its whole height when it grows, for the same reason. Other browsers already clear a texture when they make it, so the clear costs them one more pass over the pages, only when the atlas grows.
+
+## The atlas keeps the frames of the last room
+
+Decision 0039 kept the atlas texture between rooms, but a room change emptied its places, so the next room uploaded all its frames again. Now a room change keeps the places of the last room's frames. When the next room shows the same frame, it takes the old place and uploads nothing. Frames that the next room does not show lose their place at the change after it, so the atlas holds the frames of two rooms at most, as the art cache does. Their space stays used until the atlas is full; then it starts again at the same size with the frames the room shows, as before.
+
+The atlas no longer shrinks at a room change, because its pages hold kept frames. It still never passes 16 pages.
+
+In the benchmark's room changes, a room shares about a quarter of its frame pixels with the room before: uploads fell from 1,389 kB to 1,060 kB per change. Frames from two rooms back are new objects in almost every case, because the art cache has decoded them again, so keeping more rooms would save almost nothing.
