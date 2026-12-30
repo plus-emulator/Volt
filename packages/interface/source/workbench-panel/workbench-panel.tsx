@@ -3,6 +3,7 @@ import { Loading, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { createWorkshop } from './create-workshop.ts';
@@ -67,10 +68,12 @@ const Workbench = (props: WorkbenchPanelProps) => {
   );
 };
 
+const WORKBENCH_RULES: WindowRules = { size: [543, 407], margins: [36, 3, 3] };
+
 export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
   loadPanelArt('crafting');
   return (
-    <Panel title="Crafting table" frame="teal" onClose={props.controls.contents.contents.close}>
+    <Panel title="Crafting table" frame="teal" rules={WORKBENCH_RULES} onClose={props.controls.contents.contents.close}>
       <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
         <Workbench workbench={props.workbench} controls={props.controls} />
       </Loading>

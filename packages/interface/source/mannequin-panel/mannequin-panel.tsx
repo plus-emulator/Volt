@@ -6,9 +6,12 @@ import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
+
+const MANNEQUIN_RULES: WindowRules = { size: [388, 220], margins: [36, 3, 3] };
 
 export const MannequinPanel = (props: LivePanelProps) => {
   loadPanelArt('mannequin');
@@ -24,7 +27,7 @@ export const MannequinPanel = (props: LivePanelProps) => {
     props.onClose();
   };
   return (
-    <Panel title="Mannequin" onClose={props.onClose}>
+    <Panel title="Mannequin" rules={MANNEQUIN_RULES} onClose={props.onClose}>
       <div class={styles['outfit']}>
         <span class={styles['mannequin']}>
           <Loading>
