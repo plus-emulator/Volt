@@ -10,33 +10,33 @@ import styles from './navigator-alert.module.css';
 interface NavigatorAlertProps {
   readonly title: string;
   readonly text: string;
-  readonly offer?: string | undefined;
-  readonly onOpenOffer?: () => void;
+  readonly clubLine?: string | undefined;
+  readonly onOpenClub?: () => void;
   readonly onClose: () => void;
 }
 
 const ALERT_RULES: WindowRules = { size: [193, 157] };
-const OFFER_RULES: WindowRules = { size: [224, 182] };
+const CLUB_RULES: WindowRules = { size: [224, 182] };
 
 export const NavigatorAlert = (props: NavigatorAlertProps) => {
   loadPanelArt('navigator');
   const readText = useWindowTexts();
   return (
-    <div class={styles['place']} data-has-offer={props.offer ? '' : undefined}>
-      <Panel title={props.title} rules={props.offer ? OFFER_RULES : ALERT_RULES} onClose={props.onClose}>
+    <div class={styles['place']} data-has-club-line={props.clubLine ? '' : undefined}>
+      <Panel title={props.title} rules={props.clubLine ? CLUB_RULES : ALERT_RULES} onClose={props.onClose}>
         <div class={styles['alert']} role="alert">
           <p class={styles['text']}>{props.text}</p>
-          <Show when={props.offer}>
+          <Show when={props.clubLine}>
             <button
-              class={styles['offer']}
+              class={styles['club']}
               type="button"
               onClick={() => {
                 props.onClose();
-                props.onOpenOffer?.();
+                props.onOpenClub?.();
               }}
             >
               <ArtIcon name="room-limit-club" title="" />
-              <span class={styles['offerText']}>{props.offer}</span>
+              <span class={styles['clubText']}>{props.clubLine}</span>
             </button>
           </Show>
           <div class={styles['answer']}>

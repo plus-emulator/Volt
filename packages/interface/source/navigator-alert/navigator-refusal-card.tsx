@@ -1,6 +1,6 @@
 import type { NavigatorRefusal } from '@volt/world';
 import { followSource } from '../follow-source.ts';
-import { NavigatorAlert } from '../navigator-alert/navigator-alert.tsx';
+import { NavigatorAlert } from './navigator-alert.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -23,8 +23,8 @@ export const NavigatorRefusalCard = (props: NavigatorRefusalCardProps) => {
           ? readText('navigator.createroom.limitreached', { limit: mostRooms() })
           : readText('navigator.favouritesfull.body')
       }
-      offer={isRoomLimit() && !isClubMember() ? readText('navigator.createroom.vippromo') : undefined}
-      onOpenOffer={openClub}
+      clubLine={isRoomLimit() && !isClubMember() ? readText('navigator.createroom.vippromo') : undefined}
+      onOpenClub={openClub}
       onClose={navigator.forgetRefusal}
     />
   );

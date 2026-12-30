@@ -1,7 +1,7 @@
 import type { NavigatorRefusal, RoomListing, RoomVisit } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { NavigatorRefusalCard } from './navigator-refusal-card.tsx';
+import { NavigatorRefusalCard } from '../navigator-alert/navigator-refusal-card.tsx';
 import { PasswordPanel } from './password-panel.tsx';
 import { RefusalCard } from './refusal-card.tsx';
 import { RingPanel } from './ring-panel.tsx';

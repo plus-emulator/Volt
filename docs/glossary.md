@@ -20,6 +20,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | room summary    | What a window tells about the room a player is in  | room info          |
 | extent          | How much of a section the hotel lists              | action             |
 | saved search    | A room search a player keeps                       | quick link         |
+| pane            | The side of the navigator with the saved searches  | sidebar, left pane |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |

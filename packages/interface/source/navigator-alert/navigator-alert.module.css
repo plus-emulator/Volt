@@ -11,7 +11,7 @@
 
     display: contents;
 
-    &[data-has-offer] {
+    &[data-has-club-line] {
       --alert-text-start: 0.75rem;
       --alert-text-width: 11.375rem;
       --alert-text-top: 0.375rem;
@@ -38,7 +38,7 @@
     overflow-wrap: anywhere;
   }
 
-  .offer {
+  .club {
     position: absolute;
     inset-block-start: 4.1875rem;
     inset-inline-start: calc(var(--alert-text-start) - 0.125rem);
@@ -49,7 +49,7 @@
     text-align: start;
   }
 
-  .offerText {
+  .clubText {
     padding-block-start: 0.25rem;
   }
 
