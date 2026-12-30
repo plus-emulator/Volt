@@ -14,8 +14,8 @@ const ENDLESS: Point = { x: Number.POSITIVE_INFINITY, y: Number.POSITIVE_INFINIT
 const UNLIMITED = { least: { x: Number.NEGATIVE_INFINITY, y: Number.NEGATIVE_INFINITY }, most: ENDLESS };
 
 const limit = (point: Point, { least, most }: Omit<Hold, 'grip'>): Point => ({
-  x: Math.min(Math.max(point.x, least.x), most.x),
-  y: Math.min(Math.max(point.y, least.y), most.y),
+  x: Math.max(Math.min(point.x, most.x), least.x),
+  y: Math.max(Math.min(point.y, most.y), least.y),
 });
 
 export const createShift = (
