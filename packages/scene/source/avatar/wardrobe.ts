@@ -57,7 +57,10 @@ export class Wardrobe {
   }
 
   dress({ carriedItemId, figure, signNumber }: EquippedFigure): readonly FigurePart[] {
-    const garments = figure.split('.').map((garment) => this.#findGarment(garment));
+    const garmentsByType = new Map(figure.split('.').map((garment) => [garment.split('-', 1)[0] ?? '', garment]));
+    const garments = [...garmentsByType]
+      .filter(([type]) => Object.hasOwn(this.#palettes, type))
+      .map(([, garment]) => this.#findGarment(garment));
     const hiddenTypes = new Set(garments.flatMap(({ hiddenTypes: types }) => types));
     return [
       ...garments.flatMap(({ parts }) => parts).filter(({ type }) => !hiddenTypes.has(type)),
