@@ -29,12 +29,17 @@ const SUBJECTS = [
   },
 ] as const;
 
+const WIRED_MENU_LINK = /^(?:event:)?wiredmenu\//;
+
 interface ChestGuideProps {
   readonly links: LinkControls;
 }
 
 export const ChestGuide = (props: ChestGuideProps) => {
   const readText = useWindowTexts();
+  const follow = (link: string): void => {
+    if (WIRED_MENU_LINK.test(link)) props.links.follow(link);
+  };
   return (
     <HelpBubble label={readText('wiredchests.lock_info.title')}>
       <div class={styles['rules']}>
@@ -46,7 +51,7 @@ export const ChestGuide = (props: ChestGuideProps) => {
               <For each={rules}>
                 {(rule) => (
                   <p>
-                    <StyledText name={rule} onFollow={props.links.follow} />
+                    <StyledText name={rule} onFollow={follow} />
                   </p>
                 )}
               </For>
