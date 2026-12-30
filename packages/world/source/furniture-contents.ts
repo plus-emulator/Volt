@@ -65,6 +65,12 @@ interface MysteryBoxContent {
   readonly furnitureId: number;
 }
 
+interface MysteryPrizeContent {
+  readonly kind: 'mysteryPrize';
+  readonly furnitureId: number;
+  readonly product: OpenedGiftContent['product'];
+}
+
 export interface PetPackageContent {
   readonly kind: 'petPackage';
   readonly furnitureId: number;
@@ -103,6 +109,7 @@ export type FurnitureContent =
   | OpenedGiftContent
   | FriendLockContent
   | MysteryBoxContent
+  | MysteryPrizeContent
   | PetPackageContent
   | WorkbenchContent
   | LiveContent;

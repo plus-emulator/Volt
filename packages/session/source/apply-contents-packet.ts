@@ -85,11 +85,8 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   },
   mysteryPrizeWon: (contents, { productKind, typeId }) =>
     contents.show({
-      kind: 'openedGift',
+      kind: 'mysteryPrize',
       furnitureId: UNKNOWN_FURNITURE,
-      senderName: '',
-      senderFigure: '',
       product: { kind: readProductKind(productKind), typeId },
-      isInRoom: false,
     }),
 });

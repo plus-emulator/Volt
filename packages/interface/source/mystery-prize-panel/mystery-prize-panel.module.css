@@ -1,0 +1,27 @@
+@layer components {
+  .prize {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem 0 0.75rem;
+
+    & > p {
+      margin: 0;
+    }
+
+    & > :last-child {
+      margin-block: 0.75rem;
+    }
+  }
+
+  .star {
+    display: grid;
+    place-items: center;
+    min-inline-size: 6.8125rem;
+    min-block-size: 6.8125rem;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+}

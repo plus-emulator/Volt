@@ -304,7 +304,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | membership      | The time for which a player is in the club         | subscription       |
 | payday          | The day the club pays some spent credits back      | kickback           |
 | recycler        | Turns furniture into a box with a prize            | ecotron            |
-| prize           | What a recycler box can hold                       | reward             |
+| prize           | What a recycler box or a mystery box can hold      | reward             |
 | prize level     | The prizes that share one chance                   | tier               |
 | room event      | A paid notice that something happens in a room     | room ad, promotion |
 | rating          | How many thumbs up a room got                      | score              |
