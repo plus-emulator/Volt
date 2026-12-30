@@ -26,4 +26,4 @@ Controls are 24 pixels high for a mouse, as in the official client, and 44 pixel
 
 ## Cards use the pixel font of the official client
 
-`pack:skin` also builds the Volter fonts of the bundle, a hard face for dark text and a soft face for light text. [The font record](draft-volter-font.md) says how. The browser loads a face when the first text in it appears. The skin sets the font only for a mouse, because its 9 pixel letters are too small for a finger. Without the skin a card uses the font of the interface.
+`pack:skin` also builds the Volter fonts of the bundle, a hard face for dark text and a soft face for light text. [The font record](0092-volter-font.md) says how. The browser loads a face when the first text in it appears. The skin sets the font only for a mouse, because its 9 pixel letters are too small for a finger. Without the skin a card uses the font of the interface.

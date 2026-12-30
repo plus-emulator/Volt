@@ -53,22 +53,22 @@ Most of the first two costs is `window-parts`, which the first window of a sessi
 
 These costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
 
-A staff player loads the same as a plain player.
+The staff toolbar count needs no panel script. Opening the staff tools can load extra files.
 
-## Panel packets load with the first panel
+## Panel commands and packets share one download
 
-182 of the 404 packets matter only to an open panel. `panelPackets` in the packet schema lists them. Their readers and appliers are one lazy script, which saves 11 KB in the first room.
+The packet schema lists the incoming packets that only open panels need in `panelPackets`. The client loads their readers, the code that applies them and the commands for those panels in one script.
 
-The contents, room settings, profile, shop, inventory, trade, SnowStorm and staff commands start that download together with their request. For the other panels, such as groups, forums, progress, pets and Wired, the first answer starts it. That costs one round trip to the hotel, once per session. Some of their commands also run at sign-in, so they must not start the download.
+The toolbar can start the download when the pointer enters a button, before the player clicks it. The first command or incoming panel packet also starts the download if necessary. A profile request goes straight to the hotel so the script and the answer can travel together.
 
 While the script loads, the room goes on. Movement, chat and furniture are applied at once. Only these wait, in the order in which they arrived:
 
-- Panel packets.
+- Commands from the panel script and incoming panel packets.
 - The few hotel packets that change what a panel packet listed. `CHANGES_TO_PANELS` in `packet-intake.ts` names them. If `inventoryOutdated` overtook the `inventoryListed` before it, the inventory would stay out of date.
 
 A room packet can still overtake a panel packet about the same thing. A player opens a note, and before the script is there somebody removes the note or the player leaves the room. In the old order the window would open and close again. So the client remembers which furniture and which room went away during the wait. It drops a waiting packet about the contents of furniture or about Wired when its furniture or its room went away after it arrived.
 
-When the download fails, the waiting panel packets are lost. The player is asked once to open the window again, and the error is reported once. The next panel packet tries the download again. A new request from a panel may report a new failure.
+If the download fails, the client discards the waiting panel commands and panel packets. It still applies the waiting hotel packets. The client asks the player to reopen the window. A new request retries the download without replaying old commands.
 
 A packet that arrives at sign-in or when a player enters a plain room does not belong in the list. The parts of group badges do not either, because group furniture needs them.
 
