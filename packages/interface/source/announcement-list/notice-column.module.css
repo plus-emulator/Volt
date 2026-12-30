@@ -13,15 +13,25 @@
     max-inline-size: min(20rem, 100% - 2rem);
     pointer-events: none;
 
-    @media (width >= 60rem) and (height >= 30rem) {
-      @supports (inset-block-start: anchor(end)) {
-        position-anchor: --purse-column;
-        inset-block-start: calc(anchor(end) + 0.25rem);
-      }
-    }
-
     @media (width < 60rem) or (height < 30rem) {
       inset-block-start: calc(var(--edge-top) + var(--size-bar-above, 0rem) + 0.25rem);
+    }
+
+    @supports (inset-block-start: anchor(end)) {
+      position-anchor: --purse-column;
+      inset-block-start: max(
+        calc(anchor(end) + 0.25rem),
+        calc(var(--edge-top) + var(--size-bar-above, 0rem) + 0.25rem)
+      );
+    }
+
+    @media (width < 48rem) {
+      inset-block: calc(var(--edge-top) + var(--size-bar-above, 0rem) + 0.25rem) calc(var(--edge-bottom) + 4.25rem);
+      align-content: end;
+
+      & > [data-departure] {
+        align-items: end;
+      }
     }
   }
 }
