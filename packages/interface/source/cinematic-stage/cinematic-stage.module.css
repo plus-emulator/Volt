@@ -1,11 +1,12 @@
 @layer components {
   .stage {
     --size-cinema-bar: 12vb;
+    --cinema-hud: calc(env(safe-area-inset-top) + var(--size-purse, 0rem));
     --cinema-text: #fff;
   }
 
   .directed {
-    --edge-top: calc(var(--size-cinema-bar) + 0.5rem);
+    --edge-top: calc(var(--size-cinema-bar) + var(--cinema-hud) + 0.5rem);
   }
 
   .bar {
@@ -35,6 +36,7 @@
   .top {
     --hidden-shift: -100%;
 
+    padding-block-start: var(--cinema-hud);
     inset-block-start: 0;
     translate: 0 -100%;
   }
