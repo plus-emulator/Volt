@@ -1,16 +1,16 @@
 import type { Announcement } from '@volt/world';
-import { createMemo, Loading } from 'solid-js';
-import { PlayerFace } from '../player-face/player-face.tsx';
+import { createMemo, Loading, Show } from 'solid-js';
 import type { NoticeContent, NoticeSources } from './describe-notice.ts';
+import { FriendNotice } from './friend-notice.tsx';
 import { NoticeBox, type NoticeDescription } from './notice-box.tsx';
+import type { NoticePlaceProps } from './notice-place.tsx';
 
 type PlainNotice = Extract<Announcement, { readonly kind: 'notice' }>;
 
 export type ShownNotice = NoticeContent | PlainNotice;
 
-interface AnnouncementNoticeProps extends NoticeSources {
+interface AnnouncementNoticeProps extends NoticeSources, NoticePlaceProps {
   readonly notice: ShownNotice;
-  readonly onFade: () => void;
 }
 
 const readNotice = ({ imageUrl, onPress, text }: PlainNotice): NoticeDescription => ({
@@ -30,7 +30,19 @@ export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
   );
   return (
     <Loading>
-      <NoticeBox notice={notice()} showFace={(figure) => <PlayerFace figure={figure} />} onFade={props.onFade} />
+      <Show
+        when={notice().figure}
+        fallback={<NoticeBox notice={notice()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />}
+      >
+        {(figure) => (
+          <FriendNotice
+            message={notice().message}
+            figure={figure()}
+            isCrowdedOut={props.isCrowdedOut}
+            onFade={props.onFade}
+          />
+        )}
+      </Show>
     </Loading>
   );
 };

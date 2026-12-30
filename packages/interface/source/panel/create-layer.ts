@@ -1,12 +1,6 @@
 import { type Accessor, createEffect, createMemo, createSignal, untrack, useContext } from 'solid-js';
+import { claimHighestLayer, raiseLayer } from './layers.ts';
 import { PanelCall } from './panel-call.ts';
-
-let highestLayer = 0;
-
-const claimHighestLayer = (): number => {
-  highestLayer += 1;
-  return highestLayer;
-};
 
 export const createLayer = (panel: Accessor<HTMLElement | undefined>) => {
   const call = createMemo(useContext(PanelCall));
@@ -22,7 +16,7 @@ export const createLayer = (panel: Accessor<HTMLElement | undefined>) => {
   return {
     layer,
     raise: (): void => {
-      if (layer() !== highestLayer) setLayer(claimHighestLayer());
+      setLayer(raiseLayer);
     },
   };
 };

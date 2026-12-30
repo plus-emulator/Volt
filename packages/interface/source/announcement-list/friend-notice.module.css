@@ -1,0 +1,55 @@
+@layer components {
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.125rem auto;
+    box-sizing: border-box;
+    min-block-size: 2.125rem;
+    margin-block: 0.75rem 0.875rem;
+    margin-inline-end: 2.875rem;
+    border-radius: 0.4375rem 0 0 0.4375rem;
+    background:
+      var(--icon-online-start, linear-gradient(#2e2d2c 0 0)) 0 0 / 0.4375rem 100% no-repeat,
+      var(--icon-online-middle, linear-gradient(#2e2d2c 0 0)) 0.4375rem 0 / calc(100% - 0.4375rem) 100% no-repeat;
+    color: var(--color-text-on-dark);
+    image-rendering: pixelated;
+
+    @media (pointer: coarse) {
+      grid-template-columns: var(--size-control) auto;
+      min-block-size: var(--size-control);
+    }
+  }
+
+  .swipe {
+    background: var(--icon-online-arrow, linear-gradient(transparent 0 0)) center / 0.375rem 0.5rem no-repeat;
+  }
+
+  .message {
+    padding-inline-end: 1.75rem;
+    font: 0.875rem var(--font-interface);
+    white-space: nowrap;
+  }
+
+  .face {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: -2.875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.3125rem;
+    block-size: 3.3125rem;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: #30452a;
+    overflow: hidden;
+    image-rendering: pixelated;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background:
+        var(--icon-online-ring, radial-gradient(transparent 62%, #2f8a2f 63% 70%, #000 71%)) center / 100% no-repeat;
+      content: "";
+    }
+  }
+}

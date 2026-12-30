@@ -1,0 +1,54 @@
+@layer components {
+  .place {
+    --fade: 1s;
+
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr;
+    justify-items: end;
+    margin-block-end: 0.25rem;
+    transition:
+      grid-template-rows 0.22s ease-out,
+      margin-block-end 0.22s ease-out;
+
+    &:has([data-look="friend"]) {
+      --fade: 0.8s;
+    }
+
+    &[data-departure] {
+      grid-template-rows: 0fr;
+      margin-block-end: 0;
+    }
+  }
+
+  .slot {
+    min-block-size: 0;
+    pointer-events: auto;
+    transition: opacity var(--fade) linear;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    .place[data-departure] > & {
+      animation: fade var(--fade) linear forwards;
+      pointer-events: none;
+    }
+
+    .place[data-departure="swiped"] > & {
+      animation: swipe 0.3s linear forwards;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes swipe {
+    to {
+      translate: 21.25rem;
+    }
+  }
+}

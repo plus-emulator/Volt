@@ -1,24 +1,23 @@
 @layer components {
-  .notices {
+  .column {
     position: absolute;
-    inset-block-start: calc(var(--edge-top) + 7rem);
-    inset-inline-end: calc(var(--edge-end) + 1rem);
+    inset-block: calc(var(--edge-top) + 7rem) 0;
+    inset-inline-end: calc(var(--edge-end) + 0.3125rem);
     display: grid;
-    gap: 0.5rem;
+    align-content: start;
     justify-items: end;
     max-inline-size: min(20rem, 100% - 2rem);
-    z-index: 0;
     pointer-events: none;
 
     @media (width >= 60rem) and (height >= 30rem) {
       @supports (inset-block-start: anchor(end)) {
         position-anchor: --purse-column;
-        inset-block-start: calc(anchor(end) + 0.5rem);
+        inset-block-start: calc(anchor(end) + 0.25rem);
       }
     }
 
     @media (width < 60rem) or (height < 30rem) {
-      inset-block-start: calc(var(--edge-top) + 0.5rem);
+      inset-block-start: calc(var(--edge-top) + 0.25rem);
     }
   }
 }
