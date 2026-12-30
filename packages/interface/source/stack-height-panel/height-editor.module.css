@@ -1,0 +1,43 @@
+@layer components {
+  .editor {
+    display: grid;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 19.875rem;
+    max-inline-size: 100%;
+    padding: 0.5rem 0.625rem 0.75rem;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .height {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 0.4375rem;
+  }
+
+  .nudges {
+    display: grid;
+    gap: 0.125rem;
+
+    & > button {
+      min-inline-size: 0;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  .places {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-start: 0.4375rem;
+
+    & > button {
+      min-inline-size: 5.5rem;
+      min-block-size: 1.8125rem;
+    }
+  }
+}
