@@ -28,10 +28,11 @@ interface FriendsPanelProps {
 const OPEN_RULES: WindowRules = {
   size: [230, 350],
   place: [110, 50],
+  margins: [25, 1, 6],
   resize: { width: [220], height: [197] },
 };
 
-const REQUESTS_RULES: WindowRules = { ...OPEN_RULES, resize: { width: [220], height: [215] } };
+const REQUESTS_RULES: WindowRules = { ...OPEN_RULES, size: [230, 368], resize: { width: [220], height: [215] } };
 
 const FOLDED_RULES: WindowRules = { size: [230, 'auto'], place: [110, 50] };
 
