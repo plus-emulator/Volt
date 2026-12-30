@@ -20,7 +20,7 @@ The official client draws a blocked avatar with the same stand-in, in grey inste
 
 When more avatars wait for their first pose than an update allows, the update chooses those nearest to the room's entry tile. A player who enters a room appears at the door, so their own avatar is almost always among the first. The cast keeps the three chosen avatars in one array that it reuses, so the choice allocates nothing per frame.
 
-The scene does not know the player's own avatar. The smallest way to tell it is one method on the room scene that passes the account id function, which the room canvas already receives in `keepInView`, on to the cast. The room scene belongs to another worker at the moment, so that step waits.
+The player's own avatar comes before all others. The scene learns it from a function that returns the player's account id, which the room stage gives to the room view, the room canvas and the room scene when it creates them. The scene passes it on to the cast with its change callback, in one object, because a constructor takes at most three parameters. The scene still knows nothing of the interface: it gets a number.
 
 ## Poses are found without a key string
 

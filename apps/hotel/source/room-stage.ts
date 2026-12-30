@@ -62,7 +62,7 @@ export interface RoomStage extends InterfaceRequests {
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
   const { art, inventory, player, preferences, room, session, wiredRoom } = sources;
-  const { roomCanvas, ...viewing } = createRoomView(room, art);
+  const { roomCanvas, ...viewing } = createRoomView(room, art, () => player.details?.id ?? NO_PLAYER);
   const { scene } = roomCanvas;
   dressRoom(roomCanvas, { art, player, room, wiredRoom });
   roomCanvas.keepInView(() =>

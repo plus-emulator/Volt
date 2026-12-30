@@ -1,5 +1,5 @@
 import type { FloorFurniture, FurnitureReference, MoodLightPreset, Room, RoomChange, Tile } from '@volt/world';
-import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
+import { type AvatarArtSource, AvatarCast, type CastCallbacks } from './avatar/avatar-cast.ts';
 import { CompanionCarrier } from './avatar/companion-carrier.ts';
 import type { DarkArea } from './dark-area.ts';
 import { type Dresser, Dressers } from './dressers.ts';
@@ -68,11 +68,11 @@ export class RoomScene {
   #pointedOwner: SpriteOwner | undefined;
   #isStale = false;
 
-  constructor(room: Room, artSource: ArtSource, onChange: () => void) {
+  constructor(room: Room, artSource: ArtSource, callbacks: CastCallbacks) {
     this.#room = room;
     this.#light = new RoomLight(room, () => this.#furnishings.backdrop);
     this.#artSource = artSource;
-    this.#onChange = onChange;
+    this.#onChange = callbacks.onChange;
     this.tileMarks = new TileMarks(artSource.loadRareMarks, () => this.#refresh());
     this.#furnishings = new Furnishings({
       room,
@@ -94,7 +94,7 @@ export class RoomScene {
     this.floorCarrier = new FloorCarrier(room, this.#furnishings.floor);
     this.wallCarrier = new WallCarrier(room, this.#furnishings.wall);
     this.#scenery = new WindowScenery(room, artSource.loadLandscape, () => this.#refresh());
-    this.#avatars = new AvatarCast(room, artSource, onChange);
+    this.#avatars = new AvatarCast(room, artSource, callbacks);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();

@@ -23,6 +23,11 @@ export interface AvatarArtSource {
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
 }
 
+export interface CastCallbacks {
+  readonly onChange: () => void;
+  readonly findPlayer?: (() => number) | undefined;
+}
+
 export interface CastMember {
   readonly roomIndex: number;
   readonly position: Position;
@@ -32,6 +37,8 @@ export interface CastMember {
 type Actor = AvatarActor | PetActor;
 
 const FADED_OPACITY = 0.5;
+const NO_PLAYER = 0;
+const OWN_AVATAR_RANK = -1;
 const STAND_IN_FIGURE: EquippedFigure = { figure: BARE_BODY, carriedItemId: 0, signNumber: undefined };
 const FIRST_POSES_PER_UPDATE = 3;
 
@@ -57,10 +64,16 @@ export class AvatarCast {
   readonly #firstPoses: Actor[] = [];
   #marks: AvatarMarks = new Map();
   #standIn: FigureArt | undefined;
+  readonly #findPlayer: () => number;
   #preview: Avatar | undefined;
 
-  constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
+  constructor(
+    room: Room,
+    artSource: AvatarArtSource,
+    { findPlayer = (): number => NO_PLAYER, onChange }: CastCallbacks,
+  ) {
     this.#room = room;
+    this.#findPlayer = findPlayer;
     this.#artSource = artSource;
     this.#onChange = onChange;
     void this.#loadMarks();
@@ -112,9 +125,9 @@ export class AvatarCast {
     chosen.length = 0;
     for (const actor of this.#actors.values()) {
       if (!actor.hasUnshownArt || actor.nextChangeAt > now) continue;
-      const distance = this.#measureDoorDistance(actor);
+      const rank = this.#rankFirstPose(actor);
       let place = chosen.length;
-      for (let before = chosen[place - 1]; before && distance < this.#measureDoorDistance(before); ) {
+      for (let before = chosen[place - 1]; before && rank < this.#rankFirstPose(before); ) {
         chosen[place] = before;
         place -= 1;
         before = chosen[place - 1];
@@ -124,7 +137,8 @@ export class AvatarCast {
     }
   }
 
-  #measureDoorDistance({ position }: Actor): number {
+  #rankFirstPose({ avatar, position }: Actor): number {
+    if (avatar.kind === 'player' && avatar.accountId === this.#findPlayer()) return OWN_AVATAR_RANK;
     const door = this.#room.entryTile;
     return door ? (position.x - door.x) ** 2 + (position.y - door.y) ** 2 : 0;
   }
