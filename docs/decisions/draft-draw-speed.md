@@ -22,9 +22,9 @@ When more avatars wait for their first pose than an update allows, the update ch
 
 The player's own avatar comes before all others. The scene learns it from a function that returns the player's account id, which the room stage gives to the room view, the room canvas and the room scene when it creates them. The scene passes it on to the cast with its change callback, in one object, because a constructor takes at most three parameters. The scene still knows nothing of the interface: it gets a number.
 
-## Poses are found without a key string
+## Poses are found by one key string
 
-A figure keeps its composed poses. It used to find them by a string made from every field of the pose, built again for each pose, also when the pose was known: 48 kB per room change. Now it finds them by a number mixed from the same fields, and compares the fields of the poses with that number. A known pose allocates nothing.
+A figure keeps its composed poses and finds them by a string made from every field of the pose. That string was joined from arrays built for each pose, also when the pose was known: 48 kB per room change. Now it is written field by field into one string. A number mixed from the fields, with a comparison of the fields, allocated nothing, but cost 0.4 KB of the first room's script, which is worth more than the garbage it saved.
 
 The frames of each asset name are listed once per bundle, in a weak map keyed by the bundle's assets. A pose asks the list instead of building one name for each frame. The list lives as long as the bundle and holds at most one entry per name the bundle can make.
 

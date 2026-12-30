@@ -6,7 +6,6 @@ import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { recolorFigure, SILHOUETTE } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
-import { FigurePoseCache } from './figure-pose-cache.ts';
 import { findFrameAsset, findFrameAssets } from './frame-assets.ts';
 import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
@@ -107,13 +106,24 @@ const nameAsset = (posedPart: PartPlacement, artCode: string): string => {
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
 };
 
+const MOST_POSES = 256;
+
+const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string => {
+  let description = `${posture},${bodyDirection},${headDirection},${effect?.name},${isSilhouette}`;
+  for (const { artCode, frameNumber, isHidden, partId, replacedParts, shiftX, shiftY, turn } of Object.values(body)) {
+    description += `|${artCode},${frameNumber},${shiftX},${shiftY},${turn},${isHidden},${partId}`;
+    for (const replacedPart of replacedParts.values()) description += `,${replacedPart}`;
+  }
+  return description;
+};
+
 export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
 
 export class FigureArt {
   readonly #parts: readonly FigurePart[];
   readonly #partsByType: ReadonlyMap<string, readonly FigurePart[]>;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
-  readonly #posedFigures = new FigurePoseCache((pose) => this.#compose(pose));
+  readonly #posedFigures = new Map<string, PosedFigure>();
 
   constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
@@ -127,7 +137,13 @@ export class FigureArt {
   }
 
   pose(pose: FigurePose): PosedFigure {
-    return this.#posedFigures.find(pose);
+    const description = describePose(pose);
+    const knownFigure = this.#posedFigures.get(description);
+    if (knownFigure) return knownFigure;
+    const figure = this.#compose(pose);
+    if (this.#posedFigures.size >= MOST_POSES) this.#posedFigures.clear();
+    this.#posedFigures.set(description, figure);
+    return figure;
   }
 
   portray(direction = PORTRAIT_DIRECTION): FigurePortrait | undefined {
