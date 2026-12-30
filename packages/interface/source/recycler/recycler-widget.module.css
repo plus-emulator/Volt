@@ -32,6 +32,10 @@
       block-size: 7.1875rem;
     }
 
+    & > :last-child {
+      margin-inline-start: -0.0625rem;
+    }
+
     &[data-name="slots"] {
       inset-inline-start: 1rem;
 
@@ -82,7 +86,12 @@
 
   .indicator {
     inset: 5.3125rem auto auto 13.4375rem;
+    display: grid;
     pointer-events: none;
+
+    & > :first-child {
+      margin: 1.5rem 0 0 0.875rem;
+    }
 
     & > :nth-child(n + 2) {
       position: absolute;
@@ -131,6 +140,50 @@
 
     100% {
       rotate: 84deg;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .widget {
+      block-size: 13.5rem;
+    }
+
+    .container[data-name="slots"] {
+      inset-inline-start: 0;
+
+      & > :nth-child(2) {
+        inline-size: 12.4375rem;
+        block-size: 8.125rem;
+      }
+    }
+
+    .container[data-name="indicator"] {
+      inset-inline-start: 14.6875rem;
+    }
+
+    .indicator {
+      inset-inline-start: 14.75rem;
+    }
+
+    .slots {
+      inset-inline-start: 1.3125rem;
+      grid-template-columns: repeat(4, 2.75rem);
+      grid-auto-rows: 2.75rem;
+    }
+
+    .slot {
+      place-items: center;
+    }
+
+    .take {
+      place-self: stretch;
+    }
+
+    .abort {
+      inset: 10.1563rem auto auto 15.8438rem;
+      inline-size: 5.5rem;
+      block-size: 2.75rem;
+      white-space: nowrap;
     }
   }
 }
