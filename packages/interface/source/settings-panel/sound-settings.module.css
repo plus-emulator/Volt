@@ -1,0 +1,74 @@
+@layer components {
+  .subject {
+    margin: 0.4375rem 0 -0.0625rem;
+    line-height: 1.0625rem;
+    text-align: center;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 3.75rem 2.375rem 9.5625rem 1.8125rem;
+    align-items: start;
+    block-size: 1.75rem;
+    padding-inline-start: 0.25rem;
+
+    @media (pointer: coarse) {
+      grid-template-columns: 1fr var(--size-control) 9rem var(--size-control);
+      align-items: center;
+      block-size: var(--size-control);
+    }
+  }
+
+  .title {
+    padding: 0.5rem 0 0 0.125rem;
+    font-size: var(--font-size-news);
+    line-height: 0.75rem;
+
+    @media (pointer: coarse) {
+      padding: 0;
+    }
+  }
+
+  .edge {
+    display: grid;
+    place-items: center;
+    inline-size: 1.8125rem;
+    block-size: 1.875rem;
+
+    @media (pointer: coarse) {
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
+    }
+  }
+
+  .slider {
+    inline-size: 9rem;
+    block-size: 0.9375rem;
+    margin: 0;
+    padding: 0.5625rem 0 0;
+    background: var(--icon-volume-scale) 0.125rem 0 no-repeat border-box;
+    image-rendering: pixelated;
+    cursor: pointer;
+    appearance: none;
+
+    @media (pointer: coarse) {
+      padding-block: 1.25rem 0.5625rem;
+      background-position-y: 0.6875rem;
+    }
+
+    &::-webkit-slider-thumb {
+      inline-size: 0.75rem;
+      block-size: 0.9375rem;
+      background: var(--icon-slider-thumb, var(--color-panel-header));
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      inline-size: 0.75rem;
+      block-size: 0.9375rem;
+      border: 0;
+      border-radius: 0;
+      background: var(--icon-slider-thumb, var(--color-panel-header));
+    }
+  }
+}

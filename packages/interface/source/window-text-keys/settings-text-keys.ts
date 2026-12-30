@@ -1,6 +1,15 @@
 export const SETTINGS_TEXT_KEYS = [
+  'memenu.settings.audio.max',
+  'memenu.settings.audio.mute',
   'memenu.settings.licenses.empty',
   'memenu.settings.licenses.loading',
   'memenu.settings.licenses.select',
   'memenu.settings.other.licenses',
+  'widget.memenu.back',
+  'widget.memenu.settings.title',
+  'widget.memenu.settings.volume',
+  'widget.memenu.settings.volume.furni',
+  'widget.memenu.settings.volume.trax',
+  'widget.memenu.settings.volume.ui',
+  'widget.memenu.settings.volume.wired',
 ] as const;
