@@ -44,7 +44,8 @@ export const FriendInviter = (props: FriendInviterProps) => {
         </div>
         <div class={[etchedStyles['box'], styles['list']]}>
           <Show
-            when={friends().length > 0}
+            when={friends().length > 0 ? pageNumber() + 1 : 0}
+            keyed
             fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty')}</p>}
           >
             <VirtualGrid entries={shownFriends()} cellHeight={ROW_HEIGHT}>
