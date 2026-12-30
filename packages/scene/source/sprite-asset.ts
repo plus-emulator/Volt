@@ -22,16 +22,20 @@ interface TrimmedFrame {
 }
 
 const readFrames = ({ colorIndexes, description, palette }: ArtBundle): ReadonlyMap<string, TrimmedFrame> => {
+  const frames = new Map<string, TrimmedFrame>();
+  const entries = readObject(readObject(description)['frames']);
   let frameStart = 0;
-  return new Map(
-    Object.entries(readObject(readObject(description)['frames'])).map(([name, entry]) => {
-      const [width = 0, height = 0, trimmedLeft = 0, trimmedTop = 0] = Object.values(readObject(entry)).map(Number);
-      const frameEnd = frameStart + width * height;
-      const sheet = { width, colorIndexes: colorIndexes.subarray(frameStart, frameEnd), palette };
-      frameStart = frameEnd;
-      return [name, { frame: { sheet, x: 0, y: 0, width, height }, trimmedLeft, trimmedTop }];
-    }),
-  );
+  for (const name of Object.keys(entries)) {
+    const placement = readObject(entries[name]);
+    const width = readNumber(placement[0], 0);
+    const height = readNumber(placement[1], 0);
+    const frameEnd = frameStart + width * height;
+    const sheet = { width, colorIndexes: colorIndexes.subarray(frameStart, frameEnd), palette };
+    const frame = { sheet, x: 0, y: 0, width, height };
+    frames.set(name, { frame, trimmedLeft: readNumber(placement[2], 0), trimmedTop: readNumber(placement[3], 0) });
+    frameStart = frameEnd;
+  }
+  return frames;
 };
 
 const readSpriteAsset = (

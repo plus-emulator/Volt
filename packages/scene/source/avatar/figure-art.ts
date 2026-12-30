@@ -59,7 +59,10 @@ interface PosedPart extends RegionPose {
   readonly direction: number;
   readonly posture: Posture;
   readonly effect: AvatarEffect | undefined;
+  readonly assetName: string;
 }
+
+type PartPlacement = Pick<PosedPart, 'artCode' | 'direction' | 'part'>;
 
 const MIRRORED_DIRECTIONS: Readonly<Record<number, number>> = { 4: 2, 5: 1, 6: 0 };
 const MIRRORED_TYPES: Readonly<Record<string, string>> = {
@@ -85,7 +88,7 @@ const NEVER_MIRRORED_ART: Readonly<Record<string, readonly string[]>> = {
   respect: ['lh'],
 };
 
-const isMirrored = ({ artCode, direction, part: { type } }: PosedPart): boolean =>
+const isMirrored = ({ artCode, direction, part: { type } }: PartPlacement): boolean =>
   direction in MIRRORED_DIRECTIONS && !NEVER_MIRRORED_TYPES.has(type) && !NEVER_MIRRORED_ART[artCode]?.includes(type);
 
 const placeAsset = (posedPart: PosedPart, { frame, offsetX }: SpriteAsset): number => {
@@ -96,11 +99,27 @@ const placeAsset = (posedPart: PosedPart, { frame, offsetX }: SpriteAsset): numb
   return offsetX - HALF_CANVAS + (isTurnedLeft ? UNMIRRORED_SHIFT : 0);
 };
 
-const nameAsset = (posedPart: PosedPart, artCode: string): string => {
+const nameAsset = (posedPart: PartPlacement, artCode: string): string => {
   const { direction, part } = posedPart;
   return isMirrored(posedPart)
     ? `h_${artCode}_${MIRRORED_TYPES[part.type] ?? part.type}_${part.id}_${MIRRORED_DIRECTIONS[direction]}`
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
+};
+
+const countFrames = (assets: FigureAssets | undefined, name: string): number => {
+  let count = 1;
+  for (const frameNumber of LATER_FRAMES) if (assets?.has(`${name}_${frameNumber}`)) count += 1;
+  return count;
+};
+
+const findFrameAsset = (
+  assets: FigureAssets | undefined,
+  name: string,
+  { assetName, frameNumber }: PosedPart,
+): SpriteAsset | undefined => {
+  const asset = assets?.get(`${name}_${frameNumber}`);
+  if (asset || frameNumber === 0) return asset;
+  return assets?.get(`${name}_${frameNumber % countFrames(assets, assetName)}`) ?? assets?.get(`${name}_0`);
 };
 
 const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string =>
@@ -181,7 +200,7 @@ export class FigureArt {
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
         pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
       ),
-      isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
+      isAnimated: posedParts.some((posedPart) => countFrames(this.#findAssets(posedPart), posedPart.assetName) > 1),
     };
   }
 
@@ -194,17 +213,20 @@ export class FigureArt {
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
       const figureParts = stackPartTypes(region, posture).flatMap((type) => this.#partsByType.get(type) ?? []);
       return dressForEffect(figureParts, region, { pose: regionPose, effect }).map((part) => {
-        const artFrame = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
-        return { ...regionPose, ...artFrame, part, posture, direction, effect };
+        const { artCode, frameNumber } = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
+        const assetName = nameAsset({ artCode, direction, part }, artCode);
+        return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName };
       });
     });
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {
-    const { artCode, direction, part, posture, shiftX, shiftY } = posedPart;
+    const { assetName, direction, part, posture, shiftX, shiftY } = posedPart;
     if (direction === FACELESS_DIRECTION && FACE_TYPES.has(part.type)) return [];
-    const fallbackCode = posture === 'lay' ? 'lay' : 'std';
-    const asset = this.#findAsset(posedPart, artCode) ?? this.#findAsset(posedPart, fallbackCode);
+    const assets = this.#findAssets(posedPart);
+    const asset =
+      findFrameAsset(assets, assetName, posedPart) ??
+      findFrameAsset(assets, nameAsset(posedPart, posture === 'lay' ? 'lay' : 'std'), posedPart);
     if (!asset) return [];
     return [
       {
@@ -219,22 +241,7 @@ export class FigureArt {
     ];
   }
 
-  #findAsset(posedPart: PosedPart, artCode: string): SpriteAsset | undefined {
-    const assets = this.#findAssets(posedPart);
-    const name = nameAsset(posedPart, artCode);
-    const { frameNumber } = posedPart;
-    const asset = assets?.get(`${name}_${frameNumber}`);
-    if (asset || frameNumber === 0) return asset;
-    return assets?.get(`${name}_${frameNumber % this.#countFrames(posedPart)}`) ?? assets?.get(`${name}_0`);
-  }
-
   #findAssets({ effect, part }: PosedPart): FigureAssets | undefined {
     return part.bundleName === EFFECT_BUNDLE ? effect?.assets : this.#assetsByBundle.get(part.bundleName);
-  }
-
-  #countFrames(posedPart: PosedPart): number {
-    const assets = this.#findAssets(posedPart);
-    const name = nameAsset(posedPart, posedPart.artCode);
-    return 1 + LATER_FRAMES.filter((frameNumber) => assets?.has(`${name}_${frameNumber}`)).length;
   }
 }
