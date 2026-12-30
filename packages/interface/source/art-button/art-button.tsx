@@ -5,6 +5,7 @@ interface ArtButtonProps {
   readonly icon: string;
   readonly title: string;
   readonly label: string;
+  readonly tip?: string;
   readonly closedMenuId?: string;
   readonly onPress: () => void;
 }
@@ -13,7 +14,7 @@ export const ArtButton = (props: ArtButtonProps) => (
   <button
     class={styles['button']}
     type="button"
-    title={props.label}
+    title={props.tip ?? props.label}
     aria-label={props.label}
     popovertarget={props.closedMenuId}
     popovertargetaction={props.closedMenuId ? 'hide' : undefined}

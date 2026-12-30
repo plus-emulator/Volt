@@ -1,0 +1,48 @@
+@layer components {
+  .player {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  .face {
+    position: relative;
+    flex: none;
+    inline-size: var(--face-width, 1.75rem);
+    block-size: var(--face-height, 1.75rem);
+  }
+
+  .words {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .name,
+  .note {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .note {
+    min-block-size: 1.125rem;
+    color: var(--color-placeholder);
+    font-size: 0.75rem;
+  }
+
+  .offline .face {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
+  .offline .name {
+    font-weight: normal;
+  }
+
+  [data-phone] .note:empty {
+    display: none;
+  }
+}

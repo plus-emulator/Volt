@@ -6,6 +6,7 @@ import { isPhone } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { FoldingSection } from './folding-section.tsx';
 import { FriendList } from './friend-list.tsx';
 import { FriendRequests } from './friend-requests.tsx';
@@ -34,13 +35,14 @@ const FOLDED_RULES: WindowRules = { size: [230, 'auto'], place: [110, 50] };
 export const FriendsPanel = (props: FriendsPanelProps) => {
   loadPanelArt('friends');
   const { friends } = props.controls;
+  const readText = useWindowTexts();
   const friendsById = followSource(friends, (source) => source.friendsById);
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
   const openSection = () => props.openSection ?? (isPhone() ? 'friends' : undefined);
   return (
     <Panel
-      title="Friends"
+      title={readText('friendlist.friends')}
       frame="blue"
       rules={props.openSection ? OPEN_RULES : FOLDED_RULES}
       phoneForm={isPhone() ? 'screen' : undefined}
@@ -50,33 +52,15 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
         <Show when={isPhone()}>
           <FriendsTabs friends={friends} openSection={openSection()} onOpenSection={props.onOpenSection} />
         </Show>
-        <FoldingSection
-          name="friends"
-          title="Friends"
-          tip="Your friends"
-          openSection={openSection()}
-          onOpen={props.onOpenSection}
-        >
+        <FoldingSection name="friends" friends={friends} openSection={openSection()} onOpen={props.onOpenSection}>
           <FriendList {...props} friendsById={friendsById()} />
         </FoldingSection>
         <Show when={hasRequests()}>
-          <FoldingSection
-            name="requests"
-            title="Friend Requests"
-            tip="Friend requests"
-            openSection={openSection()}
-            onOpen={props.onOpenSection}
-          >
+          <FoldingSection name="requests" friends={friends} openSection={openSection()} onOpen={props.onOpenSection}>
             <FriendRequests {...props} requests={requests()} />
           </FoldingSection>
         </Show>
-        <FoldingSection
-          name="search"
-          title="search"
-          tip="Search for Habbos"
-          openSection={openSection()}
-          onOpen={props.onOpenSection}
-        >
+        <FoldingSection name="search" friends={friends} openSection={openSection()} onOpen={props.onOpenSection}>
           <PlayerSearch {...props} friendsById={friendsById()} />
         </FoldingSection>
       </TipFrame>

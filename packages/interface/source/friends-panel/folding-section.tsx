@@ -1,18 +1,20 @@
-import { type Element as SolidElement, Show } from 'solid-js';
+import type { Friends } from '@volt/world';
+import { type Element as SolidElement, Show, untrack } from 'solid-js';
 import { isPhone } from '../is-phone.ts';
 import styles from './folding-section.module.css';
 import type { FriendsSection } from './friends-section.ts';
+import { createSectionTitle } from './section-title.ts';
 
 interface FoldingSectionProps {
   readonly name: FriendsSection;
-  readonly title: string;
-  readonly tip: string;
+  readonly friends: Friends;
   readonly openSection: FriendsSection | undefined;
   readonly children: SolidElement;
   readonly onOpen: (section: FriendsSection | undefined) => void;
 }
 
 export const FoldingSection = (props: FoldingSectionProps) => {
+  const { tip, title } = untrack(() => createSectionTitle(props.friends, props.name));
   const isOpen = () => props.openSection === props.name;
   return (
     <>
@@ -20,11 +22,11 @@ export const FoldingSection = (props: FoldingSectionProps) => {
         <button
           class={[styles['header'], styles[props.name]]}
           type="button"
-          title={props.tip}
+          title={tip()}
           aria-expanded={isOpen() ? 'true' : 'false'}
           onClick={() => props.onOpen(isOpen() ? undefined : props.name)}
         >
-          {props.title}
+          {title()}
         </button>
       </Show>
       <Show when={isOpen()}>

@@ -22,13 +22,12 @@ interface FriendRowProps {
 
 export const FriendRow = (props: FriendRowProps) => (
   <div
-    class={[styles['row'], props.isChosen && styles['chosen']]}
-    title={props.friend.motto}
+    class={[styles['row'], styles['friend'], props.isChosen && styles['chosen']]}
     data-striped={props.isStriped ? '' : undefined}
   >
     <Show when={!isPhone()}>
-      <span class={styles['face']} data-offline={props.friend.isOnline ? undefined : ''}>
-        <Show when={props.friend.figure}>
+      <span class={styles['face']}>
+        <Show when={props.friend.isOnline && props.friend.figure}>
           {(figure) => <SpeakerFace speaker={{ figure: figure(), kind: 'player' }} />}
         </Show>
       </span>
@@ -49,7 +48,9 @@ export const FriendRow = (props: FriendRowProps) => (
           isOnline={props.friend.isOnline}
         />
       </Show>
-      <CountBadge count={props.unreadCount} label="unread messages" />
+      <Show when={isPhone()}>
+        <CountBadge count={props.unreadCount} label="unread messages" />
+      </Show>
     </button>
     <Show when={!isPhone()}>
       <RelationshipMenu

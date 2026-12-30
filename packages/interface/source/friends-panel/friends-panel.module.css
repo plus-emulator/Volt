@@ -1,9 +1,12 @@
 @layer components {
   .friends {
+    --color-text-on-bubble: #010101;
+
     display: flex;
     flex-direction: column;
     inline-size: 14.25rem;
     max-inline-size: 100%;
+    border-block-start: 0.0625rem solid var(--color-field-border);
     font: var(--font-card);
 
     @media (pointer: coarse) {
@@ -24,10 +27,9 @@
     box-sizing: border-box;
     block-size: 1.875rem;
     margin: 0;
-    padding: 0.5625rem 1.25rem 0 0.375rem;
-    color: var(--color-text-on-backdrop);
-    text-align: end;
-    text-overflow: ellipsis;
+    padding: 0.8125rem 0 0 6.6875rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+    color: var(--color-tool);
     white-space: nowrap;
     overflow: hidden;
 
@@ -38,6 +40,7 @@
 
   [data-phone] > .friends {
     display: flex;
+    border: 0;
     overflow: hidden;
 
     & > [data-tabs] {

@@ -6,6 +6,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface InvitationCardProps {
   readonly friends: readonly Friend[];
@@ -16,6 +17,7 @@ interface InvitationCardProps {
 const LONGEST_INVITATION = 120;
 
 export const InvitationCard = (props: InvitationCardProps) => {
+  const readText = useWindowTexts();
   const [text, setText] = createSignal('');
   const invite = (): void =>
     props.onInvite(
@@ -25,20 +27,25 @@ export const InvitationCard = (props: InvitationCardProps) => {
   return (
     <Portal>
       <ModalCard
-        title="Invitation"
+        title={readText('friendlist.invite.title')}
         frame="blue"
-        text={`Inviting ${props.friends.length} people to this room.`}
+        text={readText('friendlist.invite.summary', { count: props.friends.length })}
         field={() => (
           <>
-            <LongTextField label="Invitation" text={text()} longestText={LONGEST_INVITATION} onInput={setText} />
-            <span>Make sure you can be followed.</span>
+            <LongTextField
+              label={readText('friendlist.invite.title')}
+              text={text()}
+              longestText={LONGEST_INVITATION}
+              onInput={setText}
+            />
+            <span>{readText('friendlist.invite.note')}</span>
           </>
         )}
         onClose={props.onClose}
       >
         {(close) => (
           <>
-            <LinkButton onPress={close}>Cancel</LinkButton>
+            <LinkButton onPress={close}>{readText('generic.cancel')}</LinkButton>
             <PushButton
               isDisabled={text().trim() === '' || props.friends.length === 0}
               onPress={() => {
@@ -46,7 +53,7 @@ export const InvitationCard = (props: InvitationCardProps) => {
                 close();
               }}
             >
-              Send
+              {readText('friendlist.invite.send')}
             </PushButton>
           </>
         )}

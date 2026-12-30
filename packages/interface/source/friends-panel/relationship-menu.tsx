@@ -3,6 +3,7 @@ import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { RELATIONSHIP_SIGNS } from '../relationship-signs.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './relationship-menu.module.css';
 
 interface RelationshipMenuProps {
@@ -19,20 +20,22 @@ const CHOICE_LABELS: Readonly<Record<Relationship, string>> = {
 
 export const RelationshipMenu = (props: RelationshipMenuProps) => {
   const menuId = createUniqueId();
+  const readText = useWindowTexts();
   const [corner, setCorner] = createSignal({ left: 0, top: 0 });
   return (
     <>
       <button
         class={styles['opener']}
         type="button"
-        title="Relationship"
-        aria-label={`Relationship with ${props.friend.name}`}
+        title={readText('friendlist.tip.relationship')}
+        aria-label={`${readText('friendlist.tip.relationship')}: ${props.friend.name}`}
         popovertarget={menuId}
         onClick={({ currentTarget }) => setCorner(currentTarget.getBoundingClientRect())}
       >
         <Show when={props.friend.relationship !== 'none'}>
           <ArtIcon name={props.friend.relationship} title={RELATIONSHIP_SIGNS[props.friend.relationship]} />
         </Show>
+        <ArtIcon name="friend-drop" title="" />
       </button>
       <div
         id={menuId}

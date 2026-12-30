@@ -3,7 +3,7 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 0.1875rem;
+    gap: 0.125rem;
     min-inline-size: 0;
     align-self: stretch;
     text-align: start;
@@ -11,21 +11,35 @@
 
     &::after {
       flex: none;
-      inline-size: 0.5625rem;
-      block-size: 0.3125rem;
-      background: currentcolor;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      content: "";
+      content: var(--icon-friend-arrow-down-black);
+      line-height: 0;
+      image-rendering: pixelated;
     }
 
-    &[aria-expanded="false"]::after {
-      inline-size: 0.3125rem;
-      block-size: 0.5625rem;
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    &[aria-expanded="false"] {
+      gap: 0.3125rem;
+
+      &::after {
+        content: var(--icon-friend-arrow-right-black);
+      }
     }
 
     &:focus-visible {
       outline-offset: -0.125rem;
+    }
+  }
+
+  @media not (pointer: coarse) {
+    .title {
+      padding-block-start: 0.125rem;
+    }
+
+    .fold + button {
+      position: absolute;
+      inset: 0.25rem auto auto calc(100% - 3.25rem);
+      min-block-size: 0;
+      font: var(--font-card);
+      white-space: nowrap;
     }
   }
 

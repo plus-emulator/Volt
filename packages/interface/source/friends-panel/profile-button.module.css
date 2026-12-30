@@ -1,0 +1,38 @@
+@layer components {
+  .profile {
+    display: grid;
+    place-content: start end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    & > * {
+      margin-block-start: calc(0.3125rem - var(--tool-top, 0rem));
+    }
+
+    @media (pointer: coarse) {
+      place-content: center;
+
+      & > * {
+        margin: 0;
+      }
+    }
+
+    & > :last-child,
+    &:hover > :first-child {
+      display: none;
+    }
+
+    &:hover > :last-child {
+      display: block;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

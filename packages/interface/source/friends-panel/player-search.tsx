@@ -1,19 +1,14 @@
 import type { Friend, Player } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { HiddenText } from '../hidden-text/hidden-text.tsx';
 import { isPhone } from '../is-phone.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { FoundPlayers } from './found-players.tsx';
-import footerStyles from './friend-list-footer.module.css';
 import { MeetingOffer } from './meeting-offer.tsx';
 import styles from './player-row.module.css';
-
-const LONGEST_NAME = 125;
+import { SearchFooter } from './search-footer.tsx';
 
 interface PlayerSearchProps {
   readonly controls: FriendsControls;
@@ -24,6 +19,9 @@ interface PlayerSearchProps {
 
 export const PlayerSearch = (props: PlayerSearchProps) => {
   const { friends } = props.controls;
+  const readText = useWindowTexts();
+  const describeCount = (caption: string, nobody: string, count: number): string =>
+    readText(`friendlist.search.${count > 0 ? caption : nobody}`, { cnt: count });
   const [query, setQuery] = createSignal('');
   const name = createMemo(() => query().trim());
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
@@ -34,40 +32,33 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
   const foundFriends = () => playersByFriendship().friends ?? [];
   const foundOthers = () => playersByFriendship().others ?? [];
 
+  const search = (wanted: string): void => {
+    if (wanted !== '') props.controls.searchPlayers(wanted);
+  };
   followSearch(
     () => ({ query: name() }),
-    (wanted) => {
-      if (wanted.query !== '') props.controls.searchPlayers(wanted.query);
-    },
+    (wanted) => search(wanted.query),
   );
 
   return (
     <>
       <div class={styles['rows']}>
-        <Show when={name() !== ''} fallback={<MeetingOffer onAccept={props.controls.meetPlayers} />}>
+        <Show when={name() !== ''} fallback={isPhone() && <MeetingOffer onAccept={props.controls.meetPlayers} />}>
           <FoundPlayers
             {...props}
-            heading={foundFriends().length > 0 ? `Friends (${foundFriends().length}) :` : 'No friends found'}
+            heading={describeCount('friendscaption', 'nofriendsfound', foundFriends().length)}
             players={foundFriends()}
             ownId={ownId()}
           />
           <FoundPlayers
             {...props}
-            heading={foundOthers().length > 0 ? `Other Habbos (${foundOthers().length}) :` : 'No users found'}
+            heading={describeCount('otherscaption', 'noothersfound', foundOthers().length)}
             players={foundOthers()}
             ownId={ownId()}
           />
         </Show>
       </div>
-      <footer class={[footerStyles['footer'], footerStyles['search']]}>
-        <TextField type="search" label="search" longestText={LONGEST_NAME} text={query()} onInput={setQuery} />
-        <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
-          <ArtIcon name="friend-search" title="" />
-          <Show when={isPhone()} fallback="search">
-            <HiddenText>search</HiddenText>
-          </Show>
-        </PushButton>
-      </footer>
+      <SearchFooter text={query()} onInput={setQuery} onSearch={() => search(name())} />
     </>
   );
 };

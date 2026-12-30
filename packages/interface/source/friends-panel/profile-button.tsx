@@ -1,4 +1,6 @@
-import { ArtButton } from '../art-button/art-button.tsx';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './profile-button.module.css';
 
 interface ProfileButtonProps {
   readonly accountId: number;
@@ -6,11 +8,18 @@ interface ProfileButtonProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-export const ProfileButton = (props: ProfileButtonProps) => (
-  <ArtButton
-    icon="friend-profile-window"
-    title="▤"
-    label={`Click to view profile of ${props.playerName}`}
-    onPress={() => props.onOpenProfile(props.accountId)}
-  />
-);
+export const ProfileButton = (props: ProfileButtonProps) => {
+  const readText = useWindowTexts();
+  return (
+    <button
+      class={styles['profile']}
+      type="button"
+      title={readText('infostand.profile.link.tooltip')}
+      aria-label={`${readText('infostand.profile.link.tooltip')}: ${props.playerName}`}
+      onClick={() => props.onOpenProfile(props.accountId)}
+    >
+      <ArtIcon name="friend-profile-window" title="▤" />
+      <ArtIcon name="friend-profile-window-hovered" title="" />
+    </button>
+  );
+};
