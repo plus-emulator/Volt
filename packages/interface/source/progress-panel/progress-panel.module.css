@@ -36,11 +36,6 @@
     scrollbar-gutter: stable;
   }
 
-  .list {
-    flex: 1;
-    min-block-size: 0;
-  }
-
   .achievements {
     display: flex;
     flex-direction: column;
@@ -72,29 +67,6 @@
     font-size: 0.8125rem;
     font-weight: bold;
     text-align: center;
-  }
-
-  .face {
-    --face-width: 2.75rem;
-
-    position: relative;
-    display: grid;
-    flex: none;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.1875rem;
-  }
-
-  .player {
-    flex: 1;
-    overflow: hidden;
-    text-align: start;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .points {
-    font-variant-numeric: tabular-nums;
   }
 
   .heading {

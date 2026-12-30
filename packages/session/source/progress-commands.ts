@@ -20,7 +20,7 @@ import type { PacketSender } from './packet-sender.ts';
 import { writeRankingScope } from './ranking-scope.ts';
 
 const TALENT_TRACK_NAMES = ['citizenship', 'helper'];
-const MOST_RANKED_PLAYERS = 100;
+const RANKED_PLAYERS_PER_PAGE = 10;
 const EVERY_SOURCE = 255;
 const EARNINGS_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set(['earningsAdded', 'earningsClaimed']);
 
@@ -76,8 +76,8 @@ export class ProgressCommands {
   readonly openCalendarDoorAsStaff = (calendar: Calendar, day: number): void =>
     this.#openDoor(encodeOpenCalendarDoorAsStaff, calendar, day);
 
-  readonly requestBadgeRanking = (scope: RankingScope): void => {
-    this.#send(encodeRequestBadgeRanking({ ...writeRankingScope(scope), page: 0, pageSize: MOST_RANKED_PLAYERS }));
+  readonly requestBadgeRanking = (scope: RankingScope, page: number): void => {
+    this.#send(encodeRequestBadgeRanking({ ...writeRankingScope(scope), page, pageSize: RANKED_PLAYERS_PER_PAGE }));
   };
 
   readonly requestEarnings = (): void => {

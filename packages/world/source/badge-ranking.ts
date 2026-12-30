@@ -14,4 +14,7 @@ export interface BadgeRanking {
   readonly scope: RankingScope;
   readonly players: readonly RankedPlayer[];
   readonly ownRank: RankedPlayer;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly playerCount: number;
 }

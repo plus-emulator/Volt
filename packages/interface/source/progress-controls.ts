@@ -24,7 +24,7 @@ interface ProgressCommands {
   readonly requestTalentTracks: () => void;
   readonly openCalendarDoor: (calendar: Calendar, day: number) => void;
   readonly openCalendarDoorAsStaff: (calendar: Calendar, day: number) => void;
-  readonly requestBadgeRanking: (scope: RankingScope) => void;
+  readonly requestBadgeRanking: (scope: RankingScope, page: number) => void;
   readonly requestEarnings: () => void;
   readonly claimEarnings: (source?: EarningSource) => void;
 }

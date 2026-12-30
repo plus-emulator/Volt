@@ -36,6 +36,6 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
     if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });
     else progress.refuseDoor();
   },
-  badgeRankingListed: ({ progress }, { ownRank, players, ...scope }) =>
-    progress.showBadgeRanking({ scope: readRankingScope(scope), players, ownRank }),
+  badgeRankingListed: ({ progress }, { ownRank, page, pageSize, playerCount, players, ...scope }) =>
+    progress.showBadgeRanking({ scope: readRankingScope(scope), players, ownRank, page, pageSize, playerCount }),
 });

@@ -10,6 +10,16 @@ export const PROGRESS_ART: PanelArt = {
     { name: 'reward-tracks', sheet: 'reward_track_point_large' },
     { name: 'calendar', sheet: 'vault_icon_calendar' },
     ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),
+    ...RANKING_EMBLEMS.slice(1).map((rarity) => ({
+      name: `ranking${rarity}-extended`,
+      sheet: `badge_rarity_badges_emblem${rarity}_extended`,
+    })),
+    { name: 'ranking-achievement', sheet: 'badges_emblem_achievement' },
+    { name: 'ranking-achievement-extended', sheet: 'badges_emblem_achievement_extended' },
+    { name: 'ranking-header', sheet: 'badge_leaderboard_header' },
+    { name: 'ranking-row-even', sheet: 'badge_leaderboard_entry_even' },
+    { name: 'ranking-row-odd', sheet: 'badge_leaderboard_entry_uneven' },
+    { name: 'ranking-row-own', sheet: 'badge_leaderboard_entry_self' },
   ],
 };
 

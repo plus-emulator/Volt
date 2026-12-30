@@ -50,7 +50,7 @@ const SECTIONS: readonly Section[] = [
   },
   { title: 'Reward tracks', name: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
   { title: 'Talents', name: 'talents', component: TalentSection },
-  { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
+  { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection, rules: { size: [412, 650] } },
 ];
 
 const PROGRESS_RULES: WindowRules = { place: ['center', 20] };
