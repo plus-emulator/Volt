@@ -1,16 +1,17 @@
+import { Portal } from '@solidjs/web';
 import type { OwnMarketOffer } from '@volt/world';
-import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
-import type { FurnitureDescriber } from '../building-controls.ts';
-import { describeDuration } from '../describe-duration.ts';
+import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
-import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
-import { priceInCredits } from '../price-in-credits.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { Well } from '../well/well.tsx';
-import styles from './marketplace.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
+import { createTakingBack, type TakingBack } from './create-taking-back.ts';
+import { OwnOfferFilters } from './own-offer-filters.tsx';
+import { OwnOfferRow } from './own-offer-row.tsx';
+import styles from './own-offers.module.css';
 
 const ROW_HEIGHT = 59;
 
@@ -18,72 +19,93 @@ interface OwnOffersPageProps {
   readonly controls: MarketplaceControls;
 }
 
-interface OwnOfferRowProps extends OwnOffersPageProps {
-  readonly offer: OwnMarketOffer;
-  readonly describe: FurnitureDescriber;
-}
-
-const describeStatus = ({ minutesLeft, status }: OwnMarketOffer): string => {
-  if (status === 'sold') return 'Sold';
-  return status === 'expired' ? 'Nobody bought it in time' : `Ends in ${describeDuration(minutesLeft)}`;
+const RefusalCard = (props: { readonly onClose: () => void }) => {
+  const readText = useWindowTexts();
+  return (
+    <Portal>
+      <ModalCard
+        look="alert"
+        title={readText('catalog.marketplace.operation_failed.topic')}
+        text={readText('catalog.marketplace.cancel_failed')}
+        onClose={props.onClose}
+      >
+        {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
+      </ModalCard>
+    </Portal>
+  );
 };
 
-const OwnOfferRow = (props: OwnOfferRowProps) => {
-  const description = createMemo(() => props.describe(props.offer.furniture));
+interface RecallAllProps {
+  readonly openIds: readonly number[];
+  readonly takingBack: TakingBack;
+}
+
+const RecallAll = (props: RecallAllProps) => {
+  const readText = useWindowTexts();
   return (
-    <FurnitureRow title={description().title} iconUrl={description().iconUrl} note={describeStatus(props.offer)}>
-      <strong>
-        <PriceTag price={priceInCredits(props.offer.price)} locateImage={props.controls.locateImage} />
-      </strong>
-      <Show when={props.offer.status !== 'sold'}>
-        <PushButton
-          label={`Take back ${description().title}`}
-          onPress={() => props.controls.commands.cancel(props.offer.id)}
-        >
-          Take back
+    <>
+      <span class={styles['recall']}>
+        <PushButton isDisabled={props.openIds.length === 0 || props.takingBack.isBusy()} onPress={props.takingBack.ask}>
+          {readText('shop.marketplace.recall.all.button')}
         </PushButton>
+      </span>
+      <Show when={props.takingBack.isAsking()}>
+        <ConfirmationCard
+          question={readText('shop.marketplace.recall.all.button')}
+          consequence={readText('shop.marketplace.recall.all.items')}
+          confirmTitle={readText('generic.ok')}
+          onConfirm={() => props.takingBack.takeBack(props.openIds)}
+          onClose={props.takingBack.stopAsking}
+        />
       </Show>
-    </FurnitureRow>
+    </>
   );
 };
 
 export const OwnOffersPage = (props: OwnOffersPageProps) => {
-  const { commands, loadDescriber, locateImage, marketplace } = props.controls;
-  const [notice, setNotice] = createSignal('');
+  const { commands, loadDescriber, marketplace } = props.controls;
+  const readText = useWindowTexts();
   const describer = createMemo(() => loadDescriber());
   const offers = followSource(marketplace, ({ ownOffers }) => ownOffers);
-  const proceeds = followSource(marketplace, (source) => source.proceeds);
-  onSettled(commands.requestOwn);
-  onCleanup(
-    marketplace.subscribe((change) => {
-      if (change.kind !== 'offerCancelled') return;
-      setNotice(change.isAccepted ? 'The furniture is back in your inventory.' : 'You cannot take this offer back.');
-    }),
+  const [status, setStatus] = createSignal<OwnMarketOffer['status']>('open');
+  const [query, setQuery] = createSignal('');
+  const takingBack = createTakingBack(props.controls);
+  const shown = createMemo(() =>
+    (offers() ?? []).filter(
+      (offer) => offer.status === status() && describer()(offer.furniture).title.toLowerCase().includes(query()),
+    ),
   );
+  const openIds = createMemo(() => (offers() ?? []).filter((offer) => offer.status === 'open').map(({ id }) => id));
+  const count = () => {
+    if (!offers()) return '';
+    const found = shown().length;
+    return found > 0
+      ? readText('catalog.marketplace.items_found', { count: found })
+      : readText('catalog.marketplace.no_items');
+  };
+  onSettled(commands.requestOwn);
   return (
-    <div class={styles['market']}>
-      <div class={styles['purchase']}>
-        <span class={styles['title']}>
-          <Show when={proceeds() > 0} fallback="You have no credits to collect.">
-            You earned <PriceTag price={priceInCredits(proceeds())} locateImage={locateImage} />
-          </Show>
-        </span>
-        <PushButton isMainAction isDisabled={proceeds() === 0} onPress={commands.collectProceeds}>
-          Collect
-        </PushButton>
+    <div class={styles['ownOffers']}>
+      <p class={styles['info']}>{readText('catalog.marketplace.own_info')}</p>
+      <OwnOfferFilters status={status()} onStatus={setStatus} onSearch={setQuery} />
+      <div class={styles['list']}>
+        <VirtualGrid entries={shown()} cellHeight={ROW_HEIGHT}>
+          {(offer) => (
+            <OwnOfferRow
+              offer={offer()}
+              describe={describer()}
+              isPending={takingBack.isPending(offer().id)}
+              onTakeBack={(offerId) => takingBack.takeBack([offerId])}
+            />
+          )}
+        </VirtualGrid>
       </div>
-      <output>{notice()}</output>
-      <Show
-        when={offers()?.length}
-        fallback={<p class={styles['notice']}>{offers() ? 'You sell furniture from your inventory.' : 'Loading…'}</p>}
-      >
-        <div class={styles['ownOffers']}>
-          <Well>
-            <VirtualGrid entries={offers() ?? []} cellHeight={ROW_HEIGHT}>
-              {(offer) => <OwnOfferRow offer={offer()} describe={describer()} controls={props.controls} />}
-            </VirtualGrid>
-          </Well>
-        </div>
+      <span class={styles['count']}>{count()}</span>
+      <Show when={status() === 'open'}>
+        <RecallAll openIds={openIds()} takingBack={takingBack} />
+      </Show>
+      <Show when={takingBack.isRefused()}>
+        <RefusalCard onClose={takingBack.stopRefusal} />
       </Show>
     </div>
   );

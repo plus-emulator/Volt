@@ -1,0 +1,65 @@
+import type { OwnMarketOffer } from '@volt/world';
+import { createMemo, Show } from 'solid-js';
+import type { FurnitureDescriber } from '../building-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import styles from './own-offers.module.css';
+
+const MINUTES_PER_HOUR = 60;
+
+const describeTimeLeft = (readText: TextReader, minutesLeft: number): string => {
+  const minutes = Math.max(1, minutesLeft);
+  const hours = Math.floor(minutes / MINUTES_PER_HOUR);
+  const rest = readText('friendlytime.minutes', { amount: minutes % MINUTES_PER_HOUR });
+  const time = hours > 0 ? `${readText('friendlytime.hours', { amount: hours })} ${rest}` : rest;
+  return readText('catalog.marketplace.offer.time_left', { time });
+};
+
+const describeEnd = (readText: TextReader, { endedAt, status }: OwnMarketOffer): string => {
+  const isSold = status === 'sold';
+  if (endedAt === 0) return readText(isSold ? 'catalog.marketplace.offer.sold' : 'catalog.marketplace.offer.expired');
+  return readText(isSold ? 'catalog.marketplace.offer.sold_at' : 'catalog.marketplace.offer.expired_at', {
+    timestamp: new Date(endedAt).toLocaleString(),
+  });
+};
+
+interface OwnOfferRowProps {
+  readonly offer: OwnMarketOffer;
+  readonly describe: FurnitureDescriber;
+  readonly isPending: boolean;
+  readonly onTakeBack: (offerId: number) => void;
+}
+
+export const OwnOfferRow = (props: OwnOfferRowProps) => {
+  const readText = useWindowTexts();
+  const description = createMemo(() => props.describe(props.offer.furniture));
+  return (
+    <article class={styles['row']} data-status={props.offer.status}>
+      <span class={styles['image']}>
+        <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
+      </span>
+      <strong class={styles['name']}>{description().title}</strong>
+      <Show when={props.offer.status !== 'expired'}>
+        <span class={styles['price']}>
+          {readText('catalog.marketplace.offer.price_own_item', { price: props.offer.price })}
+        </span>
+      </Show>
+      <span class={styles['time']}>
+        {props.offer.status === 'open'
+          ? describeTimeLeft(readText, props.offer.minutesLeft)
+          : describeEnd(readText, props.offer)}
+      </span>
+      <Show when={props.offer.status !== 'sold'}>
+        <span class={styles['take']}>
+          <PushButton
+            label={`${readText('catalog.marketplace.offer.pick')} ${description().title}`}
+            isDisabled={props.isPending}
+            onPress={() => props.onTakeBack(props.offer.id)}
+          >
+            {readText('catalog.marketplace.offer.pick')}
+          </PushButton>
+        </span>
+      </Show>
+    </article>
+  );
+};

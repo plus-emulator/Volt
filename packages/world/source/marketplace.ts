@@ -31,6 +31,7 @@ export interface OwnMarketOffer {
   readonly price: number;
   readonly status: 'open' | 'sold' | 'expired';
   readonly minutesLeft: number;
+  readonly endedAt: number;
 }
 
 interface MarketDay {
@@ -69,7 +70,7 @@ export type MarketChange =
   | { readonly kind: 'described' | 'offersFound' | 'ownListed' | 'historyShown' | 'sellingChecked' }
   | { readonly kind: 'purchaseAnswered'; readonly refusal: MarketPurchaseRefusal | undefined }
   | { readonly kind: 'offerPlaced'; readonly isAccepted: boolean }
-  | { readonly kind: 'offerCancelled'; readonly isAccepted: boolean };
+  | { readonly kind: 'offerCancelled'; readonly offerId: number; readonly isAccepted: boolean };
 
 export const MOST_PER_MARKET_OFFER = 500;
 
@@ -86,7 +87,6 @@ export class Marketplace extends Subscribable<[MarketChange]> {
   #offers: readonly MarketOffer[] | undefined;
   #offerCount = 0;
   #ownOffers: readonly OwnMarketOffer[] | undefined;
-  #proceeds = 0;
   #history: MarketHistory | undefined;
   #sellingRefusal: SellingRefusal | undefined;
   #hasDelivered = false;
@@ -105,10 +105,6 @@ export class Marketplace extends Subscribable<[MarketChange]> {
 
   get ownOffers(): readonly OwnMarketOffer[] | undefined {
     return this.#ownOffers;
-  }
-
-  get proceeds(): number {
-    return this.#proceeds;
   }
 
   get history(): MarketHistory | undefined {
@@ -130,9 +126,8 @@ export class Marketplace extends Subscribable<[MarketChange]> {
     this.announce({ kind: 'offersFound' });
   }
 
-  listOwn(ownOffers: readonly OwnMarketOffer[], proceeds: number): void {
+  listOwn(ownOffers: readonly OwnMarketOffer[]): void {
     this.#ownOffers = ownOffers;
-    this.#proceeds = proceeds;
     this.announce({ kind: 'ownListed' });
   }
 
@@ -166,7 +161,11 @@ export class Marketplace extends Subscribable<[MarketChange]> {
     this.announce({ kind: 'offerPlaced', isAccepted });
   }
 
-  answerCancellation(isAccepted: boolean): void {
-    this.announce({ kind: 'offerCancelled', isAccepted });
+  answerCancellation(offerId: number, isAccepted: boolean): void {
+    if (isAccepted && this.#ownOffers) {
+      this.#ownOffers = this.#ownOffers.filter(({ id }) => id !== offerId);
+      this.announce({ kind: 'ownListed' });
+    }
+    this.announce({ kind: 'offerCancelled', offerId, isAccepted });
   }
 }

@@ -2,7 +2,6 @@ import {
   encodeBuyMarketOffer,
   encodeCancelMarketOffer,
   encodeCheckSelling,
-  encodeClaimEarnings,
   encodePlaceMarketOffer,
   encodeRequestMarketHistory,
   encodeRequestMarketplace,
@@ -14,7 +13,6 @@ import { numberMarketKind } from './market-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const ANY_PRICE = -1;
-const MARKETPLACE_EARNINGS = 3;
 
 export class MarketplaceCommands {
   readonly #marketplace: Marketplace;
@@ -43,15 +41,7 @@ export class MarketplaceCommands {
 
   readonly requestOwn = (): void => this.#send(encodeRequestOwnMarketOffers());
 
-  readonly cancel = (offerId: number): void => {
-    this.#send(encodeCancelMarketOffer({ offerId }));
-    this.requestOwn();
-  };
-
-  readonly collectProceeds = (): void => {
-    this.#send(encodeClaimEarnings({ category: MARKETPLACE_EARNINGS }));
-    this.requestOwn();
-  };
+  readonly cancel = (offerId: number): void => this.#send(encodeCancelMarketOffer({ offerId }));
 
   readonly checkSelling = (): void => this.#send(encodeCheckSelling());
 

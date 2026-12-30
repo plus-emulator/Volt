@@ -10,12 +10,8 @@ export interface OwnMarketOffer {
   readonly price: number;
   readonly minutesLeft: number;
   readonly averagePrice: number;
+  readonly endedAt: number;
 }
-
-const skipEndTime = (reader: PacketReader): void => {
-  reader.readInteger();
-  reader.readInteger();
-};
 
 export const readOwnMarketOffer = (reader: PacketReader): OwnMarketOffer => {
   const offer = {
@@ -26,6 +22,5 @@ export const readOwnMarketOffer = (reader: PacketReader): OwnMarketOffer => {
     minutesLeft: reader.readInteger(),
     averagePrice: reader.readInteger(),
   };
-  if (offer.state !== OPEN_STATE) skipEndTime(reader);
-  return offer;
+  return { ...offer, endedAt: offer.state === OPEN_STATE ? 0 : reader.readLong() };
 };
