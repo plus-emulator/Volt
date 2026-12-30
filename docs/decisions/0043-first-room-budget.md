@@ -68,5 +68,5 @@ A packet that arrives at sign-in or when a player enters a plain room does not b
 
 ## Rejected
 
-- One chunk for everything that the entries share: 3 scripts and 1 stylesheet fewer, but 3.8 KB more in the first room. [Windows share one chunk of parts](draft-load-diet.md) replaces this: with a group for the first room it is smaller.
+- One chunk for everything that the entries share: 3 scripts and 1 stylesheet fewer, but 3.8 KB more in the first room. [Windows share one chunk of parts](0055-window-parts-chunk.md) replaces this: with a group for the first room it is smaller.
 - `inlineChunks`, which copies small chunks into their users: 17.6 KB more in the first room and 13 percent more in the whole client. It wraps every module to keep the order.
