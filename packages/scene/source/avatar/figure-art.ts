@@ -4,7 +4,7 @@ import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
-import { recolorFigure } from './effect-colors.ts';
+import { drawSilhouette, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
@@ -28,6 +28,7 @@ export interface FigurePose {
   readonly bodyDirection: number;
   readonly body: BodyPose;
   readonly effect: AvatarEffect | undefined;
+  readonly isSilhouette: boolean;
 }
 
 export interface PosedFigure {
@@ -46,6 +47,7 @@ const faceToward = (direction: number): FigurePose => ({
   bodyDirection: direction,
   body: poseFrame(new Map()),
   effect: undefined,
+  isSilhouette: false,
 });
 
 const PORTRAIT_DIRECTION = 2;
@@ -101,12 +103,13 @@ const nameAsset = (posedPart: PosedPart, artCode: string): string => {
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
 };
 
-const describePose = ({ body, bodyDirection, effect, headDirection, posture }: FigurePose): string =>
+const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string =>
   [
     posture,
     bodyDirection,
     headDirection,
     effect?.name,
+    isSilhouette,
     ...Object.values(body).flatMap(
       ({ artCode, frameNumber, isHidden, partId, replacedParts, shiftX, shiftY, turn }) => [
         artCode,
@@ -174,7 +177,7 @@ export class FigureArt {
     return {
       images: recolorFigure(
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        pose.effect?.recolor,
+        pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
       ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };

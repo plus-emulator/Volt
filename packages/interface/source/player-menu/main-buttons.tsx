@@ -12,7 +12,6 @@ import { SocialButtons } from './social-buttons.tsx';
 interface MainButtonsProps {
   readonly people: PeopleControls;
   readonly target: Avatar;
-  readonly isBlocked: boolean;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
@@ -31,7 +30,7 @@ export const MainButtons = (props: MainButtonsProps) => {
   return (
     <>
       <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
-      <Show when={props.isBlocked} fallback={<SocialButtons {...props} />}>
+      <Show when={props.target.isBlocked} fallback={<SocialButtons {...props} />}>
         <MenuCommand onPress={() => profile.open(accountId())}>Open profile</MenuCommand>
       </Show>
       <Show when={isStaff()}>

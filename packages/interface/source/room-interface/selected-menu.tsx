@@ -9,7 +9,6 @@ interface SelectedMenuProps {
   readonly target: Avatar;
   readonly controls: RoomControls;
   readonly isOwnAvatar: boolean;
-  readonly isBlocked: boolean;
   readonly onChangeName: () => void;
   readonly onClose: () => void;
 }
@@ -20,14 +19,7 @@ export const SelectedMenu = (props: SelectedMenuProps) => {
     <MenuClosing value={props.onClose}>
       <Show
         when={props.isOwnAvatar}
-        fallback={
-          <PlayerMenu
-            target={props.target}
-            isBlocked={props.isBlocked}
-            people={props.controls}
-            followAvatar={view.followAvatar}
-          />
-        }
+        fallback={<PlayerMenu target={props.target} people={props.controls} followAvatar={view.followAvatar} />}
       >
         <OwnAvatarMenu
           target={props.target}

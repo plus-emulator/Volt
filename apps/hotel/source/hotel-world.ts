@@ -2,7 +2,6 @@ import type { HotelWorld } from '@volt/session';
 import {
   Announcements,
   Badges,
-  BlockList,
   Camera,
   Catalogue,
   ChatHistory,
@@ -52,8 +51,7 @@ import {
   WiredMenu,
 } from '@volt/world';
 
-const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'reports'> => ({
-  blockList: new BlockList(),
+const createSafetyWorld = (): Pick<HotelWorld, 'quizzes' | 'reports'> => ({
   quizzes: new Quizzes(),
   reports: new Reports(),
 });
@@ -86,6 +84,7 @@ export const createHotelWorld = (): HotelWorld => {
     ...createWiredWorld(room),
     announcements: new Announcements(),
     badges: new Badges(player),
+    blockList: room.blockList,
     camera: new Camera(room),
     chatHistory: new ChatHistory(room),
     club: new Club(),

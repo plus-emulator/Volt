@@ -3,6 +3,7 @@ import type { Sprite } from '../sprite.ts';
 import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
+import { concealAvatar } from './conceal-avatar.ts';
 import type { Dance } from './dance.ts';
 import { planEffect } from './effect-stages.ts';
 import type { FigureArt } from './figure-art.ts';
@@ -109,7 +110,7 @@ export class AvatarCast {
       return;
     }
     if (avatar.kind === 'pet') this.#followPet(avatar);
-    else this.#followFigure(avatar);
+    else this.#followFigure(avatar.isBlocked ? concealAvatar(avatar) : avatar);
   }
 
   #followPet(pet: Avatar): void {

@@ -44,6 +44,10 @@ const shadeFigure =
     return { ...image, frame: { ...frame, sheet: { ...frame.sheet, palette } } };
   };
 
+const SILHOUETTE = { tint: 0x666666, alpha: 150 / FULL_CHANNEL };
+
+export const drawSilhouette: FigureRecolorer = (image) => ({ ...image, ...SILHOUETTE });
+
 export const readRecolorer = (colors: JsonObject | undefined): FigureRecolorer | undefined => {
   if (!colors) return undefined;
   if (readNumber(colors['ink'], 0) === GHOST_INK) return (image) => ({ ...image, alpha: GHOST_OPACITY });

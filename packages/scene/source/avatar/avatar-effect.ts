@@ -99,6 +99,7 @@ export const readAvatarEffect = (name: string, bundle: ArtBundle): AvatarEffect 
 };
 
 export const listEffectFrames = (
-  { frames, framesByStatus }: AvatarEffect,
+  effect: AvatarEffect | undefined,
   { isJumping, posture }: Pick<Avatar, 'isJumping' | 'posture'>,
-): readonly PosedFrame[] => framesByStatus.get(isJumping ? JUMPING_STATUS : STATUS_BY_POSTURE[posture]) ?? frames;
+): readonly PosedFrame[] =>
+  effect?.framesByStatus.get(isJumping ? JUMPING_STATUS : STATUS_BY_POSTURE[posture]) ?? effect?.frames ?? [];

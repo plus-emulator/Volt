@@ -136,7 +136,7 @@ export class AvatarActor {
   #poseFigure(art: FigureArt, marks: AvatarMarks, now: number): ShownPose {
     const frameNumber = countPoses(now);
     const danceFrame = this.#findDanceFrame(frameNumber);
-    const effectFrames = this.#listEffectFrames();
+    const effectFrames = listEffectFrames(this.#effect, this.#avatar);
     const effectFrame = effectFrames[frameNumber % effectFrames.length] ?? STILL_FRAME;
     const { images, isAnimated } = art.pose({
       posture: this.#avatar.posture,
@@ -144,6 +144,7 @@ export class AvatarActor {
       headDirection: this.#turn(this.#headDirection),
       body: danceFrame ?? this.#pose(frameNumber, now, effectFrame),
       effect: this.#effect,
+      isSilhouette: this.#avatar.isBlocked,
     });
     const isActive = isMoving(this.#avatar, now) || this.#mood.isPlaying(now);
     const isPlaying = isActive || isAnimated || danceFrame !== undefined || effectFrames.length > 1;
@@ -178,10 +179,6 @@ export class AvatarActor {
     return this.#isUpright && !this.#effect?.hasBodyPose && !expression
       ? this.#dance[frameNumber % this.#dance.length]
       : undefined;
-  }
-
-  #listEffectFrames(): readonly PosedFrame[] {
-    return this.#effect ? listEffectFrames(this.#effect, this.#avatar) : [];
   }
 
   #turn(rotation: number): number {

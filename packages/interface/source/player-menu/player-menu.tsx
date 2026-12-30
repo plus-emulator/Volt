@@ -14,7 +14,6 @@ import { RelationshipButtons } from './relationship-buttons.tsx';
 
 interface PlayerMenuProps {
   readonly target: Avatar;
-  readonly isBlocked: boolean;
   readonly people: PeopleControls;
   readonly followAvatar: RoomView['followAvatar'];
 }
@@ -25,7 +24,6 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
   return (
     <AvatarMenu
       avatar={props.target}
-      isBlocked={props.isBlocked}
       followAvatar={props.followAvatar}
       mark={<RelationshipMark friends={props.people.friends.friends} accountId={props.target.accountId} />}
       onOpenProfile={() => props.people.profile.open(props.target.accountId)}
@@ -35,7 +33,6 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
           <MainButtons
             people={props.people}
             target={props.target}
-            isBlocked={props.isBlocked}
             permissions={permissions()}
             onOpenSubmenu={setSubmenu}
           />

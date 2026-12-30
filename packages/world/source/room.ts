@@ -1,4 +1,5 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
+import { BlockList } from './block-list.ts';
 import { type EntryTile, FloorPlan } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { FurnitureOwners } from './furniture-owners.ts';
@@ -6,6 +7,7 @@ import { concealAreas, type HiddenArea } from './hidden-area.ts';
 import {
   type AvatarAct,
   DEFAULT_APPEARANCE,
+  NO_VISIT,
   type PlacementRefusal,
   type RoomAppearance,
   type RoomChange,
@@ -15,17 +17,12 @@ import {
   type Speech,
   STRICT_POLICIES,
 } from './room-change.ts';
+import { RoomAvatars } from './room-avatars.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
-  #visit: RoomVisit = {
-    phase: 'outside',
-    roomId: 0,
-    details: undefined,
-    refusal: undefined,
-    hasTriedPassword: false,
-  };
+  #visit = NO_VISIT;
   #floorPlan = new FloorPlan('');
   readonly #hiddenAreas = new Map<number, HiddenArea>();
   #stackingMap = new StackingMap(0, []);
@@ -37,7 +34,8 @@ export class Room extends Subscribable<[RoomChange]> {
   #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
-  readonly #avatars = new Map<number, Avatar>();
+  readonly blockList = new BlockList();
+  readonly #avatars = new RoomAvatars(this.blockList, (roomIndex) => this.announce({ kind: 'avatar', roomIndex }));
   readonly furnitureOwners = new FurnitureOwners();
 
   get visit(): RoomVisit {
@@ -97,7 +95,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get avatars(): ReadonlyMap<number, Avatar> {
-    return this.#avatars;
+    return this.#avatars.byRoomIndex;
   }
 
   clear(): void {
@@ -216,26 +214,24 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   addAvatar(avatar: Avatar): void {
-    this.#avatars.set(avatar.roomIndex, avatar);
-    this.announce({ kind: 'avatar', roomIndex: avatar.roomIndex });
+    this.#avatars.place(avatar);
   }
 
   changeAvatar(roomIndex: number, change: AvatarPlacement | Partial<Avatar>): void {
-    const avatar = this.#avatars.get(roomIndex);
-    if (avatar) this.addAvatar({ ...avatar, ...change });
+    this.#avatars.change(roomIndex, change);
   }
 
   removeAvatar(roomIndex: number): void {
-    if (this.#avatars.delete(roomIndex)) this.announce({ kind: 'avatar', roomIndex });
+    this.#avatars.remove(roomIndex);
   }
 
   perform(act: AvatarAct): void {
-    this.announce(act);
+    if (!this.avatars.get(act.roomIndex)?.isBlocked) this.announce(act);
   }
 
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
-    const speaker = this.#avatars.get(roomIndex);
-    if (speaker) this.announce({ kind: 'speech', speech: { ...speech, speaker } });
+    const speaker = this.avatars.get(roomIndex);
+    if (speaker && !speaker.isBlocked) this.announce({ kind: 'speech', speech: { ...speech, speaker } });
   }
 
   #changeVisitors(visitorsAtDoor: readonly string[]): void {

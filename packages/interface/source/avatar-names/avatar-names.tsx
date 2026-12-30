@@ -1,6 +1,5 @@
 import { For, Show } from 'solid-js';
 import { AvatarName } from '../avatar-name/avatar-name.tsx';
-import { followBlocked } from '../avatar-name/follow-blocked.ts';
 import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeOnHead } from '../following-frame/place-frame.ts';
@@ -9,9 +8,8 @@ import type { RoomControls } from '../room-controls.ts';
 import styles from './avatar-names.module.css';
 import { followArrivedFriends } from './follow-arrived-friends.ts';
 
-export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'room' | 'safety' | 'selection' | 'view'>) => {
+export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'room' | 'selection' | 'view'>) => {
   const arrivedFriends = followArrivedFriends({ friends: props.friends.friends, room: props.room });
-  const isBlocked = followBlocked(props.safety.blockList);
   const pointedIndexes = (): readonly number[] => {
     const holder = props.selection.pointed();
     return holder?.kind === 'avatar' ? [holder.id] : [];
@@ -36,7 +34,7 @@ export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'room' | 'safe
                   <Show when={avatar().kind === 'player'}>
                     <RelationshipMark friends={props.friends.friends} accountId={avatar().accountId} />
                   </Show>
-                  <AvatarName avatar={avatar()} isBlocked={isBlocked(avatar())} />
+                  <AvatarName avatar={avatar()} />
                 </span>
               </FollowingFrame>
             )}

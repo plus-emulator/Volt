@@ -14,7 +14,6 @@ interface AvatarMenuProps {
   readonly followAvatar: RoomView['followAvatar'];
   readonly children: SolidElement;
   readonly isOwn?: boolean;
-  readonly isBlocked?: boolean;
   readonly mark?: SolidElement;
   readonly onOpenProfile?: () => void;
 }
@@ -23,7 +22,6 @@ const [isFolded, setFolded] = createSignal(false);
 
 export const AvatarMenu = (props: AvatarMenuProps) => {
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  const isBlocked = () => props.isBlocked ?? false;
   let hasAppeared = false;
   const appear = (): void => {
     hasAppeared = true;
@@ -41,15 +39,15 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
         class={styles['menu']}
         data-own={props.isOwn ? '' : undefined}
         tabindex={-1}
-        aria-label={`Commands for ${describeAvatarName(props.avatar, isBlocked())}`}
+        aria-label={`Commands for ${describeAvatarName(props.avatar)}`}
       >
         <Show when={!isFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
           <Show
-            when={!isBlocked() && !isPhone() && props.onOpenProfile}
+            when={!props.avatar.isBlocked && !isPhone() && props.onOpenProfile}
             fallback={
               <strong class={styles['name']}>
-                <AvatarName avatar={props.avatar} isBlocked={isBlocked()} />
+                <AvatarName avatar={props.avatar} />
               </strong>
             }
           >

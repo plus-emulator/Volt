@@ -23,6 +23,14 @@ export interface RoomPolicies {
   readonly group: RoomGroup | undefined;
 }
 
+export const NO_VISIT: RoomVisit = {
+  phase: 'outside',
+  roomId: 0,
+  details: undefined,
+  refusal: undefined,
+  hasTriedPassword: false,
+};
+
 export const DEFAULT_APPEARANCE: RoomAppearance = {
   floor: '111',
   wallpaper: '201',
