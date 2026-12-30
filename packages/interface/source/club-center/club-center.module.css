@@ -276,8 +276,13 @@
       gap: 0.5rem;
     }
 
-    .note {
+    .note,
+    .link,
+    .breakdownLink {
       position: static;
+    }
+
+    .note {
       inline-size: auto;
       block-size: auto;
     }
