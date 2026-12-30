@@ -2,8 +2,8 @@ import type { FloorPlan, Room, Tile } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureArt } from '../furniture/furniture-art.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
-import type { WindowViews } from './surface.ts';
-import { buildWindowViews, findViewedWalls, type RoomWindow, type ViewedWall } from './window-views.ts';
+import type { Surface, WindowViews } from './surface.ts';
+import { buildViews, findOpenings, findViewedWalls, type RoomWindow, type ViewedWall } from './window-views.ts';
 
 const LEFT_WALL_ROTATION = 2;
 const MILLISECONDS_BETWEEN_CLOUD_MOVES = 500;
@@ -21,6 +21,33 @@ interface InteriorWalls {
   readonly walls: readonly ViewedWall[];
 }
 
+interface HungWindows {
+  readonly hasHiddenWalls: boolean;
+  readonly masks: ReadonlyMap<string, SidedAsset>;
+  readonly windows: readonly RoomWindow[];
+  readonly openings: readonly Surface[];
+}
+
+interface Scenery {
+  readonly hungWindows: HungWindows;
+  readonly walls: readonly ViewedWall[];
+  readonly landscape: Landscape;
+  readonly cloudMoveCount: number;
+}
+
+const listWindows = (hungFurniture: Iterable<HungFurniture>): readonly RoomWindow[] =>
+  Array.from(hungFurniture, ({ furniture: { position, rotation }, look }) => ({
+    position,
+    side: rotation === LEFT_WALL_ROTATION ? ('west' as const) : ('north' as const),
+    maskName: look.art.maskName,
+  })).filter(({ maskName }) => maskName !== '');
+
+const isSameScenery = (first: Scenery, second: Scenery | undefined): boolean =>
+  first.hungWindows === second?.hungWindows &&
+  first.walls === second.walls &&
+  first.landscape === second.landscape &&
+  first.cloudMoveCount === second.cloudMoveCount;
+
 export class WindowScenery {
   readonly #room: Room;
   readonly #loadLandscape: LandscapeLoader;
@@ -28,6 +55,8 @@ export class WindowScenery {
   #landscapeId = '';
   #landscape: Landscape | undefined;
   #interior: InteriorWalls | undefined;
+  #hungWindows: HungWindows | undefined;
+  #scenery: Scenery | undefined;
   #windowViews: WindowViews | undefined;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
@@ -45,17 +74,36 @@ export class WindowScenery {
     return this.#nextChangeAt;
   }
 
+  lookAgain(): void {
+    this.#hungWindows = undefined;
+  }
+
   update(hungFurniture: Iterable<HungFurniture>, masks: ReadonlyMap<string, SidedAsset>, now: number): void {
-    this.#windowViews = undefined;
     this.#nextChangeAt = Number.POSITIVE_INFINITY;
-    const windows = this.#findWindows(hungFurniture);
-    if (windows.length === 0) return;
-    const { appearance } = this.#room;
-    if (appearance.landscape !== this.#landscapeId) void this.#load(appearance.landscape);
-    const landscape = this.#landscape;
-    if (!landscape) return;
-    this.#windowViews = buildWindowViews(windows, { walls: this.#findWalls(), landscape, masks, now });
-    if (landscape.clouds.length > 0) this.#nextChangeAt = now + MILLISECONDS_BETWEEN_CLOUD_MOVES;
+    const hungWindows = this.#findWindows(hungFurniture, masks);
+    const landscape = hungWindows.windows.length > 0 ? this.#findLandscape() : undefined;
+    const cloudMoveCount = landscape?.clouds.length ? Math.floor(now / MILLISECONDS_BETWEEN_CLOUD_MOVES) : 0;
+    if (landscape?.clouds.length) this.#nextChangeAt = (cloudMoveCount + 1) * MILLISECONDS_BETWEEN_CLOUD_MOVES;
+    this.#show(landscape && { hungWindows, walls: this.#findWalls(), landscape, cloudMoveCount });
+  }
+
+  #show(scenery: Scenery | undefined): void {
+    if (scenery && isSameScenery(scenery, this.#scenery)) return;
+    this.#scenery = scenery;
+    this.#windowViews = scenery && {
+      openings: scenery.hungWindows.openings,
+      views: buildViews(scenery.hungWindows.windows, {
+        walls: scenery.walls,
+        landscape: scenery.landscape,
+        now: scenery.cloudMoveCount * MILLISECONDS_BETWEEN_CLOUD_MOVES,
+      }),
+    };
+  }
+
+  #findLandscape(): Landscape | undefined {
+    const { landscape } = this.#room.appearance;
+    if (landscape !== this.#landscapeId) void this.#load(landscape);
+    return this.#landscape;
   }
 
   #findWalls(): readonly ViewedWall[] {
@@ -67,13 +115,13 @@ export class WindowScenery {
     return this.#interior.walls;
   }
 
-  #findWindows(hungFurniture: Iterable<HungFurniture>): readonly RoomWindow[] {
-    if (this.#room.appearance.hasHiddenWalls) return [];
-    return Array.from(hungFurniture, ({ furniture: { position, rotation }, look }) => ({
-      position,
-      side: rotation === LEFT_WALL_ROTATION ? ('west' as const) : ('north' as const),
-      maskName: look.art.maskName,
-    })).filter(({ maskName }) => maskName !== '');
+  #findWindows(hungFurniture: Iterable<HungFurniture>, masks: ReadonlyMap<string, SidedAsset>): HungWindows {
+    const { hasHiddenWalls } = this.#room.appearance;
+    if (this.#hungWindows?.masks !== masks || this.#hungWindows.hasHiddenWalls !== hasHiddenWalls) {
+      const windows = hasHiddenWalls ? [] : listWindows(hungFurniture);
+      this.#hungWindows = { hasHiddenWalls, masks, windows, openings: findOpenings(windows, masks) };
+    }
+    return this.#hungWindows;
   }
 
   async #load(landscapeId: string): Promise<void> {

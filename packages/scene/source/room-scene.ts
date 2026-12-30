@@ -81,7 +81,10 @@ export class RoomScene {
         this.#light.lookAgain();
         this.#refresh();
       },
-      onWallChange: () => this.#refresh(),
+      onWallChange: () => {
+        this.#scenery.lookAgain();
+        this.#refresh();
+      },
     });
     this.#dressedFurniture = new DressedFurniture({
       furnishings: this.#furnishings,

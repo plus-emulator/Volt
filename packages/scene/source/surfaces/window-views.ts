@@ -2,7 +2,7 @@ import type { FloorPlan, Position } from '@volt/world';
 import { type Point, projectPosition } from '../projection.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
-import { PIXELS_PER_TILE, type Surface, TILE_RADIUS, type WindowViews } from './surface.ts';
+import { PIXELS_PER_TILE, type Surface, TILE_RADIUS } from './surface.ts';
 import { PLAIN_PATTERN } from './surface-patterns.ts';
 import { findWallRuns, findWallTop, type WallRun, type WallSide } from './wall-runs.ts';
 import { buildFace } from './wall-surfaces.ts';
@@ -19,7 +19,6 @@ export interface RoomWindow {
 
 interface ViewOptions {
   readonly walls: readonly ViewedWall[];
-  readonly masks: ReadonlyMap<string, SidedAsset>;
   readonly landscape: Landscape;
   readonly now: number;
 }
@@ -102,11 +101,20 @@ export const findViewedWalls = (floorPlan: FloorPlan): readonly ViewedWall[] => 
   });
 };
 
-export const buildWindowViews = (
+export const findOpenings = (
   windows: readonly RoomWindow[],
-  { landscape, masks, now, walls }: ViewOptions,
-): WindowViews => {
-  const views = walls
+  masks: ReadonlyMap<string, SidedAsset>,
+): readonly Surface[] =>
+  windows.flatMap(({ maskName, position, side }) => {
+    const mask = masks.get(maskName)?.[side];
+    return mask ? [placeOnWall(projectPosition(position), side, mask)] : [];
+  });
+
+export const buildViews = (
+  windows: readonly RoomWindow[],
+  { landscape, now, walls }: ViewOptions,
+): readonly Surface[] =>
+  walls
     .filter(({ run }) => hasWindow(run, windows))
     .flatMap((wall) => [
       { ...wall.face, tint: landscape.tint },
@@ -114,9 +122,3 @@ export const buildWindowViews = (
       ...floatClouds(wall, landscape, now),
       ...alignToFloor(wall, landscape.skyline),
     ]);
-  const openings = windows.flatMap(({ maskName, position, side }) => {
-    const mask = masks.get(maskName)?.[side];
-    return mask ? [placeOnWall(projectPosition(position), side, mask)] : [];
-  });
-  return { openings, views };
-};
