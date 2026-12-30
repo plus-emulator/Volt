@@ -12,6 +12,10 @@
       margin: 0.4375rem 1.25rem 0.4375rem 0;
       object-fit: contain;
     }
+
+    &[data-music] canvas {
+      margin: 0.125rem 1.875rem 0.125rem 0;
+    }
   }
 
   .fact {

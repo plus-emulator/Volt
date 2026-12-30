@@ -37,7 +37,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       source={findFurnitureSource(props.furniture.id)}
       onClose={selection.deselect}
     >
-      <div class={styles['picture']}>
+      <div class={styles['picture']} data-music={building.isMusicPlayer(props.furniture) ? '' : undefined}>
         <Loading>
           <FurniturePicture furniture={props.furniture} loadFurniturePainter={building.loadFurniturePainter} />
         </Loading>
