@@ -1,4 +1,4 @@
-import type { SkinPart } from './skin-parts.ts';
+import type { SkinPart, SkinTint } from './skin-parts.ts';
 
 export const GARMENT_TABS = {
   hr: 'head_hair',
@@ -44,12 +44,15 @@ const THICK_BUTTON_KINDS = [
   { name: 'thick-main-button', color: [0x00, 0xaa, 0x00] },
 ] as const;
 
-export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_KINDS.flatMap(({ color, name }) =>
+export const listThickButtons = (name: string, color: SkinTint['color']): readonly SkinPart[] =>
   THICK_BUTTON_STATES.map(({ region, suffix }) => ({
     name: `${name}${suffix}`,
     sheet: 'habbo_blue_skin_png',
     region,
     slices: [5],
     tint: { color, rows: Number.POSITIVE_INFINITY },
-  })),
+  }));
+
+export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_KINDS.flatMap(({ color, name }) =>
+  listThickButtons(name, color),
 );

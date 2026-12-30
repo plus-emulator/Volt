@@ -17,6 +17,8 @@
       display: flex;
       gap: 0.3125rem;
       align-items: center;
+      inline-size: 11.125rem;
+      background: var(--snowstorm-games-left);
     }
   }
 

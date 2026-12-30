@@ -5,6 +5,7 @@ type SnowstormIcons = Readonly<Record<string, string>>;
 export const SNOWSTORM_ICONS: SnowstormIcons = {
   'snowstorm-sky': 'quick_play_background',
   'snowstorm-teaser': 'quick_play_teaser',
+  'snowstorm-club': 'hc_icon',
   'matches-10': 'btn_more_games_10',
   'matches-100': 'btn_more_games_100',
   'matches-300': 'btn_more_games_300',

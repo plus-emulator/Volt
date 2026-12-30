@@ -1,8 +1,11 @@
 import { UNLIMITED_MATCHES } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
@@ -19,7 +22,8 @@ interface StartPageProps {
 }
 
 export const StartPage = (props: StartPageProps) => {
-  const { commands, snowstorm } = props.controls;
+  loadPanelArt('snowstorm-play');
+  const { commands, shop, snowstorm } = props.controls;
   const readText = useWindowTexts();
   const facts = followSource(snowstorm, (source) => source.facts);
   const blockedSeconds = createCountdown(() => facts().blockedUntil);
@@ -42,6 +46,10 @@ export const StartPage = (props: StartPageProps) => {
         <WideButton isDisabled={!canPlay()} onPress={commands.join}>
           {blockedSeconds() > 0 ? writeMinutes(blockedSeconds()) : readText('snowwar.play')}
         </WideButton>
+        <button class={styles['club']} type="button" onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}>
+          <ArtIcon name="snowstorm-club" title="HC" />
+          <span>Get more free games every day with HC</span>
+        </button>
       </div>
       <Show when={facts().refusal}>
         {(refusal) => <RefusalCard refusal={refusal()} onClose={snowstorm.forgetRefusal} />}

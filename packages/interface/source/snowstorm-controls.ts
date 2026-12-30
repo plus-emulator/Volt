@@ -51,7 +51,7 @@ interface SnowstormCommands {
 export interface SnowstormControls {
   readonly snowstorm: Snowstorm;
   readonly player: Player;
-  readonly shop: Pick<CatalogueControls, 'catalogue' | 'locateImage' | 'purse'>;
+  readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
   readonly groups: GroupControls;
   readonly profile: ProfileControls;
   readonly commands: SnowstormCommands;
