@@ -10,6 +10,8 @@ interface HelpBubbleProps {
   readonly children: SolidElement;
 }
 
+const CLOSING = matchMedia('(width < 48rem)').matches ? 'auto' : 'manual';
+
 export const HelpBubble = (props: HelpBubbleProps) => {
   loadPanelArt('help-bubble');
   const bubbleId = createUniqueId();
@@ -26,7 +28,7 @@ export const HelpBubble = (props: HelpBubbleProps) => {
         ref={setBubble}
         id={bubbleId}
         class={styles['bubble']}
-        popover="manual"
+        popover={CLOSING}
         data-replaced={props.isReplaced ? '' : undefined}
       >
         {props.children}
