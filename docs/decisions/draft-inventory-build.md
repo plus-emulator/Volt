@@ -4,4 +4,4 @@ The two official clients differ in the inventory. AIR 56 has no order menu, no p
 
 PlusEMU does not say in which room a pet is, and removes a placed pet from the inventory. The choice "In room" is therefore always empty, as it would be in the official client on the same hotel.
 
-By Room, Collectibles and Rentables are not built. PlusEMU has no packet for furniture by room, does not trade collectibles, and sends furniture without a rental time.
+By Room, Collectibles and Rentables are not built. PlusEMU has no packet for furniture by room, no list of the collectibles that a player owns, and sends furniture without a rental time.
