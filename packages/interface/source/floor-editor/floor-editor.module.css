@@ -269,6 +269,10 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    .stage {
+      inline-size: auto;
+    }
+
     .footer > button {
       flex: 1;
       min-inline-size: 0;
