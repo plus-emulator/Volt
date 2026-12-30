@@ -1,10 +1,9 @@
-import { Show } from 'solid-js';
 import { writeDuration } from '../write-duration.ts';
 import styles from './scoreboard.module.css';
 
 interface ScoreboardProps {
   readonly teamScores: readonly number[];
-  readonly secondsLeft: number | undefined;
+  readonly secondsLeft: number;
 }
 
 const HURRY_SECONDS = 5;
@@ -17,10 +16,11 @@ export const Scoreboard = (props: ScoreboardProps) => (
     <b class={styles['red']} title="Red team">
       {props.teamScores[1]}
     </b>
-    <Show when={props.secondsLeft !== undefined}>
-      <time class={styles['time']} data-hurry={(props.secondsLeft ?? 0) <= HURRY_SECONDS ? '' : undefined}>
-        {writeDuration(props.secondsLeft ?? 0)}
-      </time>
-    </Show>
+    <time
+      class={styles['time']}
+      data-hurry={props.secondsLeft > 0 && props.secondsLeft <= HURRY_SECONDS ? '' : undefined}
+    >
+      {writeDuration(props.secondsLeft)}
+    </time>
   </div>
 );

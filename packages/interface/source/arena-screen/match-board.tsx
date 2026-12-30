@@ -27,10 +27,7 @@ export const MatchBoard = (props: MatchBoardProps) => {
           </>
         )}
       </Show>
-      <Scoreboard
-        teamScores={status().teamScores}
-        secondsLeft={status().endsAt === undefined ? undefined : secondsToEnd()}
-      />
+      <Scoreboard teamScores={status().teamScores} secondsLeft={secondsToEnd()} />
       <LobChoice arena={props.arena} />
       <Show when={props.arena.pointed()} keyed>
         {(contestant) => <ContestantTag contestant={contestant} followContestant={props.arena.followContestant} />}
