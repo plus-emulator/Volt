@@ -1,10 +1,9 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { For, Match, Show, Switch } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { GroupInviteButton } from './group-invite-button.tsx';
 import { MuteButtons } from './mute-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
@@ -33,15 +32,14 @@ const PowerButtons = (props: ModerationButtonsProps) => {
   const accountId = () => props.target.accountId;
   return (
     <>
-      <GroupInviteButton people={props.people} target={props.target} />
       <Show when={props.permissions.canKick}>
         <MenuCommand onPress={() => moderation.kick(accountId())}>{readText('infostand.button.kick')}</MenuCommand>
       </Show>
       <Show when={props.permissions.canMute}>
-        <PushButton onPress={() => props.onOpenSubmenu('mute')}>{readText('infostand.button.mute')}</PushButton>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('mute')}>{readText('infostand.button.mute')}</SubmenuButton>
       </Show>
       <Show when={props.permissions.canBan}>
-        <PushButton onPress={() => props.onOpenSubmenu('ban')}>{readText('infostand.button.ban')}</PushButton>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('ban')}>{readText('infostand.button.ban')}</SubmenuButton>
       </Show>
       <Show when={props.permissions.canGiveRights}>
         <MenuCommand onPress={() => moderation.giveRights(accountId())}>

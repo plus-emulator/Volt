@@ -1,10 +1,10 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -46,9 +46,9 @@ export const SocialButtons = (props: SocialButtonsProps) => {
       </MenuCommand>
       <RespectButton people={props.people} accountId={accountId()} />
       <Show when={isFriend()}>
-        <PushButton onPress={() => props.onOpenSubmenu('relationship')}>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('relationship')}>
           {readText('infostand.link.relationship')}
-        </PushButton>
+        </SubmenuButton>
       </Show>
       <ModerationCommands>
         <MenuCommand onPress={toggleIgnoring}>

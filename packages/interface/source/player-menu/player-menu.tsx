@@ -1,14 +1,14 @@
 import { type Avatar, findAvatarPermissions } from '@volt/world';
-import { createSignal, Match, Switch } from 'solid-js';
+import { createSignal, Match, Show, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
+import { ModerationCommands, SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AmbassadorButtons } from './ambassador-buttons.tsx';
+import { GroupInviteButton } from './group-invite-button.tsx';
 import { MainButtons } from './main-buttons.tsx';
 import { ModerationButtons } from './moderation-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -25,7 +25,9 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
   const permissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
   const readText = useWindowTexts();
   const ActionsButton = () => (
-    <PushButton onPress={() => setSubmenu(undefined)}>{readText('infostand.link.actions')}</PushButton>
+    <SubmenuButton isBack onPress={() => setSubmenu(undefined)}>
+      {readText('infostand.link.actions')}
+    </SubmenuButton>
   );
   return (
     <AvatarMenu
@@ -49,9 +51,14 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
         </Match>
         <Match when={submenu() === 'ambassador'}>
           <ActionsButton />
-          <AmbassadorButtons people={props.people} accountId={props.target.accountId} permissions={permissions()} />
+          <ModerationCommands>
+            <AmbassadorButtons people={props.people} accountId={props.target.accountId} permissions={permissions()} />
+          </ModerationCommands>
         </Match>
         <Match when={submenu()}>
+          <Show when={submenu() === 'moderation'}>
+            <GroupInviteButton people={props.people} target={props.target} />
+          </Show>
           <ModerationCommands>
             <ModerationButtons
               submenu={submenu()}

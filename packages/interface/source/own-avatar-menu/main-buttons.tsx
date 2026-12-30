@@ -1,10 +1,10 @@
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { PLAIN_DANCE_NUMBER } from '../avatar-moves.ts';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
 
@@ -40,9 +40,9 @@ export const MainButtons = (props: MainButtonsProps) => {
       <MenuCommand onPress={profile.changeFigure}>
         <u>{readText('widget.memenu.myclothes')}</u>
       </MenuCommand>
-      <PushButton onPress={() => props.onOpenSubmenu('expressions')}>
+      <SubmenuButton onPress={() => props.onOpenSubmenu('expressions')}>
         {readText('infostand.link.expressions')}
-      </PushButton>
+      </SubmenuButton>
       <Show
         when={isClubMember()}
         fallback={
@@ -51,9 +51,9 @@ export const MainButtons = (props: MainButtonsProps) => {
           </MenuCommand>
         }
       >
-        <PushButton onPress={() => props.onOpenSubmenu('dances')}>{readText('widget.memenu.dance')}</PushButton>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('dances')}>{readText('widget.memenu.dance')}</SubmenuButton>
       </Show>
-      <PushButton onPress={() => props.onOpenSubmenu('signs')}>{readText('infostand.show.signs')}</PushButton>
+      <SubmenuButton onPress={() => props.onOpenSubmenu('signs')}>{readText('infostand.show.signs')}</SubmenuButton>
       <Show when={isCarrying()}>
         <MenuCommand onPress={avatar.dropCarriedItem}>{readText('avatar.widget.drop_hand_item')}</MenuCommand>
       </Show>

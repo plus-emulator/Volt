@@ -2,7 +2,7 @@ import { type Avatar, isRiding } from '@volt/world';
 import { createSignal, Match, Show, Switch, untrack } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import type { PetCare } from '../companion-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import type { RoomView } from '../room-view.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -55,7 +55,9 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
         </Match>
       </Switch>
       <Show when={submenu()}>
-        <PushButton onPress={() => setSubmenu(undefined)}>{readText('generic.back')}</PushButton>
+        <SubmenuButton isBack onPress={() => setSubmenu(undefined)}>
+          {readText('generic.back')}
+        </SubmenuButton>
       </Show>
     </AvatarMenu>
   );

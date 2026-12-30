@@ -1,9 +1,22 @@
 import type { Element as SolidElement } from 'solid-js';
+import { PushButton } from '../push-button/push-button.tsx';
 import styles from './avatar-menu.module.css';
 
 interface MenuGroupProps {
   readonly children: SolidElement;
 }
+
+interface SubmenuButtonProps extends MenuGroupProps {
+  readonly isBack?: boolean;
+  readonly onPress: () => void;
+}
+
+export const SubmenuButton = (props: SubmenuButtonProps) => (
+  <PushButton onPress={props.onPress}>
+    {props.children}
+    <i class={styles['arrow']} data-back={props.isBack ? '' : undefined} />
+  </PushButton>
+);
 
 export const MenuCells = (props: MenuGroupProps) => <div class={styles['cells']}>{props.children}</div>;
 

@@ -1,10 +1,10 @@
 import { type Avatar, type AvatarPermissions, canInviteToRoomGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -36,7 +36,9 @@ export const MainButtons = (props: MainButtonsProps) => {
         <MenuCommand onPress={() => profile.open(accountId())}>{readText('infostand.button.open_profile')}</MenuCommand>
       </Show>
       <Show when={canModerate()}>
-        <PushButton onPress={() => props.onOpenSubmenu('moderation')}>{readText('infostand.link.moderate')}</PushButton>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('moderation')}>
+          {readText('infostand.link.moderate')}
+        </SubmenuButton>
       </Show>
       <Show when={isCarrying()}>
         <MenuCommand onPress={() => avatar.giveCarriedItem(accountId())}>
@@ -44,9 +46,9 @@ export const MainButtons = (props: MainButtonsProps) => {
         </MenuCommand>
       </Show>
       <Show when={isAmbassador()}>
-        <PushButton onPress={() => props.onOpenSubmenu('ambassador')}>
+        <SubmenuButton onPress={() => props.onOpenSubmenu('ambassador')}>
           {readText('infostand.link.ambassador')}
-        </PushButton>
+        </SubmenuButton>
       </Show>
       <Show when={isStaff()}>
         <MenuCommand onPress={() => openStaffWindow(staff, 'player', accountId())}>Inspect</MenuCommand>
