@@ -1,3 +1,4 @@
+export type { ConnectionStatus } from './connection-screen/connection-screen.tsx';
 export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
 export type { CameraControls, PhotoEffect, Viewfinder } from './camera-controls.ts';
@@ -23,7 +24,6 @@ export type {
 export type { ProductPreview, StagedProduct, TurnStep } from './product-preview.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export {
-  type ConnectionStatus,
   type HotelControls,
   showHotelInterface,
   showHotelMessage,

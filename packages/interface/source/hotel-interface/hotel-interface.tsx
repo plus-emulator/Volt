@@ -6,6 +6,7 @@ import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
+import { ConnectionScreen, type ConnectionStatus } from '../connection-screen/connection-screen.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -37,19 +38,6 @@ import { type Painters, PainterProvider } from '../painters.ts';
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
-export type ConnectionStatus =
-  | 'connecting'
-  | 'signedIn'
-  | 'refused'
-  | 'silent'
-  | 'ended'
-  | 'unreachable'
-  | 'banned'
-  | 'elsewhere'
-  | 'idle'
-  | 'closed'
-  | 'maintenance';
-
 export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly camera: CameraControls;
@@ -74,40 +62,6 @@ export interface HotelControls extends RoomControls {
   readonly warehouse: WarehouseCatalogueControls;
   readonly wiredMenu: WiredMenuControls;
 }
-
-interface ConnectionMessage {
-  readonly title?: string;
-  readonly explanation?: string;
-}
-
-const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, ConnectionMessage>> = {
-  connecting: {},
-  signedIn: {},
-  refused: { title: 'Your login has expired', explanation: 'Open the hotel from the website again.' },
-  silent: {
-    title: 'The hotel stopped answering',
-    explanation: 'Check your internet connection, then open the hotel from the website again.',
-  },
-  ended: {
-    title: 'You were signed out',
-    explanation: 'Perhaps you signed in somewhere else. To play here, open the hotel from the website again.',
-  },
-  unreachable: {
-    title: 'The hotel cannot be reached',
-    explanation: 'It may be restarting. Open the hotel from the website again in a few minutes.',
-  },
-  banned: { title: 'You were banned', explanation: 'You cannot play in the hotel until the ban ends.' },
-  elsewhere: {
-    title: 'You signed in somewhere else',
-    explanation: 'The hotel is open in another window. To play here, open the hotel from the website again.',
-  },
-  idle: { title: 'You were away too long', explanation: 'To play again, open the hotel from the website.' },
-  closed: { title: 'The hotel is closed', explanation: 'Open the hotel from the website again when it opens.' },
-  maintenance: {
-    title: 'Maintenance break',
-    explanation: 'The hotel is closed for maintenance. Open the hotel from the website again in a few minutes.',
-  },
-};
 
 interface HotelStageProps extends HotelControls {
   readonly canBuild: boolean;
@@ -159,12 +113,7 @@ const HotelInterface = (props: HotelControls) => (
   <Show
     when={props.connection() === 'signedIn'}
     fallback={
-      <LoadingScreen
-        {...CONNECTION_MESSAGES[props.connection()]}
-        hasPhoto
-        waitingLines={props.waitingLines()}
-        logoutUrl={props.logoutUrl}
-      />
+      <ConnectionScreen status={props.connection()} waitingLines={props.waitingLines()} logoutUrl={props.logoutUrl} />
     }
   >
     <SignedInInterface {...props} />
