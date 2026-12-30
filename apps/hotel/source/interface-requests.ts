@@ -12,6 +12,6 @@ export const createInterfaceRequests = (staffRequests: StaffControls['commands']
   return {
     openPanel: (name, section) => setPanelRequest({ name, section }),
     panelRequest,
-    staff: createStaffWindows(staffRequests),
+    staff: { commands: staffRequests, windows: createStaffWindows() },
   };
 };

@@ -8,6 +8,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './report-handler.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
+import { openStaffWindow } from './open-staff-window.ts';
 
 interface ReportHandlerProps extends StaffPageProps {
   readonly id: number;
@@ -25,7 +26,6 @@ const REPORT_HANDLER_RULES: WindowRules = {
 };
 
 const ReportParties = (props: ReportDetailsProps) => {
-  const { inspectPlayer } = props.controls.staff.commands;
   const texts = createMemo(() => props.controls.safety.loadTopicTexts());
   return (
     <div class={styles['reports']}>
@@ -38,14 +38,18 @@ const ReportParties = (props: ReportDetailsProps) => {
         <span>{describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts())}</span>
       </div>
       <b class={styles['caption']}>Caller User Info</b>
-      <PushButton onPress={() => inspectPlayer(props.report.sender.id)}>{props.report.sender.name}</PushButton>
+      <PushButton onPress={() => openStaffWindow(props.controls.staff, 'player', props.report.sender.id)}>
+        {props.report.sender.name}
+      </PushButton>
       <b class={styles['caption']}>Messages</b>
       <p class={styles['text']}>{props.report.text}</p>
       <Show when={props.report.reported}>
         {(reported) => (
           <>
             <b class={styles['caption']}>Reported User Info</b>
-            <PushButton onPress={() => inspectPlayer(reported().id)}>{reported().name}</PushButton>
+            <PushButton onPress={() => openStaffWindow(props.controls.staff, 'player', reported().id)}>
+              {reported().name}
+            </PushButton>
           </>
         )}
       </Show>
@@ -106,7 +110,7 @@ export const ReportHandler = (props: ReportHandlerProps) => {
               </Show>
               <Show when={shown().roomId > 0 && props.controls.player.permissions.has('moderation.tickets')}>
                 <span class={styles['chat']}>
-                  <PushButton onPress={() => props.controls.staff.commands.openReportChat(props.id)}>
+                  <PushButton onPress={() => openStaffWindow(props.controls.staff, 'reportChat', props.id)}>
                     Chatlog
                   </PushButton>
                 </span>

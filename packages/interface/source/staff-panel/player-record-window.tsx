@@ -7,6 +7,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './player-record-window.module.css';
+import { openStaffWindow } from './open-staff-window.ts';
 
 interface PlayerRecordWindowProps extends StaffPageProps {
   readonly id: number;
@@ -29,7 +30,7 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
 ];
 
 export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
-  const { commands, windows } = props.controls.staff;
+  const { windows } = props.controls.staff;
   const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
   return (
     <Panel
@@ -57,11 +58,13 @@ export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
           )}
         </Show>
         <div class={styles['buttons']}>
-          <PushButton onPress={() => commands.openPlayerChat(props.id)}>Room Chat</PushButton>
+          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'playerChat', props.id)}>
+            Room Chat
+          </PushButton>
           <Show when={canSendMessage()}>
             <PushButton onPress={() => windows.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
           </Show>
-          <PushButton onPress={() => commands.openPastVisits(props.id)}>Room Visits</PushButton>
+          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'visits', props.id)}>Room Visits</PushButton>
           <span />
           <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
         </div>

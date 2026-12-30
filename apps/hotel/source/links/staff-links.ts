@@ -27,7 +27,10 @@ export const createStaffLinks = ({ player, staff }: LinkSources): LinkReaders =>
     return () => {
       if (staff.windows.shown().some((shown) => 'id' in shown && shown.kind === kind && shown.id === wanted)) {
         if (verb !== 'open') staff.windows.closeWindow(kind, wanted);
-      } else if (verb !== 'close') openers[kind](wanted);
+      } else if (verb !== 'close') {
+        staff.windows.open({ kind, id: wanted });
+        openers[kind](wanted);
+      }
     };
   };
   const toggleDesk = (): void =>

@@ -9,6 +9,7 @@ import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 import { SocialButtons } from './social-buttons.tsx';
+import { openStaffWindow } from '../staff-panel/open-staff-window.ts';
 
 interface MainButtonsProps {
   readonly people: PeopleControls;
@@ -48,7 +49,7 @@ export const MainButtons = (props: MainButtonsProps) => {
         </PushButton>
       </Show>
       <Show when={isStaff()}>
-        <MenuCommand onPress={() => staff.commands.inspectPlayer(accountId())}>Inspect</MenuCommand>
+        <MenuCommand onPress={() => openStaffWindow(staff, 'player', accountId())}>Inspect</MenuCommand>
       </Show>
       <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
     </>

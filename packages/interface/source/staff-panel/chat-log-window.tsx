@@ -6,6 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './chat-log-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
+import { openStaffWindow } from './open-staff-window.ts';
 
 interface ChatLogWindowProps extends StaffPageProps {
   readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
@@ -50,7 +51,7 @@ export const ChatLogWindow = (props: ChatLogWindowProps) => {
                     <b>{row().line.time}</b>
                     <button
                       type="button"
-                      onClick={() => props.controls.staff.commands.inspectPlayer(row().line.accountId)}
+                      onClick={() => openStaffWindow(props.controls.staff, 'player', row().line.accountId)}
                     >
                       {row().line.playerName}
                     </button>
@@ -60,7 +61,7 @@ export const ChatLogWindow = (props: ChatLogWindowProps) => {
               >
                 <div class={styles['room']}>
                   <strong>{row().line.roomName}</strong>
-                  <PushButton onPress={() => props.controls.staff.commands.inspectRoom(row().line.roomId)}>
+                  <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', row().line.roomId)}>
                     Room tool
                   </PushButton>
                 </div>

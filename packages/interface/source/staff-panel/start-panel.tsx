@@ -4,11 +4,12 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import styles from './start-panel.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
+import { openStaffWindow } from './open-staff-window.ts';
 
 const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
 
 export const StartPanel = (props: StaffPageProps) => {
-  const { commands, windows } = props.controls.staff;
+  const { windows } = props.controls.staff;
   const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
   const player = () => {
     const avatar = props.controls.selection.avatar();
@@ -21,7 +22,7 @@ export const StartPanel = (props: StaffPageProps) => {
           class={styles['tool']}
           type="button"
           disabled={roomId() === 0}
-          onClick={() => commands.inspectRoom(roomId())}
+          onClick={() => openStaffWindow(props.controls.staff, 'room', roomId())}
         >
           <ArtIcon name="staff-room" title="" />
           Room tool for this room
@@ -30,7 +31,7 @@ export const StartPanel = (props: StaffPageProps) => {
           class={styles['tool']}
           type="button"
           disabled={roomId() === 0}
-          onClick={() => commands.openRoomChat(roomId())}
+          onClick={() => openStaffWindow(props.controls.staff, 'roomChat', roomId())}
         >
           <ArtIcon name="staff-chat" title="" />
           Chatlog for this room
@@ -41,7 +42,7 @@ export const StartPanel = (props: StaffPageProps) => {
           disabled={!player()}
           onClick={() => {
             const shown = player();
-            if (shown) commands.inspectPlayer(shown.accountId);
+            if (shown) openStaffWindow(props.controls.staff, 'player', shown.accountId);
           }}
         >
           <ArtIcon name="staff-player" title="" />

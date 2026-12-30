@@ -8,6 +8,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import styles from './room-tool-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 import { StaffTextField } from './staff-text-field.tsx';
+import { openStaffWindow } from './open-staff-window.ts';
 
 interface RoomToolWindowProps extends StaffPageProps {
   readonly id: number;
@@ -29,7 +30,7 @@ const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord })
     <dl class={[styles['box'], styles['facts']]}>
       <dt>Room owner:</dt>
       <dd>
-        <button type="button" onClick={() => props.controls.staff.commands.inspectPlayer(props.record.owner.id)}>
+        <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}>
           {props.record.owner.name}
         </button>
       </dd>
@@ -112,7 +113,7 @@ const RoomActions = (props: RoomToolWindowProps) => {
 };
 
 export const RoomToolWindow = (props: RoomToolWindowProps) => {
-  const { commands, windows } = props.controls.staff;
+  const { windows } = props.controls.staff;
   const isInside = followSource(
     props.controls.room,
     ({ visit }) => visit.phase === 'inside' && visit.roomId === props.id,
@@ -127,7 +128,7 @@ export const RoomToolWindow = (props: RoomToolWindowProps) => {
           <PushButton isDisabled={isInside()} onPress={() => props.onEnterRoom(props.id)}>
             Enter room
           </PushButton>
-          <PushButton onPress={() => commands.openRoomChat(props.id)}>Chatlog</PushButton>
+          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'roomChat', props.id)}>Chatlog</PushButton>
         </div>
         <span class={[styles['box'], styles['event']]} />
         <RoomActions {...props} />

@@ -4,6 +4,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './visits-window.module.css';
+import { openStaffWindow } from './open-staff-window.ts';
 
 interface VisitsWindowProps extends StaffPageProps {
   readonly id: number;
@@ -32,7 +33,7 @@ export const VisitsWindow = (props: VisitsWindowProps) => (
       <VirtualGrid entries={props.visits ?? []} cellHeight={ROW_HEIGHT}>
         {(visit) => (
           <div class={styles['visit']}>
-            <button type="button" onClick={() => props.controls.staff.commands.inspectRoom(visit().roomId)}>
+            <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'room', visit().roomId)}>
               {visit().roomName}
             </button>
             <span>{describeTime(visit())}</span>
