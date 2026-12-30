@@ -16,7 +16,7 @@ interface ClubRequiredWindowProps {
   readonly controls: HotelControls;
 }
 
-const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], margins: [33, 0, 3] };
+const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], place: 'center', margins: [33, 0, 3] };
 
 export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   loadPanelArt('groups');
