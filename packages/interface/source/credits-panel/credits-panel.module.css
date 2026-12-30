@@ -6,6 +6,7 @@
     font-weight: normal;
 
     @media (pointer: coarse) {
+      position: static;
       display: grid;
       align-items: center;
       min-block-size: var(--size-control);
