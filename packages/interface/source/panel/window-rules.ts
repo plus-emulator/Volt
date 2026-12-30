@@ -14,7 +14,8 @@ export interface WindowRules {
 const describeLength = (length: Length, chosenLength: number | undefined): string =>
   length === 'auto' ? length : `${chosenLength ?? length}px`;
 
-export const describeSize = ({ size }: WindowRules, chosenSize: Size | undefined) => {
+export const describeSize = (rules: WindowRules | undefined, chosenSize: Size | undefined) => {
+  const size = rules?.size;
   if (!size) return undefined;
   return {
     '--window-width': describeLength(size[0], chosenSize?.[0]),

@@ -1,5 +1,6 @@
 import { type Accessor, createSignal, untrack } from 'solid-js';
-import type { Size, WindowRules } from './window-rules.ts';
+import { followStyle } from './follow-style.ts';
+import { describeSize, type Size, type WindowRules } from './window-rules.ts';
 
 interface Hold {
   readonly start: Size;
@@ -11,8 +12,8 @@ const ENDLESS: Size = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
 export const createSize = (frame: Accessor<HTMLElement | undefined>, rules: () => WindowRules | undefined) => {
   const [size, setSize] = createSignal<Size>();
   let hold: Hold | undefined;
+  followStyle(frame, () => describeSize(rules(), size()));
   return {
-    size,
     hold: ({ clientX, clientY }: PointerEvent): void => {
       const box = untrack(frame)?.getBoundingClientRect();
       if (!box) return;

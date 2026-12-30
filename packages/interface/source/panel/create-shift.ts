@@ -1,4 +1,5 @@
-import { type Accessor, createSignal, onSettled, untrack } from 'solid-js';
+import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
+import { followStyle } from './follow-style.ts';
 
 interface Point {
   readonly x: number;
@@ -34,11 +35,13 @@ export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInsi
       most: { x: x + innerWidth - box.right, y: y + innerHeight - box.bottom },
     };
   };
-  onSettled(() => {
+  createEffect(isKeptInside, (isKept) => {
+    if (!isKept) return undefined;
     const observer = new ResizeObserver(() => setOffset((shown) => limit(shown, findLimits())));
     observer.observe(document.documentElement);
     return () => observer.disconnect();
   });
+  followStyle(frame, () => ({ '--shift-x': `${offset().x}px`, '--shift-y': `${offset().y}px` }));
   return {
     hold: ({ clientX, clientY }: PointerEvent): void => {
       const { x, y } = untrack(offset);
@@ -55,6 +58,5 @@ export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInsi
     reset: (): void => {
       setOffset(ORIGIN);
     },
-    style: () => ({ '--shift-x': `${offset().x}px`, '--shift-y': `${offset().y}px` }),
   };
 };

@@ -2,7 +2,7 @@ import type { Accessor } from 'solid-js';
 import { createShift } from './create-shift.ts';
 import { createSize } from './create-size.ts';
 import { followPointer } from './follow-pointer.ts';
-import { describeMargins, describePlace, describeSize, type WindowRules } from './window-rules.ts';
+import { describeMargins, describePlace, type WindowRules } from './window-rules.ts';
 
 const CONTROLS = 'button, a, input, textarea, select, summary, label, [role], [tabindex="0"]';
 
@@ -33,10 +33,7 @@ export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules:
     },
     style: () => {
       const known = rules();
-      return {
-        ...shift.style(),
-        ...(known && { ...describeSize(known, size.size()), ...describePlace(known), ...describeMargins(known) }),
-      };
+      return known && { ...describePlace(known), ...describeMargins(known) };
     },
   };
 };

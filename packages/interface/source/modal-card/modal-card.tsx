@@ -35,7 +35,7 @@ export const ModalCard = (props: ModalCardProps) => {
       data-look={props.look}
       data-frame={frame()?.shape}
       data-locked={props.isLocked ? '' : undefined}
-      style={{ ...shift.style(), ...frame()?.style }}
+      style={frame()?.style}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && props.isLocked) event.preventDefault();
       }}

@@ -1,3 +1,15 @@
+@property --shift-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --shift-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer components {
   .panel {
     position: absolute;
