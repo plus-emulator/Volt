@@ -13,6 +13,7 @@ const SILENCE_MILLISECONDS = 10_000;
 export class WorkbenchCommands {
   readonly #contents: FurnitureContents;
   readonly #send: PacketSender;
+  #craftTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(contents: FurnitureContents, send: PacketSender) {
     this.#contents = contents;
@@ -46,10 +47,13 @@ export class WorkbenchCommands {
   #startCrafting(furnitureId: number): boolean {
     const { shown } = this.#contents;
     if (shown?.kind !== 'workbench' || shown.furnitureId !== furnitureId || shown.isCrafting) return false;
-    const crafting = { ...shown, outcome: undefined, isCrafting: true };
-    this.#contents.show(crafting);
-    setTimeout(() => {
-      if (this.#contents.shown === crafting) this.#contents.show(failCrafting(crafting));
+    this.#contents.show({ ...shown, outcome: undefined, isCrafting: true });
+    clearTimeout(this.#craftTimer);
+    this.#craftTimer = setTimeout(() => {
+      const current = this.#contents.shown;
+      if (current?.kind === 'workbench' && current.furnitureId === furnitureId && current.isCrafting) {
+        this.#contents.show(failCrafting(current));
+      }
     }, SILENCE_MILLISECONDS);
     return true;
   }
