@@ -20,6 +20,7 @@ export default defineConfig({
   plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers()],
   build: {
     assetsDir: 'client',
+    license: { fileName: 'licenses.json' },
     manifest: true,
     target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'],
     rolldownOptions: {

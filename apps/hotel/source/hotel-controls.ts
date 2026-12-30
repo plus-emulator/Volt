@@ -87,6 +87,7 @@ const createSafetyControls = ({
   chatHistory: world.chatHistory,
   quizzes: world.quizzes,
   commands: session.safety,
+  loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
 });

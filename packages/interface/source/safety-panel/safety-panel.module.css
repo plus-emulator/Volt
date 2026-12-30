@@ -16,8 +16,10 @@
 
   .start {
     display: grid;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(max-content, 1fr);
     gap: 0.1875rem;
+    block-size: auto;
+    min-block-size: 30rem;
     padding: 1.375rem 2rem 3.125rem;
   }
 
@@ -40,7 +42,7 @@
     margin-block-start: 2.6875rem;
 
     & > button {
-      min-block-size: 2.5rem;
+      min-block-size: max(2.5rem, var(--size-control));
       font-size: 1rem;
     }
   }

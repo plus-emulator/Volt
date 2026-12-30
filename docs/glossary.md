@@ -25,6 +25,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
 | model           | A floor plan that a new room can start from        | layout, template   |
+| license         | The terms of a library that the client ships       | credit, legal      |
 | capacity        | The most visitors a room lets in                   | limit, max users   |
 | access          | How the door lets visitors in                      | door mode, lock    |
 | favourite       | A room, group or habbicon a player keeps at hand   | bookmark, star     |

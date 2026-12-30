@@ -6,6 +6,7 @@ import type { SafetyTab } from './safety-tab.ts';
 
 interface HelpStartProps {
   readonly onChoose: (tab: SafetyTab) => void;
+  readonly onOpenLicenses: () => void;
 }
 
 export const HelpStart = (props: HelpStartProps) => (
@@ -31,6 +32,10 @@ export const HelpStart = (props: HelpStartProps) => (
       <li>
         <ArtIcon name="help-link" title="" />
         <LinkButton onPress={() => props.onChoose('blocked')}>Blocked players</LinkButton>
+      </li>
+      <li>
+        <ArtIcon name="help-link" title="" />
+        <LinkButton onPress={props.onOpenLicenses}>Third-party licenses</LinkButton>
       </li>
     </ul>
   </div>

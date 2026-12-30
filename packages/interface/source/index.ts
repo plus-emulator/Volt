@@ -76,7 +76,7 @@ export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
 export type { Painters, Portrait, TurnedFigure } from './painters.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
-export type { SafetyControls } from './safety-controls.ts';
+export type { License, SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';
 export type { StaffControls } from './staff-controls.ts';
 export type { WiredChestControls } from './wired-chest-controls.ts';

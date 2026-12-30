@@ -17,6 +17,7 @@ import type { SafetyTab } from './safety-tab.ts';
 interface SafetyPanelProps {
   readonly controls: SafetyControls;
   readonly player: Player;
+  readonly onOpenLicenses: () => void;
   readonly onClose: () => void;
 }
 
@@ -37,7 +38,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
       rules={{ place: 'center', dragArea: tab() === 'report' ? 'title' : 'none' }}
       onClose={props.onClose}
     >
-      <Show when={tab()} fallback={<HelpStart onChoose={setTab} />}>
+      <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
         {(chosen) => (
           <div class={styles['safety']}>
             <PushButton onPress={() => setTab(undefined)}>‹ How can we help you?</PushButton>

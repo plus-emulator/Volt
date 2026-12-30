@@ -12,6 +12,13 @@ interface SafetyCommands {
   readonly answerQuiz: (code: string, answers: readonly number[]) => void;
 }
 
+export interface License {
+  readonly name: string;
+  readonly version: string;
+  readonly identifier: string;
+  readonly text: string;
+}
+
 export interface SafetyControls {
   readonly buttons: Contributions['buttons']['pastSpeech'];
   readonly reports: Reports;
@@ -19,6 +26,7 @@ export interface SafetyControls {
   readonly chatHistory: ChatHistory;
   readonly quizzes: Quizzes;
   readonly commands: SafetyCommands;
+  readonly loadLicenses: () => Promise<readonly License[]>;
   readonly loadQuizTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly loadTopicTexts: () => Promise<ReadonlyMap<string, string>>;
 }
