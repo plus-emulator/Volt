@@ -7,6 +7,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { followSpeechTime } from './follow-speech-time.ts';
 import { readSpeechText } from './read-speech-text.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './speech-card.module.css';
 import { SpeakerSign } from './speaker-sign.tsx';
 
@@ -22,6 +23,7 @@ const finishSpeech = ({ card, controls }: SpeechCardProps, ending: SpeechEnding)
 };
 
 export const SpeechCard = (props: SpeechCardProps) => {
+  const readText = useWindowTexts();
   const runs = readSpeechText(props.card.text);
   const length = runs.reduce((sum, { text }) => sum + text.length, 0);
   const isSpeakerHere = followSource(props.controls.room, (room) => {
@@ -58,7 +60,7 @@ export const SpeechCard = (props: SpeechCardProps) => {
         <Show when={props.card.canContinueAfter !== undefined}>
           <div class={[styles['next'], !canContinue() && styles['untyped']]}>
             <LinkButton isDisabled={!canContinue()} onPress={() => finishSpeech(props, 'continued')}>
-              Next
+              {readText('cinematic.speech.next')}
             </LinkButton>
           </div>
         </Show>

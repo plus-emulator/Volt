@@ -3,6 +3,7 @@ import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
 import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHAT_TEXT_KEYS } from './chat-text-keys.ts';
 import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
+import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
@@ -35,6 +36,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CAMERA_TEXT_KEYS,
   ...CHAT_TEXT_KEYS,
   ...CHEST_TEXT_KEYS,
+  ...CINEMATIC_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
   ...FURNITURE_TEXT_KEYS,

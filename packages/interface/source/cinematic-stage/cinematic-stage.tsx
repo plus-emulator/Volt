@@ -5,10 +5,12 @@ import { loadPanelArt } from '../panel-art.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { ScreenEffects } from '../screen-effects/screen-effects.tsx';
 import { SpeechCard } from '../speech-card/speech-card.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './cinematic-stage.module.css';
 
 export const CinematicStage = (props: RoomControls) => {
   loadPanelArt('cinematic');
+  const readText = useWindowTexts();
   const { cinematic } = props.wiredRoom.snapshot;
   const rules = followSource(cinematic, (source) => source.rules);
   const speechCards = followSource(cinematic, (source) => source.speechCards);
@@ -17,10 +19,10 @@ export const CinematicStage = (props: RoomControls) => {
     <div class={[styles['stage'], rules() && styles['directed']]}>
       <ScreenEffects cinematic={cinematic} />
       <div class={[styles['bar'], styles['top']]}>
-        <p class={styles['notice']}>Wired camera</p>
+        <p class={styles['notice']}>{readText('wired.cinematic.indicator')}</p>
         <Show when={rules()?.canSkip || (rules() && canChangeWired())}>
           <span class={styles['skip']}>
-            <LinkButton onPress={props.wiredRoom.cinematic.skip}>Skip</LinkButton>
+            <LinkButton onPress={props.wiredRoom.cinematic.skip}>{readText('wired.cinematic.skip')}</LinkButton>
           </span>
         </Show>
       </div>
