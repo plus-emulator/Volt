@@ -12,7 +12,7 @@
     background: #fff;
 
     & > :first-child {
-      overflow-y: scroll;
+      overflow-y: auto;
     }
 
     & > :nth-child(2) {

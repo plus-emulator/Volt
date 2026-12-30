@@ -170,19 +170,8 @@
     flex: 1 1 26.4375rem;
     min-block-size: 9rem;
     margin: 0 0 1.25rem 0.1875rem;
-    overflow: hidden scroll;
-
-    &::-webkit-scrollbar-track:vertical:disabled {
-      background: var(--icon-still-scroll-track);
-    }
-
-    &::-webkit-scrollbar-button:single-button:decrement:disabled {
-      background: var(--icon-still-scroll-up);
-    }
-
-    &::-webkit-scrollbar-button:single-button:increment:disabled {
-      background: var(--icon-still-scroll-down);
-    }
+    overflow: hidden auto;
+    scrollbar-gutter: stable;
 
     &[aria-busy="true"] > :not([popover]) {
       opacity: 0.565;
