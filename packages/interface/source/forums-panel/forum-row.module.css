@@ -4,7 +4,7 @@
     align-items: center;
     gap: 0.5rem;
     inline-size: 100%;
-    min-block-size: 2.625rem;
+    min-block-size: max(2.625rem, var(--size-control));
     padding: 0.125rem 0.5rem 0.125rem 0.25rem;
     text-align: start;
 
@@ -42,8 +42,7 @@
     min-inline-size: 0;
   }
 
-  .title,
-  .note {
+  .title {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
