@@ -23,7 +23,7 @@
         align-self: start;
         inline-size: var(--withdraw-input, 1.875rem);
         margin-block-start: 0.0625rem;
-        padding: 0 0 0 0.3125rem;
+        padding: 0 0 0 0.0625rem;
         border: 0.0625rem solid #000;
         border-radius: 0;
         background: none;

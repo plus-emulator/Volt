@@ -36,6 +36,10 @@
     & > button {
       inline-size: var(--size-control);
       padding: 0.125rem 0 0;
+
+      &:first-child {
+        padding-block-start: 0.0625rem;
+      }
     }
   }
 }
