@@ -55,6 +55,7 @@ export type Announcement =
       readonly reason: number;
       readonly playerName?: string;
     }
+  | { readonly kind: 'discRefused' }
   | { readonly kind: 'forumClosed'; readonly refusal: ForumRefusal }
   | { readonly kind: 'tradeCancelled' }
   | { readonly kind: 'tradeCompleted' }

@@ -48,6 +48,10 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'wiredfurni.error.title' },
     text: { key: 'wiredcontracts.error.invalid_rules' },
   }),
+  discRefused: () => ({
+    title: { key: 'playlist.editor.alert.playlist.full.title' },
+    text: { key: 'playlist.editor.alert.playlist.full' },
+  }),
   forumClosed: ({ refusal }) => ({
     title: { key: 'notification.forums.error.access_denied.title' },
     text: {

@@ -3,6 +3,7 @@ import { applyBullyReportPacket } from './apply-bully-report-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyCompanionsPacket } from './apply-companions-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyDiscRefusalPacket } from './apply-disc-refusal-packet.ts';
 import { applyDragonAdoptionPacket } from './apply-dragon-adoption-packet.ts';
 import { applyForumsPacket } from './apply-forums-packet.ts';
 import { applyGroupsPacket } from './apply-groups-packet.ts';
@@ -30,6 +31,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyCataloguePacket(world, packet.kind, packet);
   applyContentsPacket(world.contents, packet.kind, packet);
   applyCompanionsPacket(world.companions, packet.kind, packet);
+  applyDiscRefusalPacket(world.announcements, packet.kind, packet);
   applyDragonAdoptionPacket(world.dragonAdoption, packet.kind, packet);
   applyForumsPacket(world, packet.kind, packet);
   applyGroupsPacket(world, packet.kind, packet);

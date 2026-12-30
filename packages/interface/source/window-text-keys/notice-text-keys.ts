@@ -36,6 +36,8 @@ export const NOTICE_TEXT_KEYS = [
   'notifications.title.club_gift',
   'opening.hours.shutdown',
   'opening.hours.title',
+  'playlist.editor.alert.playlist.full',
+  'playlist.editor.alert.playlist.full.title',
   'quests.expired.body',
   'quests.expired.title',
   'reward_track.premium.notification.success',

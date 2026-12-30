@@ -2712,6 +2712,10 @@ export interface SongsDescribedPacket {
   readonly songs: readonly Song[];
 }
 
+export interface DiscRefusedPacket {
+  readonly kind: 'discRefused';
+}
+
 export interface PlaylistListedPacket {
   readonly kind: 'playlistListed';
   readonly capacity: number;
@@ -4165,6 +4169,7 @@ export type IncomingPacket =
   | WiredRewardGivenPacket
   | PreferencesListedPacket
   | SongsDescribedPacket
+  | DiscRefusedPacket
   | PlaylistListedPacket
   | DiscsListedPacket
   | OfficialSongFoundPacket
@@ -4409,6 +4414,7 @@ export type PanelPacket =
   | RecipesCountedPacket
   | CraftingFinishedPacket
   | ServerFailedPacket
+  | DiscRefusedPacket
   | MysteryBoxWaitsPacket
   | MysteryBoxReleasedPacket
   | MysteryPrizeWonPacket

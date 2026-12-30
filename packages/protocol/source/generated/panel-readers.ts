@@ -1121,6 +1121,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
+  [2242, () => ({ kind: 'discRefused' })],
+
   [
     437,
     (reader) => ({

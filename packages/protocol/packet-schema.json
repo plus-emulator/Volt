@@ -2789,6 +2789,10 @@
         "songs": "Song[]"
       }
     },
+    "discRefused": {
+      "header": 2242,
+      "fields": {}
+    },
     "playlistListed": {
       "header": 477,
       "fields": {
@@ -4240,6 +4244,7 @@
     "recipesCounted",
     "craftingFinished",
     "serverFailed",
+    "discRefused",
     "mysteryBoxWaits",
     "mysteryBoxReleased",
     "mysteryPrizeWon",
