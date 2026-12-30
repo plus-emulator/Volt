@@ -2,8 +2,7 @@
   .lessons {
     display: grid;
     grid-template: 1fr / 1fr;
-    align-items: start;
-    justify-items: start;
+    place-items: start;
     margin: -6.5rem -0.75rem -0.5rem;
 
     & > * {

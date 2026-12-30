@@ -71,8 +71,7 @@
     background: var(--color-panel);
 
     & > :last-child {
-      align-self: end;
-      justify-self: end;
+      place-self: end;
       min-inline-size: 6.25rem;
       margin-inline-end: 1.1875rem;
       font-weight: bold;
