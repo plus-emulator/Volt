@@ -166,7 +166,9 @@
     @media (pointer: coarse) {
       &::after {
         position: absolute;
-        inset: -0.8125rem;
+        inset: 0 0 auto auto;
+        inline-size: var(--size-control);
+        block-size: var(--size-control);
         content: "";
       }
     }
