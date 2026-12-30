@@ -1,0 +1,23 @@
+@layer components {
+  .visited {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline: 0.5rem 0;
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.3125rem 0.3125rem 0.625rem;
+    border-radius: var(--radius-field);
+    background: var(--color-tools);
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-dense);
+  }
+
+  .room {
+    min-block-size: var(--size-control);
+    padding-inline: 0.3125rem;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

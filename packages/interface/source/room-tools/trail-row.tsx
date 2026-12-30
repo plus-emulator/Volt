@@ -1,10 +1,12 @@
-import { createSignal, Show } from 'solid-js';
+import { createSignal, lazy } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import styles from './room-tools.module.css';
-import { VisitedRooms } from './visited-rooms.tsx';
+
+const VisitedRooms = lazy(() => import('./visited-rooms.tsx'), { export: 'VisitedRooms' });
 
 interface TrailRowProps {
   readonly navigation: Pick<NavigatorControls, 'enterRoom' | 'trail'>;
@@ -27,9 +29,9 @@ export const TrailRow = (props: TrailRowProps) => {
   const listsRooms = () => isListOpen() && otherRooms().length > 0;
   return (
     <div class={styles['trail']}>
-      <Show when={listsRooms()}>
+      <LoadedPanel when={listsRooms()}>
         <VisitedRooms rooms={otherRooms()} onEnter={enterRoom} />
-      </Show>
+      </LoadedPanel>
       <button
         class={styles['end']}
         type="button"

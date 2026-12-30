@@ -1,6 +1,6 @@
 import type { RoomTrail } from '@volt/world';
 import { For } from 'solid-js';
-import styles from './room-tools.module.css';
+import styles from './visited-rooms.module.css';
 
 interface VisitedRoomsProps {
   readonly rooms: RoomTrail['visitedRooms'];
