@@ -10,6 +10,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { OpenHelp } from './open-help.tsx';
 import { OpenProgress } from './open-progress.tsx';
 import { OpenSnowstorm } from './open-snowstorm.tsx';
 import { OpenPanel } from './open-panel.tsx';
@@ -23,9 +24,7 @@ const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'),
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
-const LicensesPanel = lazy(() => import('../licenses-panel/licenses-panel.tsx'), { export: 'LicensesPanel' });
 const PastChatPanel = lazy(() => import('../past-chat-panel/past-chat-panel.tsx'), { export: 'PastChatPanel' });
-const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface PlayerPanelsProps extends PanelToggles {
   readonly groups: GroupControls;
@@ -67,20 +66,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenPanel opening={props.openPanels.get('earnings')}>
       <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('safety')}>
-      <SafetyPanel
-        controls={props.safety}
-        player={props.player}
-        onOpenLicenses={() => {
-          props.onToggle('safety');
-          props.onToggle('licenses');
-        }}
-        onClose={() => props.onToggle('safety')}
-      />
-    </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('licenses')}>
-      <LicensesPanel loadLicenses={props.safety.loadLicenses} onClose={() => props.onToggle('licenses')} />
-    </OpenPanel>
+    <OpenHelp {...props} />
     <OpenPanel opening={props.openPanels.get('past-chat')}>
       <PastChatPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('past-chat')} />
     </OpenPanel>

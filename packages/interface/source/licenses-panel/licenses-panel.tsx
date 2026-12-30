@@ -24,9 +24,9 @@ export const LicensesPanel = (props: LicensesPanelProps) => {
         <div class={styles['page']}>
           <Show when={licenses()[position()]} keyed>
             {({ name, text }) => (
-              <p class={styles['text']} tabindex={0} role="region" aria-label={`License of ${name}`}>
+              <section class={styles['text']} aria-label={`License of ${name}`}>
                 {text}
-              </p>
+              </section>
             )}
           </Show>
         </div>
