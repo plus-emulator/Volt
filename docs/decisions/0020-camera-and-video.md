@@ -10,6 +10,7 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - The camera has five places, as the official client does. PlusEMU also keeps five photos for a player and refuses a sixth. A photo that replaces another one therefore first removes the old one, and the old one stays lost when the hotel refuses the new one.
 - The official window shows a link to a published photo on the hotel's website. We leave the link out. PlusEMU sends the photo's number but no address, and no hotel setting names one.
 - The official texts have no words for a refused photo, for too many effects and for a room without photos. Those three messages are our own.
+- The official client has a text for a player who reached the limit of previews for a day. We do not show it. PlusEMU sends the same empty answer for every print it refuses, so the client cannot know that the limit was the reason. Our own message names both.
 - The hotel does not answer a photo request in some cases, so the client stops waiting after 30 seconds.
 - The hotel refuses a poster with an ordinary alert. The camera treats any alert as a refusal while it waits for a poster.
 - `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.

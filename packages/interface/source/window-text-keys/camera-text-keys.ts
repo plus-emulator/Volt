@@ -23,7 +23,6 @@ export const CAMERA_TEXT_KEYS = [
   'camera.purchase.header',
   'camera.purchase.pleasewait',
   'camera.purchase.successful',
-  'camera.render.count.info',
   'camera.take.photo.button.tooltip',
   'camera.warning.disclaimer',
   'catalog.purchase.confirmation.dialog.cost',

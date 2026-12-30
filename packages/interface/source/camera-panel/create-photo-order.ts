@@ -8,6 +8,8 @@ import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 const SILENCE_NOTICE = 'The hotel did not answer. Look in your inventory before you try again.';
+const PRINT_REFUSED =
+  'The hotel did not finish this photo. Wait a few seconds before you try again. There is also a limit for each day.';
 const PUBLISHING_REFUSED = 'The hotel did not publish this photo.';
 
 const followAnswers = (camera: Camera, readText: TextReader) => {
@@ -25,7 +27,7 @@ const followAnswers = (camera: Camera, readText: TextReader) => {
     camera.subscribe((change) => {
       if (change.kind === 'refused') {
         setHasFailed(true);
-        setAlert(readText('camera.render.count.info'));
+        setAlert(PRINT_REFUSED);
       }
       if (change.kind === 'posterBought') {
         setPosterCount((count) => count + 1);
