@@ -1,0 +1,130 @@
+import type { StaffReport } from '@volt/world';
+import { createMemo, createSignal, Loading, Show } from 'solid-js';
+import { describeTopic } from '../describe-topic.ts';
+import { followSource } from '../follow-source.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import styles from './report-browser.module.css';
+import type { StaffPageProps } from './staff-page-props.ts';
+
+type ReportTab = 'open' | 'mine' | 'picked';
+
+const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: [0, 0], margins: [25, 6, 7] };
+const ROW_HEIGHT = 24;
+const SECONDS_PER_MINUTE = 60;
+const MILLISECONDS_PER_SECOND = 1000;
+const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
+  { value: 'open', title: 'Open Issues' },
+  { value: 'mine', title: 'My issues' },
+  { value: 'picked', title: 'Picked Issues' },
+];
+
+const describeAge = ({ sentAt }: StaffReport): string => {
+  const seconds = Math.max(0, Math.floor((Date.now() - sentAt) / MILLISECONDS_PER_SECOND));
+  return `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
+};
+
+interface ReportRowProps extends StaffPageProps {
+  readonly report: StaffReport;
+  readonly tab: ReportTab;
+}
+
+const ReportRow = (props: ReportRowProps) => {
+  const { safety, staff } = props.controls;
+  const texts = createMemo(() => safety.loadTopicTexts());
+  return (
+    <div class={styles['report']}>
+      <span class={styles['texts']}>
+        <span>{props.report.priority}</span>
+        <span>{describeTopic(props.report.topicId, safety.reports.topicGroups, texts())}</span>
+        <span />
+        <span>{props.report.reported?.name ?? props.report.sender.name}</span>
+        <span>{describeAge(props.report)}</span>
+        <Show when={props.tab === 'picked'}>
+          <span>{props.report.handler?.name}</span>
+        </Show>
+      </span>
+      <Show when={props.tab === 'open'}>
+        <PushButton onPress={() => staff.commands.takeReport(props.report.id)}>pick</PushButton>
+      </Show>
+      <Show when={props.tab === 'mine'}>
+        <PushButton onPress={() => staff.desk.open({ kind: 'report', id: props.report.id })}>handle</PushButton>
+        <PushButton onPress={() => staff.commands.releaseReport(props.report.id)}>release</PushButton>
+      </Show>
+    </div>
+  );
+};
+
+const ReportHeader = (props: { readonly tab: ReportTab }) => (
+  <div class={styles['header']}>
+    <span>Score</span>
+    <span>Category</span>
+    <span />
+    <span>Player</span>
+    <span>Open</span>
+    <Show when={props.tab === 'picked'}>
+      <span>Picker</span>
+    </Show>
+  </div>
+);
+
+const findTab = ({ handler }: StaffReport, ownId: number | undefined): ReportTab => {
+  if (!handler) return 'open';
+  return handler.id === ownId ? 'mine' : 'picked';
+};
+
+const listOldestFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
+  [...reports].toSorted((one, other) => one.sentAt - other.sentAt);
+
+export const ReportBrowser = (props: StaffPageProps) => {
+  const { staff } = props.controls;
+  const [tab, setTab] = createSignal<ReportTab>('open');
+  const reportsById = followSource(staff.desk, (desk) => desk.reportsById);
+  const reports = createMemo(() =>
+    listOldestFirst(reportsById().values()).filter(
+      (report) => findTab(report, props.controls.player.details?.id) === tab(),
+    ),
+  );
+  const takeNext = (): void => {
+    const next = listOldestFirst(reportsById().values()).find(({ handler }) => !handler);
+    if (next) staff.commands.takeReport(next.id);
+  };
+  const releaseAll = (): void => {
+    for (const report of reports()) staff.commands.releaseReport(report.id);
+  };
+  return (
+    <Panel
+      title="Issue browser"
+      frame="blue"
+      rules={REPORT_BROWSER_RULES}
+      onClose={() => staff.desk.closeWindow('reports')}
+    >
+      <div class={styles['browser']}>
+        <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
+        <div class={styles['content']} data-tab={tab()}>
+          <ReportHeader tab={tab()} />
+          <div class={styles['list']}>
+            <Loading>
+              <VirtualGrid entries={reports()} cellHeight={ROW_HEIGHT}>
+                {(report) => <ReportRow report={report()} tab={tab()} {...props} />}
+              </VirtualGrid>
+            </Loading>
+          </div>
+          <Show when={tab() === 'mine'}>
+            <span class={styles['releaseAll']}>
+              <PushButton isDisabled={reports().length === 0} onPress={releaseAll}>
+                release all
+              </PushButton>
+            </span>
+          </Show>
+        </div>
+        <span class={styles['next']}>
+          <PushButton onPress={takeNext}>Give me the next priority issue</PushButton>
+        </span>
+      </div>
+    </Panel>
+  );
+};

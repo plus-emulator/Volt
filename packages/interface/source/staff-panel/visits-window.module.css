@@ -1,0 +1,35 @@
+@layer components {
+  .visits {
+    display: grid;
+    box-sizing: border-box;
+    block-size: 100%;
+    margin-inline: 0.3125rem;
+    background: var(--color-field-hovered);
+    font-size: var(--font-size-tools);
+    line-height: 0.875rem;
+  }
+
+  .visit {
+    display: grid;
+    grid-template-columns: 11.5rem 2.125rem 2.4375rem;
+    block-size: 0.875rem;
+    padding-inline-start: 0.3125rem;
+
+    & > button {
+      padding: 0;
+      overflow: hidden;
+      font: inherit;
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    & > button:first-child {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    & > button:last-child {
+      text-decoration: underline;
+    }
+  }
+}

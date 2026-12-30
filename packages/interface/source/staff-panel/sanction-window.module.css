@@ -1,0 +1,49 @@
+@layer components {
+  .sanction {
+    margin-inline-start: 0.3125rem;
+    position: relative;
+    inline-size: 23.1875rem;
+    block-size: 16.4375rem;
+    font-size: var(--font-size-tools);
+  }
+
+  .type,
+  .info,
+  .text,
+  .custom {
+    position: absolute;
+    inset-inline-start: 1.25rem;
+    inline-size: 20rem;
+  }
+
+  .type {
+    inset-block-start: 2.8125rem;
+  }
+
+  .info {
+    inset-block-start: 5rem;
+    line-height: 1.25rem;
+  }
+
+  .text {
+    inset-block-start: 6.5625rem;
+    block-size: 2.8125rem;
+
+    & > textarea {
+      box-sizing: border-box;
+      inline-size: 100%;
+      block-size: 100%;
+      resize: none;
+    }
+  }
+
+  .custom {
+    inset-block-start: 12.8125rem;
+    inline-size: 6.25rem;
+
+    & > button {
+      inline-size: 100%;
+      min-block-size: 1.3125rem;
+    }
+  }
+}

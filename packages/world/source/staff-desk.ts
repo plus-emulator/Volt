@@ -4,6 +4,7 @@ import { Subscribable } from './subscribable.ts';
 export interface StaffReport {
   readonly id: number;
   readonly topicId: number;
+  readonly priority: number;
   readonly text: string;
   readonly sentAt: number;
   readonly sender: NamedPlayer;
@@ -72,7 +73,10 @@ export interface RoomClosing {
 }
 
 export type StaffPage =
+  | { readonly kind: 'start' }
   | { readonly kind: 'reports' }
+  | { readonly kind: 'message'; readonly id: number }
+  | { readonly kind: 'sanction'; readonly id: number }
   | { readonly kind: 'report'; readonly id: number }
   | { readonly kind: 'player'; readonly id: number; readonly record?: PlayerRecord }
   | { readonly kind: 'visits'; readonly id: number; readonly visits?: readonly PastVisit[] }
@@ -83,11 +87,14 @@ export type StaffPage =
 
 type NumberedPage = Extract<StaffPage, { readonly id: number }>;
 
+const isSameWindow = (page: StaffPage, kind: StaffPage['kind'], id: number | undefined): boolean =>
+  page.kind === kind && (!('id' in page) || page.id === id);
+
 export class StaffDesk extends Subscribable {
   #reportsById: ReadonlyMap<number, StaffReport> = new Map();
   #playerTexts: readonly string[] = [];
   #roomTexts: readonly string[] = [];
-  #pages: readonly StaffPage[] = [];
+  #windows: readonly StaffPage[] = [];
 
   get reportsById(): ReadonlyMap<number, StaffReport> {
     return this.#reportsById;
@@ -101,12 +108,12 @@ export class StaffDesk extends Subscribable {
     return this.#roomTexts;
   }
 
-  get page(): StaffPage | undefined {
-    return this.#pages.at(-1);
+  get windows(): readonly StaffPage[] {
+    return this.#windows;
   }
 
-  get hasEarlierPage(): boolean {
-    return this.#pages.length > 1;
+  isShowing(kind: StaffPage['kind'], id?: number): boolean {
+    return this.#windows.some((page) => isSameWindow(page, kind, id));
   }
 
   listTexts(playerTexts: readonly string[], roomTexts: readonly string[]): void {
@@ -126,27 +133,25 @@ export class StaffDesk extends Subscribable {
 
   removeReport(reportId: number): void {
     this.listReports([...this.#reportsById.values()].filter(({ id }) => id !== reportId));
-    this.#turnTo(this.#pages.filter((page) => page.kind !== 'report' || page.id !== reportId));
+    this.closeWindow('report', reportId);
   }
 
   open(page: StaffPage): void {
-    this.#turnTo([...this.#pages, page]);
+    const id = 'id' in page ? page.id : undefined;
+    this.#turnTo([...this.#windows.filter((shown) => !isSameWindow(shown, page.kind, id)), page]);
   }
 
   complete(answered: NumberedPage): void {
-    this.#turnTo(
-      this.#pages.map((page) =>
-        page.kind === answered.kind && 'id' in page && page.id === answered.id ? answered : page,
-      ),
-    );
+    this.#turnTo(this.#windows.map((page) => (isSameWindow(page, answered.kind, answered.id) ? answered : page)));
   }
 
-  readonly goBack = (): void => this.#turnTo(this.#pages.slice(0, -1));
+  readonly closeWindow = (kind: StaffPage['kind'], id?: number): void =>
+    this.#turnTo(this.#windows.filter((page) => !isSameWindow(page, kind, id)));
 
   readonly close = (): void => this.#turnTo([]);
 
-  #turnTo(pages: readonly StaffPage[]): void {
-    this.#pages = pages;
+  #turnTo(windows: readonly StaffPage[]): void {
+    this.#windows = windows;
     this.announce();
   }
 }

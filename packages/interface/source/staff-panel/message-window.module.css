@@ -1,0 +1,23 @@
+@layer components {
+  .message {
+    margin-inline-start: 0.3125rem;
+    display: grid;
+    grid-template-rows: 1.25rem 3.625rem 1.375rem 1.3125rem;
+    grid-template-columns: 12.5rem;
+    gap: 0.3125rem 0;
+    box-sizing: border-box;
+    inline-size: 12.5rem;
+    font-size: var(--font-size-tools);
+
+    & > textarea {
+      grid-row: 2;
+      inline-size: 12.4375rem;
+      resize: none;
+    }
+
+    & > button {
+      grid-row: 4;
+      min-block-size: 0;
+    }
+  }
+}

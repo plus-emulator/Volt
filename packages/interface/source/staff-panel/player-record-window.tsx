@@ -1,0 +1,71 @@
+import type { PlayerRecord } from '@volt/world';
+import { For, Show } from 'solid-js';
+import { describeElapsed } from '../describe-time.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
+import type { StaffPageProps } from './staff-page-props.ts';
+import styles from './player-record-window.module.css';
+
+interface PlayerRecordWindowProps extends StaffPageProps {
+  readonly id: number;
+  readonly record: PlayerRecord | undefined;
+}
+
+const PLAYER_RECORD_RULES: WindowRules = { size: [292, 225], place: [200, 4], margins: [25, 6, 7] };
+
+const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title: string, value: string])[] => [
+  [1, 'Name', record.name],
+  [2, 'CFHs', String(record.reportCount)],
+  [3, 'Abusive CFHs', String(record.abusiveReportCount)],
+  [4, 'Cautions', String(record.cautionCount)],
+  [5, 'Bans', String(record.banCount)],
+  [7, 'Trade locks', String(record.tradeLockCount)],
+  [8, 'Lock Expires', record.tradeLockEnd ?? 'No active lock'],
+  [9, 'Last Login', describeElapsed(record.minutesSinceVisit * SECONDS_PER_MINUTE)],
+  [10, 'Online', record.isOnline ? 'Yes' : 'No'],
+  [14, 'Registered', describeElapsed(record.minutesSinceRegistration * SECONDS_PER_MINUTE)],
+];
+
+export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
+  const { commands, desk } = props.controls.staff;
+  const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
+  return (
+    <Panel
+      title="User info"
+      frame="blue"
+      rules={PLAYER_RECORD_RULES}
+      onClose={() => desk.closeWindow('player', props.id)}
+    >
+      <div class={styles['info']}>
+        <Show when={props.record} fallback={<span class={styles['loading']}>Loading...</span>}>
+          {(record) => (
+            <dl class={styles['fields']}>
+              <For each={listFacts(record())}>
+                {([row, title, value]) => (
+                  <div class={styles['field']} style={{ 'grid-row': row }}>
+                    <dt>{title}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                )}
+              </For>
+              <Show when={record().email}>
+                <dd class={styles['email']}>{record().email}</dd>
+              </Show>
+            </dl>
+          )}
+        </Show>
+        <div class={styles['buttons']}>
+          <PushButton onPress={() => commands.openPlayerChat(props.id)}>Room Chat</PushButton>
+          <Show when={canSendMessage()}>
+            <PushButton onPress={() => desk.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
+          </Show>
+          <PushButton onPress={() => commands.openPastVisits(props.id)}>Room Visits</PushButton>
+          <span />
+          <PushButton onPress={() => desk.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
+        </div>
+      </div>
+    </Panel>
+  );
+};

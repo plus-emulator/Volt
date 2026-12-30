@@ -1,0 +1,57 @@
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { followSource } from '../follow-source.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import styles from './start-panel.module.css';
+import type { StaffPageProps } from './staff-page-props.ts';
+
+const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
+
+export const StartPanel = (props: StaffPageProps) => {
+  const { commands, desk } = props.controls.staff;
+  const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
+  const player = () => {
+    const avatar = props.controls.selection.avatar();
+    return avatar?.kind === 'player' ? avatar : undefined;
+  };
+  return (
+    <Panel title="Mod Tools" frame="illumina" rules={START_PANEL_RULES} onClose={() => desk.closeWindow('start')}>
+      <div class={styles['tools']}>
+        <button
+          class={styles['tool']}
+          type="button"
+          disabled={roomId() === 0}
+          onClick={() => commands.inspectRoom(roomId())}
+        >
+          <ArtIcon name="staff-room" title="" />
+          Room tool for this room
+        </button>
+        <button
+          class={styles['tool']}
+          type="button"
+          disabled={roomId() === 0}
+          onClick={() => commands.openRoomChat(roomId())}
+        >
+          <ArtIcon name="staff-chat" title="" />
+          Chatlog for this room
+        </button>
+        <button
+          class={styles['tool']}
+          type="button"
+          disabled={!player()}
+          onClick={() => {
+            const shown = player();
+            if (shown) commands.inspectPlayer(shown.accountId);
+          }}
+        >
+          <ArtIcon name="staff-player" title="" />
+          User info: {player()?.name}
+        </button>
+        <button class={styles['tool']} type="button" onClick={() => desk.open({ kind: 'reports' })}>
+          <ArtIcon name="staff-reports" title="" />
+          Ticket browser
+        </button>
+      </div>
+    </Panel>
+  );
+};

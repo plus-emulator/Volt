@@ -15,12 +15,12 @@ interface StaffButtonProps {
 export const StaffButton = (props: StaffButtonProps) => {
   const { desk } = props.staff;
   const isStaff = followSource(props.player, ({ permissions }) => permissions.has('moderation.tool'));
-  const isOpen = followSource(desk, ({ page }) => page !== undefined);
+  const isOpen = followSource(desk, ({ windows }) => windows.length > 0);
   const untakenCount = followSource(
     desk,
     ({ reportsById }) => [...reportsById.values()].filter(({ handler }) => !handler).length,
   );
-  const toggle = (): void => (isOpen() ? desk.close() : desk.open({ kind: 'reports' }));
+  const toggle = (): void => (isOpen() ? desk.close() : desk.open({ kind: 'start' }));
   return (
     <Show when={isStaff()}>
       <props.button icon={<ArtIcon name="staff" title="Staff" />} title="Staff" isPressed={isOpen()} onPress={toggle}>

@@ -1,0 +1,86 @@
+@layer components {
+  .handler {
+    --report-text: #a2d6ea;
+
+    margin-inline-start: 0.3125rem;
+    position: relative;
+    inline-size: 46.875rem;
+    block-size: 100%;
+    font-size: var(--font-size-tools);
+    line-height: 0.8125rem;
+  }
+
+  .reports {
+    display: grid;
+    grid-auto-rows: max-content;
+    gap: 0.1875rem;
+    inline-size: 17.5rem;
+  }
+
+  .header,
+  .report {
+    display: grid;
+    grid-template-columns: 4.875rem 6.875rem;
+  }
+
+  .report {
+    background: var(--color-field);
+  }
+
+  .caption {
+    justify-self: center;
+    margin-block-start: 0.5rem;
+  }
+
+  .text {
+    margin: 0;
+    padding: 0.25rem;
+    background: var(--report-text);
+    overflow-wrap: anywhere;
+  }
+
+  .buttons {
+    position: absolute;
+    inset-block-start: 0.9375rem;
+    inset-inline-start: 18.125rem;
+    inline-size: 27.75rem;
+    block-size: 4.6875rem;
+
+    & button {
+      inline-size: 6.875rem;
+      min-block-size: 1.375rem;
+      padding-inline: 0;
+    }
+  }
+
+  .useless,
+  .resolved,
+  .release,
+  .next {
+    position: absolute;
+  }
+
+  .resolved,
+  .release {
+    inset-block-start: 3.125rem;
+  }
+
+  .release {
+    inset-inline-start: 19.75rem;
+  }
+
+  .next {
+    inset-block-start: 3.3125rem;
+    inset-inline-start: 7.5rem;
+  }
+
+  .chat {
+    position: absolute;
+    inset-block-start: 5.9375rem;
+    inset-inline-start: 18.125rem;
+
+    & > button {
+      min-block-size: 1.375rem;
+    }
+  }
+}

@@ -20,25 +20,21 @@ export const createStaffLinks = ({ player, session, staffDesk }: LinkSources): L
     room: inspectRoom,
     roomChat: openRoomChat,
   };
-  const isShown = (kind: StaffWindow, id: number): boolean => {
-    const page = staffDesk.page;
-    return page !== undefined && page.kind === kind && 'id' in page && page.id === id;
-  };
   const readWindow = (action: string, id: string): LinkTarget | undefined => {
     const [, verb, name = ''] = WINDOW_ACTION.exec(action) ?? [];
     const kind = STAFF_WINDOWS.get(name);
     if (!kind || !RECORD_ID.test(id)) return undefined;
     const wanted = Number(id);
     return () => {
-      if (isShown(kind, wanted)) {
-        if (verb !== 'open') staffDesk.goBack();
+      if (staffDesk.isShowing(kind, wanted)) {
+        if (verb !== 'open') staffDesk.closeWindow(kind, wanted);
       } else if (verb !== 'close') openers[kind](wanted);
     };
   };
   const toggleDesk = (): void =>
-    staffDesk.page === undefined ? staffDesk.open({ kind: 'reports' }) : staffDesk.close();
+    staffDesk.windows.length === 0 ? staffDesk.open({ kind: 'start' }) : staffDesk.close();
   const showDesk = (): void => {
-    if (staffDesk.page === undefined) staffDesk.open({ kind: 'reports' });
+    if (staffDesk.windows.length === 0) staffDesk.open({ kind: 'start' });
   };
   const deskActions: ReadonlyMap<string, LinkTarget> = new Map([
     ['show', showDesk],

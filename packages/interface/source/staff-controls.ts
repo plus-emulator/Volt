@@ -1,6 +1,6 @@
 import type { ReportVerdict, RoomClosing, Sanction, StaffDesk } from '@volt/world';
 
-export interface StaffCommands {
+interface StaffCommands {
   readonly inspectPlayer: (accountId: number) => void;
   readonly inspectRoom: (roomId: number) => void;
   readonly openPastVisits: (accountId: number) => void;

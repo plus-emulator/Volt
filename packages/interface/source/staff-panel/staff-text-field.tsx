@@ -1,10 +1,9 @@
 import { Show } from 'solid-js';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 
 interface StaffTextFieldProps {
-  readonly title: string;
+  readonly hint: string;
   readonly text: string;
   readonly readyTexts: readonly string[];
   readonly onChange: (text: string) => void;
@@ -16,14 +15,20 @@ export const StaffTextField = (props: StaffTextFieldProps) => (
   <>
     <Show when={props.readyTexts.length > 0}>
       <SelectField
-        title="Ready text"
+        title="Select from message templates"
+        isTitleHidden
+        look="boxed"
         options={props.readyTexts.map((text) => ({ value: text, title: text }))}
         value={props.text}
         onChange={props.onChange}
       />
     </Show>
-    <LabelledField title={props.title}>
-      <LongTextField label={props.title} text={props.text} longestText={LONGEST_TEXT} onInput={props.onChange} />
-    </LabelledField>
+    <LongTextField
+      label={props.hint}
+      hint={props.hint}
+      text={props.text}
+      longestText={LONGEST_TEXT}
+      onInput={props.onChange}
+    />
   </>
 );
