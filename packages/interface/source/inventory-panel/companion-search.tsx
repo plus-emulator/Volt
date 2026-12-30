@@ -14,7 +14,9 @@ interface CompanionSearchProps {
 
 export const CompanionSearch = (props: CompanionSearchProps) => {
   const petNames = createMemo(() => props.loadPetNames());
-  const typeIds = createMemo(() => [...new Set(props.owned.map(({ figure }) => readPetType(figure)))]);
+  const typeIds = createMemo(() =>
+    [...new Set(props.owned.map(({ figure }) => readPetType(figure)))].toSorted((first, second) => first - second),
+  );
   const typeOptions = () => [
     { value: EVERY_TYPE, title: 'All types' },
     ...typeIds().map((typeId) => ({ value: typeId, title: petNames().nameType(typeId) })),

@@ -21,7 +21,10 @@ export const createCompanionChoice = (props: CompanionSources) => {
   const [query, setQuery] = createSignal<CompanionQuery>({ text: '', typeId: EVERY_TYPE });
   const [selectedId, setSelectedId] = createSignal<number>();
   const owned = createMemo(() => ownedById()?.values().toArray());
-  const shown = createMemo(() => putNewFirst(findCompanions(owned() ?? [], query()), ({ id }) => firstIds().has(id)));
+  const petNames = createMemo(() => (props.kind === 'pet' ? props.companions.loadPetNames() : undefined));
+  const shown = createMemo(() =>
+    putNewFirst(findCompanions(owned() ?? [], query(), petNames()), ({ id }) => firstIds().has(id)),
+  );
   const selected = () => shown().find(({ id }) => id === selectedId()) ?? shown()[0];
   const canPlace = followSource(props.room, (room) => canPlaceCompanion(room, props.kind));
   const select = (id: number): void => {
