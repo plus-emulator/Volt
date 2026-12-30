@@ -32,7 +32,7 @@
   .finder {
     padding-inline-start: 2.3125rem;
     border-image: var(--art-finder-tab);
-    background: #4fa7c4;
+    background: var(--color-friend-finder);
     font-size: var(--font-size-dense);
     line-height: 0.8125rem;
     text-shadow: none;

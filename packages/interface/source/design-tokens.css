@@ -60,7 +60,9 @@
     --color-shadow-strong: rgb(0 0 0 / 50%);
     --color-link: #7ecaee;
     --color-tooltip: #212121;
+    --color-tool-text: #ccc;
     --color-tool-title: #bbb;
+    --color-tool-rule: #707070;
     --color-picture-backdrop: #c4c4bc;
     --color-tag: #f1a700;
     --color-event: #f5c14d;
@@ -93,6 +95,7 @@
     --color-chat-field: #e5e5e5;
     --color-name: rgb(44 44 43 / 95%);
     --color-friend-name: #72893f;
+    --color-friend-finder: #4fa7c4;
     --color-blue-team: #1077ac;
     --color-red-team: #c93c2e;
     --color-snow: #dcf3f8;
@@ -134,6 +137,7 @@
     --font-size-label: 0.5625rem;
     --font-size-small: 0.625rem;
     --font-size-news: 0.6875rem;
+    --font-size-tools: 0.6875rem;
     --font-size-dense: 0.75rem;
     --font-size-large: 0.875rem;
     --font-size-title: 1rem;
