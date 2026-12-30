@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { FoldingSection } from './folding-section.tsx';
 import { FriendList } from './friend-list.tsx';
 import { FriendRequests } from './friend-requests.tsx';
@@ -20,6 +21,14 @@ interface FriendsPanelProps {
   readonly onClose: () => void;
 }
 
+const OPEN_RULES: WindowRules = {
+  size: [230, 350],
+  place: [110, 50],
+  resize: { least: [220, 250], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+};
+
+const FOLDED_RULES: WindowRules = { size: [230, 'auto'], place: [110, 50] };
+
 export const FriendsPanel = (props: FriendsPanelProps) => {
   loadPanelArt('friends');
   const { friends } = props.controls;
@@ -28,7 +37,7 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
   return (
-    <Panel title="Friends" frame="blue" onClose={props.onClose}>
+    <Panel title="Friends" frame="blue" rules={props.openSection ? OPEN_RULES : FOLDED_RULES} onClose={props.onClose}>
       <TipFrame>
         <FoldingSection
           name="friends"
