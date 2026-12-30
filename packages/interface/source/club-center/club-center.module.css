@@ -9,7 +9,7 @@
     inline-size: 28.75rem;
     max-inline-size: 100%;
     max-block-size: 35.9375rem;
-    padding-block-end: 1rem;
+    padding-block: 0.0625rem 1rem;
     overflow-y: auto;
     color: var(--color-text-on-field);
 
