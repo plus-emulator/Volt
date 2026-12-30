@@ -47,7 +47,7 @@ export const PetCommandList = (props: PetCommandListProps) => {
       </Show>
       <Show when={isCarrying()}>
         <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>
-          {readText('infostand.button.give_handitem_to_pet')}
+          {readText('avatar.widget.pass_hand_item')}
         </PushButton>
       </Show>
       <Show when={props.isOwn && species() !== 'other'}>

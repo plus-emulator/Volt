@@ -32,7 +32,6 @@ export const COMPANION_TEXT_KEYS = [
   'infostand.button.add_riding_permission',
   'infostand.button.breed',
   'infostand.button.buyfood',
-  'infostand.button.give_handitem_to_pet',
   'infostand.button.mount',
   'infostand.button.move',
   'infostand.button.petrespect',
