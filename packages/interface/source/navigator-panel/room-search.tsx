@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { RunningSearch } from './follow-room-search.ts';
 import { NavigatorFooter } from './navigator-footer.tsx';
 import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
@@ -15,22 +16,21 @@ const TABS = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'];
 
 interface RoomSearchProps {
   readonly controls: NavigatorControls;
+  readonly running: RunningSearch;
   readonly onCreate: () => void;
   readonly onClose: () => void;
 }
 
 export const RoomSearch = (props: RoomSearchProps) => {
-  const { choices, navigator, searchRooms } = props.controls;
+  const { choices, navigator } = props.controls;
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const search = followSource(navigator, (source) => source.search);
-  const foundRooms = followSource(navigator, (source) => source.foundRooms);
-  const findShownRooms = () => (foundRooms()?.category === search().category ? foundRooms() : undefined);
   const hasSavedSearches = followSource(navigator, ({ window }) => window.isPaneOpen);
   const toggleSavedSearches = (): void =>
     choices.rememberWindow({ ...navigator.window, isPaneOpen: !hasSavedSearches() });
 
-  followSearch(search, searchRooms);
+  followSearch(search, (wanted) => props.running.start(wanted));
 
   return (
     <div class={styles['navigator']}>
@@ -56,9 +56,9 @@ export const RoomSearch = (props: RoomSearchProps) => {
           <SavedSearches controls={props.controls} />
         </Show>
         <div class={styles['search']}>
-          <SearchBar controls={props.controls} />
-          <div class={styles['results']}>
-            <Show when={findShownRooms()} fallback={<p class={styles['notice']}>{readText('navigator.loading')}</p>}>
+          <SearchBar controls={props.controls} onRepeat={props.running.start} />
+          <div class={styles['results']} aria-busy={props.running.isBusy() ? 'true' : 'false'}>
+            <Show when={props.running.foundRooms()}>
               {(shownRooms) => <RoomSections found={shownRooms()} controls={props.controls} />}
             </Show>
           </div>

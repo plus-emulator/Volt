@@ -6,6 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { RemoteSettings } from '../room-panel/remote-settings.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { followRoomSearch } from './follow-room-search.ts';
 import styles from './navigator-panel.module.css';
 import { RoomCreator } from './room-creator.tsx';
 import { RoomSearch } from './room-search.tsx';
@@ -21,12 +22,13 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   loadPanelArt('navigator');
   const { navigator } = props.controls;
   const readText = useWindowTexts();
+  const running = followRoomSearch(props.controls);
   const searchRules = describeRules(navigator.window);
   const isCreating = followSource(navigator, (source) => source.isCreating);
   const editedRoom = followSource(navigator, (source) => source.editedRoom);
   const stopEditing = (): void => navigator.edit(undefined);
-  const title = () =>
-    isCreating() ? readText('navigator.createroom.title') : (editedRoom()?.name ?? readText('navigator.title'));
+  const searchTitle = () => readText(running.isBusy() ? 'navigator.title.is.busy' : 'navigator.title');
+  const title = () => (isCreating() ? readText('navigator.createroom.title') : (editedRoom()?.name ?? searchTitle()));
   const isSearching = () => !isCreating() && !editedRoom();
   onCleanup(navigator.stopCreating);
   onCleanup(stopEditing);
@@ -45,7 +47,12 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
       >
         <Switch
           fallback={
-            <RoomSearch controls={props.controls} onCreate={props.controls.startCreating} onClose={props.onClose} />
+            <RoomSearch
+              controls={props.controls}
+              running={running}
+              onCreate={props.controls.startCreating}
+              onClose={props.onClose}
+            />
           }
         >
           <Match when={isCreating()}>

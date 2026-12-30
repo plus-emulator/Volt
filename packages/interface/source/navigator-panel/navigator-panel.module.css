@@ -149,10 +149,11 @@
     min-block-size: 9rem;
     margin: 0 0 1.25rem 0.1875rem;
     overflow-y: scroll;
-  }
 
-  .notice {
-    text-align: center;
+    &[aria-busy="true"] > :not([popover]) {
+      opacity: 0.565;
+      pointer-events: none;
+    }
   }
 
   @media (height < 30rem) and (width >= 40rem) {

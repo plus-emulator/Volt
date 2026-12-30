@@ -1,4 +1,4 @@
-import { joinRoomQuery, type RoomFilter, splitRoomQuery } from '@volt/world';
+import { joinRoomQuery, type RoomFilter, type RoomSearch, splitRoomQuery } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -13,6 +13,7 @@ const LONGEST_QUERY = 100;
 
 interface SearchBarProps {
   readonly controls: NavigatorControls;
+  readonly onRepeat: (search: RoomSearch) => void;
 }
 
 const FILTERS: readonly SelectOption<RoomFilter>[] = [
@@ -24,7 +25,7 @@ const FILTERS: readonly SelectOption<RoomFilter>[] = [
 ];
 
 export const SearchBar = (props: SearchBarProps) => {
-  const { navigator, searchRooms } = props.controls;
+  const { navigator } = props.controls;
   const readText = useWindowTexts();
   const filters = createMemo(() => FILTERS.map(({ title, value }) => ({ value, title: readText(title) })));
   const search = followSource(navigator, (source) => source.search);
@@ -50,7 +51,7 @@ export const SearchBar = (props: SearchBarProps) => {
         />
       </span>
       <Show when={wanted().text !== ''}>
-        <PushButton isMainAction label="Search again" onPress={() => searchRooms(search())}>
+        <PushButton isMainAction label="Search again" onPress={() => props.onRepeat(search())}>
           <ArtIcon name="search-again" title="↻" />
         </PushButton>
       </Show>
