@@ -1,18 +1,20 @@
 import type { Avatar, NewThingId } from '@volt/world';
 import { Show, useContext } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { PlateNumber } from '../furniture-card/limited-plate.tsx';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { PainterProvider } from '../painters.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './figure-grid.module.css';
 
+const NO_PLANT = -1;
 const CELL_WIDTH = 80;
 const CELL_HEIGHT = 104;
 
 interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
   readonly id: number;
-  readonly level?: number;
+  readonly plantRarity?: number;
 }
 
 interface FigureGridProps<Figure> {
@@ -45,8 +47,10 @@ export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Fi
           <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
             <FigureImage avatar={entry()} loadFigureImage={props.isFramed ? loadCompanionHead : undefined} />
           </span>
-          <Show when={entry().kind === 'pet' && entry().level}>
-            <span class={styles['level']}>{entry().level}</span>
+          <Show when={(entry().plantRarity ?? NO_PLANT) > NO_PLANT}>
+            <span class={styles['rarity']}>
+              <PlateNumber value={entry().plantRarity ?? 0} />
+            </span>
           </Show>
         </IconCell>
       )}

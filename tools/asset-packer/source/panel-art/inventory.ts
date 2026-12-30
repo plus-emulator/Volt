@@ -25,6 +25,7 @@ export const INVENTORY_ART: PanelArt = {
     { name: 'limited-label-edge', sheet: 'unique_item_label_plaque_border' },
     { name: 'limited-label-studs', sheet: 'unique_item_label_studs' },
     { name: 'limited-label-shine', sheet: 'unique_item_label_glass_shine' },
+    { name: 'rarity-label', sheet: 'rarity_item_rarity_item_plaque' },
     { name: 'offer-open', sheet: 'inventory_trading_trading_unlocked_icon' },
     { name: 'offer-locked', sheet: 'inventory_trading_trading_locked_icon' },
     { name: 'trade-flag', sheet: 'icons_panic' },
