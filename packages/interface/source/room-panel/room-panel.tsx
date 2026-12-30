@@ -5,6 +5,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomEventControls } from '../room-event-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
@@ -35,6 +36,11 @@ const TITLES: Readonly<Record<RoomPage, string>> = {
   words: 'Room Filter',
 };
 
+const PAGE_RULES: Readonly<Partial<Record<RoomPage, WindowRules>>> = {
+  summary: { size: [236, 'auto'], margins: [36, 3, 3] },
+  settings: { size: [341, 477], margins: [33, 0, 3] },
+};
+
 export const RoomPanel = (props: RoomPanelProps) => {
   const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
   const [wantedPage, setWantedPage] = createSignal<RoomPage>(() =>
@@ -48,7 +54,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
   onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
-      <Panel title={TITLES[page()]} onClose={props.onClose}>
+      <Panel title={TITLES[page()]} rules={PAGE_RULES[page()]} onClose={props.onClose}>
         <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
           <Match when={page() === 'settings'}>
             <div class={styles['room']}>
