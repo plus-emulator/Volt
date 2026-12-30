@@ -43,7 +43,7 @@ const ANSWER_KEYS: Readonly<Record<BullyReportOutcome, AnswerKeys>> = {
   },
 };
 
-const ANSWER_RULES: WindowRules = { size: [369, 304], margins: [31, 11, 38], dragArea: 'title' };
+const ANSWER_RULES: WindowRules = { size: [369, 304], margins: [44, 12, 38], dragArea: 'title' };
 
 export const BullyReportAnswer = (props: BullyReportAnswerProps) => {
   loadPanelArt('help');
