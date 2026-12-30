@@ -11,6 +11,12 @@ export const packGroupTexts = (texts: JsonObject): string => packTexts(texts, /^
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
+export const packWindowTexts = (texts: JsonObject): string =>
+  packTexts(
+    texts,
+    /^(?:friendlist|messenger|infostand|extendedprofile|widget\.memenu|avatar\.widget)\.|^generic\.(?:back|cancel|ok|search)$|^widget\.avatar\./,
+  );
+
 export const packEffectTitles = (texts: JsonObject): string =>
   packTexts(texts, /^fx_\d+$/)
     .split('\n')

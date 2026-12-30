@@ -34,6 +34,7 @@ import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
 import { PanelArtLoader } from '../panel-art.ts';
 import { type Painters, PainterProvider } from '../painters.ts';
+import { WindowTextProvider } from '../window-texts.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
@@ -45,6 +46,7 @@ export interface HotelControls extends RoomControls {
   readonly waitingLines: Accessor<readonly string[]>;
   readonly habboPages: HabboPageControls;
   readonly loadPanelArt: (name: string) => void;
+  readonly loadWindowTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
@@ -137,7 +139,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
       >
         <PanelArtLoader value={controls.loadPanelArt}>
           <PainterProvider value={controls.painters}>
-            <HotelInterface {...controls} />
+            <WindowTextProvider load={controls.loadWindowTexts}>
+              <HotelInterface {...controls} />
+            </WindowTextProvider>
           </PainterProvider>
         </PanelArtLoader>
       </Errored>

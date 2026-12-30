@@ -45,7 +45,10 @@ const createHotelFileControls = ({
   settings,
   stage,
   world,
-}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages' | 'loadPanelArt' | 'painters'> => ({
+}: ControlSources): Pick<
+  HotelControls,
+  'announcements' | 'habboPages' | 'loadPanelArt' | 'loadWindowTexts' | 'painters'
+> => ({
   announcements: {
     announcements: world.announcements,
     links: stage.links,
@@ -58,6 +61,7 @@ const createHotelFileControls = ({
     loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
   },
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
+  loadWindowTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/window-texts.txt`),
   painters: {
     loadPortrait: art.loadPortrait,
     loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
