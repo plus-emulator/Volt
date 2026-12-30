@@ -21,10 +21,12 @@ import { writeRankingScope } from './ranking-scope.ts';
 const TALENT_TRACK_NAMES = ['citizenship', 'helper'];
 export const RANKED_PLAYERS_PER_PAGE = 10;
 const EVERY_SOURCE = 255;
+const PREMIUM_WAIT_MILLISECONDS = 10_000;
 
 export class ProgressCommands {
   readonly #progress: Progress;
   readonly #send: PacketSender;
+  #premiumTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(progress: Progress, send: PacketSender) {
     this.#progress = progress;
@@ -63,6 +65,10 @@ export class ProgressCommands {
   readonly buyPremium = (trackId: string): void => {
     if (this.#progress.premiumTrackId !== undefined) return;
     this.#progress.awaitPremium(trackId);
+    clearTimeout(this.#premiumTimer);
+    this.#premiumTimer = setTimeout(() => {
+      if (this.#progress.premiumTrackId === trackId) this.#progress.awaitPremium(undefined);
+    }, PREMIUM_WAIT_MILLISECONDS);
     this.#send(encodeBuyPremium({ trackId }));
   };
 

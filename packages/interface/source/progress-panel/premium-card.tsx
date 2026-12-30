@@ -33,9 +33,6 @@ export const PremiumCard = (props: PremiumCardProps) => {
     return () => clearTimeout(unlock);
   });
   const offer = () => (props.track.hasPremium ? undefined : props.track.premiumOffer);
-  const close = (): void => {
-    if (!isLocked()) props.onClose();
-  };
   return (
     <Show when={offer()}>
       {(shown) => (
@@ -44,12 +41,12 @@ export const PremiumCard = (props: PremiumCardProps) => {
             title={text('reward_track.premium.confirm.title')}
             frame="track-purple"
             rules={PREMIUM_RULES}
-            onClose={close}
+            onClose={props.onClose}
           >
             <div class={styles['card']}>
               <PremiumBenefits track={props.track} offer={shown()} locateImage={locateImage} />
               <div class={styles['commands']}>
-                <PushButton isDisabled={isLocked()} onPress={close}>
+                <PushButton isDisabled={isLocked()} onPress={props.onClose}>
                   {text('reward_track.premium.confirm.cancel')}
                 </PushButton>
                 <PushButton isDisabled={isLocked()} isMainAction onPress={() => commands.buyPremium(props.track.id)}>

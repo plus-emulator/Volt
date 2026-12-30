@@ -41,7 +41,7 @@ export const applyProgressPanelPacket = createPanelApplier<PremiumWorld>({
     } else announceProgress(world, { kind: 'rewardRefused', reason: REWARD_REFUSALS.get(result) ?? REWARD_FAILED });
   },
   premiumBought: (world, { result, trackId, trackPoints }) => {
-    world.progress.awaitPremium(undefined);
+    if (world.progress.premiumTrackId === trackId) world.progress.awaitPremium(undefined);
     if (result === SUCCEEDED) {
       world.progress.changeRewardTrack(trackId, () => ({ hasPremium: true, points: trackPoints }));
       announceProgress(world, { kind: 'premiumBought' });
