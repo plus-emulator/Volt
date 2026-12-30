@@ -20,8 +20,11 @@ interface PlayerSearchProps {
 export const PlayerSearch = (props: PlayerSearchProps) => {
   const { friends } = props.controls;
   const readText = useWindowTexts();
-  const describeCount = (caption: string, nobody: string, count: number): string =>
-    readText(`friendlist.search.${count > 0 ? caption : nobody}`, { cnt: count });
+  const describeCount = (
+    caption: 'friendscaption' | 'otherscaption',
+    nobody: 'nofriendsfound' | 'noothersfound',
+    count: number,
+  ): string => readText(`friendlist.search.${count > 0 ? caption : nobody}`, { cnt: count });
   const [query, setQuery] = createSignal('');
   const name = createMemo(() => query().trim());
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);

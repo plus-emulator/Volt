@@ -501,6 +501,10 @@ importers:
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   tools/asset-packer:
+    dependencies:
+      '@volt/interface':
+        specifier: workspace:*
+        version: link:../../packages/interface
     devDependencies:
       '@types/node':
         specifier: 26.6.12

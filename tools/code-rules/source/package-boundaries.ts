@@ -9,7 +9,7 @@ interface PackageBoundary {
 const PLUGIN_BOUNDARY: PackageBoundary = { canUseBrowser: true, allowedDependencies: ['@volt/plugin-api'] };
 
 const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
-  '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: [] },
+  '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: ['@volt/interface'] },
   '@volt/assets': { canUseBrowser: true, allowedDependencies: [] },
   '@volt/benchmark': {
     canUseBrowser: true,

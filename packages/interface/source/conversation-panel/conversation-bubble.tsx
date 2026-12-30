@@ -2,6 +2,7 @@ import type { ConversationLine, MessageRefusal } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './conversation-bubble.module.css';
 import { AdviceBox } from './advice-box.tsx';
@@ -15,7 +16,7 @@ interface ConversationBubbleProps {
   readonly hasContinuation: boolean;
 }
 
-const REFUSAL_TEXTS: Readonly<Record<MessageRefusal['reason'], string>> = {
+const REFUSAL_TEXTS: Readonly<Record<MessageRefusal['reason'], WindowTextKey>> = {
   friendMuted: 'messenger.error.receivermuted',
   playerMuted: 'messenger.error.sendermuted',
   offline: 'messenger.error.offline',

@@ -2,10 +2,11 @@ import { For, Show } from 'solid-js';
 import { fillText } from '../fill-text.ts';
 import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface StyledTextProps {
-  readonly name: string;
+  readonly name: WindowTextKey;
   readonly values?: Readonly<Record<string, string | number>>;
   readonly onFollow?: () => void;
 }

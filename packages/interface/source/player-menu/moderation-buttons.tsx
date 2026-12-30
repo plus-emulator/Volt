@@ -12,7 +12,7 @@ const MUTES = [
   { minutes: 2, titleKey: 'infostand.button.mute_2min' },
   { minutes: 5, titleKey: 'infostand.button.mute_5min' },
   { minutes: 10, titleKey: 'infostand.button.mute_10min' },
-];
+] as const;
 const BANS = [
   { duration: 'hour', titleKey: 'infostand.button.ban_hour' },
   { duration: 'day', titleKey: 'infostand.button.ban_day' },

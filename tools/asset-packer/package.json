@@ -4,6 +4,9 @@
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
+  "dependencies": {
+    "@volt/interface": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "26.6.12"
   }

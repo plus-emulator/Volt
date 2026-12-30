@@ -1,8 +1,8 @@
-import { RELATIONSHIPS } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { ProfileControls } from '../profile-controls.ts';
 import { followRelationships } from '../relationship-list/follow-relationships.ts';
+import { SHOWN_RELATIONSHIPS } from '../relationship-list/relationship-text-names.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ProfileRelationshipRow } from './profile-relationship-row.tsx';
@@ -14,8 +14,6 @@ interface ProfileRelationshipsProps {
   readonly controls: ProfileControls;
   readonly onMeetPlayers: () => void;
 }
-
-const SHOWN_RELATIONSHIPS = RELATIONSHIPS.filter((relationship) => relationship !== 'none');
 
 export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
   const readText = useWindowTexts();

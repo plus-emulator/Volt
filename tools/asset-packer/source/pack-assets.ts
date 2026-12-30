@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { keepAchievementTexts, packBadgeTexts } from './pack-badge-texts.ts';
 import {
+  listMissingWindowTexts,
   packCarriedItemTitles,
   packEffectTitles,
   packFurnitureClassTitles,
@@ -97,3 +98,9 @@ await Promise.all([
     JSON.stringify(packWardrobe(figureCatalogue, figureMap, avatarActions)),
   ),
 ]);
+
+const missingKeys = listMissingWindowTexts(hotelTexts);
+if (missingKeys.length > 0) {
+  console.warn(`ExternalTexts.json lacks these texts, so windows show their keys:`);
+  for (const key of missingKeys) console.warn(`  ${key}`);
+}

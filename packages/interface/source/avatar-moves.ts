@@ -18,4 +18,4 @@ export const DANCES = [
   { danceNumber: 2, title: 'Pogo Mogo' },
   { danceNumber: 3, title: 'Duck Funk' },
   { danceNumber: 4, title: 'The Rollie' },
-];
+] as const;

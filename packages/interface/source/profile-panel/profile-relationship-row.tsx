@@ -1,4 +1,4 @@
-import type { Relationship, RelationshipSummary } from '@volt/world';
+import type { RelationshipSummary } from '@volt/world';
 import { Show } from 'solid-js';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-relationships.module.css';
 
 interface ProfileRelationshipRowProps {
-  readonly relationship: Relationship;
+  readonly relationship: keyof typeof RELATIONSHIP_TEXT_NAMES;
   readonly summary: RelationshipSummary | undefined;
   readonly onOpenProfile: (accountId: number) => void;
   readonly onAddFriends: () => void;

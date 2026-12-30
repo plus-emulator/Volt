@@ -1,19 +1,23 @@
+import { WINDOW_TEXT_KEYS } from '@volt/interface/window-text-keys';
 import type { JsonObject } from './read-json.ts';
+
+const writeText = ([key, text]: readonly [key: string, text: unknown]): readonly string[] =>
+  typeof text === 'string' ? [`${key}\t${text.replaceAll(/\r?\n|\\r|\\n/g, '<br>')}`] : [];
 
 const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
   Object.entries(texts)
-    .filter(([key, text]) => keyPattern.test(key) && typeof text === 'string')
-    .map(([key, text]) => `${key}\t${String(text).replaceAll(/\r?\n|\\r|\\n/g, '<br>')}`)
+    .filter(([key]) => keyPattern.test(key))
+    .flatMap(writeText)
     .join('\n');
 
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
 export const packWindowTexts = (texts: JsonObject): string =>
-  packTexts(
-    texts,
-    /^(?:friendlist|messenger|infostand|extendedprofile|extended\.profile|widget\.memenu|avatar\.widget|navigator|campaign\.calendar|trading\.mode)\.|^generic\.(?:alert\.title|back|cancel|close|level|ok|search)$|^room\.error\.kicked$|^roomad\.event\.expiration_time$|^inventory\.badges$|^help\.tutorial\.button\.changename$|^badge\.(?:owner_count$|rarity\.)|^friendlytime\.\w+\.ago$|^widget\.avatar\.|^widgets\.chatinput\.say$|^open\.floor\.plan\.editor$|^tooltip\.navigator\.room\.info\.|^create\.room\.report$|^guide\.help\.request\.emergency\.|^inventory\.trading\.openfail\.\d$|^group\.(?:buyfurni|create|created|createroom|delete|edit|hcrequired|join|leave|linktobase|manage|membercount|members|memberscandecorate|membershippending|pendingmembercount|requestmembership|showforum|window|youareadmin|youaremember|youareowner)(?:\.|$)|^groups\.(?:create|details|home_room|invitation|invite_friends|list|loading|navigation|next|previous|search|settings|title)(?:\.|$)/,
-  );
+  WINDOW_TEXT_KEYS.flatMap((key) => writeText([key, texts[key]])).join('\n');
+
+export const listMissingWindowTexts = (texts: JsonObject): readonly string[] =>
+  WINDOW_TEXT_KEYS.filter((key) => typeof texts[key] !== 'string');
 
 export const packEffectTitles = (texts: JsonObject): string =>
   packTexts(texts, /^fx_\d+$/)

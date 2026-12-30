@@ -4,6 +4,7 @@ import { basename, dirname, extname } from 'node:path';
 import { findComments } from './find-comments.ts';
 import { findEscapes } from './find-escapes.ts';
 import { findUnmatchedProperties } from './find-unmatched-properties.ts';
+import { findUnreadTexts } from './find-unread-texts.ts';
 import { isTestPackage, isTestPath } from './find-test-usage.ts';
 import { findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
 import { readPackageManifest, readTypeConfiguration } from './package-manifest.ts';
@@ -73,6 +74,10 @@ const findFileViolations = ([path, content]: readonly [path: string, content: st
   ].map((violation) => `${path}: ${violation}`);
 
 const contents = new Map(listRepositoryFiles().map((path) => [path, readFileSync(path, 'utf8')]));
-const violations = [...[...contents].flatMap(findFileViolations), ...findUnmatchedProperties(contents)];
+const violations = [
+  ...[...contents].flatMap(findFileViolations),
+  ...findUnmatchedProperties(contents),
+  ...findUnreadTexts(contents),
+];
 for (const violation of violations) console.error(violation);
 if (violations.length > 0) process.exitCode = 1;

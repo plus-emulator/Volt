@@ -7,9 +7,7 @@ const SECONDS_PER_UNIT = [
 ] as const;
 
 export const measureAge = (seconds: number, fewestUnits = 1) => {
-  const [unit, secondsPerUnit] = SECONDS_PER_UNIT.find(([, duration]) => seconds > fewestUnits * duration) ?? [
-    'seconds',
-    1,
-  ];
+  const [unit, secondsPerUnit] =
+    SECONDS_PER_UNIT.find(([, duration]) => seconds > fewestUnits * duration) ?? (['seconds', 1] as const);
   return { unit, amount: Math.round(seconds / secondsPerUnit) };
 };

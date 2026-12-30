@@ -9,7 +9,7 @@ const MUTES = [
   { minutes: 15, titleKey: 'infostand.button.mute_15min' },
   { minutes: 60, titleKey: 'infostand.button.mute_60min' },
   { minutes: 1080, titleKey: 'infostand.button.mute_18hour' },
-];
+] as const;
 
 interface AmbassadorButtonsProps {
   readonly accountId: number;
