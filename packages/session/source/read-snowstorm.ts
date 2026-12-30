@@ -9,6 +9,7 @@ import type { ArenaPlan, LobbyPlayer, MatchOffer, MatchResult, SnowstormLobby, S
 import { addSeconds } from './add-seconds.ts';
 
 const DRAW = 2;
+const LOBBY_PLACE_COUNT = 10;
 const MATCH_COUNTS_BY_TEXT_KEY: Readonly<Record<string, number>> = {
   GET_SNOWWAR_TOKENS: 10,
   GET_SNOWWAR_TOKENS2: 100,
@@ -35,7 +36,7 @@ export const readLobby = ({
 }: SnowstormLobbyPacket): Omit<SnowstormLobby, 'queuePosition' | 'startsAt'> => ({
   arenaName,
   arenaNumber,
-  capacity,
+  capacity: Math.min(Math.max(capacity, 0), LOBBY_PLACE_COUNT),
   players: players.map(readLobbyPlayer),
 });
 
