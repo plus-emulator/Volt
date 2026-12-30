@@ -23,7 +23,7 @@ export const ConfirmationButtons = (props: ConfirmationButtonsProps) => {
             {readText('generic.cancel')}
           </PushButton>
           <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            {readText('generic.confirm')}
+            {readText('generic.ok')}
           </PushButton>
         </>
       }

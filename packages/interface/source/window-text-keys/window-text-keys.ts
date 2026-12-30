@@ -57,7 +57,6 @@ const SHARED_TEXT_KEYS = [
   'generic.cancel',
   'generic.claim',
   'generic.close',
-  'generic.confirm',
   'generic.hccenter',
   'generic.level',
   'generic.loading',
