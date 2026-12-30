@@ -212,5 +212,25 @@
     grid-auto-rows: max(1.875rem, var(--size-control));
     gap: 0.3125rem;
     margin-inline-start: 0.25rem;
+
+    & > button {
+      padding-inline: 0;
+      border-width: 0.3125rem;
+      background: none;
+      color: var(--color-text-on-dark);
+      font-weight: bold;
+    }
+
+    & > :first-child {
+      --art-button: var(--art-thumbnail-cancel);
+      --art-button-hovered: var(--art-thumbnail-cancel-hovered);
+      --art-button-pressed: var(--art-thumbnail-cancel-pressed);
+    }
+
+    & > :last-child {
+      --art-button: var(--art-thumbnail-capture);
+      --art-button-hovered: var(--art-thumbnail-capture-hovered);
+      --art-button-pressed: var(--art-thumbnail-capture-pressed);
+    }
   }
 }

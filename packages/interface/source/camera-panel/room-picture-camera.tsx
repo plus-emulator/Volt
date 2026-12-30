@@ -3,11 +3,15 @@ import { onSettled, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './camera-panel.module.css';
 import { followCameraNotice } from './follow-camera-notice.ts';
 import { followRoomPictureCapture } from './follow-room-picture-capture.ts';
+
+const THUMBNAIL_CAMERA_RULES: WindowRules = { size: [148, 217] };
 
 interface RoomPictureCameraProps {
   readonly controls: CameraControls;
@@ -15,6 +19,7 @@ interface RoomPictureCameraProps {
 }
 
 export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
+  loadPanelArt('camera');
   const readText = useWindowTexts();
   const { camera, viewfinder } = props.controls;
   let frame: HTMLElement | undefined;
@@ -30,7 +35,7 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
     if (frame) viewfinder.open(frame);
   });
   return (
-    <Panel title={readText('navigator.thumbnail.camera.title')} onClose={props.onClose}>
+    <Panel title={readText('navigator.thumbnail.camera.title')} rules={THUMBNAIL_CAMERA_RULES} onClose={props.onClose}>
       <div class={styles['thumbnail']}>
         <div class={styles['window']}>
           <div
@@ -45,7 +50,7 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
           <PushButton isDisabled={capture.isTaken()} onPress={props.onClose}>
             {readText('navigator.thumbnail.camera.title.cancel')}
           </PushButton>
-          <PushButton isMainAction isDisabled={capture.isTaken()} onPress={save}>
+          <PushButton isDisabled={capture.isTaken()} onPress={save}>
             {readText('navigator.thumbnail.camera.title.capture')}
           </PushButton>
         </div>
