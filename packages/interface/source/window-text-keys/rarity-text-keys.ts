@@ -10,4 +10,5 @@ export const RARITY_TEXT_KEYS = [
   'infostand.pet.raritylevel.7',
   'infostand.pet.raritylevel.8',
   'infostand.pet.raritylevel.9',
+  'inventory.rarity',
 ] as const;
