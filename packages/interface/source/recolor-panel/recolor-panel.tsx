@@ -1,7 +1,6 @@
-import { hasChosenColor, type RecolorScope, type Room, readChosenColor } from '@volt/world';
+import { type RecolorScope, readChosenColor } from '@volt/world';
 import { createMemo, createSignal, Loading } from 'solid-js';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
-import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -12,6 +11,7 @@ import { Well } from '../well/well.tsx';
 import { writeColorCode } from '../write-color.ts';
 import styles from './recolor-panel.module.css';
 import { RecolorPreview } from './recolor-preview.tsx';
+import { followRoomColors } from './room-colors.ts';
 
 const SCOPES: readonly SelectOption<RecolorScope>[] = [
   { value: 'one', title: 'Only this one' },
@@ -19,14 +19,6 @@ const SCOPES: readonly SelectOption<RecolorScope>[] = [
   { value: 'sameType', title: 'Everything of this kind' },
   { value: 'sameTypeAndColor', title: 'This kind in this colour' },
 ];
-
-const listRoomColors = (room: Room): string =>
-  [...room.floorFurniture.values()]
-    .filter(hasChosenColor)
-    .map(readChosenColor)
-    .toSorted((first, second) => first - second)
-    .map((color) => writeColorCode(color).toUpperCase())
-    .join(' ');
 
 interface ColorWellProps {
   readonly title: string;
@@ -59,10 +51,10 @@ export const RecolorPanel = (props: LivePanelProps) => {
   const furniture = followFurniture(props);
   const typeId = createMemo(() => furniture().typeId);
   const palette = createMemo(() => contents.loadRecolorPalette(typeId()));
-  const roomColors = followSource(room, listRoomColors);
+  const roomColors = followRoomColors(room, furniture);
   const [colorCode, setColorCode] = createSignal(() => writeColorCode(readChosenColor(furniture())).toUpperCase());
   const [scope, setScope] = createSignal<RecolorScope>('one');
-  const shownRoomColors = () => [...new Set(roomColors().split(' '))].filter((code) => palette().includes(code));
+  const shownRoomColors = () => roomColors().filter((code) => palette().includes(code));
   const recolor = (): void =>
     contents.settings.recolor({
       furnitureId: props.furnitureId,
