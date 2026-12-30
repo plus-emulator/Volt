@@ -24,6 +24,7 @@ export type OfferDescriber = (offer: CatalogueOffer) => OfferDescription;
 interface OfferShape {
   readonly shape: string;
   readonly color: string;
+  readonly colorNumber: number;
 }
 
 export type ShapeFinder = (offer: CatalogueOffer) => OfferShape | undefined;

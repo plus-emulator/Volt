@@ -10,13 +10,17 @@ const findFurniture = ([product, ...others]: readonly CatalogueProduct[]) =>
     ? { kind: product.kind, typeId: product.typeId }
     : undefined;
 
+const splitClassName = (className = ''): { readonly shape: string; readonly colorNumber: number } => {
+  const [shape = '', colorNumber = ''] = className.split('*');
+  return { shape, colorNumber: Number(colorNumber) };
+};
+
 export const loadShapeFinder = async (url: string, names: FurnitureNames): Promise<ShapeFinder> => {
   const colors = await loadFurnitureTexts(url, names);
   return ({ products }) => {
     const furniture = findFurniture(products);
     const color = furniture ? (colors[furniture.kind].get(furniture.typeId) ?? '') : '';
     if (!furniture || !HEX_COLOR.test(color)) return undefined;
-    const className = names[furniture.kind].get(furniture.typeId)?.className ?? '';
-    return { shape: `${furniture.kind} ${className.split('*')[0]}`, color };
+    return { color, ...splitClassName(names[furniture.kind].get(furniture.typeId)?.className) };
   };
 };
