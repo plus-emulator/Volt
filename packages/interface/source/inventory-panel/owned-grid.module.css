@@ -75,6 +75,7 @@
       --size-control: 3.1875rem;
 
       inset: 13.125rem auto auto 14.75rem;
+      min-inline-size: 9.3125rem;
     }
   }
 }

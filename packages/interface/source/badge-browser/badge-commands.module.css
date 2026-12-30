@@ -22,6 +22,8 @@
 
   @container (width >= 28rem) {
     .footer {
+      position: relative;
+      grid-template-columns: 3.125rem 16.6875rem;
       align-items: start;
       padding-inline: 0.5625rem 0.4375rem;
     }
@@ -34,8 +36,13 @@
     }
 
     .commands {
-      align-self: start;
-      margin-block-start: 2.5rem;
+      position: absolute;
+      inset: 2.5rem 0.4375rem auto auto;
+      inline-size: 11.1875rem;
+
+      & > :last-child {
+        flex: 1;
+      }
     }
   }
 }
