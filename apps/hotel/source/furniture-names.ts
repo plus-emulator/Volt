@@ -106,4 +106,4 @@ const namePosterIcon = (state: string): string =>
   `${POSTER_CLASS}${state.replaceAll(/\W/g, '') || LOOK_OF_UNNUMBERED_POSTER}`;
 
 export const nameFurnitureIcon = (className: string, state = ''): string =>
-  `${className === POSTER_CLASS ? namePosterIcon(state) : className.replace('*', '_')}_icon.png`;
+  `${className === POSTER_CLASS ? namePosterIcon(state) : className.replaceAll('.', '_').replace('*', '_')}_icon.png`;
