@@ -31,6 +31,7 @@ export type ShapeFinder = (offer: CatalogueOffer) => OfferShape | undefined;
 export interface OfferTitle {
   readonly offerId: number;
   readonly title: string;
+  readonly className: string;
   readonly iconUrl: string;
 }
 

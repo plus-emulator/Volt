@@ -17,7 +17,11 @@ export const loadOfferTitles = async (sources: OfferTitleSources): Promise<reado
     offerIds[kind]
       .entries()
       .filter(([, offerId]) => offerId !== '')
-      .map(([typeId, offerId]) => ({ offerId: Number(offerId), ...describe({ kind, typeId }) }))
+      .map(([typeId, offerId]) => ({
+        offerId: Number(offerId),
+        className: names[kind].get(typeId)?.className ?? '',
+        ...describe({ kind, typeId }),
+      }))
       .toArray(),
   );
 };

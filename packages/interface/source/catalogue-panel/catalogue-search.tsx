@@ -1,3 +1,4 @@
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueNode, CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
@@ -26,7 +27,9 @@ interface SearchHeaderProps {
 const SearchHeader = (props: SearchHeaderProps) => (
   <header class={headerStyles['header']}>
     <img class={headerStyles['backdrop']} src={props.locateImage('catalogue/catalog_header_roombuilder.gif')} alt="" />
-    <span class={headerStyles['icon']} />
+    <span class={headerStyles['icon']}>
+      <ArtIcon name="pen" title="" />
+    </span>
     <h3 class={headerStyles['title']}>Your Search</h3>
     <p class={headerStyles['text']}>
       <strong>{props.count} items</strong> were found with your search <strong>"{props.needle}"</strong>!

@@ -27,7 +27,10 @@ export const createCatalogueSearch = (
   const [hasSearched, setHasSearched] = createSignal(false);
   const offerTitles = createMemo(async () => {
     if (!hasSearched()) return [];
-    return (await loadOfferTitles()).map((offer) => ({ offer, searchedTitle: offer.title.toLowerCase() }));
+    return (await loadOfferTitles()).map((offer) => ({
+      offer,
+      searchedTitle: `${offer.title}\n${offer.className}`.toLowerCase(),
+    }));
   });
   const pagesByOffer = createMemo(() => indexPagesByOffer(tabs()));
   const result = createMemo(() =>

@@ -13,6 +13,7 @@ export interface SearchResult {
 
 const MOST_OFFERS = 400;
 const NAME_SPACING = /[\s_-]+/g;
+const WAREHOUSE_CLASS = 'bc_';
 
 const listPages = (nodes: readonly CatalogueNode[]): readonly CatalogueNode[] =>
   listVisibleChildren(nodes).flatMap((node) => [...(node.pageId > 0 ? [node] : []), ...listPages(node.children)]);
@@ -53,14 +54,14 @@ export const searchCatalogue = (
   { offerTitles, pagesByOffer, tabs }: SearchedCatalogue,
   needle: string,
 ): SearchResult => {
-  const offers = offerTitles
-    .filter(({ offer, searchedTitle }) => searchedTitle.includes(needle) && pagesByOffer.has(offer.offerId))
-    .slice(0, MOST_OFFERS)
-    .flatMap(({ offer }) => {
-      const node = pagesByOffer.get(offer.offerId);
-      return node ? [{ ...offer, node }] : [];
-    });
-  const foundOfferIds = new Set(offers.map(({ offerId }) => offerId));
+  const offers: SearchedOffer[] = [];
+  const foundOfferIds = new Set<number>();
+  for (const { offer, searchedTitle } of offerTitles) {
+    const node = pagesByOffer.get(offer.offerId);
+    if (!node || !searchedTitle.includes(needle)) continue;
+    foundOfferIds.add(offer.offerId);
+    if (!offer.className.startsWith(WAREHOUSE_CLASS) && offers.push({ ...offer, node }) >= MOST_OFFERS) break;
+  }
   const isMatch = ({ link, offerIds, title }: CatalogueNode): boolean =>
     offerIds.some((offerId) => foundOfferIds.has(offerId)) ||
     `${title} ${link}`.toLowerCase().replace(NAME_SPACING, '').includes(needle);
