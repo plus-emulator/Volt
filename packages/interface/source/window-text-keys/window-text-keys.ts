@@ -55,6 +55,7 @@ import { WIRED_REWARD_TEXT_KEYS } from './wired-reward-text-keys.ts';
 import { WIRED_SCREEN_TEXT_KEYS } from './wired-screen-text-keys.ts';
 
 const SHARED_TEXT_KEYS = [
+  'alert.close.button',
   'cancel',
   'generic.alert.title',
   'generic.back',

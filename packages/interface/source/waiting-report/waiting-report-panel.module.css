@@ -14,13 +14,13 @@
 
   .heading {
     block-size: 1.1875rem;
-    margin: 0;
+    margin: 0.125rem 0 0 0.125rem;
     color: var(--waiting-alarm);
     font-size: var(--font-size-large);
   }
 
   .text {
-    margin: 0.1875rem 0 0;
+    margin: 0.1875rem 0 0 0.125rem;
     padding-block-end: 0.5rem;
   }
 
@@ -38,7 +38,6 @@
   .label {
     color: var(--waiting-label);
     font-size: var(--font-size-small);
-    text-transform: uppercase;
   }
 
   .message {
@@ -50,7 +49,7 @@
     display: grid;
     grid-template: 3rem / 11rem 12.625rem;
     align-items: center;
-    margin: 1rem -0.5625rem 0 -0.625rem;
+    margin: 0.75rem -0.5625rem 0 -0.625rem;
     padding-block-start: 0.1875rem;
     border-block-start: 0.0625rem solid var(--waiting-edge);
     box-shadow: inset 0 1px var(--waiting-shine);

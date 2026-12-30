@@ -102,7 +102,7 @@
 
   .answerHeading {
     inline-size: 17.75rem;
-    margin: 0;
+    margin: 0.0625rem 0 0 0.125rem;
     color: var(--bully-text);
     font-size: var(--bully-heading-size);
     line-height: 1.25;
@@ -110,6 +110,8 @@
 
   .answerText {
     inline-size: 17.625rem;
+    margin-inline-start: 0.125rem;
+    white-space: pre-line;
   }
 
   .picture {
