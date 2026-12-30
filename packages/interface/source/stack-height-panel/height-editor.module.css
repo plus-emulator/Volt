@@ -47,22 +47,30 @@
 
     &::-webkit-slider-thumb {
       box-sizing: border-box;
-      inline-size: max(1.25rem, var(--size-control));
+      inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
       margin-block: -0.0625rem;
       border: 0.0625rem solid var(--slider-edge);
       border-radius: 0.25rem;
       background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
       appearance: none;
+
+      @media (pointer: coarse) {
+        inline-size: var(--size-control);
+      }
     }
 
     &::-moz-range-thumb {
       box-sizing: border-box;
-      inline-size: max(1.25rem, var(--size-control));
+      inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
       border: 0.0625rem solid var(--slider-edge);
       border-radius: 0.25rem;
       background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
+
+      @media (pointer: coarse) {
+        inline-size: var(--size-control);
+      }
     }
   }
 
