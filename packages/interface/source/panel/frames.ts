@@ -31,6 +31,7 @@ const FRAME_SHAPES = {
 export type Frame = keyof typeof FRAME_SHAPES;
 
 const TITLE_COLORS: Partial<Record<Frame, string>> = {
+  'wired-dark': '#eee',
   'wired-midnight': '#f0f6ff',
   'wired-twilight': '#fff5ff',
   'wired-forest': '#f0fff2',

@@ -2,6 +2,25 @@ import { Show } from 'solid-js';
 import { followPointer, type Grip } from './follow-pointer.ts';
 import styles from './panel.module.css';
 
+interface FrameButtonProps {
+  readonly kind: 'menu' | 'help' | 'close';
+  readonly label: string;
+  readonly mark: string;
+  readonly onPress: () => void;
+}
+
+const FrameButton = (props: FrameButtonProps) => (
+  <button
+    class={[styles['button'], styles[props.kind]]}
+    type="button"
+    aria-label={props.label}
+    onPointerDown={(event) => event.stopPropagation()}
+    onClick={() => props.onPress()}
+  >
+    <span class={styles['picture']}>{props.mark}</span>
+  </button>
+);
+
 interface PanelHeaderProps {
   readonly title: string;
   readonly grip?: Grip | undefined;
@@ -13,40 +32,12 @@ interface PanelHeaderProps {
 export const PanelHeader = (props: PanelHeaderProps) => (
   <header class={styles['header']} {...followPointer(() => props.grip)}>
     <Show when={props.onMenu}>
-      {(openMenu) => (
-        <button
-          class={[styles['close'], styles['menu']]}
-          type="button"
-          aria-label="Menu"
-          onPointerDown={(event) => event.stopPropagation()}
-          onClick={() => openMenu()()}
-        >
-          <span class={styles['cross']}>≡</span>
-        </button>
-      )}
+      {(openMenu) => <FrameButton kind="menu" label="Menu" mark="≡" onPress={() => openMenu()()} />}
     </Show>
     <h2 class={styles['title']}>{props.title}</h2>
     <Show when={props.onHelp}>
-      {(showHelp) => (
-        <button
-          class={[styles['close'], styles['help']]}
-          type="button"
-          aria-label="Help"
-          onPointerDown={(event) => event.stopPropagation()}
-          onClick={() => showHelp()()}
-        >
-          <span class={styles['cross']}>?</span>
-        </button>
-      )}
+      {(showHelp) => <FrameButton kind="help" label="Help" mark="?" onPress={() => showHelp()()} />}
     </Show>
-    <button
-      class={styles['close']}
-      type="button"
-      aria-label="Close"
-      onPointerDown={(event) => event.stopPropagation()}
-      onClick={() => props.onClose()}
-    >
-      <span class={styles['cross']}>×</span>
-    </button>
+    <FrameButton kind="close" label="Close" mark="×" onPress={() => props.onClose()} />
   </header>
 );
