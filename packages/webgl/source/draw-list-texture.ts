@@ -14,14 +14,33 @@ export class DrawListTexture {
 
   upload({ changedRows, rowCount, words }: DrawList): void {
     const gl = this.#gl;
-    const hasOutgrown = rowCount > this.#rowCapacity;
     gl.activeTexture(gl.TEXTURE0 + DRAW_LIST_UNIT);
-    if (hasOutgrown) this.#allocate(Math.max(rowCount, this.#rowCapacity * 2));
-    for (const { end, start } of hasOutgrown ? [{ start: 0, end: rowCount }] : changedRows) {
-      const rows = words.subarray(start * WORDS_PER_ROW, end * WORDS_PER_ROW);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, start, WIDTH, end - start, gl.RGBA_INTEGER, gl.UNSIGNED_INT, rows);
+    if (rowCount > this.#rowCapacity) {
+      this.#allocate(Math.max(rowCount, this.#rowCapacity * 2));
+      const rows = new Uint32Array(this.#rowCapacity * WORDS_PER_ROW);
+      rows.set(words.subarray(0, rowCount * WORDS_PER_ROW));
+      this.#uploadRows(0, rows);
+    } else {
+      for (const { end, start } of changedRows) {
+        this.#uploadRows(start, words.subarray(start * WORDS_PER_ROW, end * WORDS_PER_ROW));
+      }
     }
     gl.activeTexture(gl.TEXTURE0);
+  }
+
+  #uploadRows(start: number, rows: Uint32Array): void {
+    const gl = this.#gl;
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      0,
+      0,
+      start,
+      WIDTH,
+      rows.length / WORDS_PER_ROW,
+      gl.RGBA_INTEGER,
+      gl.UNSIGNED_INT,
+      rows,
+    );
   }
 
   #allocate(rowCapacity: number): void {
