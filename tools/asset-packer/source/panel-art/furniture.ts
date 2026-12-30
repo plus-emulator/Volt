@@ -45,3 +45,9 @@ export const RECOLOR_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   icons: [{ name: 'recolor-arrow', sheet: 'common_green_arrow_horizontal' }],
 };
+
+export const HIGH_SCORE_ART: PanelArt = {
+  fileName: 'high-score.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [{ name: 'high-score-cup', sheet: 'high_score_highscore_cup' }],
+};

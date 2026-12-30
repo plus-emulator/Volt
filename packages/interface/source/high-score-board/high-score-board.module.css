@@ -86,6 +86,16 @@
     list-style: none;
   }
 
+  .cup {
+    position: absolute;
+    inset-block-start: 16.8125rem;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: 2.5rem;
+    block-size: 4.375rem;
+    background: var(--icon-high-score-cup) center no-repeat;
+  }
+
   .names {
     overflow: hidden;
     text-overflow: ellipsis;

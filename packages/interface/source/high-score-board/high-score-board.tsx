@@ -1,5 +1,6 @@
 import type { FloorFurniture, HighScores } from '@volt/world';
 import { For } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { pinAbove } from '../pin-above.ts';
 import type { RoomView } from '../room-view.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -28,6 +29,7 @@ const PERIOD_KEYS: Readonly<Record<HighScores['period'], WindowTextKey>> = {
 };
 
 export const HighScoreBoard = (props: HighScoreBoardProps) => {
+  loadPanelArt('high-score');
   const text = useWindowTexts();
   return (
     <div
@@ -55,6 +57,7 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
             )}
           </For>
         </ol>
+        <span class={styles['cup']} />
         <p class={styles['praise']}>{text('high.score.display.congratulations.footer')}</p>
       </section>
     </div>
