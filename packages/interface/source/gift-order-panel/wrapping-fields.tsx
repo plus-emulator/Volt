@@ -6,7 +6,8 @@ import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './gift-order-panel.module.css';
-import { BOX_NAMES, listPaperColors, RIBBON_NAMES } from './wrapping-names.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { findBoxKey, findRibbonKey, listPaperColors } from './wrapping-names.ts';
 
 interface WrappingFieldsProps {
   readonly wrapping: Wrapping;
@@ -48,9 +49,10 @@ const findRibbon = ({ ribbonNumbers }: WrappingOptions, boxNumber: number, ribbo
 const PaperChoice = (props: Omit<WrappingFieldsProps, 'locateImage'> & { readonly isDisabled: boolean }) => {
   const findShape = createMemo(() => props.loadShapeFinder());
   const papers = () => listPaperColors(props.options.paidBoxTypeIds, findShape());
+  const readText = useWindowTexts();
   return (
     <fieldset class={styles['paper']} disabled={props.isDisabled}>
-      <strong class={styles['colorTitle']}>Choose a color for the box</strong>
+      <strong class={styles['colorTitle']}>{readText('catalog.gift_wrapping.pick_color')}</strong>
       <div class={styles['colors']}>
         <Loading>
           <ColorChoice
@@ -68,6 +70,7 @@ const PaperChoice = (props: Omit<WrappingFieldsProps, 'locateImage'> & { readonl
 };
 
 export const WrappingFields = (props: WrappingFieldsProps) => {
+  const readText = useWindowTexts();
   const isPaid = () => isPaidWrapping(props.options, props.wrapping);
   const boxNumber = () => (isPaid() ? props.wrapping.boxNumber : FREE_BOX);
   const hasRibbon = () => isPaid() && boxNumber() !== HEART_BOX;
@@ -89,9 +92,9 @@ export const WrappingFields = (props: WrappingFieldsProps) => {
   return (
     <>
       <Stepper name="box" choice="Pick a box" isDisabled={false} onStep={stepBox} />
-      <strong class={styles['boxTitle']}>{isPaid() ? (BOX_NAMES[boxNumber()] ?? '') : 'Basic gift box'}</strong>
+      <strong class={styles['boxTitle']}>{readText(findBoxKey(isPaid() ? boxNumber() : 'default'))}</strong>
       <span class={styles['boxPrice']}>
-        <Show when={isPaid()} fallback="Price: Free">
+        <Show when={isPaid()} fallback={readText('catalog.gift_wrapping_new.freeprice')}>
           price: +{' '}
           <PriceTag
             price={{ credits: props.options.price, points: 0, pointsType: 0 }}
@@ -100,7 +103,7 @@ export const WrappingFields = (props: WrappingFieldsProps) => {
         </Show>
       </span>
       <Stepper name="ribbon" choice="Pick a ribbon" isDisabled={!hasRibbon()} onStep={stepRibbon} />
-      <strong class={styles['ribbonTitle']}>{RIBBON_NAMES[props.wrapping.ribbonNumber] ?? ''}</strong>
+      <strong class={styles['ribbonTitle']}>{readText(findRibbonKey(props.wrapping.ribbonNumber))}</strong>
       <PaperChoice
         wrapping={props.wrapping}
         options={props.options}

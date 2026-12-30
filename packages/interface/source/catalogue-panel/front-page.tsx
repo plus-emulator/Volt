@@ -3,6 +3,7 @@ import { createSignal, For, onCleanup, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './front-page.module.css';
 
 const LONGEST_CODE = 45;
@@ -15,6 +16,7 @@ interface FrontPageProps {
 
 export const FrontPage = (props: FrontPageProps) => {
   const { catalogue, redeemVoucher } = props.controls;
+  const readText = useWindowTexts();
   const [code, setCode] = createSignal('');
   const [voucherNotice, setVoucherNotice] = createSignal('');
   const redeem = (): void => {
@@ -40,7 +42,7 @@ export const FrontPage = (props: FrontPageProps) => {
         </For>
       </div>
       <div class={styles['voucher']}>
-        <span class={styles['voucherLabel']}>Redeem a voucher code here:</span>
+        <span class={styles['voucherLabel']}>{readText('shop.redeem.button')}</span>
         <TextField type="text" label="Voucher code" longestText={LONGEST_CODE} onInput={setCode} onEnter={redeem} />
         <PushButton isDisabled={code().trim() === ''} onPress={redeem}>
           Redeem
