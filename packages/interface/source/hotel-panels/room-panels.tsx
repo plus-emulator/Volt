@@ -17,6 +17,7 @@ import { OpenPanel } from './open-panel.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
+const ShareRoomPanel = lazy(() => import('../share-room-panel/share-room-panel.tsx'), { export: 'ShareRoomPanel' });
 const RoomPictureCamera = lazy(() => import('../camera-panel/room-picture-camera.tsx'), {
   export: 'RoomPictureCamera',
 });
@@ -61,6 +62,9 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     <Show when={props.visit.phase === 'inside'}>
       <OpenPanel opening={props.openPanels.get('camera')}>
         <CameraPanel controls={props.camera} onClose={() => props.onToggle('camera')} />
+      </OpenPanel>
+      <OpenPanel opening={props.openPanels.get('share-room')}>
+        <ShareRoomPanel roomId={props.visit.roomId} onClose={() => props.onToggle('share-room')} />
       </OpenPanel>
       <OpenPanel opening={props.openPanels.get('room-picture')}>
         <RoomPictureCamera controls={props.camera} onClose={() => props.onToggle('room-picture')} />

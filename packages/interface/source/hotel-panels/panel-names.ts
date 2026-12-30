@@ -24,6 +24,7 @@ export type PanelName =
   | 'room'
   | 'room-picture'
   | 'settings'
+  | 'share-room'
   | 'snowstorm'
   | 'warehouse'
   | 'wired';
