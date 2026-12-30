@@ -1,17 +1,13 @@
-import type { WiredScreen } from '@volt/world';
+export const TITLE_KEYS = {
+  notification: 'wired.ui.default.title.0',
+  warning: 'wired.ui.default.title.1',
+  confirmation: 'wired.ui.default.title.2',
+  keyboard: 'wired.ui.default.title.3',
+  choices: 'wired.ui.cutscene.default_title',
+} as const;
 
-interface UsualTexts {
-  readonly title: string;
-  readonly mainButton: string;
-  readonly otherButton: string;
-}
-
-export const SCREEN_TITLE = 'Player-made window';
-
-export const USUAL_TEXTS: Readonly<Record<WiredScreen['content']['kind'], UsualTexts>> = {
-  notification: { title: 'Notification', mainButton: 'OK', otherButton: '' },
-  warning: { title: 'Warning', mainButton: 'Continue', otherButton: 'Cancel' },
-  confirmation: { title: 'Confirmation', mainButton: 'Confirm', otherButton: 'Cancel' },
-  keyboard: { title: 'Keyboard controls', mainButton: '', otherButton: '' },
-  choices: { title: 'Choose an option:', mainButton: '', otherButton: '' },
-};
+export const BUTTON_KEYS = {
+  notification: { main: 'wired.ui.default.primary.0', other: 'wired.ui.default.secondary.0' },
+  warning: { main: 'wired.ui.default.primary.1', other: 'wired.ui.default.secondary.1' },
+  confirmation: { main: 'wired.ui.default.primary.2', other: 'wired.ui.default.secondary.2' },
+} as const;

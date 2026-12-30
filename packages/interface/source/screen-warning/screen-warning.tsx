@@ -1,27 +1,33 @@
-import { CountdownButton, waitForReading } from '../countdown-button/countdown-button.tsx';
+import { waitForReading } from '../countdown-button/countdown-button.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import { readPlainText } from '../read-plain-text.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 
 interface ScreenWarningProps {
   readonly onUnderstand: () => void;
 }
 
-const WARNING = `Players built the windows of this room. They wrote the text and decide what each button does, so beware of scammers.
-
-You see this once per visit to the hotel. You can turn it off in the settings.`;
-
 export const ScreenWarning = (props: ScreenWarningProps) => {
+  const readText = useWindowTexts();
   const secondsLeft = waitForReading();
   return (
     <ModalCard
-      title="Room safety"
+      title={readText('wired.ui.safety.title')}
       look="news"
       frame="red"
       rules={{ isKeptInside: true }}
-      text={WARNING}
+      text={`${readPlainText(readText('wired.ui.safety.message'))}\n\n${readText('wired.ui.safety.session')}`}
       isLocked={secondsLeft() > 0}
       onClose={props.onUnderstand}
     >
-      {(close) => <CountdownButton title="I understand" secondsLeft={secondsLeft()} onPress={close} />}
+      {(close) => (
+        <PushButton isMainAction isDisabled={secondsLeft() > 0} onPress={close}>
+          {secondsLeft() > 0
+            ? readText('wired.ui.safety.countdown', { seconds: secondsLeft() })
+            : readText('wired.ui.safety.acknowledge')}
+        </PushButton>
+      )}
     </ModalCard>
   );
 };

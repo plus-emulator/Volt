@@ -3,7 +3,8 @@ import { Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { USUAL_TEXTS } from '../wired-screens/usual-texts.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { BUTTON_KEYS } from '../wired-screens/usual-texts.ts';
 import styles from './screen-setup-panel.module.css';
 
 interface MessageFieldsProps {
@@ -16,12 +17,14 @@ const LONGEST_BUTTON = 40;
 
 export const MessageFields = (props: MessageFieldsProps) => {
   const change = (part: Partial<ScreenMessage>): void => props.onChange({ ...props.message, ...part });
-  const usual = () => USUAL_TEXTS[props.message.kind];
+  const readText = useWindowTexts();
+  const buttonKeys = () => BUTTON_KEYS[props.message.kind];
   return (
     <>
       <LabelledField title="Text">
         <textarea
           class={styles['text']}
+          placeholder={readText('wired.ui.editor.empty_body')}
           rows="6"
           maxlength={LONGEST_BODY}
           value={props.message.body}
@@ -31,7 +34,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
       <LabelledField title="Button">
         <TextField
           type="text"
-          label={usual().mainButton}
+          label={readText(buttonKeys().main)}
           text={props.message.mainButton}
           longestText={LONGEST_BUTTON}
           onInput={(mainButton) => change({ mainButton })}
@@ -39,7 +42,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
       </LabelledField>
       <Show when={props.message.kind === 'warning'}>
         <CheckField
-          title="With a second button"
+          title={readText('wired.ui.editor.add_button')}
           isChecked={props.message.otherButton !== undefined}
           onChange={(hasOther) => change({ otherButton: hasOther ? '' : undefined })}
         />
@@ -48,7 +51,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
         <LabelledField title="Second button">
           <TextField
             type="text"
-            label={usual().otherButton}
+            label={readText(buttonKeys().other)}
             text={props.message.otherButton ?? ''}
             longestText={LONGEST_BUTTON}
             onInput={(otherButton) => change({ otherButton })}

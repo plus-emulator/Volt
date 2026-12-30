@@ -1,5 +1,6 @@
 import type { ScreenKeyboard } from '@volt/world';
 import { CheckField } from '../check-field/check-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { SCREEN_KEYS } from '../wired-screens/key-names.ts';
 import { ScreenKeys } from '../wired-screens/screen-keys.tsx';
 
@@ -11,6 +12,7 @@ interface KeyboardFieldsProps {
 const ALL_KEYS = [...SCREEN_KEYS.keys()];
 
 export const KeyboardFields = (props: KeyboardFieldsProps) => {
+  const readText = useWindowTexts();
   const change = (part: Partial<ScreenKeyboard>): void => props.onChange({ ...props.keyboard, ...part });
   const toggle = (key: number): void => {
     const { keys } = props.keyboard;
@@ -18,18 +20,20 @@ export const KeyboardFields = (props: KeyboardFieldsProps) => {
   };
   return (
     <>
-      <p>Choose the keys that players can press.</p>
+      <p>{readText('wired.ui.keyboard.editor.description')}</p>
       <ScreenKeys keys={ALL_KEYS} pressedKeys={props.keyboard.keys} onPress={toggle} />
       <CheckField
-        title="W, A, S and D work as the arrows"
+        title={readText('wired.ui.keyboard.bind_wasd')}
         isChecked={props.keyboard.hasLetterArrows}
         onChange={(hasLetterArrows) => change({ hasLetterArrows })}
       />
+      <p>{readText('wired.ui.keyboard.bind_wasd.note')}</p>
       <CheckField
-        title="Repeat while a key is held"
+        title={readText('wired.ui.keyboard.repeat_trigger')}
         isChecked={props.keyboard.isRepeating}
         onChange={(isRepeating) => change({ isRepeating })}
       />
+      <p>{readText('wired.ui.keyboard.repeat_trigger.note')}</p>
     </>
   );
 };

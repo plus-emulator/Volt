@@ -5,8 +5,10 @@ import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { readChoices, readKeyboard, readMessage } from '../wired-screens/read-content.ts';
-import { USUAL_TEXTS } from '../wired-screens/usual-texts.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { TITLE_KEYS } from '../wired-screens/usual-texts.ts';
 import { ChoicesFields } from './choices-fields.tsx';
+import { GroupField } from './group-field.tsx';
 import { KeyboardFields } from './keyboard-fields.tsx';
 import { MessageFields } from './message-fields.tsx';
 
@@ -17,9 +19,9 @@ interface ScreenSetupFormProps {
 }
 
 const LONGEST_TITLE = 80;
-const LONGEST_GROUP = 64;
 
 export const ScreenSetupForm = (props: ScreenSetupFormProps) => {
+  const readText = useWindowTexts();
   const [draft, setDraft] = createSignal(() => props.screen);
   const change = (part: Partial<WiredScreen>): void => {
     setDraft((screen) => ({ ...screen, ...part }));
@@ -27,10 +29,11 @@ export const ScreenSetupForm = (props: ScreenSetupFormProps) => {
   const changeContent = (content: WiredScreen['content']): void => change({ content });
   return (
     <>
-      <LabelledField title="Title">
+      <LabelledField title={readText('wired.ui.title')}>
         <TextField
           type="text"
-          label={USUAL_TEXTS[draft().content.kind].title}
+          label={readText('wired.ui.title')}
+          hint={draft().content.kind === 'keyboard' ? '' : readText(TITLE_KEYS[draft().content.kind])}
           text={draft().title}
           longestText={LONGEST_TITLE}
           onInput={(title) => change({ title })}
@@ -48,20 +51,12 @@ export const ScreenSetupForm = (props: ScreenSetupFormProps) => {
         </Match>
       </Switch>
       <Show when={!readChoices(draft())}>
-        <LabelledField title="Group, of which one window is open at a time">
-          <TextField
-            type="text"
-            label="No group"
-            text={draft().group}
-            longestText={LONGEST_GROUP}
-            onInput={(group) => change({ group })}
-          />
-        </LabelledField>
+        <GroupField group={draft().group} onChange={(group) => change({ group })} />
       </Show>
       <ButtonRow>
-        <PushButton onPress={props.onClose}>Cancel</PushButton>
+        <PushButton onPress={props.onClose}>{readText('cancel')}</PushButton>
         <PushButton isMainAction onPress={() => props.onSave(draft())}>
-          Save
+          {readText('wiredfurni.ready')}
         </PushButton>
       </ButtonRow>
     </>

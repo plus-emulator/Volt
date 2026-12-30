@@ -1,7 +1,8 @@
 import type { ScreenChoice } from '@volt/world';
 import { For } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
-import { SCREEN_TITLE, USUAL_TEXTS } from './usual-texts.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { TITLE_KEYS } from './usual-texts.ts';
 import styles from './wired-screens.module.css';
 
 interface ChoicesScreenProps {
@@ -10,16 +11,19 @@ interface ChoicesScreenProps {
   readonly onAnswer: (input: string) => void;
 }
 
-export const ChoicesScreen = (props: ChoicesScreenProps) => (
-  <section class={styles['choices']} aria-label={SCREEN_TITLE}>
-    <header>{SCREEN_TITLE}</header>
-    <strong>{props.title || USUAL_TEXTS.choices.title}</strong>
-    <div class={styles['options']}>
-      <For each={props.choices}>
-        {({ name, text }, position) => (
-          <PushButton onPress={() => props.onAnswer(name || String(position() + 1))}>{text}</PushButton>
-        )}
-      </For>
-    </div>
-  </section>
-);
+export const ChoicesScreen = (props: ChoicesScreenProps) => {
+  const readText = useWindowTexts();
+  return (
+    <section class={styles['choices']} aria-label={readText('wired.ui.room_source')}>
+      <header>{readText('wired.ui.room_source')}</header>
+      <strong>{props.title || readText(TITLE_KEYS.choices)}</strong>
+      <div class={styles['options']}>
+        <For each={props.choices}>
+          {({ name, text }, position) => (
+            <PushButton onPress={() => props.onAnswer(name || String(position() + 1))}>{text}</PushButton>
+          )}
+        </For>
+      </div>
+    </section>
+  );
+};
