@@ -5,7 +5,7 @@ import { followSource } from '../follow-source.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { viewNewThings } from '../view-new-things.ts';
-import { type CompanionQuery, EVERY_TYPE, findCompanions } from './find-companions.ts';
+import { type CompanionQuery, EVERY_RARITY, EVERY_TYPE, findCompanions } from './find-companions.ts';
 
 interface CompanionSources {
   readonly kind: CompanionReference['kind'];
@@ -18,7 +18,12 @@ export const createCompanionChoice = (props: CompanionSources) => {
   const { commands, companions } = props.companions;
   const ownedById = followSource(companions, () => companions.findOwned(props.kind));
   const { firstIds, markSeen, newIds } = viewNewThings(props.newThings, props.kind);
-  const [query, setQuery] = createSignal<CompanionQuery>({ text: '', typeId: EVERY_TYPE });
+  const [query, setQuery] = createSignal<CompanionQuery>({
+    text: '',
+    typeId: EVERY_TYPE,
+    rarity: EVERY_RARITY,
+    location: 'any',
+  });
   const [selectedId, setSelectedId] = createSignal<number>();
   const owned = createMemo(() => ownedById()?.values().toArray());
   const petNames = createMemo(() => (props.kind === 'pet' ? props.companions.loadPetNames() : undefined));

@@ -11,7 +11,7 @@
     &[data-things="bots"] {
       --owned-width: 16.9375rem;
       --search-art: none;
-      --search-columns: 8.6875rem 6.625rem 5.6875rem;
+      --search-columns: 8.6875rem 6.625rem 5.6875rem 7rem;
     }
 
     &[data-things="badges"] {
@@ -43,7 +43,7 @@
   }
 
   @container (width < 28rem) {
-    [data-things="furniture"] > .browser > .search > div {
+    :is([data-things="furniture"], [data-things="pets"]) > .browser > .search > div {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-auto-flow: row;
 
