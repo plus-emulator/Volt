@@ -1,5 +1,6 @@
 import { findFreeWrapping, isPaidWrapping, type Wrapping, type WrappingOptions } from '@volt/world';
-import { Show } from 'solid-js';
+import { createMemo, Loading, Show } from 'solid-js';
+import type { FloorColorFinder } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -11,6 +12,7 @@ interface WrappingFieldsProps {
   readonly wrapping: Wrapping;
   readonly options: WrappingOptions;
   readonly locateImage: (path: string) => string;
+  readonly loadFloorColors: () => Promise<FloorColorFinder>;
   readonly onChange: (wrapping: Wrapping) => void;
 }
 
@@ -44,19 +46,22 @@ const findRibbon = ({ ribbonNumbers }: WrappingOptions, boxNumber: number, ribbo
   boxNumber === HEART_BOX ? (ribbonNumbers[UNRIBBONED_POSITION] ?? ribbonNumbers[0] ?? 0) : ribbonNumber;
 
 const PaperChoice = (props: Omit<WrappingFieldsProps, 'locateImage'> & { readonly isDisabled: boolean }) => {
-  const papers = () => listPaperColors(props.options.paidBoxTypeIds);
+  const findColor = createMemo(() => props.loadFloorColors());
+  const papers = () => listPaperColors(props.options.paidBoxTypeIds, findColor());
   return (
     <fieldset class={styles['paper']} disabled={props.isDisabled}>
       <strong class={styles['colorTitle']}>Choose a color for the box</strong>
       <div class={styles['colors']}>
-        <ColorChoice
-          options={papers()}
-          chosenCode={papers().find(({ boxTypeId }) => boxTypeId === props.wrapping.boxTypeId)?.hexCode ?? ''}
-          onChoose={(hexCode) => {
-            const paper = papers().find((color) => color.hexCode === hexCode);
-            if (paper) props.onChange({ ...props.wrapping, boxTypeId: paper.boxTypeId });
-          }}
-        />
+        <Loading>
+          <ColorChoice
+            options={papers()}
+            chosenCode={papers().find(({ boxTypeId }) => boxTypeId === props.wrapping.boxTypeId)?.hexCode ?? ''}
+            onChoose={(hexCode) => {
+              const paper = papers().find((color) => color.hexCode === hexCode);
+              if (paper) props.onChange({ ...props.wrapping, boxTypeId: paper.boxTypeId });
+            }}
+          />
+        </Loading>
       </div>
     </fieldset>
   );
@@ -99,6 +104,7 @@ export const WrappingFields = (props: WrappingFieldsProps) => {
       <PaperChoice
         wrapping={props.wrapping}
         options={props.options}
+        loadFloorColors={props.loadFloorColors}
         isDisabled={!hasColor()}
         onChange={props.onChange}
       />

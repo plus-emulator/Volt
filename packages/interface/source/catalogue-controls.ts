@@ -29,6 +29,8 @@ interface OfferShape {
 
 export type ShapeFinder = (offer: CatalogueOffer) => OfferShape | undefined;
 
+export type FloorColorFinder = (typeId: number) => string | undefined;
+
 export interface OfferTitle {
   readonly offerId: number;
   readonly title: string;
@@ -84,6 +86,7 @@ export interface CatalogueControls {
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadShapeFinder: () => Promise<ShapeFinder>;
+  readonly loadFloorColors: () => Promise<FloorColorFinder>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
   readonly openPreview: ProductPreviewOpener;
   readonly locateImage: (path: string) => string;
