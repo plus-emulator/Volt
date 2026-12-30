@@ -259,6 +259,12 @@ export interface NamedPlayer {
   readonly name: string;
 }
 
+export interface Perk {
+  readonly code: string;
+  readonly denialKey: string;
+  readonly isAllowed: boolean;
+}
+
 export interface Permission {
   readonly key: string;
   readonly level: number;
@@ -1832,6 +1838,11 @@ export interface BanLiftedPacket {
 export interface FilteredWordsListedPacket {
   readonly kind: 'filteredWordsListed';
   readonly words: readonly string[];
+}
+
+export interface PerksListedPacket {
+  readonly kind: 'perksListed';
+  readonly perks: readonly Perk[];
 }
 
 export interface PermissionsListedPacket {
@@ -4033,6 +4044,7 @@ export type IncomingPacket =
   | BannedPlayersListedPacket
   | BanLiftedPacket
   | FilteredWordsListedPacket
+  | PerksListedPacket
   | PermissionsListedPacket
   | GateMovedPacket
   | NoteOpenedPacket

@@ -22,6 +22,7 @@ export interface NameCheck {
 export class Player extends Subscribable {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
+  #canUseCamera = false;
   #ignoredIds: ReadonlySet<number> = new Set();
   #nameCheck: NameCheck | undefined;
   #permissions: ReadonlySet<string> = new Set();
@@ -32,6 +33,10 @@ export class Player extends Subscribable {
 
   get isClubMember(): boolean {
     return this.#isClubMember;
+  }
+
+  get canUseCamera(): boolean {
+    return this.#canUseCamera;
   }
 
   get ignoredIds(): ReadonlySet<number> {
@@ -80,6 +85,11 @@ export class Player extends Subscribable {
 
   permit(permissions: Iterable<string>): void {
     this.#permissions = new Set(permissions);
+    this.announce();
+  }
+
+  permitCamera(canUseCamera: boolean): void {
+    this.#canUseCamera = canUseCamera;
     this.announce();
   }
 

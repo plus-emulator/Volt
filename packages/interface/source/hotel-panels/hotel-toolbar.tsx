@@ -19,6 +19,7 @@ import { PressedFilter } from '../toolbar/pressed-filter.tsx';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
+import { AllowedCamera } from './allowed-camera.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { InventoryButton } from './inventory-button.tsx';
 import { OwnMenu } from './own-menu.tsx';
@@ -66,9 +67,9 @@ const WideToolbar = (props: HotelToolbarProps) => {
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} />
       <WiredButton {...props} button={ToolbarButton} />
-      <Show when={isInRoom()}>
+      <AllowedCamera player={props.player} visit={props.visit}>
         <PanelButton name="camera" iconAt={[3, 0]} titleKey="camera.interface.title" toggles={props} />
-      </Show>
+      </AllowedCamera>
       <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
     </Toolbar>
   );

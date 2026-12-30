@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { ProgressCount } from '../progress-count/progress-count.tsx';
+import { AllowedCamera } from './allowed-camera.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { HomeButton } from './home-button.tsx';
 import type { HotelToolbarProps } from './hotel-toolbar.tsx';
@@ -21,9 +22,9 @@ export const MovedButtons = (props: HotelToolbarProps) => {
       <MenuEntry icon="snowstorm" titleKey="toolbar.icon.label.games" onPress={() => props.onToggle('snowstorm')} />
       <MenuEntry icon="warehouse" titleKey="toolbar.icon.label.builder" onPress={() => props.onToggle('warehouse')} />
       <WiredButton {...props} button={IconChoice} />
-      <Show when={isInRoom()}>
+      <AllowedCamera player={props.player} visit={props.visit}>
         <MenuEntry icon="camera" titleKey="camera.interface.title" onPress={() => props.onToggle('camera')} />
-      </Show>
+      </AllowedCamera>
       <MenuEntry icon="find-friends" titleKey="friend.bar.search.title" onPress={props.onFindFriends} />
       <StaffButton player={props.player} staff={props.staff} button={IconChoice} />
       <ContributedButtons button={IconChoice} buttons={props.contributions.toolbarButtons} />

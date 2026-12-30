@@ -41,6 +41,7 @@ import type {
   BadgeRequirements,
   RoomModel,
   RoomCategory,
+  Perk,
   Permission,
   SavedFigure,
   PetPart,
@@ -265,6 +266,12 @@ const readRoomCategory = (reader: PacketReader): RoomCategory => ({
   automaticKey: reader.readString(),
   globalKey: reader.readString(),
   isStaffOnly: reader.readBoolean(),
+});
+
+const readPerk = (reader: PacketReader): Perk => ({
+  code: reader.readString(),
+  denialKey: reader.readString(),
+  isAllowed: reader.readBoolean(),
 });
 
 const readPermission = (reader: PacketReader): Permission => ({
@@ -1174,6 +1181,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [247, (reader) => ({ kind: 'roomChanged', roomId: reader.readInteger() })],
+
+    [1610, (reader) => ({ kind: 'perksListed', perks: reader.readList(readPerk) })],
 
     [
       2102,

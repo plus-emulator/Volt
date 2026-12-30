@@ -194,6 +194,11 @@
       "id": "integer",
       "name": "string"
     },
+    "Perk": {
+      "code": "string",
+      "denialKey": "string",
+      "isAllowed": "boolean"
+    },
     "Permission": {
       "key": "string",
       "level": "integer"
@@ -1794,6 +1799,12 @@
       "header": 2667,
       "fields": {
         "words": "string[]"
+      }
+    },
+    "perksListed": {
+      "header": 1610,
+      "fields": {
+        "perks": "Perk[]"
       }
     },
     "permissionsListed": {
