@@ -69,8 +69,8 @@ export class RareMarkDresser implements Dresser {
     return [...sprites, { ...body, x: body.x + shift.x, y: body.y + shift.y, depth: body.depth - DEPTH_STEP, images }];
   }
 
-  #markIgnored({ accountId, kind }: Avatar): readonly SpriteImage[] {
-    const isIgnored = kind === 'player' && this.#player.ignoredIds.has(accountId);
+  #markIgnored({ accountId, isBlocked, kind }: Avatar): readonly SpriteImage[] {
+    const isIgnored = kind === 'player' && !isBlocked && this.#player.ignoredIds.has(accountId);
     return isIgnored ? this.#place('ignored', IGNORED_PLACE, 1) : [];
   }
 

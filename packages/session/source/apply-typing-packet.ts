@@ -12,4 +12,11 @@ export const applyTypingPacket = createApplier<TypingWorld>({
     const isIgnored = kind === 'player' && accountId !== undefined && player.ignoredIds.has(accountId);
     room.changeAvatar(roomIndex, { isTyping: typing === 1 && !isIgnored });
   },
+  ignoredChanged: ({ room }, { accountId }) => {
+    for (const avatar of room.avatars.values()) {
+      if (avatar.kind === 'player' && avatar.accountId === accountId && avatar.isTyping) {
+        room.changeAvatar(avatar.roomIndex, { isTyping: false });
+      }
+    }
+  },
 });
