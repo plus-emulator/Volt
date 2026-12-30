@@ -1,4 +1,4 @@
-import type { Player, Room } from '@volt/world';
+import { findPlayerAvatar, type Player, type Room } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 
 interface TypingWorld {
@@ -13,10 +13,7 @@ export const applyTypingPacket = createApplier<TypingWorld>({
     room.changeAvatar(roomIndex, { isTyping: typing === 1 && !isIgnored });
   },
   ignoredChanged: ({ room }, { accountId }) => {
-    for (const avatar of room.avatars.values()) {
-      if (avatar.kind === 'player' && avatar.accountId === accountId) {
-        room.changeAvatar(avatar.roomIndex, { isTyping: false });
-      }
-    }
+    const avatar = findPlayerAvatar(room.avatars, accountId);
+    if (avatar) room.changeAvatar(avatar.roomIndex, { isTyping: false });
   },
 });

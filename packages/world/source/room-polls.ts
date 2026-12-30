@@ -1,3 +1,4 @@
+import { findPlayerAvatar } from './avatar.ts';
 import type { Poll, PollOffer } from './poll.ts';
 import type { Room } from './room.ts';
 import { Subscribable } from './subscribable.ts';
@@ -76,9 +77,7 @@ export class RoomPolls extends Subscribable {
     if (!this.#quickPoll) return;
     const votes = new Map(this.#quickPoll.votes).set(accountId, vote);
     this.showQuickPoll({ ...this.#quickPoll, counts, votes });
-    const voter = this.#room.avatars
-      .values()
-      .find((avatar) => avatar.kind === 'player' && avatar.accountId === accountId);
+    const voter = findPlayerAvatar(this.#room.avatars, accountId);
     if (voter) this.#room.perform({ kind: 'gesture', roomIndex: voter.roomIndex, gesture: VOTE_GESTURES[vote] });
   }
 
