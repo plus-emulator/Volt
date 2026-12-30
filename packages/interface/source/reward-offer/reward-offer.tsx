@@ -5,6 +5,7 @@ import type { RewardDescriber } from '../load-reward-describer.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { RewardImage } from '../reward-image/reward-image.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './reward-offer.module.css';
 
 interface RewardOfferProps {
@@ -18,6 +19,7 @@ const countReward = (reward: Reward): number => ('amount' in reward ? reward.amo
 
 export const RewardOffer = (props: RewardOfferProps) => {
   const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber(props.rewards));
+  const readText = useWindowTexts();
   const claim = createConfirmation('');
   const titles = () => props.rewards.map((reward) => describe()(reward).title).join(', ');
   return (
@@ -35,15 +37,15 @@ export const RewardOffer = (props: RewardOfferProps) => {
       <Switch>
         <Match when={props.status === 'ready'}>
           <PushButton
-            label={`Claim ${titles()}`}
+            label={`${readText('generic.claim')}: ${titles()}`}
             isDisabled={claim.stage() === 'waiting'}
             onPress={() => claim.send(() => props.onClaim?.())}
           >
-            Claim
+            {readText('generic.claim')}
           </PushButton>
         </Match>
         <Match when={props.status === 'claimed'}>
-          <span class={styles['claimed']}>✓ Claimed</span>
+          <span class={styles['claimed']}>✓ {readText('dailytasks.claimed')}</span>
         </Match>
       </Switch>
     </span>

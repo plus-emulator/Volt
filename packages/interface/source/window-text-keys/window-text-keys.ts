@@ -8,6 +8,7 @@ import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
 import { CLUB_TEXT_KEYS } from './club-text-keys.ts';
 import { COMPANION_TEXT_KEYS } from './companion-text-keys.ts';
 import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
+import { EARNINGS_TEXT_KEYS } from './earnings-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { FURNITURE_CARD_TEXT_KEYS } from './furniture-card-text-keys.ts';
@@ -40,6 +41,7 @@ const SHARED_TEXT_KEYS = [
   'generic.alert.title',
   'generic.back',
   'generic.cancel',
+  'generic.claim',
   'generic.close',
   'generic.hccenter',
   'generic.level',
@@ -60,6 +62,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CLUB_TEXT_KEYS,
   ...COMPANION_TEXT_KEYS,
   ...CONNECTION_TEXT_KEYS,
+  ...EARNINGS_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
   ...FURNITURE_CARD_TEXT_KEYS,
