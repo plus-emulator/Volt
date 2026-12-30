@@ -145,7 +145,7 @@
   }
 
   .results {
-    flex: 0 1 26.4375rem;
+    flex: 1 1 26.4375rem;
     min-block-size: 9rem;
     margin: 0 0 1.25rem 0.1875rem;
     overflow-y: auto;

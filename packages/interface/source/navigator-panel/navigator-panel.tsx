@@ -4,6 +4,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { RemoteSettings } from '../room-panel/remote-settings.tsx';
 import styles from './navigator-panel.module.css';
 import { RoomCreator } from './room-creator.tsx';
@@ -15,6 +16,11 @@ interface NavigatorPanelProps {
   readonly onClose: () => void;
 }
 
+const SEARCH_RULES: WindowRules = {
+  size: ['auto', 628],
+  resize: { least: [0, 500], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+};
+
 export const NavigatorPanel = (props: NavigatorPanelProps) => {
   loadPanelArt('navigator');
   const { navigator } = props.controls;
@@ -22,11 +28,17 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   const editedRoom = followSource(navigator, (source) => source.editedRoom);
   const stopEditing = (): void => navigator.edit(undefined);
   const title = () => (isCreating() ? 'Create a room' : (editedRoom()?.name ?? 'Navigator'));
+  const isSearching = () => !isCreating() && !editedRoom();
   onCleanup(navigator.stopCreating);
   onCleanup(stopEditing);
   return (
     <div class={styles['place']}>
-      <Panel title={title()} onHelp={props.controls.openHelp} onClose={props.onClose}>
+      <Panel
+        title={title()}
+        rules={isSearching() ? SEARCH_RULES : undefined}
+        onHelp={props.controls.openHelp}
+        onClose={props.onClose}
+      >
         <Switch
           fallback={<RoomSearch controls={props.controls} onCreate={navigator.startCreating} onClose={props.onClose} />}
         >
