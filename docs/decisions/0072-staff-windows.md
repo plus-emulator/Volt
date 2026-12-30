@@ -18,3 +18,5 @@ The owner ordered on 30 December that every window must match the official clien
 One panel with pages cannot match these layouts, because the official windows sit side by side. Staff compare a report, the player and the room at the same moment. So each tool becomes its own window, built from its layout, with frame style 0 or 100 as the layout says. The logic of the pages and `staff-controls.ts` stay; only the windows change.
 
 The tools stay one lazy chunk, so other players still download none of them. What decision 0019 says about the hotel's empty answers stays in force.
+
+The room tool acts only on the room where the staff player stands, as the official script requires. From a chat log or a report of another room it opens with both send buttons off. PlusEMU accepts the packets from outside, and an earlier version of our client allowed that. The official rule wins, because staff then see the room that they close.
