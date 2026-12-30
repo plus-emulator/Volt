@@ -40,7 +40,7 @@ const StartedEffect = (props: EffectRowProps) => {
     const { endsAt, isPermanent } = props.effect;
     return isPermanent || endsAt === undefined ? undefined : endsAt - Date.now() + performance.now();
   });
-  const share = () => (props.effect.isPermanent ? 1 : Math.min(1, secondsLeft() / props.effect.seconds));
+  const share = () => (props.effect.isPermanent ? 1 : Math.min(1, secondsLeft() / Math.max(1, props.effect.seconds)));
   return (
     <button
       class={styles['row']}
