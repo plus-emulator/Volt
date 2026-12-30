@@ -26,9 +26,11 @@ export const RoomSearch = (props: RoomSearchProps) => {
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const search = followSource(navigator, (source) => source.search);
-  const hasSavedSearches = followSource(navigator, ({ window }) => window.isPaneOpen);
-  const toggleSavedSearches = (): void =>
-    choices.rememberWindow({ ...navigator.window, isPaneOpen: !hasSavedSearches() });
+  const hasSavedSearches = followSource(navigator, ({ window }) => window?.isPaneOpen ?? false);
+  const toggleSavedSearches = (): void => {
+    const { window } = navigator;
+    if (window) choices.rememberWindow({ ...window, isPaneOpen: !window.isPaneOpen });
+  };
 
   followSearch(search, (wanted) => props.running.start(wanted));
 

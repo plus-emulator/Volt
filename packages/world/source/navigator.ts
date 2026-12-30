@@ -30,11 +30,10 @@ export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
 const MOST_FAVOURITES = 30;
-const FIRST_WINDOW: NavigatorWindow = { x: 68, y: 42, height: 628, isPaneOpen: false };
 
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
-  #window = FIRST_WINDOW;
+  #window: NavigatorWindow | undefined;
   #refusal: NavigatorRefusal | undefined;
   #isAskingToCreate = false;
   #isCreating = false;
@@ -56,7 +55,7 @@ export class Navigator extends Subscribable {
     return this.#search;
   }
 
-  get window(): NavigatorWindow {
+  get window(): NavigatorWindow | undefined {
     return this.#window;
   }
 

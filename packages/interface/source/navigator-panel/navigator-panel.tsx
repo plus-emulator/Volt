@@ -8,7 +8,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { followRoomSearch } from './follow-room-search.ts';
 import { NavigatorPage } from './navigator-page.tsx';
 import styles from './navigator-panel.module.css';
-import { describeRules, rememberPlace } from './window-place.ts';
+import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 
 export interface NavigatorPanelProps {
   readonly controls: NavigatorControls;
@@ -21,7 +21,8 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   const { navigator } = props.controls;
   const readText = useWindowTexts();
   const running = followRoomSearch(props.controls);
-  const searchRules = describeRules(navigator.window);
+  const searchRules = followSavedRules(props.controls);
+  const { press, release } = createPlaceKeeper(props.controls);
   const isCreating = followSource(navigator, (source) => source.isCreating);
   const editedRoom = followSource(navigator, (source) => source.editedRoom);
   const stopEditing = (): void => navigator.edit(undefined);
@@ -33,13 +34,12 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   return (
     <div
       class={styles['place']}
-      onPointerUp={({ currentTarget }) => {
-        if (isSearching()) rememberPlace(props.controls, currentTarget.firstElementChild);
-      }}
+      onPointerDown={({ currentTarget }) => press(isSearching() ? currentTarget.firstElementChild : null)}
+      onPointerUp={({ currentTarget }) => release(currentTarget.firstElementChild)}
     >
       <Panel
         title={title()}
-        rules={isSearching() ? searchRules : undefined}
+        rules={isSearching() ? searchRules() : undefined}
         onHelp={props.controls.openHelp}
         onClose={props.onClose}
       >
