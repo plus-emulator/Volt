@@ -79,12 +79,6 @@
     }
   }
 
-  .notice {
-    justify-self: stretch;
-    margin-block-start: 16.25rem;
-    text-align: center;
-  }
-
   .links {
     display: grid;
     grid-auto-rows: 1.1875rem;

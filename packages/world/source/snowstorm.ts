@@ -77,6 +77,8 @@ export class Snowstorm extends Subscribable {
     this.announce();
   }
 
+  readonly forgetRefusal = (): void => this.learn({ refusal: undefined });
+
   openLobby(lobby: Omit<SnowstormLobby, 'queuePosition' | 'startsAt'>): void {
     this.#lobby = { ...lobby, queuePosition: undefined, startsAt: undefined };
     this.#result = undefined;

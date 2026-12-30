@@ -3,6 +3,9 @@ const SECONDS_PER_HOUR = 3600;
 
 export const writeClockPart = (amount: number): string => String(amount).padStart(2, '0');
 
+export const writeMinutes = (seconds: number): string =>
+  `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${writeClockPart(seconds % SECONDS_PER_MINUTE)}`;
+
 export const splitSeconds = (seconds: number): readonly [number, number, number] => {
   const whole = Math.max(0, Math.floor(seconds));
   const minutes = Math.floor((whole % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
