@@ -43,8 +43,7 @@ const SECTIONS: readonly Section[] = [
   { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
 ];
 
-const ACHIEVEMENT_RULES: WindowRules = { place: ['center', 20] };
-const SECTION_RULES: WindowRules = { place: 'center' };
+const PROGRESS_RULES: WindowRules = { place: ['center', 20] };
 
 export const ProgressPanel = (props: ProgressPanelProps) => {
   loadPanelArt('progress');
@@ -59,7 +58,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
     <Panel
       title="Progress"
       frame={openSection().name === 'reward-tracks' ? 'track-blue' : undefined}
-      rules={openSection().name === 'achievements' ? ACHIEVEMENT_RULES : SECTION_RULES}
+      rules={PROGRESS_RULES}
       onClose={props.onClose}
     >
       <div class={styles['progress']}>
