@@ -120,7 +120,7 @@
 
   .scopes {
     position: absolute;
-    inset: 27.8125rem 0 auto;
+    inset: 27.625rem 0 auto;
 
     @media (pointer: coarse) {
       inset: auto 0 0;
@@ -130,9 +130,9 @@
   .scope {
     position: absolute;
     display: flex;
+    justify-content: center;
     box-sizing: border-box;
     inline-size: 9.375rem;
-    padding-inline-start: 0.125rem;
     font-size: 0.8125rem;
 
     @media (pointer: coarse) {
