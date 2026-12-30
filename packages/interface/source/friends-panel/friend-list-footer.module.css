@@ -119,7 +119,7 @@
   }
 
   @media (pointer: coarse) {
-    .tools > *,
+    .tools > button,
     .answers > button,
     .search > button,
     .search > input {
