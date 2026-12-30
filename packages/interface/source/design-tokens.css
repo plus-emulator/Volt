@@ -195,6 +195,12 @@
     cursor: pointer;
   }
 
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--color-bubble) #bdbbb3;
+    }
+  }
+
   @media not (pointer: coarse) {
     ::-webkit-scrollbar {
       inline-size: 1.0625rem;
