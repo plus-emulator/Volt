@@ -217,6 +217,7 @@ export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent
 export { type RunningVideo, type Video, VideoScreen } from './video-screen.ts';
 export { canWalkUnder } from './walk-height.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
+export * from './pet-species.ts';
 export * from './treatments.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
@@ -224,6 +225,7 @@ export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
 export * from './wired-room.ts';
 export * from './wired.ts';
+export * from './chest-furniture.ts';
 export * from './chest-rights.ts';
 export * from './chest-settings.ts';
 export * from './wired-chests.ts';

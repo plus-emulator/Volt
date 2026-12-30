@@ -3,7 +3,7 @@ import { isRoomOwner } from './avatar-permissions.ts';
 import type { CompanionReference } from './companions.ts';
 import type { Player } from './player.ts';
 import type { Room } from './room.ts';
-import { findPetSpecies } from './treatments.ts';
+import { findPetSpecies } from './pet-species.ts';
 
 const CHANGE_ANY_BOT = 'bot.edit_any_override';
 const PICK_UP_ANY_BOT = 'bot.place_any_override';

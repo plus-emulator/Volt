@@ -1,13 +1,8 @@
-import type { Avatar } from './avatar.ts';
 import type { PlantCondition } from './companions.ts';
 import type { OwnedFurniture } from './inventory.ts';
 
 export type HorseTreatment = 'coat' | 'hairstyle' | 'hairDye' | 'saddle';
 
-export type PetSpecies = 'horse' | 'plant' | 'other';
-
-const HORSE_TYPE = 15;
-const PLANT_TYPE = 16;
 const LAST_COMMON_RARITY = 5;
 const LAST_SCARCE_RARITY = 8;
 
@@ -16,12 +11,6 @@ const HORSE_TREATMENTS: Readonly<Record<number, HorseTreatment>> = {
   14: 'hairstyle',
   15: 'hairDye',
   16: 'saddle',
-};
-
-export const findPetSpecies = ({ figure }: Pick<Avatar, 'figure'>): PetSpecies => {
-  const typeId = Number.parseInt(figure, 10);
-  if (typeId === HORSE_TYPE) return 'horse';
-  return typeId === PLANT_TYPE ? 'plant' : 'other';
 };
 
 export const findHorseTreatment = ({ category }: Pick<OwnedFurniture, 'category'>): HorseTreatment | undefined =>

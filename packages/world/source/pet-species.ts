@@ -1,0 +1,12 @@
+import type { Avatar } from './avatar.ts';
+
+export type PetSpecies = 'horse' | 'plant' | 'other';
+
+const HORSE_TYPE = 15;
+const PLANT_TYPE = 16;
+
+export const findPetSpecies = ({ figure }: Pick<Avatar, 'figure'>): PetSpecies => {
+  const typeId = Number.parseInt(figure, 10);
+  if (typeId === HORSE_TYPE) return 'horse';
+  return typeId === PLANT_TYPE ? 'plant' : 'other';
+};
