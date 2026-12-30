@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 interface MembershipLineProps {
@@ -18,7 +19,7 @@ const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; re
 
 const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);
 
-const ROLE_KEYS: Readonly<Partial<Record<GroupRole, string>>> = {
+const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
   requested: 'group.membershippending',
   member: 'group.youaremember',
   administrator: 'group.youareadmin',
@@ -26,12 +27,13 @@ const ROLE_KEYS: Readonly<Partial<Record<GroupRole, string>>> = {
 };
 
 export const MembershipLine = (props: MembershipLineProps) => {
+  const roleKey = () => ROLE_KEYS[props.details.role];
   const isOwner = () => props.details.role === 'owner';
   return (
     <>
       <span class={styles['role']}>
         <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon().name} title="" />}</Show>
-        {props.word(ROLE_KEYS[props.details.role] ?? '')}
+        <Show when={roleKey()}>{(key) => props.word(key())}</Show>
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>

@@ -83,6 +83,7 @@ export const readGroupPage = ({
   list: GROUP_LISTS[listNumber] ?? 'joined',
   query,
   pageNumber,
+  groupCount,
   pageCount: Math.ceil(groupCount / pageSize),
   groups: groups.map((group) => ({ ...group, role: LISTED_ROLES[group.role] ?? 'none' })),
 });

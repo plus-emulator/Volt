@@ -5,6 +5,7 @@ import styles from './groups-panel.module.css';
 interface GroupPagingProps {
   readonly pageNumber: number;
   readonly pageCount: number;
+  readonly groupCount: number;
   readonly word: TextReader;
   readonly onTurn: (pageNumber: number) => void;
 }
@@ -15,7 +16,7 @@ export const GroupPaging = (props: GroupPagingProps) => (
       {props.word('groups.previous')}
     </PushButton>
     <span class={styles['pageNumber']}>
-      {props.pageNumber + 1} / {props.pageCount}
+      {props.word('groups.page', { page: props.pageNumber + 1, pages: props.pageCount, total: props.groupCount })}
     </span>
     <PushButton isDisabled={props.pageNumber + 1 >= props.pageCount} onPress={() => props.onTurn(props.pageNumber + 1)}>
       {props.word('groups.next')}

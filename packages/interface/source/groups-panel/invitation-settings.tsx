@@ -14,16 +14,15 @@ interface InvitationSettingsProps {
   readonly onClose: () => void;
 }
 
-const POLICY_OPTIONS: readonly SelectOption<GroupInvitationPolicy>[] = [
-  { value: 'friends', title: 'All my friends' },
-  { value: 'relationships', title: 'Friends with a heart, smile or skull' },
-  { value: 'nobody', title: 'Nobody' },
-];
-
 const SETTINGS_RULES: WindowRules = { size: [370, 155], place: 'center', margins: [36, 3, 3] };
 
 export const InvitationSettings = (props: InvitationSettingsProps) => {
   const policy = followSource(props.controls.groups, (groups) => groups.invitationPolicy);
+  const options = (): readonly SelectOption<GroupInvitationPolicy>[] => [
+    { value: 'friends', title: props.word('groups.settings.mode.0') },
+    { value: 'relationships', title: props.word('groups.settings.mode.1') },
+    { value: 'nobody', title: props.word('groups.settings.mode.2') },
+  ];
   onSettled(props.controls.members.requestInvitationPolicy);
   return (
     <Panel title={props.word('groups.settings.title')} rules={SETTINGS_RULES} onClose={() => props.onClose()}>
@@ -35,7 +34,7 @@ export const InvitationSettings = (props: InvitationSettingsProps) => {
               look="boxed"
               title={props.word('groups.settings.allow')}
               isTitleHidden
-              options={POLICY_OPTIONS}
+              options={options()}
               value={chosen()}
               onChange={props.controls.members.changeInvitationPolicy}
             />

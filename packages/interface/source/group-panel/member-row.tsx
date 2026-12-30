@@ -4,10 +4,9 @@ import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { TextReader } from '../window-texts.tsx';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
-import { useWindowTexts } from '../window-texts.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 
 interface MemberRowProps extends GroupPanelProps {
   readonly member: GroupMember;

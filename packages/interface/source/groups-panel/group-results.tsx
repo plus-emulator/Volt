@@ -1,13 +1,14 @@
 import type { GroupPage } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import type { TextReader } from '../window-texts.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { GROUP_LISTS } from './group-lists.ts';
 import { GroupPaging } from './group-paging.tsx';
 import { GroupRow } from './group-row.tsx';
 import styles from './groups-panel.module.css';
+import { RejectAllButton } from './reject-all-button.tsx';
 
 interface GroupResultsProps {
   readonly page: GroupPage | undefined;
@@ -25,7 +26,11 @@ export const GroupResults = (props: GroupResultsProps) => {
   const pageCount = () => Math.max(1, props.page?.pageCount ?? 1);
   const status = () => {
     if (!props.page) return props.word('groups.loading');
-    return props.page.groups.length === 0 ? 'No groups found.' : '';
+    if (props.page.groups.length > 0) return '';
+    const { list, query } = props.page;
+    return query && (list === 'popular' || list === 'newest')
+      ? props.word(`groups.empty.search.${GROUP_LISTS[list].number}`)
+      : props.word('groups.empty');
   };
   return (
     <div class={styles['results']}>
@@ -43,14 +48,7 @@ export const GroupResults = (props: GroupResultsProps) => {
           </div>
         }
       >
-        <span class={styles['rejectAll']}>
-          <ConfirmedButton
-            title={props.word('groups.invitation.reject_all')}
-            question="Reject all group invitations?"
-            consequence="These groups must invite you again before you can accept."
-            onConfirm={props.controls.members.declineAllInvitations}
-          />
-        </span>
+        <RejectAllButton word={props.word} onReject={props.controls.members.declineAllInvitations} />
       </Show>
       <ul class={styles['rows']}>
         <For each={props.page?.groups ?? []}>
@@ -60,7 +58,13 @@ export const GroupResults = (props: GroupResultsProps) => {
         </For>
       </ul>
       <Show when={status()}>{(text) => <p class={styles['status']}>{text()}</p>}</Show>
-      <GroupPaging pageNumber={pageNumber()} pageCount={pageCount()} word={props.word} onTurn={props.onTurn} />
+      <GroupPaging
+        pageNumber={pageNumber()}
+        pageCount={pageCount()}
+        groupCount={props.page?.groupCount ?? 0}
+        word={props.word}
+        onTurn={props.onTurn}
+      />
     </div>
   );
 };

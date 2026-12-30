@@ -1,8 +1,8 @@
 import type { GroupRole, ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
-import { countMembers } from '../count-members.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { GroupRowActions } from './group-row-actions.tsx';
@@ -15,21 +15,25 @@ interface GroupRowProps {
   readonly onEnterRoom: (roomId: number) => void;
 }
 
-const ROLE_TAGS: Readonly<Partial<Record<GroupRole, string>>> = {
-  member: 'Member',
-  administrator: 'Admin',
-  owner: 'Owner',
+const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
+  member: 'groups.role.1',
+  administrator: 'groups.role.2',
+  owner: 'groups.role.3',
 };
 
 export const GroupRow = (props: GroupRowProps) => {
   const isInvitation = () => props.group.invitationId > 0;
-  const tag = () => (isInvitation() ? 'Invited' : ROLE_TAGS[props.group.role]);
-  const byline = () =>
-    isInvitation()
-      ? `By ${props.group.inviterName}`
-      : props.group.creationDate
-        ? `Created ${props.group.creationDate}`
-        : '';
+  const roleKey = () => (isInvitation() ? 'groups.role.invited' : ROLE_KEYS[props.group.role]);
+  const describeInviter = (): string => {
+    if (props.group.inviterId === 0) return props.word('groups.invitation.by_wired');
+    return props.group.inviterName
+      ? props.word('groups.invitation.by_user', { name: props.group.inviterName })
+      : props.word('groups.invitation.by_user_unavailable');
+  };
+  const byline = (): string => {
+    if (isInvitation()) return describeInviter();
+    return props.group.creationDate ? props.word('groups.created', { date: props.group.creationDate }) : '';
+  };
   return (
     <li class={styles['row']}>
       <button
@@ -42,9 +46,9 @@ export const GroupRow = (props: GroupRowProps) => {
           <GroupBadgeImage code={props.group.badge} />
         </span>
         <b class={styles['name']}>{props.group.name}</b>
-        <span class={styles['members']}>{countMembers(props.group.memberCount)}</span>
+        <span class={styles['members']}>{props.word('groups.members', { count: props.group.memberCount })}</span>
       </button>
-      <Show when={tag()}>{(shown) => <span class={styles['role']}>{shown()}</span>}</Show>
+      <Show when={roleKey()}>{(key) => <span class={styles['role']}>{props.word(key())}</span>}</Show>
       <p class={styles['description']}>{props.group.description}</p>
       <Show when={byline()}>{(text) => <span class={styles['byline']}>{text()}</span>}</Show>
       <GroupRowActions

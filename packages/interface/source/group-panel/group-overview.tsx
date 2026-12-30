@@ -1,5 +1,4 @@
 import { Show } from 'solid-js';
-import { countMembers } from '../count-members.ts';
 import { GroupCard } from './group-card.tsx';
 import { GroupFooter } from './group-footer.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
@@ -23,7 +22,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
         <GroupCard
           icon="group-list-joined"
           title="Members"
-          note={countMembers(props.details.memberCount)}
+          note={props.word('groups.members', { count: props.details.memberCount })}
           onOpen={() => props.onOpenMembers()}
         />
         <Show when={props.details.hasForum}>

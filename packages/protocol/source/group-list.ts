@@ -7,6 +7,7 @@ const NEW_LIST = 5;
 
 interface ListedGroup extends GroupSummary {
   readonly invitationId: number;
+  readonly inviterId: number;
   readonly inviterName: string;
   readonly creationDate: string;
 }
@@ -23,13 +24,13 @@ export interface GroupList {
 }
 
 const readListedGroup = (reader: PacketReader, listNumber: number): ListedGroup => {
-  const group = { ...readGroupSummary(reader), invitationId: 0, inviterName: '', creationDate: '' };
+  const group = { ...readGroupSummary(reader), invitationId: 0, inviterId: 0, inviterName: '', creationDate: '' };
   if (listNumber === TRENDING_LIST) reader.readInteger();
   if (listNumber === NEW_LIST) return { ...group, creationDate: reader.readString() };
   if (listNumber !== INVITATIONS_LIST) return group;
   const invitationId = reader.readInteger();
-  reader.readInteger();
-  return { ...group, invitationId, inviterName: reader.readString() };
+  const inviterId = reader.readInteger();
+  return { ...group, invitationId, inviterId, inviterName: reader.readString() };
 };
 
 export const readGroupList = (reader: PacketReader): GroupList => {
