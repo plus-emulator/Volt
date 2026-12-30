@@ -24,9 +24,11 @@ const ADMINISTRATOR_FILTERS: readonly SelectOption<MemberFilter>[] = [
 export const MemberBrowser = (props: GroupPanelProps) => {
   const groupId = createMemo(() => props.details.id);
   const canManage = () => props.details.role === 'owner' || props.details.role === 'administrator';
+  const filters = () => (canManage() ? ADMINISTRATOR_FILTERS : PUBLIC_FILTERS);
   const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
+  const shownWanted = () => filters().find(({ value }) => value === wantedMembers()?.filter)?.value;
   const [filter, setFilter] = createSignal<MemberFilter>(
-    (previous) => wantedMembers()?.filter ?? previous ?? (props.details.requestCount > 0 ? 'requested' : 'everyone'),
+    (previous) => shownWanted() ?? previous ?? (props.details.requestCount > 0 ? 'requested' : 'everyone'),
   );
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);
@@ -43,12 +45,7 @@ export const MemberBrowser = (props: GroupPanelProps) => {
   return (
     <>
       <div class={styles['search']}>
-        <SelectField
-          title="Show"
-          options={canManage() ? ADMINISTRATOR_FILTERS : PUBLIC_FILTERS}
-          value={filter()}
-          onChange={setFilter}
-        />
+        <SelectField title="Show" options={filters()} value={filter()} onChange={setFilter} />
         <TextField type="search" label="Search members" longestText={LONGEST_NAME} onInput={setQuery} />
       </div>
       <Show when={shownPage()} fallback={<p class={styles['text']}>Loading members…</p>}>
