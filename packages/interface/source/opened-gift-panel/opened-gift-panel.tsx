@@ -4,6 +4,7 @@ import type { BuildingControls } from '../building-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { GiftCommands } from './gift-commands.tsx';
 import styles from './opened-gift-panel.module.css';
 
@@ -18,10 +19,11 @@ const GIFT_RULES: WindowRules = { size: [342, 'auto'], place: 'center', margins:
 
 export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   loadPanelArt('opened-gift');
+  const text = useWindowTexts();
   const describer = createMemo(() => props.building.loadDescriber());
   const description = () => describer()(props.gift.product);
   return (
-    <Panel title="Your gift" rules={GIFT_RULES} onClose={props.onClose}>
+    <Panel title={text('widget.furni.present.window.title')} rules={GIFT_RULES} onClose={props.onClose}>
       <div class={styles['gift']}>
         <Loading fallback="…">
           <div class={styles['product']}>
@@ -29,8 +31,7 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
               <img src={description().iconUrl} alt="" />
             </span>
             <p class={styles['place']}>
-              You open the gift and find <strong>{description().title}</strong>.{' '}
-              {props.gift.isInRoom ? 'It stands in the room.' : 'It is in your inventory.'}
+              {text('widget.furni.present.message_opened', { product: description().title })}
             </p>
           </div>
         </Loading>

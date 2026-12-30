@@ -32,18 +32,26 @@
   .commands {
     display: grid;
     gap: 0.625rem;
-    inline-size: 14rem;
+    inline-size: 12.875rem;
     max-inline-size: 100%;
+    margin-block-start: 0.625rem;
+
+    & > button {
+      min-block-size: 1.75rem;
+    }
   }
 
   .giving {
     justify-self: stretch;
     padding: 0.625rem 0.5rem 0;
     border-block-start: 0.0625rem solid var(--color-well-edge);
+    display: grid;
+    justify-items: center;
 
     & > button {
       inline-size: 15.375rem;
       max-inline-size: 100%;
+      min-block-size: 1.75rem;
     }
   }
 }
