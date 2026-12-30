@@ -100,7 +100,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
     >
       <ArtIcon name="lesson-next" title="›" />
     </button>
-    <div class={styles['dots']} role="group" aria-label="Lessons">
+    <nav class={styles['dots']} aria-label="Lessons">
       <For each={LESSONS}>
         {(_lesson, position) => (
           <button
@@ -114,7 +114,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
           </button>
         )}
       </For>
-    </div>
+    </nav>
   </>
 );
 
