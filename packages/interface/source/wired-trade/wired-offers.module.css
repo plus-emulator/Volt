@@ -22,6 +22,12 @@
       inset-inline-start: 13.25rem;
       translate: none;
     }
+
+    @media (width < 48rem) {
+      & > :first-child {
+        visibility: hidden;
+      }
+    }
   }
 
   .lock {
