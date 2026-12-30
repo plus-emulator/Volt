@@ -29,6 +29,7 @@ import { ROOM_SETTINGS_TEXT_KEYS } from './room-settings-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
 import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
 import { SHARE_ROOM_TEXT_KEYS } from './share-room-text-keys.ts';
+import { SNOWSTORM_TEXT_KEYS } from './snowstorm-text-keys.ts';
 import { WIRED_REWARD_TEXT_KEYS } from './wired-reward-text-keys.ts';
 
 const SHARED_TEXT_KEYS = [
@@ -78,6 +79,7 @@ export const WINDOW_TEXT_KEYS = [
   ...SECTION_TITLE_TEXT_KEYS,
   ...SHARED_TEXT_KEYS,
   ...SHARE_ROOM_TEXT_KEYS,
+  ...SNOWSTORM_TEXT_KEYS,
   ...WIRED_REWARD_TEXT_KEYS,
 ] as const;
 

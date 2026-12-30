@@ -5,6 +5,7 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { describeShortage } from '../describe-shortage.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-offers.module.css';
 
 interface MatchOffersProps {
@@ -46,6 +47,7 @@ const OfferChoices = (props: OfferChoicesProps) => (
 );
 
 export const MatchOffers = (props: MatchOffersProps) => {
+  const readText = useWindowTexts();
   const { commands, shop } = props.controls;
   const [chosen, setChosen] = createSignal<MatchOffer>();
   const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(shop.catalogue, {
@@ -61,9 +63,9 @@ export const MatchOffers = (props: MatchOffersProps) => {
     <section class={styles['offers']} aria-label="Games">
       <p class={styles['label']}>
         <span>
-          Games left: <b class={styles['number']}>{props.matchesLeft}</b>
+          {readText('snowwar.games_left')} <b class={styles['number']}>{props.matchesLeft}</b>
         </span>
-        <output>{notice() || 'Buy more games:'}</output>
+        <output>{notice() || readText('snowwar.buy_more_games')}</output>
       </p>
       <Show
         when={stage() !== 'choosing' && chosen()}

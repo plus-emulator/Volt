@@ -5,6 +5,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TeamPlace } from '../team-place/team-place.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './lobby-page.module.css';
 
 interface LobbyPageProps {
@@ -12,17 +13,18 @@ interface LobbyPageProps {
   readonly controls: SnowstormControls;
 }
 
-const describeWaiting = ({ queuePosition }: SnowstormLobby, secondsLeft: number): string => {
-  if (queuePosition !== undefined) return `The arena is in use. Your place in the queue: ${queuePosition}`;
-  if (secondsLeft > 0) return `${secondsLeft} ${secondsLeft === 1 ? 'second' : 'seconds'} until the storm!`;
-  return 'Waiting for more players…';
-};
-
 const TEAMS = [1, 2];
 
 export const LobbyPage = (props: LobbyPageProps) => {
   loadPanelArt('snowstorm-lobby');
+  const readText = useWindowTexts();
   const secondsLeft = createCountdown(() => props.lobby.startsAt);
+  const describeWaiting = (): string => {
+    const { queuePosition: position } = props.lobby;
+    if (position !== undefined) return readText('snowwar.lobby_arena_queue_position', { position });
+    if (secondsLeft() > 0) return readText('snowwar.lobby_game_start_countdown', { seconds: secondsLeft() });
+    return readText('snowwar.lobby_waiting_for_more_players');
+  };
   const listPlaces = (team: number) => {
     const members = props.lobby.players.filter((player) => player.team === team);
     return Array.from({ length: props.lobby.capacity / TEAMS.length }, (_place, position) => members[position]);
@@ -33,7 +35,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
         <div class={styles['picture']} style={{ '--picture': `var(--icon-arena-${props.lobby.arenaNumber})` }} />
         <figcaption>{props.lobby.arenaName}</figcaption>
       </figure>
-      <output class={styles['status']}>{describeWaiting(props.lobby, secondsLeft())}</output>
+      <output class={styles['status']}>{describeWaiting()}</output>
       <div class={styles['teams']}>
         <For each={TEAMS}>
           {(team) => (
@@ -52,7 +54,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
         </For>
       </div>
       <div class={styles['leave']}>
-        <LinkButton onPress={props.controls.commands.leave}>Cancel</LinkButton>
+        <LinkButton onPress={props.controls.commands.leave}>{readText('cancel')}</LinkButton>
       </div>
     </>
   );

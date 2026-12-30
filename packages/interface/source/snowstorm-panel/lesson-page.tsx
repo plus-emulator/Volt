@@ -2,52 +2,59 @@ import { createSignal, Show, untrack } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './lesson-page.module.css';
 
 interface Lesson {
   readonly artName: string;
+  readonly textKey: WindowTextKey;
   readonly frameCount: number;
   readonly width: number;
   readonly height: number;
-  readonly text: string;
+  readonly hint?: string;
 }
 
 const WALKING: Lesson = {
   artName: 'walking',
+  textKey: 'snowwar.instructions.1',
   frameCount: 4,
   width: 106,
   height: 115,
-  text: 'Click an empty tile to walk to it. Click a ray gun to stand behind it and fire it.',
+  hint: 'Click a ray gun to stand behind it and fire it.',
 };
 const LESSONS: readonly Lesson[] = [
   WALKING,
   {
     artName: 'throwing',
+    textKey: 'snowwar.instructions.2',
     frameCount: 4,
     width: 168,
     height: 73,
-    text: 'Click an opponent to throw a snowball at them.',
   },
   {
     artName: 'aiming',
+    textKey: 'snowwar.instructions.3',
     frameCount: 5,
     width: 200,
     height: 130,
-    text: 'Hold Shift and click a tile to throw there. On a touch screen, choose Throw first.',
+    hint: 'On a touch screen, choose Throw first.',
   },
   {
     artName: 'lobbing',
+    textKey: 'snowwar.instructions.4',
     frameCount: 5,
     width: 200,
     height: 166,
-    text: 'Hold Alt to throw over obstacles, or Alt and Shift for a shorter lob. On a touch screen, choose a lob first.',
+    hint: 'Add Shift for a shorter lob. On a touch screen, choose a lob first.',
   },
   {
     artName: 'making',
+    textKey: 'snowwar.instructions.5',
     frameCount: 5,
     width: 142,
     height: 165,
-    text: 'You carry five snowballs at most. Make more with the green button, or take them from a pile or a machine.',
+    hint: 'You can also take them from a pile or a machine.',
   },
 ];
 
@@ -69,6 +76,7 @@ const LessonFilm = (props: { readonly lesson: Lesson }) => {
 };
 
 export const LessonPage = (props: { readonly onReturn: () => void }) => {
+  const readText = useWindowTexts();
   const [lessonNumber, setLessonNumber] = createSignal(0);
   const lesson = () => LESSONS[lessonNumber()] ?? WALKING;
   return (
@@ -78,12 +86,14 @@ export const LessonPage = (props: { readonly onReturn: () => void }) => {
           {(shown) => <LessonFilm lesson={shown} />}
         </Show>
       </div>
-      <p class={styles['text']}>{lesson().text}</p>
+      <p class={styles['text']}>
+        {readText(lesson().textKey)} {lesson().hint}
+      </p>
       <div class={styles['turner']}>
         <PageTurner pageNumber={lessonNumber()} pageCount={LESSONS.length} onTurn={setLessonNumber} />
       </div>
       <div class={styles['back']}>
-        <LinkButton onPress={props.onReturn}>Back</LinkButton>
+        <LinkButton onPress={props.onReturn}>{readText('snowwar.instructions.back')}</LinkButton>
       </div>
     </div>
   );
