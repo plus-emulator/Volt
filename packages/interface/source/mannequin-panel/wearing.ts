@@ -1,0 +1,55 @@
+import type { Mannequin, Player } from '@volt/world';
+import { createEffect, createMemo, createSignal } from 'solid-js';
+import type { ContentsControls } from '../contents-controls.ts';
+import { followSource } from '../follow-source.ts';
+import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { isClubOutfit } from './club-outfit.ts';
+
+export interface WearChecks {
+  readonly canWear: () => boolean;
+  readonly isClubLocked: () => boolean;
+}
+
+const followWearChecks = (
+  player: Player,
+  loadFigureRules: ContentsControls['loadFigureRules'],
+  mannequin: () => Mannequin,
+): WearChecks => {
+  const wearerGender = followSource(player, ({ details }) => details?.gender.toUpperCase());
+  const isClubMember = followSource(player, (source) => source.isClubMember);
+  const figureRules = createMemo(() => (isClubMember() ? Promise.resolve('') : loadFigureRules()));
+  return {
+    canWear: () => mannequin().gender.toUpperCase() === wearerGender(),
+    isClubLocked: () => !isClubMember() && isClubOutfit(figureRules(), mannequin().clothes),
+  };
+};
+
+export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin) => {
+  const { contents, player } = props.controls;
+  const checks = followWearChecks(player, contents.loadFigureRules, mannequin);
+  const [isAsked, setAsked] = createSignal(false);
+  const isAllowed = () => checks.canWear() && !checks.isClubLocked();
+  const wear = (): void => {
+    contents.switchFurniture(props.furnitureId);
+    props.onClose();
+  };
+  createEffect(
+    () => isAsked() && isAllowed(),
+    (isWearing) => {
+      if (isWearing) wear();
+    },
+  );
+  return {
+    ask: () => setAsked(true),
+    isRefused: () => isAsked() && !isAllowed(),
+    choice: {
+      get name() {
+        return mannequin().name;
+      },
+      checks,
+      onJoinClub: contents.openClub,
+      onWear: wear,
+      onClose: props.onClose,
+    },
+  };
+};

@@ -1,5 +1,5 @@
 import { isRoomOwner, readMannequin, wearClothes } from '@volt/world';
-import { createSignal, Match, Switch } from 'solid-js';
+import { createSignal, Loading, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
@@ -9,7 +9,8 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './mannequin-panel.module.css';
 import { OutfitPreview, SavingView, StylingView } from './mannequin-views.tsx';
-import { PeerView } from './peer-view.tsx';
+import { PeerView, WearRefusal } from './peer-view.tsx';
+import { createWearing } from './wearing.ts';
 
 const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margins: [36, 3, 3] };
 
@@ -21,14 +22,11 @@ export const MannequinPanel = (props: LivePanelProps) => {
   const mannequin = () => readMannequin(furniture());
   const isOwner = followSource(room, isRoomOwner);
   const wearer = followSource(player, ({ details }) => details);
+  const wearing = createWearing(props, mannequin);
   const [isSaving, setSaving] = createSignal(false);
   const canStyle = () => isOwner() || props.canBuild;
   const shownFigure = () =>
     isSaving() ? (wearer()?.figure ?? '') : wearClothes(wearer()?.figure ?? '', mannequin().clothes);
-  const wear = (): void => {
-    contents.switchFurniture(props.furnitureId);
-    props.onClose();
-  };
   const save = (): void => {
     contents.settings.dressMannequin(props.furnitureId);
     setSaving(false);
@@ -37,28 +35,27 @@ export const MannequinPanel = (props: LivePanelProps) => {
     <Panel title={text('mannequin.widget.title')} rules={MANNEQUIN_RULES} onClose={props.onClose}>
       <div class={styles['outfit']} data-styling={canStyle() && !isSaving() ? '' : undefined}>
         <OutfitPreview figure={shownFigure()} />
-        <Switch>
-          <Match when={isSaving()}>
-            <SavingView name={mannequin().name} onSave={save} onBack={() => setSaving(false)} />
-          </Match>
-          <Match when={canStyle()}>
-            <StylingView
-              name={mannequin().name}
-              onRename={(name) => contents.settings.nameMannequin(props.furnitureId, name)}
-              onRestyle={() => setSaving(true)}
-              onWear={wear}
-            />
-          </Match>
-          <Match when={!canStyle()}>
-            <PeerView
-              mannequin={mannequin()}
-              player={player}
-              contents={contents}
-              onWear={wear}
-              onClose={props.onClose}
-            />
-          </Match>
-        </Switch>
+        <Loading>
+          <Switch>
+            <Match when={wearing.isRefused()}>
+              <WearRefusal {...wearing.choice} />
+            </Match>
+            <Match when={isSaving()}>
+              <SavingView name={mannequin().name} onSave={save} onBack={() => setSaving(false)} />
+            </Match>
+            <Match when={canStyle()}>
+              <StylingView
+                name={mannequin().name}
+                onRename={(name) => contents.settings.nameMannequin(props.furnitureId, name)}
+                onRestyle={() => setSaving(true)}
+                onWear={wearing.ask}
+              />
+            </Match>
+            <Match when={!canStyle()}>
+              <PeerView {...wearing.choice} />
+            </Match>
+          </Switch>
+        </Loading>
       </div>
     </Panel>
   );
