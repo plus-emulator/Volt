@@ -12,6 +12,10 @@
     border-radius: var(--radius-inner);
     background: var(--color-well);
     color: var(--color-text-on-field);
+
+    &:last-child {
+      margin-block-end: 0;
+    }
   }
 
   .source {
