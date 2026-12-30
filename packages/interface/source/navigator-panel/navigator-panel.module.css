@@ -1,5 +1,15 @@
 @layer components {
   .place {
+    --color-tab-shelf-edge: #191919;
+    --color-navigator: #eceae0;
+    --color-saved-searches: #fba800;
+    --color-search-hint: #9f9f9f;
+    --color-text-etching: rgb(0 0 0 / 25%);
+    --color-crowd-none: #cbcac1;
+    --color-crowd-quiet: #63b162;
+    --color-crowd-busy: #ffb11b;
+    --color-crowd-nearly-full: #c2332c;
+
     display: contents;
 
     @media (width >= 60rem) and (height >= 30rem) {

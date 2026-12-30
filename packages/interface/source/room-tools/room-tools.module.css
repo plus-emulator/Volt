@@ -1,5 +1,9 @@
 @layer components {
   .tools {
+    --color-tool-text: #ccc;
+    --color-tool-title: #bbb;
+    --color-tool-rule: rgb(112 112 112 / 50%);
+    --color-tools: #24231e;
     --tool-etching: drop-shadow(0 0.0625rem 0 var(--color-etching));
     --tool-shift: none;
     --tool-tone: brightness(1);

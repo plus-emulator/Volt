@@ -1,5 +1,8 @@
 @layer components {
   .card {
+    --color-tag: #f1a700;
+    --color-event: #f5c14d;
+
     display: grid;
     gap: 0.1875rem;
     box-sizing: border-box;

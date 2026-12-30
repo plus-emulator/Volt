@@ -1,5 +1,9 @@
 @layer components {
   .toolbar {
+    --color-toolbar: rgb(46 45 41 / 64%);
+    --color-toolbar-edge: rgb(104 102 97 / 64%);
+    --color-tooltip: rgb(35 35 35 / 90%);
+
     position: absolute;
     inset-block-end: 0;
     inset-inline: 0;

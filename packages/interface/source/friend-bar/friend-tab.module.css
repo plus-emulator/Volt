@@ -30,6 +30,8 @@
   }
 
   .finder {
+    --color-friend-finder: #4fa7c4;
+
     padding-inline-start: 2.3125rem;
     border-image: var(--art-finder-tab);
     background: var(--color-friend-finder);

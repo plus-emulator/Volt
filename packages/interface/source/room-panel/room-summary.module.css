@@ -135,6 +135,11 @@
   }
 
   .report {
+    --color-report: #ececec;
+    --color-report-low: #dadada;
+    --color-report-edge: #a6a6a2;
+    --color-report-pressed: #c4c4c4;
+
     display: flex;
     align-items: center;
     min-block-size: max(2.0625rem, var(--size-control));
