@@ -6,6 +6,7 @@ import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';
 
 interface ClubOfferCardProps {
@@ -19,6 +20,7 @@ interface ClubOfferCardProps {
 }
 
 export const ClubOfferCard = (props: ClubOfferCardProps) => {
+  const readText = useWindowTexts();
   const purchase = createPurchase(props.controls, {
     pageId: props.page.id,
     offer: props.offer,
@@ -38,11 +40,11 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
       <div class={styles['buy']}>
         <Show when={props.offer.canGift && purchase.stage() === 'choosing'}>
           <PushButton isDisabled={props.isDisabled === true} onPress={orderGift}>
-            Buy as gift
+            {readText('catalog.purchase_confirmation.gift')}
           </PushButton>
         </Show>
         <ConfirmationButtons
-          title="Buy"
+          title={readText('catalog.club.button.buy')}
           confirmation={purchase}
           canStart={!props.isDisabled}
           onStart={() => purchase.start(1)}

@@ -1,10 +1,11 @@
 import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { describeDuration } from '../describe-duration.ts';
 import { followSource } from '../follow-source.ts';
-import { LinkButton } from '../link-button/link-button.tsx';
+import { LinkedText } from '../linked-text/linked-text.tsx';
 import { loadPanelArt } from '../panel-art.ts';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ClubOfferCard } from './club-offers.tsx';
 import styles from './club-page.module.css';
 
@@ -13,25 +14,43 @@ interface ClubPageProps {
   readonly controls: CatalogueControls;
 }
 
-const CLUB_CENTER_LINK = 'habboUI/open/hccenter';
 const SUCCESS_NOTICE = 'Welcome to the club.';
 
-const describeLength = ({ extraDays, months }: ClubOffer): string =>
-  [months > 0 && `${months} ${months === 1 ? 'month' : 'months'}`, extraDays > 0 && `${extraDays} days`]
-    .filter(Boolean)
-    .join(' and ');
+const MINUTES_PER_DAY = 1440;
 
-const describeMembership = (membership: Membership | undefined): string => {
-  if (!membership || membership.minutesLeft <= 0) return 'Get exclusive clothes and hair styles and so much more!';
-  return `Your membership lasts another ${describeDuration(membership.minutesLeft)}.`;
+const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {
+  const readText = useWindowTexts();
+  const minutesLeft = () => props.membership?.minutesLeft ?? 0;
+  return (
+    <div class={styles['copy']}>
+      <Show
+        when={minutesLeft() > 0}
+        fallback={
+          <>
+            <strong>{readText('catalog.vip.buy.title')}</strong>
+            <span>{readText('catalog.vip.buy.info')}</span>
+          </>
+        }
+      >
+        <strong>{readText('catalog.vip.extend.title')}</strong>
+        <span>
+          <StyledText name="catalog.vip.extend.info" values={{ days: Math.ceil(minutesLeft() / MINUTES_PER_DAY) }} />
+        </span>
+      </Show>
+    </div>
+  );
 };
 
 export const ClubPage = (props: ClubPageProps) => {
+  const readText = useWindowTexts();
   const { catalogue } = props.controls;
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const offers = followSource(club, (source) => source.offers ?? []);
-  const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
+  const describeLength = ({ extraDays, months }: ClubOffer): string =>
+    months > 0
+      ? readText('catalog.vip.item.header.months', { num_months: months })
+      : readText('catalog.vip.item.header.days', { num_days: extraDays });
   loadPanelArt('club-page');
   onSettled(commands.requestOffers);
   onCleanup(
@@ -46,10 +65,7 @@ export const ClubPage = (props: ClubPageProps) => {
           <img class={styles['teaser']} src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />
         )}
       </Show>
-      <div class={styles['copy']}>
-        <strong>{isMember() ? 'Extend HC!' : 'Join HC!'}</strong>
-        <span>{describeMembership(membership())}</span>
-      </div>
+      <ClubInvitation membership={membership()} />
       <ul class={styles['cards']}>
         <For each={offers()} keyed={({ id }) => id}>
           {(offer) => (
@@ -68,8 +84,7 @@ export const ClubPage = (props: ClubPageProps) => {
         </For>
       </ul>
       <p class={styles['center']}>
-        Find out about HC Payday, gifts, benefits and more in the{' '}
-        <LinkButton onPress={() => props.controls.links.follow(CLUB_CENTER_LINK)}>HC Center &gt;&gt;</LinkButton>
+        <LinkedText markup={readText('catalog.vip.buy.hccenter')} links={props.controls.links} />
       </p>
     </div>
   );

@@ -3,6 +3,7 @@ import { For, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';
 import { ClubOfferCard } from './club-offers.tsx';
 
@@ -24,6 +25,7 @@ const nameOffer = (productCode: string): string => {
 };
 
 export const BuildersClubPage = (props: BuildersClubPageProps) => {
+  const readText = useWindowTexts();
   const isMember = followSource(props.controls.club.warehouse, (source) => source.isMember);
   const isLocked = () => props.page.layout === 'builders_club_addons' && !isMember();
   return (
@@ -50,7 +52,7 @@ export const BuildersClubPage = (props: BuildersClubPageProps) => {
         </For>
       </ul>
       <Show when={isLocked()}>
-        <strong class={styles['locked']}>Only available for Builders Club members!</strong>
+        <strong class={styles['locked']}>{readText('builder.addon_page.warning.trial')}</strong>
       </Show>
       <img class={styles['crane']} src={props.controls.locateImage('catalogue/bc_top.png')} alt="" />
       <img class={styles['crate']} src={props.controls.locateImage('catalogue/bc_bottom.png')} alt="" />
