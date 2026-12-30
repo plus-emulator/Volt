@@ -32,12 +32,7 @@ const nameRoom = (row: ReportRow): string => ('roomName' in row ? row.roomName :
 export const ReportLines = (props: ReportLinesProps) => {
   const rows = createMemo(() => listRows(props.lines, props.roomNames));
   return (
-    <VirtualList
-      count={rows().length}
-      firstPosition={0}
-      likelyRowHeight={LIKELY_ROW_HEIGHT}
-      isLastRowOwn={false}
-    >
+    <VirtualList count={rows().length} firstPosition={0} likelyRowHeight={LIKELY_ROW_HEIGHT} isLastRowOwn={false}>
       {(position) => (
         <Show when={rows()[position]}>
           {(row) => (
