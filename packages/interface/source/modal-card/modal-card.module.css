@@ -6,14 +6,10 @@
     inline-size: min(18.75rem, 100% - 2rem);
     max-block-size: calc(100dvb - 2rem);
     padding: 0 0 0.8125rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-window);
-    border-radius: var(--radius-window);
-    background: var(--color-panel) padding-box;
-    box-shadow: 0.1875rem 0.1875rem 0 var(--color-shadow);
+    background: none;
     color: var(--color-text-on-field);
-    image-rendering: pixelated;
-    overflow: hidden;
+    overflow: visible;
+    isolation: isolate;
     translate: var(--shift-x) var(--shift-y);
 
     &::backdrop {
@@ -22,6 +18,7 @@
 
     & > header {
       order: -1;
+      margin-inline: 0.125rem;
     }
 
     &[data-locked] > header > button {

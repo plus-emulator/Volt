@@ -1,6 +1,7 @@
 import { createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createShift } from '../panel/create-shift.ts';
+import frameStyles from '../panel/frame.module.css';
 import { PanelHeader } from '../panel/panel-header.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './modal-card.module.css';
@@ -24,7 +25,7 @@ export const ModalCard = (props: ModalCardProps) => {
   return (
     <dialog
       ref={setCard}
-      class={styles['card']}
+      class={[frameStyles['frame'], styles['card']]}
       aria-label={props.title}
       data-look={props.look}
       data-locked={props.isLocked ? '' : undefined}

@@ -1,0 +1,25 @@
+@layer components {
+  .frame {
+    --frame: var(--art-window);
+    --frame-close: var(--icon-close);
+    --frame-close-hovered: var(--icon-close-hovered);
+    --frame-close-pressed: var(--icon-close-pressed);
+    --frame-shadow: 0.1875rem 0.1875rem 0.125rem var(--color-shadow);
+
+    border: 0.0625rem solid transparent;
+    image-rendering: pixelated;
+
+    &::before {
+      position: absolute;
+      inset: var(--frame-top, -0.0625rem) -0.0625rem -0.0625rem;
+      z-index: -1;
+      box-sizing: border-box;
+      border: 0.0625rem solid var(--color-field-border);
+      border-image: var(--frame);
+      border-radius: var(--radius-window);
+      background: var(--color-panel) padding-box;
+      filter: drop-shadow(var(--frame-shadow));
+      content: "";
+    }
+  }
+}

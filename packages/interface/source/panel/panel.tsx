@@ -1,4 +1,6 @@
 import { createEffect, createMemo, createSignal, type Element as SolidElement, untrack, useContext } from 'solid-js';
+import frameStyles from './frame.module.css';
+import { followFrame, type Frame } from './frames.ts';
 import { holdFocus } from './hold-focus.ts';
 import { PanelCall } from './panel-call.ts';
 import { createShift } from './create-shift.ts';
@@ -10,7 +12,7 @@ interface PanelProps {
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
   readonly art?: string;
-  readonly hasTitle?: boolean;
+  readonly frame?: Frame | undefined;
   readonly onHelp?: (() => void) | undefined;
   readonly onClose: () => void;
 }
@@ -23,6 +25,7 @@ const claimHighestLayer = (): number => {
 };
 
 export const Panel = (props: PanelProps) => {
+  const look = followFrame(() => props.frame);
   const shift = createShift();
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const call = createMemo(useContext(PanelCall));
@@ -44,15 +47,16 @@ export const Panel = (props: PanelProps) => {
   return (
     <section
       ref={setPanel}
-      class={styles['panel']}
+      class={[frameStyles['frame'], styles['panel']]}
       tabindex={-1}
       aria-label={props.title}
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
-      data-titled={props.hasTitle ? '' : undefined}
+      data-frame={look()?.shape}
       style={{
         ...shift.style(),
         'z-index': layer(),
+        ...look()?.style,
         ...(props.art && {
           '--panel-art': `var(--icon-${props.art})`,
           '--panel-art-close': `var(--icon-${props.art}-close)`,

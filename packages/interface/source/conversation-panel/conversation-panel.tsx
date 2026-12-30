@@ -32,12 +32,7 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
   const { conversations, follow, leaveConversation } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
   return (
-    <Panel
-      title={`Your open chats (${friendIds().length})`}
-      art="conversation"
-      hasTitle
-      onClose={() => conversations.close()}
-    >
+    <Panel title={`Your open chats (${friendIds().length})`} frame="illumina" onClose={() => conversations.close()}>
       <div class={styles['conversation']}>
         <div class={styles['faces']}>
           <ConversationFaces {...props} friendIds={friendIds()} />

@@ -37,6 +37,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | room shift      | The distance from the canvas corner to the room    | camera, offset     |
 | tile            | One square of the room floor                       | square, cell       |
 | panel           | A window of the interface                          | view, dialog       |
+| frame           | The edge, title bar and close button of a panel    | skin, chrome       |
 | panel art       | The pictures a panel loads when it is first shown  | assets, sprites    |
 | snapshot        | A read-only copy of room state for the interface   | state, model       |
 | command         | A request from the interface to the session        | action, message    |
