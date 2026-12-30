@@ -53,6 +53,7 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
         <Match when={task() === 'removing'}>
           <ConfirmationCard
             question="Confirm remove"
+            frame="blue"
             consequence={`Remove friends: ${describeFriends(props.chosenFriends)}?`}
             confirmTitle="OK"
             onConfirm={() => props.controls.remove(props.chosenFriends.map(({ id }) => id))}

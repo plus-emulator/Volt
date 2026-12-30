@@ -26,6 +26,7 @@ export const InvitationCard = (props: InvitationCardProps) => {
     <Portal>
       <ModalCard
         title="Invitation"
+        frame="blue"
         text={`Inviting ${props.friends.length} people to this room.`}
         field={() => (
           <>
