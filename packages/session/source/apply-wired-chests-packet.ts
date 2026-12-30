@@ -20,6 +20,7 @@ const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
 };
 const NOBODY = 0;
 const ONE_CHEST = 0;
+const CANCELLED_BY_PLAYER = 0;
 
 const limitRule = (rule: ExchangeRule): ExchangeRule => rule.slice(0, MOST_PARTS);
 
@@ -85,7 +86,10 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
   },
   wiredTradeCompleted: (chests) => chests.show({ trade: undefined }),
   wiredTradeCancelled: (chests, { reason }) =>
-    chests.show({ trade: undefined, news: { kind: 'transactionFailed', code: reason } }),
+    chests.show({
+      trade: undefined,
+      ...(reason === CANCELLED_BY_PLAYER ? {} : { news: { kind: 'tradeCancelled', reason } }),
+    }),
   wiredOfferRefused: (chests, { reason }) => chests.show({ news: { kind: 'offerRefused', code: reason } }),
   transactionsListed: (chests, { pageNumber, pageSize, scope, scopeId, total, transactions }) =>
     chests.show({

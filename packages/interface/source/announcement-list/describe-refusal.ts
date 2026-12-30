@@ -70,6 +70,13 @@ const REFUSAL_DESCRIBERS: Readonly<Record<RefusedAction, (refusal: Refusal) => A
           summary: { key: 'inventory.trading.openfail.caption' },
           text: nameReason(`inventory.trading.openfail.${reason}`, { otherusername: playerName }),
         },
+  wiredTrading: ({ reason }) => ({
+    title: { key: 'wired_transactions.notification.fail.popup.title' },
+    text: {
+      key: 'wired_transactions.notification.fail',
+      values: { reason: nameReason(`wired_transactions.notification.fail.${reason}`) },
+    },
+  }),
 };
 
 export const describeRefusal = (refusal: Refusal): AlertDescription => REFUSAL_DESCRIBERS[refusal.action](refusal);

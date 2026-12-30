@@ -13,6 +13,7 @@ export type TransactionKind = 'deposit' | 'withdrawal' | 'payment' | 'trade';
 export type ChestNews =
   | { readonly kind: 'settingsSaved' | 'contractRefused' }
   | { readonly kind: 'upgraded' | 'transactionFailed' | 'offerRefused' | 'sandboxAnswered'; readonly code: number }
+  | { readonly kind: 'tradeCancelled'; readonly reason: number }
   | { readonly kind: 'transactionCompleted'; readonly transaction: TransactionKind }
   | { readonly kind: 'rewarded'; readonly reward: TransactionReward };
 

@@ -12,7 +12,7 @@ PlusEMU also numbers the refusals of a reward track in its own way, so the sessi
 
 A group invitation uses the numbers of the official client, so its refusal reads `groups.result` or `groups.invite_friends.result` with the number.
 
-The official client shows no notice when a contract is saved: the window closes. Ours does the same. A refused contract and the answer to a search for new friends are alerts.
+The official client shows no notice when a contract is saved: the window closes. Ours does the same. A refused contract and the answer to a search for new friends are alerts. So is a Wired trade that ends for another reason than the player's own cancel; the player's own cancel only closes the window.
 
 Our own sentences stay in these places:
 

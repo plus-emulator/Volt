@@ -20,6 +20,7 @@ export const REFUSAL_TEXT_KEYS = [
   'inventory.trading.openfail.caption',
   'inventory.trading.openfail.title',
   'wired_transactions.notification.fail',
+  'wired_transactions.notification.fail.popup.title',
   'wired_transactions.notification.trade_error',
   'wiredchests.upgrade.result.error',
   'wiredfurni.rewardfailed.title',

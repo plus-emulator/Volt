@@ -20,7 +20,14 @@ export interface HotelMessage {
 }
 
 export type RefusedAction =
-  'befriending' | 'following' | 'groupEditing' | 'groupJoining' | 'membershipChange' | 'nesting' | 'trading';
+  | 'befriending'
+  | 'following'
+  | 'groupEditing'
+  | 'groupJoining'
+  | 'membershipChange'
+  | 'nesting'
+  | 'trading'
+  | 'wiredTrading';
 
 export type Announcement =
   | HotelMessage

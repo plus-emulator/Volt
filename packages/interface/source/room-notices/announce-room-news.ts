@@ -44,6 +44,10 @@ export const announceRoomNews = ({ announcements, room, wiredChests }: RoomNewsS
         announcements.add({ kind: 'contractRefused' });
         return;
       }
+      if (news.kind === 'tradeCancelled') {
+        announcements.add({ kind: 'refused', action: 'wiredTrading', reason: news.reason });
+        return;
+      }
       const onPress = news.kind === 'rewarded' ? () => trading.showReward(news.reward) : undefined;
       announcements.add({ kind: 'chestNews', news, onPress });
     }),
