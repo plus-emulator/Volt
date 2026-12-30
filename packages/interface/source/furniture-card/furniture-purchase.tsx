@@ -2,6 +2,7 @@ import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-card.module.css';
 
 interface FurniturePurchaseProps {
@@ -10,6 +11,7 @@ interface FurniturePurchaseProps {
 }
 
 export const FurniturePurchase = (props: FurniturePurchaseProps) => {
+  const readText = useWindowTexts();
   const offerId = createMemo(() => props.building.loadShopOffer(props.furniture));
   return (
     <Loading>
@@ -18,7 +20,7 @@ export const FurniturePurchase = (props: FurniturePurchaseProps) => {
           <div class={styles['purchase']}>
             <PushButton onPress={() => props.building.openShopOffer(id())}>
               <ArtIcon name="buy-one" title="" />
-              Buy
+              {readText('infostand.button.buy')}
             </PushButton>
           </div>
         )}

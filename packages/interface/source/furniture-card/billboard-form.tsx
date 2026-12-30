@@ -3,6 +3,7 @@ import { createSignal, For } from 'solid-js';
 import { NumberField } from '../number-field/number-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface BillboardFormProps {
   readonly billboard: Billboard;
@@ -26,6 +27,7 @@ const MEASURES = [
 ] as const;
 
 export const BillboardForm = (props: BillboardFormProps) => {
+  const readText = useWindowTexts();
   const [draft, setDraft] = createSignal(() => props.billboard);
   const change = (name: keyof Billboard, value: string | number): void => {
     setDraft((current) => ({ ...current, [name]: value }));
@@ -55,7 +57,7 @@ export const BillboardForm = (props: BillboardFormProps) => {
         )}
       </For>
       <PushButton isMainAction onPress={() => props.onSave(draft())}>
-        Save the picture
+        {readText('infostand.button.savebranding')}
       </PushButton>
     </>
   );

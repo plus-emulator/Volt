@@ -4,6 +4,7 @@ import type { SelectedFurniture } from '../building-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-card.module.css';
 
 interface FurnitureCommandsProps {
@@ -13,24 +14,27 @@ interface FurnitureCommandsProps {
 }
 
 export const FurnitureCommands = (props: FurnitureCommandsProps) => {
+  const readText = useWindowTexts();
   const { building, contributions } = props.controls;
   const canUse = () => props.permissions.canUse || building.hasPurposeForPlayer(props.furniture);
   const canPickUp = () => props.permissions.canCollect || props.permissions.canSendBack;
   return (
     <div class={styles['commands']}>
       <Show when={props.permissions.canMove}>
-        <PushButton onPress={() => building.carryFromRoom(props.furniture)}>Move</PushButton>
+        <PushButton onPress={() => building.carryFromRoom(props.furniture)}>
+          {readText('infostand.button.move')}
+        </PushButton>
         <Show when={props.furniture.kind === 'floor'}>
-          <PushButton onPress={() => building.turn(props.furniture)}>Rotate</PushButton>
+          <PushButton onPress={() => building.turn(props.furniture)}>{readText('infostand.button.rotate')}</PushButton>
         </Show>
       </Show>
       <Show when={canPickUp()}>
         <PushButton onPress={() => building.pickUp(props.furniture)}>
-          {props.permissions.canCollect ? 'Pick up' : 'Eject'}
+          {readText(props.permissions.canCollect ? 'infostand.button.pickup' : 'infostand.button.eject')}
         </PushButton>
       </Show>
       <Show when={canUse()}>
-        <PushButton onPress={() => building.use(props.furniture)}>Use</PushButton>
+        <PushButton onPress={() => building.use(props.furniture)}>{readText('infostand.button.use')}</PushButton>
       </Show>
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
     </div>

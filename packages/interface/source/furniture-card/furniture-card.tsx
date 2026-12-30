@@ -2,7 +2,6 @@ import { findFurniturePermissions, findFurnitureSource } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
@@ -10,6 +9,7 @@ import { BillboardForm } from './billboard-form.tsx';
 import styles from './furniture-card.module.css';
 import { FurnitureCommands } from './furniture-commands.tsx';
 import { FurnitureFacts } from './furniture-facts.tsx';
+import { FurnitureGroup } from './furniture-group.tsx';
 import { FurnitureOrigin } from './furniture-origin.tsx';
 import { FurniturePicture } from './furniture-picture.tsx';
 import { FurniturePurchase } from './furniture-purchase.tsx';
@@ -57,11 +57,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
         />
       </Show>
       <Show when={props.furniture.groupId}>
-        {(groupId) => (
-          <GroupBadgeButton groupId={groupId()} title="Click here to open Group Info" controls={groups}>
-            Group Info
-          </GroupBadgeButton>
-        )}
+        {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}
       </Show>
       <FurniturePurchase furniture={props.furniture} building={building} />
       <Show when={permissions().canSeeId}>
