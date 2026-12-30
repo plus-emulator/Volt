@@ -1,13 +1,13 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { type ButtonLook, LookButton } from '../look-button/look-button.tsx';
 import type { Frame } from '../panel/frames.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import styles from './question-panel.module.css';
 
 interface QuestionLook {
-  readonly button?: 'thick' | 'etched';
+  readonly button?: ButtonLook;
   readonly frame?: Frame;
   readonly rules: WindowRules;
 }
@@ -47,16 +47,16 @@ export const QuestionPanel = (props: QuestionPanelProps) => {
           <Show
             when={props.look === 'product'}
             fallback={
-              <PushButton look={look().button} onPress={props.onRefuse}>
+              <LookButton look={look().button} onPress={props.onRefuse}>
                 {props.refusal}
-              </PushButton>
+              </LookButton>
             }
           >
             <LinkButton onPress={props.onRefuse}>{props.refusal}</LinkButton>
           </Show>
-          <PushButton look={look().button} isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
+          <LookButton look={look().button} isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
             {props.consent}
-          </PushButton>
+          </LookButton>
         </div>
       </div>
     </Panel>

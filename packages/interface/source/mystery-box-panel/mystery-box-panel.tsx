@@ -1,8 +1,8 @@
 import type { ContentsControls } from '../contents-controls.ts';
 import { ButtonRow } from '../button-row/button-row.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 
 export const MysteryBoxPanel = (props: { readonly controls: ContentsControls }) => (
   <Panel title="Mystery box" frame="illumina" rules={{ dragArea: 'none' }} onClose={props.controls.releaseMysteryBox}>
@@ -12,9 +12,9 @@ export const MysteryBoxPanel = (props: { readonly controls: ContentsControls }) 
         player…
       </p>
       <ButtonRow>
-        <PushButton look="etched" onPress={props.controls.releaseMysteryBox}>
+        <LookButton look="etched" onPress={props.controls.releaseMysteryBox}>
           Stop waiting
-        </PushButton>
+        </LookButton>
       </ButtonRow>
     </PanelBody>
   </Panel>

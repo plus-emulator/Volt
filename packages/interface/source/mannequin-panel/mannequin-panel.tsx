@@ -4,6 +4,7 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -41,9 +42,9 @@ export const MannequinPanel = (props: LivePanelProps) => {
             <ClothesName name={mannequin().name} onRename={(name) => settings.nameMannequin(props.furnitureId, name)} />
           </Show>
           <Show when={isOwner()}>
-            <PushButton look="thick" onPress={() => settings.dressMannequin(props.furnitureId)}>
+            <LookButton look="thick" onPress={() => settings.dressMannequin(props.furnitureId)}>
               Give it my clothes
-            </PushButton>
+            </LookButton>
           </Show>
           <Show
             when={canWear()}

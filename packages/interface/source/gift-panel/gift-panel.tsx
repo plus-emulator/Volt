@@ -3,10 +3,10 @@ import { Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import styles from './gift-panel.module.css';
 
 interface GiftPanelProps {
@@ -45,13 +45,13 @@ export const GiftPanel = (props: GiftPanelProps) => {
           <Show when={props.gift.senderName}>{(name) => <i class={styles['sender']}>- {name()}</i>}</Show>
         </div>
         <Show when={props.gift.canOpen}>
-          <PushButton
+          <LookButton
             look="thick"
             isMainAction
             onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}
           >
             Open the gift
-          </PushButton>
+          </LookButton>
         </Show>
       </div>
     </Panel>

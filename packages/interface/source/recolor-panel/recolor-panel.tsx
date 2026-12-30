@@ -3,9 +3,9 @@ import { createMemo, createSignal, Loading } from 'solid-js';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { Well } from '../well/well.tsx';
 import { writeColorCode } from '../write-color.ts';
@@ -46,9 +46,9 @@ export const RecolorPanel = (props: LivePanelProps) => {
           </div>
         </Well>
         <SelectField look="boxed" title="Change" options={SCOPES} value={scope()} onChange={setScope} />
-        <PushButton look="thick" isMainAction onPress={recolor}>
+        <LookButton look="thick" isMainAction onPress={recolor}>
           Change the colour
-        </PushButton>
+        </LookButton>
       </PanelBody>
     </Panel>
   );

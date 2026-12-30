@@ -8,7 +8,7 @@
     max-inline-size: 100%;
     padding: 0.625rem 0.6875rem 0.75rem;
 
-    & > button {
+    & > span {
       inline-size: 12.875rem;
     }
   }

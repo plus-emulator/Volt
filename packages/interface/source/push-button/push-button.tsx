@@ -1,8 +1,5 @@
-import { type Element as SolidElement, untrack } from 'solid-js';
-import { loadPanelArt } from '../panel-art.ts';
+import type { Element as SolidElement } from 'solid-js';
 import styles from './push-button.module.css';
-
-const LOOK_ART = { thick: 'alert', etched: 'etched-buttons' };
 
 interface PushButtonProps {
   readonly children: SolidElement;
@@ -10,26 +7,20 @@ interface PushButtonProps {
   readonly isDisabled?: boolean;
   readonly isPressed?: boolean;
   readonly isMainAction?: boolean;
-  readonly look?: keyof typeof LOOK_ART | undefined;
   readonly onPress: () => void;
 }
 
-export const PushButton = (props: PushButtonProps) => {
-  const look = untrack(() => props.look);
-  if (look) loadPanelArt(LOOK_ART[look]);
-  return (
-    <button
-      class={styles['button']}
-      type="button"
-      aria-label={props.label}
-      title={props.label}
-      disabled={props.isDisabled}
-      aria-pressed={props.isPressed ? 'true' : undefined}
-      data-look={look}
-      data-main-action={props.isMainAction ? '' : undefined}
-      onClick={() => props.onPress()}
-    >
-      {props.children}
-    </button>
-  );
-};
+export const PushButton = (props: PushButtonProps) => (
+  <button
+    class={styles['button']}
+    type="button"
+    aria-label={props.label}
+    title={props.label}
+    disabled={props.isDisabled}
+    aria-pressed={props.isPressed ? 'true' : undefined}
+    data-main-action={props.isMainAction ? '' : undefined}
+    onClick={() => props.onPress()}
+  >
+    {props.children}
+  </button>
+);
