@@ -104,6 +104,10 @@
   .scopes {
     position: absolute;
     inset: 27.8125rem 0 auto;
+
+    @media (pointer: coarse) {
+      inset: auto 0 0;
+    }
   }
 
   .scope {
@@ -112,6 +116,10 @@
     inline-size: 9.375rem;
     padding-inline-start: 0.125rem;
     font-size: 0.8125rem;
+
+    @media (pointer: coarse) {
+      inset-block-end: 0;
+    }
 
     &:nth-child(2) {
       inset-inline-start: 8.4375rem;
