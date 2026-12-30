@@ -1,5 +1,8 @@
 @layer components {
   .gifts {
+    --gift-row: #e3e3e3;
+    --gift-row-edge: #666;
+
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -28,9 +31,9 @@
     max-inline-size: 100%;
     block-size: 3.625rem;
     margin-block-end: 0.0625rem;
-    border: 0.0625rem solid var(--color-well);
+    border: 0.0625rem solid var(--gift-row-edge);
     border-radius: var(--radius-inner);
-    background: var(--color-field);
+    background: var(--gift-row);
 
     &[aria-current] {
       background: var(--color-chosen);
