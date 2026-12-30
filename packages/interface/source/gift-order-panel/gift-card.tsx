@@ -14,7 +14,7 @@ interface GiftCardProps {
 }
 
 export const GiftCard = (props: GiftCardProps) => {
-  const details = followSource(props.player, ({ details }) => details);
+  const ownDetails = followSource(props.player, ({ details }) => details);
   const canHideSender = followSource(props.player, ({ permissions }) => permissions.has(HIDDEN_SENDER_PERMISSION));
   return (
     <>
@@ -27,7 +27,7 @@ export const GiftCard = (props: GiftCardProps) => {
         value={props.gift.message()}
         onInput={(event) => props.gift.setMessage(event.currentTarget.value)}
       />
-      <Show when={props.gift.isSenderShown() && details()}>
+      <Show when={props.gift.isSenderShown() && ownDetails()}>
         {(shownDetails) => (
           <>
             <span class={styles['sender']}>
