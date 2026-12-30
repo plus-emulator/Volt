@@ -1,0 +1,17 @@
+export const MARKETPLACE_TEXT_KEYS = [
+  'catalog.marketplace.items_found',
+  'catalog.marketplace.no_items',
+  'catalog.marketplace.search_advanced',
+  'catalog.marketplace.search_by_activity',
+  'catalog.marketplace.search_by_value',
+  'catalog.marketplace.search_name',
+  'catalog.marketplace.search_price',
+  'catalog.marketplace.searching',
+  'catalog.marketplace.sort.1',
+  'catalog.marketplace.sort.2',
+  'catalog.marketplace.sort.3',
+  'catalog.marketplace.sort.4',
+  'catalog.marketplace.sort.5',
+  'catalog.marketplace.sort.6',
+  'catalog.marketplace.sort_order',
+] as const;

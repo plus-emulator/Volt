@@ -14,7 +14,6 @@ import { numberMarketKind } from './market-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const ANY_PRICE = -1;
-const ORDER_NUMBERS: Readonly<Record<MarketSearch['order'], number>> = { dearest: 1, cheapest: 2 };
 const MARKETPLACE_EARNINGS = 3;
 
 export class MarketplaceCommands {
@@ -34,7 +33,7 @@ export class MarketplaceCommands {
         lowestPrice: lowestPrice ?? ANY_PRICE,
         highestPrice: highestPrice ?? ANY_PRICE,
         query,
-        order: ORDER_NUMBERS[order],
+        order,
       }),
     );
 

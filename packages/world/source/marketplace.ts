@@ -51,7 +51,7 @@ export interface MarketSearch {
   readonly query: string;
   readonly lowestPrice: number | undefined;
   readonly highestPrice: number | undefined;
-  readonly order: 'cheapest' | 'dearest';
+  readonly order: number;
 }
 
 export interface NewMarketOffer extends Pick<MarketFurniture, 'kind'> {

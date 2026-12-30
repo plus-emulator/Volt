@@ -1,32 +1,37 @@
-import type { MarketplaceRules, MarketSearch } from '@volt/world';
+import type { MarketSearch } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
-import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
-import { MarketFilters } from './market-filters.tsx';
+import { FIRST_SEARCH, MarketFilters } from './market-filters.tsx';
 import { MarketOffers } from './market-offers.tsx';
 import { MarketPurchase } from './market-purchase.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import styles from './marketplace.module.css';
-
-const EVERYTHING: MarketSearch = { query: '', lowestPrice: undefined, highestPrice: undefined, order: 'cheapest' };
 
 interface MarketPageProps {
   readonly controls: MarketplaceControls;
 }
 
-interface MarketBrowserProps extends MarketPageProps {
-  readonly rules: MarketplaceRules;
-}
+const describeStatus = (readText: TextReader, offerCount: number | undefined): string => {
+  if (offerCount === undefined) return readText('catalog.marketplace.searching');
+  return offerCount > 0
+    ? readText('catalog.marketplace.items_found', { count: offerCount })
+    : readText('catalog.marketplace.no_items');
+};
 
-const MarketBrowser = (props: MarketBrowserProps) => {
+const MarketBrowser = (props: MarketPageProps) => {
+  const readText = useWindowTexts();
   const { commands, loadDescriber, marketplace } = props.controls;
-  const [search, setSearch] = createSignal(EVERYTHING);
+  const [search, setSearch] = createSignal(FIRST_SEARCH);
   const [selectedId, setSelectedId] = createSignal<number>();
   const [notice, setNotice] = createSignal('');
   const describer = createMemo(() => loadDescriber());
   const offers = followSource(marketplace, (source) => source.offers);
   const selected = createMemo(() => offers()?.find(({ id }) => id === selectedId()));
-  const summary = () => (offers() ? `Kinds of furniture on sale: ${marketplace.offerCount}` : 'Searching…');
+  const searchFor = (wanted: MarketSearch): void => {
+    setSearch(wanted);
+    commands.search(wanted);
+  };
   const select = (offerId: number): void => {
     setNotice('');
     setSelectedId(offerId);
@@ -35,15 +40,13 @@ const MarketBrowser = (props: MarketBrowserProps) => {
     setNotice(message);
     commands.search(search());
   };
-  followSearch(search, commands.search);
+  onSettled(() => commands.search(search()));
   return (
     <div class={styles['market']}>
-      <MarketFilters
-        search={search()}
-        rules={props.rules}
-        onChange={(change) => setSearch((current) => ({ ...current, ...change }))}
-      />
-      <output>{notice() || summary()}</output>
+      <MarketFilters onSearch={searchFor} />
+      <output class={styles['status']}>
+        {notice() || describeStatus(readText, offers() && marketplace.offerCount)}
+      </output>
       <MarketOffers
         offers={offers() ?? []}
         describe={describer()}
@@ -73,7 +76,7 @@ export const MarketPage = (props: MarketPageProps) => {
     <Show when={rules()} fallback={<p class={styles['notice']}>Loading…</p>}>
       {(loadedRules) => (
         <Show when={loadedRules().isOpen} fallback={<p class={styles['notice']}>The marketplace is closed.</p>}>
-          <MarketBrowser rules={loadedRules()} controls={props.controls} />
+          <MarketBrowser controls={props.controls} />
         </Show>
       )}
     </Show>

@@ -3,7 +3,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.3125rem;
     min-inline-size: 0;
     min-block-size: 0;
     padding-block-end: 0.8125rem;
@@ -14,6 +14,13 @@
     flex: 1;
     display: grid;
     min-block-size: 6rem;
+  }
+
+  .status {
+    flex: none;
+    block-size: 0.9375rem;
+    padding-inline-start: 0.125rem;
+    font-size: var(--font-size-small);
   }
 
   .notice {

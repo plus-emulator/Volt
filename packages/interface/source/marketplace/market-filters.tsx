@@ -1,52 +1,137 @@
-import type { MarketplaceRules, MarketSearch } from '@volt/world';
-import { NumberField } from '../number-field/number-field.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import type { MarketSearch } from '@volt/world';
+import { createSignal, For, Show } from 'solid-js';
+import { PushButton } from '../push-button/push-button.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-filters.module.css';
 
 const LONGEST_QUERY = 56;
+const LONGEST_PRICE = 9;
+const WHOLE_NUMBER = /^\d+$/;
 
-const ORDERS: readonly SelectOption<MarketSearch['order']>[] = [
-  { value: 'cheapest', title: 'Cheapest' },
-  { value: 'dearest', title: 'Dearest' },
-];
+const SEARCH_MODES = [
+  { name: 'search_by_activity', orders: [3, 4, 5, 6] },
+  { name: 'search_by_value', orders: [1, 2] },
+  { name: 'search_advanced', orders: [1, 2, 3, 4, 5, 6] },
+] as const;
 
-interface MarketFiltersProps {
-  readonly search: MarketSearch;
-  readonly rules: MarketplaceRules;
-  readonly onChange: (change: Partial<MarketSearch>) => void;
+type SearchMode = (typeof SEARCH_MODES)[number];
+
+const ADVANCED_MODE = SEARCH_MODES[2];
+
+export const FIRST_SEARCH: MarketSearch = {
+  query: '',
+  lowestPrice: undefined,
+  highestPrice: undefined,
+  order: SEARCH_MODES[0].orders[0],
+};
+
+const readPrice = (text: string): number | undefined => (WHOLE_NUMBER.test(text) ? Number(text) : undefined);
+
+interface ModeButtonsProps {
+  readonly mode: SearchMode;
+  readonly onChoose: (mode: SearchMode) => void;
 }
 
-export const MarketFilters = (props: MarketFiltersProps) => (
-  <div class={styles['filters']}>
-    <div class={styles['name']}>
-      <TextField
-        type="search"
-        label="Search the marketplace"
-        longestText={LONGEST_QUERY}
-        onInput={(query) => props.onChange({ query })}
-      />
+const ModeButtons = (props: ModeButtonsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['modes']}>
+      <For each={SEARCH_MODES}>
+        {(searchMode) => (
+          <PushButton isPressed={props.mode === searchMode} onPress={() => props.onChoose(searchMode)}>
+            {readText(`catalog.marketplace.${searchMode.name}`)}
+          </PushButton>
+        )}
+      </For>
     </div>
-    <NumberField
-      title="From"
-      value={props.search.lowestPrice ?? props.rules.lowestPrice}
-      least={props.rules.lowestPrice}
-      most={props.rules.highestPrice}
-      onChange={(lowestPrice) => props.onChange({ lowestPrice })}
-    />
-    <NumberField
-      title="To"
-      value={props.search.highestPrice ?? props.rules.highestPrice}
-      least={props.rules.lowestPrice}
-      most={props.rules.highestPrice}
-      onChange={(highestPrice) => props.onChange({ highestPrice })}
-    />
-    <SelectField
-      look="boxed"
-      title="Order"
-      options={ORDERS}
-      value={props.search.order}
-      onChange={(order) => props.onChange({ order })}
-    />
-  </div>
-);
+  );
+};
+
+interface AdvancedFieldsProps {
+  readonly onChange: (part: Partial<MarketSearch>) => void;
+}
+
+const AdvancedFields = (props: AdvancedFieldsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <>
+      <span class={styles['nameTitle']}>{readText('catalog.marketplace.search_name')}</span>
+      <span class={styles['name']}>
+        <TextField
+          type="search"
+          label={readText('catalog.marketplace.search_name')}
+          longestText={LONGEST_QUERY}
+          onInput={(query) => props.onChange({ query })}
+        />
+      </span>
+      <span class={styles['priceTitle']}>{readText('catalog.marketplace.search_price')}</span>
+      <span class={styles['lowest']}>
+        <TextField
+          type="text"
+          label=""
+          longestText={LONGEST_PRICE}
+          onInput={(text) => props.onChange({ lowestPrice: readPrice(text) })}
+        />
+      </span>
+      <span class={styles['highest']}>
+        <TextField
+          type="text"
+          label=""
+          longestText={LONGEST_PRICE}
+          onInput={(text) => props.onChange({ highestPrice: readPrice(text) })}
+        />
+      </span>
+    </>
+  );
+};
+
+interface MarketFiltersProps {
+  readonly onSearch: (search: MarketSearch) => void;
+}
+
+export const MarketFilters = (props: MarketFiltersProps) => {
+  const readText = useWindowTexts();
+  const [mode, setMode] = createSignal<SearchMode>(SEARCH_MODES[0]);
+  const [draft, setDraft] = createSignal(FIRST_SEARCH);
+  const isAdvanced = () => mode() === ADVANCED_MODE;
+  const change = (part: Partial<MarketSearch>): void => {
+    const next = { ...draft(), ...part };
+    setDraft(next);
+    if (!isAdvanced()) props.onSearch(next);
+  };
+  const choose = (chosen: SearchMode): void => {
+    setMode(chosen);
+    const next = { ...FIRST_SEARCH, order: chosen.orders[0] };
+    setDraft(next);
+    if (chosen !== ADVANCED_MODE) props.onSearch(next);
+  };
+  return (
+    <>
+      <ModeButtons mode={mode()} onChoose={choose} />
+      <div class={styles['filters']} data-mode={isAdvanced() ? 'advanced' : 'simple'}>
+        <Show when={isAdvanced()}>
+          <AdvancedFields onChange={change} />
+          <span class={styles['search']}>
+            <PushButton onPress={() => props.onSearch(draft())}>{readText('generic.search')}</PushButton>
+          </span>
+        </Show>
+        <span class={styles['orderTitle']}>{readText('catalog.marketplace.sort_order')}</span>
+        <span class={styles['order']}>
+          <SelectField
+            look="boxed"
+            title={readText('catalog.marketplace.sort_order')}
+            isTitleHidden
+            options={mode().orders.map((order) => ({
+              value: order,
+              title: readText(`catalog.marketplace.sort.${order}`),
+            }))}
+            value={draft().order}
+            onChange={(order) => change({ order })}
+          />
+        </span>
+      </div>
+    </>
+  );
+};
