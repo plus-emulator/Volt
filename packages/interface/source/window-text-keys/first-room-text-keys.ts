@@ -47,6 +47,10 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'widget.memenu.groups',
   'widget.memenu.myrooms',
   'widget.memenu.profile',
+  'widget.memenu.settings',
+  'widget.memenu.settings.audio',
+  'widget.memenu.settings.chat',
+  'widget.memenu.settings.other',
   'widget.memenu.talents',
 ] as const;
 

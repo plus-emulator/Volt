@@ -1,12 +1,13 @@
 import { createUniqueId, For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import styles from './settings-menu.module.css';
 
 const SECTIONS = [
-  { section: 'audio', title: 'Audio settings' },
-  { section: 'chat', title: 'Chat settings' },
-  { section: 'other', title: 'Other settings' },
-];
+  ['audio', 'widget.memenu.settings.audio'],
+  ['chat', 'widget.memenu.settings.chat'],
+  ['other', 'widget.memenu.settings.other'],
+] as const;
 
 interface SettingsMenuProps {
   readonly openerClass: string | undefined;
@@ -15,14 +16,16 @@ interface SettingsMenuProps {
 
 export const SettingsMenu = (props: SettingsMenuProps) => {
   const menuId = createUniqueId();
+  const readText = useFirstRoomTexts();
+  const title = () => readText('widget.memenu.settings');
   return (
     <>
-      <button class={props.openerClass} type="button" title="Settings" popovertarget={menuId}>
-        <ArtIcon name="settings" title="Settings" />
+      <button class={props.openerClass} type="button" title={title()} popovertarget={menuId}>
+        <ArtIcon name="settings" title={title()} />
       </button>
       <div id={menuId} class={styles['menu']} popover="auto">
         <For each={SECTIONS}>
-          {({ section, title }) => (
+          {([section, titleKey]) => (
             <button
               class={styles['item']}
               type="button"
@@ -30,7 +33,7 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
               popovertargetaction="hide"
               onClick={() => props.onOpen(section)}
             >
-              {title}
+              {readText(titleKey)}
             </button>
           )}
         </For>
