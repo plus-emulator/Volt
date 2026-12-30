@@ -2,6 +2,7 @@ import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { LessonPage } from './lesson-page.tsx';
 import { LobbyPage } from './lobby-page.tsx';
@@ -13,6 +14,8 @@ interface SnowstormPanelProps {
   readonly controls: SnowstormControls;
   readonly onClose: () => void;
 }
+
+const SNOWSTORM_RULES: WindowRules = { size: [413, 530], margins: [36, 3, 3] };
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
@@ -28,7 +31,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
   };
   onSettled(() => commands.request());
   return (
-    <Panel title="SnowStorm" onClose={close}>
+    <Panel title="SnowStorm" rules={SNOWSTORM_RULES} onClose={close}>
       <div class={styles['snowstorm']}>
         <Show
           when={lobby()}
