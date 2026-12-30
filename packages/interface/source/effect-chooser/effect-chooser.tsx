@@ -1,70 +1,69 @@
-import { findPlayerAvatar, type OwnedEffect, type Player, type Room } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { findPlayerAvatar, type Player, type Room } from '@volt/world';
+import { createMemo, createSignal, For } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { EffectControls } from '../effect-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { ChosenEffect } from './chosen-effect.tsx';
+import { createLayer } from '../panel/create-layer.ts';
+import { createShift } from '../panel/create-shift.ts';
+import { followPointer } from '../panel/follow-pointer.ts';
+import { holdFocus } from '../panel/hold-focus.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import styles from './effect-chooser.module.css';
-import { EffectList } from './effect-list.tsx';
+import { EffectRow } from './effect-row.tsx';
 
 interface EffectChooserProps {
   readonly controls: EffectControls;
   readonly player: Player;
   readonly room: Room;
+  readonly onClose: () => void;
 }
-
-const listUnused = (owned: ReadonlyMap<number, OwnedEffect>): OwnedEffect[] =>
-  [...owned.values()].filter(({ unusedCount }) => unusedCount > 0);
-
-const listActive = (owned: ReadonlyMap<number, OwnedEffect>): OwnedEffect[] =>
-  [...owned.values()].filter(({ endsAt }) => endsAt !== undefined);
 
 export const EffectChooser = (props: EffectChooserProps) => {
   const { commands, effects, loadTitles, locateIcon } = props.controls;
-  const ownedById = followSource(effects, (source) => source.ownedById);
+  loadPanelArt('effects');
+  const [frame, setFrame] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  const { layer, raise } = createLayer(frame);
+  const shift = createShift(frame, () => true);
+  holdFocus(frame, () => props.onClose());
+  const owned = followSource(effects, (source) => source.ownedById);
   const wornId = followSource(
     props.room,
     ({ avatars }) => findPlayerAvatar(avatars, props.player.details?.id ?? 0)?.effectNumber,
   );
   const titles = createMemo(loadTitles);
-  const [chosenId, setChosenId] = createSignal<number>();
-  const chosen = () => ownedById().get(chosenId() ?? wornId() ?? 0);
-  const nameEffect = (effectId: number): string => titles().get(`fx_${effectId}`) ?? `Effect ${effectId}`;
   return (
-    <Show
-      when={ownedById().size > 0}
-      fallback={<p class={styles['notice']}>You have no effects. The shop sells them.</p>}
+    <section
+      ref={setFrame}
+      class={styles['chooser']}
+      tabindex={-1}
+      aria-label="My effects"
+      style={{ 'z-index': layer() }}
+      onPointerDown={raise}
+      onFocusIn={raise}
     >
-      <div class={styles['chooser']}>
-        <EffectList
-          title="My Effects:"
-          effects={listUnused(ownedById())}
-          chosenId={chosen()?.id}
-          countEffect={({ unusedCount }) => unusedCount}
-          nameEffect={nameEffect}
-          locateIcon={locateIcon}
-          onChoose={setChosenId}
-        />
-        <EffectList
-          title="Active:"
-          effects={listActive(ownedById())}
-          chosenId={chosen()?.id}
-          countEffect={() => 0}
-          nameEffect={nameEffect}
-          locateIcon={locateIcon}
-          onChoose={setChosenId}
-        />
-        <Show when={chosen()} fallback={<p class={styles['hint']}>Choose an effect to see how long it lasts.</p>}>
+      <header class={styles['header']} {...followPointer(() => shift)}>
+        <h2 class={styles['title']}>My effects</h2>
+      </header>
+      <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
+        <ArtIcon name="close" title="×" />
+      </button>
+      <div class={styles['effects']}>
+        <For
+          each={[...owned().values()]}
+          keyed={({ id }) => id}
+          fallback={<p class={styles['notice']}>You have no effects. The shop sells them.</p>}
+        >
           {(effect) => (
-            <ChosenEffect
+            <EffectRow
               effect={effect()}
-              title={nameEffect(effect().id)}
+              title={titles().get(`fx_${effect().id}`) ?? `Effect ${effect().id}`}
               iconUrl={locateIcon(effect().id)}
               isWorn={effect().id === wornId()}
               commands={commands}
             />
           )}
-        </Show>
+        </For>
       </div>
-    </Show>
+    </section>
   );
 };

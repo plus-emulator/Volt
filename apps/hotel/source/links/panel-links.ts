@@ -7,7 +7,6 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['pets', 'pet'],
   ['bots', 'bot'],
   ['badges', 'badge'],
-  ['effects', 'effect'],
 ]);
 
 const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
@@ -107,7 +106,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     inventory:
       ([, tab = '']) =>
       () =>
-        openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
+        tab === 'effects' ? openPanel('effects') : openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
     openView: ([view]) => (view === 'calendar' ? () => openPanel('calendar') : undefined),
     questengine:
       ([section]) =>

@@ -8,16 +8,17 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
 
+const EFFECTS_LINK = 'inventory/open/effects';
+
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
 export interface MainButtonsProps extends RearrangeButtonProps {
   readonly people: PeopleControls;
   readonly danceNumber: number;
+  readonly isRiding: boolean;
   readonly onChangeName: () => void;
   readonly onOpenSubmenu: (submenu: OwnSubmenu) => void;
 }
-
-const EFFECTS_LINK = 'inventory/open/effects';
 
 export const MainButtons = (props: MainButtonsProps) => {
   const { announcements, avatar, player, profile, room } = props.people;
@@ -56,9 +57,11 @@ export const MainButtons = (props: MainButtonsProps) => {
       <Show when={isCarrying()}>
         <MenuCommand onPress={avatar.dropCarriedItem}>{readText('avatar.widget.drop_hand_item')}</MenuCommand>
       </Show>
-      <MenuCommand onPress={() => announcements.links.follow(EFFECTS_LINK)}>
-        <u>{readText('widget.memenu.effects')}</u>
-      </MenuCommand>
+      <Show when={!props.isRiding}>
+        <MenuCommand onPress={() => announcements.links.follow(EFFECTS_LINK)}>
+          <u>{readText('widget.memenu.effects')}</u>
+        </MenuCommand>
+      </Show>
     </>
   );
 };

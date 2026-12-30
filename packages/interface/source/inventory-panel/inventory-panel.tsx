@@ -30,7 +30,6 @@ const SECTIONS = [
   { value: 'pet', title: 'Pets' },
   { value: 'badge', title: 'Badges' },
   { value: 'bot', title: 'Bots' },
-  { value: 'effect', title: 'Effects' },
 ] as const;
 
 const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRefitted: true };
@@ -54,7 +53,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
         <div class={styles['inventory']}>
           <fieldset class={styles['tabs']} disabled={isTrading()}>
             <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
-              {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
+              {(tab) => <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
             </TabBar>
           </fieldset>
           <LoadedPanel when={shownSides()}>

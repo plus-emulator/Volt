@@ -7,7 +7,6 @@ import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
-import type { EffectControls } from '../effect-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
@@ -27,7 +26,6 @@ interface OpenInventoryProps {
   readonly canBuild: boolean;
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
-  readonly effects: EffectControls;
   readonly friends: Pick<FriendsControls, 'friends'>;
   readonly opening: PanelOpening | undefined;
   readonly market: MarketplaceControls;

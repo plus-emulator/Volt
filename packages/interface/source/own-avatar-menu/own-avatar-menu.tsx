@@ -1,4 +1,4 @@
-import type { Avatar } from '@volt/world';
+import { type Avatar, isRiding } from '@volt/world';
 import { createSignal, Match, Show, Switch, untrack } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import type { PetCare } from '../companion-controls.ts';
@@ -12,7 +12,7 @@ import { ExpressionButtons } from './expression-buttons.tsx';
 import { MainButtons, type MainButtonsProps, type OwnSubmenu } from './main-buttons.tsx';
 import { SignButtons } from './sign-buttons.tsx';
 
-interface OwnAvatarMenuProps extends Omit<MainButtonsProps, 'danceNumber' | 'onOpenSubmenu'> {
+interface OwnAvatarMenuProps extends Omit<MainButtonsProps, 'danceNumber' | 'isRiding' | 'onOpenSubmenu'> {
   readonly target: Avatar;
   readonly care: PetCare;
   readonly followAvatar: RoomView['followAvatar'];
@@ -33,7 +33,12 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
       <Switch
         fallback={
           <>
-            <MainButtons {...props} danceNumber={props.target.danceNumber} onOpenSubmenu={setSubmenu} />
+            <MainButtons
+              {...props}
+              danceNumber={props.target.danceNumber}
+              isRiding={isRiding(props.target)}
+              onOpenSubmenu={setSubmenu}
+            />
             <DismountButton people={props.people} care={props.care} />
             <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
           </>

@@ -6,6 +6,7 @@ export type PanelName =
   | 'camera'
   | 'catalogue'
   | 'club'
+  | 'effects'
   | 'inventory'
   | 'figure'
   | 'floor'

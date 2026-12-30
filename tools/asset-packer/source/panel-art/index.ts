@@ -6,6 +6,7 @@ export { CLUB_CENTER_ART, CLUB_PAGE_ART } from './club-center.ts';
 export { COMPANIONS_ART } from './companions.ts';
 export { CRAFTING_ART } from './crafting.ts';
 export { DOORBELL_ART } from './doorbell.ts';
+export { EFFECTS_ART } from './effects.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
 export { FRIENDS_ART } from './friends.ts';

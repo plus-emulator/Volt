@@ -5,8 +5,6 @@ import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
-import { EffectChooser } from '../effect-chooser/effect-chooser.tsx';
-import type { EffectControls } from '../effect-controls.ts';
 import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
@@ -20,7 +18,6 @@ export interface InventoryControls {
   readonly building: BuildingControls;
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
-  readonly effects: EffectControls;
   readonly music: MusicControls;
   readonly newThings: NewThingsControls;
   readonly room: Room;
@@ -31,7 +28,7 @@ export interface InventoryControls {
 }
 
 interface InventorySectionProps extends InventoryControls {
-  readonly section: 'furniture' | 'pet' | 'badge' | 'bot' | 'effect';
+  readonly section: 'furniture' | 'pet' | 'badge' | 'bot';
 }
 
 export const InventorySection = (props: InventorySectionProps) => (
@@ -56,9 +53,6 @@ export const InventorySection = (props: InventorySectionProps) => (
     </Match>
     <Match when={props.section === 'badge'}>
       <BadgeBrowser accountId={props.player.details?.id ?? 0} controls={props.badges} newThings={props.newThings} />
-    </Match>
-    <Match when={props.section === 'effect'}>
-      <EffectChooser controls={props.effects} player={props.player} room={props.room} />
     </Match>
   </Switch>
 );
