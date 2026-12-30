@@ -1,6 +1,7 @@
 import type { HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
-import { loadMessageTexts } from './message-texts.ts';
+import { keepText } from './keep-loaded.ts';
+import { readMessageTexts } from './message-texts.ts';
 
 type FirstRoomTexts = ReadonlyMap<string, string>;
 
@@ -9,16 +10,27 @@ export const loadFirstRoomTexts = (
   packedUrl: string,
 ): Accessor<FirstRoomTexts | undefined> => {
   const [texts, setTexts] = createSignal<FirstRoomTexts>();
-  const loading = loadMessageTexts(`${packedUrl}/first-room-texts.txt`);
-  const announceModeration = async (): Promise<void> => {
-    const text = (await loading).get('mod.chatdisclaimer');
+  const load = keepText(`${packedUrl}/first-room-texts.txt`, (text) => (text ? readMessageTexts(text) : undefined));
+  const showTexts = async (): Promise<FirstRoomTexts | undefined> => {
+    const loaded = await load();
+    if (loaded) setTexts(loaded);
+    return loaded;
+  };
+  let { phase } = room.visit;
+  let isModerationAnnounced = false;
+  const enterRoom = async (): Promise<void> => {
+    const loaded = await showTexts();
+    if (!loaded || isModerationAnnounced) return;
+    isModerationAnnounced = true;
+    stop();
+    const text = loaded.get('mod.chatdisclaimer');
     if (text) announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined });
   };
   const stop = room.subscribe(() => {
-    if (room.visit.phase !== 'inside') return;
-    stop();
-    void announceModeration();
+    if (room.visit.phase === phase) return;
+    ({ phase } = room.visit);
+    if (phase === 'inside') void enterRoom();
   });
-  void loading.then(setTexts);
+  void showTexts();
   return texts;
 };
