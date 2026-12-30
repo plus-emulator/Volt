@@ -1,5 +1,7 @@
 import type { RoomRefusal } from '@volt/world';
+import { Show } from 'solid-js';
 import { ModalCard } from '../modal-card/modal-card.tsx';
+import { NavigatorAlert } from '../navigator-alert/navigator-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface RefusalCardProps {
@@ -28,13 +30,17 @@ const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
   wrongPassword: { title: NO_ENTRY_TITLE, text: 'Wrong password.' },
 };
 
+const STOPPED_ENTRIES: ReadonlySet<RoomRefusal> = new Set(['full', 'banned', 'blocked']);
+
 export const RefusalCard = (props: RefusalCardProps) => (
-  <ModalCard
-    look="alert"
-    title={REFUSAL_TEXTS[props.refusal].title}
-    text={REFUSAL_TEXTS[props.refusal].text}
-    onClose={props.onClose}
+  <Show
+    when={STOPPED_ENTRIES.has(props.refusal)}
+    fallback={
+      <ModalCard look="alert" {...REFUSAL_TEXTS[props.refusal]} onClose={props.onClose}>
+        {(close) => <PushButton onPress={close}>Close</PushButton>}
+      </ModalCard>
+    }
   >
-    {(close) => <PushButton onPress={close}>Close</PushButton>}
-  </ModalCard>
+    <NavigatorAlert {...REFUSAL_TEXTS[props.refusal]} onClose={props.onClose} />
+  </Show>
 );

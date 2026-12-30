@@ -101,7 +101,8 @@ export class NavigatorCommands {
     this.#send(encodeRequestBonusRare());
   };
 
-  readonly prepareRoom = (): void => {
+  readonly startCreating = (): void => {
+    this.#navigator.askToCreate();
     this.#send(encodeRequestRoomCategories());
     this.#send(encodeRequestOwnRoomLimit());
   };
@@ -111,7 +112,8 @@ export class NavigatorCommands {
   };
 
   readonly changeFavourite = (roomId: number, isFavourite: boolean): void => {
-    this.#send(isFavourite ? encodeAddFavourite({ roomId }) : encodeRemoveFavourite({ roomId }));
+    if (isFavourite && this.#navigator.hasMostFavourites) this.#navigator.refuse('favouritesFull');
+    else this.#send(isFavourite ? encodeAddFavourite({ roomId }) : encodeRemoveFavourite({ roomId }));
   };
 
   readonly chooseHomeRoom = (roomId: number): void => {

@@ -1,5 +1,5 @@
 import type { NewRoom } from '@volt/world';
-import { createSignal, onSettled } from 'solid-js';
+import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
@@ -19,7 +19,7 @@ const LONGEST_DESCRIPTION = 128;
 const EMPTY_ROOM = { name: '', description: '', capacity: 25, tradePolicy: 'nobody' } as const;
 
 export const RoomCreator = (props: RoomCreatorProps) => {
-  const { locateModelImage, navigator, player, prepareRoom } = props.controls;
+  const { locateModelImage, navigator, player } = props.controls;
   const [draft, setDraft] = createSignal<Partial<NewRoom>>({});
   const models = followSource(navigator, (source) => source.models);
   const categories = followSource(navigator, (source) => source.categories);
@@ -34,8 +34,6 @@ export const RoomCreator = (props: RoomCreatorProps) => {
   const change = (part: Partial<NewRoom>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
-
-  onSettled(prepareRoom);
 
   return (
     <div class={styles['creator']}>

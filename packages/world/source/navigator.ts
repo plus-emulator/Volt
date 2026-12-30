@@ -66,6 +66,8 @@ export interface NavigatorWindow {
   readonly isPaneOpen: boolean;
 }
 
+export type NavigatorRefusal = 'roomLimit' | 'favouritesFull';
+
 export interface FoundRooms extends RoomSearch {
   readonly sections: readonly RoomSection[];
 }
@@ -73,11 +75,14 @@ export interface FoundRooms extends RoomSearch {
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
+const MOST_FAVOURITES = 30;
 const FIRST_WINDOW: NavigatorWindow = { x: 68, y: 42, height: 628, isPaneOpen: false };
 
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
   #window = FIRST_WINDOW;
+  #refusal: NavigatorRefusal | undefined;
+  #isAskingToCreate = false;
   #isCreating = false;
   #editedRoom: RoomListing | undefined;
   #lockedRoom: RoomListing | undefined;
@@ -99,6 +104,14 @@ export class Navigator extends Subscribable {
 
   get window(): NavigatorWindow {
     return this.#window;
+  }
+
+  get refusal(): NavigatorRefusal | undefined {
+    return this.#refusal;
+  }
+
+  get hasMostFavourites(): boolean {
+    return this.#favouriteIds.size >= MOST_FAVOURITES;
   }
 
   get isCreating(): boolean {
@@ -151,6 +164,7 @@ export class Navigator extends Subscribable {
 
   readonly changeSearch = (search: RoomSearch): void => {
     this.#search = search;
+    this.#isAskingToCreate = false;
     this.#isCreating = false;
     this.#editedRoom = undefined;
     this.announce();
@@ -161,9 +175,25 @@ export class Navigator extends Subscribable {
     this.announce();
   }
 
-  readonly startCreating = (): void => this.#switchCreating(true);
+  refuse(refusal: NavigatorRefusal): void {
+    this.#refusal = refusal;
+    this.announce();
+  }
 
-  readonly stopCreating = (): void => this.#switchCreating(false);
+  readonly forgetRefusal = (): void => {
+    this.#refusal = undefined;
+    this.announce();
+  };
+
+  askToCreate(): void {
+    this.#isAskingToCreate = true;
+  }
+
+  readonly stopCreating = (): void => {
+    this.#isAskingToCreate = false;
+    this.#isCreating = false;
+    this.announce();
+  };
 
   readonly edit = (room: RoomListing | undefined): void => {
     this.#editedRoom = room;
@@ -213,6 +243,8 @@ export class Navigator extends Subscribable {
 
   limitOwnRooms(ownRoomLimit: OwnRoomLimit): void {
     this.#ownRoomLimit = ownRoomLimit;
+    this.#isCreating = this.#isAskingToCreate && !ownRoomLimit.isReached;
+    if (ownRoomLimit.isReached) this.#refusal = 'roomLimit';
     this.announce();
   }
 
@@ -252,10 +284,5 @@ export class Navigator extends Subscribable {
       section.code === code ? { ...section, hasPictures } : section,
     );
     this.receive({ ...this.#foundRooms, sections });
-  }
-
-  #switchCreating(isCreating: boolean): void {
-    this.#isCreating = isCreating;
-    this.announce();
   }
 }

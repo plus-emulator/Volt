@@ -64,6 +64,7 @@ export const createNavigatorControls = ({
   describeRoom: session.navigator.describeRoom,
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
+  openClub: () => links.follow('habboUI/open/hccenter'),
   openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,
   openSettings: (listing) => {
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
@@ -83,7 +84,7 @@ export const createNavigatorControls = ({
   leaveRoom: () => session.leaveRoom(),
   leaveDoor: () => navigator.stopAtDoor(undefined),
   forgetRefusal: room.forgetRefusal,
-  prepareRoom: session.navigator.prepareRoom,
+  startCreating: session.navigator.startCreating,
   createRoom: session.navigator.createRoom,
   changeFavourite: session.navigator.changeFavourite,
   chooseHomeRoom: session.navigator.chooseHomeRoom,

@@ -2,6 +2,7 @@ import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const WINDOW_SHEET = 'habbo_skin_ubuntu_png';
+const ICON_SHEET = 'habbo_icons_png';
 const REFRESH_GREEN: SkinTint = { color: [0x7c, 0xc5, 0x61], rows: Number.POSITIVE_INFINITY };
 const BUTTON_STATES = [
   { suffix: '', x: 110 },
@@ -36,6 +37,7 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'room-settings', sheet: 'newnavigator_room_settings_icon' },
     { name: 'room-event', sheet: 'newnavigator_event_icon' },
     { name: 'clear-search', sheet: 'icons_close' },
+    { name: 'room-limit-club', sheet: ICON_SHEET, region: [70, 49, 37, 37] },
     { name: 'search-again', sheet: 'newnavigator_refresh_search_icon' },
   ],
 };

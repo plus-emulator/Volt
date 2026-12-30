@@ -55,7 +55,9 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
         onClose={props.onClose}
       >
         <Switch
-          fallback={<RoomSearch controls={props.controls} onCreate={navigator.startCreating} onClose={props.onClose} />}
+          fallback={
+            <RoomSearch controls={props.controls} onCreate={props.controls.startCreating} onClose={props.onClose} />
+          }
         >
           <Match when={isCreating()}>
             <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />

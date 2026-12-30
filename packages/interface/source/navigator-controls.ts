@@ -22,6 +22,7 @@ export interface NavigatorControls {
   readonly describeRoom: (roomId: number) => void;
   readonly openProfile: (accountId: number) => void;
   readonly openEventShop: () => void;
+  readonly openClub: () => void;
   readonly openHelp: (() => void) | undefined;
   readonly openSettings: (listing: RoomListing) => void;
   readonly reportRoom: (roomId: number) => void;
@@ -32,7 +33,7 @@ export interface NavigatorControls {
   readonly leaveRoom: () => void;
   readonly leaveDoor: () => void;
   readonly forgetRefusal: () => void;
-  readonly prepareRoom: () => void;
+  readonly startCreating: () => void;
   readonly createRoom: (room: NewRoom) => void;
   readonly changeFavourite: (roomId: number, isFavourite: boolean) => void;
   readonly chooseHomeRoom: (roomId: number) => void;

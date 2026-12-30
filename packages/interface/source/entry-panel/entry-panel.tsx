@@ -1,12 +1,14 @@
-import type { RoomListing, RoomVisit } from '@volt/world';
+import type { NavigatorRefusal, RoomListing, RoomVisit } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { NavigatorRefusalCard } from './navigator-refusal-card.tsx';
 import { PasswordPanel } from './password-panel.tsx';
 import { RefusalCard } from './refusal-card.tsx';
 import { RingPanel } from './ring-panel.tsx';
 
 interface EntryPanelProps {
   readonly lockedRoom: RoomListing | undefined;
+  readonly navigatorRefusal: NavigatorRefusal | undefined;
   readonly navigation: NavigatorControls;
   readonly visit: RoomVisit;
 }
@@ -16,6 +18,9 @@ export const EntryPanel = (props: EntryPanelProps) => {
   const visitedName = () => props.visit.details?.name ?? '';
   return (
     <Switch>
+      <Match when={props.navigatorRefusal}>
+        {(refusal) => <NavigatorRefusalCard refusal={refusal()} navigation={props.navigation} />}
+      </Match>
       <Match when={props.lockedRoom} keyed>
         {(room) =>
           room.access === 'password' ? (

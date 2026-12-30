@@ -5,10 +5,7 @@ import type { NavigatorControls } from './navigator-controls.ts';
 interface FollowedFavourite {
   readonly isFavourite: Accessor<boolean>;
   readonly isHome: Accessor<boolean>;
-  readonly isFull: Accessor<boolean>;
 }
-
-export const MOST_FAVOURITES = 30;
 
 export const followFavourite = (
   navigator: NavigatorControls['navigator'],
@@ -16,10 +13,8 @@ export const followFavourite = (
 ): FollowedFavourite => {
   const favouriteIds = followSource(navigator, (source) => source.favouriteIds);
   const homeRoomId = followSource(navigator, (source) => source.homeRoomId);
-  const isFavourite = () => favouriteIds().has(roomId());
   return {
-    isFavourite,
+    isFavourite: () => favouriteIds().has(roomId()),
     isHome: () => homeRoomId() === roomId(),
-    isFull: () => !isFavourite() && favouriteIds().size >= MOST_FAVOURITES,
   };
 };
