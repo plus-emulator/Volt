@@ -7,6 +7,10 @@
 
   .friend {
     flex-direction: row-reverse;
+
+    & > .face {
+      inline-size: 3rem;
+    }
   }
 
   .face {
