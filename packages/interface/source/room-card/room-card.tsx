@@ -7,6 +7,7 @@ import { CardEvent } from './card-event.tsx';
 import { CardHeading } from './card-heading.tsx';
 import { CardOwners } from './card-owners.tsx';
 import styles from './room-card.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface RoomCardProps {
   readonly listing: RoomListing;
@@ -14,7 +15,7 @@ interface RoomCardProps {
   readonly onClose: () => void;
 }
 
-const TRADING: Readonly<Record<RoomListing['trade'], string>> = {
+const TRADING: Readonly<Record<RoomListing['trade'], WindowTextKey>> = {
   nobody: 'trading.mode.not.allowed',
   owner: 'trading.mode.controller',
   everyone: 'trading.mode.free',

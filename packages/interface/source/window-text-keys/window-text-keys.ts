@@ -1,11 +1,20 @@
 import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
+import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
+import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
+import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
+import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
+import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
+import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
+import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
 
 const SHARED_TEXT_KEYS = [
+  'generic.alert.title',
   'generic.back',
   'generic.cancel',
+  'generic.close',
   'generic.level',
   'generic.loading',
   'generic.ok',
@@ -14,9 +23,16 @@ const SHARED_TEXT_KEYS = [
 
 export const WINDOW_TEXT_KEYS = [
   ...AVATAR_TEXT_KEYS,
+  ...CALENDAR_TEXT_KEYS,
+  ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
+  ...GROUP_FORM_TEXT_KEYS,
   ...GROUP_TEXT_KEYS,
+  ...NAVIGATOR_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
+  ...REPORT_TEXT_KEYS,
+  ...ROOM_TEXT_KEYS,
+  ...SECTION_TITLE_TEXT_KEYS,
   ...SHARED_TEXT_KEYS,
 ] as const;
 

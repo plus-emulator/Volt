@@ -1,6 +1,7 @@
 import type { DoorStatus } from '@volt/world';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './calendar-panel.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface CalendarHeadingProps {
   readonly day: number;
@@ -8,7 +9,7 @@ interface CalendarHeadingProps {
   readonly rewardName?: string | undefined;
 }
 
-const STATUS_TEXTS: Readonly<Record<DoorStatus, string>> = {
+const STATUS_TEXTS: Readonly<Record<DoorStatus, WindowTextKey>> = {
   ahead: 'campaign.calendar.info.future',
   ready: 'campaign.calendar.info.available.desktop',
   opened: 'campaign.calendar.info.unlocked',

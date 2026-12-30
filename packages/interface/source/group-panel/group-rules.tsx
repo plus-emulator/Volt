@@ -16,7 +16,7 @@ interface GroupRulesProps {
 
 const ACCESS_CHOICES: readonly {
   readonly value: GroupAccess;
-  readonly key: string;
+  readonly key: 'regular' | 'exclusive' | 'private';
 }[] = [
   { value: 'open', key: 'regular' },
   { value: 'request', key: 'exclusive' },

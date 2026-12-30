@@ -26,9 +26,11 @@ const startDraft = (options: FoundingOptions): NewGroup => ({
 
 export const FoundingPanel = (props: FoundingPanelProps) => {
   loadPanelArt('groups', 'alert');
+  const { locateImage } = props.controls;
   const word = useWindowTexts();
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const [stepIndex, setStepIndex] = createSignal(0);
+  const page = () => findStep(stepIndex());
   const [draft, setDraft] = createSignal<NewGroup>(untrack(() => startDraft(props.options)));
   const change = (part: Partial<NewGroup>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
@@ -36,14 +38,13 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
   return (
     <Panel title={word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={props.controls.groups.stopFounding}>
       <div class={styles['window']}>
-        <GroupFormHeading step={stepIndex() + 1} isEditing={false} word={word} locateImage={props.controls.locateImage}>
-          <StepList chosenIndex={stepIndex()} word={word} locateImage={props.controls.locateImage} />
+        <GroupFormHeading page={page()} isEditing={false} word={word} locateImage={locateImage}>
+          <StepList chosenIndex={stepIndex()} word={word} locateImage={locateImage} />
         </GroupFormHeading>
         <Loading>
           <GroupForm
             draft={draft()}
-            page={findStep(stepIndex())}
-            isEditing={false}
+            page={page()}
             controls={props.controls}
             word={word}
             identityExtra={

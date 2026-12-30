@@ -8,6 +8,7 @@ import { SelectField, type SelectOption } from '../select-field/select-field.tsx
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './navigator-panel.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 const LONGEST_QUERY = 100;
 
@@ -16,7 +17,7 @@ interface SearchBarProps {
   readonly onRepeat: (search: RoomSearch) => void;
 }
 
-const FILTERS: readonly SelectOption<RoomFilter>[] = [
+const FILTERS: readonly (SelectOption<RoomFilter> & { readonly title: WindowTextKey })[] = [
   { value: '', title: 'navigator.filter.anything' },
   { value: 'roomname', title: 'navigator.filter.room.name' },
   { value: 'owner', title: 'navigator.filter.owner' },

@@ -8,18 +8,23 @@ interface StepListProps {
   readonly locateImage: (path: string) => string;
 }
 
-const STEP_PICTURES = [1, 2, 2, 4];
+const STEPS = [
+  { step: 1, picture: 1 },
+  { step: 2, picture: 2 },
+  { step: 3, picture: 2 },
+  { step: 4, picture: 4 },
+] as const;
 
 export const StepList = (props: StepListProps) => (
-  <ol class={styles['steps']} data-last={props.chosenIndex === STEP_PICTURES.length - 1 ? '' : undefined}>
-    <For each={STEP_PICTURES}>
-      {(picture, index) => (
+  <ol class={styles['steps']} data-last={props.chosenIndex === STEPS.length - 1 ? '' : undefined}>
+    <For each={STEPS}>
+      {({ picture, step }, index) => (
         <li class={styles['step']} aria-current={index() === props.chosenIndex ? 'step' : undefined}>
           <img
             src={props.locateImage(`guilds/gcreate_${picture}_${index() === props.chosenIndex ? 1 : 0}.png`)}
             alt=""
           />
-          <span class={styles['label']}>{props.word(`group.create.steplabel.${index() + 1}`)}</span>
+          <span class={styles['label']}>{props.word(`group.create.steplabel.${step}`)}</span>
         </li>
       )}
     </For>

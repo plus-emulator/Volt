@@ -1,6 +1,7 @@
 import type { ChestNews, TradeEnding, TransactionKind } from '@volt/world';
 import { createEffect, createRoot } from 'solid-js';
 import type { TextReader } from '../window-texts.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 const COMPLETED_MESSAGES: Readonly<Record<TransactionKind, string>> = {
   deposit: 'You put it in the chest.',
@@ -77,13 +78,13 @@ const TRADE_MESSAGES: Readonly<Partial<Record<TradeEnding, string>>> = {
   partnerTrading: 'That player is already trading with someone else.',
 };
 
-const TRADE_KEYS: Readonly<Partial<Record<TradeEnding, string>>> = {
+const TRADE_KEYS: Readonly<Partial<Record<TradeEnding, WindowTextKey>>> = {
   forbiddenInHotel: 'inventory.trading.openfail.1',
   forbiddenInRoom: 'inventory.trading.openfail.6',
   alreadyTrading: 'inventory.trading.openfail.7',
 };
 
-const readWhenLoaded = (key: string, readText: TextReader, show: (text: string) => void): void =>
+const readWhenLoaded = (key: WindowTextKey, readText: TextReader, show: (text: string) => void): void =>
   createRoot((dispose) =>
     createEffect(
       () => readText(key),

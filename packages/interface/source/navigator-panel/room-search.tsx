@@ -12,7 +12,7 @@ import { RoomSections } from './room-sections.tsx';
 import { SavedSearches } from './saved-searches.tsx';
 import { SearchBar } from './search-bar.tsx';
 
-const TABS = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'];
+const TABS = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'] as const;
 
 interface RoomSearchProps {
   readonly controls: NavigatorControls;

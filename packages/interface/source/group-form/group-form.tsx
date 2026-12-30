@@ -6,13 +6,11 @@ import { BadgeEditor } from './badge-editor.tsx';
 import { GroupColorStep } from './group-color-step.tsx';
 import type { GroupFormPage } from './group-form-page.ts';
 import { GroupIdentityFields } from './group-identity-fields.tsx';
-import { findStepNumber } from './group-steps.ts';
 import styles from './group-window.module.css';
 
 interface GroupFormProps {
   readonly draft: GroupDraft;
   readonly page: GroupFormPage;
-  readonly isEditing: boolean;
   readonly controls: GroupControls;
   readonly word: TextReader;
   readonly identityExtra: SolidElement;
@@ -23,7 +21,7 @@ interface GroupFormProps {
 export const GroupForm = (props: GroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   return (
-    <div class={styles['step']} data-step={findStepNumber(props.page, props.isEditing)}>
+    <div class={styles['step']} data-step={props.page}>
       <Switch fallback={props.children}>
         <Match when={props.page === 'identity'}>
           <GroupIdentityFields draft={props.draft} word={props.word} onChange={props.onChange} />

@@ -13,6 +13,7 @@ import { OwnerTabs } from './owner-tabs.tsx';
 import { RoomSummary } from './room-summary.tsx';
 import styles from './room-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
@@ -31,7 +32,7 @@ export interface RoomPanelProps {
 
 export type RoomPage = 'summary' | 'settings' | 'words';
 
-const TITLES: Readonly<Record<RoomPage, string>> = {
+const TITLES: Readonly<Record<RoomPage, WindowTextKey>> = {
   summary: 'navigator.roomsettings.roominfo',
   settings: 'navigator.roomsettings',
   words: 'navigator.roomsettings.roomfilter',

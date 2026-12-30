@@ -1,9 +1,10 @@
 import type { FoundingOptions, NewGroup } from '@volt/world';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface IdentityProblem {
   readonly kind: 'missing' | 'controllers';
-  readonly titleKey: string;
-  readonly textKey: string;
+  readonly titleKey: WindowTextKey;
+  readonly textKey: WindowTextKey;
 }
 
 const MISSING: IdentityProblem = {

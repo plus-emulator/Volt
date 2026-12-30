@@ -7,6 +7,7 @@ import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { findRowStyles } from './find-row-styles.ts';
 import { PlayerCount } from './player-count.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomEntryProps {
   readonly listing: RoomListing;
@@ -15,8 +16,7 @@ export interface RoomEntryProps {
   readonly controls: NavigatorControls;
 }
 
-const ACCESS_TEXTS: Readonly<Record<RoomListing['access'], string>> = {
-  open: '',
+const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey>>> = {
   doorbell: 'navigator.door.mode.closed',
   password: 'navigator.door.mode.password',
   hidden: 'navigator.door.mode.invisible',

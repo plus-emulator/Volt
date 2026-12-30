@@ -4,7 +4,7 @@ import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import type { GroupFormPage } from '../group-form/group-form-page.ts';
 import { GroupForm } from '../group-form/group-form.tsx';
 import { DraftBadgeBox } from '../group-form/group-look-boxes.tsx';
-import { findStepNumber } from '../group-form/group-steps.ts';
+import { EDITING_STEPS } from '../group-form/group-steps.ts';
 import identityStyles from '../group-form/identity-step.module.css';
 import windowStyles from '../group-form/group-window.module.css';
 import type { TextReader } from '../window-texts.tsx';
@@ -22,26 +22,16 @@ interface ManagedGroupFormProps extends GroupPanelProps {
   readonly onChange: (part: Partial<GroupManagement>) => void;
 }
 
-const TABS: readonly { readonly value: GroupFormPage; readonly step: number }[] = [
-  { value: 'identity', step: 1 },
-  { value: 'badge', step: 2 },
-  { value: 'colors', step: 3 },
-  { value: 'final', step: 5 },
-];
+const TABS: readonly GroupFormPage[] = ['identity', 'badge', 'colors', 'final'];
 
 export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const tabs = createMemo(() =>
-    TABS.map(({ step, value }) => ({ value, title: props.word(`group.edit.tab.${step}`) })),
+    TABS.map((value) => ({ value, title: props.word(`group.edit.tab.${EDITING_STEPS[value]}`) })),
   );
   return (
     <>
-      <GroupFormHeading
-        step={findStepNumber(props.page, true)}
-        isEditing
-        word={props.word}
-        locateImage={props.controls.locateImage}
-      >
+      <GroupFormHeading page={props.page} isEditing word={props.word} locateImage={props.controls.locateImage}>
         <div class={windowStyles['tabs']}>
           <TabBar tabs={tabs()} chosen={props.page} onChoose={props.onChoosePage} />
         </div>
@@ -49,7 +39,6 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
       <GroupForm
         draft={props.draft}
         page={props.page}
-        isEditing
         controls={props.controls}
         word={props.word}
         identityExtra={

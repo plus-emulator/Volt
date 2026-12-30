@@ -4,6 +4,7 @@ import { ModalCard } from '../modal-card/modal-card.tsx';
 import { NavigatorAlert } from '../navigator-alert/navigator-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface RefusalCardProps {
   readonly refusal: RoomRefusal;
@@ -11,8 +12,8 @@ interface RefusalCardProps {
 }
 
 interface RefusalTexts {
-  readonly title: string;
-  readonly text: string;
+  readonly title: WindowTextKey;
+  readonly text: WindowTextKey;
 }
 
 const NO_ENTRY_TITLE = 'navigator.guestroomfull.title';

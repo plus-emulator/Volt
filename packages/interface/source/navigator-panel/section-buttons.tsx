@@ -5,11 +5,12 @@ import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './section-buttons.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface SectionButtonLook {
   readonly icon: string;
   readonly sign: string;
-  readonly textKey: string;
+  readonly textKey: WindowTextKey;
 }
 
 interface SectionButtonProps extends SectionButtonLook {

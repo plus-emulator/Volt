@@ -7,6 +7,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import { listCapacities } from './list-capacities.ts';
 import styles from './room-basics-fields.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface RoomBasicsFieldsProps {
   readonly basics: RoomBasics;
@@ -17,7 +18,7 @@ interface RoomBasicsFieldsProps {
   readonly onChange: (change: Partial<RoomBasics>) => void;
 }
 
-const TRADE_OPTIONS: readonly (readonly [RoomBasics['tradePolicy'], string])[] = [
+const TRADE_OPTIONS: readonly (readonly [RoomBasics['tradePolicy'], WindowTextKey])[] = [
   ['nobody', 'navigator.roomsettings.trade_not_allowed'],
   ['owner', 'navigator.roomsettings.trade_not_with_Controller'],
   ['everyone', 'navigator.roomsettings.trade_allowed'],

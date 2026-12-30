@@ -81,12 +81,11 @@
     inline-size: 24.5rem;
     block-size: 19.0625rem;
 
-    &[data-step="1"] {
+    &[data-step="identity"] {
       inset-block-start: 8rem;
     }
 
-    &[data-step="4"],
-    &[data-step="5"] {
+    &[data-step="final"] {
       inset-block-start: 6.9375rem;
     }
   }

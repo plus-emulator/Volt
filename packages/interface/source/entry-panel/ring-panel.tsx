@@ -4,6 +4,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './entry-panel.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 type RingStage = 'locked' | 'waiting' | 'unanswered';
 
@@ -14,7 +15,7 @@ interface RingPanelProps {
   readonly onClose: () => void;
 }
 
-const STAGE_TEXTS: Readonly<Record<RingStage, string>> = {
+const STAGE_TEXTS: Readonly<Record<RingStage, WindowTextKey>> = {
   locked: 'navigator.doorbell.info',
   waiting: 'navigator.doorbell.waiting',
   unanswered: 'navigator.doorbell.no.answer',

@@ -1,19 +1,25 @@
 import type { TextReader } from '../window-texts.tsx';
 import type { GroupFormPage } from './group-form-page.ts';
 
-const PAGE_STEPS: Readonly<Record<GroupFormPage, number>> = { identity: 1, badge: 2, colors: 3, final: 4 };
-const SETTINGS_STEP = 5;
-const PICTURES = ['identity', 'badge', 'colors', 'ready', 'ready'];
-
-export const findStepNumber = (page: GroupFormPage, isEditing: boolean): number =>
-  page === 'final' && isEditing ? SETTINGS_STEP : PAGE_STEPS[page];
-
-export const findStepPicture = (step: number): string => `guilds/group_UI_${PICTURES[step - 1] ?? 'ready'}.png`;
-
-export const readStepWords = (word: TextReader, step: number, isEditing: boolean) => {
-  const prefix = isEditing ? 'group.edit.tab' : 'group.create.step';
-  return {
-    caption: word(`${prefix}caption.${step}`),
-    description: word(`${prefix}desc.${step}`),
-  };
+const FOUNDING_STEPS = { identity: 1, badge: 2, colors: 3, final: 4 } as const;
+const PICTURES: Readonly<Record<GroupFormPage, string>> = {
+  identity: 'identity',
+  badge: 'badge',
+  colors: 'colors',
+  final: 'ready',
 };
+
+export const EDITING_STEPS = { identity: 1, badge: 2, colors: 3, final: 5 } as const;
+
+export const findStepPicture = (page: GroupFormPage): string => `guilds/group_UI_${PICTURES[page]}.png`;
+
+export const readStepWords = (word: TextReader, page: GroupFormPage, isEditing: boolean) =>
+  isEditing
+    ? {
+        caption: word(`group.edit.tabcaption.${EDITING_STEPS[page]}`),
+        description: word(`group.edit.tabdesc.${EDITING_STEPS[page]}`),
+      }
+    : {
+        caption: word(`group.create.stepcaption.${FOUNDING_STEPS[page]}`),
+        description: word(`group.create.stepdesc.${FOUNDING_STEPS[page]}`),
+      };
