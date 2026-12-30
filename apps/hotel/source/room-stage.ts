@@ -69,7 +69,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );
   const builder = new RoomBuilder({ player, room, inventory, session, scene });
-  const requests = createInterfaceRequests(session.staff);
+  const requests = createInterfaceRequests({ staff: session.staff, staffDesk: sources.staffDesk });
   const { openPanel } = requests;
   const links = createLinks({ ...sources, ...requests });
   const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });

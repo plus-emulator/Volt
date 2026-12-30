@@ -85,7 +85,7 @@ export type StaffAnswer =
 
 const MOST_ANSWERS = 24;
 
-export class StaffDesk extends Subscribable {
+export class StaffDesk extends Subscribable<[change?: 'opened']> {
   #reportsById: ReadonlyMap<number, StaffReport> = new Map();
   #playerTexts: readonly string[] = [];
   #roomTexts: readonly string[] = [];
@@ -110,6 +110,7 @@ export class StaffDesk extends Subscribable {
   listTexts(playerTexts: readonly string[], roomTexts: readonly string[]): void {
     this.#playerTexts = playerTexts;
     this.#roomTexts = roomTexts;
+    this.announce('opened');
   }
 
   listReports(reports: readonly StaffReport[]): void {

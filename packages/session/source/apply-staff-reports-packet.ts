@@ -20,8 +20,8 @@ const readReport = (report: StaffReportEntry): StaffReport => ({
 
 export const applyStaffReportsPacket = createApplier<StaffDesk>({
   staffDeskOpened: (desk, { playerTexts, reports, roomTexts }) => {
-    desk.listTexts(playerTexts, roomTexts);
     desk.listReports(reports.map(readReport));
+    desk.listTexts(playerTexts, roomTexts);
   },
   staffReportChanged: (desk, { report }) => {
     if (report.state === CLOSED_REPORT) desk.removeReport(report.id);

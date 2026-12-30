@@ -1,5 +1,11 @@
 import { createStaffWindows, type PanelName, type PanelRequest, type StaffControls } from '@volt/interface';
+import type { StaffDesk } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
+
+interface StaffSources {
+  readonly staff: StaffControls['commands'];
+  readonly staffDesk: StaffDesk;
+}
 
 export interface InterfaceRequests {
   readonly openPanel: (name: PanelName, section?: string) => void;
@@ -7,11 +13,15 @@ export interface InterfaceRequests {
   readonly staff: Pick<StaffControls, 'commands' | 'windows'>;
 }
 
-export const createInterfaceRequests = (staffRequests: StaffControls['commands']): InterfaceRequests => {
+export const createInterfaceRequests = ({ staff, staffDesk }: StaffSources): InterfaceRequests => {
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
+  const windows = createStaffWindows();
+  staffDesk.subscribe((change) => {
+    if (change === 'opened') windows.open({ kind: 'start' });
+  });
   return {
     openPanel: (name, section) => setPanelRequest({ name, section }),
     panelRequest,
-    staff: { commands: staffRequests, windows: createStaffWindows() },
+    staff: { commands: staff, windows },
   };
 };
