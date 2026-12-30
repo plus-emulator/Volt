@@ -17,8 +17,11 @@
     scrollbar-gutter: stable;
 
     @media (pointer: coarse) {
-      --swatch-width: 2.75rem;
-      --swatch-height: 2.75rem;
+      --swatch-width: 2.875rem;
+      --swatch-height: 2.875rem;
+
+      flex: 1 1 0;
+      inline-size: auto;
     }
   }
 

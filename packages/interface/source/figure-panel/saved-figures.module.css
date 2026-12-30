@@ -113,7 +113,7 @@
 
   @media (pointer: coarse) {
     .slots {
-      grid-template-columns: repeat(auto-fill, 5.75rem);
+      grid-template-columns: repeat(auto-fill, 6rem);
       grid-auto-rows: 5.75rem;
       inline-size: auto;
       margin-inline-end: 0.9375rem;
@@ -137,7 +137,7 @@
 
     .picture {
       inset-inline-start: 3rem;
-      inline-size: 2.5rem;
+      inline-size: 2.75rem;
       block-size: 5.25rem;
     }
   }
