@@ -1,30 +1,29 @@
 import type { MemberFilter } from '@volt/world';
 import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
-import { PageTurner } from '../page-turner/page-turner.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { Panel } from '../panel/panel.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
-import styles from './group-panel.module.css';
+import { listMemberFilters } from './member-filters.ts';
+import styles from './member-browser.module.css';
+import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
+import type { GroupPanelProps } from './group-panel-props.ts';
+import type { GroupWord } from './group-words.ts';
 
 const LONGEST_NAME = 125;
 
-const PUBLIC_FILTERS: readonly SelectOption<MemberFilter>[] = [
-  { value: 'everyone', title: 'All members' },
-  { value: 'administrators', title: 'Administrators' },
-];
-const ADMINISTRATOR_FILTERS: readonly SelectOption<MemberFilter>[] = [
-  ...PUBLIC_FILTERS,
-  { value: 'requested', title: 'Membership requests' },
-  { value: 'invited', title: 'Invited players' },
-];
+interface MemberBrowserProps extends GroupPanelProps {
+  readonly word: GroupWord;
+  readonly onClose: () => void;
+}
 
-export const MemberBrowser = (props: GroupPanelProps) => {
+export const MemberBrowser = (props: MemberBrowserProps) => {
   const groupId = createMemo(() => props.details.id);
-  const canManage = () => props.details.role === 'owner' || props.details.role === 'administrator';
-  const filters = () => (canManage() ? ADMINISTRATOR_FILTERS : PUBLIC_FILTERS);
+  const filters = createMemo(() => listMemberFilters(props.details.role, props.word));
   const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
   const shownWanted = () => filters().find(({ value }) => value === wantedMembers()?.filter)?.value;
   const [filter, setFilter] = createSignal<MemberFilter>(
@@ -43,23 +42,31 @@ export const MemberBrowser = (props: GroupPanelProps) => {
   onCleanup(props.controls.openGroup.forgetRemoval);
 
   return (
-    <>
-      <div class={styles['search']}>
-        <SelectField title="Show" options={filters()} value={filter()} onChange={setFilter} />
-        <TextField type="search" label="Search members" longestText={LONGEST_NAME} onInput={setQuery} />
+    <Panel
+      title={props.word('group.members.title', '%groupName% Members', { groupName: props.details.name })}
+      onClose={() => props.onClose()}
+    >
+      <div class={styles['members']}>
+        <div class={styles['header']}>
+          <GroupBadgeImage code={props.details.badge} />
+          <TextField
+            type="search"
+            label={props.word('group.members.searchinfo', 'Search for user...')}
+            longestText={LONGEST_NAME}
+            onInput={setQuery}
+          />
+          <span class={styles['searching']}>
+            <Show when={!shownPage()}>
+              <ArtIcon name="group-searching" title="" />
+            </Show>
+          </span>
+          <SelectField title="Show" isTitleHidden options={filters()} value={filter()} onChange={setFilter} />
+        </div>
+        <ul class={styles['rows']}>
+          <For each={shownPage()?.members ?? []}>{(member) => <MemberRow member={member} {...props} />}</For>
+        </ul>
+        <Show when={shownPage()}>{(page) => <MemberPager page={page()} word={props.word} onTurn={search} />}</Show>
       </div>
-      <Show when={shownPage()} fallback={<p class={styles['text']}>Loading members…</p>}>
-        {(page) => (
-          <>
-            <ul class={styles['rows']}>
-              <For each={page().members} fallback={<li>Nobody found.</li>}>
-                {(member) => <MemberRow member={member} {...props} />}
-              </For>
-            </ul>
-            <PageTurner pageNumber={page().pageNumber} pageCount={page().pageCount} onTurn={search} />
-          </>
-        )}
-      </Show>
-    </>
+    </Panel>
   );
 };

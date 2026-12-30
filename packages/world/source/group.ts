@@ -90,6 +90,7 @@ export interface MemberSearch {
 
 export interface MemberPage extends MemberSearch {
   readonly members: readonly GroupMember[];
+  readonly matchCount: number;
   readonly pageCount: number;
 }
 

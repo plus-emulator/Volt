@@ -67,6 +67,7 @@ export const readMemberPage = (packet: GroupMembersListedPacket): MemberPage => 
   filter: MEMBER_FILTERS[packet.filter] ?? 'everyone',
   query: packet.query,
   pageNumber: packet.pageNumber,
+  matchCount: packet.memberCount,
   pageCount: Math.ceil(packet.memberCount / packet.pageSize),
   members: packet.members.map((member) => ({ ...member, role: MEMBER_ROLES[member.role] ?? 'none' })),
 });

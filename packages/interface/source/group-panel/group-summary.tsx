@@ -11,6 +11,7 @@ import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {
   readonly onOpenPage: (page: GroupPanelPage) => void;
+  readonly onOpenMembers: () => void;
 }
 
 export const GroupSummary = (props: GroupSummaryProps) => {

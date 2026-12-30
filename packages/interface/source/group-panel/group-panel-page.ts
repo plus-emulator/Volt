@@ -1,10 +1,9 @@
 import type { GroupDetails } from '@volt/world';
 
-export type GroupPanelPage = 'summary' | 'members' | 'invitation' | 'settings';
+export type GroupPanelPage = 'summary' | 'invitation' | 'settings';
 
 export const PAGE_TITLES: Readonly<Record<GroupPanelPage, string>> = {
   summary: '',
-  members: 'Members',
   invitation: 'Invite friends',
   settings: 'Modify Your Group',
 };

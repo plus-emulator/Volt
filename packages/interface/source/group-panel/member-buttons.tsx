@@ -1,40 +1,57 @@
 import type { GroupDetails, GroupMember, GroupRole } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
+import { GuildPicture } from './guild-picture.tsx';
+import type { GroupWord } from './group-words.ts';
+import { MemberStanding } from './member-standing.tsx';
 
-interface MemberButtonsProps {
+interface MemberActionsProps {
   readonly member: GroupMember;
   readonly ownRole: GroupRole;
   readonly details: GroupDetails;
   readonly controls: GroupControls;
+  readonly word: GroupWord;
 }
 
-export const MemberButtons = (props: MemberButtonsProps) => {
+const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png', 'guilds/icon_close_down.png'];
+
+export const MemberActions = (props: MemberActionsProps) => {
   const { members } = props.controls;
   const isOwner = () => props.ownRole === 'owner';
+  const canManage = () => isOwner() || props.ownRole === 'administrator';
+  const canRemove = () =>
+    (props.member.role === 'member' && canManage()) || (props.member.role === 'administrator' && isOwner());
   const act = (command: (groupId: number, accountId: number) => void): void =>
     command(props.details.id, props.member.accountId);
   return (
     <Switch>
       <Match when={props.member.role === 'requested'}>
-        <PushButton onPress={() => act(members.accept)}>Accept</PushButton>
-        <PushButton onPress={() => act(members.decline)}>Reject</PushButton>
+        <LinkButton onPress={() => act(members.accept)}>
+          {props.word('group.members.accept', 'Accept membership')}
+        </LinkButton>
+        <GuildPicture
+          paths={CLOSE_PICTURES}
+          label={props.word('group.members.reject', 'Reject membership')}
+          locate={props.controls.locateImage}
+          onPress={() => act(members.decline)}
+        />
       </Match>
       <Match when={props.member.role === 'invited'}>
-        <PushButton onPress={() => members.cancelInvitation(props.details.id, props.member.invitationId)}>
+        <LinkButton onPress={() => members.cancelInvitation(props.details.id, props.member.invitationId)}>
           Take back
-        </PushButton>
+        </LinkButton>
       </Match>
-      <Match when={props.member.role === 'member' && (isOwner() || props.ownRole === 'administrator')}>
-        <Show when={isOwner()}>
-          <PushButton onPress={() => act(members.promote)}>Give Admin Rights</PushButton>
+      <Match when={true}>
+        <MemberStanding {...props} />
+        <Show when={canRemove()}>
+          <GuildPicture
+            paths={CLOSE_PICTURES}
+            label={props.word('group.members.kick', 'Remove from Group.')}
+            locate={props.controls.locateImage}
+            onPress={() => act(members.askRemoval)}
+          />
         </Show>
-        <PushButton onPress={() => act(members.askRemoval)}>Remove</PushButton>
-      </Match>
-      <Match when={props.member.role === 'administrator' && isOwner()}>
-        <PushButton onPress={() => act(members.demote)}>Remove rights</PushButton>
-        <PushButton onPress={() => act(members.askRemoval)}>Remove</PushButton>
       </Match>
     </Switch>
   );

@@ -1,4 +1,8 @@
+import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
+
+const ICON_SHEET = { bundle: 'habbo-window-manager-com.hab', sheet: 'habbo_icons_png' };
+const ARROW_BLACK: SkinTint = { color: [0x00, 0x00, 0x00], rows: 10 };
 
 export const GROUPS_ART: PanelArt = {
   fileName: 'groups.css',
@@ -12,6 +16,9 @@ export const GROUPS_ART: PanelArt = {
     { name: 'group-list-founding', sheet: 'wired_add' },
     { name: 'group-settings', sheet: 'group_groups_settings_icon' },
     { name: 'group-list-pattern', sheet: 'group_groups_header_pattern' },
+    { ...ICON_SHEET, name: 'group-searching', region: [181, 0, 15, 15] },
+    { ...ICON_SHEET, name: 'group-page-previous', region: [42, 0, 5, 10], tint: ARROW_BLACK },
+    { ...ICON_SHEET, name: 'group-page-next', region: [48, 0, 5, 10], tint: ARROW_BLACK },
   ],
 };
 
