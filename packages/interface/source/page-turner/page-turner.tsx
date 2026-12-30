@@ -16,14 +16,17 @@ export const PageTurner = (props: PageTurnerProps) => {
     <Show when={props.hotelText || props.pageCount > 1 || props.pageNumber > 0}>
       <div class={[styles['turner'], props.hotelText && styles['official']]}>
         <PushButton isDisabled={props.pageNumber === 0} onPress={() => props.onTurn(props.pageNumber - 1)}>
-          {props.hotelText ? readText('groups.previous') : 'Previous'}
+          {readText('groups.previous')}
         </PushButton>
-        <span>{props.hotelText ?? `Page ${props.pageNumber + 1} of ${props.pageCount}`}</span>
+        <span>
+          {props.hotelText ??
+            readText('groups.invite_friends.page', { page: props.pageNumber + 1, pages: props.pageCount })}
+        </span>
         <PushButton
           isDisabled={props.pageNumber + 1 >= props.pageCount}
           onPress={() => props.onTurn(props.pageNumber + 1)}
         >
-          {props.hotelText ? readText('groups.next') : 'Next'}
+          {readText('groups.next')}
         </PushButton>
       </div>
     </Show>
