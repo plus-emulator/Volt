@@ -11,6 +11,7 @@ import {
   type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
+  type ServerFailedPacket,
 } from '@volt/protocol';
 import type { PluginMessage } from '@volt/world';
 import { AvatarCommands } from './avatar-commands.ts';
@@ -47,6 +48,10 @@ import { TradeCommands } from './trade-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 
 const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
+const FIRST_CLOSING_CODE = 1001;
+const LAST_CLOSING_CODE = 1019;
+
+const isClosingCode = (errorCode: number): boolean => errorCode >= FIRST_CLOSING_CODE && errorCode <= LAST_CLOSING_CODE;
 
 interface SessionOptions {
   readonly earlySocket: EarlySocket;
@@ -190,8 +195,14 @@ export class HotelSession {
     if (packet.kind === 'ping') this.#socket.send(encodePong());
     else if (packet.kind === 'loginAccepted') this.#welcome();
     else if (packet.kind === 'loginRefused') this.#ending.endWithReason(packet.reason, this.#isArriving);
+    else if (packet.kind === 'serverFailed') this.#receiveFailure(packet);
     else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
     else if (packet.kind === 'roomForwarded' || packet.kind === 'roomCreated') this.enterRoom(packet.roomId);
+    else this.#apply(packet);
+  }
+
+  #receiveFailure(packet: ServerFailedPacket): void {
+    if (isClosingCode(packet.errorCode)) this.disconnect();
     else this.#apply(packet);
   }
 

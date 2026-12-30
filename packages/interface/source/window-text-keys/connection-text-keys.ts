@@ -1,5 +1,6 @@
 export const CONNECTION_TEXT_KEYS = [
   'disconnected.concurrent_login',
+  'disconnected.generic',
   'disconnected.hotel_closed',
   'disconnected.idle',
   'disconnected.just_banned',

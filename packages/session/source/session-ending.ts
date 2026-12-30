@@ -1,11 +1,20 @@
 export type SocketEnding = 'silent' | 'ended' | 'unreachable';
 
 export type SessionStatus =
-  'connecting' | 'signedIn' | 'refused' | SocketEnding | 'banned' | 'elsewhere' | 'idle' | 'closed' | 'maintenance';
+  | 'connecting'
+  | 'signedIn'
+  | 'signedOut'
+  | 'refused'
+  | SocketEnding
+  | 'banned'
+  | 'elsewhere'
+  | 'idle'
+  | 'closed'
+  | 'maintenance';
 
 const STATUSES_BY_REASON: ReadonlyMap<number, SessionStatus> = new Map([
   [-2, 'maintenance'],
-  [0, 'ended'],
+  [0, 'signedOut'],
   [1, 'banned'],
   [10, 'banned'],
   [2, 'elsewhere'],
