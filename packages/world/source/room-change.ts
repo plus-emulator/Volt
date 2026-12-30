@@ -91,6 +91,7 @@ export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbid
 interface RoomDetails {
   readonly name: string;
   readonly ownerName: string;
+  readonly tags: readonly string[];
 }
 
 export interface RoomVisit {

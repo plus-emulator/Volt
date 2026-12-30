@@ -12,6 +12,7 @@
     inset-block-end: calc(var(--edge-bottom) + 0.5625rem);
     inset-inline-start: var(--edge-start);
     display: flex;
+    anchor-name: --room-tools;
     border-start-end-radius: var(--radius-field);
     border-end-end-radius: var(--radius-field);
     background: color-mix(in srgb, var(--color-tools) 80%, transparent);

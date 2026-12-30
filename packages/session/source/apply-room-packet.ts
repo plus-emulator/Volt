@@ -114,7 +114,8 @@ export const applyRoomPacket = createApplier<Room>({
   roomEntered: (room) => room.finishEntry(),
   roomDescribed: (room, description) => {
     if (description.room.id !== room.visit.roomId) return;
-    room.describe({ name: description.room.name, ownerName: description.room.ownerName });
+    const { name, ownerName, tags } = description.room;
+    room.describe({ name, ownerName, tags });
     const policies = readRoomPolicies(description);
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },

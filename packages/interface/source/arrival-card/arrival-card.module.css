@@ -1,0 +1,110 @@
+@layer components {
+  .card {
+    --arrival-backing: rgb(35 35 30 / 80%);
+    --arrival-owner: #999;
+    --arrival-tag: #1c2935;
+    --arrival-tag-text: #1b79ab;
+    --arrival-tag-hovered: #47a8e6;
+
+    position: absolute;
+    display: none;
+    box-sizing: border-box;
+    min-inline-size: 4.9375rem;
+    max-inline-size: 20rem;
+    block-size: 4.8125rem;
+    padding: 0.375rem 0.625rem 0 0.75rem;
+    border-radius: var(--radius-field);
+    background: var(--arrival-backing);
+    color: var(--color-text-on-dark);
+    visibility: hidden;
+    clip-path: inset(0 0 0 100%);
+    translate: -100% 0;
+    transition:
+      translate 100ms linear,
+      clip-path 100ms linear,
+      visibility 0s 100ms;
+    cursor: default;
+
+    &[data-open] {
+      visibility: visible;
+      clip-path: inset(0);
+      translate: 0 0;
+      transition:
+        translate 100ms linear,
+        clip-path 100ms linear;
+    }
+
+    @supports (inset-inline-start: anchor(end)) {
+      display: block;
+      position-anchor: --room-tools;
+      inset-block-end: anchor(end);
+      inset-inline-start: calc(anchor(end) + 0.75rem);
+    }
+  }
+
+  .summary {
+    display: grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: default;
+  }
+
+  .name {
+    font-size: 1.125rem;
+    font-stretch: condensed;
+    font-weight: normal;
+    line-height: 1.5rem;
+    white-space: nowrap;
+  }
+
+  .owner {
+    margin-block-start: 0.25rem;
+    color: var(--arrival-owner);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.3125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .tags {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.125rem 0 0 -0.125rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    position: relative;
+    display: block;
+    block-size: 0.8125rem;
+    padding: 0 0.125rem 0 0.1875rem;
+    border: 0;
+    border-radius: var(--radius-row);
+    background: var(--arrival-tag);
+    color: var(--arrival-tag-text);
+    font: inherit;
+    font-size: 0.625rem;
+    line-height: 0.8125rem;
+    cursor: pointer;
+
+    &::after {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      inline-size: max(100%, var(--size-control));
+      block-size: max(100%, var(--size-control));
+      translate: -50% -50%;
+      content: "";
+    }
+
+    &:hover {
+      color: var(--arrival-tag-hovered);
+    }
+  }
+}

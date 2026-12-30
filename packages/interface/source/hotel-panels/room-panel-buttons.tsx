@@ -1,4 +1,5 @@
 import type { RoomVisit } from '@volt/world';
+import { OpenArrivalCard } from '../arrival-card/open-arrival-card.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -34,14 +35,17 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
     />
   );
   return (
-    <RoomTools controls={props.preferences}>
-      <ZoomRow zoom={props.view.zoom} />
-      <PanelTool icon="room" name="room" title="Settings" />
-      <PanelTool icon="past-chat" name="past-chat" title="Chat history" />
-      <PraiseTool controls={props.reputation} />
-      <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
-      <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
-      <TrailRow navigation={props.navigation} roomId={props.visit.roomId} />
-    </RoomTools>
+    <>
+      <RoomTools controls={props.preferences}>
+        <ZoomRow zoom={props.view.zoom} />
+        <PanelTool icon="room" name="room" title="Settings" />
+        <PanelTool icon="past-chat" name="past-chat" title="Chat history" />
+        <PraiseTool controls={props.reputation} />
+        <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
+        <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
+        <TrailRow navigation={props.navigation} roomId={props.visit.roomId} />
+      </RoomTools>
+      <OpenArrivalCard navigation={props.navigation} visit={props.visit} />
+    </>
   );
 };

@@ -132,6 +132,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | server part     | The half of a plugin that runs in the emulator     | backend            |
 | contribution    | Something a plugin adds, such as a panel or button | hook, slot         |
 | room tools      | The folding list of tools at the left of a room    | sidebar, dock      |
+| arrival card    | Room name, owner and tags beside the room tools    | room info toast    |
 | server form     | Wired fields that a server part describes          | way 2, editor      |
 | part            | A small component a plugin places in the interface | widget             |
 | modal card      | The card under alerts and questions                | dialog, popup      |
