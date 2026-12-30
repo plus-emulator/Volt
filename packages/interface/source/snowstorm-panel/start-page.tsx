@@ -46,7 +46,11 @@ export const StartPage = (props: StartPageProps) => {
         <WideButton isDisabled={!canPlay()} onPress={commands.join}>
           {blockedSeconds() > 0 ? writeMinutes(blockedSeconds()) : readText('snowwar.play')}
         </WideButton>
-        <button class={styles['club']} type="button" onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}>
+        <button
+          class={styles['club']}
+          type="button"
+          onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
+        >
           <ArtIcon name="snowstorm-club" title="HC" />
           <span>Get more free games every day with HC</span>
         </button>
