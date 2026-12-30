@@ -95,7 +95,7 @@
   .answer {
     position: relative;
     display: grid;
-    grid-template-rows: 2.3125rem 6.375rem 3.125rem auto;
+    grid-template-rows: minmax(2.3125rem, auto) minmax(0, 6.375rem) 3.125rem auto;
   }
 
   .answerHeading {
