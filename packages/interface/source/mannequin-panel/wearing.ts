@@ -29,7 +29,8 @@ const followWearChecks = (
 export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin) => {
   const { contents, player } = props.controls;
   const checks = followWearChecks(player, contents.loadFigureRules, mannequin);
-  const [isAsked, setAsked] = createSignal(false);
+  const [askedId, setAskedId] = createSignal<number>();
+  const isAsked = () => askedId() === props.furnitureId;
   const isAllowed = () => checks.canWear() && !checks.isClubLocked();
   const wear = (): void => {
     contents.switchFurniture(props.furnitureId);
@@ -42,7 +43,7 @@ export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin)
     },
   );
   return {
-    ask: () => setAsked(true),
+    ask: () => setAskedId(props.furnitureId),
     isRefused: () => isAsked() && !isAllowed(),
     choice: {
       get name() {
