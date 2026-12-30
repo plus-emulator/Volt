@@ -23,14 +23,27 @@ const writeFramePixels = ({ height, sheet, width, x, y }: Frame, band: Band, lef
   }
 };
 
-const isOnShelf = (area: PageArea, shelf: PageArea): boolean => area.page === shelf.page && area.y === shelf.y;
+const countNeighbours = (shelf: readonly Placement[]): number => {
+  const left = shelf[0]?.[1].x ?? 0;
+  let height = 0;
+  let count = 0;
+  for (const [frame, area] of shelf) {
+    height = Math.max(height, frame.height);
+    if (count > 0 && (area.x + frame.width - left) * height > MOST_PIXELS_PER_UPLOAD) return count;
+    count += 1;
+  }
+  return count;
+};
+
+const findShelfKey = ({ page, y }: PageArea): number => page * PAGE_SIZE + y;
 
 export class FrameAtlas {
   readonly #gl: WebGL2RenderingContext;
   #pageCount = 1;
   #packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
   #areas = new Map<Frame, PageArea>();
-  #waitingAreas = new Map<Frame, PageArea>();
+  #waitingShelves = new Map<number, Placement[]>();
+  readonly #bandPixels = new Uint32Array(MOST_PIXELS_PER_UPLOAD);
   #texture: WebGLTexture | null = null;
   #isFull = false;
 
@@ -68,17 +81,17 @@ export class FrameAtlas {
     this.#pageCount = nextPageCount;
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
-    this.#waitingAreas = new Map();
+    this.#waitingShelves = new Map();
   }
 
   get hasWaitingFrames(): boolean {
-    return this.#waitingAreas.size > 0;
+    return this.#waitingShelves.size > 0;
   }
 
   uploadWaitingFrames(deadline: number): void {
     this.#texture ??= this.#createTexture();
     let startedAt = performance.now();
-    while (this.#waitingAreas.size > 0) {
+    while (this.#waitingShelves.size > 0) {
       this.#upload(this.#takeNeighbours());
       const finishedAt = performance.now();
       const lastUploadTime = finishedAt - startedAt;
@@ -95,25 +108,18 @@ export class FrameAtlas {
       return undefined;
     }
     this.#areas.set(frame, area);
-    this.#waitingAreas.set(frame, area);
+    const shelfKey = findShelfKey(area);
+    const shelf = this.#waitingShelves.get(shelfKey);
+    if (shelf) shelf.push([frame, area]);
+    else this.#waitingShelves.set(shelfKey, [[frame, area]]);
     return area;
   }
 
   #takeNeighbours(): readonly Placement[] {
-    const first = this.#waitingAreas.entries().next().value;
-    if (!first) return [];
-    const [firstFrame, shelf] = first;
-    const neighbours = [first];
-    let height = firstFrame.height;
-    for (const placement of this.#waitingAreas) {
-      const [frame, area] = placement;
-      if (frame === firstFrame || !isOnShelf(area, shelf)) continue;
-      height = Math.max(height, frame.height);
-      if ((area.x + frame.width - shelf.x) * height > MOST_PIXELS_PER_UPLOAD) break;
-      neighbours.push(placement);
-    }
-    for (const [frame] of neighbours) this.#waitingAreas.delete(frame);
-    return neighbours;
+    const [shelfKey, shelf] = this.#waitingShelves.entries().next().value ?? [0, []];
+    const count = countNeighbours(shelf);
+    if (count === shelf.length) this.#waitingShelves.delete(shelfKey);
+    return shelf.splice(0, count);
   }
 
   #upload(neighbours: readonly Placement[]): void {
@@ -121,11 +127,16 @@ export class FrameAtlas {
     if (!first) return;
     const width = Math.max(...neighbours.map(([frame, area]) => area.x + frame.width)) - first.x;
     const height = Math.max(...neighbours.map(([frame]) => frame.height));
-    const band = { pixels: new Uint32Array(width * height), width };
+    const pixelCount = width * height;
+    const pixels =
+      pixelCount > this.#bandPixels.length
+        ? new Uint32Array(pixelCount)
+        : this.#bandPixels.subarray(0, pixelCount).fill(0);
+    const band = { pixels, width };
     for (const [frame, area] of neighbours) writeFramePixels(frame, band, area.x - first.x);
     const gl = this.#gl;
     const { page, x, y } = first;
-    const bytes = new Uint8Array(band.pixels.buffer);
+    const bytes = new Uint8Array(pixels.buffer, 0, pixelCount * BYTES_PER_PIXEL);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, x, y, page, width, height, 1, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
   }
 
