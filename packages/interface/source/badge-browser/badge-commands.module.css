@@ -38,11 +38,6 @@
     .commands {
       position: absolute;
       inset: 2.5rem 0.4375rem auto auto;
-      inline-size: 11.1875rem;
-
-      & > :last-child {
-        flex: 1;
-      }
     }
   }
 }

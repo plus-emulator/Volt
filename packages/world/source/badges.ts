@@ -18,9 +18,6 @@ const SLOT_COUNT = 5;
 const MOST_WEARERS = 200;
 const EMPTY_SLOTS: BadgeSlots = Array.from({ length: SLOT_COUNT }, () => undefined);
 
-export const moveBadge = (slots: BadgeSlots, from: number, to: number): BadgeSlots =>
-  slots.with(from, slots[to]).with(to, slots[from]);
-
 export const removeBadge = (slots: BadgeSlots, code: string): BadgeSlots =>
   slots.map((badge) => (badge?.code === code ? undefined : badge));
 

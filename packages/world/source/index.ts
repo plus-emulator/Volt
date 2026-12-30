@@ -19,7 +19,6 @@ export {
   type BadgeRarity,
   Badges,
   type BadgeSlots,
-  moveBadge,
   removeBadge,
   wearBadge,
 } from './badges.ts';
