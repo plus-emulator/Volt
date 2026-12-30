@@ -12,6 +12,7 @@ export const HELP_TEXT_KEYS = [
   'guide.bully.request.reporter.sent.body',
   'guide.bully.request.reporter.sent.caption',
   'guide.bully.request.reporter.title',
+  'guide.bully.request.usermissing',
   'help.bully.description',
   'help.bully.submit',
   'help.bully.subtitle',

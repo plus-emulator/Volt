@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
+import { HelpAlert } from '../help-alert/help-alert.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -24,26 +25,33 @@ export const BullyReportPanel = (props: BullyReportPanelProps) => {
   const choose = (accountId: number): void => {
     setChosenId(chosenId() === accountId ? undefined : accountId);
   };
+  const [isMissing, setIsMissing] = createSignal(false);
   const send = (): void => {
     const accountId = chosenId();
-    if (accountId === undefined) return;
+    if (accountId === undefined) {
+      setIsMissing(true);
+      return;
+    }
     props.controls.commands.sendBullyReport(accountId);
     props.onClose();
   };
   return (
-    <Panel title={text('help.bully.title')} frame="illumina" rules={BULLY_REPORT_RULES} onClose={props.onClose}>
-      <div class={styles['report']}>
-        <h3 class={styles['heading']}>{text('help.bully.subtitle')}</h3>
-        <p class={styles['text']}>{text('help.bully.description')}</p>
-        <div class={styles['suspects']}>
-          <SuspectList suspects={suspects()} chosenId={chosenId()} onChoose={choose} />
+    <>
+      <Panel title={text('help.bully.title')} frame="illumina" rules={BULLY_REPORT_RULES} onClose={props.onClose}>
+        <div class={styles['report']}>
+          <h3 class={styles['heading']}>{text('help.bully.subtitle')}</h3>
+          <p class={styles['text']}>{text('help.bully.description')}</p>
+          <div class={styles['suspects']}>
+            <SuspectList suspects={suspects()} chosenId={chosenId()} onChoose={choose} />
+          </div>
+          <div class={styles['submit']}>
+            <PushButton onPress={send}>{text('help.bully.submit')}</PushButton>
+          </div>
         </div>
-        <div class={styles['submit']}>
-          <PushButton isDisabled={chosenId() === undefined} onPress={send}>
-            {text('help.bully.submit')}
-          </PushButton>
-        </div>
-      </div>
-    </Panel>
+      </Panel>
+      <Show when={isMissing()}>
+        <HelpAlert text={text('guide.bully.request.usermissing')} onClose={() => setIsMissing(false)} />
+      </Show>
+    </>
   );
 };
