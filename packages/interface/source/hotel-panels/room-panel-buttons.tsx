@@ -38,12 +38,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
   );
   return (
     <>
-      <OpenPastChat
-        controls={props.safety}
-        player={props.player}
-        isOpen={props.openPanels.has('past-chat')}
-        onClose={() => props.onToggle('past-chat')}
-      />
+      <OpenPastChat {...props} />
       <RoomTools
         controls={props.preferences}
         beside={<OpenArrivalCard navigation={props.navigation} visit={props.visit} />}

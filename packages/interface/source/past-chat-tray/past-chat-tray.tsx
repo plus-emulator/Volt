@@ -2,17 +2,16 @@ import type { Player } from '@volt/world';
 import { Show } from 'solid-js';
 import { BubbleWords } from '../chat-bubble/bubble-words.tsx';
 import { followSource } from '../follow-source.ts';
+import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { asSpeech, findMoment, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './past-chat-tray.module.css';
 
-export interface PastChatTrayProps {
-  readonly controls: SafetyControls;
+export interface PastChatTrayProps extends PanelToggles {
+  readonly safety: SafetyControls;
   readonly player: Player;
-  readonly isOpen: boolean;
-  readonly onClose: () => void;
 }
 
 const LIKELY_LINE_HEIGHT = 22;
@@ -30,14 +29,18 @@ const PastRoomLine = (props: { readonly entry: PastLine }) => (
 
 export const PastChatTray = (props: PastChatTrayProps) => {
   loadPanelArt('past-chat');
-  const lines = followSource(props.controls.chatHistory, (history) =>
+  const lines = followSource(props.safety.chatHistory, (history) =>
     listPastLines(history.speeches, history.roomEntries),
   );
   const isOwn = (line: PastLine | undefined): boolean =>
     line !== undefined && asSpeech(line)?.speaker.accountId === props.player.details?.id;
 
   return (
-    <aside class={styles['tray']} aria-label="Chat history" data-open={props.isOpen ? '' : undefined}>
+    <aside
+      class={styles['tray']}
+      aria-label="Chat history"
+      data-open={props.openPanels.has('past-chat') ? '' : undefined}
+    >
       <div class={styles['lines']}>
         <VirtualList
           count={lines().length}
@@ -61,7 +64,12 @@ export const PastChatTray = (props: PastChatTrayProps) => {
         </VirtualList>
       </div>
       <div class={styles['bar']}>
-        <button type="button" class={styles['handle']} aria-label="Close chat history" onClick={props.onClose} />
+        <button
+          type="button"
+          class={styles['handle']}
+          aria-label="Close chat history"
+          onClick={() => props.onToggle('past-chat')}
+        />
       </div>
     </aside>
   );
