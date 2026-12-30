@@ -2,6 +2,7 @@ import type { Player } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { QuizPage } from '../quiz-page/quiz-page.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
@@ -28,16 +29,20 @@ const TABS: readonly SelectOption<SafetyTab>[] = [
   { value: 'quiz', title: 'Quiz' },
 ];
 
+const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
+const REPORT_RULES: WindowRules = { place: 'center' };
+const QUIZ_RULES: WindowRules = { place: 'center', dragArea: 'none' };
+
+const findRules = (tab: SafetyTab | undefined): WindowRules => {
+  if (tab === 'quiz') return QUIZ_RULES;
+  return tab === 'report' ? REPORT_RULES : HELP_RULES;
+};
+
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const [tab, setTab] = createSignal<SafetyTab>();
   loadPanelArt('help');
   return (
-    <Panel
-      title="Help"
-      frame={tab() === 'report' ? undefined : 'modal'}
-      rules={{ place: 'center', dragArea: tab() === 'report' ? 'title' : 'none' }}
-      onClose={props.onClose}
-    >
+    <Panel title="Help" frame={tab() === 'quiz' ? 'modal' : undefined} rules={findRules(tab())} onClose={props.onClose}>
       <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
         {(chosen) => (
           <div class={styles['safety']}>
