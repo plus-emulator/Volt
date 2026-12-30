@@ -22,12 +22,7 @@ const EMBLEMS: Readonly<Record<RankingScope, string>> = {
   unique: 'ranking_unique',
 };
 const MEDALS = ['', 'gold', 'silver', 'bronze'];
-const HIGHEST_SHOWN_RANK = 1000;
-
-const writeRank = (rank: number): string => {
-  if (rank <= 0) return '--';
-  return rank >= HIGHEST_SHOWN_RANK ? `${HIGHEST_SHOWN_RANK}+` : String(rank);
-};
+const writeRank = (rank: number): string => (rank < 0 ? '--' : String(rank));
 
 export const RankedPlayerRow = (props: RankedPlayerRowProps) => {
   const row = (
@@ -44,7 +39,7 @@ export const RankedPlayerRow = (props: RankedPlayerRowProps) => {
         <SpeakerFace speaker={{ figure: props.player.figure, kind: 'player' }} />
       </span>
       <span class={styles['player']}>{props.player.name}</span>
-      <b class={styles['score']}>{props.player.score.toLocaleString()}</b>
+      <b class={styles['score']}>{String(props.player.score)}</b>
       <ArtIcon name={EMBLEMS[props.scope]} title="" />
     </button>
   );
