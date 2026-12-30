@@ -1,5 +1,5 @@
 import type { Player, Room } from '@volt/world';
-import { createEffect, createSignal, lazy } from 'solid-js';
+import { createEffect, createMemo, createSignal, lazy } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
@@ -14,6 +14,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import type { TradeControls } from '../trade-controls.ts';
+import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelOpening } from './panel-names.ts';
 
@@ -36,6 +37,7 @@ interface OpenInventoryProps {
   readonly shop: Pick<CatalogueControls, 'music' | 'openPreview'>;
   readonly trade: TradeControls;
   readonly view: RoomView;
+  readonly wiredChests: WiredChestControls;
   readonly onOpenShop: () => void;
   readonly onStartTrade: () => void;
   readonly onClose: () => void;
@@ -43,7 +45,9 @@ interface OpenInventoryProps {
 
 export const OpenInventory = (props: OpenInventoryProps) => {
   const [section, setSection] = createSignal<string | undefined>((previous) => props.opening?.section ?? previous);
-  const isTrading = followSource(props.trade.trade, ({ partnerSide }) => partnerSide !== undefined);
+  const hasPartner = followSource(props.trade.trade, ({ partnerSide }) => partnerSide !== undefined);
+  const hasWiredTrade = followSource(props.wiredChests.chests, ({ content }) => content.trade !== undefined);
+  const isTrading = createMemo(() => hasPartner() || hasWiredTrade());
   createEffect(isTrading, (hasStarted) => {
     if (!hasStarted) return;
     if (props.building.isCarrying()) props.building.stopCarrying();

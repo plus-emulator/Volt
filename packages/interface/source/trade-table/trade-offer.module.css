@@ -75,20 +75,4 @@
     line-height: 0.8125rem;
     image-rendering: pixelated;
   }
-
-  .summary {
-    display: grid;
-    grid-template: "lock furniture" 1.125rem "lock credits" 1.125rem / 2rem auto;
-    justify-content: start;
-    column-gap: 0.3125rem;
-    margin: 0;
-    padding: 0.4375rem 0 0 2.8125rem;
-    line-height: 0.8125rem;
-  }
-
-  .lock {
-    grid-area: lock;
-    place-self: center;
-    margin-block-end: 0;
-  }
 }

@@ -5,7 +5,6 @@ import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export: 'ChestPanel' });
 const ContractPanel = lazy(() => import('../contract-panel/contract-panel.tsx'), { export: 'ContractPanel' });
-const WiredTradePanel = lazy(() => import('../wired-trade-panel/wired-trade-panel.tsx'), { export: 'WiredTradePanel' });
 const RewardCard = lazy(() => import('../reward-card/reward-card.tsx'), { export: 'RewardCard' });
 
 export const OpenChests = (props: { readonly controls: WiredChestControls }) => {
@@ -17,13 +16,6 @@ export const OpenChests = (props: { readonly controls: WiredChestControls }) => 
         {(opened) => (
           <LoadedPanel when={opened().furnitureId} isKeyed>
             <ChestPanel controls={props.controls} chest={opened()} />
-          </LoadedPanel>
-        )}
-      </Show>
-      <Show when={content().trade}>
-        {(running) => (
-          <LoadedPanel when={running().terms} isKeyed>
-            <WiredTradePanel controls={props.controls} trade={running()} />
           </LoadedPanel>
         )}
       </Show>

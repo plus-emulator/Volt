@@ -7,6 +7,7 @@ import type { TradeControls } from '../trade-controls.ts';
 import { TradeTable } from '../trade-table/trade-table.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { adviseTrader, warnTrader } from './advise-trader.ts';
+import { PlayerOffers } from './player-offers.tsx';
 
 interface TradeSectionProps {
   readonly room: Room;
@@ -21,6 +22,7 @@ const hasOffer = ({ credits, furniture }: TradeSide): boolean => furniture.lengt
 
 export const TradeSection = (props: TradeSectionProps) => {
   const readText = useWindowTexts();
+  const describer = createMemo(() => props.building.loadDescriber());
   const isAwaitingConfirmation = followSource(props.controls.trade, (trade) => trade.isAwaitingConfirmation);
   const partnerName = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerSide.accountId)?.name ?? '');
   const state = () => ({
@@ -38,14 +40,20 @@ export const TradeSection = (props: TradeSectionProps) => {
       commands={props.controls.commands}
       openPreview={props.openPreview}
       ownSide={props.ownSide}
-      otherSide={props.partnerSide}
-      otherName={partnerName()}
-      otherVerb={readText('inventory.trading.isoffering')}
       advice={readText(adviseTrader(state()))}
       warning={warning()}
+      hasAccepted={props.ownSide.hasAccepted}
       isAwaitingConfirmation={isAwaitingConfirmation()}
       canAccept={hasOffer(props.ownSide) || hasOffer(props.partnerSide)}
-      canGoBack={false}
-    />
+    >
+      <PlayerOffers
+        ownSide={props.ownSide}
+        partnerSide={props.partnerSide}
+        partnerName={partnerName()}
+        isAwaitingConfirmation={isAwaitingConfirmation()}
+        describe={describer()}
+        onWithdraw={props.controls.commands.withdraw}
+      />
+    </TradeTable>
   );
 };

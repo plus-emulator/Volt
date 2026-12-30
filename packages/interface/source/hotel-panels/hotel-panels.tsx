@@ -115,6 +115,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenTargetedOffer controls={props.shop} />
       <OpenInventory
         {...props}
+        wiredChests={props.wiredMenu.chests}
         opening={findOpening('inventory')}
         onOpenShop={() => open('catalogue')}
         onStartTrade={() => open('inventory', 'furniture')}

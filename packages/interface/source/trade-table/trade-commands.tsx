@@ -1,17 +1,20 @@
-import { Match, Show, Switch } from 'solid-js';
+import { type Element as SolidElement, Match, Switch } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { TradeControls } from '../trade-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-const CHECKING_MILLISECONDS = 3000;
+export const CHECKING_MILLISECONDS = 3000;
+
+export type TradeAnswers = Pick<TradeControls['commands'], 'accept' | 'cancel' | 'confirm'> &
+  Partial<Pick<TradeControls['commands'], 'reconsider'>>;
 
 interface TradeCommandsProps {
-  readonly commands: Omit<TradeControls['commands'], 'start' | 'offer' | 'withdraw'>;
+  readonly commands: TradeAnswers;
   readonly hasAccepted: boolean;
   readonly isAwaitingConfirmation: boolean;
   readonly canAccept: boolean;
-  readonly canGoBack: boolean;
+  readonly note?: SolidElement;
 }
 
 interface ConfirmButtonProps {
@@ -45,14 +48,12 @@ export const TradeCommands = (props: TradeCommandsProps) => {
       >
         <Match when={props.isAwaitingConfirmation}>
           <ConfirmButton hasConfirmed={props.hasAccepted} onConfirm={() => props.commands.confirm()} />
-          <Show when={props.canGoBack}>
-            <PushButton onPress={() => props.commands.reconsider()}>{readText('inventory.trading.modify')}</PushButton>
-          </Show>
         </Match>
         <Match when={props.hasAccepted}>
-          <PushButton onPress={() => props.commands.reconsider()}>{readText('inventory.trading.modify')}</PushButton>
+          <PushButton onPress={() => props.commands.reconsider?.()}>{readText('inventory.trading.modify')}</PushButton>
         </Match>
       </Switch>
+      {props.note}
       <PushButton onPress={() => props.commands.cancel()}>{readText('generic.cancel')}</PushButton>
     </>
   );

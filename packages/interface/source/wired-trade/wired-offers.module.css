@@ -1,0 +1,52 @@
+@layer components {
+  .counts {
+    display: grid;
+    grid-auto-rows: 1.125rem;
+    margin: 0;
+    padding-block-start: 0.4375rem;
+    line-height: 0.8125rem;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  .middle {
+    position: absolute;
+    inset: 5.9375rem auto auto 50%;
+    display: grid;
+    place-items: center;
+    inline-size: 3.3125rem;
+    block-size: 2.625rem;
+    translate: -50%;
+
+    @media (width >= 48rem) {
+      inset-inline-start: 13.25rem;
+      translate: none;
+    }
+  }
+
+  .lock {
+    position: absolute;
+    inset: 6.0625rem auto auto 0.6875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2.125rem;
+
+    @media (width < 48rem) {
+      inset-block-start: 7.25rem;
+    }
+  }
+
+  .payment {
+    place-self: start center;
+    display: block;
+    margin: 0.5625rem 0 0 0.625rem;
+  }
+
+  .time {
+    flex: 1;
+    align-self: center;
+    color: #bf272a;
+    font-variant-numeric: tabular-nums;
+  }
+}

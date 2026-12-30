@@ -44,10 +44,12 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
       chests.show({ news: { kind: 'rewarded', reward }, ...(reward.isShownAtOnce ? { shownReward: reward } : {}) });
     }
   },
-  wiredTradeStarted: (chests, { secondsLeft, terms }, now) =>
+  wiredTradeStarted: (chests, { hasOpenTerms, isReplacement, secondsLeft, terms }, now) =>
     chests.show({
       trade: {
         terms,
+        hasOpenTerms,
+        isReplacement,
         endsAt: secondsLeft > 0 ? addSeconds(now, secondsLeft) : undefined,
         given: openTradeSide(NOBODY),
         received: openTradeSide(NOBODY),

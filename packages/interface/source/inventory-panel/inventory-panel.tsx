@@ -1,6 +1,4 @@
-import type { Trade } from '@volt/world';
-import { createMemo, lazy, Loading, onCleanup, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { createMemo, lazy, Loading, Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { nameOptions } from '../name-options.ts';
@@ -11,17 +9,20 @@ import type { ProfileControls } from '../profile-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { TradeControls } from '../trade-controls.ts';
 import { MinimizedTrade } from '../trade-panel/minimized-trade.tsx';
+import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { followTrades } from './follow-trades.ts';
 import styles from './inventory-panel.module.css';
 import { type InventoryControls, InventorySection } from './inventory-section.tsx';
+import { OpenTrade } from './open-trade.tsx';
 
-const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { export: 'TradeSection' });
 const NameWarning = lazy(() => import('../trade-panel/name-warning.tsx'), { export: 'NameWarning' });
 
 interface InventoryPanelProps extends InventoryControls {
   readonly profile: Pick<ProfileControls, 'open'>;
   readonly friends: Pick<FriendsControls, 'friends'>;
   readonly trade: TradeControls;
+  readonly wiredChests: WiredChestControls;
   readonly section: string | undefined;
   readonly onChooseSection: (section: string) => void;
   readonly onClose: () => void;
@@ -38,18 +39,12 @@ const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRe
 
 const TRADE_RULES: WindowRules = { ...INVENTORY_RULES, size: [490, 'auto'] };
 
-const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
-
 export const InventoryPanel = (props: InventoryPanelProps) => {
   const readText = useWindowTexts();
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
-  const sides = followSource(props.trade.trade, findSides);
-  const shownSides = () => (section() === 'furniture' ? sides() : undefined);
-  const isTrading = createMemo(() => sides() !== undefined);
+  const { isTrading, sides, wiredTrade } = followTrades(props, section);
   const rules = createMemo(() => (isTrading() ? TRADE_RULES : INVENTORY_RULES));
-  onCleanup(() => {
-    if (props.trade.trade.partnerSide) props.trade.commands.cancel();
-  });
+  const isTradeShown = () => wiredTrade() !== undefined || (section() === 'furniture' && sides() !== undefined);
   return (
     <>
       <Panel title={readText('inventory.title')} rules={rules()} onClose={props.onClose}>
@@ -59,15 +54,15 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
               {(tab) => <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
             </TabBar>
           </fieldset>
-          <LoadedPanel when={shownSides()}>
-            {(shown) => <TradeSection {...props} controls={props.trade} {...shown()} />}
-          </LoadedPanel>
+          <Show when={isTradeShown()}>
+            <OpenTrade {...props} sides={sides()} wiredTrade={wiredTrade()} />
+          </Show>
           <Loading>
-            <Show when={!shownSides()}>
+            <Show when={!isTradeShown()}>
               <InventorySection {...props} section={section()} />
             </Show>
           </Loading>
-          <Show when={sides() && !shownSides()}>
+          <Show when={sides() && !isTradeShown()}>
             <MinimizedTrade
               onContinue={() => props.onChooseSection('furniture')}
               onCancel={props.trade.commands.cancel}

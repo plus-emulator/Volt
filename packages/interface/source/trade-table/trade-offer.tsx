@@ -1,12 +1,11 @@
 import type { TradeSide } from '@volt/world';
-import { createMemo, For, Show } from 'solid-js';
+import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { StackCell } from '../inventory-panel/stack-grid.tsx';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { useWindowTexts } from '../window-texts.tsx';
 import styles from './trade-offer.module.css';
 
 const SLOTS = Array.from({ length: 9 }, (_slot, position) => ({
@@ -15,10 +14,9 @@ const SLOTS = Array.from({ length: 9 }, (_slot, position) => ({
 }));
 
 interface TradeOfferProps {
-  readonly traderName: string;
-  readonly verb: string;
+  readonly title: SolidElement;
   readonly side: TradeSide;
-  readonly isLocked: boolean;
+  readonly children: SolidElement;
   readonly describe: FurnitureDescriber;
   readonly onWithdraw?: ((furnitureId: number) => void) | undefined;
 }
@@ -31,16 +29,13 @@ const CreditCell = (props: Pick<TradeSide, 'credits'>) => (
 );
 
 export const TradeOffer = (props: TradeOfferProps) => {
-  const readText = useWindowTexts();
   const offered = createMemo((): readonly { readonly stack?: FurnitureStack }[] => [
     ...(props.side.credits > 0 ? [{}] : []),
     ...stackFurniture(props.side.furniture).map((stack) => ({ stack })),
   ]);
   return (
     <section class={styles['offer']}>
-      <h3 class={styles['title']}>
-        <b>{props.traderName}</b> {props.verb}
-      </h3>
+      <h3 class={styles['title']}>{props.title}</h3>
       <div class={styles['slots']}>
         <For each={SLOTS}>{(place) => <span class={styles['slot']} style={place} />}</For>
         <div class={styles['furniture']}>
@@ -60,13 +55,7 @@ export const TradeOffer = (props: TradeOfferProps) => {
           </VirtualGrid>
         </div>
       </div>
-      <p class={styles['summary']}>
-        <span class={styles['lock']}>
-          <ArtIcon name={props.isLocked ? 'offer-locked' : 'offer-open'} title={props.isLocked ? 'Accepted' : ''} />
-        </span>
-        <span>{readText('inventory.trading.info.itemcount', { value: props.side.furniture.length })}</span>
-        <span>{readText('inventory.trading.info.creditvalue', { value: props.side.credits })}</span>
-      </p>
+      {props.children}
     </section>
   );
 };

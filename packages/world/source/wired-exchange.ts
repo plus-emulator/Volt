@@ -40,6 +40,8 @@ export interface WiredTradeTerms extends ExchangeTerms {
 
 export interface WiredTrade {
   readonly terms: WiredTradeTerms;
+  readonly hasOpenTerms: boolean;
+  readonly isReplacement: boolean;
   readonly endsAt: number | undefined;
   readonly given: TradeSide;
   readonly received: TradeSide;
