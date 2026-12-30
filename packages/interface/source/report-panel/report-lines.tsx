@@ -1,6 +1,6 @@
 import type { PastSpeech } from '@volt/world';
-import { Show } from 'solid-js';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { createMemo, Show } from 'solid-js';
+import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './chat-report-panel.module.css';
 
 interface RoomHeading {
@@ -16,7 +16,7 @@ interface ReportLinesProps {
   readonly onToggle: (id: number) => void;
 }
 
-const ROW_HEIGHT = 24;
+const LIKELY_ROW_HEIGHT = 24;
 
 const listRows = (speeches: readonly PastSpeech[], roomNames: ReadonlyMap<number, string>): ReportRow[] =>
   speeches.flatMap((speech, position) =>
@@ -29,21 +29,34 @@ const asSpeech = (row: ReportRow): PastSpeech | undefined => ('speaker' in row ?
 
 const nameRoom = (row: ReportRow): string => ('roomName' in row ? row.roomName : '');
 
-export const ReportLines = (props: ReportLinesProps) => (
-  <VirtualGrid entries={listRows(props.lines, props.roomNames)} cellHeight={ROW_HEIGHT}>
-    {(row) => (
-      <Show when={asSpeech(row())} fallback={<h4 class={styles['roomName']}>Room: {nameRoom(row())}</h4>}>
-        {(line) => (
-          <button
-            type="button"
-            class={styles['line']}
-            aria-pressed={props.chosenIds.has(line().id) ? 'true' : 'false'}
-            onClick={() => props.onToggle(line().id)}
-          >
-            {line().speaker.name}: {line().text}
-          </button>
-        )}
-      </Show>
-    )}
-  </VirtualGrid>
-);
+export const ReportLines = (props: ReportLinesProps) => {
+  const rows = createMemo(() => listRows(props.lines, props.roomNames));
+  return (
+    <VirtualList
+      count={rows().length}
+      firstPosition={0}
+      likelyRowHeight={LIKELY_ROW_HEIGHT}
+      isLastRowOwn={false}
+      keyOf={(position) => rows()[position]}
+    >
+      {(position) => (
+        <Show when={rows()[position]}>
+          {(row) => (
+            <Show when={asSpeech(row())} fallback={<h4 class={styles['roomName']}>Room: {nameRoom(row())}</h4>}>
+              {(line) => (
+                <button
+                  type="button"
+                  class={styles['line']}
+                  aria-pressed={props.chosenIds.has(line().id) ? 'true' : 'false'}
+                  onClick={() => props.onToggle(line().id)}
+                >
+                  {line().speaker.name}: {line().text}
+                </button>
+              )}
+            </Show>
+          )}
+        </Show>
+      )}
+    </VirtualList>
+  );
+};

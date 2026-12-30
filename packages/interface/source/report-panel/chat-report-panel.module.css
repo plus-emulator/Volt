@@ -47,18 +47,16 @@
   .line {
     box-sizing: border-box;
     inline-size: 19.1875rem;
-    block-size: 1.5rem;
+    min-block-size: 1.5rem;
     margin-inline-start: 0.5625rem;
-    padding-inline: 0.25rem;
-    overflow: hidden;
+    padding: 0.25rem;
     border: 0;
     border-radius: var(--radius-inner);
     background: var(--chat-report-line);
     color: inherit;
     font: inherit;
     text-align: start;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 
     &[aria-pressed="true"] {
       background: var(--chat-report-chosen);
