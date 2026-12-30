@@ -1,4 +1,5 @@
 import { type Habbicon, type Habbicons, isOwnedHabbicon, listHabbicons } from '@volt/world';
+import type { TextReader } from '../window-texts.tsx';
 
 export interface HabbiconRow {
   readonly key: string;
@@ -28,9 +29,14 @@ const splitRows = ({ key, title, habbicons }: HabbiconSection): readonly Habbico
 
 type ShownHabbicons = Pick<Habbicons, 'recentIds' | 'sets'>;
 
+export interface HabbiconWords {
+  readonly findTitle: (code: string) => string;
+  readonly readText: TextReader;
+}
+
 const listSections = (
   { recentIds, sets = [] }: ShownHabbicons,
-  findTitle: (code: string) => string,
+  { findTitle, readText }: HabbiconWords,
   wanted: string,
 ): readonly HabbiconSection[] => {
   const owned = new Map(
@@ -44,7 +50,7 @@ const listSections = (
   );
   if (wanted !== '') {
     const found = byName.filter(({ id }) => findTitle(String(id)).toLowerCase().includes(wanted));
-    return found.length > 0 ? [{ key: 'search', title: 'Search results', habbicons: found }] : [];
+    return found.length > 0 ? [{ key: 'search', title: readText('habbicon.search.results'), habbicons: found }] : [];
   }
   const recent = recentIds.slice(0, MOST_RECENT).flatMap((id) => owned.get(id) ?? []);
   const collections = sets.map((set) => ({
@@ -53,17 +59,21 @@ const listSections = (
     habbicons: listHabbicons(set).filter(isOwnedHabbicon),
   }));
   return [
-    { key: 'favourites', title: 'Favourites', habbicons: byName.filter(({ state }) => state === 'favourite') },
-    { key: 'recent', title: 'Recently used', habbicons: recent },
+    {
+      key: 'favourites',
+      title: readText('habbicons.favourites.title'),
+      habbicons: byName.filter(({ state }) => state === 'favourite'),
+    },
+    { key: 'recent', title: readText('habbicon.recently.used'), habbicons: recent },
     ...collections,
   ].filter(({ habbicons }) => habbicons.length > 0);
 };
 
 export const listHabbiconRows = (
   habbicons: ShownHabbicons,
-  findTitle: (code: string) => string,
+  words: HabbiconWords,
   wanted: string,
-): readonly HabbiconRow[] => listSections(habbicons, findTitle, wanted).flatMap(splitRows);
+): readonly HabbiconRow[] => listSections(habbicons, words, wanted).flatMap(splitRows);
 
 export const measureRows = (rows: readonly HabbiconRow[]): number =>
   rows.reduce((height, { habbicons }, position) => {
