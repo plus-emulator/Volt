@@ -10,7 +10,7 @@
 
     & > :is(button, span) {
       inline-size: 13.6875rem;
-      block-size: 1.75rem;
+      min-block-size: max(1.75rem, var(--size-control));
     }
   }
 
@@ -29,7 +29,7 @@
       grid-column: 2;
       justify-self: end;
       min-inline-size: 9.0625rem;
-      block-size: 1.75rem;
+      min-block-size: max(1.75rem, var(--size-control));
     }
 
     &[data-styling] {
