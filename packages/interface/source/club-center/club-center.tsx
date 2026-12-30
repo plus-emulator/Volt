@@ -8,6 +8,7 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './club-center.module.css';
 import { PaydayNote } from './payday-note.tsx';
@@ -75,6 +76,8 @@ const ClubBenefits = () => (
   </footer>
 );
 
+const CLUB_RULES: WindowRules = { size: [460, 597], margins: [33, 0, 1] };
+
 export const ClubCenter = (props: ClubCenterProps) => {
   loadPanelArt('club-center');
   const { club, commands } = props.controls.club;
@@ -86,7 +89,7 @@ export const ClubCenter = (props: ClubCenterProps) => {
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
   return (
-    <Panel title="HC Center" onClose={props.onClose}>
+    <Panel title="HC Center" rules={CLUB_RULES} onClose={props.onClose}>
       <div class={styles['center']}>
         <ClubCover
           isMember={isMember()}
