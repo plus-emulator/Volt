@@ -102,6 +102,7 @@ export class FrameAtlas {
   }
 
   changeRoom(): void {
+    if (this.#areas.size === 0) return;
     if (this.#pageCount > MOST_PAGES_KEPT && this.#isRoomSmall()) {
       this.restart(1);
       return;
