@@ -10,7 +10,7 @@ from threading import Thread
 
 OFFICIAL_CLIENT = Path(os.environ.get('OFFICIAL_CLIENT', '/tmp/habbo-official/files'))
 HOTEL_TEXTS = Path(os.environ.get('HOTEL_TEXTS', '/home/user/hotel/assets/gamedata/ExternalTexts.json'))
-SESSION = 'official-layout'
+SESSION = f'official-layout-{os.getpid()}'
 KNOWN_VERSION = '149_classic-js-0e4320313ac1'
 START_CALL = 'Fzr().catch('
 SECURITY_POLICY = "default-src 'none'; script-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; worker-src blob:"
