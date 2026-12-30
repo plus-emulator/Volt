@@ -2,22 +2,25 @@ import type { ChestDisplay } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { CheckField } from '../check-field/check-field.tsx';
+import { type KeyedOption, nameOptions } from '../name-options.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ChestNameFields } from './chest-name-fields.tsx';
 import type { ChestPageProps } from './chest-page-props.ts';
 import styles from './chest-panel.module.css';
 import { PreviewFields } from './preview-fields.tsx';
 import { WiredUpgrade } from './wired-upgrade.tsx';
 
-const LID_MODES: readonly SelectOption<number>[] = [
-  { value: 0, title: 'Open when someone looks inside' },
-  { value: 1, title: 'Always open' },
-  { value: 2, title: 'Always closed' },
-  { value: 3, title: 'As Wired says' },
+const LID_MODES: readonly KeyedOption<number>[] = [
+  { value: 0, title: 'wiredchests.settings.appearance.state.0' },
+  { value: 1, title: 'wiredchests.settings.appearance.state.1' },
+  { value: 2, title: 'wiredchests.settings.appearance.state.2' },
+  { value: 3, title: 'wiredchests.settings.appearance.state.3' },
 ];
 
 export const ChestSettingsForm = (props: ChestPageProps) => {
+  const readText = useWindowTexts();
   const [changes, setChanges] = createSignal<Partial<ChestDisplay>>({});
   const draft = (): ChestDisplay => ({ ...props.settings, ...changes() });
   const change = (wanted: Partial<ChestDisplay>): void => {
@@ -29,18 +32,18 @@ export const ChestSettingsForm = (props: ChestPageProps) => {
     <div class={styles['fields']}>
       <ChestNameFields settings={draft()} onChange={change} />
       <CheckField
-        title="Everyone can look inside"
+        title={readText('wiredchests.settings.access.open')}
         isChecked={draft().canEveryoneOpen}
         onChange={(canEveryoneOpen) => change({ canEveryoneOpen })}
       />
       <CheckField
-        title="Everyone can donate"
+        title={readText('wiredchests.settings.access.donate')}
         isChecked={draft().canEveryoneDonate}
         onChange={(canEveryoneDonate) => change({ canEveryoneDonate })}
       />
       <SelectField
-        title="The lid is"
-        options={LID_MODES}
+        title={readText('wiredchests.settings.appearance.state')}
+        options={nameOptions(LID_MODES, readText)}
         value={draft().lidMode}
         onChange={(lidMode) => change({ lidMode })}
       />

@@ -12,6 +12,8 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
 const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['variable_overview', 'variables'],
   ['inspection', 'inspection'],
+  ['chests', 'chests'],
+  ['settings', 'settings'],
 ]);
 
 const BUBBLE_CHOICES: ReadonlyMap<string, (isHidden: boolean) => boolean> = new Map<

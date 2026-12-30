@@ -1,0 +1,56 @@
+@layer components {
+  .credits {
+    position: relative;
+    flex: 1 0 auto;
+    box-sizing: border-box;
+    inline-size: 20.25rem;
+    block-size: 16.4375rem;
+    max-inline-size: 100%;
+    margin-inline: 2.8125rem auto;
+    padding-block-start: 1.0625rem;
+
+    @media (width < 48rem) {
+      margin-inline: auto;
+    }
+  }
+
+  .balance {
+    position: absolute;
+    inset: 5.3125rem auto auto 0.5625rem;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    inline-size: 3.375rem;
+    margin: 0;
+    padding-block-start: 0.5625rem;
+    line-height: 0.8125rem;
+  }
+
+  .label {
+    margin-inline-end: 0.3125rem;
+    font-size: 0.6875rem;
+  }
+
+  .amount {
+    display: flex;
+    align-items: end;
+    gap: 0.1875rem;
+    margin-block-start: 0.0625rem;
+    padding-inline-start: 0.125rem;
+  }
+
+  .withdraw {
+    --withdraw-gap: 0.3125rem;
+    --withdraw-input: 1.6875rem;
+
+    position: absolute;
+    inset: 2.1875rem auto auto 10rem;
+
+    @media (pointer: coarse) {
+      --withdraw-gap: 0.125rem;
+      --withdraw-input: 2.5rem;
+
+      inset: 1.5rem auto auto 9.75rem;
+    }
+  }
+}

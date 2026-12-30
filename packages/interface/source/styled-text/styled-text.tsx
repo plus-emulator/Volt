@@ -8,7 +8,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 interface StyledTextProps {
   readonly name: WindowTextKey;
   readonly values?: Readonly<Record<string, string | number>>;
-  readonly onFollow?: () => void;
+  readonly onFollow?: (link: string) => void;
 }
 
 export const StyledText = (props: StyledTextProps) => {
@@ -18,8 +18,8 @@ export const StyledText = (props: StyledTextProps) => {
       {({ isBold, link, text }) => {
         const filled = () => fillText(text, props.values ?? {});
         return (
-          <Show when={link ? props.onFollow : undefined} fallback={isBold ? <b>{filled()}</b> : filled()}>
-            {(follow) => <LinkButton onPress={follow()}>{filled()}</LinkButton>}
+          <Show when={props.onFollow && link} fallback={isBold ? <b>{filled()}</b> : filled()}>
+            {(followed) => <LinkButton onPress={() => props.onFollow?.(followed())}>{filled()}</LinkButton>}
           </Show>
         );
       }}

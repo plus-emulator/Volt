@@ -1,46 +1,45 @@
 import { createSignal, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { readPlainText } from '../read-plain-text.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './chest-footer.module.css';
 import type { ChestPageProps } from './chest-page-props.ts';
-import styles from './chest-panel.module.css';
-
-const UNLOCK_WARNING =
-  'Wired and everyone who may change Wired can then use what is inside. Leave it locked if you do not use it with Wired.';
-const LOCK_WARNING = 'Only the owner of this chest can unlock it again.';
 
 export const ChestLock = (props: ChestPageProps) => {
+  const readText = useWindowTexts();
   const [isAsking, setIsAsking] = createSignal(false);
-  const title = () => (props.settings.isLocked ? 'Unlock' : 'Lock');
-  const needsQuestion = () => props.settings.isLocked || !props.rights.canManage;
+  const readQuestion = (part: 'desc' | 'title'): string =>
+    readPlainText(readText(`wiredchests.${props.settings.isLocked ? 'unlock' : 'lock'}.confirm.${part}`));
   const change = (safety: { readonly isLocked?: boolean; readonly isLockedOnLeaving?: boolean }): void => {
     const { capacity, isLocked, isLockedOnLeaving } = props.settings;
     props.controls.commands.changeSafety(props.chest.furnitureId, { capacity, isLocked, isLockedOnLeaving, ...safety });
   };
   const toggle = (): void => {
-    if (needsQuestion()) setIsAsking(true);
+    if (props.settings.isLocked || !props.rights.canManage) setIsAsking(true);
     else change({ isLocked: true });
   };
   return (
-    <div class={styles['lock']}>
-      <span class={styles['name']}>{props.settings.isLocked ? 'Locked for Wired' : 'Open for Wired'}</span>
-      <Show when={props.rights.canLock}>
-        <PushButton onPress={toggle}>{title()}</PushButton>
-      </Show>
+    <div class={[styles['options'], styles['locking']]}>
+      <CheckField
+        title={readText('wiredchests.lock_chest')}
+        isChecked={props.settings.isLocked}
+        isDisabled={!props.rights.canLock}
+        onChange={toggle}
+      />
+      <CheckField
+        title={readText('wiredchests.auto_lock_chest')}
+        isChecked={props.settings.isLockedOnLeaving}
+        isDisabled={!props.rights.canManage}
+        onChange={(isLockedOnLeaving) => change({ isLockedOnLeaving })}
+      />
       <Show when={isAsking()}>
         <ConfirmationCard
-          question={`${title()} this chest?`}
-          consequence={props.settings.isLocked ? UNLOCK_WARNING : LOCK_WARNING}
-          confirmTitle={title()}
+          question={readQuestion('title')}
+          consequence={readQuestion('desc')}
+          confirmTitle={readText('generic.ok')}
           onConfirm={() => change({ isLocked: !props.settings.isLocked })}
           onClose={() => setIsAsking(false)}
-        />
-      </Show>
-      <Show when={props.rights.canManage}>
-        <CheckField
-          title="Lock it when I leave the room"
-          isChecked={props.settings.isLockedOnLeaving}
-          onChange={(isLockedOnLeaving) => change({ isLockedOnLeaving })}
         />
       </Show>
     </div>

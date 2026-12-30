@@ -31,5 +31,6 @@ export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export { SIGNS_ART } from './signs.ts';
 export { STAFF_ART } from './staff.ts';
+export { WIRED_CHEST_ART } from './wired-chests.ts';
 export { WIRED_TRADE_ART } from './wired-trade.ts';
 export { WIRED_ART } from './wired.ts';

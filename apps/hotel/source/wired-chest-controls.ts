@@ -14,6 +14,7 @@ export const createWiredChestControls = ({
   commands: session.wired.tools.chests,
   trading: session.wired.tools.trade,
   building: stage.building,
+  links: stage.links,
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,
   loadCreditTypeIds: async () => {
     const { floor } = await artSources.names;

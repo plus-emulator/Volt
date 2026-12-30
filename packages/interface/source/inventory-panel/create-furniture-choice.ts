@@ -62,6 +62,7 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
     selectedStack,
     setQuery,
     setSearchText,
+    stackCount: () => stacks().length,
     typeOptions,
   };
 };

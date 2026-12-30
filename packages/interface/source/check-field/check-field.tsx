@@ -14,7 +14,10 @@ export const CheckField = (props: CheckFieldProps) => (
       type="checkbox"
       checked={props.isChecked}
       disabled={props.isDisabled}
-      onChange={(event) => props.onChange(event.currentTarget.checked)}
+      onChange={({ currentTarget }) => {
+        props.onChange(currentTarget.checked);
+        currentTarget.checked = props.isChecked;
+      }}
     />
     {props.title}
   </label>

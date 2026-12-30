@@ -1,50 +1,67 @@
-import { findFurnitureType, type FurnitureType, type Inventory } from '@volt/world';
-import { createSignal, Loading, Show } from 'solid-js';
+import type { FurnitureType, Inventory } from '@volt/world';
+import { Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import type { FurnitureStack } from '../stack-furniture.ts';
-import styles from './chest-panel.module.css';
+import { createFurnitureChoice } from '../inventory-panel/create-furniture-choice.ts';
+import { StackCell } from '../inventory-panel/stack-grid.tsx';
+import { SearchRow } from '../search-row/search-row.tsx';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { ChosenStack } from './chosen-stack.tsx';
+import styles from './stored-furniture.module.css';
 
 interface StoredFurnitureProps {
   readonly stored: Inventory;
-  readonly building: Pick<BuildingControls, 'loadDescriber' | 'loadDescriptions'>;
+  readonly building: Pick<BuildingControls, 'loadDescriber' | 'loadDescriptions' | 'loadFurniturePainter'>;
   readonly canWithdraw: boolean;
   readonly onWithdraw: (type: FurnitureType, amount: number) => void;
 }
 
+const FEWEST_SEARCHED = 31;
+const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 57 : 45;
+
 const requestNothing = (): void => undefined;
 
 export const StoredFurniture = (props: StoredFurnitureProps) => {
-  const [wanted, setWanted] = createSignal(1);
-  const withdraw = ({ furniture, top }: FurnitureStack): void => {
-    if (props.canWithdraw) props.onWithdraw(findFurnitureType(top), Math.min(wanted(), furniture.length));
-  };
+  const readText = useWindowTexts();
+  const { describer, foundStacks, select, selectedStack, setSearchText, stackCount } = createFurnitureChoice({
+    building: {
+      inventory: props.stored,
+      loadDescriber: props.building.loadDescriber,
+      loadDescriptions: props.building.loadDescriptions,
+      requestInventory: requestNothing,
+    },
+  });
   return (
-    <Loading fallback={<p class={styles['text']}>Loading the furniture…</p>}>
-      <FurnitureBrowser
-        building={{
-          inventory: props.stored,
-          loadDescriber: props.building.loadDescriber,
-          loadDescriptions: props.building.loadDescriptions,
-          requestInventory: requestNothing,
-        }}
-        onChoose={withdraw}
-      >
-        {(stack) => (
-          <Show when={props.canWithdraw}>
-            <NumberField
-              title="How many"
-              least={1}
-              most={stack().furniture.length}
-              value={Math.min(wanted(), stack().furniture.length)}
-              onChange={setWanted}
-            />
-            <PushButton onPress={() => withdraw(stack())}>Take out</PushButton>
-          </Show>
-        )}
-      </FurnitureBrowser>
-    </Loading>
+    <div class={styles['contents']}>
+      <div class={styles['stored']}>
+        <Show when={stackCount() >= FEWEST_SEARCHED}>
+          <SearchRow label={readText('catalog.search')} onSearch={setSearchText} />
+        </Show>
+        <Show
+          when={foundStacks().length > 0}
+          fallback={<p class={styles['notice']}>{readText('wiredchests.furni_chest.no_items')}</p>}
+        >
+          <VirtualGrid entries={foundStacks()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
+            {(stack) => (
+              <span class={styles['cell']}>
+                <StackCell
+                  stack={stack()}
+                  selectedKey={selectedStack()?.key}
+                  describe={describer()}
+                  onSelect={select}
+                />
+              </span>
+            )}
+          </VirtualGrid>
+        </Show>
+      </div>
+      <ChosenStack
+        stack={selectedStack()}
+        describe={describer()}
+        loadFurniturePainter={props.building.loadFurniturePainter}
+        canWithdraw={props.canWithdraw}
+        onWithdraw={props.onWithdraw}
+      />
+    </div>
   );
 };

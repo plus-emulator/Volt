@@ -6,4 +6,5 @@ export interface ChestPageProps {
   readonly chest: OpenChest;
   readonly settings: ChestSettings;
   readonly rights: ChestRights;
+  readonly canInspect: boolean;
 }

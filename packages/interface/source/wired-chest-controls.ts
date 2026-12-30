@@ -13,6 +13,7 @@ import type {
 } from '@volt/world';
 import type { BuildingControls } from './building-controls.ts';
 import type { FurnitureFinder } from './contents-controls.ts';
+import type { LinkControls } from './link-controls.ts';
 
 interface WiredChestCommands {
   readonly close: () => void;
@@ -49,6 +50,7 @@ export interface WiredChestControls {
   readonly player: Player;
   readonly purse: Purse;
   readonly building: BuildingControls;
+  readonly links: LinkControls;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadCreditTypeIds: () => Promise<ReadonlySet<number>>;
 }

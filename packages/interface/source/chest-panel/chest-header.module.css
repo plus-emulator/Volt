@@ -1,0 +1,41 @@
+@layer components {
+  .header {
+    flex: none;
+    display: flex;
+    gap: 0.3125rem;
+    box-sizing: border-box;
+    min-block-size: 3.1875rem;
+    margin-inline: 0.0625rem;
+    padding: 0.4375rem 0.5625rem;
+    border-block-end: 0.0625rem solid #c0c0c0;
+    background: #dadada;
+  }
+
+  .description {
+    flex: 1;
+    max-block-size: 3.25rem;
+    margin: 0;
+    padding: 0.3125rem 0.125rem 0;
+    font-weight: bold;
+    line-height: 0.8125rem;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    opacity: 0.6;
+  }
+
+  .buttons {
+    flex: none;
+    display: flex;
+    align-self: start;
+    gap: 0.3125rem;
+
+    @media not (pointer: coarse) {
+      --size-control: 1.5rem;
+    }
+
+    & > button {
+      inline-size: var(--size-control);
+      padding: 0.125rem 0 0;
+    }
+  }
+}

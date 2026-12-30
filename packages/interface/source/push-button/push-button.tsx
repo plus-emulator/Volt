@@ -4,7 +4,7 @@ import styles from './push-button.module.css';
 interface PushButtonProps {
   readonly children: SolidElement;
   readonly label?: string;
-  readonly isDisabled?: boolean;
+  readonly isDisabled?: boolean | undefined;
   readonly isPressed?: boolean;
   readonly isMainAction?: boolean;
   readonly onPress: () => void;
