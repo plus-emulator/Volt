@@ -29,12 +29,7 @@
     min-block-size: calc(var(--alert-answer-top) + max(var(--alert-answer-height), var(--size-control)) + 0.5rem);
     inline-size: calc(var(--alert-text-width) + 2 * var(--alert-text-start));
     padding: var(--alert-text-top) var(--alert-text-start) 0;
-    font-size: var(--font-size-small);
-    line-height: 0.625rem;
-
-    @media (pointer: coarse) {
-      line-height: 1.2;
-    }
+    font: var(--font-card);
   }
 
   .text {
@@ -64,7 +59,7 @@
 
     & > button {
       inline-size: 3.75rem;
-      font-size: var(--font-size-body);
+      font: var(--font-size-body) var(--font-interface);
 
       @media not (pointer: coarse) {
         block-size: var(--alert-answer-height);
