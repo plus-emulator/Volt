@@ -6,16 +6,9 @@ import {
   encodeMessagePlayer,
   encodeMutePlayerInHotel,
 } from '@volt/protocol';
-import type { Sanction } from '@volt/world';
+import type { Sanction, SanctionOrder } from '@volt/world';
 
-const NO_TOPIC = 0;
 const MINUTES_PER_DAY = 1440;
-
-interface SanctionOrder {
-  readonly accountId: number;
-  readonly text: string;
-  readonly topicId: number;
-}
 
 type SanctionEncoder = (order: SanctionOrder) => Uint8Array<ArrayBuffer>;
 
@@ -42,5 +35,5 @@ const SANCTION_ENCODERS: Readonly<Record<Sanction, SanctionEncoder>> = {
   lockTradingFor365Days: lockTradingFor(365),
 };
 
-export const encodeSanction = (sanction: Sanction, accountId: number, text: string): Uint8Array<ArrayBuffer> =>
-  SANCTION_ENCODERS[sanction]({ accountId, text, topicId: NO_TOPIC });
+export const encodeSanction = (order: SanctionOrder): Uint8Array<ArrayBuffer> =>
+  SANCTION_ENCODERS[order.sanction](order);

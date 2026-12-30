@@ -6,13 +6,19 @@
     font-size: var(--font-size-tools);
   }
 
+  .topic,
   .type,
   .info,
   .text,
+  .default,
   .custom {
     position: absolute;
     inset-inline-start: 1.25rem;
     inline-size: 20rem;
+  }
+
+  .topic {
+    inset-block-start: 0.9375rem;
   }
 
   .type {
@@ -32,18 +38,31 @@
       box-sizing: border-box;
       inline-size: 100%;
       block-size: 100%;
+      border: 0.0625rem solid var(--color-text-on-field);
+      border-image: none;
+      border-radius: 0;
+      background: transparent;
       resize: none;
     }
+  }
+
+  .default {
+    inset-block-start: 10.3125rem;
+    display: grid;
+    grid-template-columns: 6.25rem auto;
+    gap: 0.3125rem;
+    align-items: center;
   }
 
   .custom {
     inset-block-start: 12.8125rem;
     inline-size: 6.25rem;
+  }
 
-    & > button {
-      inline-size: 100%;
-      min-block-size: 1.3125rem;
-    }
+  .default > button,
+  .custom > button {
+    inline-size: 6.25rem;
+    min-block-size: 1.3125rem;
   }
 
   @media (pointer: coarse) {
@@ -56,14 +75,17 @@
       padding: 1rem 1.25rem;
     }
 
+    .topic,
     .type,
     .info,
     .text,
+    .default,
     .custom {
       position: static;
       inline-size: auto;
     }
 
+    .default > button,
     .custom > button {
       inline-size: auto;
       min-block-size: var(--size-control);

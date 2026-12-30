@@ -1,5 +1,6 @@
 import type { Sanction } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { createMemo, createSignal } from 'solid-js';
+import { describeTopic } from '../describe-topic.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -28,62 +29,71 @@ const BAN = { permission: 'moderation.ban.soft', canReachOffline: false, isTextR
 const TRADE_LOCK = { permission: 'moderation.trade_lock', canReachOffline: true, isTextRequired: true };
 
 const SANCTION_CHOICES: readonly SanctionChoice[] = [
-  {
-    value: 'message',
-    title: 'Send a message',
-    permission: 'moderation.alert',
-    canReachOffline: false,
-    isTextRequired: true,
-  },
-  {
-    value: 'caution',
-    title: 'Caution',
-    permission: 'moderation.caution',
-    canReachOffline: false,
-    isTextRequired: true,
-  },
-  {
-    value: 'mute',
-    title: 'Mute for an hour',
-    permission: 'moderation.mute',
-    canReachOffline: false,
-    isTextRequired: false,
-  },
-  {
-    value: 'kick',
-    title: 'Kick out of the room',
-    permission: 'moderation.kick',
-    canReachOffline: false,
-    isTextRequired: false,
-  },
-  { ...BAN, value: 'banFor18Hours', title: 'Ban for 18 hours' },
-  { ...BAN, value: 'banFor7Days', title: 'Ban for 7 days' },
-  { ...BAN, value: 'banFor30Days', title: 'Ban for 30 days' },
-  { ...BAN, value: 'banForever', title: 'Ban for good' },
-  { ...TRADE_LOCK, value: 'lockTradingFor7Days', title: 'Lock trading for 7 days' },
+  { value: 'caution', title: 'Alert', permission: 'moderation.caution', canReachOffline: false, isTextRequired: true },
+  { value: 'mute', title: 'Mute 1h', permission: 'moderation.mute', canReachOffline: false, isTextRequired: false },
+  { ...BAN, value: 'banFor18Hours', title: 'Ban 18h' },
+  { ...BAN, value: 'banFor7Days', title: 'Ban 7 days' },
+  { ...BAN, value: 'banFor30Days', title: 'Ban 30 days (step 1)' },
+  { ...BAN, value: 'banForever', title: 'Ban 100 years' },
+  { value: 'kick', title: 'Kick', permission: 'moderation.kick', canReachOffline: false, isTextRequired: false },
+  { ...TRADE_LOCK, value: 'lockTradingFor7Days', title: 'Lock trade 1 week' },
   { ...TRADE_LOCK, value: 'lockTradingFor365Days', title: 'Lock trading for a year' },
+  { value: 'message', title: 'Message', permission: 'moderation.alert', canReachOffline: false, isTextRequired: true },
 ];
+
+const NO_TOPIC = 0;
+
+interface TopicFieldProps extends StaffPageProps {
+  readonly topicId: number;
+  readonly onChange: (topicId: number) => void;
+}
+
+const TopicField = (props: TopicFieldProps) => {
+  const { safety } = props.controls;
+  const texts = createMemo(() => safety.loadTopicTexts());
+  const topics = () =>
+    safety.reports.topicGroups
+      .flatMap((group) => group.topics)
+      .map(({ id }) => ({ value: id, title: describeTopic(id, safety.reports.topicGroups, texts()) }));
+  return (
+    <span class={styles['topic']}>
+      <SelectField
+        title="CFH topic:"
+        isTitleHidden
+        look="boxed"
+        options={topics()}
+        value={props.topicId}
+        onChange={props.onChange}
+      />
+    </span>
+  );
+};
+
+const canSanction = (chosen: SanctionChoice | undefined, isOnline: boolean, text: string): boolean => {
+  if (!chosen || (!isOnline && !chosen.canReachOffline)) return false;
+  return !chosen.isTextRequired || text.trim() !== '';
+};
 
 export const SanctionWindow = (props: SanctionWindowProps) => {
   const { commands, desk, windows } = props.controls.staff;
   const record = followStaffAnswer(desk, 'player', props.id).playerRecord;
-  const [sanction, setSanction] = createSignal<Sanction>('message');
+  const [topicId, setTopicId] = createSignal(NO_TOPIC);
+  const [sanction, setSanction] = createSignal<Sanction | ''>('');
   const [text, setText] = createSignal('');
   const choices = () => SANCTION_CHOICES.filter(({ permission }) => props.controls.player.permissions.has(permission));
   const choice = () => choices().find(({ value }) => value === sanction());
-  const canPunish = (): boolean => {
-    const chosen = choice();
-    if (!chosen || (!record()?.isOnline && !chosen.canReachOffline)) return false;
-    return !chosen.isTextRequired || text().trim() !== '';
-  };
+  const canPunish = () => topicId() !== NO_TOPIC && canSanction(choice(), record()?.isOnline ?? false, text());
   const close = (): void => windows.closeWindow('sanction', props.id);
   const punish = (): void => {
-    commands.punish(props.id, sanction(), text().trim());
+    const chosen = choice();
+    if (!chosen) return;
+    commands.punish({ accountId: props.id, sanction: chosen.value, text: text().trim(), topicId: topicId() });
     close();
   };
   return (
     <Panel title={`Mod action on: ${record()?.name ?? ''}`} frame="blue" rules={SANCTION_RULES} onClose={close}>
       <div class={styles['sanction']}>
+        <TopicField {...props} topicId={topicId()} onChange={setTopicId} />
         <span class={styles['type']}>
           <SelectField
             title="Sanction type:"
@@ -94,12 +104,16 @@ export const SanctionWindow = (props: SanctionWindowProps) => {
             onChange={setSanction}
           />
         </span>
-        <Show when={choice()?.isTextRequired}>
-          <span class={styles['info']}>Optional message to user, overrides default text:</span>
-          <span class={styles['text']}>
-            <LongTextField label="Message" text={text()} longestText={LONGEST_TEXT} onInput={setText} />
-          </span>
-        </Show>
+        <span class={styles['info']}>Optional message to user, overrides default text:</span>
+        <span class={styles['text']}>
+          <LongTextField label="Message" text={text()} longestText={LONGEST_TEXT} onInput={setText} />
+        </span>
+        <span class={styles['default']}>
+          <PushButton isDisabled onPress={close}>
+            Default sanction
+          </PushButton>
+          (not available)
+        </span>
         <span class={styles['custom']}>
           <PushButton isDisabled={!canPunish()} onPress={punish}>
             Custom sanction

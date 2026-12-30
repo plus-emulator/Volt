@@ -11,7 +11,7 @@ import {
   encodeRequestRoomChat,
   encodeTakeReports,
 } from '@volt/protocol';
-import type { ReportVerdict, RoomClosing, Sanction } from '@volt/world';
+import type { ReportVerdict, RoomClosing, SanctionOrder } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { encodeSanction } from './sanction-packets.ts';
 
@@ -62,9 +62,9 @@ export class StaffCommands {
     this.#send(encodeCloseReports({ verdict: VERDICT_NUMBERS[verdict], reportIds: [reportId] }));
   };
 
-  readonly punish = (accountId: number, sanction: Sanction, text: string): void => {
-    this.#send(encodeSanction(sanction, accountId, text));
-    this.#send(encodeInspectPlayer({ accountId }));
+  readonly punish = (order: SanctionOrder): void => {
+    this.#send(encodeSanction(order));
+    this.#send(encodeInspectPlayer({ accountId: order.accountId }));
   };
 
   readonly addressRoom = (tone: keyof typeof ROOM_TONES, text: string): void => {

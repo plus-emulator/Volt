@@ -220,6 +220,7 @@ export {
   type RoomClosing,
   type RoomRecord,
   type Sanction,
+  type SanctionOrder,
   StaffDesk,
   type StaffAnswer,
   type StaffReport,

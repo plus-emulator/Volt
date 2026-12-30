@@ -19,7 +19,7 @@ export const MessageWindow = (props: MessageWindowProps) => {
   const record = followStaffAnswer(desk, 'player', props.id).playerRecord;
   const close = (): void => windows.closeWindow('message', props.id);
   const send = (): void => {
-    commands.punish(props.id, 'message', text().trim());
+    commands.punish({ accountId: props.id, sanction: 'message', text: text().trim(), topicId: 0 });
     close();
   };
   return (

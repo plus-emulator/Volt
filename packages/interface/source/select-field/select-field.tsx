@@ -34,7 +34,7 @@ export const SelectField = <Value extends string | number>(props: SelectFieldPro
       >
         <Show when={hasUnlistedValue()}>
           <option selected disabled>
-            Choose one
+            {props.title}
           </option>
         </Show>
         <For each={props.options} keyed={({ value }) => value}>

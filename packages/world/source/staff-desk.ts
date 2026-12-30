@@ -68,6 +68,13 @@ export type Sanction =
   | 'lockTradingFor7Days'
   | 'lockTradingFor365Days';
 
+export interface SanctionOrder {
+  readonly accountId: number;
+  readonly sanction: Sanction;
+  readonly text: string;
+  readonly topicId: number;
+}
+
 export interface RoomClosing {
   readonly isLocking: boolean;
   readonly isRenaming: boolean;
