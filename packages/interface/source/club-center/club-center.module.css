@@ -13,7 +13,7 @@
     max-inline-size: 100%;
     max-block-size: 35.9375rem;
     padding-block: 0.0625rem 1rem;
-    overflow-y: auto;
+    overflow: hidden auto;
     color: var(--color-text-on-field);
 
     & h3,
