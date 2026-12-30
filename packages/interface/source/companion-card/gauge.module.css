@@ -19,6 +19,7 @@
 
   .title {
     display: block;
+    padding-block-start: 0.125rem;
     line-height: 0.8125rem;
     text-align: center;
     white-space: nowrap;

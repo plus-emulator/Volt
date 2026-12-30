@@ -1,6 +1,7 @@
 @layer components {
   .facts {
     display: grid;
+    margin-block-start: -0.0625rem;
     line-height: 0.8125rem;
     text-align: center;
 
@@ -13,6 +14,7 @@
     display: grid;
     grid-template-columns: 5rem 1fr;
     block-size: 5.1875rem;
+    margin-block-start: -0.0625rem;
 
     @media (height < 30rem) {
       block-size: 4.375rem;
