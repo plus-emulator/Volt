@@ -21,6 +21,16 @@
     font-size: 0.6875rem;
     image-rendering: pixelated;
 
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        inset: -0.4375rem 0;
+        content: "";
+      }
+    }
+
     &:hover {
       border-image: var(--art-tab-hovered);
     }

@@ -10,6 +10,16 @@
     &:hover {
       text-decoration: underline;
     }
+
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        inset: -0.3125rem 0;
+        content: "";
+      }
+    }
   }
 
   .icon {

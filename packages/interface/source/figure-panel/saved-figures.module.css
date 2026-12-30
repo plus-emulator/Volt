@@ -55,37 +55,6 @@
     position: relative;
   }
 
-  @media (pointer: coarse) {
-    .slots {
-      grid-template-columns: repeat(auto-fill, 5.75rem);
-      grid-auto-rows: 5.75rem;
-      inline-size: auto;
-      margin-inline-end: 0.9375rem;
-    }
-
-    .keep,
-    .wear {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-    }
-
-    .keep {
-      inset-block-start: 0;
-      inset-inline-start: 0;
-    }
-
-    .wear {
-      inset-block-start: 2.875rem;
-      inset-inline-start: 0;
-    }
-
-    .picture {
-      inset-inline-start: 3rem;
-      inline-size: 2.5rem;
-      block-size: 5.25rem;
-    }
-  }
-
   .keep,
   .wear,
   .picture {
@@ -138,6 +107,37 @@
     & img {
       max-inline-size: 100%;
       max-block-size: 100%;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .slots {
+      grid-template-columns: repeat(auto-fill, 5.75rem);
+      grid-auto-rows: 5.75rem;
+      inline-size: auto;
+      margin-inline-end: 0.9375rem;
+    }
+
+    .keep,
+    .wear {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+
+    .keep {
+      inset-block-start: 0;
+      inset-inline-start: 0;
+    }
+
+    .wear {
+      inset-block-start: 2.875rem;
+      inset-inline-start: 0;
+    }
+
+    .picture {
+      inset-inline-start: 3rem;
+      inline-size: 2.5rem;
+      block-size: 5.25rem;
     }
   }
 }
