@@ -31,13 +31,15 @@ export const TalentSection = (props: SectionProps) => {
   const hasLevels = () => [...tracks().values()].some((listed) => listed.length > 0);
   onSettled(commands.requestTalentTracks);
   return (
-    <SectionWindow title={text('widget.memenu.talents')} rules={TALENT_RULES} onClose={props.onClose}>
+    <SectionWindow
+      title={text(`talent.track.${trackName()}.frame.title`)}
+      frame="modal"
+      rules={TALENT_RULES}
+      onClose={props.onClose}
+    >
       <Show when={hasLevels()} fallback={<p>There are no talent tracks now.</p>}>
         <div class={styles['talents']} style={{ '--progress': measureProgress(levels()) }}>
-          <header class={styles['heading']}>
-            <small>{text(`talent.track.${trackName()}.frame.subtitle`)}</small>
-            <strong>{text(`talent.track.${trackName()}.frame.title`)}</strong>
-          </header>
+          <small class={styles['subtitle']}>{text(`talent.track.${trackName()}.frame.subtitle`)}</small>
           <div class={styles['tracks']}>
             <For each={TRACKS}>
               {({ letter, name }) => (

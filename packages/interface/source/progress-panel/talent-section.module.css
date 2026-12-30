@@ -6,27 +6,16 @@
 
     position: relative;
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     margin: -0.5rem;
     text-shadow: 0 0.0625rem 0 var(--color-talent-etching);
   }
 
-  .heading {
-    display: grid;
-    padding: 0.25rem 1.125rem 0.5rem;
-    background: var(--color-bar-edge);
-    color: var(--color-text-on-dark);
+  .subtitle {
+    position: absolute;
+    inset: 0.25rem auto auto 1.125rem;
+    font-size: 0.625rem;
     font-weight: bold;
-    text-shadow: none;
-
-    & small {
-      font-size: 0.625rem;
-    }
-
-    & strong {
-      font-size: 1.5rem;
-      line-height: 1.875rem;
-    }
   }
 
   .tracks {

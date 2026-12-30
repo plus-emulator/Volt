@@ -64,6 +64,5 @@ export const PROGRESS_TEXT_KEYS = [
   'talent.track.helper.frame.subtitle',
   'talent.track.helper.frame.title',
   'talent.track.helper.progress.title',
-  'widget.memenu.talents',
   'wiredrewards.desc_default',
 ] as const;
