@@ -1,7 +1,7 @@
 import { createSignal, Show, untrack } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './lesson-page.module.css';
 
 interface Lesson {
@@ -72,15 +72,19 @@ export const LessonPage = (props: { readonly onReturn: () => void }) => {
   const [lessonNumber, setLessonNumber] = createSignal(0);
   const lesson = () => LESSONS[lessonNumber()] ?? WALKING;
   return (
-    <>
+    <div class={styles['lessons']}>
       <div class={styles['stage']}>
         <Show when={lesson()} keyed>
           {(shown) => <LessonFilm lesson={shown} />}
         </Show>
       </div>
       <p class={styles['text']}>{lesson().text}</p>
-      <PageTurner pageNumber={lessonNumber()} pageCount={LESSONS.length} onTurn={setLessonNumber} />
-      <PushButton onPress={props.onReturn}>Back</PushButton>
-    </>
+      <div class={styles['turner']}>
+        <PageTurner pageNumber={lessonNumber()} pageCount={LESSONS.length} onTurn={setLessonNumber} />
+      </div>
+      <div class={styles['back']}>
+        <LinkButton onPress={props.onReturn}>Back</LinkButton>
+      </div>
+    </div>
   );
 };

@@ -1,9 +1,23 @@
 @layer components {
+  .lessons {
+    display: grid;
+    grid-template: 1fr / 1fr;
+    align-items: start;
+    justify-items: start;
+    margin: -6.5rem -0.75rem -0.5rem;
+
+    & > * {
+      grid-area: 1 / 1;
+      max-inline-size: 100%;
+    }
+  }
+
   .stage {
     display: grid;
-    flex: 1;
     place-items: center;
-    min-block-size: 10.5rem;
+    inline-size: 15.625rem;
+    block-size: 10.375rem;
+    margin: 5rem 0 0 4.875rem;
   }
 
   .film {
@@ -12,8 +26,29 @@
   }
 
   .text {
-    min-block-size: 3.5rem;
+    box-sizing: border-box;
+    inline-size: 21.4375rem;
+    margin: 0;
+    padding: 16.8125rem 0 0 3.9375rem;
+    color: var(--color-blue-team);
+    font-size: var(--font-size-title);
+    font-weight: bold;
     text-align: center;
+  }
+
+  .turner {
+    justify-self: stretch;
+    margin: 14.9375rem 0.625rem 0;
+  }
+
+  .back {
+    display: grid;
+    margin: 20.25rem 0 0 1.125rem;
+    color: var(--color-blue-team);
+
+    & > button {
+      min-block-size: 1.125rem;
+    }
   }
 
   @keyframes play-film {
