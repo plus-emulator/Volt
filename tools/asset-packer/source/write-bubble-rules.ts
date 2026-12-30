@@ -70,7 +70,7 @@ const describeText = ({ measures, textColor }: BubbleStyle): Declarations => {
   const [left = 0, top = 0, right = 0, bottom = 0] = measures('textFieldMargins');
   const [fontSize = 0] = measures('fontSize');
   return {
-    padding: writePixels(top + TEXT_INSET, right - TEXT_INSET, bottom - TEXT_OUTSET, left + TEXT_INSET),
+    padding: writePixels(top + TEXT_INSET, right, bottom - TEXT_OUTSET, left + TEXT_INSET),
     color: textColor,
     'font-size': `calc(${fontSize / PIXELS_PER_REM}rem*var(--text-scale))`,
   };
