@@ -48,7 +48,7 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
       <PanelBody>
         <Show when={status() !== 'adopted'}>
           <div class={styles['stage']}>
-            <ProductStage product={dragon()} groupLook={undefined} openPreview={props.openPreview} />
+            <ProductStage canTurn product={dragon()} groupLook={undefined} openPreview={props.openPreview} />
           </div>
         </Show>
         <p>{STATUS_TEXTS[status()]}</p>

@@ -37,7 +37,12 @@ export const OfferPreview = (props: OfferPreviewProps) => {
         fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
       >
         {(product) => (
-          <ProductStage product={product()} groupLook={props.groupLook} openPreview={props.controls.openPreview} />
+          <ProductStage
+            canTurn
+            product={product()}
+            groupLook={props.groupLook}
+            openPreview={props.controls.openPreview}
+          />
         )}
       </Show>
       <div class={styles['description']}>

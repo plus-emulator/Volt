@@ -6,7 +6,7 @@
   @container (width >= 28rem) {
     .plate {
       position: absolute;
-      inset: 2.25rem auto auto 7.4375rem;
+      inset: 0.25rem auto auto 7.4375rem;
       display: grid;
       grid-auto-rows: 0.4375rem;
       place-content: end center;

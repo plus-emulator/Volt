@@ -52,6 +52,7 @@ export const FurnitureDetails = (props: FurnitureDetailsProps) => (
             <ProductStage
               product={{ ...props.stack.top, variant: props.stack.top.state }}
               groupLook={props.stack.top.groupLook}
+              canTurn={false}
               openPreview={openPreview()}
             />
           )}

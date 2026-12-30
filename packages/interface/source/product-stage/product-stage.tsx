@@ -8,6 +8,7 @@ import styles from './product-stage.module.css';
 interface ProductStageProps {
   readonly product: StagedProduct;
   readonly groupLook: GroupLook | undefined;
+  readonly canTurn: boolean;
   readonly openPreview: ProductPreviewOpener;
 }
 
@@ -37,7 +38,7 @@ export const ProductStage = (props: ProductStageProps) => {
         }}
         class={styles['stage']}
       />
-      <Show when={props.product.kind !== 'wall'}>
+      <Show when={props.canTurn && props.product.kind !== 'wall'}>
         <div class={styles['turn']}>
           <PushButton label="Turn left" onPress={() => turn(-1)}>
             <ArtIcon name="arrow-left" title="←" />
