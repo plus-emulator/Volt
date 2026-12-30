@@ -1,5 +1,6 @@
 import { Loading, Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClothesName } from './clothes-name.tsx';
@@ -30,7 +31,9 @@ export const SavingView = (props: SavingViewProps) => {
       <button class={styles['back']} type="button" onClick={() => props.onBack()}>
         {text('mannequin.widget.back')}
       </button>
-      <PushButton onPress={props.onSave}>{text('mannequin.widget.save')}</PushButton>
+      <LookButton look="thick" onPress={props.onSave}>
+        {text('mannequin.widget.save')}
+      </LookButton>
     </>
   );
 };
@@ -47,7 +50,9 @@ export const StylingView = (props: StylingViewProps) => {
   return (
     <div class={styles['controls']}>
       <ClothesName name={props.name} onRename={props.onRename} />
-      <PushButton onPress={props.onRestyle}>{text('mannequin.widget.style')}</PushButton>
+      <LookButton look="thick" onPress={props.onRestyle}>
+        {text('mannequin.widget.style')}
+      </LookButton>
       <PushButton onPress={props.onWear}>{text('mannequin.widget.wear')}</PushButton>
     </div>
   );
@@ -68,7 +73,9 @@ export const VisitView = (props: VisitViewProps) => {
       fallback={
         <>
           <p class={styles['story']}>{text('mannequin.widget.wronggender')}</p>
-          <PushButton onPress={props.onClose}>{text('generic.ok')}</PushButton>
+          <LookButton look="thick" onPress={props.onClose}>
+            {text('generic.ok')}
+          </LookButton>
         </>
       }
     >
@@ -76,7 +83,9 @@ export const VisitView = (props: VisitViewProps) => {
         <i class={styles['name']}>{props.name}</i>
         <p>{text('mannequin.widget.weartext')}</p>
       </div>
-      <PushButton onPress={props.onWear}>{text('mannequin.widget.wear')}</PushButton>
+      <LookButton look="thick" onPress={props.onWear}>
+        {text('mannequin.widget.wear')}
+      </LookButton>
     </Show>
   );
 };
@@ -93,7 +102,9 @@ export const ClubView = (props: ClubViewProps) => {
       <p class={styles['story']} data-club="">
         {text('mannequin.widget.clubnotification')}
       </p>
-      <PushButton onPress={props.onJoinClub}>{text('mannequin.widget.getclub')}</PushButton>
+      <LookButton look="thick" onPress={props.onJoinClub}>
+        {text('mannequin.widget.getclub')}
+      </LookButton>
     </>
   );
 };

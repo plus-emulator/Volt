@@ -8,7 +8,7 @@
     min-inline-size: 0;
     padding-block-start: 0.9375rem;
 
-    & > button {
+    & > :is(button, span) {
       inline-size: 13.6875rem;
       block-size: 1.75rem;
     }
@@ -25,7 +25,7 @@
     max-inline-size: 100%;
     padding: 0.625rem 0.875rem 0.6875rem 1.25rem;
 
-    & > button:last-child {
+    & > span:last-child {
       grid-column: 2;
       justify-self: end;
       min-inline-size: 9.0625rem;
@@ -57,7 +57,7 @@
     &:is(p) {
       padding-block-start: 2.625rem;
 
-      & + button:last-child {
+      & + span:last-child {
         min-inline-size: 4.6875rem;
         margin-inline-end: 0.5rem;
       }
@@ -92,7 +92,7 @@
     background: var(--icon-mannequin-club) center no-repeat;
   }
 
-  .story[data-club] + button:last-child {
+  .story[data-club] + span:last-child {
     min-inline-size: 10.25rem;
     margin-inline-end: 0.125rem;
   }
