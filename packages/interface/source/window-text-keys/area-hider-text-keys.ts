@@ -1,0 +1,15 @@
+export const AREA_HIDER_TEXT_KEYS = [
+  'widget.areahide.area_selection',
+  'widget.areahide.area_selection.clear',
+  'widget.areahide.area_selection.info',
+  'widget.areahide.area_selection.select',
+  'widget.areahide.button.off',
+  'widget.areahide.button.on',
+  'widget.areahide.options',
+  'widget.areahide.options.invert',
+  'widget.areahide.options.invert.info',
+  'widget.areahide.options.invisibility',
+  'widget.areahide.options.invisibility.info',
+  'widget.areahide.options.wallitems',
+  'widget.areahide.title',
+] as const;

@@ -1,3 +1,4 @@
+import { AREA_HIDER_TEXT_KEYS } from './area-hider-text-keys.ts';
 import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
 import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
 import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
@@ -48,6 +49,7 @@ const SHARED_TEXT_KEYS = [
 ] as const;
 
 export const WINDOW_TEXT_KEYS = [
+  ...AREA_HIDER_TEXT_KEYS,
   ...AVATAR_TEXT_KEYS,
   ...CALENDAR_TEXT_KEYS,
   ...CAMERA_TEXT_KEYS,
