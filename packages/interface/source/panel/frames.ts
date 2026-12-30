@@ -41,29 +41,6 @@ const TITLE_COLORS: Partial<Record<Frame, string>> = {
   'wired-frost': '#192127',
 };
 
-interface BannerLook {
-  readonly left: number;
-  readonly shade: number;
-  readonly right: number;
-}
-
-const CLEAR_BANNER: BannerLook = { left: 1, shade: 0, right: 1 };
-const BANNER_LOOKS: Partial<Record<Frame, BannerLook>> = {
-  wired: { left: 0.1, shade: 0x1b / 0xff, right: 0.12 },
-  'wired-dark': { left: 0.96, shade: 0x7a / 0xff, right: 1 },
-};
-
-const describeBanner = (frame: Frame) => {
-  const { left, right, shade } = BANNER_LOOKS[frame] ?? CLEAR_BANNER;
-  return {
-    '--banner-left': `var(--icon-frame-${frame}-banner-left)`,
-    '--banner-right': `var(--icon-frame-${frame}-banner-right)`,
-    '--banner-left-strength': left,
-    '--banner-right-strength': right,
-    '--banner-shade': `rgb(0 0 0 / ${shade})`,
-  };
-};
-
 const describeFrame = (frame: Frame) => ({
   shape: FRAME_SHAPES[frame],
   style: {
@@ -72,11 +49,7 @@ const describeFrame = (frame: Frame) => ({
     '--frame-emblem': `var(--icon-frame-${frame}-emblem)`,
     '--frame-fill': `var(--icon-frame-${frame}-fill)`,
     '--frame-corner': `var(--icon-frame-${frame}-corner, var(--icon-corner))`,
-    '--frame-menu': `var(--icon-frame-${frame}-menu)`,
-    '--frame-menu-hovered': `var(--icon-frame-${frame}-menu-hovered)`,
-    '--frame-menu-pressed': `var(--icon-frame-${frame}-menu-pressed)`,
     '--frame-title': TITLE_COLORS[frame],
-    ...(FRAME_SHAPES[frame].startsWith('wired') && describeBanner(frame)),
     '--frame-close': `var(--icon-frame-${frame}-close, var(--icon-close))`,
     '--frame-close-hovered': `var(--icon-frame-${frame}-close-hovered, var(--icon-close-hovered))`,
     '--frame-close-pressed': `var(--icon-frame-${frame}-close-pressed, var(--icon-close-pressed))`,

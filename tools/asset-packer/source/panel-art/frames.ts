@@ -134,18 +134,11 @@ const describeDialog = ({ name, color, emblem }: Dialog): PanelArt => ({
   icons: [{ name: `frame-dialog-${name}-emblem`, sheet: `dialog_icons_${emblem}` }],
 });
 
-const describeIlluminaButton = (name: string, palette: string, button: 'close' | 'menu'): readonly SkinIcon[] =>
+const describeIlluminaClose = (name: string, palette: string): readonly SkinIcon[] =>
   BUTTON_STATES.map((state, index) => ({
-    name: `frame-${name}-${button}${state}`,
-    sheet: `illumina_${palette}_button_frame_${button}_png`,
+    name: `frame-${name}-close${state}`,
+    sheet: `illumina_${palette}_button_frame_close_png`,
     region: [ILLUMINA_BUTTONS[index] ?? 0, 0, 20, 20],
-  }));
-
-const describeBanner = (name: string): readonly SkinIcon[] =>
-  ['left', 'right'].map((side) => ({
-    name: `frame-${name}-banner-${side}`,
-    sheet:
-      name === 'wired' ? `illumina_wired_bg_${side}` : `wired_styles_${name.replace('wired-', '')}_illumina_bg_${side}`,
   }));
 
 const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt => ({
@@ -159,10 +152,7 @@ const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt 
       slices: [4, 4, 7],
     },
   ],
-  icons: [
-    ...describeIlluminaButton(name, palette, 'close'),
-    ...(name.startsWith('wired') ? [...describeIlluminaButton(name, palette, 'menu'), ...describeBanner(name)] : []),
-  ],
+  icons: describeIlluminaClose(name, palette),
 });
 
 const CORNER_ART: PanelArt = {

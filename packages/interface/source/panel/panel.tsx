@@ -5,7 +5,6 @@ import { createSheetGrip } from './create-sheet-grip.ts';
 import frameStyles from './frame.module.css';
 import { followFrame, type Frame } from './frames.ts';
 import { holdFocus } from './hold-focus.ts';
-import { PanelBanner } from './panel-banner.tsx';
 import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
@@ -19,9 +18,7 @@ interface PanelProps {
   readonly frame?: Frame | undefined;
   readonly rules?: WindowRules | undefined;
   readonly phoneForm?: 'screen' | 'sheet' | undefined;
-  readonly bannerHeight?: number | undefined;
   readonly onHelp?: (() => void) | undefined;
-  readonly onMenu?: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
@@ -57,12 +54,10 @@ export const Panel = (props: PanelProps) => {
       }}
       onFocusIn={raise}
     >
-      <Show when={props.bannerHeight}>{(height) => <PanelBanner height={height()} />}</Show>
       <PanelHeader
         title={props.title}
         grip={props.phoneForm === 'sheet' ? sheetGrip : titleGrip()}
         onHelp={props.onHelp}
-        onMenu={props.onMenu}
         onClose={props.onClose}
       />
       {props.children}
