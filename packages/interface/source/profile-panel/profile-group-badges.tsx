@@ -44,7 +44,7 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
               <button
                 class={styles['favourite']}
                 type="button"
-                aria-label={group().isFavourite ? 'Clear Favorite' : 'Make it a Favorite'}
+                aria-label={group().isFavourite ? 'No longer favourite' : 'Make favourite'}
                 onClick={() => changeFavourite(group().id, !group().isFavourite)}
               >
                 <ArtIcon
