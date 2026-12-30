@@ -1,6 +1,7 @@
 import type { Quest } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { StyledText } from '../styled-text/styled-text.tsx';
+import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { REWARD_KEYS } from './currency-keys.ts';
 import { findPaidReward } from './find-paid-reward.ts';
@@ -44,13 +45,12 @@ export const QuestCompletedBand = (props: QuestCompletedBandProps) => {
         <p class={styles['description']}>{props.completion}</p>
         <Show when={findPaidReward(props.quest)}>
           {(reward) => (
-            <Show when={REWARD_KEYS.get(reward().pointsType)}>
-              {(name) => (
-                <p class={styles['reward']}>
-                  <StyledText name={name()} values={{ amount: reward().amount }} />
-                </p>
-              )}
-            </Show>
+            <p class={styles['reward']}>
+              <StyledText
+                name={REWARD_KEYS.get(reward().pointsType) ?? 'quests.completed.reward'}
+                values={{ amount: reward().amount, currencyname: findPointsName(reward().pointsType) }}
+              />
+            </p>
           )}
         </Show>
       </div>

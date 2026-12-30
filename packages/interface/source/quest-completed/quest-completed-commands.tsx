@@ -4,6 +4,7 @@ import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { SHOP_LINK_KEYS } from './currency-keys.ts';
 import { findPaidReward } from './find-paid-reward.ts';
@@ -21,7 +22,6 @@ const SHOP_LINK = 'catalog/open';
 
 export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
   const text = useWindowTexts();
-  const shopLinkKey = () => SHOP_LINK_KEYS.get(findPaidReward(props.quest)?.pointsType ?? -1);
   const showMoreQuests = (): void => {
     props.controls.progress.dismissFinishedQuest();
     props.links.follow(QUESTS_LINK);
@@ -32,10 +32,14 @@ export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
         when={props.isCampaignFinished}
         fallback={
           <>
-            <Show when={shopLinkKey()}>
-              {(key) => (
+            <Show when={findPaidReward(props.quest)}>
+              {(reward) => (
                 <span class={styles['shopLink']}>
-                  <LinkButton onPress={() => props.links.follow(SHOP_LINK)}>{text(key())}</LinkButton>
+                  <LinkButton onPress={() => props.links.follow(SHOP_LINK)}>
+                    {text(SHOP_LINK_KEYS.get(reward().pointsType) ?? 'quests.completed.cataloglink', {
+                      currencyname: findPointsName(reward().pointsType),
+                    })}
+                  </LinkButton>
                 </span>
               )}
             </Show>
