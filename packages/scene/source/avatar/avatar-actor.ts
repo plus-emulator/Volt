@@ -15,13 +15,8 @@ import { findDrawnRotation, findGroundShift, placeAvatar, placeShadow } from './
 import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import { poseSixSeven } from './six-seven.ts';
+import { poseStandIn, type ShownPose, STAND_IN_OPACITY } from './stand-in-pose.ts';
 import type { EquippedFigure } from './wardrobe.ts';
-
-interface ShownPose {
-  readonly images: readonly SpriteImage[];
-  readonly effectFrame: PosedFrame;
-  readonly endsAt: number;
-}
 
 const DIRECTION_COUNT = 8;
 
@@ -75,6 +70,10 @@ export class AvatarActor {
     return this.#nextChangeAt;
   }
 
+  get hasUnshownArt(): boolean {
+    return this.#art !== undefined && this.#shownPose?.art !== this.#art;
+  }
+
   follow(avatar: Avatar): void {
     this.#avatar = avatar;
     this.#nextChangeAt = 0;
@@ -116,21 +115,21 @@ export class AvatarActor {
     this.#nextChangeAt = 0;
   }
 
-  update(now: number, marks: AvatarMarks): void {
+  update(now: number, marks: AvatarMarks, standIn: FigureArt | undefined): void {
     this.#position = locate(this.#avatar, now);
     this.#updateMood(now);
     this.#habbicon.update(now);
     this.#effects.update(now);
-    if (!this.#art) {
+    const art = this.#art ?? standIn;
+    if (!art) {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
       return;
     }
     if (!this.#shownPose || this.#nextChangeAt === 0 || now >= this.#shownPose.endsAt) {
-      this.#shownPose = this.#poseFigure(this.#art, marks, now);
+      this.#shownPose = art === this.#art ? this.#poseFigure(art, marks, now) : poseStandIn(art, this.#avatar, now);
     }
-    const { effectFrame, endsAt, images } = this.#shownPose;
-    this.#sprites = this.#place(images, effectFrame);
-    this.#nextChangeAt = isMoving(this.#avatar, now) ? now : endsAt;
+    this.#sprites = this.#place(this.#shownPose);
+    this.#nextChangeAt = isMoving(this.#avatar, now) ? now : this.#shownPose.endsAt;
   }
 
   #poseFigure(art: FigureArt, marks: AvatarMarks, now: number): ShownPose {
@@ -149,6 +148,7 @@ export class AvatarActor {
     const isActive = isMoving(this.#avatar, now) || this.#mood.isPlaying(now);
     const isPlaying = isActive || isAnimated || danceFrame !== undefined || effectFrames.length > 1;
     return {
+      art,
       images: [...images, ...this.#placeMarks(marks, now)],
       effectFrame,
       endsAt: Math.min(
@@ -220,19 +220,19 @@ export class AvatarActor {
     ];
   }
 
-  #place(images: readonly SpriteImage[], effectFrame: PosedFrame): readonly Sprite[] {
-    const shadow = this.#art?.shadow;
+  #place({ art, effectFrame, images }: ShownPose): readonly Sprite[] {
     const body = placeAvatar(this.#avatar, this.#position, images);
-    const hasShadow = this.#isUpright && !isRiding(this.#avatar);
-    const sprites = this.#effect
-      ? placeEffect(this.#effect, {
+    const effect = art === this.#art ? this.#effect : undefined;
+    const sprites = effect
+      ? placeEffect(effect, {
           body,
           frame: effectFrame,
           direction: this.#turn(this.#avatar.bodyRotation),
           groundShift: findGroundShift(this.#avatar),
         })
-      : [body];
-    return shadow && hasShadow ? [placeShadow(this.#position, shadow), ...sprites] : sprites;
+      : [art === this.#art ? body : { ...body, opacity: STAND_IN_OPACITY }];
+    const hasShadow = art.shadow !== undefined && this.#isUpright && !isRiding(this.#avatar);
+    return hasShadow ? [placeShadow(this.#position, art.shadow), ...sprites] : sprites;
   }
 
   #findQuietChange(now: number): number {

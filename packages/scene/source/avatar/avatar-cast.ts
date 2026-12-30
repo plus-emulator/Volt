@@ -11,7 +11,7 @@ import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
 import type { PetArt } from './pet-art.ts';
 import { readPetFigure } from './pet-figure.ts';
-import type { EquippedFigure } from './wardrobe.ts';
+import { BARE_BODY, type EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;
@@ -30,6 +30,7 @@ export interface CastMember {
 }
 
 const FADED_OPACITY = 0.5;
+const STAND_IN_FIGURE: EquippedFigure = { figure: BARE_BODY, carriedItemId: 0, signNumber: undefined };
 const FIRST_POSES_PER_UPDATE = 3;
 
 const fade = ({ position, roomIndex, sprites }: CastMember): CastMember => ({
@@ -52,6 +53,7 @@ export class AvatarCast {
   readonly #onChange: () => void;
   readonly #actors = new Map<number, AvatarActor | PetActor>();
   #marks: AvatarMarks = new Map();
+  #standIn: FigureArt | undefined;
   #preview: Avatar | undefined;
 
   constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
@@ -59,6 +61,7 @@ export class AvatarCast {
     this.#artSource = artSource;
     this.#onChange = onChange;
     void this.#loadMarks();
+    void this.#loadStandIn();
   }
 
   get members(): IteratorObject<CastMember> {
@@ -94,11 +97,10 @@ export class AvatarCast {
     let hasChanged = false;
     let firstPoseCount = 0;
     for (const actor of this.#actors.values()) {
-      const shownSprites = actor.sprites;
-      const isFirstPose = shownSprites.length === 0;
-      if (actor.nextChangeAt > now || (isFirstPose && firstPoseCount >= FIRST_POSES_PER_UPDATE)) continue;
-      actor.update(now, this.#marks);
-      if (isFirstPose && actor.sprites !== shownSprites) firstPoseCount += 1;
+      const { hasUnshownArt } = actor;
+      if (actor.nextChangeAt > now || (hasUnshownArt && firstPoseCount >= FIRST_POSES_PER_UPDATE)) continue;
+      actor.update(now, this.#marks, this.#standIn);
+      if (hasUnshownArt) firstPoseCount += 1;
       hasChanged = true;
     }
     return hasChanged;
@@ -199,5 +201,11 @@ export class AvatarCast {
 
   async #loadMarks(): Promise<void> {
     this.#marks = await this.#artSource.loadAvatarMarks();
+  }
+
+  async #loadStandIn(): Promise<void> {
+    this.#standIn = await this.#artSource.loadFigureArt(STAND_IN_FIGURE);
+    for (const actor of this.#actors.values()) actor.follow(actor.avatar);
+    this.#onChange();
   }
 }

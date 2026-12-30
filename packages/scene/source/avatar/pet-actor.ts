@@ -55,6 +55,10 @@ export class PetActor {
     return this.#nextChangeAt;
   }
 
+  get hasUnshownArt(): boolean {
+    return this.#art !== undefined && this.#sprites.length === 0;
+  }
+
   follow(pet: Avatar): void {
     const isSamePose = pet.petPosture === this.#pet.petPosture && pet.bodyRotation === this.#pet.bodyRotation;
     if (!isSamePose) this.#postureStartFrame = undefined;

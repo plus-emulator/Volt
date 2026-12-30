@@ -10,7 +10,11 @@ The limit is a count and not a deadline, because the scene has no clock: it gets
 
 We opened rooms of 25 avatars 12 times per round, in 9 alternating rounds in Chromium slowed four times. Frames over 8 ms that were mostly avatar work fell from 9 (4 to 10) to 2 (0 to 4) per round, and the most avatar work in one frame from 14.8 ms (10.8 to 77.5 ms) to 8.1 ms (2.6 to 20.1 ms). Rooms opened in 75 ms against 72 ms, within the spread.
 
-The official client draws a stand-in figure at a lower alpha while the parts of an avatar load. It is not built here, because it does not make a frame shorter: it adds poses in the first frames instead.
+## A stand-in figure waits for an avatar's parts
+
+The official client draws a bare figure, `hd-99999-99999`, at alpha 150 of 255 while the parts of an avatar load, and replaces it when they are ready. It follows the avatar's posture and direction, and leaves out effects, dances, gestures and expressions. We do the same with the hotel's own bare body, which the wardrobe already knows. Every room loads it once, and its poses are cached in its figure art, so all waiting avatars share one pose per posture and direction. The stand-in does not count against the three first poses of an update.
+
+The official client composes the figure into one picture before it applies the alpha. We draw each part with the alpha, so a part that covers another shows a faint edge. Composing would need a new kind of sprite in the draw list.
 
 ## The atlas clears a new texture itself
 
