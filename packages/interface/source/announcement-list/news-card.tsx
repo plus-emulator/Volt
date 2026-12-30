@@ -10,6 +10,7 @@ export const NewsCard = (props: AlertCardProps) => {
   return (
     <ModalCard
       look="news"
+      frame="light"
       title={props.description.title}
       field={(close) => (
         <div class={styles['news']}>

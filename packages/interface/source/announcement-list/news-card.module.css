@@ -2,6 +2,7 @@
   .news {
     display: flex;
     align-items: start;
+    padding-block-start: 0.0625rem;
 
     & > img {
       flex: none;
@@ -13,16 +14,20 @@
   .story {
     flex: 1;
     display: grid;
-    gap: 0.5625rem;
     justify-items: center;
     min-inline-size: 0;
 
     & > p {
       justify-self: stretch;
       margin: 0;
-      padding-inline: 0.125rem;
+      padding: 0 0.125rem 0.6875rem;
       overflow-wrap: anywhere;
       white-space: pre-line;
+    }
+
+    & > a {
+      padding-block: 0.125rem;
+      color: inherit;
     }
 
     & > button {
