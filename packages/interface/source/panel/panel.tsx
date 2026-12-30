@@ -35,7 +35,8 @@ export const Panel = (props: PanelProps) => {
     if (layer() !== highestLayer) setLayer(claimHighestLayer());
   };
   createEffect(call, (wanted) => {
-    if (isCalledAgain(wanted)) untrack(panel)?.focus({ preventScroll: true });
+    const element = untrack(panel);
+    if (isCalledAgain(wanted) && !element?.contains(document.activeElement)) element?.focus({ preventScroll: true });
   });
 
   holdFocus(panel, () => props.onClose());
