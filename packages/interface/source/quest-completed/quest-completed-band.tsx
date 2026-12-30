@@ -1,5 +1,6 @@
 import type { Quest } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { readPlainText } from '../read-plain-text.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -41,7 +42,7 @@ export const QuestCompletedBand = (props: QuestCompletedBandProps) => {
         <h3 class={styles['congratulation']}>
           {text(`quests.completed.${props.isCampaignFinished ? 'campaign' : 'quest'}.caption`)}
         </h3>
-        <p class={styles['description']}>{props.completion}</p>
+        <p class={styles['description']}>{readPlainText(props.completion)}</p>
         <Show when={findPaidReward(props.quest)}>
           {(reward) => (
             <p class={styles['reward']}>
