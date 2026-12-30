@@ -18,6 +18,20 @@
       translate: 0 -50%;
       pointer-events: none;
     }
+
+    & > .clear {
+      inline-size: max(1.25rem, var(--size-control));
+      block-size: max(1.25rem, var(--size-control));
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-placeholder);
+      font: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
   }
 
   .pages {

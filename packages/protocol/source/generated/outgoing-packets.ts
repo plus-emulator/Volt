@@ -135,6 +135,9 @@ export const encodeOpenCataloguePage = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3742).writeInteger(packet.pageId).writeInteger(packet.offerId).writeString(packet.mode).finish();
 
+export const encodeRequestCatalogueOffer = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2050).writeInteger(packet.offerId).finish();
+
 export const encodeBuyOffer = (packet: {
   readonly pageId: number;
   readonly offerId: number;

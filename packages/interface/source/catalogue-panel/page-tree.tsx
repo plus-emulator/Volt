@@ -2,26 +2,34 @@ import type { CatalogueNode } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { type CataloguePath, listVisibleChildren } from './catalogue-path.ts';
 import styles from './page-tree.module.css';
+import { listShownNodes } from './search-catalogue.ts';
 
 interface PageTreeProps {
   readonly nodes: readonly CatalogueNode[];
   readonly depth: number;
   readonly path: CataloguePath;
+  readonly shownNodes?: ReadonlySet<CatalogueNode> | undefined;
   readonly locateImage: (path: string) => string;
   readonly onOpen: (node: CatalogueNode) => void;
   readonly onCollapse: (path: CataloguePath) => void;
 }
 
 export const PageTree = (props: PageTreeProps) => {
-  const isExpanded = (node: CatalogueNode): boolean => props.path[props.depth] === node;
+  const listShown = (nodes: readonly CatalogueNode[]): readonly CatalogueNode[] =>
+    props.shownNodes ? listShownNodes(nodes, props.shownNodes) : listVisibleChildren(nodes);
+  const isExpanded = (node: CatalogueNode): boolean =>
+    props.shownNodes ? listShown(node.children).length > 0 : props.path[props.depth] === node;
   const isLast = (node: CatalogueNode): boolean => props.path.at(-1) === node;
   const press = (node: CatalogueNode): void => {
-    if (isExpanded(node) && node.children.length > 0) props.onCollapse(props.path.slice(0, props.depth));
-    else props.onOpen(node);
+    if (!props.shownNodes && isExpanded(node) && node.children.length > 0) {
+      props.onCollapse(props.path.slice(0, props.depth));
+    } else {
+      props.onOpen(node);
+    }
   };
   return (
     <ul class={styles['nodes']}>
-      <For each={listVisibleChildren(props.nodes)}>
+      <For each={listShown(props.nodes)}>
         {(node) => (
           <li>
             <button

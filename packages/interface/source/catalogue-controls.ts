@@ -68,6 +68,7 @@ export interface CatalogueControls {
   readonly give: (gift: WrappedGift) => void;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly requestBreeds: (productCode: string) => void;
+  readonly requestOffer: (offerId: number) => void;
   readonly checkPetName: (name: string) => void;
   readonly loadPetNames: () => Promise<PetNames>;
   readonly redeemVoucher: (code: string) => void;

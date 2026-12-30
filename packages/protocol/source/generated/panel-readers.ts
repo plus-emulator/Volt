@@ -537,6 +537,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
+  [3224, (reader) => ({ kind: 'catalogueOfferFound', offer: readCatalogueOffer(reader) })],
+
   [
     3377,
     (reader) => ({

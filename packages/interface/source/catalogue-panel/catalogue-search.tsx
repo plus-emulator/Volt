@@ -1,47 +1,142 @@
-import type { CatalogueNode } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
+import type { CatalogueNode, CatalogueOffer, CataloguePage } from '@volt/world';
+import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { followSource } from '../follow-source.ts';
+import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import styles from './catalogue-search.module.css';
-import { listMatches } from './search-catalogue.ts';
+import { Well } from '../well/well.tsx';
+import styles from './offer-browser.module.css';
+import type { CatalogueSearch } from './create-catalogue-search.ts';
+import { OfferFooter } from './offer-footer.tsx';
+import { OfferPreview } from './offer-preview.tsx';
+import { PageContent } from './page-content.tsx';
+import { PageHeader } from './page-header.tsx';
+import headerStyles from './page-header.module.css';
+import type { SearchedOffer } from './search-catalogue.ts';
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 40;
+const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 39;
+const SEARCH_LAYOUT = 'default_3x3';
 
-interface CatalogueSearchProps {
-  readonly nodes: readonly CatalogueNode[];
-  readonly text: string;
-  readonly controls: Pick<CatalogueControls, 'loadOfferTitles' | 'locateImage'>;
-  readonly onOpen: (node: CatalogueNode, chosenOfferId: number | undefined) => void;
+interface SearchHeaderProps {
+  readonly needle: string;
+  readonly count: number;
+  readonly locateImage: (path: string) => string;
 }
 
-export const CatalogueSearch = (props: CatalogueSearchProps) => {
-  const offerTitles = createMemo(() => props.controls.loadOfferTitles());
-  const searchedMatches = createMemo(() =>
-    listMatches(props.nodes, offerTitles(), props.controls.locateImage).map((match) => ({
-      match,
-      searchedTitle: match.title.toLowerCase(),
-    })),
-  );
-  const matches = createMemo(() =>
-    searchedMatches()
-      .filter(({ searchedTitle }) => searchedTitle.includes(props.text))
-      .map(({ match }) => match),
-  );
+export const SearchHeader = (props: SearchHeaderProps) => (
+  <header class={headerStyles['header']}>
+    <img class={headerStyles['backdrop']} src={props.locateImage('catalogue/catalog_header_roombuilder.gif')} alt="" />
+    <span class={headerStyles['icon']} />
+    <h3 class={headerStyles['title']}>Your Search</h3>
+    <p class={headerStyles['text']}>
+      {props.count} items were found with your search "{props.needle}"!
+    </p>
+  </header>
+);
+
+interface SearchResultsProps {
+  readonly offers: readonly SearchedOffer[];
+  readonly controls: CatalogueControls;
+}
+
+const placeOnPage = (pageId: number): CataloguePage => ({
+  id: pageId,
+  layout: SEARCH_LAYOUT,
+  images: [],
+  texts: [],
+  offers: [],
+  chosenOfferId: -1,
+  promotions: [],
+});
+
+const SearchedPreview = (props: {
+  readonly offer: CatalogueOffer | undefined;
+  readonly controls: CatalogueControls;
+}) => {
+  const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
-    <Show when={matches().length > 0} fallback={<p class={styles['notice']}>Nothing found.</p>}>
-      <VirtualGrid entries={matches()} cellHeight={ROW_HEIGHT}>
-        {(match) => (
-          <button
-            class={styles['match']}
-            type="button"
-            title={match().title}
-            onClick={() => props.onOpen(match().node, match().offerId)}
-          >
-            <img class={styles['icon']} src={match().iconUrl} alt="" />
-            <span class={styles['title']}>{match().title}</span>
-          </button>
-        )}
-      </VirtualGrid>
+    <Show
+      when={props.offer}
+      fallback={
+        <div class={styles['teaser']}>
+          <img src={props.controls.locateImage('catalogue/credits_v3_teaser.gif')} alt="" />
+        </div>
+      }
+    >
+      {(offer) => (
+        <OfferPreview
+          offer={offer()}
+          description={describer()(offer())}
+          controls={props.controls}
+          price={offer().canChooseQuantity ? undefined : offer()}
+        />
+      )}
     </Show>
   );
 };
+
+export const SearchResults = (props: SearchResultsProps) => {
+  const [chosen, setChosen] = createSignal<SearchedOffer>();
+  const foundOffer = followSource(props.controls.catalogue, (catalogue) => catalogue.foundOffer);
+  const shownOffer = () => {
+    const offer = foundOffer();
+    return offer && offer.id === chosen()?.offerId ? offer : undefined;
+  };
+  const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
+  const choose = (offer: SearchedOffer): void => {
+    setChosen(offer);
+    props.controls.requestOffer(offer.offerId);
+  };
+  return (
+    <div class={styles['browser']}>
+      <SearchedPreview offer={shownOffer()} controls={props.controls} />
+      <div class={styles['offers']}>
+        <Well>
+          <VirtualGrid entries={props.offers} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
+            {(offer) => (
+              <IconCell
+                title={offer().title}
+                label={offer().title}
+                iconUrl={offer().iconUrl}
+                isSelected={offer() === chosen()}
+                onSelect={() => choose(offer())}
+              />
+            )}
+          </VirtualGrid>
+        </Well>
+      </div>
+      <OfferFooter page={page()} offer={shownOffer()} controls={props.controls} groupChoice={undefined} />
+    </div>
+  );
+};
+
+interface SearchOrPageProps {
+  readonly search: CatalogueSearch;
+  readonly page: CataloguePage;
+  readonly controls: CatalogueControls;
+}
+
+export const ShownHeader = (props: SearchOrPageProps & { readonly node: CatalogueNode | undefined }) => (
+  <Show when={props.search.isShown()} fallback={<PageHeader {...props.controls} page={props.page} node={props.node} />}>
+    <Loading>
+      <SearchHeader
+        needle={props.search.needle()}
+        count={props.search.result().offers.length}
+        locateImage={props.controls.locateImage}
+      />
+    </Loading>
+  </Show>
+);
+
+export const ShownContent = (props: SearchOrPageProps & { readonly onOpenLink: (link: string) => void }) => (
+  <Show
+    when={props.search.isShown()}
+    fallback={
+      <Show when={props.page} keyed>
+        {(openedPage) => <PageContent page={openedPage} controls={props.controls} onOpenLink={props.onOpenLink} />}
+      </Show>
+    }
+  >
+    <SearchResults offers={props.search.result().offers} controls={props.controls} />
+  </Show>
+);

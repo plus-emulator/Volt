@@ -1383,6 +1383,12 @@
         "mode": "string"
       }
     },
+    "catalogueOfferFound": {
+      "header": 3224,
+      "fields": {
+        "offer": "CatalogueOffer"
+      }
+    },
     "cataloguePageOpened": {
       "header": 3377,
       "fields": {
@@ -4115,6 +4121,7 @@
     "inventoryBatchRemoved",
     "catalogueListed",
     "cataloguePageOpened",
+    "catalogueOfferFound",
     "purchaseCompleted",
     "purchaseRefused",
     "productClaimChecked",
@@ -4499,6 +4506,12 @@
         "pageId": "integer",
         "offerId": "integer",
         "mode": "string"
+      }
+    },
+    "requestCatalogueOffer": {
+      "header": 2050,
+      "fields": {
+        "offerId": "integer"
       }
     },
     "buyOffer": {

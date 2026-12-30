@@ -1,17 +1,18 @@
 import type { CatalogueNode } from '@volt/world';
-import { createSignal, Loading, Show } from 'solid-js';
+import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { Well } from '../well/well.tsx';
 import type { CataloguePath } from './catalogue-path.ts';
-import { CatalogueSearch } from './catalogue-search.tsx';
+import type { CatalogueSearch } from './create-catalogue-search.ts';
 import styles from './page-browser.module.css';
 import { PageTree } from './page-tree.tsx';
 
 interface PageBrowserProps {
   readonly tabs: readonly CatalogueNode[];
   readonly path: CataloguePath;
+  readonly search: CatalogueSearch;
   readonly controls: CatalogueControls;
   readonly onOpen: (node: CatalogueNode, chosenOfferId?: number) => void;
   readonly onCollapse: (path: CataloguePath) => void;
@@ -19,36 +20,43 @@ interface PageBrowserProps {
 
 export const PageBrowser = (props: PageBrowserProps) => {
   const nodes = () => props.path[0]?.children ?? [];
-  const [searchText, setSearchText] = createSignal('');
+  const isSearching = () => props.search.needle() !== '';
   return (
     <Show when={nodes().length > 0}>
       <nav class={styles['browser']} aria-label="Pages">
         <div class={styles['search']}>
-          <TextField type="search" label="Search here" onInput={setSearchText} />
-          <ArtIcon name="pen" title="" />
+          <TextField
+            type="text"
+            label="Search here"
+            text={props.search.typed()}
+            onInput={props.search.type}
+            onEnter={props.search.submit}
+          />
+          <Show when={props.search.typed()} fallback={<ArtIcon name="pen" title="" />}>
+            <button
+              class={styles['clear']}
+              type="button"
+              aria-label="Clear search"
+              onClick={() => props.search.type('')}
+            >
+              ×
+            </button>
+          </Show>
         </div>
         <Well>
-          <Show
-            when={searchText().trim().toLowerCase()}
-            fallback={
-              <div class={styles['pages']}>
-                <PageTree
-                  nodes={nodes()}
-                  depth={1}
-                  path={props.path}
-                  locateImage={props.controls.locateImage}
-                  onOpen={props.onOpen}
-                  onCollapse={props.onCollapse}
-                />
-              </div>
-            }
-          >
-            {(text) => (
-              <Loading fallback={<p>Searching…</p>}>
-                <CatalogueSearch nodes={props.tabs} text={text()} controls={props.controls} onOpen={props.onOpen} />
-              </Loading>
-            )}
-          </Show>
+          <div class={styles['pages']}>
+            <Loading fallback={<p>Searching…</p>}>
+              <PageTree
+                nodes={isSearching() ? props.tabs : nodes()}
+                depth={isSearching() ? 0 : 1}
+                path={props.path}
+                shownNodes={isSearching() ? props.search.result().shownNodes : undefined}
+                locateImage={props.controls.locateImage}
+                onOpen={props.onOpen}
+                onCollapse={props.onCollapse}
+              />
+            </Loading>
+          </div>
         </Well>
       </nav>
     </Show>

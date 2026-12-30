@@ -64,6 +64,7 @@ export interface PetNameRefusal {
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
+  | { readonly kind: 'offerFound' }
   | { readonly kind: 'pageWanted' }
   | { readonly kind: 'recipientChosen' }
   | { readonly kind: 'giftOrdered' }
@@ -86,6 +87,7 @@ export const priceOffer = ({ credits, points, pointsType }: Price, quantity: num
 export class Catalogue extends Subscribable<[CatalogueChange]> {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
+  #foundOffer: CatalogueOffer | undefined;
   #wantedPageLink = '';
   #recipientName = '';
   #giftOrder: GiftOrder | undefined;
@@ -98,6 +100,10 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
 
   get page(): CataloguePage | undefined {
     return this.#page;
+  }
+
+  get foundOffer(): CatalogueOffer | undefined {
+    return this.#foundOffer;
   }
 
   get recipientName(): string {
@@ -134,6 +140,11 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
   openPage(page: CataloguePage): void {
     this.#page = page;
     this.announce({ kind: 'pageOpened' });
+  }
+
+  showOffer(offer: CatalogueOffer): void {
+    this.#foundOffer = offer;
+    this.announce({ kind: 'offerFound' });
   }
 
   wantPage(pageLink: string): void {

@@ -4,6 +4,7 @@ import {
   encodeGiveOffer,
   encodeOpenCataloguePage,
   encodeRequestBreeds,
+  encodeRequestCatalogueOffer,
   encodeRedeemVoucher,
   encodeRequestCatalogue,
   encodeRequestWrappings,
@@ -32,6 +33,10 @@ export class CatalogueCommands {
 
   openPage(pageId: number, chosenOfferId = NO_CHOSEN_OFFER): void {
     this.#send(encodeOpenCataloguePage({ pageId, offerId: chosenOfferId, mode: SHOP_MODE }));
+  }
+
+  requestOffer(offerId: number): void {
+    this.#send(encodeRequestCatalogueOffer({ offerId }));
   }
 
   buy({ offerId, pageId, quantity, request }: Purchase): void {

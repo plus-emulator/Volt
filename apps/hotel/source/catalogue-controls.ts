@@ -100,6 +100,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     badges: sources.badges,
     loadRecolorPalette: createPaletteLoader(artSources.names),
     requestBreeds: (productCode) => session.shop.catalogue.requestBreeds(productCode),
+    requestOffer: (offerId) => session.shop.catalogue.requestOffer(offerId),
     checkPetName: (name) => session.shop.catalogue.checkPetName(name),
     loadPetNames: sources.loadPetNames,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),

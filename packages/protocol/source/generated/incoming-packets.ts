@@ -1466,6 +1466,11 @@ export interface CatalogueListedPacket {
   readonly mode: string;
 }
 
+export interface CatalogueOfferFoundPacket {
+  readonly kind: 'catalogueOfferFound';
+  readonly offer: CatalogueOffer;
+}
+
 export interface CataloguePageOpenedPacket {
   readonly kind: 'cataloguePageOpened';
   readonly pageId: number;
@@ -3941,6 +3946,7 @@ export type IncomingPacket =
   | PointsCountedPacket
   | PointsChangedPacket
   | CatalogueListedPacket
+  | CatalogueOfferFoundPacket
   | CataloguePageOpenedPacket
   | CatalogueChangedPacket
   | PurchaseCompletedPacket
@@ -4283,6 +4289,7 @@ export type PanelPacket =
   | InventoryBatchRemovedPacket
   | CatalogueListedPacket
   | CataloguePageOpenedPacket
+  | CatalogueOfferFoundPacket
   | PurchaseCompletedPacket
   | PurchaseRefusedPacket
   | ProductClaimCheckedPacket
