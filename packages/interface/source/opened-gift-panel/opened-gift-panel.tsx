@@ -23,7 +23,15 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
   const description = () => describer()(props.gift.product);
   return (
-    <Panel title={text('widget.furni.present.window.title')} rules={GIFT_RULES} onClose={props.onClose}>
+    <Panel
+      title={
+        props.gift.senderName
+          ? text('widget.furni.present.window.title_from', { name: props.gift.senderName })
+          : text('widget.furni.present.window.title')
+      }
+      rules={GIFT_RULES}
+      onClose={props.onClose}
+    >
       <div class={styles['gift']}>
         <Loading fallback="…">
           <div class={styles['product']}>
