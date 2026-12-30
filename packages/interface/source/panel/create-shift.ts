@@ -22,7 +22,7 @@ const limit = (point: Point, { least, most }: Omit<Hold, 'grip'>): Point => ({
 
 const isSamePoint = (first: Point, second: Point): boolean => first.x === second.x && first.y === second.y;
 
-export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInside: () => boolean = () => false) => {
+export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInside: () => boolean) => {
   const [offset, setOffset] = createSignal(ORIGIN, { equals: isSamePoint });
   let hold: Hold | undefined;
   const findLimits = (): Omit<Hold, 'grip'> => {

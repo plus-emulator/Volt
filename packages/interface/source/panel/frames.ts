@@ -1,4 +1,4 @@
-import { createEffect, useContext } from 'solid-js';
+import { createEffect, createMemo, useContext } from 'solid-js';
 import { PanelArtLoader } from '../panel-art.ts';
 
 const FRAME_SHAPES = {
@@ -89,8 +89,8 @@ export const followFrame = (frame: () => Frame | undefined, hasCorner: () => boo
   createEffect(hasCorner, (isShown) => {
     if (isShown) loadArt('corner');
   });
-  return () => {
+  return createMemo(() => {
     const shown = frame();
     return shown && describeFrame(shown);
-  };
+  });
 };
