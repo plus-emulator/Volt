@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { PeopleControls } from '../people-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { followPresence } from './follow-presence.ts';
 import { ReportForm } from './report-form.tsx';
 import styles from './report-panel.module.css';
@@ -15,23 +16,22 @@ interface ReportPanelProps {
   readonly people: Pick<PeopleControls, 'friends' | 'room' | 'safety'>;
 }
 
-const WAITING_TEXT =
-  "We've not gotten round to answering your previous call yet. To make a new one, please delete the old one under Help.";
 const OFFLINE_TEXT = 'The hotel accepts a report about a player only while that player is online.';
 
 export const ReportPanel = (props: ReportPanelProps) => {
+  const readText = useWindowTexts();
   const { loadTopicTexts, reports } = props.people.safety;
   const [topicId, setTopicId] = createSignal<number | undefined>();
   const waitingText = followSource(reports, (source) => source.waitingText);
   const presence = followPresence(props.subject, props.people);
   return (
-    <Panel title="Call for help" rules={{ place: 'center', dragArea: 'none' }} onClose={reports.close}>
+    <Panel title={readText('help.button.cfh')} rules={{ place: 'center', dragArea: 'none' }} onClose={reports.close}>
       <PanelBody>
         <SubjectBand subject={props.subject} />
         <Loading>
           <Switch fallback={<TopicChooser reports={reports} loadTopicTexts={loadTopicTexts} onChoose={setTopicId} />}>
             <Match when={waitingText() !== undefined}>
-              <p class={styles['problem']}>{WAITING_TEXT}</p>
+              <p class={styles['problem']}>{readText('help.cfh.error.pending')}</p>
             </Match>
             <Match when={presence() === 'offline'}>
               <p class={styles['problem']}>{OFFLINE_TEXT}</p>

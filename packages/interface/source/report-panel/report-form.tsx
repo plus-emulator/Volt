@@ -43,7 +43,7 @@ export const ReportForm = (props: ReportFormProps) => {
         <p>The hotel staff cannot read your conversation, so quote what your friend wrote.</p>
       </Show>
       <ButtonRow>
-        <PushButton onPress={props.onChangeTopic}>« Back</PushButton>
+        <PushButton onPress={props.onChangeTopic}>{readText('generic.back')}</PushButton>
         <PushButton isMainAction isDisabled={text().trim() === ''} onPress={send}>
           {readText('guide.help.request.emergency.submit.button')}
         </PushButton>

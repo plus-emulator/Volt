@@ -4,6 +4,7 @@ import { describeTopic, describeTopicGroup } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './topic-chooser.module.css';
 
 interface TopicChooserProps {
@@ -13,6 +14,7 @@ interface TopicChooserProps {
 }
 
 export const TopicChooser = (props: TopicChooserProps) => {
+  const readText = useWindowTexts();
   const [groupName, setGroupName] = createSignal('');
   const groups = followSource(props.reports, ({ topicGroups }) => topicGroups);
   const texts = createMemo(() => props.loadTopicTexts());
@@ -20,7 +22,7 @@ export const TopicChooser = (props: TopicChooserProps) => {
   const titleTopic = (topicId: number): string => describeTopic(topicId, groups(), texts());
   return (
     <>
-      <p>Choose a topic that best matches your problem.</p>
+      <p>{readText('help.cfh.pick.topic')}</p>
       <div class={styles['topics']}>
         <Show
           when={chosenGroup()}
@@ -47,7 +49,7 @@ export const TopicChooser = (props: TopicChooserProps) => {
       </div>
       <Show when={chosenGroup()}>
         <div>
-          <PushButton onPress={() => setGroupName('')}>« Back</PushButton>
+          <PushButton onPress={() => setGroupName('')}>{readText('generic.back')}</PushButton>
         </div>
       </Show>
     </>
