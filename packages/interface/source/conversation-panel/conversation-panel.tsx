@@ -29,7 +29,7 @@ interface ConversationPanelProps {
 
 const CONVERSATION_RULES: WindowRules = {
   size: [282, 385],
-  resize: { least: [282, 275], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+  resize: { width: [282], height: [275] },
 };
 
 export const ConversationPanel = (props: ConversationPanelProps) => {

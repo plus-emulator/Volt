@@ -11,7 +11,7 @@ import { ThreadPage } from './thread-page.tsx';
 
 const FORUMS_RULES: WindowRules = {
   size: [552, 565],
-  resize: { least: [400, 525], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+  resize: { width: [400], height: [525] },
   isKeptInside: true,
 };
 

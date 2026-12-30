@@ -27,8 +27,10 @@ interface FriendsPanelProps {
 const OPEN_RULES: WindowRules = {
   size: [230, 350],
   place: [110, 50],
-  resize: { least: [220, 250], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+  resize: { width: [220], height: [197] },
 };
+
+const REQUESTS_RULES: WindowRules = { ...OPEN_RULES, resize: { width: [220], height: [215] } };
 
 const FOLDED_RULES: WindowRules = { size: [230, 'auto'], place: [110, 50] };
 
@@ -40,11 +42,12 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
   const openSection = () => props.openSection ?? (isPhone() ? 'friends' : undefined);
+  const openRules = () => (hasRequests() ? REQUESTS_RULES : OPEN_RULES);
   return (
     <Panel
       title={readText('friendlist.friends')}
       frame="blue"
-      rules={props.openSection ? OPEN_RULES : FOLDED_RULES}
+      rules={props.openSection ? openRules() : FOLDED_RULES}
       phoneForm={isPhone() ? 'screen' : undefined}
       onClose={props.onClose}
     >

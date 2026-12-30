@@ -21,8 +21,8 @@ const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
 const CATALOGUE_RULES: WindowRules = {
   size: [570, 635],
   place: [100, 20],
-  margins: [33, 1, 3],
-  resize: { least: [570, 570], most: [570, Number.POSITIVE_INFINITY] },
+  margins: [33, 0, 3],
+  resize: { height: [570] },
   isKeptInside: true,
 };
 

@@ -2,11 +2,13 @@ type Length = number | 'auto';
 
 export type Size = readonly [width: number, height: number];
 
+export type Limits = readonly [least: number, most?: number];
+
 export interface WindowRules {
   readonly size?: readonly [width: Length, height: Length];
   readonly place?: readonly [start: number, top: number];
   readonly margins?: readonly [top: number, side: number, bottom: number];
-  readonly resize?: { readonly least: Size; readonly most: Size };
+  readonly resize?: { readonly width?: Limits; readonly height: Limits };
   readonly dragArea?: 'title' | 'window' | 'none';
   readonly isKeptInside?: boolean;
 }

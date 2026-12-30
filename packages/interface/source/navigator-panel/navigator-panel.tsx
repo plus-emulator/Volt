@@ -18,7 +18,7 @@ interface NavigatorPanelProps {
 
 const SEARCH_RULES: WindowRules = {
   size: ['auto', 628],
-  resize: { least: [0, 500], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+  resize: { height: [500] },
 };
 
 export const NavigatorPanel = (props: NavigatorPanelProps) => {

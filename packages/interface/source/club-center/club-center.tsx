@@ -76,7 +76,7 @@ const ClubBenefits = () => (
   </footer>
 );
 
-const CLUB_RULES: WindowRules = { size: [460, 597], margins: [33, 0, 1] };
+const CLUB_RULES: WindowRules = { size: [460, 597], margins: [32, 0, -10] };
 
 export const ClubCenter = (props: ClubCenterProps) => {
   loadPanelArt('club-center');
