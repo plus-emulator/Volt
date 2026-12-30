@@ -41,6 +41,11 @@ const ANSWER_KEYS: Readonly<Record<BullyReportOutcome, AnswerKeys>> = {
     body: 'guide.bully.request.reporter.alreadyreported.body',
     note: 'guide.bully.request.reporter.alreadyreported.note',
   },
+  invalid: {
+    caption: 'guide.bully.request.reporter.invalid.caption',
+    body: 'guide.bully.request.reporter.invalid.body',
+    note: 'guide.bully.request.reporter.note',
+  },
 };
 
 const ANSWER_RULES: WindowRules = { size: [369, 304], margins: [44, 12, 6], dragArea: 'title' };

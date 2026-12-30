@@ -5,7 +5,6 @@ const OUTCOMES: readonly BullyReportOutcome[] = ['sent', 'blocked', 'silent', 'a
 
 export const applyBullyReportPacket = createPanelApplier<Reports>({
   bullyReportAnswered: (reports, { outcome }) => {
-    const knownOutcome = OUTCOMES[outcome];
-    if (knownOutcome) reports.receiveAnswer(knownOutcome);
+    reports.receiveAnswer(OUTCOMES[outcome] ?? 'invalid');
   },
 });

@@ -5,6 +5,8 @@ export const HELP_TEXT_KEYS = [
   'guide.bully.request.reporter.blocked.body',
   'guide.bully.request.reporter.blocked.caption',
   'guide.bully.request.reporter.blocked.note',
+  'guide.bully.request.reporter.invalid.body',
+  'guide.bully.request.reporter.invalid.caption',
   'guide.bully.request.reporter.nochat.body',
   'guide.bully.request.reporter.nochat.caption',
   'guide.bully.request.reporter.nochat.note',

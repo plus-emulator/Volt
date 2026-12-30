@@ -40,7 +40,7 @@ export type ReportNews = 'tooSoon' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
-export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported';
+export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported' | 'invalid';
 
 export interface ReportAnswer {
   readonly outcome: 'waiting' | BullyReportOutcome;
