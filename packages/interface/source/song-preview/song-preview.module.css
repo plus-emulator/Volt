@@ -1,7 +1,7 @@
 @layer components {
   .preview {
     container-type: inline-size;
-    inline-size: 100%;
+    min-inline-size: 100%;
     pointer-events: auto;
   }
 
