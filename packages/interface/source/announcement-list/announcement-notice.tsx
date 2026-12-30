@@ -1,46 +1,44 @@
 import type { Notice } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
-import type { NoticeContent, NoticeSources } from './describe-notice.ts';
-import { FriendNotice } from './friend-notice.tsx';
-import { NoticeBox, type NoticeDescription } from './notice-box.tsx';
+import { lazy, Loading, Show } from 'solid-js';
+import type { NoticeSources } from './describe-notice.ts';
+import { NoticeBox } from './notice-box.tsx';
 import type { NoticePlaceProps } from './notice-place.tsx';
 
-type PlainNotice = Extract<Notice, { readonly kind: 'notice' }>;
+const DescribedNotice = lazy(() => import('./described-notice.tsx'), { export: 'DescribedNotice' });
 
 interface AnnouncementNoticeProps extends NoticeSources, NoticePlaceProps {
   readonly notice: Notice;
 }
 
-const readNotice = ({ imageUrl, onPress, text }: PlainNotice): NoticeDescription => ({
-  message: text,
-  ...(imageUrl && { imageUrl }),
-  ...(onPress && { onPress }),
-});
-
-const loadNotice = async (content: NoticeContent, sources: NoticeSources): Promise<NoticeDescription> => {
-  const { describeNotice } = await import('./describe-notice.ts');
-  return describeNotice(content.kind, content, sources);
-};
-
 export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
-  const notice = createMemo(() =>
-    props.notice.kind === 'notice' ? readNotice(props.notice) : loadNotice(props.notice, props),
-  );
+  const finished = () => (props.notice.kind === 'notice' ? props.notice : undefined);
+  const described = () => (props.notice.kind === 'notice' ? undefined : props.notice);
   return (
-    <Loading>
-      <Show
-        when={notice().figure}
-        fallback={<NoticeBox notice={notice()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />}
-      >
-        {(figure) => (
-          <FriendNotice
-            message={notice().message}
-            figure={figure()}
+    <>
+      <Show when={finished()}>
+        {(notice) => (
+          <NoticeBox
+            message={notice().text}
+            imageUrl={notice().imageUrl}
+            onPress={notice().onPress}
             isCrowdedOut={props.isCrowdedOut}
             onFade={props.onFade}
           />
         )}
       </Show>
-    </Loading>
+      <Show when={described()}>
+        {(notice) => (
+          <Loading>
+            <DescribedNotice
+              content={notice()}
+              controls={props.controls}
+              badges={props.badges}
+              isCrowdedOut={props.isCrowdedOut}
+              onFade={props.onFade}
+            />
+          </Loading>
+        )}
+      </Show>
+    </>
   );
 };

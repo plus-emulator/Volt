@@ -7,9 +7,16 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
-import type { NoticeDescription } from './notice-box.tsx';
+import type { Wording } from '../window-texts.tsx';
 
 export type NoticeContent = Exclude<Notice, { readonly kind: 'notice' }>;
+
+interface NoticeDescription {
+  readonly message: Wording;
+  readonly imageUrl?: string;
+  readonly figure?: string;
+  readonly onPress?: () => void;
+}
 
 export interface NoticeSources {
   readonly controls: AnnouncementControls;
