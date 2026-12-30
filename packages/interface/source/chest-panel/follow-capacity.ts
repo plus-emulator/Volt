@@ -16,9 +16,10 @@ const STARTER_CAPACITY = 100;
 export const followCapacity = (props: ChestPageProps) => {
   const isStarter = followStarter(props);
   const size = () => SIZES[props.chest.kind];
+  const level = () => Math.min(props.settings.level, size().mostUpgrades);
   return {
     step: () => size().step,
-    most: () => (isStarter() ? STARTER_CAPACITY : size().step * (props.settings.level + 1)),
-    upgradesLeft: () => (isStarter() ? 0 : size().mostUpgrades - props.settings.level),
+    most: () => (isStarter() ? STARTER_CAPACITY : size().step * (level() + 1)),
+    upgradesLeft: () => (isStarter() ? 0 : size().mostUpgrades - level()),
   };
 };

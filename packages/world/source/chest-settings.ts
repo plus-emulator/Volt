@@ -34,7 +34,7 @@ export const LONGEST_CHEST_DESCRIPTION = 200;
 
 export const readChestSettings = (properties: ReadonlyMap<string, string>): ChestSettings => {
   const read = (name: string): string => properties.get(name) ?? '';
-  const readNumber = (name: string): number => Number(read(name));
+  const readNumber = (name: string): number => Math.max(0, Number(read(name)) || 0);
   const isOn = (name: string): boolean => read(name) === '1';
   return {
     name: read('chest_name'),
