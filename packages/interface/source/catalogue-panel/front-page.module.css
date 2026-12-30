@@ -52,8 +52,7 @@
     display: grid;
     grid-column: 2;
     grid-template-columns: minmax(0, 13.5rem) auto;
-    align-content: start;
-    justify-content: space-between;
+    place-content: start space-between;
     align-items: center;
     gap: 0.125rem 0.5rem;
     box-sizing: border-box;
