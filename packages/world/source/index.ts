@@ -175,8 +175,6 @@ export {
   claimReward,
   countReadyRewards,
   findRewardStatus,
-  findTaskLevel,
-  isTaskComplete,
   type PremiumOffer,
   type RewardTrack,
   type TrackReward,

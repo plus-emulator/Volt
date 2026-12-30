@@ -1,4 +1,5 @@
-import { isTaskComplete, type RewardTrack, type TrackTask } from '@volt/world';
+import { type RewardTrack, type TrackTask } from '@volt/world';
+import { isTaskComplete } from './task-level.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { ProgressDescriber } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';

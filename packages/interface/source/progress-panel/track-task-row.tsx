@@ -1,4 +1,5 @@
-import { findTaskLevel, type TrackTask } from '@volt/world';
+import { type TrackTask } from '@volt/world';
+import { findTaskLevel } from './task-level.ts';
 import type { ProgressText } from '../progress-controls.ts';
 import { TaskPicture } from './task-picture.tsx';
 import styles from './track-tasks.module.css';

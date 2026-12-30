@@ -1,4 +1,5 @@
-import { findTaskLevel, type TrackTask } from '@volt/world';
+import { type TrackTask } from '@volt/world';
+import { findTaskLevel } from './task-level.ts';
 import { For, Show } from 'solid-js';
 import type { ProgressText } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
