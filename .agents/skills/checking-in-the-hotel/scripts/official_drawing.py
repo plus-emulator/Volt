@@ -13,7 +13,7 @@ HOTEL_TEXTS = Path(os.environ.get('HOTEL_TEXTS', '/home/user/hotel/assets/gameda
 SESSION = f'official-layout-{os.getpid()}'
 KNOWN_VERSION = '149_classic-js-0e4320313ac1'
 START_CALL = 'Fzr().catch('
-SECURITY_POLICY = "default-src 'none'; script-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; worker-src blob:"
+SECURITY_POLICY = "default-src 'none'; script-src 'self' blob:; connect-src 'self' data:; img-src 'self' data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; worker-src blob:"
 
 ADAPTER = r'''
 import { drawOfficialWindow } from '/draw-official-window.js';
@@ -44,6 +44,7 @@ const createClient = async ({ bundle, layout }) => {
     _r889e40affe6844: [],
     _r44bc26e2d12005() {},
     registerUpdateReceiver() {},
+    removeUpdateReceiver() {},
     configuration: {
       propertyExists: () => false,
       getProperty: () => '',
@@ -58,19 +59,39 @@ const createClient = async ({ bundle, layout }) => {
     },
   };
   await q_t();
-  const library = await Zr(bundle, `/generated/${bundle}.hab`).load();
+  const libraries = new Map();
+  const loading = new Map();
+  const loadLibrary = (name) => {
+    const load = async () => {
+      const library = await Zr(name, `/generated/${name}.hab`).load();
+      libraries.set(name, library);
+      return library;
+    };
+    if (!loading.has(name)) loading.set(name, load());
+    return loading.get(name);
+  };
+  const library = await loadLibrary(bundle);
   const manager = new $6e(context, 0, wae.get());
   const kinds = {};
   DB._rc655245dc262f8({}, kinds);
-  const findPicture = (name) => [library, wae.get()]
+  const findPicture = (name) => [...libraries.values(), wae.get()]
     .flatMap((assets) => [assets.getAssetByName(name), assets.getAssetByName(`${name}_png`)])
     .find((asset) => asset?.content instanceof A)?.content.clone();
+  const build = async (bundleName, name) => {
+    const content = (await loadLibrary(bundleName)).getAssetByName(name)?.content;
+    if (!content) throw new Error(`${bundleName} has no layout ${name}`);
+    return manager.buildFromXML(content);
+  };
+  const readPicture = async (address) => {
+    const source = await createImageBitmap(await (await fetch(address)).blob());
+    const context = new OffscreenCanvas(source.width, source.height).getContext('2d');
+    context.drawImage(source, 0, 0);
+    return A._r2cc4a0210c5ba7(source.width, source.height, context.getImageData(0, 0, source.width, source.height).data);
+  };
   return {
     translate,
     openWindow: async () => {
-      const content = library.getAssetByName(layout)?.content;
-      if (!content) throw new Error(`${bundle} has no layout ${layout}`);
-      const root = manager.buildFromXML(content);
+      const root = await build(bundle, layout);
       manager.createWindow('', '', q._r31e1d28a9f54a3, 0, 0, new L(0, 0, size, size)).addChild(root);
       return root;
     },
@@ -80,7 +101,11 @@ const createClient = async ({ bundle, layout }) => {
       application.renderer.render(application.stage);
       return application.canvas;
     },
-    resize: (root, [width, height]) => root.setRectangle(40, 40, width ?? root.width, height ?? root.height),
+    resize: (root, [width, height]) => {
+      if (width) Object.assign(root.limits, { minWidth: width, maxWidth: width });
+      if (height) Object.assign(root.limits, { minHeight: height, maxHeight: height });
+      root.setRectangle(40, 40, width ?? root.width, height ?? root.height);
+    },
     listChildren: (element) => Array.from({ length: element.numChildren }, (_, index) => element.getChildAt(index)),
     nameKind: (element) => kinds[element.type] ?? String(element.type),
     measure: (element) => {
@@ -92,8 +117,49 @@ const createClient = async ({ bundle, layout }) => {
     isEmptyPicture: (element) => 'bitmapData' in element && !element.bitmapData,
     fillPicture: (element) => {
       const picture = 'bitmap' in element && findPicture(element.name);
-      if (picture) element.bitmap = picture;
-      return Boolean(picture);
+      if (!picture) return false;
+      element.bitmap = picture;
+      element.setRectangle(element.x, element.y, picture.width, picture.height);
+      return true;
+    },
+    setPicture: async (element, name) => {
+      const picture = name.startsWith('data:') ? await readPicture(name) : findPicture(name);
+      if (!picture) throw new Error(`No picture ${name}`);
+      if ('bitmap' in element) {
+        element.bitmap = picture;
+        return;
+      }
+      Object.assign(element, { _r27d3a97c8ad1ae: '', _raf7a758d210e01: picture, _rfb6b4948e04635: true });
+      element.invalidate();
+    },
+    setColour: (element, colour) => {
+      const isText = 'textColor' in element;
+      element[isText ? 'textColor' : 'color'] = (isText ? 0 : 0xff000000) + Number.parseInt(colour.slice(1), 16);
+    },
+    setWidget: (element, { messages = [], ...values }) => {
+      for (const message of messages) element.widget._r08adfa02e6a565(Uo.text(message));
+      Object.assign(element.widget, values);
+    },
+    setBox: (element, [x, y, width, height]) =>
+      element.setRectangle(x ?? element.x, y ?? element.y, width ?? element.width, height ?? element.height),
+    setSpacing: (element, spacing) => { element.spacing = spacing; },
+    select: (element) => element.selector.setSelected(element),
+    disable: (element) => element.disable(),
+    copy: (element) => element.clone(),
+    buildLayout: (place) => build(...place.split('/')),
+    addRows: (list, rows) => {
+      if ('_r271f4a0b34d92b' in list) {
+        while (list._r7c2a1fb161bff1 > 0) list._rb989ec808fdfce(list.getTabItemAt(0));
+        for (const row of rows) list._r271f4a0b34d92b(row);
+      } else if ('_r333f3417d21cca' in list) {
+        list._r09527ea3a6a1e5();
+        for (const row of rows) list._r333f3417d21cca(row);
+      } else if ('addListItem' in list) {
+        list.destroyListItems();
+        for (const row of rows) list.addListItem(row);
+      } else {
+        for (const row of rows) list.addChild(row);
+      }
     },
   };
 };
@@ -168,19 +234,41 @@ def split_names(names):
     return [name for name in names.split(',') if name]
 
 
+def find_layout(name):
+    bundle, layout = name.split('/')[-2:]
+    return {'bundle': find_bundle(bundle), 'layout': layout}
+
+
+def read_picture(name):
+    if not name.startswith('/'):
+        return name
+    return f"data:image/png;base64,{base64.b64encode(Path(name).read_bytes()).decode()}"
+
+
+def complete_state(state):
+    pictures = {name: read_picture(picture) for name, picture in state.get('pictures', {}).items()}
+    rows = [{**rows, 'items': [complete_state(item) for item in rows['items']]} for rows in state.get('rows', [])]
+    if 'layout' not in state:
+        return {**state, 'pictures': pictures, 'rows': rows}
+    bundle, layout = state['layout'].split('/')
+    return {**state, 'pictures': pictures, 'rows': rows, 'layout': f'{find_bundle(bundle)}/{layout}'}
+
+
+def read_state(arguments):
+    state = json.loads(arguments.state.read_text()) if arguments.state else {}
+    captions = dict(pair.split('=', 1) for pair in arguments.caption)
+    return complete_state({
+        **state,
+        'captions': {**state.get('captions', {}), **captions},
+        'hidden': [*state.get('hidden', []), *split_names(arguments.hide)],
+        'shown': [*state.get('shown', []), *split_names(arguments.show)],
+        'only': [*state.get('only', []), *split_names(arguments.only)],
+    })
+
+
 def draw(arguments):
-    bundle, layout = arguments.layout.split('/')[-2:]
     width, height = map(int, arguments.size.split('x')) if arguments.size else (None, None)
-    request = {
-        'bundle': find_bundle(bundle),
-        'layout': layout,
-        'size': [width, height],
-        'captions': dict(pair.split('=', 1) for pair in arguments.caption),
-        'hidden': split_names(arguments.hide),
-        'shown': split_names(arguments.show),
-        'only': split_names(arguments.only),
-        'part': arguments.part,
-    }
+    request = {**find_layout(arguments.layout), 'size': [width, height], 'state': read_state(arguments), 'part': arguments.part}
     results = Queue()
     answers = {
         '/': ('text/html', b'<!doctype html><body><script type="module" src="/habbo-air/engine.js"></script>'),
@@ -211,5 +299,6 @@ def add_state_arguments(parser):
     parser.add_argument('--show', default='', help='names or paths (parent/child) of elements, with commas')
     parser.add_argument('--only', default='', help='names of elements, with commas; hides the other children of their parents')
     parser.add_argument('--part', help='name of the element that is the window, when the layout holds more')
+    parser.add_argument('--state', type=Path, help='a JSON file with captions, pictures, colours, boxes, chosen tabs and rows')
     parser.add_argument('--caption', action='append', default=[], help='name=text, once per element')
     parser.add_argument('layout', help='<bundle>/<layout>, for example friend-list/main_window_xml')
