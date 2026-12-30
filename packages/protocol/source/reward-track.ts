@@ -15,6 +15,7 @@ interface TrackTaskLevel {
 
 interface TrackTask {
   readonly id: string;
+  readonly actionType: string;
   readonly progress: number;
   readonly isPremium: boolean;
   readonly levels: readonly TrackTaskLevel[];
@@ -49,10 +50,11 @@ const readPremiumOffer = (reader: PacketReader): PremiumOffer => ({
 
 const readTrackTask = (reader: PacketReader): TrackTask => {
   const id = reader.readString();
-  reader.readString();
+  const actionType = reader.readString();
   reader.readString();
   return {
     id,
+    actionType,
     progress: reader.readInteger(),
     isPremium: reader.readBoolean(),
     levels: reader.readList(() => ({

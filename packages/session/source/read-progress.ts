@@ -19,6 +19,7 @@ import {
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { readReward, readRewards } from './read-reward.ts';
+import { keepImageName } from './image-names.ts';
 
 const REWARD_STATUSES: readonly RewardStatus[] = ['ahead', 'ready', 'claimed'];
 const TALENT_STATUSES: readonly TalentStatus[] = ['locked', 'open', 'finished'];
@@ -64,8 +65,9 @@ export const readDailyTask = ({ rewards, secondsLeft, status, ...details }: Sent
   endsAt: secondsLeft < 0 ? undefined : readEnd(secondsLeft),
 });
 
-export const readRewardTrack = ({ rewards, ...details }: SentTrack): RewardTrack => ({
+export const readRewardTrack = ({ rewards, tasks, ...details }: SentTrack): RewardTrack => ({
   ...details,
+  tasks: tasks.map((task) => ({ ...task, actionType: keepImageName(task.actionType.toLowerCase()) })),
   rewards: rewards.flatMap((sent) => {
     const reward = readReward(sent);
     const { id, isClaimed, isPremium, requiredPoints } = sent;

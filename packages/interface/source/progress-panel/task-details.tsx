@@ -3,10 +3,12 @@ import { For, Show } from 'solid-js';
 import type { ProgressText } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './task-details.module.css';
+import { TaskPicture } from './task-picture.tsx';
 import { describeLevelProgress } from './track-task-row.tsx';
 import taskStyles from './track-tasks.module.css';
 
 interface TaskDetailsProps {
+  readonly trackId: string;
   readonly task: TrackTask;
   readonly description: ProgressText;
 }
@@ -15,6 +17,7 @@ export const TaskDetails = (props: TaskDetailsProps) => {
   const text = useWindowTexts();
   return (
     <section class={taskStyles['details']}>
+      <TaskPicture trackId={props.trackId} task={props.task} isLarge />
       <strong class={styles['name']}>{props.description.title}</strong>
       <p class={styles['text']}>{props.description.text}</p>
       <span class={styles['title']}>{text('reward_track.levels.title')}</span>

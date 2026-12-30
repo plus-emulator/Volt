@@ -173,6 +173,22 @@
     }
   }
 
+  .picture {
+    inset: 0.375rem auto auto 0.5625rem;
+    inline-size: 3.25rem;
+    block-size: 3.125rem;
+    background: var(--picture) no-repeat center;
+  }
+
+  .largePicture {
+    position: absolute;
+    inset: 1.4375rem auto auto 1.4375rem;
+    inline-size: 6.5rem;
+    block-size: 6.25rem;
+    background-size: contain;
+    image-rendering: pixelated;
+  }
+
   @media (width < 60rem) {
     .body {
       grid-template-columns: 39.25rem;

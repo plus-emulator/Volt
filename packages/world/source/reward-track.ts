@@ -7,6 +7,7 @@ interface TaskLevel {
 
 export interface TrackTask {
   readonly id: string;
+  readonly actionType: string;
   readonly progress: number;
   readonly isPremium: boolean;
   readonly levels: readonly TaskLevel[];

@@ -78,6 +78,7 @@ export const TrackTasks = (props: TrackTasksProps) => {
           <For each={listed()} keyed={({ id }) => id}>
             {(task) => (
               <TrackTaskRow
+                trackId={props.track.id}
                 task={task()}
                 description={describeTask(task())}
                 isChosen={task() === chosen()}
@@ -88,7 +89,9 @@ export const TrackTasks = (props: TrackTasksProps) => {
         </ol>
         <TrackTip isUpgradable={isUpgradable()} onUpgrade={props.onUpgrade} />
       </section>
-      <Show when={chosen()}>{(task) => <TaskDetails task={task()} description={describeTask(task())} />}</Show>
+      <Show when={chosen()}>
+        {(task) => <TaskDetails trackId={props.track.id} task={task()} description={describeTask(task())} />}
+      </Show>
     </div>
   );
 };
