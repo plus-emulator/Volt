@@ -44,6 +44,8 @@
   }
 
   .title {
+    margin-inline-start: -0.0625rem;
+    padding-inline-start: 0.0625rem;
     overflow: hidden;
     text-overflow: ellipsis;
   }

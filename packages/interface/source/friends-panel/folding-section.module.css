@@ -56,6 +56,8 @@
   .search {
     --arrow: var(--icon-friend-arrow-right-white);
 
+    font: var(--font-card-on-dark);
+
     &[aria-expanded="true"] {
       --arrow: var(--icon-friend-arrow-down-white);
     }

@@ -11,7 +11,7 @@
     border-radius: 0.3125rem;
     background: #3d3d3d;
     color: var(--color-text-on-dark);
-    font: var(--font-card);
+    font: var(--font-card-on-dark);
     font-weight: bold;
     text-align: start;
     overflow-wrap: anywhere;

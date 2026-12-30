@@ -34,7 +34,7 @@
     block-size: calc(100% - 0.25rem);
     padding: 0.375rem 0.25rem;
     border-radius: 0.3125rem;
-    font: var(--font-card);
+    font: var(--font-card-on-dark);
     line-height: 0.8125rem;
     text-align: start;
 
@@ -45,6 +45,8 @@
     &[aria-pressed="true"] {
       background: #ccc;
       color: var(--color-text-on-bright);
+      font: var(--font-card);
+      line-height: 0.8125rem;
     }
   }
 
@@ -77,11 +79,15 @@
     border: 0.0625rem solid #ddd;
     background: #666;
     color: #eee;
+    font: var(--font-card-on-dark);
+    line-height: inherit;
     text-align: center;
   }
 
   .name {
     grid-column: 2;
+    margin-inline-start: -0.0625rem;
+    padding-inline-start: 0.0625rem;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -115,6 +121,8 @@
       1.125rem no-repeat,
       #3d3d3d;
     color: rgb(0 0 0 / 80%);
+    font: var(--font-card);
+    line-height: inherit;
     text-align: center;
 
     .row[aria-pressed="true"] > & {
@@ -122,6 +130,8 @@
       --bar-shine: #6c6;
 
       color: rgb(255 255 255 / 80%);
+      font: var(--font-card-on-dark);
+      line-height: inherit;
     }
   }
 }

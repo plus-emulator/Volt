@@ -57,7 +57,7 @@
     background-position: center;
     background-repeat: no-repeat;
     background-size: var(--pixel-corners);
-    font: var(--font-card);
+    font: var(--font-card-on-dark);
 
     @media (width < 40rem) or (height < 36rem) {
       overflow-y: auto;

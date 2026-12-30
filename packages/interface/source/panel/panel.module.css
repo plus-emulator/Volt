@@ -238,7 +238,7 @@
       margin: 0;
       padding: 0.125rem 0.5625rem 0 0.625rem;
       background: var(--frame-fill);
-      font: bold var(--font-card);
+      font: bold var(--font-card-on-dark);
       line-height: 0.8125rem;
       translate: round(up, -50%, 0.0625rem);
     }

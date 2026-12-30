@@ -68,7 +68,7 @@
         margin-inline-start: 0.0625rem;
         padding: 0.125rem 0.5rem 0 0.4375rem;
         font:
-          bold var(--font-size-label) / 0.9375rem volter,
+          bold var(--font-size-label) / 0.9375rem volter-soft,
           var(--font-interface);
       }
 

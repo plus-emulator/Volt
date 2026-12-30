@@ -55,7 +55,7 @@
     justify-content: end;
     gap: 0.625rem;
     margin-block-start: 0.125rem;
-    font: var(--font-card);
+    font: var(--font-card-on-dark);
 
     @media not (pointer: coarse) {
       --size-control: 1.5625rem;
