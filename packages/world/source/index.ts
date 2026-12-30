@@ -156,7 +156,14 @@ export { Progress, type ProgressNews } from './progress.ts';
 export { type MysteryKeys, type Price, Purse } from './purse.ts';
 export type { Quest, QuestCategory } from './quest.ts';
 export { countReady, type ReadyCounts } from './ready-counts.ts';
-export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';
+export {
+  hasChosenColor,
+  readChosenColor,
+  RECOLOR_SCOPES,
+  type RecolorScope,
+  splitColor,
+  writeColorProperties,
+} from './recolorable.ts';
 export { CREDITS_TYPE, type Reward, type RewardStatus } from './reward.ts';
 export {
   advanceTask,

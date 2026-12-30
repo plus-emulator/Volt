@@ -10,7 +10,7 @@ export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
 export { FRIENDS_ART } from './friends.ts';
 export { FURNITURE_WARNINGS_ART } from './furniture-warnings.ts';
-export { FURNITURE_ART, MANNEQUIN_ART, OPENED_GIFT_ART } from './furniture.ts';
+export { FURNITURE_ART, MANNEQUIN_ART, OPENED_GIFT_ART, RECOLOR_ART } from './furniture.ts';
 export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
 export { HELP_ART } from './help.ts';
 export { HOTEL_VIEW_ART } from './hotel-view.ts';

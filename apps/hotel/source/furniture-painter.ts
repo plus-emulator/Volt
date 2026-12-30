@@ -44,5 +44,6 @@ const paintLayers = (layers: readonly SpriteImage[]): ImageData | undefined => {
 export const createFurniturePainter = (look: FurnitureLook, wrapping: number): FurniturePainter => ({
   rotations: look.art.rotations,
   states: listStates(look.art),
-  paint: (rotation, state) => paintLayers(drawFurniture(look, { rotation, state, wrapping }).filter(isVisibleAlone)),
+  paint: (rotation, state, properties) =>
+    paintLayers(drawFurniture(look, { rotation, state, wrapping, properties }).filter(isVisibleAlone)),
 });

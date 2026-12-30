@@ -3,7 +3,6 @@
     --choice-size: 1.6875rem;
 
     display: grid;
-    gap: 0.3125rem;
     box-sizing: border-box;
     inline-size: 23.875rem;
     max-inline-size: 100%;
@@ -11,7 +10,11 @@
     font-size: var(--font-size-small);
 
     & > p {
-      margin: 0;
+      margin: 0.875rem 0 0.5625rem;
+    }
+
+    & > p:first-child {
+      margin-block: 0 0.5rem;
     }
   }
 
@@ -19,6 +22,35 @@
     block-size: 8.375rem;
     padding: 0.1875rem;
     overflow-y: auto;
+  }
+
+  .roomColors {
+    block-size: 3.875rem;
+    padding: 0.1875rem;
+    overflow-y: auto;
+  }
+
+  .previews {
+    display: grid;
+    grid-template-columns: 6.875rem 2.875rem 6.875rem;
+    align-items: center;
+    gap: 0.6875rem;
+    justify-content: center;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    block-size: 7.875rem;
+    overflow: hidden;
+    border: 0.0625rem solid var(--color-field-border);
+    background: var(--color-field);
+  }
+
+  .arrow {
+    block-size: 2.875rem;
+    background: var(--icon-recolor-arrow) center no-repeat;
   }
 
   .scope {

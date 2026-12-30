@@ -39,3 +39,9 @@ export const OPENED_GIFT_ART: PanelArt = {
   bundle: 'habbo-room-ui-com.hab',
   icons: [{ name: 'gift-star', sheet: 'gift_icon_background' }],
 };
+
+export const RECOLOR_ART: PanelArt = {
+  fileName: 'recolor.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [{ name: 'recolor-arrow', sheet: 'common_green_arrow_horizontal' }],
+};

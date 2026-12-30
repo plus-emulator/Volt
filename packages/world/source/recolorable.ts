@@ -21,3 +21,15 @@ export const splitColor = (color: number): { readonly red: number; readonly gree
   green: (color >> 8) & FULL_CHANNEL,
   blue: color & FULL_CHANNEL,
 });
+
+export const writeColorProperties = (color: number): ReadonlyMap<string, string> => {
+  const { red, green, blue } = splitColor(color);
+  return new Map([
+    ['r', String(red)],
+    ['g', String(green)],
+    ['b', String(blue)],
+  ]);
+};
+
+export const hasChosenColor = ({ properties }: Pick<FloorFurniture, 'properties'>): boolean =>
+  CHANNEL_NAMES.every((name) => properties.has(name));

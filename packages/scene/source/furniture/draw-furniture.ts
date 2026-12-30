@@ -17,13 +17,29 @@ export const listStates = ({ animations }: FurnitureArt): readonly number[] =>
 
 export const drawFurniture = (
   look: FurnitureLook,
-  { rotation, state, wrapping }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'>,
+  {
+    rotation,
+    state,
+    wrapping,
+    properties = PLAIN_FURNITURE.properties,
+  }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'> & {
+    readonly properties?: FloorFurniture['properties'] | undefined;
+  },
 ): readonly SpriteImage[] =>
   composeFurniture({
     ...look,
     kind: 'floor',
     picture: undefined,
-    furniture: { ...PLAIN_FURNITURE, id: 0, typeId: 0, rotation, state, wrapping, position: { x: 0, y: 0, z: 0 } },
+    furniture: {
+      ...PLAIN_FURNITURE,
+      id: 0,
+      typeId: 0,
+      rotation,
+      state,
+      wrapping,
+      properties,
+      position: { x: 0, y: 0, z: 0 },
+    },
     animation: findPlayingAnimation(look.art, [readStateNumber(state)], FRAMES_UNTIL_SETTLED).animation,
     elapsedFrames: FRAMES_UNTIL_SETTLED,
     opacity: 1,
