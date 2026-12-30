@@ -10,6 +10,7 @@ const DIALOG_HEADER_ROWS = 47;
 const BUTTON_STATES = ['', '-hovered', '-pressed'];
 const CLEAR_CLOSE = [0, 16, 32];
 const WHITE_CLOSE = [216, 216, 216];
+const BLACK_CLOSE = [116, 116, 116];
 const ILLUMINA_BUTTONS = [0, 52, 26];
 
 interface ClassicFrame {
@@ -22,6 +23,7 @@ const CLASSIC_FRAMES: readonly ClassicFrame[] = [
   { name: 'blue', color: [0x41, 0x8d, 0xb0], closeRows: CLEAR_CLOSE },
   { name: 'yellow', color: [0xfa, 0xc2, 0x00], closeRows: WHITE_CLOSE },
   { name: 'music-blue', color: [0x41, 0x8c, 0xaf], closeRows: CLEAR_CLOSE },
+  { name: 'black', color: [0x4c, 0x4c, 0x4c], closeRows: BLACK_CLOSE },
 ];
 
 const DEFAULT_COLORS: Readonly<Record<string, Color>> = {

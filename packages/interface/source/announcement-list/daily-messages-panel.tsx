@@ -1,5 +1,6 @@
 import { For } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './daily-messages-panel.module.css';
 
@@ -8,8 +9,10 @@ interface DailyMessagesPanelProps {
   readonly onClose: () => void;
 }
 
+const MESSAGES_RULES: WindowRules = { size: [436, 227], place: 'center', dragArea: 'window' };
+
 export const DailyMessagesPanel = (props: DailyMessagesPanelProps) => (
-  <Panel title="Messages of the day" rules={{ place: 'center' }} onClose={props.onClose}>
+  <Panel title="Messages of the day" frame="black" rules={MESSAGES_RULES} onClose={props.onClose}>
     <div class={styles['messages']}>
       <ul class={styles['list']}>
         <For each={props.texts}>{(text) => <li>{text}</li>}</For>
