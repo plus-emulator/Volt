@@ -1,57 +1,37 @@
-import type { ReportSubject } from '@volt/world';
-import { createSignal, Loading, Match, Show, Switch } from 'solid-js';
-import { followSource } from '../follow-source.ts';
-import { PanelBody } from '../panel-body/panel-body.tsx';
-import { Panel } from '../panel/panel.tsx';
+import type { Report, ReportSubject } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { PeopleControls } from '../people-controls.ts';
-import { useWindowTexts } from '../window-texts.tsx';
-import { followPresence } from './follow-presence.ts';
-import { ReportForm } from './report-form.tsx';
-import styles from './report-panel.module.css';
-import { SubjectBand } from './subject-band.tsx';
-import { TopicChooser } from './topic-chooser.tsx';
+import { ChatReportPanel } from './chat-report-panel.tsx';
+import { MessagePanel } from './message-panel.tsx';
 
 interface ReportPanelProps {
   readonly subject: ReportSubject;
   readonly people: Pick<PeopleControls, 'friends' | 'room' | 'safety'>;
 }
 
-const OFFLINE_TEXT = 'The hotel accepts a report about a player only while that player is online.';
+type Draft = Pick<Report, 'topicId' | 'text'>;
 
 export const ReportPanel = (props: ReportPanelProps) => {
-  const readText = useWindowTexts();
-  const { loadTopicTexts, reports } = props.people.safety;
-  const [topicId, setTopicId] = createSignal<number | undefined>();
-  const waitingText = followSource(reports, (source) => source.waitingText);
-  const presence = followPresence(props.subject, props.people);
+  const [draft, setDraft] = createSignal<Draft>();
+  const reportedPlayer = () => (props.subject.kind === 'player' ? props.subject : undefined);
+  const write = (topicId: number, text: string): void => {
+    const player = reportedPlayer();
+    if (player && props.people.safety.chatHistory.listSpeechesOf(player.accountId).length > 0) {
+      setDraft({ topicId, text });
+      return;
+    }
+    props.people.safety.commands.sendReport({ subject: props.subject, topicId, text, evidence: [] });
+  };
+  const chatReport = createMemo(() => {
+    const player = reportedPlayer();
+    const written = draft();
+    return player && written ? { player, written } : undefined;
+  });
   return (
-    <Panel title={readText('help.button.cfh')} rules={{ place: 'center', dragArea: 'none' }} onClose={reports.close}>
-      <PanelBody>
-        <SubjectBand subject={props.subject} />
-        <Loading>
-          <Switch fallback={<TopicChooser reports={reports} loadTopicTexts={loadTopicTexts} onChoose={setTopicId} />}>
-            <Match when={waitingText() !== undefined}>
-              <p class={styles['problem']}>{readText('help.cfh.error.pending')}</p>
-            </Match>
-            <Match when={presence() === 'offline'}>
-              <p class={styles['problem']}>{OFFLINE_TEXT}</p>
-            </Match>
-            <Match when={topicId()}>
-              {(chosenId) => (
-                <ReportForm
-                  subject={props.subject}
-                  topicId={chosenId()}
-                  controls={props.people.safety}
-                  onChangeTopic={() => setTopicId(undefined)}
-                />
-              )}
-            </Match>
-          </Switch>
-        </Loading>
-        <Show when={presence() === 'unknown'}>
-          <p>{OFFLINE_TEXT}</p>
-        </Show>
-      </PanelBody>
-    </Panel>
+    <Show when={chatReport()} fallback={<MessagePanel subject={props.subject} people={props.people} onWrite={write} />}>
+      {(report) => (
+        <ChatReportPanel subject={report().player} draft={report().written} controls={props.people.safety} />
+      )}
+    </Show>
   );
 };
