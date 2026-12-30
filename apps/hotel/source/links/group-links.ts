@@ -19,7 +19,10 @@ export const createGroupLinks = ({ openPanel, session }: LinkSources): LinkReade
         ? () => groups.openMembers({ groupId: Number(id), filter: MEMBER_LEVELS.get(level) ?? 'everyone' })
         : undefined,
     groupforum: ([id = '']) => (GROUP_ID.test(id) ? () => forums.open(Number(id)) : forums.browse),
-    groups: ([action, id]) =>
-      action === 'create' ? groups.prepareFounding : (openGroup(id) ?? (() => openPanel('groups'))),
+    groups: ([action = 'open', id]) => {
+      if (action === 'create') return groups.prepareFounding;
+      if (action === 'open' || action === 'invites') return () => openPanel('groups');
+      return action === 'manage' || action === 'invite-friends' ? openGroup(id) : undefined;
+    },
   };
 };
