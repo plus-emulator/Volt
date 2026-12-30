@@ -23,5 +23,6 @@ export const SHOP_TEXT_KEYS = [
   'catalog.gift_wrapping_new.ribbon.7',
   'catalog.gift_wrapping_new.ribbon.8',
   'catalog.gift_wrapping_new.ribbon.9',
+  'catalog.start.guild.purchase.button',
   'shop.redeem.button',
 ] as const;

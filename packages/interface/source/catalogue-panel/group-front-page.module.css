@@ -22,10 +22,14 @@
   }
 
   .found {
-    inset: 14.5625rem auto auto 4.625rem;
+    inset: 14.5625rem auto auto 4.25rem;
+
+    display: flex;
+    justify-content: center;
+    inline-size: 13.3125rem;
 
     & > button {
-      inline-size: 12.625rem;
+      min-inline-size: 11.875rem;
       min-block-size: max(1.75rem, var(--size-control));
     }
   }
