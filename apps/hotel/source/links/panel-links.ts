@@ -31,7 +31,7 @@ const readBubbleLink =
     return choose && (() => preferences.hideBubbles(choose(preferences.hasHiddenBubbles)));
   };
 
-export const createToolLinks = ({ openPanel, player, preferences, room, staffDesk }: LinkSources): LinkReaders => {
+export const createToolLinks = ({ openPanel, preferences, room }: LinkSources): LinkReaders => {
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
@@ -41,15 +41,6 @@ export const createToolLinks = ({ openPanel, player, preferences, room, staffDes
     'chat-history': open('past-chat'),
     'floor-editor': open('floor', isRoomOwner(room)),
     'furni-chooser': open('furniture'),
-    'mod-tools': ([action]) => {
-      if (!player.permissions.has('moderation.tool')) return undefined;
-      const isOpen = staffDesk.page !== undefined;
-      return action === 'hide' || (action === 'toggle' && isOpen)
-        ? staffDesk.close
-        : () => {
-            if (staffDesk.page === undefined) staffDesk.open({ kind: 'reports' });
-          };
-    },
     games: open('snowstorm'),
     habbicons: open('habbicons'),
     habbopages: (path) => () => openPanel('habbo-page', path.join('/')),

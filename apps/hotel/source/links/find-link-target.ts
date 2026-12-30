@@ -2,6 +2,7 @@ import { createGroupLinks } from './group-links.ts';
 import type { LinkSources, LinkTarget } from './link-target.ts';
 import { createNavigatorLinks } from './navigator-links.ts';
 import { createPanelLinks, createToolLinks } from './panel-links.ts';
+import { createStaffLinks } from './staff-links.ts';
 
 const EVENT_PREFIX = /^event:/;
 const ROOM_ID = /^\d+$/;
@@ -15,6 +16,7 @@ export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget |
     ...createNavigatorLinks(sources),
     ...createPanelLinks(sources),
     ...createToolLinks(sources),
+    ...createStaffLinks(sources),
   };
   const reader = Object.entries(readers).find(([name]) => name === section)?.[1];
   if (reader) return reader(path);

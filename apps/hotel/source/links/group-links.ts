@@ -1,18 +1,24 @@
 import type { MemberFilter } from '@volt/world';
 import type { LinkReaders, LinkSources } from './link-target.ts';
 
-const MEMBER_LEVELS: readonly MemberFilter[] = ['everyone', 'administrators', 'requested'];
+const MEMBER_LEVELS: ReadonlyMap<string, MemberFilter> = new Map<string, MemberFilter>([
+  ['0', 'everyone'],
+  ['1', 'administrators'],
+  ['2', 'requested'],
+  ['4', 'invited'],
+]);
+const GROUP_ID = /^[1-9]\d{0,9}$/;
 
 export const createGroupLinks = ({ openPanel, session }: LinkSources): LinkReaders => {
   const { forums, groups } = session.community;
-  const openGroup = (id: string | undefined) => (Number(id) > 0 ? () => groups.open(Number(id)) : undefined);
+  const openGroup = (id = '') => (GROUP_ID.test(id) ? () => groups.open(Number(id)) : undefined);
   return {
     group: ([id]) => openGroup(id),
-    'group-members': ([id, level]) =>
-      Number(id) > 0
-        ? () => groups.openMembers({ groupId: Number(id), filter: MEMBER_LEVELS[Number(level)] ?? 'everyone' })
+    'group-members': ([id = '', level = '0']) =>
+      GROUP_ID.test(id)
+        ? () => groups.openMembers({ groupId: Number(id), filter: MEMBER_LEVELS.get(level) ?? 'everyone' })
         : undefined,
-    groupforum: ([id]) => (Number(id) > 0 ? () => forums.open(Number(id)) : forums.browse),
+    groupforum: ([id = '']) => (GROUP_ID.test(id) ? () => forums.open(Number(id)) : forums.browse),
     groups: ([action, id]) =>
       action === 'create' ? groups.prepareFounding : (openGroup(id) ?? (() => openPanel('groups'))),
   };
