@@ -1,12 +1,14 @@
 import { type CatalogueOffer, type CataloguePage, type GiftOrder, priceOffer } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import { createPurchase } from './create-purchase.ts';
 import { GroupField } from './group-field.tsx';
+import { paintOffer } from './paint-offer.ts';
 import { PurchaseFooter } from './purchase-footer.tsx';
+import type { PurchaseSummary } from './purchase-question.tsx';
 import { QuantityRow } from './quantity-row.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
 import { ShortageCard } from './shortage-card.tsx';
@@ -55,6 +57,17 @@ const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice'>) =>
   return { request, setTypedRequest, canStart: () => !isRequestNeeded() || request() !== '' };
 };
 
+const followSummary = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>, quantity: Accessor<number>) => {
+  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const paint = createMemo(() => paintOffer(props.controls.loadFurniturePainter, props.offer));
+  return (): PurchaseSummary => ({
+    ...describer()(props.offer),
+    quantity: quantity(),
+    price: priceOffer(props.offer, quantity()),
+    paint: paint(),
+  });
+};
+
 export const PurchaseBar = (props: PurchaseBarProps) => {
   const purchase = createPurchase(props.controls, {
     pageId: props.page.id,
@@ -62,7 +75,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
     successNotice: props.successNotice,
   });
   const [quantity, setQuantity] = createSignal(1);
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);
   const isChoosing = () => purchase.stage() === 'choosing';
 
@@ -84,7 +97,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
       <PurchaseFooter
         purchase={purchase}
         notice={purchase.notice()}
-        summary={{ ...describer()(props.offer), quantity: quantity(), price: priceOffer(props.offer, quantity()) }}
+        summary={summary()}
         canStart={canStart()}
         isStretched
         locateImage={props.controls.locateImage}

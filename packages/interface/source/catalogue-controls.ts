@@ -1,4 +1,13 @@
-import type { Catalogue, CatalogueOffer, Player, Purse, Room, Warehouse, WarehouseFurniture, WrappedGift } from '@volt/world';
+import type {
+  Catalogue,
+  CatalogueOffer,
+  Player,
+  Purse,
+  Room,
+  Warehouse,
+  WarehouseFurniture,
+  WrappedGift,
+} from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ClubControls } from './club-controls.ts';

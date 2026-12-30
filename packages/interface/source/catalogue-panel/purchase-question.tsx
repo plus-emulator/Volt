@@ -1,15 +1,18 @@
 import type { Price } from '@volt/world';
-import { Show } from 'solid-js';
+import { createMemo, Loading, Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
+import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import type { OfferPainting } from './paint-offer.ts';
 import styles from './purchase-question.module.css';
 
 export interface PurchaseSummary extends Partial<OfferDescription> {
   readonly quantity?: number;
   readonly price?: Price | undefined;
+  readonly paint?: OfferPainting | undefined;
 }
 
 interface PurchaseQuestionProps {
@@ -19,10 +22,24 @@ interface PurchaseQuestionProps {
   readonly onConfirm: () => void;
 }
 
+const OfferPicture = (props: { readonly paint: OfferPainting }) => {
+  const image = createMemo(() => props.paint());
+  return (
+    <Loading>
+      <PaintedImage image={image()} />
+    </Loading>
+  );
+};
+
 const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => (
   <div class={styles['details']}>
     <div class={styles['picture']}>
-      <Show when={props.summary.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>
+      <Show
+        when={props.summary.paint}
+        fallback={<Show when={props.summary.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>}
+      >
+        {(paint) => <OfferPicture paint={paint()} />}
+      </Show>
     </div>
     <div class={styles['properties']}>
       <strong class={styles['name']}>{props.summary.title}</strong>

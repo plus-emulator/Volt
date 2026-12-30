@@ -6,6 +6,7 @@ import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
+import { paintOffer } from '../catalogue-panel/paint-offer.ts';
 import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -28,6 +29,7 @@ interface GiftFormProps extends GiftOrderPanelProps {
 
 const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
   const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const paint = createMemo(() => paintOffer(props.controls.loadFurniturePainter, props.order.offer));
   return (
     <>
       <output class={styles['notice']}>{props.gift.confirmation.notice()}</output>
@@ -42,7 +44,11 @@ const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
       <Show when={props.gift.confirmation.stage() !== 'choosing'}>
         <PurchaseQuestion
           purchase={props.gift.confirmation}
-          summary={{ ...describer()(props.order.offer), price: props.gift.price() }}
+          summary={{
+            ...describer()(props.order.offer),
+            price: props.gift.price(),
+            paint: paint(),
+          }}
           locateImage={props.controls.locateImage}
           onConfirm={props.gift.give}
         />
