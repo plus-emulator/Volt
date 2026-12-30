@@ -106,10 +106,14 @@
         inset: 0;
         margin: 0 0 0.875rem;
         position-area: var(--picker-area, block-start);
+      }
+    }
+  }
 
-        &:popover-open {
-          position-try-fallbacks: flip-block;
-        }
+  @media (width >= 48rem) {
+    @supports (position-area: block-start) {
+      .picker:popover-open {
+        position-try-fallbacks: flip-block;
       }
     }
   }
