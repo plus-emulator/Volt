@@ -2,6 +2,7 @@ import type { Craftable, Ingredient, WorkbenchContent } from '@volt/world';
 import { Show } from 'solid-js';
 import type { WorkbenchControls } from '../contents-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { MaterialFinder } from './follow-stock.ts';
 import { MaterialGrid } from './material-grid.tsx';
 
@@ -14,6 +15,7 @@ interface RecipeDetailsProps {
 }
 
 export const RecipeDetails = (props: RecipeDetailsProps) => {
+  const readText = useWindowTexts();
   const countOwned = ({ className }: Ingredient): number => props.findMaterial(className).ownedIds.length;
   const hasEverything = () => props.workbench.recipe?.every((needed) => countOwned(needed) >= needed.amount) ?? false;
   const listNeeded = () =>
@@ -22,14 +24,20 @@ export const RecipeDetails = (props: RecipeDetailsProps) => {
       note: `${countOwned(needed)}/${needed.amount}`,
     }));
   return (
-    <Show when={props.workbench.recipe} fallback={<p>Reading the recipe…</p>}>
+    <Show when={props.workbench.recipe} fallback={<p>{readText('crafting.info.working')}</p>}>
       <MaterialGrid title="This recipe needs" materials={listNeeded()} />
       <PushButton
         isMainAction
         isDisabled={!props.isOwn || !hasEverything()}
         onPress={() => props.controls.craft(props.workbench.furnitureId, props.recipeCode)}
       >
-        {hasEverything() ? 'Craft' : 'Some ingredients are missing'}
+        {readText(
+          props.isOwn
+            ? hasEverything()
+              ? 'crafting.btn.craft'
+              : 'crafting.status.recipe.incomplete'
+            : 'crafting.btn.notowner',
+        )}
       </PushButton>
     </Show>
   );

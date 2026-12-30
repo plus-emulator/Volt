@@ -12,6 +12,7 @@ import { Mixture } from './mixture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RecipeDetails } from './recipe-details.tsx';
 import styles from './workbench-panel.module.css';
+import { WorkbenchStatus } from './workbench-status.tsx';
 
 interface WorkbenchPanelProps {
   readonly workbench: WorkbenchContent;
@@ -38,26 +39,17 @@ const Shelves = (props: { readonly workshop: ReturnType<typeof createWorkshop> }
 
 const Workbench = (props: WorkbenchPanelProps) => {
   const { contents, player, room } = props.controls;
-  const text = useWindowTexts();
   const workshop = createWorkshop(props.controls, () => props.workbench);
   const { findMaterial, mixture, recipeCode } = workshop;
   const isOwn = followSource(
     room,
     ({ floorFurniture }) => floorFurniture.get(props.workbench.furnitureId)?.ownerId === player.details?.id,
   );
-  const describeStatus = (): string => {
-    const { craftables, outcome } = props.workbench;
-    if (!isOwn()) return text('crafting.btn.notowner');
-    if (!craftables) return text('crafting.info.working');
-    if (!outcome) return text('crafting.info.start');
-    if (!outcome.madeClassName) return text('crafting.info.mixer.nohit');
-    return `${text('crafting.info.result.ok')} ${findMaterial()(outcome.madeClassName).title}`;
-  };
   return (
     <div class={styles['workbench']}>
       <Shelves workshop={workshop} />
       <div class={styles['mixer']}>
-        <p>{describeStatus()}</p>
+        <WorkbenchStatus workbench={props.workbench} findMaterial={findMaterial()} />
         <Switch>
           <Match when={recipeCode()}>
             {(code) => (
@@ -97,7 +89,7 @@ export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
       rules={WORKBENCH_RULES}
       onClose={props.controls.contents.contents.close}
     >
-      <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
+      <Loading fallback={<PanelBody>{text('crafting.info.working')}</PanelBody>}>
         <Workbench workbench={props.workbench} controls={props.controls} />
       </Loading>
     </Panel>

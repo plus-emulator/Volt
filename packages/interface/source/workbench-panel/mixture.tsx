@@ -1,6 +1,7 @@
 import type { WorkbenchContent } from '@volt/world';
 import type { WorkbenchControls } from '../contents-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import type { Material } from './follow-stock.ts';
 import { MaterialGrid } from './material-grid.tsx';
 
@@ -12,33 +13,45 @@ interface MixtureProps {
   readonly onRemove: (position: number) => void;
 }
 
-const describeMixture = (mixture: WorkbenchContent['mixture']): string => {
-  if (!mixture) return 'Searching for recipes…';
-  const { isComplete, otherRecipeCount } = mixture;
-  const others = otherRecipeCount > 0 ? ` Recipes with more ingredients: ${otherRecipeCount}.` : '';
-  if (isComplete) return `You found a recipe!${others}`;
-  return others ? `Not quite.${others}` : 'No recipe uses these together.';
+const describeMixture = (readText: TextReader, mixture: WorkbenchContent['mixture']): string => {
+  if (!mixture) return readText('crafting.info.working');
+  const number = mixture.otherRecipeCount;
+  if (mixture.isComplete) {
+    return number > 0
+      ? readText('crafting.info.mixer.hit.plus.others', { number })
+      : readText('crafting.info.mixer.hit');
+  }
+  return number > 0 ? readText('crafting.info.mixer.others', { number }) : readText('crafting.info.mixer.nohit');
 };
 
-export const Mixture = (props: MixtureProps) => (
-  <>
-    <MaterialGrid
-      title="Your mixture"
-      materials={props.mixture.map(({ material }) => material)}
-      onSelect={props.onRemove}
-    />
-    <p>{describeMixture(props.workbench.mixture)}</p>
-    <PushButton
-      isMainAction
-      isDisabled={!props.isOwn || !props.workbench.mixture?.isComplete}
-      onPress={() =>
-        props.controls.craftMixture(
-          props.workbench.furnitureId,
-          props.mixture.map(({ id }) => id),
-        )
-      }
-    >
-      Craft
-    </PushButton>
-  </>
-);
+const captionCraft = (readText: TextReader, isOwn: boolean, isComplete: boolean): string => {
+  if (!isOwn) return readText('crafting.btn.notowner');
+  return readText(isComplete ? 'crafting.btn.craft' : 'crafting.status.mixer.notavailable');
+};
+
+export const Mixture = (props: MixtureProps) => {
+  const readText = useWindowTexts();
+  const isComplete = () => props.workbench.mixture?.isComplete ?? false;
+  return (
+    <>
+      <MaterialGrid
+        title="Your mixture"
+        materials={props.mixture.map(({ material }) => material)}
+        onSelect={props.onRemove}
+      />
+      <p>{describeMixture(readText, props.workbench.mixture)}</p>
+      <PushButton
+        isMainAction
+        isDisabled={!props.isOwn || !isComplete()}
+        onPress={() =>
+          props.controls.craftMixture(
+            props.workbench.furnitureId,
+            props.mixture.map(({ id }) => id),
+          )
+        }
+      >
+        {captionCraft(readText, props.isOwn, isComplete())}
+      </PushButton>
+    </>
+  );
+};

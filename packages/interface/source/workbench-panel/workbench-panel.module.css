@@ -88,7 +88,8 @@
 
     & > button {
       grid-row: 4;
-      block-size: 1.875rem;
+      min-block-size: 1.875rem;
+      white-space: normal;
     }
 
     @media (width < 34rem) {
