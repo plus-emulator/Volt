@@ -12,6 +12,10 @@ The build cannot know which lazy chunks a room asks for. Only a browser shows th
 
 Fonts and the hotel's own files, such as `skin.css`, do not count. The check fails on any other type of file that has no budget.
 
+Three text files of the hotel start together with the socket: `first-room-texts.txt`, `furniture-names.txt` and `wardrobe.json`. `first-room-files.ts` names them for the client and for the check, which allows three requests. A new file is a choice, so this limit has no room to spare.
+
+The build does not hold the hotel's texts, so the check cannot weigh them. It limits the number of keys in `first-room-text-keys.ts` to 62 instead. The 60 keys of today are 2.6 KB of our test hotel's texts, and 0.7 KB with Brotli. They are the captions of the toolbar, the Me menu, the settings menu and the room tools, the titles of a lost connection, and the mystery tracker.
+
 ## The numbers
 
 The first room is room 1 with a player who has no friends, no quest and no plugin. Chrome loaded 140.5 KB in 7 scripts and 7.3 KB in 3 stylesheets with an empty cache. The check gave the same numbers. The byte budgets are about 5 percent higher.

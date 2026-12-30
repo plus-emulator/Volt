@@ -6,6 +6,9 @@ import { isJsonObject, type JsonObject, readJsonObject, readStrings } from './js
 const APP_DIRECTORY = 'apps/hotel';
 const BYTES_PER_KILOBYTE = 1024;
 const FONT_EXTENSION = '.woff2';
+const FIRST_ROOM_FILES = `${APP_DIRECTORY}/source/first-room-files.ts`;
+const FIRST_ROOM_TEXT_KEYS = 'packages/interface/source/window-text-keys/first-room-text-keys.ts';
+const QUOTED = /'[^']+'/g;
 
 interface DownloadBudget {
   readonly brotliKilobytes: number;
@@ -47,8 +50,19 @@ const listDownloads = (buildManifest: JsonObject, entryModules: readonly string[
 const measureBrotliKilobytes = (download: string): number =>
   brotliCompressSync(readFileSync(`${APP_DIRECTORY}/dist/${download}`)).byteLength / BYTES_PER_KILOBYTE;
 
-const { budgets, firstRoomModules } = readJsonObject(`${APP_DIRECTORY}/download-budget.json`);
+const countNames = (listFile: string): number => {
+  const names = readFileSync(listFile, 'utf8').match(QUOTED) ?? [];
+  if (names.length === 0) throw new Error(`${listFile} names nothing`);
+  return names.length;
+};
+
+const { budgets, firstRoomModules, hotelFiles } = readJsonObject(`${APP_DIRECTORY}/download-budget.json`);
 if (!isJsonObject(budgets)) throw new Error('download-budget.json has no budgets');
+if (!isJsonObject(hotelFiles)) throw new Error('download-budget.json has no hotelFiles');
+const { requests: mostHotelFiles, textKeys: mostTextKeys } = hotelFiles;
+if (typeof mostHotelFiles !== 'number' || typeof mostTextKeys !== 'number') {
+  throw new Error('hotelFiles has no limit for requests or textKeys');
+}
 const downloads = listDownloads(
   readJsonObject(`${APP_DIRECTORY}/dist/.vite/manifest.json`),
   readStrings(firstRoomModules),
@@ -66,3 +80,10 @@ for (const extension of extensions) {
   );
   if (kilobytes > budget.brotliKilobytes || files.length > budget.requests) process.exitCode = 1;
 }
+
+const hotelFileCount = countNames(FIRST_ROOM_FILES);
+const textKeyCount = countNames(FIRST_ROOM_TEXT_KEYS);
+console.log(
+  `hotel files: ${hotelFileCount} of ${mostHotelFiles} requests, ${textKeyCount} of ${mostTextKeys} first-room text keys`,
+);
+if (hotelFileCount > mostHotelFiles || textKeyCount > mostTextKeys) process.exitCode = 1;

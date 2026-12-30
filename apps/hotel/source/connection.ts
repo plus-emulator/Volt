@@ -1,5 +1,6 @@
 import { BundleLoader } from '@volt/assets';
 import { type EarlySocket, openSocket } from '@volt/session/open-socket.ts';
+import { FIRST_ROOM_FILES } from './first-room-files.ts';
 import { type HotelSettings, loadHotelSettings } from './hotel-settings.ts';
 import { startLoadingText } from './load-text.ts';
 
@@ -17,13 +18,11 @@ const takeTicket = (): string => {
   return ticket;
 };
 
-const FIRST_ROOM_TEXTS = ['furniture-names.txt', 'wardrobe.json'];
-
 const connect = async (): Promise<Connection> => {
   const loader = new BundleLoader();
   const ticket = takeTicket();
   const settings = await loadHotelSettings();
-  for (const file of FIRST_ROOM_TEXTS) startLoadingText(`${settings.assetUrl}/packed/${file}`);
+  for (const file of FIRST_ROOM_FILES) startLoadingText(`${settings.assetUrl}/packed/${file}`);
   return { loader, settings, earlySocket: openSocket(settings.socketUrl, ticket) };
 };
 
