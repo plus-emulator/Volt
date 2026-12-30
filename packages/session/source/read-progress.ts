@@ -31,14 +31,29 @@ const readTalentStatus = (status: number): TalentStatus => TALENT_STATUSES[statu
 
 export const readRewardStatus = (status: number): RewardStatus => REWARD_STATUSES[status] ?? 'ahead';
 
-export const readQuest = ({ rewardAmount, rewardPointsType, secondsLeft, ...details }: SentQuest): Quest => ({
+const QUEST_WORD = /^\w*$/;
+
+const readQuestWord = (word: string): string => (QUEST_WORD.test(word) ? word : '');
+
+export const readQuest = ({
+  category,
+  imageVersion,
+  name,
+  rewardAmount,
+  rewardPointsType,
+  secondsLeft,
+  ...details
+}: SentQuest): Quest => ({
   ...details,
+  category: readQuestWord(category),
+  name: readQuestWord(name),
+  imageVersion: readQuestWord(imageVersion),
   reward: { kind: 'currency', pointsType: rewardPointsType, amount: rewardAmount },
   endsAt: secondsLeft === undefined ? undefined : readEnd(secondsLeft),
 });
 
 export const readQuestCategory = (sent: SentQuest): QuestCategory => ({
-  name: sent.category,
+  name: readQuestWord(sent.category),
   quest: sent.id === NO_QUEST_ID ? undefined : readQuest(sent),
 });
 
