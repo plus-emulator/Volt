@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "workspaces": {
-    ".": { "entry": [] },
+    ".": { "entry": [".agents/skills/*/scripts/*.ts"] },
     "apps/hotel": { "entry": ["source/main.tsx", "source/shared-modules/*.ts"] },
     "plugins/*": { "entry": ["source/plugin.tsx", "source/generated/messages.ts"] },
     "tools/code-rules": { "entry": ["source/check-*.ts"] }

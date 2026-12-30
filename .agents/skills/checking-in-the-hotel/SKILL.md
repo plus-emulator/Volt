@@ -29,7 +29,21 @@ Tool calls wait at most 60 seconds, so start a long measurement in the backgroun
 
 ## Match the look
 
-The reference for what players see is Volt; the official client's window layouts settle sizes that Volt does not show. `python3 -I scripts/unpack-hab.py <bundle.hab> <new folder>` unpacks an official bundle, and `python3 -I scripts/show-layout.py <layout file>` prints each element's position, size, caption and picture.
+The official client is the reference for the look; decision 0051 says why. Volt is the reference for behaviour. `python3 -I scripts/unpack-hab.py <bundle.hab> <new folder>` unpacks an official bundle, and `python3 -I scripts/show-layout.py <layout file>` prints each element's position, size, caption and picture.
+
+### Compare a window with its official layout
+
+Two scripts draw a layout with the window engine of the official client itself, so skins, colours, fonts and stretching are the official ones. They start neither the sign-in nor a connection to Habbo.
+
+1. `python3 scripts/official-layout.py <bundle>/<layout> <picture.png>`, for example `friend-list/main_window_xml`, writes the picture and prints each element with its type, style and box. Use it to see what a window must look like before you build it.
+2. Open our window, then run `python3 scripts/compare-with-official.py <bundle>/<layout> <browser session> '<css selector>' <picture.png>`. The picture shows the official window, ours, and the differing pixels in red. The output counts those pixels and lists each element whose box differs.
+3. A layout shows every state at once and has example texts. The official script hides elements, sets texts and resizes the window. Look up what it does, then give the same state with `--hide name,name`, `--show name,name`, `--caption name=text` and `--size 230x350`. Report the options with the number.
+4. The official client draws its own letters, so text differs by some pixels even when it is in the right place. Read the count outside the text first, then compare the text by its box, font, size and colour.
+5. Lists, avatars, badges and other content that the script adds at runtime are not in the drawing. The nearest box in the table is a guess by distance: check it in the picture.
+
+`OFFICIAL_CLIENT` is the folder with `habbo-air` and `generated` (default `/tmp/habbo-official/files`), `HOTEL_TEXTS` the hotel's `ExternalTexts.json`. The scripts know one version of the official client and stop at another. The pictures hold Habbo art: write them to `/tmp` or `.amp/in/artifacts`, never into a commit.
+
+### Compare with Volt
 
 1. Take one part at a time: one button row, one card, one window.
 2. Capture it in both clients with the same viewport, the same player and the same room.
