@@ -16,12 +16,16 @@
     & + &::before {
       position: absolute;
       inset-block: 0.6875rem 1.125rem;
-      inset-inline-start: -1.5rem;
+      inset-inline-start: 0;
       inline-size: 0.0625rem;
       background: var(--color-shade);
       box-shadow: 0.0625rem 0 0 var(--color-well-rim);
       opacity: 0.3;
       content: "";
+
+      @media (width >= 48rem) {
+        inset-inline-start: -1.5rem;
+      }
     }
   }
 
