@@ -10,6 +10,7 @@ export const ROOM_TEXT_KEYS = [
   'navigator.eventsettings.desc',
   'navigator.eventsettings.name',
   'navigator.favourite.tooltip',
+  'navigator.guildbase',
   'navigator.makefavourite.tooltip',
   'navigator.maxvisitors',
   'navigator.muteall_off',

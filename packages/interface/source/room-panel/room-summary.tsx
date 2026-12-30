@@ -1,10 +1,10 @@
 import { isRoomOwner } from '@volt/world';
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { GroupLink } from '../group-link/group-link.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { ArtButton } from '../art-button/art-button.tsx';
+import { HomeGroup } from './home-group.tsx';
 import { RoomSummaryCommands } from './room-summary-commands.tsx';
 import { RoomSummaryFacts } from './room-summary-facts.tsx';
 import { RoomSummaryMarks } from './room-summary-marks.tsx';
@@ -46,7 +46,7 @@ export const RoomSummary = (props: RoomSummaryProps) => {
             </Show>
           </div>
           <Show when={listing().group}>
-            {(group) => <GroupLink group={group()} note="This room is the homeroom of this group" controls={groups} />}
+            {(group) => <HomeGroup group={group()} onOpen={() => groups.commands.open(group().id)} />}
           </Show>
           <RunningEvent controls={props.events} room={props.room} />
           <RoomSummaryCommands {...props} />
