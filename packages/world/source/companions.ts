@@ -11,7 +11,7 @@ export interface OwnedCompanion extends CompanionReference {
   readonly gender: string;
   readonly motto: string;
   readonly level: number;
-  readonly plantRarity: number;
+  readonly plantRarity: number | undefined;
 }
 
 export interface PlantCondition {

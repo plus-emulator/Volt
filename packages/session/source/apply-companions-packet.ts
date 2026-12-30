@@ -16,11 +16,10 @@ const readPet = (pet: OwnedPet): OwnedCompanion => ({
   gender: '',
   motto: '',
   level: pet.level,
-  plantRarity: pet.rarity,
+  plantRarity: pet.rarity < 0 ? undefined : pet.rarity,
 });
 
 const MISSING_SEED = -1;
-const NO_PLANT = -1;
 
 const readSeed = ({ furnitureId, hasMutation, ownerId, ownerName, rarity, typeId }: BredSeedPacket): BredSeed => ({
   furnitureId,
@@ -31,7 +30,7 @@ const readSeed = ({ furnitureId, hasMutation, ownerId, ownerName, rarity, typeId
   hasMutation,
 });
 
-const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0, plantRarity: NO_PLANT });
+const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0, plantRarity: undefined });
 
 export const applyCompanionsPacket = createPanelApplier<Companions>({
   petsListed: (companions, { pets }) => companions.list('pet', pets.map(readPet)),

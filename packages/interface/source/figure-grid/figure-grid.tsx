@@ -8,13 +8,12 @@ import { PainterProvider } from '../painters.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './figure-grid.module.css';
 
-const NO_PLANT = -1;
 const CELL_WIDTH = 80;
 const CELL_HEIGHT = 104;
 
 interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
   readonly id: number;
-  readonly plantRarity?: number;
+  readonly plantRarity?: number | undefined;
 }
 
 interface FigureGridProps<Figure> {
@@ -47,7 +46,7 @@ export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Fi
           <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
             <FigureImage avatar={entry()} loadFigureImage={props.isFramed ? loadCompanionHead : undefined} />
           </span>
-          <Show when={(entry().plantRarity ?? NO_PLANT) > NO_PLANT}>
+          <Show when={entry().plantRarity !== undefined}>
             <span class={styles['rarity']}>
               <PlateNumber value={entry().plantRarity ?? 0} />
             </span>

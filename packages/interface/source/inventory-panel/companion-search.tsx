@@ -34,8 +34,8 @@ export const CompanionSearch = (props: CompanionSearchProps) => {
     [
       ...new Set(
         props.owned
-          .filter(({ figure, plantRarity }) => readPetType(figure) === PLANT_TYPE && plantRarity >= 0)
-          .map(({ plantRarity }) => plantRarity),
+          .filter(({ figure }) => readPetType(figure) === PLANT_TYPE)
+          .flatMap(({ plantRarity }) => plantRarity ?? []),
       ),
     ].toSorted((first, second) => first - second),
   );
