@@ -57,6 +57,7 @@
     }
 
     .picture {
+      position: relative;
       inline-size: 10.625rem;
       block-size: auto;
       margin-inline-start: 0.3125rem;

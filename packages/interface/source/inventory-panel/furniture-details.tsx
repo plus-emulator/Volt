@@ -1,9 +1,11 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
+import { PlateNumber } from '../furniture-card/limited-plate.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import styles from './furniture-details.module.css';
 import { StackDetails } from './stack-details.tsx';
 import { StackMarks } from './stack-marks.tsx';
 
@@ -41,18 +43,31 @@ export const FurnitureDetails = (props: FurnitureDetailsProps) => (
       </Loading>
     }
     picture={
-      <Show
-        when={!IS_COARSE && props.openPreview}
-        fallback={<img src={props.describe(props.stack.top).iconUrl} alt="" decoding="async" />}
-      >
-        {(openPreview) => (
-          <ProductStage
-            product={{ ...props.stack.top, variant: props.stack.top.state }}
-            groupLook={props.stack.top.groupLook}
-            openPreview={openPreview()}
-          />
-        )}
-      </Show>
+      <>
+        <Show
+          when={!IS_COARSE && props.openPreview}
+          fallback={<img src={props.describe(props.stack.top).iconUrl} alt="" decoding="async" />}
+        >
+          {(openPreview) => (
+            <ProductStage
+              product={{ ...props.stack.top, variant: props.stack.top.state }}
+              groupLook={props.stack.top.groupLook}
+              openPreview={openPreview()}
+            />
+          )}
+        </Show>
+        <Show when={props.stack.top.limitedEdition}>
+          {(edition) => (
+            <span
+              class={styles['plate']}
+              title={`Limited edition: ${edition().serialNumber} of ${edition().seriesSize}`}
+            >
+              <PlateNumber value={edition().serialNumber} />
+              <PlateNumber value={edition().seriesSize} />
+            </span>
+          )}
+        </Show>
+      </>
     }
     marks={<StackMarks stack={props.stack} />}
   >

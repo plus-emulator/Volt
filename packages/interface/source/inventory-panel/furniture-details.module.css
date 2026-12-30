@@ -1,0 +1,21 @@
+@layer components {
+  .plate {
+    display: none;
+  }
+
+  @container (width >= 28rem) {
+    .plate {
+      position: absolute;
+      inset: 2.25rem auto auto 7.4375rem;
+      display: grid;
+      grid-auto-rows: 0.4375rem;
+      place-content: end center;
+      justify-items: center;
+      box-sizing: border-box;
+      inline-size: 1.875rem;
+      block-size: 1.875rem;
+      padding-block-end: 0.0625rem;
+      background: var(--icon-limited-plate) center no-repeat;
+    }
+  }
+}
