@@ -26,7 +26,7 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
       const pointerShift = point.x - x;
       element.style.setProperty('--pointer-shift', `${pointerShift}px`);
       element.toggleAttribute('data-beside', Math.abs(pointerShift) > size.width / 2);
-      element.style.translate = `calc(${x}px - 50%) calc(${y}px - 100%)`;
+      element.style.translate = `round(calc(${x}px - 50%), 1px) round(calc(${y}px - 100%), 1px)`;
     };
     const fitter = new ResizeObserver(() => {
       const area = element.offsetParent;
