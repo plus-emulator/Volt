@@ -14,7 +14,7 @@ export const applyTypingPacket = createApplier<TypingWorld>({
   },
   ignoredChanged: ({ room }, { accountId }) => {
     for (const avatar of room.avatars.values()) {
-      if (avatar.kind === 'player' && avatar.accountId === accountId && avatar.isTyping) {
+      if (avatar.kind === 'player' && avatar.accountId === accountId) {
         room.changeAvatar(avatar.roomIndex, { isTyping: false });
       }
     }
