@@ -10,8 +10,21 @@ const FRAME_SHAPES = {
   teal: 'default',
   plum: 'default',
   orange: 'default',
+  red: 'default',
   illumina: 'illumina',
   modal: 'modal',
+  wired: 'wired',
+  'wired-dark': 'wired-dark',
+  'wired-midnight': 'wired-dark',
+  'wired-twilight': 'wired-dark',
+  'wired-forest': 'wired-dark',
+  'wired-crimson': 'wired-dark',
+  'wired-rose': 'wired',
+  'wired-frost': 'wired',
+  'dialog-confirmation': 'dialog',
+  'dialog-keyboard': 'dialog',
+  'dialog-notification': 'dialog',
+  'dialog-warning': 'dialog-bright',
 } as const;
 
 export type Frame = keyof typeof FRAME_SHAPES;
@@ -21,6 +34,7 @@ const describeFrame = (frame: Frame) => ({
   style: {
     '--frame': `var(--art-frame-${frame})`,
     '--frame-bar': `var(--icon-frame-${frame}-bar)`,
+    '--frame-emblem': `var(--icon-frame-${frame}-emblem)`,
     '--frame-fill': `var(--icon-frame-${frame}-fill)`,
     '--frame-close': `var(--icon-frame-${frame}-close, var(--icon-close))`,
     '--frame-close-hovered': `var(--icon-frame-${frame}-close-hovered, var(--icon-close-hovered))`,

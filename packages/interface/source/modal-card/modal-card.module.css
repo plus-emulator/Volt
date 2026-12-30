@@ -53,9 +53,11 @@
     }
 
     &[data-look="news"] {
-      --color-title-bar: #578ca5;
-
       inline-size: min(19.125rem, 100% - 2rem);
+
+      &:not([data-frame]) {
+        --color-title-bar: #578ca5;
+      }
     }
   }
 

@@ -2,6 +2,7 @@ import { createSignal, type Element as SolidElement, onSettled, Show } from 'sol
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createShift } from '../panel/create-shift.ts';
 import frameStyles from '../panel/frame.module.css';
+import { followFrame, type Frame } from '../panel/frames.ts';
 import { PanelHeader } from '../panel/panel-header.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './modal-card.module.css';
@@ -10,6 +11,7 @@ interface ModalCardProps {
   readonly title: string;
   readonly text?: string;
   readonly look?: 'alert' | 'news' | 'purchase';
+  readonly frame?: Frame | undefined;
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
@@ -19,6 +21,7 @@ interface ModalCardProps {
 export const ModalCard = (props: ModalCardProps) => {
   const [card, setCard] = createSignal<HTMLDialogElement | undefined>(undefined, { ownedWrite: true });
   const shift = createShift();
+  const frame = followFrame(() => props.frame);
   loadPanelArt('alert');
   const close = (): void => card()?.close();
   onSettled(() => card()?.showModal());
@@ -28,8 +31,9 @@ export const ModalCard = (props: ModalCardProps) => {
       class={[frameStyles['frame'], styles['card']]}
       aria-label={props.title}
       data-look={props.look}
+      data-frame={frame()?.shape}
       data-locked={props.isLocked ? '' : undefined}
-      style={shift.style()}
+      style={{ ...shift.style(), ...frame()?.style }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && props.isLocked) event.preventDefault();
       }}
