@@ -13,6 +13,7 @@ import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { BrushBar } from './brush-bar.tsx';
 import { findOccupiedKeys, type FloorBrush, paintDraft } from './floor-brush.ts';
@@ -38,6 +39,12 @@ const readDraft = ({ appearance, entryTile, floorPlan }: Room): FloorPlanDraft =
   floorThickness: appearance.floorThickness,
 });
 
+const EDITOR_RULES: WindowRules = {
+  size: [662, 600],
+  margins: [33, 0, 0],
+  resize: { width: [662, 1380], height: [600, 900] },
+};
+
 export const FloorEditor = (props: FloorEditorProps) => {
   loadPanelArt('floor-editor');
   const hintId = createUniqueId();
@@ -59,7 +66,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
   onSettled(props.controls.requestOccupiedTiles);
 
   return (
-    <Panel title="Change the floor" frame="orange" onClose={props.onClose}>
+    <Panel title="Change the floor" frame="orange" rules={EDITOR_RULES} onClose={props.onClose}>
       <div class={styles['editor']}>
         <div class={styles['fields']}>
           <div class={styles['column']}>
