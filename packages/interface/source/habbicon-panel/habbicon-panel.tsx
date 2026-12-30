@@ -30,7 +30,7 @@ export const HabbiconPanel = (props: HabbiconPanelProps) => {
   return (
     <Panel title={readText('habbicon_book.title')} rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['collection']}>
-        <Show when={shownSet()} fallback={readText('habbicon_book.loading')}>
+        <Show when={shownSet()} fallback={readText('generic.loading')}>
           {(set) => (
             <>
               <Well>

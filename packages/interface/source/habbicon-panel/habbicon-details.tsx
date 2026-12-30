@@ -1,5 +1,5 @@
 import type { Habbicon } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { Match, Show, Switch } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
@@ -17,24 +17,31 @@ interface HabbiconDetailsProps {
 
 const STATE_KEYS = {
   missing: 'habbicon.popup.desc.not_owned',
-  claimable: 'habbicon_book.reward.claimable',
+  claimable: undefined,
   owned: 'generic.owned',
   favourite: 'generic.owned',
   locked: 'habbicon.popup.desc.locked',
   onlyInSet: 'habbicon.popup.desc.not_owned',
-} as const satisfies Record<Habbicon['state'], string>;
+} as const satisfies Record<Habbicon['state'], string | undefined>;
 
 export const HabbiconDetails = (props: HabbiconDetailsProps) => {
   const readText = useWindowTexts();
   const { catalogue, commands, locateImage, purse } = props.controls;
   const purchase = createPurchaseConfirmation(catalogue, { successNotice: 'It is yours now.' });
+  const stateKey = () => STATE_KEYS[props.habbicon.state];
   const changeFavourite = (isFavourite: boolean): void => commands.changeFavourite(props.habbicon.id, isFavourite);
   return (
     <>
       <p>
         <strong>{props.title}</strong>
-        <br />
-        {readText(STATE_KEYS[props.habbicon.state])}
+        <Show when={stateKey()}>
+          {(key) => (
+            <>
+              <br />
+              {readText(key())}
+            </>
+          )}
+        </Show>
       </p>
       <ButtonRow>
         <Switch>
