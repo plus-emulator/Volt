@@ -29,12 +29,6 @@ export const SNOWSTORM_ICONS: SnowstormIcons = {
   'place-empty': 'gray_square',
 };
 
-export const LOBBY_ICONS: SnowstormIcons = {
-  'arena-8': 'arena_8_preview',
-  'arena-9': 'arena_9_preview',
-  'arena-11': 'arena_11_preview',
-};
-
 export const ARENA_ICONS: SnowstormIcons = {
   snowball: 'ui_ball',
   'snowball-rack': 'ui_ball_indicator_bg',

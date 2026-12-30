@@ -6,7 +6,6 @@ import { type Images, openImages } from './open-images.ts';
 import { readPng } from './read-png.ts';
 import {
   ARENA_ICONS,
-  LOBBY_ICONS,
   SNOWBALL_BUNDLE,
   SNOWBALL_FRAMES,
   SNOWBALL_NAME,
@@ -54,7 +53,6 @@ await Promise.all(['packed', 'furniture'].map((folder) => mkdir(join(assetFolder
 const snowball = await packSnowball(arenaImages);
 const artByFile = {
   'snowstorm.css': describeIcons(gameImages, SNOWSTORM_ICONS),
-  'snowstorm-lobby.css': describeIcons(gameImages, LOBBY_ICONS),
   'snowstorm-arena.css': describeIcons(gameImages, ARENA_ICONS),
   ...describeLessons(gameImages),
 };

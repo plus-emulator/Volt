@@ -2,9 +2,8 @@ import type { SnowstormLobby } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
-import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
-import { TeamPlace } from '../team-place/team-place.tsx';
+import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './lobby-page.module.css';
 
@@ -13,10 +12,7 @@ interface LobbyPageProps {
   readonly controls: SnowstormControls;
 }
 
-const TEAMS = [1, 2];
-
 export const LobbyPage = (props: LobbyPageProps) => {
-  loadPanelArt('snowstorm-lobby');
   const readText = useWindowTexts();
   const secondsLeft = createCountdown(() => props.lobby.startsAt);
   const describeWaiting = (): string => {
@@ -25,37 +21,25 @@ export const LobbyPage = (props: LobbyPageProps) => {
     if (secondsLeft() > 0) return readText('snowwar.lobby_game_start_countdown', { seconds: secondsLeft() });
     return readText('snowwar.lobby_waiting_for_more_players');
   };
-  const listPlaces = (team: number) => {
-    const members = props.lobby.players.filter((player) => player.team === team);
-    return Array.from({ length: props.lobby.capacity / TEAMS.length }, (_place, position) => members[position]);
-  };
+  const listPlaces = () =>
+    Array.from({ length: props.lobby.capacity }, (_place, position) => props.lobby.players[position]);
   return (
-    <>
-      <figure class={styles['arena']}>
-        <div class={styles['picture']} style={{ '--picture': `var(--icon-arena-${props.lobby.arenaNumber})` }} />
-        <figcaption>{props.lobby.arenaName}</figcaption>
-      </figure>
+    <div class={styles['lobby']}>
       <output class={styles['status']}>{describeWaiting()}</output>
-      <div class={styles['teams']}>
-        <For each={TEAMS}>
-          {(team) => (
-            <ul class={styles['team']} aria-label={team === 1 ? 'Blue team' : 'Red team'}>
-              <For each={listPlaces(team)} keyed={false}>
-                {(player) => (
-                  <li>
-                    <Show when={player()} fallback={<TeamPlace team={undefined} />}>
-                      {(member) => <TeamPlace team={team} member={member()} />}
-                    </Show>
-                  </li>
-                )}
-              </For>
-            </ul>
+      <ul class={styles['players']} aria-label="Players">
+        <For each={listPlaces()} keyed={false}>
+          {(player) => (
+            <li class={styles['player']} title={player()?.name}>
+              <Show when={player()}>
+                {(member) => <SpeakerFace speaker={{ figure: member().figure, kind: 'player' }} />}
+              </Show>
+            </li>
           )}
         </For>
-      </div>
+      </ul>
       <div class={styles['leave']}>
         <LinkButton onPress={props.controls.commands.leave}>{readText('cancel')}</LinkButton>
       </div>
-    </>
+    </div>
   );
 };
