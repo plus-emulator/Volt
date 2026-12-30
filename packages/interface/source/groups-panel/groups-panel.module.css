@@ -37,7 +37,7 @@
   .header {
     position: absolute;
     inset-block-start: 0;
-    inset-inline: 0;
+    inset-inline: 0.0625rem;
     box-sizing: border-box;
     block-size: 5.3125rem;
     border: 0.125rem solid var(--color-group-header-edge);

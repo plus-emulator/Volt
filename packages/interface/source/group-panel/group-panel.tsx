@@ -1,17 +1,19 @@
-import { createSignal, Loading, Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { FoundedWindow } from './founded-window.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
-import { canOpenPage, type GroupPanelPage, PAGE_TITLES } from './group-panel-page.ts';
+import { canOpenPage, type GroupPanelPage } from './group-panel-page.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { GroupSummary } from './group-summary.tsx';
 import { followGroupWords } from '../group-words/group-words.ts';
-import { ManagePage } from './manage-page.tsx';
 import { MemberBrowser } from './member-browser.tsx';
+import { OpenedGroupPage } from './opened-group-page.tsx';
+
+const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], margins: [33, 1, 1] };
 
 export const GroupPanel = (props: GroupPanelProps) => {
   loadPanelArt('groups', 'group-page', 'people');
@@ -34,18 +36,14 @@ export const GroupPanel = (props: GroupPanelProps) => {
   );
   return (
     <>
-      <Panel title={word('group.window.title', 'Group')} onClose={props.controls.openGroup.close}>
+      <Panel
+        title={word('group.window.title', 'Group')}
+        rules={page() === 'summary' ? SUMMARY_RULES : undefined}
+        onClose={props.controls.openGroup.close}
+      >
         <div class={styles['group']}>
           <Show when={page() !== 'summary'} fallback={summary()}>
-            <div class={styles['page']}>
-              <div class={styles['heading']}>
-                <PushButton onPress={() => setChosenPage('summary')}>‹ {props.details.name}</PushButton>
-                <strong>{PAGE_TITLES[page()]}</strong>
-              </div>
-              <Loading>
-                <ManagePage {...props} />
-              </Loading>
-            </div>
+            <OpenedGroupPage page={page()} onLeave={() => setChosenPage('summary')} {...props} />
           </Show>
         </div>
       </Panel>

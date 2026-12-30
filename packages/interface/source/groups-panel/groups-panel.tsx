@@ -6,6 +6,7 @@ import type { GroupControls } from '../group-controls.ts';
 import { followGroupWords } from '../group-words/group-words.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { GroupListHeader } from './group-list-header.tsx';
 import { readListWords } from './group-lists.ts';
 import { GroupNavigation } from './group-navigation.tsx';
@@ -18,6 +19,8 @@ interface GroupsPanelProps {
   readonly onEnterRoom: (roomId: number) => void;
   readonly onClose: () => void;
 }
+
+const GROUPS_RULES: WindowRules = { size: [706, 636], margins: [33, 0, 3] };
 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
@@ -41,7 +44,7 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
 
   return (
     <>
-      <Panel title={word('groups.title', 'Groups')} onClose={props.onClose}>
+      <Panel title={word('groups.title', 'Groups')} rules={GROUPS_RULES} onClose={props.onClose}>
         <div class={styles['groups']}>
           <GroupListHeader
             title={listWords().title}

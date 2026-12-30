@@ -3,6 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { findFriends, sortFriends } from '../friends-panel/arrange-friends.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -19,12 +20,18 @@ interface FriendInviterProps extends GroupPanelProps {
   readonly onClose: () => void;
 }
 
+const INVITER_RULES: WindowRules = { size: [370, 437], margins: [36, 3, 3] };
+
 export const FriendInviter = (props: FriendInviterProps) => {
   const friendsById = followSource(props.friends, (source) => source.friendsById);
   const [searchText, setSearchText] = createSignal('');
   const friends = createMemo(() => findFriends(sortFriends(friendsById()), searchText()));
   return (
-    <Panel title={props.word('groups.invite_friends.title', 'Invite friends')} onClose={() => props.onClose()}>
+    <Panel
+      title={props.word('groups.invite_friends.title', 'Invite friends')}
+      rules={INVITER_RULES}
+      onClose={() => props.onClose()}
+    >
       <div class={styles['inviter']}>
         <strong class={styles['name']}>{props.details.name}</strong>
         <div class={styles['search']}>
