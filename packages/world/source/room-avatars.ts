@@ -14,6 +14,7 @@ export class RoomAvatars {
   readonly #avatars = new Map<number, Avatar>();
   readonly #blockList: BlockList;
   readonly #onChange: (roomIndex: number) => void;
+  #ownAccountId = 0;
 
   constructor(blockList: BlockList, onChange: (roomIndex: number) => void) {
     this.#blockList = blockList;
@@ -27,8 +28,15 @@ export class RoomAvatars {
 
   place(avatar: Avatar): void {
     const isBlocked = this.#isBlocked(avatar);
-    this.#avatars.set(avatar.roomIndex, avatar.isBlocked === isBlocked ? avatar : { ...avatar, isBlocked });
+    const isOwn = this.#isOwn(avatar);
+    const isSame = avatar.isBlocked === isBlocked && avatar.isOwn === isOwn;
+    this.#avatars.set(avatar.roomIndex, isSame ? avatar : { ...avatar, isBlocked, isOwn });
     this.#onChange(avatar.roomIndex);
+  }
+
+  recognize(accountId: number): void {
+    this.#ownAccountId = accountId;
+    for (const avatar of this.#avatars.values()) if (avatar.isOwn !== this.#isOwn(avatar)) this.place(avatar);
   }
 
   change(roomIndex: number, change: AvatarPlacement | Partial<Avatar>): void {
@@ -48,6 +56,10 @@ export class RoomAvatars {
 
   #isBlocked({ accountId, kind }: Avatar): boolean {
     return kind === 'player' && this.#blockList.blockedIds.has(accountId);
+  }
+
+  #isOwn({ accountId, kind }: Avatar): boolean {
+    return kind === 'player' && accountId === this.#ownAccountId;
   }
 
   #markBlocked(): void {

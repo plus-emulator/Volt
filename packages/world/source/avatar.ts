@@ -36,6 +36,7 @@ export interface Avatar extends AvatarPlacement {
   readonly effectDelay: number;
   readonly carriedItemId: number;
   readonly isBlocked: boolean;
+  readonly isOwn: boolean;
   readonly isAsleep: boolean;
   readonly isTyping: boolean;
   readonly isJumping: boolean;
@@ -61,6 +62,7 @@ export const PLAIN_AVATAR: Omit<Avatar, AvatarIdentity | AvatarStance> = {
   effectDelay: 0,
   carriedItemId: 0,
   isBlocked: false,
+  isOwn: false,
   isAsleep: false,
   isTyping: false,
   isJumping: false,

@@ -20,7 +20,7 @@ The official client draws a blocked avatar the same way, white at alpha 150, on 
 
 When more avatars wait for their first pose than an update allows, the update chooses those nearest to the room's entry tile. A player who enters a room appears at the door, so their own avatar is almost always among the first. The cast keeps the three chosen avatars in one array that it reuses, so the choice allocates nothing per frame.
 
-The player's own avatar comes before all others. The scene learns it from a function that returns the player's account id, which the room stage gives to the room view, the room canvas and the room scene when it creates them. The scene passes it on to the cast with its change callback, in one object, because a constructor takes at most three parameters. The scene still knows nothing of the interface: it gets a number.
+The player's own avatar comes before all others. Which avatar is the player's own is something the hotel knows, so the room marks it, as it marks a blocked player: it learns the account id when the player is described, and each avatar gets `isOwn`. The scene reads it from the avatar, like every other fact about it.
 
 ## Poses are found by one key string
 

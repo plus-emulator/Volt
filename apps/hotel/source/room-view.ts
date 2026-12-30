@@ -15,11 +15,10 @@ interface RoomViewParts {
   readonly pixelSize: Accessor<number>;
 }
 
-export const createRoomView = (room: Room, art: RoomArt, findPlayer: () => number): RoomViewParts => {
+export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
   const [roomShift, setRoomShift] = createSignal<Point>({ x: 0, y: 0 }, { equals: isSamePoint });
   const [pixelSize, setPixelSize] = createSignal(1);
   const roomCanvas = new RoomCanvas(room, art, {
-    findPlayer,
     onShift: (shift) => {
       setRoomShift(shift);
       setPixelSize(roomCanvas.pixelSize());

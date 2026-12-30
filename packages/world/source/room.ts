@@ -213,6 +213,10 @@ export class Room extends Subscribable<[RoomChange]> {
     if (this.#wallFurniture.delete(id)) this.announce({ kind: 'furniture', furniture: { kind: 'wall', id } });
   }
 
+  recognizePlayer(accountId: number): void {
+    this.#avatars.recognize(accountId);
+  }
+
   addAvatar(avatar: Avatar): void {
     this.#avatars.place(avatar);
   }

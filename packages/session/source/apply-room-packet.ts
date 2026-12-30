@@ -88,6 +88,7 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
 };
 
 export const applyRoomPacket = createApplier<Room>({
+  playerDescribed: (room, { id }) => room.recognizePlayer(id),
   roomReady: (room, { roomId }) => {
     room.clear();
     room.startEntry(roomId);

@@ -19,7 +19,6 @@ interface CanvasOptions {
   readonly onShift?: (roomShift: Point) => void;
   readonly zoom?: number;
   readonly isSeeThrough?: boolean;
-  readonly findPlayer?: () => number;
 }
 
 export class RoomCanvas {
@@ -40,12 +39,12 @@ export class RoomCanvas {
   #director: Director | undefined;
   #framing = PLAIN_FRAMING;
 
-  constructor(room: Room, art: RoomArt, { findPlayer, isSeeThrough = false, onShift, zoom }: CanvasOptions = {}) {
+  constructor(room: Room, art: RoomArt, { isSeeThrough = false, onShift, zoom }: CanvasOptions = {}) {
     this.element.className = 'roomCanvas';
     this.#room = room;
     this.#onShift = onShift;
     this.#fixedPixelSize = zoom;
-    this.scene = new RoomScene(room, art, { onChange: this.#schedule.request, findPlayer });
+    this.scene = new RoomScene(room, art, this.#schedule.request);
     this.followers = new ScreenFollowers({
       room,
       scene: this.scene,
