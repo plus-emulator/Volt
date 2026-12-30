@@ -9,8 +9,6 @@ interface OfficialElement {
   caption: string;
   readonly name: string;
   readonly style: number;
-  readonly textWidth?: number;
-  readonly textHeight?: number;
 }
 
 interface OfficialClient {
@@ -20,6 +18,7 @@ interface OfficialClient {
   readonly listChildren: (element: OfficialElement) => readonly OfficialElement[];
   readonly nameKind: (element: OfficialElement) => string;
   readonly measure: (element: OfficialElement) => Box;
+  readonly measureText: (element: OfficialElement) => Box | null;
   readonly translate: (text: string) => string;
   readonly isShown: (element: OfficialElement) => boolean;
   readonly show: (element: OfficialElement, isShown: boolean) => void;
@@ -198,7 +197,7 @@ export const drawOfficialWindow = async (client: OfficialClient, { size, state, 
         kind: client.nameKind(element),
         style: element.style,
         caption: client.translate(element.caption),
-        textSize: element.textWidth === undefined ? null : [element.textWidth, element.textHeight],
+        text: client.measureText(element),
       };
     }),
   };

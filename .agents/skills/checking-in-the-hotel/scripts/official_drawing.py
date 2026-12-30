@@ -113,6 +113,23 @@ const createClient = async ({ bundle, layout, layoutText }) => {
       const { x, y, width, height } = (element.getGlobalRectangle(L.shared ??= new L()), L.shared);
       return { x, y, width, height };
     },
+    measureText: (element) => {
+      if (element.textWidth === undefined || !element.textField) return null;
+      const { textField, textWidth, textHeight, margins } = element;
+      const free = textField.width - 4 - textWidth;
+      const { align } = textField.defaultTextFormat;
+      const starts = {
+        [tt._r9b27b27c8994b0]: element.width - textField.width - margins.right,
+        [tt._r21e16ada2bd1ff]: (element.width - textField.width) / 2,
+      };
+      const indent = align === 'center' ? free / 2 : align === 'right' ? free : 0;
+      return {
+        x: Math.floor(starts[element.autoSize] ?? margins.left) + Math.max(0, indent) + 2,
+        y: margins.top + 2,
+        width: textWidth,
+        height: textHeight,
+      };
+    },
     isShown: (element) => element.visible,
     show: (element, isShown) => { element.visible = isShown; },
     isEmptyPicture: (element) => 'bitmapData' in element && !element.bitmapData,

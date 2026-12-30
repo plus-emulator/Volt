@@ -53,33 +53,32 @@ def describe(box):
 
 
 def find_nearest(element, boxes):
-    words = element['caption'].strip() if element['textSize'] else None
+    words = element['caption'].strip() if element['text'] else None
     alike = [box for box in boxes if box['text'] == words]
     return min(alike, key=lambda box: sum(abs(box[side] - element[side]) for side in SIDES), default=None)
 
 
 def list_differences(official, ours):
     for index, element in enumerate(official):
-        if element['kind'] in DRAWS_NOTHING or (element['textSize'] and not element['caption'].strip()):
+        if element['kind'] in DRAWS_NOTHING or (element['text'] and not element['caption'].strip()):
             continue
         nearest = ours[0] if index == 0 else find_nearest(element, ours)
         off = [round(nearest[side] - element[side], 1) for side in SIDES] if nearest else ['missing']
         if any(off):
-            words = f" \"{element['caption'][:30]}\"" if element['textSize'] else ''
+            words = f" \"{element['caption'][:30]}\"" if element['text'] else ''
             label = f"{nearest['label']} | {describe(nearest)}" if nearest else 'nothing alike | '
             yield f"| {element['name'] or element['kind']}{words} | {describe(element)} | {label} | {', '.join(map(str, off))} |".replace('\n', ' ')
 
 
 def measure_words(element):
-    if element['textSize']:
-        element['x'] += 2
-        element['y'] += 2
-        element['width'], element['height'] = element['textSize']
-    return element
+    text = element['text']
+    if not text:
+        return element
+    return {**element, **text, 'x': element['x'] + text['x'], 'y': element['y'] + text['y']}
 
 
 def cover_words(elements):
-    boxes = [f"rectangle {e['x'] - 1},{e['y'] - 1} {e['x'] + e['width'] + 1},{e['y'] + e['height'] + 1}" for e in elements if e['textSize']]
+    boxes = [f"rectangle {e['x'] - 1},{e['y'] - 1} {e['x'] + e['width'] + 1},{e['y'] + e['height'] + 1}" for e in elements if e['text']]
     return ['-fill', 'white', '-draw', ' '.join(boxes)] if boxes else []
 
 
