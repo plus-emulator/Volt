@@ -1,53 +1,195 @@
 @layer components {
-  .fields {
-    display: grid;
-    grid-template-columns: 5.125rem minmax(0, 1fr);
-    gap: 0.5rem 0.625rem;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
+  .form {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 20.625rem;
+    max-inline-size: 100%;
+    block-size: 27.5rem;
+    margin: 0.625rem 0.375rem 0.375rem;
+    border-radius: 0.25rem;
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 0.0625rem var(--color-well-edge);
+    text-align: start;
+  }
 
-    & > :not(.picture, .shape) {
-      grid-column: 1 / -1;
+  .fields {
+    display: contents;
+  }
+
+  .fields > *,
+  .form > * {
+    position: absolute;
+  }
+
+  .name {
+    inset: 0.75rem auto auto 0.625rem;
+    display: flex;
+    align-items: start;
+    gap: 0.4375rem;
+    inline-size: 19.875rem;
+
+    & > :first-child {
+      box-sizing: border-box;
+      inline-size: 17.75rem;
+      block-size: 1.6875rem;
+      font-style: italic;
+    }
+
+    & > :last-child {
+      margin-block-start: 0.1875rem;
     }
   }
 
-  .message {
+  .card {
+    inset: 3.5rem auto auto 0.625rem;
     box-sizing: border-box;
-    inline-size: 100%;
-    padding: 0.5rem 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-bubble);
+    inline-size: 19.125rem;
+    block-size: 9.3125rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.25rem;
+    background: var(--color-field);
+  }
+
+  .message {
+    inset: 4.8125rem auto auto 5.9375rem;
+    box-sizing: border-box;
+    inline-size: 11.875rem;
+    block-size: 6.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
     color: inherit;
     font: inherit;
-    min-block-size: 6.25rem;
-    font-size: 1rem;
+    text-align: start;
     resize: none;
+
+    &::placeholder {
+      font-style: italic;
+    }
   }
 
   .picture {
+    inset: 15.8125rem auto auto 0.625rem;
     display: grid;
     place-items: center;
     box-sizing: border-box;
+    inline-size: 5.125rem;
     block-size: 5.125rem;
-    border: 0.0625rem solid var(--color-well);
-    border-radius: var(--radius-inner);
+    border: 0.0625rem solid var(--color-well-edge);
     background: var(--color-field);
     overflow: hidden;
   }
 
-  .shape {
-    display: grid;
-    align-content: start;
+  .stepper {
+    left: 6.375rem;
+    display: flex;
     gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & > button {
+      inline-size: max(1.5625rem, var(--size-control));
+      min-inline-size: 0;
+      block-size: max(1.5625rem, var(--size-control));
+      padding: 0;
+    }
   }
 
-  .purchase {
-    display: flex;
-    align-items: center;
-    justify-content: end;
-    gap: 0.5rem;
+  .stepper[data-step="box"] {
+    top: 16.375rem;
+  }
+
+  .stepper[data-step="ribbon"] {
+    top: 18.75rem;
+  }
+
+  .boxTitle,
+  .boxPrice,
+  .ribbonTitle {
+    left: 10.25rem;
+    inline-size: 9.5rem;
+  }
+
+  .boxTitle {
+    top: 16.125rem;
+  }
+
+  .boxPrice {
+    top: 17.0625rem;
+    font-size: var(--font-size-news);
+    white-space: nowrap;
+  }
+
+  .ribbonTitle {
+    top: 18.9375rem;
+  }
+
+  .colorTitle {
+    inset: 21.3125rem auto auto 0.6875rem;
+  }
+
+  .colors {
+    inset: 22.5rem auto auto 1.25rem;
+
+    --choice-size: 1.5rem;
+
+    box-sizing: border-box;
+    inline-size: 19.25rem;
+    min-block-size: 1.875rem;
+    padding: 0.125rem 0.0625rem;
+    background: var(--color-row-striped);
+  }
+
+  .notice {
+    inset: auto 0.5625rem 2.75rem;
+  }
+
+  .cancel {
+    inset: 25.4375rem auto auto 0.5625rem;
+  }
+
+  .give {
+    inset: 25.25rem auto auto 10.6875rem;
+
+    & > button {
+      inline-size: 9.375rem;
+      min-block-size: max(1.5625rem, var(--size-control));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .form {
+      block-size: 36rem;
+    }
+
+    .stepper[data-step="ribbon"] {
+      top: 19.375rem;
+    }
+
+    .boxTitle,
+    .boxPrice,
+    .ribbonTitle {
+      left: 12.5rem;
+      inline-size: 7.5rem;
+      white-space: normal;
+    }
+
+    .ribbonTitle {
+      top: 19.375rem;
+    }
+
+    .colorTitle {
+      top: 22.625rem;
+    }
+
+    .colors {
+      top: 23.875rem;
+    }
+
+    .cancel,
+    .give {
+      top: 32.5rem;
+    }
   }
 }

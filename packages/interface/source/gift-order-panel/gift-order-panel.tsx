@@ -1,13 +1,14 @@
 import { type GiftOrder, LONGEST_GIFT_MESSAGE, type WrappingOptions } from '@volt/world';
 import { createMemo, Loading, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
+import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { createGift } from './create-gift.ts';
+import { createGift, type Gift } from './create-gift.ts';
 import styles from './gift-order-panel.module.css';
 import { WrappingFields } from './wrapping-fields.tsx';
 import { WrappingPicture } from './wrapping-picture.tsx';
@@ -23,26 +24,52 @@ interface GiftFormProps extends GiftOrderPanelProps {
   readonly options: WrappingOptions;
 }
 
-const GiftForm = (props: GiftFormProps) => {
-  const gift = createGift(props);
-  const { confirmation, message, recipientName, wrapping } = gift;
+const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
     <>
-      <strong>{describer()(props.order.offer).title}</strong>
-      <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
-        <TextField
-          type="text"
-          label="Who gets it?"
-          longestText={LONGEST_NAME}
-          text={recipientName()}
-          onInput={gift.setRecipientName}
+      <output class={styles['notice']}>{props.gift.confirmation.notice()}</output>
+      <span class={styles['cancel']}>
+        <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>Cancel</LinkButton>
+      </span>
+      <span class={styles['give']}>
+        <PushButton isMainAction isDisabled={props.gift.recipientName().trim() === ''} onPress={props.gift.ask}>
+          Give this gift
+        </PushButton>
+      </span>
+      <Show when={props.gift.confirmation.stage() !== 'choosing'}>
+        <PurchaseQuestion
+          purchase={props.gift.confirmation}
+          summary={{ ...describer()(props.order.offer), price: props.gift.price() }}
+          locateImage={props.controls.locateImage}
+          onConfirm={props.gift.give}
         />
+      </Show>
+    </>
+  );
+};
+
+const GiftForm = (props: GiftFormProps) => {
+  const gift = createGift(props);
+  const { confirmation, message, recipientName, wrapping } = gift;
+  return (
+    <div class={styles['form']}>
+      <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
+        <div class={styles['name']}>
+          <TextField
+            type="text"
+            label="Receiver (always add a Habbo name)"
+            longestText={LONGEST_NAME}
+            text={recipientName()}
+            onInput={gift.setRecipientName}
+          />
+          <ArtIcon name="pen" title="" />
+        </div>
+        <div class={styles['card']} />
         <textarea
           class={styles['message']}
           aria-label="Message"
-          placeholder="Write a message"
-          rows="4"
+          placeholder="Write your best wishes here!"
           maxlength={LONGEST_GIFT_MESSAGE}
           value={message()}
           onInput={(event) => gift.setMessage(event.currentTarget.value)}
@@ -54,22 +81,8 @@ const GiftForm = (props: GiftFormProps) => {
         </div>
         <WrappingFields wrapping={wrapping()} options={props.options} onChange={gift.setWrapping} />
       </fieldset>
-      <output>
-        {confirmation.stage() === 'choosing' ? confirmation.notice() : `Send this to ${recipientName()}?`}
-      </output>
-      <footer class={styles['purchase']}>
-        <strong>
-          <PriceTag price={gift.price()} locateImage={props.controls.locateImage} />
-        </strong>
-        <ConfirmationButtons
-          title="Give"
-          confirmation={confirmation}
-          canStart={recipientName().trim() !== ''}
-          onStart={gift.ask}
-          onConfirm={gift.give}
-        />
-      </footer>
-    </>
+      <GiftCommands {...props} gift={gift} />
+    </div>
   );
 };
 
@@ -80,12 +93,10 @@ export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
     if (!catalogue.wrappingOptions) requestWrappings();
   });
   return (
-    <Panel title="Wrap a gift" onClose={() => catalogue.orderGift(undefined)}>
-      <PanelBody>
-        <Show when={options()} fallback="Loading…">
-          {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}
-        </Show>
-      </PanelBody>
+    <Panel title="Customize your gift" onClose={() => catalogue.orderGift(undefined)}>
+      <Show when={options()} fallback="Loading…">
+        {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}
+      </Show>
     </Panel>
   );
 };
