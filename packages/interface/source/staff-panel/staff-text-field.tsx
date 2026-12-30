@@ -10,17 +10,23 @@ interface StaffTextFieldProps {
 }
 
 const LONGEST_TEXT = 500;
+const TEMPLATES_TITLE = 'Select from message templates';
 
 export const StaffTextField = (props: StaffTextFieldProps) => (
   <>
     <Show when={props.readyTexts.length > 0}>
       <SelectField
-        title="Select from message templates"
+        title={TEMPLATES_TITLE}
         isTitleHidden
         look="boxed"
-        options={props.readyTexts.map((text) => ({ value: text, title: text }))}
-        value={props.text}
-        onChange={props.onChange}
+        options={[
+          { value: '', title: TEMPLATES_TITLE },
+          ...props.readyTexts.map((text) => ({ value: text, title: text })),
+        ]}
+        value={props.readyTexts.includes(props.text) ? props.text : ''}
+        onChange={(text) => {
+          if (text) props.onChange(text);
+        }}
       />
     </Show>
     <LongTextField
