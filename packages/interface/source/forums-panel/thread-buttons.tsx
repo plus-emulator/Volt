@@ -1,11 +1,13 @@
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { canChangeVisibility } from './can-change-visibility.ts';
 import type { ThreadPageProps } from './forums-panel-props.ts';
 import styles from './forums-panel.module.css';
 
 export const ThreadButtons = (props: ThreadPageProps) => {
+  const readText = useWindowTexts();
   const { commands } = props.groups.forums;
   const thread = () => props.open.thread;
   const ownId = followSource(props.player, ({ details }) => details?.id);
@@ -23,7 +25,7 @@ export const ThreadButtons = (props: ThreadPageProps) => {
   };
   return (
     <div class={styles['buttons']}>
-      <PushButton onPress={commands.leaveThread}>All threads</PushButton>
+      <PushButton onPress={commands.leaveThread}>{readText('groupforum.view.back')}</PushButton>
       <Show when={props.forum.canModerate}>
         <PushButton
           isPressed={thread().isPinned}

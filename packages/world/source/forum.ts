@@ -24,7 +24,9 @@ interface LastMessage {
 export interface ListedForum extends LastMessage {
   readonly groupId: number;
   readonly name: string;
+  readonly description: string;
   readonly badge: string;
+  readonly score: number;
   readonly threadCount: number;
 }
 
@@ -55,6 +57,7 @@ interface ForumPost {
 
 export interface ForumThread extends ForumPost, LastMessage {
   readonly title: string;
+  readonly startedAt: number;
   readonly isPinned: boolean;
   readonly isLocked: boolean;
 }

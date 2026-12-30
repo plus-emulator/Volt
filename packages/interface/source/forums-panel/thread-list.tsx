@@ -3,16 +3,18 @@ import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import type { ForumPageProps } from './forums-panel-props.ts';
 import { Well } from '../well/well.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './forums-panel.module.css';
 import { ThreadRow } from './thread-row.tsx';
 
 const THREADS_PER_PAGE = 20;
 
 export const ThreadList = (props: ForumPageProps) => {
+  const readText = useWindowTexts();
   const { commands, openForum } = props.groups.forums;
   const threadPage = followSource(openForum, (source) => source.threadPage);
   return (
-    <Show when={threadPage()} fallback={<p>Loading threads…</p>}>
+    <Show when={threadPage()} fallback={<p>{readText('generic.loading')}</p>}>
       {(page) => (
         <>
           <div class={styles['list']}>

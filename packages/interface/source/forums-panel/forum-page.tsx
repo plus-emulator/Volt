@@ -1,5 +1,6 @@
 import { createSignal, Match, Show, Switch } from 'solid-js';
-import { describeAudience } from './describe-audience.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { describeRefusal } from './describe-audience.ts';
 import { ForumButtons } from './forum-buttons.tsx';
 import { ForumHeading } from './forum-heading.tsx';
 import type { ForumPageProps } from './forums-panel-props.ts';
@@ -11,6 +12,7 @@ import { ThreadList } from './thread-list.tsx';
 type ForumTask = 'reading' | 'writing' | 'settings';
 
 export const ForumPage = (props: ForumPageProps) => {
+  const readText = useWindowTexts();
   const { commands, forums } = props.groups.forums;
   const [task, setTask] = createSignal<ForumTask>('reading');
   const [title, setTitle] = createSignal('');
@@ -29,7 +31,7 @@ export const ForumPage = (props: ForumPageProps) => {
         <Match when={task() === 'reading'}>
           <Show
             when={props.forum.canRead}
-            fallback={<p>Only {describeAudience(props.forum.rules.readers)} can read this forum.</p>}
+            fallback={<p>{describeRefusal(readText, props.forum.rules.readers, 'read')}</p>}
           >
             <ThreadList {...props} />
           </Show>

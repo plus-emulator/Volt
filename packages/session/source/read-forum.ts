@@ -30,7 +30,9 @@ const readVisibility = (visibility: number): ForumVisibility => {
 const readListedForum = (entry: ForumEntry): ListedForum => ({
   groupId: entry.groupId,
   name: entry.name,
+  description: entry.description,
   badge: entry.badge,
+  score: entry.score,
   threadCount: entry.threadCount,
   messageCount: entry.messageCount,
   unreadCount: entry.unreadCount,
@@ -67,6 +69,7 @@ export const readForumThread = (entry: ThreadEntry): ForumThread => ({
   authorId: entry.authorId,
   authorName: entry.authorName,
   title: entry.title,
+  startedAt: readMoment(entry.secondsSinceStart),
   isPinned: entry.isPinned,
   isLocked: entry.isLocked,
   messageCount: entry.messageCount,

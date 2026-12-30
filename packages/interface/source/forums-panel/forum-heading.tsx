@@ -14,9 +14,7 @@ export const ForumHeading = (props: ForumHeadingProps) => (
     </span>
     <div class={styles['name']}>
       <h3>{props.forum.name}</h3>
-      <span>
-        Threads: {props.forum.threadCount} · Messages: {props.forum.messageCount}
-      </span>
+      <span>{props.forum.description}</span>
     </div>
     {props.children}
   </header>
