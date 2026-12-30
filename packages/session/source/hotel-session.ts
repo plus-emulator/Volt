@@ -162,6 +162,7 @@ export class HotelSession {
     this.#socket.send(encodeRequestPlayer());
     this.#socket.send(encodeRequestPurse());
     this.#socket.send(encodeRequestIgnored());
+    this.belongings.badges.requestOwned();
     this.safety.requestBlocked();
     this.friends.requestEverything();
     this.community.forums.countUnread();

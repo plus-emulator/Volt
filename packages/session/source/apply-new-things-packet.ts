@@ -16,8 +16,7 @@ export const applyNewThingsPacket = createApplier<NewThingsWorld>({
   newThingsArrived: ({ newThings }, { categories }) => {
     for (const { category, ids } of categories) {
       const kind = findKind(category);
-      const isAlreadyMarked = kind === 'badge' && newThings.findIds('badge').size > 0;
-      if (kind && !isAlreadyMarked) newThings.add(kind, ids);
+      if (kind && kind !== 'badge') newThings.add(kind, ids);
     }
   },
   badgesListed: ({ badges, newThings }, packet) => {
