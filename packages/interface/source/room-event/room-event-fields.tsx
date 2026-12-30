@@ -2,6 +2,7 @@ import type { PromotableRoom, RoomCategory } from '@volt/world';
 import { SelectField } from '../select-field/select-field.tsx';
 import type { RoomEventForm } from './create-room-event.ts';
 import { EventTextFields } from './event-text-fields.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-event-page.module.css';
 
 interface RoomEventFieldsProps {
@@ -14,23 +15,26 @@ interface RoomEventFieldsProps {
 
 const nameOptions = (entries: readonly RoomCategory[]) => entries.map(({ id, name }) => ({ value: id, title: name }));
 
-export const RoomEventFields = (props: RoomEventFieldsProps) => (
-  <fieldset class={styles['fields']} disabled={props.isDisabled}>
-    <SelectField
-      look="boxed"
-      title="Kind of event"
-      isTitleHidden
-      options={nameOptions(props.categories)}
-      value={props.draft.categoryId}
-      onChange={(categoryId) => props.onChange({ categoryId })}
-    />
-    <EventTextFields texts={props.draft} onChange={props.onChange} />
-    <SelectField
-      look="boxed"
-      title="Room"
-      options={nameOptions(props.rooms)}
-      value={props.draft.roomId}
-      onChange={(roomId) => props.onChange({ roomId })}
-    />
-  </fieldset>
-);
+export const RoomEventFields = (props: RoomEventFieldsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <fieldset class={styles['fields']} disabled={props.isDisabled}>
+      <SelectField
+        look="boxed"
+        title="Kind of event"
+        isTitleHidden
+        options={nameOptions(props.categories)}
+        value={props.draft.categoryId}
+        onChange={(categoryId) => props.onChange({ categoryId })}
+      />
+      <EventTextFields texts={props.draft} onChange={props.onChange} />
+      <SelectField
+        look="boxed"
+        title={readText('roomad.catalog_roomname')}
+        options={nameOptions(props.rooms)}
+        value={props.draft.roomId}
+        onChange={(roomId) => props.onChange({ roomId })}
+      />
+    </fieldset>
+  );
+};

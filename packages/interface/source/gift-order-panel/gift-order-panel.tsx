@@ -12,6 +12,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import { createGift, type Gift } from './create-gift.ts';
 import { GiftCard } from './gift-card.tsx';
 import styles from './gift-order-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 import { WrappingFields } from './wrapping-fields.tsx';
 import { WrappingPicture } from './wrapping-picture.tsx';
 
@@ -27,17 +28,20 @@ interface GiftFormProps extends GiftOrderPanelProps {
 }
 
 const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
+  const readText = useWindowTexts();
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   const paint = createMemo(() => paintOffer(props.controls.loadFurniturePainter, props.order.offer));
   return (
     <>
       <output class={styles['notice']}>{props.gift.confirmation.notice()}</output>
       <span class={styles['cancel']}>
-        <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>Cancel</LinkButton>
+        <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>
+          {readText('catalog.gift_wrapping.cancel')}
+        </LinkButton>
       </span>
       <span class={styles['give']}>
         <PushButton isMainAction isDisabled={props.gift.recipientName().trim() === ''} onPress={props.gift.ask}>
-          Give this gift
+          {readText('catalog.gift_wrapping.give_gift')}
         </PushButton>
       </span>
       <Show when={props.gift.confirmation.stage() !== 'choosing'}>
@@ -57,6 +61,7 @@ const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
 };
 
 const GiftForm = (props: GiftFormProps) => {
+  const readText = useWindowTexts();
   const gift = createGift(props);
   const { confirmation, recipientName, wrapping } = gift;
   return (
@@ -65,7 +70,7 @@ const GiftForm = (props: GiftFormProps) => {
         <div class={styles['name']}>
           <TextField
             type="text"
-            label="Name of the receiver"
+            label={readText('catalog.gift_wrapping_new.name_hint')}
             longestText={LONGEST_NAME}
             text={recipientName()}
             onInput={gift.setRecipientName}
@@ -93,6 +98,7 @@ const GiftForm = (props: GiftFormProps) => {
 
 export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
   const { catalogue, requestWrappings } = props.controls;
+  const readText = useWindowTexts();
   const options = followSource(catalogue, ({ wrappingOptions }) => wrappingOptions);
   loadPanelArt('furniture');
   onSettled(() => {
@@ -100,11 +106,11 @@ export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
   });
   return (
     <Panel
-      title="Customize your gift"
+      title={readText('catalog.gift_wrapping.title')}
       rules={{ size: [342, 482], place: 'center', margins: [35, 6, 7], dragArea: 'window' }}
       onClose={() => catalogue.orderGift(undefined)}
     >
-      <Show when={options()} fallback="Loading…">
+      <Show when={options()} fallback={readText('generic.loading')}>
         {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}
       </Show>
     </Panel>

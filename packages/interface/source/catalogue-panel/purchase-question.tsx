@@ -8,6 +8,7 @@ import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './purchase-question.module.css';
 
 const FRONT_ROTATION = 2;
@@ -60,34 +61,39 @@ const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   </Show>
 );
 
-const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => (
-  <div class={styles['details']} data-layout={props.summary.layout}>
-    <div class={styles['picture']}>
-      <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
-        {(paint) => <OfferPicture paint={paint()} />}
-      </Show>
+const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['details']} data-layout={props.summary.layout}>
+      <div class={styles['picture']}>
+        <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
+          {(paint) => <OfferPicture paint={paint()} />}
+        </Show>
+      </div>
+      <div class={styles['properties']}>
+        <strong class={styles['name']}>{props.summary.title}</strong>
+        <Show when={(props.summary.quantity ?? 1) > 1}>
+          <strong>X {props.summary.quantity}</strong>
+        </Show>
+        <Show when={props.summary.price}>
+          {(price) => (
+            <span class={styles['cost']}>
+              {readText('catalog.purchase.confirmation.dialog.cost')}{' '}
+              <PriceTag price={price()} locateImage={props.locateImage} />
+            </span>
+          )}
+        </Show>
+      </div>
     </div>
-    <div class={styles['properties']}>
-      <strong class={styles['name']}>{props.summary.title}</strong>
-      <Show when={(props.summary.quantity ?? 1) > 1}>
-        <strong>X {props.summary.quantity}</strong>
-      </Show>
-      <Show when={props.summary.price}>
-        {(price) => (
-          <span class={styles['cost']}>
-            Price: <PriceTag price={price()} locateImage={props.locateImage} />
-          </span>
-        )}
-      </Show>
-    </div>
-  </div>
-);
+  );
+};
 
 export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
+  const readText = useWindowTexts();
   const isWaiting = () => props.purchase.stage() === 'waiting';
   return (
     <ModalCard
-      title="Confirm purchase"
+      title={readText('catalog.purchase_confirmation.title')}
       look="purchase"
       isLocked={isWaiting()}
       field={() => <PurchaseDetails summary={props.summary} locateImage={props.locateImage} />}
@@ -98,10 +104,10 @@ export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
       {(close) => (
         <>
           <PushButton isDisabled={isWaiting()} onPress={close}>
-            Cancel
+            {readText('catalog.purchase_confirmation.cancel')}
           </PushButton>
           <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            Buy
+            {readText('catalog.purchase_confirmation.buy')}
           </PushButton>
         </>
       )}

@@ -91,18 +91,23 @@ export const WrappingFields = (props: WrappingFieldsProps) => {
     });
   return (
     <>
-      <Stepper name="box" choice="Pick a box" isDisabled={false} onStep={stepBox} />
+      <Stepper name="box" choice={readText('catalog.gift_wrapping.pick_box')} isDisabled={false} onStep={stepBox} />
       <strong class={styles['boxTitle']}>{readText(findBoxKey(isPaid() ? boxNumber() : 'default'))}</strong>
       <span class={styles['boxPrice']}>
         <Show when={isPaid()} fallback={readText('catalog.gift_wrapping_new.freeprice')}>
-          price: +{' '}
+          {readText('catalog.gift_wrapping_new.price', { price: '' })}
           <PriceTag
             price={{ credits: props.options.price, points: 0, pointsType: 0 }}
             locateImage={props.locateImage}
           />
         </Show>
       </span>
-      <Stepper name="ribbon" choice="Pick a ribbon" isDisabled={!hasRibbon()} onStep={stepRibbon} />
+      <Stepper
+        name="ribbon"
+        choice={readText('catalog.gift_wrapping.pick_ribbon')}
+        isDisabled={!hasRibbon()}
+        onStep={stepRibbon}
+      />
       <strong class={styles['ribbonTitle']}>{readText(findRibbonKey(props.wrapping.ribbonNumber))}</strong>
       <PaperChoice
         wrapping={props.wrapping}
