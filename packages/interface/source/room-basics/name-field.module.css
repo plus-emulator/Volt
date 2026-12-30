@@ -4,8 +4,6 @@
     display: grid;
 
     &[data-has-error] > input {
-      border-color: #666;
-      border-image: none;
       background: #f18f9b;
     }
   }

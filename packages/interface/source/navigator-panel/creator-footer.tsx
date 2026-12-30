@@ -11,9 +11,7 @@ export const CreatorFooter = (props: CreatorFooterProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['buttons']}>
-      <PushButton isMainAction onPress={props.onCreate}>
-        {readText('navigator.createroom.create')}
-      </PushButton>
+      <PushButton onPress={props.onCreate}>{readText('navigator.createroom.create')}</PushButton>
       <PushButton onPress={props.onCancel}>{readText('generic.cancel')}</PushButton>
     </div>
   );

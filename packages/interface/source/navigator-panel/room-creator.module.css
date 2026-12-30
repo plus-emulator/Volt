@@ -1,28 +1,94 @@
 @layer components {
   .creator {
     display: grid;
-    grid-template-columns: 15rem 19rem;
-    gap: 0.75rem;
+    grid-template-columns: 15rem 18.4375rem;
+    align-content: start;
+    gap: 1.25rem;
     box-sizing: border-box;
-    padding: 0.9375rem 0.75rem 0.75rem;
+    padding: 0.9375rem 0.5rem 0.25rem 0.625rem;
+    font: var(--font-card);
     overflow-y: auto;
 
     @media (width < 40rem) {
       grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
       inline-size: 24rem;
       max-inline-size: 100%;
     }
   }
 
   .form {
+    --color-placeholder: currentcolor;
+
     display: grid;
     align-content: start;
     gap: 0.5rem;
+
+    & input,
+    & textarea {
+      border-color: var(--color-field-border);
+      border-image: none;
+      border-radius: 0;
+    }
+
+    @media not (pointer: coarse) {
+      --size-control: 1.3125rem;
+
+      grid-template-rows: 3.125rem 5.625rem 3.125rem 6.25rem max-content;
+      gap: 0;
+
+      & > div:not(:last-child) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 3.125rem;
+        align-items: start;
+        gap: 0;
+      }
+
+      & label {
+        gap: 0.4375rem;
+      }
+
+      & label > span:first-child {
+        padding: 0.0625rem 0 0 0.1875rem;
+      }
+
+      & input,
+      & textarea {
+        block-size: 1.1875rem;
+        min-block-size: 0;
+        padding: 0 0.125rem 0.3125rem;
+      }
+
+      & textarea {
+        block-size: 3.75rem;
+      }
+
+      & select {
+        padding-inline-start: 0.75rem;
+      }
+    }
   }
 
   .buttons {
+    --art-button: var(--art-plain-button);
+    --art-button-hovered: var(--art-plain-button-hovered);
+    --art-button-pressed: var(--art-plain-button-pressed);
+
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    gap: 0.5rem;
+
+    @media not (pointer: coarse) {
+      grid-template-columns: 6.25rem 6.25rem;
+      justify-content: space-between;
+    }
+
+    & > :first-child {
+      --art-button: var(--art-plain-thick-button);
+      --art-button-hovered: var(--art-plain-thick-button-hovered);
+      --art-button-pressed: var(--art-plain-thick-button-pressed);
+
+      font-weight: bold;
+    }
   }
 }

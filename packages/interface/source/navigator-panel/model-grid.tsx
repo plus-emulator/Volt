@@ -1,40 +1,49 @@
 import type { RoomModel } from '@volt/world';
-import { For } from 'solid-js';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
-import { Well } from '../well/well.tsx';
+import { For, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { ClubOffer } from './club-offer.tsx';
 import styles from './model-grid.module.css';
 
 interface ModelGridProps {
   readonly models: readonly RoomModel[];
   readonly selectedName: string;
+  readonly isClubMember: boolean;
   readonly locateImage: (modelName: string) => string;
   readonly onSelect: (modelName: string) => void;
+  readonly onOpenClub: () => void;
 }
 
 export const ModelGrid = (props: ModelGridProps) => {
   const readText = useWindowTexts();
-  const describeSize = (tileCount: number): string => readText('navigator.createroom.floor_size', { size: tileCount });
   return (
     <fieldset class={styles['models']}>
       <legend class={styles['title']}>{readText('navigator.createroom.chooselayoutcaption')}</legend>
-      <Well>
-        <div class={styles['grid']}>
-          <For each={props.models}>
-            {({ name, tileCount }) => (
-              <IconCell
-                title={describeSize(tileCount)}
-                label={`Floor plan with ${tileCount} tiles`}
-                iconUrl={props.locateImage(name)}
-                isSelected={name === props.selectedName}
-                onSelect={() => props.onSelect(name)}
-              >
-                <span class={styles['size']}>{describeSize(tileCount)}</span>
-              </IconCell>
-            )}
-          </For>
-        </div>
-      </Well>
+      <div class={styles['list']}>
+        <For each={props.models}>
+          {({ name, requiredClubLevel, tileCount }) => (
+            <button
+              class={styles['model']}
+              type="button"
+              aria-pressed={name === props.selectedName ? 'true' : 'false'}
+              onClick={() => props.onSelect(name)}
+            >
+              <img src={props.locateImage(name)} alt="" decoding="async" />
+              <span class={styles['size']}>
+                {tileCount} {readText('navigator.createroom.tilesize')}
+              </span>
+              <Show when={requiredClubLevel > 0}>
+                <span class={styles['club']}>
+                  <ArtIcon name="model-club" title="HC" />
+                </span>
+              </Show>
+            </button>
+          )}
+        </For>
+        <Show when={!props.isClubMember}>
+          <ClubOffer onOpen={props.onOpenClub} />
+        </Show>
+      </div>
     </fieldset>
   );
 };
