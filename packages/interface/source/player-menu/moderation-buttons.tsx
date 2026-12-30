@@ -1,9 +1,10 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { For, Match, Show, Switch } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { ModerationCommands, SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { GroupInviteButton } from './group-invite-button.tsx';
 import { MuteButtons } from './mute-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
@@ -58,19 +59,26 @@ const PowerButtons = (props: ModerationButtonsProps) => {
 export const ModerationButtons = (props: ModerationButtonsProps) => {
   const readText = useWindowTexts();
   return (
-    <Switch fallback={<PowerButtons {...props} />}>
-      <Match when={props.submenu === 'mute'}>
-        <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.people.moderation} />
-      </Match>
-      <Match when={props.submenu === 'ban'}>
-        <For each={BANS}>
-          {({ duration, titleKey }) => (
-            <MenuCommand onPress={() => props.people.moderation.ban(props.target.accountId, duration)}>
-              {readText(titleKey)}
-            </MenuCommand>
-          )}
-        </For>
-      </Match>
-    </Switch>
+    <>
+      <Show when={props.submenu === 'moderation'}>
+        <GroupInviteButton people={props.people} target={props.target} />
+      </Show>
+      <ModerationCommands>
+        <Switch fallback={<PowerButtons {...props} />}>
+          <Match when={props.submenu === 'mute'}>
+            <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.people.moderation} />
+          </Match>
+          <Match when={props.submenu === 'ban'}>
+            <For each={BANS}>
+              {({ duration, titleKey }) => (
+                <MenuCommand onPress={() => props.people.moderation.ban(props.target.accountId, duration)}>
+                  {readText(titleKey)}
+                </MenuCommand>
+              )}
+            </For>
+          </Match>
+        </Switch>
+      </ModerationCommands>
+    </>
   );
 };

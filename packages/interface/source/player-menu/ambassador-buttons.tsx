@@ -1,6 +1,7 @@
 import type { AvatarPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { MuteButtons } from './mute-buttons.tsx';
@@ -21,7 +22,7 @@ export const AmbassadorButtons = (props: AmbassadorButtonsProps) => {
   const { moderation, safety } = props.people;
   const readText = useWindowTexts();
   return (
-    <>
+    <ModerationCommands>
       <MenuCommand onPress={() => safety.commands.warnAsAmbassador(props.accountId)}>
         {readText('infostand.ambassador.alert')}
       </MenuCommand>
@@ -31,6 +32,6 @@ export const AmbassadorButtons = (props: AmbassadorButtonsProps) => {
       <Show when={props.permissions.canMute}>
         <MuteButtons mutes={MUTES} accountId={props.accountId} moderation={moderation} />
       </Show>
-    </>
+    </ModerationCommands>
   );
 };
