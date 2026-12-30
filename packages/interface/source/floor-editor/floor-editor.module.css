@@ -289,16 +289,12 @@
 
   @media (width >= 60rem) and (height >= 30rem) and (not (pointer: coarse)) {
     .fields {
-      grid-template-columns: minmax(21.5rem, 1fr) 17.5rem;
+      grid-template-columns: minmax(21.5rem, 1fr) 18.0625rem;
     }
 
-    .column {
+    .board {
       display: flex;
       flex-direction: column;
-
-      & > .hint {
-        flex: none;
-      }
     }
 
     .field {
@@ -313,7 +309,7 @@
     }
 
     .stage {
-      flex: 1 0 18.75rem;
+      flex: 1 0 18.875rem;
     }
   }
 }
