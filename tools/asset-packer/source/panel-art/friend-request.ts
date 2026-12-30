@@ -1,4 +1,4 @@
-import { THICK_BUTTONS } from '../sheet-names.ts';
+import { cutThickButtons } from '../sheet-names.ts';
 import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
@@ -17,10 +17,7 @@ export const FRIEND_REQUEST_ART: PanelArt = {
       slices: [5, 5, 6, 5],
       tint: CARD_YELLOW,
     },
-    ...THICK_BUTTONS.map(({ tint: _tint, ...button }) => ({
-      ...button,
-      name: button.name.replace('thick-button', 'request-button'),
-    })),
+    ...cutThickButtons('request-button'),
   ],
   icons: [
     { name: 'request-pointer', sheet: 'habbo_skin_ubuntu_png', region: [10, 230, 13, 9], tint: CARD_YELLOW },

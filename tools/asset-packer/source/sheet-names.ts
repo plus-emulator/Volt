@@ -38,21 +38,17 @@ const THICK_BUTTON_STATES = [
   { suffix: '-pressed', region: [57, 50, 11, 24] },
 ] as const;
 
-const THICK_BUTTON_KINDS = [
-  { name: 'alert-button', color: [0xef, 0xef, 0xef] },
-  { name: 'thick-button', color: [0xff, 0xff, 0xff] },
-  { name: 'thick-main-button', color: [0x00, 0xaa, 0x00] },
-] as const;
-
-export const listThickButtons = (name: string, color: SkinTint['color']): readonly SkinPart[] =>
+export const cutThickButtons = (name: string, color?: SkinTint['color']): readonly SkinPart[] =>
   THICK_BUTTON_STATES.map(({ region, suffix }) => ({
     name: `${name}${suffix}`,
     sheet: 'habbo_blue_skin_png',
     region,
     slices: [5],
-    tint: { color, rows: Number.POSITIVE_INFINITY },
+    ...(color && { tint: { color, rows: Number.POSITIVE_INFINITY } }),
   }));
 
-export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_KINDS.flatMap(({ color, name }) =>
-  listThickButtons(name, color),
-);
+export const THICK_BUTTONS: readonly SkinPart[] = [
+  ...cutThickButtons('alert-button', [0xef, 0xef, 0xef]),
+  ...cutThickButtons('thick-button'),
+  ...cutThickButtons('thick-main-button', [0x00, 0xaa, 0x00]),
+];

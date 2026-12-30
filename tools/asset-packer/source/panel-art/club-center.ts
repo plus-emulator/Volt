@@ -1,4 +1,4 @@
-import { listThickButtons } from '../sheet-names.ts';
+import { cutThickButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
@@ -7,8 +7,8 @@ export const CLUB_CENTER_ART: PanelArt = {
   fileName: 'club-center.css',
   bundle: WINDOW_BUNDLE,
   parts: [
-    ...listThickButtons('club-buy-button', [0x54, 0xc3, 0x2e]),
-    ...listThickButtons('club-button', [0x33, 0x99, 0xcc]),
+    ...cutThickButtons('club-buy-button', [0x54, 0xc3, 0x2e]),
+    ...cutThickButtons('club-button', [0x33, 0x99, 0xcc]),
   ],
   icons: [
     { name: 'club-cover', sheet: 'hc_center_hc_center_cover' },
