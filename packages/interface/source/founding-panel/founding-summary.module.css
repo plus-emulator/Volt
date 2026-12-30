@@ -17,6 +17,7 @@
     inset-block-start: 2.9375rem;
     inline-size: 16rem;
     margin: 0;
+    white-space: pre-line;
     font-size: 0.8125rem;
     line-height: 1rem;
   }

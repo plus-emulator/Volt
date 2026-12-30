@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { ColorBox, DraftBadgeBox } from '../group-form/group-look-boxes.tsx';
 import windowStyles from '../group-form/group-window.module.css';
+import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import type { TextReader } from '../window-texts.tsx';
 import styles from './founding-summary.module.css';
 
@@ -19,7 +20,11 @@ export const FoundingSummary = (props: FoundingSummaryProps) => {
   return (
     <>
       <strong class={styles['name']}>{props.draft.name}</strong>
-      <p class={styles['text']}>{props.word('group.create.confirm.info')}</p>
+      <p class={styles['text']}>
+        {readTextPieces(props.word('group.create.confirm.info'))
+          .map(({ text }) => text)
+          .join('')}
+      </p>
       <b class={[windowStyles['boxTitle'], styles['badgeTitle']]}>{props.word('group.create.confirm.guildbadge')}</b>
       <span class={styles['badge']}>
         <DraftBadgeBox badgeKit={props.badgeKit} draft={props.draft} />
