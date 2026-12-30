@@ -1,6 +1,15 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
 import type { BlockList } from './block-list.ts';
 
+const dropNewActivity = (known: Avatar, changed: Avatar): Avatar => ({
+  ...changed,
+  danceNumber: known.danceNumber,
+  carriedItemId: known.carriedItemId,
+  isAsleep: known.isAsleep,
+  isTyping: known.isTyping,
+  isJumping: known.isJumping && changed.isJumping,
+});
+
 export class RoomAvatars {
   readonly #avatars = new Map<number, Avatar>();
   readonly #blockList: BlockList;
@@ -24,7 +33,9 @@ export class RoomAvatars {
 
   change(roomIndex: number, change: AvatarPlacement | Partial<Avatar>): void {
     const avatar = this.#avatars.get(roomIndex);
-    if (avatar) this.place({ ...avatar, ...change });
+    if (!avatar) return;
+    const changed = { ...avatar, ...change };
+    this.place(avatar.isBlocked ? dropNewActivity(avatar, changed) : changed);
   }
 
   remove(roomIndex: number): void {
