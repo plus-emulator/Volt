@@ -1,5 +1,5 @@
 import type { ChatRecordLine } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
+import { createMemo, Match, Show, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -14,8 +14,11 @@ interface ChatLogWindowProps extends StaffPageProps {
   readonly lines: readonly ChatRecordLine[] | undefined;
 }
 
-type ChatRow =
-  { readonly kind: 'room'; readonly line: ChatRecordLine } | { readonly kind: 'line'; readonly line: ChatRecordLine };
+interface ChatRow {
+  readonly kind: 'room' | 'gap' | 'line';
+  readonly line: ChatRecordLine;
+  readonly isStriped: boolean;
+}
 
 const CHAT_LOG_RULES: WindowRules = {
   size: [480, 565],
@@ -23,17 +26,49 @@ const CHAT_LOG_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 41;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 17;
 
-const listRows = (lines: readonly ChatRecordLine[]): readonly ChatRow[] =>
-  lines.flatMap((line, index): ChatRow[] =>
-    index === 0 || lines[index - 1]?.roomId !== line.roomId
-      ? [
-          { kind: 'room', line },
-          { kind: 'line', line },
-        ]
-      : [{ kind: 'line', line }],
-  );
+const listRows = (lines: readonly ChatRecordLine[]): readonly ChatRow[] => {
+  let contextStart = 0;
+  return lines.flatMap((line, index): ChatRow[] => {
+    const row: ChatRow = { kind: 'line', line, isStriped: (index - contextStart) % 2 === 0 };
+    if (index === 0 || lines[index - 1]?.roomId === line.roomId) return [row];
+    contextStart = index;
+    return [
+      { kind: 'room', line, isStriped: false },
+      { kind: 'gap', line, isStriped: false },
+      { ...row, isStriped: true },
+    ];
+  });
+};
+
+interface ChatPartProps extends StaffPageProps {
+  readonly chatLine: ChatRecordLine;
+}
+
+const RoomHeader = (props: ChatPartProps) => (
+  <div class={styles['room']}>
+    <strong>Room: {props.chatLine.roomName}</strong>
+    <PushButton onPress={() => props.onEnterRoom(props.chatLine.roomId)}>View room</PushButton>
+    <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', props.chatLine.roomId)}>
+      Room tool
+    </PushButton>
+  </div>
+);
+
+const ChatLine = (props: ChatPartProps & { readonly isStriped: boolean }) => (
+  <p
+    class={styles['line']}
+    data-highlighted={props.chatLine.isHighlighted ? '' : undefined}
+    data-striped={props.isStriped ? '' : undefined}
+  >
+    <b>{props.chatLine.time}</b>
+    <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'player', props.chatLine.accountId)}>
+      {props.chatLine.playerName}
+    </button>
+    <span title={props.chatLine.text}>{props.chatLine.text}</span>
+  </p>
+);
 
 export const ChatLogWindow = (props: ChatLogWindowProps) => {
   const rows = createMemo(() => listRows(props.lines ?? []));
@@ -42,30 +77,17 @@ export const ChatLogWindow = (props: ChatLogWindowProps) => {
     <Panel title="Chatlog" frame="blue" rules={CHAT_LOG_RULES} onClose={close}>
       <div class={styles['log']}>
         <Show when={props.lines} fallback={<p class={styles['line']}>Loading...</p>}>
+          <Show when={props.lines?.[0]}>{(line) => <RoomHeader {...props} chatLine={line()} />}</Show>
           <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
             {(row) => (
-              <Show
-                when={row().kind === 'room'}
-                fallback={
-                  <p class={styles['line']} data-highlighted={row().line.isHighlighted ? '' : undefined}>
-                    <b>{row().line.time}</b>
-                    <button
-                      type="button"
-                      onClick={() => openStaffWindow(props.controls.staff, 'player', row().line.accountId)}
-                    >
-                      {row().line.playerName}
-                    </button>
-                    <span title={row().line.text}>{row().line.text}</span>
-                  </p>
-                }
-              >
-                <div class={styles['room']}>
-                  <strong>{row().line.roomName}</strong>
-                  <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', row().line.roomId)}>
-                    Room tool
-                  </PushButton>
-                </div>
-              </Show>
+              <Switch>
+                <Match when={row().kind === 'room'}>
+                  <RoomHeader {...props} chatLine={row().line} />
+                </Match>
+                <Match when={row().kind === 'line'}>
+                  <ChatLine {...props} chatLine={row().line} isStriped={row().isStriped} />
+                </Match>
+              </Switch>
             )}
           </VirtualGrid>
         </Show>

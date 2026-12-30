@@ -1,20 +1,28 @@
 @layer components {
   .log {
-    --chat-log-edge: #4184b0;
     --chat-log-mark: #a2d6ea;
+    --chat-log-stripe: #c3ecfa;
+    --chat-log-row: #fff;
 
     display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
     box-sizing: border-box;
     block-size: 100%;
-    border: 0.0625rem solid var(--chat-log-edge);
     font-size: var(--font-size-tools);
+
+    & > :last-child {
+      scrollbar-gutter: auto;
+    }
   }
 
   .room {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 13.875rem 6.875rem 6.875rem;
+    gap: 0.1875rem;
     align-items: start;
     inline-size: 28.125rem;
+    block-size: 1.3125rem;
+    padding-inline-start: 0.125rem;
 
     & > strong {
       font-size: var(--font-size-large);
@@ -22,28 +30,44 @@
     }
 
     & > button {
-      inline-size: 6.875rem;
       min-block-size: 1.375rem;
     }
   }
 
   .line {
     display: grid;
-    grid-template-columns: 2.0625rem 5.9375rem 13.125rem;
-    gap: 0 0.4375rem;
-    block-size: 2.5625rem;
+    grid-template-columns: 2.5rem 6.25rem minmax(0, 1fr);
+    block-size: 1.0625rem;
+    box-sizing: border-box;
     margin: 0;
+    padding: 0.0625rem 0 0 0.125rem;
+    background: var(--chat-log-row);
+    font-size: var(--font-size-body);
     overflow: hidden;
-    overflow-wrap: anywhere;
     line-height: 0.9375rem;
+    white-space: nowrap;
+
+    & > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     & > button {
       align-self: start;
-      padding: 0;
+      inline-size: 5.9375rem;
+      block-size: 1.0625rem;
+      margin: -0.0625rem 0 0 -0.125rem;
+      padding: 0.0625rem 0 0 0.125rem;
+      background: var(--chat-log-row);
       font: inherit;
+      font-weight: bold;
       text-align: start;
       text-decoration: underline;
       overflow-wrap: anywhere;
+    }
+
+    &[data-striped] {
+      background: var(--chat-log-stripe);
     }
 
     &[data-highlighted] {
