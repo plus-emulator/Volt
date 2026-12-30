@@ -14,5 +14,6 @@ export const FLOOR_EDITOR_ART: PanelArt = {
     { name: 'brush-raise', sheet: 'floor_plan_editor_raise_tile' },
     { name: 'brush-lower', sheet: 'floor_plan_editor_sink_tile' },
     { name: 'brush-door', sheet: 'floor_plan_editor_enter_tile' },
+    { name: 'floor-editor-logo', sheet: 'floor_plan_editor_logo' },
   ],
 };

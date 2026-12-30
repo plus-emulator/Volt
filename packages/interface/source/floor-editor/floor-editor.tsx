@@ -1,6 +1,7 @@
 import { type Player, type Room, trimPlan } from '@volt/world';
-import { createSignal, createUniqueId, onSettled, Show, untrack } from 'solid-js';
+import { createSignal, onSettled, Show, untrack } from 'solid-js';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -10,6 +11,7 @@ import { BrushBar } from './brush-bar.tsx';
 import { createFloorDraft } from './create-floor-draft.ts';
 import { EditorFooter } from './editor-footer.tsx';
 import styles from './floor-editor.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 import { FloorMapField } from './floor-map-field.tsx';
 import { FloorStage } from './floor-stage.tsx';
 import { PlanFields } from './plan-fields.tsx';
@@ -32,30 +34,30 @@ const EDITOR_RULES: WindowRules = {
 
 export const FloorEditor = (props: FloorEditorProps) => {
   loadPanelArt('floor-editor');
-  const hintId = createUniqueId();
   const { brush, change, changeBrush, draft, occupiedKeys, paint, startOver } = untrack(() =>
     createFloorDraft(props.room, props.controls.ownership),
   );
   const [isPlanTextOpen, setIsPlanTextOpen] = createSignal(false);
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
+  const text = useWindowTexts();
   onSettled(props.controls.requestOccupiedTiles);
 
   return (
     <>
-      <Panel title="Change the floor" frame="orange" rules={EDITOR_RULES} onClose={props.onClose}>
+      <Panel title={text('floor.plan.editor.title')} frame="orange" rules={EDITOR_RULES} onClose={props.onClose}>
         <div class={styles['editor']}>
+          <header class={styles['banner']}>
+            <ArtIcon name="floor-editor-logo" title="" />
+            <small>{text('floor.plan.editor.subtitle')}</small>
+          </header>
           <div class={styles['fields']}>
-            <div class={styles['column']}>
+            <div class={styles['board']}>
               <BrushBar brush={brush()} onChange={changeBrush} />
-              <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} hintId={hintId} onPaint={paint} />
+              <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} onPaint={paint} />
             </div>
-            <div class={styles['column']}>
+            <div class={styles['board']}>
               <PlanFields draft={draft()} isClubMember={isClubMember()} onChange={change} />
               <FloorStage draft={draft()} openFloorPreview={props.openFloorPreview} />
-              <p id={hintId} class={styles['hint']}>
-                Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area
-                and press Space. A dark bar marks furniture: those tiles keep their height.
-              </p>
             </div>
           </div>
           <EditorFooter
@@ -63,6 +65,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
             isPlanTextOpen={isPlanTextOpen()}
             onRevert={startOver}
             onTogglePlanText={() => setIsPlanTextOpen((isOpen) => !isOpen)}
+            onClose={props.onClose}
             onSave={() => props.controls.saveFloorPlan(draft())}
           />
         </div>

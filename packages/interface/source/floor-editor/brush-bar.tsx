@@ -1,10 +1,10 @@
 import { HIGHEST_FLOOR } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import { SliderField } from '../slider-field/slider-field.tsx';
+import { colorFloorHeight } from './floor-colors.ts';
 import type { BrushKind, FloorBrush } from './floor-brush.ts';
 import styles from './floor-editor.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface BrushBarProps {
   readonly brush: FloorBrush;
@@ -12,32 +12,51 @@ interface BrushBarProps {
 }
 
 const BRUSHES: readonly { readonly kind: BrushKind; readonly title: string }[] = [
-  { kind: 'draw', title: 'Draw' },
-  { kind: 'erase', title: 'Erase' },
-  { kind: 'raise', title: 'Raise' },
-  { kind: 'lower', title: 'Lower' },
-  { kind: 'door', title: 'Door' },
+  { kind: 'draw', title: 'Add tiles' },
+  { kind: 'erase', title: 'Remove tiles' },
+  { kind: 'raise', title: 'Raise tiles' },
+  { kind: 'lower', title: 'Sink tiles' },
+  { kind: 'door', title: 'Set the door' },
 ];
+const HEIGHT_COLORS = Array.from({ length: HIGHEST_FLOOR + 1 }, (_height, height) => colorFloorHeight(height));
+const COLOR_MAP = `linear-gradient(to right, ${HEIGHT_COLORS.map(
+  (color, height) =>
+    `${color} ${(100 * height) / HEIGHT_COLORS.length}% ${(100 * (height + 1)) / HEIGHT_COLORS.length}%`,
+).join(', ')})`;
 
-export const BrushBar = (props: BrushBarProps) => (
-  <>
-    <div class={styles['brushes']}>
-      <For each={BRUSHES}>
-        {({ kind, title }) => (
-          <PushButton label={title} isPressed={props.brush.kind === kind} onPress={() => props.onChange({ kind })}>
-            <ArtIcon name={`brush-${kind}`} title={title} />
-          </PushButton>
-        )}
-      </For>
+export const BrushBar = (props: BrushBarProps) => {
+  const text = useWindowTexts();
+  return (
+    <div class={styles['controls']}>
+      <span>{text('floor.plan.editor.draw.mode')}</span>
+      <div class={styles['brushes']}>
+        <For each={BRUSHES}>
+          {({ kind, title }) => (
+            <button
+              class={styles['brush']}
+              type="button"
+              title={title}
+              aria-pressed={props.brush.kind === kind ? 'true' : 'false'}
+              onClick={() => props.onChange({ kind })}
+            >
+              <ArtIcon name={`brush-${kind}`} title={title} />
+            </button>
+          )}
+        </For>
+      </div>
+      <label class={styles['height']}>
+        {text('floor.plan.editor.tile.height')}
+        <input
+          class={styles['colors']}
+          type="range"
+          min="0"
+          max={HIGHEST_FLOOR}
+          step="1"
+          value={props.brush.height}
+          style={{ background: COLOR_MAP }}
+          onInput={(event) => props.onChange({ height: event.currentTarget.valueAsNumber })}
+        />
+      </label>
     </div>
-    <Show when={props.brush.kind === 'draw'}>
-      <SliderField
-        title="Height to draw"
-        value={props.brush.height}
-        most={HIGHEST_FLOOR}
-        exactStep={1}
-        onChange={(height) => props.onChange({ height: Math.trunc(height) })}
-      />
-    </Show>
-  </>
-);
+  );
+};

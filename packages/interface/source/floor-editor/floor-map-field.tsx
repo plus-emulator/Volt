@@ -1,5 +1,6 @@
 import { type FloorPlanDraft, LONGEST_FLOOR, type TileArea } from '@volt/world';
-import { createMemo, createSignal } from 'solid-js';
+import { createMemo, createSignal, createUniqueId } from 'solid-js';
+import { HiddenText } from '../hidden-text/hidden-text.tsx';
 import { createTileCursor } from './create-tile-cursor.ts';
 import { describeTile } from './describe-tile.ts';
 import styles from './floor-editor.module.css';
@@ -9,13 +10,13 @@ import type { PaintedFloorMap } from './paint-floor-map.ts';
 interface FloorMapFieldProps {
   readonly draft: FloorPlanDraft;
   readonly occupiedKeys: ReadonlySet<string>;
-  readonly hintId: string;
   readonly onPaint: (area: TileArea) => void;
 }
 
 const GROWTH_STEP = 8;
 
 export const FloorMapField = (props: FloorMapFieldProps) => {
+  const hintId = createUniqueId();
   const [hasCursor, setHasCursor] = createSignal(false);
   const tilesPerSide = createMemo(() => {
     const { length, width } = props.draft.plan;
@@ -44,7 +45,7 @@ export const FloorMapField = (props: FloorMapFieldProps) => {
         class={styles['cursor']}
         type="range"
         aria-label="Tile of the floor"
-        aria-describedby={props.hintId}
+        aria-describedby={hintId}
         aria-valuetext={describeTile(map(), cursor.tile(), cursor.area())}
         min={0}
         max={tilesPerSide() ** 2 - 1}
@@ -54,6 +55,12 @@ export const FloorMapField = (props: FloorMapFieldProps) => {
         onBlur={() => setHasCursor(false)}
         onKeyDown={cursor.takeKey}
       />
+      <span id={hintId}>
+        <HiddenText>
+          Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area and
+          press Space. A dark bar marks furniture: those tiles keep their height.
+        </HiddenText>
+      </span>
     </div>
   );
 };

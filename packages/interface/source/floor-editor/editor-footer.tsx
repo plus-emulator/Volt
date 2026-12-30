@@ -7,23 +7,27 @@ interface EditorFooterProps {
   readonly isPlanTextOpen: boolean;
   readonly onRevert: () => void;
   readonly onTogglePlanText: () => void;
+  readonly onClose: () => void;
   readonly onSave: () => void;
 }
 
 export const EditorFooter = (props: EditorFooterProps) => {
-  const readText = useWindowTexts();
+  const text = useWindowTexts();
   return (
-    <div class={styles['footer']}>
-      <PushButton onPress={props.onRevert}>Start over</PushButton>
+    <>
       <p class={styles['hint']}>
         {props.hasDoorOnFloor ? 'Saving sends everybody out and back in.' : 'Put the door on a tile of the floor.'}
       </p>
-      <PushButton isPressed={props.isPlanTextOpen} onPress={props.onTogglePlanText}>
-        {readText('floor.plan.editor.import.export')}
-      </PushButton>
-      <PushButton isMainAction isDisabled={!props.hasDoorOnFloor} onPress={props.onSave}>
-        Save
-      </PushButton>
-    </div>
+      <div class={styles['footer']}>
+        <PushButton onPress={() => props.onRevert()}>{text('floor.plan.editor.reload')}</PushButton>
+        <PushButton isPressed={props.isPlanTextOpen} onPress={() => props.onTogglePlanText()}>
+          {text('floor.plan.editor.import.export')}
+        </PushButton>
+        <PushButton onPress={() => props.onClose()}>{text('floor.plan.editor.cancel')}</PushButton>
+        <PushButton isMainAction isDisabled={!props.hasDoorOnFloor} onPress={() => props.onSave()}>
+          {text('floor.plan.editor.save')}
+        </PushButton>
+      </div>
+    </>
   );
 };

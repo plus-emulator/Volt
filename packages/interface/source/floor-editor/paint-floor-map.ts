@@ -1,3 +1,4 @@
+import { colorFloorHeight } from './floor-colors.ts';
 import { type FloorPlan, listAreaTiles, type Tile, type TileArea, writeTileKey } from '@volt/world';
 
 interface Ring {
@@ -17,8 +18,6 @@ export interface PaintedFloorMap {
 const TILE_PIXELS = 24;
 const GAP_PIXELS = 1;
 const FURNITURE_STRIPE_PIXELS = 5;
-const HUE_STEP = 29;
-const FIRST_HUE = 200;
 const VOID_COLOR = '#1b2833';
 const INK_COLOR = '#16191c';
 const DOOR_RING: Ring = { color: '#ffd94a', pixels: 4 };
@@ -27,7 +26,7 @@ const CURSOR_RING: Ring = { color: '#ffffff', pixels: 3 };
 const MARK_COLOR = 'rgb(255 255 255 / 55%)';
 
 const colorHeight = (height: number | undefined): string =>
-  height === undefined ? VOID_COLOR : `hsl(${FIRST_HUE + height * HUE_STEP} 60% 72%)`;
+  height === undefined ? VOID_COLOR : colorFloorHeight(height);
 
 const paintTile = (context: CanvasRenderingContext2D, { x, y }: Tile, map: PaintedFloorMap): void => {
   const height = map.plan.heightAt({ x, y });
