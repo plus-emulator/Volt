@@ -8,11 +8,10 @@ import type { GroupWord } from '../group-words/group-words.ts';
 interface MembershipLineProps {
   readonly details: GroupDetails;
   readonly word: GroupWord;
-  readonly onLeave: () => void;
-  readonly onDelete: () => void;
+  readonly onDepart: () => void;
 }
 
-export const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
+const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   none: 'You are not a member of this Group',
   requested: 'Membership requested',
   invited: 'You are invited to this Group',
@@ -21,7 +20,7 @@ export const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   owner: 'You are the owner of this Group',
 };
 
-export const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
+const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
   administrator: { name: 'group-list-administered', title: 'Administrator' },
   owner: { name: 'group-list-owned', title: 'Group owner' },
 };
@@ -45,7 +44,7 @@ export const MembershipLine = (props: MembershipLineProps) => {
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>
-          <LinkButton onPress={() => (isOwner() ? props.onDelete() : props.onLeave())}>
+          <LinkButton onPress={props.onDepart}>
             {isOwner() ? props.word('group.delete', 'Delete Group') : props.word('group.leave', 'Leave Group')}
           </LinkButton>
         </span>

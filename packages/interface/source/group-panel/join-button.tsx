@@ -1,24 +1,22 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
+import { Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
   readonly onJoin: GroupControls['commands']['join'];
-  readonly locateImage?: GroupControls['locateImage'];
+  readonly locateImage: GroupControls['locateImage'];
 }
 
-const TYPE_ICONS: Readonly<Record<GroupAccess, string>> = {
+export const TYPE_ICONS: Readonly<Record<GroupAccess, string>> = {
   open: 'guilds/grouptype_icon_5.png',
   request: 'guilds/grouptype_icon_1.png',
   closed: 'guilds/grouptype_icon_2.png',
 };
 
 const TypeIcon = (props: Pick<JoinButtonProps, 'details' | 'locateImage'>) => (
-  <Show when={props.locateImage}>
-    {(locate) => <img src={locate()(TYPE_ICONS[props.details.access])} alt="" data-group-type />}
-  </Show>
+  <img src={props.locateImage(TYPE_ICONS[props.details.access])} alt="" data-group-type />
 );
 
 export const JoinButton = (props: JoinButtonProps) => {

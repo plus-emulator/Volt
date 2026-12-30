@@ -1,4 +1,3 @@
-import type { BadgeRarity } from './badges.ts';
 import { forgetOldest } from './forget-oldest.ts';
 import type { Relationship } from './friends.ts';
 import type { RoomGroup } from './group.ts';
@@ -6,11 +5,6 @@ import { Subscribable } from './subscribable.ts';
 
 interface ProfileGroup extends RoomGroup {
   readonly isFavourite: boolean;
-}
-
-interface RarityCount {
-  readonly rarity: BadgeRarity;
-  readonly badgeCount: number;
 }
 
 export interface PlayerProfile {
@@ -28,7 +22,6 @@ export interface PlayerProfile {
   readonly achievementScore: number;
   readonly badgeCount: number;
   readonly badgeRank: number | undefined;
-  readonly rarityCounts: readonly RarityCount[];
   readonly groups: readonly ProfileGroup[];
 }
 

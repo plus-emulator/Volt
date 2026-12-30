@@ -1,6 +1,7 @@
 import { MILLISECONDS_PER_SECOND } from './milliseconds-per-second.ts';
 
 const DATE_FORMAT = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+const DAY_FORMAT = new Intl.DateTimeFormat('en-GB');
 const DISTANCE_FORMAT = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
 
 const SECONDS_PER_UNIT = [
@@ -20,6 +21,8 @@ const describeDistance = (seconds: number): string => {
 };
 
 export const describeDate = (date: Date): string => DATE_FORMAT.format(date);
+
+export const describeDay = (date: Date): string => DAY_FORMAT.format(date);
 
 export const describeElapsed = (seconds: number): string => describeDistance(-seconds);
 

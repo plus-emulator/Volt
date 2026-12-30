@@ -1,0 +1,71 @@
+@layer components {
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    font-size: var(--font-size-body);
+    image-rendering: pixelated;
+
+    & > img {
+      max-inline-size: 100%;
+    }
+
+    @media (not (pointer: coarse)) and (width >= 34rem) {
+      grid-template-rows: 1.3125rem 8.9375rem 1.25rem 1.875rem;
+      gap: 0;
+      justify-items: start;
+      padding: 0;
+
+      & > span {
+        padding-inline-start: 0.125rem;
+        line-height: 1.0625rem;
+      }
+
+      & > img {
+        margin-inline-start: 0.9375rem;
+      }
+    }
+  }
+
+  .browse {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: max(1.875rem, var(--size-control));
+    padding: 0 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-profile-browse);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-profile-browse-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-profile-browse-pressed);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
+    @media (not (pointer: coarse)) and (width >= 34rem) {
+      align-items: start;
+      gap: 0;
+      inline-size: 13.5rem;
+      block-size: 1.875rem;
+      margin-inline-start: 3.875rem;
+      padding: 0.3125rem 0 0 0.625rem;
+      line-height: 1.0625rem;
+      white-space: nowrap;
+
+      & > img {
+        margin: 0.0625rem 0.75rem 0 0;
+      }
+    }
+  }
+}

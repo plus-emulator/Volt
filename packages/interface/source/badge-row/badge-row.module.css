@@ -19,10 +19,6 @@
     @media (width >= 48rem) and (height >= 36rem) {
       position: relative;
     }
-
-    &:is(button):hover {
-      background: var(--color-field-hovered);
-    }
   }
 
   .note {
@@ -46,7 +42,7 @@
 
     @media (width >= 48rem) and (height >= 36rem) {
       inline-size: 16.4375rem;
-      inset: 50% 100% auto auto;
+      inset: var(--note-inset, 50% 100% auto auto);
       translate: 0 round(down, -50%, 1px);
     }
   }

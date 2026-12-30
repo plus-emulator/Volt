@@ -1,22 +1,10 @@
 import { createSignal, onSettled, useContext } from 'solid-js';
 import { describeMoment } from '../describe-moment.ts';
+import { measureAge } from '../measure-age.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './conversation-bubble.module.css';
 import { ConversationClock } from './conversation-clock.ts';
-
-const SECONDS_PER_UNIT = [
-  ['years', 31_536_000],
-  ['months', 2_592_000],
-  ['days', 86_400],
-  ['hours', 3600],
-  ['minutes', 60],
-] as const;
-
-const measureAge = (seconds: number) => {
-  const [unit, secondsPerUnit] = SECONDS_PER_UNIT.find(([, duration]) => seconds > duration) ?? ['seconds', 1];
-  return { unit, amount: Math.round(seconds / secondsPerUnit) };
-};
 
 const followView = (element: Element, onChange: (isInView: boolean) => void): (() => void) => {
   const observer = new IntersectionObserver((entries) => onChange(entries.at(-1)?.isIntersecting ?? false));

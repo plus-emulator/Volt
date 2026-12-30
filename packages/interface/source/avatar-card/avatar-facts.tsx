@@ -2,11 +2,10 @@ import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { isCarrying } from '../follow-carried-item.ts';
+import { RANKING_LINK } from '../ranking-link.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 import { CarriedItem } from './carried-item.tsx';
-
-const RANKING_LINK = 'badge-leaderboard/show';
 
 interface AvatarFactsProps {
   readonly avatar: Avatar;

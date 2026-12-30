@@ -10,7 +10,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import type { AvatarCardProps } from './avatar-card.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
 import styles from './avatar-sheet.module.css';
-import { ChangeName } from './change-name.tsx';
+import { ChangeName } from '../change-name/change-name.tsx';
 import { OwnSheetButtons } from './own-sheet-buttons.tsx';
 import { PlayerSheetButtons } from './player-sheet-buttons.tsx';
 

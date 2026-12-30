@@ -1,4 +1,4 @@
-import { BADGE_RARITIES, type Profile, RELATIONSHIPS } from '@volt/world';
+import { type Profile, RELATIONSHIPS } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 
 const ONLINE = 1;
@@ -12,16 +12,12 @@ const readDate = (text: string): Date | undefined => {
 };
 
 export const applyProfilePacket = createPanelApplier<Profile>({
-  profileOpened: (profile, { badgeRank, presence, rarityCounts, registeredOn, ...details }) =>
+  profileOpened: (profile, { badgeRank, presence, registeredOn, ...details }) =>
     profile.open({
       ...details,
       registeredOn: readDate(registeredOn),
       isOnline: presence === ONLINE,
       badgeRank: badgeRank < 0 ? undefined : badgeRank,
-      rarityCounts: rarityCounts.map(({ badgeCount, rarity }) => ({
-        badgeCount,
-        rarity: BADGE_RARITIES[rarity] ?? 'common',
-      })),
     }),
   relationshipsListed: (profile, { accountId, relationships }) =>
     profile.listRelationships(

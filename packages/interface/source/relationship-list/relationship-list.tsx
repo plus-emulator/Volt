@@ -5,8 +5,7 @@ import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { followRelationships } from './follow-relationships.ts';
 import styles from './relationship-list.module.css';
-
-const TEXT_NAMES = { none: '', heart: 'heart', smile: 'smile', skull: 'bobba' };
+import { RELATIONSHIP_TEXT_NAMES } from './relationship-text-names.ts';
 
 interface RelationshipListProps {
   readonly accountId: number;
@@ -21,16 +20,18 @@ export const RelationshipList = (props: RelationshipListProps) => {
   return (
     <Show when={relationships().length > 0}>
       <ul class={styles['relationships']}>
-        <For each={inOrder()}>
-          {({ friendCount, friendId, friendName, relationship }) => (
+        <For each={inOrder()} keyed={({ relationship }) => relationship}>
+          {(entry) => (
             <li class={styles['relationship']}>
-              <RelationshipIcon relationship={relationship} />
-              <button class={styles['friend']} type="button" onClick={() => props.controls.open(friendId)}>
-                {friendName}
+              <RelationshipIcon relationship={entry().relationship} />
+              <button class={styles['friend']} type="button" onClick={() => props.controls.open(entry().friendId)}>
+                {entry().friendName}
               </button>
-              <Show when={friendCount > 1}>
+              <Show when={entry().friendCount > 1}>
                 <span>
-                  {readText(`infostand.relstatus.${TEXT_NAMES[relationship]}.others`, { amount: friendCount - 1 })}
+                  {readText(`infostand.relstatus.${RELATIONSHIP_TEXT_NAMES[entry().relationship]}.others`, {
+                    amount: entry().friendCount - 1,
+                  })}
                 </span>
               </Show>
             </li>

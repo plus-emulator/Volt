@@ -1,43 +1,36 @@
 import type { PlayerProfile } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { LinkButton } from '../link-button/link-button.tsx';
-import styles from './profile-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './profile-numbers.module.css';
 
 interface ProfileNumbersProps {
   readonly shown: PlayerProfile;
   readonly onBrowseRooms: () => void;
+  readonly onOpenRanking: () => void;
 }
 
-export const ProfileNumbers = (props: ProfileNumbersProps) => (
-  <section>
-    <div class={styles['numbers']}>
-      <span class={styles['number']}>
+export const ProfileNumbers = (props: ProfileNumbersProps) => {
+  const readText = useWindowTexts();
+  return (
+    <section class={styles['numbers']}>
+      <button class={styles['number']} type="button" onClick={() => props.onBrowseRooms()}>
         <ArtIcon name="profile-rooms" title="" />
-        <LinkButton onPress={props.onBrowseRooms}>
-          <b>Rooms</b>
-        </LinkButton>
-      </span>
-      <span class={styles['number']}>
+        <u>{readText('extendedprofile.rooms')}</u>
+      </button>
+      <button class={styles['number']} type="button" onClick={() => props.onOpenRanking()}>
         <ArtIcon name="profile-badges" title="" />
-        Badges {props.shown.badgeCount}
-        <Show when={props.shown.badgeRank}>{(rank) => <> (#{rank()})</>}</Show>
-      </span>
+        <u>{readText('inventory.badges')}</u>
+        <span class={styles['count']}>
+          <b>{props.shown.badgeCount}</b>
+          <Show when={props.shown.badgeRank}>{(rank) => <span>(#{rank()})</span>}</Show>
+        </span>
+      </button>
       <span class={styles['number']}>
         <ArtIcon name="profile-level" title="" />
-        Level {props.shown.level}
+        <u>{readText('generic.level')}</u>
+        <b>{props.shown.level}</b>
       </span>
-    </div>
-    <Show when={props.shown.rarityCounts.length > 0}>
-      <ul class={styles['rarities']}>
-        <For each={props.shown.rarityCounts} keyed={({ rarity }) => rarity}>
-          {(count) => (
-            <li>
-              {count().badgeCount} {count().rarity}
-            </li>
-          )}
-        </For>
-      </ul>
-    </Show>
-  </section>
-);
+    </section>
+  );
+};

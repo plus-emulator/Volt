@@ -1,8 +1,9 @@
 import type { PlayerProfile } from '@volt/world';
 import { createEffect, createSignal, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import type { GroupControls } from '../group-controls.ts';
+import type { PeopleControls } from '../people-controls.ts';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { NoGroups } from './no-groups.tsx';
 import { ProfileGroupBadges } from './profile-group-badges.tsx';
 import { ProfileGroupDetails } from './profile-group-details.tsx';
 import styles from './profile-groups.module.css';
@@ -10,55 +11,49 @@ import styles from './profile-groups.module.css';
 interface ProfileGroupsProps {
   readonly groups: PlayerProfile['groups'];
   readonly isOwnProfile: boolean;
-  readonly controls: GroupControls;
+  readonly people: PeopleControls;
   readonly onEnterRoom: (roomId: number) => void;
   readonly onBrowseGroups: () => void;
   readonly onFavouriteChanged: () => void;
 }
 
-const NoGroups = (props: { readonly isOwnProfile: boolean; readonly onBrowse: () => void }) => (
-  <div class={styles['empty']}>
-    <span>{props.isOwnProfile ? "You don't have any group memberships" : 'No group memberships'}</span>
-    <span>Habbo Groups are a great way to get some internet fame!</span>
-    <button class={styles['browse']} type="button" onClick={() => props.onBrowse()}>
-      <ArtIcon name="profile-group-rooms" title="" />
-      Check out the hottest Groups
-    </button>
-  </div>
-);
-
 export const ProfileGroups = (props: ProfileGroupsProps) => {
+  const { groups } = props.people;
   const [chosenId, setChosenId] = createSignal<number>();
   const shownId = () => (props.groups.find(({ id }) => id === chosenId()) ?? props.groups[0])?.id;
-  const described = followSource(props.controls.groups, (groups) => groups.described);
+  const described = followSource(groups.groups, (source) => source.described);
   const details = () => (described()?.id === shownId() ? described() : undefined);
   createEffect(shownId, (groupId) => {
-    if (groupId !== undefined) props.controls.commands.describe(groupId);
+    if (groupId !== undefined) groups.commands.describe(groupId);
   });
   return (
     <section class={styles['groups']}>
       <div class={styles['column']}>
-        <span>
-          <b>Groups:</b> {props.groups.length}
+        <span class={styles['total']}>
+          <StyledText name="extendedprofile.groups.count" values={{ count: props.groups.length }} />
         </span>
         <ProfileGroupBadges
           groups={props.groups}
           shownId={shownId()}
           canChooseFavourite={props.isOwnProfile}
-          controls={props.controls}
+          controls={groups}
           onShow={setChosenId}
           onFavouriteChanged={props.onFavouriteChanged}
         />
       </div>
-      <div class={styles['details']}>
+      <div class={styles['details']} data-plate>
         <Show
           when={props.groups.length > 0}
-          fallback={<NoGroups isOwnProfile={props.isOwnProfile} onBrowse={props.onBrowseGroups} />}
+          fallback={
+            <NoGroups
+              isOwnProfile={props.isOwnProfile}
+              locateImage={groups.locateImage}
+              onBrowse={props.onBrowseGroups}
+            />
+          }
         >
           <Show when={details()} fallback={<p class={styles['loading']}>Loading group…</p>}>
-            {(shown) => (
-              <ProfileGroupDetails details={shown()} controls={props.controls} onEnterRoom={props.onEnterRoom} />
-            )}
+            {(shown) => <ProfileGroupDetails details={shown()} people={props.people} onEnterRoom={props.onEnterRoom} />}
           </Show>
         </Show>
       </div>

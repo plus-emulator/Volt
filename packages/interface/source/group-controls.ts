@@ -7,11 +7,13 @@ import type {
   MemberSearch,
   NewGroup,
   OpenGroup,
+  WantedMembers,
 } from '@volt/world';
 import type { ForumControls } from './forum-controls.ts';
 
 interface GroupCommands {
   readonly open: (groupId: number) => void;
+  readonly openMembers: (wanted: WantedMembers) => void;
   readonly describe: (groupId: number) => void;
   readonly search: (search: GroupSearch) => void;
   readonly requestOwn: () => void;

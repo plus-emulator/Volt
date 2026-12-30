@@ -13,7 +13,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
-import { ChangeName } from './change-name.tsx';
+import { ChangeName } from '../change-name/change-name.tsx';
 
 export interface AvatarCardProps {
   readonly target: Avatar;

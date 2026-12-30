@@ -21,6 +21,7 @@ export { NAVIGATOR_ART } from './navigator.ts';
 export { NOTICES_ART } from './notices.ts';
 export { PEOPLE_ART } from './people.ts';
 export { POLLS_ART } from './polls.ts';
+export { PROFILE_ART } from './profile.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART } from './progress.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';

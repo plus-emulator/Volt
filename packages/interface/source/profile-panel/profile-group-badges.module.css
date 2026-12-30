@@ -1,0 +1,99 @@
+@layer components {
+  .badges {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+
+    @media (width >= 34rem) {
+      display: block;
+      block-size: 12.1875rem;
+      inline-size: 4.625rem;
+      margin-inline-start: 0.1875rem;
+      overflow: hidden auto;
+    }
+
+    @media not (pointer: coarse) {
+      &::-webkit-scrollbar {
+        inline-size: 0.5625rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        border: 0 solid transparent;
+        border-image: var(--art-conversation-track);
+        background: none;
+      }
+
+      &::-webkit-scrollbar-thumb,
+      &::-webkit-scrollbar-thumb:active {
+        min-block-size: 0.5625rem;
+        border: 0 solid transparent;
+        border-image: var(--art-conversation-thumb);
+        background: none;
+      }
+
+      &::-webkit-scrollbar-button:single-button {
+        display: none;
+      }
+    }
+  }
+
+  .entry {
+    position: relative;
+    flex: none;
+    block-size: 3.75rem;
+    inline-size: 3.875rem;
+
+    @media (pointer: coarse) {
+      &:has(.favourite) {
+        inline-size: 6.5rem;
+      }
+    }
+  }
+
+  .badge {
+    display: grid;
+    inline-size: 3.875rem;
+    block-size: 3.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+
+    & > span {
+      margin: 0.6875rem 0 0 0.75rem;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .favourite {
+    position: absolute;
+    inset: 0.0625rem auto auto 0.0625rem;
+    display: grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
+    @media (pointer: coarse) {
+      inset: 0.5rem auto auto 3.75rem;
+      place-items: center;
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
+    }
+  }
+}

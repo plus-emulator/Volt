@@ -1,64 +1,69 @@
 import type { PlayerProfile } from '@volt/world';
 import { Loading, Show } from 'solid-js';
-import { BlockButton } from '../block-button/block-button.tsx';
-import { describeDate, describeElapsed } from '../describe-time.ts';
+import { BadgeRow } from '../badge-row/badge-row.tsx';
+import { describeDay } from '../describe-time.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { FriendButton } from '../friend-button/friend-button.tsx';
-import { LinkButton } from '../link-button/link-button.tsx';
+import { measureAge } from '../measure-age.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import styles from './profile-panel.module.css';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { FriendshipState } from './friendship-state.tsx';
+import { OwnProfileLinks } from './own-profile-links.tsx';
+import styles from './profile-identity.module.css';
 
 interface ProfileIdentityProps {
   readonly shown: PlayerProfile;
   readonly isOwnProfile: boolean;
-  readonly people: Pick<PeopleControls, 'friends' | 'profile' | 'safety'>;
+  readonly people: PeopleControls;
 }
 
-export const ProfileIdentity = (props: ProfileIdentityProps) => (
-  <div class={styles['identity']}>
-    <Loading>
-      <FigureImage avatar={{ figure: props.shown.figure, kind: 'player' }} />
-    </Loading>
-    <div class={styles['facts']}>
-      <strong>{props.shown.name}</strong>
-      <i>{props.shown.motto}</i>
-      <Show when={props.shown.registeredOn}>
-        {(registeredOn) => (
-          <span>
-            <b>Created:</b> {describeDate(registeredOn())}
-          </span>
-        )}
-      </Show>
-      <span>
-        <b>Last login:</b> {props.shown.isOnline ? 'now' : describeElapsed(props.shown.secondsSinceVisit)}
-      </span>
-      <span>
-        <b>Achievement score:</b> {props.shown.achievementScore}
-      </span>
-      <div class={styles['commands']}>
-        <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>
-          {props.shown.isOnline ? 'Online' : 'Offline'}
+const FEWEST_UNITS = 3;
+
+export const ProfileIdentity = (props: ProfileIdentityProps) => {
+  const { badges, groups } = props.people;
+  const readText = useWindowTexts();
+  const describeLastVisit = (): string => {
+    const { amount, unit } = measureAge(props.shown.secondsSinceVisit, FEWEST_UNITS);
+    return readText(`friendlytime.${unit}.ago`, { amount });
+  };
+  return (
+    <section class={styles['identity']}>
+      <div class={styles['looks']}>
+        <Loading>
+          <FigureImage avatar={{ figure: props.shown.figure, kind: 'player' }} />
+        </Loading>
+      </div>
+      <div class={styles['facts']}>
+        <span>
+          <StyledText name="extendedprofile.username" values={{ username: props.shown.name }} />
         </span>
-        <Show when={!props.isOwnProfile}>
-          <FriendButton
-            accountId={props.shown.accountId}
-            playerName={props.shown.name}
-            isAlreadyAsked={props.shown.hasAskedFriendship}
-            controls={props.people.friends}
-          />
-          <BlockButton
-            accountId={props.shown.accountId}
-            controls={props.people.safety}
-            friends={props.people.friends.friends}
-          />
+        <i>{props.shown.motto}</i>
+        <Show when={props.shown.registeredOn} fallback={<span />}>
+          {(registeredOn) => (
+            <span>
+              <StyledText name="extendedprofile.created" values={{ created: describeDay(registeredOn()) }} />
+            </span>
+          )}
         </Show>
+        <span>
+          <StyledText name="extendedprofile.last.login" values={{ lastlogin: describeLastVisit() }} />
+        </span>
+        <div class={styles['state']}>
+          <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>
+            <img
+              src={groups.locateImage(`guilds/${props.shown.isOnline ? 'online' : 'offline'}_icon.png`)}
+              alt={props.shown.isOnline ? 'Online' : 'Offline'}
+            />
+          </span>
+          <FriendshipState shown={props.shown} isOwnProfile={props.isOwnProfile} controls={props.people.friends} />
+        </div>
       </div>
-    </div>
-    <Show when={props.isOwnProfile}>
-      <div class={styles['changes']}>
-        <LinkButton onPress={props.people.profile.changeFigure}>Change Looks</LinkButton>
-        <LinkButton onPress={props.people.profile.changeBadges}>Change Badges</LinkButton>
+      <Show when={props.isOwnProfile}>
+        <OwnProfileLinks people={props.people} />
+      </Show>
+      <div class={styles['badges']} data-plate>
+        <BadgeRow accountId={props.shown.accountId} controls={badges} />
       </div>
-    </Show>
-  </div>
-);
+    </section>
+  );
+};
