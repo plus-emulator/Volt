@@ -18,7 +18,7 @@ interface ChosenEffectProps {
 const describeRest = ({ isPermanent, seconds, unusedCount }: OwnedEffect): string =>
   isPermanent
     ? 'Never runs out'
-    : `This effect is not yet activated. One item last for ${describeDuration(seconds / SECONDS_PER_MINUTE)}, once activated. You have ${unusedCount} pieces of these.`;
+    : `Not started. Lasts ${describeDuration(seconds / SECONDS_PER_MINUTE)} from the moment you start it. You own ${unusedCount}.`;
 
 export const ChosenEffect = (props: ChosenEffectProps) => {
   const isStarted = () => props.effect.endsAt !== undefined;
@@ -32,7 +32,7 @@ export const ChosenEffect = (props: ChosenEffectProps) => {
     const { isPermanent, seconds, unusedCount } = props.effect;
     if (!isStarted() || isPermanent) return describeRest(props.effect);
     const [left, whole] = [secondsLeft(), seconds].map((time) => describeDuration(time / SECONDS_PER_MINUTE));
-    return `This effect is activated. Time left ${left}/${whole}. You have ${unusedCount} of these.`;
+    return `Running, ${left} of ${whole} left. You own ${unusedCount} more.`;
   };
   return (
     <div class={styles['chosen']}>
