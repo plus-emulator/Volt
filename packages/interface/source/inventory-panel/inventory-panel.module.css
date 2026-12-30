@@ -13,6 +13,10 @@
       linear-gradient(var(--inventory-page) 0 0) center 2.125rem / calc(100% - 0.375rem) calc(100% - 2.3125rem)
       no-repeat;
 
+    &:has(> section) {
+      --browser-height: 12.0625rem;
+    }
+
     & > .tabs {
       min-inline-size: 0;
       margin: 0;
