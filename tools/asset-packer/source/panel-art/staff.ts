@@ -6,5 +6,7 @@ export const STAFF_ART: PanelArt = {
   icons: [
     { name: 'staff-reports', sheet: 'tools_file_icon' },
     { name: 'staff-room', sheet: 'roomtools_history_open_icon' },
+    { name: 'staff-chat', sheet: 'roomtools_chat_history' },
+    { name: 'staff-player', sheet: 'placeholder_avatar_small_head_cropped_png' },
   ],
 };
