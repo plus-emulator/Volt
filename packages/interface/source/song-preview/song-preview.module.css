@@ -17,4 +17,10 @@
       display: none;
     }
   }
+
+  @media (width < 40rem) {
+    .caption {
+      display: none;
+    }
+  }
 }
