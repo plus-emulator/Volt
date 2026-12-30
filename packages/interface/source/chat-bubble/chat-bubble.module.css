@@ -4,7 +4,7 @@
     --face-divider: 0.0625rem solid var(--color-bubble-border);
 
     position: absolute;
-    inset-block-start: 100%;
+    inset-block-start: calc(100% + 0.125rem);
     inset-inline-start: 0;
     box-sizing: border-box;
     inline-size: max-content;
@@ -30,7 +30,7 @@
 
   .pointing::after {
     position: absolute;
-    inset-block-start: 100%;
+    inset-block-start: calc(100% + 0.125rem);
     inset-inline-start: clamp(0.75rem, 50% + var(--pointer-shift, 0px), 100% - 0.75rem);
     box-sizing: border-box;
     inline-size: 0.5rem;
