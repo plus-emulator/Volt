@@ -1,5 +1,13 @@
 export const FURNITURE_TEXT_KEYS = [
   'catalog.alert.petname.short',
+  'crafting.btn.notowner',
+  'crafting.info.mixer.nohit',
+  'crafting.info.result.ok',
+  'crafting.info.start',
+  'crafting.info.working',
+  'crafting.title',
+  'crafting.title.mixer',
+  'crafting.title.products',
   'effectbox.header.description',
   'effectbox.header.title',
   'effectbox.name.title',
