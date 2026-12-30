@@ -6,6 +6,7 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import styles from './gift-panel.module.css';
 
@@ -52,6 +53,11 @@ export const GiftPanel = (props: GiftPanelProps) => {
           >
             Open the gift
           </LookButton>
+          <Show when={props.gift.senderName}>
+            {(name) => (
+              <PushButton onPress={() => props.controls.giveBack(name())}>Send {name()} a gift back</PushButton>
+            )}
+          </Show>
         </Show>
       </div>
     </Panel>
