@@ -3,8 +3,8 @@ import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import { listCapacities } from './list-capacities.ts';
+import { NameField } from './name-field.tsx';
 import styles from './room-basics-fields.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -15,6 +15,7 @@ interface RoomBasicsFieldsProps {
   readonly isClubMember: boolean;
   readonly longestName: number;
   readonly longestDescription: number;
+  readonly hasNameError?: boolean;
   readonly onChange: (change: Partial<RoomBasics>) => void;
 }
 
@@ -33,15 +34,12 @@ export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
     listCapacities(props.basics.capacity, props.isClubMember).map((value) => ({ value, title: String(value) }));
   return (
     <>
-      <LabelledField title={text('navigator.roomname')}>
-        <TextField
-          type="text"
-          label={text('navigator.createroom.roomnameinfo')}
-          text={props.basics.name}
-          longestText={props.longestName}
-          onInput={(name) => props.onChange({ name })}
-        />
-      </LabelledField>
+      <NameField
+        name={props.basics.name}
+        longestName={props.longestName}
+        hasError={props.hasNameError ?? false}
+        onChange={(name) => props.onChange({ name })}
+      />
       <LabelledField title={text('navigator.roomdesc')}>
         <LongTextField
           label={text('navigator.createroom.roomdescinfo')}

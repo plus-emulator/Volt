@@ -3,7 +3,6 @@ import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
-import { createCreation } from './create-creation.ts';
 import { CreatorFooter } from './creator-footer.tsx';
 import { ModelGrid } from './model-grid.tsx';
 import styles from './room-creator.module.css';
@@ -24,7 +23,8 @@ export const RoomCreator = (props: RoomCreatorProps) => {
   const models = followSource(navigator, (source) => source.models);
   const categories = followSource(navigator, (source) => source.categories);
   const isClubMember = followSource(player, (source) => source.isClubMember);
-  const creation = createCreation(props.controls);
+  const [hasNameError, setHasNameError] = createSignal(false);
+  let sentDraft: Partial<NewRoom> | undefined;
   const room = (): NewRoom => ({
     ...EMPTY_ROOM,
     category: categories()[0]?.id ?? 0,
@@ -33,6 +33,14 @@ export const RoomCreator = (props: RoomCreatorProps) => {
   });
   const change = (part: Partial<NewRoom>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
+  };
+  const create = (): void => {
+    const name = room().name.trim();
+    const isNamed = name.length >= SHORTEST_NAME;
+    setHasNameError(!isNamed);
+    if (!isNamed || draft() === sentDraft) return;
+    sentDraft = draft();
+    props.controls.createRoom({ ...room(), name });
   };
 
   return (
@@ -44,14 +52,10 @@ export const RoomCreator = (props: RoomCreatorProps) => {
           isClubMember={isClubMember()}
           longestName={LONGEST_NAME}
           longestDescription={LONGEST_DESCRIPTION}
+          hasNameError={hasNameError()}
           onChange={change}
         />
-        <CreatorFooter
-          creation={creation}
-          canCreate={room().name.trim().length >= SHORTEST_NAME}
-          onCreate={() => creation.start({ ...room(), name: room().name.trim() })}
-          onCancel={props.onCancel}
-        />
+        <CreatorFooter onCreate={create} onCancel={props.onCancel} />
       </div>
       <ModelGrid
         models={models()}

@@ -38,6 +38,7 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'room-event', sheet: 'newnavigator_event_icon' },
     { name: 'clear-search', sheet: 'icons_close' },
     { name: 'room-limit-club', sheet: ICON_SHEET, region: [70, 49, 37, 37] },
+    { name: 'name-error', bundle: 'habbo-navigator-com.hab', sheet: 'popup_arrow_down_png' },
     { name: 'search-again', sheet: 'newnavigator_refresh_search_icon' },
   ],
 };

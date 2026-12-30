@@ -1,0 +1,39 @@
+@layer components {
+  .field {
+    position: relative;
+    display: grid;
+
+    &[data-has-error] > input {
+      border-color: #666;
+      border-image: none;
+      background: #f18f9b;
+    }
+  }
+
+  .error {
+    position: absolute;
+    inset-block-end: calc(100% + 0.4375rem);
+    justify-self: center;
+    z-index: 1;
+    box-sizing: border-box;
+    min-block-size: 1.4375rem;
+    padding: 0.25rem 0.5625rem 0.1875rem;
+    border: 0.0625rem solid rgb(0 0 0 / 60%);
+    border-radius: 0.3125rem;
+    background: var(--color-field-hovered) padding-box;
+    font:
+      var(--font-size-label) / 0.75rem volter,
+      var(--font-interface);
+    white-space: nowrap;
+
+    &::after {
+      position: absolute;
+      inset-block-start: 1.3125rem;
+      inset-inline-start: calc(50% - 0.3438rem);
+      inline-size: 0.6875rem;
+      block-size: 0.6875rem;
+      background: var(--icon-name-error) no-repeat;
+      content: "";
+    }
+  }
+}
