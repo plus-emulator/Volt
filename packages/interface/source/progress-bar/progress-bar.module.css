@@ -1,36 +1,59 @@
 @layer components {
   .progress {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    --bar-track: #5a534f;
+    --bar-rim: #e1e1e1;
+    --bar-fill: #00a3ae;
+    --bar-shine: #00b4c1;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: 5rem;
+    block-size: 1.4375rem;
+    padding: 0.125rem;
+    border: 0.0625rem solid #000;
+    border-radius: 0.25rem;
+    background:
+      linear-gradient(var(--bar-track), var(--bar-track)) content-box,
+      var(--bar-rim);
   }
 
   .bar {
-    flex: 1;
+    position: absolute;
+    inset: 0.125rem;
     appearance: none;
-    min-inline-size: 3rem;
-    block-size: 0.375rem;
+    inline-size: calc(100% - 0.25rem);
+    block-size: calc(100% - 0.25rem);
     border: 0;
-    border-radius: 0.1875rem;
-    background: var(--color-well);
-    overflow: hidden;
+    background: none;
 
     &::-webkit-progress-bar {
       background: none;
     }
 
     &::-webkit-progress-value {
-      background: var(--color-accepted);
+      background:
+        linear-gradient(90deg, var(--bar-shine) 50%, #000 50%) right / 0.125rem 100% no-repeat,
+        linear-gradient(var(--bar-shine), var(--bar-shine)) 0 0.125rem / 100% 0.375rem no-repeat,
+        var(--bar-fill);
+      transition: inline-size 0.3s ease-out;
     }
 
     &::-moz-progress-bar {
-      background: var(--color-accepted);
+      background:
+        linear-gradient(90deg, var(--bar-shine) 50%, #000 50%) right / 0.125rem 100% no-repeat,
+        linear-gradient(var(--bar-shine), var(--bar-shine)) 0 0.125rem / 100% 0.375rem no-repeat,
+        var(--bar-fill);
     }
   }
 
   .numbers {
+    position: relative;
+    color: #fff;
     font-size: var(--font-size-dense);
     font-weight: bold;
+    line-height: 1.0625rem;
     white-space: nowrap;
   }
 }

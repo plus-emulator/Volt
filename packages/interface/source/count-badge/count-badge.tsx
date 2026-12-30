@@ -7,12 +7,10 @@ interface CountBadgeProps {
   readonly label: string;
 }
 
-const HIGHEST_SHOWN_COUNT = 99;
-
 export const CountBadge = (props: CountBadgeProps) => (
   <Show when={props.count > 0}>
     <span class={styles['badge']} title={`${props.count} ${props.label}`}>
-      {props.count > HIGHEST_SHOWN_COUNT ? `${HIGHEST_SHOWN_COUNT}+` : props.count}
+      {props.count}
       <HiddenText> {props.label}</HiddenText>
     </span>
   </Show>

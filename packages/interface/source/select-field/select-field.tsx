@@ -14,6 +14,7 @@ export interface SelectFieldProps<Value> {
   readonly options: readonly SelectOption<Value>[];
   readonly value: Value;
   readonly isDisabled?: boolean;
+  readonly look?: 'boxed';
   readonly onChange: (value: Value) => void;
 }
 
@@ -27,6 +28,7 @@ export const SelectField = <Value extends string | number>(props: SelectFieldPro
     <LabelledField title={props.title} isTitleHidden={props.isTitleHidden}>
       <select
         class={styles['select']}
+        data-look={props.look}
         disabled={props.isDisabled}
         onChange={(event) => choose(event.currentTarget.selectedIndex - (hasUnlistedValue() ? 1 : 0))}
       >

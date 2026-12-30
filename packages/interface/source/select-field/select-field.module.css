@@ -20,6 +20,19 @@
       font-size: 1rem;
     }
 
+    &[data-look="boxed"] {
+      padding-inline-end: 2rem;
+      border-block-end-width: 0.125rem;
+      border-image: none;
+      border-radius: 0.25rem;
+      background:
+        conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) right 0.375rem top calc(50% + 0.0625rem) /
+        0.75rem 0.4375rem no-repeat,
+        linear-gradient(90deg, #000 0.0625rem, #e5e5e5 0.0625rem 0.125rem, #ccc 0.125rem) right 0.125rem top 0.125rem /
+        1.3125rem calc(100% - 0.125rem) no-repeat,
+        #fff;
+    }
+
     &:disabled {
       opacity: 0.5;
     }

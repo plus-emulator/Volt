@@ -30,12 +30,14 @@ export const PlanFields = (props: PlanFieldsProps) => (
   <>
     <div class={styles['pair']}>
       <SelectField
+        look="boxed"
         title="Visitors enter facing"
         options={ROTATION_OPTIONS}
         value={props.draft.entryTile.rotation}
         onChange={(rotation) => props.onChange({ entryTile: { ...props.draft.entryTile, rotation } })}
       />
       <SelectField
+        look="boxed"
         title="Wall height"
         options={WALL_HEIGHT_OPTIONS}
         value={props.draft.plan.fixedWallHeight}

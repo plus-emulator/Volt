@@ -42,6 +42,7 @@ export const MarketFilters = (props: MarketFiltersProps) => (
       onChange={(highestPrice) => props.onChange({ highestPrice })}
     />
     <SelectField
+      look="boxed"
       title="Order"
       options={ORDERS}
       value={props.search.order}

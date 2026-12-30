@@ -17,12 +17,14 @@ const nameOptions = (entries: readonly RoomCategory[]) => entries.map(({ id, nam
 export const RoomEventFields = (props: RoomEventFieldsProps) => (
   <fieldset class={styles['fields']} disabled={props.isDisabled}>
     <SelectField
+      look="boxed"
       title="Room"
       options={nameOptions(props.rooms)}
       value={props.draft.roomId}
       onChange={(roomId) => props.onChange({ roomId })}
     />
     <SelectField
+      look="boxed"
       title="Kind of event"
       options={nameOptions(props.categories)}
       value={props.draft.categoryId}

@@ -59,7 +59,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
     <Panel title={props.title} onClose={props.onClose}>
       <div class={styles['chooser']}>
         <TextField type="search" label="Search" text={words()} onInput={setWords} />
-        <SelectField title={props.groupTitle} options={groups()} value={group()} onChange={setGroup} />
+        <SelectField look="boxed" title={props.groupTitle} options={groups()} value={group()} onChange={setGroup} />
         <div class={styles['rows']}>
           <Show when={found().length > 0} fallback="Nothing found.">
             <VirtualGrid entries={found()} cellHeight={ROW_HEIGHT}>
