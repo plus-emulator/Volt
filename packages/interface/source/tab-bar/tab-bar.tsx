@@ -13,19 +13,19 @@ interface TabBarProps<Tab> {
 export const TabBar = <Tab,>(props: TabBarProps<Tab>) => (
   <div class={styles['tabs']} data-tabs>
     <ScrollRow>
-      <For each={props.tabs}>
-        {({ title, value }) => (
+      <For each={props.tabs} keyed={({ value }) => value}>
+        {(tab) => (
           <button
             class={styles['tab']}
             type="button"
-            aria-pressed={props.chosen === value ? 'true' : undefined}
+            aria-pressed={props.chosen === tab().value ? 'true' : undefined}
             onClick={({ currentTarget }) => {
               currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-              props.onChoose(value);
+              props.onChoose(tab().value);
             }}
           >
-            {title}
-            {props.children?.(value)}
+            {tab().title}
+            {props.children?.(tab().value)}
           </button>
         )}
       </For>
