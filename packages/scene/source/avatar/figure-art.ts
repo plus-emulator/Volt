@@ -4,7 +4,7 @@ import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
-import { type FigureRecolorer, recolorFigure } from './effect-colors.ts';
+import { recolorFigure, SILHOUETTE } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { FigurePoseCache } from './figure-pose-cache.ts';
 import { findFrameAsset, findFrameAssets } from './frame-assets.ts';
@@ -29,7 +29,7 @@ export interface FigurePose {
   readonly bodyDirection: number;
   readonly body: BodyPose;
   readonly effect: AvatarEffect | undefined;
-  readonly silhouette: FigureRecolorer | undefined;
+  readonly isSilhouette: boolean;
 }
 
 export interface PosedFigure {
@@ -48,7 +48,7 @@ const faceToward = (direction: number): FigurePose => ({
   bodyDirection: direction,
   body: poseFrame(new Map()),
   effect: undefined,
-  silhouette: undefined,
+  isSilhouette: false,
 });
 
 const PORTRAIT_DIRECTION = 2;
@@ -154,7 +154,7 @@ export class FigureArt {
     return {
       images: recolorFigure(
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        pose.silhouette ?? pose.effect?.recolor,
+        pose.isSilhouette ? SILHOUETTE : pose.effect?.recolor,
       ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };

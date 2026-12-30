@@ -46,8 +46,7 @@ const shadeFigure =
 
 const SILHOUETTE_ALPHA = 150 / FULL_CHANNEL;
 
-export const BLOCKED_SILHOUETTE: FigureRecolorer = (image) => ({ ...image, tint: 0x666666, alpha: SILHOUETTE_ALPHA });
-export const STAND_IN_SILHOUETTE: FigureRecolorer = (image) => ({ ...image, tint: 0xffffff, alpha: SILHOUETTE_ALPHA });
+export const SILHOUETTE: FigureRecolorer = (image) => ({ ...image, tint: 0xffffff, alpha: SILHOUETTE_ALPHA });
 
 export const readRecolorer = (colors: JsonObject | undefined): FigureRecolorer | undefined => {
   if (!colors) return undefined;

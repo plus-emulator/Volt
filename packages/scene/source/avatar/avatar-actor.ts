@@ -15,7 +15,8 @@ import { findDrawnRotation, findGroundShift, placeAvatar, placeShadow } from './
 import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import { poseSixSeven } from './six-seven.ts';
-import { poseSilhouette, type ShownPose } from './silhouette-pose.ts';
+import type { ShownPose } from './shown-pose.ts';
+import { isSilhouette, keepSilhouetteActions } from './silhouette.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
@@ -126,7 +127,7 @@ export class AvatarActor {
       return;
     }
     if (!this.#shownPose || this.#nextChangeAt === 0 || now >= this.#shownPose.endsAt) {
-      this.#shownPose = art === this.#art ? this.#poseFigure(art, marks, now) : poseSilhouette(art, this.#avatar, now);
+      this.#shownPose = this.#poseFigure(art, marks, now);
     }
     this.#sprites = this.#place(this.#shownPose);
     this.#nextChangeAt = isMoving(this.#avatar, now) ? now : this.#shownPose.endsAt;
@@ -143,7 +144,7 @@ export class AvatarActor {
       headDirection: this.#turn(this.#headDirection),
       body: danceFrame ?? this.#pose(frameNumber, now, effectFrame),
       effect: this.#effect,
-      silhouette: undefined,
+      isSilhouette: isSilhouette(this.#art, this.#avatar),
     });
     const isActive = isMoving(this.#avatar, now) || this.#mood.isPlaying(now);
     const isPlaying = isActive || isAnimated || danceFrame !== undefined || effectFrames.length > 1;
@@ -151,7 +152,6 @@ export class AvatarActor {
       art,
       images: [...images, ...this.#placeMarks(marks, now)],
       effectFrame,
-      isSilhouette: false,
       endsAt: Math.min(
         this.#findQuietChange(now),
         isPlaying ? findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_POSE) : Number.POSITIVE_INFINITY,
@@ -190,7 +190,7 @@ export class AvatarActor {
     const { startedAt } = this.#mood.expression ?? {};
     const startFrame = startedAt === undefined ? 0 : countPoses(startedAt);
     const body = poseActions({
-      actions: this.#mood.listActions(this.#avatar, now, frameNumber),
+      actions: keepSilhouetteActions(this.#mood.listActions(this.#avatar, now, frameNumber), this.#art, this.#avatar),
       frameNumber: frameNumber - startFrame,
       effectRegions: effectFrame.regions,
     });
@@ -221,11 +221,10 @@ export class AvatarActor {
     ];
   }
 
-  #place({ art, effectFrame, images, isSilhouette }: ShownPose): readonly Sprite[] {
+  #place({ art, effectFrame, images }: ShownPose): readonly Sprite[] {
     const body = placeAvatar(this.#avatar, this.#position, images);
-    const effect = isSilhouette ? undefined : this.#effect;
-    const sprites = effect
-      ? placeEffect(effect, {
+    const sprites = this.#effect
+      ? placeEffect(this.#effect, {
           body,
           frame: effectFrame,
           direction: this.#turn(this.#avatar.bodyRotation),

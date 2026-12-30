@@ -154,7 +154,7 @@ export class AvatarCast {
       return;
     }
     if (avatar.kind === 'pet') this.#followPet(avatar);
-    else this.#followFigure(avatar.isBlocked ? concealAvatar(avatar) : avatar);
+    else this.#followFigure(avatar.isBlocked ? concealAvatar(avatar, this.#actors.get(roomIndex)?.avatar) : avatar);
   }
 
   #followPet(pet: Avatar): void {
@@ -192,7 +192,7 @@ export class AvatarCast {
   async #showHabbicon(roomIndex: number, habbiconId: number): Promise<void> {
     const actor = this.#actors.get(roomIndex);
     const art = await this.#artSource.loadHabbicon(habbiconId);
-    if (!art || !(actor instanceof AvatarActor)) return;
+    if (!art || !(actor instanceof AvatarActor) || actor.avatar.isBlocked) return;
     actor.showHabbicon(art);
     this.#onChange();
   }
@@ -209,7 +209,7 @@ export class AvatarCast {
 
   async #dress(actor: AvatarActor): Promise<void> {
     const { equippedFigure } = actor;
-    const art = actor.avatar.isBlocked ? undefined : await this.#artSource.loadFigureArt(equippedFigure);
+    const art = await this.#artSource.loadFigureArt(equippedFigure);
     if (!isSameFigure(actor.equippedFigure, equippedFigure)) return;
     actor.dress(art);
     this.#onChange();
