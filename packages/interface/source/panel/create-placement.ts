@@ -1,0 +1,41 @@
+import type { Accessor } from 'solid-js';
+import { createShift } from './create-shift.ts';
+import { createSize } from './create-size.ts';
+import { followPointer } from './follow-pointer.ts';
+import { describeMargins, describePlace, describeSize, type WindowRules } from './window-rules.ts';
+
+const CONTROLS = 'button, a, input, textarea, select, summary, label, [role], [tabindex="0"]';
+
+const isOnScrollbar = ({ offsetX, offsetY }: PointerEvent, target: HTMLElement): boolean =>
+  offsetX >= target.clientWidth || offsetY >= target.clientHeight;
+
+const canHoldBody = (event: PointerEvent): boolean => {
+  const { pointerType, target } = event;
+  if (!(target instanceof HTMLElement) || target.closest(CONTROLS) || isOnScrollbar(event, target)) return false;
+  return pointerType === 'mouse' || target.closest('header') !== null;
+};
+
+export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules: () => WindowRules | undefined) => {
+  const shift = createShift(panel, () => rules()?.isKeptInside ?? false);
+  const size = createSize(panel, rules);
+  const dragArea = () => rules()?.dragArea ?? 'title';
+  const body = followPointer(() => (dragArea() === 'window' ? shift : undefined));
+  return {
+    dragArea,
+    titleGrip: () => (dragArea() === 'title' ? shift : undefined),
+    corner: followPointer(() => size),
+    body: {
+      ...body,
+      onPointerDown: (event: PointerEvent): void => {
+        if (canHoldBody(event)) body.onPointerDown(event);
+      },
+    },
+    style: () => {
+      const known = rules();
+      return {
+        ...shift.style(),
+        ...(known && { ...describeSize(known, size.size()), ...describePlace(known), ...describeMargins(known) }),
+      };
+    },
+  };
+};

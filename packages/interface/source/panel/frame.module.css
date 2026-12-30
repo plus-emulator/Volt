@@ -1,6 +1,7 @@
 @layer components {
   .frame {
     --frame: var(--art-window);
+    --frame-corner: var(--icon-corner);
     --frame-close: var(--icon-close);
     --frame-close-hovered: var(--icon-close-hovered);
     --frame-close-pressed: var(--icon-close-pressed);

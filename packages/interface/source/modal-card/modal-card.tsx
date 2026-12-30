@@ -4,6 +4,7 @@ import { createShift } from '../panel/create-shift.ts';
 import frameStyles from '../panel/frame.module.css';
 import { followFrame, type Frame } from '../panel/frames.ts';
 import { PanelHeader } from '../panel/panel-header.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './modal-card.module.css';
 
@@ -12,6 +13,7 @@ interface ModalCardProps {
   readonly text?: string;
   readonly look?: 'alert' | 'news' | 'purchase';
   readonly frame?: Frame | undefined;
+  readonly rules?: Pick<WindowRules, 'isKeptInside'>;
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
@@ -20,7 +22,7 @@ interface ModalCardProps {
 
 export const ModalCard = (props: ModalCardProps) => {
   const [card, setCard] = createSignal<HTMLDialogElement | undefined>(undefined, { ownedWrite: true });
-  const shift = createShift();
+  const shift = createShift(card, () => props.rules?.isKeptInside ?? false);
   const frame = followFrame(() => props.frame);
   loadPanelArt('alert');
   const close = (): void => card()?.close();
@@ -52,7 +54,7 @@ export const ModalCard = (props: ModalCardProps) => {
         {props.field?.(close)}
       </div>
       <div class={styles['commands']}>{props.children(close)}</div>
-      <PanelHeader title={props.title} onDrag={shift.drag} onClose={close} />
+      <PanelHeader title={props.title} grip={shift} onClose={close} />
     </dialog>
   );
 };
