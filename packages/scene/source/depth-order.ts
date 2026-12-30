@@ -1,8 +1,14 @@
 import type { Sprite } from './sprite.ts';
 
+const readOwnerNumber = ({ owner }: Sprite): number => {
+  if (owner?.kind === 'avatar') return owner.roomIndex;
+  return owner?.id ?? 0;
+};
+
 export class DepthOrder {
   #sprites: readonly Sprite[] = [];
   #depths: number[] = [];
+  #ownerNumbers: number[] = [];
   #places: number[] = [];
   #arranged: readonly Sprite[] = [];
 
@@ -39,8 +45,11 @@ export class DepthOrder {
     let hasChanged = sprites.length !== this.#places.length;
     for (let place = 0; place < sprites.length; place += 1) {
       const sprite = sprites[place];
-      if (!sprite || sprite === this.#sprites[place] || sprite.depth === this.#depths[place]) continue;
+      if (!sprite || sprite === this.#sprites[place]) continue;
+      const ownerNumber = readOwnerNumber(sprite);
+      if (sprite.depth === this.#depths[place] && ownerNumber === this.#ownerNumbers[place]) continue;
       this.#depths[place] = sprite.depth;
+      this.#ownerNumbers[place] = ownerNumber;
       hasChanged = true;
     }
     return hasChanged;
@@ -48,8 +57,14 @@ export class DepthOrder {
 
   #sort(count: number): void {
     const depths = this.#depths;
+    const ownerNumbers = this.#ownerNumbers;
     this.#places = this.#places.filter((place) => place < count);
     for (let place = this.#places.length; place < count; place += 1) this.#places.push(place);
-    this.#places.sort((first, second) => (depths[second] ?? 0) - (depths[first] ?? 0) || first - second);
+    this.#places.sort(
+      (first, second) =>
+        (depths[second] ?? 0) - (depths[first] ?? 0) ||
+        (ownerNumbers[second] ?? 0) - (ownerNumbers[first] ?? 0) ||
+        first - second,
+    );
   }
 }
