@@ -24,7 +24,7 @@
     place-self: center;
     inline-size: 8.1875rem;
     block-size: 11.25rem;
-    background: var(--icon-inventory-empty) center no-repeat;
+    background: var(--icon-inventory-empty) round(to-zero, 50%, 1px) round(to-zero, 50%, 1px) no-repeat;
     image-rendering: pixelated;
   }
 
@@ -62,7 +62,7 @@
     }
 
     .picture {
-      inset: 1.6719rem auto auto 2.5469rem;
+      inset: 1.6875rem auto auto 2.5625rem;
       inline-size: 11.25rem;
     }
 

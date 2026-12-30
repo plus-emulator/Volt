@@ -11,9 +11,14 @@
 
   .lock {
     grid-area: lock;
-    position: relative;
-    inset-block-start: -0.0156rem;
-    place-self: center;
-    margin-block-end: 0;
+    align-self: start;
+    block-size: 2.125rem;
+
+    & > * {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: none;
+      object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
+    }
   }
 }

@@ -73,8 +73,11 @@
     min-block-size: 0;
 
     .framed > & {
-      position: relative;
-      inset: -0.0156rem auto auto -0.0156rem;
+      position: absolute;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: scale-down;
+      object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
     }
   }
 }
