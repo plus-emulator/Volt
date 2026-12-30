@@ -1,0 +1,80 @@
+@layer components {
+  .details {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 22.5rem;
+    max-inline-size: calc(100% - 1.875rem);
+    block-size: 8.0625rem;
+    margin-inline-start: 0.9375rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-inner);
+    background: var(--color-well-rim);
+    font-size: 0.75rem;
+  }
+
+  .badge {
+    position: absolute;
+    inset: 0.6875rem auto auto 0.5625rem;
+    display: grid;
+    place-items: center;
+    inline-size: 5.3125rem;
+    block-size: 5.3125rem;
+
+    & > img {
+      image-rendering: pixelated;
+      scale: 2;
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
+
+    &[data-reached] > img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  .name,
+  .text,
+  .reward {
+    position: absolute;
+    inset-inline: 7.0625rem 0.4375rem;
+    margin: 0;
+    font-size: inherit;
+  }
+
+  .name {
+    inset-block-start: 1.0625rem;
+    font-weight: bold;
+  }
+
+  .text {
+    inset-block-start: 2.0625rem;
+    block-size: 2.9375rem;
+    overflow: hidden;
+  }
+
+  .reward {
+    inset: 4.5625rem auto auto 7rem;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .level {
+    position: absolute;
+    inset: 6rem auto auto 0.1875rem;
+    inline-size: 5.9375rem;
+    text-align: center;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 5.75rem auto auto 7.125rem;
+    inline-size: 11.25rem;
+
+    & > * {
+      inline-size: 100%;
+    }
+  }
+}

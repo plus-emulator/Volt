@@ -1,0 +1,84 @@
+@layer components {
+  .header {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    block-size: 4.6875rem;
+    margin-inline: 0.0625rem;
+    border-block-end: 0.0625rem solid var(--color-field-border);
+    background: var(--color-notes-panel);
+    color: var(--color-text-on-backdrop);
+  }
+
+  .back {
+    position: absolute;
+    inset: 1.3125rem auto auto 0.8125rem;
+    inline-size: 2.0625rem;
+    block-size: 2.125rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .name,
+  .count {
+    position: absolute;
+    inset-inline-start: 4.8125rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .name {
+    inset-block-start: 0.8125rem;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+
+  .count {
+    inset-block-start: 2.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0.1875rem auto auto 18.5rem;
+    inline-size: 5.25rem;
+    block-size: 4.5rem;
+    object-fit: none;
+  }
+
+  .badges {
+    flex: 1;
+    inline-size: 24.3125rem;
+    max-inline-size: 100%;
+    min-block-size: 0;
+    max-block-size: 15.3125rem;
+    margin-inline-start: 0.625rem;
+  }
+
+  .cell {
+    display: grid;
+
+    & > * {
+      inline-size: 3.875rem;
+      block-size: 3.75rem;
+      margin: 0;
+    }
+
+    & img {
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
+
+    &[data-reached] img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+}
