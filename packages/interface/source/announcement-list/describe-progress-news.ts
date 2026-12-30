@@ -5,7 +5,6 @@ import type { NoticeDescription } from './notice-box.tsx';
 type NewsAnnouncement = Extract<Announcement, { readonly kind: 'progress' }>;
 
 const NEWS_MESSAGES: Readonly<Record<ProgressNews, (title: string) => string>> = {
-  questEnded: (title) => `The quest “${title}” is over.`,
   taskFinished: (title) => `Daily task “${title}” is done. Claim your reward in Progress.`,
   bonusTaskAdded: (title) => `You did every daily task. Now try the bonus task “${title}”.`,
   trackRewardReady: (title) => `You can claim a reward of the “${title}”.`,

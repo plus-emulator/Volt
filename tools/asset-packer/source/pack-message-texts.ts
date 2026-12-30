@@ -39,4 +39,7 @@ export const packFurnitureClassTitles = (texts: JsonObject): string =>
 export const packWaitingLines = ({ 'client.starting.revolving': lines }: JsonObject): string =>
   typeof lines === 'string' ? lines.split('/').join('\n') : '';
 
+export const packChatDisclaimer = ({ 'mod.chatdisclaimer': text }: JsonObject): string =>
+  typeof text === 'string' ? text : '';
+
 export const packReportTopics = (texts: JsonObject): string => packTexts(texts, /^help\.cfh\.(?:reason|topic)\./);

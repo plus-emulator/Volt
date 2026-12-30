@@ -38,7 +38,6 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
   announceRoomNews({
     announcements: props.announcements.announcements,
     room: props.room,
-    trade: props.trade.trade,
     wiredChests: props.wiredChests,
   });
   return (

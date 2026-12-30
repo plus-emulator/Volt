@@ -18,9 +18,6 @@ interface FurnitureChoice {
   readonly onChoose: (furniture: WarehouseFurniture) => void;
 }
 
-const HIDE_ROOM_TEXT =
-  'You have no Builders Club membership, so this furniture hides your room from the navigator. Do you want to place it?';
-
 const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): void => {
   let removeQuestion: (() => void) | undefined;
   warehouse.subscribe(() => {
@@ -31,10 +28,10 @@ const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): v
     }
     removeQuestion ??= questions.add({
       id: 'hide-room',
-      title: 'Hide your room?',
-      text: HIDE_ROOM_TEXT,
-      acceptTitle: 'Place it',
-      declineTitle: 'Cancel',
+      title: { key: 'generic.alert.title' },
+      text: { key: 'room.confirm.hide_room' },
+      acceptTitle: { key: 'generic.ok' },
+      declineTitle: { key: 'generic.cancel' },
       field: undefined,
       onAnswer: (answer) =>
         answer === undefined ? warehouse.forgetQuestion() : session.shop.warehouse.hideRoomToPlace(),

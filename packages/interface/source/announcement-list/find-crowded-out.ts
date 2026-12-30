@@ -6,6 +6,7 @@ type SubjectReaders = { readonly [Kind in keyof NoticeByKind]: (notice: NoticeBy
 
 const SUBJECT_READERS: SubjectReaders = {
   achieved: ({ badgeCode }) => badgeCode,
+  chestNews: ({ news }) => Object.values(news).join(' '),
   friendOnline: ({ name }) => name,
   friendRefused: ({ reason }) => reason,
   group: ({ name, news }) => `${news} ${name}`,
@@ -15,10 +16,9 @@ const SUBJECT_READERS: SubjectReaders = {
   notice: ({ text }) => text,
   pet: ({ news }) => Object.values(news).join(' '),
   progress: ({ news, subject }) => `${news} ${subject}`,
-  renamed: ({ name }) => name,
   report: ({ news }) => news,
-  respected: ({ respectCount }) => respectCount,
-  wiredReward: ({ result }) => result,
+  respected: ({ respectCount = '' }) => respectCount,
+  tradeCompleted: ({ kind }) => kind,
 };
 
 const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: NoticeByKind[Kind]): string | number =>

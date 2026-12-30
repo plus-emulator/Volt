@@ -3,6 +3,7 @@ import type { Question } from '../contributions.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWording } from '../window-texts.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
 interface QuestionCardProps {
@@ -11,6 +12,7 @@ interface QuestionCardProps {
 
 export const QuestionCard = (props: QuestionCardProps) => {
   const [answer, setAnswer] = createSignal(props.question.field?.text ?? '');
+  const write = useWording();
   let acceptedAnswer: string | undefined;
   const accept = (close: () => void): void => {
     acceptedAnswer = answer();
@@ -18,13 +20,13 @@ export const QuestionCard = (props: QuestionCardProps) => {
   };
   return (
     <ModalCard
-      title={props.question.title}
-      text={props.question.text}
+      title={write(props.question.title)}
+      text={write(props.question.text)}
       field={(close) =>
         props.question.field && (
           <TextField
             type={props.question.field.type}
-            label={props.question.title}
+            label={write(props.question.title)}
             text={answer()}
             longestText={props.question.field.longestText}
             onInput={setAnswer}
@@ -37,9 +39,9 @@ export const QuestionCard = (props: QuestionCardProps) => {
       {(close) => (
         <>
           <Show when={props.question.declineTitle}>
-            <LinkButton onPress={close}>{props.question.declineTitle}</LinkButton>
+            {(declineTitle) => <LinkButton onPress={close}>{write(declineTitle())}</LinkButton>}
           </Show>
-          <PushButton onPress={() => accept(close)}>{props.question.acceptTitle}</PushButton>
+          <PushButton onPress={() => accept(close)}>{write(props.question.acceptTitle)}</PushButton>
         </>
       )}
     </ModalCard>

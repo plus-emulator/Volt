@@ -27,6 +27,7 @@ import {
 import type { PacketSender } from './packet-sender.ts';
 
 const MOST_REMOVED_AT_ONCE = 100;
+const OWN_LIST_FULL = 1;
 
 interface FriendsSurroundings {
   readonly announcements: Announcements;
@@ -65,7 +66,7 @@ export class FriendCommands {
 
   readonly requestFriendship = (playerName: string): void => {
     if (this.friends.isFull) {
-      this.#refuse('listFull');
+      this.#refuseFullList();
       return;
     }
     this.friends.ask(playerName);
@@ -73,7 +74,7 @@ export class FriendCommands {
   };
 
   readonly acceptRequest = (playerId: number): void => {
-    if (this.friends.isFull) this.#refuse('listFull');
+    if (this.friends.isFull) this.#refuseFullList();
     else this.#send(encodeAcceptFriendRequests({ playerIds: [playerId] }));
   };
 
@@ -142,6 +143,10 @@ export class FriendCommands {
 
   #isOffline(friendId: number): boolean {
     return this.friends.friendsById.get(friendId)?.isOnline === false;
+  }
+
+  #refuseFullList(): void {
+    this.#announcements.add({ kind: 'refused', action: 'befriending', reason: OWN_LIST_FULL });
   }
 
   #refuse(reason: FriendRefusal): void {

@@ -1,7 +1,5 @@
 export type PlantTreatment = 'revived' | 'rebred' | 'fertilised';
 
-export type NestRefusal = 'missing' | 'unsuitable' | 'unreachable';
-
 export type PetNews =
   | {
       readonly kind: 'treated';
@@ -10,5 +8,4 @@ export type PetNews =
       readonly playerName: string;
     }
   | { readonly kind: 'leveledUp'; readonly petName: string; readonly level: number }
-  | { readonly kind: 'scratched'; readonly petName: string }
-  | { readonly kind: 'nestRefused'; readonly refusal: NestRefusal };
+  | { readonly kind: 'scratched'; readonly petName: string };

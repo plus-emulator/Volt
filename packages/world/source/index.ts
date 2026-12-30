@@ -1,5 +1,10 @@
 export { type Achievement, countReachedLevels } from './achievement.ts';
-export { type Announcement, Announcements, type HotelMessage } from './announcements.ts';
+export {
+  type Announcement,
+  Announcements,
+  type HotelMessage,
+  type RefusedAction,
+} from './announcements.ts';
 export {
   type ArenaPose,
   type Avatar,
@@ -61,7 +66,7 @@ export {
 } from './conversations.ts';
 export type { DailyTask } from './daily-task.ts';
 export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
-export type { NestRefusal, PetNews, PlantTreatment } from './pet-news.ts';
+export type { PetNews, PlantTreatment } from './pet-news.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
 export { type Easing, isFading, readFade } from './fade.ts';
 export {
@@ -226,7 +231,7 @@ export { canWalkUnder } from './walk-height.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
 export * from './pet-species.ts';
 export * from './treatments.ts';
-export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
+export { Trade, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';

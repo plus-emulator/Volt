@@ -38,17 +38,7 @@ export interface FriendNews {
   readonly subject: string;
 }
 
-export type FriendRefusal =
-  | 'listFull'
-  | 'blockedByThem'
-  | 'blockedByYou'
-  | 'rejected'
-  | 'notFriend'
-  | 'offline'
-  | 'outsideRooms'
-  | 'followingForbidden'
-  | 'sameRoom'
-  | 'nobodyAround';
+export type FriendRefusal = 'sameRoom' | 'nobodyAround';
 
 export class Friends extends Subscribable {
   #friendsById: ReadonlyMap<number, Friend> = new Map();

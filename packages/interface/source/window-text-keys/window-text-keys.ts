@@ -4,6 +4,7 @@ import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHAT_TEXT_KEYS } from './chat-text-keys.ts';
 import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
 import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
+import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
@@ -14,6 +15,9 @@ import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { NOTICE_TEXT_KEYS } from './notice-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
+import { QUESTION_TEXT_KEYS } from './question-text-keys.ts';
+import { REASON_TEXT_KEYS } from './reason-text-keys.ts';
+import { REFUSAL_TEXT_KEYS } from './refusal-text-keys.ts';
 import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
 import { ROOM_SETTINGS_TEXT_KEYS } from './room-settings-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
@@ -38,6 +42,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CHAT_TEXT_KEYS,
   ...CHEST_TEXT_KEYS,
   ...CINEMATIC_TEXT_KEYS,
+  ...CONNECTION_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
   ...FURNITURE_TEXT_KEYS,
@@ -48,6 +53,9 @@ export const WINDOW_TEXT_KEYS = [
   ...NOTICE_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,
+  ...QUESTION_TEXT_KEYS,
+  ...REASON_TEXT_KEYS,
+  ...REFUSAL_TEXT_KEYS,
   ...REPORT_TEXT_KEYS,
   ...ROOM_SETTINGS_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,

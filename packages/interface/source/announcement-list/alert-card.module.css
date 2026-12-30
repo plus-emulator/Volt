@@ -1,0 +1,24 @@
+@layer components {
+  .summarised {
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+
+    &:first-child {
+      grid-column: 1 / -1;
+    }
+
+    & > h3 {
+      margin: 0 0 0.3125rem;
+      font-size: var(--font-size-large);
+    }
+
+    & > p {
+      margin: 0;
+      white-space: pre-line;
+
+      @media not (pointer: coarse) {
+        font-size: 0.6875rem;
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
   packPosterTitles,
   packQuizTexts,
   packReportTopics,
+  packChatDisclaimer,
   packWaitingLines,
   packWindowTexts,
 } from './pack-message-texts.ts';
@@ -83,6 +84,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quiz-texts.txt'), packQuizTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'chat-disclaimer.txt'), packChatDisclaimer(hotelTexts)),
   writeFile(join(outputFolder, 'waiting-lines.txt'), packWaitingLines(hotelTexts)),
   writeFile(join(outputFolder, 'window-texts.txt'), packWindowTexts(hotelTexts)),
   writeFile(join(outputFolder, 'report-topics.txt'), packReportTopics(hotelTexts)),

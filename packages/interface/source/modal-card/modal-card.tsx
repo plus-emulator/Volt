@@ -10,8 +10,9 @@ import styles from './modal-card.module.css';
 
 interface ModalCardProps {
   readonly title: string;
-  readonly text?: string;
-  readonly look?: 'alert' | 'choice' | 'news' | 'purchase';
+  readonly text?: string | undefined;
+  readonly look?: 'alert' | 'choice' | 'news' | 'purchase' | undefined;
+  readonly hasPicture?: boolean;
   readonly frame?: Frame | undefined;
   readonly rules?: Pick<WindowRules, 'isKeptInside'>;
   readonly field?: (close: () => void) => SolidElement;
@@ -45,7 +46,7 @@ export const ModalCard = (props: ModalCardProps) => {
       onClose={() => props.onClose()}
     >
       <div class={styles['body']}>
-        <Show when={props.look === 'alert'}>
+        <Show when={props.look === 'alert' && props.hasPicture !== false}>
           <ArtIcon name="alert-frank" title="" />
         </Show>
         <Show when={props.text}>

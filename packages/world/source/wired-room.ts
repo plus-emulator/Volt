@@ -18,7 +18,6 @@ export * from './rankings.ts';
 export * from './variable-pictures.ts';
 export * from './variable-removal.ts';
 export * from './wired-links.ts';
-export * from './wired-reward.ts';
 export * from './wired-screens.ts';
 
 export interface WiredRoom {

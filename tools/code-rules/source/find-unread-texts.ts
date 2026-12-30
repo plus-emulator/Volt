@@ -1,5 +1,5 @@
 const KEY_LIST = /^packages\/interface\/source\/window-text-keys\//;
-const READER = /^packages\/interface\/source\/.*\.tsx?$/;
+const READER = /^(?:packages\/interface|apps\/hotel)\/source\/.*\.tsx?$/;
 const QUOTED = /(['"])([a-z][\w.]*\.[\w.]+)\1/g;
 const FILLED = /`([a-z][^`\s]*\$\{[^`]*)`/g;
 

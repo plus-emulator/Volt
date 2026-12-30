@@ -1,19 +1,19 @@
-import type { Announcement } from '@volt/world';
+import type { Announcement, FriendRefusal } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import { describeFriendRefusal } from './describe-friend-refusal.ts';
+import { describeChestNews } from './describe-chest-news.ts';
 import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
-import { describeWiredReward } from './describe-wired-reward.ts';
+import type { AlertContent } from './describe-alert.ts';
 import type { NoticeDescription } from './notice-box.tsx';
 
 export type NoticeContent = Exclude<
   Announcement,
-  { readonly kind: 'closing' | 'clubGiftsReady' | 'dailyMessages' | 'notice' | 'reportAnswered' }
+  Exclude<AlertContent, { readonly kind: 'message' }> | { readonly kind: 'clubGiftsReady' | 'dailyMessages' | 'notice' }
 >;
 
 export interface NoticeSources {
@@ -31,8 +31,18 @@ type NoticeDescribers = {
   ) => NoticeDescription | Promise<NoticeDescription>;
 };
 
+const FRIEND_REFUSALS: Readonly<Record<FriendRefusal, string>> = {
+  sameRoom: 'Your friend is in this room.',
+  nobodyAround: 'Nobody is in a room right now.',
+};
+
 const NOTICE_DESCRIBERS: NoticeDescribers = {
-  respected: ({ respectCount }) => ({ message: `You were respected! That makes ${respectCount}.` }),
+  respected: ({ respectCount }) => ({
+    message:
+      respectCount === undefined
+        ? { key: 'notifications.text.respect.1' }
+        : { key: 'notifications.text.respect.2', values: { count: respectCount } },
+  }),
   message: async (content, { controls }) => {
     const { imageUrl, link, text } = await describeMessage(content, controls);
     return {
@@ -41,22 +51,27 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
       ...(link && { onPress: () => controls.links.follow(link.url) }),
     };
   },
+  chestNews: ({ news, onPress }) => ({ message: describeChestNews(news), ...(onPress && { onPress }) }),
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
   itemReceived: async ({ giverName, itemId }, { controls }) => {
     const titles = await controls.loadCarriedItemTitles();
-    return { message: `${giverName} gave you: ${titles.get(`handitem${itemId}`) ?? 'something'}` };
+    const key = `handitem${itemId}`;
+    const values = { username: giverName, handitem: titles.get(key) ?? key };
+    return { message: { key: 'widget.chatbubble.handitem', values } };
   },
-  renamed: ({ name }) => ({ message: `Your name is now ${name}.` }),
-  friendOnline: ({ figure, name }) => ({ message: `${name} is online`, figure }),
-  friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
+  friendOnline: ({ figure, name }) => ({ message: { key: 'notifications.friend_online', values: { name } }, figure }),
+  friendRefused: ({ reason }) => ({ message: FRIEND_REFUSALS[reason] }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
-  wiredReward: ({ result }) => ({ message: describeWiredReward(result) }),
+  tradeCompleted: () => ({ message: { key: 'tradingdialog.done_messsage' } }),
   progress: (content, { progress }) => describeProgressNews(content, progress),
   achieved: async ({ badgeCode }, { badges }) => {
     const { title } = (await badges.loadAchievementDescriber())(badgeCode);
-    return { message: `You earned ${title}!`, imageUrl: badges.locateBadge(badgeCode) };
+    return {
+      message: { key: 'notifications.text.achievement', values: { badge_name: title } },
+      imageUrl: badges.locateBadge(badgeCode),
+    };
   },
 };
 

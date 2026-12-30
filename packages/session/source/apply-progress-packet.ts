@@ -1,5 +1,5 @@
 import { advanceTask, type Announcements, countReadyRewards, type Progress, type ProgressNews } from '@volt/world';
-import { createApplier, type PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readDailyTask, readEarnings, readQuest, readRewardStatus, readRewardTrack } from './read-progress.ts';
 
 export interface ProgressWorld {
@@ -10,8 +10,6 @@ export interface ProgressWorld {
 export const announceProgress = ({ announcements }: ProgressWorld, news: ProgressNews, subject = ''): void =>
   announcements.add({ kind: 'progress', news, subject });
 
-const nameQuest = ({ category, name }: PacketByKind['questStarted']['quest']): string => `quests.${category}.${name}`;
-
 const countTrackRewards = ({ progress }: ProgressWorld, trackId: string): number => {
   const track = progress.rewardTracks.get(trackId);
   return track ? countReadyRewards(track) : 0;
@@ -21,9 +19,9 @@ export const applyProgressPacket = createApplier<ProgressWorld>({
   achievementChanged: ({ progress }, { achievement }) => progress.changeAchievement(achievement),
   achievementScoreChanged: ({ progress }, { score }) => progress.changeAchievementScore(score),
   questStarted: ({ progress }, { quest }) => progress.startQuest(readQuest(quest)),
-  questCancelled: (world, { isExpired, quest }) => {
-    world.progress.cancelQuest();
-    if (isExpired) announceProgress(world, 'questEnded', nameQuest(quest));
+  questCancelled: ({ announcements, progress }, { isExpired }) => {
+    progress.cancelQuest();
+    if (isExpired) announcements.add({ kind: 'questExpired' });
   },
   questCompleted: ({ progress }, { quest }) => progress.finishQuest(readQuest(quest)),
   dailyTasksListed: ({ progress }, { tasks }) => progress.listDailyTasks(tasks.map(readDailyTask)),

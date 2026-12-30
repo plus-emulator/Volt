@@ -5,7 +5,6 @@ import {
   type Conversations,
   type Friend,
   type FriendNews,
-  type FriendRefusal,
   type Friends,
   type MessageRefusal,
   type Player,
@@ -31,14 +30,7 @@ interface MessageEntry {
   readonly senderId: number;
 }
 
-const FOLLOW_REFUSALS: readonly FriendRefusal[] = ['notFriend', 'offline', 'outsideRooms', 'followingForbidden'];
-
 const NEWS_KINDS: readonly FriendNews['kind'][] = ['eventStarted', 'achieved', 'questFinished'];
-
-const REQUEST_REFUSALS: ReadonlyMap<number, FriendRefusal> = new Map([
-  [7, 'blockedByThem'],
-  [8, 'blockedByYou'],
-]);
 
 const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map([
   [3, 'friendMuted'],
@@ -116,10 +108,9 @@ export const applyFriendsPacket = createApplier<FriendsWorld>({
   },
   friendRequestRefused: ({ announcements, friends }, { reason }) => {
     friends.forgetLastAsked();
-    announcements.add({ kind: 'friendRefused', reason: REQUEST_REFUSALS.get(reason) ?? 'rejected' });
+    announcements.add({ kind: 'refused', action: 'befriending', reason });
   },
-  followRefused: ({ announcements }, { reason }) =>
-    announcements.add({ kind: 'friendRefused', reason: FOLLOW_REFUSALS[reason] ?? 'rejected' }),
+  followRefused: ({ announcements }, { reason }) => announcements.add({ kind: 'refused', action: 'following', reason }),
   playersFound: ({ friends, player }, packet) =>
     friends.findPlayers([...packet.friends, ...packet.strangers].filter(({ id }) => id !== player.details?.id)),
   privateMessageReceived: ({ conversations }, packet) =>

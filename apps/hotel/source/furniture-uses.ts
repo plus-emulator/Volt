@@ -74,7 +74,7 @@ export class FurnitureUses {
       title: 'Open a website?',
       text: `This billboard opens a website at ${new URL(url).host}.`,
       acceptTitle: 'Open',
-      declineTitle: 'Cancel',
+      declineTitle: { key: 'generic.cancel' },
       field: undefined,
       onAnswer: (answer) => {
         close();

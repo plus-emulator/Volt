@@ -22,9 +22,9 @@ export const applySafetyPacket = createApplier<SafetyWorld>({
     reports.awaitAnswer(waiting.text);
     announcements.add({ kind: 'report', news: 'alreadyWaiting' });
   },
-  reportAnswered: ({ announcements, reports }, { verdict }) => {
+  reportAnswered: ({ announcements, reports }, { text, verdict }) => {
     reports.finish();
-    announcements.add({ kind: 'reportAnswered', verdict: VERDICTS_BY_NUMBER.get(verdict) ?? 'resolved' });
+    announcements.add({ kind: 'reportAnswered', verdict: VERDICTS_BY_NUMBER.get(verdict) ?? 'resolved', text });
   },
   quizStarted: ({ quizzes }, quiz) => quizzes.start(quiz),
   quizGraded: ({ quizzes }, { wrongIds }) => quizzes.grade(wrongIds),

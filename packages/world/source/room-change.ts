@@ -86,7 +86,7 @@ export type RoomChange =
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword' | 'kicked';
 
-export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
+export type PlacementRefusal = 'blocked' | 'petBlocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
 
 interface RoomDetails {
   readonly name: string;

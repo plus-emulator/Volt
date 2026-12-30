@@ -111,6 +111,10 @@
       margin-block-start: 0.125rem;
       margin-inline: 0.4375rem 0;
       overflow: hidden;
+
+      &:not(:has(> span:first-child)) {
+        min-block-size: 0;
+      }
     }
 
     .card:where(:not([data-look])):has(> .commands > :only-child) > & {
@@ -128,6 +132,10 @@
     .card[data-look="alert"] & {
       padding-inline-end: 1rem;
       overflow-y: auto;
+
+      &:first-child {
+        grid-column: 1 / -1;
+      }
 
       @media not (pointer: coarse) {
         font-size: 0.6875rem;

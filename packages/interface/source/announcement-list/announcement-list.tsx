@@ -5,9 +5,9 @@ import type { BadgeControls } from '../badge-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { ShownNotice } from './announcement-notice.tsx';
+import type { AlertContent } from './describe-alert.ts';
 import { isFadingMessage } from './is-fading-message.ts';
 import { NoticeColumn } from './notice-column.tsx';
-import type { AlertContent } from './open-alert.tsx';
 
 const ClubGiftCard = lazy(() => import('./club-gift-card.tsx'), { export: 'ClubGiftCard' });
 const DailyMessagesPanel = lazy(() => import('./daily-messages-panel.tsx'), { export: 'DailyMessagesPanel' });
@@ -20,7 +20,16 @@ interface AnnouncementListProps {
   readonly progress: ProgressControls;
 }
 
-const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set(['closing', 'reportAnswered']);
+const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
+  'closing',
+  'questExpired',
+  'refused',
+  'renamed',
+  'reportAnswered',
+  'reportSent',
+  'tradeCancelled',
+  'wiredReward',
+]);
 const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
 
 const isAlert = (announcement: Announcement): announcement is AlertContent =>

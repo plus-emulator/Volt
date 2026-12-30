@@ -1,20 +1,15 @@
 import type { GroupNews } from '@volt/world';
+import type { Wording } from '../window-texts.tsx';
 
-const GROUP_NEWS_MESSAGES: Readonly<Record<GroupNews, string>> = {
+const GROUP_NEWS_MESSAGES: Readonly<Record<GroupNews, Wording>> = {
   invited: 'You are invited to a group:',
   invitationSent: 'The invitation is on its way.',
   membershipRequested: 'Asks to join your group:',
-  groupFull: 'This group is full.',
-  tooManyGroups: 'You are in as many groups as you can be. Leave one first.',
-  groupClosed: 'This group is closed.',
+  groupFull: { key: 'group.joinfail.0' },
+  tooManyGroups: { key: 'group.joinfail.1' },
   clubNeededForMore: 'You need the club to be in more groups.',
-  memberNeedsClub: 'This player needs the club to be in more groups.',
-  memberInTooManyGroups: 'This player is in as many groups as they can be.',
-  roomTaken: 'This room already belongs to a group.',
-  nameRefused: 'The hotel does not accept this name.',
-  clubNeededToFound: 'You need the club to found a group.',
-  notMember: 'This player is not in the group any more.',
-  alreadyDeclined: 'This request was already declined or taken back.',
+  memberNeedsClub: { key: 'group.joinfail.5' },
+  memberInTooManyGroups: { key: 'group.joinfail.6' },
   alreadyMember: 'This player is already in the group.',
   unavailable: 'That is not possible any more.',
   notAllowed: 'You may not do this in this group.',
@@ -26,5 +21,7 @@ const GROUP_NEWS_MESSAGES: Readonly<Record<GroupNews, string>> = {
   ownerInvitesOnly: 'Only the owner may invite players to this group.',
 };
 
-export const describeGroupNews = (news: GroupNews, name: string): string =>
-  `${GROUP_NEWS_MESSAGES[news]} ${name}`.trimEnd();
+export const describeGroupNews = (news: GroupNews, name: string): Wording => {
+  const message = GROUP_NEWS_MESSAGES[news];
+  return typeof message === 'string' ? `${message} ${name}`.trimEnd() : message;
+};

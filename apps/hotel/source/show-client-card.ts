@@ -14,7 +14,7 @@ interface ClientCard {
 const showCard = ({ contributions }: ControlSources, card: ClientCard): void => {
   const close = contributions.questions.add({
     ...card,
-    acceptTitle: 'OK',
+    acceptTitle: { key: 'generic.ok' },
     declineTitle: undefined,
     field: undefined,
     onAnswer: () => close(),

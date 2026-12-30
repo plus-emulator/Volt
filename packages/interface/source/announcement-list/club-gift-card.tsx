@@ -1,5 +1,6 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { LinkControls } from '../link-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-gift-card.module.css';
 
 interface ClubGiftCardProps {
@@ -10,24 +11,27 @@ interface ClubGiftCardProps {
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 
-export const ClubGiftCard = (props: ClubGiftCardProps) => (
-  <section class={styles['card']} aria-label="Club gift">
-    <ArtIcon name="club" title="" />
-    <p class={styles['text']}>A club gift is waiting for you. Choose the one you like!</p>
-    <div class={styles['commands']}>
-      <button class={styles['later']} type="button" onClick={() => props.onPutOff()}>
-        Later
-      </button>
-      <button
-        class={styles['choose']}
-        type="button"
-        onClick={() => {
-          props.links.follow(CLUB_GIFTS_LINK);
-          props.onClose();
-        }}
-      >
-        See the gifts
-      </button>
-    </div>
-  </section>
-);
+export const ClubGiftCard = (props: ClubGiftCardProps) => {
+  const readText = useWindowTexts();
+  return (
+    <section class={styles['card']} aria-label={readText('notifications.title.club_gift')}>
+      <ArtIcon name="club" title="" />
+      <p class={styles['text']}>{readText('notifications.text.club_gift')}</p>
+      <div class={styles['commands']}>
+        <button class={styles['later']} type="button" onClick={() => props.onPutOff()}>
+          {readText('notifications.button.later')}
+        </button>
+        <button
+          class={styles['choose']}
+          type="button"
+          onClick={() => {
+            props.links.follow(CLUB_GIFTS_LINK);
+            props.onClose();
+          }}
+        >
+          {readText('notifications.button.show_gift_list')}
+        </button>
+      </div>
+    </section>
+  );
+};

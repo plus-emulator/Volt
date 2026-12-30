@@ -9,13 +9,7 @@ import type { TalentLevel } from './talent-track.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
-  | 'questEnded'
-  | 'taskFinished'
-  | 'bonusTaskAdded'
-  | 'trackRewardReady'
-  | 'talentLevelReached'
-  | 'claimRefused'
-  | 'premiumRefused';
+  'taskFinished' | 'bonusTaskAdded' | 'trackRewardReady' | 'talentLevelReached' | 'claimRefused' | 'premiumRefused';
 
 export class Progress extends Subscribable {
   #achievements: ReadonlyMap<number, Achievement> | undefined;

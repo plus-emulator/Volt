@@ -9,20 +9,10 @@ export interface TradeSide {
   readonly hasAccepted: boolean;
 }
 
-export type TradeEnding =
-  | 'completed'
-  | 'cancelled'
-  | 'forbiddenInHotel'
-  | 'forbiddenInRoom'
-  | 'partnerUnavailable'
-  | 'partnerTrading'
-  | 'alreadyTrading';
-
 export class Trade extends Subscribable {
   readonly #player: Player;
   #sides: readonly TradeSide[] = [];
   #isAwaitingConfirmation = false;
-  #ending: TradeEnding | undefined;
 
   constructor(player: Player) {
     super();
@@ -41,14 +31,9 @@ export class Trade extends Subscribable {
     return this.#isAwaitingConfirmation;
   }
 
-  get ending(): TradeEnding | undefined {
-    return this.#ending;
-  }
-
   changeSides(sides: readonly TradeSide[]): void {
     this.#sides = sides;
     this.#isAwaitingConfirmation = false;
-    this.#ending = undefined;
     this.announce();
   }
 
@@ -63,15 +48,9 @@ export class Trade extends Subscribable {
     this.announce();
   }
 
-  finish(ending: TradeEnding): void {
+  finish(): void {
     this.#sides = [];
     this.#isAwaitingConfirmation = false;
-    this.#ending = ending;
-    this.announce();
-  }
-
-  refuse(ending: TradeEnding): void {
-    this.#ending = ending;
     this.announce();
   }
 }

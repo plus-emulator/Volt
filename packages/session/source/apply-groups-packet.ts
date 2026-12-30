@@ -1,12 +1,6 @@
 import type { Announcements, GroupNews, Groups, OpenGroup, Player } from '@volt/world';
 import { GROUP_INVITATION_POLICIES } from './group-numbers.ts';
-import {
-  ANSWER_REFUSALS,
-  EDIT_REFUSALS,
-  INVITATION_REFUSALS,
-  JOIN_REFUSALS,
-  MEMBER_REFUSALS,
-} from './group-refusals.ts';
+import { ANSWER_REFUSALS, INVITATION_REFUSALS } from './group-refusals.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
 
@@ -49,14 +43,15 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
     groups.replaceOwn(own.map((group) => ({ ...group, isOwner: group.ownerId === player.details?.id }))),
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),
   groupMembershipRequested: (world, { playerName }) => announce(world, 'membershipRequested', playerName),
-  groupMemberRefused: (world, { reason }) => announce(world, MEMBER_REFUSALS[reason]),
-  groupJoinRefused: (world, { reason }) => {
-    if (reason === CLUB_NEEDED_TO_JOIN) world.openGroup.needClub('join');
-    else announce(world, JOIN_REFUSALS[reason]);
+  groupMemberRefused: ({ announcements }, { reason }) =>
+    announcements.add({ kind: 'refused', action: 'membershipChange', reason }),
+  groupJoinRefused: ({ announcements, openGroup }, { reason }) => {
+    if (reason === CLUB_NEEDED_TO_JOIN) openGroup.needClub('join');
+    else announcements.add({ kind: 'refused', action: 'groupJoining', reason });
   },
-  groupEditRefused: (world, { reason }) => {
-    if (reason === CLUB_NEEDED_TO_MANAGE) world.openGroup.needClub('manage');
-    else announce(world, EDIT_REFUSALS[reason]);
+  groupEditRefused: ({ announcements, openGroup }, { reason }) => {
+    if (reason === CLUB_NEEDED_TO_MANAGE) openGroup.needClub('manage');
+    else announcements.add({ kind: 'refused', action: 'groupEditing', reason });
   },
   groupInvitationChanged: (world, { change: { invitationCount, newGroupName } }) => {
     world.groups.countInvitations(invitationCount);

@@ -2,6 +2,7 @@ import { Portal } from '@solidjs/web';
 import type { Frame } from '../panel/frames.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface ConfirmationCardProps {
@@ -13,22 +14,25 @@ interface ConfirmationCardProps {
   readonly onClose: () => void;
 }
 
-export const ConfirmationCard = (props: ConfirmationCardProps) => (
-  <Portal>
-    <ModalCard title={props.question} frame={props.frame} text={props.consequence} onClose={props.onClose}>
-      {(close) => (
-        <>
-          <LinkButton onPress={close}>Cancel</LinkButton>
-          <PushButton
-            onPress={() => {
-              close();
-              props.onConfirm();
-            }}
-          >
-            {props.confirmTitle}
-          </PushButton>
-        </>
-      )}
-    </ModalCard>
-  </Portal>
-);
+export const ConfirmationCard = (props: ConfirmationCardProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Portal>
+      <ModalCard title={props.question} frame={props.frame} text={props.consequence} onClose={props.onClose}>
+        {(close) => (
+          <>
+            <LinkButton onPress={close}>{readText('generic.cancel')}</LinkButton>
+            <PushButton
+              onPress={() => {
+                close();
+                props.onConfirm();
+              }}
+            >
+              {props.confirmTitle}
+            </PushButton>
+          </>
+        )}
+      </ModalCard>
+    </Portal>
+  );
+};

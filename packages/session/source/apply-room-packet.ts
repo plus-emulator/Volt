@@ -27,7 +27,11 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.cant_set_not_owner}': 'forbidden',
   '${room.error.type_limit}': 'limited',
 };
-const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbidden', 2: 'petsLimited', 4: 'blocked' };
+const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = {
+  1: 'petsForbidden',
+  2: 'petsLimited',
+  4: 'petBlocked',
+};
 const MILLISECONDS_PER_SECOND = 1000;
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;

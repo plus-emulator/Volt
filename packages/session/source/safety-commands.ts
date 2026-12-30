@@ -65,7 +65,7 @@ export class SafetyCommands {
     this.#lastReportAt = performance.now();
     this.#reports.close();
     this.#reports.awaitAnswer(report.text);
-    this.#announcements.add({ kind: 'report', news: 'sent' });
+    this.#announcements.add({ kind: 'reportSent' });
   };
 
   readonly withdrawReport = (): void => {

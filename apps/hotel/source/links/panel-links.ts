@@ -62,9 +62,9 @@ export const createToolLinks = ({ openPanel, preferences, room }: LinkSources): 
 const refuseWiredMenu = ({ contributions }: LinkSources): void => {
   const close = contributions.questions.add({
     id: 'wiredmenu',
-    title: 'Invalid room',
-    text: 'You need to be in your own room or a room with Wired read rights to open the Wired menu.',
-    acceptTitle: 'OK',
+    title: { key: 'wiredmenu.invalid_room.title' },
+    text: { key: 'wiredmenu.invalid_room.desc' },
+    acceptTitle: { key: 'generic.ok' },
     declineTitle: undefined,
     field: undefined,
     onAnswer: () => close(),

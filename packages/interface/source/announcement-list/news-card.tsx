@@ -1,4 +1,5 @@
 import { createSignal, Show } from 'solid-js';
+import { useWording } from '../window-texts.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { AlertCardProps } from './alert-card.tsx';
@@ -6,19 +7,20 @@ import { AnnouncementLink } from './announcement-link.tsx';
 import styles from './news-card.module.css';
 
 export const NewsCard = (props: AlertCardProps) => {
+  const write = useWording();
   const [isPictureMissing, setIsPictureMissing] = createSignal(false);
   return (
     <ModalCard
       look="news"
       frame={props.description.isCritical ? 'brick' : 'light'}
-      title={props.description.title}
+      title={write(props.description.title)}
       field={(close) => (
         <div class={styles['news']}>
           <Show when={props.description.imageUrl && !isPictureMissing()}>
             <img src={props.description.imageUrl} alt="" onError={() => setIsPictureMissing(true)} />
           </Show>
           <div class={styles['story']}>
-            <p>{props.description.text}</p>
+            <p>{write(props.description.text)}</p>
             <Show when={props.description.link}>
               {(link) => (
                 <AnnouncementLink {...link()} links={props.links}>
@@ -28,7 +30,7 @@ export const NewsCard = (props: AlertCardProps) => {
                       props.links.follow(link().url);
                     }}
                   >
-                    {link().title}
+                    {write(link().title)}
                   </PushButton>
                 </AnnouncementLink>
               )}

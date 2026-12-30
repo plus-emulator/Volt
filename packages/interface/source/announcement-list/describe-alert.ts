@@ -1,0 +1,80 @@
+import type { Announcement } from '@volt/world';
+import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { AlertDescription } from './alert-card.tsx';
+import { describeMessage } from './describe-message.ts';
+import { describeRefusal } from './describe-refusal.ts';
+import { nameReason } from './name-reason.ts';
+
+export type AlertContent = Extract<
+  Announcement,
+  {
+    readonly kind:
+      | 'closing'
+      | 'message'
+      | 'questExpired'
+      | 'refused'
+      | 'renamed'
+      | 'reportAnswered'
+      | 'reportSent'
+      | 'tradeCancelled'
+      | 'wiredReward';
+  }
+>;
+
+type ContentByKind = { readonly [Content in AlertContent as Content['kind']]: Content };
+
+type AlertDescribers = {
+  readonly [Kind in keyof ContentByKind]: (
+    content: ContentByKind[Kind],
+    controls: AnnouncementControls,
+  ) => AlertDescription | Promise<AlertDescription>;
+};
+
+const REWARDED = 6;
+const BADGE_REWARDED = 7;
+
+const ALERT_DESCRIBERS: AlertDescribers = {
+  closing: ({ closedMinutes, minutes }) => ({
+    look: 'summarised',
+    title: '',
+    summary: { key: 'opening.hours.title' },
+    text:
+      closedMinutes === undefined
+        ? { key: 'opening.hours.shutdown', values: { m: minutes } }
+        : { key: 'maintenance.shutdown', values: { m: minutes, d: closedMinutes } },
+  }),
+  message: describeMessage,
+  questExpired: () => ({ title: { key: 'quests.expired.title' }, text: { key: 'quests.expired.body' } }),
+  refused: describeRefusal,
+  renamed: ({ name }) => ({
+    title: { key: 'generic.notice' },
+    text: { key: 'help.tutorial.name.changed', values: { name } },
+  }),
+  reportAnswered: ({ text, verdict }) => ({
+    title: { key: 'mod.alert.title' },
+    text: text || { key: `help.cfh.closed.${verdict}` },
+  }),
+  reportSent: () => ({ title: { key: 'help.cfh.sent.title' }, text: { key: 'help.cfh.sent.text' } }),
+  tradeCancelled: () => ({
+    title: { key: 'inventory.trading.notification.title' },
+    text: { key: 'inventory.trading.info.closed' },
+  }),
+  wiredReward: ({ result }) => {
+    if (result === REWARDED) {
+      return { title: { key: 'wiredfurni.rewardsuccess.title' }, text: { key: 'wiredfurni.rewardsuccess.body' } };
+    }
+    if (result === BADGE_REWARDED) {
+      return { title: { key: 'wiredfurni.badgereceived.title' }, text: { key: 'wiredfurni.badgereceived.body' } };
+    }
+    return {
+      title: { key: 'wiredfurni.rewardfailed.title' },
+      text: nameReason(`wiredfurni.rewardfailed.reason.${result}`),
+    };
+  },
+};
+
+export const describeAlert = <Kind extends keyof ContentByKind>(
+  kind: Kind,
+  content: ContentByKind[Kind],
+  controls: AnnouncementControls,
+): AlertDescription | Promise<AlertDescription> => ALERT_DESCRIBERS[kind](content, controls);

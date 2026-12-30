@@ -36,7 +36,7 @@ export interface Report {
   readonly evidence: readonly string[];
 }
 
-export type ReportNews = 'sent' | 'tooSoon' | 'alreadyWaiting' | 'withdrawn';
+export type ReportNews = 'tooSoon' | 'alreadyWaiting' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 

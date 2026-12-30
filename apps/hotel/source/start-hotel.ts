@@ -42,7 +42,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const world = createHotelWorld();
   void loader.failure.then(() => announceMissingArt(world));
-  announceModeration(world);
+  announceModeration(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);
   const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);

@@ -21,7 +21,7 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSo
       title: 'Pick up this variable?',
       text: REMOVAL_TEXT,
       acceptTitle: 'Pick it up',
-      declineTitle: 'Cancel',
+      declineTitle: { key: 'generic.cancel' },
       field: undefined,
       onAnswer: (answer) => {
         removal.forget();

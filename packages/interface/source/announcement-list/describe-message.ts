@@ -1,6 +1,7 @@
 import type { HotelMessage } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { readPlainText } from '../read-plain-text.ts';
+import type { Wording } from '../window-texts.tsx';
 import type { AlertDescription } from './alert-card.tsx';
 
 const CRITICAL_STYLE = 'critical';
@@ -9,6 +10,17 @@ type MessageTexts = ReadonlyMap<string, string>;
 
 const fillPlaceholders = (text: string, texts: MessageTexts): string =>
   text.replaceAll(/\$\{([^{}]+)\}/g, (placeholder, key: string) => texts.get(key) ?? placeholder);
+
+const describeHeading = (
+  { isFromModerator }: HotelMessage,
+  title: string,
+): Pick<AlertDescription, 'summary' | 'title'> =>
+  isFromModerator
+    ? { title: '', summary: { key: 'mod.alert.title' } }
+    : { title: title || { key: 'notifications.broadcast.title' } };
+
+const nameLink = ({ isFromModerator, linkTitle }: HotelMessage, usualTitle = 'Read more'): Wording =>
+  isFromModerator ? { key: 'mod.alert.link' } : linkTitle || usualTitle;
 
 export const describeMessage = async (
   message: HotelMessage,
@@ -19,9 +31,10 @@ export const describeMessage = async (
   const find = (part: 'message' | 'title', sent: string): string =>
     readPlainText(fillPlaceholders(texts.get(sent || `${topic}.${part}`) ?? sent, texts));
   const linkUrl = message.linkUrl || (texts.get(`${topic}.linkUrl`) ?? '');
-  const linkTitle = message.linkTitle || (texts.get(`${topic}.linkTitle`) ?? 'Read more');
+  const linkTitle = nameLink(message, texts.get(`${topic}.linkTitle`));
   return {
-    title: find('title', message.title) || 'Message from the hotel',
+    look: 'staff',
+    ...describeHeading(message, find('title', message.title)),
     text: find('message', message.text) || message.topic,
     link: linkUrl === '' ? undefined : { url: linkUrl, title: linkTitle },
     imageUrl: locateMessageImage(message),

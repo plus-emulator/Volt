@@ -1,8 +1,5 @@
 export const ROOM_TEXT_KEYS = [
   'create.room.report',
-  'inventory.trading.openfail.1',
-  'inventory.trading.openfail.6',
-  'inventory.trading.openfail.7',
   'navigator.category',
   'navigator.createroom.nameerr',
   'navigator.createroom.roomdescinfo',

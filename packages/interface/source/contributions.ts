@@ -3,6 +3,7 @@ import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
 import { type Contribution, ContributionList } from './contribution-list.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
+import type { Wording } from './window-texts.tsx';
 
 export interface PartPlaces {
   readonly avatarCard: { readonly avatar: Avatar };
@@ -76,10 +77,10 @@ interface QuestionField {
 }
 
 export interface Question extends Contribution {
-  readonly title: string;
-  readonly text: string;
-  readonly acceptTitle: string;
-  readonly declineTitle: string | undefined;
+  readonly title: Wording;
+  readonly text: Wording;
+  readonly acceptTitle: Wording;
+  readonly declineTitle: Wording | undefined;
   readonly field: QuestionField | undefined;
   readonly onAnswer: (answer: string | undefined) => void;
 }

@@ -1,11 +1,12 @@
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
+import { useWording, type Wording } from '../window-texts.tsx';
 import styles from './notice-box.module.css';
 import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
 
 export interface NoticeDescription {
-  readonly message: string;
+  readonly message: Wording;
   readonly imageUrl?: string;
   readonly figure?: string;
   readonly onPress?: () => void;
@@ -18,6 +19,7 @@ interface NoticeBoxProps extends NoticePlaceProps {
 const SHOWN_MILLISECONDS = 16_000;
 
 export const NoticeBox = (props: NoticeBoxProps) => {
+  const write = useWording();
   const [hasPicture, setHasPicture] = createSignal(() => props.notice.imageUrl !== undefined);
   loadPanelArt('notices');
   return (
@@ -36,7 +38,7 @@ export const NoticeBox = (props: NoticeBoxProps) => {
               <img src={props.notice.imageUrl} alt="" onError={() => setHasPicture(false)} />
             </Show>
           </span>
-          {props.notice.message}
+          {write(props.notice.message)}
         </button>
       )}
     </NoticePlace>

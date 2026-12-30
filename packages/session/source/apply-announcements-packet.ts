@@ -1,4 +1,4 @@
-import type { Announcements, Conversations, HotelMessage, Player, Room, WiredRewardResult } from '@volt/world';
+import type { Announcements, Conversations, HotelMessage, Player, Room } from '@volt/world';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 
@@ -10,13 +10,6 @@ export interface AnnouncementsWorld {
 }
 
 const FADING_DISPLAY = 'BUBBLE';
-const REWARD_RESULTS: ReadonlyMap<number, WiredRewardResult> = new Map([
-  [1, 'allGiven'],
-  [2, 'tooSoon'],
-  [3, 'unlucky'],
-  [4, 'won'],
-  [5, 'won'],
-]);
 
 type NoticeTexts = Readonly<
   Partial<Record<'alertStyle' | 'display' | 'image' | 'linkTitle' | 'linkUrl' | 'message' | 'title', string>>
@@ -45,15 +38,18 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   },
   messagesOfTheDayShown: ({ announcements }, { texts }) => announcements.add({ kind: 'dailyMessages', texts }),
   moderatorSpoke: ({ announcements }, { linkUrl, text }) =>
-    announcements.add(readMessage('', { message: text, linkUrl })),
+    announcements.add({ ...readMessage('', { message: text, linkUrl }), isFromModerator: true }),
   noticeShown: ({ announcements }, { details, topic }) => {
     if (topic === PLACEMENT_TOPIC) return;
     announcements.add(readMessage(topic, Object.fromEntries(details.map(({ name, text }) => [name, text]))));
   },
   hotelCloses: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
-  maintenanceAnnounced: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
+  maintenanceAnnounced: ({ announcements }, { duration, minutes }) =>
+    announcements.add({ kind: 'closing', minutes, closedMinutes: duration }),
   playerRespected: ({ announcements, player }, { accountId, respectCount }) => {
-    if (accountId === player.details?.id) announcements.add({ kind: 'respected', respectCount });
+    if (accountId !== player.details?.id) return;
+    announcements.add({ kind: 'respected' });
+    announcements.add({ kind: 'respected', respectCount });
   },
   carriedItemReceived: ({ announcements, player, room }, { giverIndex, itemId }) => {
     const giver = room.avatars.get(giverIndex);
@@ -66,7 +62,6 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
     if (giftCount > 0) announcements.add({ kind: 'clubGiftsReady', giftCount });
   },
   nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
-  wiredRewardGiven: ({ announcements }, { result }) =>
-    announcements.add({ kind: 'wiredReward', result: REWARD_RESULTS.get(result) ?? 'unavailable' }),
+  wiredRewardGiven: ({ announcements }, { result }) => announcements.add({ kind: 'wiredReward', result }),
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
 });
