@@ -105,6 +105,7 @@ export class Progress extends Subscribable {
 
   startQuest(quest: Quest): void {
     this.#activeQuest = quest;
+    this.#finishedQuest = undefined;
     this.#questCategories = this.#questCategories?.map((category) =>
       category.name === quest.category ? { ...category, quest } : category,
     );
@@ -113,6 +114,7 @@ export class Progress extends Subscribable {
 
   cancelQuest(): void {
     this.#activeQuest = undefined;
+    this.#finishedQuest = undefined;
     this.announce();
   }
 
