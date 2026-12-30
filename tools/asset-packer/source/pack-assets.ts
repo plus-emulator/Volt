@@ -19,6 +19,7 @@ import { packFurnitureColors } from './pack-furniture-colors.ts';
 import { packFurnitureNames } from './pack-furniture-names.ts';
 import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture-titles.ts';
 import { packFurnitureClasses } from './pack-furniture-classes.ts';
+import { packFurnitureGarments } from './pack-furniture-garments.ts';
 import { packFurnitureTraits } from './pack-furniture-traits.ts';
 import { packShopOfferIds, packWarehouseOfferIds } from './pack-offer-ids.ts';
 import { packPetTitles } from './pack-pet-titles.ts';
@@ -71,6 +72,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'furniture-names.txt'), packFurnitureNames(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-titles.txt'), packFurnitureTitles(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-descriptions.txt'), packFurnitureDescriptions(furnitureCatalogue)),
+  writeFile(join(outputFolder, 'furniture-garments.txt'), packFurnitureGarments(furnitureCatalogue, figureCatalogue)),
   writeFile(join(outputFolder, 'furniture-traits.txt'), packFurnitureTraits(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-classes.txt'), packFurnitureClasses(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-class-titles.txt'), packFurnitureClassTitles(hotelTexts)),

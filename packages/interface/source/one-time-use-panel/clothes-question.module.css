@@ -1,0 +1,5 @@
+@layer components {
+  .figure {
+    translate: -0.9375rem 0.5rem;
+  }
+}

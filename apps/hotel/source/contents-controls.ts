@@ -46,6 +46,10 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     },
     consumeFurniture: user.consume,
     loadFigureRules: figure.loadFigureRules,
+    loadDressedFigure: async (typeId) => {
+      const { loadDressedFigure } = await import('./load-dressed-figure.ts');
+      return loadDressedFigure(sources.artSources, figure.player, typeId);
+    },
     unpackPet: contents.unpackPet,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
