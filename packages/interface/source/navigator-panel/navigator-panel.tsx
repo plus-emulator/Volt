@@ -27,7 +27,9 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   return (
     <div class={styles['place']}>
       <Panel title={title()} onHelp={props.controls.openHelp} onClose={props.onClose}>
-        <Switch fallback={<RoomSearch controls={props.controls} onCreate={navigator.startCreating} />}>
+        <Switch
+          fallback={<RoomSearch controls={props.controls} onCreate={navigator.startCreating} onClose={props.onClose} />}
+        >
           <Match when={isCreating()}>
             <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />
           </Match>

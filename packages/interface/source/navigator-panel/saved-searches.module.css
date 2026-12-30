@@ -3,12 +3,14 @@
     display: flex;
     flex-direction: column;
     inline-size: 8.8125rem;
+    margin: -0.1875rem 0 0 -0.0625rem;
     border-radius: var(--radius-button);
     background: var(--color-field-hovered);
     overflow: hidden;
 
     @media (width < 48rem) {
       flex: none;
+      margin: 0;
       inline-size: auto;
       max-block-size: 9rem;
     }
@@ -21,9 +23,13 @@
     block-size: 1.3125rem;
     margin: 0;
     padding-inline-start: 0.1875rem;
-    background: var(--color-tag);
-    color: var(--color-text-on-backdrop);
+    background: var(--color-saved-searches);
+    color: var(--color-text-on-dark);
     font-size: inherit;
+
+    & > * {
+      margin-block-start: 0.1875rem;
+    }
   }
 
   .searches {
@@ -39,6 +45,7 @@
   .search {
     display: flex;
     align-items: center;
+    padding-inline: 0.125rem 0.25rem;
   }
 
   .open,

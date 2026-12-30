@@ -31,7 +31,7 @@ export const SavedSearches = (props: { readonly controls: NavigatorControls }) =
                 <button
                   class={styles['forget']}
                   type="button"
-                  title="Remove this saved search"
+                  title="Remove saved search"
                   aria-label={`Forget the search ${name()}`}
                   onClick={() => choices.forgetSearch(search().id)}
                 >

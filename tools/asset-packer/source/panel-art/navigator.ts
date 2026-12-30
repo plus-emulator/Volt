@@ -1,10 +1,24 @@
+import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const WINDOW_SHEET = 'habbo_skin_ubuntu_png';
+const REFRESH_GREEN: SkinTint = { color: [0x7c, 0xc5, 0x61], rows: Number.POSITIVE_INFINITY };
+const BUTTON_STATES = [
+  { suffix: '', x: 110 },
+  { suffix: '-hovered', x: 170 },
+  { suffix: '-pressed', x: 140 },
+] as const;
 
 export const NAVIGATOR_ART: PanelArt = {
   fileName: 'navigator.css',
   bundle: 'habbo-window-manager-com.hab',
+  parts: BUTTON_STATES.map(({ suffix, x }) => ({
+    name: `refresh-button${suffix}`,
+    sheet: WINDOW_SHEET,
+    region: [x, 190, 20, 34],
+    slices: [6, 6, 7, 6],
+    tint: REFRESH_GREEN,
+  })),
   icons: [
     { name: 'create-room', sheet: 'newnavigator_create_room' },
     { name: 'random-room', sheet: 'newnavigator_random_room' },
@@ -21,6 +35,7 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'panel-help-pressed', sheet: WINDOW_SHEET, region: [170, 39, 19, 20] },
     { name: 'room-settings', sheet: 'newnavigator_room_settings_icon' },
     { name: 'room-event', sheet: 'newnavigator_event_icon' },
+    { name: 'clear-search', sheet: 'icons_close' },
     { name: 'search-again', sheet: 'newnavigator_refresh_search_icon' },
   ],
 };

@@ -9,6 +9,9 @@ import styles from './room-sections.module.css';
 import { SectionButtons } from './section-buttons.tsx';
 import { SectionRooms } from './section-rooms.tsx';
 
+const hasEvents = (category: string): boolean =>
+  category === 'roomads_view' || category === 'new_ads' || category.startsWith('eventcategory__');
+
 interface RoomSectionsProps {
   readonly found: FoundRooms;
   readonly controls: NavigatorControls;
@@ -36,7 +39,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
               <Show when={!isFolded(section())}>
                 <SectionRooms
                   section={section()}
-                  hasEventNames={props.found.category === 'roomads_view'}
+                  hasEventNames={hasEvents(props.found.category)}
                   controls={props.controls}
                   cardSpot={cardSpot}
                 />

@@ -38,14 +38,14 @@
 
   .players {
     position: absolute;
-    inset-block-start: 5.75rem;
-    inset-inline-start: 2.4375rem;
+    inset-block-start: 5.8125rem;
+    inset-inline-start: 2.5rem;
   }
 
   .access {
     position: absolute;
-    inset-block-start: 6rem;
-    inset-inline-start: 5.75rem;
+    inset-block-start: 5.9375rem;
+    inset-inline-start: 5.8125rem;
   }
 
   .group {

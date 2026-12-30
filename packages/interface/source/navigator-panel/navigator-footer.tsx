@@ -6,12 +6,17 @@ import styles from './navigator-footer.module.css';
 interface NavigatorFooterProps {
   readonly controls: NavigatorControls;
   readonly onCreate: () => void;
+  readonly onClose: () => void;
 }
 
 const EVENT_CATEGORIES = new Set(['roomads_view', 'myworld_view']);
 
 export const NavigatorFooter = (props: NavigatorFooterProps) => {
   const { enterRandomRoom, navigator, openEventShop } = props.controls;
+  const enterRandomly = (): void => {
+    enterRandomRoom();
+    props.onClose();
+  };
   const hasEvents = followSource(navigator, ({ search }) => EVENT_CATEGORIES.has(search.category));
   return (
     <div class={styles['footer']}>
@@ -21,7 +26,7 @@ export const NavigatorFooter = (props: NavigatorFooterProps) => {
       <Show
         when={hasEvents()}
         fallback={
-          <button class={styles['random']} type="button" onClick={enterRandomRoom}>
+          <button class={styles['random']} type="button" onClick={enterRandomly}>
             Somewhere new
           </button>
         }

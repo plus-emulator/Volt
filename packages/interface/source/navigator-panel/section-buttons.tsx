@@ -9,7 +9,6 @@ interface SectionButtonProps {
   readonly icon: string;
   readonly sign: string;
   readonly label: string;
-  readonly isDisabled?: boolean;
   readonly onPress: () => void;
 }
 
@@ -19,7 +18,6 @@ const SectionButton = (props: SectionButtonProps) => (
     type="button"
     title={props.label}
     aria-label={props.label}
-    disabled={props.isDisabled}
     onClick={() => props.onPress()}
   >
     <ArtIcon name={props.icon} title={props.sign} />
@@ -35,9 +33,6 @@ interface SectionButtonsProps {
 export const SectionButtons = (props: SectionButtonsProps) => {
   const { choices, navigator } = props.controls;
   const search = followSource(navigator, (source) => source.search);
-  const savedSearches = followSource(navigator, (source) => source.savedSearches);
-  const isSaved = () =>
-    savedSearches().some(({ category, query }) => category === props.section.code && query === search().query);
   const showPictures = (hasPictures: boolean): void => choices.showPictures(props.section.code, hasPictures);
   return (
     <div class={styles['buttons']}>
@@ -45,15 +40,10 @@ export const SectionButtons = (props: SectionButtonsProps) => {
         <Show
           when={props.section.hasPictures}
           fallback={
-            <SectionButton
-              icon="show-pictures"
-              sign="▦"
-              label="Show rooms as tiles"
-              onPress={() => showPictures(true)}
-            />
+            <SectionButton icon="show-pictures" sign="▦" label="Thumbnails" onPress={() => showPictures(true)} />
           }
         >
-          <SectionButton icon="show-list" sign="☰" label="Show rooms as a list" onPress={() => showPictures(false)} />
+          <SectionButton icon="show-list" sign="☰" label="List" onPress={() => showPictures(false)} />
         </Show>
       </Show>
       <Switch>
@@ -61,22 +51,23 @@ export const SectionButtons = (props: SectionButtonsProps) => {
           <SectionButton
             icon="more-rooms"
             sign="»"
-            label="Show more rooms"
+            label="Show more results in this category"
             onPress={() => navigator.expandSection(props.section.code)}
           />
         </Match>
         <Match when={props.section.extent === 'expanded'}>
-          <SectionButton icon="fewer-rooms" sign="‹" label="Back" onPress={navigator.leaveSection} />
+          <SectionButton icon="fewer-rooms" sign="‹" label="back" onPress={navigator.leaveSection} />
         </Match>
       </Switch>
       <Show when={search().category !== 'official_view'}>
-        <SectionButton
-          icon="save-search"
-          sign="★"
-          label="Add to saved searches"
-          isDisabled={isSaved()}
-          onPress={() => choices.saveSearch({ category: props.section.code, query: search().query })}
-        />
+        <span class={styles['save']}>
+          <SectionButton
+            icon="save-search"
+            sign="★"
+            label="Add to saved searches"
+            onPress={() => choices.saveSearch({ category: props.section.code, query: search().query })}
+          />
+        </span>
       </Show>
     </div>
   );

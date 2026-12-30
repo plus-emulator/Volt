@@ -19,6 +19,7 @@ const TABS = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'].map
 interface RoomSearchProps {
   readonly controls: NavigatorControls;
   readonly onCreate: () => void;
+  readonly onClose: () => void;
 }
 
 export const RoomSearch = (props: RoomSearchProps) => {
@@ -37,7 +38,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
         <button
           class={styles['saved']}
           type="button"
-          title="Saved searches"
+          title="Toggle visibility of the left panel"
           aria-label="Saved searches"
           aria-expanded={hasSavedSearches() ? 'true' : 'false'}
           onClick={() => setHasSavedSearches((isShown) => !isShown)}
