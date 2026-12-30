@@ -6,7 +6,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { writeDuration } from '../write-duration.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
-import styles from './effect-chooser.module.css';
+import styles from './effect-rows.module.css';
 
 const SECONDS_PER_DAY = 86_400;
 
