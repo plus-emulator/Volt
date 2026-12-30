@@ -1,6 +1,7 @@
 import type { HolderReference, Room } from '@volt/world';
 import { createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
@@ -27,6 +28,8 @@ const listFurniture = (
   return [...floorFurniture.values().map(nameFurniture('floor')), ...wallFurniture.values().map(nameFurniture('wall'))];
 };
 
+const CHOOSER_RULES: WindowRules = { size: [413, 354], margins: [25, 6, 7], resize: { height: [270] } };
+
 export const FurnitureChooser = (props: FurnitureChooserProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
   const [room, setRoom] = createSignal({ source: props.room }, { ownedWrite: true });
@@ -48,6 +51,7 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
     <RoomChooser
       title="Furniture in this room"
       groupTitle="Owner"
+      rules={CHOOSER_RULES}
       holders={holders()}
       onChoose={choose}
       onClose={props.onClose}

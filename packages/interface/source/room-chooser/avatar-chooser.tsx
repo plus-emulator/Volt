@@ -1,5 +1,6 @@
 import type { Avatar, Room } from '@volt/world';
 import { followSource } from '../follow-source.ts';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
 
@@ -18,12 +19,15 @@ const listAvatars = ({ avatars }: Room): readonly ChoosableHolder[] =>
     group: GROUPS[kind],
   }));
 
+const CHOOSER_RULES: WindowRules = { size: [290, 357], margins: [25, 6, 7], resize: { height: [270] } };
+
 export const AvatarChooser = (props: AvatarChooserProps) => {
   const holders = followSource(props.room, listAvatars);
   return (
     <RoomChooser
       title="People in this room"
       groupTitle="Kind"
+      rules={CHOOSER_RULES}
       holders={holders()}
       onChoose={props.selection.selectHolder}
       onClose={props.onClose}

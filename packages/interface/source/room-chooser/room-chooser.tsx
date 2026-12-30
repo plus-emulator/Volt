@@ -1,6 +1,7 @@
 import { type HolderReference, nameHolder } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -16,6 +17,7 @@ export interface ChoosableHolder {
 interface RoomChooserProps {
   readonly title: string;
   readonly groupTitle: string;
+  readonly rules: WindowRules;
   readonly holders: readonly ChoosableHolder[];
   readonly onChoose: (holder: HolderReference) => void;
   readonly onClose: () => void;
@@ -33,11 +35,10 @@ const isSameEntry = (first: ChoosableHolder, second: ChoosableHolder | undefined
 const isSameList = (first: readonly ChoosableHolder[], second: readonly ChoosableHolder[]): boolean =>
   first.length === second.length && first.every((entry, position) => isSameEntry(entry, second[position]));
 
-export const RoomChooser = (props: RoomChooserProps) => {
+const createHolderSearch = (listHolders: () => readonly ChoosableHolder[]) => {
   const [words, setWords] = createSignal('');
   const [group, setGroup] = createSignal(EVERY_GROUP);
-  const [chosenName, setChosenName] = createSignal('');
-  const holders = createMemo(() => props.holders, { equals: isSameList });
+  const holders = createMemo(listHolders, { equals: isSameList });
   const sorted = createMemo(() =>
     holders().toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id),
   );
@@ -51,15 +52,28 @@ export const RoomChooser = (props: RoomChooserProps) => {
       (entry) => entry.name.toLowerCase().includes(wanted) && [EVERY_GROUP, entry.group].includes(group()),
     );
   });
+  return { words, setWords, group, setGroup, groups, found };
+};
+
+export const RoomChooser = (props: RoomChooserProps) => {
+  const { words, setWords, group, setGroup, groups, found } = createHolderSearch(() => props.holders);
+  const [chosenName, setChosenName] = createSignal('');
   const choose = (holder: HolderReference): void => {
     setChosenName(nameHolder(holder));
     props.onChoose(holder);
   };
   return (
-    <Panel title={props.title} onClose={props.onClose}>
+    <Panel title={props.title} rules={props.rules} onClose={props.onClose}>
       <div class={styles['chooser']}>
         <TextField type="search" label="Search" text={words()} onInput={setWords} />
-        <SelectField look="boxed" title={props.groupTitle} options={groups()} value={group()} onChange={setGroup} />
+        <SelectField
+          look="boxed"
+          title={props.groupTitle}
+          isTitleHidden
+          options={groups()}
+          value={group()}
+          onChange={setGroup}
+        />
         <div class={styles['rows']}>
           <Show when={found().length > 0} fallback="Nothing found.">
             <VirtualGrid entries={found()} cellHeight={ROW_HEIGHT}>
