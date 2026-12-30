@@ -18,7 +18,7 @@
     border-radius: 0.3125rem;
     background: var(--card-fill) padding-box;
     color: var(--color-text-on-dark);
-    line-height: 0.875rem;
+    line-height: 1.1667;
     pointer-events: auto;
   }
 

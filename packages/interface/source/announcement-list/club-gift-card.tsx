@@ -4,6 +4,7 @@ import styles from './club-gift-card.module.css';
 
 interface ClubGiftCardProps {
   readonly links: LinkControls;
+  readonly onPutOff: () => void;
   readonly onClose: () => void;
 }
 
@@ -14,7 +15,7 @@ export const ClubGiftCard = (props: ClubGiftCardProps) => (
     <ArtIcon name="club" title="" />
     <p class={styles['text']}>A club gift is waiting for you. Choose the one you like!</p>
     <div class={styles['commands']}>
-      <button class={styles['later']} type="button" onClick={() => props.onClose()}>
+      <button class={styles['later']} type="button" onClick={() => props.onPutOff()}>
         Later
       </button>
       <button

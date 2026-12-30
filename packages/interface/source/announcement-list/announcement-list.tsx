@@ -1,5 +1,5 @@
 import type { Announcement } from '@volt/world';
-import { lazy } from 'solid-js';
+import { createSignal, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
@@ -31,7 +31,8 @@ const isNotice = (announcement: Announcement): announcement is ShownNotice =>
 
 export const AnnouncementList = (props: AnnouncementListProps) => {
   const { dismiss } = props.controls.announcements;
-  const clubGifts = () => props.shown.find(({ kind }) => kind === 'clubGiftsReady');
+  const [isGiftPutOff, setIsGiftPutOff] = createSignal(false);
+  const clubGifts = () => !isGiftPutOff() && props.shown.find(({ kind }) => kind === 'clubGiftsReady');
   const dailyMessages = () => props.shown.find((announcement) => announcement.kind === 'dailyMessages');
   const firstAlert = () => props.shown.find(isAlert);
   return (
@@ -44,7 +45,13 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
         onFade={dismiss}
       >
         <LoadedPanel when={clubGifts()}>
-          {(gifts) => <ClubGiftCard links={props.controls.links} onClose={() => dismiss(gifts())} />}
+          {(gifts) => (
+            <ClubGiftCard
+              links={props.controls.links}
+              onPutOff={() => setIsGiftPutOff(true)}
+              onClose={() => dismiss(gifts())}
+            />
+          )}
         </LoadedPanel>
       </NoticeColumn>
       <LoadedPanel when={dailyMessages()} isKeyed>
