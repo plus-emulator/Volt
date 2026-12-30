@@ -10,13 +10,11 @@ interface ToolbarProps {
   readonly end: SolidElement;
 }
 
-const placeLabel = ({
-  clientX,
-  clientY,
-  currentTarget,
-}: PointerEvent & { readonly currentTarget: HTMLElement }): void => {
-  currentTarget.style.setProperty('--pointer-x', `${clientX}px`);
-  currentTarget.style.setProperty('--pointer-y', `${clientY}px`);
+const placeLabel = ({ clientX, clientY, target }: PointerEvent): void => {
+  const button = target instanceof Element && target.closest<HTMLElement>('[data-label]');
+  if (!button) return;
+  button.style.setProperty('--pointer-x', `${clientX}px`);
+  button.style.setProperty('--pointer-y', `${clientY}px`);
 };
 
 export const Toolbar = (props: ToolbarProps) => {
