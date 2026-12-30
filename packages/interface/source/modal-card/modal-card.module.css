@@ -13,6 +13,10 @@
     isolation: isolate;
     translate: var(--shift-x) var(--shift-y);
 
+    @media (pointer: coarse) {
+      min-inline-size: min(20.25rem, 100% - 2rem);
+    }
+
     &::backdrop {
       background: none;
     }
