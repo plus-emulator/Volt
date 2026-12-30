@@ -1,5 +1,6 @@
 import { AREA_HIDER_TEXT_KEYS } from './area-hider-text-keys.ts';
 import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
+import { BADGE_DISPLAY_TEXT_KEYS } from './badge-display-text-keys.ts';
 import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
 import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHAT_TEXT_KEYS } from './chat-text-keys.ts';
@@ -10,6 +11,7 @@ import { COMPANION_TEXT_KEYS } from './companion-text-keys.ts';
 import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
 import { EARNINGS_TEXT_KEYS } from './earnings-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
+import { FIGURE_GATE_TEXT_KEYS } from './figure-gate-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { FURNITURE_CARD_TEXT_KEYS } from './furniture-card-text-keys.ts';
 import { FURNITURE_LABEL_TEXT_KEYS } from './furniture-label-text-keys.ts';
@@ -36,6 +38,7 @@ import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
 import { SETTINGS_TEXT_KEYS } from './settings-text-keys.ts';
 import { SHARE_ROOM_TEXT_KEYS } from './share-room-text-keys.ts';
 import { SNOWSTORM_TEXT_KEYS } from './snowstorm-text-keys.ts';
+import { VIDEO_TEXT_KEYS } from './video-text-keys.ts';
 import { WIRED_REWARD_TEXT_KEYS } from './wired-reward-text-keys.ts';
 
 const SHARED_TEXT_KEYS = [
@@ -57,6 +60,7 @@ const SHARED_TEXT_KEYS = [
 export const WINDOW_TEXT_KEYS = [
   ...AREA_HIDER_TEXT_KEYS,
   ...AVATAR_TEXT_KEYS,
+  ...BADGE_DISPLAY_TEXT_KEYS,
   ...CALENDAR_TEXT_KEYS,
   ...CAMERA_TEXT_KEYS,
   ...CHAT_TEXT_KEYS,
@@ -67,6 +71,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CONNECTION_TEXT_KEYS,
   ...EARNINGS_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
+  ...FIGURE_GATE_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
   ...FURNITURE_CARD_TEXT_KEYS,
   ...FURNITURE_LABEL_TEXT_KEYS,
@@ -94,6 +99,7 @@ export const WINDOW_TEXT_KEYS = [
   ...SHARED_TEXT_KEYS,
   ...SHARE_ROOM_TEXT_KEYS,
   ...SNOWSTORM_TEXT_KEYS,
+  ...VIDEO_TEXT_KEYS,
   ...WIRED_REWARD_TEXT_KEYS,
 ] as const;
 
