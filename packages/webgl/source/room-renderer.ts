@@ -55,9 +55,7 @@ export class RoomRenderer {
   }
 
   forgetFrames(): void {
-    const { atlas } = this.#graphics;
-    if (atlas.isEveryPageUsed) atlas.restart(atlas.pageCount);
-    else atlas.changeRoom();
+    this.#graphics.atlas.changeRoom();
     this.#isAtlasOverflowing = false;
     this.#drawList = new DrawList();
     this.#filledLayers = undefined;
@@ -127,6 +125,10 @@ export class RoomRenderer {
   #uploadDrawList(picture: Picture): void {
     const { atlas, drawListTexture } = this.#graphics;
     this.#drawList.fill(picture, atlas);
+    if (atlas.isFull && atlas.hasLastRoomFrames) {
+      this.#restartAtlas(atlas.pageCount);
+      this.#drawList.fill(picture, atlas);
+    }
     while (atlas.isFull && atlas.grow()) {
       this.#drawList.forget();
       this.#drawList.fill(picture, atlas);

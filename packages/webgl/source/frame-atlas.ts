@@ -82,8 +82,8 @@ export class FrameAtlas {
     this.#waitingShelves = new Map();
   }
 
-  get isEveryPageUsed(): boolean {
-    return this.#packer.isEveryPageUsed;
+  get hasLastRoomFrames(): boolean {
+    return this.#lastRoomAreas.size > 0;
   }
 
   grow(): boolean {
