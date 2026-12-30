@@ -69,7 +69,7 @@
       z-index: 1;
       grid-area: picture;
       flex-direction: column;
-      gap: 0;
+      gap: 0.125rem;
       place-self: start;
 
       & > span {

@@ -5,17 +5,17 @@
     inset-inline-end: 0.0625rem;
     box-sizing: border-box;
     min-inline-size: 0.6875rem;
-    padding: 0 0.125rem 0 0.1875rem;
-    border: 0.0625rem solid var(--color-count-edge);
+    padding: 0.0625rem 0.0625rem 0;
+    border: 0.0625rem solid var(--color-count-text);
     border-inline-end: 0;
     background: var(--color-count);
     color: var(--color-count-text);
     font-size: 0.625rem;
-    line-height: 0.8125rem;
+    line-height: 0.75rem;
 
     @media not (pointer: coarse) {
       font: var(--font-card);
-      line-height: 0.8125rem;
+      line-height: 0.75rem;
     }
   }
 
