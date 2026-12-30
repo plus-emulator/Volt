@@ -1,0 +1,63 @@
+@layer components {
+  .warning {
+    display: grid;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 21.875rem;
+    max-inline-size: 100%;
+    padding: 0.8125rem 0.625rem 0.5rem;
+
+    @media not (pointer: coarse) {
+      --size-control: 1.625rem;
+    }
+  }
+
+  .text {
+    margin: 0;
+    padding: 0 1.375rem 0.1875rem 0.125rem;
+  }
+
+  .similar {
+    padding: 0.125rem 0.125rem 0;
+  }
+
+  .names {
+    min-block-size: 2.25rem;
+    margin: 0.4375rem 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .partner {
+    display: grid;
+    grid-template: 3.5rem / 3.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6875rem;
+    padding-inline-end: 1rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.4375rem;
+    background: #f1f1f1;
+    overflow: clip;
+  }
+
+  .figure > span {
+    place-items: center;
+    block-size: 3.625rem;
+    min-block-size: 0;
+  }
+
+  .label {
+    display: block;
+    color: #555;
+  }
+
+  .name {
+    font-size: 0.8125rem;
+  }
+
+  .commands {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5625rem;
+  }
+}

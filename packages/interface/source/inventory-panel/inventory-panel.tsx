@@ -14,6 +14,7 @@ import styles from './inventory-panel.module.css';
 import { type InventoryControls, InventorySection } from './inventory-section.tsx';
 
 const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { export: 'TradeSection' });
+const NameWarning = lazy(() => import('../trade-panel/name-warning.tsx'), { export: 'NameWarning' });
 
 interface InventoryPanelProps extends InventoryControls {
   readonly profile: Pick<ProfileControls, 'open'>;
@@ -68,6 +69,16 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
           </Show>
         </div>
       </Panel>
+      <LoadedPanel when={sides()?.partnerSide.accountId}>
+        {(partnerId) => (
+          <NameWarning
+            partnerId={partnerId()}
+            room={props.room}
+            friends={props.friends.friends}
+            onOpenProfile={props.profile.open}
+          />
+        )}
+      </LoadedPanel>
     </>
   );
 };
