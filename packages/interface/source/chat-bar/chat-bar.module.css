@@ -31,7 +31,7 @@
     flex: 1;
     display: flex;
     min-inline-size: 0;
-    min-block-size: max(2.375rem, var(--size-control));
+    min-block-size: max(2.375rem, var(--size-control) + 0.25rem);
     border: 0.125rem solid #000;
     border-radius: var(--radius-window);
     background: var(--color-chat-field);

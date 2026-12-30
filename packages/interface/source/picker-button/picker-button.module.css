@@ -51,8 +51,8 @@
     align-self: center;
     display: grid;
     justify-items: start;
-    min-inline-size: 2.5625rem;
-    min-block-size: 2.375rem;
+    min-inline-size: max(2.5625rem, var(--size-control));
+    min-block-size: max(2.375rem, var(--size-control));
 
     &::after {
       position: absolute;
