@@ -92,4 +92,40 @@
   .content[data-tab="mine"] .texts {
     grid-template-columns: 2.5rem 6.9375rem 4.375rem 5.625rem 3.75rem;
   }
+
+  @media (pointer: coarse) {
+    .browser {
+      display: grid;
+      gap: 0.3125rem;
+      inline-size: calc(100dvw - 2.5rem);
+      block-size: auto;
+    }
+
+    .content {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      padding: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .list {
+      block-size: 40dvh;
+    }
+
+    .report {
+      block-size: var(--size-control);
+    }
+
+    .report > button,
+    .releaseAll > button,
+    .next > button {
+      min-block-size: var(--size-control);
+    }
+
+    .releaseAll,
+    .next {
+      position: static;
+    }
+  }
 }

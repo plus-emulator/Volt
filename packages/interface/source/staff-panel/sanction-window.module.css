@@ -46,4 +46,28 @@
       min-block-size: 1.3125rem;
     }
   }
+
+  @media (pointer: coarse) {
+    .sanction {
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+      inline-size: auto;
+      block-size: auto;
+      padding: 1rem 1.25rem;
+    }
+
+    .type,
+    .info,
+    .text,
+    .custom {
+      position: static;
+      inline-size: auto;
+    }
+
+    .custom > button {
+      inline-size: auto;
+      min-block-size: var(--size-control);
+    }
+  }
 }

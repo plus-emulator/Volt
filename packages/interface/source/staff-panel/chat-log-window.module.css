@@ -51,4 +51,25 @@
       background: var(--chat-log-mark);
     }
   }
+
+  @media (pointer: coarse) {
+    .log {
+      inline-size: calc(100dvw - 2.5rem);
+      block-size: 60dvh;
+    }
+
+    .room {
+      inline-size: auto;
+    }
+
+    .line {
+      grid-template-columns: 2.0625rem 5.9375rem minmax(0, 1fr);
+      align-items: center;
+      block-size: var(--size-control);
+
+      & > button {
+        align-self: stretch;
+      }
+    }
+  }
 }

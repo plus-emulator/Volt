@@ -3,6 +3,10 @@
     display: grid;
     grid-auto-rows: 1.875rem;
     padding-block-start: 0.625rem;
+
+    @media (pointer: coarse) {
+      grid-auto-rows: auto;
+    }
   }
 
   .tool {
@@ -22,6 +26,7 @@
     }
 
     @media (pointer: coarse) {
+      inline-size: auto;
       min-block-size: var(--size-control);
     }
   }

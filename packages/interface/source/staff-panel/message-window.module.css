@@ -20,4 +20,14 @@
       min-block-size: 0;
     }
   }
+
+  @media (pointer: coarse) {
+    .message {
+      grid-template-rows: auto 3.625rem auto var(--size-control);
+
+      & > button {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
 }

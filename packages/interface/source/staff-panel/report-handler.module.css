@@ -83,4 +83,35 @@
       min-block-size: 1.375rem;
     }
   }
+
+  @media (pointer: coarse) {
+    .handler {
+      display: grid;
+      gap: 0.5rem;
+      inline-size: calc(100dvw - 2.5rem);
+      block-size: auto;
+    }
+
+    .buttons,
+    .useless,
+    .resolved,
+    .release,
+    .next,
+    .chat {
+      position: static;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3125rem;
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    .buttons button,
+    .chat > button {
+      min-block-size: var(--size-control);
+    }
+  }
 }

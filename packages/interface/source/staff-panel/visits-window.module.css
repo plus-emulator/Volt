@@ -32,4 +32,15 @@
       text-decoration: underline;
     }
   }
+
+  @media (pointer: coarse) {
+    .visits {
+      block-size: 50dvh;
+    }
+
+    .visit {
+      align-items: center;
+      block-size: var(--size-control);
+    }
+  }
 }

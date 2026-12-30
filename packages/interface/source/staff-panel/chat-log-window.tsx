@@ -22,7 +22,7 @@ const CHAT_LOG_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const ROW_HEIGHT = 41;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 41;
 
 const listRows = (lines: readonly ChatRecordLine[]): readonly ChatRow[] =>
   lines.flatMap((line, index): ChatRow[] =>

@@ -16,7 +16,7 @@ const VISITS_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const ROW_HEIGHT = 14;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 14;
 
 const describeTime = ({ hour, minute }: PastVisit): string =>
   `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;

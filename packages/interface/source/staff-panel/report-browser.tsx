@@ -13,7 +13,7 @@ import type { StaffPageProps } from './staff-page-props.ts';
 type ReportTab = 'open' | 'mine' | 'picked';
 
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: [0, 0], margins: [25, 6, 7] };
-const ROW_HEIGHT = 24;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
 const SECONDS_PER_MINUTE = 60;
 const MILLISECONDS_PER_SECOND = 1000;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [

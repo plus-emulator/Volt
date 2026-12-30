@@ -70,4 +70,20 @@
       font-size: var(--font-size-tools);
     }
   }
+
+  @media (pointer: coarse) {
+    .info {
+      grid-template-columns: 11.5625rem minmax(5rem, auto);
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    .buttons {
+      grid-template-rows: none;
+
+      & > button {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
 }

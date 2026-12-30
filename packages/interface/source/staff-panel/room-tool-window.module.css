@@ -116,4 +116,45 @@
       min-block-size: 1.3125rem;
     }
   }
+
+  @media (pointer: coarse) {
+    .tool {
+      display: grid;
+      gap: 0.3125rem;
+      block-size: auto;
+    }
+
+    .box,
+    .enter,
+    .message,
+    .send {
+      position: static;
+    }
+
+    .room,
+    .facts,
+    .actions {
+      block-size: auto;
+    }
+
+    .facts button,
+    .enter > button,
+    .send > button {
+      min-block-size: var(--size-control);
+    }
+
+    .enter {
+      display: flex;
+      gap: 0.3125rem;
+      inline-size: auto;
+
+      & > button {
+        padding-inline: 0.5rem;
+      }
+    }
+
+    .message {
+      grid-template-rows: auto auto;
+    }
+  }
 }
