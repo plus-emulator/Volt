@@ -15,7 +15,7 @@ interface PageHeaderProps {
 const FIRST_HEADER_IMAGE = 'catalog_header_roombuilder';
 
 export const PageHeader = (props: PageHeaderProps) => {
-  const image = createMemo((shownImage) => props.page.images[0] || shownImage || FIRST_HEADER_IMAGE);
+  const image = createMemo<string>((shownImage) => props.page.images[0] || shownImage || FIRST_HEADER_IMAGE);
   return (
     <header class={styles['header']}>
       <img class={styles['backdrop']} src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />
