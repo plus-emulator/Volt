@@ -6,7 +6,7 @@ export const CLOTHES_EDITOR_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   parts: THICK_BUTTONS,
   icons: [
-    ...['generic', 'head', 'torso', 'legs', 'misc', 'wardrobe'].map((tab) => ({
+    ...['generic', 'head', 'torso', 'legs', 'misc', 'effects', 'wardrobe'].map((tab) => ({
       name: `closet-${tab}`,
       sheet: `avatar_editor_tabs_ae_tabs_${tab}`,
     })),

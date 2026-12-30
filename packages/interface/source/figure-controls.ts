@@ -1,4 +1,5 @@
-import type { Closet, Player, SavedFigure } from '@volt/world';
+import type { Closet, Player, Room, SavedFigure } from '@volt/world';
+import type { EffectControls } from './effect-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 import type { Painters } from './painters.ts';
 
@@ -7,6 +8,11 @@ export interface FigurePainter {
   readonly loadTurnedFigure: Painters['loadTurnedFigure'];
   readonly loadFigureImage: Painters['loadFigureImage'];
   readonly releaseOldArt: () => void;
+}
+
+interface FigureEffects {
+  readonly controls: EffectControls;
+  readonly room: Room;
 }
 
 export interface FigureControls {
@@ -18,6 +24,7 @@ export interface FigureControls {
     readonly requestSaved: () => void;
     readonly save: (slot: number, figure: SavedFigure) => void;
   };
+  readonly effects?: FigureEffects;
   readonly links?: LinkControls;
   readonly loadFigureRules: () => Promise<string>;
   readonly openPainter: () => FigurePainter;

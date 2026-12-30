@@ -1,5 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { EffectRows } from '../effect-rows/effect-rows.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
@@ -17,6 +18,7 @@ interface ClosetBrowserProps {
 }
 
 const BODY_TYPE = 'hd';
+const EFFECTS_TAB = { title: 'Effects', icon: 'effects' };
 
 interface Kind {
   readonly type: string;
@@ -70,6 +72,40 @@ const KindButtons = (props: KindButtonsProps) => (
   </For>
 );
 
+interface GarmentClosetProps extends ClosetBrowserProps {
+  readonly types: readonly Kind[];
+  readonly shownType: string | undefined;
+  readonly onChooseType: (type: string) => void;
+}
+
+const GarmentCloset = (props: GarmentClosetProps) => (
+  <div class={styles['closet']}>
+    <fieldset class={styles['kinds']} aria-label="Kinds">
+      <Show
+        when={props.shownType !== BODY_TYPE}
+        fallback={
+          <Show when={!props.controls.hasFixedGender}>
+            <GenderButtons chosen={props.chosen} tailor={props.tailor} onChoose={props.onChoose} />
+          </Show>
+        }
+      >
+        <KindButtons types={props.types} shownType={props.shownType} onChoose={props.onChooseType} />
+      </Show>
+    </fieldset>
+    <Show when={props.shownType} keyed>
+      {(type) => (
+        <GarmentBrowser
+          painter={props.painter}
+          tailor={props.tailor}
+          chosen={props.chosen}
+          onChoose={props.onChoose}
+          type={type}
+        />
+      )}
+    </Show>
+  </div>
+);
+
 export const ClosetBrowser = (props: ClosetBrowserProps) => {
   const [groupTitle, setGroupTitle] = createSignal(GARMENT_GROUPS[0]?.title);
   const [chosenType, setChosenType] = createSignal('');
@@ -79,6 +115,7 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
       types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
     })).filter(({ types }) => types.length > 0),
   );
+  const tabs = () => [...groups(), ...(props.controls.effects ? [EFFECTS_TAB] : [])];
   const types = createMemo(() => groups().find(({ title }) => title === groupTitle())?.types ?? []);
   const shownType = createMemo(() => (types().find(({ type }) => type === chosenType()) ?? types()[0])?.type);
   const open = (title: string): void => {
@@ -87,24 +124,18 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
   };
   return (
     <>
-      <ClosetTabs tabs={groups()} chosenTitle={groupTitle()} onOpen={open} />
-      <div class={styles['closet']}>
-        <fieldset class={styles['kinds']} aria-label="Kinds">
-          <Show
-            when={shownType() !== BODY_TYPE}
-            fallback={
-              <Show when={!props.controls.hasFixedGender}>
-                <GenderButtons chosen={props.chosen} tailor={props.tailor} onChoose={props.onChoose} />
-              </Show>
-            }
-          >
-            <KindButtons types={types()} shownType={shownType()} onChoose={setChosenType} />
-          </Show>
-        </fieldset>
-        <Show when={shownType()} keyed>
-          {(type) => <GarmentBrowser {...props} type={type} />}
-        </Show>
-      </div>
+      <ClosetTabs tabs={tabs()} chosenTitle={groupTitle()} onOpen={open} />
+      <Show
+        when={groupTitle() === EFFECTS_TAB.title && props.controls.effects}
+        keyed
+        fallback={<GarmentCloset {...props} types={types()} shownType={shownType()} onChooseType={setChosenType} />}
+      >
+        {(effects) => (
+          <div class={styles['effects']}>
+            <EffectRows controls={effects.controls} player={props.controls.player} room={effects.room} />
+          </div>
+        )}
+      </Show>
     </>
   );
 };

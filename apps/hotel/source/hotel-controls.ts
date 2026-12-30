@@ -143,6 +143,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
+  const effects = createEffectControls(sources);
   return {
     ...createHotelFileControls(sources),
     ...createAvatarControls(sources),
@@ -154,8 +155,8 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createConnectionControls(sources),
     contents: stage.contents,
     contributions: sources.contributions,
-    effects: createEffectControls(sources),
-    figure: { ...figure, links: stage.links },
+    effects,
+    figure: { ...figure, effects: { controls: effects, room: world.room }, links: stage.links },
     firstRoomTexts: sources.firstRoomTexts,
     friends: session.friends,
     groups,
