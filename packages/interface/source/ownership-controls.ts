@@ -10,6 +10,7 @@ export interface OwnershipControls {
   readonly giveUpRights: () => void;
   readonly requestOccupiedTiles: () => void;
   readonly saveFloorPlan: (draft: FloorPlanDraft) => void;
+  readonly importFloorPlan: (planText: string, draft: FloorPlanDraft) => void;
   readonly requestRightsHolders: () => void;
   readonly giveRights: (accountId: number) => void;
   readonly removeRights: (accountId: number) => void;

@@ -4,7 +4,8 @@ import type { PanelArt } from './panel-art.ts';
 const BUTTON_ROWS = { '': 0, '-hovered': 86, '-pressed': 50 };
 const CLOSE_COLUMNS = { '': 0, '-hovered': 52, '-pressed': 26 };
 const INPUT_SHEET = 'illumina_light_input_chat_png';
-const INPUT_FILL = { sheet: INPUT_SHEET, region: [30, 0, 29, 29], slices: [8, 5, 5, 5] } as const;
+export const INPUT_EDGE = { sheet: INPUT_SHEET, region: [0, 0, 29, 29], slices: [4, 4, 5, 4] } as const;
+export const INPUT_FILL = { sheet: INPUT_SHEET, region: [30, 0, 29, 29], slices: [8, 5, 5, 5] } as const;
 const SCROLLBAR_SHEET = 'illumina_light_scrollbar_vertical_png';
 
 const CONVERSATION_PARTS: readonly SkinPart[] = [
@@ -35,7 +36,7 @@ const CONVERSATION_PARTS: readonly SkinPart[] = [
     region: [0, 0, 29, 29],
     slices: [5, 4, 7, 4],
   },
-  { name: 'conversation-edge', sheet: INPUT_SHEET, region: [0, 0, 29, 29], slices: [4, 4, 5, 4] },
+  { ...INPUT_EDGE, name: 'conversation-edge' },
   { ...INPUT_FILL, name: 'conversation-field' },
   { ...INPUT_FILL, name: 'conversation-invitation', tint: { color: [0xd1, 0xef, 0xde], rows: 29 } },
   { name: 'conversation-thumb', sheet: SCROLLBAR_SHEET, region: [0, 0, 9, 9], slices: [4] },

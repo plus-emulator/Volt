@@ -40,6 +40,17 @@ interface OwnershipSurroundings {
   readonly room: Room;
 }
 
+const LINE_BREAKS = /[\r\n]+/;
+const NO_FIXED_WALL_HEIGHT = -1;
+
+const writeFloorLook = ({ entryTile, floorThickness, wallThickness }: FloorPlanDraft) => ({
+  doorX: entryTile.x,
+  doorY: entryTile.y,
+  doorRotation: entryTile.rotation,
+  wallThickness,
+  floorThickness,
+});
+
 export class OwnershipCommands {
   readonly ownership: Ownership;
   readonly #navigator: Navigator;
@@ -98,16 +109,22 @@ export class OwnershipCommands {
     this.#send(encodeRequestOccupiedTiles());
   };
 
-  readonly saveFloorPlan = ({ entryTile, floorThickness, plan, wallThickness }: FloorPlanDraft): void => {
+  readonly saveFloorPlan = (draft: FloorPlanDraft): void => {
     this.#send(
       encodeSaveFloorPlan({
-        heightmap: writeHeightmap(plan),
-        doorX: entryTile.x,
-        doorY: entryTile.y,
-        doorRotation: entryTile.rotation,
-        wallThickness,
-        floorThickness,
-        wallHeight: plan.fixedWallHeight,
+        ...writeFloorLook(draft),
+        heightmap: writeHeightmap(draft.plan),
+        wallHeight: draft.plan.fixedWallHeight,
+      }),
+    );
+  };
+
+  readonly importFloorPlan = (planText: string, draft: FloorPlanDraft): void => {
+    this.#send(
+      encodeSaveFloorPlan({
+        ...writeFloorLook(draft),
+        heightmap: planText.trim().split(LINE_BREAKS).join('\r'),
+        wallHeight: NO_FIXED_WALL_HEIGHT,
       }),
     );
   };
