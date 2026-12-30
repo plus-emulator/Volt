@@ -5,6 +5,7 @@ import { IconCell } from '../icon-cell/icon-cell.tsx';
 import type { MusicControls } from '../music-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ChosenDisc } from './chosen-disc.tsx';
 import styles from './music-panel.module.css';
 
@@ -18,6 +19,7 @@ const TILE_WIDTH = 91;
 const TILE_HEIGHT = 104;
 
 export const OwnDiscs = (props: OwnDiscsProps) => {
+  const readText = useWindowTexts();
   const discs = followSource(props.controls.music, (music) => music.discs);
   const [chosenDiscId, setChosenDiscId] = createSignal<number | undefined>(undefined);
   const chosenDisc = () => discs().find(({ discId }) => discId === chosenDiscId());
@@ -31,7 +33,7 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
     <Well>
       <section class={styles['pane']}>
         <h3 class={styles['band']} data-tone="discs">
-          My music
+          {readText('playlist.editor.my.music')}
         </h3>
         <div class={styles['discs']}>
           <VirtualGrid entries={discs()} cellWidth={TILE_WIDTH} cellHeight={TILE_HEIGHT}>
