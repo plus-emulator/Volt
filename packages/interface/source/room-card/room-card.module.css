@@ -3,7 +3,7 @@
     display: grid;
     gap: 0.1875rem;
     box-sizing: border-box;
-    inline-size: 22.5rem;
+    inline-size: 22.4375rem;
     max-inline-size: 100%;
     padding: 0.5rem 0.4375rem 0;
   }
@@ -19,9 +19,9 @@
     grid-template-columns: minmax(4.4375rem, max-content) max-content;
     grid-auto-rows: 1.25rem;
     align-content: start;
-    align-items: center;
     margin: 0;
     padding-inline-start: 0.125rem;
+    line-height: 1.0625rem;
 
     & > dt {
       padding-inline-end: 0.25rem;
@@ -44,7 +44,7 @@
     min-block-size: 1.1875rem;
     padding-inline: 0.3125rem 0.25rem;
     background: var(--color-tag);
-    color: var(--color-text-on-backdrop);
+    color: var(--color-text-on-dark);
     font-size: var(--font-size-small);
 
     @media (pointer: coarse) {

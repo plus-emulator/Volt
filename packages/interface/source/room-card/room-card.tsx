@@ -32,8 +32,6 @@ export const RoomCard = (props: RoomCardProps) => {
           <dd>{TRADING[props.listing.trade]}</dd>
           <dt>Max Users</dt>
           <dd>{props.listing.capacity}</dd>
-          <dt>Ranking</dt>
-          <dd>{props.listing.rating}</dd>
         </dl>
         <CardCommands {...props} />
       </div>

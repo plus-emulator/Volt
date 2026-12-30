@@ -11,7 +11,7 @@
     display: grid;
     grid-template-columns: 1.25rem minmax(0, max-content);
     align-items: center;
-    min-block-size: 1.5rem;
+    min-block-size: 1.1875rem;
     font-weight: bold;
     text-align: start;
 

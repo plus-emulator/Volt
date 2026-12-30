@@ -3,7 +3,7 @@
     display: grid;
     grid-template: 2.0625rem 4.9375rem / 6.875rem minmax(0, 1fr);
     column-gap: 0.5625rem;
-    padding: 0.4375rem 0.4375rem 0.4375rem 0.5625rem;
+    padding: 0.4375rem 0.4375rem 0.375rem 0.5625rem;
     border-radius: var(--radius-field);
     background: var(--color-field-hovered);
   }
