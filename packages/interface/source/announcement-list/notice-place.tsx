@@ -4,6 +4,8 @@ import styles from './notice-place.module.css';
 
 type Departure = 'faded' | 'swiped';
 
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+
 export interface NoticePlaceProps {
   readonly isCrowdedOut: boolean;
   readonly onFade: () => void;
@@ -30,7 +32,7 @@ export const NoticePlace = (props: TimedPlaceProps) => {
     return () => clearTimeout(timer);
   });
   return (
-    <output class={styles['place']} data-departure={departure()} style={{ 'z-index': layer() }}>
+    <output class={styles['place']} data-departure={departure()} style={{ 'z-index': IS_TOUCH ? undefined : layer() }}>
       <span
         class={styles['slot']}
         onPointerDown={() => setLayer(raiseLayer)}
