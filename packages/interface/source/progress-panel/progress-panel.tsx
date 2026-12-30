@@ -29,13 +29,25 @@ interface Section {
   readonly name: string;
   readonly component: Component<SectionProps>;
   readonly readyName?: keyof ReadyCounts;
+  readonly rules?: WindowRules;
 }
 
-const ACHIEVEMENTS: Section = { title: 'Achievements', name: 'achievements', component: AchievementSection };
+const ACHIEVEMENTS: Section = {
+  title: 'Achievements',
+  name: 'achievements',
+  component: AchievementSection,
+  rules: { size: [389, 'auto'], margins: [33, 0, 3] },
+};
 const SECTIONS: readonly Section[] = [
   ACHIEVEMENTS,
-  { title: 'Quests', name: 'quests', component: QuestSection },
-  { title: 'Daily tasks', name: 'daily-tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
+  { title: 'Quests', name: 'quests', component: QuestSection, rules: { size: [512, 'auto'] } },
+  {
+    title: 'Daily tasks',
+    name: 'daily-tasks',
+    component: DailyTaskSection,
+    readyName: 'dailyTasks',
+    rules: { size: [428, 'auto'] },
+  },
   { title: 'Reward tracks', name: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
   { title: 'Talents', name: 'talents', component: TalentSection },
   { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
@@ -55,7 +67,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
     <Panel
       title="Progress"
       frame={openSection().name === 'reward-tracks' ? 'track-blue' : undefined}
-      rules={PROGRESS_RULES}
+      rules={{ ...PROGRESS_RULES, ...openSection().rules }}
       onClose={props.onClose}
     >
       <div class={styles['progress']}>
