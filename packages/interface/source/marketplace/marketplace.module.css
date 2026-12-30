@@ -6,6 +6,7 @@
     gap: 0.5rem;
     min-inline-size: 0;
     min-block-size: 0;
+    padding-block-end: 0.8125rem;
     overflow-y: auto;
   }
 
