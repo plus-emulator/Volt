@@ -22,6 +22,12 @@ When more avatars wait for their first pose than an update allows, the update ch
 
 The scene does not know the player's own avatar. The smallest way to tell it is one method on the room scene that passes the account id function, which the room canvas already receives in `keepInView`, on to the cast. The room scene belongs to another worker at the moment, so that step waits.
 
+## Poses are found without a key string
+
+A figure keeps its composed poses. It used to find them by a string made from every field of the pose, built again for each pose, also when the pose was known: 48 kB per room change. Now it finds them by a number mixed from the same fields, and compares the fields of the poses with that number. A known pose allocates nothing.
+
+The frames of each asset name are listed once per bundle, in a weak map keyed by the bundle's assets. A pose asks the list instead of building one name for each frame. The list lives as long as the bundle and holds at most one entry per name the bundle can make.
+
 ## The atlas clears a new texture itself
 
 Firefox fills a texture with zeros before the first upload that covers only part of it, and warns that this may be slow. For the atlas that is 4 MB for each page. The atlas now clears each page of a new texture through a framebuffer, which the graphics card does, and Firefox no longer warns. The draw list texture uploads its whole height when it grows, for the same reason. Other browsers already clear a texture when they make it, so the clear costs them one more pass over the pages, only when the atlas grows.

@@ -6,13 +6,14 @@ import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { drawSilhouette, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
+import { FigurePoseCache } from './figure-pose-cache.ts';
+import { findFrameAsset, findFrameAssets } from './frame-assets.ts';
 import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
 const WHITE = 0xffffff;
-const LATER_FRAMES = [1, 2, 3];
 const HALF_CANVAS = 32;
 const MIRROR_LINE = 35;
 const LAYING_OFFSET = 2;
@@ -106,52 +107,13 @@ const nameAsset = (posedPart: PartPlacement, artCode: string): string => {
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
 };
 
-const countFrames = (assets: FigureAssets | undefined, name: string): number => {
-  let count = 1;
-  for (const frameNumber of LATER_FRAMES) if (assets?.has(`${name}_${frameNumber}`)) count += 1;
-  return count;
-};
-
-const findFrameAsset = (
-  assets: FigureAssets | undefined,
-  name: string,
-  { assetName, frameNumber }: PosedPart,
-): SpriteAsset | undefined => {
-  const asset = assets?.get(`${name}_${frameNumber}`);
-  if (asset || frameNumber === 0) return asset;
-  return assets?.get(`${name}_${frameNumber % countFrames(assets, assetName)}`) ?? assets?.get(`${name}_0`);
-};
-
-const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string =>
-  [
-    posture,
-    bodyDirection,
-    headDirection,
-    effect?.name,
-    isSilhouette,
-    ...Object.values(body).flatMap(
-      ({ artCode, frameNumber, isHidden, partId, replacedParts, shiftX, shiftY, turn }) => [
-        artCode,
-        frameNumber,
-        shiftX,
-        shiftY,
-        turn,
-        isHidden,
-        partId,
-        ...replacedParts.values(),
-      ],
-    ),
-  ].join();
-
-const MOST_POSES = 256;
-
 export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
 
 export class FigureArt {
   readonly #parts: readonly FigurePart[];
   readonly #partsByType: ReadonlyMap<string, readonly FigurePart[]>;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
-  readonly #posedFigures = new Map<string, PosedFigure>();
+  readonly #posedFigures = new FigurePoseCache((pose) => this.#compose(pose));
 
   constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
@@ -165,13 +127,7 @@ export class FigureArt {
   }
 
   pose(pose: FigurePose): PosedFigure {
-    const description = describePose(pose);
-    const knownFigure = this.#posedFigures.get(description);
-    if (knownFigure) return knownFigure;
-    const figure = this.#compose(pose);
-    if (this.#posedFigures.size >= MOST_POSES) this.#posedFigures.clear();
-    this.#posedFigures.set(description, figure);
-    return figure;
+    return this.#posedFigures.find(pose);
   }
 
   portray(direction = PORTRAIT_DIRECTION): FigurePortrait | undefined {
@@ -200,7 +156,7 @@ export class FigureArt {
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
         pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
       ),
-      isAnimated: posedParts.some((posedPart) => countFrames(this.#findAssets(posedPart), posedPart.assetName) > 1),
+      isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };
   }
 
@@ -239,6 +195,11 @@ export class FigureArt {
         blend: 'normal',
       },
     ];
+  }
+
+  #countFrames(posedPart: PosedPart): number {
+    const assets = this.#findAssets(posedPart);
+    return assets ? findFrameAssets(assets, posedPart.assetName).frameCount : 1;
   }
 
   #findAssets({ effect, part }: PosedPart): FigureAssets | undefined {
