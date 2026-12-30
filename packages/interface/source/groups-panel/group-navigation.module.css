@@ -131,4 +131,10 @@
       display: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .choice {
+      block-size: var(--size-control);
+    }
+  }
 }

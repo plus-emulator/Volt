@@ -28,6 +28,10 @@
       color: var(--group-alarm);
       font-weight: normal;
       line-height: 1.0625rem;
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
     }
   }
 }

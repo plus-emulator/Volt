@@ -39,5 +39,9 @@
     color: var(--settings-note);
     font-size: 0.6875rem;
     line-height: 0.875rem;
+
+    @media (pointer: coarse) {
+      inset-block-start: 5.3125rem;
+    }
   }
 }

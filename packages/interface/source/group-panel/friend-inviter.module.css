@@ -118,6 +118,21 @@
   }
 
   @media (pointer: coarse) {
+    .search {
+      align-items: center;
+      block-size: calc(var(--size-control) + 0.125rem);
+      padding-block-start: 0;
+
+      & > input {
+        block-size: 100%;
+        margin-block-start: 0;
+      }
+    }
+
+    .list {
+      inset-block-start: 5.8125rem;
+    }
+
     .row > button {
       inset-block-start: 0.3125rem;
       block-size: var(--size-control);

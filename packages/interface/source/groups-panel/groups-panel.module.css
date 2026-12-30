@@ -409,13 +409,34 @@
     .status {
       inline-size: auto;
     }
+
+    .byline {
+      inset-block-start: 4.25rem;
+      inset-inline: auto 0.5rem;
+    }
   }
 
   @media (pointer: coarse) {
+    .settings {
+      inset-block-start: 1.5rem;
+      inset-inline: auto 1rem;
+    }
+
     .settings::before {
       position: absolute;
       inset: -0.8125rem;
       content: "";
+    }
+
+    .search {
+      align-items: center;
+      block-size: calc(var(--size-control) + 0.125rem);
+      padding-block-start: 0;
+
+      & > input {
+        block-size: 100%;
+        margin-block-start: 0;
+      }
     }
 
     .row {
@@ -424,7 +445,9 @@
 
     .answers > button,
     .details > button,
-    .paging > button {
+    .homeRoom > button,
+    .paging > button,
+    .rejectAll > button {
       block-size: var(--size-control);
     }
 

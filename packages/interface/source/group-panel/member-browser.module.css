@@ -242,15 +242,74 @@
     .pager {
       block-size: auto;
 
-      & > button {
+      & > button,
+      & > button:last-child {
+        justify-content: center;
+        align-items: center;
+        block-size: var(--size-control);
+        padding: 0;
+      }
+    }
+
+    .pageWords {
+      align-items: center;
+      padding-block-start: 0;
+
+      & > input {
+        inline-size: var(--size-control);
         block-size: var(--size-control);
       }
     }
 
-    .picture::before {
-      position: absolute;
-      inset: -0.8125rem;
-      content: "";
+    .rows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      block-size: auto;
+
+      & > a,
+      & > .picture,
+      & > button:not(.player, .picture) {
+        position: static;
+        min-block-size: var(--size-control);
+      }
+    }
+
+    button.picture {
+      place-items: center;
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
+    }
+
+    .player {
+      position: relative;
+      inset: auto;
+      flex: 1;
+      block-size: var(--size-control);
+    }
+
+    .face {
+      inset-block-start: 0.3125rem;
+    }
+
+    .name {
+      inset-block-start: 0.875rem;
+      max-inline-size: calc(100% - 2.25rem);
+    }
+
+    .since {
+      position: static;
+      align-items: center;
+      max-inline-size: none;
+      padding-inline: 0 0.25rem;
+
+      & > .picture,
+      &[data-owner] > .picture {
+        margin-inline: 0 0.125rem;
+      }
     }
   }
 }
