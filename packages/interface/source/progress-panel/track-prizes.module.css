@@ -237,4 +237,13 @@
   .after {
     inset-inline-start: 51.6875rem;
   }
+
+  @media (pointer: coarse) {
+    .turn::before {
+      position: absolute;
+      z-index: 1;
+      inset: calc(50% - var(--size-control) / 2);
+      content: "";
+    }
+  }
 }

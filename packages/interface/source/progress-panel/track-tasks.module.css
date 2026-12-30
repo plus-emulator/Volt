@@ -204,4 +204,18 @@
       inline-size: 27.75rem;
     }
   }
+
+  @media (pointer: coarse) {
+    .tabs button {
+      position: relative;
+    }
+
+    .tabs button::before,
+    .upgrade button::before {
+      position: absolute;
+      z-index: 1;
+      inset: calc(50% - var(--size-control) / 2) 0;
+      content: "";
+    }
+  }
 }

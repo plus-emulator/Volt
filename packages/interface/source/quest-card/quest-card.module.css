@@ -67,4 +67,13 @@
     font-weight: bold;
     cursor: pointer;
   }
+
+  @media (pointer: coarse) {
+    .details::before {
+      position: absolute;
+      z-index: 1;
+      inset: calc(50% - var(--size-control) / 2) 0;
+      content: "";
+    }
+  }
 }

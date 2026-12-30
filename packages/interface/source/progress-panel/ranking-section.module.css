@@ -144,6 +144,12 @@
       overflow-y: auto;
     }
 
+    .row,
+    .row[aria-current] {
+      block-size: var(--size-control);
+      background-position-y: 50%;
+    }
+
     .list {
       flex: none;
       overflow: visible;
