@@ -1,5 +1,4 @@
 export const NOTICE_TEXT_KEYS = [
-  'alert.close.button',
   'connection.room.maintenance.desc',
   'connection.room.maintenance.title',
   'connection.server.error.desc',
