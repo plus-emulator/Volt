@@ -39,6 +39,10 @@
   .turner {
     justify-self: stretch;
     margin: 14.9375rem 0.625rem 0;
+
+    @media (pointer: coarse) {
+      margin-block-start: 21.5rem;
+    }
   }
 
   .back {

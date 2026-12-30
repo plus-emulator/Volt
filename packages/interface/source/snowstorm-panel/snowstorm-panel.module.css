@@ -60,6 +60,15 @@
     text-align: center;
   }
 
+  @media (width < 26rem) {
+    .headline,
+    .pitch {
+      justify-self: center;
+      inline-size: auto;
+      padding-inline-start: 0;
+    }
+  }
+
   .teaser {
     inline-size: 25.4375rem;
     block-size: 8.125rem;
