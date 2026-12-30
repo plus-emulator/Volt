@@ -4,7 +4,6 @@ export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
 export type { CameraControls, PhotoEffect, Viewfinder } from './camera-controls.ts';
 export type {
   CatalogueControls,
-  FloorColorFinder,
   OfferDescriber,
   OfferDescription,
   OfferTitle,

@@ -1,4 +1,4 @@
-import type { FloorColorFinder } from '../catalogue-controls.ts';
+import type { ShapeFinder } from '../catalogue-controls.ts';
 
 export const BOX_NAMES: Readonly<Record<number, string>> = {
   0: 'Royal box',
@@ -25,8 +25,8 @@ export const RIBBON_NAMES: Readonly<Record<number, string>> = {
   10: 'No decoration',
 };
 
-export const listPaperColors = (boxTypeIds: readonly number[], findColor: FloorColorFinder) =>
+export const listPaperColors = (boxTypeIds: readonly number[], findShape: ShapeFinder) =>
   boxTypeIds.flatMap((boxTypeId, position) => {
-    const hexCode = findColor(boxTypeId);
+    const hexCode = findShape({ products: [{ kind: 'floor', typeId: boxTypeId }] })?.color;
     return hexCode ? [{ boxTypeId, hexCode, name: `Colour ${position + 1}` }] : [];
   });

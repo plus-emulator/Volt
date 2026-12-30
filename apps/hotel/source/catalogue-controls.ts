@@ -110,10 +110,6 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       const { loadShapeFinder } = await import('./shape-finder.ts');
       return loadShapeFinder(`${artSources.assetUrl}/packed/furniture-colors.txt`, await artSources.names);
     }),
-    loadFloorColors: keepLoaded(async () => {
-      const { loadFloorColors } = await import('./shape-finder.ts');
-      return loadFloorColors(`${artSources.assetUrl}/packed/furniture-colors.txt`, await artSources.names);
-    }),
     loadOfferTitles: sources.loadOfferTitles,
     openPreview: (container) => openLazyPreview(container, sources),
   };

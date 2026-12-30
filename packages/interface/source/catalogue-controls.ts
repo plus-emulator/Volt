@@ -1,6 +1,7 @@
 import type {
   Catalogue,
   CatalogueOffer,
+  CatalogueProduct,
   Player,
   Purse,
   Room,
@@ -36,9 +37,9 @@ interface OfferShape {
   readonly colorNumber: number;
 }
 
-export type ShapeFinder = (offer: CatalogueOffer) => OfferShape | undefined;
-
-export type FloorColorFinder = (typeId: number) => string | undefined;
+export type ShapeFinder = (offer: {
+  readonly products: readonly Pick<CatalogueProduct, 'kind' | 'typeId'>[];
+}) => OfferShape | undefined;
 
 export interface OfferTitle {
   readonly offerId: number;
@@ -95,7 +96,6 @@ export interface CatalogueControls {
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadShapeFinder: () => Promise<ShapeFinder>;
-  readonly loadFloorColors: () => Promise<FloorColorFinder>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
   readonly openPreview: ProductPreviewOpener;
   readonly locateImage: (path: string) => string;

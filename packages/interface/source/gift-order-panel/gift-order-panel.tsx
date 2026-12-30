@@ -83,7 +83,7 @@ const GiftForm = (props: GiftFormProps) => {
           wrapping={wrapping()}
           options={props.options}
           locateImage={props.controls.locateImage}
-          loadFloorColors={props.controls.loadFloorColors}
+          loadShapeFinder={props.controls.loadShapeFinder}
           onChange={gift.setWrapping}
         />
       </fieldset>
