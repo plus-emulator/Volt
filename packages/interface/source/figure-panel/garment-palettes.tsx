@@ -1,11 +1,12 @@
 import { createMemo, For } from 'solid-js';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import { ColorPalette } from './color-palette.tsx';
 import type { FigureColor } from './figure-rules.ts';
 import styles from './garment-palettes.module.css';
 import type { Tailor } from './tailor.ts';
 
-const COLOR_POSITIONS = [0, 1];
+const PALETTE_KEYS = ['avatareditor.palette.1', 'avatareditor.palette.2'] as const;
 
 interface GarmentPalettesProps {
   readonly type: string;
@@ -15,17 +16,18 @@ interface GarmentPalettesProps {
 }
 
 export const GarmentPalettes = (props: GarmentPalettesProps) => {
+  const readText = useWindowTexts();
   const colorCount = createMemo(() => props.tailor.countColors(props.type, props.chosen));
   return (
     <div class={styles['palettes']}>
-      <For each={COLOR_POSITIONS.slice(0, colorCount())}>
-        {(position) => (
+      <For each={PALETTE_KEYS.slice(0, colorCount())}>
+        {(paletteKey, position) => (
           <ColorPalette
-            title={`Colour ${position + 1}`}
+            title={readText(paletteKey)}
             colors={props.tailor.listColors(props.type)}
-            chosenId={props.chosen.colorIds.get(props.type)?.[position]}
+            chosenId={props.chosen.colorIds.get(props.type)?.[position()]}
             canWear={(color) => props.tailor.canWear(color)}
-            onChoose={(color) => props.onChoose(color, position)}
+            onChoose={(color) => props.onChoose(color, position())}
           />
         )}
       </For>

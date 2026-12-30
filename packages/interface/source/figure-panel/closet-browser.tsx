@@ -2,7 +2,7 @@ import { createMemo, createSignal, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { EffectRows } from '../effect-rows/effect-rows.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
-import { useWindowTexts } from '../window-texts.tsx';
+import { useWindowTexts, useWording, type Wording } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
 import { GARMENT_GROUPS } from './garment-groups.ts';
@@ -23,33 +23,36 @@ const EFFECTS_ICON = 'effects';
 
 interface Kind {
   readonly type: string;
-  readonly title: string;
+  readonly title: Wording;
 }
 
 interface ClosetTabsProps {
-  readonly tabs: readonly { readonly title: string; readonly icon: string }[];
+  readonly tabs: readonly { readonly title: Wording; readonly icon: string }[];
   readonly chosenIcon: string | undefined;
   readonly onOpen: (icon: string) => void;
 }
 
-const ClosetTabs = (props: ClosetTabsProps) => (
-  <nav class={styles['tabs']} aria-label="Clothes">
-    <For each={props.tabs}>
-      {({ icon, title }) => (
-        <button
-          class={styles['tab']}
-          type="button"
-          title={title}
-          data-icon={icon}
-          aria-pressed={props.chosenIcon === icon ? 'true' : 'false'}
-          onClick={() => props.onOpen(icon)}
-        >
-          <ArtIcon name={`closet-${icon}`} title={title} />
-        </button>
-      )}
-    </For>
-  </nav>
-);
+const ClosetTabs = (props: ClosetTabsProps) => {
+  const write = useWording();
+  return (
+    <nav class={styles['tabs']} aria-label="Clothes">
+      <For each={props.tabs}>
+        {({ icon, title }) => (
+          <button
+            class={styles['tab']}
+            type="button"
+            title={write(title)}
+            data-icon={icon}
+            aria-pressed={props.chosenIcon === icon ? 'true' : 'false'}
+            onClick={() => props.onOpen(icon)}
+          >
+            <ArtIcon name={`closet-${icon}`} title={write(title)} />
+          </button>
+        )}
+      </For>
+    </nav>
+  );
+};
 
 interface KindButtonsProps {
   readonly types: readonly Kind[];
@@ -57,21 +60,24 @@ interface KindButtonsProps {
   readonly onChoose: (type: string) => void;
 }
 
-const KindButtons = (props: KindButtonsProps) => (
-  <For each={props.types}>
-    {({ title, type }) => (
-      <button
-        class={styles['kind']}
-        type="button"
-        title={title}
-        aria-pressed={props.shownType === type ? 'true' : 'false'}
-        onClick={() => props.onChoose(type)}
-      >
-        <ArtIcon name={props.shownType === type ? `garment-${type}` : `garment-${type}-off`} title={title} />
-      </button>
-    )}
-  </For>
-);
+const KindButtons = (props: KindButtonsProps) => {
+  const write = useWording();
+  return (
+    <For each={props.types}>
+      {({ title, type }) => (
+        <button
+          class={styles['kind']}
+          type="button"
+          title={write(title)}
+          aria-pressed={props.shownType === type ? 'true' : 'false'}
+          onClick={() => props.onChoose(type)}
+        >
+          <ArtIcon name={props.shownType === type ? `garment-${type}` : `garment-${type}-off`} title={write(title)} />
+        </button>
+      )}
+    </For>
+  );
+};
 
 interface GarmentClosetProps extends ClosetBrowserProps {
   readonly types: readonly Kind[];
