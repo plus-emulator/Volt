@@ -3,8 +3,8 @@ import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
+import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './pet-package-panel.module.css';
 
@@ -27,10 +27,7 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
   return (
     <Panel title="Name your pet" frame="light" rules={{ place: 'center', isKeptInside: true }} onClose={close}>
       <div class={styles['package']}>
-        <header class={styles['banner']}>
-          <h3>Pet package</h3>
-          <p>Give a name to the pet inside.</p>
-        </header>
+        <BannerHeader title="Pet package" text="Give a name to the pet inside." />
         <div class={styles['naming']}>
           <TextField type="text" label="Name of your pet" text={name()} longestText={LONGEST_NAME} onInput={setName} />
           <ArtIcon name="name-pen" title="" />
@@ -40,14 +37,7 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
             {props.petPackage.refusal ? describePetNameRefusal(props.petPackage.refusal) : 'Your pet needs a name.'}
           </p>
         </Show>
-        <footer class={styles['choice']}>
-          <button class={styles['cancel']} type="button" onClick={() => close()}>
-            Cancel
-          </button>
-          <PushButton isMainAction onPress={unpack}>
-            Choose this name
-          </PushButton>
-        </footer>
+        <BannerChoice consent="Choose this name" onCancel={close} onConsent={unpack} />
       </div>
     </Panel>
   );

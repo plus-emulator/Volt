@@ -1,32 +1,13 @@
 @layer components {
   .package {
-    --banner-edge: #376275;
-    --banner: #0e3f52;
+    --choice-gap: 1.9375rem;
+    --choice-end: 6.625rem;
 
     display: grid;
     box-sizing: border-box;
     inline-size: 29.3125rem;
     max-inline-size: 100%;
     padding-block-end: 0.4375rem;
-  }
-
-  .banner {
-    box-sizing: border-box;
-    min-block-size: 6.25rem;
-    padding: 0.5625rem 1rem 0.75rem 5.8125rem;
-    border: 0.125rem solid var(--banner-edge);
-    background: var(--banner);
-    color: var(--color-text-on-backdrop);
-
-    & h3 {
-      margin: 0;
-      font-size: 1.375rem;
-      line-height: 1.875rem;
-    }
-
-    & p {
-      margin: 0;
-    }
   }
 
   .naming {
@@ -49,31 +30,5 @@
 
   .refusal {
     margin: 0.25rem 2.375rem 0 0.875rem;
-  }
-
-  .choice {
-    display: flex;
-    gap: 1.9375rem;
-    align-items: center;
-    min-block-size: 3.1875rem;
-    margin-block-start: 0.3125rem;
-    padding-inline: 6.5rem 2.375rem;
-
-    & > button:last-child {
-      min-block-size: 2.0625rem;
-      padding-inline: 0.875rem;
-    }
-  }
-
-  .cancel {
-    inline-size: 6.3125rem;
-    min-block-size: var(--size-control);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
   }
 }

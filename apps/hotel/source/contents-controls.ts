@@ -45,6 +45,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
       openPanel('catalogue');
     },
     consumeFurniture: user.consume,
+    isGarmentBox: (furnitureId) => scene.findFurnitureArt({ kind: 'floor', id: furnitureId })?.isGarmentBox === true,
     unpackPet: contents.unpackPet,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
