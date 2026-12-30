@@ -4,6 +4,10 @@
   }
 }
 
+@position-try --at-bottom {
+  inset-block: auto 0.5rem;
+}
+
 @layer components {
   .opener {
     position: absolute;
@@ -38,12 +42,14 @@
 
     @supports (inset-block-end: anchor(top)) {
       inset-block-end: anchor(top);
+      position-try-fallbacks: --at-bottom;
     }
 
     @media (width >= 48rem) {
       @supports (inset-inline-start: anchor(right)) {
         inset: calc(anchor(center) - 0.0625rem) auto auto calc(anchor(right) + 0.25rem);
         margin: 0;
+        position-try-fallbacks: none;
         translate: 0 round(-50%, 0.0625rem);
       }
     }
