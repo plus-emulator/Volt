@@ -9,16 +9,18 @@
   }
 
   .face {
+    --zoom: 0.0625rem;
+    --middle: 1.625rem;
+    --floor: 6.0625rem;
+
+    position: relative;
     flex: none;
-    display: flex;
-    justify-content: center;
     inline-size: 3.25rem;
-    padding-block-start: 0.5rem;
-    image-rendering: pixelated;
+    block-size: 3.5rem;
     overflow: hidden;
 
     &:empty {
-      padding: 0;
+      block-size: 0;
     }
   }
 
@@ -81,6 +83,10 @@
     padding-block-start: 0;
     border-start-start-radius: 0;
     border-start-end-radius: 0;
+  }
+
+  .unfinished .face {
+    margin-block-end: -1rem;
   }
 
   .unfinished .bubble {

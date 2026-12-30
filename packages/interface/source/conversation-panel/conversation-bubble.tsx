@@ -3,8 +3,8 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { describeMoment } from '../describe-moment.ts';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
-import { PlayerFace } from '../player-face/player-face.tsx';
 import styles from './conversation-bubble.module.css';
+import { LineFigure } from './line-figure.tsx';
 import { MessageAge } from './message-age.tsx';
 
 interface ConversationBubbleProps {
@@ -37,7 +37,7 @@ const Message = (props: ConversationBubbleProps) => {
     >
       <span class={styles['face']}>
         <Show when={!props.isContinued}>
-          <PlayerFace figure={props.speaker.figure} />
+          <LineFigure figure={props.speaker.figure} isOwn={props.line.isOwn} />
         </Show>
       </span>
       <div class={styles['words']}>
