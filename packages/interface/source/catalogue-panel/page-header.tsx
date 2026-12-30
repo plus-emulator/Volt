@@ -1,5 +1,5 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
-import { Show } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { findHeaderText } from './page-content.tsx';
@@ -12,21 +12,24 @@ interface PageHeaderProps {
   readonly locateImage: (path: string) => string;
 }
 
-export const PageHeader = (props: PageHeaderProps) => (
-  <header class={styles['header']}>
-    <Show when={props.page.images[0]}>
-      {(image) => <img class={styles['backdrop']} src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
-    </Show>
-    <Show when={props.node}>
-      {(node) => (
-        <>
-          <img class={styles['icon']} src={props.locateImage(`catalogue/icon_${node().iconNumber}.png`)} alt="" />
-          <h3 class={styles['title']}>{node().title}</h3>
-        </>
-      )}
-    </Show>
-    <p class={styles['text']}>
-      <LinkedText markup={findHeaderText(props.page)} links={props.links} />
-    </p>
-  </header>
-);
+const FIRST_HEADER_IMAGE = 'catalog_header_roombuilder';
+
+export const PageHeader = (props: PageHeaderProps) => {
+  const image = createMemo((shownImage) => props.page.images[0] || shownImage || FIRST_HEADER_IMAGE);
+  return (
+    <header class={styles['header']}>
+      <img class={styles['backdrop']} src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />
+      <Show when={props.node}>
+        {(node) => (
+          <>
+            <img class={styles['icon']} src={props.locateImage(`catalogue/icon_${node().iconNumber}.png`)} alt="" />
+            <h3 class={styles['title']}>{node().title}</h3>
+          </>
+        )}
+      </Show>
+      <p class={styles['text']}>
+        <LinkedText markup={findHeaderText(props.page)} links={props.links} />
+      </p>
+    </header>
+  );
+};
