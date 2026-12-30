@@ -27,7 +27,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
     if (!progress.achievements) requestAchievements();
   });
   return (
-    <Panel title="Camera" isSeeThrough={!shot()} onClose={props.onClose}>
+    <Panel title="Camera" frame="gray" isSeeThrough={!shot()} onClose={props.onClose}>
       <Show
         when={shot()}
         keyed

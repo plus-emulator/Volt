@@ -70,7 +70,7 @@ const Workbench = (props: WorkbenchPanelProps) => {
 export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
   loadPanelArt('crafting');
   return (
-    <Panel title="Crafting table" onClose={props.controls.contents.contents.close}>
+    <Panel title="Crafting table" frame="teal" onClose={props.controls.contents.contents.close}>
       <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
         <Workbench workbench={props.workbench} controls={props.controls} />
       </Loading>

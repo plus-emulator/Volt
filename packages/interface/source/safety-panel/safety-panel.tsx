@@ -31,7 +31,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   const [tab, setTab] = createSignal<SafetyTab>();
   loadPanelArt('help');
   return (
-    <Panel title="Help" onClose={props.onClose}>
+    <Panel title="Help" frame="modal" onClose={props.onClose}>
       <Show when={tab()} fallback={<HelpStart onChoose={setTab} />}>
         {(chosen) => (
           <div class={styles['safety']}>

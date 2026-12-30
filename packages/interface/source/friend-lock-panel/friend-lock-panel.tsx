@@ -10,6 +10,7 @@ interface FriendLockPanelProps {
 export const FriendLockPanel = (props: FriendLockPanelProps) => (
   <QuestionPanel
     title="Lock it together"
+    frame="illumina"
     refusal="Cancel"
     consent={props.lock.isConfirmed ? 'Waiting…' : 'Lock it'}
     isDisabled={props.lock.isConfirmed}

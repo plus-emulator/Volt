@@ -28,7 +28,11 @@ export const PetTask = (props: PetTaskProps) => {
   return (
     <Show when={openTask()}>
       {(task) => (
-        <Panel title={TASK_TITLES[task()] ?? props.pet.name} onClose={props.onClose}>
+        <Panel
+          title={TASK_TITLES[task()] ?? props.pet.name}
+          frame={task() === 'training' ? 'light' : undefined}
+          onClose={props.onClose}
+        >
           <Switch>
             <Match when={task() === 'training'}>
               <PetTraining

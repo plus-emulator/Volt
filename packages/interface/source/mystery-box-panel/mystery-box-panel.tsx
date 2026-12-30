@@ -5,7 +5,7 @@ import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 export const MysteryBoxPanel = (props: { readonly controls: ContentsControls }) => (
-  <Panel title="Mystery box" onClose={props.controls.releaseMysteryBox}>
+  <Panel title="Mystery box" frame="illumina" onClose={props.controls.releaseMysteryBox}>
     <PanelBody>
       <p>
         A mystery box opens when its owner and a player with a key of the same colour both use it. Waiting for the other

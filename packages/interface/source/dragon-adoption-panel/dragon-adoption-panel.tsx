@@ -44,7 +44,7 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
   }));
   onSettled(commands.check);
   return (
-    <Panel title="Adopt a cursed dragon" onClose={props.onClose}>
+    <Panel title="Adopt a cursed dragon" frame="plum" onClose={props.onClose}>
       <PanelBody>
         <Show when={status() !== 'adopted'}>
           <div class={styles['stage']}>

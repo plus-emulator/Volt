@@ -34,7 +34,7 @@ export const StaffPanel = (props: StaffPanelProps) => {
       isOfKind(props.page, kind) ? props.page : undefined;
   const chatPage = () => pageOf('playerChat')() ?? pageOf('reportChat')() ?? pageOf('roomChat')();
   return (
-    <Panel title="Staff" onClose={desk.close}>
+    <Panel title="Staff" frame="blue" onClose={desk.close}>
       <div class={styles['staff']}>
         <div class={styles['buttons']}>
           <PushButton isDisabled={!hasEarlierPage()} onPress={desk.goBack}>

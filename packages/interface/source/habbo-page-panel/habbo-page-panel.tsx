@@ -16,7 +16,7 @@ const MISSING_PAGE = { title: 'Page', markup: 'This page could not be loaded.' }
 export const HabboPagePanel = (props: HabboPagePanelProps) => {
   const page = createMemo(async () => (await props.controls.loadPage(props.path)) ?? MISSING_PAGE);
   return (
-    <Panel title={readPlainText(page().title)} onClose={props.onClose}>
+    <Panel title={readPlainText(page().title)} frame="light" onClose={props.onClose}>
       <p class={styles['page']}>
         <LinkedText markup={page().markup} links={props.controls.links} />
       </p>

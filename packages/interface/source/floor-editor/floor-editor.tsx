@@ -59,7 +59,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
   onSettled(props.controls.requestOccupiedTiles);
 
   return (
-    <Panel title="Change the floor" onClose={props.onClose}>
+    <Panel title="Change the floor" frame="orange" onClose={props.onClose}>
       <div class={styles['editor']}>
         <div class={styles['fields']}>
           <div class={styles['column']}>

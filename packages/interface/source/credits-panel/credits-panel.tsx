@@ -16,6 +16,7 @@ export const CreditsPanel = (props: CreditsPanelProps) => {
   return (
     <QuestionPanel
       title="Exchange for credits"
+      frame="blue"
       refusal="Keep it"
       consent="Exchange"
       onRefuse={close}

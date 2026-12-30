@@ -1,10 +1,12 @@
 import type { Element as SolidElement } from 'solid-js';
+import type { Frame } from '../panel/frames.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './question-panel.module.css';
 
 interface QuestionPanelProps {
   readonly title: string;
+  readonly frame?: Frame;
   readonly children: SolidElement;
   readonly refusal: string;
   readonly consent: string;
@@ -14,7 +16,7 @@ interface QuestionPanelProps {
 }
 
 export const QuestionPanel = (props: QuestionPanelProps) => (
-  <Panel title={props.title} onClose={props.onRefuse}>
+  <Panel title={props.title} frame={props.frame} onClose={props.onRefuse}>
     <div class={styles['question']}>
       <p>{props.children}</p>
       <div class={styles['answers']}>

@@ -31,7 +31,7 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
     if (preset) changeMoodLight(preset);
   };
   return (
-    <Panel title="Mood light" onClose={contents.close}>
+    <Panel title="Mood light" frame="blue" onClose={contents.close}>
       <div class={styles['light']}>
         <Show
           when={isOn() && draft()}
