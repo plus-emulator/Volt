@@ -1,5 +1,7 @@
 import { createMemo, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { CLUB_PAGE_LINK } from '../club-controls.ts';
+import type { HotelControls } from '../hotel-interface/hotel-interface.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -11,8 +13,7 @@ import styles from './club-required-window.module.css';
 
 interface ClubRequiredWindowProps {
   readonly action: 'join' | 'manage';
-  readonly onJoinClub: () => void;
-  readonly onClose: () => void;
+  readonly controls: HotelControls;
 }
 
 const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], margins: [33, 0, 3] };
@@ -21,12 +22,13 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   loadPanelArt('groups');
   const word = useWindowTexts();
   const pieces = createMemo(() => readTextPieces(word(`group.hcrequired.info.${props.action}`)));
+  const close = (): void => props.controls.groups.openGroup.needClub();
   const join = (): void => {
-    props.onJoinClub();
-    props.onClose();
+    props.controls.shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
+    close();
   };
   return (
-    <Panel title={word('group.hcrequired.title')} rules={CLUB_REQUIRED_RULES} onClose={props.onClose}>
+    <Panel title={word('group.hcrequired.title')} rules={CLUB_REQUIRED_RULES} onClose={close}>
       <div class={styles['window']}>
         <div class={styles['banner']}>
           <ArtIcon name="group-club-logo" title="" />
@@ -44,7 +46,7 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
           </span>
         </div>
         <span class={styles['cancel']}>
-          <LinkButton onPress={props.onClose}>{word('generic.cancel')}</LinkButton>
+          <LinkButton onPress={close}>{word('generic.cancel')}</LinkButton>
         </span>
         <span class={styles['join']}>
           <PushButton onPress={join}>{word('group.hcrequired.join')}</PushButton>

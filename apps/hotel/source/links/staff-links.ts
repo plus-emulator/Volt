@@ -26,7 +26,7 @@ export const createStaffLinks = ({ player, session, staffDesk }: LinkSources): L
     if (!kind || !RECORD_ID.test(id)) return undefined;
     const wanted = Number(id);
     return () => {
-      if (staffDesk.isShowing(kind, wanted)) {
+      if (staffDesk.windows.some((page) => page.kind === kind && page.id === wanted)) {
         if (verb !== 'open') staffDesk.closeWindow(kind, wanted);
       } else if (verb !== 'close') openers[kind](wanted);
     };

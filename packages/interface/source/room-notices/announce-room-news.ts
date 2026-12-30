@@ -1,5 +1,5 @@
 import type { Announcements, ChestNews, PlacementRefusal, Room, Trade, TradeEnding } from '@volt/world';
-import { onCleanup, resolve } from 'solid-js';
+import { onCleanup } from 'solid-js';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -18,32 +18,18 @@ const PLACEMENT_MESSAGES: Readonly<Record<PlacementRefusal, string>> = {
   petsLimited: 'This room already has the most pets it can hold.',
 };
 
-const TRADE_MESSAGES: Readonly<Partial<Record<TradeEnding, string>>> = {
-  completed: 'The trade is complete.',
-  cancelled: 'The trade was cancelled.',
-  partnerUnavailable: 'That player does not accept trades.',
-  partnerTrading: 'That player is already trading with someone else.',
-};
-
-const TRADE_KEYS: Readonly<Partial<Record<TradeEnding, string>>> = {
-  forbiddenInHotel: 'inventory.trading.openfail.1',
-  forbiddenInRoom: 'inventory.trading.openfail.6',
-  alreadyTrading: 'inventory.trading.openfail.7',
-};
-
 export const announceRoomNews = ({ announcements, room, trade, wiredChests }: RoomNewsSources): void => {
   const readText = useWindowTexts();
   const show = (text: string, onPress?: () => void): void =>
     announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress });
-  const showTradeEnding = (ending: TradeEnding): void => {
-    const key = TRADE_KEYS[ending];
-    if (key) void resolve(() => readText(key)).then((text) => show(text));
-    else show(TRADE_MESSAGES[ending] ?? '');
+  const showTradeEnding = async (ending: TradeEnding): Promise<void> => {
+    const { describeTradeEnding } = await import('./describe-room-news.ts');
+    describeTradeEnding(ending, readText, show);
   };
   const { chests, trading } = wiredChests;
   const showChestNews = async (news: ChestNews): Promise<void> => {
     if (news.kind !== 'rewarded') {
-      const { describeChestNews } = await import('./describe-chest-news.ts');
+      const { describeChestNews } = await import('./describe-room-news.ts');
       show(describeChestNews(news));
       return;
     }
@@ -58,7 +44,7 @@ export const announceRoomNews = ({ announcements, room, trade, wiredChests }: Ro
   );
   onCleanup(
     trade.subscribe(() => {
-      if (trade.ending) showTradeEnding(trade.ending);
+      if (trade.ending) void showTradeEnding(trade.ending);
     }),
   );
   onCleanup(

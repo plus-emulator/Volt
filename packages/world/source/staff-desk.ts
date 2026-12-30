@@ -87,6 +87,8 @@ export type StaffPage =
 
 type NumberedPage = Extract<StaffPage, { readonly id: number }>;
 
+const MOST_WINDOWS = 12;
+
 const isSameWindow = (page: StaffPage, kind: StaffPage['kind'], id: number | undefined): boolean =>
   page.kind === kind && (!('id' in page) || page.id === id);
 
@@ -112,10 +114,6 @@ export class StaffDesk extends Subscribable {
     return this.#windows;
   }
 
-  isShowing(kind: StaffPage['kind'], id?: number): boolean {
-    return this.#windows.some((page) => isSameWindow(page, kind, id));
-  }
-
   listTexts(playerTexts: readonly string[], roomTexts: readonly string[]): void {
     this.#playerTexts = playerTexts;
     this.#roomTexts = roomTexts;
@@ -138,7 +136,7 @@ export class StaffDesk extends Subscribable {
 
   open(page: StaffPage): void {
     const id = 'id' in page ? page.id : undefined;
-    this.#turnTo([...this.#windows.filter((shown) => !isSameWindow(shown, page.kind, id)), page]);
+    this.#turnTo([...this.#windows.filter((shown) => !isSameWindow(shown, page.kind, id)), page].slice(-MOST_WINDOWS));
   }
 
   complete(answered: NumberedPage): void {

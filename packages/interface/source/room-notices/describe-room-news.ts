@@ -1,4 +1,6 @@
-import type { ChestNews, TransactionKind } from '@volt/world';
+import type { ChestNews, TradeEnding, TransactionKind } from '@volt/world';
+import { createEffect, createRoot } from 'solid-js';
+import type { TextReader } from '../window-texts.tsx';
 
 const COMPLETED_MESSAGES: Readonly<Record<TransactionKind, string>> = {
   deposit: 'You put it in the chest.',
@@ -66,4 +68,34 @@ export const describeChestNews = (news: Exclude<ChestNews, { readonly kind: 'rew
   if ('code' in news) return CODED_MESSAGES[news.kind].get(news.code) ?? 'The hotel refused this.';
   if (news.kind === 'transactionCompleted') return COMPLETED_MESSAGES[news.transaction];
   return PLAIN_MESSAGES[news.kind];
+};
+
+const TRADE_MESSAGES: Readonly<Partial<Record<TradeEnding, string>>> = {
+  completed: 'The trade is complete.',
+  cancelled: 'The trade was cancelled.',
+  partnerUnavailable: 'That player does not accept trades.',
+  partnerTrading: 'That player is already trading with someone else.',
+};
+
+const TRADE_KEYS: Readonly<Partial<Record<TradeEnding, string>>> = {
+  forbiddenInHotel: 'inventory.trading.openfail.1',
+  forbiddenInRoom: 'inventory.trading.openfail.6',
+  alreadyTrading: 'inventory.trading.openfail.7',
+};
+
+const readWhenLoaded = (key: string, readText: TextReader, show: (text: string) => void): void =>
+  createRoot((dispose) =>
+    createEffect(
+      () => readText(key),
+      (text) => {
+        show(text);
+        dispose();
+      },
+    ),
+  );
+
+export const describeTradeEnding = (ending: TradeEnding, readText: TextReader, show: (text: string) => void): void => {
+  const key = TRADE_KEYS[ending];
+  if (key) readWhenLoaded(key, readText, show);
+  else show(TRADE_MESSAGES[ending] ?? '');
 };

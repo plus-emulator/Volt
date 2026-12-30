@@ -48,15 +48,10 @@ export class OpenGroup extends Subscribable {
     return this.#clubNeed;
   }
 
-  needClub(action: 'join' | 'manage'): void {
+  needClub(action?: 'join' | 'manage'): void {
     this.#clubNeed = action;
     this.announce();
   }
-
-  readonly forgetClubNeed = (): void => {
-    this.#clubNeed = undefined;
-    this.announce();
-  };
 
   markFounded(groupId: number): void {
     this.#foundedId = groupId;
