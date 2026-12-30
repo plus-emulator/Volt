@@ -9,10 +9,9 @@
     display: grid;
     grid-template:
       "plate plate" 4.9375rem
-      "tabs tabs" 2.1875rem
+      "tabs tabs" 1.875rem
       "closet model" minmax(0, 1fr)
-      / minmax(0, 21.9375rem) 7.8125rem;
-    column-gap: 0.0625rem;
+      / minmax(0, 21.9375rem) 8.4375rem;
     box-sizing: border-box;
     inline-size: 30.625rem;
     max-inline-size: 100%;
@@ -24,7 +23,7 @@
     display: flex;
     grid-area: plate;
     justify-content: center;
-    padding-block-start: 0.9375rem;
+    padding: 0.9375rem 2.9375rem 0 2.4375rem;
     background: var(--color-shop-header);
     color: var(--color-text-on-backdrop);
   }
@@ -36,7 +35,7 @@
   .toggle {
     position: absolute;
     inset-block-start: 0.5625rem;
-    inset-inline-end: 0.5625rem;
+    inset-inline-end: 0.5rem;
     display: grid;
     place-items: center;
     inline-size: 3.4375rem;
@@ -64,12 +63,18 @@
     display: grid;
     grid-area: model;
     grid-template-rows: auto 1fr;
-    justify-items: center;
-    padding-block: 3rem 1.1875rem;
+    justify-items: start;
+    margin-block-end: 1.125rem;
+    padding-block: 3rem 0.0625rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+    box-shadow: inset 0 0.0625rem var(--color-tab-shelf);
+    background: var(--color-panel);
 
     & > :last-child {
       align-self: end;
+      justify-self: end;
       min-inline-size: 6.25rem;
+      margin-inline-end: 1.1875rem;
       font-weight: bold;
     }
   }
@@ -102,8 +107,17 @@
     }
 
     .model {
+      justify-items: center;
+      margin-block-end: 0;
       padding-block: 0.25rem;
+      border: 0;
+      box-shadow: none;
       background: var(--color-shop-header);
+
+      & > :last-child {
+        justify-self: center;
+        margin-inline-end: 0;
+      }
     }
   }
 }

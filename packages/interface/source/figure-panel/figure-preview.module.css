@@ -6,7 +6,11 @@
 
     position: relative;
     inline-size: 7.8125rem;
-    block-size: 14.75rem;
+  }
+
+  .figure {
+    position: relative;
+    block-size: 13.125rem;
     background: radial-gradient(
       2.125rem 1.0625rem at 50% var(--floor),
       color-mix(in srgb, var(--color-field-border) 20%, transparent) 97%,
@@ -20,7 +24,7 @@
     inset-block-start: 12.9375rem;
     inset-inline-start: 2.375rem;
     display: grid;
-    place-items: center;
+    place-items: start;
     inline-size: 3.125rem;
     block-size: max(1.9375rem, var(--size-control));
     color: var(--color-panel-header);
@@ -39,7 +43,9 @@
     .preview {
       --floor: 7.5rem;
       --zoom: 1px;
+    }
 
+    .figure {
       block-size: 9rem;
     }
 

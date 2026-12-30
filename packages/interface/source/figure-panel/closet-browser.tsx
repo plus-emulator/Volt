@@ -37,6 +37,7 @@ const ClosetTabs = (props: ClosetTabsProps) => (
           class={styles['tab']}
           type="button"
           title={title}
+          data-icon={icon}
           aria-pressed={props.chosenTitle === title ? 'true' : 'false'}
           onClick={() => props.onOpen(title)}
         >

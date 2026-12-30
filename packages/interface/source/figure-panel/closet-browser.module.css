@@ -3,9 +3,9 @@
     display: flex;
     grid-area: tabs;
     align-items: end;
-    padding-inline: 0.5625rem;
+    padding-inline: 0.5rem;
     overflow-x: auto;
-    background: linear-gradient(var(--color-shop-header) 1.9375rem, transparent 1.9375rem);
+    background: var(--color-shop-header);
     scrollbar-width: none;
   }
 
@@ -15,23 +15,26 @@
     place-items: center;
     box-sizing: border-box;
     inline-size: 3.25rem;
-    block-size: 2rem;
-    margin-inline-end: 0.0625rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-block-end: 0;
-    border-radius: 0.375rem 0.375rem 0 0;
-    background: color-mix(in srgb, var(--color-well) 55%, var(--color-well-edge));
+    block-size: 1.875rem;
+    border-image: var(--art-tab);
     color: var(--color-text-on-field);
     font-size: 0.6875rem;
     image-rendering: pixelated;
 
     &:hover {
-      background: color-mix(in srgb, var(--color-well) 75%, var(--color-well-edge));
+      border-image: var(--art-tab-hovered);
     }
 
     &[aria-pressed="true"] {
-      block-size: 2.1875rem;
-      background: var(--color-panel);
+      border-image: var(--art-tab-chosen);
+    }
+
+    &[data-icon="generic"] > * {
+      translate: 0.0625rem 0.0625rem;
+    }
+
+    &[data-icon="misc"] > * {
+      translate: 0 0.125rem;
     }
 
     &:focus-visible {
@@ -40,17 +43,23 @@
   }
 
   .closet {
+    --grid-align: start;
+
     display: grid;
     grid-area: closet;
-    grid-template-rows: 2.1875rem minmax(0, 1fr) auto;
-    gap: 0.8125rem;
+    grid-template-rows: 2.375rem minmax(0, 12.5rem) auto;
+    gap: 0.625rem;
     min-block-size: 0;
-    padding: 0.625rem 0 1.1875rem 1.3125rem;
+    margin-block-end: 1.125rem;
+    padding: 0.625rem 0 0 1.25rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+    box-shadow: inset 0 0.0625rem var(--color-tab-shelf);
+    background: var(--color-panel);
   }
 
   .kinds {
     display: flex;
-    margin: 0;
+    margin: 0 0 0 0.125rem;
     border: 0;
     gap: 0.3125rem;
     padding: 0 0 0 0.375rem;

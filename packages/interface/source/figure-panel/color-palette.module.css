@@ -4,15 +4,17 @@
     --swatch-height: 1.4375rem;
 
     display: grid;
-    flex: 1;
+    flex: none;
     grid-template-columns: repeat(auto-fill, var(--swatch-width));
     grid-auto-rows: var(--swatch-height);
     align-content: start;
+    inline-size: 10.3125rem;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
 
     @media (pointer: coarse) {
       --swatch-width: 2.75rem;

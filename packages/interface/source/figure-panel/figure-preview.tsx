@@ -16,9 +16,11 @@ export const FigurePreview = (props: FigurePreviewProps) => {
   const [direction, setDirection] = createSignal(FIRST_DIRECTION);
   return (
     <div class={styles['preview']}>
-      <Loading>
-        <TurnedFigureImage {...props} direction={direction()} />
-      </Loading>
+      <div class={styles['figure']}>
+        <Loading>
+          <TurnedFigureImage {...props} direction={direction()} />
+        </Loading>
+      </div>
       <button
         class={styles['turn']}
         type="button"

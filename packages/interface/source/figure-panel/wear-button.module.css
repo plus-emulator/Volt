@@ -2,6 +2,10 @@
   .wear {
     display: grid;
     gap: 0.25rem;
+
+    & > button {
+      min-block-size: max(1.75rem, var(--size-control));
+    }
   }
 
   .refusal {

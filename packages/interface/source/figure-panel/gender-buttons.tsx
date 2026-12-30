@@ -34,7 +34,7 @@ export const GenderButtons = (props: GenderButtonsProps) => {
           <span class={styles['icon']}>
             <ArtIcon name={props.chosen.gender === gender ? `gender-${gender}` : `gender-${gender}-off`} title="" />
           </span>
-          {title}
+          <span class={styles['title']}>{title}</span>
         </button>
       )}
     </For>
