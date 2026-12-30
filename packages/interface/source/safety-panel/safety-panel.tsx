@@ -32,12 +32,6 @@ const listTabs = (readText: TextReader): readonly SelectOption<SafetyTab>[] => [
 
 const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
 const REPORT_RULES: WindowRules = { place: 'center' };
-const QUIZ_RULES: WindowRules = { place: 'center', dragArea: 'none' };
-
-const findRules = (tab: SafetyTab | undefined): WindowRules => {
-  if (tab === 'quiz') return QUIZ_RULES;
-  return tab === 'report' ? REPORT_RULES : HELP_RULES;
-};
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const readText = useWindowTexts();
@@ -46,8 +40,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   return (
     <Panel
       title={readText('help.button.cfh')}
-      frame={tab() === 'quiz' ? 'modal' : undefined}
-      rules={findRules(tab())}
+      rules={tab() === 'report' ? REPORT_RULES : HELP_RULES}
       onClose={props.onClose}
     >
       <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
