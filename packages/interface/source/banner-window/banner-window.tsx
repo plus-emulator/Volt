@@ -1,14 +1,19 @@
+import { type Element as SolidElement, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './banner-window.module.css';
 
 interface BannerHeaderProps {
+  readonly picture?: SolidElement;
   readonly title: string;
   readonly text: string;
 }
 
 export const BannerHeader = (props: BannerHeaderProps) => (
   <header class={styles['banner']}>
+    <Show when={props.picture}>
+      <span class={styles['picture']}>{props.picture}</span>
+    </Show>
     <h3>{props.title}</h3>
     <p>{props.text}</p>
   </header>

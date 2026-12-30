@@ -1,13 +1,16 @@
 import { createMemo, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClothesQuestion } from './clothes-question.tsx';
 import styles from './one-time-use-panel.module.css';
 
 export const OneTimeUsePanel = (props: LivePanelProps) => {
+  loadPanelArt('alert');
   const text = useWindowTexts();
   const furniture = followFurniture(props);
   const typeId = createMemo(() => furniture().typeId);
@@ -23,7 +26,11 @@ export const OneTimeUsePanel = (props: LivePanelProps) => {
         fallback={
           <Panel title={text('effectbox.name.title')} frame="light" onClose={props.onClose}>
             <div class={styles['effect']}>
-              <BannerHeader title={text('effectbox.header.title')} text={text('effectbox.header.description')} />
+              <BannerHeader
+                picture={<ArtIcon name="alert-frank" title="" />}
+                title={text('effectbox.header.title')}
+                text={text('effectbox.header.description')}
+              />
               <BannerChoice consent={text('generic.ok')} onCancel={props.onClose} onConsent={consume} />
             </div>
           </Panel>

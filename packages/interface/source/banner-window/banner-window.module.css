@@ -3,6 +3,7 @@
     --banner-edge: #376275;
     --banner: #0e3f52;
 
+    position: relative;
     box-sizing: border-box;
     min-block-size: 6.25rem;
     padding: 0.5625rem 1rem 0.75rem 5.8125rem;
@@ -19,6 +20,15 @@
     & p {
       margin: 0;
     }
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0.3125rem auto auto 0.1875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 5.3125rem;
+    block-size: 5.8125rem;
   }
 
   .choice {
