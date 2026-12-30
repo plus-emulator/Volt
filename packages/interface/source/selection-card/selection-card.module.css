@@ -58,7 +58,7 @@
     background-size: var(--pixel-corners);
     font: var(--font-card);
 
-    @media (height < 36rem) {
+    @media (width < 40rem) or (height < 36rem) {
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
