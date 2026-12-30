@@ -4,6 +4,7 @@ import type { AvatarControls } from '../avatar-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface ChangeNameProps {
   readonly avatar: AvatarControls;
@@ -11,15 +12,16 @@ interface ChangeNameProps {
 }
 
 const LONGEST_NAME = 15;
-const VERDICT_TEXTS: Readonly<Record<NameVerdict, string>> = {
-  free: 'This name is free. You cannot easily change it again.',
-  short: 'This name is too short. It needs 3 to 15 characters.',
-  long: 'This name is too long. It needs 3 to 15 characters.',
-  invalid: 'The hotel does not allow this name.',
-  taken: 'This name is taken. These may be free:',
-};
+const VERDICT_TEXTS = {
+  free: 'help.tutorial.name.available',
+  short: 'help.tutorial.name.short',
+  long: 'help.tutorial.name.long',
+  invalid: 'help.tutorial.name.invalid',
+  taken: 'help.tutorial.name.taken',
+} as const satisfies Record<NameVerdict, unknown>;
 
 const NameForm = (props: ChangeNameProps) => {
+  const readText = useWindowTexts();
   const [draft, setDraft] = createSignal('');
   const answer = followSource(props.player, ({ nameCheck }) => nameCheck);
   const shownAnswer = () => (answer()?.name === draft() ? answer() : undefined);
@@ -31,7 +33,7 @@ const NameForm = (props: ChangeNameProps) => {
     <>
       <TextField
         type="text"
-        label="Your new name"
+        label={readText('help.tutorial.name.input')}
         text={draft()}
         longestText={LONGEST_NAME}
         onInput={setDraft}
@@ -41,19 +43,20 @@ const NameForm = (props: ChangeNameProps) => {
         when={shownAnswer()}
         fallback={
           <PushButton isDisabled={draft() === ''} onPress={() => props.avatar.checkName(draft())}>
-            Check name
+            {readText('tutorial.name_change.check')}
           </PushButton>
         }
       >
         {(shown) => (
           <>
-            <span>{VERDICT_TEXTS[shown().verdict]}</span>
+            <span>{readText(VERDICT_TEXTS[shown().verdict], { name: shown().name })}</span>
             <For each={shown().suggestions}>
               {(suggestion) => <PushButton onPress={() => check(suggestion)}>{suggestion}</PushButton>}
             </For>
             <Show when={shown().verdict === 'free'}>
+              <span>{readText('tutorial.name_change.info.confirm')}</span>
               <PushButton isMainAction onPress={() => props.avatar.changeName(shown().name)}>
-                Take this name
+                {readText('tutorial.name_change.pick')}
               </PushButton>
             </Show>
           </>

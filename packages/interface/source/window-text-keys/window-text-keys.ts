@@ -2,7 +2,14 @@ import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 
-const SHARED_TEXT_KEYS = ['generic.back', 'generic.cancel', 'generic.level', 'generic.ok', 'generic.search'] as const;
+const SHARED_TEXT_KEYS = [
+  'generic.back',
+  'generic.cancel',
+  'generic.level',
+  'generic.loading',
+  'generic.ok',
+  'generic.search',
+] as const;
 
 export const WINDOW_TEXT_KEYS = [
   ...AVATAR_TEXT_KEYS,

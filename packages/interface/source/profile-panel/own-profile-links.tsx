@@ -26,8 +26,8 @@ export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
         <Show when={isChangingName()}>
           <Portal>
             <ModalCard
-              title={readText('help.tutorial.button.changename')}
-              text="Your friends see your new name right away."
+              title={readText('tutorial.name_change.title.main')}
+              text={readText('tutorial.name_change.info.select')}
               field={() => <ChangeName avatar={avatar} player={player} />}
               onClose={() => setChangingName(false)}
             >

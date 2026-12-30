@@ -6,6 +6,7 @@ import { StyledText } from '../styled-text/styled-text.tsx';
 import { NoGroups } from './no-groups.tsx';
 import { ProfileGroupBadges } from './profile-group-badges.tsx';
 import { ProfileGroupDetails } from './profile-group-details.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-groups.module.css';
 
 interface ProfileGroupsProps {
@@ -19,6 +20,7 @@ interface ProfileGroupsProps {
 
 export const ProfileGroups = (props: ProfileGroupsProps) => {
   const { groups } = props.people;
+  const readText = useWindowTexts();
   const [chosenId, setChosenId] = createSignal<number>();
   const shownId = () => (props.groups.find(({ id }) => id === chosenId()) ?? props.groups[0])?.id;
   const described = followSource(groups.groups, (source) => source.described);
@@ -52,7 +54,7 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
             />
           }
         >
-          <Show when={details()} fallback={<p class={styles['loading']}>Loading group…</p>}>
+          <Show when={details()} fallback={<p class={styles['loading']}>{readText('generic.loading')}</p>}>
             {(shown) => <ProfileGroupDetails details={shown()} people={props.people} onEnterRoom={props.onEnterRoom} />}
           </Show>
         </Show>

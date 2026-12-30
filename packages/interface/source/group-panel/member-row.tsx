@@ -1,12 +1,13 @@
 import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import type { TextReader } from '../window-texts.tsx';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
-import { RemovalCard } from './removal-card.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberRowProps extends GroupPanelProps {
   readonly member: GroupMember;
@@ -14,6 +15,7 @@ interface MemberRowProps extends GroupPanelProps {
 }
 
 export const MemberRow = (props: MemberRowProps) => {
+  const readText = useWindowTexts();
   const removal = followSource(props.controls.openGroup, (openGroup) =>
     openGroup.removal?.accountId === props.member.accountId ? openGroup.removal : undefined,
   );
@@ -36,12 +38,16 @@ export const MemberRow = (props: MemberRowProps) => {
       <MemberActions ownRole={props.details.role} {...props} />
       <Show when={removal()}>
         {(asked) => (
-          <RemovalCard
-            question={`Remove ${props.member.name} from the Group?`}
-            confirmTitle="Remove"
-            removal={asked()}
-            onClose={props.controls.openGroup.forgetRemoval}
+          <ConfirmationCard
+            question={readText('group.kickconfirm.title')}
+            consequence={
+              asked().furnitureCount > 0
+                ? readText('group.kickconfirm.desc', { user: props.member.name, amount: asked().furnitureCount })
+                : readText('group.kickconfirm_nofurni.desc', { user: props.member.name })
+            }
+            confirmTitle={readText('generic.ok')}
             onConfirm={() => props.controls.members.remove(props.details.id, props.member.accountId)}
+            onClose={props.controls.openGroup.forgetRemoval}
           />
         )}
       </Show>

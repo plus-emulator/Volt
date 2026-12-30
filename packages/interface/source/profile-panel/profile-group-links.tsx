@@ -47,7 +47,7 @@ export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
         </Show>
         <LinkButton onPress={() => props.links.follow(GROUP_FURNITURE_LINK)}>{readText('group.buyfurni')}</LinkButton>
         <Show when={props.details.canInvite}>
-          <LinkButton onPress={openGroup}>Invite friends</LinkButton>
+          <LinkButton onPress={openGroup}>{readText('groups.invite_friends.title')}</LinkButton>
         </Show>
         <Show when={props.details.hasForum}>
           <LinkButton onPress={() => forums.commands.open(props.details.id)}>{readText('group.showforum')}</LinkButton>

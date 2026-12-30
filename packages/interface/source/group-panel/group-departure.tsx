@@ -3,7 +3,7 @@ import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
-import { RemovalCard } from './removal-card.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupDepartureProps {
   readonly details: GroupDetails;
@@ -14,6 +14,7 @@ interface GroupDepartureProps {
 
 export const GroupDeparture = (props: GroupDepartureProps) => {
   const { commands, members, openGroup } = props.controls;
+  const readText = useWindowTexts();
   const [isDeparting, setDeparting] = createSignal(false);
   const isOwner = () => props.details.role === 'owner';
   const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
@@ -32,21 +33,25 @@ export const GroupDeparture = (props: GroupDepartureProps) => {
       {props.children(depart)}
       <Show when={isDeparting() && isOwner()}>
         <ConfirmationCard
-          question="Delete this Group?"
-          consequence={`This deletes ${props.details.name} for good. Everyone leaves its homeroom for a moment.`}
-          confirmTitle="Delete Group"
+          question={readText('group.deleteconfirm.title')}
+          consequence={readText('group.deleteconfirm.desc')}
+          confirmTitle={readText('generic.ok')}
           onConfirm={() => commands.delete(props.details.id)}
           onClose={() => setDeparting(false)}
         />
       </Show>
       <Show when={leaving()}>
         {(asked) => (
-          <RemovalCard
-            question={`Are you sure you want to leave ${props.details.name}?`}
-            confirmTitle="Leave Group"
-            removal={asked()}
-            onClose={stay}
+          <ConfirmationCard
+            question={readText('group.leaveconfirm.title')}
+            consequence={
+              asked().furnitureCount > 0
+                ? readText('group.leaveconfirm.desc', { amount: asked().furnitureCount })
+                : readText('group.leaveconfirm_nofurni.desc')
+            }
+            confirmTitle={readText('generic.ok')}
             onConfirm={() => members.remove(props.details.id, ownId())}
+            onClose={stay}
           />
         )}
       </Show>
