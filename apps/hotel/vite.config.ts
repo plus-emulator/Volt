@@ -14,8 +14,6 @@ const readBuild = (): string => {
   }
 };
 
-const SCRIPT_NAME = 'client/[name]-[hash:7].js';
-
 export default defineConfig({
   base: './',
   define: { 'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()) },
@@ -27,9 +25,6 @@ export default defineConfig({
     target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'],
     rolldownOptions: {
       output: {
-        entryFileNames: SCRIPT_NAME,
-        chunkFileNames: SCRIPT_NAME,
-        assetFileNames: 'client/[name]-[hash:6][extname]',
         codeSplitting: {
           groups: [
             { name: 'connection', test: /source[\\/]connection\.ts$/, priority: 3 },
