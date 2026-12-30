@@ -52,7 +52,11 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
   const hasCalendar = followSource(props.controls.progress, ({ calendar }) => calendar !== undefined);
   const sections = () => SECTIONS.filter((section) => section !== CALENDAR || hasCalendar());
   return (
-    <Panel title="Progress" onClose={props.onClose}>
+    <Panel
+      title="Progress"
+      frame={openSection().name === 'reward-tracks' ? 'track-blue' : undefined}
+      onClose={props.onClose}
+    >
       <div class={styles['progress']}>
         <nav class={styles['sections']} aria-label="Sections">
           <ScrollRow>
