@@ -20,7 +20,8 @@ export const BubblePicker = (props: BubblePickerProps) => {
   const chosen = followSource(preferences, (source) => source.bubbleStyle);
   const choosable = createMemo(loadChoosableBubbles);
   const shown = createMemo(() => choosable().filter((bubbleStyle) => allowed().has(bubbleStyle)));
-  const columns = () => Math.max(FEWEST_COLUMNS, Math.min(MOST_COLUMNS, Math.floor(shown().length / STYLES_PER_COLUMN) + 1));
+  const columns = () =>
+    Math.max(FEWEST_COLUMNS, Math.min(MOST_COLUMNS, Math.floor(shown().length / STYLES_PER_COLUMN) + 1));
   const choose = (bubbleStyle: number): void => {
     chooseBubbleStyle(bubbleStyle);
     props.onChoose();

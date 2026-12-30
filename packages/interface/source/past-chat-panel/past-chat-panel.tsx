@@ -22,8 +22,8 @@ const CLOCK_FORMAT = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 });
 
-const PastRoomLine = (props: { readonly line: PastLine }) => (
-  <p class={styles['room']}>{'name' in props.line ? props.line.name : ''}</p>
+const PastRoomLine = (props: { readonly entry: PastLine }) => (
+  <p class={styles['room']}>{'name' in props.entry ? props.entry.name : ''}</p>
 );
 
 export const PastChatPanel = (props: PastChatPanelProps) => {
@@ -47,7 +47,7 @@ export const PastChatPanel = (props: PastChatPanelProps) => {
             {(line) => (
               <div class={styles['line']}>
                 <time class={styles['time']}>{CLOCK_FORMAT.format(findMoment(line()))}</time>
-                <Show when={asSpeech(line())} fallback={<PastRoomLine line={line()} />}>
+                <Show when={asSpeech(line())} fallback={<PastRoomLine entry={line()} />}>
                   {(speech) => <BubbleWords speech={speech()} class={styles['bubble']} />}
                 </Show>
               </div>

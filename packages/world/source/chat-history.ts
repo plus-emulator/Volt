@@ -48,7 +48,10 @@ export class ChatHistory extends Subscribable {
     return this.#speeches.filter(({ speaker }) => speaker.kind === 'player' && speaker.accountId === accountId);
   }
 
-  #remember({ speaker: { accountId, figure, kind, name }, text, volume, bubbleStyle, isNameHidden }: Speech, roomId: number): void {
+  #remember(
+    { speaker: { accountId, figure, kind, name }, text, volume, bubbleStyle, isNameHidden }: Speech,
+    roomId: number,
+  ): void {
     this.#lastId += 1;
     const speaker = { accountId, figure, kind, name };
     const speech = { id: this.#lastId, roomId, speaker, text, volume, bubbleStyle, isNameHidden, spokenAt: Date.now() };

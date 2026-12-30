@@ -27,11 +27,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
   });
   return (
     <Panel title="Camera" frame="gray" isSeeThrough={!shot()} onClose={props.onClose}>
-      <Show
-        when={shot()}
-        keyed
-        fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}
-      >
+      <Show when={shot()} keyed fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}>
         {(chosen) => (
           <>
             <div hidden={print() !== undefined}>

@@ -11,11 +11,11 @@
     inset-inline-start: 0;
     z-index: 1;
     inline-size: min(25.8125rem, 100% - 0.9375rem);
+    background: var(--history-backdrop);
 
     @media (pointer: coarse) {
       inline-size: min(25.8125rem, 100% - 2.75rem);
     }
-    background: var(--history-backdrop);
 
     > :first-child {
       scrollbar-gutter: auto;
