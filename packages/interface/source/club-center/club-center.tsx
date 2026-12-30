@@ -1,26 +1,21 @@
-import type { Membership, Player } from '@volt/world';
+import type { Player } from '@volt/world';
 import { onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
-import { describeDuration } from '../describe-duration.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
+import { ClubStatus } from './club-status.tsx';
 import { PaydayNote } from './payday-note.tsx';
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
-const BENEFITS = [
-  'Massive clothing & colors selection',
-  'No interstitial ads',
-  'Extra Dances & Chat Styles',
-  'Earn double duckets',
-  'Plus loads more...',
-];
 
 interface ClubCenterProps {
   readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'locateImage'>;
@@ -28,58 +23,74 @@ interface ClubCenterProps {
   readonly onClose: () => void;
 }
 
-const describeStatus = (membership: Membership | undefined): readonly [string, string] => {
-  if (membership && membership.minutesLeft > 0) {
-    return ['HC Status: Active', `Time left: ${describeDuration(membership.minutesLeft)}`];
-  }
-  if (membership && membership.elapsedDays > 0) {
-    return ['HC Status: Expired', `You were a member for ${membership.elapsedDays} days.`];
-  }
-  return ['HC Status: Inactive', "You have not joined Habbo Club yet. Check out what you're missing..."];
-};
-
 interface ClubCoverProps {
   readonly isMember: boolean;
   readonly figure: string;
   readonly onBuy: () => void;
 }
 
-const ClubCover = (props: ClubCoverProps) => (
-  <header class={styles['cover']}>
-    <span class={styles['logo']}>
-      <ArtIcon name="club-cover" title="Habbo Club" />
-    </span>
-    <span class={styles['buy']}>
-      <PushButton isMainAction onPress={() => props.onBuy()}>
-        {props.isMember ? 'Buy more HC' : 'Buy HC'}
-      </PushButton>
-    </span>
-    <span class={styles['figure']}>
-      <FigureImage avatar={{ kind: 'player', figure: props.figure }} />
-    </span>
-  </header>
-);
+const ClubCover = (props: ClubCoverProps) => {
+  const readText = useWindowTexts();
+  return (
+    <header class={styles['cover']}>
+      <span class={styles['logo']}>
+        <ArtIcon name="club-cover" title="Habbo Club" />
+      </span>
+      <span class={styles['buy']}>
+        <PushButton isMainAction onPress={() => props.onBuy()}>
+          {readText(props.isMember ? 'hccenter.btn.extend' : 'hccenter.btn.buy')}
+        </PushButton>
+      </span>
+      <span class={styles['figure']}>
+        <FigureImage avatar={{ kind: 'player', figure: props.figure }} />
+      </span>
+    </header>
+  );
+};
 
-const ClubBenefits = () => (
-  <footer class={styles['general']}>
-    <div>
-      <h3>More HC Benefits:</h3>
-      <ul>
-        {BENEFITS.map((benefit) => (
-          <li>{benefit}</li>
-        ))}
-      </ul>
-    </div>
-    <span class={styles['illustration']}>
-      <ArtIcon name="club-illustration" title="" />
-    </span>
-  </footer>
-);
+const ClubBenefits = () => {
+  const readText = useWindowTexts();
+  return (
+    <footer class={styles['general']}>
+      <div>
+        <h3>{readText('hccenter.general.title')}</h3>
+        <p>
+          <StyledText name="hccenter.general.info" />
+        </p>
+      </div>
+      <span class={styles['illustration']}>
+        <ArtIcon name="club-illustration" title="" />
+      </span>
+    </footer>
+  );
+};
+
+const ClubGifts = (props: { readonly giftCount: number; readonly onOpen: () => void }) => {
+  const readText = useWindowTexts();
+  return (
+    <section class={styles['gift']}>
+      <div>
+        <h3>{readText('hccenter.gift.title')}</h3>
+        <p>
+          {props.giftCount > 0
+            ? readText('hccenter.unclaimedgifts', { unclaimedgifts: props.giftCount })
+            : readText('hccenter.gift.info')}
+        </p>
+      </div>
+      <span class={styles['gifts']}>
+        <PushButton onPress={props.onOpen}>
+          {readText(props.giftCount > 0 ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
+        </PushButton>
+      </span>
+    </section>
+  );
+};
 
 const CLUB_RULES: WindowRules = { size: [460, 597], place: 'center', margins: [32, 0, -10] };
 
 export const ClubCenter = (props: ClubCenterProps) => {
   loadPanelArt('club-center');
+  const readText = useWindowTexts();
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const payday = followSource(club, (source) => source.payday);
@@ -89,38 +100,27 @@ export const ClubCenter = (props: ClubCenterProps) => {
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
   return (
-    <Panel title="HC Center" rules={CLUB_RULES} onClose={props.onClose}>
+    <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onClose={props.onClose}>
       <div class={styles['center']}>
         <ClubCover
           isMember={isMember()}
           figure={figure()}
           onBuy={() => props.controls.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
         />
-        <section class={styles['status']}>
-          <img class={styles['badge']} src={props.controls.locateImage('album1584/HC1.gif')} alt="" />
-          <div>
-            <h3>{describeStatus(membership())[0]}</h3>
-            <p>{describeStatus(membership())[1]}</p>
-          </div>
-        </section>
+        <ClubStatus
+          membership={membership()}
+          payday={payday()}
+          badgeUrl={props.controls.locateImage('album1584/HC1.gif')}
+          links={props.controls.links}
+        />
         <section class={styles['special']}>
           <div>
-            <h3>HC Payday</h3>
-            <p>HC members get credits back from catalog purchases each month.</p>
+            <h3>{readText('hccenter.special.title')}</h3>
+            <p>{readText('hccenter.special.info')}</p>
           </div>
           <Show when={payday()}>{(shown) => <PaydayNote payday={shown()} isMember={isMember()} />}</Show>
         </section>
-        <section class={styles['gift']}>
-          <div>
-            <h3>Monthly HC Gift</h3>
-            <p>HC members get a free gift every month!</p>
-          </div>
-          <span class={styles['gifts']}>
-            <PushButton onPress={() => props.controls.links.follow(CLUB_GIFTS_LINK)}>
-              {giftCount() > 0 ? 'Redeem gifts' : 'View gifts'}
-            </PushButton>
-          </span>
-        </section>
+        <ClubGifts giftCount={giftCount()} onOpen={() => props.controls.links.follow(CLUB_GIFTS_LINK)} />
         <ClubBenefits />
       </div>
     </Panel>

@@ -83,6 +83,7 @@
 
     & p {
       color: var(--color-placeholder);
+      white-space: pre-line;
     }
   }
 
@@ -191,12 +192,9 @@
       color: var(--club-blue);
     }
 
-    & ul {
+    & p {
       inline-size: 10.875rem;
-      margin: 0;
-      padding: 0;
-      list-style: "- ";
-      list-style-position: inside;
+      white-space: pre-line;
     }
   }
 

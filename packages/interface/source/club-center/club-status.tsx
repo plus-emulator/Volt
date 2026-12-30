@@ -1,0 +1,55 @@
+import type { Membership, Payday } from '@volt/world';
+import { Match, Switch } from 'solid-js';
+import { describeDuration } from '../describe-duration.ts';
+import type { LinkControls } from '../link-controls.ts';
+import { LinkedText } from '../linked-text/linked-text.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './club-center.module.css';
+
+const MINUTES_PER_DAY = 1440;
+
+interface ClubStatusProps {
+  readonly membership: Membership | undefined;
+  readonly payday: Payday | undefined;
+  readonly badgeUrl: string;
+  readonly links: LinkControls;
+}
+
+const findStatus = (membership: Membership | undefined): 'active' | 'expired' | 'none' => {
+  if (!membership) return 'none';
+  if (membership.minutesLeft > 0) return 'active';
+  return membership.elapsedDays > 0 ? 'expired' : 'none';
+};
+
+export const ClubStatus = (props: ClubStatusProps) => {
+  const readText = useWindowTexts();
+  const status = () => findStatus(props.membership);
+  return (
+    <section class={styles['status']}>
+      <img class={styles['badge']} src={props.badgeUrl} alt="" />
+      <div>
+        <h3>{readText(`hccenter.status.${status()}`)}</h3>
+        <p>
+          <Switch>
+            <Match when={status() === 'none'}>
+              <LinkedText markup={readText('hccenter.status.none.info')} links={props.links} />
+            </Match>
+            <Match when={props.payday}>
+              {(payday) => (
+                <StyledText
+                  name={`hccenter.status.${status()}.info`}
+                  values={{
+                    timeleft: describeDuration(props.membership?.minutesLeft ?? 0),
+                    joindate: payday().joinedOn,
+                    streakduration: describeDuration(payday().streakDays * MINUTES_PER_DAY),
+                  }}
+                />
+              )}
+            </Match>
+          </Switch>
+        </p>
+      </div>
+    </section>
+  );
+};

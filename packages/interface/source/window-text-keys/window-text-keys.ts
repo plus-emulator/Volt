@@ -4,6 +4,7 @@ import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHAT_TEXT_KEYS } from './chat-text-keys.ts';
 import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
 import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
+import { CLUB_TEXT_KEYS } from './club-text-keys.ts';
 import { COMPANION_TEXT_KEYS } from './companion-text-keys.ts';
 import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
@@ -32,6 +33,7 @@ const SHARED_TEXT_KEYS = [
   'generic.back',
   'generic.cancel',
   'generic.close',
+  'generic.hccenter',
   'generic.level',
   'generic.loading',
   'generic.ok',
@@ -46,6 +48,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CHAT_TEXT_KEYS,
   ...CHEST_TEXT_KEYS,
   ...CINEMATIC_TEXT_KEYS,
+  ...CLUB_TEXT_KEYS,
   ...COMPANION_TEXT_KEYS,
   ...CONNECTION_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,

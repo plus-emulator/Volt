@@ -26,6 +26,7 @@ interface ClubGifts {
 
 export interface Payday {
   readonly streakDays: number;
+  readonly joinedOn: string;
   readonly rewardShare: number;
   readonly spentCredits: number;
   readonly streakBonus: number;
