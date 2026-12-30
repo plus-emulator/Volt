@@ -88,6 +88,7 @@ const createSafetyControls = ({
   world,
 }: ControlSources): HotelControls['safety'] => ({
   buttons: contributions.buttons.pastSpeech,
+  faqUrl: settings.faqUrl,
   reports: world.reports,
   blockList: world.blockList,
   chatHistory: world.chatHistory,

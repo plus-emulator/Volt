@@ -1,4 +1,6 @@
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { isWebAddress } from '../is-web-address.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -6,6 +8,7 @@ import styles from './safety-panel.module.css';
 import type { SafetyTab } from './safety-tab.ts';
 
 interface HelpStartProps {
+  readonly faqUrl: string | undefined;
   readonly onChoose: (tab: SafetyTab) => void;
   readonly onOpenLicenses: () => void;
 }
@@ -28,9 +31,19 @@ export const HelpStart = (props: HelpStartProps) => {
         </PushButton>
       </div>
       <ul class={styles['links']}>
+        <Show when={props.faqUrl && isWebAddress(props.faqUrl) && props.faqUrl}>
+          {(address) => (
+            <li>
+              <ArtIcon name="help-link" title="" />
+              <a href={address()} target="_blank" rel="noreferrer">
+                {readText('help.main.faq.link.text')}
+              </a>
+            </li>
+          )}
+        </Show>
         <li>
           <ArtIcon name="help-link" title="" />
-          <LinkButton onPress={() => props.onChoose('quiz')}>{readText('help.main.faq.link.text')}</LinkButton>
+          <LinkButton onPress={() => props.onChoose('quiz')}>{readText('quiz.SafetyQuiz1.question.title')}</LinkButton>
         </li>
         <li>
           <ArtIcon name="help-link" title="" />

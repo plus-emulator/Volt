@@ -22,6 +22,7 @@ export interface License {
 
 export interface SafetyControls {
   readonly buttons: Contributions['buttons']['pastSpeech'];
+  readonly faqUrl: string | undefined;
   readonly reports: Reports;
   readonly blockList: BlockList;
   readonly chatHistory: ChatHistory;

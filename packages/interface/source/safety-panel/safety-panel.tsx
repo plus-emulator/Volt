@@ -48,7 +48,12 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
         rules={tab() === 'report' ? REPORT_RULES : HELP_RULES}
         onClose={props.onClose}
       >
-        <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
+        <Show
+          when={tab()}
+          fallback={
+            <HelpStart faqUrl={props.controls.faqUrl} onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />
+          }
+        >
           {(chosen) => (
             <div class={styles['safety']}>
               <PushButton onPress={() => setTab(undefined)}>‹ {readText('help.main.frame.title')}</PushButton>
