@@ -21,15 +21,17 @@
 
   .badge {
     position: absolute;
-    inset: 0.0625rem auto auto 0.0625rem;
+    inset: 0 auto auto 0;
   }
 
   .name {
+    padding-block-start: 0.0625rem;
     overflow: hidden;
     overflow-wrap: anywhere;
   }
 
   .description {
+    padding-block-start: 0.0625rem;
     margin: 0;
     overflow-y: auto;
     overflow-wrap: anywhere;

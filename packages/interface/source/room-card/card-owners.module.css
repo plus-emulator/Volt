@@ -9,7 +9,7 @@
 
   .owner {
     display: grid;
-    grid-template-columns: 1.25rem minmax(0, max-content);
+    grid-template-columns: 1.375rem minmax(0, max-content);
     align-items: center;
     min-block-size: 1.1875rem;
     font-weight: bold;
@@ -35,5 +35,9 @@
     text-decoration: underline;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    .owner:last-child:not(:first-child) > & {
+      margin-block-start: 0.125rem;
+    }
   }
 }

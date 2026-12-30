@@ -16,6 +16,7 @@ const EVERY_ROW = Number.POSITIVE_INFINITY;
 const MODEL_EDGE = { sheet: PLAIN_SHEET, region: [0, 29, 18, 18], slices: [6] } as const;
 
 const BOXES: readonly SkinPart[] = [
+  { name: 'room-card', sheet: WINDOW_SHEET, region: [300, 15, 34, 33], slices: [7] },
   { name: 'navigator-box', sheet: PLAIN_SHEET, region: [0, 73, 18, 18], slices: [6] },
   { name: 'navigator-sharp-box', sheet: PLAIN_SHEET, region: [30, 29, 11, 11], slices: [5] },
   { ...MODEL_EDGE, name: 'model', tint: { color: [0xcc, 0xcc, 0xcc], rows: EVERY_ROW } },
@@ -45,6 +46,7 @@ export const NAVIGATOR_ART: PanelArt = {
     ),
   ],
   icons: [
+    { name: 'room-card-pointer', sheet: WINDOW_SHEET, region: [338, 24, 11, 18] },
     { name: 'still-scroll-up', sheet: WINDOW_SHEET, region: [220, 70, 17, 16] },
     { name: 'still-scroll-track', sheet: WINDOW_SHEET, region: [220, 130, 17, 2] },
     { name: 'still-scroll-down', sheet: WINDOW_SHEET, region: [220, 140, 17, 16] },
