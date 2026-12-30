@@ -32,7 +32,7 @@ const listTabs = (readText: TextReader): readonly SelectOption<SafetyTab>[] => [
 ];
 
 const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
-const REPORT_RULES: WindowRules = { place: 'center' };
+const REPORT_RULES: WindowRules = { place: 'center', margins: [33, 1, 5] };
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const readText = useWindowTexts();
