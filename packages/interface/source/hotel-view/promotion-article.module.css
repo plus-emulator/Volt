@@ -6,14 +6,15 @@
 
     @media (width >= 60rem) {
       display: grid;
-      grid-template-columns: 9.375rem 15.625rem;
-      gap: 1.875rem;
-      padding-inline-start: 2.375rem;
+      grid-template-columns: 9.375rem 20.625rem;
+      gap: 0.625rem;
+      padding-inline-start: 0.625rem;
     }
   }
 
   .image {
     align-self: start;
+    margin-block-start: 1.1875rem;
     max-inline-size: 9.375rem;
     image-rendering: pixelated;
   }

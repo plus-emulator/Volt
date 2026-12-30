@@ -14,6 +14,7 @@ export const PromotionBrowser = (props: PromotionBrowserProps) => {
   const shown = () => props.promotions.find(({ id }) => id === chosenId()) ?? props.promotions[0];
   return (
     <section class={styles['browser']} aria-label="News">
+      <h2 class={styles['heading']}>News</h2>
       <Show when={shown()}>
         {(promotion) => <PromotionArticle promotion={promotion()} controls={props.controls} />}
       </Show>

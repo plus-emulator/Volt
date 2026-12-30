@@ -1,43 +1,80 @@
 @layer components {
   .browser {
+    --promotion-rule-shade: rgb(0 0 0 / 40%);
+    --promotion-rule-shine: rgb(255 255 255 / 40%);
+    --promotion-dot: rgb(0 0 0 / 60%);
+
+    position: relative;
     display: grid;
     box-sizing: border-box;
     max-inline-size: 31.25rem;
-    gap: 0.5rem;
-    padding: 0.625rem 0.75rem 0.75rem;
-    border-radius: var(--radius-field);
-    background: var(--color-shade);
+  }
+
+  .heading {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: 1.0625rem;
+    margin: 0;
+    padding-block-start: 0.25rem;
+    font-size: 0.5625rem;
+    line-height: 0.875rem;
+
+    &::before,
+    &::after {
+      flex: 0 0 0.75rem;
+      block-size: 0.0625rem;
+      border-block-end: 0.0625rem solid var(--promotion-rule-shine);
+      background: var(--promotion-rule-shade);
+      content: "";
+    }
+
+    &::after {
+      flex-grow: 1;
+    }
   }
 
   .choices {
+    position: absolute;
+    inset-block-start: 1.4375rem;
+    inset-inline-start: 0.625rem;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 0.125rem;
+    inline-size: 10rem;
+
+    @media (pointer: coarse) {
+      position: static;
+      justify-content: center;
+      inline-size: auto;
+      gap: 0;
+    }
   }
 
   .choice {
     display: grid;
     place-items: center;
-    inline-size: var(--size-control);
-    block-size: var(--size-control);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
     border-radius: 50%;
 
     &::before {
       inline-size: 0.5rem;
       block-size: 0.5rem;
       border-radius: 50%;
-      background: var(--color-text-on-backdrop);
+      background: var(--promotion-dot);
       content: "";
-      opacity: 0.4;
     }
 
     &:hover::before,
     &[aria-pressed="true"]::before {
-      opacity: 1;
+      background: var(--color-text-on-backdrop);
     }
 
-    &:focus-visible {
-      outline-offset: -0.125rem;
+    @media (pointer: coarse) {
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
     }
   }
 }
