@@ -1,4 +1,12 @@
-import { Inventory, type TransactionKind, type WiredChests } from '@volt/world';
+import {
+  type ExchangeRule,
+  type ExchangeTerms,
+  Inventory,
+  MOST_PARTS,
+  MOST_PAYMENTS,
+  type TransactionKind,
+  type WiredChests,
+} from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
@@ -12,6 +20,14 @@ const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
 };
 const NOBODY = 0;
 const ONE_CHEST = 0;
+
+const limitRule = (rule: ExchangeRule): ExchangeRule => rule.slice(0, MOST_PARTS);
+
+const limitTerms = <Terms extends ExchangeTerms>(terms: Terms): Terms => ({
+  ...terms,
+  payments: terms.payments.slice(0, MOST_PAYMENTS).map(limitRule),
+  reward: limitRule(terms.reward),
+});
 
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
@@ -40,14 +56,17 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
   transactionCompleted: (chests, { transaction: { reward, type } }) => {
     const transaction = TRANSACTIONS[type];
     if (transaction) chests.show({ news: { kind: 'transactionCompleted', transaction } });
-    if (reward) {
-      chests.show({ news: { kind: 'rewarded', reward }, ...(reward.isShownAtOnce ? { shownReward: reward } : {}) });
-    }
+    if (!reward) return;
+    const limited = { ...reward, parts: limitRule(reward.parts) };
+    chests.show({
+      news: { kind: 'rewarded', reward: limited },
+      ...(reward.isShownAtOnce ? { shownReward: limited } : {}),
+    });
   },
   wiredTradeStarted: (chests, { hasOpenTerms, isReplacement, secondsLeft, terms }, now) =>
     chests.show({
       trade: {
-        terms,
+        terms: limitTerms(terms),
         hasOpenTerms,
         isReplacement,
         endsAt: secondsLeft > 0 ? addSeconds(now, secondsLeft) : undefined,
@@ -73,7 +92,7 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
       transactions: { chestId: scope === ONE_CHEST ? scopeId : undefined, total, pageNumber, pageSize, transactions },
     }),
   sandboxFurnitureAnswered: (chests, { result }) => chests.show({ news: { kind: 'sandboxAnswered', code: result } }),
-  contractShown: (chests, { contract }) => chests.show({ contract }),
+  contractShown: (chests, { contract }) => chests.show({ contract: limitTerms(contract) }),
   contractAnswered: (chests, { isSaved }) =>
     chests.show(
       isSaved ? { news: { kind: 'contractSaved' }, contract: undefined } : { news: { kind: 'contractRefused' } },
