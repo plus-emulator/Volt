@@ -18,6 +18,7 @@ import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
 import { MUSIC_TEXT_KEYS } from './music-text-keys.ts';
+import { MYSTERY_BOX_TEXT_KEYS } from './mystery-box-text-keys.ts';
 import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { NOTICE_TEXT_KEYS } from './notice-text-keys.ts';
 import { POLL_TEXT_KEYS } from './poll-text-keys.ts';
@@ -72,6 +73,7 @@ export const WINDOW_TEXT_KEYS = [
   ...GROUP_TEXT_KEYS,
   ...INVENTORY_TEXT_KEYS,
   ...MUSIC_TEXT_KEYS,
+  ...MYSTERY_BOX_TEXT_KEYS,
   ...NAVIGATOR_TEXT_KEYS,
   ...NOTICE_TEXT_KEYS,
   ...POLL_TEXT_KEYS,

@@ -31,7 +31,7 @@ const hasKind = <Kind extends FurnitureContent['kind']>(
 
 export const ContentPanel = (props: ContentPanelProps) => {
   loadPanelArt('furniture');
-  const { building, contents, room } = props.controls;
+  const { building, contents, player, room, selection } = props.controls;
   const { close } = contents.contents;
   const find = <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined =>
     hasKind(props.content, kind) ? props.content : undefined;
@@ -56,7 +56,10 @@ export const ContentPanel = (props: ContentPanelProps) => {
         </Match>
         <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
         <Match when={find('mysteryBox')}>
-          <MysteryBoxPanel controls={contents} />
+          <MysteryBoxPanel
+            isOwn={selection.furniture()?.ownerId === player.details?.id}
+            onRelease={contents.releaseMysteryBox}
+          />
         </Match>
         <Match when={find('petPackage')}>
           {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}

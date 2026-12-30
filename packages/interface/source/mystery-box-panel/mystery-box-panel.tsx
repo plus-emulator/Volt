@@ -1,21 +1,42 @@
-import type { ContentsControls } from '../contents-controls.ts';
+import { untrack } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
-export const MysteryBoxPanel = (props: { readonly controls: ContentsControls }) => (
-  <Panel title="Mystery box" frame="illumina" rules={{ dragArea: 'none' }} onClose={props.controls.releaseMysteryBox}>
-    <PanelBody>
-      <p>
-        A mystery box opens when its owner and a player with a key of the same colour both use it. Waiting for the other
-        player…
-      </p>
-      <ButtonRow>
-        <LookButton look="etched" onPress={props.controls.releaseMysteryBox}>
-          Stop waiting
-        </LookButton>
-      </ButtonRow>
-    </PanelBody>
-  </Panel>
-);
+interface MysteryBoxPanelProps {
+  readonly isOwn: boolean;
+  readonly onRelease: () => void;
+}
+
+const OWNER_KEYS = {
+  title: 'mysterybox.dialog.owner.title',
+  subtitle: 'mysterybox.dialog.owner.subtitle',
+  waiting: 'mysterybox.dialog.owner.waiting',
+  cancel: 'mysterybox.dialog.owner.cancel',
+} as const;
+const KEY_HOLDER_KEYS = {
+  title: 'mysterybox.dialog.other.title',
+  subtitle: 'mysterybox.dialog.other.subtitle',
+  waiting: 'mysterybox.dialog.other.waiting',
+  cancel: 'mysterybox.dialog.other.cancel',
+} as const;
+
+export const MysteryBoxPanel = (props: MysteryBoxPanelProps) => {
+  const readText = useWindowTexts();
+  const keys = untrack(() => props.isOwn) ? OWNER_KEYS : KEY_HOLDER_KEYS;
+  return (
+    <Panel title={readText(keys.title)} frame="illumina" rules={{ dragArea: 'none' }} onClose={props.onRelease}>
+      <PanelBody>
+        <strong>{readText(keys.subtitle)}</strong>
+        <p>{readText(keys.waiting)}</p>
+        <ButtonRow>
+          <LookButton look="etched" onPress={props.onRelease}>
+            {readText(keys.cancel)}
+          </LookButton>
+        </ButtonRow>
+      </PanelBody>
+    </Panel>
+  );
+};
