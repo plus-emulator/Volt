@@ -1,0 +1,15 @@
+export const FURNITURE_LABEL_TEXT_KEYS = [
+  'widget.furniture_label.placeholder',
+  'widget.furniture_label.settings.always_open',
+  'widget.furniture_label.settings.color.blue',
+  'widget.furniture_label.settings.color.charcoal',
+  'widget.furniture_label.settings.color.gold',
+  'widget.furniture_label.settings.color.green',
+  'widget.furniture_label.settings.color.orange',
+  'widget.furniture_label.settings.color.purple',
+  'widget.furniture_label.settings.color.red',
+  'widget.furniture_label.settings.color.teal',
+  'widget.furniture_label.settings.visibility',
+  'widget.furniture_label.settings.visibility.everyone',
+  'widget.furniture_label.settings.visibility.wired',
+] as const;

@@ -1,7 +1,9 @@
 import type { FurnitureLabel, LabelStyle } from '@volt/world';
 import { createMemo, createSignal, onCleanup } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
-import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
+import { ColorChoice } from '../color-choice/color-choice.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { WiredRoomControls } from '../wired-room-controls.ts';
 import { writeColorCode } from '../write-color.ts';
 import styles from './furniture-labels.module.css';
@@ -12,18 +14,24 @@ interface LabelEditorProps {
 }
 
 const LONGEST_TEXT = 1000;
-const LABEL_COLORS: readonly ColorOption[] = [
-  { name: 'Blue', hexCode: '414a80' },
-  { name: 'Teal', hexCode: '28766f' },
-  { name: 'Green', hexCode: '3f7044' },
-  { name: 'Gold', hexCode: '806d32' },
-  { name: 'Orange', hexCode: '80513a' },
-  { name: 'Red', hexCode: '803e4a' },
-  { name: 'Purple', hexCode: '684780' },
-  { name: 'Charcoal', hexCode: '555555' },
-];
+const LABEL_COLORS = [
+  { textKey: 'widget.furniture_label.settings.color.blue', hexCode: '414a80' },
+  { textKey: 'widget.furniture_label.settings.color.teal', hexCode: '28766f' },
+  { textKey: 'widget.furniture_label.settings.color.green', hexCode: '3f7044' },
+  { textKey: 'widget.furniture_label.settings.color.gold', hexCode: '806d32' },
+  { textKey: 'widget.furniture_label.settings.color.orange', hexCode: '80513a' },
+  { textKey: 'widget.furniture_label.settings.color.red', hexCode: '803e4a' },
+  { textKey: 'widget.furniture_label.settings.color.purple', hexCode: '684780' },
+  { textKey: 'widget.furniture_label.settings.color.charcoal', hexCode: '555555' },
+] as const;
 
 export const LabelEditor = (props: LabelEditorProps) => {
+  const readText = useWindowTexts();
+  const colors = createMemo(() => LABEL_COLORS.map(({ hexCode, textKey }) => ({ hexCode, name: readText(textKey) })));
+  const readers = () => [
+    { value: 'everyone', title: readText('widget.furniture_label.settings.visibility.everyone') },
+    { value: 'wired', title: readText('widget.furniture_label.settings.visibility.wired') },
+  ];
   const savedText = createMemo(() => props.label.text);
   const [text, setText] = createSignal(() => savedText());
   const save = (): void => {
@@ -38,7 +46,7 @@ export const LabelEditor = (props: LabelEditorProps) => {
       <textarea
         class={styles['field']}
         aria-label="Text of the label"
-        placeholder="Write something…"
+        placeholder={readText('widget.furniture_label.placeholder')}
         rows="4"
         maxlength={LONGEST_TEXT}
         value={text()}
@@ -46,17 +54,18 @@ export const LabelEditor = (props: LabelEditorProps) => {
         onChange={save}
       />
       <ColorChoice
-        options={LABEL_COLORS}
+        options={colors()}
         chosenCode={writeColorCode(props.label.color)}
         onChoose={(hexCode) => change({ color: Number.parseInt(hexCode, 16) })}
       />
-      <CheckField
-        title="Everyone can read it"
-        isChecked={props.label.isForEveryone}
-        onChange={(isForEveryone) => change({ isForEveryone })}
+      <SelectField
+        title={readText('widget.furniture_label.settings.visibility')}
+        options={readers()}
+        value={props.label.isForEveryone ? 'everyone' : 'wired'}
+        onChange={(reader) => change({ isForEveryone: reader === 'everyone' })}
       />
       <CheckField
-        title="Always open"
+        title={readText('widget.furniture_label.settings.always_open')}
         isChecked={props.label.isAlwaysOpen}
         isDisabled={!props.label.isForEveryone}
         onChange={(isAlwaysOpen) => change({ isAlwaysOpen })}

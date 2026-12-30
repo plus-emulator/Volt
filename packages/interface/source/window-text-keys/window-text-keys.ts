@@ -11,6 +11,7 @@ import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { FURNITURE_CARD_TEXT_KEYS } from './furniture-card-text-keys.ts';
+import { FURNITURE_LABEL_TEXT_KEYS } from './furniture-label-text-keys.ts';
 import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
@@ -62,6 +63,7 @@ export const WINDOW_TEXT_KEYS = [
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
   ...FURNITURE_CARD_TEXT_KEYS,
+  ...FURNITURE_LABEL_TEXT_KEYS,
   ...FURNITURE_TEXT_KEYS,
   ...GROUP_FORM_TEXT_KEYS,
   ...GROUP_TEXT_KEYS,
