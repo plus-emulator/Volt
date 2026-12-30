@@ -37,7 +37,6 @@ export const ReportLines = (props: ReportLinesProps) => {
       firstPosition={0}
       likelyRowHeight={LIKELY_ROW_HEIGHT}
       isLastRowOwn={false}
-      keyOf={(position) => rows()[position]}
     >
       {(position) => (
         <Show when={rows()[position]}>
