@@ -2,6 +2,7 @@ import type { RoomListing } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './card-owners.module.css';
 
 interface CardOwnersProps {
@@ -10,35 +11,38 @@ interface CardOwnersProps {
   readonly onClose: () => void;
 }
 
-export const CardOwners = (props: CardOwnersProps) => (
-  <div class={styles['owners']}>
-    <button
-      class={styles['owner']}
-      type="button"
-      title="Open profile"
-      onClick={() => {
-        props.onClose();
-        props.controls.openProfile(props.listing.ownerId);
-      }}
-    >
-      <ArtIcon name="friend-profile" title="" />
-      <span class={styles['name']}>{props.listing.ownerName}</span>
-    </button>
-    <Show when={props.listing.group}>
-      {(group) => (
-        <button
-          class={styles['owner']}
-          type="button"
-          title="Open group"
-          onClick={() => {
-            props.onClose();
-            props.controls.groups.commands.open(group().id);
-          }}
-        >
-          <ArtIcon name="group-room" title="" />
-          <span class={styles['name']}>{group().name}</span>
-        </button>
-      )}
-    </Show>
-  </div>
-);
+export const CardOwners = (props: CardOwnersProps) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['owners']}>
+      <button
+        class={styles['owner']}
+        type="button"
+        title={readText('navigator.tooltip.roominfo.owner')}
+        onClick={() => {
+          props.onClose();
+          props.controls.openProfile(props.listing.ownerId);
+        }}
+      >
+        <ArtIcon name="friend-profile" title="" />
+        <span class={styles['name']}>{props.listing.ownerName}</span>
+      </button>
+      <Show when={props.listing.group}>
+        {(group) => (
+          <button
+            class={styles['owner']}
+            type="button"
+            title={readText('navigator.tooltip.groupinfo.owner')}
+            onClick={() => {
+              props.onClose();
+              props.controls.groups.commands.open(group().id);
+            }}
+          >
+            <ArtIcon name="group-room" title="" />
+            <span class={styles['name']}>{group().name}</span>
+          </button>
+        )}
+      </Show>
+    </div>
+  );
+};

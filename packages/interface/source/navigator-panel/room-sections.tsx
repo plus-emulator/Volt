@@ -2,8 +2,9 @@ import type { FoundRooms, RoomSection } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { nameSection } from './name-section.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { createCardSpot } from './create-card-spot.ts';
+import { nameSection } from './name-section.ts';
 import { OpenRoomCard } from './open-room-card.tsx';
 import styles from './room-sections.module.css';
 import { SectionButtons } from './section-buttons.tsx';
@@ -19,6 +20,7 @@ interface RoomSectionsProps {
 
 export const RoomSections = (props: RoomSectionsProps) => {
   const { choices, navigator } = props.controls;
+  const readText = useWindowTexts();
   const cardSpot = createCardSpot();
   const foldedSections = followSource(navigator, (source) => source.foldedSections);
   const isFolded = ({ code }: RoomSection): boolean => foldedSections().has(code);
@@ -35,7 +37,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
                 if (open === isFolded(section())) choices.foldSection(section().code, !open);
               }}
             >
-              <summary class={styles['title']}>{section().title || nameSection(section().code)}</summary>
+              <summary class={styles['title']}>{section().title || nameSection(readText, section().code)}</summary>
               <Show when={!isFolded(section())}>
                 <SectionRooms
                   section={section()}
@@ -51,7 +53,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
       </For>
       <OpenRoomCard spot={cardSpot} found={props.found} controls={props.controls} />
       <Show when={hasNoMatch()}>
-        <p class={styles['notice']}>No rooms found</p>
+        <p class={styles['notice']}>{readText('navigator.search.returned.no.results')}</p>
       </Show>
     </>
   );

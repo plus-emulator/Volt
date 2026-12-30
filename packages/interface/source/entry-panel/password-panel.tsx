@@ -4,6 +4,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './entry-panel.module.css';
 
 const LONGEST_PASSWORD = 30;
@@ -16,6 +17,7 @@ interface PasswordPanelProps {
 }
 
 export const PasswordPanel = (props: PasswordPanelProps) => {
+  const readText = useWindowTexts();
   const [password, setPassword] = createSignal('');
   const [field, setField] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   onSettled(() => {
@@ -26,28 +28,30 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
   };
   return (
     <div class={styles['place']} data-kind="password">
-      <Panel title="Password" rules={{ place: 'center', isKeptInside: true }} onClose={props.onClose}>
+      <Panel
+        title={readText('navigator.password.title')}
+        rules={{ place: 'center', isKeptInside: true }}
+        onClose={props.onClose}
+      >
         <div class={styles['entry']}>
           <strong class={styles['name']}>{props.roomName}</strong>
           <output class={styles['text']}>
-            {props.isRetry
-              ? 'Wrong password. Please retry, or cancel entering the room.'
-              : 'This room is locked with a password. Please enter the correct password to access the room.'}
+            {readText(props.isRetry ? 'navigator.password.retryinfo' : 'navigator.password.info')}
           </output>
           <div ref={setField} class={styles['field']}>
-            Enter password
+            {readText('navigator.password.enter')}
             <TextField
               type="password"
-              label="Enter password"
+              label={readText('navigator.password.enter')}
               longestText={LONGEST_PASSWORD}
               onInput={setPassword}
               onEnter={tryPassword}
             />
           </div>
           <div class={styles['commands']}>
-            <LinkButton onPress={props.onClose}>Cancel</LinkButton>
+            <LinkButton onPress={props.onClose}>{readText('generic.cancel')}</LinkButton>
             <PushButton isDisabled={password() === ''} onPress={tryPassword}>
-              Try password
+              {readText('navigator.password.button.try')}
             </PushButton>
           </div>
         </div>

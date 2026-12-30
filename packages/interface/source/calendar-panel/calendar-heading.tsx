@@ -1,4 +1,5 @@
 import type { DoorStatus } from '@volt/world';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './calendar-panel.module.css';
 
 interface CalendarHeadingProps {
@@ -8,15 +9,22 @@ interface CalendarHeadingProps {
 }
 
 const STATUS_TEXTS: Readonly<Record<DoorStatus, string>> = {
-  ahead: 'It is too early for this door.',
-  ready: 'A gift waits behind this door. Press it to open the door.',
-  opened: 'You opened this door before.',
-  missed: 'This door is closed for good.',
+  ahead: 'campaign.calendar.info.future',
+  ready: 'campaign.calendar.info.available.desktop',
+  opened: 'campaign.calendar.info.unlocked',
+  missed: 'campaign.calendar.info.expired',
 };
 
-export const CalendarHeading = (props: CalendarHeadingProps) => (
-  <hgroup class={styles['heading']} aria-live="polite">
-    <h3 class={styles['day']}>{props.rewardName ? 'You received a gift!' : `Day ${props.day + 1}`}</h3>
-    <p class={styles['text']}>{props.rewardName ?? (props.status && STATUS_TEXTS[props.status])}</p>
-  </hgroup>
-);
+export const CalendarHeading = (props: CalendarHeadingProps) => {
+  const readText = useWindowTexts();
+  return (
+    <hgroup class={styles['heading']} aria-live="polite">
+      <h3 class={styles['day']}>
+        {props.rewardName
+          ? readText('campaign.calendar.heading.product.received')
+          : readText('campaign.calendar.heading.day', { number: props.day + 1 })}
+      </h3>
+      <p class={styles['text']}>{props.rewardName ?? (props.status && readText(STATUS_TEXTS[props.status]))}</p>
+    </hgroup>
+  );
+};

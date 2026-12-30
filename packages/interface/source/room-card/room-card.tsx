@@ -1,9 +1,9 @@
 import type { RoomListing } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { describeDuration } from '../describe-duration.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { CardCommands } from './card-commands.tsx';
+import { CardEvent } from './card-event.tsx';
 import { CardHeading } from './card-heading.tsx';
 import { CardOwners } from './card-owners.tsx';
 import styles from './room-card.module.css';
@@ -15,22 +15,23 @@ interface RoomCardProps {
 }
 
 const TRADING: Readonly<Record<RoomListing['trade'], string>> = {
-  nobody: 'Not Allowed',
-  owner: 'Users With Rights',
-  everyone: 'Allowed',
+  nobody: 'trading.mode.not.allowed',
+  owner: 'trading.mode.controller',
+  everyone: 'trading.mode.free',
 };
 
 export const RoomCard = (props: RoomCardProps) => {
   const { browseRooms } = props.controls;
+  const readText = useWindowTexts();
   return (
     <div class={styles['card']}>
       <CardHeading {...props} />
       <CardOwners {...props} />
       <div class={styles['details']}>
         <dl class={styles['facts']}>
-          <dt>Trading</dt>
-          <dd>{TRADING[props.listing.trade]}</dd>
-          <dt>Max Users</dt>
+          <dt>{readText('navigator.roompopup.property.trading')}</dt>
+          <dd>{readText(TRADING[props.listing.trade])}</dd>
+          <dt>{readText('navigator.roompopup.property.max_users')}</dt>
           <dd>{props.listing.capacity}</dd>
         </dl>
         <CardCommands {...props} />
@@ -51,20 +52,7 @@ export const RoomCard = (props: RoomCardProps) => {
           )}
         </For>
       </div>
-      <Show when={props.listing.event}>
-        {(event) => (
-          <div class={styles['event']}>
-            <ArtIcon name="room-event" title="" />
-            <p class={styles['words']}>
-              <strong>Event name: {event().name}</strong>
-              <br />
-              Event description: {event().text}
-              <br />
-              Expiring: {describeDuration(event().minutesLeft)}
-            </p>
-          </div>
-        )}
-      </Show>
+      <Show when={props.listing.event}>{(event) => <CardEvent event={event()} />}</Show>
     </div>
   );
 };

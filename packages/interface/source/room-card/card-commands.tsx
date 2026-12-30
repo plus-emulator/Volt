@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followFavourite } from '../follow-favourite.ts';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './card-commands.module.css';
 
 interface CardCommandProps {
@@ -35,19 +36,20 @@ interface CardCommandsProps {
 
 export const CardCommands = (props: CardCommandsProps) => {
   const { changeFavourite, chooseHomeRoom, navigator, openSettings, player, reportRoom } = props.controls;
+  const readText = useWindowTexts();
   const { isFavourite, isHome } = followFavourite(navigator, () => props.listing.id);
   const isOwn = followSource(player, ({ details }) => details?.id === props.listing.ownerId);
   return (
     <div class={styles['commands']}>
       <CardCommand
         icon={isFavourite() ? 'favourite-chosen' : 'favourite'}
-        title="Favorite"
+        title={readText('navigator.room.popup.room.info.favorite')}
         isPressed={isFavourite()}
         onPress={() => changeFavourite(props.listing.id, !isFavourite())}
       />
       <CardCommand
         icon={isHome() ? 'home-chosen' : 'home'}
-        title="Home Room"
+        title={readText('navigator.room.popup.room.info.home')}
         isPressed={isHome()}
         onPress={() => {
           if (!isHome()) chooseHomeRoom(props.listing.id);
@@ -58,7 +60,7 @@ export const CardCommands = (props: CardCommandsProps) => {
         fallback={
           <CardCommand
             icon="report"
-            title="Report room"
+            title={readText('navigator.room.popup.report.room')}
             onPress={() => {
               props.onClose();
               reportRoom(props.listing.id);
@@ -68,7 +70,7 @@ export const CardCommands = (props: CardCommandsProps) => {
       >
         <CardCommand
           icon="room-settings"
-          title="Room settings"
+          title={readText('navigator.room.popup.info.room.settings')}
           onPress={() => {
             props.onClose();
             openSettings(props.listing);

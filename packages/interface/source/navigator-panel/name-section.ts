@@ -1,25 +1,10 @@
-const NAMES: Readonly<Record<string, string>> = {
-  official_view: 'Public',
-  hotel_view: 'All Rooms',
-  roomads_view: 'Events',
-  myworld_view: 'My World',
-  'official-root': 'Public rooms',
-  official: 'Public Rooms',
-  my: 'My Rooms',
-  favorites: 'My Favorite Rooms',
-  my_groups: 'My Groups',
-  history: 'My Room Visit History',
-  history_freq: 'Frequently Visited Rooms',
-  friends_rooms: "My Friends' Rooms",
-  with_friends: 'Rooms with my friends',
-  with_rights: 'Rooms Where I Have Rights',
-  popular: 'Most populated rooms',
-  highest_score: 'Top Rated Rooms',
-  recommended: 'Recommended For You',
-  staffpicks: 'Staff Picks',
-  new_ads: 'New Events',
-  top_promotions: 'Top Promotions',
-  query: 'Text Search',
-};
+import type { useWindowTexts } from '../window-texts.tsx';
 
-export const nameSection = (code: string): string => NAMES[code] ?? code.replace(/^category__/, '');
+const CATEGORY_PREFIX = 'category__';
+
+export const nameSection = (readText: ReturnType<typeof useWindowTexts>, code: string): string => {
+  if (code.startsWith(CATEGORY_PREFIX)) return code.slice(CATEGORY_PREFIX.length);
+  const key = `navigator.searchcode.title.${code}`;
+  const name = readText(key);
+  return name === key ? code : name;
+};

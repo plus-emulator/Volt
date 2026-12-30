@@ -1,11 +1,12 @@
 import { joinRoomQuery, type RoomFilter, splitRoomQuery } from '@volt/world';
-import { Show } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './navigator-panel.module.css';
 
 const LONGEST_QUERY = 100;
@@ -15,15 +16,17 @@ interface SearchBarProps {
 }
 
 const FILTERS: readonly SelectOption<RoomFilter>[] = [
-  { value: '', title: 'Anything' },
-  { value: 'roomname', title: 'Room Name' },
-  { value: 'owner', title: 'Owner' },
-  { value: 'tag', title: 'Tag' },
-  { value: 'group', title: 'Group' },
+  { value: '', title: 'navigator.filter.anything' },
+  { value: 'roomname', title: 'navigator.filter.room.name' },
+  { value: 'owner', title: 'navigator.filter.owner' },
+  { value: 'tag', title: 'navigator.filter.tag' },
+  { value: 'group', title: 'navigator.filter.group' },
 ];
 
 export const SearchBar = (props: SearchBarProps) => {
   const { navigator, searchRooms } = props.controls;
+  const readText = useWindowTexts();
+  const filters = createMemo(() => FILTERS.map(({ title, value }) => ({ value, title: readText(title) })));
   const search = followSource(navigator, (source) => source.search);
   const wanted = () => splitRoomQuery(search().query);
   const changeQuery = (change: Partial<ReturnType<typeof wanted>>): void =>
@@ -32,15 +35,15 @@ export const SearchBar = (props: SearchBarProps) => {
     <div class={styles['query']}>
       <SelectField
         isTitleHidden
-        title="Search in"
-        options={FILTERS}
+        title={readText('navigator.tooltip.filter.type')}
+        options={filters()}
         value={wanted().filter}
         onChange={(filter) => changeQuery({ filter })}
       />
       <span class={styles['field']}>
         <TextField
           type="search"
-          label="filter rooms by..."
+          label={readText('navigator.filter.input.placeholder')}
           longestText={LONGEST_QUERY}
           text={wanted().text}
           onInput={(text) => changeQuery({ text })}

@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { NavigatorAlert } from '../navigator-alert/navigator-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface RefusalCardProps {
   readonly refusal: RoomRefusal;
@@ -14,33 +15,32 @@ interface RefusalTexts {
   readonly text: string;
 }
 
-const NO_ENTRY_TITLE = 'Cannot Enter Room!';
+const NO_ENTRY_TITLE = 'navigator.guestroomfull.title';
 const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
-  full: { title: NO_ENTRY_TITLE, text: 'Sorry, the room you tried to enter is full.' },
-  banned: {
-    title: 'You are banned from this room.',
-    text: 'Sorry, but the owner of this room has banned you. You cannot enter this room.',
-  },
-  blocked: {
-    title: 'Blocked by owner.',
-    text: 'Sorry, but the owner of this room has blocked you. You cannot enter this room.',
-  },
-  denied: { title: NO_ENTRY_TITLE, text: 'No answer.' },
-  kicked: { title: 'Notice!', text: 'You were kicked out of the room.' },
-  wrongPassword: { title: NO_ENTRY_TITLE, text: 'Wrong password.' },
+  full: { title: NO_ENTRY_TITLE, text: 'navigator.guestroomfull.text' },
+  banned: { title: 'navigator.banned.title', text: 'navigator.banned.text' },
+  blocked: { title: 'navigator.blocked.title', text: 'navigator.blocked.text' },
+  denied: { title: NO_ENTRY_TITLE, text: 'navigator.doorbell.no.answer' },
+  kicked: { title: 'generic.alert.title', text: 'room.error.kicked' },
+  wrongPassword: { title: NO_ENTRY_TITLE, text: 'navigator.password.retryinfo' },
 };
 
 const STOPPED_ENTRIES: ReadonlySet<RoomRefusal> = new Set(['full', 'banned', 'blocked']);
 
-export const RefusalCard = (props: RefusalCardProps) => (
-  <Show
-    when={STOPPED_ENTRIES.has(props.refusal)}
-    fallback={
-      <ModalCard look="alert" {...REFUSAL_TEXTS[props.refusal]} onClose={props.onClose}>
-        {(close) => <PushButton onPress={close}>Close</PushButton>}
-      </ModalCard>
-    }
-  >
-    <NavigatorAlert {...REFUSAL_TEXTS[props.refusal]} onClose={props.onClose} />
-  </Show>
-);
+export const RefusalCard = (props: RefusalCardProps) => {
+  const readText = useWindowTexts();
+  const title = () => readText(REFUSAL_TEXTS[props.refusal].title);
+  const text = () => readText(REFUSAL_TEXTS[props.refusal].text);
+  return (
+    <Show
+      when={STOPPED_ENTRIES.has(props.refusal)}
+      fallback={
+        <ModalCard look="alert" title={title()} text={text()} onClose={props.onClose}>
+          {(close) => <PushButton onPress={close}>{readText('generic.close')}</PushButton>}
+        </ModalCard>
+      }
+    >
+      <NavigatorAlert title={title()} text={text()} onClose={props.onClose} />
+    </Show>
+  );
+};

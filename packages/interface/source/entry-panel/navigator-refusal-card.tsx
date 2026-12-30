@@ -2,6 +2,7 @@ import type { NavigatorRefusal } from '@volt/world';
 import { followSource } from '../follow-source.ts';
 import { NavigatorAlert } from '../navigator-alert/navigator-alert.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface NavigatorRefusalCardProps {
   readonly refusal: NavigatorRefusal;
@@ -10,18 +11,19 @@ interface NavigatorRefusalCardProps {
 
 export const NavigatorRefusalCard = (props: NavigatorRefusalCardProps) => {
   const { navigator, openClub, player } = props.navigation;
+  const readText = useWindowTexts();
   const mostRooms = followSource(navigator, ({ ownRoomLimit }) => ownRoomLimit?.most ?? 0);
   const isClubMember = followSource(player, (source) => source.isClubMember);
   const isRoomLimit = () => props.refusal === 'roomLimit';
   return (
     <NavigatorAlert
-      title={isRoomLimit() ? 'No room for more rooms' : 'Favorites full'}
+      title={readText(isRoomLimit() ? 'navigator.createroom.error' : 'navigator.favouritesfull.title')}
       text={
         isRoomLimit()
-          ? `You already have ${mostRooms()} rooms, the most you can have. Delete one first.`
-          : 'You already have the most favorites you can have. Remove one first.'
+          ? readText('navigator.createroom.limitreached', { limit: mostRooms() })
+          : readText('navigator.favouritesfull.body')
       }
-      offer={isRoomLimit() && !isClubMember() ? 'Club members can have more rooms.' : undefined}
+      offer={isRoomLimit() && !isClubMember() ? readText('navigator.createroom.vippromo') : undefined}
       onOpenOffer={openClub}
       onClose={navigator.forgetRefusal}
     />

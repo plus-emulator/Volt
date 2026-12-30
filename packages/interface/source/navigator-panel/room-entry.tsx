@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { findRowStyles } from './find-row-styles.ts';
 import { PlayerCount } from './player-count.tsx';
 
@@ -14,15 +15,16 @@ export interface RoomEntryProps {
   readonly controls: NavigatorControls;
 }
 
-const ACCESS_LABELS: Readonly<Record<RoomListing['access'], string>> = {
+const ACCESS_TEXTS: Readonly<Record<RoomListing['access'], string>> = {
   open: '',
-  doorbell: 'Doorbell',
-  password: 'Password',
-  hidden: 'Hidden',
+  doorbell: 'navigator.door.mode.closed',
+  password: 'navigator.door.mode.password',
+  hidden: 'navigator.door.mode.invisible',
 };
 
 export const RoomEntry = (props: RoomEntryProps) => {
   const { enterRoom, locatePicture } = props.controls;
+  const readText = useWindowTexts();
   const styles = () => findRowStyles(props.hasPicture);
   return (
     <button
@@ -44,10 +46,10 @@ export const RoomEntry = (props: RoomEntryProps) => {
       </span>
       <span class={styles()['name']}>{props.title}</span>
       <span class={styles()['owner']}>{props.listing.ownerName}</span>
-      <Show when={ACCESS_LABELS[props.listing.access]}>
-        {(label) => (
+      <Show when={ACCESS_TEXTS[props.listing.access]}>
+        {(key) => (
           <span class={styles()['access']}>
-            <ArtIcon name={props.listing.access} title={label()} />
+            <ArtIcon name={props.listing.access} title={readText(key())} />
           </span>
         )}
       </Show>
