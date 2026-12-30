@@ -39,6 +39,8 @@ export const PROFILE_TEXT_KEYS = [
   'extendedprofile.unblock_player.desc',
   'extendedprofile.unblock_player.title',
   'extendedprofile.username',
+  'group.clearfavourite',
+  'group.makefavourite',
   'help.tutorial.button.changename',
   'help.tutorial.name.available',
   'help.tutorial.name.input',

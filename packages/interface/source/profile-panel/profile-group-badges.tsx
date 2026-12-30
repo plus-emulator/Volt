@@ -3,6 +3,7 @@ import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-badges.module.css';
 
 interface ProfileGroupBadgesProps {
@@ -15,6 +16,7 @@ interface ProfileGroupBadgesProps {
 }
 
 export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
+  const readText = useWindowTexts();
   const changeFavourite = (groupId: number, isFavourite: boolean): void => {
     props.controls.commands.changeFavourite(groupId, isFavourite);
     props.onShow(groupId);
@@ -44,7 +46,7 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
               <button
                 class={styles['favourite']}
                 type="button"
-                aria-label={group().isFavourite ? 'No longer favourite' : 'Make favourite'}
+                aria-label={readText(group().isFavourite ? 'group.clearfavourite' : 'group.makefavourite')}
                 onClick={() => changeFavourite(group().id, !group().isFavourite)}
               >
                 <ArtIcon
