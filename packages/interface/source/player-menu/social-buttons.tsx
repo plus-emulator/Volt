@@ -1,8 +1,7 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
-import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
+import { ModerationCommands, SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
