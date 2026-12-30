@@ -36,7 +36,9 @@ Firefox fills a texture with zeros before the first upload that covers only part
 
 Decision 0039 kept the atlas texture between rooms, but a room change emptied its places, so the next room uploaded all its frames again. Now a room change keeps the places of the last room's frames. When the next room shows the same frame, it takes the old place and uploads nothing. Frames that the next room does not show lose their place at the change after it, so the atlas holds the frames of two rooms at most, as the art cache does. Their space stays used until the atlas is full; then it starts again at the same size with the frames the room shows, as before.
 
-The atlas no longer shrinks at a room change, because its pages hold kept frames. It still never passes 16 pages.
+The atlas never passes 16 pages. A room change keeps its size while it has at most 4 pages, because those pages hold kept frames. With more pages, it starts again at one page when the room that is left showed at most one page of pixels. One large room then holds 64 MB only until a small room is left: after a room of 281 different pieces and 60 avatars and two small rooms, the atlas went from 16 pages to 1 or 2, 4 to 8 MB. The rooms of the benchmark never pass 4 pages, so the rule never fires there. A middle room that shows more than one page of pixels keeps a large atlas until a small room follows it.
+
+Growing still holds the old and the new texture at once, up to 96 MB for a moment from 8 to 16 pages. Only copying on the graphics card keeps the places; growing in smaller steps lowers that moment by at most 16 MB and copies more often, so it stays.
 
 In the benchmark's room changes, a room shares about a quarter of its frame pixels with the room before: uploads fell from 1,389 kB to 1,060 kB per change. Frames from two rooms back are new objects in almost every case, because the art cache has decoded them again, so keeping more rooms would save almost nothing.
 

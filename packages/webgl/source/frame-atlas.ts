@@ -3,6 +3,7 @@ import { type PageArea, ShelfPacker } from './shelf-packer.ts';
 
 const PAGE_SIZE = 1024;
 const MAXIMUM_PAGES = 16;
+const MOST_PAGES_KEPT = 4;
 const BYTES_PER_PIXEL = 4;
 const MOST_PIXELS_PER_UPLOAD = 32_768;
 
@@ -101,6 +102,10 @@ export class FrameAtlas {
   }
 
   changeRoom(): void {
+    if (this.#pageCount > MOST_PAGES_KEPT && this.#isRoomSmall()) {
+      this.restart(1);
+      return;
+    }
     this.#lastRoomAreas = this.#areas;
     this.#areas = new Map();
   }
@@ -140,6 +145,12 @@ export class FrameAtlas {
     if (shelf) shelf.push([frame, area]);
     else this.#waitingShelves.set(shelfKey, [[frame, area]]);
     return area;
+  }
+
+  #isRoomSmall(): boolean {
+    let pixelCount = 0;
+    for (const { height, width } of this.#areas.keys()) pixelCount += width * height;
+    return pixelCount <= PAGE_SIZE * PAGE_SIZE;
   }
 
   #takeNeighbours(): readonly Placement[] {
