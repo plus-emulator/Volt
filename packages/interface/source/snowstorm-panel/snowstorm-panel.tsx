@@ -16,6 +16,7 @@ interface SnowstormPanelProps {
 }
 
 const SNOWSTORM_RULES: WindowRules = { size: [413, 530], place: 'center', margins: [36, 3, 3] };
+const MATCH_RANKING_RULES: WindowRules = { size: [437, 511], place: 'center', margins: [36, 3, 3] };
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
@@ -55,7 +56,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
         </div>
       </Panel>
       <Show when={isRankingOpen()}>
-        <Panel title="Leaderboard" onClose={() => setIsRankingOpen(false)}>
+        <Panel title="Leaderboard" rules={MATCH_RANKING_RULES} onClose={() => setIsRankingOpen(false)}>
           <div class={styles['ranking']}>
             <MatchRankingPage controls={props.controls} />
           </div>
