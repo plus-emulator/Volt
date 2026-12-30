@@ -17,7 +17,7 @@ interface QuestCompletedDialogProps {
 }
 
 const SHOW_DELAY = 2000;
-const DIALOG_RULES: WindowRules = { size: [426, 'auto'], margins: [33, 0, 3], dragArea: 'title' };
+const DIALOG_RULES: WindowRules = { size: [426, 'auto'], place: 'center', margins: [33, 0, 3], dragArea: 'title' };
 
 export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const text = useWindowTexts();
