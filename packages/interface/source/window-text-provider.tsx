@@ -12,6 +12,11 @@ interface WindowTextProviderProps {
 }
 
 export const WindowTextProvider = (props: WindowTextProviderProps) => {
-  const texts = createMemo(() => props.load(), { lazy: true });
+  let loading: Promise<WindowTexts> | undefined;
+  const loadAgainLater = (error: unknown): never => {
+    loading = undefined;
+    throw error;
+  };
+  const texts = createMemo(() => (loading ??= props.load().catch(loadAgainLater)), { lazy: true });
   return <LoadedTexts value={texts}>{props.children}</LoadedTexts>;
 };
