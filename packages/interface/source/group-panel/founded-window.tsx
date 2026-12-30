@@ -2,7 +2,7 @@ import { createMemo, For, Show } from 'solid-js';
 import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import styles from './founded-window.module.css';
 import type { TextReader } from '../window-texts.tsx';
@@ -33,7 +33,9 @@ export const FoundedWindow = (props: FoundedWindowProps) => {
           </For>
         </p>
         <img class={styles['picture']} src={props.controls.locateImage('guilds/group_welcome_info.png')} alt="" />
-        <PushButton onPress={props.controls.openGroup.forgetFounded}>{props.word('group.created.ok')}</PushButton>
+        <LookButton look="thick" onPress={props.controls.openGroup.forgetFounded}>
+          {props.word('group.created.ok')}
+        </LookButton>
       </div>
     </Panel>
   );

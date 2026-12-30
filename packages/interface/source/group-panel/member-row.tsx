@@ -2,7 +2,7 @@ import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
-import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
+import { PlayerFace } from '../player-face/player-face.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
@@ -28,13 +28,11 @@ export const MemberRow = (props: MemberRowProps) => {
         onClick={() => props.onOpenProfile(props.member.accountId)}
       >
         <span class={styles['face']}>
-          <Show when={props.member.figure}>
-            {(figure) => <SpeakerFace speaker={{ figure: figure(), kind: 'player' }} />}
-          </Show>
+          <Show when={props.member.figure}>{(figure) => <PlayerFace figure={figure()} />}</Show>
         </span>
         <b class={styles['name']}>{props.member.name}</b>
       </button>
-      <MemberActions ownRole={props.details.role} {...props} />
+      <MemberActions {...props} />
       <Show when={removal()}>
         {(asked) => (
           <ConfirmationCard

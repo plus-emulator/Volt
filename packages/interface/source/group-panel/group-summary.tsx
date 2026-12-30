@@ -34,15 +34,18 @@ export const GroupSummary = (props: GroupSummaryProps) => {
         </Show>
         <div class={styles['buttons']}>
           <Show when={props.details.roomId > 0}>
-            <PushButton isMainAction onPress={() => props.onEnterRoom(props.details.roomId)}>
-              Go to homeroom
-            </PushButton>
+            <span class={styles['visit']}>
+              <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>
+                {word('groups.detail.homeroom')}
+              </PushButton>
+            </span>
           </Show>
           <Show when={props.details.canInvite}>
-            <PushButton onPress={() => props.onOpenInvitation()}>Invite friends</PushButton>
+            <PushButton onPress={() => props.onOpenInvitation()}>{word('groups.invite_friends.title')}</PushButton>
           </Show>
           <JoinButton
             details={props.details}
+            word={word}
             onJoin={props.controls.commands.join}
             locateImage={props.controls.locateImage}
           />

@@ -1,5 +1,6 @@
 import type { GroupRole, MemberFilter } from '@volt/world';
 import type { SelectOption } from '../select-field/select-field.tsx';
+import { canManageMembers } from './find-member-task.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 export const listMemberFilters = (role: GroupRole, word: TextReader): readonly SelectOption<MemberFilter>[] => {
@@ -7,10 +8,10 @@ export const listMemberFilters = (role: GroupRole, word: TextReader): readonly S
     { value: 'everyone', title: word('group.members.search.all') },
     { value: 'administrators', title: word('group.members.search.admins') },
   ];
-  if (role !== 'owner' && role !== 'administrator') return everyone;
+  if (!canManageMembers(role)) return everyone;
   return [
     ...everyone,
     { value: 'requested', title: word('group.members.search.pending') },
-    { value: 'invited', title: 'Show invited players' },
+    { value: 'invited', title: word('group.members.search.invited') },
   ];
 };

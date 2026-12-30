@@ -9,6 +9,11 @@
     --group-line: #cdd1ca;
     --group-pending: #397a91;
     --group-card: #f6f6f0;
+    --group-visit: #478c27;
+    --art-button-off: var(--art-group-button-off);
+    --button-off-fill: none;
+    --button-off-text: rgb(0 0 0 / 50%);
+    --button-off-opacity: 1;
 
     display: flex;
     flex-direction: column;

@@ -1,10 +1,12 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
+  readonly word: TextReader;
   readonly onJoin: GroupControls['commands']['join'];
   readonly locateImage: GroupControls['locateImage'];
 }
@@ -27,19 +29,19 @@ export const JoinButton = (props: JoinButtonProps) => {
       <Match when={props.details.access === 'open'}>
         <PushButton onPress={join}>
           <TypeIcon {...props} />
-          Join Group
+          {props.word('group.join')}
         </PushButton>
       </Match>
       <Match when={props.details.access === 'request'}>
         <PushButton onPress={join}>
           <TypeIcon {...props} />
-          Request membership
+          {props.word('groups.detail.request')}
         </PushButton>
       </Match>
       <Match when={props.details.access === 'closed'}>
         <PushButton isDisabled onPress={join}>
           <TypeIcon {...props} />
-          Group closed
+          {props.word('groups.detail.closed')}
         </PushButton>
       </Match>
     </Switch>

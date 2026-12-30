@@ -87,7 +87,7 @@
     & > span {
       position: absolute;
       inset-inline-start: 1.375rem;
-      line-height: 0.9375rem;
+      line-height: 0.8375rem;
     }
 
     & > b {
@@ -96,7 +96,7 @@
     }
 
     & > span {
-      inset-block-start: 1rem;
+      inset-block-start: 1.0625rem;
       inline-size: 8rem;
     }
 
@@ -110,19 +110,24 @@
   .invitations > label,
   .rights > label {
     position: absolute;
-    inset-block-start: 0.5625rem;
+    inset-block-start: 0.6875rem;
     inset-inline-start: 0.5625rem;
     inline-size: 9.5rem;
     align-items: start;
-    gap: 0.25rem;
+    gap: 0.4375rem;
+    line-height: 0.8375rem;
+
+    & > input {
+      margin-block-start: -0.125rem;
+    }
   }
 
   .help {
     position: absolute;
-    inset-block-start: 1.875rem;
+    inset-block-start: 1.9375rem;
     inset-inline-start: 0.6875rem;
     inline-size: 9.25rem;
     margin: 0;
-    line-height: 0.9375rem;
+    line-height: 0.8375rem;
   }
 }

@@ -21,17 +21,22 @@ export const GroupOverview = (props: GroupOverviewProps) => {
       <div class={styles['cards']}>
         <GroupCard
           icon="group-list-joined"
-          title="Members"
+          title={props.word('groups.detail.members')}
           note={props.word('groups.members', { count: props.details.memberCount })}
+          isDisabled={false}
           onOpen={() => props.onOpenMembers()}
         />
-        <Show when={props.details.hasForum}>
-          <GroupCard icon="group-list-forums" title="Forum" note="Discussions" onOpen={openForum} />
-        </Show>
+        <GroupCard
+          icon="group-list-forums"
+          title={props.word('groups.detail.forum')}
+          note={props.word('groups.detail.discussions')}
+          isDisabled={!props.details.hasForum}
+          onOpen={openForum}
+        />
       </div>
       <Show when={canManage() && props.details.requestCount > 0}>
         <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers()}>
-          {props.word('group.pendingmembercount', { amount: String(props.details.requestCount) })}
+          {props.word('groups.detail.pending', { count: props.details.requestCount })}
         </button>
       </Show>
       <GroupFooter {...props} word={props.word} />

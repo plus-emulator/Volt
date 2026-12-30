@@ -1,4 +1,5 @@
 import type { MemberPage } from '@volt/world';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -30,13 +31,11 @@ export const MemberPager = (props: MemberPagerProps) => {
   };
   return (
     <div class={styles['pager']}>
-      <PushButton
-        label="Previous page"
-        isDisabled={props.page.pageNumber === 0}
-        onPress={() => props.onTurn(props.page.pageNumber - 1)}
-      >
-        <ArtIcon name="group-page-previous" title="‹" />
-      </PushButton>
+      <Show when={props.page.pageNumber > 0}>
+        <PushButton label="Previous page" onPress={() => props.onTurn(props.page.pageNumber - 1)}>
+          <ArtIcon name="group-page-previous" title="‹" />
+        </PushButton>
+      </Show>
       <span class={styles['pageWords']}>
         {pageWords().before}
         <TextField
@@ -51,13 +50,11 @@ export const MemberPager = (props: MemberPagerProps) => {
         />
         {pageWords().after}
       </span>
-      <PushButton
-        label="Next page"
-        isDisabled={props.page.pageNumber + 1 >= props.page.pageCount}
-        onPress={() => props.onTurn(props.page.pageNumber + 1)}
-      >
-        <ArtIcon name="group-page-next" title="›" />
-      </PushButton>
+      <Show when={props.page.pageNumber + 1 < props.page.pageCount}>
+        <PushButton label="Next page" onPress={() => props.onTurn(props.page.pageNumber + 1)}>
+          <ArtIcon name="group-page-next" title="›" />
+        </PushButton>
+      </Show>
     </div>
   );
 };

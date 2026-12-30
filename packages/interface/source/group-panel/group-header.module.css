@@ -1,5 +1,6 @@
 @layer components {
   .header {
+    position: relative;
     display: flex;
     flex: none;
     align-items: start;
@@ -8,8 +9,19 @@
     padding: 0.5rem 0.5rem 0 0.625rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
-    background-image: var(--icon-group-page-pattern);
     color: var(--group-heading-text);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      background: var(--icon-group-page-pattern);
+      opacity: 0.4;
+      content: "";
+    }
+
+    & > * {
+      position: relative;
+    }
   }
 
   .badge {
@@ -24,8 +36,7 @@
     flex: 1;
     grid-template-rows: minmax(1.625rem, auto) minmax(2rem, auto) minmax(1.0625rem, auto);
     min-inline-size: 0;
-    margin-block-start: 0.1875rem;
-    margin-inline-end: 0.125rem;
+    margin-block-start: 0.25rem;
     overflow-wrap: anywhere;
   }
 
@@ -42,7 +53,7 @@
     align-self: start;
     gap: 0.25rem;
     min-block-size: 1.125rem;
-    padding-block-start: 0.3125rem;
+    padding-block-start: 0.375rem;
   }
 
   .decorate {
@@ -51,6 +62,10 @@
   }
 
   .created {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.1875rem;
+    margin-block-start: -0.0625rem;
     font-size: 0.6875rem;
     line-height: 1.0625rem;
   }
