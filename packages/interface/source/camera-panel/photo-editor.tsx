@@ -1,54 +1,116 @@
-import type { CameraPhoto } from '@volt/world';
+import { type CameraPhoto, PHOTO_SIZE, type PrintOrder } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './camera-panel.module.css';
-import { createPhotoEdit } from './create-photo-edit.ts';
-import { EditorTable } from './editor-table.tsx';
-import { followCameraNotice } from './follow-camera-notice.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { CameraAlert } from './camera-alert.tsx';
+import { createPhotoEdit, type PhotoEdit } from './create-photo-edit.ts';
+import { DevelopedPhoto } from './developed-photo.tsx';
+import { EffectBrowser } from './effect-browser.tsx';
 import { loadPicture } from './load-picture.ts';
+import { PhotoAction } from './photo-action.tsx';
+import styles from './photo-editor.module.css';
+import { savePhoto } from './save-photo.ts';
+import { StrengthSlider } from './strength-slider.tsx';
 
 interface PhotoEditorProps {
   readonly shot: CameraPhoto;
   readonly controls: CameraControls;
-  readonly onBack: () => void;
+  readonly onOrder: (order: PrintOrder) => void;
+  readonly onCancel: () => void;
+  readonly onClose: () => void;
 }
 
+interface PhotoTableProps {
+  readonly photo: HTMLImageElement;
+  readonly edit: PhotoEdit;
+}
+
+const EDITOR_RULES: WindowRules = { size: [586, 517], place: 'center' };
+
+const PhotoTable = (props: PhotoTableProps) => {
+  const readText = useWindowTexts();
+  const adjustable = () => {
+    const layer = props.edit.chosen();
+    return layer?.effect.kind === 'frame' ? undefined : layer;
+  };
+  const save = (): void =>
+    savePhoto({ photo: props.photo, layers: props.edit.layers(), isZoomed: props.edit.isZoomed() });
+  return (
+    <>
+      <div class={styles['photo']}>
+        <DevelopedPhoto
+          photo={props.photo}
+          layers={props.edit.layers()}
+          isZoomed={props.edit.isZoomed()}
+          size={PHOTO_SIZE}
+        />
+        <Show when={adjustable()}>
+          {(layer) => <StrengthSlider layer={layer()} onChange={props.edit.changeStrength} />}
+        </Show>
+      </div>
+      <div class={styles['tools']}>
+        <button type="button" onClick={save}>
+          <ArtIcon name="photo-save" title="" />
+          <span>{readText('floor.plan.editor.save')}</span>
+        </button>
+        <button type="button" aria-pressed={props.edit.isZoomed() ? 'true' : 'false'} onClick={props.edit.toggleZoom}>
+          <ArtIcon name="photo-zoom" title="" />
+          <span>{readText('room.zoom.button.text')}</span>
+        </button>
+      </div>
+    </>
+  );
+};
+
 export const PhotoEditor = (props: PhotoEditorProps) => {
-  const { camera, commands } = props.controls;
+  const readText = useWindowTexts();
   const edit = createPhotoEdit();
   const photo = createMemo(() => loadPicture(props.shot.path));
-  const isBusy = followSource(camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
-  const notice = followCameraNotice(camera);
-  const discard = (): void => {
-    commands.discardShot(props.shot.id);
-    props.onBack();
-  };
-  const finish = (): void =>
-    commands.orderPrint({
+  const isBusy = followSource(props.controls.camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
+  const order = (): void =>
+    props.onOrder({
       shotId: props.shot.id,
       effects: edit.layers().map(({ effect, strength }) => ({ name: effect.name, strength })),
       isZoomed: edit.isZoomed(),
     });
   return (
-    <div class={styles['page']}>
-      <Loading fallback={<p>Loading your photo…</p>}>
-        <Show when={photo()} keyed fallback={<p>The hotel no longer has this picture.</p>}>
-          {(picture) => <EditorTable photo={picture} edit={edit} controls={props.controls} />}
+    <Panel
+      title={readText('camera.editor.button.text')}
+      frame="gray"
+      rules={EDITOR_RULES}
+      onHelp={props.controls.openHelp}
+      onClose={props.onClose}
+    >
+      <div class={styles['editor']}>
+        <Loading>
+          <Show when={photo()} keyed fallback={<p>The hotel no longer has this picture.</p>}>
+            {(picture) => (
+              <>
+                <EffectBrowser controls={props.controls} photo={picture} edit={edit} />
+                <PhotoTable photo={picture} edit={edit} />
+              </>
+            )}
+          </Show>
+        </Loading>
+        <div class={styles['commands']}>
+          <PushButton onPress={props.onCancel}>{readText('catalog.purchase_confirmation.cancel')}</PushButton>
+          <PhotoAction isDisabled={isBusy()} onPress={order}>
+            {readText('camera.preview.button.text')}
+          </PhotoAction>
+        </div>
+        <Show when={edit.isCrowded()}>
+          <CameraAlert
+            title={readText('generic.alert.title')}
+            text="A photo holds 8 effects."
+            onClose={edit.forgetCrowding}
+          />
         </Show>
-      </Loading>
-      <output>{notice() || (edit.isFull() ? 'A photo holds 8 effects.' : '')}</output>
-      <ButtonRow>
-        <PushButton onPress={props.onBack}>Back</PushButton>
-        <PushButton isDisabled={isBusy()} onPress={discard}>
-          Delete photo
-        </PushButton>
-        <PushButton isMainAction isDisabled={isBusy()} onPress={finish}>
-          Finish photo
-        </PushButton>
-      </ButtonRow>
-    </div>
+      </div>
+    </Panel>
   );
 };

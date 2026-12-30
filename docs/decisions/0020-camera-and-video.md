@@ -7,6 +7,9 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - The viewfinder is a hole in the panel. The room behind it is the real one, so an open camera copies nothing and draws nothing.
 - The viewpoint counts from the corner of the first tile. Volt counts from the middle of the room, but both name the same pixels. The hotel accepts views of 320 to 2048 pixels, so a larger or smaller canvas moves the view and keeps the frame.
 - Effects show in the browser before the hotel applies them. The player pays only for the finished print from the hotel, which is what the poster shows.
+- The camera has five places, as the official client does. PlusEMU also keeps five photos for a player and refuses a sixth. A photo that replaces another one therefore first removes the old one, and the old one stays lost when the hotel refuses the new one.
+- The official window shows a link to a published photo on the hotel's website. We leave the link out. PlusEMU sends the photo's number but no address, and no hotel setting names one.
+- The official texts have no words for a refused photo, for too many effects and for a room without photos. Those three messages are our own.
 - The hotel does not answer a photo request in some cases, so the client stops waiting after 30 seconds.
 - The hotel refuses a poster with an ordinary alert. The camera treats any alert as a refusal while it waits for a poster.
 - `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.

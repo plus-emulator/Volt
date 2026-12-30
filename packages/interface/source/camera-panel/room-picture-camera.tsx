@@ -1,17 +1,19 @@
 import { ROOM_PICTURE_SIZE } from '@volt/world';
 import { onSettled, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
-import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './camera-panel.module.css';
-import { followCameraNotice } from './follow-camera-notice.ts';
+import { CameraAlert } from './camera-alert.tsx';
+import styles from './room-picture-camera.module.css';
 import { followRoomPictureCapture } from './follow-room-picture-capture.ts';
 
 const THUMBNAIL_CAMERA_RULES: WindowRules = { size: [148, 217] };
+
+const LIMIT_REACHED = 'You took too many pictures. Wait a moment before the next one.';
+const NOT_SAVED = 'The hotel did not save this picture.';
 
 interface RoomPictureCameraProps {
   readonly controls: CameraControls;
@@ -24,7 +26,6 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
   const { camera, viewfinder } = props.controls;
   let frame: HTMLElement | undefined;
   const capture = followRoomPictureCapture(camera, () => props.onClose());
-  const notice = followCameraNotice(camera);
   const frameSize = () => `${ROOM_PICTURE_SIZE * viewfinder.pixelSize()}px`;
   const save = (): void => {
     if (!frame) return;
@@ -55,14 +56,11 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
           </PushButton>
         </div>
         <Show when={capture.isRefused()}>
-          <ModalCard
-            look="alert"
+          <CameraAlert
             title={readText('navigator.thumbnail.camera.title')}
-            text={notice()}
+            text={capture.isLimitReached() ? LIMIT_REACHED : NOT_SAVED}
             onClose={capture.forgetRefusal}
-          >
-            {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
-          </ModalCard>
+          />
         </Show>
       </div>
     </Panel>

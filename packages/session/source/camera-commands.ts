@@ -43,8 +43,11 @@ export class CameraCommands {
     this.#send(encodeOpenCamera({ viewpoint: JSON.stringify(writeViewport(viewpoint, PHOTO_SIZE)) }));
   }
 
-  takeShot(viewpoint: Viewpoint): void {
-    const request = this.#writeRequest('shot', { action: 'capture', viewport: writeViewport(viewpoint, PHOTO_SIZE) });
+  takeShot(viewpoint: Viewpoint, position: number): void {
+    const replaced = this.#camera.shots[position];
+    if (replaced) this.discardShot(replaced.id);
+    const viewport = writeViewport(viewpoint, PHOTO_SIZE);
+    const request = this.#writeRequest('shot', { action: 'capture', viewport }, position);
     this.#send(encodeRequestPhoto({ details: request }));
   }
 
@@ -69,9 +72,9 @@ export class CameraCommands {
 
   readonly publish = (printId: string): void => this.#send(encodePublishPrint({ printId }));
 
-  #writeRequest(request: PhotoRequest, details: object): string {
+  #writeRequest(request: PhotoRequest, details: object, position?: number): string {
     const requestId = crypto.randomUUID();
-    this.#camera.awaitReply(request, requestId);
+    this.#camera.awaitReply(request, requestId, position);
     setTimeout(() => this.#camera.stopAwaiting(requestId), REPLY_TIMEOUT_MILLISECONDS);
     return JSON.stringify({ v: REQUEST_VERSION, requestId, ...details });
   }

@@ -46,8 +46,8 @@ export {
 export * from './avatar-permissions.ts';
 export { BlockList } from './block-list.ts';
 export { ChatHistory, type PastSpeech, type RoomEntry } from './chat-history.ts';
-export { Camera, MOST_SHOTS, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';
-export type { CameraPhoto, PhotoReply, PhotoRequest, PrintOrder, Viewpoint } from './camera.ts';
+export { Camera, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';
+export type { CameraPhoto, CameraPrices, PhotoReply, PhotoRequest, PrintOrder, ShotRoll, Viewpoint } from './camera.ts';
 export { Club, type ClubGift, type ClubOffer, type Membership, type Payday } from './club.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';

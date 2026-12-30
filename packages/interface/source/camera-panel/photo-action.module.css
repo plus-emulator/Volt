@@ -1,0 +1,14 @@
+@layer components {
+  .action {
+    --art-main-button: var(--art-photo-action);
+    --art-main-button-hovered: var(--art-photo-action-hovered);
+    --art-main-button-pressed: var(--art-photo-action-pressed);
+    --art-main-button-off: var(--art-photo-action-off);
+
+    display: grid;
+
+    & > button {
+      padding-block-end: 0.125rem;
+    }
+  }
+}

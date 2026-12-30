@@ -22,7 +22,7 @@ export type PhotoEffect = ColorEffect | OverlayEffect;
 export interface Viewfinder {
   readonly pixelSize: () => number;
   readonly open: (frame: Element) => void;
-  readonly takeShot: (frame: Element) => void;
+  readonly takeShot: (frame: Element, position: number) => void;
   readonly saveRoomPicture: (frame: Element) => void;
 }
 
@@ -41,4 +41,6 @@ export interface CameraControls {
   readonly requestAchievements: () => void;
   readonly loadPhotoEffects: () => Promise<readonly PhotoEffect[]>;
   readonly locateImage: (path: string) => string;
+  readonly openHelp: (() => void) | undefined;
+  readonly openInventory: () => void;
 }

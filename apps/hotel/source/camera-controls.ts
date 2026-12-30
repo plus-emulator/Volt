@@ -18,7 +18,7 @@ export const createCameraControls = (
         stage.zoom.show(PLAIN_ZOOM_LEVEL);
         commands.open(stage.canvas.locateViewpoint(frame));
       },
-      takeShot: (frame) => commands.takeShot(stage.canvas.locateViewpoint(frame)),
+      takeShot: (frame, position) => commands.takeShot(stage.canvas.locateViewpoint(frame), position),
       saveRoomPicture: (frame) => commands.saveRoomPicture(stage.canvas.locateViewpoint(frame)),
     },
     commands,
@@ -28,5 +28,7 @@ export const createCameraControls = (
       return readPhotoEffects(text);
     }),
     locateImage,
+    openHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/camera') : undefined,
+    openInventory: () => stage.openPanel('inventory'),
   };
 };

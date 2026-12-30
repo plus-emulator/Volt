@@ -37,6 +37,7 @@ export interface PhotoReply {
 
 export type CameraChange =
   | { readonly kind: 'described' }
+  | { readonly kind: 'shotTaken' }
   | { readonly kind: 'refused'; readonly request: PhotoRequest; readonly isLimitReached: boolean }
   | { readonly kind: 'roomPictureSaved' }
   | { readonly kind: 'posterBought' }
@@ -46,14 +47,18 @@ export type CameraChange =
 
 export const PHOTO_SIZE = 320;
 export const ROOM_PICTURE_SIZE = 110;
-export const MOST_SHOTS = 5;
+const MOST_SHOTS = 5;
+
+export type ShotRoll = readonly (CameraPhoto | undefined)[];
+
+const EMPTY_ROLL: ShotRoll = Array.from({ length: MOST_SHOTS }, () => undefined);
 
 export class Camera extends Subscribable<[CameraChange]> {
   #prices: CameraPrices | undefined;
-  #shots: readonly CameraPhoto[] = [];
+  #shots: ShotRoll = EMPTY_ROLL;
   #print: CameraPhoto | undefined;
   #isBlocked = false;
-  #awaited: { readonly request: PhotoRequest; readonly id: string } | undefined;
+  #awaited: { readonly request: PhotoRequest; readonly id: string; readonly position: number } | undefined;
 
   constructor(room: Room) {
     super();
@@ -66,7 +71,7 @@ export class Camera extends Subscribable<[CameraChange]> {
     return this.#prices;
   }
 
-  get shots(): readonly CameraPhoto[] {
+  get shots(): ShotRoll {
     return this.#shots;
   }
 
@@ -92,8 +97,8 @@ export class Camera extends Subscribable<[CameraChange]> {
     this.announce({ kind: 'described' });
   }
 
-  awaitReply(request: PhotoRequest, id: string): void {
-    this.#awaited = { request, id };
+  awaitReply(request: PhotoRequest, id: string, position = 0): void {
+    this.#awaited = { request, id, position };
     this.announce({ kind: 'described' });
   }
 
@@ -107,11 +112,15 @@ export class Camera extends Subscribable<[CameraChange]> {
       this.refuse();
       return;
     }
-    const { request } = this.#awaited;
+    const { position, request } = this.#awaited;
     this.#awaited = undefined;
-    if (request === 'print') this.#print = print;
-    else this.#shots = [...this.#shots, { id: shotId, path: print.path }];
-    this.announce({ kind: 'described' });
+    if (request === 'print') {
+      this.#print = print;
+      this.announce({ kind: 'described' });
+      return;
+    }
+    this.#shots = this.#shots.with(position, { id: shotId, path: print.path });
+    this.announce({ kind: 'shotTaken' });
   }
 
   saveRoomPicture(): void {
@@ -127,7 +136,7 @@ export class Camera extends Subscribable<[CameraChange]> {
   }
 
   discardShot(shotId: string): void {
-    this.#shots = this.#shots.filter(({ id }) => id !== shotId);
+    this.#shots = this.#shots.map((shot) => (shot?.id === shotId ? undefined : shot));
     this.announce({ kind: 'described' });
   }
 
@@ -149,7 +158,7 @@ export class Camera extends Subscribable<[CameraChange]> {
   }
 
   #empty(): void {
-    this.#shots = [];
+    this.#shots = EMPTY_ROLL;
     this.#print = undefined;
     this.#awaited = undefined;
     this.#isBlocked = false;

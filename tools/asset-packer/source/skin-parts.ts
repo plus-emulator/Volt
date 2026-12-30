@@ -57,7 +57,7 @@ const BUTTON_STATES = [
   { suffix: '-off', x: 69 },
 ] as const;
 
-const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly SkinPart[] =>
+export const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly SkinPart[] =>
   BUTTON_STATES.map(({ suffix, x }) => ({
     name: `${name}${suffix}`,
     sheet: PLAIN_SHEET,

@@ -1,12 +1,13 @@
 import type { CameraPhoto } from '@volt/world';
-import { createSignal, onSettled, Show } from 'solid-js';
+import { createSignal, Match, onSettled, Switch } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import { Panel } from '../panel/panel.tsx';
-import { AimPage } from './aim-page.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { AimWindow } from './aim-window.tsx';
+import { CameraAlert } from './camera-alert.tsx';
+import { PhotoCheckout } from './photo-checkout.tsx';
 import { PhotoEditor } from './photo-editor.tsx';
-import { PrintPage } from './print-page.tsx';
 
 interface CameraPanelProps {
   readonly controls: CameraControls;
@@ -15,36 +16,49 @@ interface CameraPanelProps {
 
 export const CameraPanel = (props: CameraPanelProps) => {
   loadPanelArt('camera');
-  const { camera, progress, requestAchievements } = props.controls;
-  const [shot, setShot] = createSignal<CameraPhoto | undefined>();
-  const print = followSource(camera, (source) => source.print);
-  const editShot = (chosen: CameraPhoto): void => {
+  const readText = useWindowTexts();
+  const { camera, commands, progress, requestAchievements } = props.controls;
+  const isBlocked = followSource(camera, (source) => source.isBlocked);
+  const [shot, setShot] = createSignal<CameraPhoto>();
+  const [isBuying, setIsBuying] = createSignal(false);
+  const edit = (chosen: CameraPhoto): void => {
     camera.putPrintAway();
     setShot(chosen);
   };
+  const aimAgain = (): void => {
+    setIsBuying(false);
+    setShot(undefined);
+  };
   onSettled(() => {
+    commands.requestPrices();
     if (!progress.achievements) requestAchievements();
   });
   return (
-    <Panel
-      title="Camera"
-      frame="gray"
-      isSeeThrough={!shot()}
-      rules={{ place: 'center', dragArea: shot() && print() ? 'window' : 'title' }}
-      onClose={props.onClose}
-    >
-      <Show when={shot()} keyed fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}>
+    <Switch fallback={<AimWindow controls={props.controls} onEdit={edit} onClose={props.onClose} />}>
+      <Match when={isBlocked()}>
+        <CameraAlert
+          title={readText('camera.interface.title')}
+          text="Nobody can take photos in this room."
+          onClose={props.onClose}
+        />
+      </Match>
+      <Match when={isBuying()}>
+        <PhotoCheckout controls={props.controls} onClose={aimAgain} />
+      </Match>
+      <Match when={shot()} keyed>
         {(chosen) => (
-          <>
-            <div hidden={print() !== undefined}>
-              <PhotoEditor shot={chosen} controls={props.controls} onBack={() => setShot(undefined)} />
-            </div>
-            <Show when={print()} keyed>
-              {(finished) => <PrintPage print={finished} controls={props.controls} />}
-            </Show>
-          </>
+          <PhotoEditor
+            shot={chosen}
+            controls={props.controls}
+            onOrder={(order) => {
+              commands.orderPrint(order);
+              setIsBuying(true);
+            }}
+            onCancel={aimAgain}
+            onClose={props.onClose}
+          />
         )}
-      </Show>
-    </Panel>
+      </Match>
+    </Switch>
   );
 };

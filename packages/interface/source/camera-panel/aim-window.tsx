@@ -1,0 +1,65 @@
+import type { CameraPhoto } from '@volt/world';
+import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { CameraControls } from '../camera-controls.ts';
+import { followSource } from '../follow-source.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { AimAlert } from './aim-alert.tsx';
+import { AimView } from './aim-view.tsx';
+import styles from './aim-window.module.css';
+import { createShotChoice } from './create-shot-choice.ts';
+import { ShotRoll } from './shot-roll.tsx';
+
+interface AimWindowProps {
+  readonly controls: CameraControls;
+  readonly onEdit: (shot: CameraPhoto) => void;
+  readonly onClose: () => void;
+}
+
+const AIM_RULES: WindowRules = { place: 'center' };
+
+export const AimWindow = (props: AimWindowProps) => {
+  const readText = useWindowTexts();
+  const { camera, commands, openHelp, viewfinder } = props.controls;
+  let frame: HTMLElement | undefined;
+  const isBusy = followSource(camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
+  const choice = createShotChoice(camera, commands.discardShot);
+  const pressShutter = (): void => {
+    if (choice.viewed()) choice.stopViewing();
+    else if (frame) viewfinder.takeShot(frame, choice.position());
+  };
+  const holdFrame = (element: HTMLElement): void => {
+    frame = element;
+  };
+  return (
+    <Panel
+      title={readText('camera.interface.title')}
+      frame="gray"
+      isSeeThrough
+      rules={AIM_RULES}
+      onHelp={openHelp}
+      onClose={props.onClose}
+    >
+      <div class={styles['aim']} style={{ '--pixel-size': viewfinder.pixelSize() }}>
+        <Show when={choice.shots().some(Boolean)}>
+          <ShotRoll choice={choice} />
+        </Show>
+        <div class={styles['body']} data-aiming={choice.viewed() ? undefined : ''}>
+          <AimView
+            controls={props.controls}
+            shot={choice.viewed()}
+            isBusy={isBusy()}
+            onFrame={holdFrame}
+            onEdit={props.onEdit}
+          />
+          <button class={styles['shutter']} type="button" disabled={isBusy()} onClick={pressShutter}>
+            <ArtIcon name="shutter" title={readText('camera.take.photo.button.tooltip')} />
+          </button>
+        </div>
+        <AimAlert notice={choice.notice()} onClose={choice.forgetNotice} />
+      </div>
+    </Panel>
+  );
+};

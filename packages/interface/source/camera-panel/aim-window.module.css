@@ -1,0 +1,174 @@
+@layer components {
+  .aim {
+    --unit: calc(1px * var(--pixel-size));
+
+    position: relative;
+    inline-size: calc(340 * var(--unit));
+    block-size: calc(536 * var(--unit));
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  :where(section):has(> .aim) {
+    --bar-side: 6px;
+  }
+
+  .body {
+    position: relative;
+    block-size: calc(462 * var(--unit));
+    background: var(--icon-camera-body) 0 0 / 100% 100% no-repeat;
+
+    &[data-aiming]::after {
+      position: absolute;
+      inset: calc(38 * var(--unit)) auto auto calc(10 * var(--unit));
+      inline-size: calc(318 * var(--unit));
+      block-size: calc(318 * var(--unit));
+      background: var(--icon-viewfinder) center / 100% no-repeat;
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  .view {
+    position: absolute;
+    inset-block-start: calc(36 * var(--unit));
+    inset-inline-start: calc(9 * var(--unit));
+    z-index: -1;
+    display: grid;
+    inline-size: calc(320 * var(--unit));
+    block-size: calc(320 * var(--unit));
+    overflow: hidden;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .flash {
+    background: #fff;
+    animation: fade-flash 350ms linear forwards;
+  }
+
+  @keyframes fade-flash {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .viewed {
+    position: relative;
+    background: #d2d2d2;
+
+    & > img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .edit {
+    position: absolute;
+    inset: calc(262 * var(--unit)) 0 0 calc(2 * var(--unit));
+    display: grid;
+    align-items: start;
+    justify-content: center;
+    padding: calc(10 * var(--unit)) 0 0 var(--unit);
+    background: rgb(0 0 0 / 50%);
+
+    & > span {
+      display: grid;
+      block-size: max(2.5rem, var(--size-control));
+    }
+  }
+
+  .shutter {
+    position: absolute;
+    inset-block-start: calc(363 * var(--unit));
+    inset-inline-start: calc(123 * var(--unit));
+    display: grid;
+    place-items: center;
+    inline-size: calc(94 * var(--unit));
+    block-size: calc(94 * var(--unit));
+    border-radius: 50%;
+    background: var(--icon-shutter, var(--color-alert));
+
+    & > * {
+      inline-size: 100%;
+    }
+
+    &:hover {
+      --icon-shutter: var(--icon-shutter-hovered);
+    }
+
+    &:active {
+      --icon-shutter: var(--icon-shutter-pressed);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .roll {
+    position: absolute;
+    inset-block-start: calc(453 * var(--unit));
+    inset-inline-start: calc(6 * var(--unit));
+    z-index: -1;
+    display: flex;
+    gap: calc(6 * var(--unit));
+    box-sizing: border-box;
+    inline-size: calc(328 * var(--unit));
+    block-size: calc(82 * var(--unit));
+    margin: 0;
+    padding: calc(15 * var(--unit)) calc(7 * var(--unit)) 0;
+    border: 0 solid;
+    border-image: var(--art-shot-roll);
+    list-style: none;
+  }
+
+  .place {
+    position: relative;
+    inline-size: calc(58 * var(--unit));
+    block-size: calc(58 * var(--unit));
+
+    &[data-chosen]::after {
+      position: absolute;
+      inset: calc(-3 * var(--unit)) calc(-3 * var(--unit)) calc(-1 * var(--unit)) calc(-1 * var(--unit));
+      background: var(--icon-chosen-shot) 0 0 / 100% 100% no-repeat;
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  .shot {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--unit);
+    background: #d2d2d2 content-box;
+    box-shadow: inset 0 0 0 var(--unit) #000;
+
+    & > img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .delete {
+    position: absolute;
+    inset: calc(-3 * var(--unit)) calc(-3 * var(--unit)) auto auto;
+    z-index: 1;
+    inline-size: calc(19 * var(--unit));
+    block-size: calc(21 * var(--unit));
+    background: var(--icon-photo-delete) 0 0 / 100% 100% no-repeat;
+
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: -0.8125rem;
+        content: "";
+      }
+    }
+  }
+}

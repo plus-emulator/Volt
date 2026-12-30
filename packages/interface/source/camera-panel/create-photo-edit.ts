@@ -4,12 +4,14 @@ import { isFrame, type PhotoLayer } from './develop-photo.ts';
 export interface PhotoEdit {
   readonly layers: Accessor<readonly PhotoLayer[]>;
   readonly chosen: Accessor<PhotoLayer | undefined>;
-  readonly isFull: Accessor<boolean>;
+  readonly isCrowded: Accessor<boolean>;
   readonly isZoomed: Accessor<boolean>;
-  readonly changeZoom: (isZoomed: boolean) => void;
+  readonly toggleZoom: () => void;
   readonly choose: (layer: PhotoLayer) => void;
+  readonly stopChoosing: () => void;
   readonly changeStrength: (strength: number) => void;
-  readonly remove: () => void;
+  readonly remove: (name: string) => void;
+  readonly forgetCrowding: () => void;
 }
 
 const MOST_LAYERS = 8;
@@ -21,7 +23,8 @@ const sortLayers = (layers: readonly PhotoLayer[]): readonly PhotoLayer[] =>
 export const createPhotoEdit = (): PhotoEdit => {
   const [layers, setLayers] = createSignal<readonly PhotoLayer[]>([]);
   const [chosenName, setChosenName] = createSignal('');
-  const [isZoomed, changeZoom] = createSignal(false);
+  const [isZoomed, setIsZoomed] = createSignal(false);
+  const [isCrowded, setIsCrowded] = createSignal(false);
   const chosen = () => layers().find(({ effect }) => effect.name === chosenName());
   const isUsed = ({ effect }: PhotoLayer) => layers().some((layer) => layer.effect.name === effect.name);
   const findKept = ({ effect }: PhotoLayer) =>
@@ -29,7 +32,10 @@ export const createPhotoEdit = (): PhotoEdit => {
   const choose = (layer: PhotoLayer): void => {
     if (!isUsed(layer)) {
       const kept = findKept(layer);
-      if (kept.length >= MOST_LAYERS) return;
+      if (kept.length >= MOST_LAYERS) {
+        setIsCrowded(true);
+        return;
+      }
       setLayers(sortLayers([...kept, { ...layer, strength: isFrame(layer.effect) ? 1 : FIRST_STRENGTH }]));
     }
     setChosenName(layer.effect.name);
@@ -37,17 +43,19 @@ export const createPhotoEdit = (): PhotoEdit => {
   return {
     layers,
     chosen,
-    isFull: () => layers().length >= MOST_LAYERS,
+    isCrowded,
     isZoomed,
-    changeZoom: (isWanted) => void changeZoom(isWanted),
+    toggleZoom: () => void setIsZoomed((isShown) => !isShown),
     choose,
+    stopChoosing: () => void setChosenName(''),
     changeStrength: (strength) => {
       setLayers((current) =>
         current.map((layer) => (layer.effect.name === chosenName() ? { ...layer, strength } : layer)),
       );
     },
-    remove: () => {
-      setLayers((current) => current.filter(({ effect }) => effect.name !== chosenName()));
+    remove: (name) => {
+      setLayers((current) => current.filter(({ effect }) => effect.name !== name));
     },
+    forgetCrowding: () => void setIsCrowded(false),
   };
 };

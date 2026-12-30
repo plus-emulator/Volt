@@ -314,6 +314,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | camera          | The panel in which a player takes photos           | photo tool         |
 | shot            | A photo the hotel just took, not finished yet      | draft, capture     |
 | print           | A shot the hotel finished with its effects         | render             |
+| shot roll       | The five places under the camera that hold shots   | film, slots        |
 | poster          | A print a player bought to hang on a wall          | picture            |
 | viewpoint       | The part of a room that a photo shows              | viewport, crop     |
 | viewfinder      | The hole in the camera through which to aim        | preview            |

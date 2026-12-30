@@ -1,0 +1,63 @@
+@layer components {
+  .thumbnail {
+    --color-thumbnail-window: #000;
+
+    display: grid;
+    justify-items: start;
+    gap: 0.875rem;
+    box-sizing: border-box;
+    inline-size: 8.875rem;
+    padding: 0.9375rem 0 0.5rem;
+  }
+
+  :where(section):has(> .thumbnail) {
+    mask:
+      linear-gradient(#000 0 0) 1.125rem 3.0625rem / 6.875rem 6.875rem no-repeat,
+      linear-gradient(#000 0 0);
+    mask-clip: no-clip;
+    mask-composite: exclude;
+  }
+
+  .window {
+    display: grid;
+    place-items: center;
+    inline-size: 7rem;
+    block-size: 7rem;
+    margin-inline-start: 0.875rem;
+  }
+
+  .opening {
+    box-shadow: 0 0 0 0.0625rem var(--color-thumbnail-window);
+  }
+
+  .choices {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 4.0625rem);
+    grid-auto-rows: max(1.875rem, var(--size-control));
+    gap: 0.3125rem;
+    margin-inline-start: 0.25rem;
+
+    & > button {
+      padding-inline: 0;
+      border-width: 0.3125rem;
+      background: none;
+      color: var(--color-text-on-dark);
+      font-weight: bold;
+    }
+
+    & > :first-child {
+      --art-button: var(--art-thumbnail-cancel);
+      --art-button-hovered: var(--art-thumbnail-cancel-hovered);
+      --art-button-pressed: var(--art-thumbnail-cancel-pressed);
+      --art-button-off: var(--art-thumbnail-cancel-off);
+    }
+
+    & > :last-child {
+      --art-button: var(--art-thumbnail-capture);
+      --art-button-hovered: var(--art-thumbnail-capture-hovered);
+      --art-button-pressed: var(--art-thumbnail-capture-pressed);
+      --art-button-off: var(--art-thumbnail-capture-off);
+    }
+  }
+}
