@@ -4,12 +4,12 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { type ChosenFigure, readChosenFigure } from './chosen-figure.ts';
 import styles from './saved-figures.module.css';
 import type { Tailor } from './tailor.ts';
 
 const SLOTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const CLUB_ONLY = 'Only club members can keep figures here.';
 
 interface SavedFiguresProps {
   readonly controls: FigureControls;
@@ -30,6 +30,7 @@ interface FigureSlotProps {
 }
 
 const FigureSlot = (props: FigureSlotProps) => {
+  const readText = useWindowTexts();
   const wear = (): void => {
     const savedFigure = props.savedFigure;
     if (savedFigure) props.onChoose(readChosenFigure(savedFigure));
@@ -39,7 +40,7 @@ const FigureSlot = (props: FigureSlotProps) => {
       <button
         class={styles['keep']}
         type="button"
-        title={props.canKeep ? `Keep this figure in slot ${props.slot}` : CLUB_ONLY}
+        title={props.canKeep ? `Keep this figure in slot ${props.slot}` : readText('avatareditor.habboclub.info')}
         disabled={!props.canKeep}
         onClick={() => props.onSave()}
       >
@@ -71,6 +72,7 @@ const FigureSlot = (props: FigureSlotProps) => {
 };
 
 export const SavedFigures = (props: SavedFiguresProps) => {
+  const readText = useWindowTexts();
   const { closet, commands } = props.controls;
   const savedFigures = followSource(closet, (source) => source.savedFigures);
   const chosenFigure = createMemo(() => props.tailor.describe(props.chosen));
@@ -78,10 +80,10 @@ export const SavedFigures = (props: SavedFiguresProps) => {
     if (props.isClubMember && !closet.savedFigures) commands.requestSaved();
   });
   return (
-    <section class={styles['closet']} aria-label="My wardrobe">
+    <section class={styles['closet']} aria-label={readText('avatareditor.wardrobe.title')}>
       <h3 class={styles['title']}>
-        My Wardrobe
-        <span class={styles['club']} title={CLUB_ONLY}>
+        {readText('avatareditor.wardrobe.title')}
+        <span class={styles['club']} title={readText('avatareditor.habboclub.info')}>
           <ArtIcon name="wardrobe-club" title="HC" />
         </span>
       </h3>

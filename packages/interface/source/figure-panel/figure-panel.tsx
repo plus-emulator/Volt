@@ -4,6 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { EffectControls } from '../effect-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import { Panel } from '../panel/panel.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { FigureEditor } from './figure-editor.tsx';
 import styles from './figure-panel.module.css';
 
@@ -17,13 +18,18 @@ export interface FigurePanelProps {
 }
 
 export const FigurePanel = (props: FigurePanelProps) => {
+  const readText = useWindowTexts();
   const controls: FigureControls = {
     ...props.figure,
     effects: { controls: props.effects, room: props.room },
     links: props.shop.links,
   };
   return (
-    <Panel title="Change Your Looks" rules={{ place: [100, 30], isKeptInside: true }} onClose={props.onClose}>
+    <Panel
+      title={readText('avatareditor.title')}
+      rules={{ place: [100, 30], isKeptInside: true }}
+      onClose={props.onClose}
+    >
       <div class={styles['figure']}>
         <Loading fallback={<p class={styles['notice']}>Loading your clothes…</p>}>
           <FigureEditor controls={controls} rules={props.rules} />

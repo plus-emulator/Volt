@@ -1,6 +1,7 @@
 import type { SavedFigure } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './wear-button.module.css';
 
 const PAUSE_MILLISECONDS = 2250;
@@ -17,6 +18,7 @@ const isSameFigure = (first: SavedFigure, second: SavedFigure): boolean =>
   first.figure === second.figure && first.gender === second.gender;
 
 export const WearButton = (props: WearButtonProps) => {
+  const readText = useWindowTexts();
   const [isPausing, setIsPausing] = createSignal(false);
   const [isRefused, setIsRefused] = createSignal(false);
   const isWorn = (): boolean => isSameFigure(props.worn, props.chosen);
@@ -41,7 +43,7 @@ export const WearButton = (props: WearButtonProps) => {
   return (
     <div class={styles['wear']}>
       <PushButton isDisabled={isPausing() || isWorn()} onPress={wear}>
-        {isPausing() && isWorn() ? 'Saved' : 'Save changes'}
+        {isPausing() && isWorn() ? 'Saved' : readText('avatareditor.save')}
       </PushButton>
       <Show when={isRefused()}>
         <p class={styles['refusal']} role="alert">

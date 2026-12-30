@@ -2,6 +2,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { type ChosenFigure, readChosenFigure } from './chosen-figure.ts';
 import { ClosetBrowser } from './closet-browser.tsx';
 import { ClubPartsDialog } from './club-parts-dialog.tsx';
@@ -25,20 +26,23 @@ interface NameplateProps {
   readonly onToggle: () => void;
 }
 
-const Nameplate = (props: NameplateProps) => (
-  <header class={styles['nameplate']}>
-    <strong class={styles['name']}>{props.name}</strong>
-    <button
-      class={styles['toggle']}
-      type="button"
-      title="My Wardrobe"
-      aria-pressed={props.isClosetOpen ? 'true' : 'false'}
-      onClick={() => props.onToggle()}
-    >
-      <ArtIcon name="closet-wardrobe" title="Wardrobe" />
-    </button>
-  </header>
-);
+const Nameplate = (props: NameplateProps) => {
+  const readText = useWindowTexts();
+  return (
+    <header class={styles['nameplate']}>
+      <strong class={styles['name']}>{props.name}</strong>
+      <button
+        class={styles['toggle']}
+        type="button"
+        title={readText('avatareditor.wardrobe.title')}
+        aria-pressed={props.isClosetOpen ? 'true' : 'false'}
+        onClick={() => props.onToggle()}
+      >
+        <ArtIcon name="closet-wardrobe" title={readText('avatareditor.category.wardrobe')} />
+      </button>
+    </header>
+  );
+};
 
 interface FigureModelProps {
   readonly controls: FigureControls;

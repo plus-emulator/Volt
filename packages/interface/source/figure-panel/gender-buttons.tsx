@@ -1,13 +1,14 @@
 import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './gender-buttons.module.css';
 import type { Tailor } from './tailor.ts';
 
 const GENDERS = [
-  { gender: 'M', title: 'Boy' },
-  { gender: 'F', title: 'Girl' },
-];
+  { gender: 'M', textKey: 'avatareditor.generic.boy' },
+  { gender: 'F', textKey: 'avatareditor.generic.girl' },
+] as const;
 
 interface GenderButtonsProps {
   readonly chosen: ChosenFigure;
@@ -16,6 +17,7 @@ interface GenderButtonsProps {
 }
 
 export const GenderButtons = (props: GenderButtonsProps) => {
+  const readText = useWindowTexts();
   const leftFigures = new Map<string, ChosenFigure>();
   const changeGender = (gender: string): void => {
     if (gender === props.chosen.gender) return;
@@ -24,7 +26,7 @@ export const GenderButtons = (props: GenderButtonsProps) => {
   };
   return (
     <For each={GENDERS}>
-      {({ gender, title }) => (
+      {({ gender, textKey }) => (
         <button
           class={styles['gender']}
           type="button"
@@ -34,7 +36,7 @@ export const GenderButtons = (props: GenderButtonsProps) => {
           <span class={styles['icon']}>
             <ArtIcon name={props.chosen.gender === gender ? `gender-${gender}` : `gender-${gender}-off`} title="" />
           </span>
-          <span class={styles['title']}>{title}</span>
+          <span class={styles['title']}>{readText(textKey)}</span>
         </button>
       )}
     </For>

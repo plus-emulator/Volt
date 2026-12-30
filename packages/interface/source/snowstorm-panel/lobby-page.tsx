@@ -38,7 +38,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
         </For>
       </ul>
       <div class={styles['leave']}>
-        <LinkButton onPress={props.controls.commands.leave}>{readText('cancel')}</LinkButton>
+        <LinkButton onPress={props.controls.commands.leave}>{readText('generic.cancel')}</LinkButton>
       </div>
     </div>
   );

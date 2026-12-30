@@ -3,6 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bonus-rare-card.module.css';
 
 interface BonusRareCardProps {
@@ -14,6 +15,7 @@ const SHOP_LINK = 'catalog/open';
 
 export const BonusRareCard = (props: BonusRareCardProps) => {
   loadPanelArt('hotel-view');
+  const readText = useWindowTexts();
   const description = createMemo(() => props.controls.describeRare(props.bonusRare.className));
   const spentCredits = () => props.bonusRare.credits - props.bonusRare.creditsLeft;
   return (
@@ -24,7 +26,10 @@ export const BonusRareCard = (props: BonusRareCardProps) => {
             <img class={styles['teaser']} src={rare().iconUrl} alt="" />
             <div class={styles['offer']}>
               <h2 class={styles['title']}>
-                {rare().title} every {props.bonusRare.credits} credits!
+                {readText('landing.view.bonus.rare.header', {
+                  rarename: rare().title,
+                  amount: props.bonusRare.credits,
+                })}
               </h2>
               <div class={styles['bar']}>
                 <progress
@@ -34,12 +39,17 @@ export const BonusRareCard = (props: BonusRareCardProps) => {
                   max={Math.max(1, props.bonusRare.credits)}
                 />
                 <span class={styles['status']}>
-                  {spentCredits().toLocaleString()} / {props.bonusRare.credits.toLocaleString()}
+                  {readText('landing.view.bonus.rare.status', {
+                    amount: props.bonusRare.creditsLeft,
+                    total: props.bonusRare.credits,
+                  })}
                 </span>
               </div>
             </div>
             <div class={styles['open']}>
-              <PushButton onPress={() => props.controls.links.follow(SHOP_LINK)}>Open the shop</PushButton>
+              <PushButton onPress={() => props.controls.links.follow(SHOP_LINK)}>
+                {readText('landing.view.bonus.rare.open.credits.page')}
+              </PushButton>
             </div>
           </div>
         </section>
