@@ -1,6 +1,6 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
-import type { Point } from './point.ts';
+import { isSamePoint, type Point } from './point.ts';
 
 interface Hold {
   readonly grip: Point;
@@ -17,10 +17,12 @@ const limit = (point: Point, { least, most }: Omit<Hold, 'grip'>): Point => ({
   y: Math.min(Math.max(point.y, least.y), most.y),
 });
 
-const isSamePoint = (first: Point, second: Point): boolean => first.x === second.x && first.y === second.y;
-
-export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInside: () => boolean) => {
-  const [offset, setOffset] = createSignal(ORIGIN, { equals: isSamePoint });
+export const createShift = (
+  frame: Accessor<HTMLElement | undefined>,
+  isKeptInside: () => boolean,
+  isResizing: () => boolean = () => false,
+) => {
+  const [offset, setOffset] = createSignal<Point>(ORIGIN, { equals: isSamePoint });
   let hold: Hold | undefined;
   const findLimits = (): Omit<Hold, 'grip'> => {
     const box = untrack(isKeptInside) ? untrack(frame)?.getBoundingClientRect() : undefined;
@@ -35,7 +37,9 @@ export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInsi
     () => (isKeptInside() ? frame() : undefined),
     (target) => {
       if (!target) return undefined;
-      const observer = new ResizeObserver(() => setOffset((shown) => limit(shown, findLimits())));
+      const observer = new ResizeObserver(() => {
+        if (!isResizing()) setOffset((shown) => limit(shown, findLimits()));
+      });
       observer.observe(document.documentElement);
       observer.observe(target);
       return () => observer.disconnect();

@@ -17,6 +17,7 @@ export const createSize = (frame: Accessor<HTMLElement | undefined>, rules: () =
   let hold: Hold | undefined;
   followStyle(frame, () => describeSize(rules(), chosen()));
   return {
+    isHeld: (): boolean => hold !== undefined,
     hold: ({ clientX, clientY }: PointerEvent): void => {
       const box = untrack(frame)?.getBoundingClientRect();
       const openedAt = untrack(rules)?.size;

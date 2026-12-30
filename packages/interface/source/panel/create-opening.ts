@@ -1,6 +1,6 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
-import type { Point } from './point.ts';
+import { isSamePoint, type Point } from './point.ts';
 import type { Place, Position, WindowRules } from './window-rules.ts';
 
 const findPosition = (position: Position, length: number, room: number): number => {
@@ -23,7 +23,7 @@ export const createOpening = (
   rules: () => WindowRules | undefined,
   offset: Accessor<Point>,
 ) => {
-  const [corner, setCorner] = createSignal<Point>();
+  const [corner, setCorner] = createSignal<Point | undefined>(undefined, { equals: isSamePoint });
   let isSettled = false;
   const place = (chosen: Place, width: number, height: number): void => {
     const opened = (isSettled && untrack(corner)) || findCorner(chosen, width, height);

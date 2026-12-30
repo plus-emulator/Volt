@@ -20,7 +20,7 @@ export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules:
   const size = createSize(panel, rules);
   const dragArea = () => rules()?.dragArea ?? 'title';
   const opening = createOpening(panel, rules, () => shift.offset());
-  const shift = createShift(panel, () => rules()?.isKeptInside ?? false);
+  const shift = createShift(panel, () => rules()?.isKeptInside ?? false, size.isHeld);
   const settleFirst = (grip: Grip): Grip => ({
     ...grip,
     hold: (event) => {
