@@ -73,12 +73,25 @@ const refuseWiredMenu = ({ contributions }: LinkSources): void => {
 
 const ignoreLink = (): void => undefined;
 
-export const createPanelLinks = (sources: LinkSources): LinkReaders => {
-  const { catalogue, openPanel, reports, room, settings, wired } = sources;
+export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkReaders => {
   const openShop = (pageLink: string) => (): void => {
     if (pageLink) catalogue.wantPage(pageLink);
     openPanel('catalogue');
   };
+  return {
+    catalog: ([action, ...page]) => {
+      if (action === 'warehouse') return () => openPanel('warehouse');
+      return action === 'club_buy' ? () => openPanel('club') : openShop(page.join('/'));
+    },
+    habboUI: ([, window]) => {
+      if (window === 'vault') return () => openPanel('earnings');
+      return window === 'hccenter' ? () => openPanel('club') : openShop(CLUB_PAGE_LINK);
+    },
+  };
+};
+
+export const createPanelLinks = (sources: LinkSources): LinkReaders => {
+  const { openPanel, reports, room, settings, wired } = sources;
   const openFigure: LinkReader = () => () => openPanel('figure');
   const openFriends: LinkReader = () => () => openPanel('friends');
   const openProgress =
@@ -92,18 +105,10 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     avatareditor: openFigure,
     'badge-leaderboard': openProgress('badge-ranking'),
     badge_leaderboard: openProgress('badge-ranking'),
-    catalog: ([action, ...page]) => {
-      if (action === 'warehouse') return () => openPanel('warehouse');
-      return action === 'club_buy' ? () => openPanel('club') : openShop(page.join('/'));
-    },
     cursed_dragon_adoption: ([action]) => (action === 'open' ? () => openPanel('dragon-adoption') : undefined),
     dailytasks: settings.hasDailyTasks === false ? () => ignoreLink : openProgress('daily-tasks'),
     friends: openFriends,
     'friends-messenger': openFriends,
-    habboUI: ([, window]) => {
-      if (window === 'vault') return () => openPanel('earnings');
-      return window === 'hccenter' ? () => openPanel('club') : openShop(CLUB_PAGE_LINK);
-    },
     help: ([action]) =>
       action === 'report' && room.visit.phase === 'inside'
         ? () => reports.start({ kind: 'room', roomId: room.visit.roomId })

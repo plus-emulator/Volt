@@ -1,7 +1,7 @@
 import { createGroupLinks } from './group-links.ts';
 import type { LinkSources, LinkTarget } from './link-target.ts';
 import { createNavigatorLinks } from './navigator-links.ts';
-import { createPanelLinks, createToolLinks } from './panel-links.ts';
+import { createPanelLinks, createShopLinks, createToolLinks } from './panel-links.ts';
 import { createStaffLinks } from './staff-links.ts';
 
 const EVENT_PREFIX = /^event:/;
@@ -15,6 +15,7 @@ export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget |
     ...createGroupLinks(sources),
     ...createNavigatorLinks(sources),
     ...createPanelLinks(sources),
+    ...createShopLinks(sources),
     ...createToolLinks(sources),
     ...createStaffLinks(sources),
   };
