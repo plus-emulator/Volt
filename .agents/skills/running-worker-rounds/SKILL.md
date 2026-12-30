@@ -61,3 +61,4 @@ History on `next` is linear, and every commit on it passes `pnpm check`.
 - When a worker refuses or stalls, read its reason. Re-brief with the missing context, hand the task to a fresh worker, or do it yourself.
 - Many workers share one machine: at most two browser sessions each, every started process stopped by its PID, no shared service restarted, timings compared only by alternating rounds.
 - Tell the owner what each merged branch changed for players, what was measured, and what nobody checked.
+- Show the owner a picture of each window as soon as a worker finishes it, before the merge too, and say whether the play link has it. Ask for these pictures in every brief: official, ours and the difference side by side.
