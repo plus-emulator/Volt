@@ -1,0 +1,148 @@
+@layer components {
+  .window {
+    --group-sand: #b3b099;
+    --group-form-text: #000;
+    --group-vip: #c00;
+    --group-buy: #ffc300;
+    --group-buy-off: #aaa;
+    --art-button: var(--art-thick-button);
+    --art-button-hovered: var(--art-thick-button-hovered);
+    --art-button-pressed: var(--art-thick-button-pressed);
+
+    position: relative;
+    inline-size: 24.5rem;
+    max-inline-size: 100%;
+    block-size: 28.8125rem;
+    color: var(--group-form-text);
+    font-size: 0.75rem;
+    overflow: hidden;
+  }
+
+  .heading {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0.0625rem;
+    inline-size: 24.375rem;
+    block-size: 6.875rem;
+    background: var(--group-sand);
+    color: var(--color-text-on-dark);
+  }
+
+  .picture {
+    position: absolute;
+    inset-block-start: 2.25rem;
+    inset-inline-start: -0.0625rem;
+
+    [data-editing] > & {
+      inset-block-start: 0;
+    }
+  }
+
+  .caption,
+  .description {
+    position: absolute;
+    inset-inline-start: 7.8125rem;
+  }
+
+  .caption {
+    inset-block-start: 2.6875rem;
+    inline-size: 16.4375rem;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+
+    [data-editing] > & {
+      inset-block-start: 1.4375rem;
+    }
+  }
+
+  .description {
+    inset-block-start: 4.3125rem;
+    inline-size: 14.5rem;
+    font-size: 0.8125rem;
+    line-height: 1rem;
+
+    [data-editing] > & {
+      inset-block-start: 3.0625rem;
+    }
+  }
+
+  .tabs {
+    position: absolute;
+    inset-block-start: 5.5625rem;
+    inset-inline-start: -0.4375rem;
+    inline-size: 25.125rem;
+    block-size: 1.3125rem;
+  }
+
+  .step {
+    position: absolute;
+    inset-block-start: 6.875rem;
+    inset-inline-start: 0;
+    inline-size: 24.5rem;
+    block-size: 19.0625rem;
+
+    &[data-step="1"] {
+      inset-block-start: 8rem;
+    }
+
+    &[data-step="4"],
+    &[data-step="5"] {
+      inset-block-start: 6.9375rem;
+    }
+  }
+
+  .slot {
+    position: absolute;
+    inset: 0;
+    border: 0 solid;
+    border-image: var(--art-field);
+
+    &::before {
+      position: absolute;
+      inset: 0.25rem;
+      border: 0 solid;
+      border-image: var(--art-group-slot);
+      content: "";
+    }
+
+    &[data-edged] {
+      border-image: var(--art-group-edged);
+    }
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-start: 1.6875rem;
+    inset-inline-start: 1.6875rem;
+  }
+
+  .colors {
+    position: absolute;
+    inset: 0.5rem;
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .color {
+    position: relative;
+    inline-size: 2.25rem;
+    block-size: 1.875rem;
+    background: var(--icon-group-color-bottom);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: var(--chosen-color);
+      mask: var(--icon-group-color-top);
+      content: "";
+    }
+  }
+
+  .boxTitle {
+    position: absolute;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 1.0625rem;
+    text-align: center;
+  }
+}

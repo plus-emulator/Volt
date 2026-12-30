@@ -1,0 +1,45 @@
+import type { BadgeKit, GroupDraft } from '@volt/world';
+import { ColorChoice } from '../color-choice/color-choice.tsx';
+import type { GroupWord } from '../group-words/group-words.ts';
+import styles from './color-step.module.css';
+import { findColorId, findHexCode, listColorOptions } from './group-colors.ts';
+import { ColorBox } from './group-look-boxes.tsx';
+import windowStyles from './group-window.module.css';
+
+interface GroupColorStepProps {
+  readonly badgeKit: BadgeKit;
+  readonly draft: GroupDraft;
+  readonly word: GroupWord;
+  readonly onChange: (change: Partial<GroupDraft>) => void;
+}
+
+export const GroupColorStep = (props: GroupColorStepProps) => (
+  <>
+    <b class={[windowStyles['boxTitle'], styles['previewTitle']]}>
+      {props.word('group.edit.color.guild.color', 'Group Color')}
+    </b>
+    <span class={styles['preview']}>
+      <ColorBox badgeKit={props.badgeKit} draft={props.draft} />
+    </span>
+    <b class={[windowStyles['boxTitle'], styles['firstTitle']]}>
+      {props.word('group.edit.color.primary.color', 'Primary Color')}
+    </b>
+    <b class={[windowStyles['boxTitle'], styles['secondTitle']]}>
+      {props.word('group.edit.color.secondary.color', 'Secondary Color')}
+    </b>
+    <div class={styles['first']}>
+      <ColorChoice
+        options={listColorOptions(props.badgeKit.firstColors)}
+        chosenCode={findHexCode(props.badgeKit.firstColors, props.draft.firstColorId)}
+        onChoose={(hexCode) => props.onChange({ firstColorId: findColorId(props.badgeKit.firstColors, hexCode) })}
+      />
+    </div>
+    <div class={styles['second']}>
+      <ColorChoice
+        options={listColorOptions(props.badgeKit.secondColors)}
+        chosenCode={findHexCode(props.badgeKit.secondColors, props.draft.secondColorId)}
+        onChoose={(hexCode) => props.onChange({ secondColorId: findColorId(props.badgeKit.secondColors, hexCode) })}
+      />
+    </div>
+  </>
+);

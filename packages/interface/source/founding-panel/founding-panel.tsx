@@ -1,56 +1,69 @@
-import type { NewGroup } from '@volt/world';
-import { createSignal, Loading, untrack } from 'solid-js';
-import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
+import type { FoundingOptions, NewGroup } from '@volt/world';
+import { createMemo, createSignal, Loading, untrack } from 'solid-js';
+import { GROUP_WINDOW_RULES, GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GroupForm } from '../group-form/group-form.tsx';
+import styles from '../group-form/group-window.module.css';
+import { followGroupWords } from '../group-words/group-words.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { FoundingCommands } from './founding-commands.tsx';
 import type { FoundingPanelProps } from './founding-panel-props.ts';
-import styles from './founding-panel.module.css';
 import { findStep } from './founding-steps.ts';
+import { FoundingSummary } from './founding-summary.tsx';
 import { GroupRoomField } from './group-room-field.tsx';
 import { StepList } from './step-list.tsx';
 
 const FIRST_COLOR_ID = 1;
 
+const startDraft = (options: FoundingOptions): NewGroup => ({
+  name: '',
+  description: '',
+  roomId: 0,
+  badgePieces: options.badgePieces,
+  firstColorId: FIRST_COLOR_ID,
+  secondColorId: FIRST_COLOR_ID,
+});
+
 export const FoundingPanel = (props: FoundingPanelProps) => {
+  loadPanelArt('groups', 'alert');
+  const word = followGroupWords(props.controls);
+  const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const [stepIndex, setStepIndex] = createSignal(0);
-  const [draft, setDraft] = createSignal<NewGroup>({
-    name: '',
-    description: '',
-    roomId: 0,
-    badgePieces: untrack(() => props.options.badgePieces),
-    firstColorId: FIRST_COLOR_ID,
-    secondColorId: FIRST_COLOR_ID,
-  });
-  const step = () => findStep(stepIndex());
+  const [draft, setDraft] = createSignal<NewGroup>(untrack(() => startDraft(props.options)));
   const change = (part: Partial<NewGroup>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
-  const roomField = () => (
-    <GroupRoomField rooms={props.options.rooms} chosenId={draft().roomId} onChoose={(roomId) => change({ roomId })} />
-  );
   return (
-    <Panel title="Create Your Group" onClose={props.controls.groups.stopFounding}>
-      <div class={styles['founding']}>
-        <GroupFormHeading title={step().title} text={step().text}>
-          <StepList chosenIndex={stepIndex()} />
+    <Panel
+      title={word('group.window.title', 'Habbo Groups')}
+      rules={GROUP_WINDOW_RULES}
+      onClose={props.controls.groups.stopFounding}
+    >
+      <div class={styles['window']}>
+        <GroupFormHeading step={stepIndex() + 1} isEditing={false} word={word} locateImage={props.controls.locateImage}>
+          <StepList chosenIndex={stepIndex()} word={word} locateImage={props.controls.locateImage} />
         </GroupFormHeading>
         <Loading>
           <GroupForm
             draft={draft()}
-            page={step().page}
+            page={findStep(stepIndex())}
+            isEditing={false}
             controls={props.controls}
-            roomField={roomField()}
+            word={word}
+            identityExtra={
+              <GroupRoomField
+                rooms={props.options.rooms}
+                chosenId={draft().roomId}
+                word={word}
+                onChoose={(roomId) => change({ roomId })}
+              />
+            }
             onChange={change}
           >
-            <strong class={styles['name']}>{draft().name}</strong>
-            <p class={styles['hint']}>
-              Your Group is now set up and ready to go. When you have purchased your Group, you can start inviting users
-              and giving rights to members.
-            </p>
+            <FoundingSummary badgeKit={badgeKit()} draft={draft()} word={word} player={props.player} />
           </GroupForm>
         </Loading>
-        <FoundingCommands draft={draft()} stepIndex={stepIndex()} onChangeStep={setStepIndex} {...props} />
+        <FoundingCommands draft={draft()} stepIndex={stepIndex()} word={word} onChangeStep={setStepIndex} {...props} />
       </div>
     </Panel>
   );

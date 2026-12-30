@@ -1,21 +1,81 @@
 @layer components {
-  .pieces {
-    display: grid;
-    gap: 0.25rem;
+  .badgeTitle {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 1.5625rem;
+    line-height: 1.0625rem;
+  }
+
+  .preview {
+    position: absolute;
+    inset-block-start: 1.8125rem;
+    inset-inline-start: 1.0625rem;
+    inline-size: 5.875rem;
+    block-size: 5.875rem;
+  }
+
+  .edit {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 8rem;
+    inline-size: 16.5rem;
+    block-size: 19.0625rem;
+  }
+
+  .symbolTitle,
+  .positionTitle,
+  .colorTitle {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    line-height: 1.0625rem;
+  }
+
+  .symbolTitle {
+    inset-inline-start: 0;
+  }
+
+  .positionTitle {
+    inset-inline-start: 4rem;
+  }
+
+  .colorTitle {
+    inset-inline-start: 9.6875rem;
+  }
+
+  .rows {
+    position: absolute;
+    inset-block-start: 1.8125rem;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    inline-size: 16.5rem;
+    block-size: 17.25rem;
     margin: 0;
     padding: 0;
+    overflow-y: auto;
     list-style: none;
   }
 
-  .heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .baseTitle {
+    flex: none;
+    block-size: 1.1875rem;
+    font-weight: bold;
+    line-height: 1.0625rem;
   }
 
   .parts {
-    block-size: 16rem;
-    border-radius: var(--radius-field);
-    background: var(--color-well);
+    inset: 1.8125rem auto auto 0;
+    inline-size: 15.4375rem;
+    block-size: 17.125rem;
+    border-image: var(--art-group-grid);
+
+    &::before {
+      border-image: var(--art-field);
+    }
+
+    & > div {
+      position: absolute;
+      inset: 0.5rem 0.5rem 0.5rem 0.4375rem;
+    }
   }
 }

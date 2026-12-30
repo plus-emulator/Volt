@@ -1,41 +1,83 @@
 @layer components {
   .row {
-    --choice-size: 0.875rem;
+    position: relative;
+    flex: none;
+    inline-size: 15.4375rem;
+    block-size: 3.0625rem;
+    border: 0 solid;
+    border-image: var(--art-group-grid);
 
-    display: grid;
-    grid-template-columns: 3.25rem auto minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.125rem 0.375rem 0.125rem 0.125rem;
-    border-radius: var(--radius-field);
-    background: var(--color-well);
-
-    & fieldset {
-      gap: 0.125rem;
-    }
-
-    @media (pointer: coarse) or (width < 30rem) {
-      --choice-size: 1.875rem;
-
-      grid-template-columns: 3.25rem minmax(0, 1fr);
-
-      & > :last-child {
-        grid-column: 1 / -1;
-      }
+    & > fieldset {
+      position: absolute;
+      inset-block-start: 0.1875rem;
+      inset-inline-start: 4.1875rem;
     }
   }
 
   .part {
-    display: grid;
-    block-size: 3.25rem;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0.1875rem;
+    inline-size: 3.0625rem;
+    block-size: 3.0625rem;
+    padding: 0.3125rem;
+    border: 0 solid;
+    border-image: var(--art-thick-button);
+
+    &:hover {
+      border-image: var(--art-thick-button-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-thick-button-pressed);
+    }
   }
 
   .empty {
-    font-size: 1.125rem;
+    display: block;
+    inline-size: 2.4375rem;
+    block-size: 2.4375rem;
+    background: var(--icon-group-part-add);
   }
 
-  .base {
-    inline-size: 2.875rem;
-    text-align: center;
+  .colors {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 7.75rem;
+    inline-size: 7.5rem;
+    block-size: 2.8125rem;
+    overflow: hidden;
+
+    & fieldset {
+      gap: 0;
+    }
+
+    & button {
+      position: relative;
+      inline-size: 0.9375rem;
+      min-inline-size: 0;
+      block-size: 0.9375rem;
+      min-block-size: 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--icon-group-color-back);
+      outline: 0;
+
+      &::before,
+      &[aria-pressed="true"]::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+
+      &::before {
+        background: var(--color);
+        mask: var(--icon-group-color-front);
+      }
+
+      &[aria-pressed="true"]::after {
+        background: var(--icon-group-color-chosen);
+      }
+    }
   }
 }

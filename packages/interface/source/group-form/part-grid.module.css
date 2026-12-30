@@ -1,0 +1,27 @@
+@layer components {
+  .parts {
+    display: grid;
+  }
+
+  .part {
+    position: relative;
+    inline-size: 2.5625rem;
+    block-size: 2.5625rem;
+    padding: 0.0625rem;
+    background: var(--icon-group-part-back) center no-repeat;
+
+    &[aria-pressed="true"]::after {
+      position: absolute;
+      inset: -0.0625rem;
+      background: var(--icon-group-part-picked);
+      content: "";
+    }
+  }
+
+  .empty {
+    display: block;
+    inline-size: 2.4375rem;
+    block-size: 2.4375rem;
+    background: var(--icon-group-part-empty);
+  }
+}

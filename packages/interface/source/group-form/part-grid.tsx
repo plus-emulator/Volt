@@ -1,9 +1,8 @@
 import { type BadgeKit, type BadgePart, type BadgePiece, writePieceCode } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import styles from './badge-editor.module.css';
+import styles from './part-grid.module.css';
 import { NO_PART_ID } from './badge-pieces.ts';
 
 interface PartGridProps {
@@ -13,7 +12,7 @@ interface PartGridProps {
   readonly onChoose: (partId: number) => void;
 }
 
-const CELL_SIZE = 52;
+const CELL_SIZE = 41;
 const NO_PART: BadgePart = { id: NO_PART_ID, codeId: 0, images: [] };
 
 const describePart = ({ id }: BadgePart): string => (id === NO_PART_ID ? 'No symbol' : `Part ${id}`);
@@ -24,19 +23,21 @@ export const PartGrid = (props: PartGridProps) => {
     <div class={styles['parts']}>
       <VirtualGrid entries={parts()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
         {(part) => (
-          <IconCell
+          <button
+            class={styles['part']}
+            type="button"
             title={describePart(part())}
-            label={describePart(part())}
-            isSelected={part().id === props.piece.partId}
-            onSelect={() => props.onChoose(part().id)}
+            aria-label={describePart(part())}
+            aria-pressed={part().id === props.piece.partId ? 'true' : 'false'}
+            onClick={() => props.onChoose(part().id)}
           >
             <Show
               when={writePieceCode(props.badgeKit, { ...props.piece, partId: part().id }, props.isBase)}
-              fallback="None"
+              fallback={<span class={styles['empty']} />}
             >
               {(code) => <GroupBadgeImage code={code()} />}
             </Show>
-          </IconCell>
+          </button>
         )}
       </VirtualGrid>
     </div>

@@ -1,24 +1,66 @@
 @layer components {
   .steps {
-    display: flex;
+    position: absolute;
+    inset-block-start: 0.3125rem;
+    inset-inline-start: 0.9375rem;
+    inline-size: 22.5rem;
+    block-size: 2.0625rem;
     margin: 0;
-    padding: 0.25rem 0.875rem 0.625rem;
+    padding: 0;
     list-style: none;
   }
 
   .step {
-    flex: 1;
-    margin-inline-end: -0.375rem;
-    padding: 0.375rem 1rem;
-    background: #8e8b72;
-    color: var(--color-text-on-dark);
-    clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 50%, calc(100% - 0.625rem) 100%, 0 100%, 0.625rem 50%);
-    font-weight: bold;
-    text-align: center;
-    white-space: nowrap;
+    --picture-start: 0;
+    --label-start: -2.375rem;
 
-    &[aria-current] {
-      background: var(--color-accepted);
+    & > img {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: var(--picture-start);
+    }
+
+    &:nth-child(2) {
+      --picture-start: 4.8125rem;
+      --label-start: 2.5rem;
+    }
+
+    &:nth-child(3) {
+      --picture-start: 9.5625rem;
+      --label-start: 7.1875rem;
+    }
+
+    &:nth-child(4) {
+      --picture-start: 14.1875rem;
+      --label-start: 13.125rem;
+    }
+  }
+
+  .label {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.5625rem;
+    inset-inline-start: var(--label-start);
+    inline-size: 9.75rem;
+    color: var(--color-text-on-dark);
+    font-size: 0.8125rem;
+    font-weight: bold;
+    line-height: 1rem;
+    text-align: center;
+
+    [aria-current] > & {
+      inset-block-start: 0.3125rem;
+    }
+  }
+
+  .credit {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.625rem;
+    inset-inline-start: 20.9375rem;
+
+    [data-last] > & {
+      inset-block-start: 0.375rem;
     }
   }
 }

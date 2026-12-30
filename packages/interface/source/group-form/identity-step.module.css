@@ -1,0 +1,88 @@
+@layer components {
+  .nameLabel,
+  .descriptionLabel,
+  .roomLabel {
+    position: absolute;
+    inset-inline-start: 8rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+
+  .nameLabel {
+    inset-block-start: -0.5rem;
+  }
+
+  .descriptionLabel {
+    inset-block-start: 3.25rem;
+  }
+
+  .roomLabel {
+    inset-block-start: 10.375rem;
+  }
+
+  .name,
+  .description,
+  .room,
+  .warning {
+    position: absolute;
+    inset-inline-start: 7.875rem;
+    inline-size: 15.4375rem;
+    font-size: 0.8125rem;
+
+    & input,
+    & textarea,
+    & select {
+      block-size: 100%;
+      font-size: inherit;
+    }
+  }
+
+  .name {
+    inset-block-start: 0.875rem;
+    block-size: 1.625rem;
+  }
+
+  .description {
+    inset-block-start: 4.625rem;
+    block-size: 5rem;
+  }
+
+  .room {
+    inset-block-start: 11.75rem;
+    block-size: 1.625rem;
+  }
+
+  .warning {
+    inset-block-start: 13.375rem;
+    padding-inline-start: 0.125rem;
+    margin: 0;
+    font-style: italic;
+    line-height: 1rem;
+  }
+
+  .badgeBox {
+    position: absolute;
+    inset-block-start: 0.6875rem;
+    inset-inline-start: 1.0625rem;
+    inline-size: 5.875rem;
+    block-size: 5.875rem;
+  }
+
+  .members {
+    position: absolute;
+    inset-block-start: 6.875rem;
+    inset-inline-start: 1.6875rem;
+
+    & > button {
+      color: inherit;
+      font-weight: bold;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .name,
+    .room {
+      block-size: var(--size-control);
+    }
+  }
+}

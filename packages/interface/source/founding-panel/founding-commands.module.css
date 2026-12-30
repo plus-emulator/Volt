@@ -1,0 +1,78 @@
+@layer components {
+  .footer {
+    position: absolute;
+    inset-block-start: 25.625rem;
+    inset-inline-start: 0;
+    inline-size: 24.375rem;
+    block-size: 2.625rem;
+  }
+
+  .back {
+    position: absolute;
+    inset-block-start: 1.25rem;
+    inset-inline-start: 0.6875rem;
+
+    & > button {
+      min-block-size: 1.125rem;
+      color: inherit;
+      font-size: 0.75rem;
+      line-height: 1.0625rem;
+    }
+  }
+
+  .next {
+    position: absolute;
+    inset-block-start: 0.8125rem;
+    inset-inline-start: 16rem;
+
+    & > button {
+      inline-size: 7.5rem;
+      block-size: 1.8125rem;
+    }
+  }
+
+  .buy {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 7.875rem;
+    box-sizing: border-box;
+    inline-size: 15.5rem;
+    block-size: 2.4375rem;
+    border-radius: var(--radius-field);
+    background: var(--group-buy);
+
+    &[data-locked] {
+      background: var(--group-buy-off);
+    }
+
+    & > img {
+      position: absolute;
+      inset-block-start: 0.6875rem;
+      inset-inline-start: 0.5625rem;
+    }
+
+    & > button {
+      position: absolute;
+      inset-block-start: 0.3125rem;
+      inset-inline-start: 10.75rem;
+      inline-size: 4.5rem;
+      block-size: 1.8125rem;
+    }
+  }
+
+  .price {
+    position: absolute;
+    inset-block-start: 0.1875rem;
+    inset-inline-start: 2.3125rem;
+    inline-size: 8.1875rem;
+    font-size: 0.8125rem;
+    line-height: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .next > button,
+    .buy > button {
+      block-size: var(--size-control);
+    }
+  }
+}

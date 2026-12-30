@@ -1,33 +1,37 @@
 import type { FoundingOptions } from '@volt/world';
-import { Show } from 'solid-js';
+import type { GroupWord } from '../group-words/group-words.ts';
+import styles from '../group-form/identity-step.module.css';
 import { SelectField } from '../select-field/select-field.tsx';
-import styles from './founding-panel.module.css';
 
 interface GroupRoomFieldProps {
   readonly rooms: FoundingOptions['rooms'];
   readonly chosenId: number;
+  readonly word: GroupWord;
   readonly onChoose: (roomId: number) => void;
 }
 
-export const GroupRoomField = (props: GroupRoomFieldProps) => {
-  const chosenRoom = () => props.rooms.find(({ id }) => id === props.chosenId);
-  return (
-    <>
-      <Show
-        when={props.rooms.length > 0}
-        fallback={<p class={styles['hint']}>You need a room of your own that has no group yet.</p>}
-      >
-        <SelectField
-          title="Choose a homeroom for Your Group"
-          options={props.rooms.map(({ id, name }) => ({ value: id, title: name }))}
-          value={props.chosenId}
-          onChange={props.onChoose}
-        />
-        <p class={styles['hint']}>Choose your Group's homeroom carefully: it cannot be changed later.</p>
-      </Show>
-      <Show when={chosenRoom()?.hasRightsHolders}>
-        <p class={styles['hint']}>Players with rights in this room lose them.</p>
-      </Show>
-    </>
-  );
-};
+const NO_ROOM_ID = 0;
+
+export const GroupRoomField = (props: GroupRoomFieldProps) => (
+  <>
+    <b class={styles['roomLabel']}>{props.word('group.edit.base', 'Choose a homeroom for Your Group')}</b>
+    <div class={styles['room']}>
+      <SelectField
+        title={props.word('group.edit.base', 'Choose a homeroom for Your Group')}
+        isTitleHidden
+        options={[
+          { value: NO_ROOM_ID, title: props.word('group.edit.base.select.room', 'Select Group homeroom') },
+          ...props.rooms.map(({ id, name }) => ({ value: id, title: name })),
+        ]}
+        value={props.chosenId}
+        onChange={props.onChoose}
+      />
+    </div>
+    <p class={styles['warning']}>
+      {props.word(
+        'group.edit.base.warning',
+        "Choose your Group's homeroom carefully: the homeroom cannot be changed later.",
+      )}
+    </p>
+  </>
+);

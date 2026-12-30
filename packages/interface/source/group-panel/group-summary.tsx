@@ -3,14 +3,13 @@ import { ArtButton } from '../art-button/art-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { GroupHeader } from './group-header.tsx';
 import { GroupOverview } from './group-overview.tsx';
-import type { GroupPanelPage } from './group-panel-page.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
 import { followGroupWords } from '../group-words/group-words.ts';
 import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {
-  readonly onOpenPage: (page: GroupPanelPage) => void;
+  readonly onOpenManagement: () => void;
   readonly onOpenMembers: () => void;
   readonly onOpenInvitation: () => void;
 }
@@ -25,7 +24,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
             icon="group-settings"
             title="Manage"
             label="Manage this group"
-            onPress={() => props.onOpenPage('settings')}
+            onPress={() => props.onOpenManagement()}
           />
         </Show>
       </GroupHeader>

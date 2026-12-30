@@ -15,44 +15,4 @@
     inline-size: 26.75rem;
     max-inline-size: 100%;
   }
-
-  .page {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    box-sizing: border-box;
-    block-size: 32rem;
-    min-block-size: 18rem;
-    padding: 0.5rem;
-  }
-
-  .heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-
-    & > button {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    & > strong {
-      flex: none;
-    }
-  }
-
-  .text {
-    margin: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-  }
-
-  .save {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
 }

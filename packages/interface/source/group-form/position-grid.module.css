@@ -1,26 +1,25 @@
 @layer components {
   .positions {
-    --cell-size: 0.875rem;
-
     display: grid;
-    grid-template-columns: repeat(3, var(--cell-size));
-    grid-auto-rows: var(--cell-size);
-    gap: 0.125rem;
+    grid-template-columns: repeat(3, 0.875rem);
+    grid-auto-rows: 0.875rem;
+    inline-size: 2.6875rem;
+    block-size: 2.6875rem;
     margin: 0;
     padding: 0;
     border: 0;
-
-    @media (pointer: coarse) or (width < 30rem) {
-      --cell-size: 1.75rem;
-    }
+    background: var(--icon-group-position-grid);
   }
 
   .position {
-    border: 0.0625rem solid var(--color-well-edge);
-    background: var(--color-field);
+    padding: 0.0625rem 0 0 0.0625rem;
 
-    &[aria-pressed="true"] {
-      background: var(--color-panel-header);
+    &[aria-pressed="true"]::before {
+      display: block;
+      inline-size: 0.8125rem;
+      block-size: 0.8125rem;
+      background: var(--icon-group-position-picker);
+      content: "";
     }
   }
 }
