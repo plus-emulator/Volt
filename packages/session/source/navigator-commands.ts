@@ -75,7 +75,7 @@ export class NavigatorCommands {
   readonly rememberWindow = (window: NavigatorWindow): void => {
     this.#navigator.rememberWindow(window);
     const width = window.isPaneOpen ? OPEN_PANE_WIDTH : CLOSED_PANE_WIDTH;
-    this.#send(encodeRememberNavigatorWindow({ ...window, width, resultsMode: 0 }));
+    this.#send(encodeRememberNavigatorWindow({ ...window, width }));
   };
 
   readonly saveSearch = ({ category, query }: RoomSearch): void => {

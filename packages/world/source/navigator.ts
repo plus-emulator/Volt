@@ -22,6 +22,7 @@ export interface NavigatorWindow {
   readonly y: number;
   readonly height: number;
   readonly isPaneOpen: boolean;
+  readonly resultsMode: number;
 }
 
 export type NavigatorRefusal = 'roomLimit' | 'favouritesFull';
