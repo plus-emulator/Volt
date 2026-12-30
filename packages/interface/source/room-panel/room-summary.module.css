@@ -206,11 +206,7 @@
     padding: 0.0625rem 0 0;
     border: 0.0625rem solid var(--color-report-edge);
     border-radius: var(--radius-button);
-    background: linear-gradient(
-      var(--color-field) 0.1875rem,
-      var(--color-report) 0 50%,
-      var(--color-report-low) 0
-    );
+    background: linear-gradient(var(--color-field) 0.1875rem, var(--color-report) 0 50%, var(--color-report-low) 0);
     box-shadow: 0 0.0625rem 0 var(--color-field);
     color: var(--color-text-on-field);
     font-size: var(--font-size-large);

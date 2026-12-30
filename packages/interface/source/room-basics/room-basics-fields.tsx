@@ -15,8 +15,11 @@ interface RoomBasicsFieldsProps {
   readonly isClubMember: boolean;
   readonly longestName: number;
   readonly longestDescription: number;
-  readonly hasNameError?: boolean;
+  readonly descriptionTitle: string;
+  readonly nameError: string | undefined;
   readonly onChange: (change: Partial<RoomBasics>) => void;
+  readonly onType?: (change: Partial<RoomBasics>) => void;
+  readonly onLeave?: () => void;
 }
 
 const TRADE_OPTIONS: readonly (readonly [RoomBasics['tradePolicy'], WindowTextKey])[] = [
@@ -27,6 +30,7 @@ const TRADE_OPTIONS: readonly (readonly [RoomBasics['tradePolicy'], WindowTextKe
 
 export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
   const text = useWindowTexts();
+  const type = (change: Partial<RoomBasics>): void => (props.onType ?? props.onChange)(change);
   const categories = followSource(props.navigator, (navigator) =>
     navigator.categories.map(({ id, name }) => ({ value: id, title: name })),
   );
@@ -37,16 +41,18 @@ export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
       <NameField
         name={props.basics.name}
         longestName={props.longestName}
-        hasError={props.hasNameError ?? false}
-        onChange={(name) => props.onChange({ name })}
+        error={props.nameError}
+        onChange={(name) => type({ name })}
+        onLeave={props.onLeave}
       />
-      <LabelledField title={text('navigator.roomdesc')}>
+      <LabelledField title={props.descriptionTitle}>
         <LongTextField
           label={text('navigator.createroom.roomdescinfo')}
           hint={text('navigator.createroom.roomdescinfo')}
           text={props.basics.description}
           longestText={props.longestDescription}
-          onInput={(description) => props.onChange({ description })}
+          onInput={(description) => type({ description })}
+          onLeave={() => props.onLeave?.()}
         />
       </LabelledField>
       <SelectField

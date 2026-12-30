@@ -176,11 +176,11 @@
       background: var(--icon-still-scroll-track);
     }
 
-    &::-webkit-scrollbar-button:single-button:vertical:decrement:disabled {
+    &::-webkit-scrollbar-button:single-button:decrement:disabled {
       background: var(--icon-still-scroll-up);
     }
 
-    &::-webkit-scrollbar-button:single-button:vertical:increment:disabled {
+    &::-webkit-scrollbar-button:single-button:increment:disabled {
       background: var(--icon-still-scroll-down);
     }
 

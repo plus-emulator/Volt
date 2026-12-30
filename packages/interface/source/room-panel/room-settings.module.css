@@ -1,0 +1,102 @@
+@layer components {
+  .settings {
+    --color-room-field: #fbfbf9;
+    --color-settings-field-edge: #959595;
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: 24rem;
+    max-inline-size: 100%;
+
+    & :is(p, h3) {
+      margin: 0;
+    }
+
+    & > [data-tabs] {
+      flex: none;
+      margin-block-start: 0.1875rem;
+    }
+
+    @media not (pointer: coarse) {
+      inline-size: 21.3125rem;
+      min-block-size: 27.75rem;
+      overflow: hidden;
+
+      & > [data-tabs] {
+        padding-inline: 0.125rem 0.0625rem;
+      }
+
+      & > [data-tabs] button {
+        box-sizing: border-box;
+        inline-size: 4.1875rem;
+        padding: 0.1875rem 0 0;
+      }
+    }
+  }
+
+  .page {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.5rem;
+
+    & > h3 {
+      font-size: var(--font-size-large);
+    }
+
+    @media not (pointer: coarse) {
+      gap: 0;
+      padding: var(--page-start, 0.25rem) 0 0 1rem;
+
+      & :is(label, fieldset) {
+        gap: 0;
+      }
+
+      & :is(label > span:first-child, strong, legend) {
+        display: block;
+        box-sizing: border-box;
+        block-size: var(--title-height, 1rem);
+        padding: 0.125rem 0 0 0.125rem;
+        line-height: 0.8125rem;
+      }
+
+      & p {
+        padding: 0.125rem 0 0 0.125rem;
+        line-height: 0.8125rem;
+        overflow: hidden;
+      }
+
+      & > h3 {
+        padding: 0.125rem 0.125rem 0;
+        line-height: 1rem;
+      }
+
+      & label:has(> :is([type="checkbox"], [type="radio"])) {
+        gap: var(--check-gap, 0.1875rem);
+        block-size: 1.0625rem;
+        min-block-size: 0;
+        margin-block-end: 0.1875rem;
+        padding-inline-start: var(--check-start, 0.125rem);
+      }
+
+      & :is(textarea, input:not([type="checkbox"], [type="radio"])) {
+        block-size: var(--field-height, 0.9375rem);
+        min-block-size: 0;
+        padding: 0 0.0625rem;
+        border: 0.0625rem solid var(--color-settings-field-edge);
+        border-image: none;
+        border-radius: 0;
+        background: var(--color-room-field);
+        line-height: 0.8125rem;
+      }
+
+      & select {
+        padding-inline-start: 0.75rem;
+        font:
+          var(--font-size-label) / 0.75rem volter,
+          var(--font-interface);
+      }
+    }
+  }
+}

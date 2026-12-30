@@ -4,6 +4,7 @@ import styles from './text-field.module.css';
 interface TextFieldProps {
   readonly type: 'search' | 'password' | 'text' | 'number';
   readonly label: string;
+  readonly hint?: string;
   readonly text?: string;
   readonly longestText?: number;
   readonly step?: number;
@@ -17,7 +18,7 @@ export const TextField = (props: TextFieldProps) => (
   <input
     class={styles['field']}
     type={props.type}
-    placeholder={props.label}
+    placeholder={props.hint ?? props.label}
     aria-label={props.label}
     autocomplete="off"
     value={props.text ?? ''}

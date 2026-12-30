@@ -1,0 +1,58 @@
+@layer components {
+  .tags {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.125rem 0.25rem;
+
+    & > strong {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .deletion {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 1.6875rem;
+    min-block-size: var(--size-control);
+    color: #b20;
+    font-weight: bold;
+
+    & > :last-child {
+      text-decoration: underline;
+    }
+  }
+
+  @media not (pointer: coarse) {
+    .general {
+      grid-template: 2.375rem 4.0625rem 2.8125rem 5.8125rem 4.5625rem 1.75rem / 18.75rem;
+
+      & > :first-child {
+        --title-height: 1.0625rem;
+        --field-height: 1.25rem;
+      }
+
+      & > :nth-child(2) {
+        --field-height: 2.4375rem;
+      }
+
+      & > div:has(select) {
+        grid-template: 2.8125rem 3rem / 1fr;
+        align-items: start;
+        gap: 0;
+      }
+    }
+
+    .tags {
+      grid-template: 1rem 0.9375rem / 9.0625rem 9.0625rem;
+      gap: 0 0.25rem;
+    }
+
+    .deletion {
+      justify-self: start;
+      min-block-size: 0;
+      gap: 1.5625rem;
+      margin: 0.0625rem 0 0 3.75rem;
+    }
+  }
+}

@@ -1,0 +1,112 @@
+import type { Friends } from '@volt/world';
+import { createSignal, Match, Show, Switch } from 'solid-js';
+import { followFavourite } from '../follow-favourite.ts';
+import type { NavigatorControls } from '../navigator-controls.ts';
+import type { OwnershipControls } from '../ownership-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { AccessPage } from './access-page.tsx';
+import { ClubPage } from './club-page.tsx';
+import { createSettingsDraft } from './create-settings-draft.ts';
+import { GeneralPage } from './general-page.tsx';
+import { RightsHolders } from './rights-holders.tsx';
+import styles from './room-settings.module.css';
+import { RulesPage } from './rules-page.tsx';
+import type { SettingsField, SettingsPageProps } from './settings-page-props.ts';
+
+export interface RoomSettingsProps {
+  readonly navigation: NavigatorControls;
+  readonly controls: OwnershipControls;
+  readonly roomId: number;
+  readonly hasGroup: boolean;
+  readonly friendsInside?: Friends;
+}
+
+type Tab = 'general' | 'access' | 'rights' | 'club' | 'rules';
+
+const TABS: readonly (readonly [tab: Tab, title: WindowTextKey])[] = [
+  ['general', 'navigator.roomsettings.tab.1'],
+  ['access', 'navigator.roomsettings.tab.2'],
+  ['rights', 'navigator.roomsettings.tab.3'],
+  ['club', 'navigator.roomsettings.tab.4'],
+  ['rules', 'navigator.roomsettings.tab.5'],
+];
+const INSIDE_TABS: ReadonlySet<Tab> = new Set(['access', 'rights']);
+const TAB_OF_FIELD: Readonly<Record<SettingsField, Tab>> = {
+  name: 'general',
+  password: 'access',
+  passwordAgain: 'access',
+  secondsToSleep: 'club',
+  secondsToIdleKick: 'club',
+};
+
+export const ROOM_SETTINGS_RULES: WindowRules = { size: [341, 477], place: 'center', margins: [33, 0, 3] };
+
+interface SettingsPagesProps extends RoomSettingsProps {
+  readonly tab: Tab;
+  readonly page: SettingsPageProps;
+}
+
+const SettingsPages = (props: SettingsPagesProps) => {
+  const { isHome } = followFavourite(props.navigation.navigator, () => props.roomId);
+  const isInside = () => props.friendsInside !== undefined;
+  return (
+    <Switch>
+      <Match when={props.tab === 'general'}>
+        <GeneralPage
+          {...props}
+          {...props.page}
+          isInside={isInside()}
+          isHome={isHome()}
+          onDelete={() => props.controls.deleteRoom(props.roomId)}
+        />
+      </Match>
+      <Match when={props.tab === 'access'}>
+        <AccessPage {...props.page} hasGroup={props.hasGroup} />
+      </Match>
+      <Match when={props.tab === 'rights' && props.friendsInside}>
+        {(friends) => (
+          <RightsHolders controls={props.controls} friends={friends()} onOpenProfile={props.navigation.openProfile} />
+        )}
+      </Match>
+      <Match when={props.tab === 'club'}>
+        <ClubPage {...props.page} />
+      </Match>
+      <Match when={props.tab === 'rules'}>
+        <RulesPage
+          {...props.page}
+          controls={props.controls}
+          isInside={isInside()}
+          onOpenProfile={props.navigation.openProfile}
+        />
+      </Match>
+    </Switch>
+  );
+};
+
+export const RoomSettings = (props: RoomSettingsProps) => {
+  loadPanelArt('room-settings');
+  const text = useWindowTexts();
+  const [tab, setTab] = createSignal<Tab>('general');
+  const { describePage, draft } = createSettingsDraft({
+    controls: props.controls,
+    navigation: props.navigation,
+    roomId: props.roomId,
+    onError: (field) => setTab(TAB_OF_FIELD[field]),
+  });
+  const tabs = () =>
+    TABS.filter(([value]) => props.friendsInside || !INSIDE_TABS.has(value)).map(([value, key]) => ({
+      value,
+      title: text(key),
+    }));
+
+  return (
+    <div class={styles['settings']}>
+      <TabBar tabs={tabs()} chosen={tab()} onChoose={setTab} />
+      <Show when={draft()}>{(shown) => <SettingsPages {...props} tab={tab()} page={describePage(shown())} />}</Show>
+    </div>
+  );
+};

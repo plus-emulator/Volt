@@ -3,8 +3,13 @@
     position: relative;
     display: grid;
 
-    &[data-has-error] > input {
-      background: #f18f9b;
+    &[data-has-error] {
+      --color-room-field: #f18f9b;
+
+      & > input {
+        border-image: none;
+        background: var(--color-room-field);
+      }
     }
   }
 

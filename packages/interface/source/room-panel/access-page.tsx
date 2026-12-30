@@ -3,54 +3,81 @@ import { Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
-import type { SelectOption } from '../select-field/select-field.tsx';
+import { FieldWithError } from '../room-basics/field-with-error.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import styles from './room-panel.module.css';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './access-page.module.css';
+import settingsStyles from './room-settings.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
 
-const LONGEST_PASSWORD = 30;
-const ACCESS_OPTIONS: readonly SelectOption<RoomSettings['access']>[] = [
-  { value: 'open', title: 'Everyone can enter' },
-  { value: 'doorbell', title: 'Visitors ring the doorbell' },
-  { value: 'password', title: 'Visitors need a password' },
-  { value: 'hidden', title: 'Hidden from the list of rooms' },
-];
+interface AccessPageProps extends SettingsPageProps {
+  readonly hasGroup: boolean;
+}
 
-export const AccessPage = (props: SettingsPageProps) => (
-  <>
-    <RadioField
-      title="Who can enter"
-      options={ACCESS_OPTIONS}
-      value={props.draft.access}
-      onChange={(access) => props.onChange({ access })}
-    />
-    <Show when={props.draft.access === 'password'}>
-      <LabelledField title="Password">
-        <TextField
-          type="text"
-          label="Password of the room"
-          text={props.draft.password}
-          longestText={LONGEST_PASSWORD}
-          onInput={(password) => props.onChange({ password })}
-        />
-      </LabelledField>
-      <p class={styles['hint']}>The hotel never shows the old password, so type it again when you save.</p>
-    </Show>
-    <strong>Pets</strong>
-    <CheckField
-      title="Visitors can bring pets"
-      isChecked={props.draft.canPetsEnter}
-      onChange={(canPetsEnter) => props.onChange({ canPetsEnter })}
-    />
-    <CheckField
-      title="Pets of visitors can eat here"
-      isChecked={props.draft.canPetsEat}
-      onChange={(canPetsEat) => props.onChange({ canPetsEat })}
-    />
-    <CheckField
-      title="Pets stay silent"
-      isChecked={props.draft.hasSilentPets}
-      onChange={(hasSilentPets) => props.onChange({ hasSilentPets })}
-    />
-  </>
+interface PasswordFieldProps extends SettingsPageProps {
+  readonly field: 'password' | 'passwordAgain';
+  readonly title: string;
+}
+
+const LONGEST_PASSWORD = 30;
+const ACCESS_OPTIONS: readonly (readonly [RoomSettings['access'], WindowTextKey])[] = [
+  ['open', 'navigator.roomsettings.doormode.open'],
+  ['doorbell', 'navigator.roomsettings.doormode.doorbell'],
+  ['hidden', 'navigator.roomsettings.doormode.invisible'],
+  ['password', 'navigator.roomsettings.doormode.password'],
+];
+const PET_OPTIONS = [
+  ['canPetsEnter', 'navigator.roomsettings.allowpets'],
+  ['canPetsEat', 'navigator.roomsettings.allowfoodconsume'],
+  ['hasSilentPets', 'navigator.roomsettings.mute_all_pets'],
+] as const;
+
+const PasswordField = (props: PasswordFieldProps) => (
+  <LabelledField title={props.title}>
+    <FieldWithError error={props.findError(props.field)}>
+      <TextField
+        type="password"
+        label={props.title}
+        hint=""
+        text={props.draft[props.field]}
+        longestText={LONGEST_PASSWORD}
+        onInput={(password) => props.onType({ [props.field]: password })}
+        onLeave={props.onLeave}
+      />
+    </FieldWithError>
+  </LabelledField>
 );
+
+export const AccessPage = (props: AccessPageProps) => {
+  const text = useWindowTexts();
+  return (
+    <div class={[settingsStyles['page'], styles['access']]}>
+      <h3>{text('navigator.roomsettings.roomaccess.caption')}</h3>
+      <p>{text('navigator.roomsettings.roomaccess.info')}</p>
+      <RadioField
+        title={text('navigator.roomsettings.doormode')}
+        options={ACCESS_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
+        value={props.draft.access}
+        onChange={(access) => props.onChange({ access })}
+      />
+      <div class={styles['passwords']}>
+        <Show when={props.draft.access === 'password'}>
+          <PasswordField {...props} field="password" title={text('navigator.roomsettings.password')} />
+          <PasswordField {...props} field="passwordAgain" title={text('navigator.roomsettings.passwordconfirm')} />
+        </Show>
+      </div>
+      <p>{props.hasGroup ? text('navigator.roomsettings.roomaccess.guild.disclaimer') : ''}</p>
+      <div>
+        <strong>{text('navigator.roomsettings.pets')}</strong>
+        {PET_OPTIONS.map(([name, key]) => (
+          <CheckField
+            title={text(key)}
+            isChecked={props.draft[name]}
+            onChange={(isChecked) => props.onChange({ [name]: isChecked })}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};

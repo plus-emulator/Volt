@@ -28,7 +28,6 @@ export const ROOM_TEXT_KEYS = [
   'navigator.roompopup.property.trading',
   'navigator.roomrating',
   'navigator.roomsettings',
-  'navigator.roomsettings.give_rights_friend',
   'navigator.roomsettings.roomfilter',
   'navigator.roomsettings.roominfo',
   'navigator.roomsettings.trade_allowed',

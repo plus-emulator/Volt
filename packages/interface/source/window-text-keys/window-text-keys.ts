@@ -15,6 +15,7 @@ import { NOTICE_TEXT_KEYS } from './notice-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
 import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
+import { ROOM_SETTINGS_TEXT_KEYS } from './room-settings-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
 import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
 import { SHARE_ROOM_TEXT_KEYS } from './share-room-text-keys.ts';
@@ -48,6 +49,7 @@ export const WINDOW_TEXT_KEYS = [
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,
   ...REPORT_TEXT_KEYS,
+  ...ROOM_SETTINGS_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,
   ...SECTION_TITLE_TEXT_KEYS,
   ...SHARED_TEXT_KEYS,

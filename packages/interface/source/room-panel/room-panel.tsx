@@ -9,7 +9,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomEventControls } from '../room-event-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
-import { OwnerTabs } from './owner-tabs.tsx';
+import { ROOM_SETTINGS_RULES, RoomSettings } from './room-settings.tsx';
 import { RoomSummary } from './room-summary.tsx';
 import styles from './room-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -40,13 +40,14 @@ const TITLES: Readonly<Record<RoomPage, WindowTextKey>> = {
 
 const PAGE_RULES: Readonly<Record<RoomPage, WindowRules>> = {
   summary: { size: [236, 'auto'], place: 'center', margins: [36, 3, 3] },
-  settings: { size: [341, 477], place: 'center', margins: [33, 0, 3] },
-  words: { place: 'center' },
+  settings: ROOM_SETTINGS_RULES,
+  words: { size: [250, 230], place: 'center', margins: [36, 3, 3] },
 };
 
 export const RoomPanel = (props: RoomPanelProps) => {
   const text = useWindowTexts();
   const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
+  const hasGroup = followSource(props.room, ({ policies }) => policies.group !== undefined);
   const [wantedPage, setWantedPage] = createSignal<RoomPage>(() =>
     props.wantedPage === 'settings' ? 'settings' : 'summary',
   );
@@ -61,19 +62,16 @@ export const RoomPanel = (props: RoomPanelProps) => {
       <Panel title={text(TITLES[page()])} rules={PAGE_RULES[page()]} onClose={props.onClose}>
         <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
           <Match when={page() === 'settings'}>
-            <div class={styles['room']}>
-              <OwnerTabs
-                navigation={props.navigation}
-                controls={props.ownership}
-                friends={props.friends.friends}
-                room={props.room}
-              />
-            </div>
+            <RoomSettings
+              navigation={props.navigation}
+              controls={props.ownership}
+              friendsInside={props.friends.friends}
+              hasGroup={hasGroup()}
+              roomId={props.room.visit.roomId}
+            />
           </Match>
           <Match when={page() === 'words'}>
-            <div class={styles['room']}>
-              <FilteredWords controls={props.ownership} />
-            </div>
+            <FilteredWords controls={props.ownership} />
           </Match>
         </Switch>
       </Panel>

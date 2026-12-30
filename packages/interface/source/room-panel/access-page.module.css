@@ -1,0 +1,41 @@
+@layer components {
+  .passwords {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding-inline-start: 1.5625rem;
+
+    & span {
+      font-weight: normal;
+    }
+
+    @media (pointer: coarse) {
+      &:empty {
+        display: none;
+      }
+    }
+  }
+
+  @media not (pointer: coarse) {
+    .access {
+      --page-start: 0.625rem;
+
+      grid-template: 1rem 4.25rem 7.5625rem 4.5rem 1.875rem / 19.375rem;
+
+      & > fieldset {
+        --check-gap: 0.0625rem;
+        --check-start: 0.3125rem;
+      }
+
+      & > :last-child {
+        --title-height: 1.125rem;
+      }
+    }
+
+    .passwords {
+      grid-template: 2rem 2rem / 12.0625rem;
+      gap: 0;
+      padding-inline-start: 2.5625rem;
+    }
+  }
+}

@@ -1,10 +1,11 @@
 import { createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { NameList } from '../name-list/name-list.tsx';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { RemovableList } from './removable-list.tsx';
-import styles from './room-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './filtered-words.module.css';
 
 interface FilteredWordsProps {
   readonly controls: OwnershipControls;
@@ -14,47 +15,45 @@ const LONGEST_WORD = 15;
 const MOST_WORDS = 100;
 
 export const FilteredWords = (props: FilteredWordsProps) => {
+  const text = useWindowTexts();
+  const { changeFilteredWord, ownership, requestFilteredWords } = props.controls;
   const [draft, setDraft] = createSignal('');
-  const words = followSource(props.controls.ownership, ({ filteredWords }) => filteredWords.map((name) => ({ name })));
+  const [chosenName, setChosenName] = createSignal<string | undefined>();
+  const words = followSource(ownership, ({ filteredWords }) => filteredWords.map((name) => ({ name })));
   const word = () => draft().trim();
-  const findProblem = (): string => {
-    if (words().length >= MOST_WORDS) return `The filter is full: it holds ${MOST_WORDS} words.`;
+  const canAdd = (): boolean => {
     const isKnown = words().some(({ name }) => name.toLowerCase() === word().toLowerCase());
-    return isKnown ? 'The filter has this word already.' : '';
+    return word() !== '' && words().length < MOST_WORDS && !isKnown;
   };
-  const canAdd = () => word() !== '' && findProblem() === '';
   const add = (): void => {
     if (!canAdd()) return;
-    props.controls.changeFilteredWord(word(), true);
+    changeFilteredWord(word(), true);
     setDraft('');
   };
+  const remove = (): void => {
+    const name = chosenName();
+    if (name !== undefined) changeFilteredWord(name, false);
+    setChosenName(undefined);
+  };
 
-  onSettled(props.controls.requestFilteredWords);
+  onSettled(requestFilteredWords);
 
   return (
-    <>
-      <p class={styles['hint']}>{findProblem() || 'The chat of this room shows Bobba in place of these words.'}</p>
-      <div class={styles['entry']}>
+    <div class={styles['filter']}>
+      <div class={styles['word']}>
         <TextField
           type="text"
-          label="Word to filter"
+          label={text('navigator.roomsettings.roomfilter')}
+          hint=""
           text={draft()}
           longestText={LONGEST_WORD}
           onInput={setDraft}
           onEnter={add}
         />
-        <PushButton isDisabled={!canAdd()} onPress={add}>
-          Add
-        </PushButton>
       </div>
-      <div class={styles['list']}>
-        <RemovableList
-          entries={words()}
-          emptyText="No words yet."
-          buttonTitle="Remove"
-          onRemove={({ name }) => props.controls.changeFilteredWord(name, false)}
-        />
-      </div>
-    </>
+      <PushButton onPress={add}>{text('navigator.roomsettings.roomfilter.addword')}</PushButton>
+      <NameList entries={words()} chosenName={chosenName()} onPress={({ name }) => setChosenName(name)} />
+      <PushButton onPress={remove}>{text('navigator.roomsettings.roomfilter.removeword')}</PushButton>
+    </div>
   );
 };

@@ -1,34 +1,30 @@
-import { Show } from 'solid-js';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './name-field.module.css';
+import { FieldWithError } from './field-with-error.tsx';
 
 interface NameFieldProps {
   readonly name: string;
   readonly longestName: number;
-  readonly hasError: boolean;
+  readonly error: string | undefined;
   readonly onChange: (name: string) => void;
+  readonly onLeave?: (() => void) | undefined;
 }
 
 export const NameField = (props: NameFieldProps) => {
   const readText = useWindowTexts();
   return (
     <LabelledField title={readText('navigator.roomname')}>
-      <span class={styles['field']} data-has-error={props.hasError ? '' : undefined}>
+      <FieldWithError error={props.error}>
         <TextField
           type="text"
           label={readText('navigator.createroom.roomnameinfo')}
           text={props.name}
           longestText={props.longestName}
           onInput={props.onChange}
+          onLeave={() => props.onLeave?.()}
         />
-        <Show when={props.hasError}>
-          <span class={styles['error']} role="alert">
-            {readText('navigator.createroom.nameerr')}
-          </span>
-        </Show>
-      </span>
+      </FieldWithError>
     </LabelledField>
   );
 };

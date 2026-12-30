@@ -13,16 +13,6 @@
     }
   }
 
-  .room {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    box-sizing: border-box;
-    inline-size: 25rem;
-    max-inline-size: 100%;
-    padding: 0.5rem;
-  }
-
   .buttons {
     display: flex;
     flex-wrap: wrap;
@@ -31,71 +21,8 @@
     gap: 0.375rem;
   }
 
-  .owner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    block-size: 27rem;
-    min-block-size: 16rem;
-  }
-
-  .fields {
-    flex: 1;
-    display: grid;
-    align-content: start;
-    gap: 0.25rem;
-    min-block-size: 0;
-    padding-inline: 0.375rem;
-    overflow-y: auto;
-  }
-
-  .list {
-    flex: 1;
-    display: grid;
-    min-block-size: 6rem;
-  }
-
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-
-  .idle {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    align-items: center;
-    gap: 0.5rem;
-    margin-inline-start: 1.375rem;
-  }
-
-  .hint {
-    margin: 0;
-  }
-
   .question {
     flex: 1 0 100%;
     overflow-wrap: anywhere;
-  }
-
-  .entry {
-    display: flex;
-    gap: 0.375rem;
-  }
-
-  .friend {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 0.375rem;
-  }
-
-  .save {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.5rem 0.375rem 0;
-    border-block-start: 0.0625rem solid var(--color-well-edge);
   }
 }

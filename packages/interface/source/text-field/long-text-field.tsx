@@ -7,6 +7,7 @@ interface LongTextFieldProps {
   readonly longestText: number;
   readonly hint?: string;
   readonly onInput: (text: string) => void;
+  readonly onLeave?: () => void;
   readonly onFinish?: (field: HTMLElement) => void;
 }
 
@@ -19,6 +20,7 @@ export const LongTextField = (props: LongTextFieldProps) => (
     value={props.text}
     maxlength={props.longestText}
     onInput={(event) => props.onInput(event.currentTarget.value)}
+    onBlur={() => props.onLeave?.()}
     onKeyDown={(event) => {
       if (event.key !== 'Enter' || isComposing(event) || !props.onFinish) return;
       event.preventDefault();

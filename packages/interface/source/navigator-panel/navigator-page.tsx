@@ -1,6 +1,5 @@
-import { Match, Switch } from 'solid-js';
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { RemoteSettings } from '../room-panel/remote-settings.tsx';
 import type { RunningSearch } from './follow-room-search.ts';
 import type { NavigatorPanelProps } from './navigator-panel.tsx';
 import { RoomCreator } from './room-creator.tsx';
@@ -13,9 +12,9 @@ interface NavigatorPageProps extends NavigatorPanelProps {
 export const NavigatorPage = (props: NavigatorPageProps) => {
   const { navigator } = props.controls;
   const isCreating = followSource(navigator, (source) => source.isCreating);
-  const editedRoom = followSource(navigator, (source) => source.editedRoom);
   return (
-    <Switch
+    <Show
+      when={isCreating()}
       fallback={
         <RoomSearch
           controls={props.controls}
@@ -25,19 +24,7 @@ export const NavigatorPage = (props: NavigatorPageProps) => {
         />
       }
     >
-      <Match when={isCreating()}>
-        <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />
-      </Match>
-      <Match when={editedRoom()}>
-        {(listing) => (
-          <RemoteSettings
-            listing={listing()}
-            navigation={props.controls}
-            controls={props.ownership}
-            onClose={() => navigator.edit(undefined)}
-          />
-        )}
-      </Match>
-    </Switch>
+      <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />
+    </Show>
   );
 };

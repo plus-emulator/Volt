@@ -90,16 +90,16 @@
       border-image: var(--art-plain-button);
       background: var(--color-field);
 
+      :where(.search:not(:hover, :focus-within)) > & {
+        opacity: 0;
+      }
+
       &:hover {
         border-image: var(--art-plain-button-hovered);
       }
 
       &:active {
         border-image: var(--art-plain-button-pressed);
-      }
-
-      :where(.search:not(:hover, :focus-within)) > & {
-        opacity: 0;
       }
     }
 

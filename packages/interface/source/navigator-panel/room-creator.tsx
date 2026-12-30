@@ -2,6 +2,7 @@ import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { createRoomDraft } from './create-room-draft.ts';
 import { CreatorFooter } from './creator-footer.tsx';
 import { ModelGrid } from './model-grid.tsx';
@@ -17,6 +18,7 @@ const LONGEST_DESCRIPTION = 128;
 
 export const RoomCreator = (props: RoomCreatorProps) => {
   loadPanelArt('plain-buttons');
+  const text = useWindowTexts();
   const { locateModelImage, navigator, openClub, player } = props.controls;
   const { change, create, hasNameError, models, room } = createRoomDraft(props.controls);
   const isClubMember = followSource(player, (source) => source.isClubMember);
@@ -30,7 +32,8 @@ export const RoomCreator = (props: RoomCreatorProps) => {
           isClubMember={isClubMember()}
           longestName={LONGEST_NAME}
           longestDescription={LONGEST_DESCRIPTION}
-          hasNameError={hasNameError()}
+          descriptionTitle={text('navigator.roomdesc')}
+          nameError={hasNameError() ? text('navigator.createroom.nameerr') : undefined}
           onChange={change}
         />
         <CreatorFooter onCreate={create} onCancel={props.onCancel} />

@@ -1,10 +1,11 @@
-import { onCleanup } from 'solid-js';
+import { onCleanup, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { ROOM_SETTINGS_RULES, RoomSettings } from '../room-panel/room-settings.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { followRoomSearch } from './follow-room-search.ts';
 import { NavigatorPage } from './navigator-page.tsx';
@@ -30,20 +31,33 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   const editedRoom = followSource(navigator, (source) => source.editedRoom);
   const stopEditing = (): void => navigator.edit(undefined);
   const searchTitle = () => readText(running.isBusy() ? 'navigator.title.is.busy' : 'navigator.title');
-  const title = () => (isCreating() ? readText('navigator.createroom.title') : (editedRoom()?.name ?? searchTitle()));
-  const isSearching = () => !isCreating() && !editedRoom();
-  const rules = () => (isSearching() ? searchRules() : isCreating() ? CREATOR_RULES : undefined);
+  const title = () => (isCreating() ? readText('navigator.createroom.title') : searchTitle());
+  const rules = () => (isCreating() ? CREATOR_RULES : searchRules());
   onCleanup(navigator.stopCreating);
   onCleanup(stopEditing);
   return (
-    <div
-      class={styles['place']}
-      onPointerDown={({ currentTarget }) => press(isSearching() ? currentTarget.firstElementChild : null)}
-      onPointerUp={({ currentTarget }) => release(currentTarget.firstElementChild)}
-    >
-      <Panel title={title()} rules={rules()} onHelp={props.controls.openHelp} onClose={props.onClose}>
-        <NavigatorPage {...props} running={running} />
-      </Panel>
-    </div>
+    <>
+      <div
+        class={styles['place']}
+        onPointerDown={({ currentTarget }) => press(isCreating() ? null : currentTarget.firstElementChild)}
+        onPointerUp={({ currentTarget }) => release(currentTarget.firstElementChild)}
+      >
+        <Panel title={title()} rules={rules()} onHelp={props.controls.openHelp} onClose={props.onClose}>
+          <NavigatorPage {...props} running={running} />
+        </Panel>
+      </div>
+      <Show when={editedRoom()}>
+        {(listing) => (
+          <Panel title={readText('navigator.roomsettings')} rules={ROOM_SETTINGS_RULES} onClose={stopEditing}>
+            <RoomSettings
+              navigation={props.controls}
+              controls={props.ownership}
+              hasGroup={listing().group !== undefined}
+              roomId={listing().id}
+            />
+          </Panel>
+        )}
+      </Show>
+    </>
   );
 };

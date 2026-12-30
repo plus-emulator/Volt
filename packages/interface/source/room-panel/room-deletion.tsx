@@ -1,30 +1,64 @@
+import { Portal } from '@solidjs/web';
 import { createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import { LinkButton } from '../link-button/link-button.tsx';
-import styles from './room-panel.module.css';
+import { ModalCard } from '../modal-card/modal-card.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './general-page.module.css';
 
-interface RoomDeletionProps {
+export interface RoomDeletionProps {
+  readonly isInside: boolean;
+  readonly isHome: boolean;
   readonly hasGroup: boolean;
-  readonly roomName: string;
   readonly onDelete: () => void;
 }
 
+const HOME_REFUSAL = ['navigator.delete.homeroom.title', 'navigator.delete.homeroom.body'] as const;
+const GROUP_REFUSAL = ['group.deletebase.title', 'group.deletebase.body'] as const;
+
 export const RoomDeletion = (props: RoomDeletionProps) => {
+  const text = useWindowTexts();
   const [isAsking, setIsAsking] = createSignal(false);
-  return (
-    <div class={styles['buttons']}>
-      <LinkButton isAlarming isDisabled={props.hasGroup} onPress={() => setIsAsking(true)}>
-        {props.hasGroup ? 'A group lives here, so you cannot delete this room' : 'Delete this room'}
-      </LinkButton>
-      <Show when={isAsking()}>
+  const stopAsking = (): void => {
+    setIsAsking(false);
+  };
+  const findRefusal = (): readonly [WindowTextKey, WindowTextKey] | undefined => {
+    if (props.isHome) return HOME_REFUSAL;
+    return props.hasGroup ? GROUP_REFUSAL : undefined;
+  };
+  const Question = () => (
+    <Show
+      when={findRefusal()}
+      fallback={
         <ConfirmationCard
-          question="Delete this room?"
-          consequence={`This deletes ${props.roomName} for good. Furniture goes back to the players who own it.`}
-          confirmTitle="Delete this room"
+          question={text('navigator.roomsettings')}
+          consequence={text('navigator.roomsettings.deleteroom.confirm.message')}
+          confirmTitle={text('generic.ok')}
           onConfirm={props.onDelete}
-          onClose={() => setIsAsking(false)}
+          onClose={stopAsking}
         />
+      }
+    >
+      {(refusal) => (
+        <Portal>
+          <ModalCard look="alert" title={text(refusal()[0])} text={text(refusal()[1])} onClose={stopAsking}>
+            {(close) => <PushButton onPress={close}>{text('generic.ok')}</PushButton>}
+          </ModalCard>
+        </Portal>
+      )}
+    </Show>
+  );
+  return (
+    <Show when={props.isInside}>
+      <button class={styles['deletion']} type="button" onClick={() => setIsAsking(true)}>
+        <ArtIcon name="delete-room" title="" />
+        <span>{text('navigator.roomsettings.delete')}</span>
+      </button>
+      <Show when={isAsking()}>
+        <Question />
       </Show>
-    </div>
+    </Show>
   );
 };
