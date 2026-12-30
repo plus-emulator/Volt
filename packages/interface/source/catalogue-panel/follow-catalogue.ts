@@ -18,12 +18,16 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
   const [tabs, setTabs] = createSignal<readonly CatalogueNode[]>([]);
   const [page, setPage] = createSignal(catalogue.page);
   const [path, setPath] = createSignal<CataloguePath>([]);
+  let hasOpenedPage = false;
 
   const follow = (wantedPath: CataloguePath, chosenOfferId?: number): void => {
     const newPath = reachPage(wantedPath);
     const pageId = newPath.at(-1)?.pageId ?? 0;
     setPath(newPath);
-    if (pageId > 0) openPage(pageId, chosenOfferId);
+    const isShown = hasOpenedPage && pageId === page()?.id && chosenOfferId === undefined;
+    if (pageId <= 0 || isShown) return;
+    hasOpenedPage = true;
+    openPage(pageId, chosenOfferId);
   };
   const open = (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number): void => {
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
