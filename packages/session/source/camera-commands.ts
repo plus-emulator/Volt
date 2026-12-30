@@ -17,7 +17,6 @@ import type { PacketSender } from './packet-sender.ts';
 
 const REQUEST_VERSION = 1;
 const REPLY_TIMEOUT_MILLISECONDS = 30_000;
-const PRICES_ONLY = '';
 const ORIGIN = { locationX: 0, locationY: 0, locationZ: 0 };
 
 const writeViewport = (viewpoint: Viewpoint, cropSize: number) => ({
@@ -36,8 +35,6 @@ export class CameraCommands {
     this.#camera = camera;
     this.#send = send;
   }
-
-  readonly requestPrices = (): void => this.#send(encodeOpenCamera({ viewpoint: PRICES_ONLY }));
 
   open(viewpoint: Viewpoint): void {
     this.#send(encodeOpenCamera({ viewpoint: JSON.stringify(writeViewport(viewpoint, PHOTO_SIZE)) }));

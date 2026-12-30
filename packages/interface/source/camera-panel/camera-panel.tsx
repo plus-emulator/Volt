@@ -26,7 +26,6 @@ export const CameraPanel = (props: CameraPanelProps) => {
     setShot(undefined);
   };
   onSettled(() => {
-    commands.requestPrices();
     if (!progress.achievements) requestAchievements();
   });
   return (

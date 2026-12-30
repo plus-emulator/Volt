@@ -32,7 +32,6 @@ export interface CameraControls {
   readonly purse: Purse;
   readonly viewfinder: Viewfinder;
   readonly commands: {
-    readonly requestPrices: () => void;
     readonly discardShot: (shotId: string) => void;
     readonly orderPrint: (order: PrintOrder) => void;
     readonly buyPoster: (printId: string) => void;
