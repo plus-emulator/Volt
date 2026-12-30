@@ -1,4 +1,4 @@
-import { Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './notice-box.module.css';
@@ -18,6 +18,7 @@ interface NoticeBoxProps extends NoticePlaceProps {
 const SHOWN_MILLISECONDS = 16_000;
 
 export const NoticeBox = (props: NoticeBoxProps) => {
+  const [hasPicture, setHasPicture] = createSignal(() => props.notice.imageUrl !== undefined);
   loadPanelArt('notices');
   return (
     <NoticePlace shownMilliseconds={SHOWN_MILLISECONDS} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade}>
@@ -31,8 +32,8 @@ export const NoticeBox = (props: NoticeBoxProps) => {
           }}
         >
           <span class={styles['picture']}>
-            <Show when={props.notice.imageUrl} fallback={<ArtIcon name="notice" title="" />}>
-              {(imageUrl) => <img src={imageUrl()} alt="" />}
+            <Show when={hasPicture()} fallback={<ArtIcon name="notice" title="" />}>
+              <img src={props.notice.imageUrl} alt="" onError={() => setHasPicture(false)} />
             </Show>
           </span>
           {props.notice.message}

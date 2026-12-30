@@ -1,12 +1,4 @@
-import type {
-  Announcement,
-  Announcements,
-  Conversations,
-  HotelMessage,
-  Player,
-  Room,
-  WiredRewardResult,
-} from '@volt/world';
+import type { Announcements, Conversations, HotelMessage, Player, Room, WiredRewardResult } from '@volt/world';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 
@@ -17,7 +9,7 @@ export interface AnnouncementsWorld {
   readonly room: Room;
 }
 
-const PLUGIN_TOPIC = 'plugin';
+const FADING_DISPLAY = 'BUBBLE';
 const REWARD_RESULTS: ReadonlyMap<number, WiredRewardResult> = new Map([
   [1, 'allGiven'],
   [2, 'tooSoon'],
@@ -36,26 +28,22 @@ const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
   ...message,
 });
 
-const readNotice = (topic: string, texts: ReadonlyMap<string, string>): Announcement => {
-  const text = texts.get('message') ?? '';
-  return topic === PLUGIN_TOPIC
-    ? { kind: 'notice', text, imageUrl: texts.get('image'), onPress: undefined }
-    : writeMessage({
-        topic,
-        text,
-        title: texts.get('title') ?? '',
-        linkUrl: texts.get('linkUrl') ?? '',
-        linkTitle: texts.get('linkTitle') ?? '',
-      });
-};
+const readNotice = (topic: string, texts: ReadonlyMap<string, string>): HotelMessage =>
+  writeMessage({
+    topic,
+    text: texts.get('message') ?? '',
+    title: texts.get('title') ?? '',
+    linkUrl: texts.get('linkUrl') ?? '',
+    linkTitle: texts.get('linkTitle') ?? '',
+    image: texts.get('image') ?? '',
+    isFading: texts.get('display') === FADING_DISPLAY,
+  });
 
 export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   alertShown: ({ announcements, conversations }, { text }) => {
     if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) announcements.add(writeMessage({ text }));
   },
-  messagesOfTheDayShown: ({ announcements }, { texts }) => {
-    for (const text of texts) announcements.add(writeMessage({ text }));
-  },
+  messagesOfTheDayShown: ({ announcements }, { texts }) => announcements.add({ kind: 'dailyMessages', texts }),
   moderatorSpoke: ({ announcements }, { linkUrl, text }) => announcements.add(writeMessage({ text, linkUrl })),
   noticeShown: ({ announcements }, { details, topic }) => {
     if (topic === PLACEMENT_TOPIC) return;

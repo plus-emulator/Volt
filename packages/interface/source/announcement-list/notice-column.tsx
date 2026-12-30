@@ -1,5 +1,5 @@
 import type { Announcement } from '@volt/world';
-import { createMemo, createSignal, For, onSettled } from 'solid-js';
+import { createMemo, createSignal, type Element as SolidElement, For, onSettled } from 'solid-js';
 import type { NoticeSources } from './describe-notice.ts';
 import { AnnouncementNotice, type ShownNotice } from './announcement-notice.tsx';
 import { findCrowdedOut } from './find-crowded-out.ts';
@@ -7,6 +7,7 @@ import styles from './notice-column.module.css';
 
 interface NoticeColumnProps extends NoticeSources {
   readonly notices: readonly ShownNotice[];
+  readonly children: SolidElement;
   readonly onFade: (notice: Announcement) => void;
 }
 
@@ -31,6 +32,7 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
   );
   return (
     <div ref={setColumn} class={styles['column']}>
+      {props.children}
       <For each={placed()}>
         {(notice) => (
           <AnnouncementNotice

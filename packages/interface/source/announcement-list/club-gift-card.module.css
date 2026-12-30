@@ -1,0 +1,66 @@
+@layer components {
+  .card {
+    --card-edge: rgb(103 102 97 / 64%);
+    --card-fill: rgb(45 45 42 / 64%);
+    --button-light: #4a4a4a;
+    --button-dark: #404040;
+
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0 0.1875rem;
+    box-sizing: border-box;
+    inline-size: 11.875rem;
+    min-block-size: 5rem;
+    margin: 0.0625rem 0.0625rem 0.3125rem;
+    padding: 0.25rem 0.25rem 0.4375rem 0.1875rem;
+    border: 0.125rem solid var(--card-edge);
+    outline: 0.0625rem solid rgb(0 0 0 / 64%);
+    border-radius: 0.3125rem;
+    background: var(--card-fill) padding-box;
+    color: var(--color-text-on-dark);
+    line-height: 0.875rem;
+    pointer-events: auto;
+  }
+
+  .text {
+    margin: 0;
+    padding: 0.125rem;
+  }
+
+  .commands {
+    grid-column: 1 / -1;
+    align-self: end;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline-start: 0.1875rem;
+  }
+
+  .later,
+  .choose {
+    min-block-size: 1.75rem;
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
+  }
+
+  .later {
+    text-decoration: underline;
+
+    &:hover {
+      color: #bae1f9;
+    }
+  }
+
+  .choose {
+    padding-inline: 0.75rem;
+    border: 0.0625rem solid var(--color-text-on-dark);
+    border-radius: 0.1875rem;
+    background: linear-gradient(var(--button-light) 50%, var(--button-dark) 50%);
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+}

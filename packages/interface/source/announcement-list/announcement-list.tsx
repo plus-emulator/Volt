@@ -9,6 +9,8 @@ import { isFadingMessage } from './is-fading-message.ts';
 import { NoticeColumn } from './notice-column.tsx';
 import type { AlertContent } from './open-alert.tsx';
 
+const ClubGiftCard = lazy(() => import('./club-gift-card.tsx'), { export: 'ClubGiftCard' });
+const DailyMessagesPanel = lazy(() => import('./daily-messages-panel.tsx'), { export: 'DailyMessagesPanel' });
 const OpenAlert = lazy(() => import('./open-alert.tsx'), { export: 'OpenAlert' });
 
 interface AnnouncementListProps {
@@ -19,14 +21,18 @@ interface AnnouncementListProps {
 }
 
 const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set(['closing', 'reportAnswered']);
+const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
+
+const isAlert = (announcement: Announcement): announcement is AlertContent =>
+  announcement.kind === 'message' ? !isFadingMessage(announcement) : ALERT_KINDS.has(announcement.kind);
 
 const isNotice = (announcement: Announcement): announcement is ShownNotice =>
-  announcement.kind === 'message' ? isFadingMessage(announcement) : !ALERT_KINDS.has(announcement.kind);
-
-const isAlert = (announcement: Announcement): announcement is AlertContent => !isNotice(announcement);
+  !isAlert(announcement) && !WINDOW_KINDS.has(announcement.kind);
 
 export const AnnouncementList = (props: AnnouncementListProps) => {
   const { dismiss } = props.controls.announcements;
+  const clubGifts = () => props.shown.find(({ kind }) => kind === 'clubGiftsReady');
+  const dailyMessages = () => props.shown.find((announcement) => announcement.kind === 'dailyMessages');
   const firstAlert = () => props.shown.find(isAlert);
   return (
     <>
@@ -36,7 +42,14 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
         badges={props.badges}
         progress={props.progress}
         onFade={dismiss}
-      />
+      >
+        <LoadedPanel when={clubGifts()}>
+          {(gifts) => <ClubGiftCard links={props.controls.links} onClose={() => dismiss(gifts())} />}
+        </LoadedPanel>
+      </NoticeColumn>
+      <LoadedPanel when={dailyMessages()} isKeyed>
+        {(messages) => <DailyMessagesPanel texts={messages().texts} onClose={() => dismiss(messages())} />}
+      </LoadedPanel>
       <LoadedPanel when={firstAlert()} isKeyed>
         {(alert) => <OpenAlert alert={alert()} controls={props.controls} onClose={() => dismiss(alert())} />}
       </LoadedPanel>

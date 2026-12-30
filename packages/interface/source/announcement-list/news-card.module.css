@@ -1,0 +1,36 @@
+@layer components {
+  .news {
+    display: flex;
+    align-items: start;
+
+    & > img {
+      flex: none;
+      max-inline-size: 50%;
+      image-rendering: pixelated;
+    }
+  }
+
+  .story {
+    flex: 1;
+    display: grid;
+    gap: 0.5625rem;
+    justify-items: center;
+    min-inline-size: 0;
+
+    & > p {
+      justify-self: stretch;
+      margin: 0;
+      padding-inline: 0.125rem;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    & > button {
+      min-block-size: 1.875rem;
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+}

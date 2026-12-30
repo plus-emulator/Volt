@@ -13,6 +13,8 @@ export interface HotelMessage {
   readonly text: string;
   readonly linkUrl: string;
   readonly linkTitle: string;
+  readonly image?: string;
+  readonly isFading?: boolean;
 }
 
 export type Announcement =
@@ -23,6 +25,7 @@ export type Announcement =
       readonly imageUrl: string | undefined;
       readonly onPress: (() => void) | undefined;
     }
+  | { readonly kind: 'dailyMessages'; readonly texts: readonly string[] }
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
   | { readonly kind: 'itemReceived'; readonly giverName: string; readonly itemId: number }

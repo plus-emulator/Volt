@@ -12,6 +12,7 @@ import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
+import { locateMessageImage } from './locate-message-image.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import { paintImage } from './paint-image.ts';
@@ -48,6 +49,7 @@ const createHotelFileControls = ({
   announcements: {
     announcements: world.announcements,
     links: stage.links,
+    locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
     loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
     loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
   },

@@ -11,9 +11,10 @@ import { describeMute, describeReportNews } from './describe-safety-news.ts';
 import { describeWiredReward } from './describe-wired-reward.ts';
 import type { NoticeDescription } from './notice-box.tsx';
 
-const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
-
-export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'notice' | 'reportAnswered' }>;
+export type NoticeContent = Exclude<
+  Announcement,
+  { readonly kind: 'closing' | 'clubGiftsReady' | 'dailyMessages' | 'notice' | 'reportAnswered' }
+>;
 
 export interface NoticeSources {
   readonly controls: AnnouncementControls;
@@ -32,9 +33,14 @@ type NoticeDescribers = {
 
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   respected: ({ respectCount }) => ({ message: `You were respected! That makes ${respectCount}.` }),
-  message: async (content, { controls }) => ({
-    message: describeMessage(content, await controls.loadMessageTexts()).text,
-  }),
+  message: async (content, { controls }) => {
+    const { imageUrl, link, text } = await describeMessage(content, controls);
+    return {
+      message: text,
+      ...(imageUrl && { imageUrl }),
+      ...(link && { onPress: () => controls.links.follow(link.url) }),
+    };
+  },
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
   itemReceived: async ({ giverName, itemId }, { controls }) => {
@@ -43,10 +49,6 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   },
   renamed: ({ name }) => ({ message: `Your name is now ${name}.` }),
   friendOnline: ({ figure, name }) => ({ message: `${name} is online`, figure }),
-  clubGiftsReady: ({ giftCount }, { controls }) => ({
-    message: `You can choose ${giftCount === 1 ? 'a club gift' : `${giftCount} club gifts`}. Press here to see them.`,
-    onPress: () => controls.links.follow(CLUB_GIFTS_LINK),
-  }),
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),

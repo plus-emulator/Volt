@@ -103,6 +103,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | announcement    | News from the hotel, shown as an alert or notice   | notification       |
 | alert           | An announcement that stays until it is closed      | dialog, popup      |
 | notice          | A short text that fades by itself                  | toast, bubble      |
+| daily messages  | The texts the hotel shows at sign-in, in a window  | motd               |
 | bundle          | One file with the art and description of a thing   | package, library   |
 | shared bundle   | A bundle `hh_human_*` with many garments           | collection         |
 | purpose         | What using a piece of furniture does               | logic, type        |
