@@ -107,3 +107,8 @@ const namePosterIcon = (state: string): string =>
 
 export const nameFurnitureIcon = (className: string, state = ''): string =>
   `${className === POSTER_CLASS ? namePosterIcon(state) : className.replaceAll('.', '_').replace('*', '_')}_icon.png`;
+
+const POSTER_NUMBER = /^\d+$/;
+
+export const nameFurnitureArt = ({ artName }: FurnitureName, state: string): string =>
+  artName === POSTER_CLASS && POSTER_NUMBER.test(state) ? `${POSTER_CLASS}${state}` : artName;

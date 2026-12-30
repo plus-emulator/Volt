@@ -27,7 +27,7 @@ import {
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
-import { type FurnitureName, type FurnitureNames, nameFurnitureIcon, UNKNOWN_FURNITURE } from './furniture-names.ts';
+import { type FurnitureNames, nameFurnitureArt, nameFurnitureIcon, UNKNOWN_FURNITURE } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
@@ -37,7 +37,6 @@ import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
-const POSTER_NAME = 'poster';
 const FACE_PREFIX = 'hd-';
 const DEFAULT_LANDSCAPE = 'default';
 const PET_BACKDROP = 'transparent';
@@ -199,7 +198,8 @@ export class RoomArt {
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const name = (await this.#names)[kind].get(typeId) ?? UNKNOWN_FURNITURE;
-    const art = (await this.#findFurnitureArt(name, state)) ?? (await loadStandIns()).STAND_IN_FURNITURE[kind];
+    const art =
+      (await this.#findFurnitureArt(nameFurnitureArt(name, state))) ?? (await loadStandIns()).STAND_IN_FURNITURE[kind];
     if (!art) return undefined;
     return {
       art,
@@ -208,8 +208,7 @@ export class RoomArt {
     };
   };
 
-  #findFurnitureArt({ artName: plainName }: FurnitureName, state: string): Promise<FurnitureArt | undefined> {
-    const artName = plainName === POSTER_NAME ? `${POSTER_NAME}${state}` : plainName;
+  #findFurnitureArt(artName: string): Promise<FurnitureArt | undefined> {
     return this.#furnitureArt.find(artName, async () =>
       readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
     );
