@@ -63,17 +63,15 @@ export const RankingSection = (props: SectionProps) => {
   const { commands, progress } = props.controls;
   const text = useWindowTexts();
   const [choice, setChoice] = createSignal(CHOICES[0]);
-  const [page, setPage] = createSignal(0);
   const ranking = followSource(progress, ({ badgeRanking }) => badgeRanking);
   const shown = () => {
     const listed = ranking();
-    return listed?.scope === choice().value && listed.page === page() ? listed : undefined;
+    return listed?.scope === choice().value ? listed : undefined;
   };
   const describe = (part: RankingPart, chosen: RankingChoice): string =>
     text(chosen[part], { rarity: chosen.rarity ? text(chosen.rarity) : '' });
   const show = (chosen: RankingChoice, wantedPage: number): void => {
     setChoice(chosen);
-    setPage(wantedPage);
     commands.requestBadgeRanking(chosen.value, wantedPage);
   };
   onSettled(() => commands.requestBadgeRanking(CHOICES[0].value, 0));
