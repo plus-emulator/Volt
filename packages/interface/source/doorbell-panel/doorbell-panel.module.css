@@ -9,8 +9,10 @@
   }
 
   .text {
+    box-sizing: border-box;
     min-block-size: 2rem;
     margin: 0;
+    padding: 0.125rem 0.125rem 0;
   }
 
   .visitors {
@@ -31,7 +33,7 @@
     display: flex;
     align-items: center;
     padding-inline: 0.1875rem 0.0625rem;
-    background: var(--color-field);
+    background: var(--color-row-striped);
 
     & > button {
       min-block-size: 1.25rem;

@@ -3,6 +3,7 @@ import { createSignal, onCleanup, Show } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { DoorbellPanel } from './doorbell-panel.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './waiting-visitors.module.css';
 
 interface WaitingVisitorsProps {
@@ -13,6 +14,7 @@ interface WaitingVisitorsProps {
 
 export const WaitingVisitors = (props: WaitingVisitorsProps) => {
   loadPanelArt('doorbell');
+  const readText = useWindowTexts();
   const [isHidden, setIsHidden] = createSignal(false);
   onCleanup(
     props.room.subscribe(({ kind }) => {
@@ -26,7 +28,7 @@ export const WaitingVisitors = (props: WaitingVisitorsProps) => {
     >
       <div class={styles['reminder']}>
         <PushButton label="Show who is ringing the doorbell" onPress={() => setIsHidden(false)}>
-          Doorbell ({props.visitors.length})
+          {readText('widgets.doorbell.title')} ({props.visitors.length})
         </PushButton>
       </div>
     </Show>

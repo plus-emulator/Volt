@@ -6,7 +6,7 @@
     --entry-text-height: 4.125rem;
     --entry-gap: 0.4375rem;
     --entry-commands-height: 2.25rem;
-    --entry-commands: 0.1875rem minmax(2.625rem, max-content) 1fr 0.3125rem;
+    --entry-commands: 0.1875rem minmax(2.625rem, max-content) 1fr 0.4375rem;
     --panel-start: calc(50% - var(--entry-width) / 2);
     --panel-top: calc(50% - 5.6875rem);
 
@@ -19,7 +19,7 @@
       --entry-text-height: 4.25rem;
       --entry-gap: 0.25rem;
       --entry-commands-height: 2.125rem;
-      --entry-commands: 0 6.875rem 1fr 0;
+      --entry-commands: 0 6.875rem 1fr 0.3125rem;
       --panel-top: calc(50% - 6.7813rem);
     }
   }
@@ -33,6 +33,12 @@
     overflow-wrap: anywhere;
   }
 
+  .name,
+  .text {
+    box-sizing: border-box;
+    padding: 0.125rem 0.125rem 0;
+  }
+
   .name {
     min-block-size: var(--entry-name-height);
   }
@@ -44,9 +50,20 @@
 
   .field {
     display: grid;
-    grid-template-columns: 1fr 6.5rem;
-    align-items: center;
-    margin-block-end: 0.6875rem;
+    grid-template-columns: 1fr 6.25rem;
+    align-items: start;
+    margin-block-end: 1rem;
+    padding-inline: 0.125rem 0.25rem;
+    line-height: 1.0625rem;
+
+    & input {
+      block-size: 1.1875rem;
+      min-block-size: 0;
+      padding: 0 0.125rem;
+      border-image: none;
+      border-radius: 0;
+      background: none;
+    }
 
     & ::placeholder {
       opacity: 0;
@@ -63,10 +80,23 @@
     & > :first-child {
       grid-column: 2;
       justify-self: start;
+      padding-inline-start: 0.125rem;
     }
 
     & > :nth-child(2) {
       justify-self: stretch;
+      padding-inline: 0;
+      min-block-size: max(1.75rem, var(--size-control));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .field {
+      align-items: center;
+
+      & input {
+        block-size: var(--size-control);
+      }
     }
   }
 }
