@@ -36,7 +36,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
     >
       <div class={styles['chooser']}>
         <EffectList
-          title="My effects"
+          title="My Effects:"
           effects={listUnused(ownedById())}
           chosenId={chosen()?.id}
           countEffect={({ unusedCount }) => unusedCount}
@@ -45,7 +45,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
           onChoose={setChosenId}
         />
         <EffectList
-          title="Active"
+          title="Active:"
           effects={listActive(ownedById())}
           chosenId={chosen()?.id}
           countEffect={() => 0}
@@ -53,7 +53,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
           locateIcon={locateIcon}
           onChoose={setChosenId}
         />
-        <Show when={chosen()} fallback={<p class={styles['chosen']}>Choose an effect to see how long it lasts.</p>}>
+        <Show when={chosen()} fallback={<p class={styles['hint']}>Choose an effect to see how long it lasts.</p>}>
           {(effect) => (
             <ChosenEffect
               effect={effect()}

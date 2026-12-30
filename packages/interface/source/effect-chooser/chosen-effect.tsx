@@ -15,8 +15,10 @@ interface ChosenEffectProps {
   readonly commands: EffectControls['commands'];
 }
 
-const describeRest = ({ isPermanent, seconds }: OwnedEffect): string =>
-  isPermanent ? 'Never runs out' : `Lasts ${describeDuration(seconds / SECONDS_PER_MINUTE)} once you start it`;
+const describeRest = ({ isPermanent, seconds, unusedCount }: OwnedEffect): string =>
+  isPermanent
+    ? 'Never runs out'
+    : `This effect is not yet activated. One item last for ${describeDuration(seconds / SECONDS_PER_MINUTE)}, once activated. You have ${unusedCount} pieces of these.`;
 
 export const ChosenEffect = (props: ChosenEffectProps) => {
   const isStarted = () => props.effect.endsAt !== undefined;
@@ -27,21 +29,18 @@ export const ChosenEffect = (props: ChosenEffectProps) => {
   const isOver = () => isStarted() && !props.effect.isPermanent && secondsLeft() === 0;
   const describeTime = (): string => {
     if (isOver()) return 'Has run out';
-    return isStarted() && !props.effect.isPermanent
-      ? `${describeDuration(secondsLeft() / SECONDS_PER_MINUTE)} left`
-      : describeRest(props.effect);
+    const { isPermanent, seconds, unusedCount } = props.effect;
+    if (!isStarted() || isPermanent) return describeRest(props.effect);
+    const [left, whole] = [secondsLeft(), seconds].map((time) => describeDuration(time / SECONDS_PER_MINUTE));
+    return `This effect is activated. Time left ${left}/${whole}. You have ${unusedCount} of these.`;
   };
   return (
     <div class={styles['chosen']}>
-      <img class={styles['picture']} src={props.iconUrl} alt="" decoding="async" />
-      <span class={styles['words']}>
-        <strong>{props.title}</strong>
-        <br />
-        {describeTime()}
-      </span>
+      <img class={styles['picture']} src={props.iconUrl} alt={props.title} decoding="async" />
+      <span class={styles['words']}>{describeTime()}</span>
       <Switch>
         <Match when={!isStarted()}>
-          <PushButton onPress={() => props.commands.start(props.effect.id)}>Start</PushButton>
+          <PushButton onPress={() => props.commands.start(props.effect.id)}>Activate</PushButton>
         </Match>
         <Match when={props.isWorn}>
           <PushButton onPress={props.commands.takeOff}>Take off</PushButton>
