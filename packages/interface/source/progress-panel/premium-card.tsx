@@ -1,9 +1,13 @@
-import type { PremiumOffer, Price, RewardTrack } from '@volt/world';
-import { Show } from 'solid-js';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import { describeShortage } from '../describe-shortage.ts';
-import { followSource } from '../follow-source.ts';
+import { Portal } from '@solidjs/web';
+import type { RewardTrack } from '@volt/world';
+import { createSignal, onCleanup, Show } from 'solid-js';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { PremiumBenefits } from './premium-benefits.tsx';
+import styles from './premium-card.module.css';
 
 interface PremiumCardProps {
   readonly track: RewardTrack;
@@ -11,45 +15,47 @@ interface PremiumCardProps {
   readonly onClose: () => void;
 }
 
-const DIAMONDS_TYPE = 5;
-
-const priceOffer = ({ credits, diamonds }: PremiumOffer): Price => ({
-  credits,
-  points: diamonds,
-  pointsType: DIAMONDS_TYPE,
-});
-
-const describeCost = ({ credits, diamonds }: PremiumOffer): string =>
-  [...(credits > 0 ? [`${credits} credits`] : []), ...(diamonds > 0 ? [`${diamonds} diamonds`] : [])].join(' and ');
-
-const describeOffer = ({ boost, instantPoints }: PremiumOffer): string => {
-  const fasterPercentage = Math.round((boost - 1) * 100);
-  return [
-    'You also get the premium rewards.',
-    ...(fasterPercentage > 0 ? [`Tasks give ${fasterPercentage}% more points.`] : []),
-    ...(instantPoints > 0 ? [`You get ${instantPoints} points at once.`] : []),
-  ].join(' ');
-};
+const PREMIUM_RULES: WindowRules = { size: [390, 'auto'], place: 'center' };
+const UNLOCK_DELAY = 500;
 
 export const PremiumCard = (props: PremiumCardProps) => {
-  const { commands, purse } = props.controls;
+  const text = useWindowTexts();
+  const { commands, locateImage } = props.controls;
+  const [isLocked, setIsLocked] = createSignal(false);
+  let unlock: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(unlock));
   const offer = () => (props.track.hasPremium ? undefined : props.track.premiumOffer);
-  const shortage = followSource(purse, (source) => {
-    const wanted = offer();
-    return wanted ? describeShortage(source, priceOffer(wanted)) : '';
-  });
+  const close = (): void => {
+    if (!isLocked()) props.onClose();
+  };
+  const buy = (): void => {
+    setIsLocked(true);
+    commands.buyPremium(props.track.id);
+    unlock = setTimeout(() => setIsLocked(false), UNLOCK_DELAY);
+  };
   return (
     <Show when={offer()}>
       {(shown) => (
-        <ConfirmationCard
-          question="Get premium?"
-          consequence={shortage() || `You pay ${describeCost(shown())}. ${describeOffer(shown())}`}
-          confirmTitle="Get premium"
-          onConfirm={() => {
-            if (!shortage()) commands.buyPremium(props.track.id);
-          }}
-          onClose={props.onClose}
-        />
+        <Portal>
+          <Panel
+            title={text('reward_track.premium.confirm.title')}
+            frame="track-purple"
+            rules={PREMIUM_RULES}
+            onClose={close}
+          >
+            <div class={styles['card']}>
+              <PremiumBenefits track={props.track} offer={shown()} locateImage={locateImage} />
+              <div class={styles['commands']}>
+                <PushButton isDisabled={isLocked()} onPress={close}>
+                  {text('reward_track.premium.confirm.cancel')}
+                </PushButton>
+                <PushButton isDisabled={isLocked()} isMainAction onPress={buy}>
+                  {text('reward_track.premium.confirm.buy')}
+                </PushButton>
+              </div>
+            </div>
+          </Panel>
+        </Portal>
       )}
     </Show>
   );

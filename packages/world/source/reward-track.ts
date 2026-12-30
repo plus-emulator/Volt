@@ -3,6 +3,7 @@ import type { Reward, RewardStatus } from './reward.ts';
 interface TaskLevel {
   readonly goal: number;
   readonly trackPoints: number;
+  readonly isPremium: boolean;
 }
 
 export interface TrackTask {
