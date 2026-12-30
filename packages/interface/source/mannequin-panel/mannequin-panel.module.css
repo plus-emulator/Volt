@@ -17,7 +17,7 @@
   .outfit {
     display: grid;
     grid-template-columns: 5.1875rem 1fr;
-    grid-template-rows: 8.125rem 1.75rem;
+    grid-template-rows: 8.125rem minmax(1.75rem, auto);
     gap: 0.0625rem 1.4375rem;
     box-sizing: border-box;
     inline-size: 24.125rem;

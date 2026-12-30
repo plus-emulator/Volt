@@ -32,7 +32,7 @@
 
     & > button:last-child {
       min-inline-size: 8.125rem;
-      min-block-size: 2.0625rem;
+      min-block-size: max(2.0625rem, var(--size-control));
       padding-inline: 0.875rem;
     }
   }

@@ -10,7 +10,7 @@
 
     & > span {
       inline-size: 12.875rem;
-      min-block-size: 1.75rem;
+      min-block-size: max(1.75rem, var(--size-control));
     }
   }
 

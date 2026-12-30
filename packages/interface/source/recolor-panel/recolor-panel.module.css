@@ -29,7 +29,7 @@
     margin-block-start: 0.875rem;
 
     & > button {
-      min-block-size: 1.875rem;
+      min-block-size: max(1.875rem, var(--size-control));
     }
   }
 }
