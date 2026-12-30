@@ -1,0 +1,65 @@
+@layer components {
+  .window {
+    --club-banner: #3c3c3c;
+    --club-text: #fff;
+
+    position: relative;
+    inline-size: 26.75rem;
+    block-size: 11.4375rem;
+    font-size: 0.8125rem;
+  }
+
+  .banner {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 7.8125rem;
+    background: var(--club-banner);
+    color: var(--club-text);
+
+    & > :first-child {
+      position: absolute;
+      inset-block-start: 1.1875rem;
+      inset-inline-start: 1.4375rem;
+    }
+  }
+
+  .text {
+    position: absolute;
+    inset-block-start: 1.75rem;
+    inset-inline-start: 8.1875rem;
+    inline-size: 16.5625rem;
+    margin: 0;
+  }
+
+  .more {
+    position: absolute;
+    inset-block-start: 5rem;
+    inset-inline-start: 8.3125rem;
+
+    & > button {
+      color: inherit;
+      font-weight: bold;
+    }
+  }
+
+  .cancel {
+    position: absolute;
+    inset-block-start: 8.875rem;
+    inset-inline-start: 2.3125rem;
+
+    & > button {
+      color: inherit;
+    }
+  }
+
+  .join {
+    position: absolute;
+    inset-block-start: 8.75rem;
+    inset-inline-start: 18.9375rem;
+
+    & > button {
+      inline-size: 6.8125rem;
+      block-size: 1.75rem;
+    }
+  }
+}

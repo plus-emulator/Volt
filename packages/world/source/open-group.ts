@@ -8,6 +8,7 @@ export class OpenGroup extends Subscribable {
   #removal: MemberRemoval | undefined;
   #wantedMembers: WantedMembers | undefined;
   #foundedId: number | undefined;
+  #clubNeed: 'join' | 'manage' | undefined;
 
   get details(): GroupDetails | undefined {
     return this.#details;
@@ -42,6 +43,20 @@ export class OpenGroup extends Subscribable {
   refresh(details: GroupDetails): void {
     if (this.#details?.id === details.id) this.open(details);
   }
+
+  get clubNeed(): 'join' | 'manage' | undefined {
+    return this.#clubNeed;
+  }
+
+  needClub(action: 'join' | 'manage'): void {
+    this.#clubNeed = action;
+    this.announce();
+  }
+
+  readonly forgetClubNeed = (): void => {
+    this.#clubNeed = undefined;
+    this.announce();
+  };
 
   markFounded(groupId: number): void {
     this.#foundedId = groupId;

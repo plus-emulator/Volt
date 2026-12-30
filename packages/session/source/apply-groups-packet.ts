@@ -18,6 +18,8 @@ export interface GroupsWorld {
 }
 
 const SUCCEEDED = 0;
+const CLUB_NEEDED_TO_JOIN = 4;
+const CLUB_NEEDED_TO_MANAGE = 2;
 
 const announce = ({ announcements }: GroupsWorld, news: GroupNews | undefined, name = ''): void =>
   announcements.add({ kind: 'group', news: news ?? 'unavailable', name });
@@ -47,8 +49,14 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),
   groupMembershipRequested: (world, { playerName }) => announce(world, 'membershipRequested', playerName),
   groupMemberRefused: (world, { reason }) => announce(world, MEMBER_REFUSALS[reason]),
-  groupJoinRefused: (world, { reason }) => announce(world, JOIN_REFUSALS[reason]),
-  groupEditRefused: (world, { reason }) => announce(world, EDIT_REFUSALS[reason]),
+  groupJoinRefused: (world, { reason }) => {
+    if (reason === CLUB_NEEDED_TO_JOIN) world.openGroup.needClub('join');
+    else announce(world, JOIN_REFUSALS[reason]);
+  },
+  groupEditRefused: (world, { reason }) => {
+    if (reason === CLUB_NEEDED_TO_MANAGE) world.openGroup.needClub('manage');
+    else announce(world, EDIT_REFUSALS[reason]);
+  },
   groupInvitationChanged: (world, { change: { invitationCount, newGroupName } }) => {
     world.groups.countInvitations(invitationCount);
     if (newGroupName !== undefined) announce(world, 'invited', newGroupName);

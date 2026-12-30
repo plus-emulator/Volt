@@ -55,6 +55,7 @@ export const GROUPS_ART: PanelArt = {
     { ...ICON_SHEET, name: 'group-page-previous', region: [42, 0, 5, 10], tint: ARROW_BLACK },
     { ...ICON_SHEET, name: 'group-page-next', region: [48, 0, 5, 10], tint: ARROW_BLACK },
     { ...ICON_SHEET, name: 'group-club', region: [17, 16, 16, 16] },
+    { ...ICON_SHEET, name: 'group-club-logo', region: [177, 49, 85, 41] },
     { name: 'group-color-bottom', sheet: 'group_guild_color_btm' },
     { name: 'group-color-top', sheet: 'group_guild_color_top' },
     { ...FORM_SHEET, name: 'group-color-back', sheet: 'color_chooser_bg' },
