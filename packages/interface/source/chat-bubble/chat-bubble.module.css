@@ -60,6 +60,7 @@
 
   .whisper {
     font-style: italic;
+    -webkit-text-fill-color: rgb(from currentcolor r g b / 60%);
   }
 
   .shout {

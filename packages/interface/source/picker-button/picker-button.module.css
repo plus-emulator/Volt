@@ -30,7 +30,6 @@
     inline-size: 3.5625rem;
     margin: -0.125rem 0 -0.125rem -0.125rem;
     padding: 0 0 0 0.625rem;
-    border: 0;
     background: var(--icon-bubble-block) 0 0 / 100% 100%;
     color: var(--color-text-on-bright);
 

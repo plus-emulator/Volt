@@ -4,8 +4,8 @@ const TEXT_SCALES = [1, 1.15, 1.3, 1.5, 1.75];
 
 export const WIDEST_BUBBLES: Readonly<Record<BubbleWidth, string>> = {
   wide: '100%',
-  normal: '21.875rem',
-  thin: '15rem',
+  normal: '20.9375rem',
+  thin: '14.0625rem',
 };
 
 export const RISE_INTERVAL_MILLISECONDS: Readonly<Record<ChatSpeed, number>> = {
