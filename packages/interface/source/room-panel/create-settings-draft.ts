@@ -1,5 +1,5 @@
 import type { RoomSettings } from '@volt/world';
-import { createSignal, onSettled } from 'solid-js';
+import { createSignal, onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { findSettingsProblem } from './find-settings-problem.ts';
@@ -29,28 +29,31 @@ export const createSettingsDraft = (sources: SettingsSources) => {
     const loaded = settings();
     return loaded && openDraft(loaded);
   });
-  let hasUnsavedText = false;
+  let unsavedDraft: SettingsDraft | undefined;
 
+  const send = (next: SettingsDraft): void => saveSettings({ ...next, tags: next.tags.map(readTag) });
   const save = (next: SettingsDraft): void => {
-    hasUnsavedText = false;
+    unsavedDraft = undefined;
     const problem = findSettingsProblem(next, isClubMember());
     showProblem(problem);
-    if (!problem) saveSettings({ ...next, tags: next.tags.map(readTag) });
+    if (!problem) send(next);
   };
 
   onSettled(() => openSettings(sources.roomId));
+  onCleanup(() => {
+    if (unsavedDraft && !findSettingsProblem(unsavedDraft, isClubMember())) send(unsavedDraft);
+  });
 
   const describePage = (shown: SettingsDraft): SettingsPageProps => ({
     draft: shown,
     findError,
     isClubMember: isClubMember(),
     onType: (part) => {
-      hasUnsavedText = true;
-      setDraft((previous) => previous && { ...previous, ...part });
+      unsavedDraft = { ...(unsavedDraft ?? draft() ?? shown), ...part };
+      setDraft(unsavedDraft);
     },
     onLeave: () => {
-      const typed = draft();
-      if (typed && hasUnsavedText) save(typed);
+      if (unsavedDraft) save(unsavedDraft);
     },
     onChange: (part) => {
       const next = { ...(draft() ?? shown), ...part };
