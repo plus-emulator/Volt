@@ -8,6 +8,7 @@ import styles from './room-tools.module.css';
 interface RoomToolsProps {
   readonly controls: PreferenceControls;
   readonly children: SolidElement;
+  readonly beside: SolidElement;
 }
 
 export const RoomTools = (props: RoomToolsProps) => {
@@ -32,6 +33,7 @@ export const RoomTools = (props: RoomToolsProps) => {
       <div class={styles['list']} hidden={!isOpen()}>
         {props.children}
       </div>
+      {props.beside}
     </section>
   );
 };

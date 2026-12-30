@@ -4,10 +4,11 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import styles from './arrival-card.module.css';
 import { followArrivalFold } from './follow-arrival-fold.ts';
 
-const LONGEST_TAG = 16;
+const SHOWN_TAG_LENGTH = 16;
 const SHOWN_TAGS = 2;
 
-const shortenTag = (tag: string): string => (tag.length > LONGEST_TAG ? `${tag.slice(0, LONGEST_TAG)}...` : tag);
+const shortenTag = (tag: string): string =>
+  tag.length > SHOWN_TAG_LENGTH ? `${tag.slice(0, SHOWN_TAG_LENGTH)}...` : tag;
 
 export interface ArrivalCardProps {
   readonly navigation: NavigatorControls;
@@ -19,14 +20,14 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
   return (
     <Show when={props.visit.details}>
       {(room) => (
-        <aside class={styles['card']} aria-label={room().name} data-open={isOpen() ? '' : undefined}>
-          <button
-            class={styles['summary']}
-            type="button"
-            onClick={fold}
-            onPointerEnter={() => hover(true)}
-            onPointerLeave={() => hover(false)}
-          >
+        <aside
+          class={styles['card']}
+          aria-label={room().name}
+          data-open={isOpen() ? '' : undefined}
+          onPointerEnter={() => hover(true)}
+          onPointerLeave={() => hover(false)}
+        >
+          <button class={styles['summary']} type="button" onClick={fold}>
             <span class={styles['name']}>{room().name}</span>
             <span class={styles['owner']}>{room().ownerName}</span>
           </button>
@@ -41,8 +42,6 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
                       fold();
                       props.navigation.browseRooms(`tag:${tag}`);
                     }}
-                    onPointerEnter={() => hover(true)}
-                    onPointerLeave={() => hover(false)}
                   >
                     #{shortenTag(tag)}
                   </button>

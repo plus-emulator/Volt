@@ -46,7 +46,10 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         isOpen={props.openPanels.has('past-chat')}
         onClose={() => props.onToggle('past-chat')}
       />
-      <RoomTools controls={props.preferences}>
+      <RoomTools
+        controls={props.preferences}
+        beside={<OpenArrivalCard navigation={props.navigation} visit={props.visit} />}
+      >
         <ZoomRow zoom={props.view.zoom} />
         <PanelTool icon="room" name="room" title="Settings" />
         <PanelTool icon="past-chat" name="past-chat" title="Chat history" />
@@ -55,7 +58,6 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
         <TrailRow navigation={props.navigation} roomId={props.visit.roomId} />
       </RoomTools>
-      <OpenArrivalCard navigation={props.navigation} visit={props.visit} />
     </>
   );
 };

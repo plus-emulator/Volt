@@ -1,13 +1,14 @@
 @layer components {
   .card {
-    --arrival-backing: rgb(35 35 30 / 80%);
+    --arrival-backing: rgb(36 35 30 / 80%);
     --arrival-owner: #999;
     --arrival-tag: #1c2935;
     --arrival-tag-text: #1b79ab;
     --arrival-tag-hovered: #47a8e6;
 
     position: absolute;
-    display: none;
+    inset-block-end: 0;
+    inset-inline-start: calc(100% + 0.75rem);
     box-sizing: border-box;
     min-inline-size: 4.9375rem;
     max-inline-size: 20rem;
@@ -32,13 +33,6 @@
       transition:
         translate 100ms linear,
         clip-path 100ms linear;
-    }
-
-    @supports (inset-inline-start: anchor(end)) {
-      display: block;
-      position-anchor: --room-tools;
-      inset-block-end: anchor(end);
-      inset-inline-start: calc(anchor(end) + 0.75rem);
     }
   }
 
