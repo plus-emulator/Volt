@@ -29,7 +29,7 @@ export class RoomCanvas {
   readonly #renderer: RoomRenderer;
   readonly #onShift: CanvasOptions['onShift'];
   readonly #fixedPixelSize: number | undefined;
-  readonly #fitter = new ResizeObserver(() => this.#fit());
+  readonly #fitter = new ResizeObserver(() => this.#keepCorner());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   #pan: Point = { x: 0, y: 0 };
   #findKeptPlayer = (): number => NO_PLAYER;
@@ -168,6 +168,18 @@ export class RoomCanvas {
     this.#pan = { x: 0, y: 0 };
     this.#renderer.forgetFrames();
     art.leaveRoom();
+  }
+
+  #keepCorner(): void {
+    const { height, style, width } = this.element;
+    const hasSize = style.width !== '';
+    this.#fit();
+    if (!hasSize) return;
+    const { zoom } = this.#framing;
+    this.#pan = {
+      x: this.#pan.x - (this.element.width - width) / 2 / zoom,
+      y: this.#pan.y - (this.element.height - height) / 2 / zoom,
+    };
   }
 
   #fit(): void {
