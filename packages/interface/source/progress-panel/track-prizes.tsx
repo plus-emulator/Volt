@@ -22,7 +22,7 @@ export const TrackPrizes = (props: TrackPrizesProps) => {
   const findRewardPage = (reward: TrackReward): number => findPage(layout(), reward.requiredPoints);
   const shownRewards = () => props.track.rewards.filter((reward) => findRewardPage(reward) === page());
   const shownPoints = () => [...new Set(shownRewards().map(({ requiredPoints }) => requiredPoints))];
-  const place = (points: number): number => placePoints(layout(), points, page());
+  const place = (points: number): number => Math.round(placePoints(layout(), points, page()));
   const waiting = () =>
     props.track.rewards.filter(
       (reward) => findRewardStatus(props.track, reward) === 'ready' && findRewardPage(reward) !== page(),

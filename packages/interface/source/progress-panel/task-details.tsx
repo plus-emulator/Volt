@@ -28,7 +28,7 @@ export const TaskDetails = (props: TaskDetailsProps) => {
             <li class={styles['level']} data-is-current={index() === findTaskLevel(props.task) ? '' : undefined}>
               <span>{text('reward_track.levels.level', { level: index() + 1 })}</span>
               <span class={taskStyles['taskBar']} style={describeLevelProgress(props.task.progress, level.goal)} />
-              <span>
+              <span class={styles['progress']}>
                 {props.task.progress} / {level.goal}
               </span>
               <span class={styles['done']} data-is-done={props.task.progress >= level.goal ? '' : undefined} />
