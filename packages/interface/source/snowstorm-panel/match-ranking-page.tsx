@@ -18,7 +18,7 @@ interface MatchRankingPageProps {
   readonly onReturn: () => void;
 }
 
-const ROW_HEIGHT = 40;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 46 : 40;
 const listScopes = (readText: TextReader): readonly SelectOption<MatchRankingScope>[] => [
   { value: 'everyone', title: readText('snowwar.leaderboard.all') },
   { value: 'friends', title: readText('snowwar.leaderboard.friends') },
