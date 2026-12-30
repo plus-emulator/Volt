@@ -1,5 +1,4 @@
 import type { ListedForum } from '@volt/world';
-
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import { readPlainText } from '../read-plain-text.ts';
