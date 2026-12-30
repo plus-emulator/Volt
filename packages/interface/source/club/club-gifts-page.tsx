@@ -6,12 +6,11 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { describeDuration } from '../describe-duration.ts';
 import { followSource } from '../follow-source.ts';
-import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './club-gifts-page.module.css';
 
-const ROW_HEIGHT = 62;
+const ROW_HEIGHT = 59;
 const MINUTES_PER_DAY = 1440;
 
 const SILENCE_NOTICE = 'The hotel did not answer.';
@@ -43,11 +42,18 @@ const GiftList = (props: GiftListProps) => (
   <VirtualGrid entries={props.gifts} cellHeight={ROW_HEIGHT}>
     {(gift) => (
       <div class={styles['gift']} aria-current={gift().offer.id === props.selectedId ? 'true' : undefined}>
-        <FurnitureRow {...props.describe(gift().offer)} note={describeRule(gift())}>
+        <span class={styles['picture']}>
+          <Show when={props.describe(gift().offer).iconUrl}>
+            {(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}
+          </Show>
+        </span>
+        <strong class={styles['name']}>{props.describe(gift().offer).title}</strong>
+        <span class={styles['rule']}>{describeRule(gift())}</span>
+        <span class={styles['take']}>
           <PushButton isDisabled={!props.canTake(gift())} onPress={() => props.onTake(gift().offer.id)}>
             Choose
           </PushButton>
-        </FurnitureRow>
+        </span>
       </div>
     )}
   </VirtualGrid>
@@ -90,7 +96,7 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
     <Show when={listed()} fallback="Loading…">
       {(gifts) => (
         <div class={styles['gifts']}>
-          <strong>{describeAvailable(gifts().availableCount, gifts().daysUntilNext)}</strong>
+          <p class={styles['info']}>{describeAvailable(gifts().availableCount, gifts().daysUntilNext)}</p>
           <div class={styles['rows']}>
             <GiftList
               gifts={gifts().gifts}
