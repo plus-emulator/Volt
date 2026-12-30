@@ -38,38 +38,6 @@
     border: 0 solid;
     border-image: var(--art-group-grid);
     overflow-y: auto;
-
-    & fieldset {
-      gap: 0;
-    }
-
-    & button {
-      position: relative;
-      inline-size: 0.9375rem;
-      min-inline-size: 0;
-      block-size: 0.9375rem;
-      min-block-size: 0;
-      border: 0;
-      border-radius: 0;
-      background: var(--icon-group-color-back);
-      outline: 0;
-
-      &::before,
-      &[aria-pressed="true"]::after {
-        position: absolute;
-        inset: 0;
-        content: "";
-      }
-
-      &::before {
-        background: var(--color);
-        mask: var(--icon-group-color-front);
-      }
-
-      &[aria-pressed="true"]::after {
-        background: var(--icon-group-color-chosen);
-      }
-    }
   }
 
   .first {
@@ -80,13 +48,5 @@
   .second {
     inset-inline-start: 17.5rem;
     inline-size: 6rem;
-  }
-
-  @media (pointer: coarse) {
-    .first button,
-    .second button {
-      inline-size: var(--size-control);
-      block-size: var(--size-control);
-    }
   }
 }

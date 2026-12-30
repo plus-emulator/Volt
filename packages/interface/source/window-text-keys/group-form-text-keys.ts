@@ -39,6 +39,8 @@ export const GROUP_FORM_TEXT_KEYS = [
   'group.edit.error.title',
   'group.edit.error.warning',
   'group.edit.name',
+  'group.edit.reset.badge',
+  'group.edit.reset.color',
   'group.edit.tab.1',
   'group.edit.tab.2',
   'group.edit.tab.3',

@@ -6,7 +6,7 @@
   }
 
   .name {
-    inset-block-start: 0.5rem;
+    inset-block-start: 0.5625rem;
     inline-size: 15.75rem;
     font-size: 1.125rem;
     line-height: 1.375rem;
@@ -49,7 +49,7 @@
     inset-block-start: 3.125rem;
     block-size: 5.75rem;
 
-    & span > span {
+    & > span > span {
       inset-block-start: var(--badge-start);
       inset-inline-start: var(--badge-start);
     }
@@ -69,7 +69,7 @@
     box-sizing: border-box;
     inline-size: 15.5rem;
     block-size: 2.4375rem;
-    padding: 0.3125rem 0 0 2.5rem;
+    padding: 0.25rem 0 0 2.5rem;
     border: 0;
     border-radius: var(--radius-field);
     background: var(--group-vip);

@@ -1,24 +1,38 @@
 @layer components {
   .parts {
+    --grid-align: start;
+
     display: grid;
   }
 
   .part {
     position: relative;
-    inline-size: 2.5625rem;
-    block-size: 2.5625rem;
+    inline-size: calc(100% - 0.125rem);
+    block-size: calc(100% - 0.125rem);
     padding: 0.0625rem;
-    background: var(--icon-group-part-back) center no-repeat;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      border: 0 solid;
+      border-image: var(--art-group-slot);
+      content: "";
+    }
+
+    &:hover::before {
+      filter: brightness(0.925);
+    }
 
     &[aria-pressed="true"]::after {
       position: absolute;
-      inset: -0.0625rem;
-      background: var(--icon-group-part-picked);
+      inset: 0;
+      background: var(--icon-group-part-picked) center no-repeat;
       content: "";
     }
   }
 
   .empty {
+    position: relative;
     display: block;
     inline-size: 2.4375rem;
     block-size: 2.4375rem;

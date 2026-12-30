@@ -2,12 +2,17 @@
   .window {
     --group-sand: #b3b099;
     --group-form-text: #000;
+    --group-tab-line: #1d1c19;
     --group-vip: #c00;
     --group-buy: #ffc300;
     --group-buy-off: #aaa;
     --art-button: var(--art-thick-button);
     --art-button-hovered: var(--art-thick-button-hovered);
     --art-button-pressed: var(--art-thick-button-pressed);
+    --art-button-off: var(--art-group-thick-button-off);
+    --button-off-fill: none;
+    --button-off-text: rgb(0 0 0 / 50%);
+    --button-off-opacity: 1;
 
     position: relative;
     inline-size: 24.5rem;
@@ -32,6 +37,9 @@
     position: absolute;
     inset-block-start: 2.25rem;
     inset-inline-start: -0.0625rem;
+    inline-size: 7.125rem;
+    block-size: 3.875rem;
+    image-rendering: pixelated;
 
     [data-editing] > & {
       inset-block-start: 0;
@@ -41,37 +49,86 @@
   .caption,
   .description {
     position: absolute;
-    inset-inline-start: 7.8125rem;
+    inset-inline-start: 7.9375rem;
   }
 
   .caption {
-    inset-block-start: 2.6875rem;
+    inset-block-start: 2.8125rem;
     inline-size: 16.4375rem;
     font-size: 1.25rem;
     line-height: 1.5rem;
 
     [data-editing] > & {
-      inset-block-start: 1.4375rem;
+      inset-block-start: 1.5625rem;
     }
   }
 
   .description {
-    inset-block-start: 4.3125rem;
+    inset-block-start: 4.375rem;
     inline-size: 14.5rem;
     font-size: 0.8125rem;
     line-height: 1rem;
 
     [data-editing] > & {
-      inset-block-start: 3.0625rem;
+      inset-block-start: 3.125rem;
     }
   }
 
   .tabs {
+    --art-tab: var(--art-group-tab);
+    --art-tab-hovered: var(--art-group-tab-hovered);
+    --art-tab-chosen: var(--art-group-tab-chosen);
+    --tabs-line: inset 0 -0.0625rem 0 var(--group-tab-line);
+
     position: absolute;
     inset-block-start: 5.5625rem;
-    inset-inline-start: -0.4375rem;
-    inline-size: 25.125rem;
+    inset-inline: -0.0625rem;
     block-size: 1.3125rem;
+
+    & > div {
+      block-size: 100%;
+      padding: 0;
+    }
+
+    & button {
+      min-inline-size: 4.6875rem;
+      block-size: 1.25rem;
+      padding: 0 1.125rem;
+      background: none;
+      color: var(--group-form-text);
+      font:
+        0.5625rem / 1.25rem volter,
+        sans-serif;
+      vertical-align: top;
+    }
+
+    & button[aria-pressed="true"] {
+      block-size: 1.3125rem;
+      background: none;
+    }
+  }
+
+  .resetBadge,
+  .resetColors {
+    position: absolute;
+
+    & > button {
+      inline-size: 100%;
+      block-size: 1.8125rem;
+      font-weight: bold;
+    }
+  }
+
+  .resetBadge {
+    inset-block-start: 8.4375rem;
+    inset-inline-start: 1.0625rem;
+    inline-size: 5.875rem;
+  }
+
+  .resetColors {
+    inset-block-start: 5.3125rem;
+    inset-inline-start: 0.9375rem;
+    inline-size: 5.625rem;
   }
 
   .step {

@@ -16,6 +16,7 @@ import { GroupRules } from './group-rules.tsx';
 interface ManagedGroupFormProps extends GroupPanelProps {
   readonly word: TextReader;
   readonly draft: GroupManagement;
+  readonly saved: GroupManagement;
   readonly page: GroupFormPage;
   readonly onChoosePage: (page: GroupFormPage) => void;
   readonly onOpenMembers: () => void;
@@ -38,6 +39,7 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
       </GroupFormHeading>
       <GroupForm
         draft={props.draft}
+        saved={props.saved}
         page={props.page}
         controls={props.controls}
         word={props.word}

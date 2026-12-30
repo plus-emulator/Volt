@@ -39,6 +39,7 @@ export const ManageWindow = (props: ManageWindowProps) => {
               <ManagedGroupForm
                 {...props}
                 draft={shown()}
+                saved={management() ?? shown()}
                 page={page()}
                 onChoosePage={choosePage}
                 onChange={(part) => setDraft({ ...shown(), ...part })}

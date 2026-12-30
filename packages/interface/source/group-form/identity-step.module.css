@@ -35,6 +35,26 @@
       block-size: 100%;
       font-size: inherit;
     }
+
+    & input,
+    & textarea {
+      padding: 0.0625rem;
+      border-color: var(--group-form-text);
+      border-image: none;
+      border-radius: 0;
+    }
+
+    & input {
+      padding-block-end: 0.5rem;
+    }
+
+    & select {
+      block-size: 1.625rem;
+    }
+
+    & ::placeholder {
+      color: transparent;
+    }
   }
 
   .name {
@@ -53,7 +73,7 @@
   }
 
   .warning {
-    inset-block-start: 13.375rem;
+    inset-block-start: 13.4375rem;
     padding-inline-start: 0.125rem;
     margin: 0;
     font-style: italic;
@@ -62,7 +82,7 @@
 
   .newRoom {
     position: absolute;
-    inset-block-start: 15.75rem;
+    inset-block-start: 15.875rem;
     inset-inline-start: 8rem;
     inline-size: 15.4375rem;
 
@@ -86,9 +106,13 @@
   .members {
     position: absolute;
     inset-block-start: 6.875rem;
-    inset-inline-start: 1.6875rem;
+    inset-inline-start: 1.0625rem;
+    inline-size: 5.875rem;
+    text-align: center;
 
     & > button {
+      min-block-size: 0;
+      line-height: 1.0625rem;
       color: inherit;
       font-weight: bold;
     }

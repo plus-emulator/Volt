@@ -47,37 +47,5 @@
     inline-size: 7.5rem;
     block-size: 2.8125rem;
     overflow: hidden;
-
-    & fieldset {
-      gap: 0;
-    }
-
-    & button {
-      position: relative;
-      inline-size: 0.9375rem;
-      min-inline-size: 0;
-      block-size: 0.9375rem;
-      min-block-size: 0;
-      border: 0;
-      border-radius: 0;
-      background: var(--icon-group-color-back);
-      outline: 0;
-
-      &::before,
-      &[aria-pressed="true"]::after {
-        position: absolute;
-        inset: 0;
-        content: "";
-      }
-
-      &::before {
-        background: var(--color);
-        mask: var(--icon-group-color-front);
-      }
-
-      &[aria-pressed="true"]::after {
-        background: var(--icon-group-color-chosen);
-      }
-    }
   }
 }
