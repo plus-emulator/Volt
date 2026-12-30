@@ -11,7 +11,7 @@ export const INVENTORY_ART: PanelArt = {
     { name: 'search-bar', sheet: SKIN_SHEET, region: [20, 30, 8, 8], slices: [3], tint: SLOT_GRAY },
     { name: 'item-cell', sheet: SKIN_SHEET, region: [30, 29, 11, 11], slices: [5], tint: SLOT_GRAY },
     { name: 'description', sheet: SKIN_SHEET, region: [20, 30, 8, 8], slices: [3] },
-    { name: 'offer-table', sheet: 'illumina_light_border_sunk_png', region: [0, 0, 30, 30], slices: [14, 1, 4, 8] },
+    { name: 'offer-table', sheet: 'illumina_light_border_sunk_png', region: [0, 0, 30, 30], slices: [14, 6, 4, 12] },
     { name: 'chosen-item', sheet: 'inventory_thumb_selected_outline', region: [0, 0, 42, 42], slices: [6] },
   ],
   icons: [
