@@ -25,15 +25,15 @@ export interface WindowRules {
   readonly isRefitted?: boolean;
 }
 
+const describeLength = (length: Length): string => (length === 'auto' ? length : `${length}px`);
+
 export const describeSize = (rules: WindowRules | undefined, chosen: ChosenSize | undefined) => {
   const opening = rules?.size;
   if (!opening) return undefined;
-  const describeLength = (side: 0 | 1): string => {
-    const length = opening[side];
-    if (length === 'auto') return length;
-    return `${chosen?.openedAt[side] === length ? chosen.size[side] : length}px`;
-  };
-  return { '--window-width': describeLength(0), '--window-height': describeLength(1) };
+  const isChosen = opening.every((length, side) => length === 'auto' || length === chosen?.openedAt[side]);
+  const describe = (side: 0 | 1): string =>
+    describeLength(isChosen && chosen && opening[side] !== 'auto' ? chosen.size[side] : opening[side]);
+  return { '--window-width': describe(0), '--window-height': describe(1) };
 };
 
 export const describeReach = (rules: WindowRules | undefined): 'edge' | 'inside' | undefined => {
