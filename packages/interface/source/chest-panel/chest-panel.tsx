@@ -2,6 +2,7 @@ import { findChestRights, isRoomOwner, type OpenChest, readChestSettings } from 
 import { createMemo, createSignal, Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { TransactionLog } from '../transaction-log/transaction-log.tsx';
@@ -34,7 +35,12 @@ const CHEST_TITLES: Readonly<Record<OpenChest['kind'], string>> = {
 
 const NO_PROPERTIES: ReadonlyMap<string, string> = new Map();
 
-const CHEST_RULES = { isKeptInside: true };
+const CHEST_RULES: WindowRules = {
+  size: [460, 463],
+  margins: [33, 0, 0],
+  resize: { width: [415, 595], height: [390, 730] },
+  isKeptInside: true,
+};
 
 export const ChestPanel = (props: ChestPanelProps) => {
   const { commands, player, room, wired } = props.controls;

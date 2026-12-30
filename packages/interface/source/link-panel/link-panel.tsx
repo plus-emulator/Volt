@@ -2,6 +2,7 @@ import type { LinkNetwork, WiredLink, WiredLinks } from '@volt/world';
 import { createEffect, createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { LinkControls } from '../wired-room-controls.ts';
 import { describeLinkAnswer } from './describe-link-answer.ts';
 import styles from './link-panel.module.css';
@@ -15,6 +16,8 @@ interface LinkPanelProps {
   readonly onVisit: (roomId: number) => void;
 }
 
+const LINK_RULES: WindowRules = { size: [620, 467], margins: [33, 0, 0], resize: { height: [380, 800] } };
+
 export const LinkPanel = (props: LinkPanelProps) => {
   const openNetwork = followSource(props.links, (links) => links.openNetwork);
   const network = () => props.link.networks.find(({ id }) => id === openNetwork()?.id);
@@ -27,7 +30,7 @@ export const LinkPanel = (props: LinkPanelProps) => {
   };
 
   return (
-    <Panel title="Wired link" onClose={props.links.close}>
+    <Panel title="Wired link" rules={LINK_RULES} onClose={props.links.close}>
       <div class={styles['page']}>
         <Show when={network()} fallback={<NetworkList link={props.link} controls={props.controls} onManage={manage} />}>
           {(shown) => (
