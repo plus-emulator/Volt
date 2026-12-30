@@ -67,7 +67,7 @@
 
   .submit {
     display: grid;
-    justify-content: center;
-    padding-block: 0.8125rem 1.125rem;
+    place-content: center;
+    block-size: 2.6875rem;
   }
 }
