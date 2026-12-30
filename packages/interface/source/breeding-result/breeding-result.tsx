@@ -3,6 +3,7 @@ import { createMemo, For, onSettled, Show } from 'solid-js';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import styles from './breeding-result.module.css';
@@ -20,6 +21,8 @@ const describeLuck = (isLucky: boolean, ownerName: string): readonly [string, st
         "Don't worry, you can breed this plant again after you've treated it with the re-breeding potion!",
       ];
 
+const RESULT_RULES: WindowRules = { size: [275, 'auto'], margins: [36, 3, 0] };
+
 export const BreedingResult = (props: BreedingResultProps) => {
   const { building, companions, player } = props.controls;
   const describer = createMemo(() => building.loadDescriber());
@@ -35,7 +38,7 @@ export const BreedingResult = (props: BreedingResultProps) => {
   };
   onSettled(() => building.requestInventory());
   return (
-    <Panel title="Breeding result" onClose={close}>
+    <Panel title="Breeding result" rules={RESULT_RULES} onClose={close}>
       <div class={styles['result']}>
         <p>{luck()[0]}</p>
         <p class={styles['info']}>{luck()[1]}</p>
