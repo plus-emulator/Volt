@@ -16,7 +16,7 @@ interface ReportLinesProps {
   readonly onToggle: (id: number) => void;
 }
 
-const LIKELY_ROW_HEIGHT = 24;
+const LIKELY_ROW_HEIGHT = 20;
 
 const listRows = (speeches: readonly PastSpeech[], roomNames: ReadonlyMap<number, string>): ReportRow[] =>
   speeches.flatMap((speech, position) =>
