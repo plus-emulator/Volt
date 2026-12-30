@@ -20,7 +20,7 @@ interface GroupsPanelProps {
   readonly onClose: () => void;
 }
 
-const GROUPS_RULES: WindowRules = { size: [706, 636], margins: [33, 0, 3] };
+const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: [33, 0, 3] };
 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');

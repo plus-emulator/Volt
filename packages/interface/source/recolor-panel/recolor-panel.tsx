@@ -32,7 +32,7 @@ export const RecolorPanel = (props: LivePanelProps) => {
       color: Number.parseInt(colorCode(), 16),
     });
   return (
-    <Panel title="Change the colour" onClose={props.onClose}>
+    <Panel title="Change the colour" rules={{ place: 'center' }} onClose={props.onClose}>
       <PanelBody>
         <Well>
           <div class={styles['palette']}>

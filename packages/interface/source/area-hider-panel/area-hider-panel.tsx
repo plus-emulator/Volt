@@ -32,7 +32,7 @@ export const AreaHiderPanel = (props: LivePanelProps) => {
   createEffect(() => (hider().isOn || !hasArea() ? undefined : hider().area), showArea);
   onCleanup(() => showArea(undefined));
   return (
-    <Panel title="Hide an area" frame="light" onClose={props.onClose}>
+    <Panel title="Hide an area" frame="light" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['hider']}>
         <div class={styles['box']}>
           <h3>Area</h3>

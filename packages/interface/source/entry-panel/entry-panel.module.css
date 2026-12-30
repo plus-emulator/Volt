@@ -7,8 +7,6 @@
     --entry-gap: 0.4375rem;
     --entry-commands-height: 2.25rem;
     --entry-commands: 0.1875rem minmax(2.625rem, max-content) 1fr 0.3125rem;
-    --panel-start: calc(50% - var(--entry-width) / 2);
-    --panel-top: calc(50% - 5.6875rem);
 
     display: contents;
 
@@ -20,7 +18,6 @@
       --entry-gap: 0.25rem;
       --entry-commands-height: 2.125rem;
       --entry-commands: 0 6.875rem 1fr 0;
-      --panel-top: calc(50% - 6.7813rem);
     }
   }
 

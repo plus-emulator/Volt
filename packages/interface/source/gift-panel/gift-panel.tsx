@@ -14,7 +14,7 @@ interface GiftPanelProps {
   readonly controls: ContentsControls;
 }
 
-const GIFT_RULES: WindowRules = { size: [334, 'auto'], margins: [36, 3, 3], dragArea: 'window' };
+const GIFT_RULES: WindowRules = { size: [334, 'auto'], place: 'center', margins: [36, 3, 3], dragArea: 'window' };
 
 export const GiftPanel = (props: GiftPanelProps) => {
   loadPanelArt('furniture-warnings');

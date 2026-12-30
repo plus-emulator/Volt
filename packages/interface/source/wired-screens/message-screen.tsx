@@ -19,7 +19,7 @@ export const MessageScreen = (props: MessageScreenProps) => {
     <Panel
       title={SCREEN_TITLE}
       frame={`dialog-${props.message.kind}`}
-      rules={{ isKeptInside: true }}
+      rules={{ place: 'center', isKeptInside: true }}
       onClose={() => props.onAnswer('close')}
     >
       <PanelBody>

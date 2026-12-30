@@ -15,7 +15,7 @@ interface SnowstormPanelProps {
   readonly onClose: () => void;
 }
 
-const SNOWSTORM_RULES: WindowRules = { size: [413, 530], margins: [36, 3, 3] };
+const SNOWSTORM_RULES: WindowRules = { size: [413, 530], place: 'center', margins: [36, 3, 3] };
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;

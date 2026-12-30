@@ -11,7 +11,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
 
-const MANNEQUIN_RULES: WindowRules = { size: [388, 220], margins: [36, 3, 3] };
+const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margins: [36, 3, 3] };
 
 export const MannequinPanel = (props: LivePanelProps) => {
   loadPanelArt('mannequin');

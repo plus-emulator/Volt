@@ -4,13 +4,18 @@ export type Size = readonly [width: number, height: number];
 
 export type Limits = readonly [least: number, most?: number];
 
+export type Position = number | 'center' | { readonly end: number };
+
+export type Place = 'center' | readonly [x: Position, y: Position];
+
 export interface WindowRules {
   readonly size?: readonly [width: Length, height: Length];
-  readonly place?: readonly [start: number, top: number];
+  readonly place?: Place;
   readonly margins?: readonly [top: number, side: number, bottom: number];
   readonly resize?: { readonly width?: Limits; readonly height: Limits };
   readonly dragArea?: 'title' | 'window' | 'none';
   readonly isKeptInside?: boolean;
+  readonly isRefitted?: boolean;
 }
 
 const describeLength = (length: Length, chosenLength: number | undefined): string =>
@@ -29,9 +34,6 @@ export const describeReach = (rules: WindowRules | undefined): 'edge' | 'inside'
   if (!rules?.size) return undefined;
   return rules.margins?.[1] === 0 ? 'edge' : 'inside';
 };
-
-export const describePlace = ({ place }: WindowRules) =>
-  place && { '--window-start': `${place[0]}px`, '--window-top': `${place[1]}px` };
 
 export const describeMargins = ({ margins }: WindowRules) =>
   margins && {

@@ -46,7 +46,7 @@ const PartnerWarning = (props: PartnerWarningProps) => {
     if (secondsLeft() === 0) props.onClose();
   };
   return (
-    <Panel title="Is this who you think it is?" frame="red" onClose={close}>
+    <Panel title="Is this who you think it is?" frame="red" rules={{ place: 'center' }} onClose={close}>
       <div class={styles['warning']}>
         <p class={styles['text']}>
           The name {props.partner.name} looks almost the same as another name you may know. Check who you are trading

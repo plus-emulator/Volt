@@ -19,7 +19,12 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
   const [name, setName] = createSignal('');
   const unpack = (): void => props.controls.unpackPet(props.petPackage.furnitureId, name().trim());
   return (
-    <Panel title="Name your pet" frame="light" rules={{ isKeptInside: true }} onClose={props.controls.contents.close}>
+    <Panel
+      title="Name your pet"
+      frame="light"
+      rules={{ place: 'center', isKeptInside: true }}
+      onClose={props.controls.contents.close}
+    >
       <PanelBody>
         <p>A pet waits inside. It comes out when you give it a name.</p>
         <TextField type="text" label="Name of your pet" text={name()} longestText={LONGEST_NAME} onInput={setName} />

@@ -26,7 +26,7 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
   };
   return (
     <div class={styles['place']} data-kind="password">
-      <Panel title="Password" rules={{ isKeptInside: true }} onClose={props.onClose}>
+      <Panel title="Password" rules={{ place: 'center', isKeptInside: true }} onClose={props.onClose}>
         <div class={styles['entry']}>
           <strong class={styles['name']}>{props.roomName}</strong>
           <output class={styles['text']}>

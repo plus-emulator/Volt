@@ -28,7 +28,7 @@ export const HeightEditor = (props: HeightEditorProps) => {
   const { liftAboveStack, nudgeStackHeight } = props.controls.contents.settings;
   const [draft, setDraft] = createSignal(() => roundHeight(props.height));
   return (
-    <Panel title={props.title} frame="illumina" onClose={props.onClose}>
+    <Panel title={props.title} frame="illumina" rules={{ place: 'center' }} onClose={props.onClose}>
       <PanelBody>
         <p>{props.advice}</p>
         <SliderField

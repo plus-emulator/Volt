@@ -41,6 +41,7 @@ const readDraft = ({ appearance, entryTile, floorPlan }: Room): FloorPlanDraft =
 
 const EDITOR_RULES: WindowRules = {
   size: [662, 600],
+  place: 'center',
   margins: [33, 0, 0],
   resize: { width: [662, 1380], height: [600, 900] },
 };

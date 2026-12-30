@@ -21,7 +21,7 @@ const STAGE_TEXTS: Readonly<Record<RingStage, string>> = {
 
 export const RingPanel = (props: RingPanelProps) => (
   <div class={styles['place']} data-kind="doorbell">
-    <Panel title="Doorbell" onClose={props.onClose}>
+    <Panel title="Doorbell" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['entry']}>
         <strong class={styles['name']}>{props.roomName}</strong>
         <output class={styles['text']}>{STAGE_TEXTS[props.stage]}</output>

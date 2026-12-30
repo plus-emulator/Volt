@@ -34,7 +34,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
     <Panel
       title="Help"
       frame={tab() === 'report' ? undefined : 'modal'}
-      rules={{ dragArea: tab() === 'report' ? 'title' : 'none' }}
+      rules={{ place: 'center', dragArea: tab() === 'report' ? 'title' : 'none' }}
       onClose={props.onClose}
     >
       <Show when={tab()} fallback={<HelpStart onChoose={setTab} />}>

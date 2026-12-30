@@ -30,7 +30,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
       title="Camera"
       frame="gray"
       isSeeThrough={!shot()}
-      rules={{ dragArea: shot() && print() ? 'window' : 'title' }}
+      rules={{ place: 'center', dragArea: shot() && print() ? 'window' : 'title' }}
       onClose={props.onClose}
     >
       <Show when={shot()} keyed fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}>

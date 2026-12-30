@@ -25,7 +25,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
   const waitingText = followSource(reports, (source) => source.waitingText);
   const presence = followPresence(props.subject, props.people);
   return (
-    <Panel title="Call for help" rules={{ dragArea: 'none' }} onClose={reports.close}>
+    <Panel title="Call for help" rules={{ place: 'center', dragArea: 'none' }} onClose={reports.close}>
       <PanelBody>
         <SubjectBand subject={props.subject} />
         <Loading>

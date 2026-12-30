@@ -28,7 +28,12 @@ const listFurniture = (
   return [...floorFurniture.values().map(nameFurniture('floor')), ...wallFurniture.values().map(nameFurniture('wall'))];
 };
 
-const CHOOSER_RULES: WindowRules = { size: [413, 354], margins: [25, 6, 7], resize: { height: [270] } };
+const CHOOSER_RULES: WindowRules = {
+  size: [413, 354],
+  place: [{ end: 10 }, 10],
+  margins: [25, 6, 7],
+  resize: { height: [270] },
+};
 
 export const FurnitureChooser = (props: FurnitureChooserProps) => {
   const describer = createMemo(() => props.building.loadDescriber());

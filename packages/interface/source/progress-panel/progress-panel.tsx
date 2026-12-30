@@ -7,6 +7,7 @@ import { followSource } from '../follow-source.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { AchievementSection } from './achievement-section.tsx';
 import { CalendarSection } from './calendar-section.tsx';
@@ -42,6 +43,9 @@ const SECTIONS: readonly Section[] = [
   { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
 ];
 
+const ACHIEVEMENT_RULES: WindowRules = { place: ['center', 20] };
+const SECTION_RULES: WindowRules = { place: 'center' };
+
 export const ProgressPanel = (props: ProgressPanelProps) => {
   loadPanelArt('progress');
   const [openSection, setOpenSection] = createSignal<Section>(
@@ -55,6 +59,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
     <Panel
       title="Progress"
       frame={openSection().name === 'reward-tracks' ? 'track-blue' : undefined}
+      rules={openSection().name === 'achievements' ? ACHIEVEMENT_RULES : SECTION_RULES}
       onClose={props.onClose}
     >
       <div class={styles['progress']}>

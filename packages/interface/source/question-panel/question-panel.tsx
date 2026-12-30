@@ -13,7 +13,7 @@ interface QuestionLook {
 
 const LOOKS = {
   exchange: { frame: 'blue', rules: { size: [315, 165] } },
-  friendLock: { frame: 'illumina', rules: { size: [309, 'auto'] } },
+  friendLock: { frame: 'illumina', rules: { size: [309, 'auto'], place: 'center' } },
   product: { rules: { size: [388, 220], margins: [36, 3, 3] } },
 } as const satisfies Record<string, QuestionLook>;
 

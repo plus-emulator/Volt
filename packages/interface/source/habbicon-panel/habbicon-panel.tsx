@@ -26,7 +26,7 @@ export const HabbiconPanel = (props: HabbiconPanelProps) => {
     titles().get(code) ?? code.charAt(0).toUpperCase() + code.slice(1);
   onSettled(commands.request);
   return (
-    <Panel title="Habbicons" onClose={props.onClose}>
+    <Panel title="Habbicons" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['collection']}>
         <Show when={shownSet()} fallback="Loading the habbicons…">
           {(set) => (

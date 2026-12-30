@@ -16,7 +16,12 @@ interface LinkPanelProps {
   readonly onVisit: (roomId: number) => void;
 }
 
-const LINK_RULES: WindowRules = { size: [620, 467], margins: [33, 0, 0], resize: { height: [380, 800] } };
+const LINK_RULES: WindowRules = {
+  size: [620, 467],
+  place: 'center',
+  margins: [33, 0, 0],
+  resize: { height: [380, 800] },
+};
 
 export const LinkPanel = (props: LinkPanelProps) => {
   const openNetwork = followSource(props.links, (links) => links.openNetwork);

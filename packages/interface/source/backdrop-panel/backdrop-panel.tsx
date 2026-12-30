@@ -20,7 +20,7 @@ export const BackdropPanel = (props: LivePanelProps) => {
   const furniture = followFurniture(props);
   const [tone, setTone] = createSignal<BackdropTone>(() => readBackdrop(furniture()).tone);
   return (
-    <Panel title="Background colour" frame="light" onClose={props.onClose}>
+    <Panel title="Background colour" frame="light" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['backdrop']}>
         <div class={styles['box']}>
           <div class={styles['preview']}>

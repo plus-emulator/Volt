@@ -68,7 +68,7 @@ const Workbench = (props: WorkbenchPanelProps) => {
   );
 };
 
-const WORKBENCH_RULES: WindowRules = { size: [543, 407], margins: [36, 3, 3] };
+const WORKBENCH_RULES: WindowRules = { size: [543, 407], place: 'center', margins: [36, 3, 3] };
 
 export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
   loadPanelArt('crafting');

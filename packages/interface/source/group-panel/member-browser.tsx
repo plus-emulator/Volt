@@ -17,7 +17,7 @@ interface MemberBrowserProps extends GroupPanelProps {
   readonly onClose: () => void;
 }
 
-const MEMBERS_RULES: WindowRules = { size: [352, 431], margins: [33, 0, 3] };
+const MEMBERS_RULES: WindowRules = { size: [352, 431], place: 'center', margins: [33, 0, 3] };
 
 export const MemberBrowser = (props: MemberBrowserProps) => {
   const groupId = createMemo(() => props.details.id);

@@ -13,7 +13,8 @@ import { followGroupWords } from '../group-words/group-words.ts';
 import { MemberBrowser } from './member-browser.tsx';
 import { OpenedGroupPage } from './opened-group-page.tsx';
 
-const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], margins: [33, 1, 1] };
+const MANAGEMENT_RULES: WindowRules = { place: 'center' };
+const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margins: [33, 1, 1] };
 
 export const GroupPanel = (props: GroupPanelProps) => {
   loadPanelArt('groups', 'group-page', 'people');
@@ -38,7 +39,7 @@ export const GroupPanel = (props: GroupPanelProps) => {
     <>
       <Panel
         title={word('group.window.title', 'Group')}
-        rules={page() === 'summary' ? SUMMARY_RULES : undefined}
+        rules={page() === 'summary' ? SUMMARY_RULES : MANAGEMENT_RULES}
         onClose={props.controls.openGroup.close}
       >
         <div class={styles['group']}>

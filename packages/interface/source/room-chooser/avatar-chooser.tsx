@@ -19,7 +19,12 @@ const listAvatars = ({ avatars }: Room): readonly ChoosableHolder[] =>
     group: GROUPS[kind],
   }));
 
-const CHOOSER_RULES: WindowRules = { size: [290, 357], margins: [25, 6, 7], resize: { height: [270] } };
+const CHOOSER_RULES: WindowRules = {
+  size: [290, 357],
+  place: [{ end: 10 }, 10],
+  margins: [25, 6, 7],
+  resize: { height: [270] },
+};
 
 export const AvatarChooser = (props: AvatarChooserProps) => {
   const holders = followSource(props.room, listAvatars);

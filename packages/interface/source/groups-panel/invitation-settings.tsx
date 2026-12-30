@@ -20,7 +20,7 @@ const POLICY_OPTIONS: readonly SelectOption<GroupInvitationPolicy>[] = [
   { value: 'nobody', title: 'Nobody' },
 ];
 
-const SETTINGS_RULES: WindowRules = { size: [370, 155], margins: [36, 3, 3] };
+const SETTINGS_RULES: WindowRules = { size: [370, 155], place: 'center', margins: [36, 3, 3] };
 
 export const InvitationSettings = (props: InvitationSettingsProps) => {
   const policy = followSource(props.controls.groups, (groups) => groups.invitationPolicy);

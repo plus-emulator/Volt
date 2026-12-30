@@ -30,7 +30,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
   return (
     <Panel
       title={readText('extendedprofile.caption')}
-      rules={{ dragArea: 'window' }}
+      rules={{ place: 'center', dragArea: 'window' }}
       onClose={() => profile.profile.close()}
     >
       <div class={styles['profile']}>

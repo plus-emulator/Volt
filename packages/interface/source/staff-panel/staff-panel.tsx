@@ -22,7 +22,7 @@ interface StaffPanelProps extends StaffPageProps {
 const CHAT_RULES: WindowRules = { size: [480, 565], resize: { width: [150], height: [100] } };
 
 const PAGE_RULES: Readonly<Record<StaffPage['kind'], WindowRules>> = {
-  reports: { size: [585, 273] },
+  reports: { size: [585, 273], place: 'center' },
   report: { size: [750, 650], resize: { height: [390] } },
   player: { size: [292, 225] },
   visits: { size: [292, 224], resize: { width: [150], height: [100] } },

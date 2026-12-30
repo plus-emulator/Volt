@@ -20,7 +20,7 @@ interface FriendInviterProps extends GroupPanelProps {
   readonly onClose: () => void;
 }
 
-const INVITER_RULES: WindowRules = { size: [370, 437], margins: [36, 3, 3] };
+const INVITER_RULES: WindowRules = { size: [370, 437], place: 'center', margins: [36, 3, 3] };
 
 export const FriendInviter = (props: FriendInviterProps) => {
   const friendsById = followSource(props.friends, (source) => source.friendsById);

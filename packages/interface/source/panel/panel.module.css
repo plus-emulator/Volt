@@ -20,8 +20,7 @@
     box-sizing: border-box;
     max-inline-size: calc(100% - var(--edge-start) - var(--edge-end) - 2rem);
     max-block-size: calc(100% - var(--panel-top) - var(--panel-bottom));
-    padding: 0 max(0px, var(--margin-side, var(--body-side)) - 1px)
-      calc(var(--margin-bottom, var(--body-end)) - 1px);
+    padding: 0 max(0px, var(--margin-side, var(--body-side)) - 1px) calc(var(--margin-bottom, var(--body-end)) - 1px);
     color: var(--color-text-on-field);
     translate: var(--shift-x) var(--shift-y);
 
@@ -180,9 +179,12 @@
   }
 
   @media (width >= 60rem) and (height >= 30rem) and (not (pointer: coarse)) {
-    .panel[data-sized] {
+    .panel {
       inset-block-start: var(--window-top, var(--panel-top));
       inset-inline-start: var(--window-start, calc(var(--edge-start) + var(--panel-start, 1rem)));
+    }
+
+    .panel[data-sized] {
       inline-size: var(--window-width);
       block-size: var(--window-height);
       max-inline-size: none;

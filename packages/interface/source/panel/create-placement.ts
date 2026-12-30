@@ -1,8 +1,9 @@
 import type { Accessor } from 'solid-js';
+import { createOpening } from './create-opening.ts';
 import { createShift } from './create-shift.ts';
 import { createSize } from './create-size.ts';
-import { followPointer } from './follow-pointer.ts';
-import { describeMargins, describePlace, type WindowRules } from './window-rules.ts';
+import { followPointer, type Grip } from './follow-pointer.ts';
+import { describeMargins, type WindowRules } from './window-rules.ts';
 
 const CONTROLS = 'button, a, input, textarea, select, summary, label, [role], [tabindex="0"]';
 
@@ -16,15 +17,25 @@ const canHoldBody = (event: PointerEvent): boolean => {
 };
 
 export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules: () => WindowRules | undefined) => {
-  const shift = createShift(panel, () => rules()?.isKeptInside ?? false);
   const size = createSize(panel, rules);
   const dragArea = () => rules()?.dragArea ?? 'title';
-  const body = followPointer(() => (dragArea() === 'window' ? shift : undefined));
+  const opening = createOpening(panel, rules, () => shift.offset());
+  const shift = createShift(panel, () => rules()?.isKeptInside ?? false);
+  const settleFirst = (grip: Grip): Grip => ({
+    ...grip,
+    hold: (event) => {
+      opening.settle();
+      grip.hold(event);
+    },
+  });
+  const mover = settleFirst(shift);
+  const sizer = settleFirst(size);
+  const body = followPointer(() => (dragArea() === 'window' ? mover : undefined));
   return {
     shift,
     dragArea,
-    titleGrip: () => (dragArea() === 'title' ? shift : undefined),
-    corner: followPointer(() => size),
+    titleGrip: () => (dragArea() === 'title' ? mover : undefined),
+    corner: followPointer(() => sizer),
     body: {
       ...body,
       onPointerDown: (event: PointerEvent): void => {
@@ -33,7 +44,7 @@ export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules:
     },
     style: () => {
       const known = rules();
-      return known && { ...describePlace(known), ...describeMargins(known) };
+      return known && describeMargins(known);
     },
   };
 };

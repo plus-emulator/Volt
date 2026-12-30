@@ -51,7 +51,7 @@ const listSources = (earnings: readonly Earning[]): readonly EarningSource[] => 
   ...earnings.map(({ source }) => source).filter((source) => !OFFICIAL_ORDER.includes(source)),
 ];
 
-const EARNINGS_RULES: WindowRules = { size: [422, 536], margins: [35, 6, 6] };
+const EARNINGS_RULES: WindowRules = { size: [422, 536], place: 'center', margins: [35, 6, 6] };
 
 export const EarningsPanel = (props: EarningsPanelProps) => {
   loadPanelArt('earnings');

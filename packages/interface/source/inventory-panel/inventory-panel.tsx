@@ -33,7 +33,7 @@ const SECTIONS = [
   { value: 'effect', title: 'Effects' },
 ] as const;
 
-const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150] };
+const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRefitted: true };
 
 const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
 

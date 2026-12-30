@@ -1,10 +1,6 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
-
-interface Point {
-  readonly x: number;
-  readonly y: number;
-}
+import type { Point } from './point.ts';
 
 interface Hold {
   readonly grip: Point;
@@ -35,12 +31,16 @@ export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInsi
       most: { x: x + innerWidth - box.right, y: y + innerHeight - box.bottom },
     };
   };
-  createEffect(isKeptInside, (isKept) => {
-    if (!isKept) return undefined;
-    const observer = new ResizeObserver(() => setOffset((shown) => limit(shown, findLimits())));
-    observer.observe(document.documentElement);
-    return () => observer.disconnect();
-  });
+  createEffect(
+    () => (isKeptInside() ? frame() : undefined),
+    (target) => {
+      if (!target) return undefined;
+      const observer = new ResizeObserver(() => setOffset((shown) => limit(shown, findLimits())));
+      observer.observe(document.documentElement);
+      observer.observe(target);
+      return () => observer.disconnect();
+    },
+  );
   followStyle(frame, () => ({ '--shift-x': `${offset().x}px`, '--shift-y': `${offset().y}px` }));
   return {
     hold: ({ clientX, clientY }: PointerEvent): void => {

@@ -21,7 +21,7 @@ const describeLuck = (isLucky: boolean, ownerName: string): readonly [string, st
         "Don't worry, you can breed this plant again after you've treated it with the re-breeding potion!",
       ];
 
-const RESULT_RULES: WindowRules = { size: [275, 'auto'], margins: [36, 3, 0] };
+const RESULT_RULES: WindowRules = { size: [275, 'auto'], place: 'center', margins: [36, 3, 0] };
 
 export const BreedingResult = (props: BreedingResultProps) => {
   const { building, companions, player } = props.controls;
