@@ -36,10 +36,4 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-
-  .commands {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
 }

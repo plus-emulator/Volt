@@ -259,6 +259,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | preference      | A choice that the hotel keeps for a player         | user setting       |
 | achievement     | A badge with levels that a player earns by playing | medal              |
 | quest           | A task that a player starts and may cancel         | mission            |
+| campaign        | All the quests of one category, in their order     | chain              |
 | daily task      | A task the hotel gives a player for one day        | daily quest        |
 | reward track    | Rewards that a player unlocks with track points    | path               |
 | track points    | The score of a player on one reward track          | XP                 |

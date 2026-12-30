@@ -116,9 +116,9 @@ export class Progress extends Subscribable {
     this.announce();
   }
 
-  finishQuest(quest: Quest): void {
+  finishQuest(quest: Quest, canShowDialog: boolean): void {
     this.#activeQuest = undefined;
-    this.#finishedQuest = quest;
+    this.#finishedQuest = canShowDialog ? quest : undefined;
     this.announce();
   }
 

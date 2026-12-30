@@ -1,0 +1,96 @@
+@layer components {
+  .dialog {
+    --quest-band: #7d7da6;
+    --quest-reward: #7adde9;
+
+    display: grid;
+    font-size: var(--font-size-body);
+    line-height: 1.2;
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: 8.625rem 1fr;
+    min-block-size: 7.5rem;
+    margin-inline: 0.0625rem;
+    background: var(--quest-band);
+    color: var(--color-text-on-dark);
+  }
+
+  .pictures {
+    display: grid;
+    place-items: center;
+    inline-size: 7.8125rem;
+    block-size: 7.125rem;
+    margin: 0.625rem 0 -0.25rem 0.3125rem;
+  }
+
+  .picture {
+    grid-area: 1 / 1;
+    image-rendering: pixelated;
+  }
+
+  .words {
+    display: grid;
+    align-content: start;
+    padding: 1.5rem 0.3125rem 0 0;
+  }
+
+  .congratulation {
+    block-size: 1.5rem;
+    margin: 0 0 0.125rem;
+    font-size: calc(var(--font-size-title) * 1.25);
+    font-weight: bold;
+  }
+
+  .description {
+    min-block-size: 1.5rem;
+    margin: 0 0 0 0.0625rem;
+  }
+
+  .reward {
+    margin: 0;
+    line-height: 1;
+
+    & b {
+      color: var(--quest-reward);
+      font-size: calc(var(--font-size-title) * 1.875);
+      line-height: 1;
+    }
+  }
+
+  .commands {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    block-size: 3.6875rem;
+    padding: 1.3125rem 0.8125rem 0 1.1875rem;
+    box-sizing: border-box;
+  }
+
+  .nextQuest,
+  .moreQuests {
+    & button {
+      block-size: 1.8125rem;
+      font-weight: bold;
+    }
+  }
+
+  .shopLink {
+    grid-column: 1;
+    padding-block-start: 0.25rem;
+  }
+
+  .nextQuest {
+    grid-column: 3;
+    min-inline-size: 8.8125rem;
+    display: grid;
+  }
+
+  .moreQuests {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-inline-size: 9.8125rem;
+    display: grid;
+  }
+}

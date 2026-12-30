@@ -18,7 +18,7 @@ export const applyProgressPacket = createApplier<ProgressWorld>({
     progress.cancelQuest();
     if (isExpired) announcements.add({ kind: 'questExpired' });
   },
-  questCompleted: ({ progress }, { quest }) => progress.finishQuest(readQuest(quest)),
+  questCompleted: ({ progress }, { canShowDialog, quest }) => progress.finishQuest(readQuest(quest), canShowDialog),
   dailyTasksListed: ({ progress }, { tasks }) => progress.listDailyTasks(tasks.map(readDailyTask)),
   dailyTasksAdded: (world, { tasks }) => {
     world.progress.addDailyTasks(tasks.map(readDailyTask));

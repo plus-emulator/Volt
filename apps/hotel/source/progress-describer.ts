@@ -9,7 +9,7 @@ const readName = (key: string): string => {
 export const createProgressDescriber = (texts: string): ProgressDescriber => {
   const textsByKey = readMessageTexts(texts);
   return (key) => {
-    const [title = '', text = '', hint = ''] = textsByKey.get(key)?.split('\t') ?? [];
-    return { title: title || readName(key), text, hint };
+    const [title = '', text = '', hint = '', completion = ''] = textsByKey.get(key)?.split('\t') ?? [];
+    return { title: title || readName(key), text, hint, completion };
   };
 };
