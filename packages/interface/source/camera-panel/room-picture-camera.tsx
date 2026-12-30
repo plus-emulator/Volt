@@ -1,6 +1,7 @@
 import { ROOM_PICTURE_SIZE } from '@volt/world';
-import { createSignal, onCleanup, onSettled } from 'solid-js';
+import { createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './camera-panel.module.css';
@@ -15,6 +16,7 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
   const { camera, viewfinder } = props.controls;
   let frame: HTMLElement | undefined;
   const [isTaken, setIsTaken] = createSignal(false);
+  const [isRefused, setIsRefused] = createSignal(false);
   const notice = followCameraNotice(camera);
   const frameSize = () => `${ROOM_PICTURE_SIZE * viewfinder.pixelSize()}px`;
   const capture = (): void => {
@@ -25,14 +27,16 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
   onCleanup(
     camera.subscribe((change) => {
       if (change.kind === 'roomPictureSaved') props.onClose();
-      if (change.kind === 'refused') setIsTaken(false);
+      if (change.kind !== 'refused') return;
+      setIsTaken(false);
+      setIsRefused(true);
     }),
   );
   onSettled(() => {
     if (frame) viewfinder.open(frame);
   });
   return (
-    <Panel title="Thumbnail" isSeeThrough onClose={props.onClose}>
+    <Panel title="Thumbnail" onClose={props.onClose}>
       <div class={styles['thumbnail']}>
         <div class={styles['window']}>
           <div
@@ -51,7 +55,11 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
             Capture
           </PushButton>
         </div>
-        <output>{notice()}</output>
+        <Show when={isRefused()}>
+          <ModalCard look="alert" title="Thumbnail camera" text={notice()} onClose={() => setIsRefused(false)}>
+            {(close) => <PushButton onPress={close}>OK</PushButton>}
+          </ModalCard>
+        </Show>
       </div>
     </Panel>
   );
