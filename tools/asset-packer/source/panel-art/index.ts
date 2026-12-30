@@ -9,6 +9,7 @@ export { DOORBELL_ART } from './doorbell.ts';
 export { EFFECTS_ART } from './effects.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
+export { FRIEND_REQUEST_ART } from './friend-request.ts';
 export { FRIENDS_ART } from './friends.ts';
 export { FURNITURE_WARNINGS_ART } from './furniture-warnings.ts';
 export { FURNITURE_ART, HIGH_SCORE_ART, MANNEQUIN_ART, OPENED_GIFT_ART, RECOLOR_ART } from './furniture.ts';

@@ -57,5 +57,8 @@ export const FRIEND_TEXT_KEYS = [
   'messenger.window.input.default',
   'messenger.window.separator',
   'messenger.window.title',
+  'widget.friendrequest.accept',
+  'widget.friendrequest.decline',
+  'widget.friendrequest.from',
   'widgets.chatinput.say',
 ] as const;

@@ -14,6 +14,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { announceRoomNews } from '../room-notices/announce-room-news.ts';
 import { OpenChests } from './open-chests.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
+import { OpenFriendRequests } from './open-friend-requests.tsx';
 import { OpenWiredRoom } from '../wired-room/open-wired-room.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenPolls } from './open-polls.tsx';
@@ -67,6 +68,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         </ChatBar>
       </Show>
       <OpenPolls {...props} />
+      <OpenFriendRequests friends={props.friends} profile={props.profile} view={props.view} />
       <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
       <SelectionCards {...props} />
       <OpenContent controls={props} canBuild={props.canBuild} />
