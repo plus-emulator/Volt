@@ -23,6 +23,7 @@ export { PEOPLE_ART } from './people.ts';
 export { POLLS_ART } from './polls.ts';
 export { PROFILE_ART } from './profile.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART } from './progress.ts';
+export { ETCHED_BUTTONS_ART, PLAIN_BUTTONS_ART, SEED_ART } from './questions.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export { SIGNS_ART } from './signs.ts';

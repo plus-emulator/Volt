@@ -1,0 +1,55 @@
+import type { Region, SkinPart } from '../skin-parts.ts';
+import type { PanelArt } from './panel-art.ts';
+
+const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
+
+interface ButtonCuts {
+  readonly name: string;
+  readonly sheet: string;
+  readonly slices: SkinPart['slices'];
+  readonly regions: Readonly<Record<'' | '-hovered' | '-pressed', Region>>;
+}
+
+const listStates = ({ name, regions, sheet, slices }: ButtonCuts): readonly SkinPart[] =>
+  Object.entries(regions).map(([suffix, region]) => ({ name: `${name}${suffix}`, sheet, region, slices }));
+
+export const PLAIN_BUTTONS_ART: PanelArt = {
+  fileName: 'plain-buttons.css',
+  bundle: WINDOW_BUNDLE,
+  parts: [
+    ...listStates({
+      name: 'plain-button',
+      sheet: 'habbo_blue_skin_png',
+      slices: [3],
+      regions: { '': [89, 0, 9, 22], '-hovered': [89, 46, 9, 22], '-pressed': [109, 0, 9, 22] },
+    }),
+    ...listStates({
+      name: 'plain-thick-button',
+      sheet: 'habbo_blue_skin_png',
+      slices: [4],
+      regions: { '': [120, 0, 12, 24], '-hovered': [120, 46, 12, 24], '-pressed': [148, 0, 12, 24] },
+    }),
+  ],
+  icons: [],
+};
+
+export const ETCHED_BUTTONS_ART: PanelArt = {
+  fileName: 'etched-buttons.css',
+  bundle: WINDOW_BUNDLE,
+  parts: listStates({
+    name: 'etched-button',
+    sheet: 'illumina_light_button_default_png',
+    slices: [8, 4, 8, 6],
+    regions: { '': [0, 0, 11, 28], '-hovered': [0, 0, 11, 28], '-pressed': [0, 50, 11, 28] },
+  }),
+  icons: [],
+};
+
+export const SEED_ART: PanelArt = {
+  fileName: 'seed.css',
+  bundle: 'habbo-room-ui-com.hab',
+  icons: [
+    { name: 'seed-ground', sheet: 'plant_seed_preview_bg_png' },
+    { name: 'seed-plant', sheet: 'plant_seed_preview_png' },
+  ],
+};

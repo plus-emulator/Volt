@@ -1,13 +1,28 @@
-import type { Element as SolidElement } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { Frame } from '../panel/frames.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './question-panel.module.css';
 
+interface QuestionLook {
+  readonly frame?: Frame;
+  readonly rules: WindowRules;
+}
+
+const LOOKS = {
+  exchange: { frame: 'blue', rules: { size: [315, 165] } },
+  friendLock: { frame: 'illumina', rules: { size: [309, 'auto'] } },
+  product: { rules: { size: [388, 220], margins: [36, 3, 3] } },
+} as const satisfies Record<string, QuestionLook>;
+
 interface QuestionPanelProps {
   readonly title: string;
-  readonly frame?: Frame;
+  readonly look: keyof typeof LOOKS;
+  readonly picture?: SolidElement;
   readonly children: SolidElement;
+  readonly warning?: string;
   readonly refusal: string;
   readonly consent: string;
   readonly isDisabled?: boolean;
@@ -15,16 +30,30 @@ interface QuestionPanelProps {
   readonly onConsent: () => void;
 }
 
-export const QuestionPanel = (props: QuestionPanelProps) => (
-  <Panel title={props.title} frame={props.frame} onClose={props.onRefuse}>
-    <div class={styles['question']}>
-      <p>{props.children}</p>
-      <div class={styles['answers']}>
-        <PushButton onPress={props.onRefuse}>{props.refusal}</PushButton>
-        <PushButton isMainAction isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
-          {props.consent}
-        </PushButton>
+export const QuestionPanel = (props: QuestionPanelProps) => {
+  const look = (): QuestionLook => LOOKS[props.look];
+  return (
+    <Panel title={props.title} frame={look().frame} rules={look().rules} onClose={props.onRefuse}>
+      <div class={styles['question']} data-look={props.look}>
+        <Show when={props.look === 'product'}>
+          <span class={styles['picture']}>{props.picture}</span>
+        </Show>
+        <p class={styles['text']}>{props.children}</p>
+        <Show when={props.warning}>
+          <em class={styles['warning']}>{props.warning}</em>
+        </Show>
+        <div class={styles['answers']}>
+          <Show
+            when={props.look === 'product'}
+            fallback={<PushButton onPress={props.onRefuse}>{props.refusal}</PushButton>}
+          >
+            <LinkButton onPress={props.onRefuse}>{props.refusal}</LinkButton>
+          </Show>
+          <PushButton isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
+            {props.consent}
+          </PushButton>
+        </div>
       </div>
-    </div>
-  </Panel>
-);
+    </Panel>
+  );
+};

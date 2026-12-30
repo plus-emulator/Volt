@@ -1,9 +1,12 @@
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 
 export const SeedPanel = (props: LivePanelProps) => {
+  loadPanelArt('alert', 'seed');
   const seed = followFurniture(props);
   const rarity = () => seed().properties.get('rarity');
   const plant = (): void => {
@@ -13,12 +16,20 @@ export const SeedPanel = (props: LivePanelProps) => {
   return (
     <QuestionPanel
       title="Plant the seed"
-      refusal="Keep it"
+      look="product"
+      picture={
+        <>
+          <ArtIcon name="seed-ground" title="" />
+          <ArtIcon name="seed-plant" title="" />
+        </>
+      }
+      warning="You can use it only once."
+      refusal="Cancel"
       consent="Plant it"
       onRefuse={props.onClose}
       onConsent={plant}
     >
-      Plant this seed here? It is used up and becomes a monster plant.
+      The seed grows into a monster plant.
       {rarity() && ` Its rarity is: ${describePlantRarity(Number(rarity()))}.`}
     </QuestionPanel>
   );
