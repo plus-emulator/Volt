@@ -1,5 +1,5 @@
 import type { FoundRooms } from '@volt/world';
-import { createEffect, createSignal, Show } from 'solid-js';
+import { createEffect, Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { RoomCard } from '../room-card/room-card.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,15 +16,14 @@ export const ROOM_CARD_ID = 'room-card';
 
 export const OpenRoomCard = (props: OpenRoomCardProps) => {
   const readText = useWindowTexts();
-  const [card, setCard] = createSignal<HTMLElement>();
-  const close = (): void => card()?.hidePopover();
-  createEffect(
-    () => props.found,
-    () => card()?.hidePopover(),
-  );
+  let card: HTMLElement | undefined;
+  const close = (): void => card?.hidePopover();
+  createEffect(() => props.found, close);
   return (
     <dialog
-      ref={setCard}
+      ref={(element) => {
+        card = element;
+      }}
       id={ROOM_CARD_ID}
       class={styles['place']}
       popover="auto"
