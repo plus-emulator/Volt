@@ -3,6 +3,7 @@ import { announceProgress, type ProgressWorld } from './apply-progress-packet.ts
 import { keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readRankingScope } from './ranking-scope.ts';
+import { readCalendar } from './read-calendar.ts';
 import { readQuestCategory, readTalentLevel } from './read-progress.ts';
 
 const SUCCEEDED = 0;
@@ -30,8 +31,7 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
   },
   talentTrackListed: ({ progress }, { levels, name }) => progress.listTalentLevels(name, levels.map(readTalentLevel)),
   talentLevelReached: (world, { name }) => announceProgress(world, { kind: 'talentLevelReached', trackName: name }),
-  calendarShown: ({ progress }, { missedDays, openedDays, ...calendar }) =>
-    progress.showCalendar({ ...calendar, missedDays: new Set(missedDays), openedDays: new Set(openedDays) }),
+  calendarShown: ({ progress }, packet) => progress.showCalendar(readCalendar(packet)),
   calendarDoorOpened: ({ progress }, { className, image, isOpened, productCode }) => {
     if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });
     else progress.refuseDoor();
