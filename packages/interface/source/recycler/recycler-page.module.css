@@ -30,6 +30,22 @@
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .recycler:has([data-is-spinning]) > .machine {
+      animation: shake 0.1s steps(2) infinite;
+    }
+  }
+
+  @keyframes shake {
+    from {
+      translate: -0.1875rem 0;
+    }
+
+    to {
+      translate: 0.1875rem 0;
+    }
+  }
+
   .prizes {
     flex: 1;
     min-inline-size: 0;

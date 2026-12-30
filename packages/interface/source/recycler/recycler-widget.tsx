@@ -35,6 +35,25 @@ const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: Ca
   );
 };
 
+const Indicator = (props: { readonly recycling: Recycling }) => {
+  const readText = useWindowTexts();
+  return (
+    <>
+      <Container name="indicator" />
+      <span class={styles['indicator']}>
+        <ArtIcon name="recycler-indicator" title="" />
+        <ArtIcon name="recycler-pointer-arrow" title="" />
+        <ArtIcon name="recycler-pointer-base" title="" />
+      </span>
+      <Show when={props.recycling.isSpinning()}>
+        <button type="button" class={styles['abort']} onClick={props.recycling.abort}>
+          {readText('catalog.recycler.button.abort')}
+        </button>
+      </Show>
+    </>
+  );
+};
+
 export const RecyclerWidget = (props: RecyclerWidgetProps) => {
   const readText = useWindowTexts();
   const caption = () =>
@@ -42,12 +61,16 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
       ? readText('catalog.recycler.button.wait', { s: props.secondsToWait })
       : readText('catalog.recycler.button.recycle');
   return (
-    <div class={styles['widget']}>
+    <div class={styles['widget']} data-is-spinning={props.recycling.isSpinning() ? '' : undefined}>
       <strong class={styles['cost']}>
         <PriceTag price={props.recycling.price} locateImage={props.controls.locateImage} />
       </strong>
       <span class={styles['recycle']}>
-        <PushButton isMainAction isDisabled={!props.canRecycle} onPress={props.recycling.ask}>
+        <PushButton
+          isMainAction
+          isDisabled={!props.canRecycle || props.recycling.isSpinning()}
+          onPress={props.recycling.spin}
+        >
           {caption()}
         </PushButton>
       </span>
@@ -68,12 +91,7 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
           )}
         </Repeat>
       </div>
-      <Container name="indicator" />
-      <span class={styles['indicator']}>
-        <ArtIcon name="recycler-indicator" title="" />
-        <ArtIcon name="recycler-pointer-base" title="" />
-        <ArtIcon name="recycler-pointer-arrow" title="" />
-      </span>
+      <Indicator recycling={props.recycling} />
     </div>
   );
 };

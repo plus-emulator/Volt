@@ -9,6 +9,7 @@ const DUCKETS = 0;
 const RECYCLED_NOTICE = 'A box with your prize is in your inventory. Place it in a room to open it.';
 const REFUSAL_NOTICE = 'The recycler did not take this. Be in a room and do not trade while you recycle.';
 const SILENCE_NOTICE = 'The recycler did not answer.';
+const SPIN_MILLISECONDS = 3_400;
 
 export interface Recycling {
   readonly confirmation: Confirmation;
@@ -16,15 +17,39 @@ export interface Recycling {
   readonly chosen: Accessor<readonly OwnedFurniture[]>;
   readonly choose: (stack: FurnitureStack) => void;
   readonly putBack: (furnitureId: number) => void;
-  readonly ask: () => void;
+  readonly isSpinning: Accessor<boolean>;
+  readonly spin: () => void;
+  readonly abort: () => void;
 }
+
+const createSpin = (finish: () => void) => {
+  const [isSpinning, setIsSpinning] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const abort = (): void => {
+    clearTimeout(timer);
+    setIsSpinning(false);
+  };
+  onCleanup(() => clearTimeout(timer));
+  return {
+    isSpinning,
+    abort,
+    start: () => {
+      setIsSpinning(true);
+      timer = setTimeout(() => {
+        setIsSpinning(false);
+        finish();
+      }, SPIN_MILLISECONDS);
+    },
+  };
+};
 
 export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
   const { commands, recycler, settings } = recycling;
   const confirmation = createConfirmation(SILENCE_NOTICE);
   const [chosen, setChosen] = createSignal<readonly OwnedFurniture[]>([]);
   const price = { credits: 0, points: settings.ducketPrice, pointsType: DUCKETS };
-
+  const spin = createSpin(() => confirmation.send(() => commands.recycle(chosen().map(({ id }) => id))));
+  const canChange = () => confirmation.stage() === 'choosing' && !spin.isSpinning();
   onCleanup(
     recycler.subscribe((change) => {
       if (change.kind !== 'finished') return;
@@ -38,17 +63,21 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
     price,
     chosen,
     choose: ({ top }) => {
-      if (confirmation.stage() !== 'choosing') return;
+      if (!canChange()) return;
       setChosen((furniture) => (furniture.length < settings.slotCount ? [...furniture, top] : furniture));
     },
     putBack: (furnitureId) => {
-      if (confirmation.stage() !== 'choosing') return;
+      if (!canChange()) return;
       setChosen((furniture) => furniture.filter(({ id }) => id !== furnitureId));
     },
-    ask: () => {
+    isSpinning: spin.isSpinning,
+    spin: () => {
+      if (!canChange()) return;
       const refusal = describeShortage(purse, price);
-      if (refusal === '') confirmation.send(() => commands.recycle(chosen().map(({ id }) => id)));
+      confirmation.cancel();
+      if (refusal === '') spin.start();
       else confirmation.ask(refusal);
     },
+    abort: spin.abort,
   };
 };

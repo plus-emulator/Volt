@@ -89,4 +89,48 @@
       inset: 2.6875rem auto auto 2.3125rem;
     }
   }
+
+  .abort {
+    inset: 11rem auto auto 15.25rem;
+    inline-size: 4.0625rem;
+    block-size: 1.0625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--font-size-small);
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .widget[data-is-spinning] .indicator > :nth-child(2) {
+      animation: swing 3.4s linear forwards;
+    }
+  }
+
+  @keyframes swing {
+    15% {
+      rotate: -55deg;
+    }
+
+    30% {
+      rotate: 40deg;
+    }
+
+    45% {
+      rotate: -80deg;
+    }
+
+    60% {
+      rotate: 50deg;
+    }
+
+    75% {
+      rotate: -30deg;
+    }
+
+    100% {
+      rotate: 84deg;
+    }
+  }
 }
