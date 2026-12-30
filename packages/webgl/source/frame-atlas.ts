@@ -4,17 +4,26 @@ import { type PageArea, ShelfPacker } from './shelf-packer.ts';
 const PAGE_SIZE = 1024;
 const MAXIMUM_PAGES = 16;
 const BYTES_PER_PIXEL = 4;
+const MOST_PIXELS_PER_UPLOAD = 32_768;
 
-const readFramePixels = ({ height, sheet, width, x, y }: Frame): Uint8Array => {
-  const pixels = new Uint32Array(width * height);
+type Placement = readonly [Frame, PageArea];
+
+interface Band {
+  readonly pixels: Uint32Array;
+  readonly width: number;
+}
+
+const writeFramePixels = ({ height, sheet, width, x, y }: Frame, band: Band, left: number): void => {
   for (let row = 0; row < height; row += 1) {
     const rowStart = (y + row) * sheet.width + x;
+    const bandStart = row * band.width + left;
     for (let column = 0; column < width; column += 1) {
-      pixels[row * width + column] = sheet.palette[sheet.colorIndexes[rowStart + column] ?? 0] ?? 0;
+      band.pixels[bandStart + column] = sheet.palette[sheet.colorIndexes[rowStart + column] ?? 0] ?? 0;
     }
   }
-  return new Uint8Array(pixels.buffer);
 };
+
+const isOnShelf = (area: PageArea, shelf: PageArea): boolean => area.page === shelf.page && area.y === shelf.y;
 
 export class FrameAtlas {
   readonly #gl: WebGL2RenderingContext;
@@ -69,9 +78,8 @@ export class FrameAtlas {
   uploadWaitingFrames(deadline: number): void {
     this.#texture ??= this.#createTexture();
     let startedAt = performance.now();
-    for (const [frame, area] of this.#waitingAreas) {
-      this.#upload(frame, area);
-      this.#waitingAreas.delete(frame);
+    while (this.#waitingAreas.size > 0) {
+      this.#upload(this.#takeNeighbours());
       const finishedAt = performance.now();
       const lastUploadTime = finishedAt - startedAt;
       if (finishedAt + lastUploadTime > deadline) return;
@@ -91,21 +99,34 @@ export class FrameAtlas {
     return area;
   }
 
-  #upload(frame: Frame, area: PageArea): void {
+  #takeNeighbours(): readonly Placement[] {
+    const first = this.#waitingAreas.entries().next().value;
+    if (!first) return [];
+    const [firstFrame, shelf] = first;
+    const neighbours = [first];
+    let height = firstFrame.height;
+    for (const placement of this.#waitingAreas) {
+      const [frame, area] = placement;
+      if (frame === firstFrame || !isOnShelf(area, shelf)) continue;
+      height = Math.max(height, frame.height);
+      if ((area.x + frame.width - shelf.x) * height > MOST_PIXELS_PER_UPLOAD) break;
+      neighbours.push(placement);
+    }
+    for (const [frame] of neighbours) this.#waitingAreas.delete(frame);
+    return neighbours;
+  }
+
+  #upload(neighbours: readonly Placement[]): void {
+    const [, first] = neighbours[0] ?? [];
+    if (!first) return;
+    const width = Math.max(...neighbours.map(([frame, area]) => area.x + frame.width)) - first.x;
+    const height = Math.max(...neighbours.map(([frame]) => frame.height));
+    const band = { pixels: new Uint32Array(width * height), width };
+    for (const [frame, area] of neighbours) writeFramePixels(frame, band, area.x - first.x);
     const gl = this.#gl;
-    gl.texSubImage3D(
-      gl.TEXTURE_2D_ARRAY,
-      0,
-      area.x,
-      area.y,
-      area.page,
-      frame.width,
-      frame.height,
-      1,
-      gl.RGBA,
-      gl.UNSIGNED_BYTE,
-      readFramePixels(frame),
-    );
+    const { page, x, y } = first;
+    const bytes = new Uint8Array(band.pixels.buffer);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, x, y, page, width, height, 1, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
   }
 
   #createTexture(): WebGLTexture {
