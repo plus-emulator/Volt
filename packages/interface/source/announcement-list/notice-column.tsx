@@ -1,14 +1,14 @@
-import type { Announcement, Cinematic } from '@volt/world';
+import type { Announcement, Cinematic, Notice } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, For, onSettled } from 'solid-js';
 import type { NoticeSources } from './describe-notice.ts';
-import { AnnouncementNotice, type ShownNotice } from './announcement-notice.tsx';
+import { AnnouncementNotice } from './announcement-notice.tsx';
 import { findCrowdedOut } from './find-crowded-out.ts';
 import { followSource } from '../follow-source.ts';
 import styles from './notice-column.module.css';
 
 interface NoticeColumnProps extends NoticeSources {
   readonly cinematic: Cinematic;
-  readonly notices: readonly ShownNotice[];
+  readonly notices: readonly Notice[];
   readonly children: SolidElement;
   readonly onFade: (notice: Announcement) => void;
 }

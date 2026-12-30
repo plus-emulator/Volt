@@ -1,16 +1,14 @@
-import type { Announcement } from '@volt/world';
+import type { Notice } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { NoticeContent, NoticeSources } from './describe-notice.ts';
 import { FriendNotice } from './friend-notice.tsx';
 import { NoticeBox, type NoticeDescription } from './notice-box.tsx';
 import type { NoticePlaceProps } from './notice-place.tsx';
 
-type PlainNotice = Extract<Announcement, { readonly kind: 'notice' }>;
-
-export type ShownNotice = NoticeContent | PlainNotice;
+type PlainNotice = Extract<Notice, { readonly kind: 'notice' }>;
 
 interface AnnouncementNoticeProps extends NoticeSources, NoticePlaceProps {
-  readonly notice: ShownNotice;
+  readonly notice: Notice;
 }
 
 const readNotice = ({ imageUrl, onPress, text }: PlainNotice): NoticeDescription => ({

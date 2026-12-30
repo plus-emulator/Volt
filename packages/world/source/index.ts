@@ -1,4 +1,5 @@
 export { type Achievement, countReachedLevels } from './achievement.ts';
+export { type Alert, isAlert, isNotice, type Notice } from './announcement-kinds.ts';
 export {
   type Announcement,
   Announcements,

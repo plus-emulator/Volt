@@ -1,0 +1,48 @@
+import type { Announcement, HotelMessage } from './announcements.ts';
+
+export type Alert = Extract<
+  Announcement,
+  {
+    readonly kind:
+      | 'closing'
+      | 'contractRefused'
+      | 'friendMeeting'
+      | 'message'
+      | 'questExpired'
+      | 'refused'
+      | 'renamed'
+      | 'reportAnswered'
+      | 'reportSent'
+      | 'serverFailed'
+      | 'tradeCancelled'
+      | 'wiredReward';
+  }
+>;
+
+type WindowNews = Extract<Announcement, { readonly kind: 'clubGiftsReady' | 'dailyMessages' }>;
+
+export type Notice = Exclude<Announcement, Exclude<Alert, HotelMessage> | WindowNews>;
+
+const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
+  'closing',
+  'contractRefused',
+  'friendMeeting',
+  'questExpired',
+  'refused',
+  'renamed',
+  'reportAnswered',
+  'reportSent',
+  'serverFailed',
+  'tradeCancelled',
+  'wiredReward',
+]);
+const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
+const NOTICE_TOPICS = /^(?:wired\.error|content_moderation\.message_blocked|forums\.)/;
+
+const isFadingMessage = ({ isFading, topic }: HotelMessage): boolean => isFading === true || NOTICE_TOPICS.test(topic);
+
+export const isAlert = (announcement: Announcement): announcement is Alert =>
+  announcement.kind === 'message' ? !isFadingMessage(announcement) : ALERT_KINDS.has(announcement.kind);
+
+export const isNotice = (announcement: Announcement): announcement is Notice =>
+  !isAlert(announcement) && !WINDOW_KINDS.has(announcement.kind);

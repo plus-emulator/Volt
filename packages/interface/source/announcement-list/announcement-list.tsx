@@ -1,11 +1,8 @@
-import type { Announcement, Cinematic } from '@volt/world';
+import { type Announcement, type Cinematic, isAlert, isNotice } from '@volt/world';
 import { createSignal, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { ShownNotice } from './announcement-notice.tsx';
-import type { AlertContent } from './describe-alert.ts';
-import { isFadingMessage } from './is-fading-message.ts';
 import { NoticeColumn } from './notice-column.tsx';
 
 const ClubGiftCard = lazy(() => import('./club-gift-card.tsx'), { export: 'ClubGiftCard' });
@@ -18,27 +15,6 @@ interface AnnouncementListProps {
   readonly badges: BadgeControls;
   readonly cinematic: Cinematic;
 }
-
-const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
-  'closing',
-  'contractRefused',
-  'friendMeeting',
-  'questExpired',
-  'refused',
-  'renamed',
-  'reportAnswered',
-  'reportSent',
-  'serverFailed',
-  'tradeCancelled',
-  'wiredReward',
-]);
-const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
-
-const isAlert = (announcement: Announcement): announcement is AlertContent =>
-  announcement.kind === 'message' ? !isFadingMessage(announcement) : ALERT_KINDS.has(announcement.kind);
-
-const isNotice = (announcement: Announcement): announcement is ShownNotice =>
-  !isAlert(announcement) && !WINDOW_KINDS.has(announcement.kind);
 
 export const AnnouncementList = (props: AnnouncementListProps) => {
   const { dismiss } = props.controls.announcements;

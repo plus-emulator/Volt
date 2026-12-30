@@ -1,4 +1,4 @@
-import type { Announcement } from '@volt/world';
+import type { Notice } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { describeChestNews } from './describe-chest-news.ts';
@@ -7,13 +7,9 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
-import type { AlertContent } from './describe-alert.ts';
 import type { NoticeDescription } from './notice-box.tsx';
 
-export type NoticeContent = Exclude<
-  Announcement,
-  Exclude<AlertContent, { readonly kind: 'message' }> | { readonly kind: 'clubGiftsReady' | 'dailyMessages' | 'notice' }
->;
+export type NoticeContent = Exclude<Notice, { readonly kind: 'notice' }>;
 
 export interface NoticeSources {
   readonly controls: AnnouncementControls;

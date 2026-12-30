@@ -1,6 +1,6 @@
-import type { ShownNotice } from './announcement-notice.tsx';
+import type { Notice } from '@volt/world';
 
-type NoticeByKind = { readonly [Notice in ShownNotice as Notice['kind']]: Notice };
+type NoticeByKind = { readonly [Shown in Notice as Shown['kind']]: Shown };
 
 type SubjectReaders = { readonly [Kind in keyof NoticeByKind]: (notice: NoticeByKind[Kind]) => string | number };
 
@@ -24,12 +24,12 @@ const SUBJECT_READERS: SubjectReaders = {
 const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: NoticeByKind[Kind]): string | number =>
   SUBJECT_READERS[kind](notice);
 
-const hasSameWords = (first: ShownNotice, second: ShownNotice): boolean =>
+const hasSameWords = (first: Notice, second: Notice): boolean =>
   first.kind === second.kind && readSubject(first.kind, first) === readSubject(second.kind, second);
 
-export const findCrowdedOut = (notices: readonly ShownNotice[], limit: number): ReadonlySet<ShownNotice> => {
+export const findCrowdedOut = (notices: readonly Notice[], limit: number): ReadonlySet<Notice> => {
   const staying = [...notices];
-  const crowdedOut = new Set<ShownNotice>();
+  const crowdedOut = new Set<Notice>();
   while (staying.length > limit) {
     const repeated = staying.findIndex((notice, position) =>
       staying.slice(position + 1).some((later) => hasSameWords(notice, later)),

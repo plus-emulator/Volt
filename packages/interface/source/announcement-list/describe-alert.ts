@@ -1,30 +1,11 @@
-import type { Announcement } from '@volt/world';
+import type { Alert } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { AlertDescription } from './alert-card.tsx';
 import { describeMessage } from './describe-message.ts';
 import { describeRefusal } from './describe-refusal.ts';
 import { nameReason } from './name-reason.ts';
 
-export type AlertContent = Extract<
-  Announcement,
-  {
-    readonly kind:
-      | 'closing'
-      | 'contractRefused'
-      | 'friendMeeting'
-      | 'message'
-      | 'questExpired'
-      | 'refused'
-      | 'renamed'
-      | 'reportAnswered'
-      | 'reportSent'
-      | 'serverFailed'
-      | 'tradeCancelled'
-      | 'wiredReward';
-  }
->;
-
-type ContentByKind = { readonly [Content in AlertContent as Content['kind']]: Content };
+type ContentByKind = { readonly [Content in Alert as Content['kind']]: Content };
 
 type AlertDescribers = {
   readonly [Kind in keyof ContentByKind]: (

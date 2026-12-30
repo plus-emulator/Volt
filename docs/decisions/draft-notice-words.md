@@ -38,3 +38,9 @@ A message whose link has no title shows the address, as in the official client.
 ## A lost connection
 
 The titles of the endings that the hotel names come from its texts. The three endings without a hotel (an expired ticket, no answer, no connection) keep our words, because the texts come over the network that is gone. The button OK is a literal for the same reason. The official second line gives the reason as a number. PlusEMU closes most connections without a number, so our line that says how to come back stays.
+
+## Alerts that repeat
+
+An alert is a modal card, so only one is open and the others wait. A room owner can connect a reward box to a timer, and the hotel then sends each visitor a result twice per second. The official client opens a window for each result, but its windows do not block the room. So an alert that equals a waiting one is not added.
+
+At most 30 announcements wait. When one more arrives, the oldest notice leaves, because it fades anyway. Without a notice, the alert after the open one leaves, so the card that the player reads stays. Texts that differ each time cannot fill the memory, and the newest message, for example from a moderator, always gets a place.
