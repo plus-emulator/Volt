@@ -89,6 +89,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | habbicon        | A picture for a conversation or above an avatar    | emoji, sticker     |
 | habbicon set    | Habbicons that give a reward once a player has all | collection         |
 | Habbo page      | A page of text that the hotel serves for a link    | info page          |
+| sheet           | The avatar card on a phone, along the lower edge   | drawer, popup      |
 | motto           | The line a player shows under their name           | status, bio        |
 | respect         | A thumbs-up a player gives a few times a day       | like               |
 | rights          | The owner's permission to build in a room          | controller         |

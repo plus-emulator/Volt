@@ -4,6 +4,7 @@ import { AvatarName } from '../avatar-name/avatar-name.tsx';
 import { describeAvatarName } from '../avatar-name/describe-avatar-name.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeAroundAvatar } from '../following-frame/place-frame.ts';
+import { isPhone } from '../is-phone.ts';
 import { isTyping } from '../is-typing.ts';
 import type { RoomView, ScreenPoint } from '../room-view.ts';
 import styles from './avatar-menu.module.css';
@@ -45,7 +46,7 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
         <Show when={!isFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
           <Show
-            when={!isBlocked() && props.onOpenProfile}
+            when={!isBlocked() && !isPhone() && props.onOpenProfile}
             fallback={
               <strong class={styles['name']}>
                 <AvatarName avatar={props.avatar} isBlocked={isBlocked()} />

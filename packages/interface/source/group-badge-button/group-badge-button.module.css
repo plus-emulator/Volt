@@ -3,9 +3,10 @@
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    min-inline-size: 2.625rem;
-    min-block-size: 2.625rem;
+    min-inline-size: max(2.625rem, var(--size-control));
+    min-block-size: max(2.625rem, var(--size-control));
     border-radius: var(--radius-inner);
+    background: var(--badge-backdrop, none);
 
     &:hover {
       background: var(--color-field-hovered);

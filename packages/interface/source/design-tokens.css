@@ -122,6 +122,9 @@
     --font-size-dense: 0.75rem;
     --font-size-large: 0.875rem;
     --font-size-title: 1rem;
+    --font-size-phone: 0.8125rem;
+    --font-size-phone-title: 0.9375rem;
+    --font-size-phone-name: 1.0625rem;
     --font-card: var(--font-size-body) var(--font-interface);
 
     @media (pointer: coarse) {

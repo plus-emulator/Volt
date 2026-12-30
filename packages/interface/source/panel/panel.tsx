@@ -1,21 +1,24 @@
 import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { createLayer } from './create-layer.ts';
 import { createPlacement } from './create-placement.ts';
+import { createSheetGrip } from './create-sheet-grip.ts';
 import frameStyles from './frame.module.css';
 import { followFrame, type Frame } from './frames.ts';
 import { holdFocus } from './hold-focus.ts';
 import { PanelBanner } from './panel-banner.tsx';
 import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
+import phoneStyles from './phone-form.module.css';
 import type { WindowRules } from './window-rules.ts';
 
 interface PanelProps {
   readonly title: string;
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
-  readonly art?: string;
+  readonly art?: string | undefined;
   readonly frame?: Frame | undefined;
   readonly rules?: WindowRules | undefined;
+  readonly phoneForm?: 'screen' | 'sheet' | undefined;
   readonly bannerHeight?: number | undefined;
   readonly onHelp?: (() => void) | undefined;
   readonly onMenu?: (() => void) | undefined;
@@ -29,18 +32,20 @@ export const Panel = (props: PanelProps) => {
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const canResize = () => props.rules?.resize !== undefined;
   const look = followFrame(() => props.frame, canResize);
-  const { body, corner, dragArea, style, titleGrip } = createPlacement(panel, () => props.rules);
+  const { body, corner, dragArea, shift, style, titleGrip } = createPlacement(panel, () => props.rules);
+  const sheetGrip = createSheetGrip(shift, () => props.onClose());
   const { layer, raise } = createLayer(panel);
   holdFocus(panel, () => props.onClose());
 
   return (
     <section
       ref={setPanel}
-      class={[frameStyles['frame'], styles['panel']]}
+      class={[frameStyles['frame'], styles['panel'], props.phoneForm && phoneStyles['form']]}
       tabindex={-1}
       aria-label={props.title}
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
+      data-phone={props.phoneForm}
       data-frame={look()?.shape}
       data-sized={props.rules?.size ? '' : undefined}
       data-drag-area={dragArea()}
@@ -55,7 +60,7 @@ export const Panel = (props: PanelProps) => {
       <Show when={props.bannerHeight}>{(height) => <PanelBanner height={height()} />}</Show>
       <PanelHeader
         title={props.title}
-        grip={titleGrip()}
+        grip={props.phoneForm === 'sheet' ? sheetGrip : titleGrip()}
         onHelp={props.onHelp}
         onMenu={props.onMenu}
         onClose={props.onClose}

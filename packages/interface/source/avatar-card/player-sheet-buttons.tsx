@@ -1,0 +1,58 @@
+import { type Avatar, findAvatarPermissions } from '@volt/world';
+import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { followSource } from '../follow-source.ts';
+import { FriendButton } from '../friend-button/friend-button.tsx';
+import type { PeopleControls } from '../people-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+
+interface PlayerSheetButtonsProps {
+  readonly people: PeopleControls;
+  readonly target: Avatar;
+  readonly onClose: () => void;
+}
+
+export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
+  const { avatar, chatField, friends, player, profile, room, trade } = props.people;
+  const respectsLeft = followSource(player, ({ details }) => details?.respectsLeft ?? 0);
+  const canTrade = followSource(room, (source) => findAvatarPermissions(source, props.target).canTrade);
+  const whisper = (): void => {
+    chatField.write(`:whisper ${props.target.name} `);
+    props.onClose();
+  };
+  return (
+    <>
+      <FriendButton
+        accountId={props.target.accountId}
+        playerName={props.target.name}
+        title={
+          <>
+            <ArtIcon name="friend-ask-for-friend" title="" />
+            Ask to be a Friend
+          </>
+        }
+        controls={friends}
+      />
+      <PushButton onPress={whisper}>
+        <ArtIcon name="friend-start-chat" title="" />
+        Whisper
+      </PushButton>
+      <Show when={canTrade()}>
+        <PushButton onPress={() => trade.commands.start(props.target.roomIndex)}>
+          <ArtIcon name="follow" title="" />
+          Trade
+        </PushButton>
+      </Show>
+      <Show when={respectsLeft() > 0}>
+        <PushButton onPress={() => avatar.respect(props.target.accountId)}>
+          <ArtIcon name="favourite-chosen" title="" />
+          Give respect ({respectsLeft()})
+        </PushButton>
+      </Show>
+      <PushButton onPress={() => profile.open(props.target.accountId)}>
+        <ArtIcon name="friend-open-homepage" title="" />
+        Profile
+      </PushButton>
+    </>
+  );
+};

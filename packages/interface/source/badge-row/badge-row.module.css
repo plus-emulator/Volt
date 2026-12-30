@@ -2,9 +2,9 @@
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(var(--badge-columns, 5), max(2.625rem, var(--size-control)));
-    grid-auto-rows: max(2.625rem, var(--size-control));
-    gap: 0.0625rem;
+    grid-template-columns: repeat(var(--badge-columns, 5), var(--badge-size, max(2.625rem, var(--size-control))));
+    grid-auto-rows: var(--badge-size, max(2.625rem, var(--size-control)));
+    gap: var(--badge-gap, 0.0625rem);
   }
 
   .badge {
@@ -13,7 +13,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-inner);
-    background: none;
+    background: var(--badge-backdrop, none);
     cursor: default;
 
     &:is(button):hover {

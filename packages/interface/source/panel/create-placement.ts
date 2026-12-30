@@ -21,6 +21,7 @@ export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules:
   const dragArea = () => rules()?.dragArea ?? 'title';
   const body = followPointer(() => (dragArea() === 'window' ? shift : undefined));
   return {
+    shift,
     dragArea,
     titleGrip: () => (dragArea() === 'title' ? shift : undefined),
     corner: followPointer(() => size),

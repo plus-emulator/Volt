@@ -1,4 +1,4 @@
-import { Show } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -6,7 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 interface FriendButtonProps {
   readonly accountId: number;
   readonly playerName: string;
-  readonly title?: string;
+  readonly title?: SolidElement;
   readonly isAlreadyAsked?: boolean;
   readonly controls: FriendsControls;
 }

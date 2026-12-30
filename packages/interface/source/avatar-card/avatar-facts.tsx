@@ -1,5 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
+import { ACHIEVEMENTS_LINK } from '../achievements-link.ts';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { isCarrying } from '../follow-carried-item.ts';
 import styles from './avatar-card.module.css';
@@ -11,8 +12,6 @@ interface AvatarFactsProps {
   readonly isOwnAvatar: boolean;
   readonly announcements: AnnouncementControls;
 }
-
-const ACHIEVEMENTS_LINK = 'achievements/show';
 
 export const AvatarFacts = (props: AvatarFactsProps) => (
   <>

@@ -1,11 +1,11 @@
 import type { Avatar } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { AvatarCard } from '../avatar-card/avatar-card.tsx';
-import { MenuClosing } from '../avatar-menu/menu-command.tsx';
+import { AvatarSheet } from '../avatar-card/avatar-sheet.tsx';
 import { followBlocked } from '../avatar-name/follow-blocked.ts';
-import { OwnAvatarMenu } from '../own-avatar-menu/own-avatar-menu.tsx';
-import { PlayerMenu } from '../player-menu/player-menu.tsx';
+import { isPhone } from '../is-phone.ts';
 import type { RoomControls } from '../room-controls.ts';
+import { SelectedMenu } from './selected-menu.tsx';
 
 interface SelectedPlayerProps {
   readonly target: Avatar;
@@ -13,45 +13,40 @@ interface SelectedPlayerProps {
 }
 
 export const SelectedPlayer = (props: SelectedPlayerProps) => {
-  const { building, companions, player, safety, selection, view } = props.controls;
+  const { player, safety, selection } = props.controls;
   const [isChangingName, setChangingName] = createSignal(false);
+  const [isMoreShown, setMoreShown] = createSignal(false);
   const isOwnAvatar = () => props.target.accountId === player.details?.id;
-  const isBlocked = followBlocked(safety.blockList);
+  const followsBlocked = followBlocked(safety.blockList);
+  const isBlocked = () => followsBlocked(props.target);
+  const hasSheet = () => isPhone() && !isBlocked();
+  const isMenuOpen = () => (hasSheet() ? isMoreShown() : selection.isMenuOpen());
+  const card = () => ({
+    target: props.target,
+    isOwnAvatar: isOwnAvatar(),
+    isChangingName: isChangingName(),
+    people: props.controls,
+    onClose: selection.deselect,
+  });
   return (
     <>
-      <Show when={!isBlocked(props.target)}>
-        <AvatarCard
-          target={props.target}
-          isOwnAvatar={isOwnAvatar()}
-          isChangingName={isChangingName()}
-          people={props.controls}
-          onClose={selection.deselect}
-        />
+      <Show when={!isBlocked()}>
+        <Show when={hasSheet()} fallback={<AvatarCard {...card()} />}>
+          <AvatarSheet {...card()} onShowMore={() => setMoreShown(!isMoreShown())} />
+        </Show>
       </Show>
-      <Show when={selection.isMenuOpen()}>
-        <MenuClosing value={selection.closeMenu}>
-          <Show
-            when={isOwnAvatar()}
-            fallback={
-              <PlayerMenu
-                target={props.target}
-                isBlocked={isBlocked(props.target)}
-                people={props.controls}
-                followAvatar={view.followAvatar}
-              />
-            }
-          >
-            <OwnAvatarMenu
-              target={props.target}
-              people={props.controls}
-              building={building}
-              selection={selection}
-              care={companions.commands.care}
-              followAvatar={view.followAvatar}
-              onChangeName={() => setChangingName(true)}
-            />
-          </Show>
-        </MenuClosing>
+      <Show when={isMenuOpen()}>
+        <SelectedMenu
+          target={props.target}
+          controls={props.controls}
+          isOwnAvatar={isOwnAvatar()}
+          isBlocked={isBlocked()}
+          onChangeName={() => setChangingName(true)}
+          onClose={() => {
+            setMoreShown(false);
+            selection.closeMenu();
+          }}
+        />
       </Show>
     </>
   );

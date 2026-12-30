@@ -1,0 +1,97 @@
+@layer components {
+  .form[data-phone] {
+    inset: 0;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0 0.1875rem max(0.1875rem, env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--color-panel);
+    translate: none;
+
+    &::before {
+      content: none;
+    }
+
+    & > header {
+      position: relative;
+      inset: auto;
+      grid-template-columns: 2.25rem 1fr 2.25rem;
+      align-items: center;
+      block-size: 3rem;
+      margin: 0 -0.1875rem;
+      padding: 0 0.5rem;
+      border-block-end: 0.0625rem solid var(--color-field-border);
+      background: var(--color-panel-header);
+      color: var(--color-text-on-backdrop);
+
+      & > h2 {
+        position: static;
+        grid-column: 2;
+        place-self: center;
+        max-inline-size: 100%;
+        margin: 0;
+        padding: 0;
+        background: none;
+        font: bold var(--font-size-phone-title) var(--font-interface);
+        text-shadow: none;
+        translate: none;
+        opacity: 1;
+      }
+
+      & > button:last-child {
+        --icon: var(--icon-close);
+
+        grid-column: 3;
+        justify-self: center;
+        background: none;
+      }
+    }
+
+    & > header > button > span {
+      zoom: 1.5;
+    }
+
+    & > :not(header) {
+      flex: 1;
+      inline-size: auto;
+      block-size: auto;
+    }
+  }
+
+  .form[data-phone="sheet"] {
+    inset-block-start: auto;
+    max-block-size: 62%;
+    border: 0.0625rem solid var(--color-field-border);
+    border-block-end: 0;
+    border-radius: var(--radius-window) var(--radius-window) 0 0;
+    overflow: hidden;
+    translate: 0 max(0rem, var(--shift-y));
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise 0.2s ease-out;
+    }
+
+    & > header {
+      block-size: 2.75rem;
+
+      &::before {
+        position: absolute;
+        inset: 0.1875rem auto auto calc(50% - 1.125rem);
+        inline-size: 2.25rem;
+        block-size: 0.25rem;
+        border-radius: var(--radius-row);
+        background: var(--color-text-on-backdrop);
+        opacity: 0.6;
+        content: "";
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      translate: 0 100%;
+    }
+  }
+}

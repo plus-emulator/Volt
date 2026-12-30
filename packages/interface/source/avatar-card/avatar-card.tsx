@@ -9,10 +9,10 @@ import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
+import { AvatarMotto } from './avatar-motto.tsx';
 import { ChangeName } from './change-name.tsx';
-import { MottoField } from './motto-field.tsx';
 
-interface AvatarCardProps {
+export interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
   readonly isChangingName: boolean;
@@ -50,11 +50,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
           </BadgeRow>
         </div>
       </div>
-      <div>
-        <Show when={props.isOwnAvatar} fallback={<p class={styles['motto']}>{props.target.motto}</p>}>
-          <MottoField motto={props.target.motto} onChange={avatar.changeMotto} />
-        </Show>
-      </div>
+      <AvatarMotto avatar={props.target} isOwnAvatar={props.isOwnAvatar} onChange={avatar.changeMotto} />
       <Show when={props.isChangingName}>
         <ChangeName avatar={avatar} player={props.people.player} />
       </Show>

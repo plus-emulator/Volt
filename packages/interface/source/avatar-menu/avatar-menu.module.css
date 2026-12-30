@@ -100,7 +100,9 @@
     scrollbar-width: thin;
 
     @media (pointer: coarse) {
-      inline-size: 10rem;
+      gap: 0.125rem;
+      inline-size: 10.5rem;
+      font-size: var(--font-size-large);
     }
 
     & button {
@@ -141,10 +143,8 @@
   }
 
   [data-own] > .commands {
-    inline-size: 6.4375rem;
-
-    @media (pointer: coarse) {
-      inline-size: 9rem;
+    @media not (pointer: coarse) {
+      inline-size: 6.4375rem;
     }
   }
 
@@ -205,13 +205,23 @@
     display: grid;
     place-items: center;
     inline-size: 100%;
-    block-size: max(1.25rem, var(--size-control) - 1rem);
+    position: relative;
+    block-size: 1.25rem;
 
     &::before {
       border: solid transparent;
       border-width: 0.3125rem 0.3125rem 0;
       border-block-start-color: currentcolor;
       content: "";
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: 0 0 auto;
+        block-size: var(--size-control);
+        content: "";
+      }
     }
 
     &[aria-expanded="false"]::before {

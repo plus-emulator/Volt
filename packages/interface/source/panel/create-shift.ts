@@ -51,6 +51,10 @@ export const createShift = (frame: Accessor<HTMLElement | undefined>, isKeptInsi
     drop: (): void => {
       hold = undefined;
     },
+    offset,
+    reset: (): void => {
+      setOffset(ORIGIN);
+    },
     style: () => ({ '--shift-x': `${offset().x}px`, '--shift-y': `${offset().y}px` }),
   };
 };
