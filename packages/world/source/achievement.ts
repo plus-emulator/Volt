@@ -12,13 +12,4 @@ export interface Achievement {
   readonly state: number;
 }
 
-const ARCHIVED = 2;
-const CONTROLLED_BY_WIRED = 4;
-export const WIRED_GAMES = 'wired_games';
-
-export const findShownCategory = ({ category, state }: Achievement): string | undefined => {
-  if (state === ARCHIVED) return 'archive';
-  return state === CONTROLLED_BY_WIRED && category !== WIRED_GAMES ? undefined : category;
-};
-
 export const countReachedLevels = ({ isFinished, level }: Achievement): number => (isFinished ? level : level - 1);

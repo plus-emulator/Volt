@@ -1,4 +1,4 @@
-import { type Achievement, countReachedLevels, findShownCategory, WIRED_GAMES } from '@volt/world';
+import { type Achievement, countReachedLevels } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
 import type { ProgressDescriber } from '../progress-controls.ts';
@@ -8,6 +8,15 @@ import { CategoryAchievements } from './category-achievements.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+
+const ARCHIVED = 2;
+const CONTROLLED_BY_WIRED = 4;
+const WIRED_GAMES = 'wired_games';
+
+const findShownCategory = ({ category, state }: Achievement): string | undefined => {
+  if (state === ARCHIVED) return 'archive';
+  return state === CONTROLLED_BY_WIRED && category !== WIRED_GAMES ? undefined : category;
+};
 
 const countReached = (achievements: readonly Achievement[]): number =>
   achievements.reduce((count, achievement) => count + countReachedLevels(achievement), 0);
