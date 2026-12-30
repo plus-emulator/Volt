@@ -22,7 +22,7 @@ export const GiftCard = (props: GiftCardProps) => {
       <textarea
         class={styles['message']}
         aria-label="Message"
-        placeholder="Write your best wishes here!"
+        placeholder="Your message"
         maxlength={LONGEST_GIFT_MESSAGE}
         value={props.gift.message()}
         onInput={(event) => props.gift.setMessage(event.currentTarget.value)}
