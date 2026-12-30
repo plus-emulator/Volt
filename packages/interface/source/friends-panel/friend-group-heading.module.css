@@ -33,4 +33,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  [data-phone] .fold {
+    gap: 0.5rem;
+
+    &::after {
+      order: -1;
+    }
+  }
 }

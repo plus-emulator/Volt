@@ -35,4 +35,17 @@
       display: none;
     }
   }
+
+  [data-phone] > .friends {
+    display: flex;
+    overflow: hidden;
+
+    & > [data-tabs] {
+      background: var(--color-tab-shelf);
+    }
+
+    & > [data-tabs] [aria-pressed="true"] {
+      font-weight: bold;
+    }
+  }
 }

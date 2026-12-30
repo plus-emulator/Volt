@@ -47,6 +47,11 @@
     overflow-wrap: anywhere;
   }
 
+  [data-phone] .bubble {
+    padding: 0.5rem 0.3125rem 0.5rem 0.75rem;
+    line-height: 1.125rem;
+  }
+
   .pointing::before {
     position: absolute;
     inset-block-start: 0.5625rem;
@@ -66,6 +71,10 @@
     display: block;
     color: var(--color-placeholder);
     line-height: 1rem;
+  }
+
+  [data-phone] .time {
+    font-size: var(--font-size-small);
   }
 
   .continued .bubble {

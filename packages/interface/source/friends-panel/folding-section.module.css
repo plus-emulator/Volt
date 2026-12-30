@@ -74,4 +74,12 @@
     --color-row-striped: var(--color-found-row-striped);
     --color-row-tools: var(--color-found-row-tools);
   }
+
+  [data-phone] .body {
+    flex: 1;
+    block-size: auto;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+  }
 }

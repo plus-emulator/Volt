@@ -17,6 +17,6 @@
 
   .backdrop > * {
     flex: none;
-    zoom: 0.5;
+    zoom: var(--face-scale, 0.5);
   }
 }

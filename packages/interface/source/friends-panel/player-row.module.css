@@ -136,4 +136,38 @@
       block-size: var(--size-control);
     }
   }
+
+  [data-phone] :is(.row, .heading) {
+    box-sizing: border-box;
+    border-block-end: 0.0625rem solid var(--color-well);
+  }
+
+  [data-phone] .heading,
+  [data-phone] .rows > .heading {
+    block-size: auto;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    background: var(--color-well);
+  }
+
+  [data-phone] .row {
+    block-size: 3.5625rem;
+    padding-inline: 0.5rem 0.25rem;
+  }
+
+  [data-phone] .choice {
+    --face-width: 2.75rem;
+    --face-height: 3rem;
+    --face-scale: 1;
+
+    min-inline-size: 0;
+
+    & [data-face] {
+      background: none;
+    }
+  }
+
+  [data-phone] .row > .absent {
+    display: none;
+  }
 }

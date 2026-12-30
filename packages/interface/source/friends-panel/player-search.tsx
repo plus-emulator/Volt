@@ -4,6 +4,8 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { HiddenText } from '../hidden-text/hidden-text.tsx';
+import { isPhone } from '../is-phone.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { FoundPlayers } from './found-players.tsx';
@@ -61,7 +63,9 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
         <TextField type="search" label="search" longestText={LONGEST_NAME} text={query()} onInput={setQuery} />
         <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
           <ArtIcon name="friend-search" title="" />
-          search
+          <Show when={isPhone()} fallback="search">
+            <HiddenText>search</HiddenText>
+          </Show>
         </PushButton>
       </footer>
     </>

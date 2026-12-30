@@ -1,8 +1,9 @@
 import type { Friend } from '@volt/world';
-import { createSignal, Match, Switch } from 'solid-js';
+import { createSignal, Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
+import { isPhone } from '../is-phone.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { FriendFilter } from './friend-filter.tsx';
 import styles from './friend-list-footer.module.css';
@@ -38,7 +39,9 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
       >
         <ArtIcon name="friend-open-homepage" title="Home" />
       </PushButton>
-      <FriendFilter text={props.searchText} onSearch={props.onSearch} />
+      <Show when={!isPhone()}>
+        <FriendFilter text={props.searchText} onSearch={props.onSearch} />
+      </Show>
       <PushButton
         label="Remove friend"
         isDisabled={props.chosenFriends.length === 0}

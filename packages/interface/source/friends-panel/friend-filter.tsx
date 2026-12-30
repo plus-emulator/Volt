@@ -3,7 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
-interface FriendFilterProps {
+export interface FriendFilterProps {
   readonly text: string;
   readonly onSearch: (text: string) => void;
 }

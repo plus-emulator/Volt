@@ -1,9 +1,11 @@
 import type { Friend } from '@volt/world';
 import { Show } from 'solid-js';
-import { ArtButton } from '../art-button/art-button.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
+import { isPhone } from '../is-phone.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
+import { FriendContact } from './friend-contact.tsx';
+import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 import { ProfileButton } from './profile-button.tsx';
 import { RelationshipMenu } from './relationship-menu.tsx';
@@ -24,12 +26,14 @@ export const FriendRow = (props: FriendRowProps) => (
     title={props.friend.motto}
     data-striped={props.isStriped ? '' : undefined}
   >
-    <span class={styles['face']} data-offline={props.friend.isOnline ? undefined : ''}>
-      <Show when={props.friend.figure}>
-        {(figure) => <SpeakerFace speaker={{ figure: figure(), kind: 'player' }} />}
-      </Show>
-    </span>
-    <ProfileButton accountId={props.friend.id} playerName={props.friend.name} onOpenProfile={props.onOpenProfile} />
+    <Show when={!isPhone()}>
+      <span class={styles['face']} data-offline={props.friend.isOnline ? undefined : ''}>
+        <Show when={props.friend.figure}>
+          {(figure) => <SpeakerFace speaker={{ figure: figure(), kind: 'player' }} />}
+        </Show>
+      </span>
+      <ProfileButton accountId={props.friend.id} playerName={props.friend.name} onOpenProfile={props.onOpenProfile} />
+    </Show>
     <button
       class={styles['choice']}
       type="button"
@@ -37,26 +41,24 @@ export const FriendRow = (props: FriendRowProps) => (
       onClick={() => props.onChoose()}
       onDblClick={() => props.controls.openConversation(props.friend.id)}
     >
-      <span class={styles['name']}>{props.friend.name}</span>
+      <Show when={isPhone()} fallback={<span class={styles['name']}>{props.friend.name}</span>}>
+        <PlayerSummary
+          name={props.friend.name}
+          figure={props.friend.figure}
+          note={props.friend.motto}
+          isOnline={props.friend.isOnline}
+        />
+      </Show>
       <CountBadge count={props.unreadCount} label="unread messages" />
     </button>
-    <RelationshipMenu
-      friend={props.friend}
-      onChoose={(relationship) => props.controls.changeRelationship(props.friend.id, relationship)}
-    />
+    <Show when={!isPhone()}>
+      <RelationshipMenu
+        friend={props.friend}
+        onChoose={(relationship) => props.controls.changeRelationship(props.friend.id, relationship)}
+      />
+    </Show>
     <Show when={props.friend.isOnline} fallback={<span class={styles['absent']} />}>
-      <ArtButton
-        icon="friend-follow-friend"
-        title="→"
-        label={`Follow ${props.friend.name}`}
-        onPress={() => props.controls.follow(props.friend.id)}
-      />
-      <ArtButton
-        icon="friend-start-chat"
-        title="✉"
-        label={`Send ${props.friend.name} a message`}
-        onPress={() => props.controls.openConversation(props.friend.id)}
-      />
+      <FriendContact friend={props.friend} controls={props.controls} />
     </Show>
   </div>
 );

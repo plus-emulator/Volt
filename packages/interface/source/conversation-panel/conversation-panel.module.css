@@ -115,4 +115,33 @@
       }
     }
   }
+
+  [data-phone] > .conversation {
+    gap: 0.5rem;
+    padding: 0.5rem 0.3125rem 0;
+    background: var(--color-conversation);
+  }
+
+  [data-phone] .faces {
+    --row-spread: safe center;
+
+    padding: 0;
+  }
+
+  [data-phone] .partner {
+    margin: 0;
+    font-size: var(--font-size-phone);
+  }
+
+  [data-phone] .buttons {
+    gap: 0.375rem;
+    margin: 0;
+    padding-block-end: 0.5rem;
+    border-block-end: 0.0625rem solid var(--color-well-edge);
+    font-size: var(--font-size-phone);
+
+    & > button {
+      min-inline-size: 3rem;
+    }
+  }
 }
