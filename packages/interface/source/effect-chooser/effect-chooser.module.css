@@ -5,7 +5,7 @@
     inset-inline-start: calc(anchor(--toolbar-divider end, 40rem) + 0.125rem);
     box-sizing: border-box;
     inline-size: 11.875rem;
-    padding: 1.625rem 0.1875rem 0.3125rem;
+    padding: 1.625rem 0.1875rem 0.0625rem;
     border: solid #000;
     border-width: 0.0625rem 0.0625rem 0.125rem;
     border-radius: 0.25rem;
@@ -83,10 +83,11 @@
   }
 
   .list {
-    min-block-size: 3rem;
+    display: flex;
+    flex-direction: column;
     max-block-size: min(20rem, 100dvb - var(--edge-bottom) - 5rem);
     margin-block-start: 0.1875rem;
     padding-inline-start: 0.125rem;
-    overflow-y: auto;
+    clip-path: inset(0 0 0.0625rem);
   }
 }
