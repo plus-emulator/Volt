@@ -73,10 +73,14 @@
     box-sizing: border-box;
     inline-size: calc(328px * var(--pixel-size));
     block-size: calc(82px * var(--pixel-size));
-    margin-block-start: calc(-9px * var(--pixel-size));
+    margin-block: calc(-9px * var(--pixel-size)) calc(1px * var(--pixel-size));
     padding: calc(15px * var(--pixel-size)) calc(7px * var(--pixel-size)) 0;
     border-radius: 0 0 0.375rem 0.375rem;
     background: var(--color-camera);
+
+    &:not(:has(li)) {
+      visibility: hidden;
+    }
   }
 
   .state {
