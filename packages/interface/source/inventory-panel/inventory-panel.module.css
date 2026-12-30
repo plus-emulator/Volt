@@ -12,6 +12,10 @@
         position: absolute;
         inset: 0.0625rem 0 auto auto;
       }
+
+      @media (pointer: coarse) {
+        min-inline-size: 2.75rem;
+      }
     }
 
     @media (height < 30rem) and (width >= 40rem) {
