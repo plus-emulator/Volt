@@ -8,6 +8,7 @@ import type { SafetyControls } from '../safety-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './safety-panel.module.css';
 
 interface PastChatProps {
@@ -25,6 +26,7 @@ const PastRoom = (props: { readonly entry: PastLine }) => (
 );
 
 export const PastChat = (props: PastChatProps) => {
+  const readText = useWindowTexts();
   const [query, setQuery] = createSignal('');
   const speeches = followSource(props.controls.chatHistory, (history) => history.speeches);
   const roomEntries = followSource(props.controls.chatHistory, (history) => history.roomEntries);
@@ -58,7 +60,7 @@ export const PastChat = (props: PastChatProps) => {
                     <TargetButtons buttons={props.controls.buttons} target={speech()} />
                     <Show when={canReport(speech())}>
                       <PushButton label={`Report ${speech().speaker.name}`} onPress={() => report(speech())}>
-                        Report
+                        {readText('infostand.button.report')}
                       </PushButton>
                     </Show>
                   </div>

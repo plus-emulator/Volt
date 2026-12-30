@@ -6,4 +6,13 @@ export const REPORT_TEXT_KEYS = [
   'help.cfh.error.pending',
   'help.cfh.pick.topic',
   'help.cfh.selected_user.title',
+  'help.main.bully.subtitle',
+  'help.main.faq.link.text',
+  'help.main.frame.description',
+  'help.main.frame.title',
+  'help.main.my.reports.status',
+  'report.status.info.sanction_pending',
+  'report.status.no_reports',
+  'report.status.title',
+  'tooltip.chathistory',
 ] as const;
