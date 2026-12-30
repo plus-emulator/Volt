@@ -39,11 +39,7 @@ const CODED_DESCRIBERS: Readonly<Record<CodedNews['kind'], (code: number) => Wor
   sandboxAnswered: (code) => SANDBOX_MESSAGES.get(code) ?? UNKNOWN_REASON,
 };
 
-const PLAIN_MESSAGES = {
-  settingsSaved: 'The chest is saved.',
-  contractSaved: 'The contract is saved.',
-  contractRefused: 'Not saved. A contract can only hold furniture that may be traded.',
-};
+const SETTINGS_SAVED = 'The chest is saved.';
 
 const nameReward = ({ isShownAtOnce }: TransactionReward): Wording => ({
   key: isShownAtOnce
@@ -55,5 +51,5 @@ export const describeChestNews = (news: ChestNews): Wording => {
   if ('code' in news) return CODED_DESCRIBERS[news.kind](news.code);
   if (news.kind === 'transactionCompleted') return { key: TRANSACTION_KEYS[news.transaction] };
   if (news.kind === 'rewarded') return nameReward(news.reward);
-  return PLAIN_MESSAGES[news.kind];
+  return SETTINGS_SAVED;
 };

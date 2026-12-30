@@ -38,7 +38,7 @@ export const NoticeBox = (props: NoticeBoxProps) => {
               <img src={props.notice.imageUrl} alt="" onError={() => setHasPicture(false)} />
             </Show>
           </span>
-          {write(props.notice.message)}
+          {write(props.notice.message).replaceAll('<br>', '\n')}
         </button>
       )}
     </NoticePlace>

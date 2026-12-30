@@ -6,6 +6,14 @@ import { readRankingScope } from './ranking-scope.ts';
 import { readQuestCategory, readTalentLevel } from './read-progress.ts';
 
 const SUCCEEDED = 0;
+const REWARD_REFUSALS: ReadonlyMap<number, number> = new Map([
+  [2, 5],
+  [3, 8],
+  [4, 6],
+]);
+const PREMIUM_REFUSALS: ReadonlyMap<number, number> = new Map([[6, 5]]);
+const REWARD_FAILED = 7;
+const PREMIUM_FAILED = 9;
 
 export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
   achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements),
@@ -13,16 +21,15 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
   trackRewardClaimed: (world, { result, rewardId, trackId }) => {
     if (result === SUCCEEDED) {
       world.progress.changeRewardTrack(trackId, (track) => ({ rewards: claimReward(track, rewardId) }));
-    } else announceProgress(world, 'claimRefused');
+    } else announceProgress(world, { kind: 'rewardRefused', reason: REWARD_REFUSALS.get(result) ?? REWARD_FAILED });
   },
   premiumBought: (world, { result, trackId, trackPoints }) => {
     if (result === SUCCEEDED) {
       world.progress.changeRewardTrack(trackId, () => ({ hasPremium: true, points: trackPoints }));
-    } else announceProgress(world, 'premiumRefused');
+    } else announceProgress(world, { kind: 'premiumRefused', reason: PREMIUM_REFUSALS.get(result) ?? PREMIUM_FAILED });
   },
   talentTrackListed: ({ progress }, { levels, name }) => progress.listTalentLevels(name, levels.map(readTalentLevel)),
-  talentLevelReached: (world, { level, name }) =>
-    announceProgress(world, 'talentLevelReached', `talent.track.${name}.level.${level}`),
+  talentLevelReached: (world, { name }) => announceProgress(world, { kind: 'talentLevelReached', trackName: name }),
   calendarShown: ({ progress }, { missedDays, openedDays, ...calendar }) =>
     progress.showCalendar({ ...calendar, missedDays: new Set(missedDays), openedDays: new Set(openedDays) }),
   calendarDoorOpened: ({ progress }, { className, image, isOpened, productCode }) => {

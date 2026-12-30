@@ -42,7 +42,6 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
             notice={notice}
             controls={props.controls}
             badges={props.badges}
-            progress={props.progress}
             isCrowdedOut={crowdedOut().has(notice)}
             onFade={() => props.onFade(notice)}
           />

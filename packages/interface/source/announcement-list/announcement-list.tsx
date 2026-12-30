@@ -3,7 +3,6 @@ import { createSignal, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
 import type { ShownNotice } from './announcement-notice.tsx';
 import type { AlertContent } from './describe-alert.ts';
 import { isFadingMessage } from './is-fading-message.ts';
@@ -18,11 +17,12 @@ interface AnnouncementListProps {
   readonly controls: AnnouncementControls;
   readonly badges: BadgeControls;
   readonly cinematic: Cinematic;
-  readonly progress: ProgressControls;
 }
 
 const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'closing',
+  'contractRefused',
+  'friendMeeting',
   'questExpired',
   'refused',
   'renamed',
@@ -53,7 +53,6 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
         controls={props.controls}
         badges={props.badges}
         cinematic={props.cinematic}
-        progress={props.progress}
         onFade={dismiss}
       >
         <LoadedPanel when={clubGifts()}>

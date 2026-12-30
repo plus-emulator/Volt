@@ -40,6 +40,10 @@ export const announceRoomNews = ({ announcements, room, wiredChests }: RoomNewsS
       if (news === knownNews) return;
       knownNews = news;
       if (!news) return;
+      if (news.kind === 'contractRefused') {
+        announcements.add({ kind: 'contractRefused' });
+        return;
+      }
       const onPress = news.kind === 'rewarded' ? () => trading.showReward(news.reward) : undefined;
       announcements.add({ kind: 'chestNews', news, onPress });
     }),

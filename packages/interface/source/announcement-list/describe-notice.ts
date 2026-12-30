@@ -1,7 +1,6 @@
-import type { Announcement, FriendRefusal } from '@volt/world';
+import type { Announcement } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import { describeChestNews } from './describe-chest-news.ts';
 import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
@@ -19,7 +18,6 @@ export type NoticeContent = Exclude<
 export interface NoticeSources {
   readonly controls: AnnouncementControls;
   readonly badges: BadgeControls;
-  readonly progress: ProgressControls;
 }
 
 type ContentByKind = { readonly [Content in NoticeContent as Content['kind']]: Content };
@@ -31,10 +29,7 @@ type NoticeDescribers = {
   ) => NoticeDescription | Promise<NoticeDescription>;
 };
 
-const FRIEND_REFUSALS: Readonly<Record<FriendRefusal, string>> = {
-  sameRoom: 'Your friend is in this room.',
-  nobodyAround: 'Nobody is in a room right now.',
-};
+const INVITATIONS_LINK = 'event:groups/invites';
 
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   respected: ({ respectCount }) => ({
@@ -61,11 +56,19 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     return { message: { key: 'widget.chatbubble.handitem', values } };
   },
   friendOnline: ({ figure, name }) => ({ message: { key: 'notifications.friend_online', values: { name } }, figure }),
-  friendRefused: ({ reason }) => ({ message: FRIEND_REFUSALS[reason] }),
+  friendInSameRoom: () => ({ message: 'Your friend is in this room.' }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
-  group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
+  group: ({ news }, { controls }) => ({
+    message: describeGroupNews(news.kind, news),
+    ...((news.kind === 'invited' || news.kind === 'answerRefused') && {
+      onPress: () => controls.links.follow(INVITATIONS_LINK),
+    }),
+  }),
   tradeCompleted: () => ({ message: { key: 'tradingdialog.done_messsage' } }),
-  progress: (content, { progress }) => describeProgressNews(content, progress),
+  progress: ({ news }, { controls }) => {
+    const { link, message } = describeProgressNews(news.kind, news);
+    return { message, ...(link && { onPress: () => controls.links.follow(link) }) };
+  },
   achieved: async ({ badgeCode }, { badges }) => {
     const { title } = (await badges.loadAchievementDescriber())(badgeCode);
     return {

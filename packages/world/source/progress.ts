@@ -9,7 +9,10 @@ import type { TalentLevel } from './talent-track.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
-  'taskFinished' | 'bonusTaskAdded' | 'trackRewardReady' | 'talentLevelReached' | 'claimRefused' | 'premiumRefused';
+  | { readonly kind: 'taskFinished' | 'bonusTaskAdded' | 'earningsRefused' }
+  | { readonly kind: 'trackPointsGained'; readonly points: number }
+  | { readonly kind: 'talentLevelReached'; readonly trackName: string }
+  | { readonly kind: 'rewardRefused' | 'premiumRefused'; readonly reason: number };
 
 export class Progress extends Subscribable {
   #achievements: ReadonlyMap<number, Achievement> | undefined;

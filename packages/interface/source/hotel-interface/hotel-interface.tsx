@@ -112,7 +112,6 @@ const SignedInInterface = (props: HotelControls) => {
         announcements={props.announcements}
         badges={props.badges}
         cinematic={props.wiredRoom.snapshot.cinematic}
-        progress={props.progress}
       />
     </>
   );

@@ -1,4 +1,3 @@
-import type { FriendRefusal } from './friends.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
@@ -38,7 +37,9 @@ export type Announcement =
   | { readonly kind: 'renamed'; readonly name: string }
   | { readonly kind: 'friendOnline'; readonly name: string; readonly figure: string }
   | { readonly kind: 'clubGiftsReady'; readonly giftCount: number }
-  | { readonly kind: 'friendRefused'; readonly reason: FriendRefusal }
+  | { readonly kind: 'friendInSameRoom' }
+  | { readonly kind: 'contractRefused' }
+  | { readonly kind: 'friendMeeting'; readonly isFound: boolean }
   | {
       readonly kind: 'refused';
       readonly action: RefusedAction;
@@ -55,9 +56,9 @@ export type Announcement =
   | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict; readonly text: string }
   | { readonly kind: 'achieved'; readonly badgeCode: string }
   | { readonly kind: 'pet'; readonly news: PetNews }
-  | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string }
+  | { readonly kind: 'group'; readonly news: GroupNews }
   | { readonly kind: 'wiredReward'; readonly result: number | undefined }
-  | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };
+  | { readonly kind: 'progress'; readonly news: ProgressNews };
 
 export class Announcements extends Subscribable {
   #shown: readonly Announcement[] = [];

@@ -85,7 +85,6 @@ export {
   type Friend,
   type FriendCategory,
   type FriendNews,
-  type FriendRefusal,
   type FriendRequest,
   Friends,
   type Relationship,

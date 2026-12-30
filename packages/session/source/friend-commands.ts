@@ -18,7 +18,6 @@ import {
   type Announcements,
   type Conversations,
   findPlayerAvatar,
-  type FriendRefusal,
   type Friends,
   type Relationship,
   RELATIONSHIPS,
@@ -95,7 +94,7 @@ export class FriendCommands {
   };
 
   readonly follow = (friendId: number): void => {
-    if (findPlayerAvatar(this.#room.avatars, friendId)) this.#refuse('sameRoom');
+    if (findPlayerAvatar(this.#room.avatars, friendId)) this.#announcements.add({ kind: 'friendInSameRoom' });
     else this.#send(encodeFollowFriend({ friendId }));
   };
 
@@ -147,9 +146,5 @@ export class FriendCommands {
 
   #refuseFullList(): void {
     this.#announcements.add({ kind: 'refused', action: 'befriending', reason: OWN_LIST_FULL });
-  }
-
-  #refuse(reason: FriendRefusal): void {
-    this.#announcements.add({ kind: 'friendRefused', reason });
   }
 }

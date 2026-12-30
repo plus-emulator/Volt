@@ -1,6 +1,5 @@
 import type { Announcements, GroupNews, Groups, OpenGroup, Player } from '@volt/world';
 import { GROUP_INVITATION_POLICIES } from './group-numbers.ts';
-import { ANSWER_REFUSALS, INVITATION_REFUSALS } from './group-refusals.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
 
@@ -16,8 +15,7 @@ const ALREADY_INVITED = 12;
 const CLUB_NEEDED_TO_JOIN = 4;
 const CLUB_NEEDED_TO_MANAGE = 2;
 
-const announce = ({ announcements }: GroupsWorld, news: GroupNews | undefined, name = ''): void =>
-  announcements.add({ kind: 'group', news: news ?? 'unavailable', name });
+const announce = ({ announcements }: GroupsWorld, news: GroupNews): void => announcements.add({ kind: 'group', news });
 
 export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   groupDescribed: ({ groups, openGroup }, packet) => {
@@ -42,7 +40,7 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   ownGroupsListed: ({ groups, player }, { groups: own }) =>
     groups.replaceOwn(own.map((group) => ({ ...group, isOwner: group.ownerId === player.details?.id }))),
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),
-  groupMembershipRequested: (world, { playerName }) => announce(world, 'membershipRequested', playerName),
+  groupMembershipRequested: (world, { playerName }) => announce(world, { kind: 'membershipRequested', playerName }),
   groupMemberRefused: ({ announcements }, { reason }) =>
     announcements.add({ kind: 'refused', action: 'membershipChange', reason }),
   groupJoinRefused: ({ announcements, openGroup }, { reason }) => {
@@ -55,16 +53,16 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   },
   groupInvitationChanged: (world, { change: { invitationCount, newGroupName } }) => {
     world.groups.countInvitations(invitationCount);
-    if (newGroupName !== undefined) announce(world, 'invited', newGroupName);
+    if (newGroupName !== undefined) announce(world, { kind: 'invited' });
   },
   groupInvitationAnswered: (world, { answer: { invitationCount, result } }) => {
     if (invitationCount !== undefined) world.groups.countInvitations(invitationCount);
-    if (result !== SUCCEEDED) announce(world, ANSWER_REFUSALS[result]);
+    if (result !== SUCCEEDED) announce(world, { kind: 'answerRefused', reason: result });
   },
   groupInvitationSent: (world, { accountId, groupId, result }) => {
     const isWaiting = result === SUCCEEDED || result === ALREADY_INVITED;
     world.openGroup.followInvitation(groupId, accountId, isWaiting ? 'sent' : undefined);
-    announce(world, result === SUCCEEDED ? 'invitationSent' : INVITATION_REFUSALS[result]);
+    announce(world, result === SUCCEEDED ? { kind: 'invitationSent' } : { kind: 'invitationRefused', reason: result });
   },
   groupInvitationPolicyShown: ({ groups }, { policy }) =>
     groups.chooseInvitationPolicy(GROUP_INVITATION_POLICIES[policy] ?? 'friends'),

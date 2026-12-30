@@ -141,20 +141,6 @@ export type GroupInvitationPolicy = 'friends' | 'relationships' | 'nobody';
 export type InvitationProgress = 'sending' | 'sent';
 
 export type GroupNews =
-  | 'invited'
-  | 'invitationSent'
-  | 'membershipRequested'
-  | 'groupFull'
-  | 'tooManyGroups'
-  | 'clubNeededForMore'
-  | 'memberNeedsClub'
-  | 'memberInTooManyGroups'
-  | 'alreadyMember'
-  | 'unavailable'
-  | 'notAllowed'
-  | 'alreadyInvited'
-  | 'notFriend'
-  | 'invitationsRefused'
-  | 'tooManyInvitations'
-  | 'blocked'
-  | 'ownerInvitesOnly';
+  | { readonly kind: 'invited' | 'invitationSent' }
+  | { readonly kind: 'membershipRequested'; readonly playerName: string }
+  | { readonly kind: 'answerRefused' | 'invitationRefused'; readonly reason: number };

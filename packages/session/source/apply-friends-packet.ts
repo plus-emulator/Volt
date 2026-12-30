@@ -99,9 +99,7 @@ export const applyFriendsPacket = createApplier<FriendsWorld>({
   },
   friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
   friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
-  friendMeetingAnswered: ({ announcements }, { isFound }) => {
-    if (!isFound) announcements.add({ kind: 'friendRefused', reason: 'nobodyAround' });
-  },
+  friendMeetingAnswered: ({ announcements }, { isFound }) => announcements.add({ kind: 'friendMeeting', isFound }),
   friendNewsReceived: ({ friends }, { friendId, news, subject }) => {
     const kind = NEWS_KINDS[news];
     if (kind) friends.receiveNews(Number(friendId), { kind, subject });

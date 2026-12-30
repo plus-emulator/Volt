@@ -94,7 +94,5 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
   sandboxFurnitureAnswered: (chests, { result }) => chests.show({ news: { kind: 'sandboxAnswered', code: result } }),
   contractShown: (chests, { contract }) => chests.show({ contract: limitTerms(contract) }),
   contractAnswered: (chests, { isSaved }) =>
-    chests.show(
-      isSaved ? { news: { kind: 'contractSaved' }, contract: undefined } : { news: { kind: 'contractRefused' } },
-    ),
+    chests.show(isSaved ? { contract: undefined } : { news: { kind: 'contractRefused' } }),
 });

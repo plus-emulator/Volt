@@ -19,7 +19,7 @@ const describeHeading = (
     ? { title: '', summary: { key: 'mod.alert.title' } }
     : { title: title || { key: 'notifications.broadcast.title' } };
 
-const nameLink = ({ isFromModerator, linkTitle }: HotelMessage, usualTitle = 'Read more'): Wording =>
+const nameLink = ({ isFromModerator, linkTitle }: HotelMessage, usualTitle: string): Wording =>
   isFromModerator ? { key: 'mod.alert.link' } : linkTitle || usualTitle;
 
 export const describeMessage = async (
@@ -31,7 +31,7 @@ export const describeMessage = async (
   const find = (part: 'message' | 'title', sent: string): string =>
     readPlainText(fillPlaceholders(texts.get(sent || `${topic}.${part}`) ?? sent, texts));
   const linkUrl = message.linkUrl || (texts.get(`${topic}.linkUrl`) ?? '');
-  const linkTitle = nameLink(message, texts.get(`${topic}.linkTitle`));
+  const linkTitle = nameLink(message, texts.get(`${topic}.linkTitle`) ?? linkUrl);
   return {
     look: 'staff',
     ...describeHeading(message, find('title', message.title)),

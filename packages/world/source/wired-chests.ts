@@ -11,7 +11,7 @@ export type OpenChest =
 export type TransactionKind = 'deposit' | 'withdrawal' | 'payment' | 'trade';
 
 export type ChestNews =
-  | { readonly kind: 'settingsSaved' | 'contractSaved' | 'contractRefused' }
+  | { readonly kind: 'settingsSaved' | 'contractRefused' }
   | { readonly kind: 'upgraded' | 'transactionFailed' | 'offerRefused' | 'sandboxAnswered'; readonly code: number }
   | { readonly kind: 'transactionCompleted'; readonly transaction: TransactionKind }
   | { readonly kind: 'rewarded'; readonly reward: TransactionReward };
