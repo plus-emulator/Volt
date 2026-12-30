@@ -36,7 +36,7 @@ export const VARIABLE_BOXES: WiredDescriptions = {
   5: describe('Progress of a quest', name, code('Quest', 559)),
   6: describe('Progress of a quest chain', name, code('Quest chain', 559)),
   7: describe('Other name for a variable', name, variable('Variable', { slot: 0 })),
-  8: describe('Progress of a daily task', name, code('Task', 100)),
+  8: describe('Progress of a daily task', name, text('Task', { longest: 100, part: 1, readHint: () => '1234..' })),
   9: describe(
     'Pointer to a variable',
     name,

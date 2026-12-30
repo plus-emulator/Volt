@@ -43,6 +43,7 @@ import { SETTINGS_TEXT_KEYS } from './settings-text-keys.ts';
 import { SHARE_ROOM_TEXT_KEYS } from './share-room-text-keys.ts';
 import { SNOWSTORM_TEXT_KEYS } from './snowstorm-text-keys.ts';
 import { VIDEO_TEXT_KEYS } from './video-text-keys.ts';
+import { WIRED_BOX_TEXT_KEYS } from './wired-box-text-keys.ts';
 import { WIRED_REWARD_TEXT_KEYS } from './wired-reward-text-keys.ts';
 import { WIRED_SCREEN_TEXT_KEYS } from './wired-screen-text-keys.ts';
 
@@ -111,6 +112,7 @@ export const WINDOW_TEXT_KEYS = [
   ...SHARE_ROOM_TEXT_KEYS,
   ...SNOWSTORM_TEXT_KEYS,
   ...VIDEO_TEXT_KEYS,
+  ...WIRED_BOX_TEXT_KEYS,
   ...WIRED_REWARD_TEXT_KEYS,
   ...WIRED_SCREEN_TEXT_KEYS,
 ] as const;

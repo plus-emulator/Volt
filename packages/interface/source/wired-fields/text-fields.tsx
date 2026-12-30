@@ -4,6 +4,7 @@ import { SelectField } from '../select-field/select-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { type FormOptions, readOptions } from './plain-fields.tsx';
 import styles from './wired-fields.module.css';
 
@@ -12,21 +13,29 @@ interface TextLimits {
   readonly part?: number;
 }
 
+interface LineOptions extends TextLimits {
+  readonly readHint?: (readText: TextReader) => string;
+}
+
 const LINE = /\r?\n/g;
 
 export const text =
-  (title: string, { longest, part = 0 }: TextLimits): WiredField =>
-  (props) => (
-    <LabelledField title={title}>
-      <TextField
-        type="text"
-        label={title}
-        longestText={longest}
-        text={props.form.readPart(part)}
-        onInput={(written) => props.form.writePart(part, written)}
-      />
-    </LabelledField>
-  );
+  (title: string, { longest, part = 0, readHint = () => '' }: LineOptions): WiredField =>
+  (props) => {
+    const readText = useWindowTexts();
+    return (
+      <LabelledField title={title}>
+        <TextField
+          type="text"
+          label={title}
+          hint={readHint(readText)}
+          longestText={longest}
+          text={props.form.readPart(part)}
+          onInput={(written) => props.form.writePart(part, written)}
+        />
+      </LabelledField>
+    );
+  };
 
 export const longText =
   (title: string, { longest, part = 0 }: TextLimits): WiredField =>

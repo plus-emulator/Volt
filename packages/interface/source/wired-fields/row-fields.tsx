@@ -1,4 +1,5 @@
 import { For } from 'solid-js';
+import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
@@ -36,13 +37,16 @@ export const rowText =
   (props) => {
     const row = (): Row => readRows(props.form)[position] ?? ['', ''];
     return (
-      <TextField
-        type="text"
-        label={title}
-        longestText={longest}
-        text={row()[1]}
-        onInput={(written) => writeRow(props.form, position, [row()[0], written])}
-      />
+      <LabelledField title={title}>
+        <TextField
+          type="text"
+          label={title}
+          hint=""
+          longestText={longest}
+          text={row()[1]}
+          onInput={(written) => writeRow(props.form, position, [row()[0], written])}
+        />
+      </LabelledField>
     );
   };
 
@@ -63,13 +67,16 @@ export const rows = (listFields: (position: number) => readonly WiredField[]): W
         <For each={fieldsOfRows.slice(0, count())}>
           {(fields, position) => (
             <section class={styles['group']}>
-              <TextField
-                type="text"
-                label={`Key ${position() + 1}`}
-                longestText={LONGEST_KEY}
-                text={row(position())[0]}
-                onInput={(key) => writeRow(props.form, position(), [key, row(position())[1]])}
-              />
+              <LabelledField title={`Key ${position() + 1}`}>
+                <TextField
+                  type="text"
+                  label={`Key ${position() + 1}`}
+                  hint=""
+                  longestText={LONGEST_KEY}
+                  text={row(position())[0]}
+                  onInput={(key) => writeRow(props.form, position(), [key, row(position())[1]])}
+                />
+              </LabelledField>
               <For each={fields}>{(Field) => <Field form={props.form} />}</For>
             </section>
           )}

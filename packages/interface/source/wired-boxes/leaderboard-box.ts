@@ -52,7 +52,12 @@ const column = (position: number): WiredField =>
     [
       group(position === 0 ? 'Column with the player' : `Column ${position + 1}`, [
         ...(position === 0 ? [] : [choice(TYPES + position, 'Shows', COLUMN_TYPES)]),
-        text('Title', { longest: 12, part: 2 + position }),
+        text('Title', {
+          longest: 12,
+          part: 2 + position,
+          readHint: (readText) =>
+            position === 0 ? '' : readText('wiredfurni.params.variable_leaderboard.column_name'),
+        }),
         choice(WIDTHS + position, 'Width', COLUMN_WIDTHS),
       ]),
     ],
