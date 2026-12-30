@@ -77,6 +77,10 @@
       grid-column: 2;
       justify-self: start;
       padding-inline-start: 0.125rem;
+
+      @media (pointer: coarse) {
+        min-inline-size: var(--size-control);
+      }
     }
 
     & > :nth-child(2) {
