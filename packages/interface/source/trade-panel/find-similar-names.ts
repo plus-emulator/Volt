@@ -1,5 +1,6 @@
 const LOOKALIKES = ['0OoÖö', '1lI!', '.,', ';:', 'AÅÄaåä', 'CÇcç', 'GĞgğ', 'SŞsş', 'UÜuü'];
 const EASILY_MISSED = '.,:';
+const COMPARABLE_NAME = /^[\w\-=?!@:.,;ÅÄÖåäöŞÇÜĞşçıüğ]+$/;
 const TOLERANCE = { otherCases: 2, missedMarks: 2 };
 
 const isOtherCase = (letter: string, other: string): boolean =>
@@ -42,4 +43,8 @@ function isMistakable(name: string, other: string, tolerance: Tolerance): boolea
 }
 
 export const findSimilarNames = (name: string, others: Iterable<string>): readonly string[] =>
-  [...new Set(others)].filter((other) => name !== '' && other !== name && isMistakable(name, other, TOLERANCE));
+  COMPARABLE_NAME.test(name)
+    ? [...new Set(others)].filter(
+        (other) => other !== name && COMPARABLE_NAME.test(other) && isMistakable(name, other, TOLERANCE),
+      )
+    : [];
