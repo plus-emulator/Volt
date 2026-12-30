@@ -43,7 +43,12 @@ export const OPENED_GIFT_ART: PanelArt = {
 export const RECOLOR_ART: PanelArt = {
   fileName: 'recolor.css',
   bundle: 'habbo-window-manager-com.hab',
-  icons: [{ name: 'recolor-arrow', sheet: 'common_green_arrow_horizontal' }],
+  icons: [
+    { name: 'recolor-arrow', sheet: 'common_green_arrow_horizontal' },
+    { name: 'recolor-swatch', sheet: 'catalogue_color_picker_27x22_color' },
+    { name: 'recolor-swatch-border', sheet: 'catalogue_color_picker_27x22_border' },
+    { name: 'recolor-swatch-chosen', sheet: 'catalogue_color_picker_27x22_selection' },
+  ],
 };
 
 export const HIGH_SCORE_ART: PanelArt = {
