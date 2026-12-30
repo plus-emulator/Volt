@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { createUniqueId, type Element as SolidElement } from 'solid-js';
+import menuStyles from '../icon-menu/icon-menu.module.css';
 import styles from './me-menu.module.css';
 import { OwnPortrait } from './own-portrait.tsx';
 
@@ -33,7 +34,7 @@ export const MeMenu = (props: MeMenuProps) => {
       </button>
       <div
         id={menuId}
-        class={styles['menu']}
+        class={[menuStyles['menu'], styles['menu']]}
         style={{ 'position-anchor': `--${menuId}` }}
         popover="auto"
         onToggle={({ newState }) => {

@@ -1,0 +1,43 @@
+@layer components {
+  .menu {
+    @media (pointer: coarse) {
+      inset: auto 0 var(--edge-bottom);
+      margin: 0 auto 0.3125rem;
+      position-area: none;
+
+      &:popover-open {
+        grid-template-columns: repeat(auto-fill, 6rem);
+      }
+
+      & > button > :nth-child(3) {
+        inset-inline-end: 1.4375rem;
+      }
+    }
+
+    & > button {
+      grid-template-columns: 100%;
+
+      @media not (pointer: coarse) {
+        inline-size: 3.75rem;
+      }
+    }
+
+    & > button > :nth-child(2) {
+      max-inline-size: 100%;
+      overflow: clip;
+      white-space: nowrap;
+    }
+  }
+
+  .icon {
+    display: grid;
+
+    &[data-icon="badge-ranking"] {
+      margin: 0.25rem 0 0 -0.0625rem;
+    }
+
+    &[data-icon="introduction"] {
+      margin-inline-start: 0.0625rem;
+    }
+  }
+}

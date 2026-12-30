@@ -45,7 +45,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       <IconChoice
         icon={<ArtIcon name="talents" title="" />}
         title="Talents"
-        onPress={() => props.onToggle('progress', 'talents')}
+        onPress={() => props.onToggle('progress-window', 'talents')}
       />
       <IconChoice
         icon={<ArtIcon name="profile" title="" />}

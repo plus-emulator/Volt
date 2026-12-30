@@ -6,6 +6,7 @@ import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
+import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
 import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
 import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
@@ -30,6 +31,7 @@ export const WINDOW_TEXT_KEYS = [
   ...GROUP_TEXT_KEYS,
   ...NAVIGATOR_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
+  ...PROGRESS_MENU_TEXT_KEYS,
   ...REPORT_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,
   ...SECTION_TITLE_TEXT_KEYS,

@@ -4,6 +4,6 @@ import { followSource } from './follow-source.ts';
 
 export const followReadyCount = (progress: Progress): Accessor<number> =>
   followSource(progress, (source) => {
-    const { calendar, dailyTasks, rewardTracks } = countReady(source);
-    return calendar + dailyTasks + rewardTracks;
+    const { dailyTasks, rewardTracks } = countReady(source);
+    return dailyTasks + rewardTracks;
   });

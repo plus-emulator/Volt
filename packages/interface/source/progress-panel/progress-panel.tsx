@@ -44,7 +44,7 @@ const SECTIONS: readonly Section[] = [
 const PROGRESS_RULES: WindowRules = { place: ['center', 20] };
 
 export const ProgressPanel = (props: ProgressPanelProps) => {
-  loadPanelArt('progress');
+  loadPanelArt('progress', 'progress-menu');
   const [openSection, setOpenSection] = createSignal<Section>(
     (previous) => SECTIONS.find(({ name }) => name === props.wantedSection) ?? previous ?? ACHIEVEMENTS,
   );

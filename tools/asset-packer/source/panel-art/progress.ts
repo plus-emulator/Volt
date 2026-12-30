@@ -7,13 +7,21 @@ export const PROGRESS_ART: PanelArt = {
   fileName: 'progress.css',
   bundle: 'habbo-window-manager-com.hab',
   icons: [
-    { name: 'achievements', sheet: 'me_menu_me_achv' },
-    { name: 'quests', sheet: 'prog_menu_quests' },
-    { name: 'daily-tasks', sheet: 'prog_menu_daily_tasks' },
     { name: 'reward-tracks', sheet: 'reward_track_point_large' },
     { name: 'calendar', sheet: 'vault_icon_calendar' },
-    { name: 'badge-ranking', sheet: 'prog_menu_leaderboards' },
     ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),
+  ],
+};
+
+export const PROGRESS_MENU_ART: PanelArt = {
+  fileName: 'progress-menu.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [
+    { name: 'daily-tasks', sheet: 'prog_menu_daily_tasks' },
+    { name: 'quests', sheet: 'prog_menu_quests' },
+    { name: 'achievements', sheet: 'me_menu_me_achv' },
+    { name: 'badge-ranking', sheet: 'prog_menu_leaderboards' },
+    { name: 'introduction', sheet: 'prog_menu_introduction' },
   ],
 };
 

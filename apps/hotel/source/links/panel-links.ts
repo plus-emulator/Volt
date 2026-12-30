@@ -82,7 +82,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     (section: string): LinkReader =>
     () =>
     () =>
-      openPanel('progress', section);
+      openPanel('progress-window', section);
   return {
     achievements: openProgress('achievements'),
     'avatar-editor': openFigure,
@@ -110,7 +110,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     questengine:
       ([section]) =>
       () =>
-        openPanel('progress', section === 'achievements' ? section : 'quests'),
+        openPanel('progress-window', section === 'achievements' ? section : 'quests'),
     quests: openProgress('quests'),
     reward_track: openProgress('reward-tracks'),
     talent: openProgress('talents'),
