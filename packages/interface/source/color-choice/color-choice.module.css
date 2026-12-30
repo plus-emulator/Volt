@@ -21,4 +21,56 @@
       outline: 0.1875rem solid var(--color-panel-header);
     }
   }
+
+  .colors[data-look="swatch"] {
+    gap: 0.125rem;
+
+    & > .color {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 1.6875rem;
+      block-size: 1.375rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+
+      &::before,
+      &::after {
+        position: absolute;
+        inset: 0;
+        background-size: 100% 100%;
+        content: "";
+      }
+
+      &::before {
+        background-color: var(--color);
+        background-image: var(--swatch-tint);
+        background-blend-mode: multiply;
+        mask-image: var(--swatch-tint);
+        mask-size: 100% 100%;
+      }
+
+      &::after {
+        background-image: var(--swatch-frame);
+      }
+
+      &[aria-pressed="true"]::after {
+        background-image: var(--swatch-chosen);
+      }
+
+      &[aria-pressed="true"] {
+        outline-color: transparent;
+      }
+
+      &:focus-visible {
+        outline-color: var(--color-panel-header);
+      }
+
+      @media (pointer: coarse) {
+        inline-size: var(--size-control);
+        block-size: var(--size-control);
+      }
+    }
+  }
 }

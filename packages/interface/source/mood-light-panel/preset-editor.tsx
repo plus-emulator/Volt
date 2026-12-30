@@ -52,6 +52,7 @@ export const PresetEditor = (props: PresetEditorProps) => {
       />
       <div class={styles['well']}>
         <ColorChoice
+          look="swatch"
           options={LIGHT_COLORS}
           chosenCode={writeColorCode(props.preset.color)}
           onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}

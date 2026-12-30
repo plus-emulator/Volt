@@ -18,37 +18,12 @@
 
   .palette,
   .roomColors {
+    --swatch-tint: var(--icon-recolor-swatch);
+    --swatch-frame: var(--icon-recolor-swatch-border);
+    --swatch-chosen: var(--icon-recolor-swatch-chosen), var(--icon-recolor-swatch-border);
+
     padding: 0.1875rem;
     overflow-y: auto;
-
-    & fieldset {
-      gap: 0.125rem;
-    }
-
-    & button {
-      box-sizing: border-box;
-      inline-size: 1.6875rem;
-      block-size: 1.375rem;
-      padding: 0.25rem;
-      border: 0;
-      border-radius: 0;
-      background-image: var(--icon-recolor-swatch-border), linear-gradient(var(--color) 0 0);
-      background-clip: border-box, content-box;
-      background-origin: border-box;
-      background-size: 100% 100%;
-
-      &[aria-pressed="true"] {
-        outline: 0;
-        background-image:
-          var(--icon-recolor-swatch-chosen), var(--icon-recolor-swatch-border), linear-gradient(var(--color) 0 0);
-        background-clip: border-box, border-box, content-box;
-      }
-
-      @media (pointer: coarse) {
-        inline-size: var(--size-control);
-        block-size: var(--size-control);
-      }
-    }
   }
 
   .palette {

@@ -37,6 +37,7 @@ const ColorWell = (props: ColorWellProps) => (
       <div class={styles[props.size]}>
         <Loading>
           <ColorChoice
+            look="swatch"
             options={props.hexCodes.map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
             chosenCode={props.chosenCode}
             onChoose={props.onChoose}

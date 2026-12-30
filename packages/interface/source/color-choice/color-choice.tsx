@@ -10,10 +10,11 @@ export interface ColorChoiceProps {
   readonly options: readonly ColorOption[];
   readonly chosenCode: string;
   readonly onChoose: (hexCode: string) => void;
+  readonly look?: 'swatch';
 }
 
 export const ColorChoice = (props: ColorChoiceProps) => (
-  <fieldset class={styles['colors']} aria-label="Colour">
+  <fieldset class={styles['colors']} data-look={props.look} aria-label="Colour">
     <For each={props.options}>
       {({ hexCode, name }) => (
         <button
