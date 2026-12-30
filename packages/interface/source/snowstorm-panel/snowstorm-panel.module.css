@@ -22,7 +22,7 @@
 
   .start {
     display: grid;
-    grid-template: 1fr / 1fr;
+    grid-template: 1fr / minmax(0, 1fr);
     place-items: start;
     margin: -6.5rem -0.75rem -0.5rem;
 
@@ -72,7 +72,7 @@
     inline-size: 25.4375rem;
     block-size: 8.125rem;
     margin-block-start: 10rem;
-    background: var(--icon-snowstorm-teaser) 0 0 / 100% 100% no-repeat;
+    background: var(--icon-snowstorm-teaser) center / 25.4375rem 8.125rem no-repeat;
 
     @media (height < 30rem) {
       display: none;
@@ -95,8 +95,10 @@
 
     @media (width < 30rem) {
       grid-auto-flow: column;
+      grid-auto-rows: var(--size-control);
       justify-content: center;
       gap: 1.5rem;
+      margin-block-start: 17rem;
     }
   }
 
