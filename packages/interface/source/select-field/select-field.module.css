@@ -1,5 +1,8 @@
 @layer components {
   .select {
+    --select-box: #ccc;
+    --select-box-light: #e5e5e5;
+
     box-sizing: border-box;
     inline-size: 100%;
     min-block-size: var(--size-control);
@@ -26,11 +29,16 @@
       border-image: none;
       border-radius: 0.25rem;
       background:
-        conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) right 0.375rem top calc(50% + 0.0625rem) /
-        0.75rem 0.4375rem no-repeat,
-        linear-gradient(90deg, #000 0.0625rem, #e5e5e5 0.0625rem 0.125rem, #ccc 0.125rem) right 0.125rem top 0.125rem /
-        1.3125rem calc(100% - 0.125rem) no-repeat,
-        #fff;
+        conic-gradient(from -45deg at 50% 100%, var(--color-field-border) 90deg, transparent 0) right 0.375rem top
+        calc(50% + 0.0625rem) / 0.75rem 0.4375rem no-repeat,
+        linear-gradient(
+          90deg,
+          var(--color-field-border) 0.0625rem,
+          var(--select-box-light) 0.0625rem 0.125rem,
+          var(--select-box) 0.125rem
+        )
+        right 0.125rem top 0.125rem / 1.3125rem calc(100% - 0.125rem) no-repeat,
+        var(--color-field-hovered);
     }
 
     &:disabled {
