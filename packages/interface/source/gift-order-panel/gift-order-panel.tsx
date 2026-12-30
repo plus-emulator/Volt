@@ -58,7 +58,7 @@ const GiftForm = (props: GiftFormProps) => {
         <div class={styles['name']}>
           <TextField
             type="text"
-            label="Receiver (always add a Habbo name)"
+            label="Name of the receiver"
             longestText={LONGEST_NAME}
             text={recipientName()}
             onInput={gift.setRecipientName}
