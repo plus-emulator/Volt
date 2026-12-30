@@ -6,7 +6,6 @@ export const MARKETPLACE_TEXT_KEYS = [
   'catalog.marketplace.search_by_value',
   'catalog.marketplace.search_name',
   'catalog.marketplace.search_price',
-  'catalog.marketplace.searching',
   'catalog.marketplace.sort.1',
   'catalog.marketplace.sort.2',
   'catalog.marketplace.sort.3',

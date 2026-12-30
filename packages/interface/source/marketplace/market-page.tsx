@@ -13,7 +13,7 @@ interface MarketPageProps {
 }
 
 const describeStatus = (readText: TextReader, offerCount: number | undefined): string => {
-  if (offerCount === undefined) return readText('catalog.marketplace.searching');
+  if (offerCount === undefined) return '';
   return offerCount > 0
     ? readText('catalog.marketplace.items_found', { count: offerCount })
     : readText('catalog.marketplace.no_items');
