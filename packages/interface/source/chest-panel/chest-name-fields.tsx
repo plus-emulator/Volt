@@ -13,6 +13,7 @@ export const ChestNameFields = (props: ChestFieldsProps) => {
         <TextField
           type="text"
           label={readText('wiredchests.settings.info.name')}
+          hint=""
           longestText={LONGEST_CHEST_NAME}
           text={props.settings.name}
           onInput={(name) => props.onChange({ name })}

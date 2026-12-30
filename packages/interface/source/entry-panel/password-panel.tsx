@@ -43,6 +43,7 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
             <TextField
               type="password"
               label={readText('navigator.password.enter')}
+              hint=""
               longestText={LONGEST_PASSWORD}
               onInput={setPassword}
               onEnter={tryPassword}

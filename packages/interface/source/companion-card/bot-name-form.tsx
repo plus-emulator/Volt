@@ -26,6 +26,7 @@ export const BotNameForm = (props: BotNameFormProps) => {
         <TextField
           type="text"
           label="Name of the bot"
+          hint=""
           text={draft()}
           longestText={LONGEST_NAME}
           onInput={setDraft}

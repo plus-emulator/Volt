@@ -64,10 +64,6 @@
       border-radius: 0;
       background: none;
     }
-
-    & ::placeholder {
-      opacity: 0;
-    }
   }
 
   .commands {
