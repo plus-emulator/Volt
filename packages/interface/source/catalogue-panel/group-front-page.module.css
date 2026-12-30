@@ -1,0 +1,40 @@
+@layer components {
+  .page {
+    position: relative;
+    flex: 1;
+    min-block-size: 28.75rem;
+  }
+
+  .page > * {
+    position: absolute;
+    margin: 0;
+  }
+
+  .headline {
+    inset: 2rem auto auto 0.9375rem;
+    font-size: var(--font-size-title);
+  }
+
+  .description {
+    inset: 4.75rem auto auto 0.9375rem;
+    inline-size: 20.9375rem;
+    white-space: pre-line;
+  }
+
+  .found {
+    inset: 14.5625rem auto auto 4.625rem;
+
+    & > button {
+      inline-size: 12.625rem;
+      min-block-size: max(1.75rem, var(--size-control));
+    }
+  }
+
+  .teaser {
+    inset: 18rem auto auto 0;
+    inline-size: 22.4375rem;
+    block-size: 10.1875rem;
+    object-fit: none;
+    object-position: center;
+  }
+}

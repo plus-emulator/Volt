@@ -2,9 +2,9 @@ import type { CataloguePage } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { ROOM_BUNDLE_LAYOUT, RoomBundlePage } from './room-bundle-page.tsx';
 import { FrontPage } from './front-page.tsx';
+import { GroupFrontPage } from './group-front-page.tsx';
 import { NOTES_LAYOUTS, NotesPage } from './notes-page.tsx';
 import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.tsx';
 import { OfferBrowser } from './offer-browser.tsx';
@@ -60,6 +60,9 @@ export const PageContent = (props: PageContentProps) => {
       <Match when={props.page.offers.length > 0}>
         <OfferBrowser page={props.page} controls={props.controls} />
       </Match>
+      <Match when={props.page.layout === GROUP_FOUNDING_LAYOUT}>
+        <GroupFrontPage page={props.page} controls={props.controls} />
+      </Match>
       <Match when={NOTES_LAYOUTS.has(props.page.layout)}>
         <NotesPage page={props.page} controls={props.controls} />
       </Match>
@@ -71,9 +74,6 @@ export const PageContent = (props: PageContentProps) => {
           <p class={styles['text']}>
             <LinkedText markup={findArticleText(props.page)} links={props.controls.links} />
           </p>
-          <Show when={props.page.layout === GROUP_FOUNDING_LAYOUT}>
-            <PushButton onPress={props.controls.groups.commands.prepareFounding}>Found a group</PushButton>
-          </Show>
         </article>
       </Match>
     </Switch>
