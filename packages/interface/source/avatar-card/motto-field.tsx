@@ -6,6 +6,9 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 
 const LONGEST_MOTTO = 38;
+const SHORTEST_PAUSE = 2000;
+
+let lastSentAt = Number.NEGATIVE_INFINITY;
 
 interface MottoFieldProps {
   readonly motto: string;
@@ -20,10 +23,16 @@ export const MottoField = (props: MottoFieldProps) => {
     setUnsent(true);
     setDraft(text);
   };
-  const send = (): void => {
+  const send = (field: HTMLElement): void => {
     const motto = draft().trim();
-    if (isUnsent() && motto !== props.motto) props.onChange(motto);
+    const isChanged = isUnsent() && motto !== props.motto;
+    if (isChanged && performance.now() - lastSentAt <= SHORTEST_PAUSE) return;
+    if (isChanged) {
+      lastSentAt = performance.now();
+      props.onChange(motto);
+    }
     setUnsent(false);
+    field.blur();
   };
   return (
     <div class={styles['ownMotto']} data-unsent={isUnsent() ? '' : undefined}>
