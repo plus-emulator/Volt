@@ -1,5 +1,5 @@
 import type { MemberFilter } from '@volt/world';
-import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -23,10 +23,15 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
   const groupId = createMemo(() => props.details.id);
   const filters = createMemo(() => listMemberFilters(props.details.role, props.word));
   const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
-  const shownWanted = () => filters().find(({ value }) => value === wantedMembers()?.filter)?.value;
-  const [filter, setFilter] = createSignal<MemberFilter>(
-    (previous) => shownWanted() ?? previous ?? (props.details.requestCount > 0 ? 'requested' : 'everyone'),
-  );
+  const [filter, setFilter] = createSignal<MemberFilter>((previous) => {
+    const wanted = wantedMembers()?.filter;
+    return untrack(
+      () =>
+        filters().find(({ value }) => value === wanted)?.value ??
+        previous ??
+        (props.details.requestCount > 0 ? 'requested' : 'everyone'),
+    );
+  });
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);
   const shownPage = () => (memberPage()?.filter === filter() ? memberPage() : undefined);
