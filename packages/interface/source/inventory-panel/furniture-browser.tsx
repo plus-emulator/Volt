@@ -18,7 +18,7 @@ interface FurnitureBrowserProps extends FurnitureSources {
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const choice = createFurnitureChoice(props);
-  const { describer, foundStacks, furniture, hasNewFurniture, selectedStack, setSearchText, setSelectedKey } = choice;
+  const { describer, foundStacks, furniture, hasNewFurniture, select, selectedStack, setSearchText } = choice;
 
   return (
     <OwnedBrowser
@@ -52,7 +52,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
           selectedKey={selectedStack()?.key}
           describe={describer()}
           hasNewFurniture={hasNewFurniture}
-          onSelect={({ key }) => setSelectedKey(key)}
+          onSelect={select}
           onChoose={props.onChoose}
         />
       </OwnedGrid>

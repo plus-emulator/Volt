@@ -20,8 +20,8 @@ interface BadgeGridProps {
 }
 
 export const BadgeGrid = (props: BadgeGridProps) => {
-  const newCodes = viewNewThings(props.newThings, 'badge');
-  const badges = createMemo(() => putNewFirst(props.badges, ({ code }) => newCodes().has(code)));
+  const { firstIds, markSeen, newIds } = viewNewThings(props.newThings, 'badge');
+  const badges = createMemo(() => putNewFirst(props.badges, ({ code }) => firstIds().has(code)));
   return (
     <Show when={props.badges.length > 0} fallback={<p class={styles['notice']}>{props.notice}</p>}>
       <VirtualGrid entries={badges()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
@@ -31,9 +31,12 @@ export const BadgeGrid = (props: BadgeGridProps) => {
             label={props.describe(badge().code).title}
             iconUrl={props.locateBadge(badge().code)}
             isFramed
-            isNew={newCodes().has(badge().code)}
+            isNew={newIds().has(badge().code)}
             isSelected={badge().code === props.chosenCode}
-            onSelect={() => props.onChoose(badge().code)}
+            onSelect={() => {
+              props.onChoose(badge().code);
+              markSeen([badge().code]);
+            }}
           />
         )}
       </VirtualGrid>

@@ -17,7 +17,7 @@ interface HabbiconPanelProps {
 export const HabbiconPanel = (props: HabbiconPanelProps) => {
   const { commands, habbicons, loadTitles } = props.controls;
   const [chosenSetId, setChosenSetId] = createSignal<number>();
-  const newIds = viewNewThings(props.controls.newThings, 'habbicon');
+  const { newIds } = viewNewThings(props.controls.newThings, 'habbicon');
   const sets = followSource(habbicons, (source) => source.sets ?? []);
   const titles = createMemo(loadTitles);
   const hasNewHabbicon = (set: HabbiconSet): boolean => listHabbicons(set).some(({ id }) => newIds().has(id));

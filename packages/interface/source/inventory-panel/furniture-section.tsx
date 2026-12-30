@@ -30,13 +30,13 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
   const place = ({ top }: FurnitureStack): void => {
     if (props.canBuild) props.building.carryFromInventory(top);
   };
-  const newIds = viewNewThings(props.newThings, 'furniture');
+  const newThings = viewNewThings(props.newThings, 'furniture');
   return (
     <Loading>
       <FurnitureBrowser
         building={props.building}
         loadTraits={props.building.loadTraits}
-        newIds={newIds()}
+        newThings={newThings}
         openPreview={props.openPreview}
         onOpenShop={props.onOpenShop}
         onChoose={place}

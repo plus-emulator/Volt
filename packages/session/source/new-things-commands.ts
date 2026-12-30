@@ -1,5 +1,5 @@
 import { encodeMarkSeen } from '@volt/protocol';
-import type { NewThingKind, NewThings } from '@volt/world';
+import type { NewThingId, NewThingKind, NewThings } from '@volt/world';
 import { NEW_THING_CATEGORIES } from './new-thing-categories.ts';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -12,9 +12,11 @@ export class NewThingsCommands {
     this.#send = send;
   }
 
-  readonly markSeen = (kind: NewThingKind): void => {
-    if (this.#newThings.findIds(kind).size === 0) return;
-    this.#newThings.clear(kind);
+  readonly markSeen = (kind: NewThingKind, ids?: readonly NewThingId[]): void => {
+    const newIds = this.#newThings.findIds(kind);
+    if (newIds.size === 0) return;
+    this.#newThings.remove(kind, ids ?? newIds);
+    if (this.#newThings.findIds(kind).size > 0) return;
     for (const category of NEW_THING_CATEGORIES[kind]) this.#send(encodeMarkSeen({ category }));
   };
 }

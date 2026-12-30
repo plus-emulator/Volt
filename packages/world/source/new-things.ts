@@ -21,10 +21,6 @@ export class NewThings extends Subscribable {
     this.#replace(kind, this.findIds(kind).difference(new Set(ids)));
   }
 
-  clear(kind: NewThingKind): void {
-    this.#replace(kind, NOTHING);
-  }
-
   #replace(kind: NewThingKind, ids: ReadonlySet<NewThingId>): void {
     if (ids.size === this.findIds(kind).size) return;
     this.#idsByKind.set(kind, ids);

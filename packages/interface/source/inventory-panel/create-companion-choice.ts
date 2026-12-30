@@ -17,13 +17,17 @@ interface CompanionSources {
 export const createCompanionChoice = (props: CompanionSources) => {
   const { commands, companions } = props.companions;
   const ownedById = followSource(companions, () => companions.findOwned(props.kind));
-  const newIds = viewNewThings(props.newThings, props.kind);
+  const { firstIds, markSeen, newIds } = viewNewThings(props.newThings, props.kind);
   const [query, setQuery] = createSignal<CompanionQuery>({ text: '', typeId: EVERY_TYPE });
-  const [selectedId, select] = createSignal<number>();
+  const [selectedId, setSelectedId] = createSignal<number>();
   const owned = createMemo(() => ownedById()?.values().toArray());
-  const shown = createMemo(() => putNewFirst(findCompanions(owned() ?? [], query()), ({ id }) => newIds().has(id)));
+  const shown = createMemo(() => putNewFirst(findCompanions(owned() ?? [], query()), ({ id }) => firstIds().has(id)));
   const selected = () => shown().find(({ id }) => id === selectedId()) ?? shown()[0];
   const canPlace = followSource(props.room, (room) => canPlaceCompanion(room, props.kind));
+  const select = (id: number): void => {
+    setSelectedId(id);
+    markSeen([id]);
+  };
   const place = (companion: OwnedCompanion): void => {
     if (canPlace()) props.companions.carry(companion);
   };
