@@ -28,6 +28,12 @@
     & > a {
       padding-block: 0.125rem;
       color: inherit;
+
+      @media (pointer: coarse) {
+        align-content: center;
+        box-sizing: border-box;
+        min-block-size: var(--size-control);
+      }
     }
 
     & > button {
