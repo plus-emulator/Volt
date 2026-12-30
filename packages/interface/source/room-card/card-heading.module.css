@@ -13,6 +13,7 @@
 
     position: relative;
     grid-row: 1 / -1;
+    margin-block-end: 0.125rem;
     outline: 0.0625rem solid var(--color-field-border);
     background: var(--icon-room-without-picture) center var(--color-picture-backdrop);
     image-rendering: pixelated;

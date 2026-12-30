@@ -31,6 +31,7 @@
   .icon {
     display: grid;
     justify-content: center;
+    margin-block-end: -0.0625rem;
     padding-block-start: 0.125rem;
   }
 }
