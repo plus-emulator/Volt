@@ -5,6 +5,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -16,6 +17,8 @@ import { ClubStatus } from './club-status.tsx';
 import { PaydayNote } from './payday-note.tsx';
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
+const PAYDAY_PAGE_LINK = 'habbopages/hcpayday';
+const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
 
 interface ClubCenterProps {
   readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'locateImage'>;
@@ -48,7 +51,7 @@ const ClubCover = (props: ClubCoverProps) => {
   );
 };
 
-const ClubBenefits = () => {
+const ClubBenefits = (props: { readonly onOpenPage: () => void }) => {
   const readText = useWindowTexts();
   return (
     <footer class={styles['general']}>
@@ -57,6 +60,9 @@ const ClubBenefits = () => {
         <p>
           <StyledText name="hccenter.general.info" />
         </p>
+        <span class={styles['link']}>
+          <LinkButton onPress={() => props.onOpenPage()}>{readText('hccenter.general.infolink')}</LinkButton>
+        </span>
       </div>
       <span class={styles['illustration']}>
         <ArtIcon name="club-illustration" title="" />
@@ -97,16 +103,13 @@ export const ClubCenter = (props: ClubCenterProps) => {
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
   const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
+  const follow = (link: string): void => props.controls.links.follow(link);
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
   return (
     <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onClose={props.onClose}>
       <div class={styles['center']}>
-        <ClubCover
-          isMember={isMember()}
-          figure={figure()}
-          onBuy={() => props.controls.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
-        />
+        <ClubCover isMember={isMember()} figure={figure()} onBuy={() => follow(`catalog/open/${CLUB_PAGE_LINK}`)} />
         <ClubStatus
           membership={membership()}
           payday={payday()}
@@ -117,11 +120,14 @@ export const ClubCenter = (props: ClubCenterProps) => {
           <div>
             <h3>{readText('hccenter.special.title')}</h3>
             <p>{readText('hccenter.special.info')}</p>
+            <span class={styles['link']}>
+              <LinkButton onPress={() => follow(PAYDAY_PAGE_LINK)}>{readText('hccenter.special.infolink')}</LinkButton>
+            </span>
           </div>
           <Show when={payday()}>{(shown) => <PaydayNote payday={shown()} isMember={isMember()} />}</Show>
         </section>
-        <ClubGifts giftCount={giftCount()} onOpen={() => props.controls.links.follow(CLUB_GIFTS_LINK)} />
-        <ClubBenefits />
+        <ClubGifts giftCount={giftCount()} onOpen={() => follow(CLUB_GIFTS_LINK)} />
+        <ClubBenefits onOpenPage={() => follow(BENEFITS_PAGE_LINK)} />
       </div>
     </Panel>
   );

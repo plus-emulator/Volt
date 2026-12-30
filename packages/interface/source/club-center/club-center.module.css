@@ -2,6 +2,9 @@
   .center {
     --club-blue: #53a3cb;
     --club-green: #54c32e;
+    --club-link: #4a8eb1;
+    --club-note-text: #683203;
+    --club-breakdown: #eee;
 
     display: flex;
     flex-direction: column;
@@ -40,6 +43,10 @@
   }
 
   .buy {
+    --art-main-button: var(--art-club-buy-button);
+    --art-main-button-hovered: var(--art-club-buy-button-hovered);
+    --art-main-button-pressed: var(--art-club-buy-button-pressed);
+
     position: absolute;
     inset-block-start: 5.125rem;
     inset-inline-start: 1.3125rem;
@@ -57,6 +64,7 @@
     place-items: end center;
     inline-size: 5.625rem;
     block-size: 8.125rem;
+    overflow: clip;
 
     & > * {
       zoom: 2;
@@ -138,15 +146,20 @@
     margin: 0.375rem 0.5625rem 0 0;
   }
 
+  .gifts {
+    --art-button: var(--art-club-button);
+    --art-button-hovered: var(--art-club-button-hovered);
+    --art-button-pressed: var(--art-club-button-pressed);
+  }
+
   .gifts button {
     min-block-size: max(2.0625rem, var(--size-control));
-    border-image-source: none;
-    background: var(--club-blue);
-    color: var(--color-text-on-backdrop);
+    color: var(--color-text-on-dark);
     font-weight: bold;
   }
 
   .general {
+    position: relative;
     display: flex;
     flex: none;
     justify-content: space-between;
@@ -154,13 +167,59 @@
     padding: 0.375rem 0.25rem 0 2.25rem;
 
     & h3 {
-      color: var(--club-blue);
+      color: var(--club-link);
+    }
+
+    & .link {
+      inset-block-start: 7.375rem;
+      inset-inline-start: 2.25rem;
+      color: var(--club-link);
     }
 
     & p {
       inline-size: 10.875rem;
       white-space: pre-line;
     }
+  }
+
+  .link {
+    position: absolute;
+    inset-block-start: 6.25rem;
+    inset-inline-start: 1rem;
+
+    & > button {
+      min-block-size: 1.1875rem;
+    }
+  }
+
+  .breakdownLink {
+    position: absolute;
+    inset-block-start: 7.5rem;
+    inset-inline-start: 1.0625rem;
+    color: var(--club-link);
+
+    & > button {
+      min-block-size: 1.0625rem;
+    }
+  }
+
+  .breakdown {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    display: grid;
+    box-sizing: border-box;
+    inline-size: 21.625rem;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--club-breakdown);
+    color: var(--color-text-on-field);
+    line-height: 1.25rem;
+  }
+
+  .total {
+    border-block-start: 0.0625rem solid var(--color-field-border);
   }
 
   .note {
@@ -173,7 +232,7 @@
     block-size: 9.375rem;
     padding: 1rem 0.8125rem;
     background: var(--icon-club-note, var(--color-focus)) center / 100% 100% no-repeat;
-    color: var(--color-text-on-bright);
+    color: var(--club-note-text);
 
     & h4 {
       margin: 0;
