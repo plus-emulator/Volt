@@ -1,87 +1,148 @@
 @layer components {
   .card {
-    --task: #ecb139;
+    --task-card: #f2ddb7;
+    --task-bar: #ecb139;
+    --task-reward: #efc88d;
 
-    display: grid;
-    grid-template: "name name reward" 1.75rem "picture text reward" minmax(4.75rem, auto) / 4.75rem minmax(0, 1fr) 6.875rem;
-    column-gap: 0.375rem;
+    position: relative;
     box-sizing: border-box;
-    min-block-size: 7.4375rem;
+    inline-size: 25.125rem;
+    max-inline-size: 100%;
+    block-size: 7.4375rem;
     margin-block-end: 0.5rem;
-    padding: 0.375rem;
     border: 0.0625rem solid var(--color-well-edge);
     border-radius: var(--radius-field);
-    background: color-mix(in srgb, var(--task) 30%, var(--color-field));
+    background: var(--task-card);
+    font-size: 0.75rem;
 
     &[data-look="done"] {
-      --task: #4bb245;
+      --task-card: #c6e0b4;
+      --task-bar: #4bb245;
+      --task-reward: #a6ce92;
     }
 
     &[data-look="bonus"] {
-      --task: #d8ce63;
+      --task-card: #eff3b5;
+      --task-bar: #d8ce63;
+      --task-reward: #e1e592;
     }
   }
 
   .name {
-    grid-area: name;
+    position: absolute;
+    inset: 0.3125rem 7.5625rem auto 0.3125rem;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    box-sizing: border-box;
+    block-size: 1.75rem;
     margin: 0;
-    padding-inline: 1.25rem 0.375rem;
+    padding: 0.3125rem 0.375rem 0 1.25rem;
     border-radius: 0.3125rem;
-    background: var(--task);
+    background: var(--task-bar);
     color: var(--color-text-on-dark);
     font-size: 0.8125rem;
+    line-height: 1.125rem;
   }
 
   .hint {
+    box-sizing: border-box;
+    inline-size: 0.875rem;
+    padding-inline-start: 0.0625rem;
     color: inherit;
     text-decoration: underline;
     cursor: help;
   }
 
   .picture {
-    grid-area: picture;
-    place-self: center;
-    max-inline-size: 4.75rem;
-    max-block-size: 4.75rem;
+    position: absolute;
+    inset: 2.0625rem auto auto 0.3125rem;
+    inline-size: 4.75rem;
+    block-size: 4.75rem;
+    object-fit: none;
   }
 
   .text {
-    grid-area: text;
+    position: absolute;
+    inset: 2.5625rem 7.5625rem auto 5.0625rem;
     display: grid;
     align-content: start;
     gap: 0.25rem;
+    max-block-size: 3.4375rem;
     margin: 0;
-    padding-block-start: 0.5rem;
+    overflow: hidden;
     overflow-wrap: anywhere;
   }
 
   .note {
     color: var(--color-placeholder);
-    font-size: var(--font-size-dense);
+  }
+
+  .complete {
+    position: absolute;
+    inset: 5.875rem 9rem auto auto;
+    color: color-mix(in srgb, var(--color-accepted) 60%, var(--color-yes));
   }
 
   .reward {
-    grid-area: reward;
+    position: absolute;
+    inset: 0.3125rem 0.3125rem auto auto;
     display: grid;
-    grid-template: 1.75rem 1fr auto / minmax(0, 1fr);
-    min-inline-size: 0;
-    gap: 0.25rem;
+    grid-template-rows: 1.75rem 3.5rem 1.4375rem;
+    inline-size: 6.875rem;
 
     & button {
+      inline-size: 100%;
+      min-block-size: 1.4375rem;
+      font-weight: bold;
+    }
+
+    & > span:last-child {
       inline-size: 100%;
     }
   }
 
   .heading {
-    display: grid;
-    place-items: center;
     margin: 0;
+    padding-block-start: 0.25rem;
     border-radius: 0.3125rem;
-    background: color-mix(in srgb, var(--task) 50%, var(--color-field));
-    color: color-mix(in srgb, currentcolor 65%, transparent);
+    background: var(--task-reward);
+    color: color-mix(in srgb, var(--task-reward) 34.5%, var(--color-field-border));
     font-size: 0.8125rem;
+    line-height: 1.125rem;
+    text-align: center;
+  }
+
+  .prizes {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .prize {
+    position: relative;
+    display: grid;
+    grid-template-rows: 2.5rem;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 2.75rem;
+    block-size: 3.125rem;
+    padding-block-start: 0.0625rem;
+
+    & img {
+      zoom: 2;
+    }
+  }
+
+  .amount {
+    position: absolute;
+    inset: 2.25rem auto auto 0.5rem;
+    min-inline-size: 1.75rem;
+    block-size: 0.875rem;
+    padding-inline-start: 0.1875rem;
+    box-sizing: border-box;
+    background: color-mix(in srgb, #7c7c7c 90.6%, var(--task-card));
+    color: var(--color-text-on-dark);
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
   }
 }

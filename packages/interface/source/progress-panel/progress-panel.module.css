@@ -68,6 +68,7 @@
   }
 
   .score {
+    color: color-mix(in srgb, var(--color-selection-well) 66.67%, var(--color-field-border));
     font-size: 0.8125rem;
     font-weight: bold;
     text-align: center;

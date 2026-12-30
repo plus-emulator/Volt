@@ -1,8 +1,8 @@
 import type { DailyTask } from '@volt/world';
-import { createMemo, For, Show } from 'solid-js';
+import { createMemo, For } from 'solid-js';
 import { DailyTaskCard } from '../daily-task-card/daily-task-card.tsx';
-import { describeTimeUntil } from '../describe-time.ts';
 import { followSource } from '../follow-source.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';
 
@@ -12,15 +12,15 @@ const describeDay = ({ endsAt, isBonus }: DailyTask): string | undefined => {
 };
 
 export const DailyTaskSection = (props: SectionProps) => {
-  const { commands, loadDescriber, locateImage, progress } = props.controls;
+  const { commands, loadDescriber, locateImage, player, progress } = props.controls;
+  const isClubMember = followSource(player, (source) => source.isClubMember);
   const tasks = followSource(progress, ({ dailyTasks }) => dailyTasks);
   const describer = createMemo(() => loadDescriber());
+  const text = useWindowTexts();
   const listed = () => [...tasks().values()];
   const describe = ({ code }: DailyTask) => describer()(`dailytask.${code}`);
-  const nextDay = () => listed().find(({ endsAt }) => endsAt !== undefined)?.endsAt;
   return (
     <>
-      <Show when={nextDay()}>{(endsAt) => <p>New tasks {describeTimeUntil(endsAt())}.</p>}</Show>
       <div class={styles['rows']}>
         <For each={listed()} keyed={({ id }) => id} fallback={<p>There are no daily tasks today.</p>}>
           {(task) => (
@@ -37,7 +37,7 @@ export const DailyTaskSection = (props: SectionProps) => {
           )}
         </For>
       </div>
-      <p class={styles['hint']}>Club members get twice the duckets.</p>
+      <p class={styles['hint']}>{text(isClubMember() ? 'hc.has.double_duckets.info' : 'hc.get.double_duckets.info')}</p>
     </>
   );
 };
