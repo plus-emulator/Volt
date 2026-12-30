@@ -197,8 +197,8 @@ export class Navigator extends Subscribable {
 
   limitOwnRooms(ownRoomLimit: OwnRoomLimit): void {
     this.#ownRoomLimit = ownRoomLimit;
-    this.#isCreating = this.#isAskingToCreate && !ownRoomLimit.isReached;
     if (ownRoomLimit.isReached) this.#refusal = 'roomLimit';
+    else this.#isCreating = this.#isAskingToCreate;
     this.announce();
   }
 

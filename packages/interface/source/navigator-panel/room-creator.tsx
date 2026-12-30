@@ -1,5 +1,5 @@
 import type { NewRoom } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { createEffect, createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
@@ -23,8 +23,12 @@ export const RoomCreator = (props: RoomCreatorProps) => {
   const models = followSource(navigator, (source) => source.models);
   const categories = followSource(navigator, (source) => source.categories);
   const isClubMember = followSource(player, (source) => source.isClubMember);
+  const ownRoomLimit = followSource(navigator, (source) => source.ownRoomLimit);
   const [hasNameError, setHasNameError] = createSignal(false);
   let sentDraft: Partial<NewRoom> | undefined;
+  createEffect(ownRoomLimit, () => {
+    sentDraft = undefined;
+  });
   const room = (): NewRoom => ({
     ...EMPTY_ROOM,
     category: categories()[0]?.id ?? 0,
