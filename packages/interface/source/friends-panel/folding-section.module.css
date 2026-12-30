@@ -77,21 +77,20 @@
   }
 
   .body {
+    flex: 1 1 12.5rem;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    block-size: 12.5rem;
     min-block-size: 9rem;
     padding: 0.3125rem;
     background: var(--color-row);
 
     @media (pointer: coarse) {
-      block-size: 20rem;
+      flex-basis: 20rem;
     }
 
     @media (height < 30rem) and (width >= 40rem) {
       grid-area: 1 / 2 / -1;
-      block-size: auto;
       min-block-size: 0;
     }
   }
@@ -105,7 +104,6 @@
 
   [data-phone] .body {
     flex: 1;
-    block-size: auto;
     min-block-size: 0;
     padding: 0;
     border: 0;
