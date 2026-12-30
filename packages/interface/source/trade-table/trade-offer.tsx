@@ -1,9 +1,11 @@
 import type { TradeSide } from '@volt/world';
-import { createMemo, For } from 'solid-js';
+import { createMemo, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { StackGrid } from '../inventory-panel/stack-grid.tsx';
-import { stackFurniture } from '../stack-furniture.ts';
+import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
+import { StackCell } from '../inventory-panel/stack-grid.tsx';
+import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './trade-offer.module.css';
 
 const SLOTS = Array.from({ length: 9 }, (_slot, position) => ({
@@ -20,8 +22,19 @@ interface TradeOfferProps {
   readonly onWithdraw?: ((furnitureId: number) => void) | undefined;
 }
 
+const CreditCell = (props: Pick<TradeSide, 'credits'>) => (
+  <span class={styles['credits']} title="Credits">
+    {props.credits}
+    <ArtIcon name="credit-pile" title="Credits" />
+  </span>
+);
+
 export const TradeOffer = (props: TradeOfferProps) => {
-  const stacks = createMemo(() => stackFurniture(props.side.furniture));
+  const hasCredits = createMemo(() => props.side.credits > 0);
+  const offered = createMemo((): readonly { readonly stack?: FurnitureStack }[] => [
+    ...(hasCredits() ? [{}] : []),
+    ...stackFurniture(props.side.furniture).map((stack) => ({ stack })),
+  ]);
   return (
     <section class={styles['offer']}>
       <h3 class={styles['title']}>
@@ -30,12 +43,20 @@ export const TradeOffer = (props: TradeOfferProps) => {
       <div class={styles['slots']}>
         <For each={SLOTS}>{(place) => <span class={styles['slot']} style={place} />}</For>
         <div class={styles['furniture']}>
-          <StackGrid
-            stacks={stacks()}
-            selectedKey={undefined}
-            describe={props.describe}
-            onSelect={({ top }) => props.onWithdraw?.(top.id)}
-          />
+          <VirtualGrid entries={offered()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
+            {(entry) => (
+              <Show when={entry().stack} fallback={<CreditCell credits={props.side.credits} />}>
+                {(stack) => (
+                  <StackCell
+                    stack={stack()}
+                    selectedKey={undefined}
+                    describe={props.describe}
+                    onSelect={({ top }) => props.onWithdraw?.(top.id)}
+                  />
+                )}
+              </Show>
+            )}
+          </VirtualGrid>
         </div>
       </div>
       <p class={styles['summary']}>

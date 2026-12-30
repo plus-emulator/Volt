@@ -19,6 +19,7 @@ export const INVENTORY_ART: PanelArt = {
     { name: 'cannot-trade', sheet: 'inventory_furni_no_trade_icon' },
     { name: 'can-recycle', sheet: 'inventory_furni_recycle_icon' },
     { name: 'cannot-recycle', sheet: 'inventory_furni_no_recycle_icon' },
+    { name: 'credit-pile', sheet: 'inventory_furni_icon_credits' },
     { name: 'offer-open', sheet: 'inventory_trading_trading_unlocked_icon' },
     { name: 'offer-locked', sheet: 'inventory_trading_trading_locked_icon' },
   ],

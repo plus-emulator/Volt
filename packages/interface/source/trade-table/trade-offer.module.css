@@ -59,6 +59,19 @@
     inset: 0 -1.0625rem 0 0;
   }
 
+  .credits {
+    display: grid;
+    grid-template-rows: 0.9375rem auto;
+    place-items: start center;
+    margin: 0.0625rem 0.1875rem 0.1875rem 0.0625rem;
+    padding-block-start: 0.1875rem;
+    border: 0 solid;
+    border-image: var(--art-item-cell);
+    font-weight: bold;
+    line-height: 0.8125rem;
+    image-rendering: pixelated;
+  }
+
   .summary {
     display: grid;
     grid-template: "lock furniture" 1.125rem "lock credits" 1.125rem / 2rem auto;

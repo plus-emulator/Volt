@@ -19,7 +19,7 @@ interface StackCellProps extends Omit<StackGridProps, 'stacks'> {
   readonly stack: FurnitureStack;
 }
 
-const StackCell = (props: StackCellProps) => {
+export const StackCell = (props: StackCellProps) => {
   const description = createMemo(() => props.describe(props.stack.top));
   return (
     <IconCell
