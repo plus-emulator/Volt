@@ -47,9 +47,3 @@ export const cutThickButtons = (name: string, color?: SkinTint['color']): readon
     slices: [5],
     ...(color && { tint: { color, rows: Number.POSITIVE_INFINITY } }),
   }));
-
-export const THICK_BUTTONS: readonly SkinPart[] = [
-  ...cutThickButtons('alert-button', [0xef, 0xef, 0xef]),
-  ...cutThickButtons('thick-button'),
-  ...cutThickButtons('thick-main-button', [0x00, 0xaa, 0x00]),
-];
