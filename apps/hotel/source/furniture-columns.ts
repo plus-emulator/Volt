@@ -17,8 +17,12 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
       return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names);
     }),
     loadTraits: keepLoaded(async (): Promise<FurnitureTraitFinder> => {
-      const traits = await loadColumn('furniture-traits.txt');
-      return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.split(' ').includes(trait) ?? false;
+      const [lines, { splitFurnitureTexts }] = await Promise.all([
+        loadColumn('furniture-traits.txt'),
+        import('./furniture-texts.ts'),
+      ]);
+      const traits = splitFurnitureTexts(lines, ' ');
+      return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.includes(trait) ?? false;
     }),
     loadDescriptions: keepLoaded(async (): Promise<FurnitureDescriptionFinder> => {
       const descriptions = await loadColumn('furniture-descriptions.txt');
