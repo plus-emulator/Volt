@@ -127,6 +127,7 @@
     --art-main-button: var(--art-play-button);
     --art-main-button-hovered: var(--art-play-button-hovered);
     --art-main-button-pressed: var(--art-play-button-pressed);
+    --art-main-button-off: var(--art-play-button-off);
 
     position: relative;
     display: flex;
