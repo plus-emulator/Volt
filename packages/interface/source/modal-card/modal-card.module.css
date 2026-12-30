@@ -33,6 +33,10 @@
       margin-inline: 0.125rem;
     }
 
+    &[data-frame="classic"] {
+      font: var(--font-card);
+    }
+
     &[data-locked] > header > button {
       visibility: hidden;
     }
