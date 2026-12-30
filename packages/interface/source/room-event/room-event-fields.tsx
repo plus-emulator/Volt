@@ -18,18 +18,19 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => (
   <fieldset class={styles['fields']} disabled={props.isDisabled}>
     <SelectField
       look="boxed"
-      title="Room"
-      options={nameOptions(props.rooms)}
-      value={props.draft.roomId}
-      onChange={(roomId) => props.onChange({ roomId })}
-    />
-    <SelectField
-      look="boxed"
       title="Kind of event"
+      isTitleHidden
       options={nameOptions(props.categories)}
       value={props.draft.categoryId}
       onChange={(categoryId) => props.onChange({ categoryId })}
     />
     <EventTextFields texts={props.draft} onChange={props.onChange} />
+    <SelectField
+      look="boxed"
+      title="Room"
+      options={nameOptions(props.rooms)}
+      value={props.draft.roomId}
+      onChange={(roomId) => props.onChange({ roomId })}
+    />
   </fieldset>
 );
