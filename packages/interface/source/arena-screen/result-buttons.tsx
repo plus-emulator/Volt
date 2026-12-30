@@ -1,5 +1,6 @@
 import { type MatchResult, UNLIMITED_MATCHES } from '@volt/world';
 import { Show } from 'solid-js';
+import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
@@ -13,7 +14,7 @@ interface ResultButtonsProps {
 }
 
 export const ResultButtons = (props: ResultButtonsProps) => {
-  const { commands, player, snowstorm } = props.controls;
+  const { commands, player, shop, snowstorm } = props.controls;
   const matchesLeft = followSource(snowstorm, ({ facts }) => facts.matchesLeft);
   const hasNoMatches = () => matchesLeft() === 0;
   const secondsToRematch = createCountdown(() => props.result.rematchEndsAt);
@@ -24,11 +25,20 @@ export const ResultButtons = (props: ResultButtonsProps) => {
   };
   return (
     <div class={styles['commands']}>
-      <p class={styles['matchesLeft']}>
+      <div class={styles['matchesLeft']}>
         <Show when={matchesLeft() !== UNLIMITED_MATCHES}>
-          Games left: <b class={styles['matchesCount']}>{matchesLeft()}</b>
+          <p>
+            Games left: <b class={styles['matchesCount']}>{matchesLeft()}</b>
+          </p>
+          <button
+            class={styles['club']}
+            type="button"
+            onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
+          >
+            Get more free games every day with HC
+          </button>
         </Show>
-      </p>
+      </div>
       <LinkButton onPress={commands.leave}>Leave game</LinkButton>
       <div class={styles['main']}>
         <Show

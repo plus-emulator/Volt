@@ -112,9 +112,11 @@
     grid-area: awards;
     justify-content: center;
     gap: 1.25rem;
+    min-block-size: 7.3125rem;
     margin-block-start: 1.6875rem;
 
     @media (width < 56rem) {
+      min-block-size: 0;
       margin-block-start: 0;
     }
   }
@@ -185,12 +187,28 @@
   }
 
   .matchesLeft {
+    display: grid;
+    align-content: start;
+    justify-items: center;
     min-block-size: 3.8125rem;
     margin: 0 0 1.4375rem;
+
+    & p {
+      margin: 0;
+    }
 
     @media (width < 56rem) {
       min-block-size: 0;
       margin: 0;
+    }
+  }
+
+  .club {
+    font-size: 0.8125rem;
+    text-decoration: underline;
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
     }
   }
 
