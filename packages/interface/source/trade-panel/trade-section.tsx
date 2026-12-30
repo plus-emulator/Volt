@@ -1,4 +1,4 @@
-import { findPlayerAvatar, type Room, type TradeSide } from '@volt/world';
+import { findPlayerAvatar, type OwnedFurniture, type Room, type TradeSide } from '@volt/world';
 import { createMemo } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -18,6 +18,10 @@ interface TradeSectionProps {
   readonly partnerSide: TradeSide;
 }
 
+const MOST_LIMITED = 9;
+
+const isLimited = ({ limitedEdition }: OwnedFurniture): boolean => limitedEdition !== undefined;
+
 const hasOffer = ({ credits, furniture }: TradeSide): boolean => furniture.length > 0 || credits > 0;
 
 export const TradeSection = (props: TradeSectionProps) => {
@@ -25,6 +29,7 @@ export const TradeSection = (props: TradeSectionProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
   const isAwaitingConfirmation = followSource(props.controls.trade, (trade) => trade.isAwaitingConfirmation);
   const partnerName = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerSide.accountId)?.name ?? '');
+  const hasMostLimited = createMemo(() => props.ownSide.furniture.filter(isLimited).length >= MOST_LIMITED);
   const state = () => ({
     ownSide: props.ownSide,
     partnerSide: props.partnerSide,
@@ -40,6 +45,7 @@ export const TradeSection = (props: TradeSectionProps) => {
       commands={props.controls.commands}
       openPreview={props.openPreview}
       ownSide={props.ownSide}
+      canOffer={(owned) => !(hasMostLimited() && isLimited(owned))}
       advice={readText(adviseTrader(state()))}
       warning={warning()}
       hasAccepted={props.ownSide.hasAccepted}
