@@ -34,7 +34,7 @@ export const NavigatorAlert = (props: NavigatorAlertProps) => {
               }}
             >
               <ArtIcon name="room-limit-club" title="" />
-              <span class={styles['offer-text']}>{props.offer}</span>
+              <span class={styles['offerText']}>{props.offer}</span>
             </button>
           </Show>
           <div class={styles['answer']}>

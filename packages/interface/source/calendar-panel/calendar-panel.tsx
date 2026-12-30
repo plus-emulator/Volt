@@ -1,15 +1,14 @@
 import { type Calendar, listDoors } from '@volt/world';
 import { createEffect, createMemo, createSignal, For, Loading, Show, untrack } from 'solid-js';
-import { ArtButton } from '../art-button/art-button.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { CalendarDoor } from './calendar-door.tsx';
 import { CalendarHeading } from './calendar-heading.tsx';
 import styles from './calendar-panel.module.css';
+import { DayControls } from './day-controls.tsx';
 import { describeDoorReward } from './describe-door-reward.ts';
 
 interface CalendarPanelProps {
@@ -31,8 +30,7 @@ const followChosenDoor = (row: HTMLElement, day: number) => {
 };
 
 const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar }) => {
-  const { commands, player, progress } = props.controls;
-  const isStaff = followSource(player, ({ permissions }) => permissions.has('campaign.calendar.force'));
+  const { commands, progress } = props.controls;
   const doorReward = followSource(progress, (source) => source.doorReward);
   const [chosenDay, setChosenDay] = createSignal(untrack(() => props.calendar.today));
   const statuses = createMemo(() => listDoors(props.calendar));
@@ -70,23 +68,7 @@ const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar
           )}
         </For>
       </ol>
-      <div class={styles['previous']}>
-        <ArtButton icon="calendar-back" title="«" label="Previous day" onPress={() => choose(chosenDay() - 1)} />
-      </div>
-      <div class={styles['next']}>
-        <ArtButton icon="calendar-forward" title="»" label="Next day" onPress={() => choose(chosenDay() + 1)} />
-      </div>
-      <Show when={isStaff()}>
-        <div class={styles['force']}>
-          <PushButton
-            isMainAction
-            isDisabled={statuses()[chosenDay()] === 'opened'}
-            onPress={() => commands.openCalendarDoorAsStaff(props.calendar, chosenDay())}
-          >
-            Open as staff
-          </PushButton>
-        </div>
-      </Show>
+      <DayControls calendar={props.calendar} controls={props.controls} chosenDay={chosenDay()} onChoose={choose} />
     </div>
   );
 };

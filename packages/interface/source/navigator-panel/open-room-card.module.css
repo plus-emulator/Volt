@@ -17,11 +17,13 @@
       @supports (position-area: right) {
         position-area: right;
         margin: 0.25rem 0;
-
-        &:popover-open {
-          position-try-fallbacks: flip-inline;
-        }
       }
+    }
+  }
+
+  .place:popover-open {
+    @media (width >= 48rem) {
+      position-try-fallbacks: flip-inline;
     }
   }
 

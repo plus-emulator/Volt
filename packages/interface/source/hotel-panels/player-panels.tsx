@@ -15,7 +15,6 @@ import { OpenSnowstorm } from './open-snowstorm.tsx';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
-const CalendarPanel = lazy(() => import('../calendar-panel/calendar-panel.tsx'), { export: 'CalendarPanel' });
 const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });
 const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-adoption-panel.tsx'), {
   export: 'DragonAdoptionPanel',
@@ -60,17 +59,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
         onClose={() => props.onToggle('habbo-page')}
       />
     </OpenPanel>
-    <OpenProgress
-      {...props}
-      opening={props.openPanels.get('progress')}
-      onOpenCalendar={() => {
-        if (!props.openPanels.has('calendar')) props.onToggle('calendar');
-      }}
-      onClose={() => props.onToggle('progress')}
-    />
-    <OpenPanel opening={props.openPanels.get('calendar')}>
-      <CalendarPanel controls={props.progress} onClose={() => props.onToggle('calendar')} />
-    </OpenPanel>
+    <OpenProgress {...props} />
     <OpenPanel opening={props.openPanels.get('club')}>
       <ClubCenter controls={props.shop} player={props.player} onClose={() => props.onToggle('club')} />
     </OpenPanel>

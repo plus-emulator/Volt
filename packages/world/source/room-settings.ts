@@ -1,4 +1,4 @@
-import type { RoomListing } from './navigator.ts';
+import type { RoomListing } from './room-listing.ts';
 import type { RoomPolicies } from './room-change.ts';
 
 export interface RoomBasics {

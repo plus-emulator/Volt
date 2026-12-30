@@ -1,4 +1,5 @@
-import type { RoomCategory, RoomListing } from './navigator.ts';
+import type { RoomCategory } from './navigator.ts';
+import type { RoomListing } from './room-listing.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type PromotableRoom = Pick<RoomListing, 'id' | 'name'>;

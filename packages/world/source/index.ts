@@ -131,6 +131,7 @@ export { type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
 export * from './navigator.ts';
+export * from './room-listing.ts';
 export { joinRoomQuery, type RoomFilter, splitRoomQuery } from './room-query.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
 export { readPhotoDetails } from './photo-details.ts';
