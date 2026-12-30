@@ -15,6 +15,7 @@ import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
 import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { NOTICE_TEXT_KEYS } from './notice-text-keys.ts';
+import { POLL_TEXT_KEYS } from './poll-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
 import { QUESTION_TEXT_KEYS } from './question-text-keys.ts';
@@ -59,6 +60,7 @@ export const WINDOW_TEXT_KEYS = [
   ...INVENTORY_TEXT_KEYS,
   ...NAVIGATOR_TEXT_KEYS,
   ...NOTICE_TEXT_KEYS,
+  ...POLL_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,
   ...QUESTION_TEXT_KEYS,
