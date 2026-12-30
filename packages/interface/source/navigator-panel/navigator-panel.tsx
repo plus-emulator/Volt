@@ -1,18 +1,16 @@
-import { Match, onCleanup, Switch } from 'solid-js';
+import { onCleanup } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import { RemoteSettings } from '../room-panel/remote-settings.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { followRoomSearch } from './follow-room-search.ts';
+import { NavigatorPage } from './navigator-page.tsx';
 import styles from './navigator-panel.module.css';
-import { RoomCreator } from './room-creator.tsx';
-import { RoomSearch } from './room-search.tsx';
 import { describeRules, rememberPlace } from './window-place.ts';
 
-interface NavigatorPanelProps {
+export interface NavigatorPanelProps {
   readonly controls: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly onClose: () => void;
@@ -45,30 +43,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
         onHelp={props.controls.openHelp}
         onClose={props.onClose}
       >
-        <Switch
-          fallback={
-            <RoomSearch
-              controls={props.controls}
-              running={running}
-              onCreate={props.controls.startCreating}
-              onClose={props.onClose}
-            />
-          }
-        >
-          <Match when={isCreating()}>
-            <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />
-          </Match>
-          <Match when={editedRoom()}>
-            {(listing) => (
-              <RemoteSettings
-                listing={listing()}
-                navigation={props.controls}
-                controls={props.ownership}
-                onClose={stopEditing}
-              />
-            )}
-          </Match>
-        </Switch>
+        <NavigatorPage {...props} running={running} />
       </Panel>
     </div>
   );
