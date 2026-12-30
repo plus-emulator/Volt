@@ -1,4 +1,8 @@
 @layer components {
+  .advice {
+    min-block-size: 0.0625rem;
+  }
+
   .viewport {
     flex: 1;
     min-block-size: 0;

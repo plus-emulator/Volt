@@ -23,22 +23,31 @@ const isContinuing = (line: ConversationLine | undefined, earlier: ConversationL
   line.isOwn === earlier.isOwn &&
   line.sentAt - earlier.sentAt < LONGEST_PAUSE;
 
-const Advice = (props: { readonly isFriendOnline: boolean; readonly onShown: () => void }) => {
+interface AdviceProps {
+  readonly isFirstConversation: boolean;
+  readonly isFriendOnline: boolean;
+  readonly onShown: () => void;
+}
+
+const Advice = (props: AdviceProps) => {
   const readText = useWindowTexts();
   onSettled(() => props.onShown());
   return (
-    <>
-      <AdviceBox>{readText('messenger.moderationinfo')}</AdviceBox>
+    <div class={styles['advice']}>
+      <Show when={props.isFirstConversation}>
+        <AdviceBox>{readText('messenger.moderationinfo')}</AdviceBox>
+      </Show>
       <Show when={!props.isFriendOnline}>
         <AdviceBox>{readText('messenger.notification.persisted_messages')}</AdviceBox>
       </Show>
-    </>
+    </div>
   );
 };
 
 export const ConversationLines = (props: ConversationLinesProps) => {
   const { conversations, requestPastMessages } = props.controls;
   const lines = followSource(conversations, (source) => source.find(props.friend.id).lines);
+  const isFirst = followSource(conversations, (source) => source.find(props.friend.id).isFirst);
   const player = followSource(props.player, ({ details }) => details);
   const speakers = createMemo(() => ({
     own: { name: player()?.name ?? '', figure: player()?.figure ?? '' },
@@ -58,7 +67,11 @@ export const ConversationLines = (props: ConversationLinesProps) => {
             when={lines()[position - 1]}
             keyed
             fallback={
-              <Advice isFriendOnline={props.friend.isOnline} onShown={() => requestPastMessages(props.friend.id)} />
+              <Advice
+                isFirstConversation={isFirst()}
+                isFriendOnline={props.friend.isOnline}
+                onShown={() => requestPastMessages(props.friend.id)}
+              />
             }
           >
             {(line) => (
