@@ -37,5 +37,5 @@ export type OpenPanelMap = ReadonlyMap<PanelName, PanelOpening>;
 
 export interface PanelToggles {
   readonly openPanels: OpenPanelMap;
-  readonly onToggle: (name: PanelName) => void;
+  readonly onToggle: (name: PanelName, section?: string) => void;
 }

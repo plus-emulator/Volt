@@ -89,6 +89,10 @@
     @media not (pointer: coarse) {
       font-size: var(--font-size-label);
       line-height: 0.875rem;
+
+      & > :first-child {
+        margin-inline-end: -0.625rem;
+      }
     }
 
     &:popover-open {

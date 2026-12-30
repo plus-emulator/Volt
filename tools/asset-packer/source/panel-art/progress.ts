@@ -11,7 +11,6 @@ export const PROGRESS_ART: PanelArt = {
     { name: 'quests', sheet: 'prog_menu_quests' },
     { name: 'daily-tasks', sheet: 'prog_menu_daily_tasks' },
     { name: 'reward-tracks', sheet: 'reward_track_point_large' },
-    { name: 'talents', sheet: 'me_menu_me_talents' },
     { name: 'calendar', sheet: 'vault_icon_calendar' },
     { name: 'badge-ranking', sheet: 'prog_menu_leaderboards' },
     ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),

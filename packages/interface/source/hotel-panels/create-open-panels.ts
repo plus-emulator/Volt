@@ -14,7 +14,7 @@ export interface OpenPanels {
   readonly friendsSection: Accessor<FriendsSection | undefined>;
   readonly findFriends: () => void;
   readonly openFriendsSection: (section: FriendsSection | undefined) => void;
-  readonly toggle: (name: PanelName) => void;
+  readonly toggle: (name: PanelName, section?: string) => void;
 }
 
 export const createOpenPanels = (props: PanelSources): OpenPanels => {
@@ -40,10 +40,11 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
       open('friends');
     },
     openFriendsSection: setFriendsSection,
-    toggle: (name) => {
+    toggle: (name, section) => {
       setOpenPanels((panels) => {
         const shown = new Map(panels);
-        if (!shown.delete(name)) shown.set(name, { section: undefined });
+        const isShown = shown.delete(name);
+        if (!isShown || section) shown.set(name, { section });
         return shown;
       });
     },

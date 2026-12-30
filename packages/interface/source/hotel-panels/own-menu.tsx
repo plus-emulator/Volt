@@ -43,6 +43,11 @@ export const OwnMenu = (props: OwnMenuProps) => {
       }}
     >
       <IconChoice
+        icon={<ArtIcon name="talents" title="" />}
+        title="Talents"
+        onPress={() => props.onToggle('progress', 'talents')}
+      />
+      <IconChoice
         icon={<ArtIcon name="profile" title="" />}
         title="My Profile"
         onPress={() => props.profile.open(ownId())}
