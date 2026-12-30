@@ -10,6 +10,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import styles from './inventory-panel.module.css';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
@@ -45,10 +46,12 @@ const SECTIONS = [
   { value: 'effect', title: 'Effects' },
 ] as const;
 
+const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150] };
+
 export const InventoryPanel = (props: InventoryPanelProps) => {
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
   return (
-    <Panel title="Inventory" onClose={props.onClose}>
+    <Panel title="Inventory" rules={INVENTORY_RULES} onClose={props.onClose}>
       <div class={styles['inventory']}>
         <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
           {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
