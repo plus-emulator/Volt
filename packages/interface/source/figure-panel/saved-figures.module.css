@@ -1,5 +1,9 @@
 @layer components {
   .closet {
+    --wardrobe-title: #83827e;
+    --wardrobe-well: #cbcbcb;
+    --wardrobe-picture: #acacac;
+
     display: flex;
     flex-direction: column;
     gap: 1.0625rem;
@@ -20,6 +24,7 @@
     gap: 0.5625rem;
     align-items: center;
     margin: 0 0 0 2rem;
+    color: var(--wardrobe-title);
     font-size: var(--font-size-body);
   }
 
@@ -41,8 +46,8 @@
     padding: 0.125rem 0 0 0.1875rem;
     overflow-y: auto;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: color-mix(in srgb, var(--color-well) 85%, var(--color-panel));
+    border-radius: var(--radius-button);
+    background: var(--wardrobe-well);
     list-style: none;
   }
 
@@ -102,6 +107,8 @@
     inline-size: 1.375rem;
     block-size: 1.625rem;
     padding-block-start: 0.5625rem;
+    grid-template-rows: 0.9375rem;
+    place-items: center;
   }
 
   .wear {
@@ -109,6 +116,8 @@
     inset-inline-start: 0.125rem;
     inline-size: 1.375rem;
     block-size: 1.625rem;
+    grid-template-rows: 0.9375rem;
+    place-items: center;
   }
 
   .picture {
@@ -117,8 +126,8 @@
     inline-size: 1.5rem;
     block-size: 3.125rem;
     place-items: center;
-    border: 0.0625rem solid var(--color-well-edge);
-    background: color-mix(in srgb, var(--color-well-edge) 35%, transparent);
+    border-radius: var(--radius-tag);
+    background: var(--wardrobe-picture);
     overflow: hidden;
 
     &:disabled {

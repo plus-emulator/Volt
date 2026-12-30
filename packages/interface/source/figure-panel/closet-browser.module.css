@@ -54,7 +54,7 @@
     padding: 0.625rem 0 0 1.25rem;
     border-block-start: 0.0625rem solid var(--color-field-border);
     box-shadow: inset 0 0.0625rem var(--color-tab-shelf);
-    background: var(--color-panel);
+    background: var(--clothes-content);
   }
 
   .kinds {

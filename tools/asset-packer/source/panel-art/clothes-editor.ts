@@ -1,9 +1,10 @@
-import { GARMENT_TABS } from '../sheet-names.ts';
+import { GARMENT_TABS, THICK_BUTTONS } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
 export const CLOTHES_EDITOR_ART: PanelArt = {
   fileName: 'clothes-editor.css',
   bundle: 'habbo-window-manager-com.hab',
+  parts: THICK_BUTTONS,
   icons: [
     ...['generic', 'head', 'torso', 'legs', 'misc', 'wardrobe'].map((tab) => ({
       name: `closet-${tab}`,

@@ -10,10 +10,6 @@
     &:hover {
       text-decoration: underline;
     }
-
-    &[aria-pressed="false"] {
-      font-weight: normal;
-    }
   }
 
   .icon {
