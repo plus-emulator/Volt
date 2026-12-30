@@ -53,15 +53,14 @@
     margin-inline-start: 0.0625rem;
     padding: 0.5625rem 0.25rem 0 0.125rem;
     border: 0.0625rem solid transparent;
-    border-radius: var(--radius-inner);
     background: none;
     color: inherit;
     font: inherit;
     text-align: start;
+    image-rendering: pixelated;
 
     &[aria-pressed="true"] {
-      border-color: var(--bully-edge);
-      box-shadow: inset 1px 1px var(--bully-rim);
+      border-image: var(--art-help-sunk);
     }
   }
 
