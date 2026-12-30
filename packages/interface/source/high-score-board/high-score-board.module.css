@@ -9,7 +9,7 @@
 
   .board {
     --board-shade: #bab8b4;
-    --board-faint-text: #767676;
+    --board-faint-text: #6f6f6f;
 
     position: relative;
     display: flex;
