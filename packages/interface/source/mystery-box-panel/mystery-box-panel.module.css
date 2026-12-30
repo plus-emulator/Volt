@@ -5,7 +5,9 @@
     --needed-fill: #e2e2e2;
 
     position: relative;
-    min-block-size: 15rem;
+    inline-size: 22.5rem;
+    max-inline-size: 100%;
+    min-block-size: max(15rem, calc(13rem + var(--size-control)));
 
     & > :last-child {
       position: absolute;
@@ -32,8 +34,7 @@
   .subtitle {
     position: absolute;
     inset-block-start: 2.125rem;
-    inset-inline-start: 7.1875rem;
-    inset-inline-end: 0.5rem;
+    inset-inline: 7.1875rem 0.5rem;
   }
 
   .needed {
