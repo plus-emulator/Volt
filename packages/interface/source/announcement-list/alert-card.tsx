@@ -10,6 +10,7 @@ export interface AlertDescription {
   readonly text: string;
   readonly link?: { readonly url: string; readonly title: string } | undefined;
   readonly imageUrl?: string | undefined;
+  readonly isCritical?: boolean;
 }
 
 export interface AlertCardProps {

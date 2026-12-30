@@ -15,6 +15,7 @@ export interface HotelMessage {
   readonly linkTitle: string;
   readonly image?: string;
   readonly isFading?: boolean;
+  readonly alertStyle?: string;
 }
 
 export type Announcement =

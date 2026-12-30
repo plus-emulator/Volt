@@ -18,36 +18,37 @@ const REWARD_RESULTS: ReadonlyMap<number, WiredRewardResult> = new Map([
   [5, 'won'],
 ]);
 
-const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
-  kind: 'message',
-  topic: '',
-  title: '',
-  text: '',
-  linkUrl: '',
-  linkTitle: '',
-  ...message,
-});
+type NoticeTexts = Readonly<
+  Partial<Record<'alertStyle' | 'display' | 'image' | 'linkTitle' | 'linkUrl' | 'message' | 'title', string>>
+>;
 
-const readNotice = (topic: string, texts: ReadonlyMap<string, string>): HotelMessage =>
-  writeMessage({
-    topic,
-    text: texts.get('message') ?? '',
-    title: texts.get('title') ?? '',
-    linkUrl: texts.get('linkUrl') ?? '',
-    linkTitle: texts.get('linkTitle') ?? '',
-    image: texts.get('image') ?? '',
-    isFading: texts.get('display') === FADING_DISPLAY,
-  });
+const readMessage = (
+  topic: string,
+  { alertStyle = '', display, image = '', linkTitle = '', linkUrl = '', message = '', title = '' }: NoticeTexts,
+): HotelMessage => ({
+  kind: 'message',
+  topic,
+  title,
+  text: message,
+  linkUrl,
+  linkTitle,
+  image,
+  isFading: display === FADING_DISPLAY,
+  alertStyle,
+});
 
 export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   alertShown: ({ announcements, conversations }, { text }) => {
-    if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) announcements.add(writeMessage({ text }));
+    if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) {
+      announcements.add(readMessage('', { message: text }));
+    }
   },
   messagesOfTheDayShown: ({ announcements }, { texts }) => announcements.add({ kind: 'dailyMessages', texts }),
-  moderatorSpoke: ({ announcements }, { linkUrl, text }) => announcements.add(writeMessage({ text, linkUrl })),
+  moderatorSpoke: ({ announcements }, { linkUrl, text }) =>
+    announcements.add(readMessage('', { message: text, linkUrl })),
   noticeShown: ({ announcements }, { details, topic }) => {
     if (topic === PLACEMENT_TOPIC) return;
-    announcements.add(readNotice(topic, new Map(details.map(({ name, text }) => [name, text]))));
+    announcements.add(readMessage(topic, Object.fromEntries(details.map(({ name, text }) => [name, text]))));
   },
   hotelCloses: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
   maintenanceAnnounced: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),

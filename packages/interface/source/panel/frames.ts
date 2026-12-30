@@ -12,6 +12,7 @@ const FRAME_SHAPES = {
   plum: 'default',
   orange: 'default',
   red: 'default',
+  brick: 'default',
   'track-blue': 'default',
   illumina: 'illumina',
   modal: 'modal',

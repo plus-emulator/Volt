@@ -3,6 +3,8 @@ import type { AnnouncementControls } from '../announcement-controls.ts';
 import { readPlainText } from '../read-plain-text.ts';
 import type { AlertDescription } from './alert-card.tsx';
 
+const CRITICAL_STYLE = 'critical';
+
 type MessageTexts = ReadonlyMap<string, string>;
 
 const fillPlaceholders = (text: string, texts: MessageTexts): string =>
@@ -23,5 +25,6 @@ export const describeMessage = async (
     text: find('message', message.text) || message.topic,
     link: linkUrl === '' ? undefined : { url: linkUrl, title: linkTitle },
     imageUrl: locateMessageImage(message),
+    isCritical: message.alertStyle === CRITICAL_STYLE,
   };
 };
