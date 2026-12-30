@@ -25,6 +25,9 @@ export const packCarriedItemTitles = (texts: JsonObject): string => packTexts(te
 export const packQuizTexts = (texts: JsonObject): string =>
   packTexts(texts, /^quiz\.\w+\.(?:answer|explanation|question)\.[\d.]+$/);
 
+export const packFurnitureClassTitles = (texts: JsonObject): string =>
+  packTexts(texts, /^product\.(?:design|environment|type\.plural)\./);
+
 export const packWaitingLines = ({ 'client.starting.revolving': lines }: JsonObject): string =>
   typeof lines === 'string' ? lines.split('/').join('\n') : '';
 

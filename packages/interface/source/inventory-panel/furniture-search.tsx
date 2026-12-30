@@ -1,10 +1,10 @@
-import { SelectField } from '../select-field/select-field.tsx';
-import type { FurnitureQuery } from './create-furniture-choice.ts';
-import { PLACE_OPTIONS, TYPE_OPTIONS } from './furniture-filters.ts';
+import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { type FurnitureQuery, PLACE_OPTIONS } from './furniture-filters.ts';
 import { ORDER_OPTIONS } from './sort-stacks.ts';
 
 interface FurnitureSearchProps {
   readonly query: FurnitureQuery;
+  readonly typeOptions: readonly SelectOption<string>[];
   readonly onChange: (query: FurnitureQuery) => void;
 }
 
@@ -17,10 +17,10 @@ export const FurnitureSearch = (props: FurnitureSearchProps) => (
       value={props.query.place}
       onChange={(place) => props.onChange({ ...props.query, place, type: 'any' })}
     />
-    <SelectField<FurnitureQuery['type']>
+    <SelectField
       title="Type"
       isTitleHidden
-      options={TYPE_OPTIONS[props.query.place]}
+      options={props.typeOptions}
       value={props.query.type}
       onChange={(type) => props.onChange({ ...props.query, type })}
     />

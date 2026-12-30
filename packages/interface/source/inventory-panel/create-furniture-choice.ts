@@ -5,20 +5,15 @@ import { followSource } from '../follow-source.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import type { NewThingsView } from '../view-new-things.ts';
-import { PLACE_FILTERS, TYPE_FILTERS } from './furniture-filters.ts';
+import { type FurnitureQuery, isClassPlace, isWantedFurniture, listTypeOptions } from './furniture-filters.ts';
 import { searchStacks } from './search-stacks.ts';
-import { sortStacks, type StackOrder } from './sort-stacks.ts';
-
-export interface FurnitureQuery {
-  readonly place: keyof typeof PLACE_FILTERS;
-  readonly type: keyof typeof TYPE_FILTERS;
-  readonly order: StackOrder;
-}
+import { sortStacks } from './sort-stacks.ts';
 
 export interface FurnitureSources {
   readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'loadDescriptions' | 'requestInventory'>;
   readonly canShow?: (furniture: OwnedFurniture) => boolean;
   readonly loadTraits?: BuildingControls['loadTraits'] | undefined;
+  readonly loadClassifier?: BuildingControls['loadClassifier'] | undefined;
   readonly newThings?: NewThingsView;
 }
 
@@ -28,11 +23,17 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
   const [searchText, setSearchText] = createSignal('');
   const [query, setQuery] = createSignal<FurnitureQuery>({ place: 'all', type: 'any', order: 'default' });
   const describer = createMemo(() => props.building.loadDescriber());
-  const hasTypeFilter = createMemo(() => query().type !== 'any');
+  const hasClassPlace = createMemo(() => isClassPlace(query().place));
+  const classifier = createMemo(() => (hasClassPlace() ? props.loadClassifier?.() : undefined));
+  const hasTypeFilter = createMemo(() => !hasClassPlace() && query().type !== 'any');
   const hasTrait = createMemo(() => (hasTypeFilter() ? props.loadTraits?.() : undefined));
-  const isWanted = ({ top }: FurnitureStack): boolean =>
-    PLACE_FILTERS[query().place](top) && TYPE_FILTERS[query().type](top, hasTrait());
   const shownFurniture = () => [...(furniture()?.values() ?? [])].filter((owned) => props.canShow?.(owned) ?? true);
+  const typeOptions = createMemo(() => listTypeOptions(query().place, shownFurniture(), classifier()));
+  const shownQuery = createMemo(() =>
+    typeOptions().some(({ value }) => value === query().type) ? query() : { ...query(), type: 'any' },
+  );
+  const isWanted = ({ top }: FurnitureStack): boolean =>
+    isWantedFurniture(top, shownQuery(), { classifier: classifier(), hasTrait: hasTrait() });
   const hasNewFurniture = ({ furniture: stacked }: FurnitureStack): boolean =>
     stacked.some(({ id }) => props.newThings?.newIds().has(id));
   const isFirst = ({ furniture: stacked }: FurnitureStack): boolean =>
@@ -56,10 +57,11 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
     foundStacks,
     furniture,
     hasNewFurniture,
-    query,
+    query: shownQuery,
     select,
     selectedStack,
     setQuery,
     setSearchText,
+    typeOptions,
   };
 };

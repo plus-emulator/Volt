@@ -11,6 +11,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | figure          | The clothes and body parts of an avatar            | look, outfit       |
 | furniture       | An object placed in a room                         | furni, item        |
 | trait           | A use furniture has by its kind, such as a seat    | tag, type          |
+| furniture class | The type, design or environment of furniture       | category, line     |
 | chooser         | A list of all avatars or furniture in the room     | picker             |
 | navigator       | The searchable list of rooms                       | browser            |
 | section         | Rooms under one title in the navigator             | result block       |

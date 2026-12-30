@@ -1,8 +1,27 @@
 import type { OwnedFurniture } from '@volt/world';
-import type { FurnitureTrait, FurnitureTraitFinder } from '../building-controls.ts';
+import type {
+  FurnitureClass,
+  FurnitureClassifier,
+  FurnitureTrait,
+  FurnitureTraitFinder,
+} from '../building-controls.ts';
+import type { StackOrder } from './sort-stacks.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 
 type FurnitureFilter = (furniture: OwnedFurniture, hasTrait?: FurnitureTraitFinder) => boolean;
+
+type FurniturePlace = keyof typeof PLACE_FILTERS;
+
+export interface FurnitureQuery {
+  readonly place: FurniturePlace;
+  readonly type: string;
+  readonly order: StackOrder;
+}
+
+interface FurnitureFacts {
+  readonly classifier: FurnitureClassifier | undefined;
+  readonly hasTrait: FurnitureTraitFinder | undefined;
+}
 
 const WALLPAPER_CATEGORY = 2;
 const FLOOR_CATEGORY = 3;
@@ -21,14 +40,24 @@ const keepTrait =
   (furniture, hasTrait) =>
     hasTrait?.(furniture, trait) ?? false;
 
-export const PLACE_FILTERS = {
+const lackTrait = (trait: FurnitureTrait): FurnitureFilter => {
+  const keep = keepTrait(trait);
+  return (furniture, hasTrait) => hasTrait !== undefined && !keep(furniture, hasTrait);
+};
+
+const PLACE_FILTERS = {
   all: () => true,
   floor: ({ kind }) => kind === 'floor',
   wall: (furniture) => furniture.kind === 'wall' && !isDecoration(furniture),
   decoration: isDecoration,
+  furnitureType: () => true,
+  clothingType: () => true,
+  design: () => true,
+  environment: () => true,
+  others: () => true,
 } as const satisfies Readonly<Record<string, FurnitureFilter>>;
 
-export const TYPE_FILTERS = {
+const TYPE_FILTERS = {
   any: () => true,
   seats: keepTrait('seat'),
   beds: keepTrait('bed'),
@@ -48,6 +77,13 @@ export const TYPE_FILTERS = {
   tradable: ({ canTrade }) => canTrade,
   untradable: ({ canTrade }) => !canTrade,
   recyclable: ({ canRecycle = false }) => canRecycle,
+  unrecyclable: ({ canRecycle = false }) => !canRecycle,
+  sellable: ({ canSell }) => canSell,
+  unsellable: ({ canSell }) => !canSell,
+  collectibles: keepTrait('collectible'),
+  uncollectible: lackTrait('collectible'),
+  unlimited: ({ limitedEdition }) => limitedEdition === undefined,
+  unclothed: lackTrait('clothes'),
 } as const satisfies Readonly<Record<string, FurnitureFilter>>;
 
 export const PLACE_OPTIONS = [
@@ -55,10 +91,16 @@ export const PLACE_OPTIONS = [
   { value: 'floor', title: 'Floor items' },
   { value: 'wall', title: 'Wall items' },
   { value: 'decoration', title: 'Room Layout' },
+  { value: 'furnitureType', title: 'Furniture type' },
+  { value: 'clothingType', title: 'Clothing type' },
+  { value: 'design', title: 'Design' },
+  { value: 'environment', title: 'Environment' },
+  { value: 'others', title: 'Other' },
 ] as const;
 
 const ANY_TYPE = { value: 'any', title: 'Any type' } as const;
 const USE_OPTIONS = [
+  { value: 'collectibles', title: 'Collectibles' },
   { value: 'tradable', title: 'Tradable' },
   { value: 'untradable', title: 'Non-tradable' },
   { value: 'recyclable', title: 'Recyclable' },
@@ -76,7 +118,7 @@ const FLOOR_OPTIONS = [
   ...USE_OPTIONS,
 ] as const;
 
-export const TYPE_OPTIONS = {
+const TYPE_OPTIONS = {
   all: FLOOR_OPTIONS,
   floor: FLOOR_OPTIONS,
   wall: [
@@ -93,4 +135,52 @@ export const TYPE_OPTIONS = {
     { value: 'wallpapers', title: 'Wallpapers' },
     { value: 'landscapes', title: 'Landscape' },
   ],
-} as const satisfies Readonly<Record<keyof typeof PLACE_FILTERS, readonly SelectOption<keyof typeof TYPE_FILTERS>[]>>;
+  others: [
+    ANY_TYPE,
+    { value: 'sellable', title: 'Sellable' },
+    { value: 'unsellable', title: 'Not sellable' },
+    { value: 'recyclable', title: 'Recyclable' },
+    { value: 'unrecyclable', title: 'Not recyclable' },
+    { value: 'tradable', title: 'Tradable' },
+    { value: 'untradable', title: 'Not tradable' },
+    { value: 'collectibles', title: 'Collectibles' },
+    { value: 'uncollectible', title: 'No collectibles' },
+    { value: 'limited', title: 'Limited editions' },
+    { value: 'unlimited', title: 'No limited editions' },
+    { value: 'clothes', title: 'Clothes' },
+    { value: 'unclothed', title: 'No clothes' },
+  ],
+} as const satisfies Readonly<
+  Record<Exclude<FurniturePlace, FurnitureClass>, readonly SelectOption<keyof typeof TYPE_FILTERS>[]>
+>;
+
+export const isClassPlace = (place: FurniturePlace): place is FurnitureClass => !Object.hasOwn(TYPE_OPTIONS, place);
+
+const isTypeFilter = (type: string): type is keyof typeof TYPE_FILTERS => Object.hasOwn(TYPE_FILTERS, type);
+
+export const listTypeOptions = (
+  place: FurniturePlace,
+  furniture: Iterable<OwnedFurniture>,
+  classifier: FurnitureClassifier | undefined,
+): readonly SelectOption<string>[] => {
+  if (!isClassPlace(place)) return TYPE_OPTIONS[place];
+  if (!classifier) return [ANY_TYPE];
+  const values = new Set(Array.from(furniture, (owned) => classifier.classify(owned, place)));
+  values.delete('');
+  return [
+    ANY_TYPE,
+    ...[...values]
+      .toSorted((first, second) => first.localeCompare(second))
+      .map((value) => ({ value, title: classifier.nameClass(place, value) })),
+  ];
+};
+
+export const isWantedFurniture = (
+  furniture: OwnedFurniture,
+  { place, type }: Pick<FurnitureQuery, 'place' | 'type'>,
+  { classifier, hasTrait }: FurnitureFacts,
+): boolean => {
+  if (type === ANY_TYPE.value) return PLACE_FILTERS[place](furniture);
+  if (isClassPlace(place)) return classifier?.classify(furniture, place) === type;
+  return PLACE_FILTERS[place](furniture) && isTypeFilter(type) && TYPE_FILTERS[type](furniture, hasTrait);
+};

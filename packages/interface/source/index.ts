@@ -19,6 +19,8 @@ export type {
   FurnitureDescriptionFinder,
   FurnitureSearch,
   FurnitureTraitFinder,
+  FurnitureClass,
+  FurnitureClassifier,
   SelectedFurniture,
 } from './building-controls.ts';
 export type { ProductPreview, StagedProduct, TurnStep } from './product-preview.ts';

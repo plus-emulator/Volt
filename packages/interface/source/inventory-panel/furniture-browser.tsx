@@ -27,7 +27,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         <Show when={furniture()?.size}>
           <SearchRow label="Search furniture" onSearch={setSearchText}>
             <Show when={props.loadTraits}>
-              <FurnitureSearch query={choice.query()} onChange={choice.setQuery} />
+              <FurnitureSearch query={choice.query()} typeOptions={choice.typeOptions()} onChange={choice.setQuery} />
             </Show>
           </SearchRow>
         </Show>

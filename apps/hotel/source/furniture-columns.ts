@@ -3,7 +3,7 @@ import type { FurnitureTexts } from './furniture-texts.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources } from './room-art.ts';
 
-type ColumnLoaders = Pick<BuildingControls, 'loadDescriptions' | 'loadShopOffer' | 'loadTraits'>;
+type ColumnLoaders = Pick<BuildingControls, 'loadClassifier' | 'loadDescriptions' | 'loadShopOffer' | 'loadTraits'>;
 
 export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'names'>): ColumnLoaders => {
   const loadColumn = async (fileName: string): Promise<FurnitureTexts> => {
@@ -12,6 +12,10 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
   };
   const loadShopOffers = keepLoaded(() => loadColumn('shop-offer-ids.txt'));
   return {
+    loadClassifier: keepLoaded(async () => {
+      const { loadFurnitureClassifier } = await import('./load-furniture-classifier.ts');
+      return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names);
+    }),
     loadTraits: keepLoaded(async (): Promise<FurnitureTraitFinder> => {
       const traits = await loadColumn('furniture-traits.txt');
       return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.split(' ').includes(trait) ?? false;

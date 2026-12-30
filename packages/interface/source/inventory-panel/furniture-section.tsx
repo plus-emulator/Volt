@@ -36,6 +36,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
       <FurnitureBrowser
         building={props.building}
         loadTraits={props.building.loadTraits}
+        loadClassifier={props.building.loadClassifier}
         newThings={newThings}
         openPreview={props.openPreview}
         onOpenShop={props.onOpenShop}

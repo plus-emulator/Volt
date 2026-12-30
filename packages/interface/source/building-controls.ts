@@ -14,7 +14,25 @@ export type FurnitureDescriber = (
 export type FurnitureDescriptionFinder = (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => string;
 
 export type FurnitureTrait =
-  'seat' | 'bed' | 'rug' | 'wired' | 'credits' | 'clothes' | 'petFood' | 'window' | 'moodLight' | 'note' | 'painting';
+  | 'seat'
+  | 'bed'
+  | 'rug'
+  | 'wired'
+  | 'credits'
+  | 'clothes'
+  | 'petFood'
+  | 'window'
+  | 'moodLight'
+  | 'note'
+  | 'painting'
+  | 'collectible';
+
+export type FurnitureClass = 'furnitureType' | 'clothingType' | 'design' | 'environment';
+
+export interface FurnitureClassifier {
+  readonly classify: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>, by: FurnitureClass) => string;
+  readonly nameClass: (by: FurnitureClass, value: string) => string;
+}
 
 export type FurnitureTraitFinder = (
   furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>,
@@ -59,6 +77,7 @@ export interface BuildingControls {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadDescriptions: () => Promise<FurnitureDescriptionFinder>;
   readonly loadTraits: () => Promise<FurnitureTraitFinder>;
+  readonly loadClassifier: () => Promise<FurnitureClassifier>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadSearch: () => Promise<FurnitureSearch>;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
