@@ -20,6 +20,16 @@ Leave out style preferences, risks you cannot reach, and anything the linter alr
 
 A review changes nothing in the repository. Scratch scripts for measuring go outside it.
 
+## Hotel sentences
+
+The words of a window belong to the hotel. A window reads them by key with `useWindowTexts`, and `pack:assets` writes the keys of our windows to `window-texts.txt`. No sentence of a hotel's texts is written into code, also not as a fallback.
+
+Run this on every branch before it merges, with the texts of the hotel you test in:
+
+`python3 -I .agents/skills/reviewing-volt-code/scripts/find-hotel-sentences.py <ExternalTexts.json> <base>..<tip>`
+
+It lists each added text of four or more words that is a hotel text word for word, with its key. Without a range it reads every tracked file. Each line it prints is a finding; the fix is the key.
+
 ## Where faults have been found before
 
 Read the changed code against these. Each one was a real fault in this code.

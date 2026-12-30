@@ -24,6 +24,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - Start boolean names with `is`, `has` or `can`. The linter sees only booleans that are visible in the syntax, so check inferred ones yourself.
 - Write no tests, and add no test libraries or other dependencies. Prove a change in a running hotel next to Volt; the skill `checking-in-the-hotel` says how.
 - Validate unknown input with a type guard. Type assertions are not allowed.
+- A window shows the hotel's words: read each by its official key with `useWindowTexts`, and add the key's prefix to `packWindowTexts`. Write no sentence of a hotel's texts into code, also not as a fallback. Our own words are only for what the official client has no key for.
 - Values from packets, plugins, links and hotel settings are unknown input. Check each against an allow-list or a pattern where it enters, before it can reach an address, `url()`, `href`, `src`, a style, a size or a loop count. Never build markup from text.
 - When a file or function reaches a lint limit, a concept is missing: split by responsibility. Never fit a limit by joining lines, shortening names or moving a few lines to a new file.
 - Look for a part that already does the job before you write one, and extend it when it nearly fits. Add no setting, wrapper or helper that has one caller.
