@@ -46,14 +46,14 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
           <NavigatorPage {...props} running={running} />
         </Panel>
       </div>
-      <Show when={editedRoom()}>
+      <Show when={editedRoom()} keyed>
         {(listing) => (
           <Panel title={readText('navigator.roomsettings')} rules={ROOM_SETTINGS_RULES} onClose={stopEditing}>
             <RoomSettings
               navigation={props.controls}
               controls={props.ownership}
-              hasGroup={listing().group !== undefined}
-              roomId={listing().id}
+              hasGroup={listing.group !== undefined}
+              roomId={listing.id}
             />
           </Panel>
         )}
