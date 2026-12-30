@@ -19,6 +19,7 @@ interface ClosetBrowserProps {
 }
 
 const BODY_TYPE = 'hd';
+const EFFECTS_ICON = 'effects';
 
 interface Kind {
   readonly type: string;
@@ -27,8 +28,8 @@ interface Kind {
 
 interface ClosetTabsProps {
   readonly tabs: readonly { readonly title: string; readonly icon: string }[];
-  readonly chosenTitle: string | undefined;
-  readonly onOpen: (title: string) => void;
+  readonly chosenIcon: string | undefined;
+  readonly onOpen: (icon: string) => void;
 }
 
 const ClosetTabs = (props: ClosetTabsProps) => (
@@ -40,8 +41,8 @@ const ClosetTabs = (props: ClosetTabsProps) => (
           type="button"
           title={title}
           data-icon={icon}
-          aria-pressed={props.chosenTitle === title ? 'true' : 'false'}
-          onClick={() => props.onOpen(title)}
+          aria-pressed={props.chosenIcon === icon ? 'true' : 'false'}
+          onClick={() => props.onOpen(icon)}
         >
           <ArtIcon name={`closet-${icon}`} title={title} />
         </button>
@@ -108,7 +109,7 @@ const GarmentCloset = (props: GarmentClosetProps) => (
 
 export const ClosetBrowser = (props: ClosetBrowserProps) => {
   const readText = useWindowTexts();
-  const [groupTitle, setGroupTitle] = createSignal(GARMENT_GROUPS[0]?.title);
+  const [groupIcon, setGroupIcon] = createSignal(GARMENT_GROUPS[0]?.icon);
   const [chosenType, setChosenType] = createSignal('');
   const groups = createMemo(() =>
     GARMENT_GROUPS.map((group) => ({
@@ -116,19 +117,19 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
       types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
     })).filter(({ types }) => types.length > 0),
   );
-  const effectsTab = () => ({ title: readText('avatareditor.category.effects'), icon: 'effects' });
+  const effectsTab = () => ({ title: readText('avatareditor.category.effects'), icon: EFFECTS_ICON });
   const tabs = () => [...groups(), ...(props.controls.effects ? [effectsTab()] : [])];
-  const types = createMemo(() => groups().find(({ title }) => title === groupTitle())?.types ?? []);
+  const types = createMemo(() => groups().find(({ icon }) => icon === groupIcon())?.types ?? []);
   const shownType = createMemo(() => (types().find(({ type }) => type === chosenType()) ?? types()[0])?.type);
-  const open = (title: string): void => {
+  const open = (icon: string): void => {
     props.painter.releaseOldArt();
-    setGroupTitle(title);
+    setGroupIcon(icon);
   };
   return (
     <>
-      <ClosetTabs tabs={tabs()} chosenTitle={groupTitle()} onOpen={open} />
+      <ClosetTabs tabs={tabs()} chosenIcon={groupIcon()} onOpen={open} />
       <Show
-        when={groupTitle() === effectsTab().title && props.controls.effects}
+        when={groupIcon() === EFFECTS_ICON && props.controls.effects}
         keyed
         fallback={<GarmentCloset {...props} types={types()} shownType={shownType()} onChooseType={setChosenType} />}
       >
