@@ -4,7 +4,8 @@ import { followSource } from '../follow-source.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import type { MusicControls } from '../music-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { writeMinutes } from '../write-duration.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { SECONDS_PER_MINUTE, writeClockPart } from '../write-duration.ts';
 import styles from './song-preview.module.css';
 
 interface SongPreviewProps {
@@ -12,12 +13,13 @@ interface SongPreviewProps {
   readonly controls: MusicControls;
 }
 
-const describeSong = ({ creator, milliseconds, title }: Song): string => {
+const measureSong = ({ milliseconds }: Song) => {
   const seconds = Math.floor(milliseconds / MILLISECONDS_PER_SECOND);
-  return `${title} by ${creator}, ${writeMinutes(seconds)}`;
+  return { min: Math.floor(seconds / SECONDS_PER_MINUTE), sec: writeClockPart(seconds % SECONDS_PER_MINUTE) };
 };
 
 export const SongPreview = (props: SongPreviewProps) => {
+  const readText = useWindowTexts();
   const { music, requestOfferedSong } = props.controls;
   const songs = followSource(music, (source) => source.songs);
   const previewedId = followSource(music, ({ preview }) => preview?.songId);
@@ -40,15 +42,23 @@ export const SongPreview = (props: SongPreviewProps) => {
     <Show when={song()}>
       {(knownSong) => (
         <div class={styles['preview']}>
-          <span>{describeSong(knownSong())}</span>
-          <Show
-            when={previewedId() === knownSong().id}
-            fallback={
-              <PushButton onPress={() => music.startPreview(knownSong(), performance.now())}>Listen</PushButton>
-            }
-          >
-            <PushButton onPress={music.endPreview}>Stop</PushButton>
-          </Show>
+          <span>
+            {knownSong().title} · {knownSong().creator}
+          </span>
+          <span>{readText('catalog.song.length', measureSong(knownSong()))}</span>
+          <div class={styles['player']}>
+            {readText('play_preview')}
+            <Show
+              when={previewedId() === knownSong().id}
+              fallback={
+                <PushButton onPress={() => music.startPreview(knownSong(), performance.now())}>
+                  {readText('play_preview_button')}
+                </PushButton>
+              }
+            >
+              <PushButton onPress={music.endPreview}>Stop</PushButton>
+            </Show>
+          </div>
         </div>
       )}
     </Show>

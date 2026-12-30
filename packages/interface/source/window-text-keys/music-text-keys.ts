@@ -1,5 +1,8 @@
 export const MUSIC_TEXT_KEYS = [
+  'catalog.song.length',
   'infostand.jukebox.text.now.playing',
+  'play_preview',
+  'play_preview_button',
   'playlist.editor.add.songs.to.your.playlist',
   'playlist.editor.button.play.now',
   'playlist.editor.my.music',

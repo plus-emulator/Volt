@@ -1,9 +1,13 @@
 @layer components {
   .preview {
+    display: grid;
+    gap: 0.25rem;
+    pointer-events: auto;
+  }
+
+  .player {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
-    pointer-events: auto;
   }
 }
