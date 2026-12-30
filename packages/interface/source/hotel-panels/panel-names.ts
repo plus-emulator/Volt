@@ -1,4 +1,16 @@
+export const PROGRESS_NAMES = [
+  'achievements',
+  'quests',
+  'daily-tasks',
+  'reward-tracks',
+  'talents',
+  'badge-ranking',
+] as const;
+
+export type ProgressName = (typeof PROGRESS_NAMES)[number];
+
 export type PanelName =
+  | ProgressName
   | 'avatars'
   | 'dragon-adoption'
   | 'navigator'
@@ -17,7 +29,6 @@ export type PanelName =
   | 'habbo-page'
   | 'licenses'
   | 'progress'
-  | 'progress-window'
   | 'past-chat'
   | 'earnings'
   | 'safety'

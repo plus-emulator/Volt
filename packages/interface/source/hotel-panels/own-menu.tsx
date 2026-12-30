@@ -43,11 +43,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
         if (props.isInRoom && !IS_COARSE) selectSelf();
       }}
     >
-      <MenuEntry
-        icon="talents"
-        titleKey="widget.memenu.talents"
-        onPress={() => props.onToggle('progress-window', 'talents')}
-      />
+      <MenuEntry icon="talents" titleKey="widget.memenu.talents" onPress={() => props.onToggle('talents')} />
       <MenuEntry icon="profile" titleKey="widget.memenu.profile" onPress={() => props.profile.open(ownId())} />
       <MenuEntry icon="groups" titleKey="widget.memenu.groups" onPress={() => props.onToggle('groups')}>
         <CountBadge count={invitationCount()} label="group invitations" />

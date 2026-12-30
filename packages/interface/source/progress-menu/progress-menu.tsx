@@ -2,6 +2,7 @@ import { For, onSettled } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
+import type { ProgressName } from '../hotel-panels/panel-names.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import menuStyles from '../icon-menu/icon-menu.module.css';
 import { loadPanelArt } from '../panel-art.ts';
@@ -13,7 +14,7 @@ import styles from './progress-menu.module.css';
 
 interface ProgressMenuProps {
   readonly controls: ProgressControls;
-  readonly onOpenSection: (section: string) => void;
+  readonly onOpenSection: (name: ProgressName, section?: string) => void;
   readonly onClose: () => void;
 }
 
@@ -60,7 +61,7 @@ export const ProgressMenu = (props: ProgressMenuProps) => {
             title={nameEntry(readText, entry().name)}
             onPress={() => {
               props.onClose();
-              props.onOpenSection(entry().section);
+              props.onOpenSection(entry().window, entry().trackId);
             }}
           >
             <CountBadge count={entry().count} label="rewards to claim" />

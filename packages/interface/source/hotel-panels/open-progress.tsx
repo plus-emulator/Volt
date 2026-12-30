@@ -1,12 +1,12 @@
-import { lazy } from 'solid-js';
+import { For, lazy } from 'solid-js';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import { type PanelToggles, PROGRESS_NAMES } from './panel-names.ts';
 
 const CalendarPanel = lazy(() => import('../calendar-panel/calendar-panel.tsx'), { export: 'CalendarPanel' });
 const ProgressMenu = lazy(() => import('../progress-menu/progress-menu.tsx'), { export: 'ProgressMenu' });
-const ProgressPanel = lazy(() => import('../progress-panel/progress-panel.tsx'), { export: 'ProgressPanel' });
+const ProgressWindow = lazy(() => import('../progress-panel/progress-window.tsx'), { export: 'ProgressWindow' });
 
 interface OpenProgressProps extends PanelToggles {
   readonly progress: ProgressControls;
@@ -18,21 +18,23 @@ export const OpenProgress = (props: OpenProgressProps) => (
     <OpenPanel opening={props.openPanels.get('progress')}>
       <ProgressMenu
         controls={props.progress}
-        onOpenSection={(section) => props.onToggle('progress-window', section)}
+        onOpenSection={(name, section) => props.onToggle(name, section)}
         onClose={() => props.onToggle('progress')}
       />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('progress-window')}>
-      <ProgressPanel
-        controls={props.progress}
-        wantedSection={props.openPanels.get('progress-window')?.section}
-        onOpenProfile={props.profile.open}
-        onOpenCalendar={() => {
-          if (!props.openPanels.has('calendar')) props.onToggle('calendar');
-        }}
-        onClose={() => props.onToggle('progress-window')}
-      />
-    </OpenPanel>
+    <For each={PROGRESS_NAMES}>
+      {(name) => (
+        <OpenPanel opening={props.openPanels.get(name)}>
+          <ProgressWindow
+            name={name}
+            section={props.openPanels.get(name)?.section}
+            controls={props.progress}
+            onOpenProfile={props.profile.open}
+            onClose={() => props.onToggle(name)}
+          />
+        </OpenPanel>
+      )}
+    </For>
     <OpenPanel opening={props.openPanels.get('calendar')}>
       <CalendarPanel controls={props.progress} onClose={() => props.onToggle('calendar')} />
     </OpenPanel>

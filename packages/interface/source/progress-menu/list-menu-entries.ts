@@ -1,9 +1,11 @@
 import { countReady, countReadyRewards, type Progress } from '@volt/world';
+import type { ProgressName } from '../hotel-panels/panel-names.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 
 interface MenuEntry {
   readonly name: string;
-  readonly section: string;
+  readonly window: ProgressName;
+  readonly trackId?: string;
   readonly icon: string;
   readonly count: number;
 }
@@ -16,27 +18,28 @@ export const listMenuEntries = (
 ): readonly MenuEntry[] => {
   const { rewardTracks } = progress;
   const introduction = rewardTracks.get(INTRODUCTION);
-  const describeTrack = (name: string, count: number): MenuEntry => ({
+  const describeTrack = (name: string, trackId: string, count: number): MenuEntry => ({
     name,
-    section: 'reward-tracks',
+    window: 'reward-tracks',
+    trackId,
     icon: INTRODUCTION,
     count,
   });
-  const dailyTasks = {
+  const dailyTasks: MenuEntry = {
     name: 'dailytasks',
-    section: 'daily-tasks',
+    window: 'daily-tasks',
     icon: 'daily-tasks',
     count: countReady(progress).dailyTasks,
   };
-  const quests = { name: 'quests', section: 'quests', icon: 'quests', count: 0 };
+  const quests: MenuEntry = { name: 'quests', window: 'quests', icon: 'quests', count: 0 };
   return [
     ...(hasDailyTasks ? [dailyTasks] : []),
     ...(hasQuests ? [quests] : []),
-    { name: 'achievements', section: 'achievements', icon: 'achievements', count: 0 },
-    { name: 'leaderboards', section: 'badge-ranking', icon: 'badge-ranking', count: 0 },
-    describeTrack(INTRODUCTION, introduction ? countReadyRewards(introduction) : 0),
+    { name: 'achievements', window: 'achievements', icon: 'achievements', count: 0 },
+    { name: 'leaderboards', window: 'badge-ranking', icon: 'badge-ranking', count: 0 },
+    describeTrack(INTRODUCTION, INTRODUCTION, introduction ? countReadyRewards(introduction) : 0),
     ...[...rewardTracks.values()]
       .filter(({ id }) => id !== INTRODUCTION)
-      .map((track) => describeTrack(`rewardtrack.${track.id}`, countReadyRewards(track))),
+      .map((track) => describeTrack(`rewardtrack.${track.id}`, track.id, countReadyRewards(track))),
   ];
 };

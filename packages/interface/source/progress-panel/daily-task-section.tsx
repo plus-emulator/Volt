@@ -5,6 +5,10 @@ import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';
+import { SectionWindow } from './section-window.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+
+const DAILY_TASK_RULES: WindowRules = { size: [428, 'auto'], place: ['center', 20] };
 
 const describeDay = ({ endsAt, isBonus }: DailyTask): string | undefined => {
   if (endsAt === undefined) return 'From an earlier day';
@@ -20,7 +24,7 @@ export const DailyTaskSection = (props: SectionProps) => {
   const listed = () => [...tasks().values()];
   const describe = ({ code }: DailyTask) => describer()(`dailytask.${code}`);
   return (
-    <>
+    <SectionWindow title={text('dailytasks.title')} rules={DAILY_TASK_RULES} onClose={props.onClose}>
       <div class={styles['rows']}>
         <For each={listed()} keyed={({ id }) => id} fallback={<p>{text('dailytasks.no_tasks')}</p>}>
           {(task) => (
@@ -38,6 +42,6 @@ export const DailyTaskSection = (props: SectionProps) => {
         </For>
       </div>
       <p class={styles['hint']}>{text(isClubMember() ? 'hc.has.double_duckets.info' : 'hc.get.double_duckets.info')}</p>
-    </>
+    </SectionWindow>
   );
 };
