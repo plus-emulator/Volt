@@ -1,11 +1,13 @@
 import { type Avatar, findAvatarPermissions } from '@volt/world';
 import { createSignal, Match, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { BackButton } from '../avatar-menu/submenu-button.tsx';
+import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { AmbassadorButtons } from './ambassador-buttons.tsx';
 import { MainButtons } from './main-buttons.tsx';
 import { ModerationButtons } from './moderation-buttons.tsx';
@@ -21,6 +23,10 @@ interface PlayerMenuProps {
 export const PlayerMenu = (props: PlayerMenuProps) => {
   const [submenu, setSubmenu] = createSignal<PlayerSubmenu | undefined>();
   const permissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
+  const readText = useWindowTexts();
+  const ActionsButton = () => (
+    <PushButton onPress={() => setSubmenu(undefined)}>{readText('infostand.link.actions')}</PushButton>
+  );
   return (
     <AvatarMenu
       avatar={props.target}
@@ -39,27 +45,23 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
         </Match>
         <Match when={submenu() === 'relationship'}>
           <RelationshipButtons friendId={props.target.accountId} controls={props.people.friends} />
-          <BackButton onPress={() => setSubmenu(undefined)} />
+          <ActionsButton />
         </Match>
-        <Match when={submenu()?.startsWith('ambassador')}>
-          <AmbassadorButtons
-            submenu={submenu()}
-            people={props.people}
-            accountId={props.target.accountId}
-            permissions={permissions()}
-            onOpenSubmenu={setSubmenu}
-          />
-          <BackButton onPress={() => setSubmenu((shown) => (shown === 'ambassador' ? undefined : 'ambassador'))} />
+        <Match when={submenu() === 'ambassador'}>
+          <ActionsButton />
+          <AmbassadorButtons people={props.people} accountId={props.target.accountId} permissions={permissions()} />
         </Match>
         <Match when={submenu()}>
-          <ModerationButtons
-            submenu={submenu()}
-            people={props.people}
-            target={props.target}
-            permissions={permissions()}
-            onOpenSubmenu={setSubmenu}
-          />
-          <BackButton onPress={() => setSubmenu((shown) => (shown === 'moderation' ? undefined : 'moderation'))} />
+          <ModerationCommands>
+            <ModerationButtons
+              submenu={submenu()}
+              people={props.people}
+              target={props.target}
+              permissions={permissions()}
+              onOpenSubmenu={setSubmenu}
+            />
+          </ModerationCommands>
+          <ActionsButton />
         </Match>
       </Switch>
     </AvatarMenu>

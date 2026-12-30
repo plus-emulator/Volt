@@ -1,10 +1,9 @@
 import { type Element as SolidElement, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './club-move-button.module.css';
+import { ClubMark } from './club-mark.tsx';
 
 interface ClubMoveButtonProps {
   readonly people: Pick<PeopleControls, 'announcements' | 'player'>;
@@ -22,14 +21,15 @@ export const ClubMoveButton = (props: ClubMoveButtonProps) => {
       when={isClubMember()}
       fallback={
         <PushButton onPress={() => announcements.links.follow(CLUB_LINK)}>
-          {props.children}
-          <span class={styles['mark']} data-locked>
-            <ArtIcon name="club" title="(club)" />
-          </span>
+          <span data-locked>{props.children}</span>
+          <ClubMark />
         </PushButton>
       }
     >
-      <MenuCommand onPress={props.onPress}>{props.children}</MenuCommand>
+      <MenuCommand onPress={props.onPress}>
+        {props.children}
+        <ClubMark />
+      </MenuCommand>
     </Show>
   );
 };

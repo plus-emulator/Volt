@@ -1,22 +1,22 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { For, Match, Show, Switch } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/submenu-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { GroupInviteButton } from './group-invite-button.tsx';
 import { MuteButtons } from './mute-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 const MUTES = [
-  { minutes: 2, title: 'Mute for 2 min' },
-  { minutes: 5, title: 'Mute for 5 min' },
-  { minutes: 10, title: 'Mute for 10 min' },
+  { minutes: 2, titleKey: 'infostand.button.mute_2min' },
+  { minutes: 5, titleKey: 'infostand.button.mute_5min' },
+  { minutes: 10, titleKey: 'infostand.button.mute_10min' },
 ];
 const BANS = [
-  { duration: 'hour', title: 'Ban for an hour' },
-  { duration: 'day', title: 'Ban for a day' },
-  { duration: 'forever', title: 'Ban permanently' },
+  { duration: 'hour', titleKey: 'infostand.button.ban_hour' },
+  { duration: 'day', titleKey: 'infostand.button.ban_day' },
+  { duration: 'forever', titleKey: 'infostand.button.perm_ban' },
 ] as const;
 
 interface ModerationButtonsProps {
@@ -27,39 +27,52 @@ interface ModerationButtonsProps {
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
 
-export const ModerationButtons = (props: ModerationButtonsProps) => (
-  <Switch>
-    <Match when={props.submenu === 'mute'}>
-      <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.people.moderation} />
-    </Match>
-    <Match when={props.submenu === 'ban'}>
-      <For each={BANS}>
-        {({ duration, title }) => (
-          <MenuCommand onPress={() => props.people.moderation.ban(props.target.accountId, duration)}>
-            {title}
-          </MenuCommand>
-        )}
-      </For>
-    </Match>
-    <Match when={true}>
+const PowerButtons = (props: ModerationButtonsProps) => {
+  const { moderation } = props.people;
+  const readText = useWindowTexts();
+  const accountId = () => props.target.accountId;
+  return (
+    <>
       <GroupInviteButton people={props.people} target={props.target} />
       <Show when={props.permissions.canKick}>
-        <MenuCommand onPress={() => props.people.moderation.kick(props.target.accountId)}>Kick</MenuCommand>
+        <MenuCommand onPress={() => moderation.kick(accountId())}>{readText('infostand.button.kick')}</MenuCommand>
       </Show>
       <Show when={props.permissions.canMute}>
-        <SubmenuButton title="Mute" onPress={() => props.onOpenSubmenu('mute')} />
+        <PushButton onPress={() => props.onOpenSubmenu('mute')}>{readText('infostand.button.mute')}</PushButton>
       </Show>
       <Show when={props.permissions.canBan}>
-        <SubmenuButton title="Ban" onPress={() => props.onOpenSubmenu('ban')} />
+        <PushButton onPress={() => props.onOpenSubmenu('ban')}>{readText('infostand.button.ban')}</PushButton>
       </Show>
       <Show when={props.permissions.canGiveRights}>
-        <PushButton onPress={() => props.people.moderation.giveRights(props.target.accountId)}>Give rights</PushButton>
+        <MenuCommand onPress={() => moderation.giveRights(accountId())}>
+          {readText('infostand.button.giverights')}
+        </MenuCommand>
       </Show>
       <Show when={props.permissions.canRemoveRights}>
-        <PushButton onPress={() => props.people.moderation.removeRights(props.target.accountId)}>
-          Remove rights
-        </PushButton>
+        <MenuCommand onPress={() => moderation.removeRights(accountId())}>
+          {readText('infostand.button.removerights')}
+        </MenuCommand>
       </Show>
-    </Match>
-  </Switch>
-);
+    </>
+  );
+};
+
+export const ModerationButtons = (props: ModerationButtonsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Switch fallback={<PowerButtons {...props} />}>
+      <Match when={props.submenu === 'mute'}>
+        <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.people.moderation} />
+      </Match>
+      <Match when={props.submenu === 'ban'}>
+        <For each={BANS}>
+          {({ duration, titleKey }) => (
+            <MenuCommand onPress={() => props.people.moderation.ban(props.target.accountId, duration)}>
+              {readText(titleKey)}
+            </MenuCommand>
+          )}
+        </For>
+      </Match>
+    </Switch>
+  );
+};

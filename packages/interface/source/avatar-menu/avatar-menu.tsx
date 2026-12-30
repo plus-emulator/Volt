@@ -6,7 +6,9 @@ import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeAroundAvatar } from '../following-frame/place-frame.ts';
 import { isPhone } from '../is-phone.ts';
 import { isTyping } from '../is-typing.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import type { RoomView, ScreenPoint } from '../room-view.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-menu.module.css';
 
 interface AvatarMenuProps {
@@ -20,6 +22,29 @@ interface AvatarMenuProps {
 
 const [isFolded, setFolded] = createSignal(false);
 
+const MenuTitle = (props: Pick<AvatarMenuProps, 'avatar' | 'onOpenProfile'>) => {
+  const readText = useWindowTexts();
+  return (
+    <Show
+      when={!props.avatar.isBlocked && !isPhone() && props.onOpenProfile}
+      fallback={
+        <strong class={styles['name']}>
+          <AvatarName avatar={props.avatar} />
+        </strong>
+      }
+    >
+      <button
+        class={styles['name']}
+        type="button"
+        title={readText('infostand.profile.link.tooltip')}
+        onClick={() => props.onOpenProfile?.()}
+      >
+        {props.avatar.name}
+      </button>
+    </Show>
+  );
+};
+
 export const AvatarMenu = (props: AvatarMenuProps) => {
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   let hasAppeared = false;
@@ -32,29 +57,20 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
       onMove(point);
       if (point && !hasAppeared) appear();
     });
+  loadPanelArt('avatar-menu');
   return (
     <FollowingFrame follow={follow} place={placeAroundAvatar} isClearOfCards>
       <nav
         ref={setMenu}
         class={styles['menu']}
         data-own={props.isOwn ? '' : undefined}
+        data-folded={isFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={`Commands for ${describeAvatarName(props.avatar)}`}
       >
         <Show when={!isFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
-          <Show
-            when={!props.avatar.isBlocked && !isPhone() && props.onOpenProfile}
-            fallback={
-              <strong class={styles['name']}>
-                <AvatarName avatar={props.avatar} />
-              </strong>
-            }
-          >
-            <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
-              {props.avatar.name}
-            </button>
-          </Show>
+          <MenuTitle {...props} />
           <div class={styles['commands']}>{props.children}</div>
         </Show>
         <button

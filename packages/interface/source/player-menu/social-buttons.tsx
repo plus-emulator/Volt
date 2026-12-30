@@ -1,11 +1,12 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/submenu-button.tsx';
+import { ModerationCommands } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
-import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 interface SocialButtonsProps {
@@ -16,10 +17,11 @@ interface SocialButtonsProps {
 }
 
 export const SocialButtons = (props: SocialButtonsProps) => {
-  const { avatar, chatField, friends, moderation, player, room, safety, trade } = props.people;
+  const { chatField, friends, moderation, player, room, safety, trade } = props.people;
+  const readText = useWindowTexts();
   const accountId = () => props.target.accountId;
-  const respectsLeft = followSource(player, ({ details }) => details?.respectsLeft ?? 0);
   const isFriend = followSource(friends.friends, ({ friendsById }) => friendsById.has(accountId()));
+  const isAsked = followSource(friends.friends, ({ askedNames }) => askedNames.has(props.target.name));
   const isIgnored = followSource(player, ({ ignoredIds }) => ignoredIds.has(accountId()));
   const toggleIgnoring = (): void => (isIgnored() ? moderation.stopIgnoring : moderation.ignore)(accountId());
   const report = (): void => {
@@ -29,24 +31,31 @@ export const SocialButtons = (props: SocialButtonsProps) => {
   };
   return (
     <>
-      <FriendButton
-        accountId={accountId()}
-        playerName={props.target.name}
-        title="Ask to be a Friend"
-        controls={friends}
-      />
+      <Show when={!isFriend() && !isAsked()}>
+        <MenuCommand onPress={() => friends.requestFriendship(props.target.name)}>
+          {readText('infostand.button.friend')}
+        </MenuCommand>
+      </Show>
       <Show when={props.permissions.canTrade}>
-        <MenuCommand onPress={() => trade.commands.start(props.target.roomIndex)}>Trade</MenuCommand>
+        <MenuCommand onPress={() => trade.commands.start(props.target.roomIndex)}>
+          {readText('infostand.button.trade')}
+        </MenuCommand>
       </Show>
-      <MenuCommand onPress={() => chatField.write(`:whisper ${props.target.name} `)}>Whisper</MenuCommand>
-      <Show when={respectsLeft() > 0}>
-        <PushButton onPress={() => avatar.respect(accountId())}>Give respect ({respectsLeft()})</PushButton>
-      </Show>
+      <MenuCommand onPress={() => chatField.write(`:whisper ${props.target.name} `)}>
+        {readText('infostand.button.whisper')}
+      </MenuCommand>
+      <RespectButton people={props.people} accountId={accountId()} />
       <Show when={isFriend()}>
-        <SubmenuButton title="Relationship" onPress={() => props.onOpenSubmenu('relationship')} />
+        <PushButton onPress={() => props.onOpenSubmenu('relationship')}>
+          {readText('infostand.link.relationship')}
+        </PushButton>
       </Show>
-      <MenuCommand onPress={toggleIgnoring}>{isIgnored() ? 'Listen' : 'Ignore'}</MenuCommand>
-      <MenuCommand onPress={report}>Report</MenuCommand>
+      <ModerationCommands>
+        <MenuCommand onPress={toggleIgnoring}>
+          {readText(isIgnored() ? 'infostand.button.unignore' : 'infostand.button.ignore')}
+        </MenuCommand>
+        <MenuCommand onPress={report}>{readText('infostand.button.report')}</MenuCommand>
+      </ModerationCommands>
     </>
   );
 };

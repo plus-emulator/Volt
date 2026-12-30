@@ -5,6 +5,7 @@ import type { PetCare } from '../companion-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { DanceButtons } from './dance-buttons.tsx';
 import { DismountButton } from './dismount-button.tsx';
 import { ExpressionButtons } from './expression-buttons.tsx';
@@ -19,6 +20,7 @@ interface OwnAvatarMenuProps extends Omit<MainButtonsProps, 'danceNumber' | 'onO
 
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
   const { avatar, contributions, player, profile } = props.people;
+  const readText = useWindowTexts();
   const isDancingAsMember = untrack(() => props.target.danceNumber > 0 && player.isClubMember);
   const [submenu, setSubmenu] = createSignal<OwnSubmenu | undefined>(isDancingAsMember ? 'dances' : undefined);
   return (
@@ -48,7 +50,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
         </Match>
       </Switch>
       <Show when={submenu()}>
-        <PushButton onPress={() => setSubmenu(undefined)}>Back</PushButton>
+        <PushButton onPress={() => setSubmenu(undefined)}>{readText('generic.back')}</PushButton>
       </Show>
     </AvatarMenu>
   );

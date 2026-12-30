@@ -1,7 +1,7 @@
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { MenuGroup } from '../avatar-menu/menu-group.tsx';
+import { MenuCells } from '../avatar-menu/menu-group.tsx';
 import { SIGNS } from '../avatar-moves.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { PeopleControls } from '../people-controls.ts';
@@ -11,7 +11,7 @@ const SIGN_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13, 15, 14, 17, 16
 export const SignButtons = (props: { readonly people: Pick<PeopleControls, 'avatar'> }) => {
   loadPanelArt('signs');
   return (
-    <MenuGroup>
+    <MenuCells>
       <For each={SIGN_ORDER}>
         {(signNumber) => (
           <Show when={SIGNS[signNumber]}>
@@ -20,12 +20,16 @@ export const SignButtons = (props: { readonly people: Pick<PeopleControls, 'avat
                 label={sign().title}
                 onPress={() => props.people.avatar.express({ name: 'sign', signNumber })}
               >
-                <ArtIcon name={`sign-${signNumber}`} title={String(sign().drawing)} />
+                {typeof sign().drawing === 'number' ? (
+                  <b>{sign().drawing}</b>
+                ) : (
+                  <ArtIcon name={`sign-${signNumber}`} title={String(sign().drawing)} />
+                )}
               </MenuCommand>
             )}
           </Show>
         )}
       </For>
-    </MenuGroup>
+    </MenuCells>
   );
 };

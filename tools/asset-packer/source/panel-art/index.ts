@@ -1,4 +1,5 @@
 export { ALERT_ART } from './alert.ts';
+export { AVATAR_MENU_ART } from './avatar-menu.ts';
 export { CAMERA_ART } from './camera.ts';
 export { CLOTHES_EDITOR_ART } from './clothes-editor.ts';
 export { CLOTHES_ART } from './clothes.ts';

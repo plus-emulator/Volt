@@ -4,8 +4,9 @@ import { ACHIEVEMENTS_LINK } from '../achievements-link.ts';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { isCarrying } from '../follow-carried-item.ts';
 import styles from './avatar-card.module.css';
-import { RANKING_LINK } from '../ranking-link.ts';
 import { CarriedItem } from './carried-item.tsx';
+
+const RANKING_LINK = 'badge-leaderboard/show';
 
 interface AvatarFactsProps {
   readonly avatar: Avatar;

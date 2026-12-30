@@ -1,11 +1,12 @@
 import { type Avatar, type AvatarPermissions, canInviteToRoomGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/submenu-button.tsx';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 import { SocialButtons } from './social-buttons.tsx';
 
@@ -18,6 +19,7 @@ interface MainButtonsProps {
 
 export const MainButtons = (props: MainButtonsProps) => {
   const { avatar, contributions, player, profile, room, staff } = props.people;
+  const readText = useWindowTexts();
   const accountId = () => props.target.accountId;
   const isAmbassador = followSource(player, ({ permissions }) => permissions.has('ambassador'));
   const isStaff = followSource(player, ({ permissions }) => permissions.has('moderation.tool'));
@@ -29,22 +31,26 @@ export const MainButtons = (props: MainButtonsProps) => {
   };
   return (
     <>
-      <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
       <Show when={props.target.isBlocked} fallback={<SocialButtons {...props} />}>
-        <MenuCommand onPress={() => profile.open(accountId())}>Open profile</MenuCommand>
+        <MenuCommand onPress={() => profile.open(accountId())}>{readText('infostand.button.open_profile')}</MenuCommand>
+      </Show>
+      <Show when={canModerate()}>
+        <PushButton onPress={() => props.onOpenSubmenu('moderation')}>{readText('infostand.link.moderate')}</PushButton>
+      </Show>
+      <Show when={isCarrying()}>
+        <MenuCommand onPress={() => avatar.giveCarriedItem(accountId())}>
+          {readText('avatar.widget.pass_hand_item')}
+        </MenuCommand>
+      </Show>
+      <Show when={isAmbassador()}>
+        <PushButton onPress={() => props.onOpenSubmenu('ambassador')}>
+          {readText('infostand.link.ambassador')}
+        </PushButton>
       </Show>
       <Show when={isStaff()}>
         <MenuCommand onPress={() => staff.commands.inspectPlayer(accountId())}>Inspect</MenuCommand>
       </Show>
-      <Show when={canModerate()}>
-        <SubmenuButton title="Moderate" onPress={() => props.onOpenSubmenu('moderation')} />
-      </Show>
-      <Show when={isAmbassador()}>
-        <SubmenuButton title="Ambassador" onPress={() => props.onOpenSubmenu('ambassador')} />
-      </Show>
-      <Show when={isCarrying()}>
-        <MenuCommand onPress={() => avatar.giveCarriedItem(accountId())}>Give hand item</MenuCommand>
-      </Show>
+      <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
     </>
   );
 };
