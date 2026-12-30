@@ -1,6 +1,6 @@
-import { createSignal, Show, untrack } from 'solid-js';
+import { createSignal, For, Show, untrack } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { PageTurner } from '../page-turner/page-turner.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -75,6 +75,49 @@ const LessonFilm = (props: { readonly lesson: Lesson }) => {
   );
 };
 
+interface LessonTurnerProps {
+  readonly lessonNumber: number;
+  readonly onTurn: (lessonNumber: number) => void;
+}
+
+const LessonTurner = (props: LessonTurnerProps) => (
+  <>
+    <button
+      class={styles['previous']}
+      type="button"
+      aria-label="Previous lesson"
+      disabled={props.lessonNumber === 0}
+      onClick={() => props.onTurn(props.lessonNumber - 1)}
+    >
+      <ArtIcon name="lesson-previous" title="‹" />
+    </button>
+    <button
+      class={styles['next']}
+      type="button"
+      aria-label="Next lesson"
+      disabled={props.lessonNumber + 1 >= LESSONS.length}
+      onClick={() => props.onTurn(props.lessonNumber + 1)}
+    >
+      <ArtIcon name="lesson-next" title="›" />
+    </button>
+    <div class={styles['dots']} role="group" aria-label="Lessons">
+      <For each={LESSONS}>
+        {(_lesson, position) => (
+          <button
+            class={styles['dot']}
+            type="button"
+            aria-label={`Lesson ${position() + 1}`}
+            aria-current={position() === props.lessonNumber ? 'step' : undefined}
+            onClick={() => props.onTurn(position())}
+          >
+            <ArtIcon name={position() <= props.lessonNumber ? 'lesson-dot-shown' : 'lesson-dot'} title="•" />
+          </button>
+        )}
+      </For>
+    </div>
+  </>
+);
+
 export const LessonPage = (props: { readonly onReturn: () => void }) => {
   const readText = useWindowTexts();
   const [lessonNumber, setLessonNumber] = createSignal(0);
@@ -89,9 +132,7 @@ export const LessonPage = (props: { readonly onReturn: () => void }) => {
       <p class={styles['text']}>
         {readText(lesson().textKey)} {lesson().hint}
       </p>
-      <div class={styles['turner']}>
-        <PageTurner pageNumber={lessonNumber()} pageCount={LESSONS.length} onTurn={setLessonNumber} />
-      </div>
+      <LessonTurner lessonNumber={lessonNumber()} onTurn={setLessonNumber} />
       <div class={styles['back']}>
         <LinkButton onPress={props.onReturn}>{readText('snowwar.instructions.back')}</LinkButton>
       </div>

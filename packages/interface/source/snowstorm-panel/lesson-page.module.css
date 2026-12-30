@@ -35,12 +35,47 @@
     text-align: center;
   }
 
-  .turner {
-    justify-self: stretch;
-    margin: 14.9375rem 0.625rem 0;
+  .previous,
+  .next {
+    display: grid;
+    place-items: center;
+    inline-size: 3.125rem;
+    block-size: 3.125rem;
+    margin-block-start: 8.75rem;
+
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+
+  .previous {
+    margin-inline-start: 0.625rem;
+  }
+
+  .next {
+    margin-inline-start: 21.5625rem;
+  }
+
+  .dots {
+    display: flex;
+    margin: 14.9375rem 0 0 8.8125rem;
 
     @media (pointer: coarse) {
       margin-block-start: 21.5rem;
+      margin-inline-start: 4.25rem;
+    }
+  }
+
+  .dot {
+    display: grid;
+    place-items: start;
+    inline-size: 1.5625rem;
+    block-size: 1.5625rem;
+
+    @media (pointer: coarse) {
+      place-items: center;
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
     }
   }
 
