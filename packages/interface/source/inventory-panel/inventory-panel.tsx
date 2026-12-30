@@ -1,5 +1,5 @@
 import type { Trade } from '@volt/world';
-import { lazy, Loading, onCleanup, Show } from 'solid-js';
+import { createMemo, lazy, Loading, onCleanup, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
@@ -35,20 +35,24 @@ const SECTIONS = [
 
 const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRefitted: true };
 
+const TRADE_RULES: WindowRules = { ...INVENTORY_RULES, size: [490, 'auto'] };
+
 const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
 
 export const InventoryPanel = (props: InventoryPanelProps) => {
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
   const sides = followSource(props.trade.trade, findSides);
   const shownSides = () => (section() === 'furniture' ? sides() : undefined);
+  const isTrading = createMemo(() => sides() !== undefined);
+  const rules = createMemo(() => (isTrading() ? TRADE_RULES : INVENTORY_RULES));
   onCleanup(() => {
     if (props.trade.trade.partnerSide) props.trade.commands.cancel();
   });
   return (
     <>
-      <Panel title="Inventory" rules={INVENTORY_RULES} onClose={props.onClose}>
+      <Panel title="Inventory" rules={rules()} onClose={props.onClose}>
         <div class={styles['inventory']}>
-          <fieldset class={styles['tabs']} disabled={sides() !== undefined}>
+          <fieldset class={styles['tabs']} disabled={isTrading()}>
             <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
               {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
             </TabBar>

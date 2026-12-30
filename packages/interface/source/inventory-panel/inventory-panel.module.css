@@ -1,6 +1,6 @@
 @layer components {
   .inventory {
-    --board-margin: 0;
+    --board-margin: 0.125rem 0 0;
     --inventory-page: #eceae0;
     --tabs-line: inset 0 -0.0625rem 0 #fff, inset 0 -0.125rem 0 var(--color-field-border);
 
@@ -8,7 +8,7 @@
     inline-size: 30.25rem;
     max-inline-size: 100%;
     min-block-size: 19rem;
-    padding: 0.125rem 0.1875rem 0;
+    padding: 0.125rem 0.1875rem 0.0625rem;
     background:
       linear-gradient(var(--inventory-page) 0 0) center 2.125rem / calc(100% - 0.375rem) calc(100% - 2.3125rem)
       no-repeat;
