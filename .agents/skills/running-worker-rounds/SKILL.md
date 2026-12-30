@@ -5,7 +5,7 @@ description: Splits Volt 2 work over many parallel worker agents in their own wo
 
 # Running a round of workers
 
-One orchestrator plans, briefs, reviews and merges. Workers implement. Reviewers only read. The owner's standing order: the orchestrator runs on the strongest model (Claude Mythos 5.2), workers on Claude Opus 5.6, reviewers on the orchestrator's model, and at least ten workers are busy while open work exists.
+One orchestrator plans, briefs, reviews and merges. Workers implement. Reviewers only read. The owner's standing order: the orchestrator runs on the model he picks for the thread, workers on Claude Opus 5.6, reviewers on Claude Fable 5.2 (`anthropic/claude-fable-5-2`), never on Mythos, and at least ten workers are busy while open work exists.
 
 The orchestrator answers for everything that reaches `next`. A worker's report is a claim: read the diff and see the result before you merge it.
 
