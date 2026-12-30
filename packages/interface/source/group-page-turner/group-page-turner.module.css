@@ -1,0 +1,32 @@
+@layer components {
+  .turner {
+    --turner-text: #626457;
+
+    display: grid;
+    grid-template-columns: var(--turner-button-width) minmax(0, 1fr) var(--turner-button-width);
+    font-size: 0.75rem;
+
+    & > button {
+      block-size: 1.6875rem;
+      min-block-size: 0;
+      padding-block-end: 0.1875rem;
+    }
+  }
+
+  .text {
+    padding-block-start: 0.5rem;
+    color: var(--turner-text);
+    text-align: center;
+  }
+
+  @media (pointer: coarse) {
+    .turner > button {
+      block-size: var(--size-control);
+    }
+
+    .text {
+      align-self: center;
+      padding-block-start: 0;
+    }
+  }
+}

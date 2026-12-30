@@ -4,18 +4,38 @@ import type { PanelArt } from './panel-art.ts';
 const ICON_SHEET = { bundle: 'habbo-window-manager-com.hab', sheet: 'habbo_icons_png' };
 const ARROW_BLACK: SkinTint = { color: [0x00, 0x00, 0x00], rows: 10 };
 const REJECT_RED: SkinTint = { color: [0xd9, 0x40, 0x36], rows: Number.POSITIVE_INFINITY };
-const REJECT_BUTTON_STATES = [
+const VISIT_GREEN: SkinTint = { color: [0x47, 0x8c, 0x27], rows: Number.POSITIVE_INFINITY };
+const BUTTON_STATES = [
   { suffix: '', x: 32, width: 11 },
   { suffix: '-hovered', x: 44, width: 12 },
   { suffix: '-pressed', x: 57, width: 11 },
+  { suffix: '-off', x: 69, width: 11 },
 ] as const;
-const REJECT_BUTTON: readonly SkinPart[] = REJECT_BUTTON_STATES.map(({ suffix, width, x }) => ({
-  name: `group-reject-button${suffix}`,
+const listButtonParts = (name: string, tint?: SkinTint): readonly SkinPart[] =>
+  BUTTON_STATES.map(({ suffix, width, x }) => ({
+    name: `${name}${suffix}`,
+    sheet: 'habbo_blue_skin_png',
+    region: [x, 75, width, 22],
+    slices: [5],
+    ...(tint && { tint }),
+  }));
+const TAB_REGIONS = {
+  'group-tab': [457, 0, 11, 20],
+  'group-tab-hovered': [444, 23, 11, 20],
+  'group-tab-chosen': [444, 0, 11, 20],
+} as const;
+const TABS: readonly SkinPart[] = Object.entries(TAB_REGIONS).map(([name, region]) => ({
+  name,
   sheet: 'habbo_blue_skin_png',
-  region: [x, 75, width, 22],
+  region,
   slices: [5],
-  tint: REJECT_RED,
 }));
+const ETCHED_BOX: SkinPart = {
+  name: 'etched-box',
+  sheet: 'illumina_light_border_etched_filled_png',
+  region: [0, 0, 9, 9],
+  slices: [3],
+};
 
 const FORM_SHEET = { bundle: 'habbo-groups-com.hab' };
 const EVERY_ROW = Number.POSITIVE_INFINITY;
@@ -40,7 +60,15 @@ const FORM_PARTS: readonly SkinPart[] = [
 export const GROUPS_ART: PanelArt = {
   fileName: 'groups.css',
   bundle: 'habbo-window-manager-com.hab',
-  parts: [...REJECT_BUTTON, ...FORM_PARTS],
+  parts: [
+    ETCHED_BOX,
+    ...listButtonParts('group-button').slice(-1),
+    ...listButtonParts('group-reject-button', REJECT_RED),
+    ...listButtonParts('group-visit-button', VISIT_GREEN),
+    ...TABS,
+    { name: 'group-thick-button-off', sheet: 'habbo_blue_skin_png', region: [69, 50, 11, 24], slices: [5] },
+    ...FORM_PARTS,
+  ],
   icons: [
     { name: 'group-list-popular', sheet: 'group_groups_trending_icon' },
     { name: 'group-list-newest', sheet: 'group_groups_new_icon' },
@@ -63,7 +91,6 @@ export const GROUPS_ART: PanelArt = {
     { ...FORM_SHEET, name: 'group-color-chosen', sheet: 'color_chooser_selected' },
     { ...FORM_SHEET, name: 'group-position-grid', sheet: 'position_grid' },
     { ...FORM_SHEET, name: 'group-position-picker', sheet: 'position_picker' },
-    { ...FORM_SHEET, name: 'group-part-back', sheet: 'part_preview_bg' },
     { ...FORM_SHEET, name: 'group-part-add', sheet: 'badge_part_add' },
     { ...FORM_SHEET, name: 'group-part-empty', sheet: 'badge_part_empty' },
     { ...FORM_SHEET, name: 'group-part-picked', sheet: 'badge_part_picker' },

@@ -54,6 +54,7 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
           />
           <GroupNavigation chosen={list()} controls={props.controls} word={word} onChoose={setList} />
           <GroupResults
+            list={list()}
             page={shownPage()}
             controls={props.controls}
             word={word}

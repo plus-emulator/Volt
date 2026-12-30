@@ -31,9 +31,7 @@ export const GroupRowActions = (props: GroupRowActionsProps) => {
       }
     >
       <span class={styles['answers']}>
-        <PushButton isMainAction onPress={() => answer(true)}>
-          {props.word('groups.invitation.accept')}
-        </PushButton>
+        <PushButton onPress={() => answer(true)}>{props.word('groups.invitation.accept')}</PushButton>
         <PushButton onPress={() => answer(false)}>{props.word('groups.invitation.reject')}</PushButton>
       </span>
     </Show>

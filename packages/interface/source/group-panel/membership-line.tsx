@@ -12,28 +12,29 @@ interface MembershipLineProps {
   readonly onDepart: () => void;
 }
 
-const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
-  administrator: { name: 'group-list-administered', title: 'Administrator' },
-  owner: { name: 'group-list-owned', title: 'Group owner' },
+const ROLE_ICONS: Readonly<Partial<Record<GroupRole, string>>> = {
+  administrator: 'group-list-administered',
+  owner: 'group-list-owned',
 };
 
 const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);
 
-const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
+const ROLE_KEYS: Readonly<Record<GroupRole, WindowTextKey>> = {
+  none: 'groups.detail.not_member',
+  invited: 'groups.detail.not_member',
   requested: 'group.membershippending',
-  member: 'group.youaremember',
-  administrator: 'group.youareadmin',
-  owner: 'group.youareowner',
+  member: 'groups.detail.role.member',
+  administrator: 'groups.detail.role.admin',
+  owner: 'groups.detail.role.owner',
 };
 
 export const MembershipLine = (props: MembershipLineProps) => {
-  const roleKey = () => ROLE_KEYS[props.details.role];
   const isOwner = () => props.details.role === 'owner';
   return (
     <>
       <span class={styles['role']}>
-        <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon().name} title="" />}</Show>
-        <Show when={roleKey()}>{(key) => props.word(key())}</Show>
+        <ArtIcon name={ROLE_ICONS[props.details.role] ?? 'group-list-joined'} title="" />
+        {props.word(ROLE_KEYS[props.details.role])}
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>

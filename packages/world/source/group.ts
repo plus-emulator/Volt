@@ -138,6 +138,8 @@ export interface GroupPage extends Omit<GroupSearch, 'order'> {
 
 export type GroupInvitationPolicy = 'friends' | 'relationships' | 'nobody';
 
+export type InvitationProgress = 'sending' | 'sent';
+
 export type GroupNews =
   | 'invited'
   | 'invitationSent'

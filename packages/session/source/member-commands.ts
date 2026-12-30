@@ -70,6 +70,7 @@ export class MemberCommands {
   };
 
   readonly inviteFriend = (groupId: number, accountId: number): void => {
+    this.#openGroup.followInvitation(groupId, accountId, 'sending');
     this.#send(encodeInviteFriendToGroup({ groupId, accountId }));
   };
 

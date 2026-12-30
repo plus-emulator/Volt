@@ -1,14 +1,15 @@
 @layer components {
   .groups {
     --groups-heading-text: #eaf4f5;
-    --groups-edge: #808080;
-    --groups-hint: #77776f;
     --groups-list: #d6d7ce;
     --groups-row: #fff;
-    --groups-badge: #efefe7;
     --groups-name: #24251f;
     --groups-note: #696a60;
-    --groups-role: #e1edf1;
+    --groups-role: #efefe8;
+    --groups-owner: #fff2cc;
+    --groups-administrator: #e2ecf8;
+    --groups-member: #e3eddb;
+    --groups-invited: #ffedd3;
     --groups-role-text: #46565b;
     --groups-description: #51524a;
     --groups-line: #dedfd7;
@@ -16,7 +17,12 @@
     --groups-link: #267b91;
     --groups-status: #64665a;
     --groups-page: #626457;
+    --groups-accept: #478c27;
     --groups-reject: #d94036;
+    --art-button-off: var(--art-group-button-off);
+    --button-off-fill: none;
+    --button-off-text: rgb(0 0 0 / 50%);
+    --button-off-opacity: 1;
 
     position: relative;
     box-sizing: border-box;
@@ -42,9 +48,16 @@
     block-size: 5.3125rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
-    background-image: var(--icon-group-list-pattern);
     color: var(--groups-heading-text);
     text-align: center;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      background: var(--icon-group-list-pattern);
+      opacity: 0.4;
+      content: "";
+    }
   }
 
   .title,
@@ -55,7 +68,7 @@
   }
 
   .title {
-    inset-block-start: 1.0625rem;
+    inset-block-start: 1.125rem;
     color: var(--color-text-on-dark);
     font-size: 1rem;
     line-height: 1.3125rem;
@@ -87,28 +100,9 @@
   .search {
     position: absolute;
     inset: 0 0 auto;
-    display: flex;
-    align-items: start;
-    gap: 0.4375rem;
-    box-sizing: border-box;
-    block-size: 1.8125rem;
-    padding: 0.375rem 0 0 0.4375rem;
-    border: 0.0625rem solid var(--groups-edge);
-    border-radius: 0.25rem;
-    box-shadow: 0 0.0625rem 0 var(--groups-row);
 
-    & > input {
-      flex: none;
-      inline-size: 28.375rem;
-      block-size: 1.25rem;
-      min-block-size: 0;
-      margin-block-start: -0.125rem;
-      border: none;
-      background: none;
-    }
-
-    & > input::placeholder {
-      color: var(--groups-hint);
+    &:has(+ .rejectAll) {
+      inset-inline-end: 6.625rem;
     }
   }
 
@@ -116,6 +110,7 @@
     --art-button: var(--art-group-reject-button);
     --art-button-hovered: var(--art-group-reject-button-hovered);
     --art-button-pressed: var(--art-group-reject-button-pressed);
+    --art-button-off: var(--art-group-reject-button-off);
 
     position: absolute;
     inset-block-start: 0;
@@ -130,6 +125,8 @@
   }
 
   .rows {
+    --box-fill: var(--groups-list);
+
     position: absolute;
     inset-block-start: 2.375rem;
     inset-inline: 0;
@@ -139,25 +136,21 @@
     block-size: 26.1875rem;
     margin: 0;
     padding: 0.4375rem;
-    border-radius: 0.1875rem;
-    background: var(--groups-list);
-    overflow-y: auto;
-    scrollbar-gutter: stable;
+    overflow: hidden auto;
     list-style: none;
   }
 
   .row {
+    --box-fill: var(--groups-row);
+
     position: relative;
-    inline-size: 29.625rem;
+    min-inline-size: 29.625rem;
     block-size: 7.6875rem;
-    border-radius: 0.1875rem;
-    background: var(--groups-row);
 
     &::after {
       position: absolute;
       inset-block-start: 5.5625rem;
-      inset-inline-start: 0.5625rem;
-      inline-size: 28.5rem;
+      inset-inline: 0.5625rem;
       block-size: 0.0625rem;
       background: var(--groups-line);
       content: "";
@@ -180,16 +173,18 @@
     inset-inline-start: 0;
     display: grid;
     place-items: center;
+    box-sizing: border-box;
     inline-size: 3.125rem;
     block-size: 3.125rem;
-    border-radius: 0.1875rem;
-    background: var(--groups-badge);
+    padding: 0 0.0625rem 0.0625rem 0;
+    border: 0 solid;
+    border-image: var(--art-conversation-face);
   }
 
   .name,
   .members {
     position: absolute;
-    inset-inline-start: 3.8125rem;
+    inset-inline-start: 3.9375rem;
     overflow: hidden;
     line-height: 1.125rem;
     text-overflow: ellipsis;
@@ -209,22 +204,38 @@
   }
 
   .role {
+    --box-fill: var(--groups-role);
+
     position: absolute;
     inset-block-start: 0.5rem;
-    inset-inline-start: 21.875rem;
+    inset-inline-end: 0.75rem;
     inline-size: 7rem;
     block-size: 1.25rem;
-    border-radius: 0.1875rem;
-    background: var(--groups-role);
     color: var(--groups-role-text);
     line-height: 1.25rem;
     text-align: center;
+
+    &[data-role="owner"] {
+      --box-fill: var(--groups-owner);
+    }
+
+    &[data-role="administrator"] {
+      --box-fill: var(--groups-administrator);
+    }
+
+    &[data-role="member"] {
+      --box-fill: var(--groups-member);
+    }
+
+    &[data-role="invited"] {
+      --box-fill: var(--groups-invited);
+    }
   }
 
   .description {
     position: absolute;
     inset-block-start: 4rem;
-    inset-inline-start: 0.875rem;
+    inset-inline-start: 1rem;
     max-inline-size: 26.875rem;
     margin: 0;
     overflow: hidden;
@@ -237,22 +248,28 @@
   .byline {
     position: absolute;
     inset-block-start: 6rem;
-    inset-inline-start: 10.875rem;
-    max-inline-size: 10rem;
+    inset-inline-start: 11rem;
+    max-inline-size: 9.875rem;
     overflow: hidden;
     color: var(--groups-metadata);
     line-height: 1.1875rem;
     white-space: nowrap;
+
+    .answers ~ & {
+      inset-inline-start: 8.875rem;
+      max-inline-size: 12.25rem;
+      color: var(--groups-page);
+      font-size: 0.6875rem;
+    }
   }
 
   .homeRoom {
     position: absolute;
     inset-block-start: 5.875rem;
-    inset-inline-start: 0.625rem;
+    inset-inline-start: 0.75rem;
 
     & > button {
       min-block-size: 1.375rem;
-      padding-block-start: 0.125rem;
       color: var(--groups-link);
       font-weight: normal;
       line-height: 1.1875rem;
@@ -262,34 +279,22 @@
   .details {
     position: absolute;
     inset-block-start: 5.8125rem;
-    inset-inline-start: 21.75rem;
+    inset-inline-end: 0.625rem;
 
     & > button {
       inline-size: 7.25rem;
       block-size: 1.5625rem;
       min-block-size: 0;
+      padding-block-end: 0.1875rem;
     }
   }
 
   .paging {
+    --turner-button-width: 5.6875rem;
+
     position: absolute;
     inset-block-start: 29.125rem;
     inset-inline: 0;
-    display: grid;
-    grid-template-columns: 5.6875rem minmax(0, 1fr) 5.6875rem;
-    gap: 0.4375rem;
-    block-size: 1.875rem;
-
-    & > button {
-      block-size: 1.6875rem;
-      min-block-size: 0;
-    }
-  }
-
-  .pageNumber {
-    padding-block-start: 0.375rem;
-    color: var(--groups-page);
-    text-align: center;
   }
 
   .answers {
@@ -307,7 +312,16 @@
       font-weight: normal;
     }
 
-    & > button + button {
+    & > button:first-child {
+      --art-button: var(--art-group-visit-button);
+      --art-button-hovered: var(--art-group-visit-button-hovered);
+      --art-button-pressed: var(--art-group-visit-button-pressed);
+
+      background: var(--groups-accept);
+      color: var(--color-text-on-dark);
+    }
+
+    & > button:last-child {
       inline-size: 3.4375rem;
     }
   }
@@ -378,32 +392,27 @@
       inset: auto;
     }
 
-    .search > input {
-      flex: 1;
-      inline-size: auto;
-    }
-
     .rows {
       block-size: auto;
       min-block-size: 8rem;
     }
 
     .row {
-      inline-size: auto;
       min-inline-size: 0;
       overflow: hidden;
     }
 
+    .open {
+      inline-size: calc(100% - 1rem);
+    }
+
+    .name,
+    .members {
+      max-inline-size: calc(100% - 11.4375rem);
+    }
+
     .description {
       max-inline-size: calc(100% - 1.75rem);
-    }
-
-    .role {
-      inset-inline: auto 0.5rem;
-    }
-
-    .details {
-      inset-inline: auto 0.5rem;
     }
 
     .status {
@@ -428,17 +437,6 @@
       content: "";
     }
 
-    .search {
-      align-items: center;
-      block-size: calc(var(--size-control) + 0.125rem);
-      padding-block-start: 0;
-
-      & > input {
-        block-size: 100%;
-        margin-block-start: 0;
-      }
-    }
-
     .row {
       block-size: 8.875rem;
     }
@@ -446,13 +444,8 @@
     .answers > button,
     .details > button,
     .homeRoom > button,
-    .paging > button,
     .rejectAll > button {
       block-size: var(--size-control);
-    }
-
-    .paging {
-      block-size: auto;
     }
   }
 }

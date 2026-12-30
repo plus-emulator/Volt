@@ -1,19 +1,20 @@
 import { createMemo, createSignal, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
+import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
 import { findFriends, sortFriends } from '../friends-panel/arrange-friends.ts';
+import { GroupPageTurner } from '../group-page-turner/group-page-turner.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PlayerFace } from '../player-face/player-face.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import { TextField } from '../text-field/text-field.tsx';
+import { SearchBox } from '../search-box/search-box.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
+import { InvitedFriendRow } from './invited-friend-row.tsx';
 import type { TextReader } from '../window-texts.tsx';
 
 const ROW_HEIGHT = 54;
 const LONGEST_NAME = 25;
+const PAGE_SIZE = 50;
 
 interface FriendInviterProps extends GroupPanelProps {
   readonly word: TextReader;
@@ -25,42 +26,47 @@ const INVITER_RULES: WindowRules = { size: [370, 437], place: 'center', margins:
 export const FriendInviter = (props: FriendInviterProps) => {
   const friendsById = followSource(props.friends, (source) => source.friendsById);
   const [searchText, setSearchText] = createSignal('');
+  const [wantedPage, setWantedPage] = createSignal(0);
   const friends = createMemo(() => findFriends(sortFriends(friendsById()), searchText()));
+  const pageCount = () => Math.max(1, Math.ceil(friends().length / PAGE_SIZE));
+  const pageNumber = () => Math.min(wantedPage(), pageCount() - 1);
+  const shownFriends = createMemo(() => friends().slice(pageNumber() * PAGE_SIZE, (pageNumber() + 1) * PAGE_SIZE));
+  const search = (text: string): void => {
+    setSearchText(text);
+    setWantedPage(0);
+  };
   return (
     <Panel title={props.word('groups.invite_friends.title')} rules={INVITER_RULES} onClose={() => props.onClose()}>
       <div class={styles['inviter']}>
         <strong class={styles['name']}>{props.details.name}</strong>
         <div class={styles['search']}>
-          <ArtIcon name="group-search" title="" />
-          <TextField
-            type="search"
-            label={props.word('groups.invite_friends.search')}
-            longestText={LONGEST_NAME}
-            onInput={setSearchText}
-          />
+          <SearchBox label={props.word('groups.invite_friends.search')} longestText={LONGEST_NAME} onInput={search} />
         </div>
-        <div class={styles['list']}>
+        <div class={[etchedStyles['box'], styles['list']]}>
           <Show
             when={friends().length > 0}
             fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty')}</p>}
           >
-            <VirtualGrid entries={friends()} cellHeight={ROW_HEIGHT}>
+            <VirtualGrid entries={shownFriends()} cellHeight={ROW_HEIGHT}>
               {(friend) => (
-                <div class={styles['row']}>
-                  <span class={styles['face']}>
-                    <PlayerFace figure={friend().figure} />
-                  </span>
-                  <span class={styles['friend']}>{friend().name}</span>
-                  <PushButton
-                    label={`Invite ${friend().name}`}
-                    onPress={() => props.controls.members.inviteFriend(props.details.id, friend().id)}
-                  >
-                    {props.word('groups.invite_friends.invite')}
-                  </PushButton>
-                </div>
+                <InvitedFriendRow
+                  friend={friend()}
+                  groupId={props.details.id}
+                  controls={props.controls}
+                  word={props.word}
+                />
               )}
             </VirtualGrid>
           </Show>
+        </div>
+        <div class={styles['paging']}>
+          <GroupPageTurner
+            pageNumber={pageNumber()}
+            pageCount={pageCount()}
+            text={props.word('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
+            word={props.word}
+            onTurn={setWantedPage}
+          />
         </div>
       </div>
     </Panel>

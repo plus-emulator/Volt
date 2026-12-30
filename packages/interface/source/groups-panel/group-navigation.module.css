@@ -1,22 +1,22 @@
 @layer components {
   .title {
     block-size: 1.25rem;
-    margin: 0 0 0.0625rem 0.1875rem;
+    margin: 0 0 0.0625rem 0.3125rem;
     color: var(--navigation-heading);
     font-size: 0.75rem;
-    line-height: 1.25rem;
+    line-height: 1.125rem;
   }
 
   .choice {
+    --box-fill: var(--navigation-choice);
+
     position: relative;
     display: flex;
     align-items: center;
     box-sizing: border-box;
     inline-size: 9.625rem;
     block-size: 2.4375rem;
-    padding: 0 0 0 0.4375rem;
-    border-radius: 0.1875rem;
-    background: var(--navigation-choice);
+    padding: 0 0 0.0625rem 0.4375rem;
     color: var(--navigation-text);
     font-size: 0.75rem;
     text-align: start;
@@ -28,10 +28,16 @@
       inline-size: 1.25rem;
       block-size: 1.25rem;
       object-fit: none;
+      object-position: 0 0;
+    }
+
+    &:hover {
+      --box-fill: var(--navigation-hovered);
     }
 
     &[aria-pressed="true"] {
-      background: var(--navigation-chosen);
+      --box-fill: var(--navigation-chosen);
+
       color: var(--color-text-on-dark);
       font-weight: bold;
     }
@@ -39,20 +45,20 @@
 
   .label {
     inline-size: 6.9375rem;
-    margin-inline-start: 0.4375rem;
-    line-height: 1.125rem;
+    margin-inline-start: 0.5625rem;
+    line-height: 0.875rem;
   }
 
   .count {
+    --box-fill: var(--navigation-count);
+
     position: absolute;
     inset-block-start: 0.625rem;
     inset-inline-start: 7.875rem;
     box-sizing: border-box;
     min-inline-size: 1.3125rem;
     block-size: 1.25rem;
-    padding: 0.0625rem 0.25rem 0;
-    border-radius: 0.1875rem;
-    background: var(--navigation-count);
+    padding: 0.0625rem 0.375rem 0;
     color: var(--color-text-on-dark);
     font-weight: bold;
     line-height: 1.0625rem;
@@ -63,14 +69,14 @@
     --navigation-line: #c3c5ba;
     --navigation-heading: #55564c;
     --navigation-choice: #f6f6f0;
+    --navigation-hovered: #dce9ed;
     --navigation-chosen: #377f99;
     --navigation-text: #45463e;
     --navigation-count: #c44a32;
+    --box-fill: var(--navigation-well);
 
     position: relative;
     box-sizing: border-box;
-    border-radius: 0.1875rem;
-    background: var(--navigation-well);
 
     & > .choice {
       position: absolute;

@@ -32,8 +32,10 @@
     }
 
     &:disabled {
-      border-image: var(--art-button);
-      opacity: 0.5;
+      border-image: var(--art-button-off, var(--art-button));
+      background: var(--button-off-fill, var(--color-field));
+      color: var(--button-off-text, var(--color-text-on-field));
+      opacity: var(--button-off-opacity, 0.5);
       cursor: default;
     }
 

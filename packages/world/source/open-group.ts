@@ -1,4 +1,11 @@
-import type { GroupDetails, GroupManagement, MemberPage, MemberRemoval, WantedMembers } from './group.ts';
+import type {
+  GroupDetails,
+  GroupManagement,
+  InvitationProgress,
+  MemberPage,
+  MemberRemoval,
+  WantedMembers,
+} from './group.ts';
 import { Subscribable } from './subscribable.ts';
 
 export class OpenGroup extends Subscribable {
@@ -8,6 +15,7 @@ export class OpenGroup extends Subscribable {
   #removal: MemberRemoval | undefined;
   #wantedMembers: WantedMembers | undefined;
   #foundedId: number | undefined;
+  readonly #invitationProgress = new Map<number, InvitationProgress>();
   #clubNeed: 'join' | 'manage' | undefined;
 
   get details(): GroupDetails | undefined {
@@ -35,7 +43,10 @@ export class OpenGroup extends Subscribable {
   }
 
   open(details: GroupDetails): void {
-    if (details.id !== this.#details?.id) this.#removal = undefined;
+    if (details.id !== this.#details?.id) {
+      this.#removal = undefined;
+      this.#invitationProgress.clear();
+    }
     this.#details = details;
     this.announce();
   }
@@ -88,7 +99,18 @@ export class OpenGroup extends Subscribable {
     this.announce();
   };
 
+  readonly findInvitationProgress = (accountId: number): InvitationProgress | undefined =>
+    this.#invitationProgress.get(accountId);
+
+  followInvitation(groupId: number, accountId: number, progress: InvitationProgress | undefined): void {
+    if (groupId !== this.#details?.id) return;
+    if (progress) this.#invitationProgress.set(accountId, progress);
+    else this.#invitationProgress.delete(accountId);
+    this.announce();
+  }
+
   readonly close = (): void => {
+    this.#invitationProgress.clear();
     this.#details = undefined;
     this.#management = undefined;
     this.#memberPage = undefined;

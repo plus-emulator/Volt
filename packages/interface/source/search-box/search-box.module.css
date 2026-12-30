@@ -1,0 +1,57 @@
+@layer components {
+  .box {
+    --search-hint: #77776f;
+
+    position: relative;
+    display: flex;
+    align-items: start;
+    gap: 0.4375rem;
+    box-sizing: border-box;
+    block-size: 1.8125rem;
+    padding: 0.4375rem 0 0 0.5rem;
+    border: 0 solid;
+    border-image: var(--art-conversation-field);
+    background: var(--color-field-hovered) padding-box;
+    image-rendering: pixelated;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      border: 0 solid;
+      border-image: var(--art-conversation-edge);
+      pointer-events: none;
+      content: "";
+    }
+
+    & > input {
+      flex: 1;
+      block-size: 1.25rem;
+      min-block-size: 0;
+      margin-block-start: -0.1875rem;
+      margin-inline-end: 0.5625rem;
+      padding: 0 0.125rem;
+      border: none;
+      background: none;
+      font-size: 0.75rem;
+    }
+
+    & > input::placeholder {
+      color: var(--search-hint);
+      opacity: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .box {
+      align-items: center;
+      block-size: var(--size-control);
+      padding-block-start: 0;
+
+      & > input {
+        block-size: 100%;
+        margin-block-start: 0;
+        font-size: 1rem;
+      }
+    }
+  }
+}

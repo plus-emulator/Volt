@@ -1,6 +1,7 @@
 import type { GroupRole, ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import etchedStyles from '../etched-box/etched-box.module.css';
 import type { GroupControls } from '../group-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { TextReader } from '../window-texts.tsx';
@@ -16,6 +17,7 @@ interface GroupRowProps {
 }
 
 const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
+  invited: 'groups.role.invited',
   member: 'groups.role.1',
   administrator: 'groups.role.2',
   owner: 'groups.role.3',
@@ -23,7 +25,7 @@ const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
 
 export const GroupRow = (props: GroupRowProps) => {
   const isInvitation = () => props.group.invitationId > 0;
-  const roleKey = () => (isInvitation() ? 'groups.role.invited' : ROLE_KEYS[props.group.role]);
+  const role = (): GroupRole => (isInvitation() ? 'invited' : props.group.role);
   const describeInviter = (): string => {
     if (props.group.inviterId === 0) return props.word('groups.invitation.by_wired');
     return props.group.inviterName
@@ -35,7 +37,7 @@ export const GroupRow = (props: GroupRowProps) => {
     return props.group.creationDate ? props.word('groups.created', { date: props.group.creationDate }) : '';
   };
   return (
-    <li class={styles['row']}>
+    <li class={[etchedStyles['box'], styles['row']]}>
       <button
         class={styles['open']}
         type="button"
@@ -48,15 +50,21 @@ export const GroupRow = (props: GroupRowProps) => {
         <b class={styles['name']}>{props.group.name}</b>
         <span class={styles['members']}>{props.word('groups.members', { count: props.group.memberCount })}</span>
       </button>
-      <Show when={roleKey()}>{(key) => <span class={styles['role']}>{props.word(key())}</span>}</Show>
+      <Show when={ROLE_KEYS[role()]}>
+        {(key) => (
+          <span class={[etchedStyles['box'], styles['role']]} data-role={role()}>
+            {props.word(key())}
+          </span>
+        )}
+      </Show>
       <p class={styles['description']}>{props.group.description}</p>
-      <Show when={byline()}>{(text) => <span class={styles['byline']}>{text()}</span>}</Show>
       <GroupRowActions
         group={props.group}
         controls={props.controls}
         word={props.word}
         onEnterRoom={props.onEnterRoom}
       />
+      <Show when={byline()}>{(text) => <span class={styles['byline']}>{text()}</span>}</Show>
       <span class={styles['details']}>
         <PushButton onPress={() => props.controls.commands.open(props.group.id)}>
           {props.word('groups.details')}

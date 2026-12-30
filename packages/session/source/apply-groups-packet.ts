@@ -18,6 +18,7 @@ export interface GroupsWorld {
 }
 
 const SUCCEEDED = 0;
+const ALREADY_INVITED = 12;
 const CLUB_NEEDED_TO_JOIN = 4;
 const CLUB_NEEDED_TO_MANAGE = 2;
 
@@ -65,8 +66,11 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
     if (invitationCount !== undefined) world.groups.countInvitations(invitationCount);
     if (result !== SUCCEEDED) announce(world, ANSWER_REFUSALS[result]);
   },
-  groupInvitationSent: (world, { result }) =>
-    announce(world, result === SUCCEEDED ? 'invitationSent' : INVITATION_REFUSALS[result]),
+  groupInvitationSent: (world, { accountId, groupId, result }) => {
+    const isWaiting = result === SUCCEEDED || result === ALREADY_INVITED;
+    world.openGroup.followInvitation(groupId, accountId, isWaiting ? 'sent' : undefined);
+    announce(world, result === SUCCEEDED ? 'invitationSent' : INVITATION_REFUSALS[result]);
+  },
   groupInvitationPolicyShown: ({ groups }, { policy }) =>
     groups.chooseInvitationPolicy(GROUP_INVITATION_POLICIES[policy] ?? 'friends'),
 });

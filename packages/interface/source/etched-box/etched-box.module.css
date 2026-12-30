@@ -1,0 +1,13 @@
+@layer components {
+  .box {
+    --box-paint: linear-gradient(var(--box-fill));
+
+    border: 0 solid;
+    border-image: var(--art-etched-box);
+    background:
+      var(--box-paint) 0.125rem 0 / calc(100% - 0.3125rem) calc(100% - 0.0625rem) no-repeat,
+      var(--box-paint) 0.0625rem 0.0625rem / calc(100% - 0.1875rem) calc(100% - 0.1875rem) no-repeat,
+      var(--box-paint) 0 0.125rem / calc(100% - 0.0625rem) calc(100% - 0.3125rem) no-repeat;
+    image-rendering: pixelated;
+  }
+}

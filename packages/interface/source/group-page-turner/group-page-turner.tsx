@@ -1,23 +1,21 @@
-import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './groups-panel.module.css';
+import type { TextReader } from '../window-texts.tsx';
+import styles from './group-page-turner.module.css';
 
-interface GroupPagingProps {
+interface GroupPageTurnerProps {
   readonly pageNumber: number;
   readonly pageCount: number;
-  readonly groupCount: number;
+  readonly text: string;
   readonly word: TextReader;
   readonly onTurn: (pageNumber: number) => void;
 }
 
-export const GroupPaging = (props: GroupPagingProps) => (
-  <div class={styles['paging']}>
+export const GroupPageTurner = (props: GroupPageTurnerProps) => (
+  <div class={styles['turner']}>
     <PushButton isDisabled={props.pageNumber === 0} onPress={() => props.onTurn(props.pageNumber - 1)}>
       {props.word('groups.previous')}
     </PushButton>
-    <span class={styles['pageNumber']}>
-      {props.word('groups.page', { page: props.pageNumber + 1, pages: props.pageCount, total: props.groupCount })}
-    </span>
+    <span class={styles['text']}>{props.text}</span>
     <PushButton isDisabled={props.pageNumber + 1 >= props.pageCount} onPress={() => props.onTurn(props.pageNumber + 1)}>
       {props.word('groups.next')}
     </PushButton>
