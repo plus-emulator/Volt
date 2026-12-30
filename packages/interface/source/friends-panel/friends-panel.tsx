@@ -28,7 +28,7 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
   return (
-    <Panel title="Friends" onClose={props.onClose}>
+    <Panel title="Friends" frame="blue" onClose={props.onClose}>
       <TipFrame>
         <FoldingSection
           name="friends"
