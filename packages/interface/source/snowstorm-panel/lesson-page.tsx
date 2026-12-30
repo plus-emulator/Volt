@@ -1,4 +1,5 @@
-import { createSignal } from 'solid-js';
+import { createSignal, Show, untrack } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './lesson-page.module.css';
@@ -50,22 +51,32 @@ const LESSONS: readonly Lesson[] = [
   },
 ];
 
+const LessonFilm = (props: { readonly lesson: Lesson }) => {
+  const { artName, frameCount, height, width } = untrack(() => props.lesson);
+  loadPanelArt(`snowstorm-${artName}`);
+  return (
+    <div
+      class={styles['film']}
+      style={{
+        '--film': `var(--icon-lesson-${artName})`,
+        '--frame-count': String(frameCount),
+        '--film-length': `${frameCount * -height}px`,
+        'inline-size': `${width}px`,
+        'block-size': `${height}px`,
+      }}
+    />
+  );
+};
+
 export const LessonPage = (props: { readonly onReturn: () => void }) => {
   const [lessonNumber, setLessonNumber] = createSignal(0);
   const lesson = () => LESSONS[lessonNumber()] ?? WALKING;
   return (
     <>
       <div class={styles['stage']}>
-        <div
-          class={styles['film']}
-          style={{
-            '--film': `var(--icon-lesson-${lesson().artName})`,
-            '--frame-count': String(lesson().frameCount),
-            '--film-length': `${lesson().frameCount * -lesson().height}px`,
-            'inline-size': `${lesson().width}px`,
-            'block-size': `${lesson().height}px`,
-          }}
-        />
+        <Show when={lesson()} keyed>
+          {(shown) => <LessonFilm lesson={shown} />}
+        </Show>
       </div>
       <p class={styles['text']}>{lesson().text}</p>
       <PageTurner pageNumber={lessonNumber()} pageCount={LESSONS.length} onTurn={setLessonNumber} />

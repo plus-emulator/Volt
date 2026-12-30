@@ -15,7 +15,7 @@ interface ArenaScreenProps {
 
 export const ArenaScreen = (props: ArenaScreenProps) => {
   const { commands, openArena, snowstorm } = props.controls;
-  loadPanelArt('snowstorm');
+  loadPanelArt('snowstorm', 'snowstorm-arena');
   const [stage, setStage] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [arena, setArena] = createSignal<Arena>();
   const opened = followSource(snowstorm, (source) => source.arena);

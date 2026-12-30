@@ -5,6 +5,8 @@ import { encodeBundle } from './encode-bundle.ts';
 import { type Images, openImages } from './open-images.ts';
 import { readPng } from './read-png.ts';
 import {
+  ARENA_ICONS,
+  LOBBY_ICONS,
   SNOWBALL_BUNDLE,
   SNOWBALL_FRAMES,
   SNOWBALL_NAME,
@@ -23,13 +25,16 @@ const describeIcon = (name: string, png: Buffer): string => `--icon-${name}:${wr
 const stackFrames = (images: Images, names: readonly string[]) =>
   stackPictures(new Map(names.map((name) => [name, readPng(images(name))])));
 
-const describeIcons = (images: Images): readonly string[] => {
-  const icons = Object.entries(SNOWSTORM_ICONS).map(([name, image]) => describeIcon(name, stripPng(images(image))));
-  const lessons = Object.entries(SNOWSTORM_LESSONS).map(([name, frames]) =>
-    describeIcon(name, writePng(stackFrames(images, frames).picture)),
+const describeIcons = (images: Images, icons: Readonly<Record<string, string>>): readonly string[] =>
+  Object.entries(icons).map(([name, image]) => describeIcon(name, stripPng(images(image))));
+
+const describeLessons = (images: Images): Readonly<Record<string, readonly string[]>> =>
+  Object.fromEntries(
+    Object.entries(SNOWSTORM_LESSONS).map(([name, frames]) => [
+      `snowstorm-${name}.css`,
+      [describeIcon(`lesson-${name}`, writePng(stackFrames(images, frames).picture))],
+    ]),
   );
-  return [...icons, ...lessons];
-};
 
 const packSnowball = (images: Images): Promise<Buffer> => {
   const { frames, picture } = stackFrames(images, SNOWBALL_FRAMES);
@@ -47,8 +52,14 @@ const [gameImages, arenaImages] = await Promise.all([
 ]);
 await Promise.all(['packed', 'furniture'].map((folder) => mkdir(join(assetFolder, folder), { recursive: true })));
 const snowball = await packSnowball(arenaImages);
+const artByFile = {
+  'snowstorm.css': describeIcons(gameImages, SNOWSTORM_ICONS),
+  'snowstorm-lobby.css': describeIcons(gameImages, LOBBY_ICONS),
+  'snowstorm-arena.css': describeIcons(gameImages, ARENA_ICONS),
+  ...describeLessons(gameImages),
+};
 await Promise.all([
-  writeArt(join(assetFolder, 'packed', 'snowstorm.css'), describeIcons(gameImages)),
+  ...Object.entries(artByFile).map(([fileName, art]) => writeArt(join(assetFolder, 'packed', fileName), art)),
   writeFile(join(assetFolder, 'furniture', `${SNOWBALL_NAME}.volt`), snowball),
 ]);
-console.log(`Packed ${Object.keys(SNOWSTORM_ICONS).length} icons and the snowball`);
+console.log(`Packed ${Object.keys(artByFile).length} stylesheets of SnowStorm art and the snowball`);

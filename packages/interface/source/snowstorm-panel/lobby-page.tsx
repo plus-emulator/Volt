@@ -2,6 +2,7 @@ import type { SnowstormLobby } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TeamPlace } from '../team-place/team-place.tsx';
 import styles from './lobby-page.module.css';
@@ -20,6 +21,7 @@ const describeWaiting = ({ queuePosition }: SnowstormLobby, secondsLeft: number)
 const TEAMS = [1, 2];
 
 export const LobbyPage = (props: LobbyPageProps) => {
+  loadPanelArt('snowstorm-lobby');
   const secondsLeft = createCountdown(() => props.lobby.startsAt);
   const listPlaces = (team: number) => {
     const members = props.lobby.players.filter((player) => player.team === team);

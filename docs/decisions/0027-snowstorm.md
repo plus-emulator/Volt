@@ -34,6 +34,6 @@ A turn arrives as one packet with three subturns. The match moves on at once, so
 
 PlusEMU keeps a player in the room during a match. The client leaves the room itself, because two running rooms would cost twice, and enters it again afterwards.
 
-## The art is a lazy stylesheet
+## The art is several lazy stylesheets
 
-`pnpm pack:snowstorm` writes `snowstorm.css` with the art of the panels, and the snowball as furniture. The stylesheet is about 200 KB, so the client adds it when the game centre or an arena opens. The first room loads only the toolbar icon.
+`pnpm pack:snowstorm` writes the art of the panels, and the snowball as furniture. `snowstorm.css` holds the art of the start page. `snowstorm-lobby.css` and `snowstorm-arena.css` hold what only the lobby and the arena show, and each lesson has a stylesheet, such as `snowstorm-walking.css`. Each loads with its page. The first room loads only the toolbar icon.

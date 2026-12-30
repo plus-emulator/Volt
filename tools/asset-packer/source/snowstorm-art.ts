@@ -1,11 +1,10 @@
 import type { JsonObject } from './read-json.ts';
 
-export const SNOWSTORM_ICONS: Readonly<Record<string, string>> = {
+type SnowstormIcons = Readonly<Record<string, string>>;
+
+export const SNOWSTORM_ICONS: SnowstormIcons = {
   'snowstorm-sky': 'quick_play_background',
   'snowstorm-teaser': 'quick_play_teaser',
-  'arena-8': 'arena_8_preview',
-  'arena-9': 'arena_9_preview',
-  'arena-11': 'arena_11_preview',
   'matches-10': 'btn_more_games_10',
   'matches-100': 'btn_more_games_100',
   'matches-300': 'btn_more_games_300',
@@ -16,6 +15,15 @@ export const SNOWSTORM_ICONS: Readonly<Record<string, string>> = {
   'place-red': 'red_square',
   'place-ready': 'green_square',
   'place-empty': 'gray_square',
+};
+
+export const LOBBY_ICONS: SnowstormIcons = {
+  'arena-8': 'arena_8_preview',
+  'arena-9': 'arena_9_preview',
+  'arena-11': 'arena_11_preview',
+};
+
+export const ARENA_ICONS: SnowstormIcons = {
   snowball: 'ui_ball',
   'snowball-rack': 'ui_ball_indicator_bg',
   'make-snowball': 'ui_make_balls_up',
@@ -38,11 +46,11 @@ const listFrames = (name: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_frame, position) => `${name}_${position + 1}`);
 
 export const SNOWSTORM_LESSONS: Readonly<Record<string, readonly string[]>> = {
-  'lesson-walking': listFrames('move', 4),
-  'lesson-throwing': listFrames('throw_1', 4),
-  'lesson-aiming': listFrames('throw_2', 5),
-  'lesson-lobbing': listFrames('throw_3', 5),
-  'lesson-making': listFrames('balls', 5),
+  walking: listFrames('move', 4),
+  throwing: listFrames('throw_1', 4),
+  aiming: listFrames('throw_2', 5),
+  lobbing: listFrames('throw_3', 5),
+  making: listFrames('balls', 5),
 };
 
 export const SNOWBALL_NAME = 'snst_snowball';
