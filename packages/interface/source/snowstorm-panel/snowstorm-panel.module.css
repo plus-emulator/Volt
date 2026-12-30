@@ -93,7 +93,7 @@
     inline-size: 25.4375rem;
     block-size: 8.125rem;
     margin-block-start: 10rem;
-    background: var(--icon-snowstorm-teaser) center / 25.4375rem 8.125rem no-repeat;
+    background: var(--icon-snowstorm-teaser) 0 0 no-repeat;
 
     @media (height < 30rem) {
       display: none;
