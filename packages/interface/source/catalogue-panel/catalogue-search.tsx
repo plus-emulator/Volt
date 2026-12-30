@@ -23,7 +23,7 @@ interface SearchHeaderProps {
   readonly locateImage: (path: string) => string;
 }
 
-export const SearchHeader = (props: SearchHeaderProps) => (
+const SearchHeader = (props: SearchHeaderProps) => (
   <header class={headerStyles['header']}>
     <img class={headerStyles['backdrop']} src={props.locateImage('catalogue/catalog_header_roombuilder.gif')} alt="" />
     <span class={headerStyles['icon']} />
@@ -75,7 +75,7 @@ const SearchedPreview = (props: {
   );
 };
 
-export const SearchResults = (props: SearchResultsProps) => {
+const SearchResults = (props: SearchResultsProps) => {
   const [chosen, setChosen] = createSignal<SearchedOffer>();
   const foundOffer = followSource(props.controls.catalogue, (catalogue) => catalogue.foundOffer);
   const shownOffer = () => {
