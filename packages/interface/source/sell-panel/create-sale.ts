@@ -11,18 +11,19 @@ interface SaleOptions {
   readonly rules: MarketplaceRules;
   readonly controls: MarketplaceControls;
   readonly readText: TextReader;
-  readonly onClose: () => void;
 }
 
 export interface Sale {
   readonly confirmation: Confirmation;
-  readonly notice: Accessor<string>;
-  readonly canStart: Accessor<boolean>;
+  readonly refusal: Accessor<string>;
+  readonly isAccepted: Accessor<boolean>;
+  readonly hasAnswer: Accessor<boolean>;
+  readonly isPriceAllowed: Accessor<boolean>;
   readonly price: Accessor<number>;
-  readonly setPrice: (price: number) => void;
+  readonly setPrice: (price: number) => number;
   readonly proceeds: Accessor<number>;
   readonly amount: Accessor<number>;
-  readonly setAmount: (amount: number) => void;
+  readonly setAmount: (amount: number) => number;
   readonly mostAmount: number;
   readonly sell: () => void;
 }
@@ -34,37 +35,43 @@ const SELLING_KEYS = {
   forbidden: 'inventory.marketplace.no_trading_privilege.info',
 } as const satisfies Record<SellingRefusal, string>;
 
-export const createSale = ({ controls, onClose, readText, rules, stack }: SaleOptions): Sale => {
+export const createSale = ({ controls, readText, rules, stack }: SaleOptions): Sale => {
   const { commands, marketplace } = controls;
   const { furniture, top } = stack;
   const confirmation = createConfirmation(SILENCE_NOTICE);
-  const [price, setPrice] = createSignal(rules.lowestPrice);
+  const [price, setPrice] = createSignal(0);
   const [amount, setAmount] = createSignal(1);
-  const refusal = followSource(marketplace, ({ sellingRefusal }) => sellingRefusal);
-  const proceeds = () => price() - findMarketFee(rules, price());
+  const [isAccepted, setIsAccepted] = createSignal(false);
+  const sellingRefusal = followSource(marketplace, (source) => source.sellingRefusal);
+  const mostAmount = Math.min(MOST_PER_MARKET_OFFER, furniture.length);
+  let isSent = false;
 
   onSettled(commands.checkSelling);
   onCleanup(
     marketplace.subscribe((change) => {
-      if (change.kind !== 'offerPlaced') return;
-      confirmation.settle(REFUSAL_NOTICE);
-      if (change.isAccepted) onClose();
+      if (change.kind !== 'offerPlaced' || confirmation.stage() !== 'waiting') return;
+      setIsAccepted(change.isAccepted);
+      confirmation.settle(change.isAccepted ? '' : REFUSAL_NOTICE);
     }),
   );
   return {
     confirmation,
-    notice: () => {
-      const refused = refusal();
-      return refused ? readText(SELLING_KEYS[refused]) : confirmation.notice();
+    refusal: () => {
+      const refused = sellingRefusal();
+      return refused ? readText(SELLING_KEYS[refused]) : '';
     },
-    canStart: () => refusal() === undefined && proceeds() >= 0,
+    isAccepted,
+    hasAnswer: () => isAccepted() || confirmation.notice() !== '',
+    isPriceAllowed: () => price() >= rules.lowestPrice && sellingRefusal() === undefined,
     price,
-    setPrice,
-    proceeds,
+    setPrice: (wanted) => setPrice(Math.min(rules.highestPrice, wanted)),
+    proceeds: () => price() - findMarketFee(rules, price()),
     amount,
-    setAmount,
-    mostAmount: Math.min(MOST_PER_MARKET_OFFER, furniture.length),
+    setAmount: (wanted) => setAmount(Math.min(mostAmount, Math.max(1, wanted))),
+    mostAmount,
     sell: () => {
+      if (isSent) return;
+      isSent = true;
       const furnitureIds = furniture.slice(0, amount()).map(({ id }) => id);
       confirmation.send(() => commands.sell({ kind: top.kind, price: price(), furnitureIds }));
     },

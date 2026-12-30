@@ -43,6 +43,7 @@ interface MarketDay {
 export interface MarketHistory extends Pick<MarketFurniture, 'kind' | 'typeId'> {
   readonly averagePrice: number;
   readonly lowestPrice: number;
+  readonly suggestedPrice: number;
   readonly offerCount: number;
   readonly dayCount: number;
   readonly days: readonly MarketDay[];

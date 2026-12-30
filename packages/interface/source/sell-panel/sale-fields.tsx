@@ -1,39 +1,50 @@
-import type { MarketplaceRules } from '@volt/world';
-import { NumberInput } from '../number-field/number-input.tsx';
+import textStyles from '../text-field/text-field.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { Sale } from './create-sale.ts';
 import styles from './sell-panel.module.css';
 
-interface SaleFieldsProps {
-  readonly sale: Sale;
-  readonly rules: MarketplaceRules;
+const LONGEST_NUMBER = 9;
+const NOT_DIGITS = /\D/g;
+
+interface DigitInputProps {
+  readonly label: string;
+  readonly text: string;
+  readonly canBeEmpty?: boolean;
+  readonly onChange: (wanted: number) => number;
 }
 
-export const SaleFields = (props: SaleFieldsProps) => {
+const DigitInput = (props: DigitInputProps) => (
+  <input
+    class={textStyles['field']}
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    aria-label={props.label}
+    maxlength={LONGEST_NUMBER}
+    value={props.text}
+    onInput={(event) => {
+      const input = event.currentTarget;
+      const digits = input.value.replaceAll(NOT_DIGITS, '');
+      const kept = props.onChange(digits === '' ? 0 : Number(digits));
+      input.value = digits === '' && props.canBeEmpty ? '' : String(kept);
+    }}
+  />
+);
+
+export const SaleFields = (props: { readonly sale: Sale }) => {
   const readText = useWindowTexts();
   const nameAmount = (): string => readText('sellinmarketplace.amount', { max_amount: props.sale.mostAmount });
   return (
-    <fieldset class={styles['fields']} disabled={props.sale.confirmation.stage() !== 'choosing'}>
-      <div class={styles['field']}>
-        <span>{readText('inventory.marketplace.make_offer.price_request')}</span>
-        <NumberInput
-          label={readText('inventory.marketplace.make_offer.price_request')}
-          value={props.sale.price()}
-          least={props.rules.lowestPrice}
-          most={props.rules.highestPrice}
-          onChange={props.sale.setPrice}
-        />
-      </div>
-      <div class={styles['field']}>
-        <span>{nameAmount()}</span>
-        <NumberInput
-          label={nameAmount()}
-          value={props.sale.amount()}
-          least={1}
-          most={props.sale.mostAmount}
-          onChange={props.sale.setAmount}
-        />
-      </div>
+    <fieldset class={styles['fields']}>
+      <span>{readText('inventory.marketplace.make_offer.price_request')}</span>
+      <DigitInput
+        label={readText('inventory.marketplace.make_offer.price_request')}
+        text=""
+        canBeEmpty
+        onChange={props.sale.setPrice}
+      />
+      <span>{nameAmount()}</span>
+      <DigitInput label={nameAmount()} text="1" onChange={props.sale.setAmount} />
     </fieldset>
   );
 };

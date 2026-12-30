@@ -1,4 +1,10 @@
-import type { BadgeControls, CompanionControls, GroupControls, HotelControls } from '@volt/interface';
+import type {
+  BadgeControls,
+  CompanionControls,
+  GroupControls,
+  HotelControls,
+  MarketplaceControls,
+} from '@volt/interface';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { createWarehouseControls } from './warehouse-controls.ts';
@@ -8,6 +14,25 @@ interface ShopSurroundings {
   readonly groups: GroupControls;
   readonly loadPetNames: CompanionControls['loadPetNames'];
 }
+
+const createMarketControls = (
+  { marketplace, purse }: ControlSources['world'],
+  {
+    loadDescriber,
+    locateImage,
+    session,
+    stage,
+  }: Pick<ControlSources, 'session' | 'stage' | 'loadDescriber'> & {
+    readonly locateImage: (path: string) => string;
+  },
+): MarketplaceControls => ({
+  marketplace,
+  commands: session.shop.market,
+  purse,
+  loadDescriber,
+  loadFurniturePainter: stage.building.loadFurniturePainter,
+  locateImage,
+});
 
 export const createShopControls = (
   { artSources, contributions, loadDescriber, session, settings, stage, world }: ControlSources,
@@ -19,8 +44,7 @@ export const createShopControls = (
     return loadOfferTitles({ names, loadDescriber, idsUrl: `${settings.assetUrl}/packed/${idsFile}` });
   };
   const locateImage = (path: string): string => `${settings.imageUrl}/${path.replace(/^\//, '')}`;
-  const { marketplace, purse } = world;
-  const market = { marketplace, commands: session.shop.market, purse, loadDescriber, locateImage };
+  const market = createMarketControls(world, { session, stage, loadDescriber, locateImage });
   const shop = createCatalogueControls({
     ...world,
     market,

@@ -1,19 +1,24 @@
-import type { MarketplaceRules } from '@volt/world';
-import { createMemo, onSettled, Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
+import { Portal } from '@solidjs/web';
+import type { MarketplaceRules, OwnedFurniture } from '@volt/world';
+import { createMemo, Loading, onSettled, Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
-import { MarketHistory } from '../marketplace/market-history.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
+import { ModalCard } from '../modal-card/modal-card.tsx';
+import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
-import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { createSale } from './create-sale.ts';
+import { createSale, type Sale } from './create-sale.ts';
 import { SaleFields } from './sale-fields.tsx';
 import { SaleTerms } from './sale-terms.tsx';
 import styles from './sell-panel.module.css';
+
+const SELL_RULES: WindowRules = { size: [300, 485], place: 'center', margins: [30, 6, 6] };
+const HOURS_PER_DAY = 24;
+const FRONT_ROTATION = 2;
 
 interface SellPanelProps {
   readonly stack: FurnitureStack;
@@ -21,46 +26,114 @@ interface SellPanelProps {
   readonly onClose: () => void;
 }
 
-interface SaleFormProps extends SellPanelProps {
+interface SaleProps extends SellPanelProps {
   readonly rules: MarketplaceRules;
+  readonly sale: Sale;
+  readonly title: string;
 }
 
-const HOURS_PER_DAY = 24;
-
-const SaleForm = (props: SaleFormProps) => {
-  const readText = useWindowTexts();
-  const sale = createSale({ ...props, readText });
-  const { confirmation } = sale;
-  const describer = createMemo(() => props.controls.loadDescriber());
-  const description = () => describer()(props.stack.top);
+const FurniturePicture = (props: { readonly furniture: OwnedFurniture; readonly controls: MarketplaceControls }) => {
+  const image = createMemo(async () => {
+    const { kind, state, typeId } = props.furniture;
+    const painter = await props.controls.loadFurniturePainter({ kind, typeId, state });
+    const rotation = painter?.rotations.includes(FRONT_ROTATION) ? FRONT_ROTATION : painter?.rotations[0];
+    return rotation === undefined ? undefined : painter?.paint(rotation, state);
+  });
   return (
-    <>
-      <div class={styles['furniture']}>
-        <span class={styles['picture']}>
-          <img src={description().iconUrl} alt="" />
-        </span>
-        <h3 class={styles['title']}>{description().title}</h3>
-      </div>
-      <p>
+    <span class={styles['picture']}>
+      <Loading>
+        <PaintedImage image={image()} />
+      </Loading>
+    </span>
+  );
+};
+
+const SaleForm = (props: SaleProps) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['form']}>
+      <FurniturePicture furniture={props.stack.top} controls={props.controls} />
+      <h3 class={styles['title']}>{props.title}</h3>
+      <p class={styles['expiration']}>
         {readText('inventory.marketplace.make_offer.expiration_info_days', {
           days: props.rules.offerHours / HOURS_PER_DAY,
         })}
       </p>
-      <SaleFields sale={sale} rules={props.rules} />
-      <MarketHistory furniture={props.stack.top} controls={props.controls} />
-      <Well>
-        <SaleTerms {...sale} title={description().title} />
-      </Well>
-      <output>{sale.notice()}</output>
-      <ButtonRow>
-        <ConfirmationButtons
-          title={readText('inventory.marketplace.make_offer.post')}
-          confirmation={confirmation}
-          canStart={sale.canStart()}
-          onStart={() => confirmation.ask()}
-          onConfirm={sale.sell}
-        />
-      </ButtonRow>
+      <SaleFields sale={props.sale} />
+      <SaleTerms sale={props.sale} rules={props.rules} furniture={props.stack.top} controls={props.controls} />
+      <div class={styles['buttons']}>
+        <PushButton isDisabled={!props.sale.isPriceAllowed()} onPress={() => props.sale.confirmation.ask()}>
+          {readText('inventory.marketplace.make_offer.post')}
+        </PushButton>
+        <PushButton onPress={props.onClose}>{readText('inventory.marketplace.make_offer.cancel')}</PushButton>
+      </div>
+    </div>
+  );
+};
+
+const SaleQuestion = (props: SaleProps) => {
+  const readText = useWindowTexts();
+  const describeOffer = (): string =>
+    props.sale.amount() === 1
+      ? readText('inventory.marketplace.confirm_offer.info', { furniname: props.title, price: props.sale.proceeds() })
+      : readText('inventory.marketplace.confirm_offer.info.multiple', {
+          amount: props.sale.amount(),
+          furniname: props.title,
+          price: props.sale.price(),
+          total: props.sale.proceeds() * props.sale.amount(),
+        });
+  return (
+    <ConfirmationCard
+      question={readText('inventory.marketplace.confirm_offer.title')}
+      consequence={describeOffer()}
+      confirmTitle={readText('inventory.marketplace.confirm_offer.ok')}
+      onConfirm={props.sale.sell}
+      onClose={() => {
+        if (props.sale.confirmation.stage() === 'confirming') props.onClose();
+      }}
+    />
+  );
+};
+
+const SaleAnswer = (props: SaleProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Portal>
+      <ModalCard
+        look="alert"
+        title={readText(
+          props.sale.isAccepted()
+            ? 'inventory.marketplace.result.title.success'
+            : 'inventory.marketplace.result.title.failure',
+        )}
+        text={props.sale.isAccepted() ? readText('inventory.marketplace.result.1') : props.sale.confirmation.notice()}
+        onClose={props.onClose}
+      >
+        {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
+      </ModalCard>
+    </Portal>
+  );
+};
+
+const SaleSteps = (props: Omit<SaleProps, 'sale' | 'title'>) => {
+  const readText = useWindowTexts();
+  const sale = createSale({ ...props, readText });
+  const describer = createMemo(() => props.controls.loadDescriber());
+  const title = () => describer()(props.stack.top).title;
+  const stage = () => (sale.hasAnswer() ? 'answered' : sale.confirmation.stage());
+  return (
+    <>
+      <Show when={stage() === 'choosing'}>
+        <Panel title={readText('inventory.marketplace.make_offer.title')} rules={SELL_RULES} onClose={props.onClose}>
+          <SaleForm {...props} sale={sale} title={title()} />
+        </Panel>
+      </Show>
+      <Show when={stage() === 'confirming'}>
+        <SaleQuestion {...props} sale={sale} title={title()} />
+      </Show>
+      <Show when={stage() === 'answered'}>
+        <SaleAnswer {...props} sale={sale} title={title()} />
+      </Show>
     </>
   );
 };
@@ -71,16 +144,30 @@ export const SellPanel = (props: SellPanelProps) => {
   const rules = followSource(marketplace, (source) => source.rules);
   onSettled(commands.requestRules);
   return (
-    <Panel title={readText('inventory.marketplace.make_offer.title')} onClose={props.onClose}>
-      <PanelBody>
-        <Show when={rules()} fallback={readText('generic.loading')}>
-          {(loadedRules) => (
-            <Show when={loadedRules().isOpen} fallback="The marketplace is closed.">
-              <SaleForm {...props} rules={loadedRules()} />
-            </Show>
-          )}
+    <Show
+      when={rules()}
+      fallback={
+        <Panel title={readText('inventory.marketplace.make_offer.title')} rules={SELL_RULES} onClose={props.onClose}>
+          {readText('generic.loading')}
+        </Panel>
+      }
+    >
+      {(loadedRules) => (
+        <Show
+          when={loadedRules().isOpen}
+          fallback={
+            <Panel
+              title={readText('inventory.marketplace.make_offer.title')}
+              rules={SELL_RULES}
+              onClose={props.onClose}
+            >
+              The marketplace is closed.
+            </Panel>
+          }
+        >
+          <SaleSteps {...props} rules={loadedRules()} />
         </Show>
-      </PanelBody>
-    </Panel>
+      )}
+    </Show>
   );
 };
