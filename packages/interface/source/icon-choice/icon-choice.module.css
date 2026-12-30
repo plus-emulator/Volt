@@ -1,4 +1,14 @@
 @layer components {
+  .icon {
+    display: grid;
+    place-items: start center;
+    filter: var(--choice-filter, grayscale(1));
+
+    & > * {
+      max-block-size: 2rem;
+    }
+  }
+
   .choice {
     position: relative;
     display: grid;
@@ -7,18 +17,13 @@
     flex: none;
     min-inline-size: 3.75rem;
 
-    & > :first-child {
-      max-block-size: 100%;
-      filter: grayscale(1);
-    }
-
     &:hover {
       color: #21cff4;
     }
 
-    &:hover > :first-child,
-    &:focus-visible > :first-child,
-    &[aria-pressed="true"] > :first-child {
+    &:hover > .icon,
+    &:focus-visible > .icon,
+    &[aria-pressed="true"] > .icon {
       filter: none;
     }
 

@@ -1,11 +1,10 @@
 import type { RoomVisit } from '@volt/world';
 import { FriendBar } from '../friend-bar/friend-bar.tsx';
-import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
-import { PanelButton } from './panel-button.tsx';
+import { FriendsButton } from './friends-button.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 interface ToolbarFriendsProps extends PanelToggles {
@@ -25,8 +24,6 @@ export const ToolbarFriends = (props: ToolbarFriendsProps) => (
     onFindFriends={props.onFindFriends}
     onOpenProfile={props.profile.open}
   >
-    <PanelButton name="friends" iconAt={[0, 0]} title="Friends" toggles={props}>
-      <FriendRequestCount controls={props.friends} />
-    </PanelButton>
+    <FriendsButton {...props} />
   </FriendBar>
 );

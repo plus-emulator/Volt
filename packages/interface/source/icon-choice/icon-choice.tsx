@@ -1,12 +1,10 @@
 import type { Element as SolidElement } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './icon-choice.module.css';
 
 interface IconChoiceProps {
-  readonly icon: string;
+  readonly icon: SolidElement;
   readonly title: string;
-  readonly isChosen?: boolean;
-  readonly menuId?: string;
+  readonly isPressed?: boolean;
   readonly children?: SolidElement;
   readonly onPress: () => void;
 }
@@ -15,12 +13,15 @@ export const IconChoice = (props: IconChoiceProps) => (
   <button
     class={styles['choice']}
     type="button"
-    aria-pressed={props.isChosen ? 'true' : undefined}
-    popovertarget={props.menuId}
-    popovertargetaction="hide"
-    onClick={() => props.onPress()}
+    aria-pressed={props.isPressed ? 'true' : undefined}
+    onClick={({ currentTarget }) => {
+      currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
+      props.onPress();
+    }}
   >
-    <ArtIcon name={props.icon} title="" />
+    <span class={styles['icon']} aria-hidden="true">
+      {props.icon}
+    </span>
     <span>{props.title}</span>
     {props.children}
   </button>

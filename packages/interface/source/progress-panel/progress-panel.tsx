@@ -1,6 +1,7 @@
 import { dynamic } from '@solidjs/web';
 import { type Component, createSignal, For, Loading } from 'solid-js';
 import { countReady, type ReadyCounts } from '@volt/world';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
@@ -58,9 +59,9 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
             <For each={sections()}>
               {(section) => (
                 <IconChoice
-                  icon={section.name}
+                  icon={<ArtIcon name={section.name} title="" />}
                   title={section.title}
-                  isChosen={section === openSection()}
+                  isPressed={section === openSection()}
                   onPress={() => setOpenSection(section)}
                 >
                   <CountBadge count={section.readyName ? readyCounts()[section.readyName] : 0} label="ready to claim" />

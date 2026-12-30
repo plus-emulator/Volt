@@ -10,7 +10,7 @@ const FRONT_DIRECTION = 3;
 interface MeMenuProps {
   readonly player: Player;
   readonly count: SolidElement;
-  readonly children: (menuId: string) => SolidElement;
+  readonly children: SolidElement;
   readonly onOpen: () => void;
 }
 
@@ -58,7 +58,7 @@ export const MeMenu = (props: MeMenuProps) => {
           if (newState === 'open') props.onOpen();
         }}
       >
-        {props.children(menuId)}
+        {props.children}
       </div>
     </>
   );

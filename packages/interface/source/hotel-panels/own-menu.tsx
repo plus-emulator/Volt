@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
-import { Show } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
@@ -19,6 +20,8 @@ interface OwnMenuProps extends PanelToggles {
   readonly view: RoomView;
   readonly selection: RoomSelection;
   readonly isInRoom: boolean;
+  readonly movedCount?: number;
+  readonly children?: SolidElement;
 }
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
@@ -27,31 +30,43 @@ export const OwnMenu = (props: OwnMenuProps) => {
   const ownId = () => props.player.details?.id ?? 0;
   const invitationCount = followSource(props.groups.groups, (groups) => groups.invitationCount);
   const unreadForumCount = followSource(props.groups.forums.forums, (forums) => forums.unreadCount);
+  const countLabel = () => (props.movedCount === undefined ? 'group invitations and unread forums' : 'new things');
   const selectSelf = (): void => props.selection.selectPlayer(ownId());
   return (
     <MeMenu
       player={props.player}
-      count={<CountBadge count={invitationCount() + unreadForumCount()} label="group invitations and unread forums" />}
+      count={
+        <CountBadge count={invitationCount() + unreadForumCount() + (props.movedCount ?? 0)} label={countLabel()} />
+      }
       onOpen={() => {
         if (props.isInRoom && !IS_COARSE) selectSelf();
       }}
     >
-      {(menuId) => (
-        <>
-          <IconChoice menuId={menuId} icon="profile" title="My Profile" onPress={() => props.profile.open(ownId())} />
-          <IconChoice menuId={menuId} icon="groups" title="Groups" onPress={() => props.onToggle('groups')}>
-            <CountBadge count={invitationCount()} label="group invitations" />
-          </IconChoice>
-          <IconChoice menuId={menuId} icon="own-rooms" title="My Rooms" onPress={props.navigation.browseOwnRooms} />
-          <IconChoice menuId={menuId} icon="figure" title="Clothes" onPress={() => props.onToggle('figure')} />
-          <IconChoice menuId={menuId} icon="forums" title="Forums" onPress={props.groups.forums.commands.browse}>
-            <CountBadge count={unreadForumCount()} label="unread forums" />
-          </IconChoice>
-          <Show when={props.isInRoom && IS_COARSE}>
-            <IconChoice menuId={menuId} icon="actions" title="Actions" onPress={selectSelf} />
-          </Show>
-        </>
-      )}
+      <IconChoice
+        icon={<ArtIcon name="profile" title="" />}
+        title="My Profile"
+        onPress={() => props.profile.open(ownId())}
+      />
+      <IconChoice icon={<ArtIcon name="groups" title="" />} title="Groups" onPress={() => props.onToggle('groups')}>
+        <CountBadge count={invitationCount()} label="group invitations" />
+      </IconChoice>
+      <IconChoice
+        icon={<ArtIcon name="own-rooms" title="" />}
+        title="My Rooms"
+        onPress={props.navigation.browseOwnRooms}
+      />
+      <IconChoice icon={<ArtIcon name="figure" title="" />} title="Clothes" onPress={() => props.onToggle('figure')} />
+      <IconChoice
+        icon={<ArtIcon name="forums" title="" />}
+        title="Forums"
+        onPress={props.groups.forums.commands.browse}
+      >
+        <CountBadge count={unreadForumCount()} label="unread forums" />
+      </IconChoice>
+      <Show when={props.isInRoom && IS_COARSE}>
+        <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
+      </Show>
+      {props.children}
     </MeMenu>
   );
 };

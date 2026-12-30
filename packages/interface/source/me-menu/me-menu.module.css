@@ -43,7 +43,16 @@
     padding: 0.25rem 0.875rem 0;
 
     @media (pointer: coarse) {
+      --choice-filter: none;
+
+      inline-size: 24rem;
       padding-block-end: 0.25rem;
+
+      & > button {
+        min-block-size: var(--size-control);
+        font-size: var(--font-size-small);
+        text-align: center;
+      }
     }
 
     border: 0.0625rem solid var(--color-field-border);
@@ -63,6 +72,12 @@
       flex-wrap: wrap;
       align-items: start;
       gap: 0.5rem;
+
+      @media (pointer: coarse) {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 4.5rem);
+        justify-content: center;
+      }
     }
 
     @supports (position-area: block-start) {

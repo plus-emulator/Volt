@@ -37,6 +37,15 @@
     }
   }
 
+  .toolbar.phone {
+    justify-content: safe center;
+    gap: 0;
+
+    & > :first-child {
+      margin-inline-end: 0;
+    }
+  }
+
   .toolbar [data-label] {
     @media not (pointer: coarse) {
       &::before {
