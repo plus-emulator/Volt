@@ -105,10 +105,12 @@
     text-overflow: ellipsis;
   }
 
-  :where(:not([data-frame]), [data-frame="default"]) > :where(.header) > .title {
-    grid-column: 1 / -1;
-    padding-inline: 0.5625rem;
-    text-overflow: clip;
+  @media not (pointer: coarse) {
+    :where(:not([data-frame]), [data-frame="default"]) > :where(.header) > .title {
+      grid-column: 1 / -1;
+      padding-inline: 0.5625rem;
+      text-overflow: clip;
+    }
   }
 
   .button {
