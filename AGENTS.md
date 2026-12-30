@@ -12,8 +12,10 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 ## References
 
 - PlusEMU is the truth for packet names, numbers, fields and limits. When its source and a running emulator differ, trust what arrives.
-- Volt and Volt-Renderer show what must work and how players expect it. Learn the behaviour, then design a smaller solution. Do not copy code from any of them.
-- The official Habbo client is the truth for the look. Each window follows its official layout file and art to the pixel: frame style, sizes, positions, colours, fonts and words. Read the layout; never guess a look, and never take it from Volt where Volt differs. Only a decision record may name a difference, such as the phone layout or a window the official client lacks.
+- The official Habbo clients, the AIR client and the HTML5 client, are the truth for how the client looks and behaves. Each window follows its official layout file and art to the pixel: frame style, sizes, positions, colours, fonts and words. What a control does follows the official client's script. Read both; never guess.
+- Before you say that the official client lacks a window or a feature, search every official bundle and the script for it, and say what you searched. Only a decision record may name a difference, such as the phone layout or a feature that only PlusEMU has.
+- Volt and Volt-Renderer are a reference only. They show how a feature works against PlusEMU where the official client has none. Never take a look or a behaviour from Volt where the official client has it.
+- Learn from a reference, then design a smaller solution. Do not copy code from any of them.
 
 ## Code
 
