@@ -23,9 +23,6 @@ export const HelpStart = (props: HelpStartProps) => {
         <PushButton isMainAction onPress={() => props.onChoose('chat')}>
           {readText('help.main.bully.subtitle')}
         </PushButton>
-        <PushButton isMainAction onPress={() => props.onChoose('report')}>
-          {readText('help.main.my.reports.status')}
-        </PushButton>
         <PushButton isMainAction onPress={() => props.onChoose('bully')}>
           {readText('help.main2.bully.button')}
         </PushButton>
@@ -34,6 +31,10 @@ export const HelpStart = (props: HelpStartProps) => {
         <li>
           <ArtIcon name="help-link" title="" />
           <LinkButton onPress={() => props.onChoose('quiz')}>{readText('help.main.faq.link.text')}</LinkButton>
+        </li>
+        <li>
+          <ArtIcon name="help-link" title="" />
+          <LinkButton onPress={() => props.onChoose('report')}>{readText('help.main.my.reports.status')}</LinkButton>
         </li>
         <li>
           <ArtIcon name="help-link" title="" />
