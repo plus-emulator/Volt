@@ -104,7 +104,7 @@ export const RoomSettings = (props: RoomSettingsProps) => {
     }));
 
   return (
-    <div class={styles['settings']}>
+    <div class={styles['settings']} style={{ '--tab-count': tabs().length }}>
       <TabBar tabs={tabs()} chosen={tab()} onChoose={setTab} />
       <Show when={draft()}>{(shown) => <SettingsPages {...props} tab={tab()} page={describePage(shown())} />}</Show>
     </div>

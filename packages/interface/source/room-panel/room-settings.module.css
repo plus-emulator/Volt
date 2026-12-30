@@ -29,7 +29,7 @@
 
       & > [data-tabs] button {
         box-sizing: border-box;
-        inline-size: 4.1875rem;
+        inline-size: calc(round(down, 21.3125rem / var(--tab-count), 0.0625rem) - 0.0625rem);
         padding: 0.1875rem 0 0;
       }
     }
