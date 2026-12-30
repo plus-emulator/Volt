@@ -2,7 +2,7 @@ import type { MemberFilter } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
@@ -11,7 +11,7 @@ const LONGEST_NAME = 125;
 
 interface MemberFinderProps {
   readonly badge: string;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly filters: readonly SelectOption<MemberFilter>[];
   readonly filter: MemberFilter;
   readonly isSearching: boolean;
@@ -24,7 +24,7 @@ export const MemberFinder = (props: MemberFinderProps) => (
     <GroupBadgeImage code={props.badge} />
     <TextField
       type="search"
-      label={props.word('group.members.searchinfo', 'Search for user...')}
+      label={props.word('group.members.searchinfo')}
       longestText={LONGEST_NAME}
       onInput={props.onType}
     />

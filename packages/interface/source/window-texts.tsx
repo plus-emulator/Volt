@@ -2,7 +2,7 @@ import { useContext } from 'solid-js';
 import { fillText } from './fill-text.ts';
 import { LoadedTexts } from './window-text-provider.tsx';
 
-type TextReader = (key: string, values?: Readonly<Record<string, string | number>>) => string;
+export type TextReader = (key: string, values?: Readonly<Record<string, string | number>>) => string;
 
 export const useWindowTexts = (): TextReader => {
   const texts = useContext(LoadedTexts);

@@ -10,13 +10,13 @@ import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 const ROW_HEIGHT = 54;
 const LONGEST_NAME = 25;
 
 interface FriendInviterProps extends GroupPanelProps {
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onClose: () => void;
 }
 
@@ -27,18 +27,14 @@ export const FriendInviter = (props: FriendInviterProps) => {
   const [searchText, setSearchText] = createSignal('');
   const friends = createMemo(() => findFriends(sortFriends(friendsById()), searchText()));
   return (
-    <Panel
-      title={props.word('groups.invite_friends.title', 'Invite friends')}
-      rules={INVITER_RULES}
-      onClose={() => props.onClose()}
-    >
+    <Panel title={props.word('groups.invite_friends.title')} rules={INVITER_RULES} onClose={() => props.onClose()}>
       <div class={styles['inviter']}>
         <strong class={styles['name']}>{props.details.name}</strong>
         <div class={styles['search']}>
           <ArtIcon name="group-search" title="" />
           <TextField
             type="search"
-            label={props.word('groups.invite_friends.search', 'Search friends')}
+            label={props.word('groups.invite_friends.search')}
             longestText={LONGEST_NAME}
             onInput={setSearchText}
           />
@@ -46,7 +42,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
         <div class={styles['list']}>
           <Show
             when={friends().length > 0}
-            fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty', 'No friends found')}</p>}
+            fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty')}</p>}
           >
             <VirtualGrid entries={friends()} cellHeight={ROW_HEIGHT}>
               {(friend) => (
@@ -59,7 +55,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
                     label={`Invite ${friend().name}`}
                     onPress={() => props.controls.members.inviteFriend(props.details.id, friend().id)}
                   >
-                    {props.word('groups.invite_friends.invite', 'Invite')}
+                    {props.word('groups.invite_friends.invite')}
                   </PushButton>
                 </div>
               )}

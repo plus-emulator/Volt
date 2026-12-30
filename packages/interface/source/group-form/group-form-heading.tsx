@@ -1,5 +1,5 @@
 import type { Element as SolidElement } from 'solid-js';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import styles from './group-window.module.css';
 import { findStepPicture, readStepWords } from './group-steps.ts';
@@ -9,7 +9,7 @@ export const GROUP_WINDOW_RULES: WindowRules = { size: [392, 497], place: 'cente
 interface GroupFormHeadingProps {
   readonly step: number;
   readonly isEditing: boolean;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly locateImage: (path: string) => string;
   readonly children: SolidElement;
 }

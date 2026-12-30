@@ -2,10 +2,10 @@ import { GroupDeparture } from './group-departure.tsx';
 import styles from './group-footer.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import { MembershipLine } from './membership-line.tsx';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface GroupFooterProps extends GroupPanelProps {
-  readonly word: GroupWord;
+  readonly word: TextReader;
 }
 
 export const GroupFooter = (props: GroupFooterProps) => (

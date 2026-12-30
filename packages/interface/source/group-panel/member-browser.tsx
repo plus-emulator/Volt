@@ -10,10 +10,10 @@ import { MemberFinder } from './member-finder.tsx';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface MemberBrowserProps extends GroupPanelProps {
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onClose: () => void;
 }
 
@@ -41,7 +41,7 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
 
   return (
     <Panel
-      title={props.word('group.members.title', '%groupName% Members', { groupName: props.details.name })}
+      title={props.word('group.members.title', { groupName: props.details.name })}
       rules={MEMBERS_RULES}
       onClose={() => props.onClose()}
     >

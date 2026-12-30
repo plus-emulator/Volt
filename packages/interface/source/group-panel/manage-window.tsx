@@ -4,13 +4,13 @@ import { followSource } from '../follow-source.ts';
 import { GROUP_WINDOW_RULES } from '../group-form/group-form-heading.tsx';
 import type { GroupFormPage } from '../group-form/group-form-page.ts';
 import styles from '../group-form/group-window.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { ManagedGroupForm } from './managed-group-form.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 
 interface ManageWindowProps extends GroupPanelProps {
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onOpenMembers: () => void;
   readonly onClose: () => void;
 }
@@ -34,7 +34,7 @@ export const ManageWindow = (props: ManageWindowProps) => {
     props.onClose();
   };
   return (
-    <Panel title={props.word('group.window.title', 'Habbo Groups')} rules={GROUP_WINDOW_RULES} onClose={close}>
+    <Panel title={props.word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={close}>
       <div class={styles['window']}>
         <Show when={draft()}>
           {(shown) => (

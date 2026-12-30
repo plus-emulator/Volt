@@ -3,7 +3,7 @@ import { createSignal, onCleanup, Show } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
-import { followGroupWords } from '../group-words/group-words.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -25,7 +25,7 @@ const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
   const { commands, groups } = props.controls;
-  const word = followGroupWords(props.controls);
+  const word = useWindowTexts();
   const [list, setList] = createSignal<GroupListName>(groups.invitationCount > 0 ? 'invitations' : 'joined');
   const [query, setQuery] = createSignal('');
   const [isSetting, setIsSetting] = createSignal(false);
@@ -44,12 +44,12 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
 
   return (
     <>
-      <Panel title={word('groups.title', 'Groups')} rules={GROUPS_RULES} onClose={props.onClose}>
+      <Panel title={word('groups.title')} rules={GROUPS_RULES} onClose={props.onClose}>
         <div class={styles['groups']}>
           <GroupListHeader
             title={listWords().title}
             summary={listWords().summary}
-            settingsTitle={word('groups.settings.title', 'Group invitation settings')}
+            settingsTitle={word('groups.settings.title')}
             onOpenSettings={() => setIsSetting(true)}
           />
           <GroupNavigation chosen={list()} controls={props.controls} word={word} onChoose={setList} />

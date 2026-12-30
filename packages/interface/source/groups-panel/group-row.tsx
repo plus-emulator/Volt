@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { countMembers } from '../count-members.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { GroupRowActions } from './group-row-actions.tsx';
 import styles from './groups-panel.module.css';
@@ -11,7 +11,7 @@ import styles from './groups-panel.module.css';
 interface GroupRowProps {
   readonly group: ListedGroup;
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onEnterRoom: (roomId: number) => void;
 }
 
@@ -55,7 +55,7 @@ export const GroupRow = (props: GroupRowProps) => {
       />
       <span class={styles['details']}>
         <PushButton onPress={() => props.controls.commands.open(props.group.id)}>
-          {props.word('groups.details', 'View group')}
+          {props.word('groups.details')}
         </PushButton>
       </span>
     </li>

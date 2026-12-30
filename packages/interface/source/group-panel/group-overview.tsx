@@ -4,10 +4,10 @@ import { GroupCard } from './group-card.tsx';
 import { GroupFooter } from './group-footer.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface GroupOverviewProps extends GroupPanelProps {
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onOpenMembers: () => void;
 }
 
@@ -32,7 +32,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
       </div>
       <Show when={canManage() && props.details.requestCount > 0}>
         <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers()}>
-          {props.word('group.pendingmembercount', 'Pending: %amount%', { amount: String(props.details.requestCount) })}
+          {props.word('group.pendingmembercount', { amount: String(props.details.requestCount) })}
         </button>
       </Show>
       <GroupFooter {...props} word={props.word} />

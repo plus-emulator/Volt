@@ -3,11 +3,11 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import { describeDate } from '../describe-time.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import styles from './group-header.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface GroupHeaderProps {
   readonly details: GroupDetails;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly locateImage: (path: string) => string;
   readonly children: SolidElement;
 }
@@ -21,9 +21,7 @@ const ACCESS_TEXTS: Readonly<Record<GroupAccess, string>> = {
 export const GroupHeader = (props: GroupHeaderProps) => {
   const created = () => {
     const date = props.details.foundedOn ? describeDate(props.details.foundedOn) : '';
-    const [before = '', after = ''] = props
-      .word('group.created', 'Created %date% by %owner%', { date })
-      .split('%owner%');
+    const [before = '', after = ''] = props.word('group.created', { date }).split('%owner%');
     return { before, after };
   };
   return (
@@ -40,7 +38,7 @@ export const GroupHeader = (props: GroupHeaderProps) => {
               class={styles['decorate']}
               src={props.locateImage('guilds/group_decorate_icon.png')}
               alt=""
-              title={props.word('group.memberscandecorate', 'Members can decorate')}
+              title={props.word('group.memberscandecorate')}
             />
           </Show>
         </span>

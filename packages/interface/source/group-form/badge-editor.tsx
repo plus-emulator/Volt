@@ -1,6 +1,6 @@
 import { type BadgeKit, type BadgePiece, writeBadgeCode } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import styles from './badge-editor.module.css';
 import { BadgePieceRow } from './badge-piece-row.tsx';
 import { EMPTY_PIECE, fillPieces } from './badge-pieces.ts';
@@ -11,7 +11,7 @@ import { PartGrid } from './part-grid.tsx';
 interface BadgeEditorProps {
   readonly badgeKit: BadgeKit;
   readonly pieces: readonly BadgePiece[];
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onChange: (pieces: readonly BadgePiece[]) => void;
 }
 
@@ -22,13 +22,13 @@ interface PartPickerProps {
   readonly badgeKit: BadgeKit;
   readonly piece: BadgePiece;
   readonly isBase: boolean;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onChoose: (partId: number) => void;
 }
 
 const PartPicker = (props: PartPickerProps) => (
   <div class={styles['edit']}>
-    <b class={styles['symbolTitle']}>{props.word('group.edit.badge.pick.symbol', 'Pick a symbol')}</b>
+    <b class={styles['symbolTitle']}>{props.word('group.edit.badge.pick.symbol')}</b>
     <div class={[windowStyles['slot'], styles['parts']]}>
       <PartGrid badgeKit={props.badgeKit} piece={props.piece} isBase={props.isBase} onChoose={props.onChoose} />
     </div>
@@ -52,7 +52,7 @@ export const BadgeEditor = (props: BadgeEditorProps) => {
   );
   return (
     <>
-      <b class={styles['badgeTitle']}>{props.word('group.edit.badge.badge', 'Group Badge')}</b>
+      <b class={styles['badgeTitle']}>{props.word('group.edit.badge.badge')}</b>
       <span class={styles['preview']}>
         <BadgeBox code={writeBadgeCode(props.badgeKit, pieces())} />
       </span>
@@ -60,12 +60,12 @@ export const BadgeEditor = (props: BadgeEditorProps) => {
         when={pickedIndex() !== undefined}
         fallback={
           <div class={styles['edit']}>
-            <b class={styles['symbolTitle']}>{props.word('group.edit.badge.symbol', 'Symbol')}</b>
-            <b class={styles['positionTitle']}>{props.word('group.edit.badge.position', 'Position')}</b>
-            <b class={styles['colorTitle']}>{props.word('group.edit.badge.colors', 'Colors')}</b>
+            <b class={styles['symbolTitle']}>{props.word('group.edit.badge.symbol')}</b>
+            <b class={styles['positionTitle']}>{props.word('group.edit.badge.position')}</b>
+            <b class={styles['colorTitle']}>{props.word('group.edit.badge.colors')}</b>
             <ul class={styles['rows']}>
               <For each={SYMBOL_INDEXES}>{(index) => row(index)}</For>
-              <li class={styles['baseTitle']}>{props.word('group.edit.badge.base', 'Base')}</li>
+              <li class={styles['baseTitle']}>{props.word('group.edit.badge.base')}</li>
               {row(BASE_INDEX)}
             </ul>
           </div>

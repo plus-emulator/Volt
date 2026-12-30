@@ -3,7 +3,7 @@ import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { GroupPaging } from './group-paging.tsx';
 import { GroupRow } from './group-row.tsx';
@@ -12,7 +12,7 @@ import styles from './groups-panel.module.css';
 interface GroupResultsProps {
   readonly page: GroupPage | undefined;
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onSearch: (query: string) => void;
   readonly onEnterRoom: (roomId: number) => void;
   readonly onTurn: (pageNumber: number) => void;
@@ -24,7 +24,7 @@ export const GroupResults = (props: GroupResultsProps) => {
   const pageNumber = () => props.page?.pageNumber ?? 0;
   const pageCount = () => Math.max(1, props.page?.pageCount ?? 1);
   const status = () => {
-    if (!props.page) return props.word('groups.loading', 'Loading groups…');
+    if (!props.page) return props.word('groups.loading');
     return props.page.groups.length === 0 ? 'No groups found.' : '';
   };
   return (
@@ -36,7 +36,7 @@ export const GroupResults = (props: GroupResultsProps) => {
             <ArtIcon name="group-search" title="" />
             <TextField
               type="search"
-              label={props.word('groups.search', 'Search groups')}
+              label={props.word('groups.search')}
               longestText={LONGEST_SEARCH}
               onInput={props.onSearch}
             />
@@ -45,7 +45,7 @@ export const GroupResults = (props: GroupResultsProps) => {
       >
         <span class={styles['rejectAll']}>
           <ConfirmedButton
-            title={props.word('groups.invitation.reject_all', 'Reject all')}
+            title={props.word('groups.invitation.reject_all')}
             question="Reject all group invitations?"
             consequence="These groups must invite you again before you can accept."
             onConfirm={props.controls.members.declineAllInvitations}

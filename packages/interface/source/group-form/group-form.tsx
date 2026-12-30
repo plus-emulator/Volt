@@ -1,7 +1,7 @@
 import type { GroupDraft } from '@volt/world';
 import { createMemo, type Element as SolidElement, Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { BadgeEditor } from './badge-editor.tsx';
 import { GroupColorStep } from './group-color-step.tsx';
 import type { GroupFormPage } from './group-form-page.ts';
@@ -14,7 +14,7 @@ interface GroupFormProps {
   readonly page: GroupFormPage;
   readonly isEditing: boolean;
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly identityExtra: SolidElement;
   readonly children: SolidElement;
   readonly onChange: (change: Partial<GroupDraft>) => void;

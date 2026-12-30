@@ -3,7 +3,7 @@ import { createMemo, createSignal, Loading, untrack } from 'solid-js';
 import { GROUP_WINDOW_RULES, GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GroupForm } from '../group-form/group-form.tsx';
 import styles from '../group-form/group-window.module.css';
-import { followGroupWords } from '../group-words/group-words.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { FoundingCommands } from './founding-commands.tsx';
@@ -26,7 +26,7 @@ const startDraft = (options: FoundingOptions): NewGroup => ({
 
 export const FoundingPanel = (props: FoundingPanelProps) => {
   loadPanelArt('groups', 'alert');
-  const word = followGroupWords(props.controls);
+  const word = useWindowTexts();
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const [stepIndex, setStepIndex] = createSignal(0);
   const [draft, setDraft] = createSignal<NewGroup>(untrack(() => startDraft(props.options)));
@@ -34,11 +34,7 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
   return (
-    <Panel
-      title={word('group.window.title', 'Habbo Groups')}
-      rules={GROUP_WINDOW_RULES}
-      onClose={props.controls.groups.stopFounding}
-    >
+    <Panel title={word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={props.controls.groups.stopFounding}>
       <div class={styles['window']}>
         <GroupFormHeading step={stepIndex() + 1} isEditing={false} word={word} locateImage={props.controls.locateImage}>
           <StepList chosenIndex={stepIndex()} word={word} locateImage={props.controls.locateImage} />

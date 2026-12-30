@@ -3,11 +3,11 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface MemberPagerProps {
   readonly page: MemberPage;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onTurn: (pageNumber: number) => void;
 }
 
@@ -16,7 +16,7 @@ const LONGEST_PAGE_NUMBER = 3;
 export const MemberPager = (props: MemberPagerProps) => {
   const pageWords = () => {
     const [before = '', after = ''] = props
-      .word('group.members.pageinfo', '%amount% matching users. Page %page% / %totalPages%', {
+      .word('group.members.pageinfo', {
         amount: String(props.page.matchCount),
         totalPages: String(Math.max(1, props.page.pageCount)),
       })

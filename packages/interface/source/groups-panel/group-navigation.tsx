@@ -3,20 +3,20 @@ import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { GROUP_LISTS } from './group-lists.ts';
 import styles from './group-navigation.module.css';
 
 interface GroupNavigationProps {
   readonly chosen: GroupListName;
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onChoose: (list: GroupListName) => void;
 }
 
 const SECTIONS = [
-  { key: 'discover', title: 'Discover', names: ['popular', 'newest'] },
-  { key: 'yours', title: 'Your groups', names: ['joined', 'owned', 'administered', 'invitations'] },
+  { key: 'discover', names: ['popular', 'newest'] },
+  { key: 'yours', names: ['joined', 'owned', 'administered', 'invitations'] },
 ] as const;
 
 export const GroupNavigation = (props: GroupNavigationProps) => {
@@ -24,9 +24,9 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
   return (
     <nav class={styles['navigation']} aria-label="Group lists">
       <For each={SECTIONS}>
-        {({ key, names, title }) => (
+        {({ key, names }) => (
           <section class={styles['section']}>
-            <h3 class={styles['title']}>{props.word(`groups.navigation.${key}`, title)}</h3>
+            <h3 class={styles['title']}>{props.word(`groups.navigation.${key}`)}</h3>
             <For each={names}>
               {(name) => (
                 <button
@@ -36,9 +36,7 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
                   onClick={() => props.onChoose(name)}
                 >
                   <ArtIcon name={`group-list-${name}`} title="" />
-                  <span class={styles['label']}>
-                    {props.word(`groups.list.${GROUP_LISTS[name].number}`, GROUP_LISTS[name].title)}
-                  </span>
+                  <span class={styles['label']}>{props.word(`groups.list.${GROUP_LISTS[name].number}`)}</span>
                   <Show when={name === 'invitations' && invitationCount() > 0}>
                     <span class={styles['count']}>{invitationCount()}</span>
                   </Show>
@@ -50,7 +48,7 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
       </For>
       <button class={styles['choice']} type="button" onClick={() => props.controls.commands.prepareFounding()}>
         <ArtIcon name="group-list-founding" title="" />
-        <span class={styles['label']}>{props.word('groups.create', 'Create a group')}</span>
+        <span class={styles['label']}>{props.word('groups.create')}</span>
       </button>
     </nav>
   );

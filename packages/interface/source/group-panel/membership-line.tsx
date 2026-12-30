@@ -3,22 +3,13 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface MembershipLineProps {
   readonly details: GroupDetails;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onDepart: () => void;
 }
-
-const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
-  none: 'You are not a member of this Group',
-  requested: 'Membership requested',
-  invited: 'You are invited to this Group',
-  member: 'You are a member of this Group',
-  administrator: 'You are an administrator of this Group',
-  owner: 'You are the owner of this Group',
-};
 
 const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
   administrator: { name: 'group-list-administered', title: 'Administrator' },
@@ -40,12 +31,12 @@ export const MembershipLine = (props: MembershipLineProps) => {
     <>
       <span class={styles['role']}>
         <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon().name} title="" />}</Show>
-        {props.word(ROLE_KEYS[props.details.role] ?? '', ROLE_TEXTS[props.details.role])}
+        {props.word(ROLE_KEYS[props.details.role] ?? '')}
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>
           <LinkButton onPress={props.onDepart}>
-            {isOwner() ? props.word('group.delete', 'Delete Group') : props.word('group.leave', 'Leave Group')}
+            {isOwner() ? props.word('group.delete') : props.word('group.leave')}
           </LinkButton>
         </span>
       </Show>

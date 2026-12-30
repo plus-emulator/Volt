@@ -5,23 +5,20 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import styles from './founded-window.module.css';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface FoundedWindowProps {
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
 }
-
-const FOUNDED_TEXT =
-  'You have now successfully created your Group. You find its details by clicking its badge in your profile.';
 
 const FOUNDED_RULES: WindowRules = { size: [358, 381], place: 'center', margins: [33, 0, 3] };
 
 export const FoundedWindow = (props: FoundedWindowProps) => {
-  const pieces = createMemo(() => readTextPieces(props.word('group.created.info', FOUNDED_TEXT)));
+  const pieces = createMemo(() => readTextPieces(props.word('group.created.info')));
   return (
     <Panel
-      title={props.word('group.created.title', "Welcome to your Group's Homeroom!")}
+      title={props.word('group.created.title')}
       rules={FOUNDED_RULES}
       onClose={props.controls.openGroup.forgetFounded}
     >
@@ -36,9 +33,7 @@ export const FoundedWindow = (props: FoundedWindowProps) => {
           </For>
         </p>
         <img class={styles['picture']} src={props.controls.locateImage('guilds/group_welcome_info.png')} alt="" />
-        <PushButton onPress={props.controls.openGroup.forgetFounded}>
-          {props.word('group.created.ok', 'Understood!')}
-        </PushButton>
+        <PushButton onPress={props.controls.openGroup.forgetFounded}>{props.word('group.created.ok')}</PushButton>
       </div>
     </Panel>
   );

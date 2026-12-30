@@ -1,13 +1,13 @@
 import type { NewGroup } from '@volt/world';
 import { followSource } from '../follow-source.ts';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './founding-commands.module.css';
 import type { FoundingPanelProps } from './founding-panel-props.ts';
 
 interface FoundingPurchaseProps extends FoundingPanelProps {
   readonly draft: NewGroup;
-  readonly word: GroupWord;
+  readonly word: TextReader;
 }
 
 export const FoundingPurchase = (props: FoundingPurchaseProps) => {
@@ -16,12 +16,12 @@ export const FoundingPurchase = (props: FoundingPurchaseProps) => {
     <div class={styles['buy']} data-locked={isClubMember() ? undefined : ''}>
       <img src={props.controls.locateImage('guilds/gcreate_icon_credit.png')} alt="" />
       <span class={styles['price']}>
-        {props.word('group.create.confirm.buyinfo', 'Create a group for %amount% credits', {
+        {props.word('group.create.confirm.buyinfo', {
           amount: String(props.options.price),
         })}
       </span>
       <PushButton isDisabled={!isClubMember()} onPress={() => props.controls.commands.found(props.draft)}>
-        {props.word('group.create.confirm.buy', 'Purchase')}
+        {props.word('group.create.confirm.buy')}
       </PushButton>
     </div>
   );

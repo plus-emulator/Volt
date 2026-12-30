@@ -1,6 +1,6 @@
 import type { NewGroup } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -13,7 +13,7 @@ import { findIdentityProblem, type IdentityProblem } from './identity-problem.ts
 interface FoundingCommandsProps extends FoundingPanelProps {
   readonly draft: NewGroup;
   readonly stepIndex: number;
-  readonly word: GroupWord;
+  readonly word: TextReader;
   readonly onChangeStep: (stepIndex: number) => void;
 }
 
@@ -33,12 +33,10 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
       <span class={styles['back']}>
         <Show
           when={props.stepIndex > 0}
-          fallback={
-            <LinkButton onPress={props.controls.groups.stopFounding}>{props.word('cancel', 'Cancel')}</LinkButton>
-          }
+          fallback={<LinkButton onPress={props.controls.groups.stopFounding}>{props.word('cancel')}</LinkButton>}
         >
           <LinkButton onPress={() => props.onChangeStep(props.stepIndex - 1)}>
-            {props.word('group.create.previousstep', '« Back')}
+            {props.word('group.create.previousstep')}
           </LinkButton>
         </Show>
       </span>
@@ -46,7 +44,7 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
         when={isLastStep()}
         fallback={
           <span class={styles['next']}>
-            <PushButton onPress={goOn}>{props.word('group.create.nextstep', 'Next Step »')}</PushButton>
+            <PushButton onPress={goOn}>{props.word('group.create.nextstep')}</PushButton>
           </span>
         }
       >
@@ -56,8 +54,8 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
         {(shown) => (
           <ModalCard
             look="alert"
-            title={props.word(shown().titleKey, shown().title)}
-            text={props.word(shown().textKey, shown().text)}
+            title={props.word(shown().titleKey)}
+            text={props.word(shown().textKey)}
             onClose={() => setProblem(undefined)}
           >
             {(close) => <PushButton onPress={close}>OK</PushButton>}

@@ -5,7 +5,7 @@ import { GroupHeader } from './group-header.tsx';
 import { GroupOverview } from './group-overview.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
-import { followGroupWords } from '../group-words/group-words.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {
@@ -15,7 +15,7 @@ interface GroupSummaryProps extends GroupPanelProps {
 }
 
 export const GroupSummary = (props: GroupSummaryProps) => {
-  const word = followGroupWords(props.controls);
+  const word = useWindowTexts();
   return (
     <div class={styles['summary']}>
       <GroupHeader details={props.details} word={word} locateImage={props.controls.locateImage}>

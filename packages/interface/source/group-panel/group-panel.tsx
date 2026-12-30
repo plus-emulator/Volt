@@ -1,6 +1,6 @@
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { followGroupWords } from '../group-words/group-words.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -23,10 +23,10 @@ export const GroupPanel = (props: GroupPanelProps) => {
   );
   const [isInviting, setIsInviting] = createSignal(false);
   const [isManaging, setIsManaging] = createSignal(false);
-  const word = followGroupWords(props.controls);
+  const word = useWindowTexts();
   return (
     <>
-      <Panel title={word('group.window.title', 'Group')} rules={SUMMARY_RULES} onClose={props.controls.openGroup.close}>
+      <Panel title={word('group.window.title')} rules={SUMMARY_RULES} onClose={props.controls.openGroup.close}>
         <div class={styles['group']}>
           <GroupSummary
             onOpenManagement={() => setIsManaging(true)}

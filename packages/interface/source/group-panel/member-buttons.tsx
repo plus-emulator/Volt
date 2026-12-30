@@ -3,7 +3,7 @@ import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { GuildPicture } from './guild-picture.tsx';
-import type { GroupWord } from '../group-words/group-words.ts';
+import type { TextReader } from '../window-texts.tsx';
 import { MemberStanding } from './member-standing.tsx';
 
 interface MemberActionsProps {
@@ -11,7 +11,7 @@ interface MemberActionsProps {
   readonly ownRole: GroupRole;
   readonly details: GroupDetails;
   readonly controls: GroupControls;
-  readonly word: GroupWord;
+  readonly word: TextReader;
 }
 
 const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png', 'guilds/icon_close_down.png'];
@@ -27,12 +27,10 @@ export const MemberActions = (props: MemberActionsProps) => {
   return (
     <Switch>
       <Match when={props.member.role === 'requested'}>
-        <LinkButton onPress={() => act(members.accept)}>
-          {props.word('group.members.accept', 'Accept membership')}
-        </LinkButton>
+        <LinkButton onPress={() => act(members.accept)}>{props.word('group.members.accept')}</LinkButton>
         <GuildPicture
           paths={CLOSE_PICTURES}
-          label={props.word('group.members.reject', 'Reject membership')}
+          label={props.word('group.members.reject')}
           locate={props.controls.locateImage}
           onPress={() => act(members.decline)}
         />
@@ -47,7 +45,7 @@ export const MemberActions = (props: MemberActionsProps) => {
         <Show when={canRemove()}>
           <GuildPicture
             paths={CLOSE_PICTURES}
-            label={props.word('group.members.kick', 'Remove from Group.')}
+            label={props.word('group.members.kick')}
             locate={props.controls.locateImage}
             onPress={() => act(members.askRemoval)}
           />
