@@ -99,6 +99,7 @@ export class Camera extends Subscribable<[CameraChange]> {
 
   awaitReply(request: PhotoRequest, id: string, position = 0): void {
     this.#awaited = { request, id, position };
+    if (request === 'print') this.#print = undefined;
     this.announce({ kind: 'described' });
   }
 
@@ -139,11 +140,6 @@ export class Camera extends Subscribable<[CameraChange]> {
     this.#shots = this.#shots.map((shot) => (shot?.id === shotId ? undefined : shot));
     this.announce({ kind: 'described' });
   }
-
-  readonly putPrintAway = (): void => {
-    this.#print = undefined;
-    this.announce({ kind: 'described' });
-  };
 
   confirmPoster(): void {
     this.announce({ kind: 'posterBought' });

@@ -21,10 +21,6 @@ export const CameraPanel = (props: CameraPanelProps) => {
   const isBlocked = followSource(camera, (source) => source.isBlocked);
   const [shot, setShot] = createSignal<CameraPhoto>();
   const [isBuying, setIsBuying] = createSignal(false);
-  const edit = (chosen: CameraPhoto): void => {
-    camera.putPrintAway();
-    setShot(chosen);
-  };
   const aimAgain = (): void => {
     setIsBuying(false);
     setShot(undefined);
@@ -34,7 +30,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
     if (!progress.achievements) requestAchievements();
   });
   return (
-    <Switch fallback={<AimWindow controls={props.controls} onEdit={edit} onClose={props.onClose} />}>
+    <Switch fallback={<AimWindow controls={props.controls} onEdit={setShot} onClose={props.onClose} />}>
       <Match when={isBlocked()}>
         <CameraAlert
           title={readText('camera.interface.title')}
