@@ -5,9 +5,9 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { FriendsButton } from './friends-button.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { ToolbarToggles } from './panel-names.ts';
 
-interface ToolbarFriendsProps extends PanelToggles {
+interface ToolbarFriendsProps extends ToolbarToggles {
   readonly friends: FriendsControls;
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;

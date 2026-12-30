@@ -3,13 +3,13 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { type IconPlace, ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { FirstRoomTextKey } from '../window-text-keys/first-room-text-keys.ts';
-import type { PanelName, PanelToggles } from './panel-names.ts';
+import type { PanelName, ToolbarToggles } from './panel-names.ts';
 
 interface PanelButtonProps {
   readonly name: PanelName;
   readonly iconAt: IconPlace;
   readonly titleKey: FirstRoomTextKey;
-  readonly toggles: PanelToggles;
+  readonly toggles: ToolbarToggles;
   readonly children?: SolidElement;
 }
 
@@ -21,6 +21,7 @@ export const PanelButton = (props: PanelButtonProps) => {
       iconAt={props.iconAt}
       title={readText(props.titleKey)}
       isPressed={props.toggles.openPanels.has(props.name)}
+      onApproach={() => props.toggles.onApproach(props.name)}
       onPress={() => props.toggles.onToggle(props.name)}
     >
       {props.children}

@@ -3,9 +3,9 @@ import { Show } from 'solid-js';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { PanelButton } from './panel-button.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { ToolbarToggles } from './panel-names.ts';
 
-interface InventoryButtonProps extends PanelToggles {
+interface InventoryButtonProps extends ToolbarToggles {
   readonly newThings: NewThingsControls;
   readonly visit: RoomVisit;
 }

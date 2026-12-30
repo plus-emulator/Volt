@@ -11,6 +11,7 @@ interface PanelSources {
 
 export interface OpenPanels {
   readonly openPanels: Accessor<OpenPanelMap>;
+  readonly approach: (name: PanelName) => void;
   readonly open: (name: PanelName, section?: string) => void;
   readonly friendsSection: Accessor<FriendsSection | undefined>;
   readonly findFriends: () => void;
@@ -44,11 +45,15 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   createEffect(props.panelRequest, (request) => {
     if (request) open(request.name, request.section);
   });
+  const approach = (name: PanelName): void => {
+    if (!PANELS_WITHOUT_COMMANDS.has(name)) props.loadPanelCommands();
+  };
   createEffect(openPanels, (panels) => {
-    if (!new Set(panels.keys()).isSubsetOf(PANELS_WITHOUT_COMMANDS)) props.loadPanelCommands();
+    for (const name of panels.keys()) approach(name);
   });
   return {
     openPanels,
+    approach,
     open,
     friendsSection,
     findFriends: () => {

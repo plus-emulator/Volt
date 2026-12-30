@@ -24,7 +24,7 @@ import { ContributedButtons } from './contributed-buttons.tsx';
 import { InventoryButton } from './inventory-button.tsx';
 import { OwnMenu } from './own-menu.tsx';
 import { PanelButton } from './panel-button.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { ToolbarToggles } from './panel-names.ts';
 import { PhoneToolbar } from './phone-toolbar.tsx';
 import { RoomPanelButtons } from './room-panel-buttons.tsx';
 import { StaffButton } from './staff-button.tsx';
@@ -32,7 +32,7 @@ import { ToolbarFriends } from './toolbar-friends.tsx';
 import { TravelButtons } from './travel-buttons.tsx';
 import { WiredButton } from './wired-button.tsx';
 
-export interface HotelToolbarProps extends PanelToggles {
+export interface HotelToolbarProps extends ToolbarToggles {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;

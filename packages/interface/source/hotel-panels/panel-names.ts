@@ -55,3 +55,7 @@ export interface PanelToggles {
   readonly openPanels: OpenPanelMap;
   readonly onToggle: (name: PanelName, section?: string) => void;
 }
+
+export interface ToolbarToggles extends PanelToggles {
+  readonly onApproach: (name: PanelName) => void;
+}

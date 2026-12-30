@@ -29,13 +29,11 @@ import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
 import type { TradeControls } from '../trade-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import { PurseCard } from '../purse-card/purse-card.tsx';
-import { TargetedOfferBar } from '../targeted-offer-bar/targeted-offer-bar.tsx';
+import { HotelPurse } from './hotel-purse.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenFriends } from './open-friends.tsx';
 import { OpenInventory } from './open-inventory.tsx';
-import { OpenQuest } from './open-quest.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
@@ -93,18 +91,14 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   const findOpening = (name: PanelName) => openPanels().get(name);
   return (
     <>
-      <PurseCard
-        controls={props.shop}
-        logoutUrl={props.logoutUrl}
-        parts={props.contributions.parts.purse}
-        progress={props.progress.progress}
-        onTogglePanel={toggle}
-        onOpenSettings={(section) => open('settings', section)}
-      >
-        <OpenQuest controls={props.progress} links={props.shop.links} />
-        <TargetedOfferBar controls={props.shop.targeted} locateImage={props.shop.locateImage} />
-      </PurseCard>
-      <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
+      <HotelPurse {...props} panels={panels} />
+      <HotelToolbar
+        {...props}
+        openPanels={openPanels()}
+        onApproach={panels.approach}
+        onToggle={toggle}
+        onFindFriends={panels.findFriends}
+      />
       <OpenPanel opening={findOpening('navigator')}>
         <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
       </OpenPanel>

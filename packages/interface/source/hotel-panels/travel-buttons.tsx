@@ -6,9 +6,9 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { HomeButton } from './home-button.tsx';
 import { PanelButton } from './panel-button.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { ToolbarToggles } from './panel-names.ts';
 
-interface TravelButtonsProps extends PanelToggles {
+interface TravelButtonsProps extends ToolbarToggles {
   readonly navigation: NavigatorControls;
   readonly progress: ProgressControls;
   readonly visit: RoomVisit;

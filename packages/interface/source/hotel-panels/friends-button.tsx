@@ -1,9 +1,9 @@
 import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PanelButton } from './panel-button.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { ToolbarToggles } from './panel-names.ts';
 
-interface FriendsButtonProps extends PanelToggles {
+interface FriendsButtonProps extends ToolbarToggles {
   readonly friends: FriendsControls;
 }
 
