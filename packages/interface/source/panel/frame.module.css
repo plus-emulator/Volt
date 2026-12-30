@@ -14,7 +14,6 @@
     --frame-close-pressed: var(--icon-close-pressed);
     --frame-shadow: 0.1875rem 0.1875rem 0.125rem var(--color-shadow);
 
-    border: 0.0625rem solid transparent;
     image-rendering: pixelated;
 
     &:focus-visible {
@@ -23,7 +22,7 @@
 
     &::before {
       position: absolute;
-      inset: var(--frame-top, -0.0625rem) -0.0625rem -0.0625rem;
+      inset: var(--frame-top, 0) 0 0;
       z-index: -1;
       box-sizing: border-box;
       border: 0.0625rem solid var(--color-field-border);

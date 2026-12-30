@@ -5,7 +5,8 @@
     box-sizing: border-box;
     inline-size: min(18.75rem, 100% - 2rem);
     max-block-size: calc(100dvb - 2rem);
-    padding: 0 0 0.8125rem;
+    padding: 0.0625rem 0.0625rem 0.875rem;
+    border: 0;
     background: none;
     color: var(--color-text-on-field);
     overflow: visible;
@@ -27,7 +28,7 @@
 
     &:not([data-look]):has(> .commands > :only-child) {
       inline-size: min(17.375rem, 100% - 2rem);
-      padding-block-end: 0.625rem;
+      padding-block-end: 0.6875rem;
     }
 
     &[data-look]::backdrop {
@@ -44,7 +45,7 @@
 
     &[data-look="alert"] {
       inline-size: min(22rem, 100% - 2rem);
-      padding-block-end: 0.0625rem;
+      padding-block-end: 0.125rem;
 
       & > header > button {
         visibility: hidden;
@@ -53,7 +54,7 @@
 
     &[data-look="purchase"] {
       inline-size: min(20.3125rem, 100% - 2rem);
-      padding-block-end: 0.5rem;
+      padding-block-end: 0.5625rem;
 
       &::backdrop {
         background: none;
@@ -64,7 +65,7 @@
       inline-size: min(19.125rem, 100% - 2rem);
 
       &:has(> .commands:empty) {
-        padding-block-end: 0.25rem;
+        padding-block-end: 0.3125rem;
       }
     }
   }

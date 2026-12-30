@@ -6,7 +6,6 @@
     max-block-size: none;
     margin: 0;
     padding: 0 0.1875rem max(0.1875rem, env(safe-area-inset-bottom));
-    border: 0;
     background: var(--color-panel);
     translate: none;
 
