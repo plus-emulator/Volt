@@ -38,6 +38,12 @@
     }
   }
 
+  .title,
+  .text {
+    color: var(--news-text);
+    text-shadow: 0 var(--news-etching-y) var(--news-etching);
+  }
+
   .title {
     margin: 0;
     padding-block: 0.125rem 0.1875rem;

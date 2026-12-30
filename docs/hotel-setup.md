@@ -94,6 +94,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `habboPagesUrl`    | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` as plain text with links. Without it such links show a message |
 | `hasQuests`        | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                          |
 | `hasDailyTasks`    | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                  |
+| `hotelNews`        | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below        |
 
 All settings marked optional may be left out, the others are required, and `logoutUrl` must be an `http` or `https` address or a path. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
 

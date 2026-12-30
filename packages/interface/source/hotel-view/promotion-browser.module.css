@@ -18,8 +18,10 @@
     block-size: 1.0625rem;
     margin: 0;
     padding-block-start: 0.25rem;
+    color: var(--news-text);
     font-size: 0.5625rem;
     line-height: 0.875rem;
+    text-shadow: 0 var(--news-etching-y) var(--news-etching);
 
     &::before,
     &::after {

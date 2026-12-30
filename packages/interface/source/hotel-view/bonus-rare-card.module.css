@@ -3,6 +3,7 @@
     --bonus-rare-edge: rgb(130 130 130 / 20%);
     --bonus-rare-shine: rgb(240 240 240 / 20%);
     --bonus-rare-fill: rgb(255 255 255 / 20%);
+    --bonus-rare-status-etching: rgb(0 0 0 / 31%);
 
     inline-size: fit-content;
     max-inline-size: 100%;
@@ -38,6 +39,8 @@
 
   .title {
     margin: 0;
+    color: var(--news-text);
+    text-shadow: 0 var(--news-etching-y) var(--news-etching);
     text-align: center;
     font-size: 1rem;
     line-height: 1.3125rem;
@@ -88,7 +91,8 @@
 
   .status {
     position: relative;
-    color: var(--color-text-on-bright);
+    color: var(--color-text-on-dark);
+    text-shadow: 0.0625rem 0.0625rem var(--bonus-rare-status-etching);
     font-size: var(--font-size-dense);
     font-weight: bold;
   }

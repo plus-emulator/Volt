@@ -23,7 +23,14 @@ export const HotelView = (props: HotelViewProps) => {
   const bonusRare = followSource(props.news.hotelNews, (hotelNews) => hotelNews.bonusRare);
   onSettled(() => props.news.request());
   return (
-    <main class={styles['view']}>
+    <main
+      class={styles['view']}
+      style={{
+        '--news-text': props.news.colors.textColor,
+        '--news-etching': props.news.colors.etchingColor,
+        '--news-etching-y': props.news.colors.etchingSide === 'top' ? '-0.0625rem' : '0.0625rem',
+      }}
+    >
       <Reception player={props.player} locateImage={props.news.locateImage} />
       <div class={styles['content']}>
         <PlacedParts parts={props.parts} place={NO_PLACE} />

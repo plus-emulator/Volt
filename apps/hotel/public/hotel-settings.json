@@ -7,5 +7,6 @@
   "sampleUrl": "/assets/samples",
   "pluginUrls": [],
   "themes": [],
-  "recycler": { "slotCount": 8, "ducketPrice": 10 }
+  "recycler": { "slotCount": 8, "ducketPrice": 10 },
+  "hotelNews": { "textColor": "#ffffff", "etchingColor": "#000000", "etchingSide": "top" }
 }
