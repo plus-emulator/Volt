@@ -24,8 +24,8 @@ export interface RoomPolicies {
 }
 
 export const DEFAULT_APPEARANCE: RoomAppearance = {
-  floor: '101',
-  wallpaper: '101',
+  floor: '111',
+  wallpaper: '201',
   landscape: '1.1',
   hasHiddenWalls: false,
   wallThickness: 0,
