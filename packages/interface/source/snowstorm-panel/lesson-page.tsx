@@ -89,7 +89,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
       disabled={props.lessonNumber === 0}
       onClick={() => props.onTurn(props.lessonNumber - 1)}
     >
-      <ArtIcon name="lesson-previous" title="‹" />
+      <ArtIcon name="snowstorm-previous" title="‹" />
     </button>
     <button
       class={styles['next']}
@@ -98,7 +98,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
       disabled={props.lessonNumber + 1 >= LESSONS.length}
       onClick={() => props.onTurn(props.lessonNumber + 1)}
     >
-      <ArtIcon name="lesson-next" title="›" />
+      <ArtIcon name="snowstorm-next" title="›" />
     </button>
     <nav class={styles['dots']} aria-label="Lessons">
       <For each={LESSONS}>

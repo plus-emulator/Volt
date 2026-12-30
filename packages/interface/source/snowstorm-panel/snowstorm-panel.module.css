@@ -23,16 +23,14 @@
   }
 
   .ranking {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    box-sizing: border-box;
+    --leaderboard-reset-edge: #1077ac;
+
+    position: relative;
     inline-size: 26.9375rem;
     max-inline-size: 100%;
     block-size: 29.5rem;
     max-block-size: calc(100dvb - 9rem);
-    padding: 0.75rem;
-    background: var(--icon-snowstorm-leaderboard) 0 0 / 100% 100% no-repeat;
+    background: var(--icon-snowstorm-leaderboard) 0 0 / 26.9375rem 29.5rem no-repeat;
     image-rendering: pixelated;
     color: var(--color-text-on-bright);
     overflow: auto;
