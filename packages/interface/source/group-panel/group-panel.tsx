@@ -8,6 +8,7 @@ import { canOpenPage, type GroupPanelPage, PAGE_TITLES } from './group-panel-pag
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { GroupSummary } from './group-summary.tsx';
+import { followGroupWords } from './group-words.ts';
 import { ManagePage } from './manage-page.tsx';
 import { MemberBrowser } from './member-browser.tsx';
 
@@ -17,9 +18,10 @@ export const GroupPanel = (props: GroupPanelProps) => {
   const [chosenPage, setChosenPage] = createSignal<GroupPanelPage>((previous) =>
     wantedMembers() ? 'members' : (previous ?? 'summary'),
   );
+  const word = followGroupWords(props.controls);
   const page = () => (canOpenPage(chosenPage(), props.details) ? chosenPage() : 'summary');
   return (
-    <Panel title="Group" onClose={props.controls.openGroup.close}>
+    <Panel title={word('group.window.title', 'Group')} onClose={props.controls.openGroup.close}>
       <div class={styles['group']}>
         <Show when={page() !== 'summary'} fallback={<GroupSummary onOpenPage={setChosenPage} {...props} />}>
           <div class={styles['page']}>

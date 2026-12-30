@@ -1,9 +1,33 @@
 @layer components {
   .role {
     display: flex;
-    flex: 1 1 12rem;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--color-placeholder);
+    flex: 0 1 16rem;
+    align-items: start;
+    color: var(--group-role);
+    line-height: 1.1875rem;
+
+    & > :first-child {
+      flex: none;
+      inline-size: 1.125rem;
+      margin-inline-end: 0.375rem;
+    }
+  }
+
+  .action {
+    min-inline-size: 4.25rem;
+    margin-block-start: -0.125rem;
+    margin-inline-start: auto;
+
+    &[data-owner] {
+      min-inline-size: 4.6875rem;
+    }
+
+    & > button {
+      min-block-size: 1.5625rem;
+      padding-block-start: 0.125rem;
+      color: var(--group-alarm);
+      font-weight: normal;
+      line-height: 1.0625rem;
+    }
   }
 }

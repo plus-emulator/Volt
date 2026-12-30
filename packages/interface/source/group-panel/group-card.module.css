@@ -4,29 +4,33 @@
     display: grid;
     grid-template-columns: 1.25rem minmax(0, 1fr);
     align-content: start;
-    align-items: center;
     gap: 0 0.5rem;
     min-block-size: 3rem;
-    padding: 0.4375rem 1.75rem 0.4375rem 0.75rem;
+    padding: 0.4375rem 1.125rem 0.4375rem 0.75rem;
     border-radius: var(--radius-field);
-    background: var(--color-field);
-    color: var(--color-text-on-field);
+    background: var(--group-card);
+    color: var(--group-text);
     text-align: start;
 
     &::after {
       position: absolute;
-      inset-block-start: calc(50% - 0.75rem);
-      inset-inline-end: 0.75rem;
-      color: var(--color-placeholder);
+      inset-block-start: 0.875rem;
+      inset-inline-start: 10.875rem;
+      inline-size: 0.8125rem;
+      color: var(--group-arrow);
       font-size: 1.125rem;
+      line-height: 1.25rem;
       content: "›";
     }
 
     & > :first-child {
       grid-row: span 2;
+      align-self: start;
+      margin-block-start: 0.5rem;
     }
 
     & > b {
+      max-inline-size: 8.1875rem;
       font-size: 0.8125rem;
       line-height: 1.125rem;
     }
@@ -38,8 +42,8 @@
 
   .note {
     grid-column: 2;
+    color: var(--group-note);
     font-size: 0.6875rem;
     line-height: 1rem;
-    color: var(--color-placeholder);
   }
 }

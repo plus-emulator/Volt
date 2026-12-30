@@ -5,8 +5,13 @@ import styles from './group-footer.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import { MembershipLine } from './membership-line.tsx';
 import { RemovalCard } from './removal-card.tsx';
+import type { GroupWord } from './group-words.ts';
 
-export const GroupFooter = (props: GroupPanelProps) => {
+interface GroupFooterProps extends GroupPanelProps {
+  readonly word: GroupWord;
+}
+
+export const GroupFooter = (props: GroupFooterProps) => {
   const { commands, members, openGroup } = props.controls;
   const [isDeleting, setIsDeleting] = createSignal(false);
   const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
@@ -16,7 +21,7 @@ export const GroupFooter = (props: GroupPanelProps) => {
     <footer class={styles['footer']}>
       <MembershipLine
         details={props.details}
-        onChangeFavourite={(isFavourite) => commands.changeFavourite(props.details.id, isFavourite)}
+        word={props.word}
         onLeave={() => members.askRemoval(props.details.id, ownId())}
         onDelete={() => setIsDeleting(true)}
       />

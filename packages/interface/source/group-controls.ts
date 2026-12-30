@@ -49,4 +49,6 @@ export interface GroupControls {
   readonly members: MemberCommands;
   readonly forums: ForumControls;
   readonly loadBadgeKit: () => Promise<BadgeKit>;
+  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly locateImage: (path: string) => string;
 }

@@ -2,13 +2,13 @@
   .footer {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.75rem;
-    min-block-size: 2.75rem;
-    margin-block-start: -0.125rem;
-    padding-block-start: 0.75rem;
-    box-sizing: border-box;
     align-content: start;
-    border-block-start: 0.0625rem solid var(--color-well-edge);
+    align-items: start;
+    gap: 0.25rem 0.75rem;
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.125rem;
+    padding-block-start: 0.8125rem;
+    border-block-start: 0.0625rem solid var(--group-line);
   }
 }

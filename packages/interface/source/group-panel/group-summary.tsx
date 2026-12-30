@@ -1,30 +1,23 @@
 import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
-import { countMembers } from '../count-members.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { GroupCard } from './group-card.tsx';
-import { GroupFooter } from './group-footer.tsx';
 import { GroupHeader } from './group-header.tsx';
+import { GroupOverview } from './group-overview.tsx';
 import type { GroupPanelPage } from './group-panel-page.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
+import { followGroupWords } from './group-words.ts';
 import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {
   readonly onOpenPage: (page: GroupPanelPage) => void;
 }
 
-const describeMembers = ({ memberCount, requestCount }: GroupPanelProps['details']): string =>
-  requestCount > 0 ? `${countMembers(memberCount)}, ${requestCount} pending` : countMembers(memberCount);
-
 export const GroupSummary = (props: GroupSummaryProps) => {
-  const openForum = (): void => {
-    props.controls.forums.commands.open(props.details.id);
-    props.controls.openGroup.close();
-  };
+  const word = followGroupWords(props.controls);
   return (
     <div class={styles['summary']}>
-      <GroupHeader details={props.details}>
+      <GroupHeader details={props.details} word={word} locateImage={props.controls.locateImage}>
         <Show when={props.details.role === 'owner'}>
           <ArtButton
             icon="group-settings"
@@ -38,7 +31,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
         <Show when={props.details.description}>
           {(description) => <p class={styles['description']}>{description()}</p>}
         </Show>
-        <div class={styles['actions']}>
+        <div class={styles['buttons']}>
           <Show when={props.details.roomId > 0}>
             <PushButton isMainAction onPress={() => props.onEnterRoom(props.details.roomId)}>
               Go to homeroom
@@ -47,20 +40,13 @@ export const GroupSummary = (props: GroupSummaryProps) => {
           <Show when={props.details.canInvite}>
             <PushButton onPress={() => props.onOpenPage('invitation')}>Invite friends</PushButton>
           </Show>
-          <JoinButton details={props.details} onJoin={props.controls.commands.join} />
-        </div>
-        <div class={styles['actions']}>
-          <GroupCard
-            icon="group-list-joined"
-            title="Members"
-            note={describeMembers(props.details)}
-            onOpen={() => props.onOpenPage('members')}
+          <JoinButton
+            details={props.details}
+            onJoin={props.controls.commands.join}
+            locateImage={props.controls.locateImage}
           />
-          <Show when={props.details.hasForum}>
-            <GroupCard icon="group-list-forums" title="Forum" note="Discussions" onOpen={openForum} />
-          </Show>
         </div>
-        <GroupFooter {...props} />
+        <GroupOverview {...props} word={word} />
       </div>
     </div>
   );

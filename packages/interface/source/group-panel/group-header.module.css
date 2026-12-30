@@ -9,7 +9,7 @@
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
     background-image: var(--icon-group-page-pattern);
-    color: #c3d8df;
+    color: var(--group-heading-text);
   }
 
   .badge {
@@ -22,7 +22,7 @@
   .words {
     display: grid;
     flex: 1;
-    gap: 0.25rem;
+    grid-template-rows: minmax(1.625rem, auto) minmax(2rem, auto) minmax(1.0625rem, auto);
     min-inline-size: 0;
     margin-block-start: 0.1875rem;
     margin-inline-end: 0.125rem;
@@ -33,5 +33,25 @@
     color: var(--color-text-on-dark);
     font-size: 1.25rem;
     line-height: 1.625rem;
+  }
+
+  .access {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: start;
+    gap: 0.25rem;
+    min-block-size: 1.125rem;
+    padding-block-start: 0.3125rem;
+  }
+
+  .decorate {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+  }
+
+  .created {
+    font-size: 0.6875rem;
+    line-height: 1.0625rem;
   }
 }
