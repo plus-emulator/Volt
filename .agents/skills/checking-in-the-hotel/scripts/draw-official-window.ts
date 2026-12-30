@@ -32,6 +32,7 @@ interface WindowState {
   readonly captions: Readonly<Record<string, string>>;
   readonly hidden: readonly string[];
   readonly shown: readonly string[];
+  readonly part: string | null;
 }
 
 interface PlacedElement {
@@ -82,13 +83,16 @@ export const drawOfficialWindow = async (client: OfficialClient, state: WindowSt
   );
   applyState(client, root, state);
   const canvas = client.render();
-  const origin = client.measure(root);
+  const elements = placeElements(client, root);
+  const part = state.part === null ? root : elements.find(({ element }) => element.name === state.part)?.element;
+  if (!part) throw new Error(`The layout has no element ${state.part}`);
+  const origin = client.measure(part);
   return {
     picture: cutPicture(canvas, origin),
     width: origin.width,
     height: origin.height,
     missingPictures: emptyPictures.filter(({ isVisible }) => isVisible).map(({ place }) => place),
-    elements: placeElements(client, root).map(({ element, place, isVisible }) => {
+    elements: placeElements(client, part).map(({ element, place, isVisible }) => {
       const box = client.measure(element);
       return {
         ...box,

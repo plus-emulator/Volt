@@ -94,7 +94,7 @@ with TemporaryDirectory() as name:
     ours = capture_ours(arguments.session, arguments.selector, folder / 'screen.png')
     x, y, our_width, our_height = (round(ours[side]) for side in SIDES)
     width, height = max(official['width'], our_width), max(official['height'], our_height)
-    canvas = ['-background', 'white', '-gravity', 'northwest', '-extent', f'{width}x{height}', '-alpha', 'remove', '+repage']
+    canvas = ['-background', 'white', '-gravity', 'northwest', '-extent', f'{width}x{height}', '-alpha', 'remove', '+repage', '-type', 'TrueColor', '-define', 'png:color-type=2']
     draw_picture(folder / 'drawing.png', *canvas, folder / 'official.png')
     draw_picture(folder / 'screen.png', '-crop', f'{our_width}x{our_height}{x:+}{y:+}', '+repage', *canvas, folder / 'ours.png')
     differing = count_differences(folder / 'official.png', folder / 'ours.png', folder / 'marked.png')

@@ -69,7 +69,9 @@ const createClient = async ({ bundle, layout }) => {
     openWindow: async () => {
       const content = library.getAssetByName(layout)?.content;
       if (!content) throw new Error(`${bundle} has no layout ${layout}`);
-      return manager.buildFromXML(content);
+      const root = manager.buildFromXML(content);
+      manager.createWindow('', '', q._r31e1d28a9f54a3, 0, 0, new L(0, 0, size, size)).addChild(root);
+      return root;
     },
     render: () => {
       manager.update(16);
@@ -171,6 +173,7 @@ def draw(arguments):
         'captions': dict(pair.split('=', 1) for pair in arguments.caption),
         'hidden': arguments.hide.split(','),
         'shown': arguments.show.split(','),
+        'part': arguments.part,
     }
     results = Queue()
     answers = {
@@ -200,5 +203,6 @@ def add_state_arguments(parser):
     parser.add_argument('--size', help='for example 230x350; default the size in the layout')
     parser.add_argument('--hide', default='', help='names of elements, with commas')
     parser.add_argument('--show', default='', help='names of elements, with commas')
+    parser.add_argument('--part', help='name of the element that is the window, when the layout holds more')
     parser.add_argument('--caption', action='append', default=[], help='name=text, once per element')
     parser.add_argument('layout', help='<bundle>/<layout>, for example friend-list/main_window_xml')
