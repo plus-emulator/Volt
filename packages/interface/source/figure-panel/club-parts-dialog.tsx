@@ -17,6 +17,7 @@ export const ClubPartsDialog = (props: ClubPartsDialogProps) => {
       <ModalCard
         title={readText('avatareditor.invalidclubitems.title')}
         text={readText('avatareditor.invalidclubitems.description')}
+        look="choice"
         onClose={props.onClose}
       >
         {(close) => (
