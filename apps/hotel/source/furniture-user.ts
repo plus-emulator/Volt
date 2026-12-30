@@ -48,7 +48,8 @@ export class FurnitureUser {
   }
 
   use(furniture: TouchedFurniture): void {
-    const { scene, session } = this.#options;
+    const { contents, scene, session } = this.#options;
+    contents.lastUsedFurnitureId = furniture.id;
     const art = scene.findFurnitureArt(furniture);
     if (!art?.purpose) session.furniture.use(furniture);
     else if (this.hasPurposeForPlayer(furniture)) void this.#usePurpose(furniture, art, art.purpose);

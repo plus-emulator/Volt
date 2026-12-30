@@ -110,6 +110,7 @@ export type FurnitureContent =
 export class FurnitureContents extends Subscribable {
   lastSenderName = '';
   lastSenderFigure = '';
+  lastUsedFurnitureId = 0;
   #shown: FurnitureContent | undefined;
 
   constructor(room: Room) {

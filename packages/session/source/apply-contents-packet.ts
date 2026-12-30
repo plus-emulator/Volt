@@ -61,7 +61,7 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
     const refusal = readPetNameRefusal(answer);
     if (refusal) contents.show({ kind: 'petPackage', furnitureId, refusal });
   },
-  mysteryBoxWaits: (contents) => contents.show({ kind: 'mysteryBox', furnitureId: UNKNOWN_FURNITURE }),
+  mysteryBoxWaits: (contents) => contents.show({ kind: 'mysteryBox', furnitureId: contents.lastUsedFurnitureId }),
   mysteryBoxReleased: (contents) => {
     if (contents.shown?.kind === 'mysteryBox') contents.close();
   },
