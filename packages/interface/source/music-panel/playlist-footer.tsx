@@ -31,7 +31,11 @@ export const PlaylistFooter = (props: PlaylistFooterProps) => {
               </span>
             </Show>
             <span class={styles['song']}>
-              <strong>{readText('playlist.editor.text.now.playing.in.your.room')}</strong>
+              <strong>
+                {readText(
+                  props.isOwn ? 'playlist.editor.text.now.playing.in.your.room' : 'infostand.jukebox.text.now.playing',
+                )}
+              </strong>
               <SongLines song={props.songs.get(playback().songId)} />
             </span>
           </>
