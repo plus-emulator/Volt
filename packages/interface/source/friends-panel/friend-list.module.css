@@ -6,10 +6,6 @@
 
     & > div {
       scrollbar-gutter: auto;
-
-      @media not (pointer: coarse) {
-        overflow-y: scroll;
-      }
     }
   }
 
