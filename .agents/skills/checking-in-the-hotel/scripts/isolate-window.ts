@@ -10,7 +10,7 @@ interface PlacedBox {
 const STYLE = `
   [data-comparison-hidden], [data-comparison-hidden] * { visibility: hidden !important; }
   [data-comparison-clear] { background: #fff !important; }
-  * { animation-play-state: paused !important; caret-color: transparent !important; }
+  * { animation-play-state: paused !important; caret-color: transparent !important; position-visibility: always !important; }
 `;
 
 const hideSurroundings = (target: Element): void => {
