@@ -3,7 +3,6 @@ import { createSignal, Show } from 'solid-js';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { REWARD_KEYS } from './currency-keys.ts';
 import { findPaidReward } from './find-paid-reward.ts';
 import styles from './quest-completed-dialog.module.css';
 
@@ -47,7 +46,7 @@ export const QuestCompletedBand = (props: QuestCompletedBandProps) => {
           {(reward) => (
             <p class={styles['reward']}>
               <StyledText
-                name={REWARD_KEYS.get(reward().pointsType) ?? 'quests.completed.reward'}
+                name="quests.completed.reward"
                 values={{ amount: reward().amount, currencyname: findPointsName(reward().pointsType) }}
               />
             </p>

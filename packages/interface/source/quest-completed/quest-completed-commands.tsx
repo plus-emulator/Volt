@@ -6,7 +6,6 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { SHOP_LINK_KEYS } from './currency-keys.ts';
 import { findPaidReward } from './find-paid-reward.ts';
 import styles from './quest-completed-dialog.module.css';
 
@@ -36,7 +35,7 @@ export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
               {(reward) => (
                 <span class={styles['shopLink']}>
                   <LinkButton onPress={() => props.links.follow(SHOP_LINK)}>
-                    {text(SHOP_LINK_KEYS.get(reward().pointsType) ?? 'quests.completed.cataloglink', {
+                    {text('quests.completed.cataloglink', {
                       currencyname: findPointsName(reward().pointsType),
                     })}
                   </LinkButton>
