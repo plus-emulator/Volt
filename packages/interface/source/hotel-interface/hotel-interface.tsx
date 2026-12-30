@@ -108,7 +108,12 @@ const SignedInInterface = (props: HotelControls) => {
       <LoadedPanel when={isPlaying()}>
         <ArenaScreen controls={props.snowstorm} />
       </LoadedPanel>
-      <OpenAnnouncements announcements={props.announcements} badges={props.badges} progress={props.progress} />
+      <OpenAnnouncements
+        announcements={props.announcements}
+        badges={props.badges}
+        cinematic={props.wiredRoom.snapshot.cinematic}
+        progress={props.progress}
+      />
     </>
   );
 };

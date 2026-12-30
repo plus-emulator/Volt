@@ -1,11 +1,13 @@
-import type { Announcement } from '@volt/world';
+import type { Announcement, Cinematic } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, For, onSettled } from 'solid-js';
 import type { NoticeSources } from './describe-notice.ts';
 import { AnnouncementNotice, type ShownNotice } from './announcement-notice.tsx';
 import { findCrowdedOut } from './find-crowded-out.ts';
+import { followSource } from '../follow-source.ts';
 import styles from './notice-column.module.css';
 
 interface NoticeColumnProps extends NoticeSources {
+  readonly cinematic: Cinematic;
   readonly notices: readonly ShownNotice[];
   readonly children: SolidElement;
   readonly onFade: (notice: Announcement) => void;
@@ -18,6 +20,7 @@ const CROWDED_SHARE = 0.65;
 export const NoticeColumn = (props: NoticeColumnProps) => {
   const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
   const [slotCount, setSlotCount] = createSignal(Number.POSITIVE_INFINITY);
+  const hasCameraBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
   onSettled(() => {
     const element = column();
     const observer = new ResizeObserver(([measured]) => {
@@ -31,7 +34,7 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
     findCrowdedOut(placed(), Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount() * CROWDED_SHARE))),
   );
   return (
-    <div ref={setColumn} class={styles['column']}>
+    <div ref={setColumn} class={[styles['column'], hasCameraBar() && styles['belowCameraBar']]}>
       {props.children}
       <For each={placed()}>
         {(notice) => (

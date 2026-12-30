@@ -1,4 +1,8 @@
 @layer components {
+  .belowCameraBar {
+    --size-camera-bar: 12vb;
+  }
+
   .column {
     position: absolute;
     inset-block: calc(var(--edge-top) + 7rem) 0;
@@ -17,7 +21,7 @@
     }
 
     @media (width < 60rem) or (height < 30rem) {
-      inset-block-start: calc(var(--edge-top) + 0.25rem);
+      inset-block-start: calc(var(--edge-top) + var(--size-camera-bar, 0rem) + 0.25rem);
     }
   }
 }

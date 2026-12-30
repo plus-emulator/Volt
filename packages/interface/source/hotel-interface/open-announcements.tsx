@@ -1,3 +1,4 @@
+import type { Cinematic } from '@volt/world';
 import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
@@ -12,6 +13,7 @@ const AnnouncementList = lazy(() => import('../announcement-list/announcement-li
 interface OpenAnnouncementsProps {
   readonly announcements: AnnouncementControls;
   readonly badges: BadgeControls;
+  readonly cinematic: Cinematic;
   readonly progress: ProgressControls;
 }
 
@@ -23,6 +25,7 @@ export const OpenAnnouncements = (props: OpenAnnouncementsProps) => {
         shown={shown()}
         controls={props.announcements}
         badges={props.badges}
+        cinematic={props.cinematic}
         progress={props.progress}
       />
     </LoadedPanel>

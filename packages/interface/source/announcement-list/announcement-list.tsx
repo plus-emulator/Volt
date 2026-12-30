@@ -1,4 +1,4 @@
-import type { Announcement } from '@volt/world';
+import type { Announcement, Cinematic } from '@volt/world';
 import { createSignal, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
@@ -17,6 +17,7 @@ interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
   readonly controls: AnnouncementControls;
   readonly badges: BadgeControls;
+  readonly cinematic: Cinematic;
   readonly progress: ProgressControls;
 }
 
@@ -51,6 +52,7 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
         notices={props.shown.filter(isNotice)}
         controls={props.controls}
         badges={props.badges}
+        cinematic={props.cinematic}
         progress={props.progress}
         onFade={dismiss}
       >
