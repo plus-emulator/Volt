@@ -52,6 +52,7 @@
   }
 
   .requests,
+  .arrived,
   .search {
     --arrow: var(--icon-friend-arrow-right-white);
 
@@ -60,12 +61,17 @@
     }
   }
 
-  .requests {
+  .requests,
+  .arrived {
     --header-shade: #ea8000;
     --header-shine: #ff9302;
     --header-edge: #914c00;
 
     color: #f6f6f6;
+  }
+
+  .arrived {
+    color: #fff;
   }
 
   .search {

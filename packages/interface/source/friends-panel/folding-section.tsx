@@ -9,6 +9,7 @@ interface FoldingSectionProps {
   readonly name: FriendsSection;
   readonly friends: Friends;
   readonly openSection: FriendsSection | undefined;
+  readonly hasArrivals?: boolean;
   readonly children: SolidElement;
   readonly onOpen: (section: FriendsSection | undefined) => void;
 }
@@ -20,7 +21,7 @@ export const FoldingSection = (props: FoldingSectionProps) => {
     <>
       <Show when={!isPhone()}>
         <button
-          class={[styles['header'], styles[props.name]]}
+          class={[styles['header'], styles[props.name], props.hasArrivals && styles['arrived']]}
           type="button"
           title={tip()}
           aria-expanded={isOpen() ? 'true' : 'false'}

@@ -57,6 +57,7 @@ export class Friends extends Subscribable {
   #foundPlayers: readonly FoundPlayer[] = [];
   #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
+  #arrivalCount = 0;
   #limit = Number.POSITIVE_INFINITY;
 
   get friendsById(): ReadonlyMap<number, Friend> {
@@ -83,6 +84,10 @@ export class Friends extends Subscribable {
     return this.#askedNames;
   }
 
+  get arrivalCount(): number {
+    return this.#arrivalCount;
+  }
+
   get isFull(): boolean {
     return this.#friendsById.size >= this.#limit;
   }
@@ -102,6 +107,11 @@ export class Friends extends Subscribable {
     this.#friendsById = friendsById;
     this.announce();
     for (const { id } of friends) this.forgetRequest(id);
+  }
+
+  countArrival(): void {
+    this.#arrivalCount += 1;
+    this.announce();
   }
 
   remove(friendId: number): void {

@@ -7,6 +7,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { followArrivals } from './follow-arrivals.ts';
 import { FoldingSection } from './folding-section.tsx';
 import { FriendList } from './friend-list.tsx';
 import { FriendRequests } from './friend-requests.tsx';
@@ -42,6 +43,7 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
   const openSection = () => props.openSection ?? (isPhone() ? 'friends' : undefined);
+  const hasArrivals = followArrivals(friends, () => openSection() === 'friends');
   const openRules = () => (hasRequests() ? REQUESTS_RULES : OPEN_RULES);
   return (
     <Panel
@@ -55,7 +57,13 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
         <Show when={isPhone()}>
           <FriendsTabs friends={friends} openSection={openSection()} onOpenSection={props.onOpenSection} />
         </Show>
-        <FoldingSection name="friends" friends={friends} openSection={openSection()} onOpen={props.onOpenSection}>
+        <FoldingSection
+          name="friends"
+          friends={friends}
+          openSection={openSection()}
+          hasArrivals={hasArrivals()}
+          onOpen={props.onOpenSection}
+        >
           <FriendList {...props} friendsById={friendsById()} />
         </FoldingSection>
         <Show when={hasRequests()}>
