@@ -18,6 +18,9 @@ export const createInterfaceRequests = ({ staff, staffDesk }: StaffSources): Int
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
     if (change === 'opened') windows.open({ kind: 'start' });
+    for (const shown of windows.shown()) {
+      if (shown.kind === 'report' && !staffDesk.reportsById.has(shown.id)) windows.closeWindow('report', shown.id);
+    }
   });
   return {
     openPanel: (name, section) => setPanelRequest({ name, section }),

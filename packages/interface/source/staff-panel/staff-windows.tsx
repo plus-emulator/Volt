@@ -1,5 +1,4 @@
-import { createMemo, For, Match, Switch } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { For, Match, Switch } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import type { StaffWindow } from '../staff-controls.ts';
 import { followStaffAnswer } from './follow-staff-answer.ts';
@@ -55,9 +54,7 @@ const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow 
 
 export const StaffWindows = (props: StaffPageProps) => {
   loadPanelArt('staff');
-  const reportsById = followSource(props.controls.staff.desk, (desk) => desk.reportsById);
-  const shown = createMemo(() =>
-    props.controls.staff.windows.shown().filter((window) => window.kind !== 'report' || reportsById().has(window.id)),
+  return (
+    <For each={props.controls.staff.windows.shown()}>{(window) => <StaffWindowView window={window} {...props} />}</For>
   );
-  return <For each={shown()}>{(window) => <StaffWindowView window={window} {...props} />}</For>;
 };
