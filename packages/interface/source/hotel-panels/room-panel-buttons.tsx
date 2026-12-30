@@ -1,5 +1,5 @@
 import type { Player, RoomVisit } from '@volt/world';
-import { OpenArrivalCard } from '../arrival-card/open-arrival-card.tsx';
+import { ArrivalCard } from '../arrival-card/arrival-card.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -41,7 +41,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
       <OpenPastChat {...props} />
       <RoomTools
         controls={props.preferences}
-        beside={<OpenArrivalCard navigation={props.navigation} visit={props.visit} />}
+        beside={<ArrivalCard navigation={props.navigation} visit={props.visit} />}
       >
         <ZoomRow zoom={props.view.zoom} />
         <PanelTool icon="room" name="room" title="Settings" />

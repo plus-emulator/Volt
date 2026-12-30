@@ -10,7 +10,7 @@ const SHOWN_TAGS = 2;
 const shortenTag = (tag: string): string =>
   tag.length > SHOWN_TAG_LENGTH ? `${tag.slice(0, SHOWN_TAG_LENGTH)}...` : tag;
 
-export interface ArrivalCardProps {
+interface ArrivalCardProps {
   readonly navigation: NavigatorControls;
   readonly visit: RoomVisit;
 }
