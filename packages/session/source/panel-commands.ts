@@ -26,7 +26,6 @@ import type { PacketSender } from './packet-sender.ts';
 import { PetCareCommands } from './pet-care-commands.ts';
 import { PollCommands } from './poll-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
-import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
@@ -59,7 +58,6 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   newThings: new NewThingsCommands(world.newThings, send),
   petCare: new PetCareCommands(send),
   preferences: new PreferenceCommands(world.preferences, send),
-  profile: new ProfileCommands(send),
   progress: new ProgressCommands(world.progress, send),
   trade: new TradeCommands(send),
 });

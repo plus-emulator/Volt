@@ -58,7 +58,7 @@ export class RoomSelection implements SelectionControls {
     this.#owner = owner;
     this.#setFurniture(owner && owner.kind !== 'avatar' ? this.#describeFurniture(owner) : undefined);
     this.#setMenuOpen(owner?.kind === 'avatar');
-    if (owner?.kind === 'avatar') this.#loadPanelCommands();
+    if (owner) this.#loadPanelCommands();
     this.#followAvatar();
   }
 

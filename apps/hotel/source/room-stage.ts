@@ -65,7 +65,6 @@ export interface RoomStage extends InterfaceRequests {
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
   const { art, inventory, player, preferences, room, session, wiredRoom } = sources;
-  const { loadPanelCommands, panelCommands } = session;
   const { roomCanvas, ...viewing } = createRoomView(room, art);
   const { scene } = roomCanvas;
   dressRoom(roomCanvas, { art, player, room, wiredRoom });
@@ -73,11 +72,11 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );
   const builder = new RoomBuilder({ player, room, inventory, session, scene });
-  const requests = createInterfaceRequests({ staff: panelCommands.staff, staffDesk: sources.staffDesk });
+  const requests = createInterfaceRequests(sources);
   const { openPanel } = requests;
   const links = createLinks({ ...sources, ...requests });
   const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });
-  const selection = new RoomSelection(room, loadPanelCommands);
+  const selection = new RoomSelection(room, session.loadPanelCommands);
   const picker = new RoomPicker(room, scene);
   const clickThrough = createKeptSwitch('click-through');
   const pointer = new RoomPointer({

@@ -31,6 +31,7 @@ interface StaffWindows {
 export interface StaffControls {
   readonly desk: StaffDesk;
   readonly commands: StaffCommands;
+  readonly loadCommands: () => void;
   readonly windows: StaffWindows;
 }
 

@@ -194,6 +194,15 @@ export const encodeChangeMotto = (packet: { readonly motto: string }): Uint8Arra
 
 export const encodeRequestIgnored = (): Uint8Array<ArrayBuffer> => new PacketWriter(380).finish();
 
+export const encodeOpenProfile = (packet: {
+  readonly accountId: number;
+  readonly canOpen: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2482).writeInteger(packet.accountId).writeBoolean(packet.canOpen).finish();
+
+export const encodeRequestRelationships = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3857).writeInteger(packet.accountId).finish();
+
 export const encodeRequestBadges = (): Uint8Array<ArrayBuffer> => new PacketWriter(1703).finish();
 
 export const encodeRequestRoomCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(3674).finish();

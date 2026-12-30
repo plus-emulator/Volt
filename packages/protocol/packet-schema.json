@@ -4382,8 +4382,6 @@
     "reconsiderTrade",
     "confirmTrade",
     "cancelTrade",
-    "openProfile",
-    "requestRelationships",
     "requestWornBadges",
     "wearBadges",
     "requestRoomSettings",

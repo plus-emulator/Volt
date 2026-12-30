@@ -1,19 +1,20 @@
 import { createStaffWindows, type PanelName, type PanelRequest, type StaffControls } from '@volt/interface';
+import type { HotelSession } from '@volt/session';
 import type { StaffDesk } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface StaffSources {
-  readonly staff: StaffControls['commands'];
+  readonly session: HotelSession;
   readonly staffDesk: StaffDesk;
 }
 
 export interface InterfaceRequests {
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
-  readonly staff: Pick<StaffControls, 'commands' | 'windows'>;
+  readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
 }
 
-export const createInterfaceRequests = ({ staff, staffDesk }: StaffSources): InterfaceRequests => {
+export const createInterfaceRequests = ({ session, staffDesk }: StaffSources): InterfaceRequests => {
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
@@ -25,6 +26,6 @@ export const createInterfaceRequests = ({ staff, staffDesk }: StaffSources): Int
   return {
     openPanel: (name, section) => setPanelRequest({ name, section }),
     panelRequest,
-    staff: { commands: staff, windows },
+    staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },
   };
 };

@@ -100,10 +100,10 @@ const createSafetyControls = ({
 
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
   profile: world.profile,
-  open: session.panelCommands.profile.open,
+  open: session.profile.open,
   changeFigure: () => stage.openPanel('figure'),
   changeBadges: () => stage.openPanel('inventory', 'badge'),
-  requestRelationships: session.panelCommands.profile.requestRelationships,
+  requestRelationships: session.profile.requestRelationships,
 });
 
 const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelControls, 'polls' | 'reputation'> => ({

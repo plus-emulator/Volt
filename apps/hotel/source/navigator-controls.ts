@@ -62,7 +62,7 @@ export const createNavigatorControls = ({
   groups,
   ...createBrowsing(navigator, openPanel),
   describeRoom: session.navigator.describeRoom,
-  openProfile: session.panelCommands.profile.open,
+  openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openClub: () => links.follow('habboUI/open/hccenter'),
   openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,

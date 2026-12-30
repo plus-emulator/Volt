@@ -34,6 +34,7 @@ import type { EarlySocket } from './open-socket.ts';
 import { PacketIntake } from './packet-intake.ts';
 import type { PacketSender } from './packet-sender.ts';
 import type { PanelCommands } from './panel-commands.ts';
+import { ProfileCommands } from './profile-commands.ts';
 import { RankingCommands } from './ranking-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SessionEnding, type SessionStatus } from './session-ending.ts';
@@ -62,6 +63,7 @@ export class HotelSession {
   readonly music: MusicCommands;
   readonly navigator: NavigatorCommands;
   readonly panelCommands: PanelCommands;
+  readonly profile: ProfileCommands;
   readonly rankings: RankingCommands;
   readonly reputation: RoomReputationCommands;
   readonly targetedOffers: TargetedOfferCommands;
@@ -93,6 +95,10 @@ export class HotelSession {
     this.furniture = new FurnitureCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(options.world, send);
+    this.profile = new ProfileCommands((packet) => {
+      send(packet);
+      this.loadPanelCommands();
+    });
     this.rankings = new RankingCommands(send);
     this.reputation = new RoomReputationCommands(options.world, send);
     this.targetedOffers = new TargetedOfferCommands(options.world.targetedOffers, send);

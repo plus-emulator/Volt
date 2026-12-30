@@ -9,7 +9,7 @@ import { openStaffWindow } from './open-staff-window.ts';
 const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
 
 export const StartPanel = (props: StaffPageProps) => {
-  const { windows } = props.controls.staff;
+  const { loadCommands, windows } = props.controls.staff;
   const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
   const player = () => {
     const avatar = props.controls.selection.avatar();
@@ -17,7 +17,7 @@ export const StartPanel = (props: StaffPageProps) => {
   };
   return (
     <Panel title="Mod Tools" frame="illumina" rules={START_PANEL_RULES} onClose={() => windows.closeWindow('start')}>
-      <div class={styles['tools']}>
+      <div class={styles['tools']} onPointerEnter={loadCommands}>
         <button
           class={styles['tool']}
           type="button"

@@ -1,7 +1,7 @@
+import { encodeOpenProfile } from '@volt/protocol';
 import {
   encodeAnswerQuiz,
   encodeBlockPlayer,
-  encodeOpenProfile,
   encodeReportForumMessage,
   encodeReportForumThread,
   encodeSendBullyReport,
