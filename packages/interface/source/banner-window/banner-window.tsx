@@ -1,4 +1,5 @@
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './banner-window.module.css';
 
 interface BannerHeaderProps {
@@ -19,13 +20,16 @@ interface BannerChoiceProps {
   readonly onConsent: () => void;
 }
 
-export const BannerChoice = (props: BannerChoiceProps) => (
-  <footer class={styles['choice']}>
-    <button class={styles['cancel']} type="button" onClick={() => props.onCancel()}>
-      Cancel
-    </button>
-    <PushButton isMainAction onPress={props.onConsent}>
-      {props.consent}
-    </PushButton>
-  </footer>
-);
+export const BannerChoice = (props: BannerChoiceProps) => {
+  const text = useWindowTexts();
+  return (
+    <footer class={styles['choice']}>
+      <button class={styles['cancel']} type="button" onClick={() => props.onCancel()}>
+        {text('generic.cancel')}
+      </button>
+      <PushButton isMainAction onPress={props.onConsent}>
+        {props.consent}
+      </PushButton>
+    </footer>
+  );
+};

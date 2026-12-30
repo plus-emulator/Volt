@@ -5,6 +5,7 @@ import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SliderField } from '../slider-field/slider-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './height-editor.module.css';
 
 interface HeightEditorProps extends Omit<LivePanelProps, 'topic'> {
@@ -26,6 +27,7 @@ const roundHeight = (height: number): number => Number(height.toFixed(HEIGHT_DIG
 export const HeightEditor = (props: HeightEditorProps) => {
   const { liftAboveStack, nudgeStackHeight } = props.controls.contents.settings;
   const [draft, setDraft] = createSignal(() => roundHeight(props.height));
+  const text = useWindowTexts();
   return (
     <Panel title={props.title} frame="illumina" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['editor']}>
@@ -51,8 +53,8 @@ export const HeightEditor = (props: HeightEditorProps) => {
           />
         </div>
         <div class={styles['places']}>
-          <PushButton onPress={() => liftAboveStack(props.furnitureId)}>On top</PushButton>
-          <PushButton onPress={() => props.onChange(0)}>On the floor</PushButton>
+          <PushButton onPress={() => liftAboveStack(props.furnitureId)}>{text('furniture.above.stack')}</PushButton>
+          <PushButton onPress={() => props.onChange(0)}>{text('furniture.floor.level')}</PushButton>
         </div>
         {props.children}
       </div>

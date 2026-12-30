@@ -6,6 +6,7 @@ import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './pet-package-panel.module.css';
 
 const LONGEST_NAME = 16;
@@ -16,6 +17,7 @@ interface PetPackagePanelProps {
 }
 
 export const PetPackagePanel = (props: PetPackagePanelProps) => {
+  const text = useWindowTexts();
   const [name, setName] = createSignal('');
   const [isNameMissing, setNameMissing] = createSignal(false);
   const { close } = props.controls.contents;
@@ -25,19 +27,26 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
     if (chosen) props.controls.unpackPet(props.petPackage.furnitureId, chosen);
   };
   return (
-    <Panel title="Name your pet" frame="light" rules={{ place: 'center', isKeptInside: true }} onClose={close}>
+    <Panel
+      title={text('widgets.petpackage.name.title')}
+      frame="light"
+      rules={{ place: 'center', isKeptInside: true }}
+      onClose={close}
+    >
       <div class={styles['package']}>
-        <BannerHeader title="Pet package" text="Give a name to the pet inside." />
+        <BannerHeader title={text('petpackage.header.title')} text={text('widgets.petpackage.name.select')} />
         <div class={styles['naming']}>
           <TextField type="text" label="Name of your pet" text={name()} longestText={LONGEST_NAME} onInput={setName} />
           <ArtIcon name="name-pen" title="" />
         </div>
         <Show when={isNameMissing() || props.petPackage.refusal}>
           <p class={styles['refusal']}>
-            {props.petPackage.refusal ? describePetNameRefusal(props.petPackage.refusal) : 'Your pet needs a name.'}
+            {props.petPackage.refusal
+              ? describePetNameRefusal(props.petPackage.refusal)
+              : text('catalog.alert.petname.short')}
           </p>
         </Show>
-        <BannerChoice consent="Choose this name" onCancel={close} onConsent={unpack} />
+        <BannerChoice consent={text('widgets.petpackage.name.pick')} onCancel={close} onConsent={unpack} />
       </div>
     </Panel>
   );

@@ -1,6 +1,7 @@
 import { Loading, Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
 
@@ -18,18 +19,21 @@ interface SavingViewProps {
   readonly onBack: () => void;
 }
 
-export const SavingView = (props: SavingViewProps) => (
-  <>
-    <div class={styles['story']}>
-      <b class={styles['name']}>{props.name}</b>
-      <p>Save the clothes you wear on this mannequin.</p>
-    </div>
-    <button class={styles['back']} type="button" onClick={() => props.onBack()}>
-      &lt; Back
-    </button>
-    <PushButton onPress={props.onSave}>Save these clothes</PushButton>
-  </>
-);
+export const SavingView = (props: SavingViewProps) => {
+  const text = useWindowTexts();
+  return (
+    <>
+      <div class={styles['story']}>
+        <b class={styles['name']}>{props.name}</b>
+        <p>{text('mannequin.widget.savetext')}</p>
+      </div>
+      <button class={styles['back']} type="button" onClick={() => props.onBack()}>
+        {text('mannequin.widget.back')}
+      </button>
+      <PushButton onPress={props.onSave}>{text('mannequin.widget.save')}</PushButton>
+    </>
+  );
+};
 
 interface StylingViewProps {
   readonly name: string;
@@ -38,13 +42,16 @@ interface StylingViewProps {
   readonly onWear: () => void;
 }
 
-export const StylingView = (props: StylingViewProps) => (
-  <div class={styles['controls']}>
-    <ClothesName name={props.name} onRename={props.onRename} />
-    <PushButton onPress={props.onRestyle}>Dress it again</PushButton>
-    <PushButton onPress={props.onWear}>Wear these clothes</PushButton>
-  </div>
-);
+export const StylingView = (props: StylingViewProps) => {
+  const text = useWindowTexts();
+  return (
+    <div class={styles['controls']}>
+      <ClothesName name={props.name} onRename={props.onRename} />
+      <PushButton onPress={props.onRestyle}>{text('mannequin.widget.style')}</PushButton>
+      <PushButton onPress={props.onWear}>{text('mannequin.widget.wear')}</PushButton>
+    </div>
+  );
+};
 
 interface VisitViewProps {
   readonly name: string;
@@ -53,20 +60,23 @@ interface VisitViewProps {
   readonly onClose: () => void;
 }
 
-export const VisitView = (props: VisitViewProps) => (
-  <Show
-    when={props.canWear}
-    fallback={
-      <>
-        <p class={styles['story']}>These clothes are made for the other gender. Change your gender first.</p>
-        <PushButton onPress={props.onClose}>OK</PushButton>
-      </>
-    }
-  >
-    <div class={styles['story']}>
-      <i class={styles['name']}>{props.name}</i>
-      <p>Do you want to wear these clothes?</p>
-    </div>
-    <PushButton onPress={props.onWear}>Wear these clothes</PushButton>
-  </Show>
-);
+export const VisitView = (props: VisitViewProps) => {
+  const text = useWindowTexts();
+  return (
+    <Show
+      when={props.canWear}
+      fallback={
+        <>
+          <p class={styles['story']}>{text('mannequin.widget.wronggender')}</p>
+          <PushButton onPress={props.onClose}>{text('generic.ok')}</PushButton>
+        </>
+      }
+    >
+      <div class={styles['story']}>
+        <i class={styles['name']}>{props.name}</i>
+        <p>{text('mannequin.widget.weartext')}</p>
+      </div>
+      <PushButton onPress={props.onWear}>{text('mannequin.widget.wear')}</PushButton>
+    </Show>
+  );
+};

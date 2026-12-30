@@ -2,6 +2,8 @@ import type { FloorFurniture, HighScores } from '@volt/world';
 import { For } from 'solid-js';
 import { pinAbove } from '../pin-above.ts';
 import type { RoomView } from '../room-view.ts';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './high-score-board.module.css';
 import { isTimed, writeScore } from './write-score.ts';
 
@@ -11,21 +13,22 @@ interface HighScoreBoardProps {
   readonly view: RoomView;
 }
 
-const RULE_TITLES: Readonly<Record<HighScores['rule'], string>> = {
-  perTeam: 'Best teams',
-  mostWins: 'Most wins',
-  classic: 'Best scores',
-  fastestTime: 'Fastest time',
-  longestTime: 'Longest time',
+const RULE_KEYS: Readonly<Record<HighScores['rule'], WindowTextKey>> = {
+  perTeam: 'high.score.display.scoretype.perteam',
+  mostWins: 'high.score.display.scoretype.mostwins',
+  classic: 'high.score.display.scoretype.classic',
+  fastestTime: 'high.score.display.scoretype.fastesttime',
+  longestTime: 'high.score.display.scoretype.longesttime',
 };
-const PERIOD_TITLES: Readonly<Record<HighScores['period'], string>> = {
-  allTime: 'All time',
-  daily: 'Daily',
-  weekly: 'Weekly',
-  monthly: 'Monthly',
+const PERIOD_KEYS: Readonly<Record<HighScores['period'], WindowTextKey>> = {
+  allTime: 'high.score.display.cleartype.alltime',
+  daily: 'high.score.display.cleartype.daily',
+  weekly: 'high.score.display.cleartype.weekly',
+  monthly: 'high.score.display.cleartype.monthly',
 };
 
 export const HighScoreBoard = (props: HighScoreBoardProps) => {
+  const text = useWindowTexts();
   return (
     <div
       class={styles['place']}
@@ -33,11 +36,14 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
     >
       <section class={styles['board']} aria-label="High scores">
         <h2 class={styles['title']}>
-          {RULE_TITLES[props.highScores.rule]} – {PERIOD_TITLES[props.highScores.period]}
+          {text('high.score.display.caption', {
+            scoretype: text(RULE_KEYS[props.highScores.rule]),
+            cleartype: text(PERIOD_KEYS[props.highScores.period]),
+          })}
         </h2>
         <p class={styles['header']}>
-          <span>Players</span>
-          <span>{isTimed(props.highScores.rule) ? 'Time' : 'Score'}</span>
+          <span>{text('high.score.display.users.header')}</span>
+          <span>{text(`high.score.display.${isTimed(props.highScores.rule) ? 'time' : 'score'}.header`)}</span>
         </p>
         <ol class={styles['scores']}>
           <For each={props.highScores.scores}>
@@ -49,7 +55,7 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
             )}
           </For>
         </ol>
-        <p class={styles['praise']}>Congratulations!</p>
+        <p class={styles['praise']}>{text('high.score.display.congratulations.footer')}</p>
       </section>
     </div>
   );

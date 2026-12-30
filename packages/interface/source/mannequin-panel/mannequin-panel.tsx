@@ -6,6 +6,7 @@ import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './mannequin-panel.module.css';
 import { OutfitPreview, SavingView, StylingView, VisitView } from './mannequin-views.tsx';
 
@@ -13,6 +14,7 @@ const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margin
 
 export const MannequinPanel = (props: LivePanelProps) => {
   loadPanelArt('mannequin');
+  const text = useWindowTexts();
   const { contents, player, room } = props.controls;
   const { settings, switchFurniture } = contents;
   const furniture = followFurniture(props);
@@ -32,7 +34,7 @@ export const MannequinPanel = (props: LivePanelProps) => {
     setSaving(false);
   };
   return (
-    <Panel title="Mannequin" rules={MANNEQUIN_RULES} onClose={props.onClose}>
+    <Panel title={text('mannequin.widget.title')} rules={MANNEQUIN_RULES} onClose={props.onClose}>
       <div class={styles['outfit']} data-styling={canStyle() && !isSaving() ? '' : undefined}>
         <OutfitPreview figure={shownFigure()} />
         <Switch>

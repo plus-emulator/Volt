@@ -1,6 +1,7 @@
 import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
 import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
+import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
 import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
@@ -27,6 +28,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CALENDAR_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
+  ...FURNITURE_TEXT_KEYS,
   ...GROUP_FORM_TEXT_KEYS,
   ...GROUP_TEXT_KEYS,
   ...NAVIGATOR_TEXT_KEYS,

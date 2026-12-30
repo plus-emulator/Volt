@@ -5,6 +5,7 @@ import type { ContentsControls } from '../contents-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './mood-light-panel.module.css';
 import { PresetEditor } from './preset-editor.tsx';
 
@@ -24,6 +25,7 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
     props.moodLight.presets.find(({ number }) => number === props.moodLight.presetNumber),
   );
   const { changeMoodLight, contents, previewMoodLight, switchMoodLight } = props.controls;
+  const text = useWindowTexts();
   createEffect(() => (isOn() ? draft() : undefined), previewMoodLight);
   onCleanup(() => previewMoodLight(undefined));
   const applyDraft = (): void => {
@@ -31,14 +33,14 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
     if (preset) changeMoodLight(preset);
   };
   return (
-    <Panel title="Mood light" frame="blue" onClose={contents.close}>
+    <Panel title={text('widget.dimmer.title')} frame="blue" onClose={contents.close}>
       <div class={styles['light']}>
         <Show
           when={isOn() && draft()}
           fallback={
             <p class={styles['darkness']}>
               <ArtIcon name="light-switched-off" title="" />
-              The mood light is off. Switch it on to choose the light of your room.
+              {text('widget.dimmer.info.off')}
             </p>
           }
         >
@@ -46,9 +48,11 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
         </Show>
         <div class={styles['buttons']}>
           <PushButton isDisabled={!isOn()} onPress={applyDraft}>
-            Apply to the room
+            {text('widget.dimmer.button.apply')}
           </PushButton>
-          <PushButton onPress={switchMoodLight}>{isOn() ? 'Switch off' : 'Switch on'}</PushButton>
+          <PushButton onPress={switchMoodLight}>
+            {text(isOn() ? 'widget.dimmer.button.off' : 'widget.dimmer.button.on')}
+          </PushButton>
         </div>
       </div>
     </Panel>
