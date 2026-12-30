@@ -52,6 +52,7 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
                 chosenId={draft().roomId}
                 word={word}
                 onChoose={(roomId) => change({ roomId })}
+                onCreateRoom={props.controls.startCreatingRoom}
               />
             }
             onChange={change}

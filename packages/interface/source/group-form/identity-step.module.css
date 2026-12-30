@@ -60,6 +60,21 @@
     line-height: 1rem;
   }
 
+  .newRoom {
+    position: absolute;
+    inset-block-start: 15.75rem;
+    inset-inline-start: 8rem;
+    inline-size: 15.4375rem;
+
+    & > button {
+      color: inherit;
+      font-size: 0.8125rem;
+      font-weight: normal;
+      text-align: start;
+      white-space: normal;
+    }
+  }
+
   .badgeBox {
     position: absolute;
     inset-block-start: 0.6875rem;
@@ -83,6 +98,31 @@
     .name,
     .room {
       block-size: var(--size-control);
+    }
+
+    .descriptionLabel {
+      inset-block-start: 4.375rem;
+    }
+
+    .description {
+      inset-block-start: 5.75rem;
+    }
+
+    .roomLabel {
+      inset-block-start: 11.5rem;
+    }
+
+    .room {
+      inset-block-start: 12.875rem;
+    }
+
+    .warning {
+      inset-block-start: 15.625rem;
+    }
+
+    .newRoom {
+      inset-block-start: 18rem;
+      inline-size: 8rem;
     }
   }
 }
