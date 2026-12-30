@@ -7,7 +7,7 @@
     gap: 0.5rem;
     justify-items: end;
     max-inline-size: min(20rem, 100% - 2rem);
-    z-index: var(--layer-notices);
+    z-index: 0;
     pointer-events: none;
 
     @media (width >= 60rem) and (height >= 30rem) {
