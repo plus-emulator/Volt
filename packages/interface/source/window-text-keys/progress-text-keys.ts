@@ -29,4 +29,13 @@ export const PROGRESS_TEXT_KEYS = [
   'quests.list.no_quests',
   'quests.list.reject',
   'quests.list.rewardcaption',
+  'talent.track.citizenship.frame.subtitle',
+  'talent.track.citizenship.frame.title',
+  'talent.track.citizenship.progress.title',
+  'talent.track.common.progress.position',
+  'talent.track.common.unlocked',
+  'talent.track.helper.frame.subtitle',
+  'talent.track.helper.frame.title',
+  'talent.track.helper.progress.title',
+  'wiredrewards.desc_default',
 ] as const;

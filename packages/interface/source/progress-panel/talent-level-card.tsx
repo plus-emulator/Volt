@@ -1,64 +1,53 @@
-import type { Reward, TalentLevel } from '@volt/world';
-import { createMemo, For, Show } from 'solid-js';
-import { ProgressBar } from '../progress-bar/progress-bar.tsx';
-import type { ProgressControls, ProgressText } from '../progress-controls.ts';
-import { ProgressRow } from '../progress-row/progress-row.tsx';
-import { RewardOffer } from '../reward-offer/reward-offer.tsx';
-import styles from './progress-panel.module.css';
+import type { TalentLevel, TalentTask } from '@volt/world';
+import { createMemo, createSignal, For, Show } from 'solid-js';
+import type { ProgressControls } from '../progress-controls.ts';
+import { TalentReward } from './talent-reward.tsx';
+import { TalentTaskCard } from './talent-task-card.tsx';
+import styles from './talent-section.module.css';
+import type { TrackName } from './talent-section.tsx';
 
 interface TalentLevelCardProps {
+  readonly trackName: TrackName;
   readonly level: TalentLevel;
-  readonly description: ProgressText;
   readonly controls: ProgressControls;
 }
 
-const PERK_TITLES: Readonly<Record<string, string>> = { CITIZEN: 'You become a citizen', TRADE: 'You may trade' };
+const splitRows = (tasks: readonly TalentTask[]): readonly (readonly TalentTask[])[] => [
+  tasks.filter((_task, index) => index % 2 === 0),
+  tasks.filter((_task, index) => index % 2 === 1),
+];
 
 export const TalentLevelCard = (props: TalentLevelCardProps) => {
-  const { badges, loadFurnitureFinder } = props.controls;
-  const describeBadge = createMemo(() => badges.loadAchievementDescriber());
-  const findFurniture = createMemo(() => loadFurnitureFinder());
-  const rewards = createMemo(() =>
-    props.level.furnitureNames.flatMap((className): readonly Reward[] => {
-      const furniture = findFurniture()(className);
-      return furniture ? [{ ...furniture, amount: 1 }] : [];
-    }),
-  );
-  const describePerks = () => props.level.perks.map((perk) => PERK_TITLES[perk] ?? perk).join(', ');
+  const describer = createMemo(() => props.controls.loadDescriber());
+  const [isPictureMissing, setIsPictureMissing] = createSignal(false);
+  const rows = createMemo(() => splitRows(props.level.tasks));
+  const described = () => describer()(`talent.track.${props.trackName}.level.${props.level.level}`);
   return (
-    <section>
-      <h3 class={styles['heading']}>{props.description.title}</h3>
-      <p>{props.description.text}</p>
-      <Show when={props.level.perks.length > 0 || rewards().length > 0}>
-        <ProgressRow title="Reward" text={describePerks()}>
-          <RewardOffer
-            rewards={rewards()}
-            status={props.level.status === 'finished' ? 'claimed' : 'ahead'}
-            controls={props.controls}
-          />
-        </ProgressRow>
+    <li class={styles['level']} data-status={props.level.status}>
+      <Show when={!isPictureMissing()}>
+        <img
+          class={styles['illustration']}
+          src={props.controls.locateImage(`talent/${props.trackName}_${props.level.level}.png`)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setIsPictureMissing(true)}
+        />
       </Show>
-      <For each={props.level.tasks} keyed={({ badgeCode }) => badgeCode}>
-        {(task) => (
-          <ProgressRow
-            iconUrl={badges.locateBadge(task().badgeCode)}
-            isAhead={task().status !== 'finished'}
-            title={describeBadge()(task().badgeCode).title}
-            text={describeBadge()(task().badgeCode).text}
-            bar={
-              <Show when={task().status === 'open'}>
-                <ProgressBar
-                  label={describeBadge()(task().badgeCode).title}
-                  progress={task().progress}
-                  goal={task().goal}
-                />
-              </Show>
-            }
-          >
-            <Show when={task().status === 'finished'}>✓ Done</Show>
-          </ProgressRow>
-        )}
-      </For>
-    </section>
+      <h3 class={styles['title']}>{described().title}</h3>
+      <p class={styles['description']}>{described().text}</p>
+      <TalentReward level={props.level} controls={props.controls} />
+      <div class={styles['tasks']}>
+        <For each={rows()} keyed={false}>
+          {(row) => (
+            <div class={styles['row']}>
+              <For each={row()} keyed={({ badgeCode }) => badgeCode}>
+                {(task) => <TalentTaskCard task={task()} controls={props.controls} />}
+              </For>
+            </div>
+          )}
+        </For>
+      </div>
+    </li>
   );
 };

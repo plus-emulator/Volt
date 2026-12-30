@@ -1,30 +1,62 @@
-import { createMemo, For, onSettled } from 'solid-js';
+import type { TalentLevel } from '@volt/world';
+import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import styles from './progress-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { SectionProps } from './section-props.ts';
 import { TalentLevelCard } from './talent-level-card.tsx';
+import styles from './talent-section.module.css';
+
+export type TrackName = 'citizenship' | 'helper';
+
+const TRACKS: readonly { readonly name: TrackName; readonly letter: string }[] = [
+  { name: 'citizenship', letter: 'C' },
+  { name: 'helper', letter: 'H' },
+];
+
+const measureProgress = (levels: readonly TalentLevel[]): number => {
+  const finished = levels.filter(({ status }) => status === 'finished').length;
+  return levels.length === 0 ? 0 : finished / levels.length;
+};
 
 export const TalentSection = (props: SectionProps) => {
-  const { commands, loadDescriber, progress } = props.controls;
+  const { commands, progress } = props.controls;
+  const text = useWindowTexts();
   const tracks = followSource(progress, ({ talentTracks }) => talentTracks);
-  const describer = createMemo(() => loadDescriber());
-  const trackNames = () => [...tracks()].filter(([, levels]) => levels.length > 0).map(([trackName]) => trackName);
+  const [trackName, setTrackName] = createSignal<TrackName>('citizenship');
+  const levels = createMemo(() => tracks().get(trackName()) ?? []);
+  const hasLevels = () => [...tracks().values()].some((listed) => listed.length > 0);
   onSettled(commands.requestTalentTracks);
   return (
-    <div class={styles['rows']}>
-      <For each={trackNames()} fallback={<p>There are no talent tracks now.</p>}>
-        {(trackName) => (
-          <For each={tracks().get(trackName)} keyed={({ level }) => level}>
-            {(level) => (
-              <TalentLevelCard
-                level={level()}
-                description={describer()(`talent.track.${trackName}.level.${level().level}`)}
-                controls={props.controls}
-              />
+    <Show when={hasLevels()} fallback={<p>There are no talent tracks now.</p>}>
+      <div class={styles['talents']} style={{ '--progress': measureProgress(levels()) }}>
+        <header class={styles['heading']}>
+          <small>{text(`talent.track.${trackName()}.frame.subtitle`)}</small>
+          <strong>{text(`talent.track.${trackName()}.frame.title`)}</strong>
+        </header>
+        <div class={styles['tracks']}>
+          <For each={TRACKS}>
+            {({ letter, name }) => (
+              <button
+                type="button"
+                aria-pressed={name === trackName() ? 'true' : 'false'}
+                onClick={() => setTrackName(name)}
+              >
+                {letter}
+              </button>
             )}
           </For>
-        )}
-      </For>
-    </div>
+        </div>
+        <ol class={styles['panorama']}>
+          <For each={levels()} keyed={({ level }) => level}>
+            {(level) => <TalentLevelCard trackName={trackName()} level={level()} controls={props.controls} />}
+          </For>
+        </ol>
+        <div class={styles['progress']}>
+          <strong>{text(`talent.track.${trackName()}.progress.title`)}</strong>
+          <span class={styles['bar']} />
+          <span class={styles['here']}>{text('talent.track.common.progress.position')}</span>
+        </div>
+      </div>
+    </Show>
   );
 };

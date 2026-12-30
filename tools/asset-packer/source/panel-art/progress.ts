@@ -20,6 +20,13 @@ export const PROGRESS_ART: PanelArt = {
     { name: 'ranking-row-even', sheet: 'badge_leaderboard_entry_even' },
     { name: 'ranking-row-odd', sheet: 'badge_leaderboard_entry_uneven' },
     { name: 'ranking-row-own', sheet: 'badge_leaderboard_entry_self' },
+    { name: 'talent-check', sheet: 'talent_check_mark_circle' },
+    { name: 'talent-locked', sheet: 'talent_locked_achievement' },
+    { name: 'talent-stripe', sheet: 'talent_locked_stripe' },
+    { name: 'talent-achieved', sheet: 'talent_achieved_mid' },
+    { name: 'talent-unachieved', sheet: 'talent_unachieved_mid' },
+    { name: 'talent-task-fill', sheet: 'talent_task_progress_fg' },
+    { name: 'talent-task-track', sheet: 'talent_task_progress_bg' },
   ],
 };
 

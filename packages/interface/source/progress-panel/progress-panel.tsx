@@ -49,7 +49,7 @@ const SECTIONS: readonly Section[] = [
     rules: { size: [428, 'auto'] },
   },
   { title: 'Reward tracks', name: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
-  { title: 'Talents', name: 'talents', component: TalentSection },
+  { title: 'Talents', name: 'talents', component: TalentSection, rules: { size: [1000, 'auto'] } },
   { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection, rules: { size: [412, 650] } },
 ];
 
