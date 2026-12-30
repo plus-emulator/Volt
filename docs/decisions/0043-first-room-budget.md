@@ -45,9 +45,12 @@ The check describes a plain first room. These states load lazy chunks on top of 
 | ----------------------------------------------------------------------------------- | -------------- | -------------- |
 | An alert at sign-in, such as the sign-in message that a hotel can switch on         | 7 more, 2.8 KB | 3 more, 2.0 KB |
 | A notice on arrival whose text the client writes, such as an achievement or respect | 3 more, 2.4 KB | none           |
+| The notice that staff may read the chat, in a hotel that has its text               | 2 more, 9.4 KB | 2 more, 5.4 KB |
 | A player who holds a mystery key                                                    | 1 more, 1.0 KB | 1 more, 0.7 KB |
 
-These costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
+The notice that staff may read the chat shows in the first room of every visit, so its cost is part of the real first room. The check does not count it, because `firstRoomModules` does not name its chunks: with them the client is above both budgets. Most of the cost is `window-parts`, which the notice shares with the windows.
+
+The other costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
 
 A staff player loads the same as a plain player.
 
