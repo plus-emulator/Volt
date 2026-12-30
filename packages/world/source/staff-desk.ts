@@ -35,6 +35,7 @@ export interface RoomRecord {
   readonly owner: NamedPlayer;
   readonly isOwnerInside: boolean;
   readonly visitorCount: number;
+  readonly hasEvent: boolean;
 }
 
 export interface PastVisit {

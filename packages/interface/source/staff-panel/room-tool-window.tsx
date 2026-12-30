@@ -14,7 +14,7 @@ interface RoomToolWindowProps extends StaffPageProps {
   readonly record: RoomRecord | undefined;
 }
 
-const ROOM_TOOL_RULES: WindowRules = { size: [240, 417], place: [10, 10], margins: [25, 6, 7] };
+const ROOM_TOOL_RULES: WindowRules = { size: [240, 437], place: [10, 10], margins: [25, 6, 7] };
 const NOTHING_CHOSEN: RoomClosing = { isLocking: false, isRenaming: false, isKicking: false };
 
 const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord }) => (
@@ -36,7 +36,9 @@ const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord })
       <dt>Users in room:</dt>
       <dd>{props.record.visitorCount}</dd>
       <dt>Owner in room:</dt>
-      <dd>{props.record.isOwnerInside ? 'yes' : 'no'}</dd>
+      <dd>{props.record.isOwnerInside ? 'Yes' : 'No'}</dd>
+      <dt>Has event:</dt>
+      <dd>{props.record.hasEvent ? 'Yes' : 'No'}</dd>
     </dl>
   </>
 );
