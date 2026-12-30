@@ -156,30 +156,6 @@
     font-weight: bold;
   }
 
-  .general {
-    position: relative;
-    display: flex;
-    flex: none;
-    justify-content: space-between;
-    min-block-size: 8.6875rem;
-    padding: 0.375rem 0.25rem 0 2.25rem;
-
-    & h3 {
-      color: var(--club-link);
-    }
-
-    & .link {
-      inset-block-start: 7.375rem;
-      inset-inline-start: 2.25rem;
-      color: var(--club-link);
-    }
-
-    & p {
-      inline-size: 10.875rem;
-      white-space: pre-line;
-    }
-  }
-
   .link {
     position: absolute;
     inset-block-start: 6.25rem;
@@ -218,6 +194,30 @@
 
   .total {
     border-block-start: 0.0625rem solid var(--color-field-border);
+  }
+
+  .general {
+    position: relative;
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    min-block-size: 8.6875rem;
+    padding: 0.375rem 0.25rem 0 2.25rem;
+
+    & h3 {
+      color: var(--club-link);
+    }
+
+    & .link {
+      inset-block-start: 7.375rem;
+      inset-inline-start: 2.25rem;
+      color: var(--club-link);
+    }
+
+    & p {
+      inline-size: 10.875rem;
+      white-space: pre-line;
+    }
   }
 
   .note {

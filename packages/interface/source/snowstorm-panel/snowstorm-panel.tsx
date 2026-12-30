@@ -4,6 +4,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { LessonPage } from './lesson-page.tsx';
 import { LobbyPage } from './lobby-page.tsx';
 import { MatchRankingPage } from './match-ranking-page.tsx';
@@ -17,6 +18,17 @@ interface SnowstormPanelProps {
 
 const SNOWSTORM_RULES: WindowRules = { size: [413, 530], place: 'center', margins: [36, 3, 3] };
 const MATCH_RANKING_RULES: WindowRules = { size: [437, 511], place: 'center', margins: [36, 3, 3] };
+
+const MatchRankingWindow = (props: SnowstormPanelProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Panel title={readText('snowwar.leaderboards.link')} rules={MATCH_RANKING_RULES} onClose={props.onClose}>
+      <div class={styles['ranking']}>
+        <MatchRankingPage controls={props.controls} />
+      </div>
+    </Panel>
+  );
+};
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
@@ -56,11 +68,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
         </div>
       </Panel>
       <Show when={isRankingOpen()}>
-        <Panel title="Leaderboard" rules={MATCH_RANKING_RULES} onClose={() => setIsRankingOpen(false)}>
-          <div class={styles['ranking']}>
-            <MatchRankingPage controls={props.controls} />
-          </div>
-        </Panel>
+        <MatchRankingWindow controls={props.controls} onClose={() => setIsRankingOpen(false)} />
       </Show>
     </>
   );

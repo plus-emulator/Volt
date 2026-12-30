@@ -6,6 +6,7 @@ import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHAT_TEXT_KEYS } from './chat-text-keys.ts';
 import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
 import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
+import { CLOTHES_TEXT_KEYS } from './clothes-text-keys.ts';
 import { CLUB_TEXT_KEYS } from './club-text-keys.ts';
 import { COMPANION_TEXT_KEYS } from './companion-text-keys.ts';
 import { EARNINGS_TEXT_KEYS } from './earnings-text-keys.ts';
@@ -77,6 +78,7 @@ export const WINDOW_TEXT_KEYS = [
   ...CHAT_TEXT_KEYS,
   ...CHEST_TEXT_KEYS,
   ...CINEMATIC_TEXT_KEYS,
+  ...CLOTHES_TEXT_KEYS,
   ...CLUB_TEXT_KEYS,
   ...COMPANION_TEXT_KEYS,
   ...EARNINGS_TEXT_KEYS,

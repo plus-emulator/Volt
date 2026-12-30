@@ -2,6 +2,7 @@ import { Portal } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface ClubPartsDialogProps {
   readonly onStrip: () => void;
@@ -9,37 +10,40 @@ interface ClubPartsDialogProps {
   readonly onClose: () => void;
 }
 
-export const ClubPartsDialog = (props: ClubPartsDialogProps) => (
-  <Portal>
-    <ModalCard
-      title="Club clothes"
-      text="Some of these clothes or colours are for club members only. Press OK to take them off."
-      onClose={props.onClose}
-    >
-      {(close) => (
-        <>
-          <PushButton
-            onPress={() => {
-              close();
-              props.onStrip();
-            }}
-          >
-            OK
-          </PushButton>
-          <Show when={props.onOpenClubPage}>
-            {(openClubPage) => (
-              <PushButton
-                onPress={() => {
-                  close();
-                  openClubPage()();
-                }}
-              >
-                About the club
-              </PushButton>
-            )}
-          </Show>
-        </>
-      )}
-    </ModalCard>
-  </Portal>
-);
+export const ClubPartsDialog = (props: ClubPartsDialogProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Portal>
+      <ModalCard
+        title={readText('avatareditor.invalidclubitems.title')}
+        text={readText('avatareditor.invalidclubitems.description')}
+        onClose={props.onClose}
+      >
+        {(close) => (
+          <>
+            <PushButton
+              onPress={() => {
+                close();
+                props.onStrip();
+              }}
+            >
+              {readText('generic.ok')}
+            </PushButton>
+            <Show when={props.onOpenClubPage}>
+              {(openClubPage) => (
+                <PushButton
+                  onPress={() => {
+                    close();
+                    openClubPage()();
+                  }}
+                >
+                  {readText('avatareditor.invalidclubitems.moreinfo')}
+                </PushButton>
+              )}
+            </Show>
+          </>
+        )}
+      </ModalCard>
+    </Portal>
+  );
+};

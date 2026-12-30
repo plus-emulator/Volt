@@ -2,6 +2,7 @@ import { createMemo, createSignal, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { EffectRows } from '../effect-rows/effect-rows.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
 import { GARMENT_GROUPS } from './garment-groups.ts';
@@ -18,7 +19,6 @@ interface ClosetBrowserProps {
 }
 
 const BODY_TYPE = 'hd';
-const EFFECTS_TAB = { title: 'Effects', icon: 'effects' };
 
 interface Kind {
   readonly type: string;
@@ -107,6 +107,7 @@ const GarmentCloset = (props: GarmentClosetProps) => (
 );
 
 export const ClosetBrowser = (props: ClosetBrowserProps) => {
+  const readText = useWindowTexts();
   const [groupTitle, setGroupTitle] = createSignal(GARMENT_GROUPS[0]?.title);
   const [chosenType, setChosenType] = createSignal('');
   const groups = createMemo(() =>
@@ -115,7 +116,8 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
       types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
     })).filter(({ types }) => types.length > 0),
   );
-  const tabs = () => [...groups(), ...(props.controls.effects ? [EFFECTS_TAB] : [])];
+  const effectsTab = () => ({ title: readText('avatareditor.category.effects'), icon: 'effects' });
+  const tabs = () => [...groups(), ...(props.controls.effects ? [effectsTab()] : [])];
   const types = createMemo(() => groups().find(({ title }) => title === groupTitle())?.types ?? []);
   const shownType = createMemo(() => (types().find(({ type }) => type === chosenType()) ?? types()[0])?.type);
   const open = (title: string): void => {
@@ -126,7 +128,7 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
     <>
       <ClosetTabs tabs={tabs()} chosenTitle={groupTitle()} onOpen={open} />
       <Show
-        when={groupTitle() === EFFECTS_TAB.title && props.controls.effects}
+        when={groupTitle() === effectsTab().title && props.controls.effects}
         keyed
         fallback={<GarmentCloset {...props} types={types()} shownType={shownType()} onChooseType={setChosenType} />}
       >

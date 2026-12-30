@@ -6,6 +6,7 @@ import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-result-card.module.css';
 
 interface ResultButtonsProps {
@@ -15,6 +16,7 @@ interface ResultButtonsProps {
 
 export const ResultButtons = (props: ResultButtonsProps) => {
   const { commands, player, shop, snowstorm } = props.controls;
+  const readText = useWindowTexts();
   const matchesLeft = followSource(snowstorm, ({ facts }) => facts.matchesLeft);
   const hasNoMatches = () => matchesLeft() === 0;
   const secondsToRematch = createCountdown(() => props.result.rematchEndsAt);
@@ -28,29 +30,29 @@ export const ResultButtons = (props: ResultButtonsProps) => {
       <div class={styles['matchesLeft']}>
         <Show when={matchesLeft() !== UNLIMITED_MATCHES}>
           <p>
-            Games left: <b class={styles['matchesCount']}>{matchesLeft()}</b>
+            {readText('snowwar.games_left')} <b class={styles['matchesCount']}>{matchesLeft()}</b>
           </p>
           <button
             class={styles['club']}
             type="button"
             onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
           >
-            Get more free games every day with HC
+            {readText('snowwar.get_more_games')}
           </button>
         </Show>
       </div>
-      <LinkButton onPress={commands.leave}>Leave game</LinkButton>
+      <LinkButton onPress={commands.leave}>{readText('snowwar.leave_game')}</LinkButton>
       <div class={styles['main']}>
         <Show
           when={props.result.canRematch && secondsToRematch() > 0}
           fallback={
             <PushButton isMainAction isDisabled={hasNoMatches()} onPress={playAgain}>
-              New game
+              {readText('snowwar.new_game')}
             </PushButton>
           }
         >
           <PushButton isMainAction isDisabled={hasAskedRematch() || hasNoMatches()} onPress={commands.requestRematch}>
-            {hasAskedRematch() ? 'Waiting for the others' : 'Rematch'} ({secondsToRematch()})
+            {readText(hasAskedRematch() ? 'snowwar.please_wait' : 'snowwar.rematch', { seconds: secondsToRematch() })}
           </PushButton>
         </Show>
       </div>

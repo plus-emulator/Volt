@@ -52,7 +52,7 @@ export const StartPage = (props: StartPageProps) => {
           onClick={() => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
         >
           <ArtIcon name="snowstorm-club" title="HC" />
-          <span>Get more free games every day with HC</span>
+          <span>{readText('snowwar.get_more_games')}</span>
         </button>
       </div>
       <Show when={facts().refusal}>
