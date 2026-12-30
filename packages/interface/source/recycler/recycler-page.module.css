@@ -10,6 +10,25 @@
     overflow-y: auto;
   }
 
+  .machine {
+    position: relative;
+    flex: none;
+    block-size: 19.6875rem;
+    pointer-events: none;
+
+    & > * {
+      position: absolute;
+    }
+
+    & > :first-child {
+      inset: 0.3125rem auto auto 3.1875rem;
+    }
+
+    & > :last-child {
+      inset: 3.625rem auto auto 5.0625rem;
+    }
+  }
+
   .prizes {
     flex: 1;
     min-inline-size: 0;

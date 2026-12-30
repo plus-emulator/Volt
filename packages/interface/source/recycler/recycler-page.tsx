@@ -1,9 +1,11 @@
 import type { Recycler } from '@volt/world';
 import { createEffect, createMemo, onSettled, Repeat, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -49,6 +51,16 @@ const RecyclerSlots = (props: RecyclerSlotsProps) => {
   );
 };
 
+const RecyclerMachine = () => {
+  loadPanelArt('recycler');
+  return (
+    <span class={styles['machine']}>
+      <ArtIcon name="recycler-title" title="" />
+      <ArtIcon name="recycler-machine" title="" />
+    </span>
+  );
+};
+
 export const RecyclerPage = (props: RecyclerPageProps) => {
   const { building, commands, recycler, settings } = props.controls.recycling;
   const recycling = createRecycling(props.controls);
@@ -68,6 +80,7 @@ export const RecyclerPage = (props: RecyclerPageProps) => {
   });
   return (
     <div class={styles['recycler']}>
+      <RecyclerMachine />
       <span>Choose {settings.slotCount} pieces of furniture and get a box with a prize.</span>
       <RecyclerSlots controls={props.controls.recycling} recycling={recycling} />
       <FurnitureBrowser
