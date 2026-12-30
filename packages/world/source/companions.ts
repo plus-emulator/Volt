@@ -10,7 +10,6 @@ export interface OwnedCompanion extends CompanionReference {
   readonly figure: string;
   readonly gender: string;
   readonly motto: string;
-  readonly level: number;
   readonly plantRarity: number | undefined;
 }
 

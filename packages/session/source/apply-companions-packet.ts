@@ -15,7 +15,6 @@ const readPet = (pet: OwnedPet): OwnedCompanion => ({
   figure: writePetFigure(pet),
   gender: '',
   motto: '',
-  level: pet.level,
   plantRarity: pet.rarity < 0 ? undefined : pet.rarity,
 });
 
@@ -30,7 +29,7 @@ const readSeed = ({ furnitureId, hasMutation, ownerId, ownerName, rarity, typeId
   hasMutation,
 });
 
-const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0, plantRarity: undefined });
+const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', plantRarity: undefined });
 
 export const applyCompanionsPacket = createPanelApplier<Companions>({
   petsListed: (companions, { pets }) => companions.list('pet', pets.map(readPet)),
