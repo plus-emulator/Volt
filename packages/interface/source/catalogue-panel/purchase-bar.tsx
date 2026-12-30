@@ -1,4 +1,4 @@
-import { type CatalogueOffer, type CataloguePage, priceOffer } from '@volt/world';
+import { type CatalogueOffer, type CataloguePage, type GiftOrder, priceOffer } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -7,9 +7,38 @@ import type { GroupChoice } from './choose-group.ts';
 import { createPurchase } from './create-purchase.ts';
 import { GroupField } from './group-field.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
-import { QuantityField } from './quantity-field.tsx';
+import { QuantityRow } from './quantity-row.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
 import { ShortageCard } from './shortage-card.tsx';
+
+interface GiftButtonProps {
+  readonly catalogue: CatalogueControls['catalogue'];
+  readonly order: GiftOrder;
+  readonly groupChoice: GroupChoice | undefined;
+  readonly canStart: boolean;
+  readonly isChoosing: boolean;
+}
+
+const GiftButton = (props: GiftButtonProps) => {
+  const recipientName = followSource(props.catalogue, (source) => source.recipientName);
+  return (
+    <Show
+      when={props.groupChoice}
+      fallback={
+        <Show when={props.isChoosing}>
+          <PushButton
+            isDisabled={!props.order.offer.canGift || !props.canStart}
+            onPress={() => props.catalogue.orderGift(props.order)}
+          >
+            {recipientName() ? `Give to ${recipientName()}` : 'Buy as gift'}
+          </PushButton>
+        </Show>
+      }
+    >
+      {(choice) => <GroupField choice={choice()} />}
+    </Show>
+  );
+};
 
 interface PurchaseBarProps {
   readonly page: CataloguePage;
@@ -19,6 +48,13 @@ interface PurchaseBarProps {
   readonly successNotice?: string;
 }
 
+const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice'>) => {
+  const [typedRequest, setTypedRequest] = createSignal('');
+  const request = () => (props.groupChoice ? String(props.groupChoice.group()?.id ?? '') : typedRequest());
+  const isRequestNeeded = () => hasRequestField(props.page.layout) || props.groupChoice !== undefined;
+  return { request, setTypedRequest, canStart: () => !isRequestNeeded() || request() !== '' };
+};
+
 export const PurchaseBar = (props: PurchaseBarProps) => {
   const purchase = createPurchase(props.controls, {
     pageId: props.page.id,
@@ -27,14 +63,8 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
   });
   const [quantity, setQuantity] = createSignal(1);
   const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const [typedRequest, setTypedRequest] = createSignal('');
-  const { catalogue } = props.controls;
-  const recipientName = followSource(catalogue, (source) => source.recipientName);
-  const request = () => (props.groupChoice ? String(props.groupChoice.group()?.id ?? '') : typedRequest());
-  const isRequestNeeded = () => hasRequestField(props.page.layout) || props.groupChoice !== undefined;
-  const canStart = () => !isRequestNeeded() || request() !== '';
+  const { request, setTypedRequest, canStart } = followRequest(props);
   const isChoosing = () => purchase.stage() === 'choosing';
-  const orderGift = (): void => catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() });
 
   return (
     <>
@@ -44,10 +74,16 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         controls={props.controls}
         onChange={setTypedRequest}
       />
+      <QuantityRow
+        offer={props.offer}
+        quantity={quantity()}
+        isDisabled={!isChoosing()}
+        locateImage={props.controls.locateImage}
+        onChange={setQuantity}
+      />
       <PurchaseFooter
         purchase={purchase}
         notice={purchase.notice()}
-        price={props.offer.canChooseQuantity ? priceOffer(props.offer, quantity()) : undefined}
         summary={{ ...describer()(props.offer), quantity: quantity(), price: priceOffer(props.offer, quantity()) }}
         canStart={canStart()}
         isStretched
@@ -55,15 +91,13 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         onStart={() => purchase.start(quantity())}
         onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
       >
-        <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} />}</Show>
-        <Show when={!props.groupChoice && isChoosing()}>
-          <PushButton isDisabled={!props.offer.canGift || !canStart()} onPress={orderGift}>
-            {recipientName() ? `Give to ${recipientName()}` : 'Buy as gift'}
-          </PushButton>
-        </Show>
-        <Show when={props.offer.canChooseQuantity}>
-          <QuantityField quantity={quantity()} isDisabled={!isChoosing()} onChange={setQuantity} />
-        </Show>
+        <GiftButton
+          catalogue={props.controls.catalogue}
+          order={{ pageId: props.page.id, offer: props.offer, request: request() }}
+          groupChoice={props.groupChoice}
+          canStart={canStart()}
+          isChoosing={isChoosing()}
+        />
       </PurchaseFooter>
       <ShortageCard purchase={purchase} />
     </>

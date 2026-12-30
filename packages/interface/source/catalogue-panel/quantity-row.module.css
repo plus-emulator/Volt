@@ -1,0 +1,34 @@
+@layer components {
+  .row {
+    display: grid;
+    grid-template-columns: 4.0625rem 7.1875rem 5.25rem minmax(0, 1fr);
+    align-items: center;
+    min-block-size: 1.5625rem;
+
+    & > input {
+      inline-size: 1.875rem;
+      min-block-size: max(1.5625rem, var(--size-control));
+      padding-inline: 0.1875rem;
+    }
+
+    & > :nth-child(3) {
+      padding-inline-start: 1.25rem;
+    }
+  }
+
+  .label {
+    color: var(--color-placeholder);
+  }
+
+  .price {
+    justify-self: end;
+    padding-inline-end: 0.1875rem;
+    font-size: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .row > input {
+      inline-size: 3.5rem;
+    }
+  }
+}
