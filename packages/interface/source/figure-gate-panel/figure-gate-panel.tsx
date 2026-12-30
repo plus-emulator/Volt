@@ -16,7 +16,7 @@ export const FigureGatePanel = (props: LivePanelProps) => {
   const [gender, setGender] = createSignal<GateGender>('M');
   const figure = createMemo(() => props.controls.contents.openGateFigure(props.furnitureId, gender()));
   return (
-    <Panel title="Clothes this gate gives" onClose={props.onClose}>
+    <Panel title="Clothes this gate gives" rules={{ isKeptInside: true }} onClose={props.onClose}>
       <div class={styles['wearers']}>
         <For each={WEARERS}>
           {(wearer) => (

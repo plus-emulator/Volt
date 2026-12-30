@@ -26,7 +26,13 @@ export const CameraPanel = (props: CameraPanelProps) => {
     if (!progress.achievements) requestAchievements();
   });
   return (
-    <Panel title="Camera" frame="gray" isSeeThrough={!shot()} onClose={props.onClose}>
+    <Panel
+      title="Camera"
+      frame="gray"
+      isSeeThrough={!shot()}
+      rules={{ dragArea: shot() && print() ? 'window' : 'title' }}
+      onClose={props.onClose}
+    >
       <Show when={shot()} keyed fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}>
         {(chosen) => (
           <>
