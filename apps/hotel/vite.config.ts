@@ -18,7 +18,22 @@ export default defineConfig({
   base: './',
   define: { 'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()) },
   plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers()],
-  build: { assetsDir: 'client', manifest: true, target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'] },
+  build: {
+    assetsDir: 'client',
+    manifest: true,
+    target: ['chrome125', 'firefox131', 'safari18.4', 'ios18.4'],
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'connection', test: /source[\\/]connection\.ts$/, priority: 3 },
+            { name: 'index', test: /\.tsx?$/, tags: ['$initial'], priority: 2 },
+            { name: 'window-parts', test: /packages[\\/]interface[\\/]/, minShareCount: 8, priority: 1 },
+          ],
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       '/assets': 'http://127.0.0.1:8099',
