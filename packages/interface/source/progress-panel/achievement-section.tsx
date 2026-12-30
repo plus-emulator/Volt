@@ -1,4 +1,4 @@
-import { type Achievement, countReachedLevels } from '@volt/world';
+import { type Achievement, countReachedLevels, findShownCategory, WIRED_GAMES } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
 import { followSource } from '../follow-source.ts';
@@ -15,6 +15,17 @@ const countReached = (achievements: readonly Achievement[]): number =>
 
 const countLevels = (achievements: readonly Achievement[]): number =>
   achievements.reduce((count, achievement) => count + achievement.levelCount, 0);
+
+const LAST_CATEGORIES = ['misc', 'archive'];
+
+const groupByCategory = (achievements: readonly Achievement[]): [string, Achievement[]][] => {
+  const groups = Map.groupBy(achievements, (achievement) => findShownCategory(achievement) ?? '');
+  const ordered = [...groups.keys()].filter((category) => category && !LAST_CATEGORIES.includes(category));
+  return [...ordered, ...LAST_CATEGORIES.filter((category) => groups.has(category))].map((category) => [
+    category,
+    groups.get(category) ?? [],
+  ]);
+};
 
 interface CategoryAchievementsProps {
   readonly title: string;
@@ -45,8 +56,9 @@ export const AchievementSection = (props: SectionProps) => {
   const score = followSource(progress, (source) => source.achievementScore);
   const [chosenCategory, setChosenCategory] = createSignal<string>();
   const describer = createMemo(() => loadDescriber());
-  const listed = createMemo(() => [...(achievements()?.values() ?? [])]);
-  const categories = createMemo(() => [...Map.groupBy(listed(), ({ category }) => category)]);
+  const grouped = createMemo(() => groupByCategory([...(achievements()?.values() ?? [])]));
+  const listed = createMemo(() => grouped().flatMap(([, entries]) => entries));
+  const categories = createMemo(() => grouped().filter(([category]) => category !== WIRED_GAMES));
   const describeCategory = (category: string) => describer()(`quests.${category}`).title;
   onSettled(commands.requestAchievements);
   return (
@@ -57,12 +69,12 @@ export const AchievementSection = (props: SectionProps) => {
           <>
             <div class={styles['categories']}>
               <For each={categories()}>
-                {([category, grouped]) => (
+                {([category, entries]) => (
                   <AchievementCategory
                     title={describeCategory(category)}
-                    pictureUrl={props.controls.badges.locateBadge(grouped[0]?.badgeCode ?? '')}
-                    reachedCount={countReached(grouped)}
-                    levelCount={countLevels(grouped)}
+                    pictureUrl={props.controls.badges.locateBadge(entries[0]?.badgeCode ?? '')}
+                    reachedCount={countReached(entries)}
+                    levelCount={countLevels(entries)}
                     onPress={() => setChosenCategory(category)}
                   />
                 )}
@@ -77,7 +89,7 @@ export const AchievementSection = (props: SectionProps) => {
         {(category) => (
           <CategoryAchievements
             title={describeCategory(category())}
-            achievements={listed().filter((entry) => entry.category === category())}
+            achievements={grouped().find(([shown]) => shown === category())?.[1] ?? []}
             controls={props.controls}
             onBack={() => setChosenCategory()}
           />

@@ -258,6 +258,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | volume          | How loud a sound channel is, from 0 to 100         | gain, level        |
 | preference      | A choice that the hotel keeps for a player         | user setting       |
 | achievement     | A badge with levels that a player earns by playing | medal              |
+| archive         | The achievements that the hotel no longer awards   | retired            |
 | quest           | A task that a player starts and may cancel         | mission            |
 | campaign        | All the quests of one category, in their order     | chain              |
 | daily task      | A task the hotel gives a player for one day        | daily quest        |
