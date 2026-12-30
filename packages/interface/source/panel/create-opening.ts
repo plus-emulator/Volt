@@ -1,12 +1,13 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
+import { observeFit } from './observe-fit.ts';
 import { isSamePoint, type Point } from './point.ts';
 import { pressPoint } from './press-point.ts';
 import type { Place, Position, WindowRules } from './window-rules.ts';
 
 const findPosition = (position: Position, length: number, room: number): number => {
   if (typeof position === 'number') return position;
-  if (position === 'center') return Math.round((room - length) / 2);
+  if (position === 'center') return Math.max(0, Math.round((room - length) / 2));
   return 'end' in position ? room - length - position.end : Math.trunc(position.middle - length / 2);
 };
 
@@ -52,12 +53,7 @@ export const createOpening = (
         setCorner(undefined);
         return undefined;
       }
-      const observer = new ResizeObserver(([entry]) => {
-        const [box] = entry?.borderBoxSize ?? [];
-        if (box) place(chosen, box.inlineSize, box.blockSize);
-      });
-      observer.observe(target, { box: 'border-box' });
-      return () => observer.disconnect();
+      return observeFit(target, (width, height) => place(chosen, width, height));
     },
   );
   followStyle(frame, () => {

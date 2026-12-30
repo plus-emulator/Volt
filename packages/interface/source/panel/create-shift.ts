@@ -1,5 +1,6 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
+import { observeFit } from './observe-fit.ts';
 import { isSamePoint, type Point } from './point.ts';
 
 interface Hold {
@@ -37,12 +38,9 @@ export const createShift = (
     () => (isKeptInside() ? frame() : undefined),
     (target) => {
       if (!target) return undefined;
-      const observer = new ResizeObserver(() => {
+      return observeFit(target, () => {
         if (!isResizing()) setOffset((shown) => limit(shown, findLimits()));
       });
-      observer.observe(document.documentElement);
-      observer.observe(target);
-      return () => observer.disconnect();
     },
   );
   followStyle(frame, () => ({ '--shift-x': `${offset().x}px`, '--shift-y': `${offset().y}px` }));
