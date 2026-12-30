@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import { createConfirmation } from '../create-confirmation.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './confirmed-choice.module.css';
 
 export interface Choice {
@@ -19,6 +20,7 @@ interface ConfirmedChoiceProps {
 const SILENCE_NOTICE = 'The hotel did not accept that.';
 
 export const ConfirmedChoice = (props: ConfirmedChoiceProps) => {
+  const readText = useWindowTexts();
   const confirmation = createConfirmation(SILENCE_NOTICE);
   const [chosenId, setChosenId] = createSignal<number>();
   const chosen = createMemo(() => props.choices.find(({ id }) => id === chosenId()));
@@ -50,10 +52,10 @@ export const ConfirmedChoice = (props: ConfirmedChoiceProps) => {
           <p class={styles['question']}>{props.question(choice())}</p>
           <div class={styles['choices']}>
             <PushButton isDisabled={isWaiting()} onPress={confirmation.cancel}>
-              Cancel
+              {readText('generic.cancel')}
             </PushButton>
             <PushButton isDisabled={isWaiting()} onPress={() => confirmation.send(() => props.onConfirm(choice().id))}>
-              Confirm
+              {readText('generic.confirm')}
             </PushButton>
           </div>
         </>

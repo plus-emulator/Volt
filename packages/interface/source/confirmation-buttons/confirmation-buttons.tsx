@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import type { Confirmation } from '../create-confirmation.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface ConfirmationButtonsProps {
   readonly title: string;
@@ -11,6 +12,7 @@ interface ConfirmationButtonsProps {
 }
 
 export const ConfirmationButtons = (props: ConfirmationButtonsProps) => {
+  const readText = useWindowTexts();
   const isWaiting = () => props.confirmation.stage() === 'waiting';
   return (
     <Show
@@ -18,10 +20,10 @@ export const ConfirmationButtons = (props: ConfirmationButtonsProps) => {
       fallback={
         <>
           <PushButton isDisabled={isWaiting()} onPress={props.confirmation.cancel}>
-            Cancel
+            {readText('generic.cancel')}
           </PushButton>
           <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            Confirm
+            {readText('generic.confirm')}
           </PushButton>
         </>
       }
