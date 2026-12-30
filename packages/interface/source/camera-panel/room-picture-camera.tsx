@@ -1,11 +1,12 @@
 import { ROOM_PICTURE_SIZE } from '@volt/world';
-import { createSignal, onCleanup, onSettled, Show } from 'solid-js';
+import { onSettled, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './camera-panel.module.css';
 import { followCameraNotice } from './follow-camera-notice.ts';
+import { followRoomPictureCapture } from './follow-room-picture-capture.ts';
 
 interface RoomPictureCameraProps {
   readonly controls: CameraControls;
@@ -15,23 +16,14 @@ interface RoomPictureCameraProps {
 export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
   const { camera, viewfinder } = props.controls;
   let frame: HTMLElement | undefined;
-  const [isTaken, setIsTaken] = createSignal(false);
-  const [isRefused, setIsRefused] = createSignal(false);
+  const capture = followRoomPictureCapture(camera, () => props.onClose());
   const notice = followCameraNotice(camera);
   const frameSize = () => `${ROOM_PICTURE_SIZE * viewfinder.pixelSize()}px`;
-  const capture = (): void => {
+  const save = (): void => {
     if (!frame) return;
-    setIsTaken(true);
+    capture.take();
     viewfinder.saveRoomPicture(frame);
   };
-  onCleanup(
-    camera.subscribe((change) => {
-      if (change.kind === 'roomPictureSaved') props.onClose();
-      if (change.kind !== 'refused') return;
-      setIsTaken(false);
-      setIsRefused(true);
-    }),
-  );
   onSettled(() => {
     if (frame) viewfinder.open(frame);
   });
@@ -48,15 +40,15 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
           />
         </div>
         <div class={styles['choices']}>
-          <PushButton isDisabled={isTaken()} onPress={props.onClose}>
+          <PushButton isDisabled={capture.isTaken()} onPress={props.onClose}>
             Cancel
           </PushButton>
-          <PushButton isMainAction isDisabled={isTaken()} onPress={capture}>
+          <PushButton isMainAction isDisabled={capture.isTaken()} onPress={save}>
             Capture
           </PushButton>
         </div>
-        <Show when={isRefused()}>
-          <ModalCard look="alert" title="Thumbnail camera" text={notice()} onClose={() => setIsRefused(false)}>
+        <Show when={capture.isRefused()}>
+          <ModalCard look="alert" title="Thumbnail camera" text={notice()} onClose={capture.forgetRefusal}>
             {(close) => <PushButton onPress={close}>OK</PushButton>}
           </ModalCard>
         </Show>
