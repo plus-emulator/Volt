@@ -5,6 +5,7 @@ import type { HabbiconControls } from '../habbicon-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { Well } from '../well/well.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './habbicon-panel.module.css';
 import { HabbiconSetPage } from './habbicon-set-page.tsx';
 import { HabbiconSetRow } from './habbicon-set-row.tsx';
@@ -15,6 +16,7 @@ interface HabbiconPanelProps {
 }
 
 export const HabbiconPanel = (props: HabbiconPanelProps) => {
+  const readText = useWindowTexts();
   const { commands, habbicons, loadTitles } = props.controls;
   const [chosenSetId, setChosenSetId] = createSignal<number>();
   const { newIds } = viewNewThings(props.controls.newThings, 'habbicon');
@@ -26,9 +28,9 @@ export const HabbiconPanel = (props: HabbiconPanelProps) => {
     titles().get(code) ?? code.charAt(0).toUpperCase() + code.slice(1);
   onSettled(commands.request);
   return (
-    <Panel title="Habbicons" rules={{ place: 'center' }} onClose={props.onClose}>
+    <Panel title={readText('habbicon_book.title')} rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['collection']}>
-        <Show when={shownSet()} fallback="Loading the habbicons…">
+        <Show when={shownSet()} fallback={readText('habbicon_book.loading')}>
           {(set) => (
             <>
               <Well>

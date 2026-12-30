@@ -7,6 +7,7 @@ import { describeShortage } from '../describe-shortage.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface HabbiconDetailsProps {
   readonly habbicon: Habbicon;
@@ -14,16 +15,17 @@ interface HabbiconDetailsProps {
   readonly controls: HabbiconControls;
 }
 
-const STATE_TEXTS: Readonly<Record<Habbicon['state'], string>> = {
-  missing: 'You do not have this one yet.',
-  claimable: 'You completed the set. This is your reward.',
-  owned: 'You own this one.',
-  favourite: 'One of your favourites.',
-  locked: 'Complete the set to get this one.',
-  onlyInSet: 'You cannot buy this one by itself.',
-};
+const STATE_KEYS = {
+  missing: 'habbicon.popup.desc.not_owned',
+  claimable: 'habbicon_book.reward.claimable',
+  owned: 'generic.owned',
+  favourite: 'generic.owned',
+  locked: 'habbicon.popup.desc.locked',
+  onlyInSet: 'habbicon.popup.desc.not_owned',
+} as const satisfies Record<Habbicon['state'], string>;
 
 export const HabbiconDetails = (props: HabbiconDetailsProps) => {
+  const readText = useWindowTexts();
   const { catalogue, commands, locateImage, purse } = props.controls;
   const purchase = createPurchaseConfirmation(catalogue, { successNotice: 'It is yours now.' });
   const changeFavourite = (isFavourite: boolean): void => commands.changeFavourite(props.habbicon.id, isFavourite);
@@ -32,28 +34,28 @@ export const HabbiconDetails = (props: HabbiconDetailsProps) => {
       <p>
         <strong>{props.title}</strong>
         <br />
-        {STATE_TEXTS[props.habbicon.state]}
+        {readText(STATE_KEYS[props.habbicon.state])}
       </p>
       <ButtonRow>
         <Switch>
           <Match when={props.habbicon.state === 'owned'}>
-            <PushButton onPress={() => changeFavourite(true)}>Add to favourites</PushButton>
+            <PushButton onPress={() => changeFavourite(true)}>{readText('habbicon.favourite.add')}</PushButton>
           </Match>
           <Match when={props.habbicon.state === 'favourite'}>
-            <PushButton onPress={() => changeFavourite(false)}>Remove from favourites</PushButton>
+            <PushButton onPress={() => changeFavourite(false)}>{readText('habbicon.favourite.remove')}</PushButton>
           </Match>
           <Match when={props.habbicon.state === 'claimable'}>
             <PushButton
               isDisabled={purchase.stage() === 'waiting'}
               onPress={() => purchase.send(() => commands.claim(props.habbicon.id))}
             >
-              Claim
+              {readText('habbicon_reward.claim')}
             </PushButton>
           </Match>
           <Match when={props.habbicon.state === 'missing'}>
             <PriceTag price={props.habbicon.price} locateImage={locateImage} />
             <ConfirmationButtons
-              title="Buy"
+              title={readText('generic.buy')}
               confirmation={purchase}
               onStart={() => purchase.ask(describeShortage(purse, props.habbicon.price))}
               onConfirm={() => purchase.send(() => commands.buy(props.habbicon.id))}

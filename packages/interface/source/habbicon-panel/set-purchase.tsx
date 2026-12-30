@@ -5,6 +5,7 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { describeShortage } from '../describe-shortage.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface SetPurchaseProps {
   readonly set: HabbiconSet;
@@ -12,6 +13,7 @@ interface SetPurchaseProps {
 }
 
 export const SetPurchase = (props: SetPurchaseProps) => {
+  const readText = useWindowTexts();
   const { catalogue, commands, locateImage, purse } = props.controls;
   const purchase = createPurchaseConfirmation(catalogue, { successNotice: 'The set is yours now.' });
   return (
@@ -19,7 +21,7 @@ export const SetPurchase = (props: SetPurchaseProps) => {
       <ButtonRow>
         <PriceTag price={props.set.price} locateImage={locateImage} />
         <ConfirmationButtons
-          title="Buy the whole set"
+          title={readText('habbicon_book.buy_set')}
           confirmation={purchase}
           onStart={() => purchase.ask(describeShortage(purse, props.set.price))}
           onConfirm={() => purchase.send(() => commands.buySet(props.set.id))}

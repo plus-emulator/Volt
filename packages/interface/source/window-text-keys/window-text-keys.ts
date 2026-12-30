@@ -18,6 +18,7 @@ import { FURNITURE_LABEL_TEXT_KEYS } from './furniture-label-text-keys.ts';
 import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
+import { HABBICON_TEXT_KEYS } from './habbicon-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
 import { MUSIC_TEXT_KEYS } from './music-text-keys.ts';
 import { MYSTERY_BOX_TEXT_KEYS } from './mystery-box-text-keys.ts';
@@ -45,6 +46,7 @@ const SHARED_TEXT_KEYS = [
   'cancel',
   'generic.alert.title',
   'generic.back',
+  'generic.buy',
   'generic.cancel',
   'generic.claim',
   'generic.close',
@@ -53,6 +55,7 @@ const SHARED_TEXT_KEYS = [
   'generic.level',
   'generic.loading',
   'generic.ok',
+  'generic.owned',
   'generic.search',
   'save',
 ] as const;
@@ -78,6 +81,7 @@ export const WINDOW_TEXT_KEYS = [
   ...FURNITURE_TEXT_KEYS,
   ...GROUP_FORM_TEXT_KEYS,
   ...GROUP_TEXT_KEYS,
+  ...HABBICON_TEXT_KEYS,
   ...INVENTORY_TEXT_KEYS,
   ...MUSIC_TEXT_KEYS,
   ...MYSTERY_BOX_TEXT_KEYS,
