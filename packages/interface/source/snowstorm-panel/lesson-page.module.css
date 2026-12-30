@@ -88,13 +88,9 @@
       margin-block-start: 24.5rem;
     }
 
-    & > button {
-      min-block-size: 1.125rem;
-
-      @media (pointer: coarse) {
-        min-inline-size: var(--size-control);
-        min-block-size: var(--size-control);
-        text-align: start;
+    @media (pointer: fine) {
+      & > button {
+        min-block-size: 1.125rem;
       }
     }
   }
