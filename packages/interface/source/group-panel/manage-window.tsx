@@ -1,5 +1,5 @@
 import type { GroupManagement } from '@volt/world';
-import { createSignal, Loading, onSettled, Show } from 'solid-js';
+import { createSignal, Loading, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { GROUP_WINDOW_RULES } from '../group-form/group-form-heading.tsx';
 import type { GroupFormPage } from '../group-form/group-form-page.ts';
@@ -29,12 +29,9 @@ export const ManageWindow = (props: ManageWindowProps) => {
     save();
     setPage(chosen);
   };
-  const close = (): void => {
-    save();
-    props.onClose();
-  };
+  onCleanup(save);
   return (
-    <Panel title={props.word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={close}>
+    <Panel title={props.word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={props.onClose}>
       <div class={styles['window']}>
         <Show when={draft()}>
           {(shown) => (
