@@ -2,6 +2,7 @@ export type PanelName =
   | 'avatars'
   | 'dragon-adoption'
   | 'navigator'
+  | 'calendar'
   | 'camera'
   | 'catalogue'
   | 'club'

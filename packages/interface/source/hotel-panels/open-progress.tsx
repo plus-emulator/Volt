@@ -12,6 +12,7 @@ interface OpenProgressProps {
   readonly profile: ProfileControls;
   readonly view: RoomView;
   readonly opening: PanelOpening | undefined;
+  readonly onOpenCalendar: () => void;
   readonly onClose: () => void;
 }
 
@@ -21,6 +22,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
       controls={props.progress}
       wantedSection={props.opening?.section}
       onOpenProfile={props.profile.open}
+      onOpenCalendar={props.onOpenCalendar}
       onClose={props.onClose}
     />
   </OpenPanel>

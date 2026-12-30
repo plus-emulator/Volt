@@ -24,6 +24,9 @@ export const CALENDAR_ART: PanelArt = {
     { name: 'calendar-present', sheet: 'campaign_calendar_day_generic_button' },
     { name: 'calendar-shine', sheet: 'campaign_calendar_day_generic_activated' },
     { name: 'calendar-opened', sheet: 'campaign_calendar_opened' },
+    { name: 'calendar-day', sheet: 'campaign_calendar_day_generic_bg' },
+    { name: 'calendar-back', sheet: 'icons_back' },
+    { name: 'calendar-forward', sheet: 'icons_forward' },
     { name: 'calendar-lock', sheet: 'campaign_calendar_generic_lock' },
   ],
 };

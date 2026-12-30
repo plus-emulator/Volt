@@ -106,7 +106,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
       ([, tab = '']) =>
       () =>
         openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
-    openView: ([view]) => (view === 'calendar' ? () => openPanel('progress', 'calendar') : undefined),
+    openView: ([view]) => (view === 'calendar' ? () => openPanel('calendar') : undefined),
     questengine:
       ([section]) =>
       () =>

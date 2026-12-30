@@ -1,5 +1,5 @@
 import { dynamic } from '@solidjs/web';
-import { type Component, createSignal, For, Loading } from 'solid-js';
+import { type Component, createSignal, For, Loading, Show } from 'solid-js';
 import { countReady, type ReadyCounts } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
@@ -10,7 +10,6 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { AchievementSection } from './achievement-section.tsx';
-import { CalendarSection } from './calendar-section.tsx';
 import { DailyTaskSection } from './daily-task-section.tsx';
 import styles from './progress-panel.module.css';
 import { QuestSection } from './quest-section.tsx';
@@ -21,6 +20,7 @@ import { TrackSection } from './track-section.tsx';
 
 interface ProgressPanelProps extends SectionProps {
   readonly wantedSection: string | undefined;
+  readonly onOpenCalendar: () => void;
   readonly onClose: () => void;
 }
 
@@ -32,14 +32,12 @@ interface Section {
 }
 
 const ACHIEVEMENTS: Section = { title: 'Achievements', name: 'achievements', component: AchievementSection };
-const CALENDAR: Section = { title: 'Calendar', name: 'calendar', component: CalendarSection, readyName: 'calendar' };
 const SECTIONS: readonly Section[] = [
   ACHIEVEMENTS,
   { title: 'Quests', name: 'quests', component: QuestSection },
   { title: 'Daily tasks', name: 'daily-tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
   { title: 'Reward tracks', name: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
   { title: 'Talents', name: 'talents', component: TalentSection },
-  CALENDAR,
   { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
 ];
 
@@ -53,7 +51,6 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
   const OpenSection = dynamic(() => openSection().component);
   const readyCounts = followSource(props.controls.progress, countReady);
   const hasCalendar = followSource(props.controls.progress, ({ calendar }) => calendar !== undefined);
-  const sections = () => SECTIONS.filter((section) => section !== CALENDAR || hasCalendar());
   return (
     <Panel
       title="Progress"
@@ -64,7 +61,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
       <div class={styles['progress']}>
         <nav class={styles['sections']} aria-label="Sections">
           <ScrollRow>
-            <For each={sections()}>
+            <For each={SECTIONS}>
               {(section) => (
                 <IconChoice
                   icon={<ArtIcon name={section.name} title="" />}
@@ -76,6 +73,11 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
                 </IconChoice>
               )}
             </For>
+            <Show when={hasCalendar()}>
+              <IconChoice icon={<ArtIcon name="calendar" title="" />} title="Calendar" onPress={props.onOpenCalendar}>
+                <CountBadge count={readyCounts().calendar} label="ready to claim" />
+              </IconChoice>
+            </Show>
           </ScrollRow>
         </nav>
         <section class={styles['section']} aria-label={openSection().title}>

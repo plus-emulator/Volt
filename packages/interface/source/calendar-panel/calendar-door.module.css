@@ -1,0 +1,44 @@
+@layer components {
+  .slot {
+    position: relative;
+    flex: none;
+    inline-size: 12.625rem;
+    block-size: 27.9375rem;
+    background: var(--icon-calendar-day, linear-gradient(#fc852d, #fd6f42 50%, #d8372f));
+
+    &:has([data-status="ahead"], [data-status="missed"])::before {
+      position: absolute;
+      inset: 0 auto auto 0;
+      inline-size: 2.9375rem;
+      block-size: 3.1875rem;
+      background: var(--icon-calendar-lock) center no-repeat;
+      content: "";
+    }
+  }
+
+  .door {
+    position: absolute;
+    inset-block-start: 7.1875rem;
+    inset-inline-start: 0.4375rem;
+    display: grid;
+    place-items: center;
+    inline-size: 12rem;
+    block-size: 12rem;
+    background: var(--icon-calendar-present) center no-repeat;
+
+    &[data-status="opened"] {
+      background:
+        var(--icon-calendar-opened) center no-repeat,
+        var(--icon-calendar-shine) center no-repeat;
+    }
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .reward {
+    translate: 0 -0.375rem;
+    image-rendering: pixelated;
+  }
+}

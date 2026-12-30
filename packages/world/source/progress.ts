@@ -1,6 +1,6 @@
 import type { Achievement } from './achievement.ts';
 import type { BadgeRanking } from './badge-ranking.ts';
-import type { Calendar } from './calendar.ts';
+import type { Calendar, DoorReward } from './calendar.ts';
 import type { DailyTask } from './daily-task.ts';
 import type { Earning } from './earnings.ts';
 import type { Quest, QuestCategory } from './quest.ts';
@@ -14,8 +14,6 @@ export type ProgressNews =
   | 'bonusTaskAdded'
   | 'trackRewardReady'
   | 'talentLevelReached'
-  | 'doorOpened'
-  | 'doorRefused'
   | 'claimRefused'
   | 'premiumRefused';
 
@@ -30,6 +28,7 @@ export class Progress extends Subscribable {
   #talentTracks: ReadonlyMap<string, readonly TalentLevel[]> = new Map();
   #calendar: Calendar | undefined;
   #openingDay: number | undefined;
+  #doorReward: DoorReward | undefined;
   #badgeRanking: BadgeRanking | undefined;
   #earnings: readonly Earning[] | undefined;
 
@@ -67,6 +66,10 @@ export class Progress extends Subscribable {
 
   get calendar(): Calendar | undefined {
     return this.#calendar;
+  }
+
+  get doorReward(): DoorReward | undefined {
+    return this.#doorReward;
   }
 
   get isOpeningDoor(): boolean {
@@ -169,10 +172,15 @@ export class Progress extends Subscribable {
     this.#openingDay = day;
   }
 
-  finishDoor(isOpened: boolean): void {
+  refuseDoor(): void {
+    this.#openingDay = undefined;
+  }
+
+  openDoor(reward: Omit<DoorReward, 'day'>): void {
     const day = this.#openingDay;
     this.#openingDay = undefined;
-    if (!isOpened || !this.#calendar || day === undefined) return;
+    if (!this.#calendar || day === undefined) return;
+    this.#doorReward = { ...reward, day };
     this.showCalendar({ ...this.#calendar, openedDays: new Set(this.#calendar.openedDays).add(day) });
   }
 

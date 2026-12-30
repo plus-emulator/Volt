@@ -1,5 +1,6 @@
 import { claimReward } from '@volt/world';
 import { announceProgress, type ProgressWorld } from './apply-progress-packet.ts';
+import { keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readRankingScope } from './ranking-scope.ts';
 import { readQuestCategory, readTalentLevel } from './read-progress.ts';
@@ -24,9 +25,9 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
     announceProgress(world, 'talentLevelReached', `talent.track.${name}.level.${level}`),
   calendarShown: ({ progress }, { missedDays, openedDays, ...calendar }) =>
     progress.showCalendar({ ...calendar, missedDays: new Set(missedDays), openedDays: new Set(openedDays) }),
-  calendarDoorOpened: (world, { className, isOpened, productCode }) => {
-    world.progress.finishDoor(isOpened);
-    announceProgress(world, isOpened ? 'doorOpened' : 'doorRefused', className || productCode);
+  calendarDoorOpened: ({ progress }, { className, image, isOpened, productCode }) => {
+    if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });
+    else progress.refuseDoor();
   },
   badgeRankingListed: ({ progress }, { ownRank, players, ...scope }) =>
     progress.showBadgeRanking({ scope: readRankingScope(scope), players, ownRank }),

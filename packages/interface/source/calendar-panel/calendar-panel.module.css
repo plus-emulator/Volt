@@ -1,0 +1,94 @@
+@layer components {
+  .place {
+    --color-night: #0e0f1f;
+    --color-day: #7ecaed;
+    --calendar-width: calc(round(down, 100vw - 9.375rem, 12.875rem) - 0.25rem);
+    --panel-start: calc(50% - var(--calendar-width) / 2);
+    --panel-top: calc(50% - 18.9688rem);
+
+    display: contents;
+  }
+
+  .notice {
+    margin: 0;
+    padding: 1rem;
+  }
+
+  .calendar {
+    position: relative;
+    box-sizing: border-box;
+    min-block-size: 35.5rem;
+    padding-block-start: 7.5625rem;
+    background: var(--color-night);
+    overflow: hidden;
+  }
+
+  .heading {
+    position: absolute;
+    inset-block-start: 1.75rem;
+    inset-inline: 5.9375rem 1rem;
+    color: var(--color-text-on-dark);
+  }
+
+  .day {
+    margin: 0 0 0.1875rem;
+    color: var(--color-day);
+    font-size: 1.25rem;
+    font-weight: normal;
+    font-stretch: condensed;
+    line-height: 1.625rem;
+  }
+
+  .text {
+    margin: 0;
+  }
+
+  .doors {
+    display: flex;
+    gap: 0.25rem;
+    inline-size: calc(var(--calendar-width) - 0.375rem);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+
+    @media (width < 48rem) {
+      inline-size: calc(100vw - 0.875rem);
+    }
+  }
+
+  .doors::before,
+  .doors::after {
+    position: absolute;
+    inset-block: 7.5625rem 0;
+    inset-inline: 0 calc(100% - var(--chosen-start));
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(15 16 32 / 60%), rgb(15 16 32 / 20%));
+    content: "";
+    pointer-events: none;
+  }
+
+  .doors::after {
+    inset-inline: calc(var(--chosen-start) + 12.875rem) 0;
+    background: linear-gradient(90deg, rgb(15 16 32 / 20%), rgb(15 16 32 / 60%));
+  }
+
+  .previous,
+  .next {
+    position: absolute;
+    inset-block-start: 20.3125rem;
+    inset-inline-start: 0.25rem;
+    z-index: 2;
+  }
+
+  .next {
+    inset-inline: auto 0.25rem;
+  }
+
+  .force {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    grid-template: minmax(1.875rem, auto) / 7.5rem;
+  }
+}
