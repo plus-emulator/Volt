@@ -3,7 +3,7 @@
     --tab-growth: 1;
 
     & > [data-tabs] {
-      padding-inline: 0.3125rem 0.4375rem;
+      padding-inline: 0.4375rem 0.5625rem;
     }
 
     & button {
