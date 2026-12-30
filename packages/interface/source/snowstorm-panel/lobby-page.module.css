@@ -64,5 +64,11 @@
     inline-size: 3.9375rem;
     padding-inline-start: 0.125rem;
     font-size: var(--font-size-dense);
+
+    @media (pointer: coarse) {
+      & > button {
+        min-inline-size: var(--size-control);
+      }
+    }
   }
 }
