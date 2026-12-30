@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import styles from './earnings-panel.module.css';
 
@@ -50,6 +51,8 @@ const listSources = (earnings: readonly Earning[]): readonly EarningSource[] => 
   ...earnings.map(({ source }) => source).filter((source) => !OFFICIAL_ORDER.includes(source)),
 ];
 
+const EARNINGS_RULES: WindowRules = { size: [422, 536], margins: [35, 6, 6] };
+
 export const EarningsPanel = (props: EarningsPanelProps) => {
   loadPanelArt('earnings');
   const { commands, progress } = props.controls;
@@ -57,7 +60,7 @@ export const EarningsPanel = (props: EarningsPanelProps) => {
   const findRewards = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.rewards ?? [];
   onSettled(commands.requestEarnings);
   return (
-    <Panel title="Earnings" onClose={props.onClose}>
+    <Panel title="Earnings" rules={EARNINGS_RULES} onClose={props.onClose}>
       <div class={styles['earnings']}>
         <div class={styles['sources']}>
           <For each={listSources(earnings())}>

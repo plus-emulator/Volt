@@ -1,7 +1,7 @@
 @layer components {
   .row {
     display: grid;
-    grid-template-columns: 11.5625rem minmax(0, 1fr) 3.75rem;
+    grid-template-columns: 11.5rem minmax(0, 1fr) 3.75rem;
     gap: 0.25rem;
     align-items: center;
     box-sizing: border-box;
@@ -20,6 +20,7 @@
     align-items: center;
     align-self: stretch;
     box-sizing: border-box;
+    margin: -0.0625rem 0 -0.0625rem -0.0625rem;
     padding: 0.0625rem;
     border-inline-end: 0.0625rem solid var(--color-well-edge);
     border-radius: var(--radius-inner);

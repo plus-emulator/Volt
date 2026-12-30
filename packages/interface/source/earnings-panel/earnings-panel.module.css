@@ -7,7 +7,7 @@
     box-sizing: border-box;
     inline-size: 26.375rem;
     max-inline-size: 100%;
-    padding: 0.3125rem 0.5rem 0.75rem;
+    padding: 0.3125rem 0.3125rem 0.75rem 0.1875rem;
   }
 
   .sources {
