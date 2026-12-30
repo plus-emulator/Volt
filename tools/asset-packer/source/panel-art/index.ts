@@ -1,5 +1,6 @@
 export { ALERT_ART } from './alert.ts';
 export { CAMERA_ART } from './camera.ts';
+export { CINEMATIC_ART } from './cinematic.ts';
 export { CLOTHES_EDITOR_ART } from './clothes-editor.ts';
 export { CLOTHES_ART } from './clothes.ts';
 export { CLUB_CENTER_ART, CLUB_PAGE_ART } from './club-center.ts';

@@ -1,6 +1,7 @@
 @layer components {
   .stage {
     --size-cinema-bar: 12vb;
+    --cinema-text: #fff;
   }
 
   .directed {
@@ -16,7 +17,7 @@
     gap: 1rem;
     block-size: var(--size-cinema-bar);
     background: #000;
-    color: var(--color-text-on-backdrop);
+    color: var(--cinema-text);
     transition:
       translate 0.35s linear,
       display 0.35s allow-discrete;
@@ -34,14 +35,6 @@
   .top {
     --hidden-shift: -100%;
 
-    @media (width < 40rem) {
-      flex-direction: column;
-      align-items: start;
-      gap: 0.5rem;
-      box-sizing: border-box;
-      padding-inline-start: 0.75rem;
-    }
-
     inset-block-start: 0;
     translate: 0 -100%;
   }
@@ -54,24 +47,48 @@
   }
 
   .notice {
+    position: absolute;
+    inset-inline-start: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
     font-weight: bold;
 
     &::before {
-      display: inline-block;
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      margin-inline-end: 0.375rem;
-      border-radius: 50%;
-      background: var(--color-alert);
+      inline-size: 2rem;
+      block-size: 1.625rem;
+      background: var(--icon-cinematic-indicator) no-repeat;
       content: "";
-      animation: blink 1.2s steps(2, jump-none) infinite alternate;
+      animation: turn 1.2s steps(8) infinite;
     }
   }
 
-  @keyframes blink {
+  .skip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: 1.4375rem;
+    padding: 0 0.375rem 0 1.625rem;
+    border-radius: var(--radius-field);
+    background: rgb(0 0 0 / 70%);
+    font-weight: bold;
+
+    &::before {
+      position: absolute;
+      inset-block-start: 0.25rem;
+      inset-inline-start: 0.375rem;
+      inline-size: 1.125rem;
+      block-size: 1rem;
+      background: var(--icon-cinematic-skip) no-repeat;
+      content: "";
+    }
+  }
+
+  @keyframes turn {
     to {
-      opacity: 0.2;
+      background-position-x: -16rem;
     }
   }
 }

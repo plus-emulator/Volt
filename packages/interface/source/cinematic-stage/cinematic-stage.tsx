@@ -1,12 +1,14 @@
 import { For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { ScreenEffects } from '../screen-effects/screen-effects.tsx';
 import { SpeechCard } from '../speech-card/speech-card.tsx';
 import styles from './cinematic-stage.module.css';
 
 export const CinematicStage = (props: RoomControls) => {
+  loadPanelArt('cinematic');
   const { cinematic } = props.wiredRoom.snapshot;
   const rules = followSource(cinematic, (source) => source.rules);
   const speechCards = followSource(cinematic, (source) => source.speechCards);
@@ -17,7 +19,9 @@ export const CinematicStage = (props: RoomControls) => {
       <div class={[styles['bar'], styles['top']]}>
         <p class={styles['notice']}>Wired camera</p>
         <Show when={rules()?.canSkip || (rules() && canChangeWired())}>
-          <PushButton onPress={props.wiredRoom.cinematic.skip}>Skip</PushButton>
+          <span class={styles['skip']}>
+            <LinkButton onPress={props.wiredRoom.cinematic.skip}>Skip</LinkButton>
+          </span>
         </Show>
       </div>
       <div class={[styles['bar'], styles['bottom']]} />
