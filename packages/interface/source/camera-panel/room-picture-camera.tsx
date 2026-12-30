@@ -61,7 +61,7 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
             text={notice()}
             onClose={capture.forgetRefusal}
           >
-            {(close) => <PushButton onPress={close}>OK</PushButton>}
+            {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
           </ModalCard>
         </Show>
       </div>
