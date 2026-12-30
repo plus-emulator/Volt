@@ -70,7 +70,7 @@ const ClosingChecks = (props: ClosingChecksProps) => (
 );
 
 const RoomActions = (props: RoomToolWindowProps) => {
-  const { commands, desk } = props.controls.staff;
+  const { commands, desk, windows } = props.controls.staff;
   const [closing, setClosing] = createSignal(NOTHING_CHOSEN);
   const [text, setText] = createSignal('');
   const isInside = followSource(
@@ -83,12 +83,11 @@ const RoomActions = (props: RoomToolWindowProps) => {
     setClosing((previous) => ({ ...previous, ...part }));
   };
   const send = (tone: 'caution' | 'message'): void => {
+    commands.addressRoom(tone, text().trim());
     if (isClosing()) commands.closeRoom(props.id, closing());
-    if (canAddress()) commands.addressRoom(tone, text().trim());
-    setClosing(NOTHING_CHOSEN);
-    setText('');
+    windows.closeWindow('room', props.id);
   };
-  const isSendDisabled = () => text().trim() === '' || !(isClosing() || canAddress());
+  const isSendDisabled = () => text().trim() === '' || !canAddress();
   return (
     <>
       <ClosingChecks closing={closing()} onChange={change} />
@@ -114,10 +113,6 @@ const RoomActions = (props: RoomToolWindowProps) => {
 
 export const RoomToolWindow = (props: RoomToolWindowProps) => {
   const { windows } = props.controls.staff;
-  const isInside = followSource(
-    props.controls.room,
-    ({ visit }) => visit.phase === 'inside' && visit.roomId === props.id,
-  );
   return (
     <Panel title="Room Info" frame="blue" rules={ROOM_TOOL_RULES} onClose={() => windows.closeWindow('room', props.id)}>
       <div class={styles['tool']}>
@@ -125,9 +120,7 @@ export const RoomToolWindow = (props: RoomToolWindowProps) => {
           {(record) => <RoomFacts {...props} record={record()} />}
         </Show>
         <div class={styles['enter']}>
-          <PushButton isDisabled={isInside()} onPress={() => props.onEnterRoom(props.id)}>
-            Enter room
-          </PushButton>
+          <PushButton onPress={() => props.onEnterRoom(props.id)}>Enter room</PushButton>
           <PushButton onPress={() => openStaffWindow(props.controls.staff, 'roomChat', props.id)}>Chatlog</PushButton>
         </div>
         <span class={[styles['box'], styles['event']]} />

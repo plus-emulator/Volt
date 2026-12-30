@@ -1,5 +1,7 @@
 @layer components {
   .tool {
+    --color-room-description: #808080;
+
     position: relative;
     inline-size: 14.375rem;
     block-size: 24.0625rem;
@@ -32,6 +34,10 @@
     overflow: hidden;
   }
 
+  .description {
+    color: var(--color-room-description);
+  }
+
   .tags {
     display: grid;
     font-weight: bold;
@@ -53,6 +59,10 @@
 
     & > dt {
       font-weight: bold;
+    }
+
+    & > dd:first-of-type {
+      margin-inline-start: -0.9375rem;
     }
 
     & button {
