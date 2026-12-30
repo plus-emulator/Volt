@@ -3,6 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import type { BadgeDescriber } from '../badge-controls.ts';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { GridPages } from '../inventory-panel/grid-pages.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { viewNewThings } from '../view-new-things.ts';
@@ -25,23 +26,27 @@ export const BadgeGrid = (props: BadgeGridProps) => {
   const badges = createMemo(() => putNewFirst(props.badges, ({ code }) => firstIds().has(code)));
   return (
     <Show when={props.badges.length > 0} fallback={<p class={styles['notice']}>{props.notice}</p>}>
-      <VirtualGrid entries={badges()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
-        {(badge) => (
-          <IconCell
-            title={props.describe(badge().code).title}
-            label={props.describe(badge().code).title}
-            iconUrl={props.locateBadge(badge().code)}
-            isFramed
-            isNew={newIds().has(badge().code)}
-            isSelected={badge().code === props.chosenCode}
-            onSelect={() => {
-              props.onSelect(badge().code);
-              markSeen([badge().code]);
-            }}
-            onChoose={() => props.onChoose(badge())}
-          />
+      <GridPages entries={badges()}>
+        {(shown) => (
+          <VirtualGrid entries={shown()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
+            {(badge) => (
+              <IconCell
+                title={props.describe(badge().code).title}
+                label={props.describe(badge().code).title}
+                iconUrl={props.locateBadge(badge().code)}
+                isFramed
+                isNew={newIds().has(badge().code)}
+                isSelected={badge().code === props.chosenCode}
+                onSelect={() => {
+                  props.onSelect(badge().code);
+                  markSeen([badge().code]);
+                }}
+                onChoose={() => props.onChoose(badge())}
+              />
+            )}
+          </VirtualGrid>
         )}
-      </VirtualGrid>
+      </GridPages>
     </Show>
   );
 };

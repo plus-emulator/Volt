@@ -5,6 +5,7 @@ import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { GridPages } from './grid-pages.tsx';
 import styles from './stack-grid.module.css';
 
 interface StackGridProps {
@@ -48,16 +49,20 @@ export const StackCell = (props: StackCellProps) => {
 };
 
 export const StackGrid = (props: StackGridProps) => (
-  <VirtualGrid entries={props.stacks} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
-    {(stack) => (
-      <StackCell
-        stack={stack()}
-        selectedKey={props.selectedKey}
-        describe={props.describe}
-        hasNewFurniture={props.hasNewFurniture}
-        onSelect={props.onSelect}
-        onChoose={props.onChoose}
-      />
+  <GridPages entries={props.stacks}>
+    {(shown) => (
+      <VirtualGrid entries={shown()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
+        {(stack) => (
+          <StackCell
+            stack={stack()}
+            selectedKey={props.selectedKey}
+            describe={props.describe}
+            hasNewFurniture={props.hasNewFurniture}
+            onSelect={props.onSelect}
+            onChoose={props.onChoose}
+          />
+        )}
+      </VirtualGrid>
     )}
-  </VirtualGrid>
+  </GridPages>
 );
