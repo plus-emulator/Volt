@@ -23,6 +23,7 @@ export { MUSIC_ART } from './music.ts';
 export { MYSTERY_KEYS_ART } from './mystery-keys.ts';
 export { NAVIGATOR_ART } from './navigator.ts';
 export { NOTICES_ART } from './notices.ts';
+export { PAST_CHAT_ART } from './past-chat.ts';
 export { PEOPLE_ART } from './people.ts';
 export { POLLS_ART } from './polls.ts';
 export { PROFILE_ART } from './profile.ts';

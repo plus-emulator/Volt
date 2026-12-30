@@ -23,7 +23,6 @@ const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'),
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
-const PastChatPanel = lazy(() => import('../past-chat-panel/past-chat-panel.tsx'), { export: 'PastChatPanel' });
 
 interface PlayerPanelsProps extends OpenEffectsProps {
   readonly groups: GroupControls;
@@ -66,9 +65,6 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />
     </OpenPanel>
     <OpenHelp {...props} />
-    <OpenPanel opening={props.openPanels.get('past-chat')}>
-      <PastChatPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('past-chat')} />
-    </OpenPanel>
     <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel
         controls={props.shop.dragonAdoption}

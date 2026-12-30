@@ -23,14 +23,11 @@ const listImages = ({
 
 const files = readHabFiles(await readFile(bundlePath));
 const styles = readBubbleStyles(files);
-const roomChange = files.find(({ name }) => name === 'room_change');
-const roomChangeRule = roomChange ? '\n[data-room-change]{background:url(room-change.png) no-repeat 0 5px}' : '';
 const choosableIds = styles.filter(({ isChoosable }) => isChoosable).map(({ id }) => id);
 
 await mkdir(outputFolder, { recursive: true });
 await Promise.all([
-  writeFile(join(outputFolder, 'bubbles.css'), `${writeBubbleRules(styles)}${roomChangeRule}`),
-  ...(roomChange ? [writeFile(join(outputFolder, 'room-change.png'), stripPng(roomChange.content))] : []),
+  writeFile(join(outputFolder, 'bubbles.css'), writeBubbleRules(styles)),
   writeFile(join(outputFolder, 'choosable.txt'), choosableIds.join('\n')),
   ...styles.flatMap(listImages).map(([name, content]) => writeFile(join(outputFolder, name), content)),
 ]);

@@ -1,9 +1,10 @@
-import type { RoomVisit } from '@volt/world';
+import type { Player, RoomVisit } from '@volt/world';
 import { OpenArrivalCard } from '../arrival-card/open-arrival-card.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
+import type { SafetyControls } from '../safety-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { PraiseTool } from '../room-tools/praise-tool.tsx';
 import { RoomTool } from '../room-tools/room-tool.tsx';
@@ -13,13 +14,16 @@ import { ZoomRow } from '../room-tools/zoom-row.tsx';
 import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
+import { OpenPastChat } from './open-past-chat.tsx';
 import type { PanelName, PanelToggles } from './panel-names.ts';
 
 interface RoomPanelButtonsProps extends PanelToggles {
   readonly contributions: Contributions;
   readonly navigation: NavigatorControls;
+  readonly player: Player;
   readonly preferences: PreferenceControls;
   readonly reputation: RoomReputationControls;
+  readonly safety: SafetyControls;
   readonly view: RoomView;
   readonly visit: RoomVisit;
 }
@@ -36,6 +40,12 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
   );
   return (
     <>
+      <OpenPastChat
+        controls={props.safety}
+        player={props.player}
+        isOpen={props.openPanels.has('past-chat')}
+        onClose={() => props.onToggle('past-chat')}
+      />
       <RoomTools controls={props.preferences}>
         <ZoomRow zoom={props.view.zoom} />
         <PanelTool icon="room" name="room" title="Settings" />
