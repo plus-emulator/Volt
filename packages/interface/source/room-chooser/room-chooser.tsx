@@ -26,7 +26,7 @@ interface RoomChooserProps {
   readonly onClose: () => void;
 }
 
-const ROW_HEIGHT = 28;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 28;
 const EVERY_GROUP = '';
 
 const isSameEntry = (first: ChoosableHolder, second: ChoosableHolder | undefined): boolean =>
