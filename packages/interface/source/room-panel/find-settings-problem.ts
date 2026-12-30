@@ -29,7 +29,7 @@ const findPasswordProblem = ({ password, passwordAgain }: SettingsDraft): Settin
   return undefined;
 };
 
-const findTimeProblem = (draft: SettingsDraft): SettingsProblem | undefined => {
+export const findTimeProblem = (draft: SettingsDraft): SettingsProblem | undefined => {
   const { canFallAsleep, hasIdleKick, secondsToIdleKick, secondsToSleep } = draft;
   if (canFallAsleep && !isBetween(secondsToSleep, LEAST_SECONDS_TO_SLEEP, MOST_SECONDS_TO_SLEEP)) return SLEEP_PROBLEM;
   if (!hasIdleKick) return undefined;

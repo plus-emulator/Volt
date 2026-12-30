@@ -13,4 +13,5 @@ export interface SettingsPageProps {
   readonly onType: (part: Partial<SettingsDraft>) => void;
   readonly onLeave: () => void;
   readonly onChange: (part: Partial<SettingsDraft>) => void;
+  readonly onSwitch: (part: Partial<SettingsDraft>) => void;
 }

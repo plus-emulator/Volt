@@ -2,7 +2,7 @@ import type { RoomSettings } from '@volt/world';
 import { createSignal, onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { findSettingsProblem } from './find-settings-problem.ts';
+import { findSettingsProblem, findTimeProblem } from './find-settings-problem.ts';
 import { followSettingsError, type SettingsErrorSources } from './follow-settings-error.ts';
 import type { SettingsDraft, SettingsPageProps } from './settings-page-props.ts';
 
@@ -44,6 +44,12 @@ export const createSettingsDraft = (sources: SettingsSources) => {
     if (unsavedDraft && !findSettingsProblem(unsavedDraft, isClubMember())) send(unsavedDraft);
   });
 
+  const change = (shown: SettingsDraft, part: Partial<SettingsDraft>): SettingsDraft => {
+    const next = { ...(draft() ?? shown), ...part };
+    setDraft(next);
+    return next;
+  };
+
   const describePage = (shown: SettingsDraft): SettingsPageProps => ({
     draft: shown,
     findError,
@@ -55,10 +61,10 @@ export const createSettingsDraft = (sources: SettingsSources) => {
     onLeave: () => {
       if (unsavedDraft) save(unsavedDraft);
     },
-    onChange: (part) => {
-      const next = { ...(draft() ?? shown), ...part };
-      setDraft(next);
-      save(next);
+    onChange: (part) => save(change(shown, part)),
+    onSwitch: (part) => {
+      const next = change(shown, part);
+      if (!findTimeProblem(next)) save(next);
     },
   });
   return { draft, describePage };

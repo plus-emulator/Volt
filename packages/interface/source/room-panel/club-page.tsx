@@ -40,7 +40,7 @@ const BehaviourFields = (props: SettingsPageProps) => {
         title={text('navigator.roomsettings.do_not_leave_on_door_tile')}
         isChecked={!props.draft.isDoorTileExit}
         isDisabled={!props.isClubMember}
-        onChange={(isStaying) => props.onChange({ isDoorTileExit: !isStaying })}
+        onChange={(isStaying) => props.onSwitch({ isDoorTileExit: !isStaying })}
       />
       <IdleField
         title={text('navigator.roomsettings.idle_sleep')}
@@ -48,7 +48,7 @@ const BehaviourFields = (props: SettingsPageProps) => {
         seconds={props.draft.secondsToSleep}
         error={props.findError('secondsToSleep')}
         isDisabled={!props.isClubMember}
-        onSwitch={(canFallAsleep) => props.onChange({ canFallAsleep })}
+        onSwitch={(canFallAsleep) => props.onSwitch({ canFallAsleep })}
         onType={(secondsToSleep) => props.onType({ secondsToSleep })}
         onLeave={props.onLeave}
       />
@@ -58,7 +58,7 @@ const BehaviourFields = (props: SettingsPageProps) => {
         seconds={props.draft.secondsToIdleKick}
         error={props.findError('secondsToIdleKick')}
         isDisabled={!props.isClubMember}
-        onSwitch={(hasIdleKick) => props.onChange({ hasIdleKick })}
+        onSwitch={(hasIdleKick) => props.onSwitch({ hasIdleKick })}
         onType={(secondsToIdleKick) => props.onType({ secondsToIdleKick })}
         onLeave={props.onLeave}
       />
