@@ -2,7 +2,6 @@
   .browser {
     --promotion-rule-shade: rgb(0 0 0 / 40%);
     --promotion-rule-shine: rgb(255 255 255 / 40%);
-    --promotion-dot: rgb(0 0 0 / 60%);
 
     position: relative;
     display: grid;
@@ -64,14 +63,12 @@
     &::before {
       inline-size: 0.5rem;
       block-size: 0.5rem;
-      border-radius: 50%;
-      background: var(--promotion-dot);
+      background: var(--icon-promotion-dot) center no-repeat;
       content: "";
     }
 
-    &:hover::before,
     &[aria-pressed="true"]::before {
-      background: var(--color-text-on-backdrop);
+      background-image: var(--icon-promotion-dot-shown);
     }
 
     @media (pointer: coarse) {

@@ -9,5 +9,7 @@ export const HOTEL_VIEW_ART: PanelArt = {
     { name: 'bar-end', sheet: 'achievement_ach_progressbar3' },
     { name: 'bar-fill', sheet: 'achievement_ach_progressbar4' },
     { name: 'bar-fill-end', sheet: 'achievement_ach_progressbar5' },
+    { name: 'promotion-dot', sheet: 'illumina_light_progress_indicator_flat_png', region: [11, 0, 8, 8] },
+    { name: 'promotion-dot-shown', sheet: 'illumina_light_progress_indicator_flat_png', region: [0, 0, 8, 8] },
   ],
 };
