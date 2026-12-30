@@ -8,6 +8,7 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { PromotionBrowser } from './promotion-browser.tsx';
+import { readNewsColors } from './read-news-colors.ts';
 import { Reception } from './reception.tsx';
 
 interface HotelViewProps {
@@ -21,14 +22,15 @@ const NO_PLACE = {};
 export const HotelView = (props: HotelViewProps) => {
   const promotions = followSource(props.news.hotelNews, (hotelNews) => hotelNews.promotions);
   const bonusRare = followSource(props.news.hotelNews, (hotelNews) => hotelNews.bonusRare);
+  const colors = readNewsColors(props.news.colors);
   onSettled(() => props.news.request());
   return (
     <main
       class={styles['view']}
       style={{
-        '--news-text': props.news.colors.textColor,
-        '--news-etching': props.news.colors.etchingColor,
-        '--news-etching-y': props.news.colors.etchingSide === 'top' ? '-0.0625rem' : '0.0625rem',
+        '--news-text': colors.textColor,
+        '--news-etching': colors.etchingColor,
+        '--news-etching-y': colors.etchingSide === 'top' ? '-0.0625rem' : '0.0625rem',
       }}
     >
       <Reception player={props.player} locateImage={props.news.locateImage} />

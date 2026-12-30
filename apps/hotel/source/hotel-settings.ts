@@ -1,4 +1,4 @@
-import type { HotelNewsColors, RecyclerSettings, Theme } from '@volt/interface';
+import type { RecyclerSettings, Theme } from '@volt/interface';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -14,7 +14,7 @@ export interface HotelSettings {
   readonly habboPagesUrl?: string;
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
-  readonly hotelNews?: HotelNewsColors;
+  readonly hotelNews?: unknown;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
@@ -36,25 +36,6 @@ const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
   'ducketPrice' in value &&
   typeof value.ducketPrice === 'number';
 
-const COLOR_PATTERN = /^#[\da-f]{6}$/i;
-const ETCHING_SIDES = new Set<unknown>(['top', 'bottom']);
-
-const isColor = (value: unknown): boolean => typeof value === 'string' && COLOR_PATTERN.test(value);
-
-const isHotelNewsColors = (value: unknown): value is HotelNewsColors =>
-  typeof value === 'object' &&
-  value !== null &&
-  'textColor' in value &&
-  isColor(value.textColor) &&
-  'etchingColor' in value &&
-  isColor(value.etchingColor) &&
-  'etchingSide' in value &&
-  ETCHING_SIDES.has(value.etchingSide);
-
-const isOptionalNews = (value: unknown): boolean => value === undefined || isHotelNewsColors(value);
-
-const isTextList = (value: unknown): boolean => Array.isArray(value) && value.every((text) => typeof text === 'string');
-
 const isTheme = (value: unknown): value is Theme =>
   typeof value === 'object' &&
   value !== null &&
@@ -72,14 +53,15 @@ const hasTextsAndSwitches = (settings: ReadonlyMap<string, unknown>): boolean =>
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;
   const settings = new Map<string, unknown>(Object.entries(value));
+  const pluginUrls = settings.get('pluginUrls');
   const themes = settings.get('themes');
   return (
     hasTextsAndSwitches(settings) &&
     isRecyclerSettings(settings.get('recycler')) &&
-    isTextList(settings.get('pluginUrls')) &&
+    Array.isArray(pluginUrls) &&
+    pluginUrls.every((url) => typeof url === 'string') &&
     Array.isArray(themes) &&
-    themes.every(isTheme) &&
-    isOptionalNews(settings.get('hotelNews'))
+    themes.every(isTheme)
   );
 };
 
