@@ -16,7 +16,7 @@ interface BullyReportPanelProps {
   readonly onClose: () => void;
 }
 
-const BULLY_REPORT_RULES: WindowRules = { size: [289, 491], margins: [40, 12, 39], dragArea: 'title' };
+const BULLY_REPORT_RULES: WindowRules = { size: [289, 491], margins: [40, 12, 9], dragArea: 'title' };
 
 export const BullyReportPanel = (props: BullyReportPanelProps) => {
   const text = useWindowTexts();
