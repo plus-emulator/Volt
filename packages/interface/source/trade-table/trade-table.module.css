@@ -8,8 +8,17 @@
     max-block-size: calc(100dvh - 4.5625rem);
     overflow-y: auto;
 
+    @media (height >= 30rem) and ((width < 60rem) or (pointer: coarse)) {
+      max-block-size: none;
+      overflow-y: visible;
+    }
+
     @media (width < 48rem) {
       --browser-height: 6rem;
+
+      &:has(output + .commands) {
+        --browser-height: 3.5rem;
+      }
     }
   }
 
@@ -60,6 +69,13 @@
     line-height: 0.8125rem;
     text-align: center;
     opacity: 0.6;
+  }
+
+  .answers {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background: var(--inventory-page);
   }
 
   .warning {

@@ -26,9 +26,11 @@ export const TradeTable = (props: TradeTableProps) => (
       <output class={styles['advice']}>{props.advice}</output>
       {props.children}
     </div>
-    <Show when={props.warning}>{(warning) => <output class={styles['warning']}>{warning()}</output>}</Show>
-    <div class={styles['commands']}>
-      <TradeCommands {...props} />
+    <div class={styles['answers']}>
+      <Show when={props.warning}>{(warning) => <output class={styles['warning']}>{warning()}</output>}</Show>
+      <div class={styles['commands']}>
+        <TradeCommands {...props} />
+      </div>
     </div>
   </div>
 );
