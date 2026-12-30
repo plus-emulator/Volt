@@ -39,3 +39,13 @@ Decision 0039 kept the atlas texture between rooms, but a room change emptied it
 The atlas no longer shrinks at a room change, because its pages hold kept frames. It still never passes 16 pages.
 
 In the benchmark's room changes, a room shares about a quarter of its frame pixels with the room before: uploads fell from 1,389 kB to 1,060 kB per change. Frames from two rooms back are new objects in almost every case, because the art cache has decoded them again, so keeping more rooms would save almost nothing.
+
+## The atlas grows without uploading again
+
+When the art of a room did not fit, the atlas started again at the same size, then at twice the size, and each start uploaded every frame of the room again. While furniture kept arriving, a stream of three seconds started it five times. Now a full atlas makes a texture with twice the pages, copies the old pages into it on the graphics card and keeps every place, so only new frames are uploaded. Only at 16 pages does it start again, once, to drop frames that are no longer shown. At a room change it starts again when every page holds frames, so frames of old rooms do not make it grow from room to room.
+
+In that stream, at four times slowdown, the starts fell from five to none and the uploads from 14.8 to 27.4 MB to 12.3 to 19.9 MB per stream.
+
+## The bundle worker gets one message per batch
+
+Each art request posted its own message with its own channel. A room entry asks for many bundles in one task, and in Chromium slowed four times those messages took 2.2 to 2.6 ms of that task. Now the requests of one task go to the worker in one message, and the worker answers each bundle as it is ready, on its own port, with a number. That cost fell to 0.5 ms.

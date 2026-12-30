@@ -8,7 +8,6 @@ import { ShrunkenPicture } from './shrunken-picture.ts';
 import { type RoomShift, splitColor } from './sprite-program.ts';
 
 const VERTICES_PER_ENTRY = 6;
-const ATLAS_GROWTHS = [1, 2, 2, 2, 2];
 
 interface GraphicsState {
   readonly programs: RoomPrograms;
@@ -56,7 +55,9 @@ export class RoomRenderer {
   }
 
   forgetFrames(): void {
-    this.#graphics.atlas.changeRoom();
+    const { atlas } = this.#graphics;
+    if (atlas.isEveryPageUsed) atlas.restart(atlas.pageCount);
+    else atlas.changeRoom();
     this.#isAtlasOverflowing = false;
     this.#drawList = new DrawList();
     this.#filledLayers = undefined;
@@ -126,9 +127,12 @@ export class RoomRenderer {
   #uploadDrawList(picture: Picture): void {
     const { atlas, drawListTexture } = this.#graphics;
     this.#drawList.fill(picture, atlas);
-    for (const growth of ATLAS_GROWTHS) {
-      if (!atlas.isFull || this.#isAtlasOverflowing) break;
-      this.#restartAtlas(atlas.pageCount * growth);
+    while (atlas.isFull && atlas.grow()) {
+      this.#drawList.forget();
+      this.#drawList.fill(picture, atlas);
+    }
+    if (atlas.isFull && !this.#isAtlasOverflowing) {
+      this.#restartAtlas(atlas.pageCount);
       this.#drawList.fill(picture, atlas);
     }
     this.#isAtlasOverflowing = atlas.isFull;

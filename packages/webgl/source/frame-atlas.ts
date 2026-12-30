@@ -82,6 +82,24 @@ export class FrameAtlas {
     this.#waitingShelves = new Map();
   }
 
+  get isEveryPageUsed(): boolean {
+    return this.#packer.isEveryPageUsed;
+  }
+
+  grow(): boolean {
+    if (this.#pageCount >= MAXIMUM_PAGES) return false;
+    const smallerTexture = this.#texture;
+    const smallerPageCount = this.#pageCount;
+    this.#pageCount = Math.min(MAXIMUM_PAGES, smallerPageCount * 2);
+    this.#packer.addPages(this.#pageCount - smallerPageCount);
+    this.#isFull = false;
+    if (!smallerTexture) return true;
+    this.#texture = this.#createTexture();
+    this.#copyPages(smallerTexture, smallerPageCount);
+    this.#gl.deleteTexture(smallerTexture);
+    return true;
+  }
+
   changeRoom(): void {
     this.#lastRoomAreas = this.#areas;
     this.#areas = new Map();
@@ -158,6 +176,18 @@ export class FrameAtlas {
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     this.#clearPages(texture);
     return texture;
+  }
+
+  #copyPages(source: WebGLTexture, pageCount: number): void {
+    const gl = this.#gl;
+    const framebuffer = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, framebuffer);
+    for (let page = 0; page < pageCount; page += 1) {
+      gl.framebufferTextureLayer(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, source, 0, page);
+      gl.copyTexSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, page, 0, 0, PAGE_SIZE, PAGE_SIZE);
+    }
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+    gl.deleteFramebuffer(framebuffer);
   }
 
   #clearPages(texture: WebGLTexture): void {
