@@ -1,4 +1,4 @@
-import { type RecolorScope, readChosenColor } from '@volt/world';
+import { RECOLOR_SCOPES, type RecolorScope, readChosenColor } from '@volt/world';
 import { createMemo, createSignal, Loading } from 'solid-js';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
@@ -8,17 +8,19 @@ import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { Well } from '../well/well.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { writeColorCode } from '../write-color.ts';
 import styles from './recolor-panel.module.css';
 import { RecolorPreview } from './recolor-preview.tsx';
 import { followRoomColors } from './room-colors.ts';
 
-const SCOPES: readonly SelectOption<RecolorScope>[] = [
-  { value: 'one', title: 'Only this one' },
-  { value: 'sameColor', title: 'Everything in this colour' },
-  { value: 'sameType', title: 'Everything of this kind' },
-  { value: 'sameTypeAndColor', title: 'This kind in this colour' },
-];
+const SCOPE_TEXTS: Readonly<Record<RecolorScope, WindowTextKey>> = {
+  one: 'furniture.recolor.scope.0',
+  sameColor: 'furniture.recolor.scope.1',
+  sameType: 'furniture.recolor.scope.2',
+  sameTypeAndColor: 'furniture.recolor.scope.3',
+};
 
 interface ColorWellProps {
   readonly title: string;
@@ -45,7 +47,34 @@ const ColorWell = (props: ColorWellProps) => (
   </>
 );
 
+interface ScopeChoiceProps {
+  readonly scope: RecolorScope;
+  readonly onChange: (scope: RecolorScope) => void;
+  readonly onApply: () => void;
+}
+
+const ScopeChoice = (props: ScopeChoiceProps) => {
+  const text = useWindowTexts();
+  const scopes = (): readonly SelectOption<RecolorScope>[] =>
+    RECOLOR_SCOPES.map((value) => ({ value, title: text(SCOPE_TEXTS[value]) }));
+  return (
+    <div class={styles['scope']}>
+      <SelectField
+        look="boxed"
+        title={text('furniture.recolor.scope')}
+        options={scopes()}
+        value={props.scope}
+        onChange={props.onChange}
+      />
+      <LookButton look="thick" isMainAction onPress={props.onApply}>
+        {text('furniture.recolor.apply')}
+      </LookButton>
+    </div>
+  );
+};
+
 export const RecolorPanel = (props: LivePanelProps) => {
+  const text = useWindowTexts();
   loadPanelArt('recolor');
   const { building, contents, room } = props.controls;
   const furniture = followFurniture(props);
@@ -62,34 +91,29 @@ export const RecolorPanel = (props: LivePanelProps) => {
       color: Number.parseInt(colorCode(), 16),
     });
   return (
-    <Panel title="Change the colour" rules={{ place: 'center' }} onClose={props.onClose}>
+    <Panel title={text('furniture.recolor.title')} rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['recolor']}>
-        <p>Preview</p>
+        <p>{text('furniture.recolor.preview')}</p>
         <RecolorPreview
           furniture={furniture()}
           chosenCode={colorCode()}
           loadFurniturePainter={building.loadFurniturePainter}
         />
         <ColorWell
-          title="Palette"
+          title={text('furniture.recolor.palette')}
           size="palette"
           hexCodes={palette()}
           chosenCode={colorCode()}
           onChoose={setColorCode}
         />
         <ColorWell
-          title="Room colours"
+          title={text('furniture.recolor.room_colors')}
           size="roomColors"
           hexCodes={shownRoomColors()}
           chosenCode={colorCode()}
           onChoose={setColorCode}
         />
-        <div class={styles['scope']}>
-          <SelectField look="boxed" title="Change" options={SCOPES} value={scope()} onChange={setScope} />
-          <LookButton look="thick" isMainAction onPress={recolor}>
-            Apply
-          </LookButton>
-        </div>
+        <ScopeChoice scope={scope()} onChange={setScope} onApply={recolor} />
       </div>
     </Panel>
   );
