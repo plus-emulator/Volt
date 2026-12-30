@@ -8,7 +8,8 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './mannequin-panel.module.css';
-import { OutfitPreview, SavingView, StylingView, VisitView } from './mannequin-views.tsx';
+import { OutfitPreview, SavingView, StylingView } from './mannequin-views.tsx';
+import { PeerView } from './peer-view.tsx';
 
 const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margins: [36, 3, 3] };
 
@@ -16,7 +17,6 @@ export const MannequinPanel = (props: LivePanelProps) => {
   loadPanelArt('mannequin');
   const text = useWindowTexts();
   const { contents, player, room } = props.controls;
-  const { settings, switchFurniture } = contents;
   const furniture = followFurniture(props);
   const mannequin = () => readMannequin(furniture());
   const isOwner = followSource(room, isRoomOwner);
@@ -26,11 +26,11 @@ export const MannequinPanel = (props: LivePanelProps) => {
   const shownFigure = () =>
     isSaving() ? (wearer()?.figure ?? '') : wearClothes(wearer()?.figure ?? '', mannequin().clothes);
   const wear = (): void => {
-    switchFurniture(props.furnitureId);
+    contents.switchFurniture(props.furnitureId);
     props.onClose();
   };
   const save = (): void => {
-    settings.dressMannequin(props.furnitureId);
+    contents.settings.dressMannequin(props.furnitureId);
     setSaving(false);
   };
   return (
@@ -44,15 +44,16 @@ export const MannequinPanel = (props: LivePanelProps) => {
           <Match when={canStyle()}>
             <StylingView
               name={mannequin().name}
-              onRename={(name) => settings.nameMannequin(props.furnitureId, name)}
+              onRename={(name) => contents.settings.nameMannequin(props.furnitureId, name)}
               onRestyle={() => setSaving(true)}
               onWear={wear}
             />
           </Match>
           <Match when={!canStyle()}>
-            <VisitView
-              name={mannequin().name}
-              canWear={mannequin().gender.toUpperCase() === wearer()?.gender.toUpperCase()}
+            <PeerView
+              mannequin={mannequin()}
+              player={player}
+              contents={contents}
               onWear={wear}
               onClose={props.onClose}
             />

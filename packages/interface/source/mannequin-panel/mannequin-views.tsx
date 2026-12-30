@@ -80,3 +80,20 @@ export const VisitView = (props: VisitViewProps) => {
     </Show>
   );
 };
+
+interface ClubViewProps {
+  readonly onJoinClub: () => void;
+}
+
+export const ClubView = (props: ClubViewProps) => {
+  const text = useWindowTexts();
+  return (
+    <>
+      <span class={styles['club']} />
+      <p class={styles['story']} data-club="">
+        {text('mannequin.widget.clubnotification')}
+      </p>
+      <PushButton onPress={props.onJoinClub}>{text('mannequin.widget.getclub')}</PushButton>
+    </>
+  );
+};

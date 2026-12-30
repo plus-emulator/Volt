@@ -23,7 +23,15 @@ export const FURNITURE_ART: PanelArt = {
 export const MANNEQUIN_ART: PanelArt = {
   fileName: 'mannequin.css',
   bundle: 'habbo-room-ui-com.hab',
-  icons: [{ name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' }],
+  icons: [
+    { name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' },
+    {
+      name: 'mannequin-club',
+      bundle: 'habbo-window-manager-com.hab',
+      sheet: 'habbo_icons_png',
+      region: [0, 16, 16, 16],
+    },
+  ],
 };
 
 export const OPENED_GIFT_ART: PanelArt = {

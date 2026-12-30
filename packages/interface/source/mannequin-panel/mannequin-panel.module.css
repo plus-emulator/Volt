@@ -39,7 +39,7 @@
 
   .mannequin {
     display: grid;
-    grid-row: 1;
+    grid-area: 1 / 1;
     place-items: center;
     background: var(--icon-mannequin-backdrop);
   }
@@ -80,6 +80,21 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+  }
+
+  .club {
+    position: relative;
+    grid-area: 1 / 1;
+    place-self: end start;
+    inline-size: 2.6875rem;
+    block-size: 1.8125rem;
+    margin: 0 0 0.0625rem 3.75rem;
+    background: var(--icon-mannequin-club) center no-repeat;
+  }
+
+  .story[data-club] + button:last-child {
+    min-inline-size: 10.25rem;
+    margin-inline-end: 0.125rem;
   }
 
   .naming {

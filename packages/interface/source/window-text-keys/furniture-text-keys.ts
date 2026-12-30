@@ -23,6 +23,8 @@ export const FURNITURE_TEXT_KEYS = [
   'high.score.display.users.header',
   'lovelock.engraving.caption',
   'mannequin.widget.back',
+  'mannequin.widget.clubnotification',
+  'mannequin.widget.getclub',
   'mannequin.widget.save',
   'mannequin.widget.savetext',
   'mannequin.widget.set_name_hint',
