@@ -77,12 +77,12 @@
     white-space: nowrap;
     overflow: hidden;
 
-    @media (pointer: coarse) {
-      block-size: var(--size-control);
-      line-height: var(--size-control);
-    }
-
     &:is(button) {
+      @media (pointer: coarse) {
+        block-size: var(--size-control);
+        line-height: var(--size-control);
+      }
+
       &:hover {
         color: var(--color-link-hovered);
       }
@@ -108,6 +108,13 @@
     border-block-start: 0.0625rem solid #000;
     overflow-y: auto;
     scrollbar-width: thin;
+
+    @media (pointer: coarse) and (width < 37.5rem) {
+      --sheet-size: 25rem;
+      --rest-of-menu: 4.375rem;
+
+      max-block-size: calc(100dvb - var(--edge-top) - var(--sheet-size) - var(--rest-of-menu));
+    }
 
     & button {
       position: relative;
