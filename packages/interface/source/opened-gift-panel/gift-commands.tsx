@@ -1,19 +1,35 @@
 import { onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { OpenedGiftPanelProps } from './opened-gift-panel.tsx';
 import styles from './opened-gift-panel.module.css';
+
+const GiveBack = (props: OpenedGiftPanelProps) => {
+  const text = useWindowTexts();
+  const giveBack = (senderName: string): void => {
+    props.onGiveBack(senderName);
+    props.onClose();
+  };
+  return (
+    <Show when={props.gift.senderName}>
+      {(senderName) => (
+        <div class={styles['giving']}>
+          <LookButton look="thick" isMainAction onPress={() => giveBack(senderName())}>
+            {text('widget.furni.present.give_gift', { name: senderName() })}
+          </LookButton>
+        </div>
+      )}
+    </Show>
+  );
+};
 
 export const GiftCommands = (props: OpenedGiftPanelProps) => {
   const text = useWindowTexts();
   const owned = followSource(props.building.inventory, ({ furniture }) => furniture?.get(props.gift.furnitureId));
   const store = (): void => {
     props.building.pickUp({ kind: props.gift.product.kind, id: props.gift.furnitureId });
-    props.onClose();
-  };
-  const giveBack = (senderName: string): void => {
-    props.onGiveBack(senderName);
     props.onClose();
   };
   onSettled(() => {
@@ -23,34 +39,29 @@ export const GiftCommands = (props: OpenedGiftPanelProps) => {
     <>
       <div class={styles['commands']}>
         <Show when={props.gift.isInRoom}>
-          <PushButton onPress={props.onClose}>{text('widget.furni.present.keep_in_room')}</PushButton>
+          <LookButton look="thick" onPress={props.onClose}>
+            {text('widget.furni.present.keep_in_room')}
+          </LookButton>
           <PushButton onPress={store}>{text('widget.furni.present.put_in_inventory')}</PushButton>
         </Show>
         <Show when={!props.gift.isInRoom && owned()}>
           {(furniture) => (
-            <PushButton
+            <LookButton
+              look="thick"
               onPress={() => {
                 props.building.carryFromInventory(furniture());
                 props.onClose();
               }}
             >
               {text('widget.furni.present.place_in_room')}
-            </PushButton>
+            </LookButton>
           )}
         </Show>
         <Show when={!props.gift.isInRoom}>
           <PushButton onPress={props.onClose}>{text('widget.furni.present.put_in_inventory')}</PushButton>
         </Show>
       </div>
-      <Show when={props.gift.senderName}>
-        {(senderName) => (
-          <div class={styles['giving']}>
-            <PushButton isMainAction onPress={() => giveBack(senderName())}>
-              {text('widget.furni.present.give_gift', { name: senderName() })}
-            </PushButton>
-          </div>
-        )}
-      </Show>
+      <GiveBack {...props} />
     </>
   );
 };

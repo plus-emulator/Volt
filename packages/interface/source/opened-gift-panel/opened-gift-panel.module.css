@@ -49,13 +49,12 @@
     justify-self: stretch;
     box-sizing: border-box;
     min-block-size: 4.375rem;
-    margin-block-end: -0.75rem;
+    margin-block: 0.6875rem -0.75rem;
     background: var(--give-fill);
 
-    & > button {
+    & > span {
       inline-size: 15.375rem;
       max-inline-size: 100%;
-      min-block-size: max(1.75rem, var(--size-control));
     }
   }
 }
