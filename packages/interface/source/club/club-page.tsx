@@ -32,7 +32,7 @@ export const ClubPage = (props: ClubPageProps) => {
   const membership = followSource(club, (source) => source.membership);
   const offers = followSource(club, (source) => source.offers ?? []);
   const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
-  loadPanelArt('club-center');
+  loadPanelArt('club-page');
   onSettled(commands.requestOffers);
   onCleanup(
     catalogue.subscribe(({ kind }) => {

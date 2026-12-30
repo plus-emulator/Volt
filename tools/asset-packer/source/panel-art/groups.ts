@@ -12,6 +12,11 @@ export const GROUPS_ART: PanelArt = {
     { name: 'group-list-founding', sheet: 'wired_add' },
     { name: 'group-settings', sheet: 'group_groups_settings_icon' },
     { name: 'group-list-pattern', sheet: 'group_groups_header_pattern' },
-    { name: 'group-page-pattern', sheet: 'group_groups_details_header_pattern' },
   ],
+};
+
+export const GROUP_PAGE_ART: PanelArt = {
+  fileName: 'group-page.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [{ name: 'group-page-pattern', sheet: 'group_groups_details_header_pattern' }],
 };

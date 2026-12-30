@@ -51,7 +51,7 @@ const listSources = (earnings: readonly Earning[]): readonly EarningSource[] => 
 ];
 
 export const EarningsPanel = (props: EarningsPanelProps) => {
-  loadPanelArt('progress');
+  loadPanelArt('earnings');
   const { commands, progress } = props.controls;
   const earnings = followSource(progress, (source) => source.earnings ?? []);
   const findRewards = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.rewards ?? [];

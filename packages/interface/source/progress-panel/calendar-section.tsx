@@ -1,6 +1,7 @@
 import { type Calendar, type DoorStatus, listDoors } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import styles from './calendar-section.module.css';
 import type { SectionProps } from './section-props.ts';
 
@@ -14,6 +15,7 @@ const STATUS_TITLES: Readonly<Record<DoorStatus, string>> = {
 const isShut = (status: DoorStatus): boolean => status === 'ahead' || status === 'missed';
 
 export const CalendarSection = (props: SectionProps) => {
+  loadPanelArt('calendar');
   const { commands, loadDescriber, player, progress } = props.controls;
   const isStaff = followSource(player, ({ permissions }) => permissions.has('campaign.calendar.force'));
   const calendar = followSource(progress, (source) => source.calendar);

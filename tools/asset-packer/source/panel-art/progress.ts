@@ -14,14 +14,26 @@ export const PROGRESS_ART: PanelArt = {
     { name: 'talents', sheet: 'me_menu_me_talents' },
     { name: 'calendar', sheet: 'vault_icon_calendar' },
     { name: 'badge-ranking', sheet: 'prog_menu_leaderboards' },
-    ...Object.entries(EARNING_SHEETS).map(([source, sheet]) => ({
-      name: `earning-${source}`,
-      sheet: `vault_earnings_icon_${sheet}`,
-    })),
     ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),
+  ],
+};
+
+export const CALENDAR_ART: PanelArt = {
+  fileName: 'calendar.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [
     { name: 'calendar-present', sheet: 'campaign_calendar_day_generic_button' },
     { name: 'calendar-shine', sheet: 'campaign_calendar_day_generic_activated' },
     { name: 'calendar-opened', sheet: 'campaign_calendar_opened' },
     { name: 'calendar-lock', sheet: 'campaign_calendar_generic_lock' },
   ],
+};
+
+export const EARNINGS_ART: PanelArt = {
+  fileName: 'earnings.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: Object.entries(EARNING_SHEETS).map(([source, sheet]) => ({
+    name: `earning-${source}`,
+    sheet: `vault_earnings_icon_${sheet}`,
+  })),
 };

@@ -14,10 +14,20 @@ export const FURNITURE_ART: PanelArt = {
     { name: 'note-paper', sheet: 'stickie_blanco' },
     { name: 'note-paper-close', sheet: 'stickie_close' },
     { name: 'note-paper-bin', sheet: 'stickie_remove' },
-    { name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' },
     { name: 'name-pen', sheet: 'small_pen' },
     { name: 'light-switched-off', sheet: 'dimmer_info' },
     { name: 'gift-card', sheet: 'giftcard_blank' },
-    { name: 'gift-star', sheet: 'gift_icon_background' },
   ],
+};
+
+export const MANNEQUIN_ART: PanelArt = {
+  fileName: 'mannequin.css',
+  bundle: 'habbo-room-ui-com.hab',
+  icons: [{ name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' }],
+};
+
+export const OPENED_GIFT_ART: PanelArt = {
+  fileName: 'opened-gift.css',
+  bundle: 'habbo-room-ui-com.hab',
+  icons: [{ name: 'gift-star', sheet: 'gift_icon_background' }],
 };

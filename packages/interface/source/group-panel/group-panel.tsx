@@ -12,7 +12,7 @@ import { ManagePage } from './manage-page.tsx';
 import { MemberBrowser } from './member-browser.tsx';
 
 export const GroupPanel = (props: GroupPanelProps) => {
-  loadPanelArt('groups', 'people');
+  loadPanelArt('groups', 'group-page', 'people');
   const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
   const [chosenPage, setChosenPage] = createSignal<GroupPanelPage>((previous) =>
     wantedMembers() ? 'members' : (previous ?? 'summary'),

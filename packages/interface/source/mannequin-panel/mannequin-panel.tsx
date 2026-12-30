@@ -4,12 +4,14 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
 
 export const MannequinPanel = (props: LivePanelProps) => {
+  loadPanelArt('mannequin');
   const { contents, player, room } = props.controls;
   const { settings, switchFurniture } = contents;
   const furniture = followFurniture(props);

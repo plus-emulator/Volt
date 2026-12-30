@@ -1,6 +1,7 @@
 import type { OpenedGiftContent } from '@volt/world';
 import { createMemo, Loading } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { GiftCommands } from './gift-commands.tsx';
 import styles from './opened-gift-panel.module.css';
@@ -13,6 +14,7 @@ export interface OpenedGiftPanelProps {
 }
 
 export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
+  loadPanelArt('opened-gift');
   const describer = createMemo(() => props.building.loadDescriber());
   const description = () => describer()(props.gift.product);
   return (

@@ -1,4 +1,5 @@
 import { type Element as SolidElement, Show } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './owned-grid.module.css';
 
@@ -26,18 +27,21 @@ interface EmptyInventoryProps {
   readonly onOpenShop: () => void;
 }
 
-const EmptyInventory = (props: EmptyInventoryProps) => (
-  <div class={styles['empty']}>
-    <span class={styles['picture']} />
-    <div class={styles['copy']}>
-      <strong class={styles['title']}>{EMPTY_TITLES[props.things]}</strong>
-      <p class={styles['text']}>{describeEmptiness(props.things)}</p>
+const EmptyInventory = (props: EmptyInventoryProps) => {
+  loadPanelArt('empty-inventory');
+  return (
+    <div class={styles['empty']}>
+      <span class={styles['picture']} />
+      <div class={styles['copy']}>
+        <strong class={styles['title']}>{EMPTY_TITLES[props.things]}</strong>
+        <p class={styles['text']}>{describeEmptiness(props.things)}</p>
+      </div>
+      <div class={styles['shop']}>
+        <PushButton onPress={props.onOpenShop}>Open Shop</PushButton>
+      </div>
     </div>
-    <div class={styles['shop']}>
-      <PushButton onPress={props.onOpenShop}>Open Shop</PushButton>
-    </div>
-  </div>
-);
+  );
+};
 
 export const OwnedGrid = (props: OwnedGridProps) => (
   <div class={styles['grid']}>
