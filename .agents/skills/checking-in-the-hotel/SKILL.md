@@ -44,8 +44,9 @@ Two scripts draw a layout with the window engine of the official client itself, 
    - `colours` (`#rrggbb`), `boxes` (`[x, y, width, height]`, `null` keeps a side), `spacings` (pixels between the rows of a list), `pictures` (the path of a PNG, or the name of an official picture), `widgets` (properties of a widget, and `messages` for a chat bubble).
    - `rows`: a list of `{"list": name, "items": [state, …]}`. Each item is a state with one key more: `layout` (`<bundle>/<layout>`) for a row that has its own layout, or `template` (a name) for a copy of an element of this window. `"isSelected": true` chooses that row, for example a tab. A list or grid is emptied first; any other element keeps its children. Rows can hold rows.
 6. Read the values in the official script. Say which ones you copied from our own window, because those cannot differ. The nearest box in the table is a guess by distance: check it in the picture.
+7. `air:<asset>` instead of `<bundle>/<layout>` draws a layout of the AIR client, for example `air:user_view`. AIR is the newer fact where the two differ. When a name occurs twice, the script lists the full names. The skins and pictures stay those of the HTML5 client.
 
-`OFFICIAL_CLIENT` is the folder with `habbo-air` and `generated` (default `/tmp/habbo-official/files`), `HOTEL_TEXTS` the hotel's `ExternalTexts.json`. The scripts know one version of the official client and stop at another. The pictures hold Habbo art: write them to `/tmp` or `.amp/in/artifacts`, never into a commit.
+`OFFICIAL_CLIENT` is the folder with `habbo-air` and `generated` (default `/tmp/habbo-official/files`), `AIR_ASSETS` the `assets.jsonl` of the AIR client's index, `HOTEL_TEXTS` the hotel's `ExternalTexts.json`. The scripts know one version of the official client and stop at another. The pictures hold Habbo art: write them to `/tmp` or `.amp/in/artifacts`, never into a commit.
 
 ### Compare with Volt
 

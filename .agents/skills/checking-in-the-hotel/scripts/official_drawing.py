@@ -9,6 +9,7 @@ from queue import Empty, Queue
 from threading import Thread
 
 OFFICIAL_CLIENT = Path(os.environ.get('OFFICIAL_CLIENT', '/tmp/habbo-official/files'))
+AIR_ASSETS = Path(os.environ.get('AIR_ASSETS', '/tmp/research/habbo-intelligence/index/WIN63-202612281813-922029754/assets.jsonl'))
 HOTEL_TEXTS = Path(os.environ.get('HOTEL_TEXTS', '/home/user/hotel/assets/gamedata/ExternalTexts.json'))
 SESSION = f'official-layout-{os.getpid()}'
 KNOWN_VERSION = '149_classic-js-0e4320313ac1'
@@ -20,7 +21,7 @@ import { drawOfficialWindow } from '/draw-official-window.js';
 
 const readJson = async (address) => (await fetch(address)).json();
 
-const createClient = async ({ bundle, layout }) => {
+const createClient = async ({ bundle, layout, layoutText }) => {
   const texts = await readJson('/texts.json');
   const translate = (text) => text.replaceAll(/\$\{([^}]*)\}/g, (_, key) => texts[key] ?? key).replaceAll('\\n', '\n');
   const localization = {
@@ -91,7 +92,7 @@ const createClient = async ({ bundle, layout }) => {
   return {
     translate,
     openWindow: async () => {
-      const root = await build(bundle, layout);
+      const root = layoutText ? manager.buildFromXML(coe(layoutText)) : await build(bundle, layout);
       manager.createWindow('', '', q._r31e1d28a9f54a3, 0, 0, new L(0, 0, size, size)).addChild(root);
       return root;
     },
@@ -234,7 +235,34 @@ def split_names(names):
     return [name for name in names.split(',') if name]
 
 
+def find_air_layout(name):
+    wanted = name.split('/')
+    records = (json.loads(line) for line in AIR_ASSETS.open())
+    found = {}
+    for record in records:
+        if '<layout' not in (record.get('text') or '')[:1500]:
+            continue
+        bindings = record['bindings'] or [{'component': 'unbound', 'name': record['name']}]
+        for binding in bindings:
+            names = {f"{alias.removesuffix('_xml')}{ending}" for alias in (record['name'], binding['name']) for ending in ('', '_xml')}
+            if wanted[-1] in names and wanted[:-1] in ([], [binding['component']]):
+                found[f"air:{binding['component']}/{binding['name']}"] = (binding['component'], record['text'].strip())
+    if f'air:{name}' in found:
+        return found[f'air:{name}']
+    if len(found) != 1:
+        raise SystemExit(f"{len(found)} AIR layouts are called {name}: {', '.join(sorted(found))}")
+    return next(iter(found.values()))
+
+
+def find_component_bundle(component):
+    words = '-'.join(re.findall('[A-Z]+(?![a-z])|[A-Z][a-z]+', component)).lower()
+    return next((name for name in (words, words.removesuffix('-com')) if (OFFICIAL_CLIENT / 'generated' / f'{name}.hab').exists()), 'habbo-window-manager-com')
+
+
 def find_layout(name):
+    if name.startswith('air:'):
+        component, text = find_air_layout(name.removeprefix('air:'))
+        return {'bundle': find_component_bundle(component), 'layoutText': text}
     bundle, layout = name.split('/')[-2:]
     return {'bundle': find_bundle(bundle), 'layout': layout}
 
@@ -301,4 +329,4 @@ def add_state_arguments(parser):
     parser.add_argument('--part', help='name of the element that is the window, when the layout holds more')
     parser.add_argument('--state', type=Path, help='a JSON file with captions, pictures, colours, boxes, chosen tabs and rows')
     parser.add_argument('--caption', action='append', default=[], help='name=text, once per element')
-    parser.add_argument('layout', help='<bundle>/<layout>, for example friend-list/main_window_xml')
+    parser.add_argument('layout', help='<bundle>/<layout>, for example friend-list/main_window_xml, or air:<asset> for a layout of the AIR client')
