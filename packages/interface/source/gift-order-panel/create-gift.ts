@@ -25,6 +25,8 @@ export interface Gift {
   readonly setRecipientName: (name: string) => void;
   readonly message: Accessor<string>;
   readonly setMessage: (message: string) => void;
+  readonly isSenderShown: Accessor<boolean>;
+  readonly showSender: (isShown: boolean) => void;
   readonly wrapping: Accessor<Wrapping>;
   readonly setWrapping: (wrapping: Wrapping) => void;
   readonly ask: () => void;
@@ -45,6 +47,7 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
   const { catalogue, purse } = controls;
   const [recipientName, setRecipientName] = createSignal(catalogue.recipientName);
   const [message, setMessage] = createSignal('');
+  const [isSenderShown, showSender] = createSignal(true);
   const [wrapping, setWrapping] = createSignal(findFirstWrapping(options));
   const price = (): Price => {
     const { credits, points, pointsType } = order.offer;
@@ -65,12 +68,20 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
     setRecipientName,
     message,
     setMessage,
+    isSenderShown,
+    showSender,
     wrapping,
     setWrapping,
     ask: () => confirmation.ask(describeShortage(purse, price())),
     give: () =>
       confirmation.send(() =>
-        controls.give({ ...order, recipientName: recipientName().trim(), message: message(), wrapping: wrapping() }),
+        controls.give({
+          ...order,
+          recipientName: recipientName().trim(),
+          message: message(),
+          wrapping: wrapping(),
+          isSenderShown: isSenderShown(),
+        }),
       ),
   };
 };

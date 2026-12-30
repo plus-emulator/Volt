@@ -87,6 +87,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     market: sources.market,
     music: session.music,
     purse,
+    player: sources.player,
     recycling: sources.recycling,
     events: { roomEvents: sources.roomEvents, commands: session.shop.roomEvents },
     targeted: { targetedOffers: sources.targetedOffers, commands: session.shop.targetedOffers },

@@ -1,14 +1,16 @@
-import { type GiftOrder, LONGEST_GIFT_MESSAGE, type WrappingOptions } from '@volt/world';
+import type { GiftOrder, WrappingOptions } from '@volt/world';
 import { createMemo, Loading, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { createGift, type Gift } from './create-gift.ts';
+import { GiftCard } from './gift-card.tsx';
 import styles from './gift-order-panel.module.css';
 import { WrappingFields } from './wrapping-fields.tsx';
 import { WrappingPicture } from './wrapping-picture.tsx';
@@ -51,7 +53,7 @@ const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
 
 const GiftForm = (props: GiftFormProps) => {
   const gift = createGift(props);
-  const { confirmation, message, recipientName, wrapping } = gift;
+  const { confirmation, recipientName, wrapping } = gift;
   return (
     <div class={styles['form']}>
       <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
@@ -65,15 +67,7 @@ const GiftForm = (props: GiftFormProps) => {
           />
           <ArtIcon name="pen" title="" />
         </div>
-        <div class={styles['card']} />
-        <textarea
-          class={styles['message']}
-          aria-label="Message"
-          placeholder="Write your best wishes here!"
-          maxlength={LONGEST_GIFT_MESSAGE}
-          value={message()}
-          onInput={(event) => gift.setMessage(event.currentTarget.value)}
-        />
+        <GiftCard gift={gift} player={props.controls.player} />
         <div class={styles['picture']}>
           <Loading>
             <WrappingPicture wrapping={wrapping()} loadFurniturePainter={props.controls.loadFurniturePainter} />
@@ -94,6 +88,7 @@ const GiftForm = (props: GiftFormProps) => {
 export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
   const { catalogue, requestWrappings } = props.controls;
   const options = followSource(catalogue, ({ wrappingOptions }) => wrappingOptions);
+  loadPanelArt('furniture');
   onSettled(() => {
     if (!catalogue.wrappingOptions) requestWrappings();
   });

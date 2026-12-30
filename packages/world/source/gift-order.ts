@@ -24,6 +24,7 @@ export interface WrappedGift extends GiftOrder {
   readonly recipientName: string;
   readonly message: string;
   readonly wrapping: Wrapping;
+  readonly isSenderShown: boolean;
 }
 
 export const LONGEST_GIFT_MESSAGE = 140;

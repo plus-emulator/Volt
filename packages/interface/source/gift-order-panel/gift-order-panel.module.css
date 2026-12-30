@@ -54,9 +54,28 @@
     box-sizing: border-box;
     inline-size: 19.125rem;
     block-size: 9.3125rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
-    background: var(--color-field);
+    background: var(--icon-gift-card, var(--color-field)) no-repeat;
+  }
+
+  .sender {
+    inset: 3.1875rem auto auto 0.9375rem;
+    inline-size: 3.75rem;
+    block-size: 9.3125rem;
+
+    & > span {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .from {
+    inset: 10.5625rem auto auto 5.9375rem;
+    inline-size: 11.875rem;
+    font-style: italic;
+  }
+
+  .face {
+    inset: 13.625rem auto auto 2.875rem;
   }
 
   .message {

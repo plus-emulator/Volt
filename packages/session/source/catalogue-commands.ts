@@ -48,7 +48,7 @@ export class CatalogueCommands {
   }
 
   give({ offer, wrapping, ...gift }: WrappedGift): void {
-    this.#send(encodeGiveOffer({ ...gift, ...wrapping, offerId: offer.id, isSenderShown: true }));
+    this.#send(encodeGiveOffer({ ...gift, ...wrapping, offerId: offer.id }));
   }
 
   requestBreeds(productCode: string): void {
