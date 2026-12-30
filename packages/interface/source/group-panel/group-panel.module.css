@@ -48,22 +48,6 @@
     white-space: pre-line;
   }
 
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-    min-inline-size: 0;
-    padding: 0.125rem 0.375rem;
-    border-radius: var(--radius-inner);
-    background: var(--color-field);
-  }
-
-  .friends {
-    flex: 1;
-    min-block-size: 0;
-  }
-
   .save {
     display: flex;
     flex: none;

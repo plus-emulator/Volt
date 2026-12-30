@@ -7,6 +7,7 @@ export class OpenGroup extends Subscribable {
   #memberPage: MemberPage | undefined;
   #removal: MemberRemoval | undefined;
   #wantedMembers: WantedMembers | undefined;
+  #foundedId: number | undefined;
 
   get details(): GroupDetails | undefined {
     return this.#details;
@@ -24,6 +25,10 @@ export class OpenGroup extends Subscribable {
     return this.#wantedMembers?.groupId === this.#details?.id ? this.#wantedMembers : undefined;
   }
 
+  get isFounded(): boolean {
+    return this.#foundedId !== undefined && this.#foundedId === this.#details?.id;
+  }
+
   get removal(): MemberRemoval | undefined {
     return this.#removal;
   }
@@ -37,6 +42,16 @@ export class OpenGroup extends Subscribable {
   refresh(details: GroupDetails): void {
     if (this.#details?.id === details.id) this.open(details);
   }
+
+  markFounded(groupId: number): void {
+    this.#foundedId = groupId;
+    this.announce();
+  }
+
+  readonly forgetFounded = (): void => {
+    this.#foundedId = undefined;
+    this.announce();
+  };
 
   wantMembers(wanted: WantedMembers): void {
     this.#wantedMembers = wanted;
@@ -68,6 +83,7 @@ export class OpenGroup extends Subscribable {
     this.#management = undefined;
     this.#memberPage = undefined;
     this.#wantedMembers = undefined;
+    this.#foundedId = undefined;
     this.forgetRemoval();
   };
 }

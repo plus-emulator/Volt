@@ -38,7 +38,10 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
     if (openGroup.details?.id === groupId) openGroup.close();
   },
   foundingOptionsListed: ({ groups }, options) => groups.prepareFounding(options),
-  groupFounded: ({ groups }) => groups.stopFounding(),
+  groupFounded: ({ groups, openGroup }, { groupId }) => {
+    groups.stopFounding();
+    openGroup.markFounded(groupId);
+  },
   ownGroupsListed: ({ groups, player }, { groups: own }) =>
     groups.replaceOwn(own.map((group) => ({ ...group, isOwner: group.ownerId === player.details?.id }))),
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),

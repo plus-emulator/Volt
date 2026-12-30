@@ -4,6 +4,7 @@ const DOUBLED_BRACKET = /<(?=<\/?[a-z])/gi;
 export interface TextPiece {
   readonly text: string;
   readonly link: string | undefined;
+  readonly isBold: boolean;
 }
 
 export const readTextPieces = (markup: string): readonly TextPiece[] => {
@@ -16,7 +17,8 @@ export const readTextPieces = (markup: string): readonly TextPiece[] => {
   const pieces: TextPiece[] = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const link = node.parentElement?.closest('a')?.getAttribute('href') ?? undefined;
-    pieces.push({ text: node.textContent ?? '', link });
+    const isBold = Boolean(node.parentElement?.closest('b, strong'));
+    pieces.push({ text: node.textContent ?? '', link, isBold });
   }
   return pieces;
 };

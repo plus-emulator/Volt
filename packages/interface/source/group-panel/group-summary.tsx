@@ -12,6 +12,7 @@ import { JoinButton } from './join-button.tsx';
 interface GroupSummaryProps extends GroupPanelProps {
   readonly onOpenPage: (page: GroupPanelPage) => void;
   readonly onOpenMembers: () => void;
+  readonly onOpenInvitation: () => void;
 }
 
 export const GroupSummary = (props: GroupSummaryProps) => {
@@ -39,7 +40,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
             </PushButton>
           </Show>
           <Show when={props.details.canInvite}>
-            <PushButton onPress={() => props.onOpenPage('invitation')}>Invite friends</PushButton>
+            <PushButton onPress={() => props.onOpenInvitation()}>Invite friends</PushButton>
           </Show>
           <JoinButton
             details={props.details}

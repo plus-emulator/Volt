@@ -1,0 +1,126 @@
+@layer components {
+  .inviter {
+    --inviter-list: #d6d7ce;
+    --inviter-row: #fff;
+    --inviter-edge: #808080;
+    --inviter-hint: #77776f;
+    --inviter-empty: #64665a;
+
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 23rem;
+    max-inline-size: 100%;
+    block-size: 25.1875rem;
+  }
+
+  .name {
+    position: absolute;
+    inset-block-start: 0.625rem;
+    inset-inline-start: 0.75rem;
+    inline-size: 21.375rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .search {
+    position: absolute;
+    inset-block-start: 2.4375rem;
+    inset-inline-start: 0.75rem;
+    inline-size: 21.375rem;
+    display: flex;
+    align-items: start;
+    gap: 0.4375rem;
+    box-sizing: border-box;
+    block-size: 1.8125rem;
+    padding: 0.375rem 0 0 0.4375rem;
+    border: 0.0625rem solid var(--inviter-edge);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.0625rem 0 var(--inviter-row);
+
+    & > input {
+      flex: none;
+      inline-size: 18.875rem;
+      block-size: 1.25rem;
+      min-block-size: 0;
+      margin-block-start: -0.125rem;
+      border: none;
+      background: none;
+      font-size: 0.75rem;
+    }
+
+    & > input::placeholder {
+      color: var(--inviter-hint);
+    }
+  }
+
+  .list {
+    position: absolute;
+    inset-block: 4.8125rem 3.25rem;
+    inset-inline-start: 0.75rem;
+    inline-size: 21.375rem;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0.3125rem;
+    border-radius: 0.1875rem;
+    background: var(--inviter-list);
+  }
+
+  .row {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 20.125rem;
+    block-size: 3.375rem;
+    border-radius: 0.1875rem;
+    background: var(--inviter-row);
+
+    & > button {
+      position: absolute;
+      inset-block-start: 0.875rem;
+      inset-inline-start: 14.625rem;
+      inline-size: 5rem;
+      block-size: 1.625rem;
+    }
+  }
+
+  .face {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.125rem;
+    block-size: 3.125rem;
+    overflow: hidden;
+  }
+
+  .friend {
+    position: absolute;
+    inset-block-start: 1.0625rem;
+    inset-inline-start: 3.5rem;
+    max-inline-size: 10.1875rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 1.1875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .empty {
+    margin: 7.125rem 0 0;
+    color: var(--inviter-empty);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  @media (pointer: coarse) {
+    .row > button {
+      inset-block-start: 0.3125rem;
+      block-size: var(--size-control);
+    }
+  }
+}

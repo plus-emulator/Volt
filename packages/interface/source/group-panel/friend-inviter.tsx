@@ -1,39 +1,65 @@
-import { createMemo, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import { sortFriends } from '../friends-panel/arrange-friends.ts';
-import { PlayerSummary } from '../friends-panel/player-summary.tsx';
+import { findFriends, sortFriends } from '../friends-panel/arrange-friends.ts';
+import { Panel } from '../panel/panel.tsx';
+import { PlayerFace } from '../player-face/player-face.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import styles from './group-panel.module.css';
+import type { GroupWord } from './group-words.ts';
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 54;
+const LONGEST_NAME = 25;
 
-export const FriendInviter = (props: GroupPanelProps) => {
+interface FriendInviterProps extends GroupPanelProps {
+  readonly word: GroupWord;
+  readonly onClose: () => void;
+}
+
+export const FriendInviter = (props: FriendInviterProps) => {
   const friendsById = followSource(props.friends, (source) => source.friendsById);
-  const friends = createMemo(() => sortFriends(friendsById()));
+  const [searchText, setSearchText] = createSignal('');
+  const friends = createMemo(() => findFriends(sortFriends(friendsById()), searchText()));
   return (
-    <div class={styles['friends']}>
-      <Show when={friends().length > 0} fallback="You can invite friends. You have none yet.">
-        <VirtualGrid entries={friends()} cellHeight={ROW_HEIGHT}>
-          {(friend) => (
-            <div class={styles['row']}>
-              <PlayerSummary
-                name={friend().name}
-                figure={friend().figure}
-                note={friend().isOnline ? friend().motto : 'Offline'}
-                isOnline={friend().isOnline}
-              />
-              <PushButton
-                label={`Invite ${friend().name}`}
-                onPress={() => props.controls.members.inviteFriend(props.details.id, friend().id)}
-              >
-                Invite
-              </PushButton>
-            </div>
-          )}
-        </VirtualGrid>
-      </Show>
-    </div>
+    <Panel title={props.word('groups.invite_friends.title', 'Invite friends')} onClose={() => props.onClose()}>
+      <div class={styles['inviter']}>
+        <strong class={styles['name']}>{props.details.name}</strong>
+        <div class={styles['search']}>
+          <ArtIcon name="group-search" title="" />
+          <TextField
+            type="search"
+            label={props.word('groups.invite_friends.search', 'Search friends')}
+            longestText={LONGEST_NAME}
+            onInput={setSearchText}
+          />
+        </div>
+        <div class={styles['list']}>
+          <Show
+            when={friends().length > 0}
+            fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty', 'No friends found')}</p>}
+          >
+            <VirtualGrid entries={friends()} cellHeight={ROW_HEIGHT}>
+              {(friend) => (
+                <div class={styles['row']}>
+                  <span class={styles['face']}>
+                    <PlayerFace figure={friend().figure} />
+                  </span>
+                  <span class={styles['friend']}>{friend().name}</span>
+                  <PushButton
+                    label={`Invite ${friend().name}`}
+                    onPress={() => props.controls.members.inviteFriend(props.details.id, friend().id)}
+                  >
+                    {props.word('groups.invite_friends.invite', 'Invite')}
+                  </PushButton>
+                </div>
+              )}
+            </VirtualGrid>
+          </Show>
+        </div>
+      </div>
+    </Panel>
   );
 };
