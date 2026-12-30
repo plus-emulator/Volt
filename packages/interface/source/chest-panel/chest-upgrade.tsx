@@ -13,6 +13,7 @@ export const ChestUpgrade = (props: ChestPageProps) => {
   const { most, step, upgradesLeft } = followCapacity(props);
   const [wantedUpgrades, setWantedUpgrades] = createSignal(1);
   const upgrades = () => Math.min(wantedUpgrades(), upgradesLeft());
+  const price = () => upgrades() * PRICE_PER_UPGRADE;
   const extra = () => upgrades() * step();
   return (
     <Show
@@ -30,8 +31,11 @@ export const ChestUpgrade = (props: ChestPageProps) => {
           value={upgrades()}
           onChange={setWantedUpgrades}
         />
+        <span>
+          {readText('catalog.purchase.confirmation.dialog.cost')} {price()} credits, {price()} diamonds
+        </span>
         <PushButton isMainAction onPress={() => props.controls.commands.upgrade(props.chest.furnitureId, upgrades())}>
-          Buy for {upgrades() * PRICE_PER_UPGRADE} credits and {upgrades() * PRICE_PER_UPGRADE} diamonds
+          {readText('catalog.purchase_confirmation.buy')}
         </PushButton>
       </div>
     </Show>

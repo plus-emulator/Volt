@@ -1,7 +1,10 @@
 export const CHEST_TEXT_KEYS = [
+  'catalog.purchase.confirmation.dialog.cost',
+  'catalog.purchase_confirmation.buy',
   'tooltip.notification_settings',
   'tooltip.settings',
   'wiredchests.auto_lock_chest',
+  'wiredchests.big_fat_warning',
   'wiredchests.capacity',
   'wiredchests.capacity_info.desc',
   'wiredchests.capacity_info.rule_1',
@@ -71,6 +74,7 @@ export const CHEST_TEXT_KEYS = [
   'wiredchests.upgrade.capacity.new',
   'wiredchests.upgrade.error.reason.at_capacity',
   'wiredchests.upgrade.title',
+  'wiredchests.upgrade.wired.cost',
   'wiredchests.upgrade.wired.error.reason.rookie_chest',
   'wiredchests.upgrade.wired.info',
   'wiredchests.view_logs',
