@@ -269,6 +269,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | bubble          | The shape around one line of chat                  | balloon            |
 | theme           | Colours and art a player chooses for the interface | skin, style        |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
+| help bubble     | Rules that open beside a round help mark           | info bubble, hint  |
 | audience        | Who sees a line of chat, or may use a forum        | receivers          |
 | report          | A player asks the hotel staff to look at trouble   | ticket, issue      |
 | topic           | What a report is about, chosen from a list         | category, reason   |

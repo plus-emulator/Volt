@@ -14,6 +14,7 @@ export { FURNITURE_WARNINGS_ART } from './furniture-warnings.ts';
 export { FURNITURE_ART, HIGH_SCORE_ART, MANNEQUIN_ART, OPENED_GIFT_ART, RECOLOR_ART } from './furniture.ts';
 export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
 export { HELP_ART } from './help.ts';
+export { HELP_BUBBLE_ART } from './help-bubble.ts';
 export { HOTEL_VIEW_ART } from './hotel-view.ts';
 export { EMPTY_INVENTORY_ART, INVENTORY_ART } from './inventory.ts';
 export { LOW_TABS_ART } from './low-tabs.ts';
