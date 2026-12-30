@@ -11,7 +11,7 @@ interface AchievementRowProps {
 }
 
 export const AchievementRow = (props: AchievementRowProps) => {
-  const describer = createMemo(() => props.controls.badges.loadDescriber());
+  const describer = createMemo(() => props.controls.badges.loadAchievementDescriber());
   const description = () => describer()(props.achievement.badgeCode);
   return (
     <ProgressRow

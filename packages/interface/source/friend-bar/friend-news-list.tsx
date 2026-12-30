@@ -16,7 +16,7 @@ const NEWS_TITLES: Readonly<Record<FriendNews['kind'], string>> = {
 
 export const FriendNewsList = (props: FriendNewsListProps) => {
   const nameSubject = async ({ kind, subject }: FriendNews): Promise<string> => {
-    if (kind === 'achieved') return (await props.progress.badges.loadDescriber())(subject).title;
+    if (kind === 'achieved') return (await props.progress.badges.loadAchievementDescriber())(subject).title;
     if (kind === 'questFinished') return (await props.progress.loadQuestDescriber())(`quests.${subject}`).title;
     return subject;
   };

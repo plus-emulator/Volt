@@ -16,7 +16,7 @@ const PERK_TITLES: Readonly<Record<string, string>> = { CITIZEN: 'You become a c
 
 export const TalentLevelCard = (props: TalentLevelCardProps) => {
   const { badges, loadFurnitureFinder } = props.controls;
-  const describeBadge = createMemo(() => badges.loadDescriber());
+  const describeBadge = createMemo(() => badges.loadAchievementDescriber());
   const findFurniture = createMemo(() => loadFurnitureFinder());
   const rewards = createMemo(() =>
     props.level.furnitureNames.flatMap((className): readonly Reward[] => {
