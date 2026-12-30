@@ -98,7 +98,7 @@ export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
     if (!catalogue.wrappingOptions) requestWrappings();
   });
   return (
-    <Panel title="Customize your gift" onClose={() => catalogue.orderGift(undefined)}>
+    <Panel title="Customize your gift" rules={{ dragArea: 'window' }} onClose={() => catalogue.orderGift(undefined)}>
       <Show when={options()} fallback="Loading…">
         {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}
       </Show>

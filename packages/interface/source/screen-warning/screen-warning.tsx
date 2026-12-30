@@ -16,6 +16,7 @@ export const ScreenWarning = (props: ScreenWarningProps) => {
       title="Room safety"
       look="news"
       frame="red"
+      rules={{ isKeptInside: true }}
       text={WARNING}
       isLocked={secondsLeft() > 0}
       onClose={props.onUnderstand}

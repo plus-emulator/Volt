@@ -34,6 +34,8 @@ const CHEST_TITLES: Readonly<Record<OpenChest['kind'], string>> = {
 
 const NO_PROPERTIES: ReadonlyMap<string, string> = new Map();
 
+const CHEST_RULES = { isKeptInside: true };
+
 export const ChestPanel = (props: ChestPanelProps) => {
   const { commands, player, room, wired } = props.controls;
   const [page, setPage] = createSignal<Page>('contents');
@@ -55,7 +57,7 @@ export const ChestPanel = (props: ChestPanelProps) => {
     ...(canReadWired() ? [LOG_PAGE] : []),
   ];
   return (
-    <Panel title={settings().name || CHEST_TITLES[props.chest.kind]} onClose={commands.close}>
+    <Panel title={settings().name || CHEST_TITLES[props.chest.kind]} rules={CHEST_RULES} onClose={commands.close}>
       <div class={styles['chest']}>
         <Show when={pages().length > 1}>
           <TabBar tabs={pages()} chosen={page()} onChoose={setPage} />

@@ -21,7 +21,7 @@ export const MusicPanel = (props: LivePanelProps) => {
   const playlist = followSource(music, (source) => source.playlist ?? UNKNOWN_PLAYLIST);
   onSettled(requestTracks);
   return (
-    <Panel title="Music player" frame="music-blue" onClose={props.onClose}>
+    <Panel title="Music player" frame="music-blue" rules={{ dragArea: 'window' }} onClose={props.onClose}>
       <div class={styles['editor']}>
         <Show when={isOwn()}>
           <OwnDiscs controls={props.controls.music} playlist={playlist()} songs={songs()} />

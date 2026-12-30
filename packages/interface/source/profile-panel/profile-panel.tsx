@@ -27,7 +27,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
     blockedIds.has(props.shown.accountId),
   );
   return (
-    <Panel title="User Profile" onClose={() => props.people.profile.profile.close()}>
+    <Panel title="User Profile" rules={{ dragArea: 'window' }} onClose={() => props.people.profile.profile.close()}>
       <div class={styles['profile']}>
         <Show when={isBlocked()}>
           <p class={styles['blocked']}>

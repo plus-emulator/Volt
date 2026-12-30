@@ -18,7 +18,7 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
   const description = () => describer()(props.gift.product);
   return (
-    <Panel title="Your gift" onClose={props.onClose}>
+    <Panel title="Your gift" rules={{ dragArea: 'window' }} onClose={props.onClose}>
       <div class={styles['gift']}>
         <Loading fallback="…">
           <div class={styles['product']}>

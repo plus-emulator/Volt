@@ -31,6 +31,7 @@ export const PetTask = (props: PetTaskProps) => {
         <Panel
           title={TASK_TITLES[task()] ?? props.pet.name}
           frame={task() === 'training' ? 'light' : undefined}
+          rules={{ isKeptInside: task() === 'training' }}
           onClose={props.onClose}
         >
           <Switch>

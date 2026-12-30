@@ -18,6 +18,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
   return (
     <Panel
       title={props.gift.senderName ? `A gift from ${props.gift.senderName}` : 'A gift'}
+      rules={{ dragArea: 'window' }}
       onClose={props.controls.contents.close}
     >
       <div class={styles['gift']}>
