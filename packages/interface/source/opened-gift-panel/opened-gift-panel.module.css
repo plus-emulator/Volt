@@ -44,6 +44,7 @@
   }
 
   .giving {
+    position: relative;
     display: grid;
     place-items: center;
     justify-self: stretch;
@@ -55,6 +56,18 @@
     & > span {
       inline-size: 15.375rem;
       max-inline-size: 100%;
+    }
+  }
+
+  .sender {
+    position: absolute;
+    inset-block-start: 0.8125rem;
+    inset-inline-end: 0.0625rem;
+
+    & > span {
+      place-items: center;
+      inline-size: 2.8125rem;
+      block-size: 2.8125rem;
     }
   }
 }

@@ -49,6 +49,7 @@ export interface OpenedGiftContent {
   readonly kind: 'openedGift';
   readonly furnitureId: number;
   readonly senderName: string;
+  readonly senderFigure: string;
   readonly product: { readonly kind: FurnitureReference['kind']; readonly typeId: number };
   readonly isInRoom: boolean;
 }
@@ -109,6 +110,7 @@ export type FurnitureContent =
 
 export class FurnitureContents extends Subscribable {
   lastSenderName = '';
+  lastSenderFigure = '';
   #shown: FurnitureContent | undefined;
 
   constructor(room: Room) {

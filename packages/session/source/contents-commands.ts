@@ -78,7 +78,9 @@ export class ContentsCommands {
   };
 
   readonly openGift = (furnitureId: number, senderName: string): void => {
+    const { shown } = this.contents;
     this.contents.lastSenderName = senderName;
+    this.contents.lastSenderFigure = shown?.kind === 'gift' ? shown.senderFigure : '';
     this.#send(encodeOpenGift({ furnitureId }));
   };
 

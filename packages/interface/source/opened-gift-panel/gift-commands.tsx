@@ -1,6 +1,8 @@
-import { onSettled, Show } from 'solid-js';
+import { Loading, onSettled, Show, useContext } from 'solid-js';
+import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import { PainterProvider } from '../painters.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { OpenedGiftPanelProps } from './opened-gift-panel.tsx';
@@ -8,6 +10,7 @@ import styles from './opened-gift-panel.module.css';
 
 const GiveBack = (props: OpenedGiftPanelProps) => {
   const text = useWindowTexts();
+  const { loadCompanionHead } = useContext(PainterProvider);
   const giveBack = (senderName: string): void => {
     props.onGiveBack(senderName);
     props.onClose();
@@ -16,6 +19,15 @@ const GiveBack = (props: OpenedGiftPanelProps) => {
     <Show when={props.gift.senderName}>
       {(senderName) => (
         <div class={styles['giving']}>
+          <Show when={props.gift.senderFigure}>
+            {(figure) => (
+              <div class={styles['sender']}>
+                <Loading>
+                  <FigureImage avatar={{ figure: figure(), kind: 'player' }} loadFigureImage={loadCompanionHead} />
+                </Loading>
+              </div>
+            )}
+          </Show>
           <LookButton look="thick" isMainAction onPress={() => giveBack(senderName())}>
             {text('widget.furni.present.give_gift', { name: senderName() })}
           </LookButton>
