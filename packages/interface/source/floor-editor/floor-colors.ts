@@ -1,4 +1,4 @@
-const HEIGHT_STEPS = 30;
+export const HEIGHT_STEPS = 30;
 const FIRST_HUE = 0.6;
 const HUE_RANGE = 0.85;
 

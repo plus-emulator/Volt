@@ -1,7 +1,6 @@
-import { HIGHEST_FLOOR } from '@volt/world';
 import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { colorFloorHeight } from './floor-colors.ts';
+import { colorFloorHeight, HEIGHT_STEPS } from './floor-colors.ts';
 import type { BrushKind, FloorBrush } from './floor-brush.ts';
 import styles from './floor-editor.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -18,7 +17,7 @@ const BRUSHES: readonly { readonly kind: BrushKind; readonly title: string }[] =
   { kind: 'lower', title: 'Sink tiles' },
   { kind: 'door', title: 'Set the door' },
 ];
-const HEIGHT_COLORS = Array.from({ length: HIGHEST_FLOOR + 1 }, (_height, height) => colorFloorHeight(height));
+const HEIGHT_COLORS = Array.from({ length: HEIGHT_STEPS }, (_height, height) => colorFloorHeight(height));
 const COLOR_MAP = `linear-gradient(to right, ${HEIGHT_COLORS.map(
   (color, height) =>
     `${color} ${(100 * height) / HEIGHT_COLORS.length}% ${(100 * (height + 1)) / HEIGHT_COLORS.length}%`,
@@ -50,7 +49,7 @@ export const BrushBar = (props: BrushBarProps) => {
           class={styles['colors']}
           type="range"
           min="0"
-          max={HIGHEST_FLOOR}
+          max={HEIGHT_STEPS - 1}
           step="1"
           value={props.brush.height}
           style={{ background: COLOR_MAP }}
