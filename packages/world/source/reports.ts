@@ -73,6 +73,11 @@ export class Reports extends Subscribable {
     this.announce();
   }
 
+  readonly dismissAnswer = (): void => {
+    this.#answer = undefined;
+    this.announce();
+  };
+
   listTopics(topicGroups: readonly ReportTopicGroup[]): void {
     this.#topicGroups = topicGroups;
     this.announce();
