@@ -16,6 +16,7 @@
 
     & > button {
       justify-self: end;
+      margin-block: -0.25rem;
     }
 
     & ::-webkit-search-cancel-button {
