@@ -57,6 +57,7 @@ export const PresetEditor = (props: PresetEditorProps) => {
           onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
         />
         <SliderField
+          look="dimmer"
           title="Brightness"
           value={props.preset.intensity}
           least={DIMMEST}

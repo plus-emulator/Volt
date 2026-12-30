@@ -18,6 +18,9 @@ export const FURNITURE_ART: PanelArt = {
     { name: 'light-switched-off', sheet: 'dimmer_info' },
     { name: 'dimmer-slider-track', sheet: 'dimmer_slider_base' },
     { name: 'dimmer-slider-thumb', sheet: 'dimmer_slider_button' },
+    { name: 'dimmer-color', sheet: 'dimmer_color_button' },
+    { name: 'dimmer-color-chosen', sheet: 'dimmer_color_selected' },
+    { name: 'dimmer-color-frame', sheet: 'dimmer_color_frame' },
     { name: 'gift-card', sheet: 'giftcard_blank' },
   ],
 };
