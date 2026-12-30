@@ -7,6 +7,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { ConversationClock, createConversationClock } from './conversation-clock.ts';
@@ -26,13 +27,23 @@ interface ConversationPanelProps {
   readonly onReport: (friend: Friend) => void;
 }
 
+const CONVERSATION_RULES: WindowRules = {
+  size: [282, 385],
+  resize: { least: [282, 275], most: [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] },
+};
+
 export const ConversationPanel = (props: ConversationPanelProps) => {
   loadPanelArt('people');
   const now = createConversationClock();
   const { conversations, follow, leaveConversation } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
   return (
-    <Panel title={`Your open chats (${friendIds().length})`} frame="illumina" onClose={() => conversations.close()}>
+    <Panel
+      title={`Your open chats (${friendIds().length})`}
+      frame="illumina"
+      rules={CONVERSATION_RULES}
+      onClose={() => conversations.close()}
+    >
       <div class={styles['conversation']}>
         <div class={styles['faces']}>
           <ConversationFaces {...props} friendIds={friendIds()} />
