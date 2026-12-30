@@ -1,34 +1,47 @@
 import { createSignal, onCleanup } from 'solid-js';
+import { createConfirmation } from '../create-confirmation.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 
+const SILENCE = 'silence';
+const REFUSAL = 'refusal';
+
 export const createTakingBack = ({ commands, marketplace }: Pick<MarketplaceControls, 'commands' | 'marketplace'>) => {
+  const answer = createConfirmation(SILENCE);
   const pendingIds = new Set<number>();
-  const [pendingCount, setPendingCount] = createSignal(0);
+  let hasRefusal = false;
   const [isAsking, setIsAsking] = createSignal(false);
-  const [isRefused, setIsRefused] = createSignal(false);
+  const isBusy = (): boolean => answer.stage() === 'waiting';
 
   onCleanup(
     marketplace.subscribe((change) => {
       if (change.kind !== 'offerCancelled' || !pendingIds.delete(change.offerId)) return;
-      setPendingCount(pendingIds.size);
-      if (!change.isAccepted) setIsRefused(true);
+      if (!change.isAccepted) hasRefusal = true;
+      if (pendingIds.size === 0) answer.settle(hasRefusal ? REFUSAL : '');
     }),
   );
   return {
-    isPending: (offerId: number): boolean => pendingCount() > 0 && pendingIds.has(offerId),
-    isBusy: (): boolean => pendingCount() > 0,
+    isPending: (offerId: number): boolean => isBusy() && pendingIds.has(offerId),
+    isBusy,
     isAsking,
-    isRefused,
+    isRefused: (): boolean => answer.notice() !== '',
     ask: () => setIsAsking(true),
     stopAsking: () => setIsAsking(false),
-    stopRefusal: () => setIsRefused(false),
+    stopRefusal: answer.cancel,
     takeBack: (offerIds: readonly number[]): void => {
-      const fresh = offerIds.filter((id) => !pendingIds.has(id));
-      for (const id of fresh) {
-        pendingIds.add(id);
-        commands.cancel(id);
+      if (!isBusy()) {
+        pendingIds.clear();
+        hasRefusal = false;
       }
-      setPendingCount(pendingIds.size);
+      const fresh = offerIds.filter((id) => !pendingIds.has(id));
+      if (fresh.length === 0) return;
+      const send = (): void => {
+        for (const id of fresh) {
+          pendingIds.add(id);
+          commands.cancel(id);
+        }
+      };
+      if (isBusy()) send();
+      else answer.send(send);
     },
   };
 };
