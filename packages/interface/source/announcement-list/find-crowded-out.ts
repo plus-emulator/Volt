@@ -1,17 +1,38 @@
-import type { Announcement } from '@volt/world';
+import type { ShownNotice } from './announcement-notice.tsx';
 
-const isSameNews = (first: Announcement, second: Announcement): boolean =>
-  JSON.stringify(first) === JSON.stringify(second);
+type NoticeByKind = { readonly [Notice in ShownNotice as Notice['kind']]: Notice };
 
-export const findCrowdedOut = <Shown extends Announcement>(
-  notices: readonly Shown[],
-  limit: number,
-): ReadonlySet<Shown> => {
+type SubjectReaders = { readonly [Kind in keyof NoticeByKind]: (notice: NoticeByKind[Kind]) => string | number };
+
+const SUBJECT_READERS: SubjectReaders = {
+  achieved: ({ badgeCode }) => badgeCode,
+  friendOnline: ({ name }) => name,
+  friendRefused: ({ reason }) => reason,
+  group: ({ name, news }) => `${news} ${name}`,
+  itemReceived: ({ giverName, itemId }) => `${itemId} ${giverName}`,
+  message: ({ text, topic }) => `${topic} ${text}`,
+  muted: ({ seconds }) => seconds,
+  notice: ({ text }) => text,
+  pet: ({ news }) => Object.values(news).join(' '),
+  progress: ({ news, subject }) => `${news} ${subject}`,
+  renamed: ({ name }) => name,
+  report: ({ news }) => news,
+  respected: ({ respectCount }) => respectCount,
+  wiredReward: ({ result }) => result,
+};
+
+const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: NoticeByKind[Kind]): string | number =>
+  SUBJECT_READERS[kind](notice);
+
+const hasSameWords = (first: ShownNotice, second: ShownNotice): boolean =>
+  first.kind === second.kind && readSubject(first.kind, first) === readSubject(second.kind, second);
+
+export const findCrowdedOut = (notices: readonly ShownNotice[], limit: number): ReadonlySet<ShownNotice> => {
   const staying = [...notices];
-  const crowdedOut = new Set<Shown>();
+  const crowdedOut = new Set<ShownNotice>();
   while (staying.length > limit) {
     const repeated = staying.findIndex((notice, position) =>
-      staying.slice(position + 1).some((later) => isSameNews(notice, later)),
+      staying.slice(position + 1).some((later) => hasSameWords(notice, later)),
     );
     for (const notice of staying.splice(Math.max(0, repeated), 1)) crowdedOut.add(notice);
   }
