@@ -7,7 +7,7 @@ interface LimitedPlateProps {
   readonly seriesSize: number;
 }
 
-const PlateNumber = (props: { readonly value: number }) => (
+export const PlateNumber = (props: { readonly value: number }) => (
   <span class={styles['number']}>
     <For each={String(props.value).split('')} keyed={false}>
       {(digit) => <ArtIcon name={`limited-digit-${digit()}`} title={digit()} />}

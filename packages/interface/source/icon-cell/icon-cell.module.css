@@ -47,6 +47,7 @@
     border: 0 solid;
     border-image: var(--art-item-cell);
     background: none;
+    isolation: isolate;
     image-rendering: pixelated;
     overflow: visible;
 
