@@ -11,7 +11,7 @@ import styles from './modal-card.module.css';
 interface ModalCardProps {
   readonly title: string;
   readonly text?: string;
-  readonly look?: 'alert' | 'news' | 'purchase';
+  readonly look?: 'alert' | 'choice' | 'news' | 'purchase';
   readonly frame?: Frame | undefined;
   readonly rules?: Pick<WindowRules, 'isKeptInside'>;
   readonly field?: (close: () => void) => SolidElement;
