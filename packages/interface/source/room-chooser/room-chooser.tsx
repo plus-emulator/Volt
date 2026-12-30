@@ -6,6 +6,7 @@ import { SelectField } from '../select-field/select-field.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-chooser.module.css';
 
 export interface ChoosableHolder {
@@ -17,6 +18,8 @@ export interface ChoosableHolder {
 interface RoomChooserProps {
   readonly title: string;
   readonly groupTitle: string;
+  readonly everyGroupTitle: string;
+  readonly countKey: 'new_furni_chooser.amount_indicator' | 'new_user_chooser.amount_indicator';
   readonly rules: WindowRules;
   readonly holders: readonly ChoosableHolder[];
   readonly onChoose: (holder: HolderReference) => void;
@@ -35,7 +38,7 @@ const isSameEntry = (first: ChoosableHolder, second: ChoosableHolder | undefined
 const isSameList = (first: readonly ChoosableHolder[], second: readonly ChoosableHolder[]): boolean =>
   first.length === second.length && first.every((entry, position) => isSameEntry(entry, second[position]));
 
-const createHolderSearch = (listHolders: () => readonly ChoosableHolder[]) => {
+const createHolderSearch = (listHolders: () => readonly ChoosableHolder[], nameEveryGroup: () => string) => {
   const [words, setWords] = createSignal('');
   const [group, setGroup] = createSignal(EVERY_GROUP);
   const holders = createMemo(listHolders, { equals: isSameList });
@@ -43,7 +46,7 @@ const createHolderSearch = (listHolders: () => readonly ChoosableHolder[]) => {
     holders().toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id),
   );
   const groups = createMemo(() => [
-    { value: EVERY_GROUP, title: 'All' },
+    { value: EVERY_GROUP, title: nameEveryGroup() },
     ...[...new Set(holders().map((entry) => entry.group))].toSorted().map((name) => ({ value: name, title: name })),
   ]);
   const found = createMemo(() => {
@@ -56,7 +59,11 @@ const createHolderSearch = (listHolders: () => readonly ChoosableHolder[]) => {
 };
 
 export const RoomChooser = (props: RoomChooserProps) => {
-  const { words, setWords, group, setGroup, groups, found } = createHolderSearch(() => props.holders);
+  const readText = useWindowTexts();
+  const { words, setWords, group, setGroup, groups, found } = createHolderSearch(
+    () => props.holders,
+    () => props.everyGroupTitle,
+  );
   const [chosenName, setChosenName] = createSignal('');
   const choose = (holder: HolderReference): void => {
     setChosenName(nameHolder(holder));
@@ -65,7 +72,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
   return (
     <Panel title={props.title} rules={props.rules} onClose={props.onClose}>
       <div class={styles['chooser']}>
-        <TextField type="search" label="Search" text={words()} onInput={setWords} />
+        <TextField type="search" label={readText('new_chooser.search')} text={words()} onInput={setWords} />
         <SelectField
           look="boxed"
           title={props.groupTitle}
@@ -75,7 +82,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
           onChange={setGroup}
         />
         <div class={styles['rows']}>
-          <Show when={found().length > 0} fallback="Nothing found.">
+          <Show when={found().length > 0}>
             <VirtualGrid entries={found()} cellHeight={ROW_HEIGHT}>
               {(entry) => (
                 <SelectableRow
@@ -92,7 +99,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
             </VirtualGrid>
           </Show>
         </div>
-        <output>{found().length} found</output>
+        <output>{readText(props.countKey, { amount: found().length })}</output>
       </div>
     </Panel>
   );

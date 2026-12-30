@@ -4,6 +4,7 @@ import type { BuildingControls, FurnitureDescriber } from '../building-controls.
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
 
 interface FurnitureChooserProps {
@@ -36,6 +37,7 @@ const CHOOSER_RULES: WindowRules = {
 };
 
 export const FurnitureChooser = (props: FurnitureChooserProps) => {
+  const readText = useWindowTexts();
   const describer = createMemo(() => props.building.loadDescriber());
   const [room, setRoom] = createSignal({ source: props.room }, { ownedWrite: true });
   onCleanup(
@@ -54,8 +56,10 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
   };
   return (
     <RoomChooser
-      title="Furniture in this room"
-      groupTitle="Owner"
+      title={readText('widget.chooser.furni.title')}
+      groupTitle={readText('new_furni_chooser.col.owner')}
+      everyGroupTitle={readText('new_furni_chooser.owner_selector.default')}
+      countKey="new_furni_chooser.amount_indicator"
       rules={CHOOSER_RULES}
       holders={holders()}
       onChoose={choose}
