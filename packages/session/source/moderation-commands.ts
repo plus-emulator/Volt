@@ -7,7 +7,7 @@ import {
   encodeMutePlayer,
   encodeRemoveRights,
   encodeStopIgnoring,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { Room } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

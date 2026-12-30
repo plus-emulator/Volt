@@ -11,8 +11,8 @@ export const createWiredChestControls = ({
 }: ControlSources): WiredChestControls => ({
   ...world,
   chests: world.wiredChests,
-  commands: session.wired.tools.chests,
-  trading: session.wired.tools.trade,
+  commands: session.panelCommands.wiredChests,
+  trading: session.panelCommands.wiredTrade,
   building: stage.building,
   links: stage.links,
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,

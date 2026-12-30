@@ -14,7 +14,7 @@ interface FigureSources {
 export const createFigureControls = ({ artSources, closet, player, session }: FigureSources): FigureControls => ({
   closet,
   player,
-  commands: session.figure,
+  commands: session.panelCommands.figure,
   loadFigureRules: () => {
     return loadText(`${artSources.assetUrl}/packed/figure-rules.txt`);
   },

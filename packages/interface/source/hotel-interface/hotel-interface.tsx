@@ -47,6 +47,7 @@ export interface HotelControls extends RoomControls {
   readonly waitingLines: Accessor<readonly string[]>;
   readonly habboPages: HabboPageControls;
   readonly loadPanelArt: (name: string) => void;
+  readonly loadPanelCommands: () => void;
   readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
   readonly loadWindowTexts: () => Promise<WindowTexts>;
   readonly logoutUrl: string | undefined;

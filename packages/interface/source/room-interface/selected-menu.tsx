@@ -26,7 +26,7 @@ export const SelectedMenu = (props: SelectedMenuProps) => {
           people={props.controls}
           building={building}
           selection={selection}
-          care={companions.commands.care}
+          care={companions.care}
           followAvatar={view.followAvatar}
           onChangeName={props.onChangeName}
         />

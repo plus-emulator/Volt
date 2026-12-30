@@ -35,7 +35,7 @@ export const RoomSummaryCommands = (props: RoomSummaryProps) => {
         {text('create.room.report')}
       </button>
       <Show when={isRoomOwner(props)}>
-        <PushButton onPress={props.ownership.switchMute}>
+        <PushButton onPress={props.ownership.commands.switchMute}>
           {text(isMuted() ? 'navigator.muteall_on' : 'navigator.muteall_off')}
         </PushButton>
       </Show>

@@ -8,7 +8,7 @@ import {
   encodeToggleBreedingPermission,
   encodeToggleRidingPolicy,
   encodeTreatPet,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const START_BREEDING = 0;

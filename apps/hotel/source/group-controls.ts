@@ -24,9 +24,9 @@ export const createGroupControls = ({
 }: GroupSources): GroupControls => ({
   groups,
   openGroup,
-  commands: session.community.groups,
-  members: session.community.members,
-  forums: { forums, openForum, commands: session.community.forums },
+  commands: session.panelCommands.groups,
+  members: session.panelCommands.members,
+  forums: { forums, openForum, commands: session.panelCommands.forums },
   loadBadgeKit: badgeComposer.loadBadgeKit,
   locateImage: (path) => `${imageUrl}/${path}`,
 });

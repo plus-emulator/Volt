@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeAcceptGroupMember,
   encodeAnswerGroupInvitation,
@@ -13,8 +14,7 @@ import {
   encodeRemoveGroupMember,
   encodeRequestGroupInvitationPolicy,
   encodeRequestGroupMembers,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { GroupInvitationPolicy, MemberSearch, OpenGroup } from '@volt/world';
 import { GROUP_INVITATION_POLICIES, MEMBER_FILTERS } from './group-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';

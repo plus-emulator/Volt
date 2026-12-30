@@ -68,7 +68,7 @@ export const PetTreatments = (props: PetTreatmentsProps) => {
       choices={choices()}
       prompt={`Choose what to use on ${props.pet.name}.`}
       emptyNotice={furniture() ? 'You own nothing that suits this pet now.' : 'Loading your furniture…'}
-      onTreat={(furnitureId) => companions.commands.care.treat(props.pet.accountId, furnitureId)}
+      onTreat={(furnitureId) => companions.care.treat(props.pet.accountId, furnitureId)}
       onClose={props.onClose}
     />
   );

@@ -15,6 +15,7 @@ interface WiredTradeSectionProps {
   readonly controls: WiredChestControls;
   readonly trade: WiredTrade;
   readonly openPreview: ProductPreviewOpener;
+  readonly onCancel: () => void;
 }
 
 export const WiredTradeSection = (props: WiredTradeSectionProps) => {
@@ -43,6 +44,7 @@ export const WiredTradeSection = (props: WiredTradeSectionProps) => {
       isAwaitingConfirmation={isChecking()}
       hasAccepted={hasConfirmed()}
       canAccept={props.trade.canAccept}
+      onCancel={props.onCancel}
       note={<TimeLeft endsAt={props.trade.endsAt} />}
     >
       <TradeTerms trade={props.trade} typeName={typeName()} describe={describer()} />

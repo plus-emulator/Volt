@@ -37,11 +37,13 @@ export class RoomSelection implements SelectionControls {
   readonly #setAvatar: Setter<Avatar | undefined>;
   readonly #setPointed: Setter<HolderReference | undefined>;
   readonly #room: Room;
+  readonly #loadPanelCommands: () => void;
   #owner: SpriteOwner | undefined;
   #shownFurniture: FloorFurniture | WallFurniture | undefined;
 
-  constructor(room: Room) {
+  constructor(room: Room, loadPanelCommands: () => void) {
     this.#room = room;
+    this.#loadPanelCommands = loadPanelCommands;
     [this.furniture, this.#setFurniture] = createSignal<SelectedFurniture>();
     [this.avatar, this.#setAvatar] = createSignal<Avatar>();
     [this.pointed, this.#setPointed] = createSignal<HolderReference | undefined>(undefined, { equals: isSameHolder });
@@ -56,6 +58,7 @@ export class RoomSelection implements SelectionControls {
     this.#owner = owner;
     this.#setFurniture(owner && owner.kind !== 'avatar' ? this.#describeFurniture(owner) : undefined);
     this.#setMenuOpen(owner?.kind === 'avatar');
+    if (owner?.kind === 'avatar') this.#loadPanelCommands();
     this.#followAvatar();
   }
 

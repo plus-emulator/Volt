@@ -14,7 +14,7 @@ interface ArenaScreenProps {
 }
 
 export const ArenaScreen = (props: ArenaScreenProps) => {
-  const { commands, openArena, snowstorm } = props.controls;
+  const { commands, openArena, say, snowstorm } = props.controls;
   loadPanelArt('snowstorm', 'snowstorm-arena');
   const [stage, setStage] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [arena, setArena] = createSignal<Arena>();
@@ -40,7 +40,7 @@ export const ArenaScreen = (props: ArenaScreenProps) => {
       </Show>
       <Show when={playedArena()}>{(played) => <MatchBoard arena={played()} controls={props.controls} />}</Show>
       <Show when={opened()?.isLoading === false}>
-        <ArenaChat snowstorm={snowstorm} onSay={commands.say} />
+        <ArenaChat snowstorm={snowstorm} onSay={say} />
       </Show>
       <Show when={result()}>{(shown) => <MatchResultCard result={shown()} controls={props.controls} />}</Show>
     </section>

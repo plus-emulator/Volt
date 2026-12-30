@@ -13,7 +13,7 @@ import { createMatchStatus } from './match-status.ts';
 
 interface ArenaSources {
   readonly artSources: ArtSources;
-  readonly commands: HotelSession['snowstorm']['contestant'];
+  readonly commands: HotelSession['panelCommands']['contestant'];
   readonly imageUrl: string;
   readonly player: Player;
   readonly snowstorm: Snowstorm;

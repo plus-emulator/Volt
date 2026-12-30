@@ -1,7 +1,7 @@
 import type { ContentsControls, FigureControls, PanelName } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Catalogue, Purse, Room } from '@volt/world';
+import type { Catalogue, FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
@@ -12,11 +12,13 @@ import type { ArtSources } from './room-art.ts';
 interface ContentsSources {
   readonly artSources: ArtSources;
   readonly catalogue: Catalogue;
+  readonly contents: FurnitureContents;
   readonly figure: FigureControls;
   readonly purse: Purse;
   readonly room: Room;
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'imageUrl'>;
+  readonly videoScreen: VideoScreen;
   readonly scene: RoomScene;
   readonly user: FurnitureUser;
   readonly openPanel: (name: PanelName) => void;
@@ -52,11 +54,11 @@ const createFigureDresser = ({
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
   const { catalogue, figure, openPanel, purse, room, scene, session, settings, user } = sources;
   const { names } = sources.artSources;
-  const { contents, furniture, furnitureSettings } = session;
+  const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
-    contents: contents.contents,
+    contents: sources.contents,
     settings: furnitureSettings,
-    workbench: contents.workbench,
+    workbench,
     writeNote: contents.writeNote,
     removeNote: contents.removeNote,
     switchMoodLight: contents.switchMoodLight,
@@ -76,10 +78,10 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     releaseMysteryBox: contents.releaseMysteryBox,
     readMysteryKeys: () => purse.mysteryKeys,
     locateImage: (path) => `${settings.imageUrl}/${path}`,
-    videoScreen: contents.videoScreen,
+    videoScreen: sources.videoScreen,
     chooseVideo: contents.chooseVideo,
     skipVideo: contents.skipVideo,
-    switchFurniture: (furnitureId) => furniture.use({ kind: 'floor', id: furnitureId }),
+    switchFurniture: (furnitureId) => session.furniture.use({ kind: 'floor', id: furnitureId }),
     loadFurnitureFinder: async () => createFurnitureFinder(await names),
     loadColorNumber: async (typeId) => (await names).floor.get(typeId)?.colorNumber ?? 0,
     loadRecolorPalette: createPaletteLoader(names),

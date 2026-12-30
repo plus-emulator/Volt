@@ -1,4 +1,9 @@
-import { encodeAnswerScreen, encodeCloseScreen, encodeRequestScreenSetup, encodeSaveScreen } from '@volt/protocol';
+import {
+  encodeAnswerScreen,
+  encodeCloseScreen,
+  encodeRequestScreenSetup,
+  encodeSaveScreen,
+} from '@volt/protocol/panel-packets.ts';
 import type { WiredScreen } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

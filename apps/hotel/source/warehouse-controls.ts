@@ -34,7 +34,7 @@ const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): v
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
       onAnswer: (answer) =>
-        answer === undefined ? warehouse.forgetQuestion() : session.shop.warehouse.hideRoomToPlace(),
+        answer === undefined ? warehouse.forgetQuestion() : session.panelCommands.warehouse.hideRoomToPlace(),
     });
   });
 };
@@ -57,8 +57,8 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     ...shop,
     title: 'Warehouse',
     catalogue: warehouse.stock,
-    requestCatalogue: () => session.shop.warehouse.request(),
-    openPage: (pageId, chosenOfferId) => session.shop.warehouse.openPage(pageId, chosenOfferId),
+    requestCatalogue: () => session.panelCommands.warehouse.request(),
+    openPage: (pageId, chosenOfferId) => session.panelCommands.warehouse.openPage(pageId, chosenOfferId),
     loadOfferTitles: sources.loadOfferTitles,
     warehouse: {
       warehouse,

@@ -47,7 +47,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       return createFurnitureSearch(await artSources.names, await loadDescriber());
     },
     loadFurniturePainter: createPainterLoader(sources.art),
-    requestInventory: session.inventory.request,
+    requestInventory: session.panelCommands.inventory.request,
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
@@ -59,7 +59,8 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       const art = sources.scene.findFurnitureArt(furniture);
       return art !== undefined && isBillboard(art);
     },
-    saveBillboard: (furnitureId, billboard) => session.furnitureSettings.changeBillboard(furnitureId, billboard),
+    saveBillboard: (furnitureId, billboard) =>
+      session.panelCommands.furnitureSettings.changeBillboard(furnitureId, billboard),
     openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),
     openWarehouse: () => sources.openPanel('warehouse'),
   };

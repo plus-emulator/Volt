@@ -11,7 +11,7 @@ const STYLE_NUMBERS = { quick: 0, shortLob: 1, longLob: 2, automatic: 3 };
 const CHEST_HEIGHT = 40;
 
 interface ControlOptions {
-  readonly commands: HotelSession['snowstorm']['contestant'];
+  readonly commands: HotelSession['panelCommands']['contestant'];
   readonly ownPlayerId: number;
   readonly runner: MatchRunner;
   readonly stage: ArenaStage;

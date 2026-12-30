@@ -5,7 +5,7 @@ import {
   encodeRenameLinkNetwork,
   encodeRequestLink,
   encodeRequestLinkConnections,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { WiredLink } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

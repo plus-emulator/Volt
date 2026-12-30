@@ -5,7 +5,7 @@ import {
   encodeLockTrading,
   encodeMessagePlayer,
   encodeMutePlayerInHotel,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { Sanction, SanctionOrder } from '@volt/world';
 
 const MINUTES_PER_DAY = 1440;

@@ -40,7 +40,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
   const [isPlanTextOpen, setIsPlanTextOpen] = createSignal(false);
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
   const text = useWindowTexts();
-  onSettled(props.controls.requestOccupiedTiles);
+  onSettled(props.controls.commands.requestOccupiedTiles);
 
   return (
     <>
@@ -66,7 +66,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
             onRevert={startOver}
             onTogglePlanText={() => setIsPlanTextOpen((isOpen) => !isOpen)}
             onClose={props.onClose}
-            onSave={() => props.controls.saveFloorPlan(draft())}
+            onSave={() => props.controls.commands.saveFloorPlan(draft())}
           />
         </div>
       </Panel>
@@ -74,7 +74,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
         <PlanTextWindow
           draftPlan={draft().plan}
           roomPlan={trimPlan(props.room.floorPlan)}
-          onSave={(planText) => props.controls.importFloorPlan(planText, draft())}
+          onSave={(planText) => props.controls.commands.importFloorPlan(planText, draft())}
           onClose={() => setIsPlanTextOpen(false)}
         />
       </Show>

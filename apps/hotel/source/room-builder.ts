@@ -8,7 +8,6 @@ import {
   type FloorFurniture,
   type FurnitureReference,
   type Inventory,
-  type OwnedCompanion,
   type OwnedFurniture,
   PLAIN_FURNITURE,
   type Player,
@@ -18,7 +17,7 @@ import {
   type WarehouseFurniture,
 } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
-import { poseAvatar } from './pose-avatar.ts';
+import { createCompanionMover } from './companion-mover.ts';
 
 export type BuildingShortcut = 'move' | 'turn' | 'pickUp';
 
@@ -32,8 +31,6 @@ interface BuilderOptions {
 
 const DECORATION_CATEGORIES = new Set([2, 3, 4]);
 const WAREHOUSE_PREVIEW_ID = -1;
-const ROTATION_COUNT = 8;
-const COMPANION_TURN = 2;
 
 const createCargo = (furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<FloorFurniture>): FloorFurniture => ({
   ...PLAIN_FURNITURE,
@@ -50,6 +47,7 @@ export class RoomBuilder {
   readonly #setCarrying: Setter<Carrying | undefined>;
   readonly #setIsRearranging: Setter<boolean>;
   readonly #setHeldFurniture: Setter<WarehouseFurniture | undefined>;
+  readonly companionMover: ReturnType<typeof createCompanionMover>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
   #movedFurniture: FurnitureReference | undefined;
@@ -58,6 +56,7 @@ export class RoomBuilder {
 
   constructor(options: BuilderOptions) {
     this.#options = options;
+    this.companionMover = createCompanionMover(options, (avatar, place) => this.#carryAvatar(avatar, place));
     [this.carrying, this.#setCarrying] = createSignal<Carrying>();
     [this.isRearranging, this.#setIsRearranging] = createSignal(false);
     [this.heldFurniture, this.#setHeldFurniture] = createSignal<WarehouseFurniture>();
@@ -106,29 +105,13 @@ export class RoomBuilder {
     };
   }
 
-  readonly companionMover = {
-    carry: (companion: OwnedCompanion): void => {
-      const { session } = this.#options;
-      this.#carryAvatar(poseAvatar(companion), (tile) => session.companions.place(companion, tile));
-    },
-    move: (companion: Avatar): void => {
-      const { scene, session } = this.#options;
-      this.#carryAvatar(companion, (tile) => session.companions.move(companion, tile, companion.bodyRotation));
-      scene.companionCarrier.pointAt(companion.position);
-    },
-    turn: (companion: Avatar): void => {
-      const rotation = (companion.bodyRotation + COMPANION_TURN) % ROTATION_COUNT;
-      this.#options.session.companions.move(companion, companion.position, rotation);
-    },
-  };
-
   changeCompanion(roomIndex: number, shortcut: BuildingShortcut): boolean {
-    const { player, room, session } = this.#options;
+    const { player, room } = this.#options;
     const companion = room.avatars.get(roomIndex);
     if (!companion || !findCompanionPermissions(room, player, companion).canMove) return false;
     if (shortcut === 'move') this.companionMover.move(companion);
     else if (shortcut === 'turn') this.companionMover.turn(companion);
-    else session.companions.pickUp({ kind: companion.kind === 'pet' ? 'pet' : 'bot', id: companion.accountId });
+    else this.companionMover.pickUp(companion);
     return true;
   }
 
@@ -167,7 +150,7 @@ export class RoomBuilder {
 
   #dropOnFloor(furniture: FloorFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.shop.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
+    if (this.#warehouseFurniture) session.panelCommands.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
     else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
     else {
       this.stopCarrying();
@@ -177,7 +160,7 @@ export class RoomBuilder {
 
   #dropOnWall(furniture: WallFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.shop.warehouse.hang(this.#warehouseFurniture, furniture);
+    if (this.#warehouseFurniture) session.panelCommands.warehouse.hang(this.#warehouseFurniture, furniture);
     else if (this.#placedFurniture) session.furniture.hang(furniture);
     else {
       this.stopCarrying();

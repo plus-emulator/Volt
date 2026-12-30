@@ -72,7 +72,7 @@ export class RoomClicks {
     clicks.closeMenu();
     this.#awaited = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
     this.#select(this.#awaited ? undefined : owner);
-    if (this.#awaited) session.wired.room.clicks.clickAvatar(this.#awaited.roomIndex);
+    if (this.#awaited) session.clicks.clickAvatar(this.#awaited.roomIndex);
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
 
@@ -111,7 +111,7 @@ export class RoomClicks {
 
   #press(furniture: TouchedFurniture): void {
     const { session, user } = this.#sources;
-    session.wired.room.clicks.clickFurniture(furniture);
+    session.clicks.clickFurniture(furniture);
     user.press(furniture);
   }
 

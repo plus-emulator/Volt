@@ -42,12 +42,13 @@ export interface ControlSources {
 const createHotelFileControls = ({
   art,
   artSources,
+  session,
   settings,
   stage,
   world,
 }: ControlSources): Pick<
   HotelControls,
-  'announcements' | 'habboPages' | 'loadPanelArt' | 'loadWindowTexts' | 'painters'
+  'announcements' | 'habboPages' | 'loadPanelArt' | 'loadPanelCommands' | 'loadWindowTexts' | 'painters'
 > => ({
   announcements: {
     announcements: world.announcements,
@@ -60,6 +61,7 @@ const createHotelFileControls = ({
     links: stage.links,
     loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
   },
+  loadPanelCommands: session.loadPanelCommands,
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
   loadWindowTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/window-texts.txt`),
   painters: {
@@ -90,7 +92,7 @@ const createSafetyControls = ({
   blockList: world.blockList,
   chatHistory: world.chatHistory,
   quizzes: world.quizzes,
-  commands: session.safety,
+  commands: session.panelCommands.safety,
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
@@ -98,14 +100,14 @@ const createSafetyControls = ({
 
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
   profile: world.profile,
-  open: session.profile.open,
+  open: session.panelCommands.profile.open,
   changeFigure: () => stage.openPanel('figure'),
   changeBadges: () => stage.openPanel('inventory', 'badge'),
-  requestRelationships: session.profile.requestRelationships,
+  requestRelationships: session.panelCommands.profile.requestRelationships,
 });
 
 const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelControls, 'polls' | 'reputation'> => ({
-  polls: { roomPolls: world.roomPolls, commands: session.polls },
+  polls: { roomPolls: world.roomPolls, commands: session.panelCommands.polls },
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
@@ -160,13 +162,13 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     friends: session.friends,
     groups,
     habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
-    moderation: session.moderation,
+    moderation: session.panelCommands.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
-    newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
+    newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: createFloorPreviewOpener(sources),
-    ownership: session.ownership,
+    ownership: { ownership: world.ownership, commands: session.panelCommands.ownership },
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
@@ -180,7 +182,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...shopControls,
     snowstorm: createSnowstormControls(sources, { groups, profile, shop: shopControls.shop }),
     staff: { desk: world.staffDesk, ...stage.staff },
-    trade: { trade: world.trade, commands: session.trade },
+    trade: { trade: world.trade, commands: session.panelCommands.trade },
     view: stage.view,
     ...createWiredToolControls(sources, preferences),
   };

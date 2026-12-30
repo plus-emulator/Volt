@@ -58,9 +58,7 @@ export const followTrades = ({ trade, wiredChests }: TradeSources, section: Acce
     isTrading,
     sides,
     wiredTrade,
-    controls: {
-      trade: { ...trade, commands: { ...trade.commands, cancel: cancelTrade } },
-      wiredChests: { ...wiredChests, trading: { ...wiredChests.trading, cancel: cancelWiredTrade } },
-    },
+    cancelTrade,
+    cancelWiredTrade,
   };
 };

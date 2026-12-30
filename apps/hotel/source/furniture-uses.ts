@@ -18,7 +18,8 @@ export class FurnitureUses {
 
   constructor(options: UserOptions) {
     this.#options = options;
-    const { contents, furniture } = options.session;
+    const { furniture, panelCommands } = options.session;
+    const { contents, workbench } = panelCommands;
     this.#uses = {
       areaHider: this.#show('areaHider'),
       backdrop: this.#show('backdrop'),
@@ -55,7 +56,7 @@ export class FurnitureUses {
       trophy: ({ id }) => this.#readTrophy(id),
       video: ({ id }) => contents.openVideos(id),
       wheel: ({ id }) => furniture.spinWheel(id),
-      workbench: ({ id }) => contents.workbench.open(id),
+      workbench: ({ id }) => workbench.open(id),
     };
   }
 
@@ -91,14 +92,14 @@ export class FurnitureUses {
 
   #openForum(id: number): void {
     const groupId = this.#findGroupId(id);
-    if (groupId) this.#options.session.community.forums.open(groupId);
+    if (groupId) this.#options.session.panelCommands.forums.open(groupId);
   }
 
   #useGroupFurniture(furniture: TouchedFurniture): void {
     const { session } = this.#options;
     const groupId = this.#findGroupId(furniture.id);
     session.furniture.use(furniture);
-    if (groupId) session.contents.openGroupFurniture(furniture.id, groupId);
+    if (groupId) session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
   }
 
   #useFriendLock(lock: TouchedFurniture): void {

@@ -17,9 +17,9 @@ export const BannedPlayers = (props: BannedPlayersProps) => {
   const [chosenName, setChosenName] = createSignal<string | undefined>();
   const liftBan = (): void => {
     const player = players().find(({ name }) => name === chosenName());
-    if (player) props.controls.liftBan(player.id);
+    if (player) props.controls.commands.liftBan(player.id);
   };
-  onSettled(props.controls.requestBannedPlayers);
+  onSettled(props.controls.commands.requestBannedPlayers);
   return (
     <div class={styles['banned']}>
       <NameList

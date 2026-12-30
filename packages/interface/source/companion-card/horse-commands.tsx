@@ -13,7 +13,7 @@ interface HorseCommandsProps {
 }
 
 export const HorseCommands = (props: HorseCommandsProps) => {
-  const { care } = props.controls.companions.commands;
+  const { care } = props.controls.companions;
   const readText = useWindowTexts();
   const riddenPet = followRiddenPet(props.controls);
   const horseId = () => props.horse.accountId;

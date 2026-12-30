@@ -1,7 +1,7 @@
+import { encodeCountUnreadForums, type IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeForumSettings,
   encodeChangeForumThread,
-  encodeCountUnreadForums,
   encodeMarkForumRead,
   encodeModerateForumMessage,
   encodeModerateForumThread,
@@ -10,8 +10,7 @@ import {
   encodeRequestForumMessages,
   encodeRequestForums,
   encodeRequestForumThreads,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import {
   FORUM_AUDIENCES,
   type ForumListName,
@@ -40,10 +39,6 @@ export class ForumCommands {
     this.#openForum = openForum;
     this.#send = send;
   }
-
-  readonly countUnread = (): void => {
-    this.#send(encodeCountUnreadForums());
-  };
 
   readonly browse = (list: ForumListName = 'own', pageNumber = 0): void => {
     this.#choose(undefined);
@@ -127,14 +122,14 @@ export class ForumCommands {
     for (const { groupId, lastMessageId, unreadCount } of this.#forums.page?.forums ?? []) {
       if (unreadCount > 0) this.#markRead(groupId, lastMessageId, true);
     }
-    this.countUnread();
+    this.#countUnread();
     this.close();
   };
 
   readonly markForumRead = (): void => {
     const { forum, lastReadId } = this.#openForum;
     if (forum) this.#markRead(forum.groupId, Math.max(forum.lastMessageId, lastReadId), true);
-    this.countUnread();
+    this.#countUnread();
     const { page } = this.#forums;
     if (page) this.browse(page.list, page.pageNumber);
     else this.close();
@@ -156,9 +151,13 @@ export class ForumCommands {
     const { forum, lastReadId } = this.#openForum;
     if (forum && lastReadId > forum.lastMessageId - forum.unreadCount) {
       this.#markRead(forum.groupId, lastReadId, false);
-      this.countUnread();
+      this.#countUnread();
     }
     this.#openForum.choose(groupId);
+  }
+
+  #countUnread(): void {
+    this.#send(encodeCountUnreadForums());
   }
 
   #markRead(groupId: number, messageId: number, isWholeForum: boolean): void {

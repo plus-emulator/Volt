@@ -13,6 +13,7 @@ interface TradeTableProps extends OfferSources {
   readonly hasAccepted: boolean;
   readonly isAwaitingConfirmation: boolean;
   readonly canAccept: boolean;
+  readonly onCancel: () => void;
 }
 
 export const TradeTable = (props: TradeTableProps) => (

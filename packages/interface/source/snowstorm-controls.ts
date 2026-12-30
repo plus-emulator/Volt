@@ -45,7 +45,6 @@ interface SnowstormCommands {
   readonly leave: () => void;
   readonly requestRematch: () => void;
   readonly requestRanking: (request: MatchRankingRequest) => void;
-  readonly say: (text: string) => void;
 }
 
 export interface SnowstormControls {
@@ -55,5 +54,6 @@ export interface SnowstormControls {
   readonly groups: GroupControls;
   readonly profile: ProfileControls;
   readonly commands: SnowstormCommands;
+  readonly say: (text: string) => void;
   readonly openArena: (container: Element) => Promise<Arena>;
 }

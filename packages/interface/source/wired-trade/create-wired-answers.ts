@@ -19,7 +19,6 @@ export const createWiredAnswers = (trading: WiredChestControls['trading']) => {
         setHasConfirmed(true);
         trading.confirm();
       },
-      cancel: trading.cancel,
     },
   };
 };

@@ -1,17 +1,18 @@
 import type { WiredControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Player, PluginMessages } from '@volt/world';
+import type { Player, PluginMessages, Wired } from '@volt/world';
 
 interface WiredSources {
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
+  readonly wired: Wired;
 }
 
 export const createWiredControls = (
-  commands: HotelSession['wired'],
-  { player, pluginMessages }: WiredSources,
+  commands: HotelSession['panelCommands']['wired'],
+  { player, pluginMessages, wired }: WiredSources,
 ): WiredControls => ({
-  wired: commands.wired,
+  wired,
   save: commands.save,
   refreshVariables: commands.refreshVariables,
   applySnapshot: commands.applySnapshot,

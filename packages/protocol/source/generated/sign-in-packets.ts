@@ -1,7 +1,5 @@
 import { PacketWriter } from '../packet-writer.ts';
 
-export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';
-
 export const encodeClientHello = (packet: {
   readonly build: string;
   readonly clientType: string;
@@ -20,3 +18,5 @@ export const encodeLogin = (packet: {
   readonly elapsedMilliseconds: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1438).writeString(packet.ticket).writeInteger(packet.elapsedMilliseconds).finish();
+
+export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';

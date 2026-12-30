@@ -10,7 +10,7 @@ const MEMBER_LEVELS: ReadonlyMap<string, MemberFilter> = new Map<string, MemberF
 const GROUP_ID = /^[1-9]\d{0,9}$/;
 
 export const createGroupLinks = ({ openPanel, session }: LinkSources): LinkReaders => {
-  const { forums, groups } = session.community;
+  const { forums, groups } = session.panelCommands;
   const openGroup = (id = '') => (GROUP_ID.test(id) ? () => groups.open(Number(id)) : undefined);
   return {
     group: ([id]) => openGroup(id),

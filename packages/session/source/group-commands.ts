@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeGroupBadge,
   encodeChangeGroupColors,
@@ -8,15 +9,13 @@ import {
   encodeDeleteGroup,
   encodeFoundGroup,
   encodeJoinGroup,
-  encodeRequestBadgeParts,
   encodeRequestFoundingOptions,
   encodeRequestGroup,
   encodeRequestGroupBadges,
   encodeRequestGroupManagement,
   encodeRequestGroups,
   encodeRequestOwnGroups,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import {
   type BadgePiece,
   GROUP_ORDERS,
@@ -103,10 +102,6 @@ export class GroupCommands {
 
   readonly requestRoomBadges = (): void => {
     this.#send(encodeRequestGroupBadges());
-  };
-
-  readonly requestBadgeKit = (): void => {
-    this.#send(encodeRequestBadgeParts());
   };
 
   readonly prepareFounding = (): void => {

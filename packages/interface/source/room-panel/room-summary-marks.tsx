@@ -49,7 +49,7 @@ export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
           question="Give up your rights in this room?"
           consequence="Only the owner can give them back."
           confirmTitle="Give up my rights"
-          onConfirm={props.ownership.giveUpRights}
+          onConfirm={props.ownership.commands.giveUpRights}
           onClose={() => setIsGivingUp(false)}
         />
       </Show>

@@ -1,4 +1,4 @@
-import { encodeRecycle, encodeRequestRecycler, encodeRequestRecyclerPrizes } from '@volt/protocol';
+import { encodeRecycle, encodeRequestRecycler, encodeRequestRecyclerPrizes } from '@volt/protocol/panel-packets.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 export class RecyclerCommands {

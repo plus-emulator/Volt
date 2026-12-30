@@ -3,7 +3,7 @@ import {
   encodeOpenCataloguePage,
   encodePlaceWarehouseFurniture,
   encodeRequestCatalogue,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { FloorFurniture, WallFurniture, Warehouse, WarehousePlacement } from '@volt/world';
 import { NO_CHOSEN_OFFER, WAREHOUSE_MODE } from './catalogue-modes.ts';
 import type { PacketSender } from './packet-sender.ts';

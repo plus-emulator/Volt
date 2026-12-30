@@ -25,6 +25,7 @@ import type { HotelWorld } from './hotel-world.ts';
 
 export { decodePanelPacket } from '@volt/protocol/panel-packets.ts';
 export { hasLostSubject } from './has-lost-subject.ts';
+export { createPanelCommands, followPanelPacket } from './panel-commands.ts';
 
 export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): void => {
   applyOwnershipPacket(world.ownership, packet.kind, packet);

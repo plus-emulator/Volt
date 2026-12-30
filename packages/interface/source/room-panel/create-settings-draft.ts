@@ -21,7 +21,7 @@ const openDraft = (settings: RoomSettings): SettingsDraft => ({
 });
 
 export const createSettingsDraft = (sources: SettingsSources) => {
-  const { openSettings, ownership, saveSettings } = sources.controls;
+  const { commands, ownership } = sources.controls;
   const { findError, showProblem } = followSettingsError(sources);
   const settings = followSource(ownership, (source) => source.findSettings(sources.roomId));
   const isClubMember = followSource(sources.navigation.player, (player) => player.isClubMember);
@@ -31,7 +31,7 @@ export const createSettingsDraft = (sources: SettingsSources) => {
   });
   let unsavedDraft: SettingsDraft | undefined;
 
-  const send = (next: SettingsDraft): void => saveSettings({ ...next, tags: next.tags.map(readTag) });
+  const send = (next: SettingsDraft): void => commands.saveSettings({ ...next, tags: next.tags.map(readTag) });
   const save = (next: SettingsDraft): void => {
     unsavedDraft = undefined;
     const problem = findSettingsProblem(next, isClubMember());
@@ -39,7 +39,7 @@ export const createSettingsDraft = (sources: SettingsSources) => {
     if (!problem) send(next);
   };
 
-  onSettled(() => openSettings(sources.roomId));
+  onSettled(() => commands.openSettings(sources.roomId));
   onCleanup(() => {
     if (unsavedDraft && !findSettingsProblem(unsavedDraft, isClubMember())) send(unsavedDraft);
   });

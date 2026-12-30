@@ -1,4 +1,4 @@
-import { encodeCheckProductClaim, encodeClaimProduct } from '@volt/protocol';
+import { encodeCheckProductClaim, encodeClaimProduct } from '@volt/protocol/panel-packets.ts';
 import { DRAGON_COLORS, type DragonAdoption, type DragonColor } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

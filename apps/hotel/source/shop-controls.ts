@@ -27,7 +27,7 @@ const createMarketControls = (
   },
 ): MarketplaceControls => ({
   marketplace,
-  commands: session.shop.market,
+  commands: session.panelCommands.market,
   purse,
   loadDescriber,
   loadFurniturePainter: stage.building.loadFurniturePainter,
@@ -52,7 +52,7 @@ export const createShopControls = (
       recycler: world.recycler,
       settings: settings.recycler,
       building: stage.building,
-      commands: session.shop.recycler,
+      commands: session.panelCommands.recycler,
     },
     badges,
     groups,

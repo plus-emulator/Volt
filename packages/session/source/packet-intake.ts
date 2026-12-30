@@ -3,11 +3,18 @@ import type { RoomChange } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
 import type { RoomLoss } from './has-lost-subject.ts';
 import type { HotelWorld } from './hotel-world.ts';
+import type { CommandSources, PanelCommands } from './panel-commands.ts';
 import { rationErrors } from './ration-errors.ts';
+
+interface IntakeSources extends CommandSources {
+  readonly handle: (packet: IncomingPacket) => void;
+}
 
 interface PanelPackets {
   readonly applyPanelPacket: (world: HotelWorld, packet: IncomingPacket) => void;
+  readonly createPanelCommands: (sources: CommandSources) => PanelCommands;
   readonly decodePanelPacket: (frame: Uint8Array) => IncomingPacket | undefined;
+  readonly followPanelPacket: (commands: PanelCommands, packet: IncomingPacket) => void;
   readonly hasLostSubject: (packet: IncomingPacket, losses: readonly RoomLoss[]) => boolean;
 }
 
@@ -34,21 +41,18 @@ const LOADING_FAILURE = {
 } as const;
 
 export class PacketIntake {
-  readonly #world: HotelWorld;
-  readonly #handle: (packet: IncomingPacket) => void;
-  readonly #onUnreadablePacket: () => void;
+  readonly #sources: IntakeSources;
   readonly #reportUnreadablePacket = rationErrors();
   #panelPackets: PanelPackets | undefined;
+  #panelCommands: PanelCommands | undefined;
   #loading: Promise<void> | undefined;
   #loadingError: unknown;
   #hasReportedFailure = false;
   #waitingSteps: (() => void)[] | undefined;
   #roomLosses: RoomLoss[] = [];
 
-  constructor(world: HotelWorld, handle: (packet: IncomingPacket) => void, onUnreadablePacket: () => void) {
-    this.#world = world;
-    this.#handle = handle;
-    this.#onUnreadablePacket = onUnreadablePacket;
+  constructor(sources: IntakeSources) {
+    this.#sources = sources;
   }
 
   receive(frame: Uint8Array): void {
@@ -60,42 +64,60 @@ export class PacketIntake {
   }
 
   apply(packet: IncomingPacket): void {
-    applyPacket(this.#world, packet);
-    this.#panelPackets?.applyPanelPacket(this.#world, packet);
+    const { world } = this.#sources;
+    applyPacket(world, packet);
+    if (!this.#panelPackets || !this.#panelCommands) return;
+    this.#panelPackets.applyPanelPacket(world, packet);
+    this.#panelPackets.followPanelPacket(this.#panelCommands, packet);
   }
 
-  expectPanelPackets(): void {
+  readonly loadPanelCommands = (): void => {
     this.#hasReportedFailure = false;
     void this.#loadPanelPackets();
-  }
+  };
+
+  readonly runCommand = (run: (commands: PanelCommands) => void): void => {
+    if (this.#panelCommands) {
+      run(this.#panelCommands);
+      return;
+    }
+    this.#hasReportedFailure = false;
+    this.#queue(() => {
+      if (this.#panelCommands) run(this.#panelCommands);
+    });
+  };
 
   #receiveHotelPacket(frame: Uint8Array): void {
+    const { handle } = this.#sources;
     const packet = decodePacket(frame);
     if (!packet) return;
-    if (this.#waitingSteps && CHANGES_TO_PANELS.has(packet.kind)) this.#waitingSteps.push(() => this.#handle(packet));
-    else this.#handle(packet);
+    if (this.#waitingSteps && CHANGES_TO_PANELS.has(packet.kind)) this.#waitingSteps.push(() => handle(packet));
+    else handle(packet);
   }
 
   #receivePanelPacket(frame: Uint8Array): void {
     const packet = this.#panelPackets?.decodePanelPacket(frame);
-    if (packet) this.#handle(packet);
+    if (packet) this.#sources.handle(packet);
   }
 
   #receiveHeldPacket(frame: Uint8Array, laterLosses: readonly RoomLoss[]): void {
     const packet = this.#panelPackets?.decodePanelPacket(frame);
-    if (packet && !this.#panelPackets?.hasLostSubject(packet, laterLosses)) this.#handle(packet);
+    if (packet && !this.#panelPackets?.hasLostSubject(packet, laterLosses)) this.#sources.handle(packet);
   }
 
   #hold(frame: Uint8Array): void {
     const lossCount = this.#roomLosses.length;
-    const step = (): void => this.#receiveHeldPacket(frame, this.#roomLosses.slice(lossCount));
+    this.#queue(() => this.#receiveHeldPacket(frame, this.#roomLosses.slice(lossCount)));
+  }
+
+  #queue(step: () => void): void {
     if (this.#waitingSteps) this.#waitingSteps.push(step);
     else void this.#wait([step]);
   }
 
   async #wait(waitingSteps: (() => void)[]): Promise<void> {
     this.#waitingSteps = waitingSteps;
-    const stopFollowing = this.#world.room.subscribe((change) => this.#followRoom(change));
+    const stopFollowing = this.#sources.world.room.subscribe((change) => this.#followRoom(change));
     await this.#loadPanelPackets();
     stopFollowing();
     this.#waitingSteps = undefined;
@@ -106,7 +128,7 @@ export class PacketIntake {
 
   #followRoom(change: RoomChange): void {
     if (change.kind === 'cleared') this.#roomLosses.push({ kind: 'room' });
-    if (change.kind !== 'furniture' || this.#world.room.findFurniture(change.furniture)) return;
+    if (change.kind !== 'furniture' || this.#sources.world.room.findFurniture(change.furniture)) return;
     this.#roomLosses.push({ kind: 'furniture', id: change.furniture.id });
   }
 
@@ -118,6 +140,7 @@ export class PacketIntake {
   async #importPanelPackets(): Promise<void> {
     try {
       this.#panelPackets = await import('./panel-packets.ts');
+      this.#panelCommands = this.#panelPackets.createPanelCommands(this.#sources);
     } catch (error) {
       this.#loading = undefined;
       this.#loadingError = error;
@@ -128,7 +151,7 @@ export class PacketIntake {
     if (this.#hasReportedFailure) return;
     this.#hasReportedFailure = true;
     reportError(this.#loadingError);
-    this.#world.announcements.add(LOADING_FAILURE);
+    this.#sources.world.announcements.add(LOADING_FAILURE);
   }
 
   #attempt(step: () => void): void {
@@ -136,7 +159,7 @@ export class PacketIntake {
       step();
     } catch (error) {
       this.#reportUnreadablePacket(error);
-      this.#onUnreadablePacket();
+      this.#panelCommands?.inventory.stopAwaiting();
     }
   }
 }

@@ -39,18 +39,18 @@ export const createWiredToolControls = (
   const wiredChests = createWiredChestControls(sources);
   askBeforeRemovingVariables(sources);
   return {
-    wired: createWiredControls(session.wired, world),
+    wired: createWiredControls(session.panelCommands.wired, world),
     wiredChests,
-    wiredRoom: createWiredRoomControls(world.wiredRoom, session.wired.room, settings.assetUrl),
+    wiredRoom: createWiredRoomControls(world.wiredRoom, session, settings.assetUrl),
     wiredMenu: {
       menu: world.wiredMenu,
       wired: world.wired,
       room: world.room,
-      commands: session.wired.tools.menu,
+      commands: session.panelCommands.wiredMenu,
       picking: stage.picking,
       preferences,
       chests: wiredChests,
-      refreshVariables: () => session.wired.refreshVariables(UNKNOWN_HASH),
+      refreshVariables: () => session.panelCommands.wired.refreshVariables(UNKNOWN_HASH),
       loadDescriber,
     },
   };

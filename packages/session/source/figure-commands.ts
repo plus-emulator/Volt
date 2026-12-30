@@ -1,4 +1,4 @@
-import { encodeChangeFigure, encodeRequestSavedFigures, encodeSaveFigure } from '@volt/protocol';
+import { encodeChangeFigure, encodeRequestSavedFigures, encodeSaveFigure } from '@volt/protocol/panel-packets.ts';
 import type { SavedFigure } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

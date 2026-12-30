@@ -1,8 +1,7 @@
 import { encodeStyleLabel, encodeWriteLabel } from '@volt/protocol';
 import type { LabelStyle } from '@volt/world';
+import { LABEL_AUDIENCES } from './label-audiences.ts';
 import type { PacketSender } from './packet-sender.ts';
-
-export const LABEL_AUDIENCES = { everyone: 0, inspectors: 1 };
 
 export class LabelCommands {
   readonly #send: PacketSender;

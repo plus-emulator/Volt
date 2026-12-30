@@ -5,15 +5,15 @@ import type { ControlSources } from './hotel-controls.ts';
 import { createThemeControls } from './theme-controls.ts';
 
 export const createPreferenceControls = (sources: ControlSources): PreferenceControls => {
-  const { session, settings, stage } = sources;
+  const { session, settings, stage, world } = sources;
   const { assetUrl, themes } = settings;
-  const { preferences } = session;
+  const { preferences } = session.panelCommands;
   const bubbleUrl = `${assetUrl}/packed/bubbles`;
   addStylesheet(`${bubbleUrl}/bubbles.css`);
   return {
     arrowWalking: createArrowWalking(sources),
     clickThrough: stage.clickThrough,
-    preferences: preferences.preferences,
+    preferences: world.preferences,
     theme: createThemeControls(themes),
     saveVolumes: preferences.saveVolumes,
     chooseOnlineNotice: preferences.chooseOnlineNotice,

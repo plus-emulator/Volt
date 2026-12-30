@@ -17,7 +17,7 @@ interface ArtOptions {
 
 export const createArtSources = ({ groups, loader, names, session, settings }: ArtOptions): ArtSources => {
   const { assetUrl, furnitureIconUrl, imageUrl } = settings;
-  const { requestBadgeKit } = session.community.groups;
+  const { requestBadgeKit } = session;
   return {
     assetUrl,
     furnitureIconUrl,

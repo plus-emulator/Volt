@@ -6,7 +6,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 export const CHECKING_MILLISECONDS = 3000;
 
-export type TradeAnswers = Pick<TradeControls['commands'], 'accept' | 'cancel' | 'confirm'> &
+export type TradeAnswers = Pick<TradeControls['commands'], 'accept' | 'confirm'> &
   Partial<Pick<TradeControls['commands'], 'reconsider'>>;
 
 interface TradeCommandsProps {
@@ -15,6 +15,7 @@ interface TradeCommandsProps {
   readonly isAwaitingConfirmation: boolean;
   readonly canAccept: boolean;
   readonly note?: SolidElement;
+  readonly onCancel: () => void;
 }
 
 interface ConfirmButtonProps {
@@ -54,7 +55,7 @@ export const TradeCommands = (props: TradeCommandsProps) => {
         </Match>
       </Switch>
       {props.note}
-      <PushButton onPress={() => props.commands.cancel()}>{readText('generic.cancel')}</PushButton>
+      <PushButton onPress={props.onCancel}>{readText('generic.cancel')}</PushButton>
     </>
   );
 };

@@ -5,7 +5,7 @@ import { type GateGender, Player, type Room, readGateFigure, wearClothes } from 
 interface GateSources {
   readonly figure: FigureControls;
   readonly room: Room;
-  readonly settings: HotelSession['furnitureSettings'];
+  readonly settings: HotelSession['panelCommands']['furnitureSettings'];
 }
 
 const PLAIN_BODIES: Readonly<Record<GateGender, string>> = { M: 'hd-180-1', F: 'hd-600-1' };
@@ -24,7 +24,8 @@ export const createGateFigureControls =
       player: model,
       hasFixedGender: true,
       commands: {
-        ...figure.commands,
+        requestSaved: figure.commands.requestSaved,
+        save: figure.commands.save,
         wear: (chosen) => {
           settings.changeGateFigure(furnitureId, { ...chosen, gender });
           model.changeFigure(chosen.figure, gender);

@@ -43,7 +43,7 @@ const RightsClearing = (props: Pick<RightsHoldersProps, 'controls'>) => {
           question={text('navigator.flatctrls.removeconfirm.title')}
           consequence={text('navigator.flatctrls.removeconfirm.info')}
           confirmTitle={text('generic.ok')}
-          onConfirm={props.controls.removeAllRights}
+          onConfirm={props.controls.commands.removeAllRights}
           onClose={() => setIsAsking(false)}
         />
       </Show>
@@ -58,7 +58,7 @@ export const RightsHolders = (props: RightsHoldersProps) => {
   const shownHolders = createMemo(() => findByName(holders(), filter()));
   const shownOthers = createMemo(() => findByName(others(), filter()));
 
-  onSettled(props.controls.requestRightsHolders);
+  onSettled(props.controls.commands.requestRightsHolders);
 
   return (
     <div class={styles['rights']}>
@@ -81,7 +81,7 @@ export const RightsHolders = (props: RightsHoldersProps) => {
           arrow="right"
           entries={shownHolders()}
           onOpenProfile={props.onOpenProfile}
-          onPress={({ id }) => props.controls.removeRights(id)}
+          onPress={({ id }) => props.controls.commands.removeRights(id)}
         >
           <RightsClearing {...props} />
         </NameList>
@@ -92,7 +92,7 @@ export const RightsHolders = (props: RightsHoldersProps) => {
           arrow="left"
           entries={shownOthers()}
           onOpenProfile={props.onOpenProfile}
-          onPress={({ id }) => props.controls.giveRights(id)}
+          onPress={({ id }) => props.controls.commands.giveRights(id)}
         />
       </div>
     </div>

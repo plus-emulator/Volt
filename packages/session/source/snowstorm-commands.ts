@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeBuyMatches,
   encodeJoinLobby,
@@ -12,10 +13,8 @@ import {
   encodeRequestWeeklyFriendScores,
   encodeRequestWeeklyGroupScores,
   encodeRequestWeeklyScores,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import { type MatchRankingRequest, RANKING_PAGE_SIZE, type Room, type Snowstorm } from '@volt/world';
-import { ContestantCommands } from './contestant-commands.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const SNOWSTORM = 0;
@@ -38,13 +37,12 @@ interface PlayedWorld {
   readonly snowstorm: Snowstorm;
 }
 
-interface RoomDoors {
+export interface RoomDoors {
   readonly enterRoom: (roomId: number) => void;
   readonly leaveRoom: () => void;
 }
 
 export class SnowstormCommands {
-  readonly contestant: ContestantCommands;
   readonly #world: PlayedWorld;
   readonly #doors: RoomDoors;
   readonly #send: PacketSender;
@@ -53,7 +51,6 @@ export class SnowstormCommands {
   #rankingTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(world: PlayedWorld, doors: RoomDoors, send: PacketSender) {
-    this.contestant = new ContestantCommands(send);
     this.#world = world;
     this.#doors = doors;
     this.#send = send;

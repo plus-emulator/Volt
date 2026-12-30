@@ -4,7 +4,7 @@ import {
   encodeCraftMixture,
   encodeRequestCraftables,
   encodeRequestRecipe,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import { EMPTY_WORKBENCH, failCrafting, type FurnitureContents, type WorkbenchContent } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

@@ -4,14 +4,13 @@ import {
   encodeOpenProfile,
   encodeReportForumMessage,
   encodeReportForumThread,
-  encodeRequestBlocked,
   encodeSendBullyReport,
   encodeSendReport,
   encodeStartQuiz,
   encodeUnblockPlayer,
   encodeWarnAsAmbassador,
   encodeWithdrawReport,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { Announcements, BlockList, Report, Reports, ReportSubject } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -77,10 +76,6 @@ export class SafetyCommands {
 
   readonly sendBullyReport = (accountId: number): void => {
     this.#send(encodeSendBullyReport({ accountId }));
-  };
-
-  readonly requestBlocked = (): void => {
-    this.#send(encodeRequestBlocked());
   };
 
   readonly block = (accountId: number): void => {

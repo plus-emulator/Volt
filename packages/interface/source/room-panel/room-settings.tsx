@@ -61,7 +61,7 @@ const SettingsPages = (props: SettingsPagesProps) => {
           {...props.page}
           isInside={isInside()}
           isHome={isHome()}
-          onDelete={() => props.controls.deleteRoom(props.roomId)}
+          onDelete={() => props.controls.commands.deleteRoom(props.roomId)}
         />
       </Match>
       <Match when={props.tab === 'access'}>

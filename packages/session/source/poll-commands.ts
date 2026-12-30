@@ -1,4 +1,4 @@
-import { encodeAnswerPoll, encodeDeclinePoll, encodeStartPoll } from '@volt/protocol';
+import { encodeAnswerPoll, encodeDeclinePoll, encodeStartPoll } from '@volt/protocol/panel-packets.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const QUICK_POLL_ID = 0;

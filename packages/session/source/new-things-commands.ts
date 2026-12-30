@@ -1,4 +1,4 @@
-import { encodeMarkSeen } from '@volt/protocol';
+import { encodeMarkSeen } from '@volt/protocol/panel-packets.ts';
 import type { NewThingId, NewThingKind, NewThings } from '@volt/world';
 import { NEW_THING_CATEGORIES } from './new-thing-categories.ts';
 import type { PacketSender } from './packet-sender.ts';

@@ -19,7 +19,7 @@ interface PetCommandListProps {
 
 export const PetCommandList = (props: PetCommandListProps) => {
   const { companions, player } = props.controls;
-  const { care, scratch } = companions.commands;
+  const { care, commands } = companions;
   const readText = useWindowTexts();
   const condition = followCondition(companions.companions, () => props.pet.accountId);
   const isCarrying = followCarriedItem(props.controls);
@@ -43,7 +43,7 @@ export const PetCommandList = (props: PetCommandListProps) => {
         )}
       </Show>
       <Show when={species() !== 'plant'}>
-        <ScratchButton petId={props.pet.accountId} player={player} onScratch={scratch} />
+        <ScratchButton petId={props.pet.accountId} player={player} onScratch={commands.scratch} />
       </Show>
       <Show when={isCarrying()}>
         <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>

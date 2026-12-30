@@ -62,7 +62,7 @@ export const createNavigatorControls = ({
   groups,
   ...createBrowsing(navigator, openPanel),
   describeRoom: session.navigator.describeRoom,
-  openProfile: session.profile.open,
+  openProfile: session.panelCommands.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openClub: () => links.follow('habboUI/open/hccenter'),
   openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,
@@ -80,7 +80,7 @@ export const createNavigatorControls = ({
     if (!lockedRoom) session.enterRoom(roomId, password);
   },
   enterRandomRoom: session.navigator.enterRandomRoom,
-  answerDoorbell: session.moderation.answerDoorbell,
+  answerDoorbell: session.panelCommands.moderation.answerDoorbell,
   leaveRoom: () => session.leaveRoom(),
   leaveDoor: () => navigator.stopAtDoor(undefined),
   forgetRefusal: room.forgetRefusal,

@@ -16,7 +16,7 @@ const MOST_WORDS = 100;
 
 export const FilteredWords = (props: FilteredWordsProps) => {
   const text = useWindowTexts();
-  const { changeFilteredWord, ownership, requestFilteredWords } = props.controls;
+  const { commands, ownership } = props.controls;
   const [draft, setDraft] = createSignal('');
   const [chosenName, setChosenName] = createSignal<string | undefined>();
   const words = followSource(ownership, ({ filteredWords }) => filteredWords.map((name) => ({ name })));
@@ -27,16 +27,16 @@ export const FilteredWords = (props: FilteredWordsProps) => {
   };
   const add = (): void => {
     if (!canAdd()) return;
-    changeFilteredWord(word(), true);
+    commands.changeFilteredWord(word(), true);
     setDraft('');
   };
   const remove = (): void => {
     const name = chosenName();
-    if (name !== undefined) changeFilteredWord(name, false);
+    if (name !== undefined) commands.changeFilteredWord(name, false);
     setChosenName(undefined);
   };
 
-  onSettled(requestFilteredWords);
+  onSettled(commands.requestFilteredWords);
 
   return (
     <div class={styles['filter']}>

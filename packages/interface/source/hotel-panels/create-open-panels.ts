@@ -4,6 +4,7 @@ import type { FriendsSection } from '../friends-panel/friends-section.ts';
 import type { OpenPanelMap, PanelName, PanelRequest } from './panel-names.ts';
 
 interface PanelSources {
+  readonly loadPanelCommands: () => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly visit: RoomVisit;
 }
@@ -16,6 +17,18 @@ export interface OpenPanels {
   readonly openFriendsSection: (section: FriendsSection | undefined) => void;
   readonly toggle: (name: PanelName, section?: string) => void;
 }
+
+const PANELS_WITHOUT_COMMANDS: ReadonlySet<PanelName> = new Set([
+  'avatars',
+  'friends',
+  'furniture',
+  'habbo-page',
+  'licenses',
+  'navigator',
+  'past-chat',
+  'progress',
+  'share-room',
+]);
 
 export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const phase = createMemo(() => props.visit.phase);
@@ -30,6 +43,9 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   };
   createEffect(props.panelRequest, (request) => {
     if (request) open(request.name, request.section);
+  });
+  createEffect(openPanels, (panels) => {
+    if (!new Set(panels.keys()).isSubsetOf(PANELS_WITHOUT_COMMANDS)) props.loadPanelCommands();
   });
   return {
     openPanels,

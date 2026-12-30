@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeChestNotices,
   encodeChangeChestSafety,
@@ -13,19 +14,18 @@ import {
   encodeUpgradeChest,
   encodeWithdrawChestCredits,
   encodeWithdrawChestFurniture,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, WiredChests } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
 const TRANSACTIONS_PAGE_SIZE = 50;
 
 export class WiredChestCommands {
-  readonly chests: WiredChests;
+  readonly #chests: WiredChests;
   readonly #send: PacketSender;
 
   constructor(chests: WiredChests, send: PacketSender) {
-    this.chests = chests;
+    this.#chests = chests;
     this.#send = send;
   }
 
@@ -34,9 +34,9 @@ export class WiredChestCommands {
   }
 
   readonly close = (): void => {
-    const { chest } = this.chests.content;
+    const { chest } = this.#chests.content;
     if (!chest) return;
-    this.chests.show({ chest: undefined });
+    this.#chests.show({ chest: undefined });
     this.#send(encodeCloseChest(chest));
   };
 

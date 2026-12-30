@@ -18,6 +18,8 @@ interface OpenTradeProps {
   readonly wiredChests: WiredChestControls;
   readonly sides: TradeSides | undefined;
   readonly wiredTrade: WiredTrade | undefined;
+  readonly onCancelTrade: () => void;
+  readonly onCancelWiredTrade: () => void;
 }
 
 export const OpenTrade = (props: OpenTradeProps) => (
@@ -32,6 +34,7 @@ export const OpenTrade = (props: OpenTradeProps) => (
             controls={props.trade}
             openPreview={props.openPreview}
             {...sides()}
+            onCancel={props.onCancelTrade}
           />
         )}
       </LoadedPanel>
@@ -39,7 +42,12 @@ export const OpenTrade = (props: OpenTradeProps) => (
   >
     {(running) => (
       <LoadedPanel when={running().terms} isKeyed>
-        <WiredTradeSection controls={props.wiredChests} trade={running()} openPreview={props.openPreview} />
+        <WiredTradeSection
+          controls={props.wiredChests}
+          trade={running()}
+          openPreview={props.openPreview}
+          onCancel={props.onCancelWiredTrade}
+        />
       </LoadedPanel>
     )}
   </Show>

@@ -64,11 +64,12 @@ export class FurnitureUser {
   readonly consume = (id: number): void => {
     const { scene, session } = this.#options;
     const box = { kind: 'floor', id } as const;
-    if (scene.findFurnitureArt(box)?.isGarmentBox) session.contents.unpackGarment(id);
+    if (scene.findFurnitureArt(box)?.isGarmentBox) session.panelCommands.contents.unpackGarment(id);
     else session.furniture.use(box);
   };
 
   async #usePurpose(furniture: TouchedFurniture, art: FurnitureArt, purpose: FurniturePurpose): Promise<void> {
+    this.#options.session.loadPanelCommands();
     (await this.#loadUses()).use(furniture, art, purpose);
   }
 

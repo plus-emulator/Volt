@@ -4,15 +4,15 @@ import type { WiredRoom } from '@volt/world';
 
 export const createWiredRoomControls = (
   snapshot: WiredRoom,
-  commands: HotelSession['wired']['room'],
+  { clicks, panelCommands, rankings }: HotelSession,
   assetUrl: string,
 ): WiredRoomControls => ({
   snapshot,
-  cinematic: commands.cinematic,
-  labels: commands.labels,
-  links: commands.links,
-  rankings: commands.rankings,
-  screens: commands.screens,
-  chooseMenuEntry: commands.clicks.chooseMenuEntry,
+  cinematic: panelCommands.cinematic,
+  labels: panelCommands.labels,
+  links: panelCommands.links,
+  rankings,
+  screens: panelCommands.screens,
+  chooseMenuEntry: clicks.chooseMenuEntry,
   pictureArtUrl: `${assetUrl}/packed/pictures`,
 });

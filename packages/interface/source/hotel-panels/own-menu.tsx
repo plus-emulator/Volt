@@ -15,6 +15,7 @@ import type { PanelToggles } from './panel-names.ts';
 
 interface OwnMenuProps extends PanelToggles {
   readonly groups: GroupControls;
+  readonly loadPanelCommands: () => void;
   readonly navigation: NavigatorControls;
   readonly player: Player;
   readonly profile: ProfileControls;
@@ -40,6 +41,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
         <CountBadge count={invitationCount() + unreadForumCount() + (props.movedCount ?? 0)} label={countLabel()} />
       }
       onOpen={() => {
+        props.loadPanelCommands();
         if (props.isInRoom && !IS_COARSE) selectSelf();
       }}
     >

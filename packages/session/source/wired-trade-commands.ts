@@ -1,11 +1,11 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeAcceptWiredTrade,
   encodeCancelWiredTrade,
   encodeChangeWiredOffer,
   encodeOpenContract,
   encodeSaveContract,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { TransactionReward, WiredChests, WiredContract } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

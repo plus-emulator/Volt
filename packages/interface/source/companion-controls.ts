@@ -20,7 +20,6 @@ export interface PetCare {
 }
 
 interface CompanionCommands {
-  readonly care: PetCare;
   readonly requestOwned: (kind: CompanionReference['kind']) => void;
   readonly pickUp: (companion: CompanionReference) => void;
   readonly requestCondition: (petId: number) => void;
@@ -37,6 +36,7 @@ interface CompanionCommands {
 export interface CompanionControls {
   readonly companions: Companions;
   readonly commands: CompanionCommands;
+  readonly care: PetCare;
   readonly carry: (companion: OwnedCompanion) => void;
   readonly move: (companion: Avatar) => void;
   readonly turn: (companion: Avatar) => void;

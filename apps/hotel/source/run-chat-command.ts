@@ -70,7 +70,7 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
     {
       run: ({ session }, word) => {
         const habbiconId = readNumber(word);
-        if (habbiconId) session.belongings.habbicons.use(habbiconId);
+        if (habbiconId) session.panelCommands.habbicons.use(habbiconId);
       },
     },
   ],
@@ -108,7 +108,10 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':inspection', openWiredMenu('inspection')],
   [
     ':playtest',
-    { run: ({ session, world }) => session.preferences.switchPlayTest(!world.preferences.wired.isWiredPlayTest) },
+    {
+      run: ({ session, world }) =>
+        session.panelCommands.preferences.switchPlayTest(!world.preferences.wired.isWiredPlayTest),
+    },
   ],
   [
     ':settings',

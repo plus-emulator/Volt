@@ -1,4 +1,4 @@
-import { encodeStartEffect, encodeWearEffect } from '@volt/protocol';
+import { encodeStartEffect, encodeWearEffect } from '@volt/protocol/panel-packets.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const NO_EFFECT = 0;

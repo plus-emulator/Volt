@@ -42,7 +42,7 @@ const TRADE_RULES: WindowRules = { ...INVENTORY_RULES, size: [490, 'auto'] };
 export const InventoryPanel = (props: InventoryPanelProps) => {
   const readText = useWindowTexts();
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
-  const { controls, isTrading, sides, wiredTrade } = followTrades(props, section);
+  const { cancelTrade, cancelWiredTrade, isTrading, sides, wiredTrade } = followTrades(props, section);
   const rules = createMemo(() => (isTrading() ? TRADE_RULES : INVENTORY_RULES));
   const isTradeShown = () => wiredTrade() !== undefined || (section() === 'furniture' && sides() !== undefined);
   return (
@@ -55,7 +55,13 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
             </TabBar>
           </fieldset>
           <Show when={isTradeShown()}>
-            <OpenTrade {...props} {...controls} sides={sides()} wiredTrade={wiredTrade()} />
+            <OpenTrade
+              {...props}
+              sides={sides()}
+              wiredTrade={wiredTrade()}
+              onCancelTrade={cancelTrade}
+              onCancelWiredTrade={cancelWiredTrade}
+            />
           </Show>
           <Loading>
             <Show when={!isTradeShown()}>
@@ -63,10 +69,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
             </Show>
           </Loading>
           <Show when={sides() && !isTradeShown()}>
-            <MinimizedTrade
-              onContinue={() => props.onChooseSection('furniture')}
-              onCancel={controls.trade.commands.cancel}
-            />
+            <MinimizedTrade onContinue={() => props.onChooseSection('furniture')} onCancel={cancelTrade} />
           </Show>
         </div>
       </Panel>

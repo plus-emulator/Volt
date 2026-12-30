@@ -111,7 +111,10 @@ export const writeIncomingTypes = ({ incoming, structures, panelPackets }: Packe
     ...Object.entries(structures).map(([name, fields]) => writeInterface(name, fields)),
     ...Object.entries(incoming).map(([name, { fields }]) => writeInterface(`${capitalize(name)}Packet`, fields, name)),
     writePacketUnion('IncomingPacket', Object.keys(incoming)),
-    writePacketUnion('PanelPacket', panelPackets),
+    writePacketUnion(
+      'PanelPacket',
+      panelPackets.filter((name) => name in incoming),
+    ),
   ].join('\n\n');
 
 const listFieldTypes = (packets: readonly Fields[]): readonly string[] =>

@@ -1,3 +1,4 @@
+import { encodeRequestRoomCategories } from '@volt/protocol';
 import {
   encodeChangeFilteredWord,
   encodeDeleteRoom,
@@ -10,12 +11,11 @@ import {
   encodeRequestFilteredWords,
   encodeRequestOccupiedTiles,
   encodeRequestRightsHolders,
-  encodeRequestRoomCategories,
   encodeRequestRoomSettings,
   encodeSaveFloorPlan,
   encodeSaveRoomSettings,
   encodeSwitchRoomMute,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import {
   type FloorPlanDraft,
   type Navigator,
@@ -52,21 +52,21 @@ const writeFloorLook = ({ entryTile, floorThickness, wallThickness }: FloorPlanD
 });
 
 export class OwnershipCommands {
-  readonly ownership: Ownership;
+  readonly #ownership: Ownership;
   readonly #navigator: Navigator;
   readonly #room: Room;
   readonly #send: PacketSender;
 
   constructor({ navigator, ownership, room }: OwnershipSurroundings, send: PacketSender) {
-    this.ownership = ownership;
+    this.#ownership = ownership;
     this.#navigator = navigator;
     this.#room = room;
     this.#send = send;
   }
 
   readonly openSettings = (roomId: number): void => {
-    if (roomId === this.#room.visit.roomId) this.ownership.clear(roomId);
-    else this.ownership.forgetSettings(roomId);
+    if (roomId === this.#room.visit.roomId) this.#ownership.clear(roomId);
+    else this.#ownership.forgetSettings(roomId);
     this.#send(encodeRequestRoomCategories());
     this.requestSettings(roomId);
   };
@@ -105,7 +105,7 @@ export class OwnershipCommands {
   };
 
   readonly requestOccupiedTiles = (): void => {
-    this.ownership.listOccupiedTiles([]);
+    this.#ownership.listOccupiedTiles([]);
     this.#send(encodeRequestOccupiedTiles());
   };
 
@@ -147,7 +147,7 @@ export class OwnershipCommands {
   };
 
   readonly requestBannedPlayers = (): void => {
-    this.ownership.listBannedPlayers([]);
+    this.#ownership.listBannedPlayers([]);
     this.#send(encodeRequestBannedPlayers());
   };
 

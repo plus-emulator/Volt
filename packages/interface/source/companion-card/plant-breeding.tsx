@@ -27,7 +27,7 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
   const [chosenId, setChosenId] = createSignal<number>();
   const partner = createMemo(() => partners().find(({ accountId }) => accountId === chosenId()) ?? partners()[0]);
   const breed = (partnerId: number): void => {
-    companions.commands.care.breed(props.plant.accountId, partnerId);
+    companions.care.breed(props.plant.accountId, partnerId);
     props.onClose();
   };
   return (

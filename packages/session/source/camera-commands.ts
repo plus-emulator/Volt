@@ -4,7 +4,7 @@ import {
   encodePublishPrint,
   encodeRequestPhoto,
   encodeSaveRoomPicture,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import {
   type Camera,
   PHOTO_SIZE,

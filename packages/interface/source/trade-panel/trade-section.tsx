@@ -16,6 +16,7 @@ interface TradeSectionProps {
   readonly openPreview: ProductPreviewOpener;
   readonly ownSide: TradeSide;
   readonly partnerSide: TradeSide;
+  readonly onCancel: () => void;
 }
 
 const MOST_LIMITED = 9;
@@ -51,6 +52,7 @@ export const TradeSection = (props: TradeSectionProps) => {
       hasAccepted={props.ownSide.hasAccepted}
       isAwaitingConfirmation={isAwaitingConfirmation()}
       canAccept={hasOffer(props.ownSide) || hasOffer(props.partnerSide)}
+      onCancel={props.onCancel}
     >
       <PlayerOffers
         ownSide={props.ownSide}

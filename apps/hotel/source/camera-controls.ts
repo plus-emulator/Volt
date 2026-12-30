@@ -7,7 +7,7 @@ export const createCameraControls = (
   { session, settings, stage, world }: ControlSources,
   { locateImage }: Pick<HotelControls['shop'], 'locateImage'>,
 ): CameraControls => {
-  const { camera: commands } = session;
+  const { camera: commands, progress } = session.panelCommands;
   return {
     camera: world.camera,
     progress: world.progress,
@@ -22,7 +22,7 @@ export const createCameraControls = (
       saveRoomPicture: (frame) => commands.saveRoomPicture(stage.canvas.locateViewpoint(frame)),
     },
     commands,
-    requestAchievements: session.progress.requestAchievements,
+    requestAchievements: progress.requestAchievements,
     loadPhotoEffects: keepText(`${settings.assetUrl}/packed/photo-effects.txt`, async (text) => {
       const { readPhotoEffects } = await import('./photo-effects.ts');
       return readPhotoEffects(text);

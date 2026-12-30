@@ -47,7 +47,7 @@ export const createTreatmentPanel = (treatment: Treatment) => (props: LivePanelP
       }))}
       prompt="Choose the pet to use this on."
       emptyNotice="None of your pets in this room can use this."
-      onTreat={(petId) => companions.commands.care.treat(petId, props.furnitureId)}
+      onTreat={(petId) => companions.care.treat(petId, props.furnitureId)}
       onClose={props.onClose}
     />
   );

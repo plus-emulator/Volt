@@ -4,7 +4,7 @@ import { loadMessageTexts } from './message-texts.ts';
 
 export const createEffectControls = ({ session, settings, world }: ControlSources): EffectControls => ({
   effects: world.effects,
-  commands: session.belongings.effects,
+  commands: session.panelCommands.effects,
   locateIcon: (effectId) => `${settings.imageUrl}/effects/fx_icon_${effectId}.png`,
   loadTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/effect-titles.txt`),
 });

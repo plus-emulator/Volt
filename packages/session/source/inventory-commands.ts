@@ -1,4 +1,5 @@
-import { encodeRequestInventory, type IncomingPacket, type InventoryListedPacket } from '@volt/protocol';
+import type { IncomingPacket, InventoryListedPacket } from '@volt/protocol';
+import { encodeRequestInventory } from '@volt/protocol/panel-packets.ts';
 import type { Inventory } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

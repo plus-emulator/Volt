@@ -8,7 +8,7 @@ import {
   encodeRedeemVoucher,
   encodeRequestCatalogue,
   encodeRequestWrappings,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { WrappedGift } from '@volt/world';
 import { NO_CHOSEN_OFFER, SHOP_MODE } from './catalogue-modes.ts';
 import type { PacketSender } from './packet-sender.ts';

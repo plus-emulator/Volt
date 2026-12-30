@@ -1,4 +1,4 @@
-import { encodeFinishSpeechCard, encodeSkipCinematic } from '@volt/protocol';
+import { encodeFinishSpeechCard, encodeSkipCinematic } from '@volt/protocol/panel-packets.ts';
 import type { SpeechEnding } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

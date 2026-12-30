@@ -1,4 +1,5 @@
-import { encodeRequestBadges, encodeRequestWornBadges, encodeWearBadges } from '@volt/protocol';
+import { encodeRequestBadges } from '@volt/protocol';
+import { encodeRequestWornBadges, encodeWearBadges } from '@volt/protocol/panel-packets.ts';
 import type { BadgeSlots } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 

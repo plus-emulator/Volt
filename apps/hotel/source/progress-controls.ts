@@ -22,7 +22,7 @@ export const createProgressControls = (
     badges,
     hasQuests,
     hasDailyTasks,
-    commands: session.progress,
+    commands: session.panelCommands.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),
     loadQuestDescriber: keepText(`${packedUrl}/quest-texts.txt`, createProgressDescriber),
     loadRewardDescriber: (rewards) =>

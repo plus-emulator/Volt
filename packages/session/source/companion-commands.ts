@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeBotSetting,
   encodeMoveBot,
@@ -12,13 +13,11 @@ import {
   encodeRequestPets,
   encodeRequestPetTricks,
   encodeScratchPet,
-  type IncomingPacket,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { Avatar, BotSpeech, CompanionReference, Companions, Player, Tile } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { writeBotSpeech } from './bot-speech.ts';
 import type { PacketSender } from './packet-sender.ts';
-import { PetCareCommands } from './pet-care-commands.ts';
 
 const CONDITION_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
   'horseChanged',
@@ -34,7 +33,6 @@ interface CompanionOwner {
 }
 
 export class CompanionCommands {
-  readonly care: PetCareCommands;
   readonly #companions: Companions;
   readonly #player: Player;
   readonly #send: PacketSender;
@@ -43,7 +41,6 @@ export class CompanionCommands {
     this.#companions = companions;
     this.#player = player;
     this.#send = send;
-    this.care = new PetCareCommands(send);
   }
 
   readonly requestOwned = (kind: CompanionReference['kind']): void => {

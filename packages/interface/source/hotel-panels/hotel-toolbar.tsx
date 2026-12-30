@@ -36,6 +36,7 @@ export interface HotelToolbarProps extends PanelToggles {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
+  readonly loadPanelCommands: () => void;
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
   readonly player: Player;

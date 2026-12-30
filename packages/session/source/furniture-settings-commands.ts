@@ -9,7 +9,7 @@ import {
   encodeNameMannequin,
   encodeNudgeStackHeight,
   encodeRecolorFurniture,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import {
   type AreaHider,
   type BackdropTone,

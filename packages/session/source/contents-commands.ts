@@ -15,12 +15,11 @@ import {
   encodeUnpackGarment,
   encodeUnpackPet,
   encodeWriteNote,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent, VideoScreen } from '@volt/world';
 import type { HotelWorld } from './hotel-world.ts';
 import { EVERYTHING_COVERAGE, SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import type { PacketSender } from './packet-sender.ts';
-import { WorkbenchCommands } from './workbench-commands.ts';
 
 const COLOR_DIGITS = 6;
 const EVERY_OWNER = -1;
@@ -29,15 +28,13 @@ const NEXT_VIDEO = 1;
 const writeColor = (color: number): string => `#${color.toString(16).padStart(COLOR_DIGITS, '0').toUpperCase()}`;
 
 export class ContentsCommands {
-  readonly contents: FurnitureContents;
-  readonly videoScreen: VideoScreen;
-  readonly workbench: WorkbenchCommands;
+  readonly #contents: FurnitureContents;
+  readonly #videoScreen: VideoScreen;
   readonly #send: PacketSender;
 
   constructor({ contents, videoScreen }: Pick<HotelWorld, 'contents' | 'videoScreen'>, send: PacketSender) {
-    this.contents = contents;
-    this.videoScreen = videoScreen;
-    this.workbench = new WorkbenchCommands(contents, send);
+    this.#contents = contents;
+    this.#videoScreen = videoScreen;
     this.#send = send;
   }
 
@@ -50,7 +47,7 @@ export class ContentsCommands {
   }
 
   readonly writeNote = (note: NoteContent): void => {
-    if (this.contents.shown?.furnitureId === note.furnitureId) this.contents.show(note);
+    if (this.#contents.shown?.furnitureId === note.furnitureId) this.#contents.show(note);
     this.#send(encodeWriteNote(note));
   };
 
@@ -79,9 +76,9 @@ export class ContentsCommands {
   };
 
   readonly openGift = (furnitureId: number, senderName: string): void => {
-    const { shown } = this.contents;
-    this.contents.lastSenderName = senderName;
-    this.contents.lastSenderFigure = shown?.kind === 'gift' ? shown.senderFigure : '';
+    const { shown } = this.#contents;
+    this.#contents.lastSenderName = senderName;
+    this.#contents.lastSenderFigure = shown?.kind === 'gift' ? shown.senderFigure : '';
     this.#send(encodeOpenGift({ furnitureId }));
   };
 
@@ -95,7 +92,7 @@ export class ContentsCommands {
 
   readonly answerFriendLock = ({ furnitureId }: FriendLockContent, isConfirmed: boolean): void => {
     this.#send(encodeAnswerFriendLock({ furnitureId, isConfirmed }));
-    this.contents.close();
+    this.#contents.close();
   };
 
   openGroupFurniture(furnitureId: number, groupId: number): void {
@@ -104,11 +101,11 @@ export class ContentsCommands {
 
   readonly releaseMysteryBox = (): void => {
     this.#send(encodeReleaseMysteryBox({ ownerId: EVERY_OWNER }));
-    this.contents.close();
+    this.#contents.close();
   };
 
   openVideos(furnitureId: number): void {
-    this.videoScreen.open(furnitureId);
+    this.#videoScreen.open(furnitureId);
     this.#send(encodeRequestVideos({ furnitureId }));
   }
 

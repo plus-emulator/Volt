@@ -7,7 +7,7 @@ import {
   encodeRequestMarketplace,
   encodeRequestOwnMarketOffers,
   encodeSearchMarketOffers,
-} from '@volt/protocol';
+} from '@volt/protocol/panel-packets.ts';
 import type { MarketFurniture, Marketplace, MarketSearch, NewMarketOffer } from '@volt/world';
 import { numberMarketKind } from './market-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
