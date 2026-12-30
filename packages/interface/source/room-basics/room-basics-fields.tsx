@@ -17,6 +17,7 @@ interface RoomBasicsFieldsProps {
   readonly longestDescription: number;
   readonly descriptionTitle: string;
   readonly nameError: string | undefined;
+  readonly hasHints?: boolean;
   readonly onChange: (change: Partial<RoomBasics>) => void;
   readonly onType?: (change: Partial<RoomBasics>) => void;
   readonly onLeave?: () => void;
@@ -41,14 +42,15 @@ export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
       <NameField
         name={props.basics.name}
         longestName={props.longestName}
+        hint={props.hasHints ? text('navigator.createroom.roomnameinfo') : ''}
         error={props.nameError}
         onChange={(name) => type({ name })}
         onLeave={props.onLeave}
       />
       <LabelledField title={props.descriptionTitle}>
         <LongTextField
-          label={text('navigator.createroom.roomdescinfo')}
-          hint={text('navigator.createroom.roomdescinfo')}
+          label={text('navigator.roomdesc')}
+          hint={props.hasHints ? text('navigator.createroom.roomdescinfo') : ''}
           text={props.basics.description}
           longestText={props.longestDescription}
           onInput={(description) => type({ description })}

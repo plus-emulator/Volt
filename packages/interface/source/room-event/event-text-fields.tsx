@@ -14,6 +14,7 @@ export const EventTextFields = (props: EventTextFieldsProps) => (
       <TextField
         type="text"
         label={`At least ${SHORTEST_EVENT_NAME} letters`}
+        hint=""
         longestText={LONGEST_EVENT_NAME}
         text={props.texts.name}
         onInput={(name) => props.onChange({ name })}

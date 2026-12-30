@@ -6,6 +6,7 @@ import { FieldWithError } from './field-with-error.tsx';
 interface NameFieldProps {
   readonly name: string;
   readonly longestName: number;
+  readonly hint: string;
   readonly error: string | undefined;
   readonly onChange: (name: string) => void;
   readonly onLeave?: (() => void) | undefined;
@@ -18,7 +19,8 @@ export const NameField = (props: NameFieldProps) => {
       <FieldWithError error={props.error}>
         <TextField
           type="text"
-          label={readText('navigator.createroom.roomnameinfo')}
+          label={readText('navigator.roomname')}
+          hint={props.hint}
           text={props.name}
           longestText={props.longestName}
           onInput={props.onChange}

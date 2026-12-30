@@ -27,6 +27,7 @@ export const RoomCreator = (props: RoomCreatorProps) => {
     <div class={styles['creator']}>
       <div class={styles['form']}>
         <RoomBasicsFields
+          hasHints
           basics={room()}
           navigator={navigator}
           isClubMember={isClubMember()}
