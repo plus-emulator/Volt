@@ -17,7 +17,7 @@ interface RewardOfferProps {
 const countReward = (reward: Reward): number => ('amount' in reward ? reward.amount : 1);
 
 export const RewardOffer = (props: RewardOfferProps) => {
-  const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber());
+  const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber(props.rewards));
   const claim = createConfirmation('');
   const titles = () => props.rewards.map((reward) => describe()(reward).title).join(', ');
   return (

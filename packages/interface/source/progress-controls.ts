@@ -1,4 +1,4 @@
-import type { Calendar, EarningSource, Player, Progress, Purse, RankingScope } from '@volt/world';
+import type { Calendar, EarningSource, Player, Progress, Purse, RankingScope, Reward } from '@volt/world';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ContentsControls } from './contents-controls.ts';
 import type { RewardDescriber } from './load-reward-describer.ts';
@@ -36,7 +36,7 @@ export interface ProgressControls {
   readonly commands: ProgressCommands;
   readonly loadDescriber: () => Promise<ProgressDescriber>;
   readonly loadQuestDescriber: () => Promise<ProgressDescriber>;
-  readonly loadRewardDescriber: () => Promise<RewardDescriber>;
+  readonly loadRewardDescriber: (rewards: readonly Reward[]) => Promise<RewardDescriber>;
   readonly loadFurnitureFinder: ContentsControls['loadFurnitureFinder'];
   readonly locateImage: (path: string) => string;
 }

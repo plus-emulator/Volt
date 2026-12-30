@@ -20,11 +20,19 @@ const PICTURELESS_TITLES = { bot: 'Bot', habbicon: 'Habbicon', pet: 'Pet' } as c
 
 const countTitle = (amount: number, title: string): string => (amount > 1 ? `${amount} × ${title}` : title);
 
-export const loadRewardDescriber = async (sources: RewardSources): Promise<RewardDescriber> => {
+const describeByCode = (code: string): Pick<RewardDescription, 'title'> => ({ title: code });
+
+const describeNothing = (): RewardDescription => ({ title: '', iconUrl: '' });
+
+export const loadRewardDescriber = async (
+  sources: RewardSources,
+  rewards?: readonly Reward[],
+): Promise<RewardDescriber> => {
   const { badgeControls, loadFurnitureDescriber, locateImage } = sources;
+  const kinds = new Set(rewards?.map(({ kind }) => kind));
   const [describeBadge, describeFurniture] = await Promise.all([
-    badgeControls.loadDescriber(),
-    loadFurnitureDescriber(),
+    !rewards || kinds.has('badge') ? badgeControls.loadDescriber() : describeByCode,
+    !rewards || kinds.has('floor') || kinds.has('wall') ? loadFurnitureDescriber() : describeNothing,
   ]);
   return (reward) => {
     if (reward.kind === 'badge') {

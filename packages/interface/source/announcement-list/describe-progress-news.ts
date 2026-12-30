@@ -19,7 +19,8 @@ const NEWS_MESSAGES: Readonly<Record<ProgressNews, (title: string) => string>> =
 const describeDoor = async (className: string, controls: ProgressControls): Promise<NoticeDescription> => {
   const furniture = (await controls.loadFurnitureFinder())(className);
   if (!furniture) return { message: NEWS_MESSAGES.doorOpened(className) };
-  const { iconUrl, title } = (await controls.loadRewardDescriber())({ ...furniture, amount: 1 });
+  const reward = { ...furniture, amount: 1 };
+  const { iconUrl, title } = (await controls.loadRewardDescriber([reward]))(reward);
   return { message: NEWS_MESSAGES.doorOpened(title), imageUrl: iconUrl };
 };
 

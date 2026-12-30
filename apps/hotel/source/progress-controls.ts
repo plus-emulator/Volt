@@ -22,8 +22,8 @@ export const createProgressControls = (
     commands: session.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),
     loadQuestDescriber: keepText(`${packedUrl}/quest-texts.txt`, createProgressDescriber),
-    loadRewardDescriber: () =>
-      loadRewardDescriber({ badgeControls: badges, loadFurnitureDescriber: loadDescriber, locateImage }),
+    loadRewardDescriber: (rewards) =>
+      loadRewardDescriber({ badgeControls: badges, loadFurnitureDescriber: loadDescriber, locateImage }, rewards),
     loadFurnitureFinder: stage.contents.loadFurnitureFinder,
     locateImage,
   };
