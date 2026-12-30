@@ -46,11 +46,9 @@
 
   .group {
     grid-row: 1;
+    position: relative;
+    inset: 0.0625rem auto auto 0.0625rem;
     grid-column: 5;
-
-    & > * {
-      inline-size: 1rem;
-    }
   }
 
   .about {

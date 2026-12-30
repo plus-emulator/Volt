@@ -4,6 +4,8 @@
     --color-navigator: #eceae0;
     --color-saved-searches: #fba800;
     --color-search-hint: #9f9f9f;
+    --color-room-tile: #ebe9df;
+    --color-room-tile-shade: #ccc;
     --color-text-etching: rgb(0 0 0 / 25%);
     --color-crowd-none: #cbcac1;
     --color-crowd-quiet: #63b162;
@@ -168,7 +170,19 @@
     flex: 1 1 26.4375rem;
     min-block-size: 9rem;
     margin: 0 0 1.25rem 0.1875rem;
-    overflow: hidden auto;
+    overflow: hidden scroll;
+
+    &::-webkit-scrollbar-track:vertical:disabled {
+      background: var(--icon-still-scroll-track);
+    }
+
+    &::-webkit-scrollbar-button:single-button:vertical:decrement:disabled {
+      background: var(--icon-still-scroll-up);
+    }
+
+    &::-webkit-scrollbar-button:single-button:vertical:increment:disabled {
+      background: var(--icon-still-scroll-down);
+    }
 
     &[aria-busy="true"] > :not([popover]) {
       opacity: 0.565;

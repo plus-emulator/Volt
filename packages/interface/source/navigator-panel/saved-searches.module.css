@@ -22,6 +22,7 @@
     align-items: center;
     block-size: 1.3125rem;
     margin: 0;
+    gap: 0.0625rem;
     padding-inline-start: 0.1875rem;
     background: var(--color-saved-searches);
     color: var(--color-text-on-dark);
@@ -34,6 +35,7 @@
 
   .searches {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 0.125rem;
     margin: 0;
@@ -43,9 +45,10 @@
   }
 
   .search {
+    position: relative;
     display: flex;
     align-items: center;
-    padding-inline: 0.125rem 0.25rem;
+    padding-inline-start: 0.125rem;
   }
 
   .open,
@@ -66,8 +69,11 @@
     flex: 1;
     min-inline-size: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+
+    @media (pointer: coarse) {
+      text-overflow: ellipsis;
+    }
   }
 
   .forget {
@@ -76,7 +82,22 @@
     place-items: center;
     inline-size: 1rem;
 
-    @media (hover: hover) {
+    @media not (pointer: coarse) {
+      position: absolute;
+      inset-inline-end: 0.25rem;
+      min-block-size: 1rem;
+      border: 0.0625rem solid;
+      border-image: var(--art-plain-button);
+      background: var(--color-field);
+
+      &:hover {
+        border-image: var(--art-plain-button-hovered);
+      }
+
+      &:active {
+        border-image: var(--art-plain-button-pressed);
+      }
+
       :where(.search:not(:hover, :focus-within)) > & {
         opacity: 0;
       }

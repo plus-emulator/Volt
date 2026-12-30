@@ -2,11 +2,13 @@ import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { nameSection } from './name-section.ts';
 import styles from './saved-searches.module.css';
 
 export const SavedSearches = (props: { readonly controls: NavigatorControls }) => {
+  loadPanelArt('plain-buttons');
   const { choices, navigator } = props.controls;
   const readText = useWindowTexts();
   const searches = followSource(navigator, (source) => source.savedSearches);

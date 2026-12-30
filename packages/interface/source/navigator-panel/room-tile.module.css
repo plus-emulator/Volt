@@ -5,8 +5,8 @@
     inline-size: 7.625rem;
     block-size: 9.125rem;
     border-radius: var(--radius-button);
-    background: var(--color-panel);
-    box-shadow: inset 0 -0.0625rem 0 var(--color-shadow);
+    background: var(--color-room-tile);
+    box-shadow: inset 0 -0.125rem 0 var(--color-room-tile-shade);
   }
 
   .entry {
@@ -26,13 +26,12 @@
     --picture-size: 6.625rem;
 
     position: absolute;
-    inset-block-start: 0.4375rem;
-    inset-inline-start: 0.5rem;
+    inset-block-start: 0.375rem;
+    inset-inline-start: 0.4375rem;
     inline-size: var(--picture-size);
-    block-size: var(--picture-size);
-    outline: 0.125rem solid var(--color-field-border);
-    outline-offset: -0.0625rem;
-    background: var(--icon-room-without-picture) center var(--color-picture-backdrop);
+    block-size: 6.6875rem;
+    border: 0.0625rem solid var(--color-field-border);
+    background: var(--icon-room-without-picture) center -0.125rem var(--color-picture-backdrop);
     image-rendering: pixelated;
   }
 
@@ -50,13 +49,13 @@
 
   .group {
     position: absolute;
-    inset-block-start: 0.625rem;
-    inset-inline-start: 0.6875rem;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5625rem;
   }
 
   .name {
     position: absolute;
-    inset-block-start: 7.375rem;
+    inset-block-start: 7.4375rem;
     inset-inline-start: 0.5rem;
     inline-size: 5.625rem;
     block-size: 1.625rem;

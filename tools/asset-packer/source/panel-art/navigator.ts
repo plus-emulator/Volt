@@ -45,6 +45,9 @@ export const NAVIGATOR_ART: PanelArt = {
     ),
   ],
   icons: [
+    { name: 'still-scroll-up', sheet: WINDOW_SHEET, region: [220, 70, 17, 16] },
+    { name: 'still-scroll-track', sheet: WINDOW_SHEET, region: [220, 130, 17, 2] },
+    { name: 'still-scroll-down', sheet: WINDOW_SHEET, region: [220, 140, 17, 16] },
     { name: 'create-room', sheet: 'newnavigator_create_room' },
     { name: 'random-room', sheet: 'newnavigator_random_room' },
     { name: 'promote-room', sheet: 'newnavigator_promote_room' },
