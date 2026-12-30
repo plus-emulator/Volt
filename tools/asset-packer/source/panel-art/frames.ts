@@ -10,7 +10,7 @@ const DIALOG_HEADER_ROWS = 47;
 const BUTTON_STATES = ['', '-hovered', '-pressed'];
 const CLEAR_CLOSE = [0, 16, 32];
 const WHITE_CLOSE = [216, 216, 216];
-const ILLUMINA_CLOSE = [0, 52, 26];
+const ILLUMINA_BUTTONS = [0, 52, 26];
 
 interface ClassicFrame {
   readonly name: string;
@@ -31,6 +31,7 @@ const DEFAULT_COLORS: Readonly<Record<string, Color>> = {
   plum: [0x30, 0x2b, 0x39],
   orange: [0xff, 0x8d, 0x00],
   red: [0xd4, 0x3d, 0x59],
+  'track-blue': [0x35, 0x76, 0xb9],
 };
 
 interface Dialog {
@@ -82,6 +83,13 @@ const describeClassic = ({ name, color, closeRows }: ClassicFrame): PanelArt => 
         tint,
         shine: [401, 16, 6, 15],
       },
+      {
+        name: `frame-${name}-corner`,
+        sheet: CLASSIC_SHEET,
+        region: [41, 32, 15, 15],
+        tint,
+        shine: [59, 32, 15, 15],
+      },
       { name: `frame-${name}-fill`, sheet: CLASSIC_SHEET, region: [13, 13, 1, 1], tint },
       ...BUTTON_STATES.map(
         (state, index): SkinIcon => ({
@@ -124,6 +132,20 @@ const describeDialog = ({ name, color, emblem }: Dialog): PanelArt => ({
   icons: [{ name: `frame-dialog-${name}-emblem`, sheet: `dialog_icons_${emblem}` }],
 });
 
+const describeIlluminaButton = (name: string, palette: string, button: 'close' | 'menu'): readonly SkinIcon[] =>
+  BUTTON_STATES.map((state, index) => ({
+    name: `frame-${name}-${button}${state}`,
+    sheet: `illumina_${palette}_button_frame_${button}_png`,
+    region: [ILLUMINA_BUTTONS[index] ?? 0, 0, 20, 20],
+  }));
+
+const describeBanner = (name: string): readonly SkinIcon[] =>
+  ['left', 'right'].map((side) => ({
+    name: `frame-${name}-banner-${side}`,
+    sheet:
+      name === 'wired' ? `illumina_wired_bg_${side}` : `wired_styles_${name.replace('wired-', '')}_illumina_bg_${side}`,
+  }));
+
 const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt => ({
   fileName: `frame-${name}.css`,
   bundle: WINDOW_BUNDLE,
@@ -135,14 +157,20 @@ const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt 
       slices: [4, 4, 7],
     },
   ],
-  icons: BUTTON_STATES.map((state, index) => ({
-    name: `frame-${name}-close${state}`,
-    sheet: `illumina_${palette}_button_frame_close_png`,
-    region: [ILLUMINA_CLOSE[index] ?? 0, 0, 20, 20],
-  })),
+  icons: [
+    ...describeIlluminaButton(name, palette, 'close'),
+    ...(name.startsWith('wired') ? [...describeIlluminaButton(name, palette, 'menu'), ...describeBanner(name)] : []),
+  ],
 });
 
+const CORNER_ART: PanelArt = {
+  fileName: 'corner.css',
+  bundle: WINDOW_BUNDLE,
+  icons: [{ name: 'corner', sheet: 'habbo_skin_ubuntu_png', region: [120, 100, 20, 20] }],
+};
+
 export const FRAME_ART: readonly PanelArt[] = [
+  CORNER_ART,
   ...CLASSIC_FRAMES.map(describeClassic),
   ...Object.entries(DEFAULT_COLORS).map(describeDefault),
   ...DIALOGS.map(describeDialog),
