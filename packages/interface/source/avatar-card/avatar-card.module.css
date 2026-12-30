@@ -1,8 +1,9 @@
 @layer components {
   .name {
     display: flex;
-    gap: 0.8125rem;
-    margin-inline-start: -0.125rem;
+    gap: 0.75rem;
+    margin: 0 0 -0.0625rem -0.125rem;
+    padding-block-start: 0.0625rem;
     text-align: start;
     overflow-wrap: anywhere;
 
@@ -12,46 +13,35 @@
     }
 
     &:hover {
-      color: #91c9ff;
+      color: var(--color-link-hovered);
     }
   }
 
   .home {
-    flex: none;
-    inline-size: 0.6875rem;
+    display: grid;
     block-size: 0.625rem;
-    background: currentcolor;
-    clip-path: polygon(
-      50% 0,
-      100% 55%,
-      85% 55%,
-      85% 100%,
-      62% 100%,
-      62% 65%,
-      38% 65%,
-      38% 100%,
-      15% 100%,
-      15% 55%,
-      0 55%
-    );
   }
 
   .looks {
     display: flex;
-    gap: 0.25rem;
-    padding-block-end: 0.125rem;
+    gap: 0.3125rem;
   }
 
   .portrait {
     display: grid;
+    flex: none;
     place-items: center;
-    inline-size: 4.1875rem;
+    inline-size: 5rem;
     box-sizing: border-box;
     block-size: 8.125rem;
-    padding: 0 0.4375rem 0.4375rem 0;
-    border: 0.0625rem solid #181818;
-    border-radius: var(--radius-field);
-    background: var(--color-selection-well);
+    margin-block-end: 0.125rem;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-avatar-well);
+
+    & > span {
+      place-items: center;
+      block-size: 100%;
+    }
 
     &:focus-visible {
       outline-offset: -0.125rem;
@@ -60,7 +50,8 @@
 
   .badges {
     --badge-columns: 2;
-    --badge-note-inset: 0 calc(100% + 6.25rem) auto auto;
+
+    padding-block-start: 0.0625rem;
   }
 
   .group {
@@ -70,12 +61,13 @@
   .motto {
     margin: 0;
     box-sizing: border-box;
-    display: grid;
     min-block-size: 1.625rem;
-    padding: 0.0625rem 0.3125rem 0.0625rem 1.375rem;
-    border: 0.0625rem solid var(--color-selection-edge, #181818);
+    padding: 0.1875rem 0.625rem 0.125rem 1.375rem;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-avatar-well);
     border-radius: var(--radius-field);
-    background: var(--color-selection-well);
+    background: var(--motto-fill, none);
+    line-height: 0.625rem;
     overflow-wrap: anywhere;
   }
 
@@ -97,6 +89,7 @@
     & > button {
       display: block;
       min-block-size: 0.9375rem;
+      line-height: inherit;
 
       @media (pointer: coarse) {
         inline-size: 100%;
@@ -112,37 +105,45 @@
     }
   }
 
-  .length {
-    padding-inline-end: 0.25rem;
-    color: var(--color-selection-hint);
-    font-weight: bold;
-  }
-
   .ownMotto {
-    position: relative;
-    display: flex;
-    align-items: center;
-    border: 0.0625rem solid var(--color-selection-edge, #181818);
-    border-radius: var(--radius-field);
-    background: var(--color-selection-well);
+    --color-field-hovered: transparent;
 
-    & > input {
-      padding: 0 0.25rem 0.625rem 1.375rem;
+    position: relative;
+    display: grid;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-avatar-well);
+    border-radius: var(--radius-field);
+    background: var(--motto-fill, none);
+
+    & > textarea {
+      min-block-size: 1.5rem;
+      padding: 0.1875rem 0.625rem 0.125rem 1.375rem;
       border: 0;
       outline: none;
       background: none;
+      font: inherit;
+      line-height: 0.625rem;
+      field-sizing: content;
+      overflow: hidden;
 
       @media (pointer: coarse) {
-        padding-block: 0.25rem;
+        min-block-size: var(--size-control);
+        padding-block: 0.8125rem;
+        font-size: 1rem;
+        line-height: 1.125rem;
+      }
+
+      &::placeholder {
+        color: var(--color-selection-hint);
       }
     }
 
-    &:has(> input:focus-visible) {
-      outline: 0.125rem solid var(--color-focus);
+    &[data-unsent] > textarea {
+      color: var(--color-selection-hint);
     }
 
-    &:not(:focus-within) > .length {
-      display: none;
+    &:has(> textarea:focus-visible) {
+      outline: 0.125rem solid var(--color-focus);
     }
   }
 

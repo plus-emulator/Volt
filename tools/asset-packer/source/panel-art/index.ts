@@ -1,5 +1,4 @@
 export { ALERT_ART } from './alert.ts';
-export { AVATAR_MENU_ART } from './avatar-menu.ts';
 export { CAMERA_ART } from './camera.ts';
 export { CLOTHES_EDITOR_ART } from './clothes-editor.ts';
 export { CLOTHES_ART } from './clothes.ts';
@@ -24,6 +23,7 @@ export { PEOPLE_ART } from './people.ts';
 export { POLLS_ART } from './polls.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART } from './progress.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
+export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export { SIGNS_ART } from './signs.ts';
 export { STAFF_ART } from './staff.ts';
 export { WIRED_ART } from './wired.ts';

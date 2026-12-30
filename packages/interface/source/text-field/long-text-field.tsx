@@ -1,3 +1,4 @@
+import { isComposing } from '../is-composing.ts';
 import styles from './text-field.module.css';
 
 interface LongTextFieldProps {
@@ -6,6 +7,7 @@ interface LongTextFieldProps {
   readonly longestText: number;
   readonly hint?: string;
   readonly onInput: (text: string) => void;
+  readonly onFinish?: () => void;
 }
 
 export const LongTextField = (props: LongTextFieldProps) => (
@@ -17,5 +19,11 @@ export const LongTextField = (props: LongTextFieldProps) => (
     value={props.text}
     maxlength={props.longestText}
     onInput={(event) => props.onInput(event.currentTarget.value)}
+    onKeyDown={(event) => {
+      if (event.key !== 'Enter' || isComposing(event) || !props.onFinish) return;
+      event.preventDefault();
+      props.onFinish();
+      event.currentTarget.blur();
+    }}
   />
 );

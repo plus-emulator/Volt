@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlayerSheetButtonsProps {
   readonly people: PeopleControls;
@@ -14,6 +15,7 @@ interface PlayerSheetButtonsProps {
 
 export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
   const { avatar, chatField, friends, player, profile, room, trade } = props.people;
+  const readText = useWindowTexts();
   const respectsLeft = followSource(player, ({ details }) => details?.respectsLeft ?? 0);
   const canTrade = followSource(room, (source) => findAvatarPermissions(source, props.target).canTrade);
   const whisper = (): void => {
@@ -28,25 +30,25 @@ export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
         title={
           <>
             <ArtIcon name="friend-ask-for-friend" title="" />
-            Ask to be a Friend
+            {readText('infostand.button.friend')}
           </>
         }
         controls={friends}
       />
       <PushButton onPress={whisper}>
         <ArtIcon name="friend-start-chat" title="" />
-        Whisper
+        {readText('infostand.button.whisper')}
       </PushButton>
       <Show when={canTrade()}>
         <PushButton onPress={() => trade.commands.start(props.target.roomIndex)}>
           <ArtIcon name="follow" title="" />
-          Trade
+          {readText('infostand.button.trade')}
         </PushButton>
       </Show>
       <Show when={respectsLeft() > 0}>
         <PushButton onPress={() => avatar.respect(props.target.accountId)}>
           <ArtIcon name="favourite-chosen" title="" />
-          Give respect ({respectsLeft()})
+          {readText('infostand.button.respect', { count: respectsLeft() })}
         </PushButton>
       </Show>
       <PushButton onPress={() => profile.open(props.target.accountId)}>

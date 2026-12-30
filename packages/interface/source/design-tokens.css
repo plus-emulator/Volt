@@ -136,6 +136,10 @@
     --font-size-phone: 0.8125rem;
     --font-size-phone-title: 0.9375rem;
     --font-size-phone-name: 1.0625rem;
+    --pixel-corners:
+      calc(100% - 0.625rem) 100%, calc(100% - 0.375rem) calc(100% - 0.125rem),
+      calc(100% - 0.25rem) calc(100% - 0.25rem), calc(100% - 0.125rem) calc(100% - 0.375rem), 100% calc(100% - 0.625rem);
+    --art-note: var(--art-field);
     --font-card: var(--font-size-body) var(--font-interface);
 
     @media (pointer: coarse) {

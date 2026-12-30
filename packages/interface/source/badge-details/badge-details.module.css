@@ -3,41 +3,45 @@
     display: grid;
     gap: 0.1875rem;
     overflow-wrap: anywhere;
+
+    & > * {
+      padding: 0.125rem 0.125rem 0.0625rem 0.1875rem;
+    }
   }
 
   .owners {
-    color: var(--color-placeholder);
+    color: #555;
   }
 
   .rarity {
-    justify-self: start;
-    padding: 0.0625rem 0.375rem;
-    border-radius: var(--radius-inner);
-    background: var(--rarity-color, var(--color-placeholder));
-    color: var(--color-text-on-backdrop);
+    --layer: linear-gradient(var(--rarity-color, #777) 0 0);
 
-    &::first-letter {
-      text-transform: uppercase;
-    }
+    justify-self: start;
+    padding: 0.25rem 0.4375rem 0.1875rem;
+    background-image: var(--layer), var(--layer), var(--layer), var(--layer), var(--layer);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: var(--pixel-corners);
+    color: #fff;
 
     &[data-rarity="rare"] {
-      --rarity-color: #2f6d2b;
+      --rarity-color: #56a152;
     }
 
     &[data-rarity="epic"] {
-      --rarity-color: #1f5f97;
+      --rarity-color: #5194cc;
     }
 
     &[data-rarity="mythical"] {
-      --rarity-color: #7a3c8b;
+      --rarity-color: #a564b5;
     }
 
     &[data-rarity="legendary"] {
-      --rarity-color: #a8231a;
+      --rarity-color: #c02a20;
     }
 
     &[data-rarity="unique"] {
-      --rarity-color: #7d5a00;
+      --rarity-color: #cc9200;
     }
   }
 

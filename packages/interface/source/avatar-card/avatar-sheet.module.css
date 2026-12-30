@@ -1,7 +1,7 @@
 @layer components {
   .sheet {
-    --color-selection-well: var(--color-well);
-    --color-selection-edge: var(--color-well);
+    --art-avatar-well: none;
+    --motto-fill: var(--color-well);
 
     display: grid;
     gap: 0.625rem;

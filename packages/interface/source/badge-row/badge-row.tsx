@@ -34,20 +34,18 @@ export const BadgeRow = (props: BadgeRowProps) => {
                 onBlur={() => setDescribedBadge(undefined)}
               >
                 <img src={props.controls.locateBadge(badge().code)} alt="" decoding="async" />
+                <Loading>
+                  <Show when={describedBadge()?.code === badge().code}>
+                    <span class={styles['note']} role="tooltip">
+                      <BadgeDetails badge={badge()} controls={props.controls} />
+                    </span>
+                  </Show>
+                </Loading>
               </button>
             )}
           </Show>
         )}
       </For>
-      <Loading>
-        <Show when={describedBadge()}>
-          {(badge) => (
-            <span class={styles['note']} role="tooltip">
-              <BadgeDetails badge={badge()} controls={props.controls} />
-            </span>
-          )}
-        </Show>
-      </Loading>
     </div>
   );
 };

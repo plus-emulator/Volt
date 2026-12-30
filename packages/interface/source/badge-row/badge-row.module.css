@@ -16,28 +16,38 @@
     background: var(--badge-backdrop, none);
     cursor: default;
 
+    @media (width >= 48rem) and (height >= 36rem) {
+      position: relative;
+    }
+
     &:is(button):hover {
       background: var(--color-field-hovered);
     }
   }
 
   .note {
-    --color-placeholder: #5a6066;
-
     position: absolute;
-    inset: var(--badge-note-inset, calc(100% + 0.25rem) auto auto 0);
+    inset: calc(100% + 0.25rem) auto auto 0;
     z-index: 1;
     box-sizing: border-box;
-    inline-size: min(11rem, 100vi - 13rem);
-    padding: 0.5rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-speech);
-    color: var(--color-text-on-bubble);
+    inline-size: min(16.4375rem, 100%);
+    padding: 0.3125rem 0.4375rem;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-note);
+    color: #010101;
+    font: var(--font-card);
+    line-height: 0.625rem;
+    text-align: start;
     pointer-events: none;
 
-    @media (height < 36rem) {
-      inset: calc(100% + 0.25rem) auto auto 0;
+    @media (pointer: coarse) {
+      line-height: 1.2;
+    }
+
+    @media (width >= 48rem) and (height >= 36rem) {
+      inline-size: 16.4375rem;
+      inset: 50% 100% auto auto;
+      translate: 0 round(down, -50%, 1px);
     }
   }
 }

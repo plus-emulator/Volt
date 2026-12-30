@@ -6,6 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { AvatarCardProps } from './avatar-card.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
 import styles from './avatar-sheet.module.css';
@@ -18,6 +19,7 @@ interface AvatarSheetProps extends AvatarCardProps {
 }
 
 export const AvatarSheet = (props: AvatarSheetProps) => {
+  const readText = useWindowTexts();
   loadPanelArt('friends');
   const { avatar, badges, contributions, groups, player, profile } = props.people;
   return (
@@ -44,7 +46,9 @@ export const AvatarSheet = (props: AvatarSheetProps) => {
                 </Show>
               </BadgeRow>
             </div>
-            <span class={styles['score']}>Achievement score: {props.target.achievementScore}</span>
+            <span class={styles['score']}>
+              {readText('infostand.text.achievement_score')} {props.target.achievementScore}
+            </span>
           </div>
         </div>
         <Show when={props.isChangingName}>

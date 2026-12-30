@@ -57,7 +57,7 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
       onMove(point);
       if (point && !hasAppeared) appear();
     });
-  loadPanelArt('avatar-menu');
+  loadPanelArt('selected-avatar');
   return (
     <FollowingFrame follow={follow} place={placeAroundAvatar} isClearOfCards>
       <nav

@@ -1,12 +1,15 @@
 import type { Avatar } from '@volt/world';
 import { Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
@@ -20,18 +23,31 @@ export interface AvatarCardProps {
   readonly onClose: () => void;
 }
 
+const CardTitle = (props: { readonly name: string; readonly onPress: () => void }) => {
+  const readText = useWindowTexts();
+  return (
+    <button
+      class={styles['name']}
+      type="button"
+      title={readText('infostand.profile.link.tooltip')}
+      onClick={() => props.onPress()}
+    >
+      <span class={styles['home']}>
+        <ArtIcon name="avatar-home" title="" />
+      </span>
+      {props.name}
+    </button>
+  );
+};
+
 export const AvatarCard = (props: AvatarCardProps) => {
   const { avatar, badges, contributions, groups, profile } = props.people;
   const openProfile = (): void => profile.open(props.target.accountId);
+  loadPanelArt('selected-avatar');
   return (
     <SelectionCard
       label="Selected avatar"
-      title={
-        <button class={styles['name']} type="button" title="Click to view profile" onClick={openProfile}>
-          <span class={styles['home']} />
-          {props.target.name}
-        </button>
-      }
+      title={<CardTitle name={props.target.name} onPress={openProfile} />}
       onClose={props.onClose}
     >
       <div class={styles['looks']}>
@@ -54,7 +70,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       <Show when={props.isChangingName}>
         <ChangeName avatar={avatar} player={props.people.player} />
       </Show>
-      <AvatarFacts avatar={props.target} isOwnAvatar={props.isOwnAvatar} announcements={props.people.announcements} />
+      <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
       <div class={styles['relationships']}>
         <RelationshipList accountId={props.target.accountId} controls={profile} />
       </div>

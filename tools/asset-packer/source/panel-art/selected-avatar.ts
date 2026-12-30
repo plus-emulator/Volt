@@ -4,9 +4,10 @@ import type { PanelArt } from './panel-art.ts';
 const BUBBLE_SHEET = 'habbo_skin_ubuntu_png';
 const ICON_SHEET = 'habbo_icons_png';
 const BUBBLE_BROWN: SkinTint = { color: [0x6e, 0x6b, 0x67], rows: Number.POSITIVE_INFINITY };
+const WELL_GRAY: SkinTint = { color: [0x66, 0x66, 0x66], rows: Number.POSITIVE_INFINITY };
 
-export const AVATAR_MENU_ART: PanelArt = {
-  fileName: 'avatar-menu.css',
+export const SELECTED_AVATAR_ART: PanelArt = {
+  fileName: 'selected-avatar.css',
   bundle: 'habbo-window-manager-com.hab',
   parts: [
     {
@@ -16,8 +17,16 @@ export const AVATAR_MENU_ART: PanelArt = {
       slices: [5, 5, 6, 5],
       tint: BUBBLE_BROWN,
     },
+    {
+      name: 'avatar-well',
+      sheet: 'habbo_blue_skin_png',
+      region: [0, 29, 18, 18],
+      slices: [6],
+      tint: WELL_GRAY,
+    },
   ],
   icons: [
+    { name: 'avatar-home', bundle: 'habbo-room-ui-com.hab', sheet: 'icon_home' },
     { name: 'avatar-menu-pointer', sheet: BUBBLE_SHEET, region: [10, 230, 13, 9], tint: BUBBLE_BROWN },
     { name: 'avatar-menu-fold', sheet: ICON_SHEET, region: [54, 6, 10, 5] },
     { name: 'avatar-menu-club', sheet: ICON_SHEET, region: [0, 16, 15, 15] },

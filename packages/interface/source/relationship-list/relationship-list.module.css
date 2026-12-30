@@ -9,18 +9,23 @@
 
   .relationship {
     display: flex;
-    align-items: center;
+    align-items: start;
     gap: 0.25rem;
     min-inline-size: 0;
+    min-block-size: 1rem;
     white-space: nowrap;
+    overflow: hidden;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);
     }
   }
 
+  .relationship > :not(:first-child) {
+    margin-block-start: 0.0625rem;
+  }
+
   .friend {
-    align-self: stretch;
     min-inline-size: 0;
     font-weight: bold;
     text-decoration: underline;

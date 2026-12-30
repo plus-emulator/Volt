@@ -44,14 +44,18 @@
     --color-field-hovered: #666;
     --color-placeholder: #cfcfcf;
     --color-text-on-field: #fff;
+    --layer: linear-gradient(var(--color-selection) 0 0);
 
     display: grid;
     gap: 0.1875rem;
     box-sizing: border-box;
     inline-size: 11.875rem;
     padding: 0.625rem;
-    border-radius: var(--radius-field);
-    background: var(--color-selection);
+    color: var(--color-text-on-field);
+    background-image: var(--layer), var(--layer), var(--layer), var(--layer), var(--layer);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: var(--pixel-corners);
     font: var(--font-card);
 
     @media (height < 36rem) {
@@ -93,7 +97,7 @@
     flex: none;
     inline-size: 0.9375rem;
     block-size: 0.9375rem;
-    margin: -0.25rem -0.25rem 0 0;
+    margin: -0.25rem -0.1875rem 0 0;
     font: 1rem / 0.9375rem var(--font-interface);
 
     &::after {
@@ -131,7 +135,7 @@
     & .close {
       position: absolute;
       inset-block-start: 0.375rem;
-      inset-inline-end: 0.375rem;
+      inset-inline-end: 0.4375rem;
       margin: 0;
     }
   }
