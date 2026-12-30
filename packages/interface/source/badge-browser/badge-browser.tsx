@@ -1,3 +1,4 @@
+import { wearBadge } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { OwnedBrowser } from '../inventory-panel/owned-browser.tsx';
@@ -53,7 +54,8 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               describe={describer()}
               locateBadge={props.controls.locateBadge}
               notice={owned() ? 'No badges found.' : 'Loading your badges…'}
-              onChoose={setChosenCode}
+              onSelect={setChosenCode}
+              onChoose={(badge) => props.controls.wear(wearBadge(slots(), badge))}
             />
           </Loading>
         </div>

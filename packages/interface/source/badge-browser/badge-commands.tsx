@@ -24,7 +24,7 @@ export const BadgeCommands = (props: BadgeCommandsProps) => {
           when={slot() !== -1}
           fallback={
             <PushButton isDisabled={isFull()} onPress={() => props.controls.wear(wearBadge(props.slots, props.badge))}>
-              {isFull() ? 'Clear a badge first' : 'Wear badge'}
+              Wear badge
             </PushButton>
           }
         >

@@ -16,7 +16,8 @@ interface BadgeGridProps {
   readonly describe: BadgeDescriber;
   readonly locateBadge: (code: string) => string;
   readonly notice: string;
-  readonly onChoose: (code: string) => void;
+  readonly onSelect: (code: string) => void;
+  readonly onChoose: (badge: Badge) => void;
 }
 
 export const BadgeGrid = (props: BadgeGridProps) => {
@@ -34,9 +35,10 @@ export const BadgeGrid = (props: BadgeGridProps) => {
             isNew={newIds().has(badge().code)}
             isSelected={badge().code === props.chosenCode}
             onSelect={() => {
-              props.onChoose(badge().code);
+              props.onSelect(badge().code);
               markSeen([badge().code]);
             }}
+            onChoose={() => props.onChoose(badge())}
           />
         )}
       </VirtualGrid>
