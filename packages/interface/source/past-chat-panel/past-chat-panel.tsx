@@ -23,7 +23,9 @@ const CLOCK_FORMAT = new Intl.DateTimeFormat('en-GB', {
 });
 
 const PastRoomLine = (props: { readonly entry: PastLine }) => (
-  <p class={styles['room']} data-room-change>{'name' in props.entry ? props.entry.name : ''}</p>
+  <p class={styles['room']} data-room-change>
+    {'name' in props.entry ? props.entry.name : ''}
+  </p>
 );
 
 export const PastChatPanel = (props: PastChatPanelProps) => {
