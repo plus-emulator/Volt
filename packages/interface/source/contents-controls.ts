@@ -34,9 +34,7 @@ export interface ContentsControls {
   readonly openGift: (furnitureId: number, senderName: string) => void;
   readonly giveBack: (recipientName: string) => void;
   readonly consumeFurniture: (furnitureId: number) => void;
-  readonly isGarmentBox: (furnitureId: number) => boolean;
   readonly loadFigureRules: () => Promise<string>;
-  readonly openClub: () => void;
   readonly unpackPet: (furnitureId: number, name: string) => void;
   readonly answerFriendLock: (lock: FriendLockContent, isConfirmed: boolean) => void;
   readonly releaseMysteryBox: () => void;

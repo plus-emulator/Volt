@@ -10,6 +10,8 @@ export interface WearChecks {
   readonly isClubLocked: () => boolean;
 }
 
+const CLUB_CENTER_LINK = 'habboUI/open/hccenter';
+
 const followWearChecks = (
   player: Player,
   loadFigureRules: ContentsControls['loadFigureRules'],
@@ -47,7 +49,7 @@ export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin)
         return mannequin().name;
       },
       checks,
-      onJoinClub: contents.openClub,
+      onJoinClub: () => props.controls.announcements.links.follow(CLUB_CENTER_LINK),
       onWear: wear,
       onClose: props.onClose,
     },

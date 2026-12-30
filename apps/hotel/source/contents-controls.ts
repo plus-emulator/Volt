@@ -46,8 +46,6 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     },
     consumeFurniture: user.consume,
     loadFigureRules: figure.loadFigureRules,
-    openClub: () => openPanel('club'),
-    isGarmentBox: (furnitureId) => scene.findFurnitureArt({ kind: 'floor', id: furnitureId })?.isGarmentBox === true,
     unpackPet: contents.unpackPet,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
