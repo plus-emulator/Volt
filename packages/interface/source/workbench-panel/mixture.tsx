@@ -1,4 +1,5 @@
 import type { WorkbenchContent } from '@volt/world';
+import { Show } from 'solid-js';
 import type { WorkbenchControls } from '../contents-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -40,18 +41,20 @@ export const Mixture = (props: MixtureProps) => {
         onSelect={props.onRemove}
       />
       <p>{describeMixture(readText, props.workbench.mixture)}</p>
-      <PushButton
-        isMainAction
-        isDisabled={!props.isOwn || !isComplete()}
-        onPress={() =>
-          props.controls.craftMixture(
-            props.workbench.furnitureId,
-            props.mixture.map(({ id }) => id),
-          )
-        }
-      >
-        {captionCraft(readText, props.isOwn, isComplete())}
-      </PushButton>
+      <Show when={!props.workbench.isCrafting && !props.workbench.outcome}>
+        <PushButton
+          isMainAction
+          isDisabled={!props.isOwn || !isComplete()}
+          onPress={() =>
+            props.controls.craftMixture(
+              props.workbench.furnitureId,
+              props.mixture.map(({ id }) => id),
+            )
+          }
+        >
+          {captionCraft(readText, props.isOwn, isComplete())}
+        </PushButton>
+      </Show>
     </>
   );
 };

@@ -54,7 +54,10 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   recipeDescribed: (contents, { ingredients }) => updateWorkbench(contents, { recipe: ingredients }),
   recipesCounted: (contents, mixture) => updateWorkbench(contents, { mixture }),
   craftingFinished: (contents, { isSuccessful, product }) =>
-    updateWorkbench(contents, { outcome: { madeClassName: isSuccessful ? product.className : undefined } }),
+    updateWorkbench(contents, {
+      outcome: { madeClassName: isSuccessful ? product.className : undefined },
+      isCrafting: false,
+    }),
   petPackageOpened: (contents, { furnitureId }) =>
     contents.show({ kind: 'petPackage', furnitureId, refusal: undefined }),
   petPackageAnswered: (contents, { furnitureId, ...answer }) => {

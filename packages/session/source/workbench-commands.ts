@@ -34,10 +34,17 @@ export class WorkbenchCommands {
   };
 
   readonly craft = (furnitureId: number, recipeCode: string): void => {
-    this.#send(encodeCraft({ furnitureId, recipeCode }));
+    if (this.#startCrafting(furnitureId)) this.#send(encodeCraft({ furnitureId, recipeCode }));
   };
 
   readonly craftMixture = (furnitureId: number, ingredientIds: readonly number[]): void => {
-    this.#send(encodeCraftMixture({ furnitureId, ingredientIds }));
+    if (this.#startCrafting(furnitureId)) this.#send(encodeCraftMixture({ furnitureId, ingredientIds }));
   };
+
+  #startCrafting(furnitureId: number): boolean {
+    const { shown } = this.#contents;
+    if (shown?.kind !== 'workbench' || shown.furnitureId !== furnitureId || shown.isCrafting) return false;
+    this.#contents.show({ ...shown, outcome: undefined, isCrafting: true });
+    return true;
+  }
 }

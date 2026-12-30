@@ -16,6 +16,7 @@ export interface WorkbenchContent {
   readonly recipe: readonly Ingredient[] | undefined;
   readonly mixture: { readonly isComplete: boolean; readonly otherRecipeCount: number } | undefined;
   readonly outcome: { readonly madeClassName: string | undefined } | undefined;
+  readonly isCrafting: boolean;
 }
 
 export const EMPTY_WORKBENCH: Omit<WorkbenchContent, 'furnitureId'> = {
@@ -25,4 +26,5 @@ export const EMPTY_WORKBENCH: Omit<WorkbenchContent, 'furnitureId'> = {
   recipe: undefined,
   mixture: undefined,
   outcome: undefined,
+  isCrafting: false,
 };

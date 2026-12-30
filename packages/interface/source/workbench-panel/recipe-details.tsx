@@ -26,19 +26,21 @@ export const RecipeDetails = (props: RecipeDetailsProps) => {
   return (
     <Show when={props.workbench.recipe} fallback={<p>{readText('crafting.info.working')}</p>}>
       <MaterialGrid title="This recipe needs" materials={listNeeded()} />
-      <PushButton
-        isMainAction
-        isDisabled={!props.isOwn || !hasEverything()}
-        onPress={() => props.controls.craft(props.workbench.furnitureId, props.recipeCode)}
-      >
-        {readText(
-          props.isOwn
-            ? hasEverything()
-              ? 'crafting.btn.craft'
-              : 'crafting.status.recipe.incomplete'
-            : 'crafting.btn.notowner',
-        )}
-      </PushButton>
+      <Show when={!props.workbench.isCrafting && !props.workbench.outcome}>
+        <PushButton
+          isMainAction
+          isDisabled={!props.isOwn || !hasEverything()}
+          onPress={() => props.controls.craft(props.workbench.furnitureId, props.recipeCode)}
+        >
+          {readText(
+            props.isOwn
+              ? hasEverything()
+                ? 'crafting.btn.craft'
+                : 'crafting.status.recipe.incomplete'
+              : 'crafting.btn.notowner',
+          )}
+        </PushButton>
+      </Show>
     </Show>
   );
 };
