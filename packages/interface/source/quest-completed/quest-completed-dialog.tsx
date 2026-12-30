@@ -36,7 +36,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
           })}
           frame="light"
           rules={DIALOG_RULES}
-          onClose={props.controls.progress.dismissFinishedQuest}
+          onClose={props.controls.commands.startNextQuest}
         >
           <div class={styles['dialog']}>
             <QuestCompletedBand
