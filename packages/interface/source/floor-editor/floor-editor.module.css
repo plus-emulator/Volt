@@ -273,8 +273,12 @@
       inline-size: auto;
     }
 
+    .footer {
+      flex-wrap: wrap;
+    }
+
     .footer > button {
-      flex: 1;
+      flex: 1 1 40%;
       min-inline-size: 0;
     }
   }
