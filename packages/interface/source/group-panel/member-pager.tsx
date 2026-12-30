@@ -3,7 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface MemberPagerProps {
   readonly page: MemberPage;

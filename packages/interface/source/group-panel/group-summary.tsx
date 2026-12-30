@@ -6,7 +6,7 @@ import { GroupOverview } from './group-overview.tsx';
 import type { GroupPanelPage } from './group-panel-page.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
-import { followGroupWords } from './group-words.ts';
+import { followGroupWords } from '../group-words/group-words.ts';
 import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {

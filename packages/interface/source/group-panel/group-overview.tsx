@@ -4,7 +4,7 @@ import { GroupCard } from './group-card.tsx';
 import { GroupFooter } from './group-footer.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface GroupOverviewProps extends GroupPanelProps {
   readonly word: GroupWord;

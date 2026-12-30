@@ -9,7 +9,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 const ROW_HEIGHT = 54;
 const LONGEST_NAME = 25;

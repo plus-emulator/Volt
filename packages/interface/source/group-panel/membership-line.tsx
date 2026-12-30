@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface MembershipLineProps {
   readonly details: GroupDetails;

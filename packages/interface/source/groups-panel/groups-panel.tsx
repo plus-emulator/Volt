@@ -1,15 +1,17 @@
-import type { GroupListName, GroupOrder, GroupSearch } from '@volt/world';
+import type { GroupListName, GroupSearch } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
+import { followGroupWords } from '../group-words/group-words.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import { GROUP_LISTS } from './group-lists.ts';
+import { GroupListHeader } from './group-list-header.tsx';
+import { readListWords } from './group-lists.ts';
 import { GroupNavigation } from './group-navigation.tsx';
 import { GroupResults } from './group-results.tsx';
-import { GroupSearchBar } from './group-search-bar.tsx';
 import styles from './groups-panel.module.css';
+import { InvitationSettings } from './invitation-settings.tsx';
 
 interface GroupsPanelProps {
   readonly controls: GroupControls;
@@ -20,16 +22,17 @@ interface GroupsPanelProps {
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
   const { commands, groups } = props.controls;
+  const word = followGroupWords(props.controls);
   const [list, setList] = createSignal<GroupListName>(groups.invitationCount > 0 ? 'invitations' : 'joined');
-  const [order, setOrder] = createSignal<GroupOrder>('name');
   const [query, setQuery] = createSignal('');
+  const [isSetting, setIsSetting] = createSignal(false);
   const page = followSource(groups, (source) => source.page);
   const shownPage = () => (page()?.list === list() ? page() : undefined);
-
+  const listWords = () => readListWords(word, list());
   const describeSearch = (pageNumber: number): GroupSearch => ({
     list: list(),
     query: query(),
-    order: GROUP_LISTS[list()].hasOrder ? order() : 'name',
+    order: 'name',
     pageNumber,
   });
 
@@ -37,32 +40,29 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
   onCleanup(groups.closePage);
 
   return (
-    <Panel title="Groups" onClose={props.onClose}>
-      <div class={styles['groups']}>
-        <header class={styles['header']}>
-          <strong class={styles['title']}>{GROUP_LISTS[list()].title}</strong>
-          <span>{GROUP_LISTS[list()].description}</span>
-        </header>
-        <GroupNavigation chosen={list()} controls={props.controls} onChoose={setList} />
-        <div class={styles['results']}>
-          <GroupSearchBar
-            hasOrder={GROUP_LISTS[list()].hasOrder}
-            order={order()}
-            onOrder={setOrder}
-            onSearch={setQuery}
+    <>
+      <Panel title={word('groups.title', 'Groups')} onClose={props.onClose}>
+        <div class={styles['groups']}>
+          <GroupListHeader
+            title={listWords().title}
+            summary={listWords().summary}
+            settingsTitle={word('groups.settings.title', 'Group invitation settings')}
+            onOpenSettings={() => setIsSetting(true)}
           />
-          <Show when={shownPage()} fallback={<p>Loading groups…</p>}>
-            {(shown) => (
-              <GroupResults
-                page={shown()}
-                controls={props.controls}
-                onEnterRoom={props.onEnterRoom}
-                onTurn={(pageNumber) => commands.search(describeSearch(pageNumber))}
-              />
-            )}
-          </Show>
+          <GroupNavigation chosen={list()} controls={props.controls} word={word} onChoose={setList} />
+          <GroupResults
+            page={shownPage()}
+            controls={props.controls}
+            word={word}
+            onSearch={setQuery}
+            onEnterRoom={props.onEnterRoom}
+            onTurn={(pageNumber) => commands.search(describeSearch(pageNumber))}
+          />
         </div>
-      </div>
-    </Panel>
+      </Panel>
+      <Show when={isSetting()}>
+        <InvitationSettings controls={props.controls} word={word} onClose={() => setIsSetting(false)} />
+      </Show>
+    </>
   );
 };

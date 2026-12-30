@@ -4,7 +4,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import styles from './founded-window.module.css';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface FoundedWindowProps {
   readonly controls: GroupControls;

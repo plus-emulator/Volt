@@ -1,12 +1,26 @@
-import type { SkinTint } from '../skin-parts.ts';
+import type { SkinPart, SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const ICON_SHEET = { bundle: 'habbo-window-manager-com.hab', sheet: 'habbo_icons_png' };
 const ARROW_BLACK: SkinTint = { color: [0x00, 0x00, 0x00], rows: 10 };
+const REJECT_RED: SkinTint = { color: [0xd9, 0x40, 0x36], rows: Number.POSITIVE_INFINITY };
+const REJECT_BUTTON_STATES = [
+  { suffix: '', x: 32, width: 11 },
+  { suffix: '-hovered', x: 44, width: 12 },
+  { suffix: '-pressed', x: 57, width: 11 },
+] as const;
+const REJECT_BUTTON: readonly SkinPart[] = REJECT_BUTTON_STATES.map(({ suffix, width, x }) => ({
+  name: `group-reject-button${suffix}`,
+  sheet: 'habbo_blue_skin_png',
+  region: [x, 75, width, 22],
+  slices: [5],
+  tint: REJECT_RED,
+}));
 
 export const GROUPS_ART: PanelArt = {
   fileName: 'groups.css',
   bundle: 'habbo-window-manager-com.hab',
+  parts: REJECT_BUTTON,
   icons: [
     { name: 'group-list-popular', sheet: 'group_groups_trending_icon' },
     { name: 'group-list-newest', sheet: 'group_groups_new_icon' },

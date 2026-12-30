@@ -2,7 +2,7 @@ import type { GroupDetails, GroupMember, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { GuildPicture } from './guild-picture.tsx';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 import styles from './member-browser.module.css';
 
 interface MemberStandingProps {

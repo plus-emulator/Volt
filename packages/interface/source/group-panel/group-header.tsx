@@ -3,7 +3,7 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import { describeDate } from '../describe-time.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import styles from './group-header.module.css';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface GroupHeaderProps {
   readonly details: GroupDetails;

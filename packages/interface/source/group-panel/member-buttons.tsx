@@ -3,7 +3,7 @@ import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { GuildPicture } from './guild-picture.tsx';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 import { MemberStanding } from './member-standing.tsx';
 
 interface MemberActionsProps {

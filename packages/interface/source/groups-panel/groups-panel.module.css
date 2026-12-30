@@ -1,134 +1,435 @@
 @layer components {
   .groups {
-    display: grid;
-    grid-template: auto minmax(0, 1fr) / 10.5rem minmax(0, 1fr);
-    gap: 0.5rem;
-    box-sizing: border-box;
-    inline-size: 40rem;
-    max-inline-size: 100%;
-    block-size: 34rem;
-    padding: 0 0.5rem 0.5rem;
+    --groups-heading-text: #eaf4f5;
+    --groups-edge: #808080;
+    --groups-hint: #77776f;
+    --groups-list: #d6d7ce;
+    --groups-row: #fff;
+    --groups-badge: #efefe7;
+    --groups-name: #24251f;
+    --groups-note: #696a60;
+    --groups-role: #e1edf1;
+    --groups-role-text: #46565b;
+    --groups-description: #51524a;
+    --groups-line: #dedfd7;
+    --groups-metadata: #4d7545;
+    --groups-link: #267b91;
+    --groups-status: #64665a;
+    --groups-page: #626457;
+    --groups-reject: #d94036;
 
-    @media (width < 40rem) {
-      grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 44rem;
+    max-inline-size: 100%;
+    block-size: 37.625rem;
+    font-size: 0.75rem;
+
+    & > nav {
+      position: absolute;
+      inset-block-start: 6.0625rem;
+      inset-inline-start: 0.8125rem;
+      inline-size: 10.625rem;
+      block-size: 30.9375rem;
     }
   }
 
   .header {
-    display: grid;
-    grid-column: 1 / -1;
-    gap: 0.25rem;
-    margin-inline: -0.5rem;
-    padding: 0.75rem 1rem;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: 5.3125rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
     background-image: var(--icon-group-list-pattern);
-    color: #eaf4f5;
+    color: var(--groups-heading-text);
+    text-align: center;
+  }
+
+  .title,
+  .summary {
+    position: absolute;
+    inset-inline-start: 1.375rem;
+    inline-size: 41rem;
   }
 
   .title {
+    inset-block-start: 1.0625rem;
     color: var(--color-text-on-dark);
     font-size: 1rem;
+    line-height: 1.3125rem;
+  }
+
+  .summary {
+    inset-block-start: 2.6875rem;
+    line-height: 1.0625rem;
+  }
+
+  .settings {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 42.3125rem;
+    inline-size: 1.125rem;
+    block-size: 1.1875rem;
+    padding: 0;
+    background: var(--icon-group-settings) no-repeat;
   }
 
   .results {
+    position: absolute;
+    inset-block-start: 6.0625rem;
+    inset-inline-start: 12.1875rem;
+    inline-size: 31.125rem;
+    block-size: 30.9375rem;
+  }
+
+  .search {
+    position: absolute;
+    inset: 0 0 auto;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-block-size: 0;
+    align-items: start;
+    gap: 0.4375rem;
+    box-sizing: border-box;
+    block-size: 1.8125rem;
+    padding: 0.375rem 0 0 0.4375rem;
+    border: 0.0625rem solid var(--groups-edge);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.0625rem 0 var(--groups-row);
+
+    & > input {
+      flex: none;
+      inline-size: 28.375rem;
+      block-size: 1.25rem;
+      min-block-size: 0;
+      margin-block-start: -0.125rem;
+      border: none;
+      background: none;
+    }
+
+    & > input::placeholder {
+      color: var(--groups-hint);
+    }
+  }
+
+  .rejectAll {
+    --art-button: var(--art-group-reject-button);
+    --art-button-hovered: var(--art-group-reject-button-hovered);
+    --art-button-pressed: var(--art-group-reject-button-pressed);
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+
+    & > button {
+      inline-size: 6.125rem;
+      block-size: 1.8125rem;
+      background: var(--groups-reject);
+      color: var(--color-text-on-dark);
+    }
   }
 
   .rows {
-    flex: 1;
+    position: absolute;
+    inset-block-start: 2.375rem;
+    inset-inline: 0;
     display: grid;
     align-content: start;
-    gap: 0.375rem;
-    min-block-size: 0;
+    box-sizing: border-box;
+    block-size: 26.1875rem;
     margin: 0;
-    padding: 0.375rem;
-    border-radius: var(--radius-field);
-    background: var(--color-well);
+    padding: 0.4375rem;
+    border-radius: 0.1875rem;
+    background: var(--groups-list);
     overflow-y: auto;
+    scrollbar-gutter: stable;
     list-style: none;
   }
 
-  .card {
-    display: grid;
-    gap: 0.25rem;
-    padding: 0.375rem 0.5rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-inner);
-    background: var(--color-field);
+  .row {
+    position: relative;
+    inline-size: 29.625rem;
+    block-size: 7.6875rem;
+    border-radius: 0.1875rem;
+    background: var(--groups-row);
+
+    &::after {
+      position: absolute;
+      inset-block-start: 5.5625rem;
+      inset-inline-start: 0.5625rem;
+      inline-size: 28.5rem;
+      block-size: 0.0625rem;
+      background: var(--groups-line);
+      content: "";
+    }
   }
 
-  .top {
-    display: flex;
-    align-items: start;
-    gap: 0.5rem;
+  .open {
+    position: absolute;
+    inset-block-start: 0.375rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 28.625rem;
+    block-size: 3.25rem;
+    padding: 0;
+    text-align: start;
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 3.125rem;
+    block-size: 3.125rem;
+    border-radius: 0.1875rem;
+    background: var(--groups-badge);
+  }
+
+  .name,
+  .members {
+    position: absolute;
+    inset-inline-start: 3.8125rem;
+    overflow: hidden;
+    line-height: 1.125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .name {
+    inset-block-start: 0;
+    max-inline-size: 16.1875rem;
+    color: var(--groups-name);
+  }
+
+  .members {
+    inset-block-start: 1.125rem;
+    max-inline-size: 16.6875rem;
+    color: var(--groups-note);
   }
 
   .role {
-    flex: none;
-    box-sizing: border-box;
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 21.875rem;
     inline-size: 7rem;
-    margin-block-start: 0.125rem;
-    padding: 0.0625rem 0.25rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-inner);
-    background: #efefe8;
-    color: #46565b;
-    line-height: 1rem;
+    block-size: 1.25rem;
+    border-radius: 0.1875rem;
+    background: var(--groups-role);
+    color: var(--groups-role-text);
+    line-height: 1.25rem;
     text-align: center;
-
-    &[data-role="member"] {
-      background: #e3eddb;
-    }
-
-    &[data-role="administrator"] {
-      background: #e2ecf8;
-    }
-
-    &[data-role="owner"] {
-      background: #fff2cc;
-    }
-
-    &[data-role="invited"] {
-      background: #ffedd3;
-    }
   }
 
   .description {
+    position: absolute;
+    inset-block-start: 4rem;
+    inset-inline-start: 0.875rem;
+    max-inline-size: 26.875rem;
     margin: 0;
-    padding: 0 0.375rem;
-    color: var(--color-placeholder);
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-  }
-
-  .bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-    padding-block-start: 0.25rem;
-    border-block-start: 0.0625rem solid var(--color-well);
-
-    & > :last-child {
-      min-inline-size: 7.25rem;
-      margin-inline-start: auto;
-    }
+    overflow: hidden;
+    color: var(--groups-description);
+    line-height: 1.0625rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .byline {
-    color: var(--color-placeholder);
-    font-size: 0.6875rem;
+    position: absolute;
+    inset-block-start: 6rem;
+    inset-inline-start: 10.875rem;
+    max-inline-size: 10rem;
+    overflow: hidden;
+    color: var(--groups-metadata);
+    line-height: 1.1875rem;
+    white-space: nowrap;
   }
 
-  .buttons {
+  .homeRoom {
+    position: absolute;
+    inset-block-start: 5.875rem;
+    inset-inline-start: 0.625rem;
+
+    & > button {
+      min-block-size: 1.375rem;
+      padding-block-start: 0.125rem;
+      color: var(--groups-link);
+      font-weight: normal;
+      line-height: 1.1875rem;
+    }
+  }
+
+  .details {
+    position: absolute;
+    inset-block-start: 5.8125rem;
+    inset-inline-start: 21.75rem;
+
+    & > button {
+      inline-size: 7.25rem;
+      block-size: 1.5625rem;
+      min-block-size: 0;
+    }
+  }
+
+  .paging {
+    position: absolute;
+    inset-block-start: 29.125rem;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: 5.6875rem minmax(0, 1fr) 5.6875rem;
+    gap: 0.4375rem;
+    block-size: 1.875rem;
+
+    & > button {
+      block-size: 1.6875rem;
+      min-block-size: 0;
+    }
+  }
+
+  .pageNumber {
+    padding-block-start: 0.375rem;
+    color: var(--groups-page);
+    text-align: center;
+  }
+
+  .answers {
+    position: absolute;
+    inset-block-start: 5.8125rem;
+    inset-inline-start: 0.625rem;
     display: flex;
-    flex: none;
-    flex-wrap: wrap;
     gap: 0.375rem;
-    padding: 0.125rem 0.375rem;
+
+    & > button {
+      inline-size: 3.6875rem;
+      block-size: 1.5625rem;
+      min-block-size: 0;
+      padding-inline: 0;
+      font-weight: normal;
+    }
+
+    & > button + button {
+      inline-size: 3.4375rem;
+    }
+  }
+
+  .status {
+    position: absolute;
+    inset-block-start: 14.9375rem;
+    inset-inline-start: 0.625rem;
+    inline-size: 29.875rem;
+    margin: 0;
+    color: var(--groups-status);
+    text-align: center;
+  }
+
+  @media (width < 44rem) {
+    .groups {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      block-size: auto;
+      max-block-size: calc(100dvh - 8rem);
+      padding-block-end: 0.5rem;
+      overflow-y: auto;
+
+      & > nav {
+        position: relative;
+        inset: auto;
+        inline-size: auto;
+        block-size: auto;
+        margin-inline: 0.5rem;
+      }
+    }
+
+    .header,
+    .results {
+      position: relative;
+      inset: auto;
+      inline-size: auto;
+    }
+
+    .header {
+      flex: none;
+    }
+
+    .title,
+    .summary {
+      inline-size: calc(100% - 2.75rem);
+    }
+
+    .settings {
+      inset-inline: auto 0.25rem;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      block-size: auto;
+      margin-inline: 0.5rem;
+    }
+
+    .search,
+    .rejectAll,
+    .rows,
+    .status,
+    .paging {
+      position: relative;
+      inset: auto;
+    }
+
+    .search > input {
+      flex: 1;
+      inline-size: auto;
+    }
+
+    .rows {
+      block-size: auto;
+      min-block-size: 8rem;
+    }
+
+    .row {
+      inline-size: auto;
+      min-inline-size: 0;
+      overflow: hidden;
+    }
+
+    .description {
+      max-inline-size: calc(100% - 1.75rem);
+    }
+
+    .role {
+      inset-inline: auto 0.5rem;
+    }
+
+    .details {
+      inset-inline: auto 0.5rem;
+    }
+
+    .status {
+      inline-size: auto;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .settings::before {
+      position: absolute;
+      inset: -0.8125rem;
+      content: "";
+    }
+
+    .row {
+      block-size: 8.875rem;
+    }
+
+    .answers > button,
+    .details > button,
+    .paging > button {
+      block-size: var(--size-control);
+    }
+
+    .paging {
+      block-size: auto;
+    }
   }
 }

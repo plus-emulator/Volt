@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
 import { RemovalCard } from './removal-card.tsx';

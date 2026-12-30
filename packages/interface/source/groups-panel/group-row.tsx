@@ -1,15 +1,17 @@
 import type { GroupRole, ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { countMembers } from '../count-members.ts';
+import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
-import { GroupLink } from '../group-link/group-link.tsx';
-import { LinkButton } from '../link-button/link-button.tsx';
+import type { GroupWord } from '../group-words/group-words.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { GroupRowActions } from './group-row-actions.tsx';
 import styles from './groups-panel.module.css';
 
 interface GroupRowProps {
   readonly group: ListedGroup;
   readonly controls: GroupControls;
+  readonly word: GroupWord;
   readonly onEnterRoom: (roomId: number) => void;
 }
 
@@ -19,42 +21,43 @@ const ROLE_TAGS: Readonly<Partial<Record<GroupRole, string>>> = {
   owner: 'Owner',
 };
 
-const findTag = ({ invitationId, role }: ListedGroup): string | undefined =>
-  invitationId > 0 ? 'Invited' : ROLE_TAGS[role];
-
 export const GroupRow = (props: GroupRowProps) => {
   const isInvitation = () => props.group.invitationId > 0;
-  const answer = (isAccepted: boolean): void =>
-    props.controls.members.answerInvitation(props.group.invitationId, isAccepted);
+  const tag = () => (isInvitation() ? 'Invited' : ROLE_TAGS[props.group.role]);
+  const byline = () =>
+    isInvitation()
+      ? `By ${props.group.inviterName}`
+      : props.group.creationDate
+        ? `Created ${props.group.creationDate}`
+        : '';
   return (
-    <li class={styles['card']}>
-      <div class={styles['top']}>
-        <GroupLink group={props.group} note={countMembers(props.group.memberCount)} controls={props.controls} />
-        <Show when={findTag(props.group)}>
-          {(tag) => (
-            <span class={styles['role']} data-role={isInvitation() ? 'invited' : props.group.role}>
-              {tag()}
-            </span>
-          )}
-        </Show>
-      </div>
-      <Show when={props.group.description}>
-        {(description) => <p class={styles['description']}>{description()}</p>}
-      </Show>
-      <div class={styles['bottom']}>
-        <Show when={!isInvitation() && props.group.roomId > 0}>
-          <LinkButton onPress={() => props.onEnterRoom(props.group.roomId)}>Go to home room</LinkButton>
-        </Show>
-        <Show when={props.group.creationDate}>{(date) => <span class={styles['byline']}>Created {date()}</span>}</Show>
-        <Show when={isInvitation()}>
-          <span class={styles['byline']}>By {props.group.inviterName}</span>
-          <PushButton isMainAction onPress={() => answer(true)}>
-            Accept
-          </PushButton>
-          <PushButton onPress={() => answer(false)}>Reject</PushButton>
-        </Show>
-        <PushButton onPress={() => props.controls.commands.open(props.group.id)}>View group</PushButton>
-      </div>
+    <li class={styles['row']}>
+      <button
+        class={styles['open']}
+        type="button"
+        aria-label={`Group ${props.group.name}`}
+        onClick={() => props.controls.commands.open(props.group.id)}
+      >
+        <span class={styles['badge']}>
+          <GroupBadgeImage code={props.group.badge} />
+        </span>
+        <b class={styles['name']}>{props.group.name}</b>
+        <span class={styles['members']}>{countMembers(props.group.memberCount)}</span>
+      </button>
+      <Show when={tag()}>{(shown) => <span class={styles['role']}>{shown()}</span>}</Show>
+      <p class={styles['description']}>{props.group.description}</p>
+      <Show when={byline()}>{(text) => <span class={styles['byline']}>{text()}</span>}</Show>
+      <GroupRowActions
+        group={props.group}
+        controls={props.controls}
+        word={props.word}
+        onEnterRoom={props.onEnterRoom}
+      />
+      <span class={styles['details']}>
+        <PushButton onPress={() => props.controls.commands.open(props.group.id)}>
+          {props.word('groups.details', 'View group')}
+        </PushButton>
+      </span>
     </li>
   );
 };

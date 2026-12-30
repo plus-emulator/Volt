@@ -9,7 +9,7 @@ import { canOpenPage, type GroupPanelPage, PAGE_TITLES } from './group-panel-pag
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { GroupSummary } from './group-summary.tsx';
-import { followGroupWords } from './group-words.ts';
+import { followGroupWords } from '../group-words/group-words.ts';
 import { ManagePage } from './manage-page.tsx';
 import { MemberBrowser } from './member-browser.tsx';
 

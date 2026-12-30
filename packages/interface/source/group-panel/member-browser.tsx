@@ -12,7 +12,7 @@ import styles from './member-browser.module.css';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 const LONGEST_NAME = 125;
 

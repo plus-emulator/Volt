@@ -5,7 +5,7 @@ import styles from './group-footer.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import { MembershipLine } from './membership-line.tsx';
 import { RemovalCard } from './removal-card.tsx';
-import type { GroupWord } from './group-words.ts';
+import type { GroupWord } from '../group-words/group-words.ts';
 
 interface GroupFooterProps extends GroupPanelProps {
   readonly word: GroupWord;
