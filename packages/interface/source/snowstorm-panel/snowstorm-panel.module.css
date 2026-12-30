@@ -23,7 +23,7 @@
   }
 
   .ranking {
-    --leaderboard-reset-edge: #1077ac;
+    --ranking-reset-edge: #1077ac;
 
     position: relative;
     inline-size: 26.9375rem;

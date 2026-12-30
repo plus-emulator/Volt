@@ -24,6 +24,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
+| etching         | The one-pixel light or dark copy behind news text  | shadow, outline    |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
 | model           | A floor plan that a new room can start from        | layout, template   |
 | license         | The terms of a library that the client ships       | credit, legal      |
