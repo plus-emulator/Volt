@@ -17,21 +17,20 @@ export interface OwnedFurniture extends FurnitureReference, Pick<FloorFurniture,
 
 const POSTER_CATEGORY = 6;
 export const DISC_CATEGORY = 8;
+const GROUP_CATEGORY = 17;
+const SEED_CATEGORY = 19;
 
-export const findStackKey = ({
-  canStack,
-  category,
-  groupLook,
-  id,
-  kind,
-  seedRarity,
-  state,
-  typeId,
-}: OwnedFurniture): string => {
-  if (!canStack) return `${id}`;
-  const look = category === POSTER_CATEGORY || category === DISC_CATEGORY ? state : (groupLook?.id ?? seedRarity ?? '');
-  return `${kind}:${typeId}:${look}`;
+const findStackLook = ({ category, groupLook, seedRarity, state }: OwnedFurniture): string => {
+  if (category === SEED_CATEGORY) return String(seedRarity);
+  if (category === POSTER_CATEGORY) return state;
+  if (category !== GROUP_CATEGORY || !groupLook) return '';
+  return `${state}:${groupLook.id}:${groupLook.firstColor}:${groupLook.secondColor}`;
 };
+
+export const findStackKey = (owned: OwnedFurniture): string =>
+  owned.canStack || owned.category === SEED_CATEGORY
+    ? `${owned.kind}:${owned.typeId}:${findStackLook(owned)}`
+    : `${owned.id}`;
 
 interface InventoryPage {
   readonly pageNumber: number;
