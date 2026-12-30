@@ -30,6 +30,7 @@ export interface CastMember {
 }
 
 const FADED_OPACITY = 0.5;
+const FIRST_POSES_PER_UPDATE = 3;
 
 const fade = ({ position, roomIndex, sprites }: CastMember): CastMember => ({
   position,
@@ -91,9 +92,13 @@ export class AvatarCast {
 
   update(now: number): boolean {
     let hasChanged = false;
+    let firstPoseCount = 0;
     for (const actor of this.#actors.values()) {
-      if (actor.nextChangeAt > now) continue;
+      const shownSprites = actor.sprites;
+      const isFirstPose = shownSprites.length === 0;
+      if (actor.nextChangeAt > now || (isFirstPose && firstPoseCount >= FIRST_POSES_PER_UPDATE)) continue;
       actor.update(now, this.#marks);
+      if (isFirstPose && actor.sprites !== shownSprites) firstPoseCount += 1;
       hasChanged = true;
     }
     return hasChanged;
