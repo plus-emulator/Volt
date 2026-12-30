@@ -40,27 +40,34 @@ export const ChatLogWindow = (props: ChatLogWindowProps) => {
   return (
     <Panel title="Chatlog" frame="blue" rules={CHAT_LOG_RULES} onClose={close}>
       <div class={styles['log']}>
-        <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
-          {(row) => (
-            <Show
-              when={row().kind === 'room'}
-              fallback={
-                <p class={styles['line']} data-highlighted={row().line.isHighlighted ? '' : undefined}>
-                  <b>{row().line.time}</b>
-                  <span>{row().line.playerName}</span>
-                  <span>{row().line.text}</span>
-                </p>
-              }
-            >
-              <div class={styles['room']}>
-                <strong>{row().line.roomName}</strong>
-                <PushButton onPress={() => props.controls.staff.commands.inspectRoom(row().line.roomId)}>
-                  Room tool
-                </PushButton>
-              </div>
-            </Show>
-          )}
-        </VirtualGrid>
+        <Show when={props.page.lines} fallback={<p class={styles['line']}>Loading...</p>}>
+          <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
+            {(row) => (
+              <Show
+                when={row().kind === 'room'}
+                fallback={
+                  <p class={styles['line']} data-highlighted={row().line.isHighlighted ? '' : undefined}>
+                    <b>{row().line.time}</b>
+                    <button
+                      type="button"
+                      onClick={() => props.controls.staff.commands.inspectPlayer(row().line.accountId)}
+                    >
+                      {row().line.playerName}
+                    </button>
+                    <span title={row().line.text}>{row().line.text}</span>
+                  </p>
+                }
+              >
+                <div class={styles['room']}>
+                  <strong>{row().line.roomName}</strong>
+                  <PushButton onPress={() => props.controls.staff.commands.inspectRoom(row().line.roomId)}>
+                    Room tool
+                  </PushButton>
+                </div>
+              </Show>
+            )}
+          </VirtualGrid>
+        </Show>
       </div>
     </Panel>
   );
