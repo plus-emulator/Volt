@@ -2,7 +2,6 @@
   .browser {
     --report-row: #eee;
 
-    margin-inline-start: 0.3125rem;
     position: relative;
     box-sizing: border-box;
     inline-size: 35.4375rem;

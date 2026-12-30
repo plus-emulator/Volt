@@ -1,6 +1,5 @@
 @layer components {
   .sanction {
-    margin-inline-start: 0.3125rem;
     position: relative;
     inline-size: 23.1875rem;
     block-size: 16.4375rem;

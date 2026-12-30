@@ -6,7 +6,6 @@
     display: grid;
     box-sizing: border-box;
     block-size: 100%;
-    margin-inline: 0.3125rem;
     border: 0.0625rem solid var(--chat-log-edge);
     font-size: var(--font-size-tools);
   }

@@ -2,7 +2,6 @@
   .handler {
     --report-text: #a2d6ea;
 
-    margin-inline-start: 0.3125rem;
     position: relative;
     inline-size: 46.875rem;
     block-size: 100%;

@@ -1,7 +1,5 @@
 @layer components {
   .info {
-    margin-inline-start: 0.3125rem;
-
     --player-record-shade: #a2d6ea;
     --player-record-row: 0.8125rem;
 
