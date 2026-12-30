@@ -1,9 +1,10 @@
 import { AVATAR_TEXT_KEYS } from './avatar-text-keys.ts';
 import { CALENDAR_TEXT_KEYS } from './calendar-text-keys.ts';
+import { CAMERA_TEXT_KEYS } from './camera-text-keys.ts';
 import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
-import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
+import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
@@ -30,6 +31,7 @@ const SHARED_TEXT_KEYS = [
 export const WINDOW_TEXT_KEYS = [
   ...AVATAR_TEXT_KEYS,
   ...CALENDAR_TEXT_KEYS,
+  ...CAMERA_TEXT_KEYS,
   ...CHEST_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,
@@ -44,8 +46,8 @@ export const WINDOW_TEXT_KEYS = [
   ...REPORT_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,
   ...SECTION_TITLE_TEXT_KEYS,
-  ...SHARE_ROOM_TEXT_KEYS,
   ...SHARED_TEXT_KEYS,
+  ...SHARE_ROOM_TEXT_KEYS,
 ] as const;
 
 export type WindowTextKey = (typeof WINDOW_TEXT_KEYS)[number];
