@@ -121,7 +121,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onStartTrade={() => open('inventory', 'furniture')}
         onClose={() => toggle('inventory')}
       />
-      <OpenFigure controls={props.figure} opening={findOpening('figure')} onClose={() => toggle('figure')} />
+      <OpenFigure {...props} opening={findOpening('figure')} onClose={() => toggle('figure')} />
       <OpenFriends {...props} panels={panels} />
       <OpenSettings
         controls={props.preferences}
