@@ -12,11 +12,16 @@
     box-sizing: border-box;
     inline-size: 4.1875rem;
     block-size: 8.125rem;
+    margin-block-start: 0.0625rem;
     border: 0.0625rem solid #181818;
     border-radius: var(--radius-field);
     background:
-      var(--icon-bot-circuit) center / 100% 100% no-repeat,
+      var(--icon-bot-circuit) 0 0.0625rem / 4.125rem 7.9375rem no-repeat,
       var(--color-selection-well);
+
+    & > * {
+      margin: -0.375rem -0.25rem 0.375rem -0.1875rem;
+    }
   }
 
   .badge {
