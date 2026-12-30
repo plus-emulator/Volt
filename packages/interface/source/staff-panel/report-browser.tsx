@@ -101,6 +101,23 @@ const findTab = ({ handler }: StaffReport, ownId: number | undefined): ReportTab
 const listOldestFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
   [...reports].toSorted((one, other) => one.sentAt - other.sentAt);
 
+interface ReportListProps extends StaffPageProps {
+  readonly reports: readonly StaffReport[];
+  readonly tab: ReportTab;
+}
+
+const ReportList = (props: ReportListProps) => (
+  <div class={styles['list']}>
+    <Loading>
+      <VirtualGrid entries={props.reports} cellHeight={ROW_HEIGHT}>
+        {(report, position) => (
+          <ReportRow {...props} report={report()} tab={props.tab} isStriped={position % 2 === 0} />
+        )}
+      </VirtualGrid>
+    </Loading>
+  </div>
+);
+
 export const ReportBrowser = (props: StaffPageProps) => {
   const { staff } = props.controls;
   const [tab, setTab] = createSignal<ReportTab>('open');
@@ -128,15 +145,7 @@ export const ReportBrowser = (props: StaffPageProps) => {
         <TabBar tabs={TABS} chosen={tab()} look="low" onChoose={setTab} />
         <div class={styles['content']} data-tab={tab()}>
           <ReportHeader tab={tab()} />
-          <div class={styles['list']}>
-            <Loading>
-              <VirtualGrid entries={reports()} cellHeight={ROW_HEIGHT}>
-                {(report, position) => (
-                  <ReportRow report={report()} tab={tab()} isStriped={position % 2 === 0} {...props} />
-                )}
-              </VirtualGrid>
-            </Loading>
-          </div>
+          <ReportList {...props} reports={reports()} tab={tab()} />
           <Show when={tab() === 'mine'}>
             <span class={styles['releaseAll']}>
               <PushButton isDisabled={reports().length === 0} onPress={releaseAll}>
