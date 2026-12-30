@@ -14,7 +14,7 @@ We opened rooms of 25 avatars 12 times per round, in 9 alternating rounds in Chr
 
 The official client draws a bare figure, `hd-99999-99999`, at alpha 150 of 255 while the parts of an avatar load, and replaces it when they are ready. It follows the avatar's posture and direction, and leaves out effects, dances, gestures and expressions. We do the same with the hotel's own bare body, which the wardrobe already knows. Every room loads it once, and its poses are cached in its figure art, so all waiting avatars share one pose per posture and direction. The stand-in does not count against the three first poses of an update.
 
-The official client composes the figure into one picture before it applies the alpha. We draw each part with the alpha, so a part that covers another shows a faint edge. Composing would need a new kind of sprite in the draw list.
+The official client draws a blocked avatar with the same stand-in, in grey instead of white. We do the same: a blocked avatar gets no figure art of its own, and both take one silhouette pose. Like the official client, it merges the figure into one picture before it applies the alpha, so parts that cover each other show no edge. The merged picture is made once per pose and kept, so the draw list needs no new kind of sprite.
 
 ## Avatars nearest to the door get their first pose first
 

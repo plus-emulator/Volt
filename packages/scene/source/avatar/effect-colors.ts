@@ -44,9 +44,10 @@ const shadeFigure =
     return { ...image, frame: { ...frame, sheet: { ...frame.sheet, palette } } };
   };
 
-const SILHOUETTE_OPACITY = 150 / FULL_CHANNEL;
+const SILHOUETTE_ALPHA = 150 / FULL_CHANNEL;
 
-export const drawSilhouette: FigureRecolorer = (image) => ({ ...image, alpha: SILHOUETTE_OPACITY });
+export const BLOCKED_SILHOUETTE: FigureRecolorer = (image) => ({ ...image, tint: 0x666666, alpha: SILHOUETTE_ALPHA });
+export const STAND_IN_SILHOUETTE: FigureRecolorer = (image) => ({ ...image, tint: 0xffffff, alpha: SILHOUETTE_ALPHA });
 
 export const readRecolorer = (colors: JsonObject | undefined): FigureRecolorer | undefined => {
   if (!colors) return undefined;

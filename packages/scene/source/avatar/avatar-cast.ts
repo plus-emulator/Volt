@@ -195,7 +195,7 @@ export class AvatarCast {
 
   async #dress(actor: AvatarActor): Promise<void> {
     const { equippedFigure } = actor;
-    const art = await this.#artSource.loadFigureArt(equippedFigure);
+    const art = actor.avatar.isBlocked ? undefined : await this.#artSource.loadFigureArt(equippedFigure);
     if (!isSameFigure(actor.equippedFigure, equippedFigure)) return;
     actor.dress(art);
     this.#onChange();

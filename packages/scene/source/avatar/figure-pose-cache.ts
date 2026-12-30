@@ -71,7 +71,7 @@ const isSamePose = (first: FigurePose, second: FigurePose): boolean =>
   first.bodyDirection === second.bodyDirection &&
   first.headDirection === second.headDirection &&
   first.effect === second.effect &&
-  first.isSilhouette === second.isSilhouette &&
+  first.silhouette === second.silhouette &&
   isSameBody(first.body, second.body);
 
 export class FigurePoseCache {
