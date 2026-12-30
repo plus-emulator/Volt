@@ -108,7 +108,7 @@ const poseAction = (
 };
 
 const poseRegion = (region: BodyRegion, { actions, effectRegions, frameNumber }: ActivePose): RegionPose => {
-  const effectPose = effectRegions.get(region.toLowerCase());
+  const effectPose = effectRegions.size > 0 ? effectRegions.get(region.toLowerCase()) : undefined;
   const strongest = ACTIONS.find(([name, { regions }]) => actions.has(name) && regions.includes(region));
   if (!strongest) return effectPose ?? STANDING;
   const [name, action] = strongest;

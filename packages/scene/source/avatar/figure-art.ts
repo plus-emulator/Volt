@@ -130,11 +130,13 @@ export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
 
 export class FigureArt {
   readonly #parts: readonly FigurePart[];
+  readonly #partsByType: ReadonlyMap<string, readonly FigurePart[]>;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
   readonly #posedFigures = new Map<string, PosedFigure>();
 
   constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
+    this.#partsByType = Map.groupBy(parts, ({ type }) => type);
     this.#assetsByBundle = assetsByBundle;
   }
 
@@ -190,9 +192,7 @@ export class FigureArt {
       if (regionPose.isHidden) return [];
       const facing = region === 'head' ? headDirection : bodyDirection;
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
-      const figureParts = stackPartTypes(region, posture).flatMap((type) =>
-        this.#parts.filter((part) => part.type === type),
-      );
+      const figureParts = stackPartTypes(region, posture).flatMap((type) => this.#partsByType.get(type) ?? []);
       return dressForEffect(figureParts, region, { pose: regionPose, effect }).map((part) => {
         const artFrame = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
         return { ...regionPose, ...artFrame, part, posture, direction, effect };
@@ -222,11 +222,10 @@ export class FigureArt {
   #findAsset(posedPart: PosedPart, artCode: string): SpriteAsset | undefined {
     const assets = this.#findAssets(posedPart);
     const name = nameAsset(posedPart, artCode);
-    return (
-      assets?.get(`${name}_${posedPart.frameNumber}`) ??
-      assets?.get(`${name}_${posedPart.frameNumber % this.#countFrames(posedPart)}`) ??
-      assets?.get(`${name}_0`)
-    );
+    const { frameNumber } = posedPart;
+    const asset = assets?.get(`${name}_${frameNumber}`);
+    if (asset || frameNumber === 0) return asset;
+    return assets?.get(`${name}_${frameNumber % this.#countFrames(posedPart)}`) ?? assets?.get(`${name}_0`);
   }
 
   #findAssets({ effect, part }: PosedPart): FigureAssets | undefined {
