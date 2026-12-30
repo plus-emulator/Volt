@@ -12,7 +12,7 @@ interface PartGridProps {
   readonly onChoose: (partId: number) => void;
 }
 
-const CELL_SIZE = 43;
+const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 43;
 const NO_PART: BadgePart = { id: NO_PART_ID, codeId: 0, images: [] };
 
 const describePart = ({ id }: BadgePart): string => (id === NO_PART_ID ? 'No symbol' : `Part ${id}`);

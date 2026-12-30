@@ -35,4 +35,23 @@
       }
     }
   }
+
+  @media (pointer: coarse) {
+    .cells button {
+      flex: none;
+      inline-size: var(--size-control);
+      block-size: var(--size-control);
+      background: none;
+
+      &::before {
+        inset: 0.125rem;
+        border-radius: var(--radius-inner);
+        mask: none;
+      }
+
+      &[aria-pressed="true"]::after {
+        background: var(--icon-group-color-chosen) center no-repeat;
+      }
+    }
+  }
 }

@@ -36,4 +36,10 @@
     inline-size: 19.75rem;
     block-size: 9.6875rem;
   }
+
+  @media (pointer: coarse) {
+    .founded > span {
+      inset-block-start: 18.5rem;
+    }
+  }
 }

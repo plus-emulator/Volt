@@ -38,4 +38,13 @@
     block-size: 2.4375rem;
     background: var(--icon-group-part-empty);
   }
+
+  @media (pointer: coarse) {
+    .part {
+      display: grid;
+      place-content: center;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
 }

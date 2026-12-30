@@ -48,4 +48,36 @@
     block-size: 2.8125rem;
     overflow: hidden;
   }
+
+  @media (pointer: coarse) {
+    .row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.25rem;
+      box-sizing: border-box;
+      inline-size: auto;
+      block-size: auto;
+      padding: 0.1875rem;
+
+      & > fieldset {
+        position: static;
+      }
+    }
+
+    .part {
+      position: static;
+    }
+
+    .colors {
+      position: static;
+      grid-column: 1 / -1;
+      inline-size: auto;
+      block-size: auto;
+      overflow-x: auto;
+
+      & > fieldset {
+        flex-wrap: nowrap;
+      }
+    }
+  }
 }

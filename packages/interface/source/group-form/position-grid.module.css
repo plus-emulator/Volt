@@ -22,4 +22,21 @@
       content: "";
     }
   }
+
+  @media (pointer: coarse) {
+    .positions {
+      grid-template-columns: repeat(3, var(--size-control));
+      grid-auto-rows: var(--size-control);
+      inline-size: max-content;
+      block-size: auto;
+      background: var(--icon-group-position-grid) 0 0 / 100% 100% no-repeat;
+      image-rendering: pixelated;
+    }
+
+    .position {
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+  }
 }

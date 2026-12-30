@@ -119,8 +119,16 @@
   }
 
   @media (pointer: coarse) {
+    .members > button {
+      min-block-size: var(--size-control);
+    }
+
     .name,
     .room {
+      block-size: var(--size-control);
+    }
+
+    .room select {
       block-size: var(--size-control);
     }
 

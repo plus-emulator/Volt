@@ -72,9 +72,28 @@
   }
 
   @media (pointer: coarse) {
+    .back,
+    .next {
+      inset-block-start: 0.3125rem;
+    }
+
+    .back > button {
+      min-inline-size: var(--size-control);
+      min-block-size: var(--size-control);
+      text-align: start;
+    }
+
     .next > button,
     .buy > button {
       block-size: var(--size-control);
+    }
+
+    .buy {
+      block-size: 3rem;
+
+      & > button {
+        inset-block-start: 0.125rem;
+      }
     }
   }
 }

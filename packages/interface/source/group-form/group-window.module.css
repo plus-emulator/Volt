@@ -201,4 +201,39 @@
     line-height: 1.0625rem;
     text-align: center;
   }
+
+  @media (pointer: coarse) {
+    .heading[data-editing] {
+      block-size: 8.3125rem;
+
+      & ~ .step {
+        margin-block-start: 1.4375rem;
+      }
+    }
+
+    .tabs {
+      block-size: var(--size-control);
+
+      & button,
+      & button[aria-pressed="true"] {
+        block-size: var(--size-control);
+      }
+    }
+
+    .resetBadge > button,
+    .resetColors > button {
+      block-size: var(--size-control);
+    }
+  }
+
+  @media (width < 25rem) {
+    .window {
+      max-inline-size: calc(100% + 0.5rem);
+      margin-inline-start: -0.5rem;
+    }
+
+    .tabs {
+      margin-inline-start: 0.5rem;
+    }
+  }
 }
