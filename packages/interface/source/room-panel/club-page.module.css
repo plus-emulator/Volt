@@ -5,6 +5,10 @@
     gap: 0.5rem;
   }
 
+  .look > div {
+    display: contents;
+  }
+
   .idle {
     display: grid;
     grid-template-columns: 5rem 1fr;

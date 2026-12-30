@@ -1,6 +1,7 @@
 import type { RoomSettings } from '@volt/world';
 import { CheckField } from '../check-field/check-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
+import { ThicknessFields } from '../thickness-fields/thickness-fields.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { IdleField } from './idle-field.tsx';
@@ -8,18 +9,6 @@ import styles from './club-page.module.css';
 import settingsStyles from './room-settings.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
 
-const WALL_OPTIONS: readonly (readonly [number, WindowTextKey])[] = [
-  [-2, 'navigator.roomsettings.wall_thickness.thinnest'],
-  [-1, 'navigator.roomsettings.wall_thickness.thin'],
-  [0, 'navigator.roomsettings.wall_thickness.normal'],
-  [1, 'navigator.roomsettings.wall_thickness.thick'],
-];
-const FLOOR_OPTIONS: readonly (readonly [number, WindowTextKey])[] = [
-  [-2, 'navigator.roomsettings.floor_thickness.thinnest'],
-  [-1, 'navigator.roomsettings.floor_thickness.thin'],
-  [0, 'navigator.roomsettings.floor_thickness.normal'],
-  [1, 'navigator.roomsettings.floor_thickness.thick'],
-];
 const FLOOD_OPTIONS: readonly (readonly [RoomSettings['floodFilter'], WindowTextKey])[] = [
   ['strict', 'navigator.roomsettings.chat.flood.strict'],
   ['normal', 'navigator.roomsettings.chat.flood.normal'],
@@ -37,22 +26,7 @@ const LookFields = (props: SettingsPageProps) => {
         isDisabled={!props.isClubMember}
         onChange={(hasHiddenWalls) => props.onChange({ hasHiddenWalls })}
       />
-      <SelectField
-        isTitleHidden
-        title={text('navigator.roomsettings.wall')}
-        options={WALL_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
-        value={props.draft.wallThickness}
-        isDisabled={!props.isClubMember}
-        onChange={(wallThickness) => props.onChange({ wallThickness })}
-      />
-      <SelectField
-        isTitleHidden
-        title={text('navigator.roomsettings.floor')}
-        options={FLOOR_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
-        value={props.draft.floorThickness}
-        isDisabled={!props.isClubMember}
-        onChange={(floorThickness) => props.onChange({ floorThickness })}
-      />
+      <ThicknessFields isTitleHidden draft={props.draft} isClubMember={props.isClubMember} onChange={props.onChange} />
     </div>
   );
 };
