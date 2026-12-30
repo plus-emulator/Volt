@@ -75,7 +75,7 @@ export const SellPanel = (props: SellPanelProps) => {
       <PanelBody>
         <Show when={rules()} fallback={readText('generic.loading')}>
           {(loadedRules) => (
-            <Show when={loadedRules().isOpen} fallback={readText('inventory.marketplace.result.3')}>
+            <Show when={loadedRules().isOpen} fallback="The marketplace is closed.">
               <SaleForm {...props} rules={loadedRules()} />
             </Show>
           )}

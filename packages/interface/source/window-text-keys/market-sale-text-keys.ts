@@ -6,9 +6,7 @@ export const MARKET_SALE_TEXT_KEYS = [
   'inventory.marketplace.make_offer.price_request',
   'inventory.marketplace.make_offer.title',
   'inventory.marketplace.no_trading_privilege.info',
-  'inventory.marketplace.result.2',
-  'inventory.marketplace.result.3',
-  'inventory.marketplace.result.8',
+  'inventory.marketplace.trading_lock.info',
   'sell.in.marketplace.revenue.label',
   'sellinmarketplace.amount',
 ] as const;

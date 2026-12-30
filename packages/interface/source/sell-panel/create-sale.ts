@@ -28,8 +28,9 @@ export interface Sale {
 }
 
 const SILENCE_NOTICE = 'The marketplace did not answer.';
+const REFUSAL_NOTICE = 'The marketplace did not accept this.';
 const SELLING_KEYS = {
-  locked: 'inventory.marketplace.result.8',
+  locked: 'inventory.marketplace.trading_lock.info',
   forbidden: 'inventory.marketplace.no_trading_privilege.info',
 } as const satisfies Record<SellingRefusal, string>;
 
@@ -46,7 +47,7 @@ export const createSale = ({ controls, onClose, readText, rules, stack }: SaleOp
   onCleanup(
     marketplace.subscribe((change) => {
       if (change.kind !== 'offerPlaced') return;
-      confirmation.settle(readText('inventory.marketplace.result.2'));
+      confirmation.settle(REFUSAL_NOTICE);
       if (change.isAccepted) onClose();
     }),
   );
