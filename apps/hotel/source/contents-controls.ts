@@ -5,6 +5,7 @@ import type { Catalogue, Room } from '@volt/world';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface ContentsSources {
@@ -24,6 +25,26 @@ export const createPaletteLoader =
     const { findRecolorPalette } = await import('./recolor-palettes.ts');
     return findRecolorPalette((await names).floor.get(typeId)?.className ?? '');
   };
+
+const createFigureDresser = ({
+  artSources,
+  figure,
+  room,
+}: Pick<ContentsSources, 'artSources' | 'figure' | 'room'>): ContentsControls['loadDressedFigure'] => {
+  const loadDresser = keepLoaded(async (forget) => {
+    const stop = room.subscribe(({ kind }) => {
+      if (kind !== 'cleared') return;
+      stop();
+      forget();
+    });
+    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
+    return loadFigureDresser(artSources);
+  });
+  return async (typeId) => {
+    const dress = await loadDresser();
+    return figure.player.details ? dress(figure.player.details, typeId) : '';
+  };
+};
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
   const { catalogue, figure, openPanel, room, scene, session, user } = sources;
@@ -46,10 +67,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     },
     consumeFurniture: user.consume,
     loadFigureRules: figure.loadFigureRules,
-    loadDressedFigure: async (typeId) => {
-      const { loadDressedFigure } = await import('./load-dressed-figure.ts');
-      return loadDressedFigure(sources.artSources, figure.player, typeId);
-    },
+    loadDressedFigure: createFigureDresser(sources),
     unpackPet: contents.unpackPet,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
