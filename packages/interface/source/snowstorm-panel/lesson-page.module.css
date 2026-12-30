@@ -54,6 +54,11 @@
 
   .next {
     margin-inline-start: 21.5625rem;
+
+    @media (width < 30rem) {
+      justify-self: end;
+      margin-inline: 0 0.625rem;
+    }
   }
 
   .dots {
@@ -86,6 +91,11 @@
 
     @media (pointer: coarse) {
       margin-block-start: 24.5rem;
+
+      & > button {
+        min-inline-size: var(--size-control);
+        text-align: start;
+      }
     }
 
     @media (pointer: fine) {
