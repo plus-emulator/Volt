@@ -4,7 +4,7 @@ import styles from './room-tools.module.css';
 
 export const ZoomRow = (props: { readonly zoom: RoomZoom }) => (
   <div class={styles['zoom']}>
-    Zoom {props.zoom.level()}
+    Zoom level: {props.zoom.level()}
     <button
       class={styles['step']}
       type="button"

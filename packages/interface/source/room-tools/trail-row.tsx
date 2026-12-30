@@ -31,7 +31,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
-        title="Previous room"
+        title="Go to previous room in history"
         disabled={previousId() === undefined}
         onClick={() => enterRoom(previousId() ?? 0)}
       >
@@ -40,7 +40,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['middle']}
         type="button"
-        title="Visited rooms"
+        title="Show room history"
         aria-expanded={listsRooms() ? 'true' : 'false'}
         disabled={otherRooms().length === 0}
         onClick={() => setListOpen(!isListOpen())}
@@ -50,7 +50,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
-        title="Next room"
+        title="Go to next room in history"
         disabled={nextId() === undefined}
         onClick={() => enterRoom(nextId() ?? 0)}
       >
