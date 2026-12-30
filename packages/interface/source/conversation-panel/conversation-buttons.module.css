@@ -3,6 +3,7 @@
     --art-button: var(--art-conversation-button);
     --art-button-hovered: var(--art-conversation-button-hovered);
     --art-button-pressed: var(--art-conversation-button-pressed);
+    --art-button-off: var(--art-conversation-button);
 
     display: flex;
     flex-wrap: wrap;

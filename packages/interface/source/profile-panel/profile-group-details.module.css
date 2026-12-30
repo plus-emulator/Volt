@@ -167,6 +167,7 @@
       --art-button: var(--art-profile-command);
       --art-button-hovered: var(--art-profile-command-hovered);
       --art-button-pressed: var(--art-profile-command-pressed);
+      --art-button-off: var(--art-profile-command-off);
 
       inline-size: 10rem;
       min-block-size: max(1.8125rem, var(--size-control));

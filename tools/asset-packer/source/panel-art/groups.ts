@@ -62,11 +62,9 @@ export const GROUPS_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   parts: [
     ETCHED_BOX,
-    ...listButtonParts('group-button').slice(-1),
     ...listButtonParts('group-reject-button', REJECT_RED),
     ...listButtonParts('group-visit-button', VISIT_GREEN),
     ...TABS,
-    { name: 'group-thick-button-off', sheet: 'habbo_blue_skin_png', region: [69, 50, 11, 24], slices: [5] },
     ...FORM_PARTS,
   ],
   icons: [

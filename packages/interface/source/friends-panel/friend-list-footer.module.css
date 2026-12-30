@@ -4,6 +4,7 @@
     --art-button: var(--icon-friend-tool) 3 fill / 0.1875rem;
     --art-button-hovered: var(--icon-friend-tool-hovered) 3 fill / 0.1875rem;
     --art-button-pressed: var(--icon-friend-tool-pressed) 3 fill / 0.1875rem;
+    --art-button-off: var(--icon-friend-tool-off) 3 fill / 0.1875rem;
 
     flex: none;
     display: grid;
@@ -34,13 +35,6 @@
 
       &:active {
         font-weight: normal;
-      }
-
-      &:disabled {
-        --art-button: var(--icon-friend-tool-off) 3 fill / 0.1875rem;
-
-        background: none;
-        opacity: 1;
       }
     }
 

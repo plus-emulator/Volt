@@ -2,7 +2,12 @@ import type { SkinPart } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const PLAIN_SHEET = 'habbo_blue_skin_png';
-const COMMAND_REGIONS = { '': [32, 50, 11, 24], '-hovered': [44, 50, 12, 24], '-pressed': [57, 50, 11, 24] } as const;
+const COMMAND_REGIONS = {
+  '': [32, 50, 11, 24],
+  '-hovered': [44, 50, 12, 24],
+  '-pressed': [57, 50, 11, 24],
+  '-off': [69, 50, 11, 24],
+} as const;
 const BROWSE_REGIONS = { '': [89, 0, 9, 22], '-hovered': [89, 46, 9, 22], '-pressed': [109, 0, 9, 22] } as const;
 
 const PROFILE_PARTS: readonly SkinPart[] = [

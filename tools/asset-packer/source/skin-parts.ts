@@ -54,6 +54,7 @@ const BUTTON_STATES = [
   { suffix: '', x: 32 },
   { suffix: '-hovered', x: 44 },
   { suffix: '-pressed', x: 57 },
+  { suffix: '-off', x: 69 },
 ] as const;
 
 const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly SkinPart[] =>

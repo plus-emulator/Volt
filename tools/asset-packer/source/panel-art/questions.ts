@@ -7,7 +7,7 @@ interface ButtonCuts {
   readonly name: string;
   readonly sheet: string;
   readonly slices: SkinPart['slices'];
-  readonly regions: Readonly<Record<'' | '-hovered' | '-pressed', Region>>;
+  readonly regions: Readonly<Record<'' | '-hovered' | '-pressed', Region> & Partial<Record<'-off', Region>>>;
 }
 
 const listStates = ({ name, regions, sheet, slices }: ButtonCuts): readonly SkinPart[] =>
@@ -21,13 +21,18 @@ export const PLAIN_BUTTONS_ART: PanelArt = {
       name: 'plain-button',
       sheet: 'habbo_blue_skin_png',
       slices: [3],
-      regions: { '': [89, 0, 9, 22], '-hovered': [89, 46, 9, 22], '-pressed': [109, 0, 9, 22] },
+      regions: { '': [89, 0, 9, 22], '-hovered': [89, 46, 9, 22], '-pressed': [109, 0, 9, 22], '-off': [99, 0, 9, 22] },
     }),
     ...listStates({
       name: 'plain-thick-button',
       sheet: 'habbo_blue_skin_png',
       slices: [4],
-      regions: { '': [120, 0, 12, 24], '-hovered': [120, 46, 12, 24], '-pressed': [148, 0, 12, 24] },
+      regions: {
+        '': [120, 0, 12, 24],
+        '-hovered': [120, 46, 12, 24],
+        '-pressed': [148, 0, 12, 24],
+        '-off': [134, 0, 12, 24],
+      },
     }),
   ],
   icons: [],

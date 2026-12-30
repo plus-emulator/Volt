@@ -3,6 +3,7 @@
     --art-button: var(--art-night-button);
     --art-button-hovered: var(--art-night-button-hovered);
     --art-button-pressed: var(--art-night-button-pressed);
+    --art-button-off: var(--art-night-button-off);
     --color-field: var(--color-bar-edge);
     --color-field-hovered: var(--color-placeholder);
     --color-text-on-field: var(--color-text-on-backdrop);

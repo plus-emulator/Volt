@@ -106,6 +106,7 @@
     --art-button: var(--art-request-button);
     --art-button-hovered: var(--art-request-button-hovered);
     --art-button-pressed: var(--art-request-button-pressed);
+    --art-button-off: var(--art-request-button-off);
 
     display: grid;
     grid-area: 2 / 2 / 3 / 4;

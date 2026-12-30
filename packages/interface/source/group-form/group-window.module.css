@@ -9,10 +9,7 @@
     --art-button: var(--art-thick-button);
     --art-button-hovered: var(--art-thick-button-hovered);
     --art-button-pressed: var(--art-thick-button-pressed);
-    --art-button-off: var(--art-group-thick-button-off);
-    --button-off-fill: none;
-    --button-off-text: rgb(0 0 0 / 50%);
-    --button-off-opacity: 1;
+    --art-button-off: var(--art-thick-button-off);
 
     position: relative;
     inline-size: 24.5rem;

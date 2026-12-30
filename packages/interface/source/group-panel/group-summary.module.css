@@ -26,6 +26,7 @@
     --art-button: var(--art-group-visit-button);
     --art-button-hovered: var(--art-group-visit-button-hovered);
     --art-button-pressed: var(--art-group-visit-button-pressed);
+    --art-button-off: var(--art-group-visit-button-off);
 
     display: grid;
 

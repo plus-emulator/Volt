@@ -3,10 +3,6 @@
     --inviter-list: #d6d7ce;
     --inviter-row: #fff;
     --inviter-empty: #64665a;
-    --art-button-off: var(--art-group-button-off);
-    --button-off-fill: none;
-    --button-off-text: rgb(0 0 0 / 50%);
-    --button-off-opacity: 1;
 
     position: relative;
     box-sizing: border-box;

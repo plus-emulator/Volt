@@ -109,6 +109,7 @@
     --art-main-button: var(--art-refresh-button);
     --art-main-button-hovered: var(--art-refresh-button-hovered);
     --art-main-button-pressed: var(--art-refresh-button-pressed);
+    --art-main-button-off: var(--art-refresh-button-off);
 
     display: grid;
     flex: none;

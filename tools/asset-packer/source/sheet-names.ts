@@ -36,6 +36,7 @@ const THICK_BUTTON_STATES = [
   { suffix: '', region: [32, 50, 11, 24] },
   { suffix: '-hovered', region: [44, 50, 12, 24] },
   { suffix: '-pressed', region: [57, 50, 11, 24] },
+  { suffix: '-off', region: [69, 50, 11, 24] },
 ] as const;
 
 export const cutThickButtons = (name: string, color?: SkinTint['color']): readonly SkinPart[] =>

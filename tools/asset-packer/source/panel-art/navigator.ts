@@ -10,6 +10,7 @@ const BUTTON_STATES = [
   { suffix: '', x: 110 },
   { suffix: '-hovered', x: 170 },
   { suffix: '-pressed', x: 140 },
+  { suffix: '-off', x: 200 },
 ] as const;
 
 const EVERY_ROW = Number.POSITIVE_INFINITY;

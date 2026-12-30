@@ -3,9 +3,11 @@
     --art-button: none;
     --art-button-hovered: none;
     --art-button-pressed: none;
+    --art-button-off: none;
     --art-main-button: none;
     --art-main-button-hovered: none;
     --art-main-button-pressed: none;
+    --art-main-button-off: none;
     --art-field: none;
     --color-field: linear-gradient(#2a2925 50%, #28231f 50%);
     --color-field-hovered: #fff;
@@ -85,6 +87,11 @@
 
     &:hover {
       background: #4fb44f;
+    }
+
+    &:disabled {
+      border-color: rgb(0 0 0 / 50%);
+      background: rgb(63 159 63 / 50%);
     }
   }
 

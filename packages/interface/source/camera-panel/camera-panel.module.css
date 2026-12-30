@@ -225,12 +225,14 @@
       --art-button: var(--art-thumbnail-cancel);
       --art-button-hovered: var(--art-thumbnail-cancel-hovered);
       --art-button-pressed: var(--art-thumbnail-cancel-pressed);
+      --art-button-off: var(--art-thumbnail-cancel-off);
     }
 
     & > :last-child {
       --art-button: var(--art-thumbnail-capture);
       --art-button-hovered: var(--art-thumbnail-capture-hovered);
       --art-button-pressed: var(--art-thumbnail-capture-pressed);
+      --art-button-off: var(--art-thumbnail-capture-off);
     }
   }
 }

@@ -19,10 +19,6 @@
     --groups-page: #626457;
     --groups-accept: #478c27;
     --groups-reject: #d94036;
-    --art-button-off: var(--art-group-button-off);
-    --button-off-fill: none;
-    --button-off-text: rgb(0 0 0 / 50%);
-    --button-off-opacity: 1;
 
     position: relative;
     box-sizing: border-box;
@@ -316,6 +312,7 @@
       --art-button: var(--art-group-visit-button);
       --art-button-hovered: var(--art-group-visit-button-hovered);
       --art-button-pressed: var(--art-group-visit-button-pressed);
+      --art-button-off: var(--art-group-visit-button-off);
 
       background: var(--groups-accept);
       color: var(--color-text-on-dark);

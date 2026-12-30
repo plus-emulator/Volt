@@ -3,6 +3,7 @@
     --art-button: none;
     --art-button-hovered: none;
     --art-button-pressed: none;
+    --art-button-off: none;
     --color-text-on-field: #fff;
 
     position: relative;
@@ -149,9 +150,9 @@
       }
 
       &:disabled {
-        opacity: 1;
         background: var(--color-command-off);
         box-shadow: none;
+        -webkit-text-fill-color: currentcolor;
       }
 
       &:disabled,

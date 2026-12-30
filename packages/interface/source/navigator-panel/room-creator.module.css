@@ -72,6 +72,7 @@
     --art-button: var(--art-plain-button);
     --art-button-hovered: var(--art-plain-button-hovered);
     --art-button-pressed: var(--art-plain-button-pressed);
+    --art-button-off: var(--art-plain-button-off);
 
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -86,6 +87,7 @@
       --art-button: var(--art-plain-thick-button);
       --art-button-hovered: var(--art-plain-thick-button-hovered);
       --art-button-pressed: var(--art-plain-thick-button-pressed);
+      --art-button-off: var(--art-plain-thick-button-off);
 
       font-weight: bold;
     }

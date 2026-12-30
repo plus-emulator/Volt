@@ -11,9 +11,11 @@
       --art-button: var(--art-thick-button);
       --art-button-hovered: var(--art-thick-button-hovered);
       --art-button-pressed: var(--art-thick-button-pressed);
+      --art-button-off: var(--art-thick-button-off);
       --art-main-button: var(--art-thick-main-button);
       --art-main-button-hovered: var(--art-thick-main-button-hovered);
       --art-main-button-pressed: var(--art-thick-main-button-pressed);
+      --art-main-button-off: var(--art-thick-main-button-off);
 
       & > button {
         padding-block-end: 0.125rem;
@@ -24,6 +26,7 @@
       --art-button: var(--art-etched-button);
       --art-button-hovered: var(--art-etched-button-hovered);
       --art-button-pressed: var(--art-etched-button-pressed);
+      --art-button-off: var(--art-etched-button);
 
       & > button {
         min-block-size: max(1.625rem, var(--size-control));
