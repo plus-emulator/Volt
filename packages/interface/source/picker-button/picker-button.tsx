@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId, type Element as SolidElement } from 'solid-js';
+import { createSignal, createUniqueId, Show, type Element as SolidElement } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './picker-button.module.css';
@@ -8,6 +8,7 @@ interface PickerButtonProps {
   readonly icon: string;
   readonly title: string;
   readonly label: string;
+  readonly mark?: SolidElement;
   readonly children: (close: () => void) => SolidElement;
 }
 
@@ -26,6 +27,9 @@ export const PickerButton = (props: PickerButtonProps) => {
         style={{ 'anchor-name': `--${pickerId}` }}
       >
         <ArtIcon name={props.icon} title={props.title} />
+        <Show when={props.mark}>
+          <span class={styles['mark']}>{props.mark}</span>
+        </Show>
       </button>
       <dialog
         ref={setPicker}
