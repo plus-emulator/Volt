@@ -80,6 +80,7 @@
     & canvas {
       max-inline-size: 100%;
       max-block-size: 100%;
+      filter: drop-shadow(0 0.0625rem 0 rgb(0 0 0 / 28%));
     }
   }
 

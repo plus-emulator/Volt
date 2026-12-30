@@ -21,6 +21,7 @@ export interface Painters {
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
   readonly loadHabbiconImage: (habbiconId: number) => Promise<ImageData | undefined>;
+  readonly loadHabbiconSetImage: (setId: number) => Promise<ImageData | undefined>;
 }
 
 export const PainterProvider = createContext<Painters>();

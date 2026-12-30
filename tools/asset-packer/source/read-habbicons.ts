@@ -5,6 +5,7 @@ import { type JsonObject, loadJson, readObject, readObjects } from './read-json.
 import { type Picture, readPng } from './read-png.ts';
 
 const PLAIN_SIZE = 40;
+const SET_ICON_SIZE = 20;
 const FACING_LEFT = -1;
 
 export interface SourceHabbicon {
@@ -17,14 +18,25 @@ export interface SourceHabbicon {
 
 const loadSheet = async (path: string): Promise<Picture> => readPng(await readFile(path));
 
-const readCutout = ({ height, width, x, y }: JsonObject, sheet: Picture): Cutout => {
-  const cutoutHeight = Number(height ?? PLAIN_SIZE);
+const readCutout = ({ height, width, x, y }: JsonObject, sheet: Picture, size = PLAIN_SIZE): Cutout => {
+  const cutoutHeight = Number(height ?? size);
   return {
     left: Number(x),
     top: sheet.height - Number(y) - cutoutHeight,
-    width: Number(width ?? PLAIN_SIZE),
+    width: Number(width ?? size),
     height: cutoutHeight,
   };
+};
+
+export const readSetIcons = async (folder: string): Promise<ReadonlyMap<string, Picture>> => {
+  const { collectionIcons } = await loadJson(join(folder, 'habbicons.json'));
+  const sheet = await loadSheet(join(folder, 'collection_icons_spritesheet.png'));
+  return new Map(
+    readObjects(collectionIcons).map((entry) => [
+      `set-${String(entry['id'])}`,
+      outlinePicture(sheet, readCutout(entry, sheet, SET_ICON_SIZE)),
+    ]),
+  );
 };
 
 export const readHabbicons = async (folder: string): Promise<readonly SourceHabbicon[]> => {

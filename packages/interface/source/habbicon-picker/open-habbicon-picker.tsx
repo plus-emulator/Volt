@@ -14,12 +14,12 @@ interface OpenHabbiconPickerProps {
   readonly onChoose: (habbiconId: number) => void;
 }
 
-const findLastSetIcon = ({ recentIds: [lastId], sets }: Habbicons): number | undefined =>
-  sets?.find((set) => listHabbicons(set).some(({ id }) => id === lastId))?.habbicons[0]?.id;
+const findShownSet = ({ recentIds: [lastId], sets }: Habbicons): number | undefined =>
+  (sets?.find((set) => listHabbicons(set).some(({ id }) => id === lastId)) ?? sets?.[0])?.id;
 
 export const OpenHabbiconPicker = (props: OpenHabbiconPickerProps) => {
-  const { loadHabbiconImage } = useContext(PainterProvider);
-  const lastSetIcon = followSource(props.controls.habbicons, findLastSetIcon);
+  const { loadHabbiconSetImage } = useContext(PainterProvider);
+  const shownSet = followSource(props.controls.habbicons, findShownSet);
   return (
     <PickerButton
       look={props.look}
@@ -27,8 +27,8 @@ export const OpenHabbiconPicker = (props: OpenHabbiconPickerProps) => {
       title="Habbicon"
       label="Choose a habbicon"
       mark={
-        <Show when={props.look === 'note' && lastSetIcon()}>
-          {(habbiconId) => <LoadedImage source={habbiconId()} load={loadHabbiconImage} />}
+        <Show when={props.look === 'note' && shownSet()}>
+          {(setId) => <LoadedImage source={setId()} load={loadHabbiconSetImage} />}
         </Show>
       }
     >

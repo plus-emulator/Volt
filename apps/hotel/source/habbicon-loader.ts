@@ -1,20 +1,31 @@
 import type { BundleLoader } from '@volt/assets';
-import { type HabbiconArt, readHabbicons } from '@volt/scene';
+import { type HabbiconArt, readHabbicons, readSpriteAssets, type SpriteAsset } from '@volt/scene';
 import { keepLoaded } from './keep-loaded.ts';
 
+interface HabbiconBundle {
+  readonly habbicons: ReadonlyMap<number, HabbiconArt>;
+  readonly pictures: ReadonlyMap<string, SpriteAsset>;
+}
+
+const NO_BUNDLE: HabbiconBundle = { habbicons: new Map(), pictures: new Map() };
+
 export class HabbiconLoader {
-  readonly #loadArt: () => Promise<ReadonlyMap<number, HabbiconArt>>;
+  readonly #loadBundle: () => Promise<HabbiconBundle>;
 
   constructor(loader: BundleLoader, url: string) {
-    this.#loadArt = keepLoaded(async (forget) => {
+    this.#loadBundle = keepLoaded(async (forget) => {
       const bundle = await loader.load(url);
-      if (bundle) return readHabbicons(bundle);
+      if (bundle) return { habbicons: readHabbicons(bundle), pictures: readSpriteAssets(bundle) };
       forget();
-      return new Map();
+      return NO_BUNDLE;
     });
   }
 
   readonly load = async (habbiconId: number): Promise<HabbiconArt | undefined> => {
-    return (await this.#loadArt()).get(habbiconId);
+    return (await this.#loadBundle()).habbicons.get(habbiconId);
+  };
+
+  readonly loadSetIcon = async (setId: number): Promise<SpriteAsset | undefined> => {
+    return (await this.#loadBundle()).pictures.get(`set-${setId}`);
   };
 }

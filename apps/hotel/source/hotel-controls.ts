@@ -72,6 +72,10 @@ const createHotelFileControls = ({
       const habbicon = await artSources.habbicons.load(habbiconId);
       return habbicon && paintImage(habbicon.still);
     },
+    loadHabbiconSetImage: async (setId) => {
+      const icon = await artSources.habbicons.loadSetIcon(setId);
+      return icon && paintImage(icon);
+    },
   },
 });
 

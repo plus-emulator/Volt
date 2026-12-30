@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { encodeBundle } from './encode-bundle.ts';
-import { readHabbicons, type SourceHabbicon } from './read-habbicons.ts';
+import { readHabbicons, readSetIcons, type SourceHabbicon } from './read-habbicons.ts';
 import { type JsonObject, loadJson } from './read-json.ts';
 import { stackPictures } from './stack-pictures.ts';
 
@@ -29,7 +29,10 @@ const listTitles = (habbicons: readonly SourceHabbicon[], texts: JsonObject): re
 
 const texts = await loadJson(textsPath);
 const habbicons = await readHabbicons(habbiconFolder);
-const pictures = new Map(habbicons.flatMap((habbicon) => [...habbicon.pictures]));
+const pictures = new Map([
+  ...habbicons.flatMap((habbicon) => [...habbicon.pictures]),
+  ...(await readSetIcons(habbiconFolder)),
+]);
 const { frames, picture } = stackPictures(pictures);
 const placements = [...pictures].map(([name, { height, width }]) => [name, { x: width / 2, y: height }]);
 const bundle = await encodeBundle({
