@@ -10,7 +10,7 @@ interface LicensesPanelProps {
   readonly onClose: () => void;
 }
 
-const LICENSES_RULES: WindowRules = { size: [540, 430], margins: [36, 3, 5] };
+const LICENSES_RULES: WindowRules = { size: [540, 430], place: 'center', margins: [36, 3, 5] };
 
 export const LicensesPanel = (props: LicensesPanelProps) => {
   const licenses = createMemo(() => props.loadLicenses());
