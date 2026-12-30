@@ -1,6 +1,7 @@
 import { type Avatar, findPetSpecies } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectField } from '../select-field/select-field.tsx';
@@ -51,9 +52,9 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
       </Show>
       <div class={styles['buttons']}>
         <PushButton onPress={props.onClose}>{readText('breedpets.widget.cancel')}</PushButton>
-        <PushButton isMainAction isDisabled={!partner()} onPress={() => breed(partner()?.accountId ?? 0)}>
+        <LookButton look="thick" isMainAction isDisabled={!partner()} onPress={() => breed(partner()?.accountId ?? 0)}>
           {readText('breedpets.widget.use')}
-        </PushButton>
+        </LookButton>
       </div>
     </div>
   );

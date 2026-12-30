@@ -1,6 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomControls } from '../room-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -21,6 +22,8 @@ const TASK_TITLES: Partial<Record<CompanionTask, WindowTextKey>> = {
   training: 'widgets.pet.commands.title',
   breeding: 'breedpets.widget.title',
 };
+
+const BREEDING_RULES: WindowRules = { size: [274, 'auto'], place: 'center' };
 
 export const PetTask = (props: PetTaskProps) => {
   const { avatar, companions } = props.controls;
@@ -43,7 +46,7 @@ export const PetTask = (props: PetTaskProps) => {
           <Panel
             title={readTitle(task())}
             frame={task() === 'training' ? 'light' : undefined}
-            rules={{ isKeptInside: task() === 'training' }}
+            rules={task() === 'training' ? { isKeptInside: true } : BREEDING_RULES}
             onClose={props.onClose}
           >
             <Show
