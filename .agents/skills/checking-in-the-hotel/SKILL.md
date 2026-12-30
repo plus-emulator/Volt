@@ -35,7 +35,7 @@ The reference for what players see is Volt; the official client's window layouts
 2. Capture it in both clients with the same viewport, the same player and the same room.
 3. Measure before you edit: read each element's box with `getBoundingClientRect()` in both clients and write a table of ours, reference and difference. Include text size, weight and colour.
 4. Change, capture again, and put the two crops side by side in one picture.
-5. Repeat for each state: rest, hover, pressed, chosen, disabled, and for the Night theme and the phone size. On touch our 44 px rule wins over the reference.
+5. Repeat for each state: rest, hover, pressed, chosen, disabled, and for the phone size. On touch our 44 px rule wins over the reference.
 
 For a refactoring, the pass mark is zero differing pixels: `compare -metric AE before.png after.png null:` with animation stopped at the same moment.
 

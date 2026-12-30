@@ -4,7 +4,7 @@ Accepted on 29 December 2026.
 
 `themes` in `hotel-settings.json` lists the themes a hotel offers. The player chooses one in Settings, and the choice stays on that device, so a hotel needs no server change.
 
-A theme loads after the skin, in the same cascade layer. It sets the custom properties of `design-tokens.css` and may replace or remove `--art-*` and `--icon-*`. Setting an art property to `initial` gives the plain border and colours of the component. `apps/hotel/public/themes/night.css` is a complete dark theme in 40 lines.
+A theme loads after the skin, in the same cascade layer. It sets the custom properties of `design-tokens.css` and may replace or remove `--art-*` and `--icon-*`. Setting an art property to `initial` gives the plain border and colours of the component.
 
 ## Themes hold no code
 

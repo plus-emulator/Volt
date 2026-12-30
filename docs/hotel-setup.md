@@ -74,7 +74,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
   "soundUrl": "/hotel-files/assets/sounds",
   "sampleUrl": "/hotel-files/c_images/hof_furni/mp3",
   "pluginUrls": ["plugins/lampglow"],
-  "themes": [{ "title": "Night", "stylesheetUrl": "themes/night.css" }],
+  "themes": [],
   "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }
 ```

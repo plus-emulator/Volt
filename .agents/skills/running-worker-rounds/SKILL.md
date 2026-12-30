@@ -38,7 +38,7 @@ Load `reviewing-volt-code` and read the whole diff of the branch, not the report
 - Does the diff do what the task asked, and only that? Send back unrelated edits.
 - Did a limit get met by joining lines, shortening names or moving a few lines out? Send it back for a real split.
 - Is there a new helper, setting or wrapper with one caller, a second way to do something that a shared part does, or state in the wrong package?
-- Open the result in the hotel yourself for anything players see, in the default and Night theme and at phone size.
+- Open the result in the hotel yourself for anything players see, at desktop and at phone size.
 - For a speed or size claim, rerun the one number that matters.
 
 Send a fault back to the same worker with the file, the line and what you saw. Fix it yourself only when that is quicker than explaining it.

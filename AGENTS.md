@@ -12,7 +12,8 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 ## References
 
 - PlusEMU is the truth for packet names, numbers, fields and limits. When its source and a running emulator differ, trust what arrives.
-- Volt and Volt-Renderer show what must work and how players expect it. The official Habbo client shows the look. Learn the behaviour, then design a smaller solution. Do not copy code from any of them.
+- Volt and Volt-Renderer show what must work and how players expect it. Learn the behaviour, then design a smaller solution. Do not copy code from any of them.
+- The official Habbo client is the truth for the look. Each window follows its official layout file and art to the pixel: frame style, sizes, positions, colours, fonts and words. Read the layout; never guess a look, and never take it from Volt where Volt differs. Only a decision record may name a difference, such as the phone layout or a window the official client lacks.
 
 ## Code
 
@@ -35,7 +36,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - Read sizes and positions from an observer. Never read layout in code that runs per frame, per pointer move or per packet.
 - A lazy panel loads through `LoadedPanel`, with its condition in `when`, so one panel's loading never holds another part of the interface.
 - A window's components share its folder and may share its CSS Module. A part that two windows use gets its own folder.
-- Colours, radii and text sizes come from `design-tokens.css`. A component works in the default and the Night theme, with a mouse at 1280×720 and with touch at 390×844, where a control is at least 44 px.
+- Colours, radii and text sizes come from `design-tokens.css`. A component works with a mouse at 1280×720 and with touch at 390×844, where a control is at least 44 px.
 
 ## Room engine
 
