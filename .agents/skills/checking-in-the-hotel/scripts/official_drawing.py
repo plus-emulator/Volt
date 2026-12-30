@@ -30,6 +30,7 @@ const createClient = async ({ bundle, layout }) => {
     _re593566d8674c4: (key, listener) => { listener.localization = translate(texts[key] ?? key); return true; },
     _r5f7c44541d94c8: (key) => texts[key] ?? key,
     getLocalization: (key, fallback = '') => texts[key] ?? fallback,
+    _rd2402ddb93b492: (key, fallback, name, value) => (texts[key] ?? fallback).replaceAll(`%${name}%`, value),
     interpolate: translate,
   };
   const size = 2000;

@@ -1,6 +1,9 @@
 """Draws a layout of the official client as a picture and lists its elements."""
 import argparse
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
 from official_drawing import add_state_arguments, draw
 
 parser = argparse.ArgumentParser(description=__doc__)

@@ -2,8 +2,11 @@
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+sys.dont_write_bytecode = True
 from official_drawing import add_state_arguments, browse, draw, read_script
 
 SIDES = ('x', 'y', 'width', 'height')
