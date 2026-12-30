@@ -4,7 +4,7 @@ import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
-import { recolorFigure, SILHOUETTE } from './effect-colors.ts';
+import { drawSilhouette, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { countFrames, findFrameAsset } from './frame-assets.ts';
 import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
@@ -170,7 +170,7 @@ export class FigureArt {
     return {
       images: recolorFigure(
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        pose.isSilhouette ? SILHOUETTE : pose.effect?.recolor,
+        pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
       ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };

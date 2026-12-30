@@ -142,7 +142,7 @@ export class AvatarCast {
       return;
     }
     if (avatar.kind === 'pet') this.#followPet(avatar);
-    else this.#followFigure(avatar.isBlocked ? concealAvatar(avatar, this.#actors.get(roomIndex)?.avatar) : avatar);
+    else this.#followFigure(avatar.isBlocked ? concealAvatar(avatar) : avatar);
   }
 
   #followPet(pet: Avatar): void {
