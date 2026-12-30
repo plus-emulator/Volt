@@ -10,7 +10,7 @@ interface PriceTagProps {
 
 export const PriceTag = (props: PriceTagProps) => (
   <span class={styles['price']}>
-    <Show when={props.price.credits > 0}>
+    <Show when={props.price.credits > 0 || props.price.points === 0}>
       <span class={styles['amount']}>
         {props.price.credits}
         <img src={props.locateImage(CREDITS_IMAGE)} alt="credits" />
@@ -25,6 +25,5 @@ export const PriceTag = (props: PriceTagProps) => (
         />
       </span>
     </Show>
-    <Show when={props.price.credits === 0 && props.price.points === 0}>Free</Show>
   </span>
 );
