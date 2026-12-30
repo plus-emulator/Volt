@@ -2,6 +2,7 @@ import type { CatalogueNode } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import styles from './catalogue-panel.module.css';
 import { type CataloguePath, findPath } from './catalogue-path.ts';
 import { ShownContent, ShownHeader } from './catalogue-search.tsx';
@@ -17,6 +18,14 @@ interface CataloguePanelProps {
 
 const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
 
+const CATALOGUE_RULES: WindowRules = {
+  size: [570, 635],
+  place: [100, 20],
+  margins: [33, 1, 3],
+  resize: { least: [570, 570], most: [570, Number.POSITIVE_INFINITY] },
+  isKeptInside: true,
+};
+
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const { collapse, follow, open, page, path, tabs } = followCatalogue(props.controls);
   const search = createCatalogueSearch(props.controls, tabs);
@@ -30,7 +39,7 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
     follow(wanted);
   };
   return (
-    <Panel title={props.controls.title} onClose={props.onClose}>
+    <Panel title={props.controls.title} rules={CATALOGUE_RULES} onClose={props.onClose}>
       <div class={styles['catalogue']}>
         <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={openTab} />
         <Show when={page()} fallback={<ShopNotice />}>
