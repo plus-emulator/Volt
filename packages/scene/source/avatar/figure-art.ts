@@ -6,7 +6,7 @@ import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { recolorFigure, SILHOUETTE } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
-import { findFrameAsset, findFrameAssets } from './frame-assets.ts';
+import { countFrames, findFrameAsset } from './frame-assets.ts';
 import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
@@ -215,7 +215,7 @@ export class FigureArt {
 
   #countFrames(posedPart: PosedPart): number {
     const assets = this.#findAssets(posedPart);
-    return assets ? findFrameAssets(assets, posedPart.assetName).frameCount : 1;
+    return assets ? countFrames(assets, posedPart.assetName) : 1;
   }
 
   #findAssets({ effect, part }: PosedPart): FigureAssets | undefined {

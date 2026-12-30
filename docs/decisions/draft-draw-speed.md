@@ -26,7 +26,7 @@ The player's own avatar comes before all others. The scene learns it from a func
 
 A figure keeps its composed poses and finds them by a string made from every field of the pose. That string was joined from arrays built for each pose, also when the pose was known: 48 kB per room change. Now it is written field by field into one string. A number mixed from the fields, with a comparison of the fields, allocated nothing, but cost 0.4 KB of the first room's script, which is worth more than the garbage it saved.
 
-The frames of each asset name are listed once per bundle, in a weak map keyed by the bundle's assets. A pose asks the list instead of building one name for each frame. The list lives as long as the bundle and holds at most one entry per name the bundle can make.
+The number of frames of each asset name is counted once per bundle, in a weak map keyed by the bundle's assets, instead of building a name for each frame on every pose. The count lives as long as the bundle and holds at most one entry per name the bundle can make.
 
 ## The atlas clears a new texture itself
 
