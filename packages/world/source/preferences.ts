@@ -52,7 +52,7 @@ export class Preferences extends Subscribable {
   #allowedBubbleStyles: ReadonlySet<number> = new Set();
   #bubbleStyle: number | undefined;
   #wired: WiredPreferences = {
-    hasWiredMenu: true,
+    hasWiredMenu: false,
     hasWiredInspector: true,
     isWiredPlayTest: false,
     reservedNumber: 0,
