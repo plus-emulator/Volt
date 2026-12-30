@@ -3,7 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import { locatePointsImage } from '../currency.ts';
 import { fillText } from '../fill-text.ts';
 import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
-import { AchievementBar } from './achievement-bar.tsx';
+import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
 import styles from './achievement-details.module.css';
 
 interface AchievementDetailsProps {

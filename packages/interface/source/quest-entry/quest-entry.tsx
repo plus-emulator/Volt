@@ -6,6 +6,7 @@ import type { ProgressControls, ProgressDescriber } from '../progress-controls.t
 import { PushButton } from '../push-button/push-button.tsx';
 import { findQuestImagePath } from '../quest-card/find-quest-image-path.ts';
 import { RewardOffer } from '../reward-offer/reward-offer.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './quest-entry.module.css';
 
 interface QuestEntryProps {
@@ -28,35 +29,43 @@ interface QuestFooterProps {
   readonly controls: ProgressControls;
 }
 
-const QuestFooter = (props: QuestFooterProps) => (
-  <div class={styles['footer']}>
-    <span class={styles['reward']}>
-      Reward:
-      <RewardOffer rewards={[props.quest.reward]} status="ahead" controls={props.controls} />
-    </span>
-    <span class={styles['action']}>
-      <Show
-        when={props.quest.isActive}
-        fallback={
-          <PushButton onPress={() => props.controls.commands.startQuest(props.quest.id)}>Activate quest</PushButton>
-        }
-      >
-        <LinkButton onPress={() => props.controls.commands.cancelQuest(props.quest.id)}>Cancel Quest</LinkButton>
-      </Show>
-    </span>
-  </div>
-);
+const QuestFooter = (props: QuestFooterProps) => {
+  const text = useWindowTexts();
+  return (
+    <>
+      <span class={styles['reward']}>
+        {text('quests.list.rewardcaption')}
+        <RewardOffer rewards={[props.quest.reward]} status="ahead" controls={props.controls} />
+      </span>
+      <span class={styles['action']}>
+        <Show
+          when={props.quest.isActive}
+          fallback={
+            <PushButton onPress={() => props.controls.commands.startQuest(props.quest.id)}>
+              {text('quests.list.accept')}
+            </PushButton>
+          }
+        >
+          <LinkButton onPress={() => props.controls.commands.cancelQuest(props.quest.id)}>
+            {text('quests.list.reject')}
+          </LinkButton>
+        </Show>
+      </span>
+    </>
+  );
+};
 
 export const QuestEntry = (props: QuestEntryProps) => {
+  const text = useWindowTexts();
   const describeQuest = (quest: Quest) => props.describe(`quests.${quest.category}.${quest.name}`);
   return (
     <article class={styles['entry']} data-stage={findStage(props.quest)}>
       <div class={styles['campaign']}>
-        <strong>{props.describe(`quests.${props.categoryName}`).title}</strong>
+        <strong class={styles['title']}>{props.describe(`quests.${props.categoryName}`).title}</strong>
         <span class={styles['count']}>{describeCount(props.quest)}</span>
       </div>
       <div class={styles['quest']}>
-        <Show when={props.quest} fallback={<p class={styles['text']}>You finished every quest here.</p>}>
+        <Show when={props.quest} fallback={<p class={styles['text']}>{text('quests.list.completed')}</p>}>
           {(quest) => (
             <>
               <h3 class={styles['header']}>

@@ -34,6 +34,7 @@ import { PET_NAME_TEXT_KEYS } from './pet-name-text-keys.ts';
 import { POLL_TEXT_KEYS } from './poll-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
+import { PROGRESS_TEXT_KEYS } from './progress-text-keys.ts';
 import { QUEST_TEXT_KEYS } from './quest-text-keys.ts';
 import { QUESTION_TEXT_KEYS } from './question-text-keys.ts';
 import { QUIZ_TEXT_KEYS } from './quiz-text-keys.ts';
@@ -110,6 +111,7 @@ export const WINDOW_TEXT_KEYS = [
   ...POLL_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,
+  ...PROGRESS_TEXT_KEYS,
   ...QUESTION_TEXT_KEYS,
   ...QUEST_TEXT_KEYS,
   ...QUIZ_TEXT_KEYS,

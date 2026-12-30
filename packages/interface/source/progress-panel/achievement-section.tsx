@@ -4,7 +4,7 @@ import { AchievementCategory } from '../achievement-category/achievement-categor
 import type { ProgressDescriber } from '../progress-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { fillText } from '../fill-text.ts';
-import { AchievementBar } from './achievement-bar.tsx';
+import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
 import { CategoryAchievements } from './category-achievements.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';

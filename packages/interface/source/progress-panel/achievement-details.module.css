@@ -73,7 +73,7 @@
     inset: 5.75rem auto auto 7.125rem;
     inline-size: 11.25rem;
 
-    & > * {
+    & > span {
       inline-size: 100%;
     }
   }
