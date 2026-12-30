@@ -77,7 +77,7 @@ const ReportButtons = (props: ReportDetailsProps) => {
         <PushButton onPress={() => close('resolved')}>Close as resolved</PushButton>
       </span>
       <span class={styles['release']}>
-        <PushButton onPress={() => staff.commands.releaseReport(props.id)}>Release</PushButton>
+        <PushButton onPress={() => staff.commands.releaseReports([props.id])}>Release</PushButton>
       </span>
       <span class={styles['next']}>
         <CheckField title="Automatically open next issue" isChecked={isOpeningNext()} onChange={setIsOpeningNext} />

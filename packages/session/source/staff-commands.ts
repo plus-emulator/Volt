@@ -62,8 +62,8 @@ export class StaffCommands {
     this.#send(encodeTakeReports({ reportIds: [reportId] }));
   };
 
-  readonly releaseReport = (reportId: number): void => {
-    this.#send(encodeReleaseReports({ reportIds: [reportId] }));
+  readonly releaseReports = (reportIds: readonly number[]): void => {
+    this.#send(encodeReleaseReports({ reportIds }));
   };
 
   readonly closeReport = (reportId: number, verdict: ReportVerdict): void => {

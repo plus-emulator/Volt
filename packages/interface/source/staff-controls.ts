@@ -8,7 +8,7 @@ interface StaffCommands {
   readonly openRoomChat: (roomId: number) => void;
   readonly openReportChat: (reportId: number) => void;
   readonly takeReport: (reportId: number) => void;
-  readonly releaseReport: (reportId: number) => void;
+  readonly releaseReports: (reportIds: readonly number[]) => void;
   readonly closeReport: (reportId: number, verdict: ReportVerdict) => void;
   readonly punish: (accountId: number, sanction: Sanction, text: string) => void;
   readonly addressRoom: (tone: 'caution' | 'message', text: string) => void;

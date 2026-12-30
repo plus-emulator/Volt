@@ -52,7 +52,7 @@ const ReportRow = (props: ReportRowProps) => {
       </Show>
       <Show when={props.tab === 'mine'}>
         <PushButton onPress={() => staff.desk.open({ kind: 'report', id: props.report.id })}>handle</PushButton>
-        <PushButton onPress={() => staff.commands.releaseReport(props.report.id)}>release</PushButton>
+        <PushButton onPress={() => staff.commands.releaseReports([props.report.id])}>release</PushButton>
       </Show>
     </div>
   );
@@ -93,7 +93,7 @@ export const ReportBrowser = (props: StaffPageProps) => {
     if (next) staff.commands.takeReport(next.id);
   };
   const releaseAll = (): void => {
-    for (const report of reports()) staff.commands.releaseReport(report.id);
+    staff.commands.releaseReports(reports().map(({ id }) => id));
   };
   return (
     <Panel
