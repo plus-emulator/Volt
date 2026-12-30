@@ -1,6 +1,8 @@
 # The staff tools are the official separate windows
 
-Draft of 30 December 2026. It replaces the paragraph of decision 0019 that makes the staff desk one panel with a stack of pages.
+Accepted on 30 December 2026.
+
+It replaces the paragraph of [0019](0019-safety-and-floor-editor.md) that makes the staff desk one panel with a stack of pages.
 
 The owner ordered on 30 December that every window must match the official client's layout files to the pixel. The official client gives staff separate windows, each from its own layout in `moderation/`:
 
