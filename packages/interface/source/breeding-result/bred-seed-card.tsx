@@ -2,7 +2,7 @@ import type { BredSeed } from '@volt/world';
 import { Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { nameRarity } from '../name-rarity.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './breeding-result.module.css';
 
@@ -19,7 +19,9 @@ export const BredSeedCard = (props: BredSeedCardProps) => {
   return (
     <figure class={styles['seed']}>
       <strong>{description().title}</strong>
-      <img src={description().iconUrl} alt="" />
+      <span class={styles['preview']}>
+        <img src={description().iconUrl} alt="" />
+      </span>
       <figcaption>
         {readText('breedpetsresult.widget.seed1.raritylevel', { level: props.seed.rarity })}:{' '}
         {nameRarity(readText, props.seed.rarity)}
@@ -30,9 +32,9 @@ export const BredSeedCard = (props: BredSeedCardProps) => {
         <em>{readText('breedpetsresult.widget.info.mutation')}</em>
       </Show>
       <Show when={props.canPlace}>
-        <PushButton isMainAction onPress={props.onPlace}>
+        <LookButton look="thick" isMainAction onPress={props.onPlace}>
           {readText('breedpetsresult.widget.seed1.use')}
-        </PushButton>
+        </LookButton>
       </Show>
     </figure>
   );

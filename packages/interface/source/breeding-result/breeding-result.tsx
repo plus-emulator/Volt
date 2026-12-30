@@ -1,6 +1,7 @@
 import type { BredSeed } from '@volt/world';
 import { createMemo, For, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -18,6 +19,7 @@ const RESULT_RULES: WindowRules = { size: [275, 'auto'], place: 'center', margin
 
 export const BreedingResult = (props: BreedingResultProps) => {
   const { building, companions, player } = props.controls;
+  loadPanelArt('companions');
   const readText = useWindowTexts();
   const describer = createMemo(() => building.loadDescriber());
   const furniture = followSource(building.inventory, ({ furniture: owned }) => owned);
