@@ -5,6 +5,7 @@ import type { MoodLightPreset } from './mood-light.ts';
 import type { Room } from './room.ts';
 import type { WorkbenchContent } from './workbench.ts';
 import { Subscribable } from './subscribable.ts';
+import type { Treatment } from './treatments.ts';
 
 export interface NoteContent {
   readonly kind: 'note';
@@ -76,17 +77,16 @@ export type LiveTopic =
   | 'badgeDisplay'
   | 'engraving'
   | 'figureGate'
-  | 'horseTreatment'
   | 'mannequin'
   | 'musicPlayer'
   | 'oneTimeUse'
   | 'photo'
-  | 'plantTreatment'
   | 'recolorable'
   | 'recyclerBox'
   | 'seed'
   | 'stackHeight'
-  | 'walkHeight';
+  | 'walkHeight'
+  | Treatment;
 
 export interface LiveContent {
   readonly kind: 'live';

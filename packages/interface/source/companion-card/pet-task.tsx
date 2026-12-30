@@ -19,7 +19,6 @@ interface PetTaskProps {
 
 const TASK_TITLES: Partial<Record<CompanionTask, WindowTextKey>> = {
   training: 'widgets.pet.commands.title',
-  treatment: 'useproduct.widget.title',
   breeding: 'breedpets.widget.title',
 };
 
@@ -33,31 +32,33 @@ export const PetTask = (props: PetTaskProps) => {
     return key ? readText(key, { name: props.pet.name }) : '';
   };
   return (
-    <Show when={openTask()}>
-      {(task) => (
-        <Panel
-          title={readTitle(task())}
-          frame={task() === 'training' ? 'light' : undefined}
-          rules={{ isKeptInside: task() === 'training' }}
-          onClose={props.onClose}
-        >
-          <Switch>
-            <Match when={task() === 'training'}>
+    <Switch>
+      <Match when={openTask() === 'treatment' && condition()}>
+        {(shown) => (
+          <PetTreatments pet={props.pet} condition={shown()} controls={props.controls} onClose={props.onClose} />
+        )}
+      </Match>
+      <Match when={openTask() !== 'treatment' && openTask()}>
+        {(task) => (
+          <Panel
+            title={readTitle(task())}
+            frame={task() === 'training' ? 'light' : undefined}
+            rules={{ isKeptInside: task() === 'training' }}
+            onClose={props.onClose}
+          >
+            <Show
+              when={task() === 'training'}
+              fallback={<PlantBreeding plant={props.pet} controls={props.controls} onClose={props.onClose} />}
+            >
               <PetTraining
                 pet={props.pet}
                 controls={companions}
                 onAsk={(trick) => avatar.speak(`${props.pet.name} ${trick}`, 'talk')}
               />
-            </Match>
-            <Match when={task() === 'treatment' && condition()}>
-              {(shown) => <PetTreatments pet={props.pet} condition={shown()} controls={props.controls} />}
-            </Match>
-            <Match when={task() === 'breeding'}>
-              <PlantBreeding plant={props.pet} controls={props.controls} onClose={props.onClose} />
-            </Match>
-          </Switch>
-        </Panel>
-      )}
-    </Show>
+            </Show>
+          </Panel>
+        )}
+      </Match>
+    </Switch>
   );
 };

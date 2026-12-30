@@ -15,7 +15,7 @@ interface QuestionLook {
 const LOOKS = {
   exchange: { frame: 'blue', rules: { size: [315, 165] } },
   friendLock: { button: 'etched', frame: 'illumina', rules: { size: [309, 'auto'], place: 'center' } },
-  product: { button: 'thick', rules: { size: [388, 220], margins: [36, 3, 3] } },
+  product: { button: 'thick', rules: { size: [388, 220], place: 'center', margins: [36, 3, 3] } },
 } as const satisfies Record<string, QuestionLook>;
 
 interface QuestionPanelProps {

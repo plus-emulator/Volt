@@ -1,5 +1,5 @@
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
-import { type LiveTopic, readBillboard, readEngraving } from '@volt/world';
+import { findTreatmentByClass, type LiveTopic, readBillboard, readEngraving } from '@volt/world';
 import type { UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -8,7 +8,6 @@ type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
 const RESTING_DICE_STATES = new Set(['', '0', '100']);
 const TROPHY_LINE_SEPARATOR = '\t';
 const WALK_HEIGHT_CLASS = 'tile_walkmagic';
-const HORSE_CLASS = 'horse_';
 const RESET_SCORE = 3;
 const START_CLOCK = 1;
 const RESET_CLOCK = 2;
@@ -39,8 +38,10 @@ export class FurnitureUses {
       musicPlayer: this.#show('musicPlayer'),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
-      petTreatment: (treatment, { name }) =>
-        this.#show(name.startsWith(HORSE_CLASS) ? 'horseTreatment' : 'plantTreatment')(treatment),
+      petTreatment: (product, { name }) => {
+        const treatment = findTreatmentByClass(name);
+        if (treatment) this.#show(treatment)(product);
+      },
       photo: this.#show('photo'),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),

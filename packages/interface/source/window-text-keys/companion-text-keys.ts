@@ -53,6 +53,5 @@ export const COMPANION_TEXT_KEYS = [
   'infostand.text.petrespect',
   'pet.age',
   'pet.level',
-  'useproduct.widget.title',
   'widgets.pet.commands.title',
 ] as const;

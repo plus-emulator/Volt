@@ -1,30 +1,42 @@
-import { type Avatar, findPetSpecies } from '@volt/world';
-import { ConfirmedChoice } from '../confirmed-choice/confirmed-choice.tsx';
+import { type Avatar, findPetSpecies, type Treatment } from '@volt/world';
+import { createMemo } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
-import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+import { TreatmentWindow } from '../treatment-window/treatment-window.tsx';
 
-export const TreatmentPanel = (props: LivePanelProps) => {
-  const { companions, player, room } = props.controls;
+const PATIENTS = {
+  coat: 'horse',
+  hairstyle: 'horse',
+  hairDye: 'horse',
+  saddle: 'horse',
+  revived: 'plant',
+  rebred: 'plant',
+  fertilised: 'plant',
+} as const satisfies Record<Treatment, string>;
+
+export const createTreatmentPanel = (treatment: Treatment) => (props: LivePanelProps) => {
+  const { building, companions, player, room } = props.controls;
+  const furniture = followFurniture(props);
+  const describer = createMemo(() => building.loadDescriber());
+  const productName = () => describer()({ kind: 'floor', typeId: furniture().typeId }).title;
   const isPatient = (avatar: Avatar): boolean =>
-    avatar.kind === 'pet' &&
-    avatar.owner?.id === player.details?.id &&
-    findPetSpecies(avatar) === (props.topic === 'horseTreatment' ? 'horse' : 'plant');
-  const patients = followSource(room, ({ avatars }) =>
-    [...avatars.values()].filter(isPatient).map(({ accountId, name }) => ({ id: accountId, title: name })),
-  );
+    avatar.kind === 'pet' && avatar.owner?.id === player.details?.id && findPetSpecies(avatar) === PATIENTS[treatment];
+  const patients = followSource(room, ({ avatars }) => [...avatars.values()].filter(isPatient));
   return (
-    <Panel title="Use on a pet" onClose={props.onClose}>
-      <PanelBody>
-        <ConfirmedChoice
-          choices={patients()}
-          prompt="Choose the pet to use this on."
-          emptyNotice="None of your pets in this room can use this."
-          question={({ title }) => `Use this on ${title}? It is used up.`}
-          onConfirm={(petId) => companions.commands.care.treat(petId, props.furnitureId)}
-        />
-      </PanelBody>
-    </Panel>
+    <TreatmentWindow
+      title="Use on a pet"
+      choices={patients().map((pet) => ({
+        id: pet.accountId,
+        title: pet.name,
+        pet,
+        productName: productName(),
+        treatment,
+      }))}
+      prompt="Choose the pet to use this on."
+      emptyNotice="None of your pets in this room can use this."
+      onTreat={(petId) => companions.commands.care.treat(petId, props.furnitureId)}
+      onClose={props.onClose}
+    />
   );
 };
