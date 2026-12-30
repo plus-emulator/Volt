@@ -8,11 +8,7 @@ interface SaleTermsProps extends Pick<Sale, 'amount' | 'confirmation' | 'price' 
 
 export const SaleTerms = (props: SaleTermsProps) => {
   const readText = useWindowTexts();
-  const describeProceeds = (): string =>
-    readText('inventory.marketplace.make_offer.final_price', {
-      commission: props.price() - props.proceeds(),
-      finalprice: props.proceeds(),
-    });
+  const describeProceeds = (): string => `${readText('sell.in.marketplace.revenue.label')}: ${props.proceeds()}`;
   const describeOffer = (): string => {
     const amount = props.amount();
     if (amount === 1) {
