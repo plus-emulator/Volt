@@ -65,21 +65,16 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const figure = createFigureControls({ ...world, session, artSources });
   const contributions = createContributions();
   const art = new RoomArt(artSources);
-  const stage = createRoomStage({ ...world, art, contributions, session, artSources, figure, loadDescriber });
+  const parts = { session, settings, art, artSources, figure, loadDescriber, contributions };
+  const stage = createRoomStage({ ...world, ...parts });
   const chatField = new ChatField();
   const controls = createHotelControls({
+    ...parts,
     world,
-    session,
-    settings,
-    art,
-    artSources,
-    figure,
     stage,
     connection: status,
     waitingLines: loadingExtras.waitingLines,
-    loadDescriber,
     chatField,
-    contributions,
   });
   showHotelInterface(container, controls);
   stage.attachTo(container);

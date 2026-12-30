@@ -12,11 +12,14 @@ export interface HotelSettings {
   readonly recycler: RecyclerSettings;
   readonly logoutUrl?: string;
   readonly habboPagesUrl?: string;
+  readonly hasQuests?: boolean;
+  readonly hasDailyTasks?: boolean;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
 const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'habboPagesUrl'];
+const OPTIONAL_SWITCH_NAMES = ['hasQuests', 'hasDailyTasks'];
 const WEB_PROTOCOLS = new Set(['http:', 'https:']);
 
 const isWebPath = (value: unknown): boolean =>
@@ -40,9 +43,10 @@ const isTheme = (value: unknown): value is Theme =>
   'stylesheetUrl' in value &&
   typeof value.stylesheetUrl === 'string';
 
-const hasTexts = (settings: ReadonlyMap<string, unknown>): boolean =>
+const hasTextsAndSwitches = (settings: ReadonlyMap<string, unknown>): boolean =>
   SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
   OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name))) &&
+  OPTIONAL_SWITCH_NAMES.every((name) => ['boolean', 'undefined'].includes(typeof settings.get(name))) &&
   (settings.get('logoutUrl') === undefined || isWebPath(settings.get('logoutUrl')));
 
 const isHotelSettings = (value: unknown): value is HotelSettings => {
@@ -51,7 +55,7 @@ const isHotelSettings = (value: unknown): value is HotelSettings => {
   const pluginUrls = settings.get('pluginUrls');
   const themes = settings.get('themes');
   return (
-    hasTexts(settings) &&
+    hasTextsAndSwitches(settings) &&
     isRecyclerSettings(settings.get('recycler')) &&
     Array.isArray(pluginUrls) &&
     pluginUrls.every((url) => typeof url === 'string') &&

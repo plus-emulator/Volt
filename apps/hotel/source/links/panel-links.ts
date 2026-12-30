@@ -70,8 +70,10 @@ const refuseWiredMenu = ({ contributions }: LinkSources): void => {
   });
 };
 
+const ignoreLink = (): void => undefined;
+
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
-  const { catalogue, openPanel, reports, room, wired } = sources;
+  const { catalogue, openPanel, reports, room, settings, wired } = sources;
   const openShop = (pageLink: string) => (): void => {
     if (pageLink) catalogue.wantPage(pageLink);
     openPanel('catalogue');
@@ -91,7 +93,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     badge_leaderboard: openProgress('badge-ranking'),
     catalog: ([action, ...page]) => (action === 'warehouse' ? () => openPanel('warehouse') : openShop(page.join('/'))),
     cursed_dragon_adoption: ([action]) => (action === 'open' ? () => openPanel('dragon-adoption') : undefined),
-    dailytasks: openProgress('daily-tasks'),
+    dailytasks: settings.hasDailyTasks === false ? () => ignoreLink : openProgress('daily-tasks'),
     friends: openFriends,
     'friends-messenger': openFriends,
     habboUI: ([, window]) => {

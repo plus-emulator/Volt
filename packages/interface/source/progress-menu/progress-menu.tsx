@@ -27,7 +27,7 @@ const nameEntry = (readText: TextReader, name: string): string => {
 export const ProgressMenu = (props: ProgressMenuProps) => {
   loadPanelArt('progress-menu');
   const readText = useWindowTexts();
-  const entries = followSource(props.controls.progress, listMenuEntries);
+  const entries = followSource(props.controls.progress, (progress) => listMenuEntries(progress, props.controls));
   let menu: HTMLDivElement | undefined;
   onSettled(() => {
     let closing: ReturnType<typeof setTimeout> | undefined;

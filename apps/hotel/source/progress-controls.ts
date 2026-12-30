@@ -12,13 +12,16 @@ export const createProgressControls = (
   { loadDescriber, session, settings, stage, world }: ControlSources,
   { badges, shop }: ProgressSurroundings,
 ): ProgressControls => {
-  const packedUrl = `${settings.assetUrl}/packed`;
+  const { assetUrl, hasDailyTasks = true, hasQuests = true } = settings;
+  const packedUrl = `${assetUrl}/packed`;
   const { locateImage } = shop;
   return {
     player: world.player,
     progress: world.progress,
     purse: world.purse,
     badges,
+    hasQuests,
+    hasDailyTasks,
     commands: session.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),
     loadQuestDescriber: keepText(`${packedUrl}/quest-texts.txt`, createProgressDescriber),

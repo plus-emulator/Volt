@@ -18,6 +18,7 @@ import { createContentsControls } from './contents-controls.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
+import type { HotelSettings } from './hotel-settings.ts';
 import { createLinks } from './links/create-links.ts';
 import { RoomBuilder } from './room-builder.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
@@ -38,6 +39,7 @@ interface StageSources extends HotelWorld {
   readonly art: RoomArt;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly settings: HotelSettings;
 }
 
 export interface RoomStage extends InterfaceRequests {

@@ -1,4 +1,5 @@
 import { countReady, countReadyRewards, type Progress } from '@volt/world';
+import type { ProgressControls } from '../progress-controls.ts';
 
 interface MenuEntry {
   readonly name: string;
@@ -9,7 +10,10 @@ interface MenuEntry {
 
 const INTRODUCTION = 'introduction';
 
-export const listMenuEntries = (progress: Progress): readonly MenuEntry[] => {
+export const listMenuEntries = (
+  progress: Progress,
+  { hasDailyTasks, hasQuests }: Pick<ProgressControls, 'hasDailyTasks' | 'hasQuests'>,
+): readonly MenuEntry[] => {
   const { rewardTracks } = progress;
   const introduction = rewardTracks.get(INTRODUCTION);
   const describeTrack = (name: string, count: number): MenuEntry => ({
@@ -18,9 +22,16 @@ export const listMenuEntries = (progress: Progress): readonly MenuEntry[] => {
     icon: INTRODUCTION,
     count,
   });
+  const dailyTasks = {
+    name: 'dailytasks',
+    section: 'daily-tasks',
+    icon: 'daily-tasks',
+    count: countReady(progress).dailyTasks,
+  };
+  const quests = { name: 'quests', section: 'quests', icon: 'quests', count: 0 };
   return [
-    { name: 'dailytasks', section: 'daily-tasks', icon: 'daily-tasks', count: countReady(progress).dailyTasks },
-    { name: 'quests', section: 'quests', icon: 'quests', count: 0 },
+    ...(hasDailyTasks ? [dailyTasks] : []),
+    ...(hasQuests ? [quests] : []),
     { name: 'achievements', section: 'achievements', icon: 'achievements', count: 0 },
     { name: 'leaderboards', section: 'badge-ranking', icon: 'badge-ranking', count: 0 },
     describeTrack(INTRODUCTION, introduction ? countReadyRewards(introduction) : 0),

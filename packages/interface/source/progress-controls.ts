@@ -33,6 +33,8 @@ export interface ProgressControls {
   readonly progress: Progress;
   readonly purse: Purse;
   readonly badges: BadgeControls;
+  readonly hasQuests: boolean;
+  readonly hasDailyTasks: boolean;
   readonly commands: ProgressCommands;
   readonly loadDescriber: () => Promise<ProgressDescriber>;
   readonly loadQuestDescriber: () => Promise<ProgressDescriber>;
