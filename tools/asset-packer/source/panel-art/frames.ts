@@ -6,6 +6,7 @@ type Color = SkinTint['color'];
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
 const CLASSIC_SHEET = 'habbo_blue_skin_png';
 const TITLE_BAR_ROWS = 33;
+const DIALOG_HEADER_ROWS = 47;
 const BUTTON_STATES = ['', '-hovered', '-pressed'];
 const CLEAR_CLOSE = [0, 16, 32];
 const WHITE_CLOSE = [216, 216, 216];
@@ -29,6 +30,33 @@ const DEFAULT_COLORS: Readonly<Record<string, Color>> = {
   teal: [0x2d, 0x4f, 0x64],
   plum: [0x30, 0x2b, 0x39],
   orange: [0xff, 0x8d, 0x00],
+  red: [0xd4, 0x3d, 0x59],
+};
+
+interface Dialog {
+  readonly name: string;
+  readonly color: Color;
+  readonly emblem: string;
+}
+
+const DIALOGS: readonly Dialog[] = [
+  { name: 'confirmation', color: [0x4d, 0xa7, 0xd1], emblem: 'confirmation' },
+  { name: 'keyboard', color: [0x4d, 0xa7, 0xd1], emblem: 'keyboard' },
+  { name: 'notification', color: [0x72, 0xc6, 0x81], emblem: 'information' },
+  { name: 'warning', color: [0xff, 0xcc, 0x48], emblem: 'warning' },
+];
+
+const ILLUMINA_PALETTES: Readonly<Record<string, string>> = {
+  illumina: 'light',
+  modal: 'light',
+  wired: 'light',
+  'wired-dark': 'dark_wired',
+  'wired-midnight': 'midnight_wired',
+  'wired-twilight': 'twilight_wired',
+  'wired-forest': 'forest_wired',
+  'wired-crimson': 'crimson_wired',
+  'wired-rose': 'rose_wired',
+  'wired-frost': 'frost_wired',
 };
 
 const describeClassic = ({ name, color, closeRows }: ClassicFrame): PanelArt => {
@@ -81,20 +109,35 @@ const describeDefault = ([name, color]: readonly [string, Color]): PanelArt => (
   icons: [],
 });
 
-const describeIllumina = (name: string): PanelArt => ({
+const describeDialog = ({ name, color, emblem }: Dialog): PanelArt => ({
+  fileName: `frame-dialog-${name}.css`,
+  bundle: WINDOW_BUNDLE,
+  parts: [
+    {
+      name: `frame-dialog-${name}`,
+      sheet: 'ubuntu_frame_dialog_png',
+      region: [0, 0, 80, 78],
+      slices: [DIALOG_HEADER_ROWS, 10, 10, 64],
+      tint: { color, rows: DIALOG_HEADER_ROWS },
+    },
+  ],
+  icons: [{ name: `frame-dialog-${name}-emblem`, sheet: `dialog_icons_${emblem}` }],
+});
+
+const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt => ({
   fileName: `frame-${name}.css`,
   bundle: WINDOW_BUNDLE,
   parts: [
     {
       name: `frame-${name}`,
-      sheet: 'illumina_light_border_frame_png',
+      sheet: `illumina_${palette}_border_frame_png`,
       region: [0, 0, 11, 13],
       slices: [4, 4, 7],
     },
   ],
   icons: BUTTON_STATES.map((state, index) => ({
     name: `frame-${name}-close${state}`,
-    sheet: 'illumina_light_button_frame_close_png',
+    sheet: `illumina_${palette}_button_frame_close_png`,
     region: [ILLUMINA_CLOSE[index] ?? 0, 0, 20, 20],
   })),
 });
@@ -102,5 +145,6 @@ const describeIllumina = (name: string): PanelArt => ({
 export const FRAME_ART: readonly PanelArt[] = [
   ...CLASSIC_FRAMES.map(describeClassic),
   ...Object.entries(DEFAULT_COLORS).map(describeDefault),
-  ...['illumina', 'modal'].map(describeIllumina),
+  ...DIALOGS.map(describeDialog),
+  ...Object.entries(ILLUMINA_PALETTES).map(describeIllumina),
 ];
