@@ -12,6 +12,7 @@ import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
 import { applyRecyclerPacket } from './apply-recycler-packet.ts';
+import { applyServerFailurePacket } from './apply-server-failure-packet.ts';
 import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
@@ -40,6 +41,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyWiredPacket(world.wired, packet.kind, packet);
   applyWiredChestsPacket(world.wiredChests, packet.kind, packet);
   applyWiredMenuPacket(world.wiredMenu, packet.kind, packet);
+  applyServerFailurePacket(world, packet.kind, packet);
   applySnowstormPacket(world.snowstorm, packet.kind, packet);
   applyStaffPacket(world.staffDesk, packet.kind, packet);
   applyProgressPanelPacket(world, packet.kind, packet);

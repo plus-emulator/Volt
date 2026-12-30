@@ -509,6 +509,16 @@ type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
 export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>([
   [
+    34,
+    (reader) => ({
+      kind: 'serverFailed',
+      messageId: reader.readInteger(),
+      errorCode: reader.readInteger(),
+      time: reader.readString(),
+    }),
+  ],
+
+  [
     1748,
     (reader) => ({
       kind: 'inventoryListed',

@@ -889,6 +889,14 @@
         "details": "NoticeDetail[]"
       }
     },
+    "serverFailed": {
+      "header": 34,
+      "fields": {
+        "messageId": "integer",
+        "errorCode": "integer",
+        "time": "string"
+      }
+    },
     "alertShown": {
       "header": 223,
       "fields": {
@@ -4196,6 +4204,7 @@
     "recipeDescribed",
     "recipesCounted",
     "craftingFinished",
+    "serverFailed",
     "mysteryBoxWaits",
     "mysteryBoxReleased",
     "mysteryPrizeWon",

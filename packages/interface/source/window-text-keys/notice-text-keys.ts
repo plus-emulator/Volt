@@ -1,5 +1,9 @@
 export const NOTICE_TEXT_KEYS = [
   'alert.close.button',
+  'connection.room.maintenance.desc',
+  'connection.room.maintenance.title',
+  'connection.server.error.desc',
+  'connection.server.error.title',
   'generic.notice',
   'help.cfh.closed.abusive',
   'help.cfh.closed.resolved',

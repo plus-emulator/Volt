@@ -27,6 +27,7 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'renamed',
   'reportAnswered',
   'reportSent',
+  'serverFailed',
   'tradeCancelled',
   'wiredReward',
 ]);

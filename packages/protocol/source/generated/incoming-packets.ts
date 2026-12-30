@@ -1034,6 +1034,13 @@ export interface NoticeShownPacket {
   readonly details: readonly NoticeDetail[];
 }
 
+export interface ServerFailedPacket {
+  readonly kind: 'serverFailed';
+  readonly messageId: number;
+  readonly errorCode: number;
+  readonly time: string;
+}
+
 export interface AlertShownPacket {
   readonly kind: 'alertShown';
   readonly text: string;
@@ -3892,6 +3899,7 @@ export type IncomingPacket =
   | RoomRefusedPacket
   | HotelErrorPacket
   | NoticeShownPacket
+  | ServerFailedPacket
   | AlertShownPacket
   | FriendLimitsPacket
   | FriendsListedPacket
@@ -4364,6 +4372,7 @@ export type PanelPacket =
   | RecipeDescribedPacket
   | RecipesCountedPacket
   | CraftingFinishedPacket
+  | ServerFailedPacket
   | MysteryBoxWaitsPacket
   | MysteryBoxReleasedPacket
   | MysteryPrizeWonPacket

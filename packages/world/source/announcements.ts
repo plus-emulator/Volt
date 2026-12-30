@@ -48,6 +48,7 @@ export type Announcement =
   | { readonly kind: 'tradeCancelled' }
   | { readonly kind: 'tradeCompleted' }
   | { readonly kind: 'questExpired' }
+  | { readonly kind: 'serverFailed'; readonly errorCode: number }
   | { readonly kind: 'muted'; readonly seconds: number }
   | { readonly kind: 'report'; readonly news: ReportNews }
   | { readonly kind: 'reportSent' }

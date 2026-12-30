@@ -16,6 +16,7 @@ export type AlertContent = Extract<
       | 'renamed'
       | 'reportAnswered'
       | 'reportSent'
+      | 'serverFailed'
       | 'tradeCancelled'
       | 'wiredReward';
   }
@@ -30,6 +31,7 @@ type AlertDescribers = {
   ) => AlertDescription | Promise<AlertDescription>;
 };
 
+const ROOM_IN_MAINTENANCE = 4013;
 const REWARDED = 6;
 const BADGE_REWARDED = 7;
 
@@ -55,6 +57,13 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     text: text || { key: `help.cfh.closed.${verdict}` },
   }),
   reportSent: () => ({ title: { key: 'help.cfh.sent.title' }, text: { key: 'help.cfh.sent.text' } }),
+  serverFailed: ({ errorCode }) =>
+    errorCode === ROOM_IN_MAINTENANCE
+      ? { title: { key: 'connection.room.maintenance.title' }, text: { key: 'connection.room.maintenance.desc' } }
+      : {
+          title: { key: 'connection.server.error.title' },
+          text: { key: 'connection.server.error.desc', values: { errorCode } },
+        },
   tradeCancelled: () => ({
     title: { key: 'inventory.trading.notification.title' },
     text: { key: 'inventory.trading.info.closed' },
