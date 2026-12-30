@@ -66,8 +66,35 @@
     inset-inline-start: 0;
     box-sizing: border-box;
     inline-size: 18.125rem;
-    block-size: 1.5rem;
+    block-size: max(1.5rem, var(--size-control));
     font: inherit;
     font-size: 0.875rem;
+  }
+
+  @media (width < 30rem) {
+    .share,
+    .words {
+      display: grid;
+      gap: 0.5rem;
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    .share {
+      padding: 0.75rem;
+    }
+
+    .picture,
+    .words,
+    .headline,
+    .text,
+    .link,
+    .field {
+      position: static;
+    }
+
+    .field {
+      inline-size: 100%;
+    }
   }
 }
