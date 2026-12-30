@@ -29,7 +29,7 @@ export const PollOfferCard = (props: PollOfferCardProps) => {
             <LinkButton onPress={decline}>{readText('cancel')}...</LinkButton>
             <LinkButton onPress={roomPolls.closePoll}>{readText('poll_offer_later')}</LinkButton>
             <PushButton isMainAction onPress={() => commands.start(props.offer.pollId)}>
-              {readText('ok')}
+              {readText('generic.ok')}
             </PushButton>
           </div>
         </div>

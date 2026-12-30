@@ -40,7 +40,7 @@ export const PollPanel = (props: PollPanelProps) => {
               {(asked) => (
                 <PollQuestionForm
                   question={asked}
-                  answerTitle={readText('ok')}
+                  answerTitle={readText('generic.ok')}
                   onAnswer={(chosen) => answer(asked.id, chosen)}
                 >
                   <span class={styles['number']}>

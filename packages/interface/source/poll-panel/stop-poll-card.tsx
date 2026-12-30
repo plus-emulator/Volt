@@ -12,7 +12,7 @@ export const StopPollCard = (props: StopPollCardProps) => {
     <ConfirmationCard
       question={readText('poll_cancel_confirm_title')}
       consequence={`${readText('poll_cancel_confirm_short')}\n${readText('poll_cancel_confirm_long')}`}
-      confirmTitle={readText('ok')}
+      confirmTitle={readText('generic.ok')}
       onConfirm={props.onStop}
       onClose={props.onClose}
     />

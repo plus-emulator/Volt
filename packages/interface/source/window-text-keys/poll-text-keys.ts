@@ -1,5 +1,4 @@
 export const POLL_TEXT_KEYS = [
-  'ok',
   'poll.default.summary',
   'poll.default.thanks',
   'poll_cancel_confirm_long',
