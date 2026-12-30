@@ -1,26 +1,26 @@
 export const BOX_NAMES: Readonly<Record<number, string>> = {
   0: 'Royal box',
   1: 'Imperial box',
-  2: 'Glamour box',
+  2: 'Glamor box',
   3: 'Cardboard box',
   4: 'Steel box',
-  5: 'Ice cube',
+  5: 'Ice cube box',
   6: 'Wooden box',
-  8: 'Valentine box',
+  8: 'Valentines box',
 };
 
 export const RIBBON_NAMES: Readonly<Record<number, string>> = {
-  0: 'Red silk',
-  1: 'Golden silk',
-  2: 'Blue silk',
+  0: 'Red silk knot ribbon',
+  1: 'Golden silk knot ribbon',
+  2: 'Blue silk knot ribbon',
   3: 'Pink bow',
   4: 'Green bow',
   5: 'White bow',
-  6: 'Plain',
-  7: 'Organic',
+  6: 'Plain ribbon',
+  7: 'Organic ribbon',
   8: 'Suspenders',
   9: 'Chains',
-  10: 'No ribbon',
+  10: 'No decoration',
 };
 
 const PAPER_COLORS: Readonly<Record<number, { readonly name: string; readonly hexCode: string }>> = {

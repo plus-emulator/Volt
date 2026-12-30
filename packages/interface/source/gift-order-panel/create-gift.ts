@@ -33,11 +33,19 @@ export interface Gift {
 
 const GIVEN_NOTICE = 'Your gift is on its way.';
 
+const findFirstWrapping = (options: WrappingOptions): Wrapping => {
+  const [boxTypeId] = options.paidBoxTypeIds;
+  const [boxNumber] = options.boxNumbers;
+  return boxTypeId === undefined || boxNumber === undefined
+    ? findFreeWrapping(options)
+    : { boxTypeId, boxNumber, ribbonNumber: options.ribbonNumbers[0] ?? 0 };
+};
+
 export const createGift = ({ controls, options, order }: GiftSources): Gift => {
   const { catalogue, purse } = controls;
   const [recipientName, setRecipientName] = createSignal(catalogue.recipientName);
   const [message, setMessage] = createSignal('');
-  const [wrapping, setWrapping] = createSignal(findFreeWrapping(options));
+  const [wrapping, setWrapping] = createSignal(findFirstWrapping(options));
   const price = (): Price => {
     const { credits, points, pointsType } = order.offer;
     return { credits: credits + priceWrapping(options, wrapping()), points, pointsType };

@@ -17,8 +17,17 @@
   }
 
   .fields > *,
-  .form > * {
+  .form > *,
+  .paper > * {
     position: absolute;
+  }
+
+  .paper {
+    display: contents;
+
+    &:disabled > * {
+      opacity: 0.5;
+    }
   }
 
   .name {
@@ -117,6 +126,9 @@
 
   .boxPrice {
     top: 17.0625rem;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
     font-size: var(--font-size-news);
     white-space: nowrap;
   }

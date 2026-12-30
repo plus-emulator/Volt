@@ -79,7 +79,12 @@ const GiftForm = (props: GiftFormProps) => {
             <WrappingPicture wrapping={wrapping()} loadFurniturePainter={props.controls.loadFurniturePainter} />
           </Loading>
         </div>
-        <WrappingFields wrapping={wrapping()} options={props.options} onChange={gift.setWrapping} />
+        <WrappingFields
+          wrapping={wrapping()}
+          options={props.options}
+          locateImage={props.controls.locateImage}
+          onChange={gift.setWrapping}
+        />
       </fieldset>
       <GiftCommands {...props} gift={gift} />
     </div>
