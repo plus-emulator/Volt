@@ -25,6 +25,7 @@
   }
 
   .image {
+    isolation: isolate;
     inset: 0.5625rem auto auto 0.5625rem;
     display: grid;
     place-items: center;

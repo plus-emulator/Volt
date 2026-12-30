@@ -1,6 +1,6 @@
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { PlateNumber } from '../furniture-card/limited-plate.tsx';
+import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -38,11 +38,7 @@ export const StackCell = (props: StackCellProps) => {
         <span class={styles['size']}>{props.stack.furniture.length}</span>
       </Show>
       <Show when={props.stack.top.limitedEdition}>
-        {(edition) => (
-          <span class={styles['limited']}>
-            <PlateNumber value={edition().serialNumber} />
-          </span>
-        )}
+        {(edition) => <LimitedMark serialNumber={edition().serialNumber} />}
       </Show>
     </IconCell>
   );

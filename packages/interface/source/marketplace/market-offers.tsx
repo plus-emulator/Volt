@@ -1,6 +1,7 @@
 import type { MarketOffer } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -30,6 +31,9 @@ const OfferRow = (props: OfferRowProps) => {
     <article class={styles['row']} aria-current={props.offer.id === props.selectedId ? 'true' : undefined}>
       <span class={styles['image']}>
         <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
+        <Show when={props.offer.furniture.editionNumber > 0}>
+          <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
+        </Show>
       </span>
       <strong class={styles['name']}>{description().title}</strong>
       <span class={styles['price']}>

@@ -21,37 +21,4 @@
       line-height: 0.75rem;
     }
   }
-
-  .limited {
-    position: absolute;
-    inset: 0;
-    box-sizing: border-box;
-    display: grid;
-    place-items: end center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    margin: auto;
-    padding-block-end: 0.125rem;
-    background:
-      var(--icon-limited-label-edge) 0 1.6875rem no-repeat,
-      var(--icon-limited-label-metal) 0.0625rem 1.75rem no-repeat;
-
-    &::before,
-    &::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-    }
-
-    &::before {
-      z-index: -1;
-      background: var(--icon-limited-label);
-    }
-
-    &::after {
-      background:
-        var(--icon-limited-label-shine),
-        var(--icon-limited-label-studs) 0 1.6875rem no-repeat;
-    }
-  }
 }

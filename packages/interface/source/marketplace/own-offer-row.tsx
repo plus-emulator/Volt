@@ -1,6 +1,7 @@
 import type { OwnMarketOffer } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import styles from './own-offers.module.css';
@@ -37,6 +38,9 @@ export const OwnOfferRow = (props: OwnOfferRowProps) => {
     <article class={styles['row']} data-status={props.offer.status}>
       <span class={styles['image']}>
         <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
+        <Show when={props.offer.furniture.editionNumber > 0}>
+          <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
+        </Show>
       </span>
       <strong class={styles['name']}>{description().title}</strong>
       <Show when={props.offer.status !== 'expired'}>
