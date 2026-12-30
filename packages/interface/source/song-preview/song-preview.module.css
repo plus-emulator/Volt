@@ -1,13 +1,20 @@
 @layer components {
   .preview {
-    display: grid;
-    gap: 0.25rem;
+    container-type: inline-size;
+    inline-size: 100%;
     pointer-events: auto;
   }
 
   .player {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    column-gap: 0.5rem;
+  }
+
+  @container (width < 12rem) {
+    .caption {
+      display: none;
+    }
   }
 }

@@ -45,9 +45,9 @@ export const SongPreview = (props: SongPreviewProps) => {
           <span>
             {knownSong().title} · {knownSong().creator}
           </span>
-          <span>{readText('catalog.song.length', measureSong(knownSong()))}</span>
           <div class={styles['player']}>
-            {readText('play_preview')}
+            <span>{readText('catalog.song.length', measureSong(knownSong()))}</span>
+            <span class={styles['caption']}>{readText('play_preview')}</span>
             <Show
               when={previewedId() === knownSong().id}
               fallback={
