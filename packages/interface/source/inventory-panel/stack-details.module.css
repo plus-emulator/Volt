@@ -86,7 +86,7 @@
       display: grid;
       justify-items: start;
       gap: 0.0625rem;
-      margin-block-start: 1rem;
+      margin-block: 1rem var(--buttons-gap, 0);
     }
   }
 
