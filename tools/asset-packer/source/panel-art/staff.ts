@@ -8,5 +8,7 @@ export const STAFF_ART: PanelArt = {
     { name: 'staff-room', sheet: 'roomtools_history_open_icon' },
     { name: 'staff-chat', sheet: 'roomtools_chat_history' },
     { name: 'staff-player', sheet: 'placeholder_avatar_small_head_cropped_png' },
+    { name: 'staff-reported-player', bundle: 'habbo-moderation-com.hab', sheet: 'user_icon_png' },
+    { name: 'staff-reported-room', bundle: 'habbo-moderation-com.hab', sheet: 'room_icon_png' },
   ],
 };

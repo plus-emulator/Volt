@@ -1,5 +1,6 @@
 import type { StaffReport } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -22,6 +23,23 @@ const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
   { value: 'picked', title: 'Picked Issues' },
 ];
 
+const REPORT_SOURCES: ReadonlyMap<number, string> = new Map([
+  [1, 'Normal'],
+  [2, 'Normal'],
+  [3, 'Automatic'],
+  [4, 'Automatic IM'],
+  [5, 'Guide System'],
+  [6, 'IM'],
+  [7, 'Room'],
+  [8, 'Panic'],
+  [9, 'Guardian'],
+  [10, 'Automatic Helper'],
+  [11, 'Discussion'],
+  [12, 'Selfie'],
+  [14, 'Photo'],
+  [15, 'Ambassador'],
+]);
+
 const describeAge = ({ sentAt }: StaffReport): string => {
   const seconds = Math.max(0, Math.floor((Date.now() - sentAt) / MILLISECONDS_PER_SECOND));
   return `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
@@ -30,19 +48,23 @@ const describeAge = ({ sentAt }: StaffReport): string => {
 interface ReportRowProps extends StaffPageProps {
   readonly report: StaffReport;
   readonly tab: ReportTab;
+  readonly isStriped: boolean;
 }
 
 const ReportRow = (props: ReportRowProps) => {
   const { safety, staff } = props.controls;
   const texts = createMemo(() => safety.loadTopicTexts());
   return (
-    <div class={styles['report']}>
+    <div class={styles['report']} data-striped={props.isStriped ? '' : undefined}>
       <span class={styles['texts']}>
         <span>{props.report.priority}</span>
         <span>{describeTopic(props.report.topicId, safety.reports.topicGroups, texts())}</span>
-        <span />
-        <span>{props.report.reported?.name ?? props.report.sender.name}</span>
-        <span>{describeAge(props.report)}</span>
+        <span>{REPORT_SOURCES.get(props.report.sourceId) ?? 'Unknown'}</span>
+        <span>{props.report.reported?.name}</span>
+        <span class={styles['age']}>
+          <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />
+          {describeAge(props.report)}
+        </span>
         <Show when={props.tab === 'picked'}>
           <span>{props.report.handler?.name}</span>
         </Show>
@@ -62,7 +84,7 @@ const ReportHeader = (props: { readonly tab: ReportTab }) => (
   <div class={styles['header']}>
     <span>Score</span>
     <span>Category</span>
-    <span />
+    <span>Type</span>
     <span>Player</span>
     <span>Open</span>
     <Show when={props.tab === 'picked'}>
@@ -103,13 +125,15 @@ export const ReportBrowser = (props: StaffPageProps) => {
       onClose={() => staff.windows.closeWindow('reports')}
     >
       <div class={styles['browser']}>
-        <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
+        <TabBar tabs={TABS} chosen={tab()} look="low" onChoose={setTab} />
         <div class={styles['content']} data-tab={tab()}>
           <ReportHeader tab={tab()} />
           <div class={styles['list']}>
             <Loading>
               <VirtualGrid entries={reports()} cellHeight={ROW_HEIGHT}>
-                {(report) => <ReportRow report={report()} tab={tab()} {...props} />}
+                {(report, position) => (
+                  <ReportRow report={report()} tab={tab()} isStriped={position % 2 === 0} {...props} />
+                )}
               </VirtualGrid>
             </Loading>
           </div>

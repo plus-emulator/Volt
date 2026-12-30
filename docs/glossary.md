@@ -276,6 +276,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | report          | A player asks the hotel staff to look at trouble   | ticket, issue      |
 | topic           | What a report is about, chosen from a list         | category, reason   |
 | evidence        | The spoken lines a player adds to a report         | proof, log         |
+| report source   | Where a report was sent from, such as a room or IM | type, channel      |
 | verdict         | How staff close a report                           | resolution         |
 | block           | Keeping a player away from your rooms and gifts    | ban, ignore        |
 | past chat       | The lines spoken since the player signed in        | history, log       |

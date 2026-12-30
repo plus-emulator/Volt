@@ -4,6 +4,7 @@ import { Subscribable } from './subscribable.ts';
 export interface StaffReport {
   readonly id: number;
   readonly topicId: number;
+  readonly sourceId: number;
   readonly priority: number;
   readonly text: string;
   readonly sentAt: number;
