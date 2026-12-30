@@ -1,5 +1,6 @@
 @layer components {
   .footer {
+    --color-tool-edge: #000;
     --art-field: none;
     --art-button: var(--icon-friend-tool) 3 fill / 0.1875rem;
     --art-button-hovered: var(--icon-friend-tool-hovered) 3 fill / 0.1875rem;

@@ -46,6 +46,9 @@
   }
 
   .card {
+    --color-offer-card: #dfdfdf;
+    --color-offer-card-edge: #969696;
+
     display: grid;
     grid-template-columns: 1fr auto;
     align-content: start;

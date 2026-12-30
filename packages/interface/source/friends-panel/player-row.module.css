@@ -120,6 +120,8 @@
   }
 
   .chosen {
+    --color-row-chosen: #b8e2fc;
+
     background: var(--color-row-chosen);
 
     &[data-striped] {

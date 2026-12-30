@@ -5,6 +5,18 @@
     --art-button-pressed: none;
     --art-button-off: none;
     --color-text-on-field: #fff;
+    --color-command: #2b2825;
+    --color-command-shade: #262421;
+    --color-command-hovered: #48a4cd;
+    --color-command-hovered-shade: #4297bd;
+    --color-command-pressed: #4091b5;
+    --color-command-pressed-shade: #2e6983;
+    --color-command-off: #2a2825;
+    --color-command-cell: #2d2a27;
+    --color-command-cell-edge: #24221f;
+    --color-command-cell-hovered-edge: #3a83a4;
+    --color-command-cell-pressed: #2b627a;
+    --color-text-on-command-off: #585553;
 
     position: relative;
     isolation: isolate;
@@ -211,10 +223,10 @@
   }
 
   .moderation {
-    --color-command-hovered: var(--color-moderation-hovered);
-    --color-command-hovered-shade: var(--color-moderation-hovered-shade);
-    --color-command-pressed: var(--color-moderation-pressed);
-    --color-command-pressed-shade: var(--color-moderation-pressed-shade);
+    --color-command-hovered: #930;
+    --color-command-hovered-shade: #8d2f00;
+    --color-command-pressed: #872d00;
+    --color-command-pressed-shade: #622100;
     --color-text-on-field: #ff8133;
 
     display: contents;

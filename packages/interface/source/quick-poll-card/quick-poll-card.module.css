@@ -1,6 +1,7 @@
 @layer components {
   .card {
     --result-like: #117843;
+    --color-quick-poll: rgb(0 0 0 / 80%);
 
     position: absolute;
     inset-block-start: calc(var(--edge-top) + 1rem);

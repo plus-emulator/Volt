@@ -1,5 +1,15 @@
 @layer components {
   .catalogue {
+    --color-chosen-edge: #82d1ed;
+    --color-child-page: #52819a;
+    --color-notes-panel: #8899a2;
+    --color-offer-count: #f30;
+    --color-price-credits: #e4c57d;
+    --color-price-duckets: #abc6d7;
+    --color-price-points: #89d3c8;
+    --color-swatch-edge: #1d1d1d;
+    --color-swatch-line: rgb(28 28 28 / 40%);
+
     display: flex;
     flex-direction: column;
     inline-size: 35.625rem;

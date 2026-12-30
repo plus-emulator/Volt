@@ -104,10 +104,10 @@
   }
 
   .search + .body {
-    --color-row: var(--color-found-row);
-    --color-row-striped: var(--color-found-row-striped);
+    --color-row: #b6b6b6;
+    --color-row-striped: #9f9f9f;
     --tray: var(--icon-friend-search-tray);
-    --color-row-tools: var(--color-found-row-tools);
+    --color-row-tools: #808080;
   }
 
   [data-phone] .body {

@@ -72,7 +72,7 @@
   }
 
   .room {
-    --color-row: var(--color-room-row);
+    --color-row: #d6eeff;
 
     display: contents;
 

@@ -1,6 +1,7 @@
 @layer components {
   .conversation {
     --text-etching: 0 0.0625rem 0 rgb(255 255 255 / 70%);
+    --color-conversation: #e1e1e1;
     --color-conversation-name: #555;
     --color-text-on-bubble: #010101;
 

@@ -107,6 +107,7 @@
 
   .ownMotto {
     --color-field-hovered: transparent;
+    --color-selection-hint: #aaa;
 
     position: relative;
     display: grid;

@@ -27,10 +27,10 @@
     --art-button-hovered: none;
     --art-button-pressed: none;
     --art-button-off: none;
-    --color-field: var(--color-buy);
-    --color-field-border: var(--color-buy-edge);
-    --color-field-hovered: var(--color-buy-hovered);
-    --color-text-on-field: var(--color-buy-text);
+    --color-field: #fff;
+    --color-field-border: #000;
+    --color-field-hovered: #e4e4e4;
+    --color-text-on-field: #151515;
 
     border: 0;
 
