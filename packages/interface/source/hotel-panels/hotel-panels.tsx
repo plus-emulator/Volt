@@ -35,7 +35,7 @@ import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenFriends } from './open-friends.tsx';
 import { OpenInventory } from './open-inventory.tsx';
-import { OpenFinishedQuest, OpenQuest } from './open-quest.tsx';
+import { OpenQuest } from './open-quest.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
@@ -104,7 +104,6 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <TargetedOfferBar controls={props.shop.targeted} locateImage={props.shop.locateImage} />
       </PurseCard>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
-      <OpenFinishedQuest controls={props.progress} links={props.shop.links} />
       <OpenPanel opening={findOpening('navigator')}>
         <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
       </OpenPanel>

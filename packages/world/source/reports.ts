@@ -42,12 +42,13 @@ export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
 export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported';
 
+export type ReportAnswer = 'waiting' | BullyReportOutcome;
+
 export class Reports extends Subscribable {
   #topicGroups: readonly ReportTopicGroup[] = [];
   #subject: ReportSubject | undefined;
   #waitingText: string | undefined;
-  #isWaitingShown = false;
-  #bullyReportOutcome: BullyReportOutcome | undefined;
+  #answer: ReportAnswer | undefined;
 
   get topicGroups(): readonly ReportTopicGroup[] {
     return this.#topicGroups;
@@ -61,21 +62,17 @@ export class Reports extends Subscribable {
     return this.#waitingText;
   }
 
-  get isWaitingShown(): boolean {
-    return this.#isWaitingShown;
+  get answer(): ReportAnswer | undefined {
+    return this.#answer;
   }
 
-  get bullyReportOutcome(): BullyReportOutcome | undefined {
-    return this.#bullyReportOutcome;
-  }
-
-  answerBullyReport(outcome: BullyReportOutcome): void {
-    this.#bullyReportOutcome = outcome;
+  showAnswer(answer: ReportAnswer): void {
+    this.#answer = answer;
     this.announce();
   }
 
-  readonly dismissBullyReportOutcome = (): void => {
-    this.#bullyReportOutcome = undefined;
+  readonly dismissAnswer = (): void => {
+    this.#answer = undefined;
     this.announce();
   };
 
@@ -93,20 +90,9 @@ export class Reports extends Subscribable {
     this.announce();
   }
 
-  showWaiting(waitingText: string): void {
-    this.#waitingText = waitingText;
-    this.#isWaitingShown = true;
-    this.announce();
-  }
-
-  readonly hideWaiting = (): void => {
-    this.#isWaitingShown = false;
-    this.announce();
-  };
-
   finish(): void {
     this.#waitingText = undefined;
-    this.#isWaitingShown = false;
+    if (this.#answer === 'waiting') this.#answer = undefined;
     this.announce();
   }
 

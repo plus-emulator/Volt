@@ -1,3 +1,4 @@
+import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { createMemo, createSignal, onCleanup, Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
@@ -28,29 +29,31 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const kind = () => (isCampaignFinished() ? 'campaign' : 'quest');
   return (
     <Show when={isShown()}>
-      <Panel
-        title={text(`quests.completed.${kind()}.title`, {
-          category: describer()(`quests.${props.quest.category}`).title,
-        })}
-        frame="light"
-        rules={DIALOG_RULES}
-        onClose={props.controls.progress.dismissFinishedQuest}
-      >
-        <div class={styles['dialog']}>
-          <QuestCompletedBand
-            quest={props.quest}
-            isCampaignFinished={isCampaignFinished()}
-            completion={describer()(`quests.${props.quest.category}.${props.quest.name}`).completion}
-            locateImage={props.controls.locateImage}
-          />
-          <QuestCompletedCommands
-            quest={props.quest}
-            isCampaignFinished={isCampaignFinished()}
-            controls={props.controls}
-            links={props.links}
-          />
-        </div>
-      </Panel>
+      <Portal>
+        <Panel
+          title={text(`quests.completed.${kind()}.title`, {
+            category: describer()(`quests.${props.quest.category}`).title,
+          })}
+          frame="light"
+          rules={DIALOG_RULES}
+          onClose={props.controls.progress.dismissFinishedQuest}
+        >
+          <div class={styles['dialog']}>
+            <QuestCompletedBand
+              quest={props.quest}
+              isCampaignFinished={isCampaignFinished()}
+              completion={describer()(`quests.${props.quest.category}.${props.quest.name}`).completion}
+              locateImage={props.controls.locateImage}
+            />
+            <QuestCompletedCommands
+              quest={props.quest}
+              isCampaignFinished={isCampaignFinished()}
+              controls={props.controls}
+              links={props.links}
+            />
+          </div>
+        </Panel>
+      </Portal>
     </Show>
   );
 };
