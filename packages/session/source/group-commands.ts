@@ -42,6 +42,7 @@ const GROUP_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
   'groupMembershipRequested',
   'favouriteGroupChanged',
   'groupInvitationAnswered',
+  'ownGroupsListed',
 ]);
 const LIST_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
   'groupDeleted',
