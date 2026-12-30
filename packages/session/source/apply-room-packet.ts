@@ -9,6 +9,7 @@ import {
   type RoomRefusal,
   StackingMap,
 } from '@volt/world';
+import { limitName } from './limit-name.ts';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
@@ -59,7 +60,7 @@ const readAvatar = ({
   roomIndex,
   accountId,
   owner: 'ownerId' in details ? { id: details.ownerId, name: details.ownerName } : undefined,
-  name,
+  name: limitName(name),
   figure,
   gender: 'gender' in details ? details.gender : '',
   motto,

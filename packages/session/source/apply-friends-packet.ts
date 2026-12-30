@@ -13,6 +13,7 @@ import {
   RELATIONSHIPS,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
+import { limitName } from './limit-name.ts';
 import { createApplier } from './packet-appliers.ts';
 
 export interface FriendsWorld {
@@ -50,7 +51,7 @@ const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map(
 
 const readFriend = ({ category, figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
   id,
-  name,
+  name: limitName(name),
   figure,
   motto,
   isOnline,
