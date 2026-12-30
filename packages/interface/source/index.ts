@@ -14,6 +14,7 @@ export type {
   Carrying,
   FoundFurniture,
   FurnitureDescriber,
+  FurnitureDescriptionFinder,
   FurnitureSearch,
   FurnitureTraitFinder,
   SelectedFurniture,

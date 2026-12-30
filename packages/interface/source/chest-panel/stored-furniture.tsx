@@ -9,7 +9,7 @@ import styles from './chest-panel.module.css';
 
 interface StoredFurnitureProps {
   readonly stored: Inventory;
-  readonly loadDescriber: BuildingControls['loadDescriber'];
+  readonly building: Pick<BuildingControls, 'loadDescriber' | 'loadDescriptions'>;
   readonly canWithdraw: boolean;
   readonly onWithdraw: (type: FurnitureType, amount: number) => void;
 }
@@ -26,7 +26,8 @@ export const StoredFurniture = (props: StoredFurnitureProps) => {
       <FurnitureBrowser
         building={{
           inventory: props.stored,
-          loadDescriber: props.loadDescriber,
+          loadDescriber: props.building.loadDescriber,
+          loadDescriptions: props.building.loadDescriptions,
           requestInventory: requestNothing,
         }}
         onChoose={withdraw}

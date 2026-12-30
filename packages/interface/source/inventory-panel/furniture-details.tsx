@@ -1,5 +1,5 @@
-import { type Element as SolidElement, Show } from 'solid-js';
-import type { FurnitureDescriber } from '../building-controls.ts';
+import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
+import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
@@ -10,19 +10,36 @@ import { StackMarks } from './stack-marks.tsx';
 interface FurnitureDetailsProps {
   readonly stack: FurnitureStack;
   readonly describe: FurnitureDescriber;
+  readonly loadDescriptions: BuildingControls['loadDescriptions'];
   readonly openPreview: ProductPreviewOpener | undefined;
   readonly children: SolidElement;
 }
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
-const describeSeed = (seedRarity: number | undefined): string =>
-  seedRarity === undefined ? '' : `Rarity: ${describePlantRarity(seedRarity)}`;
+const describeSeed = (rarity: number): string => `Rarity: ${describePlantRarity(rarity)}`;
+
+const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' | 'stack'>) => {
+  const findDescription = createMemo(() => props.loadDescriptions());
+  return (
+    <>
+      {findDescription()(props.stack.top)}
+      <Show when={props.stack.top.seedRarity !== undefined}>
+        <br />
+        {describeSeed(props.stack.top.seedRarity ?? 0)}
+      </Show>
+    </>
+  );
+};
 
 export const FurnitureDetails = (props: FurnitureDetailsProps) => (
   <StackDetails
     title={props.describe(props.stack.top).title}
-    text={describeSeed(props.stack.top.seedRarity)}
+    text={
+      <Loading>
+        <DescriptionText loadDescriptions={props.loadDescriptions} stack={props.stack} />
+      </Loading>
+    }
     picture={
       <Show
         when={!IS_COARSE && props.openPreview}

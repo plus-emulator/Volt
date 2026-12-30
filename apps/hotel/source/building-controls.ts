@@ -1,16 +1,9 @@
-import type {
-  BuildingControls,
-  FurnitureDescriber,
-  FurniturePainterLoader,
-  FurnitureTraitFinder,
-  PanelName,
-} from '@volt/interface';
+import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
-import type { FurnitureTexts } from './furniture-texts.ts';
+import { createColumnLoaders } from './furniture-columns.ts';
 import type { FurnitureUser } from './furniture-user.ts';
-import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
@@ -37,15 +30,6 @@ const createPainterLoader =
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
   const { artSources, builder, inventory, followLink, loadDescriber, session, user } = sources;
-  const loadColumn = async (fileName: string): Promise<FurnitureTexts> => {
-    const { loadFurnitureTexts } = await import('./furniture-texts.ts');
-    return loadFurnitureTexts(`${artSources.assetUrl}/packed/${fileName}`, await artSources.names);
-  };
-  const loadShopOffers = keepLoaded(() => loadColumn('shop-offer-ids.txt'));
-  const loadTraits = keepLoaded(async (): Promise<FurnitureTraitFinder> => {
-    const traits = await loadColumn('furniture-traits.txt');
-    return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.split(' ').includes(trait) ?? false;
-  });
   return {
     inventory,
     isCarrying: builder.isCarrying,
@@ -57,7 +41,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     isRearranging: builder.isRearranging,
     rearrange: (isWanted) => builder.rearrange(isWanted),
     loadDescriber,
-    loadTraits,
+    ...createColumnLoaders(artSources),
     loadSearch: async () => {
       const { createFurnitureSearch } = await import('./furniture-search.ts');
       return createFurnitureSearch(await artSources.names, await loadDescriber());
@@ -76,10 +60,6 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       return art !== undefined && isBillboard(art);
     },
     saveBillboard: (furnitureId, billboard) => session.furnitureSettings.changeBillboard(furnitureId, billboard),
-    loadShopOffer: async ({ kind, typeId }) => {
-      const offers = await loadShopOffers();
-      return Number(offers[kind].get(typeId)) || undefined;
-    },
     openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),
     openWarehouse: () => sources.openPanel('warehouse'),
   };

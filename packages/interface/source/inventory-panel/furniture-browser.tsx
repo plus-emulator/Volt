@@ -35,7 +35,12 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
       details={
         <Show when={selectedStack()}>
           {(stack) => (
-            <FurnitureDetails stack={stack()} describe={describer()} openPreview={props.openPreview}>
+            <FurnitureDetails
+              stack={stack()}
+              describe={describer()}
+              loadDescriptions={props.building.loadDescriptions}
+              openPreview={props.openPreview}
+            >
               {props.children(stack)}
             </FurnitureDetails>
           )}

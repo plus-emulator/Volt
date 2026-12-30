@@ -3,7 +3,7 @@ import styles from './stack-details.module.css';
 
 interface StackDetailsProps {
   readonly title: string;
-  readonly text?: string;
+  readonly text: SolidElement;
   readonly picture?: SolidElement;
   readonly marks?: SolidElement;
   readonly children: SolidElement;

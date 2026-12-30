@@ -14,7 +14,7 @@ export interface FurnitureQuery {
 }
 
 export interface FurnitureSources {
-  readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'requestInventory'>;
+  readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'loadDescriptions' | 'requestInventory'>;
   readonly canShow?: (furniture: OwnedFurniture) => boolean;
   readonly loadTraits?: BuildingControls['loadTraits'] | undefined;
   readonly newThings?: NewThingsView;

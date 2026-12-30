@@ -11,6 +11,8 @@ export type FurnitureDescriber = (
   furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string },
 ) => FurnitureDescription;
 
+export type FurnitureDescriptionFinder = (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => string;
+
 export type FurnitureTrait =
   'seat' | 'bed' | 'rug' | 'wired' | 'credits' | 'clothes' | 'petFood' | 'window' | 'moodLight' | 'note' | 'painting';
 
@@ -55,6 +57,7 @@ export interface BuildingControls {
   readonly rearrange: (isWanted: boolean) => void;
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadDescriptions: () => Promise<FurnitureDescriptionFinder>;
   readonly loadTraits: () => Promise<FurnitureTraitFinder>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadSearch: () => Promise<FurnitureSearch>;

@@ -24,7 +24,7 @@ export const ChestContents = (props: ChestPageProps) => (
       {(chest) => (
         <StoredFurniture
           stored={chest.stored}
-          loadDescriber={props.controls.building.loadDescriber}
+          building={props.controls.building}
           canWithdraw={props.rights.canWithdraw}
           onWithdraw={(type, amount) => props.controls.commands.withdrawFurniture(chest.furnitureId, type, amount)}
         />
