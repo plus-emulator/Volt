@@ -15,7 +15,7 @@ interface PanelProps {
   readonly title: string;
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
-  readonly art?: string | undefined;
+  readonly art?: string;
   readonly frame?: Frame | undefined;
   readonly rules?: WindowRules | undefined;
   readonly phoneForm?: 'screen' | 'sheet' | undefined;
