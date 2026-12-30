@@ -8,7 +8,10 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './report-handler.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
-import { openStaffWindow } from './open-staff-window.ts';
+import { ChatLog } from './chat-log-window.tsx';
+import { followStaffAnswer } from './follow-staff-answer.ts';
+import { PlayerRecordFacts } from './player-record-window.tsx';
+import { describeAge, describeReportSource } from './report-browser.tsx';
 
 interface ReportHandlerProps extends StaffPageProps {
   readonly id: number;
@@ -25,6 +28,12 @@ const REPORT_HANDLER_RULES: WindowRules = {
   resize: { height: [390] },
 };
 
+const PartyRecord = (props: StaffPageProps & { readonly id: number }) => {
+  props.controls.staff.commands.inspectPlayer(props.id);
+  const record = followStaffAnswer(props.controls.staff.desk, 'player', props.id).playerRecord;
+  return <PlayerRecordFacts {...props} record={record()} />;
+};
+
 const ReportParties = (props: ReportDetailsProps) => {
   const texts = createMemo(() => props.controls.safety.loadTopicTexts());
   return (
@@ -32,24 +41,28 @@ const ReportParties = (props: ReportDetailsProps) => {
       <div class={styles['header']}>
         <span>Reporter</span>
         <span>Category</span>
+        <span>Type</span>
+        <span>Open</span>
       </div>
-      <div class={styles['report']}>
-        <span>{props.report.sender.name}</span>
-        <span>{describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts())}</span>
+      <div class={styles['list']}>
+        <div class={styles['header']}>
+          <span>{props.report.sender.name}</span>
+          <span>{describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts())}</span>
+          <span>{describeReportSource(props.report.sourceId)}</span>
+          <span>{describeAge(props.report)}</span>
+        </div>
       </div>
       <b class={styles['caption']}>Caller User Info</b>
-      <PushButton onPress={() => openStaffWindow(props.controls.staff, 'player', props.report.sender.id)}>
-        {props.report.sender.name}
-      </PushButton>
+      <PartyRecord {...props} id={props.report.sender.id} />
       <b class={styles['caption']}>Messages</b>
-      <p class={styles['text']}>{props.report.text}</p>
+      <div class={styles['list']}>
+        <p class={styles['text']}>{props.report.text}</p>
+      </div>
       <Show when={props.report.reported}>
         {(reported) => (
           <>
             <b class={styles['caption']}>Reported User Info</b>
-            <PushButton onPress={() => openStaffWindow(props.controls.staff, 'player', reported().id)}>
-              {reported().name}
-            </PushButton>
+            <PartyRecord {...props} id={reported().id} />
           </>
         )}
       </Show>
@@ -90,6 +103,16 @@ const ReportButtons = (props: ReportDetailsProps) => {
   );
 };
 
+const ReportChat = (props: ReportHandlerProps) => {
+  props.controls.staff.commands.openReportChat(props.id);
+  const lines = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).lines;
+  return (
+    <span class={styles['chat']}>
+      <ChatLog {...props} lines={lines()} />
+    </span>
+  );
+};
+
 export const ReportHandler = (props: ReportHandlerProps) => {
   const report = followSource(props.controls.staff.desk, ({ reportsById }) => reportsById.get(props.id));
   const isOwn = () => report()?.handler?.id === props.controls.player.details?.id;
@@ -109,11 +132,7 @@ export const ReportHandler = (props: ReportHandlerProps) => {
                 <ReportButtons report={shown()} {...props} />
               </Show>
               <Show when={shown().roomId > 0 && props.controls.player.permissions.has('moderation.tickets')}>
-                <span class={styles['chat']}>
-                  <PushButton onPress={() => openStaffWindow(props.controls.staff, 'reportChat', props.id)}>
-                    Chatlog
-                  </PushButton>
-                </span>
+                <ReportChat {...props} />
               </Show>
             </>
           )}

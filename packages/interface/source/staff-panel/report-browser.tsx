@@ -40,7 +40,9 @@ const REPORT_SOURCES: ReadonlyMap<number, string> = new Map([
   [15, 'Ambassador'],
 ]);
 
-const describeAge = ({ sentAt }: StaffReport): string => {
+export const describeReportSource = (sourceId: number): string => REPORT_SOURCES.get(sourceId) ?? 'Unknown';
+
+export const describeAge = ({ sentAt }: StaffReport): string => {
   const seconds = Math.max(0, Math.floor((Date.now() - sentAt) / MILLISECONDS_PER_SECOND));
   return `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
 };
@@ -59,7 +61,7 @@ const ReportRow = (props: ReportRowProps) => {
       <span class={styles['texts']}>
         <span>{props.report.priority}</span>
         <span>{describeTopic(props.report.topicId, safety.reports.topicGroups, texts())}</span>
-        <span>{REPORT_SOURCES.get(props.report.sourceId) ?? 'Unknown'}</span>
+        <span>{describeReportSource(props.report.sourceId)}</span>
         <span>{props.report.reported?.name}</span>
         <span class={styles['age']}>
           <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />

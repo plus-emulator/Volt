@@ -70,28 +70,36 @@ const ChatLine = (props: ChatPartProps & { readonly isStriped: boolean }) => (
   </p>
 );
 
-export const ChatLogWindow = (props: ChatLogWindowProps) => {
+export const ChatLog = (props: StaffPageProps & { readonly lines: readonly ChatRecordLine[] | undefined }) => {
   const rows = createMemo(() => listRows(props.lines ?? []));
-  const close = (): void => props.controls.staff.windows.closeWindow(props.kind, props.id);
   return (
-    <Panel title="Chatlog" frame="blue" rules={CHAT_LOG_RULES} onClose={close}>
-      <div class={styles['log']}>
-        <Show when={props.lines} fallback={<p class={styles['line']}>Loading...</p>}>
-          <Show when={props.lines?.[0]}>{(line) => <RoomHeader {...props} chatLine={line()} />}</Show>
-          <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
-            {(row) => (
-              <Switch>
-                <Match when={row().kind === 'room'}>
-                  <RoomHeader {...props} chatLine={row().line} />
-                </Match>
-                <Match when={row().kind === 'line'}>
-                  <ChatLine {...props} chatLine={row().line} isStriped={row().isStriped} />
-                </Match>
-              </Switch>
-            )}
-          </VirtualGrid>
-        </Show>
-      </div>
-    </Panel>
+    <div class={styles['log']}>
+      <Show when={props.lines} fallback={<p class={styles['line']}>Loading...</p>}>
+        <Show when={props.lines?.[0]}>{(line) => <RoomHeader {...props} chatLine={line()} />}</Show>
+        <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
+          {(row) => (
+            <Switch>
+              <Match when={row().kind === 'room'}>
+                <RoomHeader {...props} chatLine={row().line} />
+              </Match>
+              <Match when={row().kind === 'line'}>
+                <ChatLine {...props} chatLine={row().line} isStriped={row().isStriped} />
+              </Match>
+            </Switch>
+          )}
+        </VirtualGrid>
+      </Show>
+    </div>
   );
 };
+
+export const ChatLogWindow = (props: ChatLogWindowProps) => (
+  <Panel
+    title="Chatlog"
+    frame="blue"
+    rules={CHAT_LOG_RULES}
+    onClose={() => props.controls.staff.windows.closeWindow(props.kind, props.id)}
+  >
+    <ChatLog {...props} />
+  </Panel>
+);

@@ -11,30 +11,44 @@
 
   .reports {
     display: grid;
-    grid-auto-rows: max-content;
+    grid-template-rows: 0.8125rem 4.375rem 0.8125rem 12.9375rem 0.8125rem 4.375rem 0.8125rem 12.9375rem;
     gap: 0.1875rem;
     inline-size: 17.5rem;
   }
 
-  .header,
-  .report {
+  .header {
     display: grid;
-    grid-template-columns: 4.875rem 6.875rem;
+    grid-template-columns: 4.875rem 6.875rem 3.75rem 2rem;
+    block-size: 0.8125rem;
+
+    & > span {
+      overflow: hidden;
+      white-space: nowrap;
+    }
   }
 
-  .report {
-    background: var(--color-field);
+  .reports > .header {
+    font-weight: bold;
+  }
+
+  .list {
+    display: grid;
+    align-content: start;
+    background: var(--color-field-hovered);
   }
 
   .caption {
     justify-self: center;
-    margin-block-start: 0.5rem;
   }
 
   .text {
+    box-sizing: border-box;
+    inline-size: 16.5rem;
+    block-size: 3.0625rem;
     margin: 0;
     padding: 0.25rem;
     background: var(--report-text);
+    overflow: auto;
     overflow-wrap: anywhere;
   }
 
@@ -77,10 +91,9 @@
     position: absolute;
     inset-block-start: 5.9375rem;
     inset-inline-start: 18.125rem;
-
-    & > button {
-      min-block-size: 1.375rem;
-    }
+    display: grid;
+    inline-size: 27.8125rem;
+    block-size: 30rem;
   }
 
   @media (pointer: coarse) {
@@ -108,9 +121,17 @@
       block-size: auto;
     }
 
-    .buttons button,
-    .chat > button {
+    .buttons button {
       min-block-size: var(--size-control);
+    }
+
+    .reports {
+      grid-template-rows: none;
+    }
+
+    .chat {
+      inline-size: auto;
+      block-size: 60dvh;
     }
   }
 }

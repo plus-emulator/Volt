@@ -32,45 +32,47 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
   [14, 'Registered', describeElapsed(record.minutesSinceRegistration * SECONDS_PER_MINUTE)],
 ];
 
-export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
+export const PlayerRecordFacts = (props: PlayerRecordWindowProps) => {
   const { windows } = props.controls.staff;
   const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
   return (
-    <Panel
-      title="User Info"
-      frame="blue"
-      rules={PLAYER_RECORD_RULES}
-      onClose={() => windows.closeWindow('player', props.id)}
-    >
-      <div class={styles['info']}>
-        <Show when={props.record} fallback={<span class={styles['loading']}>Loading...</span>}>
-          {(record) => (
-            <dl class={styles['fields']}>
-              <For each={listFacts(record())}>
-                {([row, title, value]) => (
-                  <div class={styles['field']} style={{ 'grid-row': row }}>
-                    <dt>{title}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                )}
-              </For>
-              <dd class={styles['email']}>{record().email || 'No email found'}</dd>
-              <dd class={styles['classification']}>{record().classification || '-'}</dd>
-            </dl>
-          )}
+    <div class={styles['info']}>
+      <Show when={props.record} fallback={<span class={styles['loading']}>Loading...</span>}>
+        {(record) => (
+          <dl class={styles['fields']}>
+            <For each={listFacts(record())}>
+              {([row, title, value]) => (
+                <div class={styles['field']} style={{ 'grid-row': row }}>
+                  <dt>{title}</dt>
+                  <dd>{value}</dd>
+                </div>
+              )}
+            </For>
+            <dd class={styles['email']}>{record().email || 'No email found'}</dd>
+            <dd class={styles['classification']}>{record().classification || '-'}</dd>
+          </dl>
+        )}
+      </Show>
+      <div class={styles['buttons']}>
+        <PushButton onPress={() => openStaffWindow(props.controls.staff, 'playerChat', props.id)}>Room Chat</PushButton>
+        <Show when={canSendMessage()}>
+          <PushButton onPress={() => windows.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
         </Show>
-        <div class={styles['buttons']}>
-          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'playerChat', props.id)}>
-            Room Chat
-          </PushButton>
-          <Show when={canSendMessage()}>
-            <PushButton onPress={() => windows.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
-          </Show>
-          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'visits', props.id)}>Room Visits</PushButton>
-          <span />
-          <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
-        </div>
+        <PushButton onPress={() => openStaffWindow(props.controls.staff, 'visits', props.id)}>Room Visits</PushButton>
+        <span />
+        <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
       </div>
-    </Panel>
+    </div>
   );
 };
+
+export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => (
+  <Panel
+    title="User Info"
+    frame="blue"
+    rules={PLAYER_RECORD_RULES}
+    onClose={() => props.controls.staff.windows.closeWindow('player', props.id)}
+  >
+    <PlayerRecordFacts {...props} />
+  </Panel>
+);
