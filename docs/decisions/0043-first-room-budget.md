@@ -6,7 +6,7 @@ Accepted on 29 December 2026.
 
 ## What counts
 
-The check follows the static imports from `index.html`, and adds their stylesheets and the art worker. A lazy chunk counts only when `firstRoomModules` names it. The list holds nothing but `index.html` today, because the first room needs no lazy chunk.
+The check follows the static imports from `index.html`, and adds their stylesheets and the art worker. A lazy chunk counts only when `firstRoomModules` names it. The list holds nothing but `index.html` today, because the first room needs no lazy chunk. The notice that staff may read the chat shows in the first room of every visit, so its code is a static import and the check counts it.
 
 The build cannot know which lazy chunks a room asks for. Only a browser shows that, so the list needs a measurement after a change to the start of the client.
 
@@ -18,7 +18,9 @@ The build does not hold the hotel's texts, so the check cannot weigh them. It li
 
 ## The numbers
 
-The first room is room 1 with a player who has no friends, no quest and no plugin. Chrome loaded 140.5 KB in 7 scripts and 7.3 KB in 3 stylesheets with an empty cache. The check gave the same numbers. The byte budgets are about 5 percent higher.
+The first room is room 1 with a player who has no friends, no quest and no plugin. Chrome loaded 140.5 KB in 7 scripts and 7.3 KB in 3 stylesheets with an empty cache. The check gave the same numbers. The byte budgets were about 5 percent higher.
+
+On 30 December 2026 room 11310, with the notice that staff may read the chat on screen, loaded 146.4 KB in 4 scripts and 8.9 KB in 1 stylesheet. The check gives the same numbers. Before, the notice was lazy and brought the parts of the windows with it: the browser loaded 154.9 KB in 6 scripts and 14.3 KB in 3 stylesheets, while the check counted 145.4 KB and 8.8 KB. The budgets are now almost full: 0.6 KB of script and 28 bytes of styles are left.
 
 Each request budget has room for one more file. The bundler decides where shared code goes, so a change to a panel can split one small file off the first room. That must not stop unrelated work. A second new file is a choice, and the check stops it.
 
@@ -39,18 +41,17 @@ Every file in that list must be in the check's count. When a lazy chunk is missi
 
 ## Rooms that load more
 
-The check describes a plain first room. These states load lazy chunks on top of it, measured in Chrome:
+The check describes a plain first room. These states load lazy chunks on top of it. The numbers follow the static imports of the build:
 
 | State                                                                               | Scripts        | Stylesheets    |
 | ----------------------------------------------------------------------------------- | -------------- | -------------- |
-| An alert at sign-in, such as the sign-in message that a hotel can switch on         | 7 more, 2.8 KB | 3 more, 2.0 KB |
-| A notice on arrival whose text the client writes, such as an achievement or respect | 3 more, 2.4 KB | none           |
-| The notice that staff may read the chat, in a hotel that has its text               | 2 more, 9.4 KB | 2 more, 5.4 KB |
+| An alert at sign-in, such as the sign-in message that a hotel can switch on         | 4 more, 9.9 KB | 2 more, 4.8 KB |
+| A notice on arrival whose text the client writes, such as a friend who comes online | 3 more, 9.9 KB | 2 more, 4.9 KB |
 | A player who holds a mystery key                                                    | 1 more, 1.0 KB | 1 more, 0.7 KB |
 
-The notice that staff may read the chat shows in the first room of every visit, so its cost is part of the real first room. The check does not count it, because `firstRoomModules` does not name its chunks: with them the client is above both budgets. Most of the cost is `window-parts`, which the notice shares with the windows.
+Most of the first two costs is `window-parts`, which the first window of a session loads anyway.
 
-The other costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
+These costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
 
 A staff player loads the same as a plain player.
 

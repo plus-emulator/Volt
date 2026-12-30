@@ -12,11 +12,11 @@ In the same round the inventory, the friends window, the conversation and the sh
 
 The check measured 7.3 KB in 3 stylesheets before these changes and 8.5 KB after them. The budget is about 5 percent above the measurement, as [decision 0043](0043-first-room-budget.md) sets it.
 
-## What is still wrong
+## Tokens of one window
 
-About 0.5 KB of the growth is tokens that one lazy window uses. `design-tokens.css` grew from 1.1 KB to 1.6 KB. Every token lives in that file, so a token for the inventory loads with the first room.
+Every token in `design-tokens.css` loads with the first room. So a colour that one lazy window uses is declared in the stylesheet of that window, and `design-tokens.css` holds what several windows share.
 
-A token that one lazy window uses should load with that window. When that is done, the budget goes down to 5 percent above the new measurement.
+On 30 December 2026, 45 colours moved to their windows, which saved 0.3 KB. The notice that staff may read the chat took that room, so the budget stays at 8.9 KB.
 
 ## Rejected
 

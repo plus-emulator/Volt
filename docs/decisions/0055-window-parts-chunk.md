@@ -20,7 +20,7 @@ In 60 pairs of cold loads at 20 Mbit/s the first paint did not move, 12 ms later
 
 `window-parts` is 7.6 KB. The first window of a session loads all of it, so a small window costs more when it is the first one: the clothes editor takes 3.7 KB more and the HC Center 4.4 KB. The windows after it do not pay for it again.
 
-An alert at sign-in now loads 5 scripts of 6.1 KB and 1 stylesheet of 2.9 KB, instead of 7 of 2.9 KB and 3 of 2.2 KB. The table in [decision 0043](0043-first-room-budget.md) holds the older numbers.
+When the groups were made, an alert at sign-in went from 7 scripts of 2.9 KB and 3 stylesheets of 2.2 KB to 5 of 6.1 KB and 1 of 2.9 KB. The table in [decision 0043](0043-first-room-budget.md) holds the numbers of today.
 
 Solid is now inside `index`. Plugins still get the same copy through the import map, as [decision 0013](0013-plugins.md) describes. A browser can no longer keep Solid from one release to the next.
 
