@@ -21,6 +21,10 @@
     align-items: center;
     gap: 0.4375rem 0.5625rem;
 
+    @media (pointer: coarse) {
+      grid-template-columns: var(--size-control) 1fr 3.625rem;
+    }
+
     & input[type="number"] {
       box-sizing: border-box;
       block-size: max(1.875rem, var(--size-control));
