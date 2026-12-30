@@ -21,6 +21,8 @@ The official client picks a window frame with a style number and a colour. `habb
 
 The names are words and not numbers, because a number without its colour does not say how a frame looks.
 
+The page inside a frame is `#eceae0`, which is `--color-panel`. The value comes from the border that fills the navigator, in `navigator_frame_2_xml` of the bundle `new-navigator`. The shop covers its page with the same colour while a search runs, in `catalog_ubuntu_with_tabs`.
+
 The packer tints each frame when a hotel packs its art. The browser cannot multiply only a part of a picture without extra layers. Each frame is a file of its own that loads with the first panel that uses it, so the first room downloads none of them.
 
 The frame is drawn behind the panel, not on it, so its shadow follows the rounded corners. The official shadow is a blur that no CSS filter repeats exactly. Ours differs by at most 3 of 255 levels outside the frame of styles 0, 2, 3 and 8.
