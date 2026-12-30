@@ -1,6 +1,6 @@
 import { type Accessor, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
-import { describeSize, type Limits, type Size, type WindowRules } from './window-rules.ts';
+import { type ChosenSize, describeSize, type Limits, type Size, type WindowRules } from './window-rules.ts';
 
 interface Hold {
   readonly start: Size;
@@ -13,14 +13,15 @@ const limitLength = (length: number, [least, most = Number.POSITIVE_INFINITY]: L
   Math.min(Math.max(length, least), most, room);
 
 export const createSize = (frame: Accessor<HTMLElement | undefined>, rules: () => WindowRules | undefined) => {
-  const [size, setSize] = createSignal<Size>();
+  const [chosen, setChosen] = createSignal<ChosenSize>();
   let hold: Hold | undefined;
-  followStyle(frame, () => describeSize(rules(), size()));
+  followStyle(frame, () => describeSize(rules(), chosen()));
   return {
     hold: ({ clientX, clientY }: PointerEvent): void => {
       const box = untrack(frame)?.getBoundingClientRect();
-      if (!box) return;
-      setSize([box.width, box.height]);
+      const openedAt = untrack(rules)?.size;
+      if (!box || !openedAt) return;
+      setChosen({ openedAt, size: [box.width, box.height] });
       hold = {
         start: [Math.round(clientX), Math.round(clientY)],
         room: untrack(rules)?.isKeptInside ? [innerWidth - box.left, innerHeight - box.top] : ENDLESS,
@@ -32,13 +33,17 @@ export const createSize = (frame: Accessor<HTMLElement | undefined>, rules: () =
       const { room, start } = hold;
       const { width: widths, height: heights } = limits;
       const pointer: Size = [Math.round(clientX), Math.round(clientY)];
-      setSize(
-        (shown) =>
-          shown && [
-            widths ? limitLength(shown[0] + pointer[0] - start[0], widths, room[0]) : shown[0],
-            limitLength(shown[1] + pointer[1] - start[1], heights, room[1]),
+      setChosen((shown) => {
+        if (!shown) return shown;
+        const [width, height] = shown.size;
+        return {
+          openedAt: shown.openedAt,
+          size: [
+            widths ? limitLength(width + pointer[0] - start[0], widths, room[0]) : width,
+            limitLength(height + pointer[1] - start[1], heights, room[1]),
           ],
-      );
+        };
+      });
       hold = { room, start: pointer };
     },
     drop: (): void => {

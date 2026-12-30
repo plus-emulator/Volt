@@ -40,7 +40,10 @@ export const createOpening = (
   createEffect(
     () => ({ target: frame(), chosen: rules()?.place }),
     ({ target, chosen }) => {
-      if (!target || !chosen) return undefined;
+      if (!target || !chosen) {
+        setCorner(undefined);
+        return undefined;
+      }
       const observer = new ResizeObserver(([entry]) => {
         const [box] = entry?.borderBoxSize ?? [];
         if (box) place(chosen, box.inlineSize, box.blockSize);
