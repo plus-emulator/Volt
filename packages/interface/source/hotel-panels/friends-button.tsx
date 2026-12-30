@@ -8,7 +8,7 @@ interface FriendsButtonProps extends PanelToggles {
 }
 
 export const FriendsButton = (props: FriendsButtonProps) => (
-  <PanelButton name="friends" iconAt={[0, 0]} title="Friends" toggles={props}>
+  <PanelButton name="friends" iconAt={[0, 0]} titleKey="friend.bar.friends.title" toggles={props}>
     <FriendRequestCount controls={props.friends} />
   </PanelButton>
 );

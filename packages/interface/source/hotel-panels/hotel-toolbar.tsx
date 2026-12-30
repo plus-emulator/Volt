@@ -60,14 +60,14 @@ const WideToolbar = (props: HotelToolbarProps) => {
       foldedEnd={<StaffButton player={props.player} staff={props.staff} button={ToolbarButton} />}
       end={<ToolbarFriends {...props} />}
     >
-      <PanelButton name="snowstorm" iconAt={[10, 3]} title="Games" toggles={props} />
-      <PanelButton name="catalogue" iconAt={[4, 1]} title="Shop" toggles={props} />
-      <PanelButton name="warehouse" iconAt={[6, 3]} title="BC Warehouse" toggles={props} />
+      <PanelButton name="snowstorm" iconAt={[10, 3]} titleKey="toolbar.icon.label.games" toggles={props} />
+      <PanelButton name="catalogue" iconAt={[4, 1]} titleKey="toolbar.icon.label.catalogue" toggles={props} />
+      <PanelButton name="warehouse" iconAt={[6, 3]} titleKey="toolbar.icon.label.builder" toggles={props} />
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} />
       <WiredButton {...props} button={ToolbarButton} />
       <Show when={isInRoom()}>
-        <PanelButton name="camera" iconAt={[3, 0]} title="Habbo Camera" toggles={props} />
+        <PanelButton name="camera" iconAt={[3, 0]} titleKey="camera.interface.title" toggles={props} />
       </Show>
       <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
     </Toolbar>

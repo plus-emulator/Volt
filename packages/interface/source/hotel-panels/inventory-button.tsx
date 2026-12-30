@@ -14,7 +14,7 @@ const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'ba
 
 export const InventoryButton = (props: InventoryButtonProps) => (
   <Show when={props.visit.phase === 'inside'}>
-    <PanelButton name="inventory" iconAt={[0, 0]} title="My stuff" toggles={props}>
+    <PanelButton name="inventory" iconAt={[0, 0]} titleKey="toolbar.icon.label.inventory" toggles={props}>
       <NewThingsCount newThings={props.newThings.newThings} kinds={INVENTORY_KINDS} />
     </PanelButton>
   </Show>

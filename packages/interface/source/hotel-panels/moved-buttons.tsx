@@ -1,46 +1,30 @@
 import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { ProgressCount } from '../progress-count/progress-count.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { HomeButton } from './home-button.tsx';
 import type { HotelToolbarProps } from './hotel-toolbar.tsx';
-import type { PanelName } from './panel-names.ts';
+import { MenuEntry } from './menu-entry.tsx';
 import { StaffButton } from './staff-button.tsx';
 import { WiredButton } from './wired-button.tsx';
 
 export const MovedButtons = (props: HotelToolbarProps) => {
   const isInRoom = () => props.visit.phase === 'inside';
-  const PanelChoice = (panel: { readonly name: PanelName; readonly title: string }) => (
-    <IconChoice
-      icon={<ArtIcon name={panel.name} title="" />}
-      title={panel.title}
-      onPress={() => props.onToggle(panel.name)}
-    />
-  );
   return (
     <>
-      <HomeButton {...props} button={IconChoice} />
+      <HomeButton {...props} button={IconChoice} caption="label" />
       <Show when={isInRoom()}>
-        <IconChoice
-          icon={<ArtIcon name="progress" title="" />}
-          title="Progression"
-          onPress={() => props.onToggle('progress')}
-        >
+        <MenuEntry icon="progress" titleKey="toolbar.icon.label.progression" onPress={() => props.onToggle('progress')}>
           <ProgressCount progress={props.progress.progress} />
-        </IconChoice>
+        </MenuEntry>
       </Show>
-      <PanelChoice name="snowstorm" title="Games" />
-      <PanelChoice name="warehouse" title="BC Warehouse" />
+      <MenuEntry icon="snowstorm" titleKey="toolbar.icon.label.games" onPress={() => props.onToggle('snowstorm')} />
+      <MenuEntry icon="warehouse" titleKey="toolbar.icon.label.builder" onPress={() => props.onToggle('warehouse')} />
       <WiredButton {...props} button={IconChoice} />
       <Show when={isInRoom()}>
-        <PanelChoice name="camera" title="Habbo Camera" />
+        <MenuEntry icon="camera" titleKey="camera.interface.title" onPress={() => props.onToggle('camera')} />
       </Show>
-      <IconChoice
-        icon={<ArtIcon name="find-friends" title="" />}
-        title="Search friends"
-        onPress={props.onFindFriends}
-      />
+      <MenuEntry icon="find-friends" titleKey="friend.bar.search.title" onPress={props.onFindFriends} />
       <StaffButton player={props.player} staff={props.staff} button={IconChoice} />
       <ContributedButtons button={IconChoice} buttons={props.contributions.toolbarButtons} />
     </>

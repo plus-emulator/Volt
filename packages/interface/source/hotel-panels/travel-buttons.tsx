@@ -16,10 +16,10 @@ interface TravelButtonsProps extends PanelToggles {
 
 export const TravelButtons = (props: TravelButtonsProps) => (
   <>
-    <HomeButton {...props} button={ToolbarButton} />
-    <PanelButton name="navigator" iconAt={[0, 5]} title="Rooms" toggles={props} />
+    <HomeButton {...props} button={ToolbarButton} caption="tooltip" />
+    <PanelButton name="navigator" iconAt={[0, 5]} titleKey="toolbar.icon.label.navigator" toggles={props} />
     <Show when={props.visit.phase === 'inside'}>
-      <PanelButton name="progress" iconAt={[6, 1]} title="Progression" toggles={props}>
+      <PanelButton name="progress" iconAt={[6, 1]} titleKey="toolbar.icon.label.progression" toggles={props}>
         <ProgressCount progress={props.progress.progress} />
       </PanelButton>
     </Show>

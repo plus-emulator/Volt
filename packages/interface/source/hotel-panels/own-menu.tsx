@@ -10,6 +10,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
+import { MenuEntry } from './menu-entry.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 interface OwnMenuProps extends PanelToggles {
@@ -42,32 +43,20 @@ export const OwnMenu = (props: OwnMenuProps) => {
         if (props.isInRoom && !IS_COARSE) selectSelf();
       }}
     >
-      <IconChoice
-        icon={<ArtIcon name="talents" title="" />}
-        title="Talents"
+      <MenuEntry
+        icon="talents"
+        titleKey="widget.memenu.talents"
         onPress={() => props.onToggle('progress-window', 'talents')}
       />
-      <IconChoice
-        icon={<ArtIcon name="profile" title="" />}
-        title="My Profile"
-        onPress={() => props.profile.open(ownId())}
-      />
-      <IconChoice icon={<ArtIcon name="groups" title="" />} title="Groups" onPress={() => props.onToggle('groups')}>
+      <MenuEntry icon="profile" titleKey="widget.memenu.profile" onPress={() => props.profile.open(ownId())} />
+      <MenuEntry icon="groups" titleKey="widget.memenu.groups" onPress={() => props.onToggle('groups')}>
         <CountBadge count={invitationCount()} label="group invitations" />
-      </IconChoice>
-      <IconChoice
-        icon={<ArtIcon name="own-rooms" title="" />}
-        title="My Rooms"
-        onPress={props.navigation.browseOwnRooms}
-      />
-      <IconChoice icon={<ArtIcon name="figure" title="" />} title="Clothes" onPress={() => props.onToggle('figure')} />
-      <IconChoice
-        icon={<ArtIcon name="forums" title="" />}
-        title="Forums"
-        onPress={props.groups.forums.commands.browse}
-      >
+      </MenuEntry>
+      <MenuEntry icon="own-rooms" titleKey="widget.memenu.myrooms" onPress={props.navigation.browseOwnRooms} />
+      <MenuEntry icon="figure" titleKey="widget.memenu.editavatar" onPress={() => props.onToggle('figure')} />
+      <MenuEntry icon="forums" titleKey="widget.memenu.forums" onPress={props.groups.forums.commands.browse}>
         <CountBadge count={unreadForumCount()} label="unread forums" />
-      </IconChoice>
+      </MenuEntry>
       <Show when={props.isInRoom && IS_COARSE}>
         <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
       </Show>

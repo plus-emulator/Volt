@@ -1,6 +1,7 @@
 import type { Element as SolidElement } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BarDivider } from '../bar-divider/bar-divider.tsx';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { ConversationsButton } from './conversations-button.tsx';
@@ -12,16 +13,19 @@ interface FriendToolsProps {
   readonly onFindFriends: () => void;
 }
 
-export const FriendTools = (props: FriendToolsProps) => (
-  <div class={styles['tools']}>
-    <BarDivider />
-    {props.children}
-    <ToolbarButton
-      icon={<ArtIcon name="find-friends" title="Search" />}
-      iconAt={[0, 0]}
-      title="Search friends"
-      onPress={props.onFindFriends}
-    />
-    <ConversationsButton controls={props.controls} />
-  </div>
-);
+export const FriendTools = (props: FriendToolsProps) => {
+  const readText = useFirstRoomTexts();
+  return (
+    <div class={styles['tools']}>
+      <BarDivider />
+      {props.children}
+      <ToolbarButton
+        icon={<ArtIcon name="find-friends" title="" />}
+        iconAt={[0, 0]}
+        title={readText('friend.bar.search.title')}
+        onPress={props.onFindFriends}
+      />
+      <ConversationsButton controls={props.controls} />
+    </div>
+  );
+};

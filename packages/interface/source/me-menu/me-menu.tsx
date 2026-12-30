@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { createUniqueId, type Element as SolidElement } from 'solid-js';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import menuStyles from '../icon-menu/icon-menu.module.css';
 import styles from './me-menu.module.css';
 import { OwnPortrait } from './own-portrait.tsx';
@@ -12,6 +13,7 @@ interface MeMenuProps {
 }
 
 export const MeMenu = (props: MeMenuProps) => {
+  const readText = useFirstRoomTexts();
   const menuId = createUniqueId();
   const openerId = createUniqueId();
   const countId = createUniqueId();
@@ -22,8 +24,8 @@ export const MeMenu = (props: MeMenuProps) => {
         class={styles['opener']}
         style={{ 'anchor-name': `--${menuId}`, '--label-anchor': `--${menuId}` }}
         type="button"
-        data-label="Me"
-        aria-label="Me"
+        data-label={readText('toolbar.icon.label.memenu')}
+        aria-label={readText('toolbar.icon.label.memenu')}
         aria-labelledby={`${openerId} ${countId}`}
         popovertarget={menuId}
       >

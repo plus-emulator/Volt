@@ -19,8 +19,8 @@ export const PhoneToolbar = (props: HotelToolbarProps) => {
       .reduce((total, { count }) => total + count(), isInRoom() ? readyCount() : 0);
   return (
     <PhoneBar>
-      <PanelButton name="navigator" iconAt={[0, 5]} title="Rooms" toggles={props} />
-      <PanelButton name="catalogue" iconAt={[4, 1]} title="Shop" toggles={props} />
+      <PanelButton name="navigator" iconAt={[0, 5]} titleKey="toolbar.icon.label.navigator" toggles={props} />
+      <PanelButton name="catalogue" iconAt={[4, 1]} titleKey="toolbar.icon.label.catalogue" toggles={props} />
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} movedCount={movedCount()}>
         <MovedButtons {...props} />

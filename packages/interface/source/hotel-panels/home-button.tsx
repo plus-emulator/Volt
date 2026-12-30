@@ -9,6 +9,7 @@ import type { PanelToggles } from './panel-names.ts';
 
 interface HomeButtonProps extends PanelToggles {
   readonly button: Component<ComponentProps<typeof ToolbarButton>>;
+  readonly caption: 'label' | 'tooltip';
   readonly navigation: NavigatorControls;
   readonly visit: RoomVisit;
 }
@@ -27,7 +28,7 @@ export const HomeButton = (props: HomeButtonProps) => {
         <props.button
           icon={<ArtIcon name="home-room" title="Home" />}
           iconAt={[6, 5]}
-          title={readText('toolbar.icon.tooltip.exitroom.home')}
+          title={readText(`toolbar.icon.${props.caption}.exitroom.home`)}
           onPress={goHome}
         />
       }
@@ -35,7 +36,7 @@ export const HomeButton = (props: HomeButtonProps) => {
       <props.button
         icon={<ArtIcon name="hotel-view" title="Leave" />}
         iconAt={[8, 5]}
-        title={readText('toolbar.icon.tooltip.exitroom.hotelview')}
+        title={readText(`toolbar.icon.${props.caption}.exitroom.hotelview`)}
         onPress={props.navigation.leaveRoom}
       />
     </Show>

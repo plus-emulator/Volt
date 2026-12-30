@@ -1,4 +1,7 @@
 export const FIRST_ROOM_TEXT_KEYS = [
+  'camera.interface.title',
+  'friend.bar.friends.title',
+  'friend.bar.search.title',
   'mod.chatdisclaimer',
   'mysterybox.tracker.box.blue',
   'mysterybox.tracker.box.green',
@@ -28,8 +31,23 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'room.zoom.text',
   'room.zoom.zoom_in.tooltip',
   'room.zoom.zoom_out.tooltip',
+  'toolbar.icon.label.builder',
+  'toolbar.icon.label.catalogue',
+  'toolbar.icon.label.exitroom.home',
+  'toolbar.icon.label.exitroom.hotelview',
+  'toolbar.icon.label.games',
+  'toolbar.icon.label.inventory',
+  'toolbar.icon.label.memenu',
+  'toolbar.icon.label.navigator',
+  'toolbar.icon.label.progression',
   'toolbar.icon.tooltip.exitroom.home',
   'toolbar.icon.tooltip.exitroom.hotelview',
+  'widget.memenu.editavatar',
+  'widget.memenu.forums',
+  'widget.memenu.groups',
+  'widget.memenu.myrooms',
+  'widget.memenu.profile',
+  'widget.memenu.talents',
 ] as const;
 
 export type FirstRoomTextKey = (typeof FIRST_ROOM_TEXT_KEYS)[number];
