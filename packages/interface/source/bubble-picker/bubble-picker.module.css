@@ -22,7 +22,7 @@
 
   .choice {
     display: grid;
-    place-items: center;
+    place-items: center start;
     min-block-size: max(2.125rem, var(--size-control));
     border-radius: var(--radius-field);
     overflow: hidden;
