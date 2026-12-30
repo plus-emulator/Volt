@@ -32,6 +32,7 @@ interface WindowState {
   readonly captions: Readonly<Record<string, string>>;
   readonly hidden: readonly string[];
   readonly shown: readonly string[];
+  readonly only: readonly string[];
   readonly part: string | null;
 }
 
@@ -57,13 +58,28 @@ const placeElements = (
   ];
 };
 
+const findByName = (elements: readonly PlacedElement[], name: string): readonly PlacedElement[] => {
+  const found = elements.filter(({ place }) => place.endsWith(`/${name}`));
+  if (found.length === 0) throw new Error(`The layout has no element ${name}`);
+  return found;
+};
+
+const showOnly = (client: OfficialClient, elements: readonly PlacedElement[], names: readonly string[]): void => {
+  const chosen = new Set(names.flatMap((name) => findByName(elements, name).map(({ element }) => element)));
+  for (const { element } of elements) {
+    const children = client.listChildren(element);
+    if (!children.some((child) => chosen.has(child))) continue;
+    for (const child of children) client.show(child, chosen.has(child));
+  }
+};
+
 const applyState = (client: OfficialClient, root: OfficialElement, state: WindowState): void => {
-  const captions = new Map(Object.entries(state.captions));
-  for (const { element } of placeElements(client, root)) {
-    const caption = captions.get(element.name);
-    if (caption !== undefined) element.caption = caption;
-    if (state.hidden.includes(element.name)) client.show(element, false);
-    if (state.shown.includes(element.name)) client.show(element, true);
+  const elements = placeElements(client, root);
+  showOnly(client, elements, state.only);
+  for (const name of state.hidden) for (const { element } of findByName(elements, name)) client.show(element, false);
+  for (const name of state.shown) for (const { element } of findByName(elements, name)) client.show(element, true);
+  for (const [name, caption] of Object.entries(state.captions)) {
+    for (const { element } of findByName(elements, name)) element.caption = caption;
   }
   client.resize(root, state.size);
 };
@@ -84,8 +100,7 @@ export const drawOfficialWindow = async (client: OfficialClient, state: WindowSt
   applyState(client, root, state);
   const canvas = client.render();
   const elements = placeElements(client, root);
-  const part = state.part === null ? root : elements.find(({ element }) => element.name === state.part)?.element;
-  if (!part) throw new Error(`The layout has no element ${state.part}`);
+  const part = state.part === null ? root : findByName(elements, state.part)[0].element;
   const origin = client.measure(part);
   return {
     picture: cutPicture(canvas, origin),

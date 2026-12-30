@@ -164,6 +164,10 @@ def create_handler(answers, results):
     return Handler
 
 
+def split_names(names):
+    return [name for name in names.split(',') if name]
+
+
 def draw(arguments):
     bundle, layout = arguments.layout.split('/')[-2:]
     width, height = map(int, arguments.size.split('x')) if arguments.size else (None, None)
@@ -172,8 +176,9 @@ def draw(arguments):
         'layout': layout,
         'size': [width, height],
         'captions': dict(pair.split('=', 1) for pair in arguments.caption),
-        'hidden': arguments.hide.split(','),
-        'shown': arguments.show.split(','),
+        'hidden': split_names(arguments.hide),
+        'shown': split_names(arguments.show),
+        'only': split_names(arguments.only),
         'part': arguments.part,
     }
     results = Queue()
@@ -202,8 +207,9 @@ def draw(arguments):
 
 def add_state_arguments(parser):
     parser.add_argument('--size', help='for example 230x350; default the size in the layout')
-    parser.add_argument('--hide', default='', help='names of elements, with commas')
-    parser.add_argument('--show', default='', help='names of elements, with commas')
+    parser.add_argument('--hide', default='', help='names or paths (parent/child) of elements, with commas')
+    parser.add_argument('--show', default='', help='names or paths (parent/child) of elements, with commas')
+    parser.add_argument('--only', default='', help='names of elements, with commas; hides the other children of their parents')
     parser.add_argument('--part', help='name of the element that is the window, when the layout holds more')
     parser.add_argument('--caption', action='append', default=[], help='name=text, once per element')
     parser.add_argument('layout', help='<bundle>/<layout>, for example friend-list/main_window_xml')
