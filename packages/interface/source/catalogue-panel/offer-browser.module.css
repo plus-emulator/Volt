@@ -10,7 +10,7 @@
 
   .teaser {
     display: grid;
-    flex: 0 1 13rem;
+    flex: 0 1 15rem;
     min-block-size: 6rem;
     place-content: safe center;
     justify-items: center;
@@ -68,12 +68,21 @@
 
   .browser[data-grouped] {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) 3.8125rem 5.6875rem auto;
+    grid-template-rows: minmax(0, 15rem) 3.9375rem 5.6875rem minmax(auto, 1fr);
     gap: 0.1875rem;
 
     & > .offers,
     & > .colors {
       min-block-size: 0;
+    }
+
+    & > .offers {
+      align-self: end;
+      block-size: 3.8125rem;
+    }
+
+    & > :last-child {
+      align-self: end;
     }
   }
 
