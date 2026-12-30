@@ -48,11 +48,16 @@
     }
   }
 
-  .email {
+  .email,
+  .classification {
     grid-row: 12;
     margin: 0;
     overflow: hidden;
     white-space: nowrap;
+  }
+
+  .classification {
+    grid-row: 15;
   }
 
   .buttons {

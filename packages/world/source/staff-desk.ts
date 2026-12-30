@@ -27,6 +27,9 @@ export interface PlayerRecord {
   readonly banCount: number;
   readonly tradeLockCount: number;
   readonly tradeLockEnd: string | undefined;
+  readonly lastPurchase: string;
+  readonly identityBanCount: number;
+  readonly classification: string;
 }
 
 export interface RoomRecord {

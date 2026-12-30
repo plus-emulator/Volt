@@ -22,10 +22,13 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
   [3, 'Abusive CFHs', String(record.abusiveReportCount)],
   [4, 'Cautions', String(record.cautionCount)],
   [5, 'Bans', String(record.banCount)],
+  [6, 'Last sanction', ''],
   [7, 'Trade locks', String(record.tradeLockCount)],
   [8, 'Lock Expires', record.tradeLockEnd ?? 'No active lock'],
   [9, 'Last Login', describeElapsed(record.minutesSinceVisit * SECONDS_PER_MINUTE)],
   [10, 'Online', record.isOnline ? 'Yes' : 'No'],
+  [11, 'Purchase', record.lastPurchase || 'No purchases'],
+  [13, 'Banned Accs.', String(record.identityBanCount)],
   [14, 'Registered', describeElapsed(record.minutesSinceRegistration * SECONDS_PER_MINUTE)],
 ];
 
@@ -34,7 +37,7 @@ export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
   const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
   return (
     <Panel
-      title="User info"
+      title="User Info"
       frame="blue"
       rules={PLAYER_RECORD_RULES}
       onClose={() => windows.closeWindow('player', props.id)}
@@ -51,9 +54,8 @@ export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
                   </div>
                 )}
               </For>
-              <Show when={record().email}>
-                <dd class={styles['email']}>{record().email}</dd>
-              </Show>
+              <dd class={styles['email']}>{record().email || 'No email found'}</dd>
+              <dd class={styles['classification']}>{record().classification || '-'}</dd>
             </dl>
           )}
         </Show>
