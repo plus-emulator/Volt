@@ -25,7 +25,7 @@ const TITLES: Readonly<Record<OpenChest['kind'], WindowTextKey>> = {
 const NO_PROPERTIES: ReadonlyMap<string, string> = new Map();
 const FOOTER_HEIGHTS = { wired: 123, plain: 78, visitor: 44 } as const;
 const HEAD_HEIGHT = 86;
-const CONTENTS = { credits: { width: 415, height: 263 }, furniture: { width: 460, height: 254 } } as const;
+const CONTENTS = { credits: { width: 415, height: 263 }, furniture: { width: 460, height: 264 } } as const;
 const LEAST_HEIGHT = 390;
 
 const describeWindow = (kind: OpenChest['kind'], footer: keyof typeof FOOTER_HEIGHTS): WindowRules => {
