@@ -51,6 +51,8 @@ export const REASON_TEXT_KEYS = [
   'reward_track.claim.notification.fail.7',
   'reward_track.claim.notification.fail.8',
   'reward_track.premium.notification.fail.5',
+  'reward_track.premium.notification.fail.7',
+  'reward_track.premium.notification.fail.8',
   'reward_track.premium.notification.fail.9',
   'wired_transactions.notification.fail.0',
   'wired_transactions.notification.fail.1',

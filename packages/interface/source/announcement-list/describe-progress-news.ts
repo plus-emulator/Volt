@@ -33,6 +33,7 @@ const PROGRESS_NEWS_DESCRIBERS: ProgressNewsDescribers = {
     link: 'event:talent/open',
   }),
   rewardRefused: ({ reason }) => ({ message: nameReason(`reward_track.claim.notification.fail.${reason}`) }),
+  premiumBought: () => ({ message: { key: 'reward_track.premium.notification.success' } }),
   premiumRefused: ({ reason }) => ({ message: nameReason(`reward_track.premium.notification.fail.${reason}`) }),
   earningsRefused: () => ({ message: 'The hotel could not give you this reward.' }),
 };

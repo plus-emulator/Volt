@@ -38,6 +38,7 @@ export const NOTICE_TEXT_KEYS = [
   'opening.hours.title',
   'quests.expired.body',
   'quests.expired.title',
+  'reward_track.premium.notification.success',
   'reward_track.task.notification.completed',
   'talent.track.citizenship.levelup.message',
   'talent.track.common.levelup.caption',

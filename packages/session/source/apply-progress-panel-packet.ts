@@ -1,4 +1,4 @@
-import { claimReward } from '@volt/world';
+import { claimReward, type Purse } from '@volt/world';
 import { announceProgress, type ProgressWorld } from './apply-progress-packet.ts';
 import { keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
@@ -13,11 +13,26 @@ const REWARD_REFUSALS: ReadonlyMap<number, number> = new Map([
   [3, 8],
   [4, 6],
 ]);
-const PREMIUM_REFUSALS: ReadonlyMap<number, number> = new Map([[6, 5]]);
 const REWARD_FAILED = 7;
+const NOT_ENOUGH_CURRENCY = 5;
+const ALREADY_PREMIUM = 6;
+const PREMIUM_OWNED = 5;
+const CREDITS_SHORT = 7;
+const DIAMONDS_SHORT = 8;
 const PREMIUM_FAILED = 9;
 
-export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
+interface PremiumWorld extends ProgressWorld {
+  readonly purse: Purse;
+}
+
+const findPremiumRefusal = ({ progress, purse }: PremiumWorld, trackId: string, result: number): number => {
+  if (result === ALREADY_PREMIUM) return PREMIUM_OWNED;
+  if (result !== NOT_ENOUGH_CURRENCY) return PREMIUM_FAILED;
+  const offer = progress.rewardTracks.get(trackId)?.premiumOffer;
+  return offer && purse.credits < offer.credits ? CREDITS_SHORT : DIAMONDS_SHORT;
+};
+
+export const applyProgressPanelPacket = createPanelApplier<PremiumWorld>({
   achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements),
   questsListed: ({ progress }, { quests }) => progress.listQuests(quests.map(readQuestCategory)),
   trackRewardClaimed: (world, { result, rewardId, trackId }) => {
@@ -29,7 +44,8 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
     world.progress.awaitPremium(undefined);
     if (result === SUCCEEDED) {
       world.progress.changeRewardTrack(trackId, () => ({ hasPremium: true, points: trackPoints }));
-    } else announceProgress(world, { kind: 'premiumRefused', reason: PREMIUM_REFUSALS.get(result) ?? PREMIUM_FAILED });
+      announceProgress(world, { kind: 'premiumBought' });
+    } else announceProgress(world, { kind: 'premiumRefused', reason: findPremiumRefusal(world, trackId, result) });
   },
   talentTrackListed: ({ progress }, { levels, name }) => progress.listTalentLevels(name, levels.map(readTalentLevel)),
   talentLevelReached: (world, { name }) => announceProgress(world, { kind: 'talentLevelReached', trackName: name }),
