@@ -104,7 +104,7 @@ export const ReportHandler = (props: ReportHandlerProps) => {
               <Show when={isOwn()}>
                 <ReportButtons report={shown()} {...props} />
               </Show>
-              <Show when={shown().roomId > 0}>
+              <Show when={shown().roomId > 0 && props.controls.player.permissions.has('moderation.tickets')}>
                 <span class={styles['chat']}>
                   <PushButton onPress={() => props.controls.staff.commands.openReportChat(props.id)}>
                     Chatlog
