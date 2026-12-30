@@ -4,7 +4,7 @@ import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { TextReader } from '../window-texts.tsx';
-import { GroupPageTurner } from '../group-page-turner/group-page-turner.tsx';
+import { PageTurner } from '../page-turner/page-turner.tsx';
 import { SearchBox } from '../search-box/search-box.tsx';
 import { GROUP_LISTS } from './group-lists.ts';
 import { GroupRow } from './group-row.tsx';
@@ -56,15 +56,14 @@ export const GroupResults = (props: GroupResultsProps) => {
       </ul>
       <Show when={status()}>{(text) => <p class={styles['status']}>{text()}</p>}</Show>
       <div class={styles['paging']}>
-        <GroupPageTurner
+        <PageTurner
           pageNumber={pageNumber()}
           pageCount={pageCount()}
-          text={props.word('groups.page', {
+          hotelText={props.word('groups.page', {
             page: pageNumber() + 1,
             pages: pageCount(),
             total: props.page?.groupCount ?? 0,
           })}
-          word={props.word}
           onTurn={props.onTurn}
         />
       </div>

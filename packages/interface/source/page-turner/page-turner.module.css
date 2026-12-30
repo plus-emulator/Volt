@@ -5,4 +5,37 @@
     justify-content: space-between;
     gap: 0.5rem;
   }
+
+  .official {
+    --turner-text: #626457;
+
+    align-items: start;
+    font-size: 0.75rem;
+
+    & > button {
+      inline-size: var(--turner-button-width);
+      block-size: 1.6875rem;
+      min-block-size: 0;
+      padding-block-end: 0.1875rem;
+    }
+
+    & > span {
+      padding-block-start: 0.5rem;
+      color: var(--turner-text);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .official {
+      align-items: center;
+
+      & > button {
+        block-size: var(--size-control);
+      }
+
+      & > span {
+        padding-block-start: 0;
+      }
+    }
+  }
 }

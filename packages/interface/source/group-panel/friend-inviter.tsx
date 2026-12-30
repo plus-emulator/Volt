@@ -2,7 +2,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
 import { findFriends, sortFriends } from '../friends-panel/arrange-friends.ts';
-import { GroupPageTurner } from '../group-page-turner/group-page-turner.tsx';
+import { PageTurner } from '../page-turner/page-turner.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { SearchBox } from '../search-box/search-box.tsx';
@@ -60,11 +60,10 @@ export const FriendInviter = (props: FriendInviterProps) => {
           </Show>
         </div>
         <div class={styles['paging']}>
-          <GroupPageTurner
+          <PageTurner
             pageNumber={pageNumber()}
             pageCount={pageCount()}
-            text={props.word('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
-            word={props.word}
+            hotelText={props.word('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
             onTurn={setWantedPage}
           />
         </div>
