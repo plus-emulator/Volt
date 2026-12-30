@@ -4,6 +4,7 @@ import type { FurnitureDescriber } from '../building-controls.ts';
 import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import rowStyles from './offer-row.module.css';
 import styles from './own-offers.module.css';
 
 const MINUTES_PER_HOUR = 60;
@@ -35,20 +36,20 @@ export const OwnOfferRow = (props: OwnOfferRowProps) => {
   const readText = useWindowTexts();
   const description = createMemo(() => props.describe(props.offer.furniture));
   return (
-    <article class={styles['row']} data-status={props.offer.status}>
-      <span class={styles['image']}>
+    <article class={[rowStyles['row'], styles['row']]} data-status={props.offer.status}>
+      <span class={[rowStyles['image'], styles['image']]}>
         <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
         <Show when={props.offer.furniture.editionNumber > 0}>
           <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
         </Show>
       </span>
-      <strong class={styles['name']}>{description().title}</strong>
+      <strong class={[rowStyles['name'], styles['line']]}>{description().title}</strong>
       <Show when={props.offer.status !== 'expired'}>
-        <span class={styles['price']}>
+        <span class={[rowStyles['price'], styles['line']]}>
           {readText('catalog.marketplace.offer.price_own_item', { price: props.offer.price })}
         </span>
       </Show>
-      <span class={styles['time']}>
+      <span class={[rowStyles['last'], styles['line']]}>
         {props.offer.status === 'open'
           ? describeTimeLeft(readText, props.offer.minutesLeft)
           : describeEnd(readText, props.offer)}

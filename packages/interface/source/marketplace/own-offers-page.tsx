@@ -8,12 +8,11 @@ import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { OFFER_ROW_HEIGHT } from './market-offers.tsx';
 import { createTakingBack, type TakingBack } from './create-taking-back.ts';
 import { OwnOfferFilters } from './own-offer-filters.tsx';
 import { OwnOfferRow } from './own-offer-row.tsx';
 import styles from './own-offers.module.css';
-
-const ROW_HEIGHT = 59;
 
 interface OwnOffersPageProps {
   readonly controls: MarketplaceControls;
@@ -89,7 +88,7 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
       <p class={styles['info']}>{readText('catalog.marketplace.own_info')}</p>
       <OwnOfferFilters status={status()} onStatus={setStatus} onSearch={setQuery} />
       <div class={styles['list']}>
-        <VirtualGrid entries={shown()} cellHeight={ROW_HEIGHT}>
+        <VirtualGrid entries={shown()} cellHeight={OFFER_ROW_HEIGHT}>
           {(offer) => (
             <OwnOfferRow
               offer={offer()}

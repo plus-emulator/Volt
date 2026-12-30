@@ -6,8 +6,9 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-offers.module.css';
+import rowStyles from './offer-row.module.css';
 
-const ROW_HEIGHT = 59;
+export const OFFER_ROW_HEIGHT = 59;
 const NO_AVERAGE = ' - ';
 
 interface OfferListing {
@@ -28,22 +29,25 @@ const OfferRow = (props: OfferRowProps) => {
   const readText = useWindowTexts();
   const description = createMemo(() => props.describe(props.offer.furniture));
   return (
-    <article class={styles['row']} aria-current={props.offer.id === props.selectedId ? 'true' : undefined}>
-      <span class={styles['image']}>
+    <article
+      class={[rowStyles['row'], styles['row']]}
+      aria-current={props.offer.id === props.selectedId ? 'true' : undefined}
+    >
+      <span class={rowStyles['image']}>
         <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
         <Show when={props.offer.furniture.editionNumber > 0}>
           <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
         </Show>
       </span>
-      <strong class={styles['name']}>{description().title}</strong>
-      <span class={styles['price']}>
+      <strong class={rowStyles['name']}>{description().title}</strong>
+      <span class={rowStyles['price']}>
         {readText('catalog.marketplace.offer.price_public_item.currency', {
           price: props.offer.price,
           average: props.offer.averagePrice || NO_AVERAGE,
           currency: readText('catalog.marketplace.offer.credits'),
         })}
       </span>
-      <span class={styles['count']}>
+      <span class={rowStyles['last']}>
         {readText('catalog.marketplace.offer_count', { count: props.offer.offerCount })}
       </span>
       <span class={styles['buy']}>
@@ -57,7 +61,7 @@ const OfferRow = (props: OfferRowProps) => {
 
 export const MarketOffers = (props: MarketOffersProps) => (
   <div class={styles['offers']}>
-    <VirtualGrid entries={props.offers} cellHeight={ROW_HEIGHT}>
+    <VirtualGrid entries={props.offers} cellHeight={OFFER_ROW_HEIGHT}>
       {(offer) => (
         <OfferRow offer={offer()} describe={props.describe} selectedId={props.selectedId} onSelect={props.onSelect} />
       )}
