@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
 import { GroupFooter } from './group-footer.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
@@ -11,7 +12,6 @@ interface GroupOverviewProps extends GroupPanelProps {
 }
 
 export const GroupOverview = (props: GroupOverviewProps) => {
-  const canManage = () => props.details.role === 'owner' || props.details.role === 'administrator';
   const openForum = (): void => {
     props.controls.forums.commands.open(props.details.id);
     props.controls.openGroup.close();
@@ -34,7 +34,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
           onOpen={openForum}
         />
       </div>
-      <Show when={canManage() && props.details.requestCount > 0}>
+      <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>
         <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers()}>
           {props.word('groups.detail.pending', { count: props.details.requestCount })}
         </button>
