@@ -9,6 +9,10 @@
     border: 0.0625rem solid transparent;
     image-rendering: pixelated;
 
+    &:focus-visible {
+      outline: 0;
+    }
+
     &::before {
       position: absolute;
       inset: var(--frame-top, -0.0625rem) -0.0625rem -0.0625rem;
