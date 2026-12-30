@@ -23,6 +23,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
   return (
     <div class={styles['frame']}>
       <OwnedBrowser
+        things="badges"
         search={<BadgeSearch query={query()} onChange={setQuery} />}
         details={
           <>

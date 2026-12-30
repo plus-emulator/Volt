@@ -22,6 +22,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
 
   return (
     <OwnedBrowser
+      things="furniture"
       search={
         <Show when={furniture()?.size}>
           <SearchRow label="Search furniture" onSearch={setSearchText}>

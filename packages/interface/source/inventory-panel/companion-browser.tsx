@@ -24,6 +24,7 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
 
   return (
     <OwnedBrowser
+      things={THINGS[props.kind]}
       search={
         <Show when={props.kind === 'pet' && owned()?.length}>
           <CompanionSearch

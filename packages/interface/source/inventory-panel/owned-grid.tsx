@@ -1,9 +1,8 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import type { OwnedThings } from './owned-browser.tsx';
 import styles from './owned-grid.module.css';
-
-type OwnedThings = 'furniture' | 'pets' | 'bots';
 
 interface OwnedGridProps {
   readonly things: OwnedThings;
@@ -13,17 +12,7 @@ interface OwnedGridProps {
   readonly children: SolidElement;
 }
 
-const EMPTY_TITLES: Readonly<Record<OwnedThings, string>> = {
-  furniture: 'This category seems to be empty!',
-  pets: 'Where have all the pets gone?',
-  bots: 'Sorry, gone fishing!',
-};
-
-const describeEmptiness = (things: OwnedThings): string =>
-  `You've either placed all your ${things} in your rooms or you haven't bought any yet. Check the shop to see what's available!`;
-
 interface EmptyInventoryProps {
-  readonly things: OwnedThings;
   readonly onOpenShop: () => void;
 }
 
@@ -33,8 +22,10 @@ const EmptyInventory = (props: EmptyInventoryProps) => {
     <div class={styles['empty']}>
       <span class={styles['picture']} />
       <div class={styles['copy']}>
-        <strong class={styles['title']}>{EMPTY_TITLES[props.things]}</strong>
-        <p class={styles['text']}>{describeEmptiness(props.things)}</p>
+        <strong class={styles['title']}>This category is empty</strong>
+        <p class={styles['text']}>
+          Everything you own is in your rooms, or you have not bought anything yet. Look in the Shop for more.
+        </p>
       </div>
       <div class={styles['shop']}>
         <PushButton onPress={props.onOpenShop}>Open Shop</PushButton>
@@ -55,7 +46,7 @@ export const OwnedGrid = (props: OwnedGridProps) => (
           </p>
         }
       >
-        {(openShop) => <EmptyInventory things={props.things} onOpenShop={openShop} />}
+        {(openShop) => <EmptyInventory onOpenShop={openShop} />}
       </Show>
     </Show>
   </div>

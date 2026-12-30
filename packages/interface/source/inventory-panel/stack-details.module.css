@@ -68,12 +68,17 @@
       z-index: 1;
       grid-area: picture;
       flex-direction: column;
-      gap: 0.0625rem;
+      gap: 0;
       place-self: start;
+
+      & > span {
+        block-size: 1rem;
+      }
     }
 
     .description {
       gap: 0.25rem;
+      padding-inline-start: 0.125rem;
     }
 
     .buttons {

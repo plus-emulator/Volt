@@ -12,6 +12,8 @@ interface CompanionSearchProps {
   readonly onChange: (query: CompanionQuery) => void;
 }
 
+const RARITY_OPTIONS = [{ value: 'all', title: 'All rarities' }];
+
 export const CompanionSearch = (props: CompanionSearchProps) => {
   const petNames = createMemo(() => props.loadPetNames());
   const typeIds = createMemo(() =>
@@ -29,6 +31,14 @@ export const CompanionSearch = (props: CompanionSearchProps) => {
         options={typeOptions()}
         value={props.query.typeId}
         onChange={(typeId) => props.onChange({ ...props.query, typeId })}
+      />
+      <SelectField
+        title="Rarity"
+        isTitleHidden
+        isDisabled
+        options={RARITY_OPTIONS}
+        value="all"
+        onChange={() => undefined}
       />
     </SearchRow>
   );

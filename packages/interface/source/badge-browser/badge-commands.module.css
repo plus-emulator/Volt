@@ -19,4 +19,23 @@
       --size-control: 1.75rem;
     }
   }
+
+  @container (width >= 28rem) {
+    .footer {
+      align-items: start;
+      padding-inline: 0.5625rem 0.4375rem;
+    }
+
+    .picture {
+      inline-size: 3.125rem;
+      block-size: 3.125rem;
+      margin-block-start: 0.875rem;
+      object-fit: none;
+    }
+
+    .commands {
+      align-self: start;
+      margin-block-start: 2.5rem;
+    }
+  }
 }

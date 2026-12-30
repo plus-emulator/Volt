@@ -1,7 +1,24 @@
 @layer components {
   .frame {
+    --owned-width: 17.5625rem;
+    --search-columns: 8.875rem 6.375rem 7rem;
+    --search-gap: 0.25rem;
+
     container-type: inline-size;
     min-inline-size: 18.75rem;
+
+    &[data-things="pets"],
+    &[data-things="bots"] {
+      --owned-width: 16.9375rem;
+      --search-art: none;
+      --search-columns: 8.6875rem 6.625rem 5.6875rem;
+    }
+
+    &[data-things="badges"] {
+      --owned-width: 20.375rem;
+      --search-columns: 8.8125rem 7.4375rem 7.4375rem;
+      --search-gap: 0.3125rem;
+    }
   }
 
   .browser {
@@ -27,21 +44,30 @@
 
   @container (width >= 28rem) {
     .browser {
-      grid-template-columns: var(--owned-width, 17.5625rem) minmax(0, 1fr);
+      --grid-align: start;
+
+      grid-template-columns: var(--owned-width) minmax(0, 1fr);
       box-sizing: border-box;
       min-block-size: calc(var(--browser-height, 14.6875rem) + 2.0625rem);
-      gap: 0.0625rem 0.5625rem;
+      gap: 0.125rem 0.5625rem;
+      padding-block: 0.1875rem;
     }
 
     .search {
       grid-column: 1 / -1;
-      padding: 0.0625rem 0.25rem;
-      border-radius: 0.1875rem;
-      background: var(--color-well);
+      padding: 0.125rem 0.25rem;
+      border: 0 solid;
+      border-image: var(--search-art, var(--art-search-bar));
+      image-rendering: pixelated;
 
       & > div {
-        grid-template-columns: 8.6875rem;
-        grid-auto-columns: 7.4375rem;
+        grid-template-columns: var(--search-columns);
+        gap: var(--search-gap);
+        align-items: start;
+      }
+
+      & input {
+        max-inline-size: 8.6875rem;
       }
     }
   }
@@ -51,6 +77,9 @@
       --size-control: 1.3125rem;
 
       & input {
+        --size-control: 1.25rem;
+
+        margin-block-start: 0.0625rem;
         padding-block: 0;
       }
 

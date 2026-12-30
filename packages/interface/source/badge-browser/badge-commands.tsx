@@ -18,7 +18,7 @@ export const BadgeCommands = (props: BadgeCommandsProps) => {
   return (
     <footer class={styles['footer']}>
       <img class={styles['picture']} src={props.controls.locateBadge(props.badge.code)} alt="" decoding="async" />
-      <BadgeDetails badge={props.badge} controls={props.controls} />
+      <BadgeDetails badge={props.badge} controls={props.controls} isWide />
       <div class={styles['commands']}>
         <Show
           when={slot() !== -1}
