@@ -448,4 +448,15 @@
       block-size: var(--size-control);
     }
   }
+
+  @media (pointer: coarse) and (width >= 44rem) {
+    .rows {
+      inset-block-start: 3.3125rem;
+      block-size: 24.625rem;
+    }
+
+    .paging {
+      inset-block-start: 28.375rem;
+    }
+  }
 }
