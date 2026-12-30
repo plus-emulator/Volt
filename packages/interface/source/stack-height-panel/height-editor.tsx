@@ -4,7 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import { SliderField } from '../slider-field/slider-field.tsx';
+import { NumberInput } from '../number-field/number-input.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './height-editor.module.css';
 
@@ -41,15 +41,27 @@ export const HeightEditor = (props: HeightEditorProps) => {
               <ArtIcon name="arrow-down" title="↓" />
             </PushButton>
           </div>
-          <SliderField
-            title="Height in tiles"
-            value={draft()}
-            most={SLIDER_TOP}
-            exactMost={HIGHEST_STACK}
+          <input
+            class={styles['slider']}
+            type="range"
+            aria-label={props.title}
+            min={0}
+            max={SLIDER_TOP}
             step={SLIDER_STEP}
-            exactStep={EXACT_STEP}
-            onChange={setDraft}
-            onSettle={props.onChange}
+            value={draft()}
+            onInput={(event) => setDraft(event.currentTarget.valueAsNumber)}
+            onChange={(event) => props.onChange(event.currentTarget.valueAsNumber)}
+          />
+          <NumberInput
+            label={props.title}
+            least={0}
+            most={HIGHEST_STACK}
+            step={EXACT_STEP}
+            value={draft()}
+            onChange={(height) => {
+              setDraft(height);
+              props.onChange(height);
+            }}
           />
         </div>
         <div class={styles['places']}>

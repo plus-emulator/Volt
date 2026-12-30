@@ -8,24 +8,75 @@
     padding: 0.5rem 0.625rem 0.75rem;
 
     & > p {
+      min-block-size: 2.75rem;
       margin: 0;
     }
   }
 
   .height {
+    --slider-edge: #808080;
+
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: 0.4375rem;
+    grid-template-columns: 1rem 1fr 3.625rem;
+    align-items: center;
+    gap: 0.4375rem 0.5625rem;
+
+    & input[type="number"] {
+      box-sizing: border-box;
+      block-size: max(1.875rem, var(--size-control));
+      padding-inline: 0.4375rem;
+      border-color: var(--slider-edge);
+      border-radius: 0.25rem;
+    }
+  }
+
+  .slider {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: max(1.875rem, var(--size-control));
+    margin: 0;
+    border: 0.0625rem solid var(--slider-edge);
+    border-radius: 0.25rem;
+    background: var(--color-field-hovered);
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-thumb {
+      box-sizing: border-box;
+      inline-size: max(1.25rem, var(--size-control));
+      block-size: max(1.875rem, var(--size-control));
+      margin-block: -0.0625rem;
+      border: 0.0625rem solid var(--slider-edge);
+      border-radius: 0.25rem;
+      background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: max(1.25rem, var(--size-control));
+      block-size: max(1.875rem, var(--size-control));
+      border: 0.0625rem solid var(--slider-edge);
+      border-radius: 0.25rem;
+      background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
+    }
   }
 
   .nudges {
     display: grid;
     gap: 0.125rem;
+    inline-size: 1.1875rem;
+    margin-inline-start: -0.0625rem;
 
     & > button {
       min-inline-size: 0;
-      padding-inline: 0.25rem;
+      block-size: 1.25rem;
+      min-block-size: 0;
+      padding: 0;
+
+      @media (pointer: coarse) {
+        block-size: var(--size-control);
+      }
     }
   }
 
@@ -33,7 +84,7 @@
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-block-start: 0.4375rem;
+    margin-block-start: -0.25rem;
 
     & > button {
       min-inline-size: 5.5rem;
