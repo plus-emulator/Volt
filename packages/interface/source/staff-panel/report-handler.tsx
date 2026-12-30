@@ -62,7 +62,7 @@ const ReportButtons = (props: ReportDetailsProps) => {
       .toSorted((one, other) => one.sentAt - other.sentAt)[0];
     if (!next) return;
     staff.commands.takeReport(next.id);
-    staff.desk.open({ kind: 'report', id: next.id });
+    staff.windows.open({ kind: 'report', id: next.id });
   };
   const close = (verdict: ReportVerdict): void => {
     staff.commands.closeReport(props.id, verdict);
@@ -94,7 +94,7 @@ export const ReportHandler = (props: ReportHandlerProps) => {
       title="Issue handling"
       frame="blue"
       rules={REPORT_HANDLER_RULES}
-      onClose={() => props.controls.staff.desk.closeWindow('report', props.id)}
+      onClose={() => props.controls.staff.windows.closeWindow('report', props.id)}
     >
       <div class={styles['handler']}>
         <Show when={report()}>

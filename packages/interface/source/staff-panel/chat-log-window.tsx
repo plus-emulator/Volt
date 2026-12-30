@@ -1,4 +1,4 @@
-import type { ChatRecordLine, StaffPage } from '@volt/world';
+import type { ChatRecordLine } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -7,10 +7,10 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './chat-log-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 
-type ChatPage = Extract<StaffPage, { readonly kind: 'playerChat' | 'reportChat' | 'roomChat' }>;
-
 interface ChatLogWindowProps extends StaffPageProps {
-  readonly page: ChatPage;
+  readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
+  readonly id: number;
+  readonly lines: readonly ChatRecordLine[] | undefined;
 }
 
 type ChatRow =
@@ -35,12 +35,12 @@ const listRows = (lines: readonly ChatRecordLine[]): readonly ChatRow[] =>
   );
 
 export const ChatLogWindow = (props: ChatLogWindowProps) => {
-  const rows = createMemo(() => listRows(props.page.lines ?? []));
-  const close = (): void => props.controls.staff.desk.closeWindow(props.page.kind, props.page.id);
+  const rows = createMemo(() => listRows(props.lines ?? []));
+  const close = (): void => props.controls.staff.windows.closeWindow(props.kind, props.id);
   return (
     <Panel title="Chatlog" frame="blue" rules={CHAT_LOG_RULES} onClose={close}>
       <div class={styles['log']}>
-        <Show when={props.page.lines} fallback={<p class={styles['line']}>Loading...</p>}>
+        <Show when={props.lines} fallback={<p class={styles['line']}>Loading...</p>}>
           <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
             {(row) => (
               <Show

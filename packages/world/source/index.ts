@@ -209,7 +209,7 @@ export {
   type RoomRecord,
   type Sanction,
   StaffDesk,
-  type StaffPage,
+  type StaffAnswer,
   type StaffReport,
 } from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';

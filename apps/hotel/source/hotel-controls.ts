@@ -174,7 +174,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     progress: createProgressControls(sources, { badges, shop: shopControls.shop }),
     ...shopControls,
     snowstorm: createSnowstormControls(sources, { groups, profile, shop: shopControls.shop }),
-    staff: { desk: world.staffDesk, commands: session.staff },
+    staff: { desk: world.staffDesk, ...stage.staff },
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
     ...createWiredToolControls(sources, preferences),

@@ -26,7 +26,7 @@ export const VisitsWindow = (props: VisitsWindowProps) => (
     title="Room visits"
     frame="blue"
     rules={VISITS_RULES}
-    onClose={() => props.controls.staff.desk.closeWindow('visits', props.id)}
+    onClose={() => props.controls.staff.windows.closeWindow('visits', props.id)}
   >
     <div class={styles['visits']}>
       <VirtualGrid entries={props.visits ?? []} cellHeight={ROW_HEIGHT}>

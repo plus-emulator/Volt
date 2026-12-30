@@ -112,13 +112,13 @@ const RoomActions = (props: RoomToolWindowProps) => {
 };
 
 export const RoomToolWindow = (props: RoomToolWindowProps) => {
-  const { commands, desk } = props.controls.staff;
+  const { commands, windows } = props.controls.staff;
   const isInside = followSource(
     props.controls.room,
     ({ visit }) => visit.phase === 'inside' && visit.roomId === props.id,
   );
   return (
-    <Panel title="Room Info" frame="blue" rules={ROOM_TOOL_RULES} onClose={() => desk.closeWindow('room', props.id)}>
+    <Panel title="Room Info" frame="blue" rules={ROOM_TOOL_RULES} onClose={() => windows.closeWindow('room', props.id)}>
       <div class={styles['tool']}>
         <Show when={props.record} fallback={<p class={styles['room']}>Loading...</p>}>
           {(record) => <RoomFacts {...props} record={record()} />}

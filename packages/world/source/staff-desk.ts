@@ -73,34 +73,23 @@ export interface RoomClosing {
   readonly isKicking: boolean;
 }
 
-export type StaffPage =
-  | { readonly kind: 'start' }
-  | { readonly kind: 'reports' }
-  | { readonly kind: 'message'; readonly id: number }
-  | { readonly kind: 'sanction'; readonly id: number }
-  | { readonly kind: 'report'; readonly id: number }
-  | { readonly kind: 'player'; readonly id: number; readonly record?: PlayerRecord }
-  | { readonly kind: 'visits'; readonly id: number; readonly visits?: readonly PastVisit[] }
-  | { readonly kind: 'room'; readonly id: number; readonly record?: RoomRecord }
-  | { readonly kind: 'playerChat'; readonly id: number; readonly lines?: readonly ChatRecordLine[] }
-  | { readonly kind: 'reportChat'; readonly id: number; readonly lines?: readonly ChatRecordLine[] }
-  | { readonly kind: 'roomChat'; readonly id: number; readonly lines?: readonly ChatRecordLine[] };
+export type StaffAnswer =
+  | { readonly kind: 'player'; readonly id: number; readonly record: PlayerRecord }
+  | { readonly kind: 'visits'; readonly id: number; readonly visits: readonly PastVisit[] }
+  | { readonly kind: 'room'; readonly id: number; readonly record: RoomRecord }
+  | {
+      readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
+      readonly id: number;
+      readonly lines: readonly ChatRecordLine[];
+    };
 
-type NumberedPage = Extract<StaffPage, { readonly id: number }>;
-
-const MOST_WINDOWS = 12;
-
-const isSameWindow = (page: StaffPage, kind: StaffPage['kind'], id: number | undefined): boolean =>
-  page.kind === kind && (!('id' in page) || page.id === id);
-
-const isPlayerTool = (page: StaffPage, accountId: number | undefined): boolean =>
-  (page.kind === 'message' || page.kind === 'sanction') && page.id === accountId;
+const MOST_ANSWERS = 24;
 
 export class StaffDesk extends Subscribable {
   #reportsById: ReadonlyMap<number, StaffReport> = new Map();
   #playerTexts: readonly string[] = [];
   #roomTexts: readonly string[] = [];
-  #windows: readonly StaffPage[] = [];
+  #answers: ReadonlyMap<string, StaffAnswer> = new Map();
 
   get reportsById(): ReadonlyMap<number, StaffReport> {
     return this.#reportsById;
@@ -114,8 +103,8 @@ export class StaffDesk extends Subscribable {
     return this.#roomTexts;
   }
 
-  get windows(): readonly StaffPage[] {
-    return this.#windows;
+  findAnswer(kind: string, id: number): StaffAnswer | undefined {
+    return this.#answers.get(`${kind}:${id}`);
   }
 
   listTexts(playerTexts: readonly string[], roomTexts: readonly string[]): void {
@@ -135,28 +124,12 @@ export class StaffDesk extends Subscribable {
 
   removeReport(reportId: number): void {
     this.listReports([...this.#reportsById.values()].filter(({ id }) => id !== reportId));
-    this.closeWindow('report', reportId);
   }
 
-  open(page: StaffPage): void {
-    const id = 'id' in page ? page.id : undefined;
-    const kept = this.#windows.find((shown) => isSameWindow(shown, page.kind, id)) ?? page;
-    this.#turnTo([...this.#windows.filter((shown) => shown !== kept), kept].slice(-MOST_WINDOWS));
-  }
-
-  complete(answered: NumberedPage): void {
-    this.#turnTo(this.#windows.map((page) => (isSameWindow(page, answered.kind, answered.id) ? answered : page)));
-  }
-
-  readonly closeWindow = (kind: StaffPage['kind'], id?: number): void =>
-    this.#turnTo(
-      this.#windows.filter((page) => !isSameWindow(page, kind, id) && !(kind === 'player' && isPlayerTool(page, id))),
-    );
-
-  readonly close = (): void => this.#turnTo([]);
-
-  #turnTo(windows: readonly StaffPage[]): void {
-    this.#windows = windows;
+  answer(answered: StaffAnswer): void {
+    const key = `${answered.kind}:${answered.id}`;
+    const kept = [...this.#answers].filter(([shown]) => shown !== key).slice(1 - MOST_ANSWERS);
+    this.#answers = new Map([...kept, [key, answered]]);
     this.announce();
   }
 }

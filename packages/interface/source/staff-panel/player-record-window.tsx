@@ -29,14 +29,14 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
 ];
 
 export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
-  const { commands, desk } = props.controls.staff;
+  const { commands, windows } = props.controls.staff;
   const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
   return (
     <Panel
       title="User info"
       frame="blue"
       rules={PLAYER_RECORD_RULES}
-      onClose={() => desk.closeWindow('player', props.id)}
+      onClose={() => windows.closeWindow('player', props.id)}
     >
       <div class={styles['info']}>
         <Show when={props.record} fallback={<span class={styles['loading']}>Loading...</span>}>
@@ -59,11 +59,11 @@ export const PlayerRecordWindow = (props: PlayerRecordWindowProps) => {
         <div class={styles['buttons']}>
           <PushButton onPress={() => commands.openPlayerChat(props.id)}>Room Chat</PushButton>
           <Show when={canSendMessage()}>
-            <PushButton onPress={() => desk.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
+            <PushButton onPress={() => windows.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
           </Show>
           <PushButton onPress={() => commands.openPastVisits(props.id)}>Room Visits</PushButton>
           <span />
-          <PushButton onPress={() => desk.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
+          <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
         </div>
       </div>
     </Panel>

@@ -5,8 +5,6 @@ import type {
   FigureControls,
   FurnitureDescriber,
   LinkControls,
-  PanelName,
-  PanelRequest,
   RoomLighting,
   RoomPicking,
   RoomSelection as SelectionControls,
@@ -14,11 +12,12 @@ import type {
 } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import { type Accessor, createSignal } from 'solid-js';
+import type { Accessor } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
+import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import { createLinks } from './links/create-links.ts';
 import { RoomBuilder } from './room-builder.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
@@ -41,11 +40,9 @@ interface StageSources extends HotelWorld {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
-export interface RoomStage {
+export interface RoomStage extends InterfaceRequests {
   readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly links: LinkControls;
-  readonly openPanel: (name: PanelName, section?: string) => void;
-  readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
   readonly lighting: RoomLighting;
@@ -63,7 +60,6 @@ export interface RoomStage {
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
   const { art, inventory, player, preferences, room, session, wiredRoom } = sources;
-  const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const { roomCanvas, ...viewing } = createRoomView(room, art);
   const { scene } = roomCanvas;
   dressRoom(roomCanvas, { art, player, room, wiredRoom });
@@ -71,10 +67,9 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );
   const builder = new RoomBuilder({ player, room, inventory, session, scene });
-  const openPanel = (name: PanelName, section?: string): void => {
-    setPanelRequest({ name, section });
-  };
-  const links = createLinks({ ...sources, openPanel });
+  const requests = createInterfaceRequests(session.staff);
+  const { openPanel } = requests;
+  const links = createLinks({ ...sources, ...requests });
   const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });
   const selection = new RoomSelection(room);
   const picker = new RoomPicker(room, scene);
@@ -93,8 +88,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     ...viewing,
     building: createBuildingControls({ ...sources, builder, followLink: links.follow, openPanel, scene, user }),
     links,
-    openPanel,
-    panelRequest,
+    ...requests,
     furnitureSounds: scene.furnitureSounds,
     contents: createContentsControls({ ...sources, scene, user, openPanel }),
     lighting: scene.lamps,

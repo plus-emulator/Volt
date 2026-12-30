@@ -8,14 +8,14 @@ import type { StaffPageProps } from './staff-page-props.ts';
 const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
 
 export const StartPanel = (props: StaffPageProps) => {
-  const { commands, desk } = props.controls.staff;
+  const { commands, windows } = props.controls.staff;
   const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
   const player = () => {
     const avatar = props.controls.selection.avatar();
     return avatar?.kind === 'player' ? avatar : undefined;
   };
   return (
-    <Panel title="Mod Tools" frame="illumina" rules={START_PANEL_RULES} onClose={() => desk.closeWindow('start')}>
+    <Panel title="Mod Tools" frame="illumina" rules={START_PANEL_RULES} onClose={() => windows.closeWindow('start')}>
       <div class={styles['tools']}>
         <button
           class={styles['tool']}
@@ -47,7 +47,7 @@ export const StartPanel = (props: StaffPageProps) => {
           <ArtIcon name="staff-player" title="" />
           User info: {player()?.name}
         </button>
-        <button class={styles['tool']} type="button" onClick={() => desk.open({ kind: 'reports' })}>
+        <button class={styles['tool']} type="button" onClick={() => windows.open({ kind: 'reports' })}>
           <ArtIcon name="staff-reports" title="" />
           Ticket browser
         </button>

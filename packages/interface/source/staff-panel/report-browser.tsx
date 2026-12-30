@@ -51,7 +51,7 @@ const ReportRow = (props: ReportRowProps) => {
         <PushButton onPress={() => staff.commands.takeReport(props.report.id)}>pick</PushButton>
       </Show>
       <Show when={props.tab === 'mine'}>
-        <PushButton onPress={() => staff.desk.open({ kind: 'report', id: props.report.id })}>handle</PushButton>
+        <PushButton onPress={() => staff.windows.open({ kind: 'report', id: props.report.id })}>handle</PushButton>
         <PushButton onPress={() => staff.commands.releaseReports([props.report.id])}>release</PushButton>
       </Show>
     </div>
@@ -100,7 +100,7 @@ export const ReportBrowser = (props: StaffPageProps) => {
       title="Issue browser"
       frame="blue"
       rules={REPORT_BROWSER_RULES}
-      onClose={() => staff.desk.closeWindow('reports')}
+      onClose={() => staff.windows.closeWindow('reports')}
     >
       <div class={styles['browser']}>
         <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />

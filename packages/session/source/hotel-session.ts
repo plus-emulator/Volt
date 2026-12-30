@@ -128,7 +128,7 @@ export class HotelSession {
     this.safety = new SafetyCommands(options.world, send);
     this.shop = new ShopCommands(options.world, send, sendFromPanel);
     this.snowstorm = new SnowstormCommands(options.world, this, sendFromPanel);
-    this.staff = new StaffCommands(options.world.staffDesk, sendFromPanel);
+    this.staff = new StaffCommands(sendFromPanel);
     this.trade = new TradeCommands(sendFromPanel);
     this.wired = new WiredCommands(options.world, send);
     followSocket(options.earlySocket, {

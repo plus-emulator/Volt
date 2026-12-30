@@ -1,7 +1,6 @@
-import type { StaffPage } from '@volt/world';
 import type { LinkReaders, LinkSources, LinkTarget } from './link-target.ts';
 
-type StaffWindow = Extract<StaffPage['kind'], 'player' | 'playerChat' | 'room' | 'roomChat'>;
+type StaffWindow = 'player' | 'playerChat' | 'room' | 'roomChat';
 
 const STAFF_WINDOWS: ReadonlyMap<string, StaffWindow> = new Map<string, StaffWindow>([
   ['room-info', 'room'],
@@ -12,8 +11,8 @@ const STAFF_WINDOWS: ReadonlyMap<string, StaffWindow> = new Map<string, StaffWin
 const WINDOW_ACTION = /^(open|toggle|close)-([a-z-]+)$/;
 const RECORD_ID = /^[1-9]\d{0,9}$/;
 
-export const createStaffLinks = ({ player, session, staffDesk }: LinkSources): LinkReaders => {
-  const { inspectPlayer, inspectRoom, openPlayerChat, openRoomChat } = session.staff;
+export const createStaffLinks = ({ player, staff }: LinkSources): LinkReaders => {
+  const { inspectPlayer, inspectRoom, openPlayerChat, openRoomChat } = staff.commands;
   const openers: Readonly<Record<StaffWindow, (id: number) => void>> = {
     player: inspectPlayer,
     playerChat: openPlayerChat,
@@ -26,19 +25,19 @@ export const createStaffLinks = ({ player, session, staffDesk }: LinkSources): L
     if (!kind || !RECORD_ID.test(id)) return undefined;
     const wanted = Number(id);
     return () => {
-      if (staffDesk.windows.some((page) => page.kind === kind && page.id === wanted)) {
-        if (verb !== 'open') staffDesk.closeWindow(kind, wanted);
+      if (staff.windows.shown().some((shown) => 'id' in shown && shown.kind === kind && shown.id === wanted)) {
+        if (verb !== 'open') staff.windows.closeWindow(kind, wanted);
       } else if (verb !== 'close') openers[kind](wanted);
     };
   };
   const toggleDesk = (): void =>
-    staffDesk.windows.length === 0 ? staffDesk.open({ kind: 'start' }) : staffDesk.close();
+    staff.windows.shown().length === 0 ? staff.windows.open({ kind: 'start' }) : staff.windows.close();
   const showDesk = (): void => {
-    if (staffDesk.windows.length === 0) staffDesk.open({ kind: 'start' });
+    if (staff.windows.shown().length === 0) staff.windows.open({ kind: 'start' });
   };
   const deskActions: ReadonlyMap<string, LinkTarget> = new Map([
     ['show', showDesk],
-    ['hide', staffDesk.close],
+    ['hide', staff.windows.close],
     ['toggle', toggleDesk],
   ]);
   return {

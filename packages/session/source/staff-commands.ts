@@ -11,7 +11,7 @@ import {
   encodeRequestRoomChat,
   encodeTakeReports,
 } from '@volt/protocol';
-import type { ReportVerdict, RoomClosing, Sanction, StaffDesk } from '@volt/world';
+import type { ReportVerdict, RoomClosing, Sanction } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { encodeSanction } from './sanction-packets.ts';
 
@@ -20,41 +20,33 @@ const ROOM_TONES = { caution: 0, message: 3 };
 const VERDICT_NUMBERS: Readonly<Record<ReportVerdict, number>> = { useless: 1, abusive: 2, resolved: 3 };
 
 export class StaffCommands {
-  readonly #desk: StaffDesk;
   readonly #send: PacketSender;
 
-  constructor(desk: StaffDesk, send: PacketSender) {
-    this.#desk = desk;
+  constructor(send: PacketSender) {
     this.#send = send;
   }
 
   readonly inspectPlayer = (accountId: number): void => {
-    this.#desk.open({ kind: 'player', id: accountId });
     this.#send(encodeInspectPlayer({ accountId }));
   };
 
   readonly inspectRoom = (roomId: number): void => {
-    this.#desk.open({ kind: 'room', id: roomId });
     this.#send(encodeInspectRoom({ roomId }));
   };
 
   readonly openPastVisits = (accountId: number): void => {
-    this.#desk.open({ kind: 'visits', id: accountId });
     this.#send(encodeRequestPastVisits({ accountId }));
   };
 
   readonly openPlayerChat = (accountId: number): void => {
-    this.#desk.open({ kind: 'playerChat', id: accountId });
     this.#send(encodeRequestPlayerChat({ accountId }));
   };
 
   readonly openRoomChat = (roomId: number): void => {
-    this.#desk.open({ kind: 'roomChat', id: roomId });
     this.#send(encodeRequestRoomChat({ roomType: PRIVATE_ROOM, roomId }));
   };
 
   readonly openReportChat = (reportId: number): void => {
-    this.#desk.open({ kind: 'reportChat', id: reportId });
     this.#send(encodeRequestReportChat({ reportId }));
   };
 

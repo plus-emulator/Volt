@@ -1,11 +1,11 @@
 import type { Sanction } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
+import { followStaffAnswer } from './follow-staff-answer.ts';
 import styles from './sanction-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 
@@ -64,15 +64,9 @@ const SANCTION_CHOICES: readonly SanctionChoice[] = [
   { ...TRADE_LOCK, value: 'lockTradingFor365Days', title: 'Lock trading for a year' },
 ];
 
-const findRecord = (props: SanctionWindowProps) =>
-  followSource(props.controls.staff.desk, ({ windows }) => {
-    const page = windows.find((shown) => shown.kind === 'player' && shown.id === props.id);
-    return page?.kind === 'player' ? page.record : undefined;
-  });
-
 export const SanctionWindow = (props: SanctionWindowProps) => {
-  const { commands, desk } = props.controls.staff;
-  const record = findRecord(props);
+  const { commands, desk, windows } = props.controls.staff;
+  const record = followStaffAnswer(desk, 'player', props.id).playerRecord;
   const [sanction, setSanction] = createSignal<Sanction>('message');
   const [text, setText] = createSignal('');
   const choices = () => SANCTION_CHOICES.filter(({ permission }) => props.controls.player.permissions.has(permission));
@@ -82,7 +76,7 @@ export const SanctionWindow = (props: SanctionWindowProps) => {
     if (!chosen || (!record()?.isOnline && !chosen.canReachOffline)) return false;
     return !chosen.isTextRequired || text().trim() !== '';
   };
-  const close = (): void => desk.closeWindow('sanction', props.id);
+  const close = (): void => windows.closeWindow('sanction', props.id);
   const punish = (): void => {
     commands.punish(props.id, sanction(), text().trim());
     close();

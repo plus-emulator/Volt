@@ -9,17 +9,17 @@ const readChat = (chats: readonly ChatRecord[]): readonly ChatRecordLine[] =>
 
 export const applyStaffPacket = createPanelApplier<StaffDesk>({
   playerInspected: (desk, { accountId, tradeLockEnd, ...record }) =>
-    desk.complete({
+    desk.answer({
       kind: 'player',
       id: accountId,
       record: { ...record, tradeLockEnd: tradeLockEnd === NO_TRADE_LOCK ? undefined : tradeLockEnd },
     }),
   roomInspected: (desk, { ownerId, ownerName, roomId, ...record }) =>
-    desk.complete({ kind: 'room', id: roomId, record: { ...record, owner: { id: ownerId, name: ownerName } } }),
-  pastVisitsListed: (desk, { accountId, visits }) => desk.complete({ kind: 'visits', id: accountId, visits }),
+    desk.answer({ kind: 'room', id: roomId, record: { ...record, owner: { id: ownerId, name: ownerName } } }),
+  pastVisitsListed: (desk, { accountId, visits }) => desk.answer({ kind: 'visits', id: accountId, visits }),
   playerChatListed: (desk, { accountId, chats }) =>
-    desk.complete({ kind: 'playerChat', id: accountId, lines: readChat(chats) }),
-  roomChatListed: (desk, { chat }) => desk.complete({ kind: 'roomChat', id: chat.roomId, lines: readChat([chat]) }),
+    desk.answer({ kind: 'playerChat', id: accountId, lines: readChat(chats) }),
+  roomChatListed: (desk, { chat }) => desk.answer({ kind: 'roomChat', id: chat.roomId, lines: readChat([chat]) }),
   reportChatListed: (desk, { chat, reportId }) =>
-    desk.complete({ kind: 'reportChat', id: reportId, lines: readChat([chat]) }),
+    desk.answer({ kind: 'reportChat', id: reportId, lines: readChat([chat]) }),
 });
