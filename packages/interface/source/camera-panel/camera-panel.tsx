@@ -5,7 +5,7 @@ import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AimWindow } from './aim-window.tsx';
-import { CameraAlert } from './camera-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { PhotoCheckout } from './photo-checkout.tsx';
 import { PhotoEditor } from './photo-editor.tsx';
 
@@ -32,7 +32,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
   return (
     <Switch fallback={<AimWindow controls={props.controls} onEdit={setShot} onClose={props.onClose} />}>
       <Match when={isBlocked()}>
-        <CameraAlert
+        <PlainAlert
           title={readText('camera.interface.title')}
           text="Nobody can take photos in this room."
           onClose={props.onClose}

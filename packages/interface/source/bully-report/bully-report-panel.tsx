@@ -1,6 +1,6 @@
 import type { Player } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { HelpAlert } from '../help-alert/help-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -50,7 +50,7 @@ export const BullyReportPanel = (props: BullyReportPanelProps) => {
         </div>
       </Panel>
       <Show when={isMissing()}>
-        <HelpAlert text={text('guide.bully.request.usermissing')} onClose={() => setIsMissing(false)} />
+        <PlainAlert text={text('guide.bully.request.usermissing')} onClose={() => setIsMissing(false)} />
       </Show>
     </>
   );

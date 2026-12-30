@@ -6,7 +6,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { CameraAlert } from './camera-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { createPhotoOrder } from './create-photo-order.ts';
 import styles from './photo-checkout.module.css';
 import { PhotoOffers } from './photo-offers.tsx';
@@ -41,9 +41,7 @@ export const PhotoCheckout = (props: PhotoCheckoutProps) => {
           </PushButton>
         </div>
         <ShortageCard purchase={order.shortage} />
-        <Show when={order.alert()}>
-          {(text) => <CameraAlert title={readText('generic.alert.title')} text={text()} onClose={order.forgetAlert} />}
-        </Show>
+        <Show when={order.alert()}>{(text) => <PlainAlert text={text()} onClose={order.forgetAlert} />}</Show>
       </div>
     </Panel>
   );

@@ -1,6 +1,6 @@
 import type { Report, ReportSubject } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { HelpAlert } from '../help-alert/help-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -59,7 +59,7 @@ export const ChatReportPanel = (props: ChatReportPanelProps) => {
         </div>
       </Panel>
       <Show when={isMissing()}>
-        <HelpAlert text={text('help.cfh.error.chatmissing')} onClose={() => setIsMissing(false)} />
+        <PlainAlert text={text('help.cfh.error.chatmissing')} onClose={() => setIsMissing(false)} />
       </Show>
     </>
   );

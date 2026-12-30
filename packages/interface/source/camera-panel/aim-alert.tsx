@@ -1,6 +1,6 @@
 import { Match, Switch } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
-import { CameraAlert } from './camera-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { AimNotice } from './create-shot-choice.ts';
 
 interface AimAlertProps {
@@ -16,14 +16,14 @@ export const AimAlert = (props: AimAlertProps) => {
   return (
     <Switch>
       <Match when={props.notice === 'full'}>
-        <CameraAlert
+        <PlainAlert
           title={readText('camera.full.header')}
           text={readText('camera.full.body')}
           onClose={props.onClose}
         />
       </Match>
       <Match when={props.notice === 'refused'}>
-        <CameraAlert title={readText('generic.alert.title')} text={REFUSED} onClose={props.onClose} />
+        <PlainAlert text={REFUSED} onClose={props.onClose} />
       </Match>
     </Switch>
   );

@@ -6,7 +6,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { CameraAlert } from './camera-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import styles from './room-picture-camera.module.css';
 import { followRoomPictureCapture } from './follow-room-picture-capture.ts';
 
@@ -56,7 +56,7 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
           </PushButton>
         </div>
         <Show when={capture.isRefused()}>
-          <CameraAlert
+          <PlainAlert
             title={readText('navigator.thumbnail.camera.title')}
             text={capture.isLimitReached() ? LIMIT_REACHED : NOT_SAVED}
             onClose={capture.forgetRefusal}

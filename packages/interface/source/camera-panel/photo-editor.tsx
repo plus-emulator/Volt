@@ -7,7 +7,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { CameraAlert } from './camera-alert.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { createPhotoEdit, type PhotoEdit } from './create-photo-edit.ts';
 import { DevelopedPhoto } from './developed-photo.tsx';
 import { EffectBrowser } from './effect-browser.tsx';
@@ -104,11 +104,7 @@ export const PhotoEditor = (props: PhotoEditorProps) => {
           </PhotoAction>
         </div>
         <Show when={edit.isCrowded()}>
-          <CameraAlert
-            title={readText('generic.alert.title')}
-            text="A photo holds 8 effects."
-            onClose={edit.forgetCrowding}
-          />
+          <PlainAlert text="A photo holds 8 effects." onClose={edit.forgetCrowding} />
         </Show>
       </div>
     </Panel>
