@@ -6,7 +6,7 @@
 
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     margin: -0.5rem;
     text-shadow: 0 0.0625rem 0 var(--color-talent-etching);
   }
@@ -21,6 +21,7 @@
   .tracks {
     position: absolute;
     inset: 0.625rem 0.625rem auto auto;
+    z-index: 1;
     display: flex;
     gap: 0.3125rem;
 
@@ -28,12 +29,19 @@
       inline-size: 2.25rem;
       block-size: 2rem;
     }
+
+    @media (pointer: coarse) {
+      & button {
+        inline-size: var(--size-control);
+        block-size: var(--size-control);
+      }
+    }
   }
 
   .panorama {
     display: flex;
     margin: 0;
-    padding: 1.25rem 0 0.625rem;
+    padding: 0.5rem 0 0.625rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     list-style: none;
@@ -189,8 +197,36 @@
       var(--icon-talent-task-track) 0 0 / 100% 100% no-repeat;
   }
 
-  .progress {
+  .scene {
     position: relative;
+    min-inline-size: 0;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block: 0.5rem 0.625rem;
+      z-index: 1;
+      inline-size: 1.5rem;
+      pointer-events: none;
+      content: "";
+    }
+
+    &::before {
+      inset-inline-start: 0;
+      background: var(--icon-talent-mask-left) no-repeat;
+    }
+
+    &::after {
+      inset-inline-end: 0;
+      background: var(--icon-talent-mask-right) no-repeat;
+    }
+  }
+
+  .progress {
+    --needle-start: clamp(0rem, calc(var(--progress) * 100% - 1rem), calc(100% - 2.0625rem));
+
+    position: relative;
+    box-sizing: border-box;
     block-size: 5rem;
     padding: 1.125rem 1.5rem 0;
 
@@ -208,15 +244,65 @@
       var(--icon-talent-unachieved) 0 0 / 100% 100% repeat-x;
   }
 
-  .here {
+  .divider {
     position: absolute;
-    inset: 3.75rem auto auto clamp(0rem, calc(var(--progress) * 100% - 1.5rem), calc(100% - 13.4375rem));
+    inset: 2.5rem auto auto calc(var(--place) * 100%);
+    inline-size: 0.125rem;
+    block-size: 0.6875rem;
+    background: var(--icon-talent-unachieved-divider) no-repeat;
+
+    &[data-is-reached] {
+      background-image: var(--icon-talent-achieved-divider);
+    }
+  }
+
+  .needle {
+    position: absolute;
+    inset: 1.6875rem auto auto var(--needle-start);
+    inline-size: 2.0625rem;
+    block-size: 2.125rem;
+
+    &::before {
+      position: absolute;
+      inset: -0.625rem;
+      background: var(--icon-talent-avatar-glow) 0 0 / 100% 100% no-repeat;
+      content: "";
+    }
+  }
+
+  .here {
+    --color-talent-balloon: #a3201d;
+
+    position: absolute;
+    inset: 4rem auto auto max(0rem, calc(var(--needle-start) + 1.3125rem));
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: 13.4375rem;
+    translate: max(-50%, calc(-1 * (var(--needle-start) + 1.3125rem))) 0;
+    min-block-size: 1.5625rem;
+    padding: 0.3125rem 0.5rem;
+    border-radius: var(--radius-inner);
+    background: var(--color-talent-balloon);
+    color: var(--color-text-on-dark);
     font-size: 0.6875rem;
+    text-align: center;
+    text-shadow: none;
+
+    &::before {
+      position: absolute;
+      inset: -0.375rem auto auto calc(50% - 0.375rem);
+      border: 0.375rem solid transparent;
+      border-block-start: 0;
+      border-block-end-color: var(--color-talent-balloon);
+      content: "";
+    }
   }
 
   @media (width < 52rem) {
     .level {
       display: grid;
+      align-content: start;
       gap: 0.5rem;
       block-size: auto;
       padding: 0.5rem 0.625rem;

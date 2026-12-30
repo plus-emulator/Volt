@@ -1,4 +1,3 @@
-import type { TalentLevel } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -6,6 +5,7 @@ import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { TalentLevelCard } from './talent-level-card.tsx';
+import { TalentProgress } from './talent-progress.tsx';
 import styles from './talent-section.module.css';
 
 export type TrackName = 'citizenship' | 'helper';
@@ -16,11 +16,6 @@ const TRACKS: readonly { readonly name: TrackName; readonly letter: string }[] =
 ];
 
 const TALENT_RULES: WindowRules = { size: [1000, 'auto'], place: ['center', 20] };
-
-const measureProgress = (levels: readonly TalentLevel[]): number => {
-  const finished = levels.filter(({ status }) => status === 'finished').length;
-  return levels.length === 0 ? 0 : finished / levels.length;
-};
 
 export const TalentSection = (props: SectionProps) => {
   const { commands, progress } = props.controls;
@@ -38,7 +33,7 @@ export const TalentSection = (props: SectionProps) => {
       onClose={props.onClose}
     >
       <Show when={hasLevels()} fallback={<p>There are no talent tracks now.</p>}>
-        <div class={styles['talents']} style={{ '--progress': measureProgress(levels()) }}>
+        <div class={styles['talents']}>
           <small class={styles['subtitle']}>{text(`talent.track.${trackName()}.frame.subtitle`)}</small>
           <div class={styles['tracks']}>
             <For each={TRACKS}>
@@ -53,16 +48,14 @@ export const TalentSection = (props: SectionProps) => {
               )}
             </For>
           </div>
-          <ol class={styles['panorama']}>
-            <For each={levels()} keyed={({ level }) => level}>
-              {(level) => <TalentLevelCard trackName={trackName()} level={level()} controls={props.controls} />}
-            </For>
-          </ol>
-          <div class={styles['progress']}>
-            <strong>{text(`talent.track.${trackName()}.progress.title`)}</strong>
-            <span class={styles['bar']} />
-            <span class={styles['here']}>{text('talent.track.common.progress.position')}</span>
+          <div class={styles['scene']}>
+            <ol class={styles['panorama']}>
+              <For each={levels()} keyed={({ level }) => level}>
+                {(level) => <TalentLevelCard trackName={trackName()} level={level()} controls={props.controls} />}
+              </For>
+            </ol>
           </div>
+          <TalentProgress trackName={trackName()} levels={levels()} controls={props.controls} />
         </div>
       </Show>
     </SectionWindow>
