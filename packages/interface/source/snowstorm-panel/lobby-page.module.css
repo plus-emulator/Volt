@@ -40,6 +40,7 @@
 
   .player {
     --face-width: 3.875rem;
+    --face-scale: 1;
 
     position: relative;
     display: grid;
@@ -49,10 +50,6 @@
     & [data-face] {
       background: none;
       align-items: center;
-    }
-
-    & canvas {
-      zoom: 1;
     }
   }
 
