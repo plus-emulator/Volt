@@ -14,6 +14,7 @@ interface NotesPageProps {
 
 export const NotesPage = (props: NotesPageProps) => (
   <article class={styles['notes']} data-layout={props.page.layout}>
+    <div class={styles['paper']} />
     <img
       class={styles['image']}
       src={props.controls.locateImage(`catalogue/${props.page.images[1] || PLAIN_IMAGE}.gif`)}

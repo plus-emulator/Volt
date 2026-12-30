@@ -1,42 +1,69 @@
 @layer components {
   .notes {
-    display: grid;
+    position: relative;
     flex: 1;
-    grid-template-columns: 3.5625rem minmax(0, 1fr);
-    align-content: start;
-    gap: 0.5rem;
-    min-inline-size: 0;
-    margin: 0.625rem;
-    padding: 0.625rem 0.75rem 0.75rem 1.25rem;
+    min-block-size: 28.75rem;
+    color: var(--color-text-on-backdrop);
+
+    & > * {
+      position: absolute;
+      margin: 0;
+    }
+  }
+
+  .paper {
+    inset: 0.625rem;
     border-radius: var(--radius-field);
     background: var(--color-notes-panel);
-    color: var(--color-text-on-backdrop);
-    overflow-y: auto;
   }
 
   .image {
-    place-self: center;
+    inset: 1.25rem auto auto 1.875rem;
+    inline-size: 3.5625rem;
+    block-size: 3.5625rem;
+    object-fit: none;
     image-rendering: pixelated;
   }
 
   .title {
-    align-self: center;
-    margin: 0;
-    font-size: 1rem;
+    inset: 2.25rem auto auto 5.9375rem;
+    inline-size: 14.625rem;
+    font-size: var(--font-size-title);
   }
 
   .text,
   .closing {
-    grid-column: 1 / -1;
-    margin: 0;
+    inset-inline-start: 1.875rem;
     white-space: pre-line;
+    overflow-y: auto;
+  }
+
+  .text {
+    inset-block-start: 5.125rem;
+    inline-size: 18.5625rem;
+    max-block-size: 8.625rem;
   }
 
   .closing {
-    margin-block-start: 0.5rem;
+    inset-block-start: 19.375rem;
+    inline-size: 19.125rem;
+    max-block-size: 7.75rem;
   }
 
-  .notes[data-layout="pets3"] .closing {
-    font-weight: bold;
+  .notes[data-layout="pets3"] {
+    & > .title {
+      inline-size: 15.125rem;
+    }
+
+    & > .text {
+      inline-size: 19.1875rem;
+      max-block-size: 7.75rem;
+    }
+
+    & > .closing {
+      inset-block-start: 17.5rem;
+      max-block-size: 8.625rem;
+      font-weight: bold;
+    }
   }
 }
