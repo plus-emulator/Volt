@@ -137,6 +137,10 @@
 
     @media (pointer: coarse) {
       inset-block-end: 0;
+
+      & > button {
+        min-inline-size: var(--size-control);
+      }
     }
 
     &:nth-child(2) {
@@ -149,6 +153,31 @@
 
     &[aria-current="page"] {
       font-weight: bold;
+    }
+  }
+
+  @media (width < 30rem) {
+    .rows {
+      inset-inline: 0.5rem;
+      inline-size: auto;
+    }
+
+    .later {
+      inset-inline: auto 1.0625rem;
+    }
+
+    .reset {
+      inset-inline: auto 0.5rem;
+    }
+
+    .scopes {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .scope {
+      position: static;
+      inline-size: auto;
     }
   }
 }
