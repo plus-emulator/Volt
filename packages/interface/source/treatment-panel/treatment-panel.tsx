@@ -15,13 +15,25 @@ const PATIENTS = {
   fertilised: 'plant',
 } as const satisfies Record<Treatment, string>;
 
+const ADULT_PLANT_LEVEL = 7;
+
+const isReadyFor = (treatment: Treatment, plant: Avatar): boolean => {
+  if (treatment === 'revived') return plant.canRevive;
+  if (treatment === 'rebred') return plant.petLevel >= ADULT_PLANT_LEVEL && !plant.canRevive && !plant.canBreed;
+  if (treatment === 'fertilised') return plant.petLevel < ADULT_PLANT_LEVEL && !plant.canRevive;
+  return true;
+};
+
 export const createTreatmentPanel = (treatment: Treatment) => (props: LivePanelProps) => {
   const { building, companions, player, room } = props.controls;
   const furniture = followFurniture(props);
   const describer = createMemo(() => building.loadDescriber());
   const productName = () => describer()({ kind: 'floor', typeId: furniture().typeId }).title;
   const isPatient = (avatar: Avatar): boolean =>
-    avatar.kind === 'pet' && avatar.owner?.id === player.details?.id && findPetSpecies(avatar) === PATIENTS[treatment];
+    avatar.kind === 'pet' &&
+    avatar.owner?.id === player.details?.id &&
+    findPetSpecies(avatar) === PATIENTS[treatment] &&
+    isReadyFor(treatment, avatar);
   const patients = followSource(room, ({ avatars }) => [...avatars.values()].filter(isPatient));
   return (
     <TreatmentWindow

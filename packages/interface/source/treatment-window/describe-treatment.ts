@@ -25,7 +25,17 @@ const TREATMENT_KEYS = {
   },
 } as const satisfies Record<Treatment, object>;
 
-export const describeTreatment = (readText: TextReader, { pet, productName, treatment }: TreatmentChoice) => {
+export interface TreatmentQuestion {
+  readonly title: string;
+  readonly text: string;
+  readonly warning: string;
+  readonly consent: string;
+}
+
+export const describeTreatment = (
+  readText: TextReader,
+  { pet, productName, treatment }: TreatmentChoice,
+): TreatmentQuestion => {
   const { consent, product, title } = TREATMENT_KEYS[treatment];
   return {
     title: readText(title, { name: pet.name }),

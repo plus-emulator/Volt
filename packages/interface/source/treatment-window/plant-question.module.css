@@ -1,0 +1,62 @@
+@layer components {
+  .treatment {
+    display: grid;
+    grid-template-columns: 8.125rem 8.125rem;
+    column-gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 18.125rem;
+    max-inline-size: 100%;
+    padding: 0.6875rem 0.625rem;
+  }
+
+  .plant {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.0625rem;
+    inline-size: 7.625rem;
+    min-block-size: 11.5rem;
+    text-align: center;
+
+    & > strong {
+      block-size: 1.0625rem;
+      font-weight: normal;
+    }
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    inline-size: 7.625rem;
+    block-size: 8.125rem;
+    overflow: hidden;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .story {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding-block-start: 1.125rem;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .commands {
+    display: grid;
+    grid-template-columns: 8.125rem 8.125rem;
+    grid-column: 1 / -1;
+    column-gap: 0.625rem;
+    margin-block-start: 1.3125rem;
+
+    & > button,
+    & > span > button {
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}

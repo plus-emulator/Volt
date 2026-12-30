@@ -22,6 +22,7 @@ export const FURNITURE_ART: PanelArt = {
     { name: 'dimmer-color-chosen', sheet: 'dimmer_color_selected' },
     { name: 'dimmer-color-frame', sheet: 'dimmer_color_frame' },
     { name: 'gift-card', sheet: 'giftcard_blank' },
+    { name: 'product-backdrop', sheet: 'use_product_preview_bg_png' },
   ],
 };
 
