@@ -29,7 +29,7 @@ export const SearchHeader = (props: SearchHeaderProps) => (
     <span class={headerStyles['icon']} />
     <h3 class={headerStyles['title']}>Your Search</h3>
     <p class={headerStyles['text']}>
-      {props.count} items were found with your search "{props.needle}"!
+      <strong>{props.count} items</strong> were found with your search <strong>"{props.needle}"</strong>!
     </p>
   </header>
 );
