@@ -30,9 +30,8 @@ const CreditCell = (props: Pick<TradeSide, 'credits'>) => (
 );
 
 export const TradeOffer = (props: TradeOfferProps) => {
-  const hasCredits = createMemo(() => props.side.credits > 0);
   const offered = createMemo((): readonly { readonly stack?: FurnitureStack }[] => [
-    ...(hasCredits() ? [{}] : []),
+    ...(props.side.credits > 0 ? [{}] : []),
     ...stackFurniture(props.side.furniture).map((stack) => ({ stack })),
   ]);
   return (
