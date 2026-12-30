@@ -19,6 +19,7 @@
   .box {
     flex: none;
     margin: 0;
+    appearance: none;
     content: var(--icon-unchecked);
     image-rendering: pixelated;
 
