@@ -33,11 +33,11 @@ export const StartPage = (props: StartPageProps) => {
   };
   const canPlay = () => facts().isAvailable && blockedSeconds() === 0 && facts().matchesLeft !== 0;
   return (
-    <>
+    <div class={styles['start']}>
       <h3 class={styles['headline']}>Hit or get hit!</h3>
-      <p class={styles['centered']}>Play against other players in epic snowball battles.</p>
+      <p class={styles['pitch']}>Play against other players in epic snowball battles.</p>
       <div class={styles['teaser']} />
-      <output class={styles['centered']}>{notice()}</output>
+      <output class={styles['notice']}>{notice()}</output>
       <div class={styles['links']}>
         <LinkButton onPress={() => props.onOpenPage('lessons')}>How to play</LinkButton>
         <LinkButton onPress={() => props.onOpenPage('ranking')}>Leaderboard</LinkButton>
@@ -50,6 +50,6 @@ export const StartPage = (props: StartPageProps) => {
           Play now!
         </WideButton>
       </div>
-    </>
+    </div>
   );
 };

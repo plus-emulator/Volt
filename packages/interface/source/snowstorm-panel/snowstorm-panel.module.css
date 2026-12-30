@@ -4,12 +4,13 @@
     flex-direction: column;
     gap: 0.5rem;
     box-sizing: border-box;
-    inline-size: 25.3125rem;
+    inline-size: 25.4375rem;
     max-inline-size: 100%;
-    block-size: 31rem;
+    block-size: 30.6875rem;
     max-block-size: calc(100dvb - 9rem);
     padding: 6.5rem 0.75rem 0.5rem;
-    background: var(--icon-snowstorm-sky) top center no-repeat var(--color-snow);
+    background: var(--icon-snowstorm-sky) top center / 25.4375rem 22.1875rem no-repeat;
+    image-rendering: pixelated;
     color: var(--color-text-on-bright);
     overflow: auto;
 
@@ -19,27 +20,76 @@
     }
   }
 
+  .start {
+    display: grid;
+    grid-template: 1fr / 1fr;
+    align-items: start;
+    justify-items: start;
+    margin: -6.5rem -0.75rem -0.5rem;
+
+    & > * {
+      grid-area: 1 / 1;
+      max-inline-size: 100%;
+    }
+  }
+
   .headline {
-    color: var(--color-blue-team);
+    box-sizing: border-box;
+    inline-size: 21.8125rem;
+    padding: 6.6875rem 0 0 4.375rem;
+    color: var(--color-text-on-dark);
     font-size: 1.25rem;
+    line-height: 1.625rem;
+    text-align: center;
+    text-shadow:
+      0.125rem 0 var(--color-blue-team),
+      -0.125rem 0 var(--color-blue-team),
+      0 0.125rem var(--color-blue-team),
+      0 -0.125rem var(--color-blue-team),
+      0.0625rem 0.0625rem var(--color-blue-team),
+      -0.0625rem 0.0625rem var(--color-blue-team),
+      0.0625rem -0.0625rem var(--color-blue-team),
+      -0.0625rem -0.0625rem var(--color-blue-team);
+  }
+
+  .pitch {
+    box-sizing: border-box;
+    inline-size: 20.6875rem;
+    padding: 8.5625rem 0 0 5.5rem;
+    color: var(--color-blue-team);
     text-align: center;
   }
 
   .teaser {
-    flex: 1;
-    min-block-size: 4rem;
-    background: var(--icon-snowstorm-teaser) center / auto min(100%, 7.3125rem) no-repeat;
+    inline-size: 25.4375rem;
+    block-size: 8.125rem;
+    margin-block-start: 10rem;
+    background: var(--icon-snowstorm-teaser) 0 0 / 100% 100% no-repeat;
 
     @media (height < 30rem) {
       display: none;
     }
   }
 
+  .notice {
+    justify-self: stretch;
+    margin-block-start: 16.25rem;
+    text-align: center;
+  }
+
   .links {
     display: grid;
-    gap: 0.75rem;
+    grid-auto-rows: 1.1875rem;
+    justify-self: stretch;
+    row-gap: 1rem;
+    margin-block-start: 17.5rem;
     color: var(--color-blue-team);
+    font-size: var(--font-size-large);
     font-weight: bold;
+
+    & > button {
+      min-block-size: 0;
+    }
 
     @media (width < 30rem) {
       grid-auto-flow: column;
@@ -49,19 +99,18 @@
   }
 
   .footer {
-    position: sticky;
-    inset-block-end: -0.5rem;
     display: flex;
-    align-items: end;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-self: stretch;
     gap: 0.5rem;
     min-block-size: 7.75rem;
-    padding-block-end: 0.5rem;
-    margin-block-end: -0.5rem;
-    background: var(--color-snow);
+    margin-block-start: 22.75rem;
+    padding-inline-end: 0.8125rem;
+
+    & > :last-child {
+      margin-block-start: 4rem;
+    }
   }
 
-  .centered {
-    text-align: center;
-  }
 }

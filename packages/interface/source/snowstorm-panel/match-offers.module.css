@@ -2,18 +2,36 @@
   .offers {
     display: grid;
     flex: none;
-    gap: 0.25rem;
+    gap: 0.125rem;
     padding-inline-start: 0.6875rem;
   }
 
   .label {
     display: grid;
-    gap: 0.25rem;
+    grid-template-rows: 1.75rem 1.1875rem;
+    gap: 0.1875rem;
+    margin: 0;
+    font-size: var(--font-size-large);
+
+    & > span {
+      display: flex;
+      gap: 0.3125rem;
+      align-items: center;
+    }
   }
 
   .number {
-    color: var(--color-blue-team);
+    color: var(--color-text-on-dark);
     font-size: 1.25rem;
+    text-shadow:
+      0.125rem 0 var(--color-blue-team),
+      -0.125rem 0 var(--color-blue-team),
+      0 0.125rem var(--color-blue-team),
+      0 -0.125rem var(--color-blue-team),
+      0.0625rem 0.0625rem var(--color-blue-team),
+      -0.0625rem 0.0625rem var(--color-blue-team),
+      0.0625rem -0.0625rem var(--color-blue-team),
+      -0.0625rem -0.0625rem var(--color-blue-team);
   }
 
   .choices {
