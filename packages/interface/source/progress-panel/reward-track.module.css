@@ -46,11 +46,22 @@
     position: absolute;
     inset: 1.5625rem auto auto 5.4375rem;
     display: grid;
-    gap: 0.125rem;
-    inline-size: 9.0625rem;
+    grid-template-rows: 1.75rem 1.0625rem 1.75rem;
+    inline-size: 10rem;
+
+    & > * {
+      overflow: hidden;
+      white-space: nowrap;
+    }
 
     & small {
+      display: -webkit-box;
+      inline-size: 9.8125rem;
       font-size: var(--font-size-dense);
+      line-height: 0.875rem;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
   }
 
