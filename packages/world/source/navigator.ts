@@ -120,7 +120,6 @@ export class Navigator extends Subscribable {
     this.#search = search;
     this.#isAskingToCreate = false;
     this.#isCreating = false;
-    this.#editedRoom = undefined;
     this.announce();
   };
 
