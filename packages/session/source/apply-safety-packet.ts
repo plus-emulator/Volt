@@ -19,8 +19,10 @@ export const applySafetyPacket = createApplier<SafetyWorld>({
   ownReportsListed: ({ announcements, reports }, packet) => {
     const [waiting] = packet.reports;
     if (!waiting) return;
-    reports.awaitAnswer(waiting.text);
-    announcements.add({ kind: 'report', news: 'alreadyWaiting' });
+    reports.showWaiting(waiting.text);
+    for (const shown of announcements.shown) {
+      if (shown.kind === 'reportSent') announcements.dismiss(shown);
+    }
   },
   reportAnswered: ({ announcements, reports }, { text, verdict }) => {
     reports.finish();

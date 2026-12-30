@@ -36,7 +36,7 @@ export interface Report {
   readonly evidence: readonly string[];
 }
 
-export type ReportNews = 'tooSoon' | 'alreadyWaiting' | 'withdrawn';
+export type ReportNews = 'tooSoon' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
@@ -46,6 +46,7 @@ export class Reports extends Subscribable {
   #topicGroups: readonly ReportTopicGroup[] = [];
   #subject: ReportSubject | undefined;
   #waitingText: string | undefined;
+  #isWaitingShown = false;
   #bullyReportOutcome: BullyReportOutcome | undefined;
 
   get topicGroups(): readonly ReportTopicGroup[] {
@@ -58,6 +59,10 @@ export class Reports extends Subscribable {
 
   get waitingText(): string | undefined {
     return this.#waitingText;
+  }
+
+  get isWaitingShown(): boolean {
+    return this.#isWaitingShown;
   }
 
   get bullyReportOutcome(): BullyReportOutcome | undefined {
@@ -88,8 +93,20 @@ export class Reports extends Subscribable {
     this.announce();
   }
 
+  showWaiting(waitingText: string): void {
+    this.#waitingText = waitingText;
+    this.#isWaitingShown = true;
+    this.announce();
+  }
+
+  readonly hideWaiting = (): void => {
+    this.#isWaitingShown = false;
+    this.announce();
+  };
+
   finish(): void {
     this.#waitingText = undefined;
+    this.#isWaitingShown = false;
     this.announce();
   }
 

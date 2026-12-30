@@ -6,7 +6,6 @@ const MINUTES_PER_HOUR = 60;
 
 const REPORT_NEWS_MESSAGES: Readonly<Record<ReportNews, Wording>> = {
   tooSoon: 'You sent a report a moment ago. Wait a minute before you send another.',
-  alreadyWaiting: { key: 'help.cfh.error.pending' },
   withdrawn: 'You withdrew your report.',
 };
 
