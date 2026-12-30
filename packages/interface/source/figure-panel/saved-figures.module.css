@@ -3,6 +3,7 @@
     --closet-title: #83827e;
     --closet-well: #cbcbcb;
     --closet-picture: #acacac;
+    --closet-picture-radius: 0.1875rem;
 
     display: flex;
     flex-direction: column;
@@ -95,7 +96,7 @@
     inline-size: 1.5rem;
     block-size: 3.125rem;
     place-items: center;
-    border-radius: var(--radius-tag);
+    border-radius: var(--closet-picture-radius);
     background: var(--closet-picture);
     overflow: hidden;
 
