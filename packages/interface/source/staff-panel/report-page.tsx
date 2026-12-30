@@ -65,9 +65,7 @@ const ReportDetails = (props: ReportDetailsProps) => {
           fallback={<p class={styles['text']}>The hotel keeps the lines of a report only with a room.</p>}
         >
           <PushButton onPress={() => inspectRoom(props.report.roomId)}>Room</PushButton>
-          <Show when={props.report.reported}>
-            <PushButton onPress={() => openReportChat(props.report.id)}>Reported lines</PushButton>
-          </Show>
+          <PushButton onPress={() => openReportChat(props.report.id)}>Reported lines</PushButton>
         </Show>
       </div>
       <HandlingButtons {...props} />
