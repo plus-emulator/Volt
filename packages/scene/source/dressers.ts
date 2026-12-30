@@ -1,7 +1,6 @@
-import type { HolderReference } from '@volt/world';
+import type { FurnitureReference, HolderReference } from '@volt/world';
 import type { CastMember } from './avatar/avatar-cast.ts';
 import type { DarkArea } from './dark-area.ts';
-import type { Furnishings } from './furniture/furnishings.ts';
 import type { Sprite } from './sprite.ts';
 
 export interface Dresser {
@@ -42,16 +41,8 @@ export class Dressers {
     return hasNewDress || this.darkArea !== darkArea;
   }
 
-  dressFurniture(furnishings: Furnishings): readonly Sprite[] {
-    const dressed: Sprite[] = [];
-    const dressers = this.#furnitureDressers;
-    for (const kind of ['floor', 'wall'] as const) {
-      for (const { furniture, sprites } of furnishings[kind].placedFurniture) {
-        const shownSprites = dressers.length > 0 ? dressWith(dressers, { kind, id: furniture.id }, sprites) : sprites;
-        for (const sprite of shownSprites) dressed.push(sprite);
-      }
-    }
-    return dressed;
+  dressFurniture(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {
+    return dressWith(this.#furnitureDressers, furniture, sprites);
   }
 
   dressAvatars(members: IteratorObject<CastMember>): IteratorObject<CastMember> {

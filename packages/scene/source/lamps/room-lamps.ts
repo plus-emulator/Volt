@@ -1,5 +1,6 @@
 import { locate, type Position } from '@volt/world';
-import type { Furnishings } from '../furniture/furnishings.ts';
+import type { Furnishings, FurnitureChange } from '../furniture/furnishings.ts';
+import type { PlacedFurniture, RedrawnFurniture } from '../furniture/furniture-display.ts';
 import { HEIGHT_UNIT, TILE_HALF_HEIGHT } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import {
@@ -14,12 +15,19 @@ import { type LampSwitch, LampSwitches } from './lamp-switches.ts';
 import { shapeBody, shapeFloorFurniture, shapeWallFurniture } from './light-shapes.ts';
 
 interface RoomContents {
-  readonly hasNewFurniture: boolean;
+  readonly furnitureChange: FurnitureChange;
   readonly furnishings: Furnishings;
   readonly avatars: Iterable<{ readonly position: Position; readonly sprites: readonly Sprite[] }>;
 }
 
-type FurnitureLight = Pick<LampLight, 'lamps' | 'blockers'>;
+interface NearShape {
+  readonly shape: LightShape;
+  readonly squaredDistance: number;
+}
+
+interface FurnitureLight extends Pick<LampLight, 'lamps' | 'blockers'> {
+  readonly nearShapes: readonly NearShape[];
+}
 
 const LOWEST_BULB = 0.3;
 
@@ -29,11 +37,14 @@ const measureNearestLamp = (lamps: readonly Lamp[], { place }: LightShape): numb
     Number.POSITIVE_INFINITY,
   );
 
-const findBlockers = (lamps: readonly Lamp[], shapes: readonly LightShape[], reach: number): readonly LightShape[] =>
+const findNearShapes = (lamps: readonly Lamp[], shapes: readonly LightShape[], reach: number): readonly NearShape[] =>
   shapes
-    .filter(({ kind }) => kind === 'box' || kind === 'body')
     .map((shape) => ({ shape, squaredDistance: measureNearestLamp(lamps, shape) }))
-    .filter(({ squaredDistance }) => squaredDistance < reach ** 2)
+    .filter(({ squaredDistance }) => squaredDistance < reach ** 2);
+
+const chooseBlockers = (nearShapes: readonly NearShape[]): readonly LightShape[] =>
+  nearShapes
+    .filter(({ shape: { kind } }) => kind === 'box' || kind === 'body')
     .toSorted((first, second) => first.squaredDistance - second.squaredDistance)
     .slice(0, MOST_BLOCKERS)
     .map(({ shape }) => shape);
@@ -44,6 +55,15 @@ const placeLamp = ({ bulb, level }: LampSwitch, position: Position, place: Posit
   return { bulb: { ...place, z: place.z + height }, color: bulb.color, level };
 };
 
+const shapeOnFloor = ({ furniture, look, sprites }: PlacedFurniture, now: number): LightShape =>
+  shapeFloorFurniture({ ...furniture, position: locate(furniture, now) }, look.art.size, sprites);
+
+const isSamePosition = (first: Position, second: Position): boolean =>
+  first.x === second.x && first.y === second.y && first.z === second.z;
+
+const isSameShape = (first: LightShape, second: LightShape): boolean =>
+  first.kind === second.kind && isSamePosition(first.place, second.place) && isSamePosition(first.size, second.size);
+
 export class RoomLamps {
   readonly #onChange: () => void;
   readonly #switches = new LampSwitches();
@@ -53,6 +73,7 @@ export class RoomLamps {
   #settings: LampSettings | undefined;
   #light: LampLight | undefined;
   #updatedAt = 0;
+  #hasNewSettings = false;
 
   constructor(onChange: () => void) {
     this.#onChange = onChange;
@@ -71,7 +92,7 @@ export class RoomLamps {
     return () => this.#follow(undefined);
   };
 
-  update({ avatars, furnishings, hasNewFurniture }: RoomContents, now: number): void {
+  update({ avatars, furnishings, furnitureChange }: RoomContents, now: number): void {
     if (!this.#settings) {
       this.#light = undefined;
       this.#switches.clear();
@@ -79,7 +100,8 @@ export class RoomLamps {
     }
     const elapsed = now - this.#updatedAt;
     this.#updatedAt = now;
-    if (hasNewFurniture || this.#switches.isFading) {
+    if (this.#mustLightAgain(furnitureChange, now)) {
+      this.#hasNewSettings = false;
       this.#switches.fade([...furnishings.floor.placedFurniture], this.#settings, elapsed);
       this.#furnitureLight = this.#switches.hasLight
         ? this.#lightFurniture(furnishings, this.#settings, now)
@@ -88,8 +110,14 @@ export class RoomLamps {
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 
+  #mustLightAgain({ hasNewFurniture, redrawnFurniture }: FurnitureChange, now: number): boolean {
+    if (hasNewFurniture || this.#hasNewSettings || this.#switches.isFading) return true;
+    return this.#furnitureLight !== undefined && !redrawnFurniture.every((redrawn) => this.#reshape(redrawn, now));
+  }
+
   #follow(settings: LampSettings | undefined): void {
     this.#settings = settings;
+    this.#hasNewSettings = true;
     this.#knownShapes = new WeakMap();
     this.#shapes = new WeakMap();
     this.#onChange();
@@ -105,7 +133,7 @@ export class RoomLamps {
     return {
       settings,
       lamps,
-      blockers: findBlockers(lamps, [...blockers, ...bodies], settings.reach),
+      blockers: chooseBlockers(findNearShapes(lamps, [...blockers, ...bodies], settings.reach)),
       shapes: this.#shapes,
     };
   }
@@ -113,11 +141,10 @@ export class RoomLamps {
   #lightFurniture({ floor, wall }: Furnishings, { reach }: LampSettings, now: number): FurnitureLight {
     const lamps: Lamp[] = [];
     const shapes: LightShape[] = [];
-    for (const { furniture, look, sprites } of floor.placedFurniture) {
+    for (const placed of floor.placedFurniture) {
+      const { furniture, sprites } = placed;
       const position = locate(furniture, now);
-      const shape = this.#remember(sprites, () =>
-        shapeFloorFurniture({ ...furniture, position }, look.art.size, sprites),
-      );
+      const shape = this.#remember(sprites, () => shapeOnFloor(placed, now));
       const lampSwitch = this.#switches.find(furniture.id);
       const isLit = lampSwitch !== undefined && lampSwitch.level > 0 && lamps.length < MOST_LAMPS;
       if (isLit) lamps.push(placeLamp(lampSwitch, position, shape.place));
@@ -129,7 +156,30 @@ export class RoomLamps {
     for (const { furniture, sprites } of wall.placedFurniture) {
       this.#remember(sprites, () => shapeWallFurniture(furniture));
     }
-    return { lamps, blockers: findBlockers(lamps, shapes, reach) };
+    const nearShapes = findNearShapes(lamps, shapes, reach);
+    return { lamps, nearShapes, blockers: chooseBlockers(nearShapes) };
+  }
+
+  #reshape({ kind, placed, previousSprites }: RedrawnFurniture, now: number): boolean {
+    const known = this.#knownShapes.get(previousSprites);
+    const measured = kind === 'wall' ? shapeWallFurniture(placed.furniture) : shapeOnFloor(placed, now);
+    if (!known || !isSamePosition(measured.place, known.place)) return false;
+    const shape = isSameShape(measured, known) ? known : measured;
+    const shown = previousSprites.map(({ images }) => this.#shapes.get(images)).find((shone) => shone?.kind === 'lamp');
+    this.#knownShapes.set(placed.sprites, shape);
+    this.#shine(placed.sprites, shown ?? shape);
+    if (shape !== known) this.#replaceShape(known, shape);
+    return true;
+  }
+
+  #replaceShape(known: LightShape, shape: LightShape): void {
+    if (!this.#furnitureLight) return;
+    const { lamps, nearShapes } = this.#furnitureLight;
+    const place = nearShapes.findIndex((near) => near.shape === known);
+    const near = nearShapes[place];
+    if (!near) return;
+    const newShapes = nearShapes.with(place, { ...near, shape });
+    this.#furnitureLight = { lamps, nearShapes: newShapes, blockers: chooseBlockers(newShapes) };
   }
 
   #remember(sprites: readonly Sprite[], measure: () => LightShape): LightShape {

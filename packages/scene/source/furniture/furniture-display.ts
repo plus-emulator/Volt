@@ -31,6 +31,12 @@ export interface PlacedFurniture {
   readonly nextChangeAt: number;
 }
 
+export interface RedrawnFurniture {
+  readonly kind: FurnitureReference['kind'];
+  readonly placed: PlacedFurniture;
+  readonly previousSprites: readonly Sprite[];
+}
+
 type FurnitureModel = Pick<PositionedFurniture, 'typeId' | 'state'>;
 
 export type FurnitureLookLoader = (
@@ -61,6 +67,7 @@ const isSameModel = (first: FurnitureModel, second: FurnitureModel): boolean =>
 export class FurnitureDisplay {
   readonly #options: DisplayOptions;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
+  readonly #changingIds = new Set<number>();
   #preview: FurniturePreview | undefined;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
@@ -136,16 +143,28 @@ export class FurnitureDisplay {
     return measureSeatHeight(placed.furniture, { size: art.size, posture });
   }
 
-  update(now: number): boolean {
-    if (this.#nextChangeAt > now) return false;
-    let nextChangeAt = Number.POSITIVE_INFINITY;
-    for (const placed of this.#placedFurniture.values()) {
-      const shown = placed.nextChangeAt > now ? placed : this.#compose(placed, now);
-      if (shown !== placed) this.#placedFurniture.set(placed.furniture.id, shown);
-      nextChangeAt = Math.min(nextChangeAt, shown.nextChangeAt);
+  update(now: number): readonly RedrawnFurniture[] {
+    if (this.#nextChangeAt > now) return [];
+    this.#nextChangeAt = Number.POSITIVE_INFINITY;
+    const redrawnFurniture: RedrawnFurniture[] = [];
+    for (const id of this.#changingIds) {
+      const previous = this.#placedFurniture.get(id);
+      if (previous && previous.nextChangeAt <= now) redrawnFurniture.push(this.#redraw(previous, now));
+      this.#awaitChange(id);
     }
-    this.#nextChangeAt = nextChangeAt;
-    return true;
+    return redrawnFurniture;
+  }
+
+  #redraw(previous: PlacedFurniture, now: number): RedrawnFurniture {
+    const placed = this.#compose(previous, now);
+    this.#placedFurniture.set(placed.furniture.id, placed);
+    return { kind: this.#options.kind, placed, previousSprites: previous.sprites };
+  }
+
+  #awaitChange(id: number): void {
+    const { nextChangeAt } = this.#placedFurniture.get(id) ?? { nextChangeAt: Number.POSITIVE_INFINITY };
+    this.#nextChangeAt = Math.min(this.#nextChangeAt, nextChangeAt);
+    if (nextChangeAt === Number.POSITIVE_INFINITY) this.#changingIds.delete(id);
   }
 
   #findFurniture(id: number): PositionedFurniture | undefined {
@@ -165,8 +184,7 @@ export class FurnitureDisplay {
       sprites: [],
       nextChangeAt: 0,
     });
-    this.#nextChangeAt = 0;
-    this.#options.onChange();
+    this.#startDrawing(furniture.id);
     this.#compareState(previous?.furniture.state, furniture, look.art);
   }
 
@@ -182,6 +200,11 @@ export class FurnitureDisplay {
     const placed = this.#placedFurniture.get(furniture.id);
     if (placed?.furniture !== furniture) return;
     this.#placedFurniture.set(furniture.id, { ...placed, picture, sprites: [], nextChangeAt: 0 });
+    this.#startDrawing(furniture.id);
+  }
+
+  #startDrawing(id: number): void {
+    this.#changingIds.add(id);
     this.#nextChangeAt = 0;
     this.#options.onChange();
   }

@@ -4,10 +4,11 @@ import { CompanionCarrier } from './avatar/companion-carrier.ts';
 import type { DarkArea } from './dark-area.ts';
 import { type Dresser, Dressers } from './dressers.ts';
 import { turnFurniture } from './furniture/fit-furniture.ts';
+import { DressedFurniture } from './furniture/dressed-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import { Furnishings, type FurnitureArtSource } from './furniture/furnishings.ts';
 import type { FurnitureArt } from './furniture/furniture-art.ts';
-import { Highlights } from './furniture/highlights.ts';
+import type { Highlights } from './furniture/highlights.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
@@ -15,7 +16,7 @@ import type { LampLight } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
 import { type Point, projectPosition } from './projection.ts';
-import type { Sprite, SpriteOwner } from './sprite.ts';
+import type { SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { Landscape } from './surfaces/landscape.ts';
 import { RoomLight } from './surfaces/room-light.ts';
@@ -50,8 +51,7 @@ export class RoomScene {
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
   readonly tileMarks: TileMarks;
-  readonly highlights = new Highlights(() => this.#renewFurniture());
-  readonly lamps = new RoomLamps(() => this.#renewFurniture());
+  readonly lamps = new RoomLamps(() => this.#refresh());
   readonly #room: Room;
   readonly #artSource: ArtSource;
   readonly #onChange: () => void;
@@ -59,14 +59,13 @@ export class RoomScene {
   readonly #avatars: AvatarCast;
   readonly #light: RoomLight;
   readonly #dressers = new Dressers();
+  readonly #dressedFurniture: DressedFurniture;
   readonly #arranger = new LayerArranger();
   #patterns = EMPTY_PATTERNS;
   readonly #scenery: WindowScenery;
   #surfaces: RoomSurfaces | undefined;
-  #furnitureSprites: readonly Sprite[] = [];
   #layers: readonly SceneLayer[] = [];
   #pointedOwner: SpriteOwner | undefined;
-  #hasNewFurniture = false;
   #isStale = false;
 
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
@@ -80,9 +79,14 @@ export class RoomScene {
       artSource,
       onFloorChange: () => {
         this.#light.lookAgain();
-        this.#renewFurniture();
+        this.#refresh();
       },
-      onWallChange: () => this.#renewFurniture(),
+      onWallChange: () => this.#refresh(),
+    });
+    this.#dressedFurniture = new DressedFurniture({
+      furnishings: this.#furnishings,
+      dressers: this.#dressers,
+      onChange: () => this.#refresh(),
     });
     this.floorCarrier = new FloorCarrier(room, this.#furnishings.floor);
     this.wallCarrier = new WallCarrier(room, this.#furnishings.wall);
@@ -91,6 +95,10 @@ export class RoomScene {
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();
+  }
+
+  get highlights(): Highlights {
+    return this.#dressedFurniture.highlights;
   }
 
   get furnitureSounds(): Furnishings['sounds'] {
@@ -151,7 +159,7 @@ export class RoomScene {
 
   addDresser(dresser: Dresser, source: DressSource): void {
     this.#dressers.add(dresser);
-    const showDress = (): void => (dresser.canDressFurniture ? this.#renewFurniture() : this.#refresh());
+    const showDress = (): void => (dresser.canDressFurniture ? this.#dressedFurniture.dressAgain() : this.#refresh());
     source.subscribe(showDress);
     showDress();
   }
@@ -193,10 +201,10 @@ export class RoomScene {
   }
 
   update(now: number): void {
-    const hasNewFurniture = this.#furnishings.update(now) || this.#hasNewFurniture;
+    const furnitureChange = this.#furnishings.update(now);
     const changes = [
       this.#isStale,
-      hasNewFurniture,
+      furnitureChange.redrawnFurniture.length > 0,
       this.#avatars.update(now),
       this.#light.update(now),
       this.#scenery.nextChangeAt <= now,
@@ -206,18 +214,15 @@ export class RoomScene {
     if (!changes.includes(true)) return;
     this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
     this.#scenery.update(this.#furnishings.wall.placedFurniture, this.#patterns.masks, now);
-    this.lamps.update({ hasNewFurniture, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
-    if (this.#dressers.prepare(now) || hasNewFurniture) {
-      this.#furnitureSprites = this.highlights.apply(this.#dressers.dressFurniture(this.#furnishings));
-    }
+    this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
+    this.#dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#surfaces),
       windowViews: this.#scenery.windowViews,
-      furnishings: this.#furnitureSprites,
+      furniture: this.#dressedFurniture,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#patterns.tileCursor),
       avatars: this.#dressers.dressAvatars(this.#avatars.members),
     });
-    this.#hasNewFurniture = false;
     this.#isStale = false;
   }
 
@@ -232,11 +237,6 @@ export class RoomScene {
   async #loadPatterns(): Promise<void> {
     this.#patterns = await this.#artSource.loadSurfacePatterns();
     this.#surfaces = undefined;
-    this.#refresh();
-  }
-
-  #renewFurniture(): void {
-    this.#hasNewFurniture = true;
     this.#refresh();
   }
 

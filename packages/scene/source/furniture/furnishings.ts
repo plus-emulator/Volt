@@ -1,13 +1,23 @@
 import { type Backdrop, type FurnitureReference, readBackdrop, type Room, type RoomChange } from '@volt/world';
 import type { SpriteOwner } from '../sprite.ts';
 import type { FurnitureArt } from './furniture-art.ts';
-import { FurnitureDisplay, type FurnitureLookLoader, type PictureLoader } from './furniture-display.ts';
+import {
+  FurnitureDisplay,
+  type FurnitureLookLoader,
+  type PictureLoader,
+  type RedrawnFurniture,
+} from './furniture-display.ts';
 import { FurnitureSounds } from './furniture-sounds.ts';
 import { hangFurniture } from './hang-furniture.ts';
 
 export interface FurnitureArtSource {
   readonly loadFurnitureLook: FurnitureLookLoader;
   readonly loadPicture: PictureLoader;
+}
+
+export interface FurnitureChange {
+  readonly hasNewFurniture: boolean;
+  readonly redrawnFurniture: readonly RedrawnFurniture[];
 }
 
 interface FurnishingOptions {
@@ -22,6 +32,7 @@ export class Furnishings {
   readonly wall: FurnitureDisplay;
   readonly sounds = new FurnitureSounds();
   readonly #room: Room;
+  #hasNewFurniture = false;
 
   constructor({ artSource, onFloorChange, onWallChange, room }: FurnishingOptions) {
     this.#room = room;
@@ -29,13 +40,13 @@ export class Furnishings {
     const options = { loadLook, loadPicture, onStateChange: this.sounds.follow };
     this.floor = new FurnitureDisplay({
       ...options,
-      onChange: onFloorChange,
+      onChange: () => this.#announce(onFloorChange),
       kind: 'floor',
       findFurniture: (id) => room.floorFurniture.get(id),
     });
     this.wall = new FurnitureDisplay({
       ...options,
-      onChange: onWallChange,
+      onChange: () => this.#announce(onWallChange),
       kind: 'wall',
       findFurniture: (id) => {
         const furniture = room.wallFurniture.get(id);
@@ -69,9 +80,15 @@ export class Furnishings {
     this.wall.clear();
   }
 
-  update(now: number): boolean {
-    const hasFloorChanged = this.floor.update(now);
-    return this.wall.update(now) || hasFloorChanged;
+  update(now: number): FurnitureChange {
+    const hasNewFurniture = this.#hasNewFurniture;
+    this.#hasNewFurniture = false;
+    return { hasNewFurniture, redrawnFurniture: [...this.floor.update(now), ...this.wall.update(now)] };
+  }
+
+  #announce(onChange: () => void): void {
+    this.#hasNewFurniture = true;
+    onChange();
   }
 
   #rehang(): void {
