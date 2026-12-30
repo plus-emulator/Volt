@@ -46,8 +46,7 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
       product: { kind: readProductKind(productKind), typeId },
       isInRoom,
     }),
-  friendLockStarted: (contents, { furnitureId }) =>
-    contents.show({ kind: 'friendLock', furnitureId, isConfirmed: false }),
+  friendLockStarted: (contents, { furnitureId }) => contents.show({ kind: 'friendLock', furnitureId }),
   friendLockClosed: (contents) => {
     if (contents.shown?.kind === 'friendLock') contents.close();
   },

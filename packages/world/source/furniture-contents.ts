@@ -57,7 +57,6 @@ export interface OpenedGiftContent {
 export interface FriendLockContent {
   readonly kind: 'friendLock';
   readonly furnitureId: number;
-  readonly isConfirmed: boolean;
 }
 
 interface MysteryBoxContent {

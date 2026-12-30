@@ -92,9 +92,9 @@ export class ContentsCommands {
     this.#send(encodeUnpackPet({ furnitureId, name }));
   };
 
-  readonly answerFriendLock = (lock: FriendLockContent, isConfirmed: boolean): void => {
-    this.#send(encodeAnswerFriendLock({ furnitureId: lock.furnitureId, isConfirmed }));
-    this.contents.show(isConfirmed ? { ...lock, isConfirmed } : undefined);
+  readonly answerFriendLock = ({ furnitureId }: FriendLockContent, isConfirmed: boolean): void => {
+    this.#send(encodeAnswerFriendLock({ furnitureId, isConfirmed }));
+    this.contents.close();
   };
 
   readonly releaseMysteryBox = (): void => {
