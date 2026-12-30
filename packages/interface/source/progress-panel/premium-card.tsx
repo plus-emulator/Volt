@@ -1,16 +1,14 @@
 import type { PremiumOffer, Price, RewardTrack } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { describeShortage } from '../describe-shortage.ts';
 import { followSource } from '../follow-source.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
-import { ProgressRow } from '../progress-row/progress-row.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 
 interface PremiumCardProps {
   readonly track: RewardTrack;
   readonly controls: ProgressControls;
+  readonly onClose: () => void;
 }
 
 const DIAMONDS_TYPE = 5;
@@ -34,8 +32,7 @@ const describeOffer = ({ boost, instantPoints }: PremiumOffer): string => {
 };
 
 export const PremiumCard = (props: PremiumCardProps) => {
-  const { commands, locateImage, purse } = props.controls;
-  const [isConfirming, setIsConfirming] = createSignal(false);
+  const { commands, purse } = props.controls;
   const offer = () => (props.track.hasPremium ? undefined : props.track.premiumOffer);
   const shortage = followSource(purse, (source) => {
     const wanted = offer();
@@ -44,21 +41,15 @@ export const PremiumCard = (props: PremiumCardProps) => {
   return (
     <Show when={offer()}>
       {(shown) => (
-        <ProgressRow title="Premium" text={describeOffer(shown())} note={shortage() || undefined}>
-          <PriceTag price={priceOffer(shown())} locateImage={locateImage} />
-          <PushButton isDisabled={shortage() !== ''} onPress={() => setIsConfirming(true)}>
-            Get premium
-          </PushButton>
-          <Show when={isConfirming()}>
-            <ConfirmationCard
-              question="Get premium?"
-              consequence={`You pay ${describeCost(shown())}. ${describeOffer(shown())}`}
-              confirmTitle="Get premium"
-              onConfirm={() => commands.buyPremium(props.track.id)}
-              onClose={() => setIsConfirming(false)}
-            />
-          </Show>
-        </ProgressRow>
+        <ConfirmationCard
+          question="Get premium?"
+          consequence={shortage() || `You pay ${describeCost(shown())}. ${describeOffer(shown())}`}
+          confirmTitle="Get premium"
+          onConfirm={() => {
+            if (!shortage()) commands.buyPremium(props.track.id);
+          }}
+          onClose={props.onClose}
+        />
       )}
     </Show>
   );

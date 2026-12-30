@@ -1,0 +1,108 @@
+@layer components {
+  .track {
+    --color-track-edge: #ddebf9;
+    --color-track-header: #3576b9;
+    --color-track-box: #cfe2f9;
+    --color-track-well: #f0f0f0;
+    --color-track-chosen: #bdd6ef;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.375rem;
+    inline-size: 67.4375rem;
+    max-inline-size: 100%;
+    margin: -0.5rem auto;
+    overflow: auto;
+  }
+
+  .header {
+    display: flex;
+    block-size: 15.1875rem;
+
+    & > :last-child {
+      margin-inline-start: -2rem;
+    }
+  }
+
+  .profile {
+    position: relative;
+    flex: none;
+    inline-size: 16.5rem;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--color-track-edge);
+    border-radius: var(--radius-inner);
+    background: var(--color-track-edge);
+  }
+
+  .avatar {
+    position: absolute;
+    inset: -0.9375rem auto auto -0.1875rem;
+    inline-size: 5.625rem;
+    block-size: 8.125rem;
+    overflow: hidden;
+  }
+
+  .about {
+    position: absolute;
+    inset: 1.5625rem auto auto 5.4375rem;
+    display: grid;
+    gap: 0.125rem;
+    inline-size: 9.0625rem;
+
+    & small {
+      font-size: var(--font-size-dense);
+    }
+  }
+
+  .name {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .total {
+    position: absolute;
+    inset: 7.625rem auto auto 2.6875rem;
+    display: grid;
+    justify-items: center;
+    inline-size: 11.1875rem;
+    block-size: 3.875rem;
+    box-sizing: border-box;
+    padding-block-start: 0.5rem;
+    border-radius: var(--radius-inner);
+    background: var(--color-track-box);
+  }
+
+  .points {
+    padding-inline-start: 1.9375rem;
+    background: var(--icon-track-point-large) no-repeat 0 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1.75rem;
+  }
+
+  .collected {
+    position: absolute;
+    inset: 12.25rem auto auto 0.5625rem;
+    inline-size: 14.4375rem;
+    box-sizing: border-box;
+    padding: 0.5rem 0 0 1.4375rem;
+    border-block-start: 0.125rem solid var(--color-track-box);
+    background: var(--icon-track-checkmark) no-repeat 0 0.875rem;
+  }
+
+  @media (width < 60rem) {
+    .header {
+      flex-direction: column;
+      gap: 0.375rem;
+      block-size: auto;
+
+      & > :last-child {
+        margin-inline-start: 0;
+      }
+    }
+
+    .profile {
+      block-size: 15.1875rem;
+    }
+  }
+}

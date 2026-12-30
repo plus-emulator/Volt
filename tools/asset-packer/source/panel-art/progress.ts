@@ -42,6 +42,35 @@ export const PROGRESS_MENU_ART: PanelArt = {
   ],
 };
 
+const TRACK_SHEETS = [
+  'available_icon',
+  'checkmark',
+  'frank_and_piccolo',
+  'frank_tips',
+  'free_track',
+  'locked_reward',
+  'locked_small',
+  'not_available_icon',
+  'point_large',
+  'point_small',
+  'premium_track',
+  'prizes_background',
+  'prizes_background_stars',
+  'reward_gift',
+  'reward_gift_premium',
+  'task_list',
+];
+
+export const REWARD_TRACK_ART: PanelArt = {
+  fileName: 'reward-track.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [
+    ...TRACK_SHEETS.map((sheet) => ({ name: `track-${sheet.replaceAll('_', '-')}`, sheet: `reward_track_${sheet}` })),
+    { name: 'track-back', sheet: 'icons_back' },
+    { name: 'track-forward', sheet: 'icons_forward' },
+  ],
+};
+
 export const CALENDAR_ART: PanelArt = {
   fileName: 'calendar.css',
   bundle: 'habbo-window-manager-com.hab',

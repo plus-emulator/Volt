@@ -9,6 +9,8 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['badges', 'badge'],
 ]);
 
+const TRACK_ID_PATTERN = /^\w{1,64}$/;
+
 const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['variable_overview', 'variables'],
   ['inspection', 'inspection'],
@@ -73,6 +75,12 @@ const refuseWiredMenu = ({ contributions }: LinkSources): void => {
 
 const ignoreLink = (): void => undefined;
 
+const readTrackLink =
+  (openPanel: LinkSources['openPanel']): LinkReader =>
+  ([action, id = '']) =>
+  () =>
+    openPanel('reward-tracks', action === 'open' && TRACK_ID_PATTERN.test(id) ? id : undefined);
+
 export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkReaders => {
   const openShop = (pageLink: string) => (): void => {
     if (pageLink) catalogue.wantPage(pageLink);
@@ -123,7 +131,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
       () =>
         openPanel(section === 'achievements' ? section : 'quests'),
     quests: openProgress('quests'),
-    reward_track: openProgress('reward-tracks'),
+    reward_track: readTrackLink(openPanel),
     talent: openProgress('talents'),
     wiredmenu:
       ([, page = '']) =>

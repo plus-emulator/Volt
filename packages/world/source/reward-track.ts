@@ -44,6 +44,14 @@ export const findRewardStatus = (
   return points >= requiredPoints && (hasPremium || !isPremium) ? 'ready' : 'ahead';
 };
 
+export const isTaskComplete = ({ levels, progress }: TrackTask): boolean =>
+  levels.every(({ goal }) => progress >= goal);
+
+export const findTaskLevel = ({ levels, progress }: TrackTask): number => {
+  const unfinished = levels.findIndex(({ goal }) => progress < goal);
+  return unfinished === -1 ? levels.length - 1 : unfinished;
+};
+
 export const countReadyRewards = (track: RewardTrack): number =>
   track.rewards.filter((reward) => findRewardStatus(track, reward) === 'ready').length;
 

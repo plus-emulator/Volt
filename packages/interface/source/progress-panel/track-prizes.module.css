@@ -1,0 +1,239 @@
+@layer components {
+  .prizes {
+    --color-track-free: #f9efe0;
+    --color-track-premium: #f1def7;
+    --color-track-band: #cfe2f9;
+    --color-track-reached: #71af24;
+    --color-track-unreached: #888;
+
+    position: relative;
+    flex: none;
+    inline-size: 52.9375rem;
+    block-size: 15.1875rem;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--color-track-edge);
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    background:
+      var(--icon-track-prizes-background-stars) no-repeat 0 0,
+      var(--icon-track-prizes-background) no-repeat 0.125rem -0.125rem,
+      var(--color-track-header);
+
+    &::after {
+      position: absolute;
+      inset: 12.875rem 0 0 0.375rem;
+      background: var(--color-track-band);
+      content: "";
+    }
+  }
+
+  .tier {
+    position: absolute;
+    inset-inline-start: 6rem;
+    z-index: 1;
+    inline-size: 43.75rem;
+    block-size: 5rem;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--color-track-edge);
+    border-radius: var(--radius-inner);
+
+    &::before {
+      position: absolute;
+      inset: 0 auto 0 6.125rem;
+      inline-size: 0.125rem;
+      background: var(--color-track-edge);
+      content: "";
+    }
+  }
+
+  .free {
+    inset-block-start: 0.375rem;
+    background: var(--icon-track-free-track) no-repeat 1.625rem 0.5625rem var(--color-track-free);
+  }
+
+  .premium {
+    inset-block-start: 7.1875rem;
+    background: var(--icon-track-premium-track) no-repeat 1.5rem 0.25rem var(--color-track-premium);
+  }
+
+  .tierTitle,
+  .tierNote {
+    position: absolute;
+    inset-inline-start: 0.375rem;
+    inline-size: 5.625rem;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .tierTitle {
+    inset-block-start: 3.5rem;
+
+    .premium & {
+      inset-block-start: 2.875rem;
+    }
+  }
+
+  .tierNote {
+    inset-block-start: 3.75rem;
+    font-size: var(--font-size-dense);
+    font-weight: normal;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 5.875rem auto auto 12.125rem;
+    z-index: 1;
+    inline-size: 37.625rem;
+    block-size: 0.8125rem;
+    background:
+      linear-gradient(var(--color-track-reached), var(--color-track-reached)) no-repeat 0 0 /
+      calc(var(--reached) * 100%) 100%,
+      var(--color-track-unreached);
+  }
+
+  .points,
+  .content {
+    position: absolute;
+    inset: 0.125rem auto 0 12.25rem;
+    z-index: 2;
+    inline-size: 37.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .points > li {
+    position: absolute;
+    inset: 5.5625rem auto 0 calc(var(--place) * 0.0625rem - 2.5rem);
+    inline-size: 5rem;
+    padding-block-start: 7.5rem;
+    background:
+      var(--icon-track-not-available-icon) no-repeat 1.875rem 0,
+      linear-gradient(var(--color-track-band), var(--color-track-band)) no-repeat 2.5rem 6.375rem / 0.0625rem 1rem;
+    font-weight: bold;
+    text-align: center;
+
+    &[data-is-reached] {
+      background-image:
+        var(--icon-track-available-icon), linear-gradient(var(--color-track-band), var(--color-track-band));
+    }
+  }
+
+  .prize {
+    position: absolute;
+    inset: 0.25rem auto auto calc(var(--place) * 0.0625rem - 2.5rem);
+    inline-size: 5rem;
+    block-size: 6.5625rem;
+    opacity: 0.75;
+
+    &[data-is-reached] {
+      opacity: 1;
+    }
+  }
+
+  .premiumPrize {
+    inset-block-start: 5.5625rem;
+  }
+
+  .cell {
+    position: absolute;
+    inset: 0.75rem auto auto 0.75rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    padding: 0;
+    border: 0.0625rem solid var(--color-track-edge);
+    border-radius: var(--radius-inner);
+    background: var(--color-track-free);
+    box-shadow: 0 0.25rem 0 #0003;
+
+    .premiumPrize & {
+      inset-block-start: 2.25rem;
+      background: var(--color-track-premium);
+    }
+  }
+
+  .quantity {
+    position: absolute;
+    inset: auto auto 0.1875rem 1.125rem;
+    min-inline-size: 1.25rem;
+    border-radius: var(--radius-inner);
+    background: inherit;
+    font-size: var(--font-size-dense);
+    text-align: center;
+  }
+
+  .locked,
+  .claimed {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .locked {
+    inset: 3.375rem auto auto 3.3125rem;
+    inline-size: 1.125rem;
+    block-size: 1.375rem;
+    background: var(--icon-track-locked-reward) no-repeat;
+
+    .premiumPrize & {
+      inset-block-start: 4.875rem;
+    }
+  }
+
+  .claimed {
+    inset: 0.25rem auto auto 3.375rem;
+    inline-size: 1.0625rem;
+    block-size: 0.9375rem;
+    background: var(--icon-track-checkmark) no-repeat;
+
+    .premiumPrize & {
+      inset-block-start: 1.75rem;
+    }
+  }
+
+  .turn {
+    position: absolute;
+    inset-block-start: 5.25rem;
+    z-index: 3;
+    inline-size: 2.0625rem;
+    block-size: 2.125rem;
+    padding: 0;
+    border: 0;
+    background: var(--icon-track-back) no-repeat;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  .back {
+    inset-inline-start: 3.375rem;
+  }
+
+  .forward {
+    inset-inline-start: 50.3125rem;
+    background-image: var(--icon-track-forward);
+  }
+
+  .waiting {
+    position: absolute;
+    inset-block-start: 4.8125rem;
+    z-index: 4;
+    min-inline-size: 1.0625rem;
+    block-size: 1.125rem;
+    border-radius: var(--radius-inner);
+    background: #ee2924;
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-dense);
+    text-align: center;
+  }
+
+  .before {
+    inset-inline-start: 4.625rem;
+  }
+
+  .after {
+    inset-inline-start: 51.6875rem;
+  }
+}

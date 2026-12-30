@@ -1,33 +1,36 @@
-import type { TrackTask } from '@volt/world';
-import { Show } from 'solid-js';
-import { ProgressBar } from '../progress-bar/progress-bar.tsx';
+import { findTaskLevel, type TrackTask } from '@volt/world';
 import type { ProgressText } from '../progress-controls.ts';
-import { ProgressRow } from '../progress-row/progress-row.tsx';
+import styles from './track-tasks.module.css';
 
 interface TrackTaskRowProps {
   readonly task: TrackTask;
   readonly description: ProgressText;
-  readonly isLocked: boolean;
+  readonly isChosen: boolean;
+  readonly onChoose: () => void;
 }
 
+export const describeLevelProgress = (progress: number, goal: number) => ({
+  '--done': goal <= 0 ? 1 : Math.min(1, Math.max(0, progress / goal)),
+});
+
 export const TrackTaskRow = (props: TrackTaskRowProps) => {
-  const nextLevel = () => props.task.levels.find(({ goal }) => goal > props.task.progress);
+  const level = () => props.task.levels[findTaskLevel(props.task)];
   return (
-    <ProgressRow
-      title={props.description.title}
-      text={props.description.text}
-      note={props.isLocked ? 'Only with premium' : undefined}
-      bar={
-        <Show when={nextLevel()}>
-          {(level) => (
-            <ProgressBar label={props.description.title} progress={props.task.progress} goal={level().goal} />
-          )}
-        </Show>
-      }
-    >
-      <Show when={nextLevel()} fallback="✓ Done">
-        {(level) => <b>+{level().trackPoints} points</b>}
-      </Show>
-    </ProgressRow>
+    <li>
+      <button
+        class={styles['task']}
+        type="button"
+        aria-pressed={props.isChosen ? 'true' : 'false'}
+        onClick={() => props.onChoose()}
+      >
+        <strong class={styles['taskName']}>{props.description.title}</strong>
+        <span class={styles['taskText']}>{props.description.text}</span>
+        <span class={styles['taskBar']} style={describeLevelProgress(props.task.progress, level()?.goal ?? 0)} />
+        <span class={styles['taskNumbers']}>
+          {props.task.progress} / {level()?.goal ?? 0}
+        </span>
+        <span class={styles['taskPoints']}>{level()?.trackPoints ?? 0}</span>
+      </button>
+    </li>
   );
 };

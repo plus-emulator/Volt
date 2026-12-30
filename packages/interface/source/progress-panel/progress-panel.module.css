@@ -55,11 +55,6 @@
     text-align: center;
   }
 
-  .heading {
-    margin: 0.5rem 0 0.25rem;
-    font-size: var(--font-size-body);
-  }
-
   .hint {
     color: var(--color-placeholder);
     font-size: 0.8125rem;
