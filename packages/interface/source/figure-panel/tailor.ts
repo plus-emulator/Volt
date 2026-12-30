@@ -97,6 +97,46 @@ export class Tailor {
     return changedFigure;
   }
 
+  hasClubParts(figure: ChosenFigure): boolean {
+    return this.types.some((type) => this.#findClubGarment(figure, type) || this.#hasClubColor(figure, type));
+  }
+
+  stripClubParts(figure: ChosenFigure): ChosenFigure {
+    let strippedFigure = figure;
+    for (const type of this.types) {
+      if (this.#findClubGarment(strippedFigure, type)) strippedFigure = this.#replaceGarment(strippedFigure, type);
+      if (this.#hasClubColor(strippedFigure, type)) strippedFigure = this.#replaceClubColors(strippedFigure, type);
+    }
+    return strippedFigure;
+  }
+
+  #findClubGarment(figure: ChosenFigure, type: string): Garment | undefined {
+    const garmentId = figure.garmentIds.get(type);
+    return this.#rules.get(type)?.garments.find((garment) => garment.id === garmentId && !this.canWear(garment));
+  }
+
+  #hasClubColor(figure: ChosenFigure, type: string): boolean {
+    const colorIds = new Set((figure.colorIds.get(type) ?? []).slice(0, this.countColors(type, figure)));
+    return this.listColors(type).some((color) => colorIds.has(color.id) && !this.canWear(color));
+  }
+
+  #replaceGarment(figure: ChosenFigure, type: string): ChosenFigure {
+    if (this.canOmit(type, figure.gender)) return this.omitGarment(figure, type);
+    const substitute = this.listGarments(type, figure.gender).find(
+      (garment) => this.canWear(garment) && !garment.isSold,
+    );
+    return substitute ? this.chooseGarment(figure, type, substitute.id) : this.omitGarment(figure, type);
+  }
+
+  #replaceClubColors(figure: ChosenFigure, type: string): ChosenFigure {
+    const colors = this.listColors(type);
+    const plainId = colors.find((color) => this.canWear(color))?.id ?? 0;
+    const colorIds = (figure.colorIds.get(type) ?? []).map((colorId) =>
+      colors.some((color) => color.id === colorId && !this.canWear(color)) ? plainId : colorId,
+    );
+    return { ...figure, colorIds: new Map(figure.colorIds).set(type, colorIds) };
+  }
+
   #fillColors(figure: ChosenFigure, type: string, colorCount: number): ChosenFigure {
     const knownIds = figure.colorIds.get(type) ?? [];
     const plainId = this.listColors(type)[0]?.id ?? 0;

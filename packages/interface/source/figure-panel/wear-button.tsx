@@ -8,7 +8,9 @@ const PAUSE_MILLISECONDS = 2250;
 interface WearButtonProps {
   readonly worn: SavedFigure;
   readonly chosen: SavedFigure;
+  readonly hasClubParts: boolean;
   readonly onWear: (figure: SavedFigure) => void;
+  readonly onClubParts: () => void;
 }
 
 const isSameFigure = (first: SavedFigure, second: SavedFigure): boolean =>
@@ -22,6 +24,10 @@ export const WearButton = (props: WearButtonProps) => {
   onCleanup(() => clearTimeout(pause));
 
   const wear = (): void => {
+    if (props.hasClubParts) {
+      props.onClubParts();
+      return;
+    }
     const sentFigure = props.chosen;
     props.onWear(sentFigure);
     setIsRefused(false);

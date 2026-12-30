@@ -1,4 +1,5 @@
 import type { Closet, Player, SavedFigure } from '@volt/world';
+import type { LinkControls } from './link-controls.ts';
 import type { Painters } from './painters.ts';
 
 export interface FigurePainter {
@@ -17,6 +18,7 @@ export interface FigureControls {
     readonly requestSaved: () => void;
     readonly save: (slot: number, figure: SavedFigure) => void;
   };
+  readonly links?: LinkControls;
   readonly loadFigureRules: () => Promise<string>;
   readonly openPainter: () => FigurePainter;
 }

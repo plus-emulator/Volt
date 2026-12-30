@@ -1,9 +1,8 @@
-import { createMemo, createSignal } from 'solid-js';
-import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
+import { createMemo } from 'solid-js';
 import type { FigurePainter } from '../figure-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
-import type { FigureColor, Garment } from './figure-rules.ts';
+import type { Garment } from './figure-rules.ts';
 import styles from './garment-browser.module.css';
 import { GarmentCell } from './garment-cell.tsx';
 import { GarmentPalettes } from './garment-palettes.tsx';
@@ -21,7 +20,6 @@ interface GarmentBrowserProps {
 }
 
 export const GarmentBrowser = (props: GarmentBrowserProps) => {
-  const [notice, setNotice] = createSignal<Notice | undefined>();
   const gender = createMemo(() => props.chosen.gender);
   const garments = createMemo(() => [
     ...(props.tailor.canOmit(props.type, gender()) ? [NO_GARMENT] : []),
@@ -31,10 +29,6 @@ export const GarmentBrowser = (props: GarmentBrowserProps) => {
     id === NO_GARMENT.id
       ? props.tailor.omitGarment(props.chosen, props.type)
       : props.tailor.chooseGarment(props.chosen, props.type, id);
-  const choose = (choice: Garment | FigureColor, change: () => ChosenFigure): void => {
-    if (props.tailor.canWear(choice)) props.onChoose(change());
-    else setNotice({ message: 'Only club members can wear this.' });
-  };
   return (
     <>
       <div class={styles['garments']}>
@@ -46,20 +40,17 @@ export const GarmentBrowser = (props: GarmentBrowserProps) => {
               canWear={props.tailor.canWear(garment())}
               isSelected={(props.chosen.garmentIds.get(props.type) ?? NO_GARMENT.id) === garment().id}
               loadGarmentImage={props.painter.loadGarmentImage}
-              onSelect={() => choose(garment(), () => tryOn(garment()))}
+              onSelect={() => props.onChoose(tryOn(garment()))}
             />
           )}
         </VirtualGrid>
-        <div class={styles['notice']}>
-          <FadingNotice notice={notice()} onFade={() => setNotice(undefined)} />
-        </div>
       </div>
       <GarmentPalettes
         type={props.type}
         tailor={props.tailor}
         chosen={props.chosen}
         onChoose={(color, position) =>
-          choose(color, () => props.tailor.chooseColor(props.chosen, props.type, { position, colorId: color.id }))
+          props.onChoose(props.tailor.chooseColor(props.chosen, props.type, { position, colorId: color.id }))
         }
       />
     </>

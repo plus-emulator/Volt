@@ -155,7 +155,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     contents: stage.contents,
     contributions: sources.contributions,
     effects: createEffectControls(sources),
-    figure,
+    figure: { ...figure, links: stage.links },
     firstRoomTexts: sources.firstRoomTexts,
     friends: session.friends,
     groups,
