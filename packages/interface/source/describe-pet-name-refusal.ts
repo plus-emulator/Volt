@@ -1,10 +1,14 @@
 import type { PetNameRefusal } from '@volt/world';
+import type { TextReader } from './window-texts.tsx';
 
-const NAME_REFUSALS: Readonly<Record<PetNameRefusal['reason'], (detail: string) => string>> = {
-  tooLong: (longest) => `This name is too long. Use at most ${longest} letters.`,
-  tooShort: (shortest) => `This name is too short. Use at least ${shortest} letters.`,
-  forbiddenCharacters: () => 'Use only letters and digits in the name.',
-  forbiddenWords: () => 'The hotel does not allow this name.',
+const REFUSAL_KEYS = {
+  tooLong: 'catalog.alert.petname.long',
+  tooShort: 'catalog.alert.petname.short',
+  forbiddenCharacters: 'catalog.alert.petname.chars',
+  forbiddenWords: 'catalog.alert.petname.bobba',
+} as const satisfies Record<PetNameRefusal['reason'], string>;
+
+export const describePetNameRefusal = (readText: TextReader, { detail, reason }: PetNameRefusal): string => {
+  const key = REFUSAL_KEYS[reason];
+  return detail === '' ? readText(key) : readText(`${key}.additionalInfo`, { additional_info: detail });
 };
-
-export const describePetNameRefusal = ({ detail, reason }: PetNameRefusal): string => NAME_REFUSALS[reason](detail);

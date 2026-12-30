@@ -26,6 +26,7 @@ import { MUSIC_TEXT_KEYS } from './music-text-keys.ts';
 import { MYSTERY_BOX_TEXT_KEYS } from './mystery-box-text-keys.ts';
 import { NAVIGATOR_TEXT_KEYS } from './navigator-text-keys.ts';
 import { NOTICE_TEXT_KEYS } from './notice-text-keys.ts';
+import { PET_NAME_TEXT_KEYS } from './pet-name-text-keys.ts';
 import { POLL_TEXT_KEYS } from './poll-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
@@ -94,6 +95,7 @@ export const WINDOW_TEXT_KEYS = [
   ...MYSTERY_BOX_TEXT_KEYS,
   ...NAVIGATOR_TEXT_KEYS,
   ...NOTICE_TEXT_KEYS,
+  ...PET_NAME_TEXT_KEYS,
   ...POLL_TEXT_KEYS,
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,

@@ -3,6 +3,7 @@ import { createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { createPurchase } from './create-purchase.ts';
 import styles from './pet-order.module.css';
 import { PurchaseFooter } from './purchase-footer.tsx';
@@ -19,6 +20,7 @@ interface PetPurchaseBarProps {
 }
 
 export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
+  const readText = useWindowTexts();
   const { catalogue, checkPetName, locateImage } = props.controls;
   const purchase = createPurchase(props.controls, { pageId: props.page.id, offer: props.offer });
   const [name, setName] = createSignal('');
@@ -29,7 +31,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
   };
   const notice = () => {
     const refused = refusal();
-    return refused ? describePetNameRefusal(refused) : purchase.notice();
+    return refused ? describePetNameRefusal(readText, refused) : purchase.notice();
   };
   onCleanup(
     catalogue.subscribe((change) => {

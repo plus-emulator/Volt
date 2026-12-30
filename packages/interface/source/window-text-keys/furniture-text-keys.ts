@@ -1,5 +1,4 @@
 export const FURNITURE_TEXT_KEYS = [
-  'catalog.alert.petname.short',
   'catalog.redeem.dialog.button.exchange',
   'catalog.redeem.dialog.title',
   'catelog.redeem.dialog.readmore.description',

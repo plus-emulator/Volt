@@ -42,7 +42,7 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
         <Show when={isNameMissing() || props.petPackage.refusal}>
           <p class={styles['refusal']}>
             {props.petPackage.refusal
-              ? describePetNameRefusal(props.petPackage.refusal)
+              ? describePetNameRefusal(text, props.petPackage.refusal)
               : text('catalog.alert.petname.short')}
           </p>
         </Show>
