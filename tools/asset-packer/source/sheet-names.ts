@@ -40,10 +40,18 @@ const THICK_BUTTON_STATES = [
   { suffix: '-pressed', region: [57, 50, 11, 24] },
 ] as const;
 
-export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_STATES.map(({ region, suffix }) => ({
-  name: `thick-button${suffix}`,
-  sheet: 'habbo_blue_skin_png',
-  region,
-  slices: [5],
-  tint: { color: [0xef, 0xef, 0xef], rows: Number.POSITIVE_INFINITY },
-}));
+const THICK_BUTTON_KINDS = [
+  { name: 'alert-button', color: [0xef, 0xef, 0xef] },
+  { name: 'thick-button', color: [0xff, 0xff, 0xff] },
+  { name: 'thick-main-button', color: [0x00, 0xaa, 0x00] },
+] as const;
+
+export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_KINDS.flatMap(({ color, name }) =>
+  THICK_BUTTON_STATES.map(({ region, suffix }) => ({
+    name: `${name}${suffix}`,
+    sheet: 'habbo_blue_skin_png',
+    region,
+    slices: [5],
+    tint: { color, rows: Number.POSITIVE_INFINITY },
+  })),
+);

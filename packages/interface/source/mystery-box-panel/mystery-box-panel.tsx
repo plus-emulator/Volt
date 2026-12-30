@@ -12,7 +12,9 @@ export const MysteryBoxPanel = (props: { readonly controls: ContentsControls }) 
         player…
       </p>
       <ButtonRow>
-        <PushButton onPress={props.controls.releaseMysteryBox}>Stop waiting</PushButton>
+        <PushButton look="etched" onPress={props.controls.releaseMysteryBox}>
+          Stop waiting
+        </PushButton>
       </ButtonRow>
     </PanelBody>
   </Panel>

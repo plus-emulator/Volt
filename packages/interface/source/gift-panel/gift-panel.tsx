@@ -46,6 +46,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
         </div>
         <Show when={props.gift.canOpen}>
           <PushButton
+            look="thick"
             isMainAction
             onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}
           >

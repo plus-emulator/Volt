@@ -46,7 +46,7 @@ export const RecolorPanel = (props: LivePanelProps) => {
           </div>
         </Well>
         <SelectField look="boxed" title="Change" options={SCOPES} value={scope()} onChange={setScope} />
-        <PushButton isMainAction onPress={recolor}>
+        <PushButton look="thick" isMainAction onPress={recolor}>
           Change the colour
         </PushButton>
       </PanelBody>

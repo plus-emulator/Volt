@@ -7,14 +7,15 @@ import { PushButton } from '../push-button/push-button.tsx';
 import styles from './question-panel.module.css';
 
 interface QuestionLook {
+  readonly button?: 'thick' | 'etched';
   readonly frame?: Frame;
   readonly rules: WindowRules;
 }
 
 const LOOKS = {
   exchange: { frame: 'blue', rules: { size: [315, 165] } },
-  friendLock: { frame: 'illumina', rules: { size: [309, 'auto'], place: 'center' } },
-  product: { rules: { size: [388, 220], margins: [36, 3, 3] } },
+  friendLock: { button: 'etched', frame: 'illumina', rules: { size: [309, 'auto'], place: 'center' } },
+  product: { button: 'thick', rules: { size: [388, 220], margins: [36, 3, 3] } },
 } as const satisfies Record<string, QuestionLook>;
 
 interface QuestionPanelProps {
@@ -45,11 +46,15 @@ export const QuestionPanel = (props: QuestionPanelProps) => {
         <div class={styles['answers']}>
           <Show
             when={props.look === 'product'}
-            fallback={<PushButton onPress={props.onRefuse}>{props.refusal}</PushButton>}
+            fallback={
+              <PushButton look={look().button} onPress={props.onRefuse}>
+                {props.refusal}
+              </PushButton>
+            }
           >
             <LinkButton onPress={props.onRefuse}>{props.refusal}</LinkButton>
           </Show>
-          <PushButton isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
+          <PushButton look={look().button} isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
             {props.consent}
           </PushButton>
         </div>

@@ -121,10 +121,6 @@
     }
 
     [data-look="product"] > & {
-      --art-button: var(--art-thick-button);
-      --art-button-hovered: var(--art-thick-button-hovered);
-      --art-button-pressed: var(--art-thick-button-pressed);
-
       justify-content: start;
       gap: 0;
       padding-inline-start: 1.25rem;
@@ -137,28 +133,15 @@
 
       & > :last-child {
         min-inline-size: 8.125rem;
-        min-block-size: max(1.75rem, var(--size-control));
         font-size: var(--font-size-body);
-        font-weight: bold;
       }
     }
 
     [data-look="friendLock"] > & {
-      --art-button: var(--art-etched-button);
-      --art-button-hovered: var(--art-etched-button-hovered);
-      --art-button-pressed: var(--art-etched-button-pressed);
-
       margin-inline: 0.5625rem 0.8125rem;
       padding: 0.8125rem 0.625rem 0;
       border-block-start: 0.0625rem solid var(--color-well);
       box-shadow: inset 0 0.0625rem 0 var(--color-well-rim);
-
-      & > * {
-        min-block-size: max(1.75rem, var(--size-control));
-        padding-inline: 0.875rem;
-        font-size: var(--font-size-small);
-        font-weight: bold;
-      }
     }
   }
 }

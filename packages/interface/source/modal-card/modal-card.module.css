@@ -116,9 +116,9 @@
   }
 
   .commands {
-    --art-button: var(--art-answer-button, var(--art-thick-button));
-    --art-button-hovered: var(--art-answer-button-hovered, var(--art-thick-button-hovered));
-    --art-button-pressed: var(--art-answer-button-pressed, var(--art-thick-button-pressed));
+    --art-button: var(--art-alert-button);
+    --art-button-hovered: var(--art-alert-button-hovered);
+    --art-button-pressed: var(--art-alert-button-pressed);
 
     flex: none;
     display: flex;

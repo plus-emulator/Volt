@@ -1,6 +1,5 @@
 import type { FriendLockContent } from '@volt/world';
 import type { ContentsControls } from '../contents-controls.ts';
-import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 
 interface FriendLockPanelProps {
@@ -9,7 +8,6 @@ interface FriendLockPanelProps {
 }
 
 export const FriendLockPanel = (props: FriendLockPanelProps) => {
-  loadPanelArt('etched-buttons');
   return (
     <QuestionPanel
       title="Lock it together"

@@ -6,7 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 
 export const SeedPanel = (props: LivePanelProps) => {
-  loadPanelArt('alert', 'seed');
+  loadPanelArt('seed');
   const seed = followFurniture(props);
   const rarity = () => seed().properties.get('rarity');
   const plant = (): void => {

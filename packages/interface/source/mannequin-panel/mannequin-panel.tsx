@@ -41,7 +41,9 @@ export const MannequinPanel = (props: LivePanelProps) => {
             <ClothesName name={mannequin().name} onRename={(name) => settings.nameMannequin(props.furnitureId, name)} />
           </Show>
           <Show when={isOwner()}>
-            <PushButton onPress={() => settings.dressMannequin(props.furnitureId)}>Give it my clothes</PushButton>
+            <PushButton look="thick" onPress={() => settings.dressMannequin(props.furnitureId)}>
+              Give it my clothes
+            </PushButton>
           </Show>
           <Show
             when={canWear()}

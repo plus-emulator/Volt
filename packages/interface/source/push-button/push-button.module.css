@@ -52,6 +52,32 @@
       }
     }
 
+    &[data-look] {
+      min-block-size: max(1.75rem, var(--size-control));
+      font-weight: bold;
+    }
+
+    &[data-look="thick"] {
+      --art-button: var(--art-thick-button);
+      --art-button-hovered: var(--art-thick-button-hovered);
+      --art-button-pressed: var(--art-thick-button-pressed);
+      --art-main-button: var(--art-thick-main-button);
+      --art-main-button-hovered: var(--art-thick-main-button-hovered);
+      --art-main-button-pressed: var(--art-thick-main-button-pressed);
+
+      padding-block-end: 0.125rem;
+    }
+
+    &[data-look="etched"] {
+      --art-button: var(--art-etched-button);
+      --art-button-hovered: var(--art-etched-button-hovered);
+      --art-button-pressed: var(--art-etched-button-pressed);
+
+      min-block-size: max(1.625rem, var(--size-control));
+      padding: 0.125rem 0.875rem 0;
+      font-size: var(--font-size-small);
+    }
+
     &:focus-visible {
       outline-offset: 0.0625rem;
     }
