@@ -20,7 +20,7 @@ const CROWDED_SHARE = 0.65;
 export const NoticeColumn = (props: NoticeColumnProps) => {
   const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
   const [slotCount, setSlotCount] = createSignal(Number.POSITIVE_INFINITY);
-  const hasCameraBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
+  const hasCinemaBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
   onSettled(() => {
     const element = column();
     const observer = new ResizeObserver(([measured]) => {
@@ -34,7 +34,7 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
     findCrowdedOut(placed(), Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount() * CROWDED_SHARE))),
   );
   return (
-    <div ref={setColumn} class={[styles['column'], hasCameraBar() && styles['belowCameraBar']]}>
+    <div ref={setColumn} class={[styles['column'], hasCinemaBar() && styles['belowCinemaBar']]}>
       {props.children}
       <For each={placed()}>
         {(notice) => (

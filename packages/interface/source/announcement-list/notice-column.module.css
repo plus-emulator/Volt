@@ -1,6 +1,6 @@
 @layer components {
-  .belowCameraBar {
-    --size-camera-bar: 12vb;
+  .belowCinemaBar {
+    --size-bar-above: var(--size-cinema-bar);
   }
 
   .column {
@@ -21,7 +21,7 @@
     }
 
     @media (width < 60rem) or (height < 30rem) {
-      inset-block-start: calc(var(--edge-top) + var(--size-camera-bar, 0rem) + 0.25rem);
+      inset-block-start: calc(var(--edge-top) + var(--size-bar-above, 0rem) + 0.25rem);
     }
   }
 }

@@ -1,6 +1,5 @@
 @layer components {
   .stage {
-    --size-cinema-bar: 12vb;
     --cinema-hud: calc(env(safe-area-inset-top) + var(--size-purse, 0rem));
     --cinema-text: #fff;
   }

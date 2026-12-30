@@ -113,6 +113,7 @@
     --size-control: 1.5rem;
     --size-bar: 2.875rem;
     --edge-top: env(safe-area-inset-top);
+    --size-cinema-bar: 12vb;
     --edge-bottom: calc(env(safe-area-inset-bottom) + var(--size-bar));
     --edge-start: env(safe-area-inset-left);
     --edge-end: env(safe-area-inset-right);
