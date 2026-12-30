@@ -14,7 +14,7 @@ What the official client shows as an alert is an alert here as well: refusals of
 
 ## The first room
 
-The room tools, the home button and the first notice, which says that staff may read the chat, need the hotel's words before any window is open. The window texts are 10 KB compressed. So `pack:assets` writes these few texts to `first-room-texts.txt`, and the client asks for that one file when it starts. A component reads it with `useFirstRoomTexts`.
+The room tools, the home button, the mystery box tracker and the first notice, which says that staff may read the chat, need the hotel's words before any window is open. The window texts are 10 KB compressed. So `pack:assets` writes these few texts to `first-room-texts.txt`, and the client asks for that one file when it starts. A component reads it with `useFirstRoomTexts`.
 
 The room does not wait for the file. A caption is empty until the file arrives, because a key that turns into a word would flicker. After that a key without a word shows the key, as in a window. A hotel without the text of the first notice shows no notice. Another notice in the first room, such as a friend who comes online, loads the window texts when it is drawn.
 

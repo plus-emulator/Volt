@@ -1,10 +1,11 @@
 import type { Purse } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import styles from './mystery-keys.module.css';
 import { loadPanelArt } from '../panel-art.ts';
 
-const COLORS: Readonly<Record<string, string>> = {
+const COLORS = {
   purple: '#903b62',
   blue: '#3b6290',
   green: '#62903b',
@@ -13,9 +14,11 @@ const COLORS: Readonly<Record<string, string>> = {
   orange: '#a56c25',
   turquoise: '#289aa2',
   red: '#9a3031',
-};
+} as const;
 
 const UNKNOWN_COLOR = '#000';
+
+const isNamedColor = (color: string): color is keyof typeof COLORS => Object.hasOwn(COLORS, color);
 
 interface MysteryKeysProps {
   readonly purse: Purse;
@@ -27,29 +30,41 @@ interface HeldThingProps {
   readonly isSmall: boolean;
 }
 
-const describeColor = (color: string): string => color.charAt(0).toUpperCase() + color.slice(1).toLowerCase();
-
-const HeldThing = (props: HeldThingProps) => (
-  <span
-    class={props.isSmall ? styles['small'] : styles['slot']}
-    data-thing={props.thing}
-    title={props.color ? `${describeColor(props.color)} ${props.thing === 'box' ? 'Box' : 'Key'}` : undefined}
-    style={{ '--tint': COLORS[props.color.toLowerCase()] ?? UNKNOWN_COLOR }}
-  >
-    <Show when={props.color}>
-      <span class={styles['base']} />
-      <span class={styles['overlay']} />
-    </Show>
-  </span>
-);
+const HeldThing = (props: HeldThingProps) => {
+  const readText = useFirstRoomTexts();
+  const look = () => {
+    const color = props.color.toLowerCase();
+    return isNamedColor(color)
+      ? { tint: COLORS[color], title: readText(`mysterybox.tracker.${props.thing}.${color}`) }
+      : { tint: UNKNOWN_COLOR, title: undefined };
+  };
+  return (
+    <span
+      class={props.isSmall ? styles['small'] : styles['slot']}
+      data-thing={props.thing}
+      title={look().title}
+      style={{ '--tint': look().tint }}
+    >
+      <Show when={props.color}>
+        <span class={styles['base']} />
+        <span class={styles['overlay']} />
+      </Show>
+    </span>
+  );
+};
 
 export const MysteryKeys = (props: MysteryKeysProps) => {
   loadPanelArt('mystery-keys');
+  const readText = useFirstRoomTexts();
   const keys = followSource(props.purse, ({ mysteryKeys }) => mysteryKeys);
   const [isFolded, setIsFolded] = createSignal(false);
   return (
-    <section class={styles['tracker']} data-folded={isFolded() ? '' : undefined} aria-label="Mystery Box Challenge">
-      <h3 class={styles['title']}>Mystery Box Challenge</h3>
+    <section
+      class={styles['tracker']}
+      data-folded={isFolded() ? '' : undefined}
+      aria-label={readText('mysterybox.tracker.title')}
+    >
+      <h3 class={styles['title']}>{readText('mysterybox.tracker.title')}</h3>
       <button
         class={styles['fold']}
         type="button"
@@ -67,7 +82,7 @@ export const MysteryKeys = (props: MysteryKeysProps) => {
           </span>
         }
       >
-        <p class={styles['description']}>Find friends with mystery boxes and keys that match your lock and key.</p>
+        <p class={styles['description']}>{readText('mysterybox.tracker.description')}</p>
         <span class={styles['slots']}>
           <HeldThing thing="box" color={keys().boxColor} isSmall={false} />
           <HeldThing thing="key" color={keys().keyColor} isSmall={false} />
