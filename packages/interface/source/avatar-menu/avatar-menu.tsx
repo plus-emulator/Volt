@@ -16,6 +16,7 @@ interface AvatarMenuProps {
   readonly followAvatar: RoomView['followAvatar'];
   readonly children: SolidElement;
   readonly isOwn?: boolean;
+  readonly isPet?: boolean;
   readonly mark?: SolidElement;
   readonly onOpenProfile?: () => void;
 }
@@ -63,7 +64,8 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
       <nav
         ref={setMenu}
         class={styles['menu']}
-        data-own={props.isOwn ? '' : undefined}
+        data-own={props.isOwn || props.isPet ? '' : undefined}
+        data-pet={props.isPet ? '' : undefined}
         data-folded={isFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={`Commands for ${describeAvatarName(props.avatar)}`}

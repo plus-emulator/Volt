@@ -21,7 +21,7 @@ export const CompanionMenu = (props: CompanionMenuProps) => {
   const readText = useWindowTexts();
   const pickUp = (): void => companions.commands.pickUp({ kind: props.kind, id: props.target.accountId });
   return (
-    <AvatarMenu avatar={props.target} followAvatar={view.followAvatar}>
+    <AvatarMenu avatar={props.target} followAvatar={view.followAvatar} isPet={props.kind === 'pet'}>
       <Switch>
         <Match when={props.kind === 'pet'}>
           <PetCommandList

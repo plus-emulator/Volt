@@ -77,6 +77,11 @@
     white-space: nowrap;
     overflow: hidden;
 
+    :where([data-pet]) > & {
+      block-size: 1.8125rem;
+      line-height: 1.75rem;
+    }
+
     &:is(button) {
       @media (pointer: coarse) {
         block-size: var(--size-control);
@@ -158,6 +163,10 @@
 
   [data-own] > .commands {
     margin-inline: 0;
+  }
+
+  [data-pet] > .commands {
+    margin-inline: 0.0625rem;
   }
 
   .arrow {
