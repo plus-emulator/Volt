@@ -1,14 +1,13 @@
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import type { Habbicons } from '@volt/world';
+import { createMemo, createSignal, onSettled, Repeat, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { Habbicon, Habbicons } from '@volt/world';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './habbicon-picker.module.css';
-import { listOwnHabbicons } from './list-own-habbicons.ts';
+import { listHabbiconRows, measureRows, ROW_HEIGHT } from './list-habbicon-rows.ts';
 
 interface HabbiconPickerProps {
   readonly controls: HabbiconControls;
@@ -16,27 +15,27 @@ interface HabbiconPickerProps {
   readonly onClose: () => void;
 }
 
-const CELL_SIZE = 46;
+const ROW_LENGTH = 5;
+const SHORTEST_LIST = 46;
+const TALLEST_LIST = 244;
 
-const describeNothing = (habbicons: Habbicons): string => {
-  if (!habbicons.sets) return 'Loading your habbicons…';
-  return listOwnHabbicons(habbicons).length > 0 ? 'No habbicon has this name.' : 'You have no habbicons yet.';
-};
+const describeNothing = ({ sets }: Habbicons): string => (sets ? 'No habbicons here yet.' : 'Loading your habbicons…');
 
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
   const { commands, habbicons, loadTitles, openCollection } = props.controls;
   const emptyText = followSource(habbicons, describeNothing);
-  const own = followSource(habbicons, listOwnHabbicons);
+  const sets = followSource(habbicons, (source) => source.sets);
+  const recentIds = followSource(habbicons, (source) => source.recentIds);
   const titles = createMemo(loadTitles);
   const [query, setQuery] = createSignal('');
-  const findTitle = ({ id }: Habbicon): string => titles().get(String(id)) ?? '';
-  const matching = () => {
-    const wanted = query().trim().toLowerCase();
-    return wanted === '' ? own() : own().filter((habbicon) => findTitle(habbicon).toLowerCase().includes(wanted));
-  };
-  const choose = (habbiconId: number): void => {
+  const findTitle = (code: string): string => titles().get(code) ?? code;
+  const rows = createMemo(() =>
+    listHabbiconRows({ sets: sets(), recentIds: recentIds() }, findTitle, query().trim().toLowerCase()),
+  );
+  const listHeight = () => Math.min(Math.max(SHORTEST_LIST, measureRows(rows()) + 2), TALLEST_LIST);
+  const choose = (habbiconId: number, isKeptOpen: boolean): void => {
     props.onChoose(habbiconId);
-    props.onClose();
+    if (!isKeptOpen) props.onClose();
   };
   const browse = (): void => {
     openCollection();
@@ -48,23 +47,51 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
   return (
     <div class={styles['picker']}>
       <div class={styles['commands']}>
-        <TextField type="search" label="Search" text={query()} onInput={setQuery} />
+        <TextField type="search" label="Search" longestText={24} text={query()} onInput={setQuery} />
         <PushButton onPress={browse}>Get more</PushButton>
       </div>
-      <Show when={matching().length > 0} fallback={<p>{emptyText()}</p>}>
-        <div class={styles['own']}>
-          <VirtualGrid entries={matching()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
-            {(habbicon) => (
-              <IconCell
-                title={findTitle(habbicon())}
-                label={findTitle(habbicon())}
-                isSelected={false}
-                onSelect={() => choose(habbicon().id)}
-              >
-                <HabbiconImage habbiconId={habbicon().id} />
-              </IconCell>
+      <Show when={rows().length > 0} fallback={<p class={styles['nothing']}>{emptyText()}</p>}>
+        <div class={styles['sections']} style={{ 'block-size': `${listHeight()}px` }}>
+          <VirtualList
+            count={rows().length}
+            firstPosition={0}
+            likelyRowHeight={ROW_HEIGHT}
+            isLastRowOwn={false}
+            keyOf={(position) => rows()[position]?.key}
+          >
+            {(position) => (
+              <Show when={rows()[position]}>
+                {(row) => (
+                  <Show
+                    when={row().habbicons}
+                    fallback={<h3 class={[styles['title'], position > 0 && styles['later']]}>{row().title}</h3>}
+                  >
+                    {(shown) => (
+                      <div class={styles['row']}>
+                        <Repeat count={ROW_LENGTH}>
+                          {(cell) => (
+                            <Show when={shown()[cell]} fallback={<span class={styles['empty']} />}>
+                              {(chosen) => (
+                                <button
+                                  class={styles['cell']}
+                                  type="button"
+                                  title={findTitle(String(chosen().id))}
+                                  aria-label={findTitle(String(chosen().id))}
+                                  onClick={(event) => choose(chosen().id, event.shiftKey)}
+                                >
+                                  <HabbiconImage habbiconId={chosen().id} />
+                                </button>
+                              )}
+                            </Show>
+                          )}
+                        </Repeat>
+                      </div>
+                    )}
+                  </Show>
+                )}
+              </Show>
             )}
-          </VirtualGrid>
+          </VirtualList>
         </div>
       </Show>
     </div>
