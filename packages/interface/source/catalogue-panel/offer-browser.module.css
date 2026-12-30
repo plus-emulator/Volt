@@ -68,7 +68,7 @@
 
   .browser[data-grouped] {
     display: grid;
-    grid-template-rows: minmax(0, 15rem) 3.9375rem 5.6875rem minmax(auto, 1fr);
+    grid-template-rows: minmax(0, 15rem) 3.9375rem 5.6875rem minmax(min-content, 1fr);
     gap: 0.1875rem;
 
     & > .offers,
@@ -81,7 +81,7 @@
       block-size: 3.8125rem;
     }
 
-    & > :last-child {
+    & > :nth-child(n + 4) {
       align-self: end;
     }
   }
