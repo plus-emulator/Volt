@@ -28,6 +28,7 @@ export const FriendRequestCard = (props: FriendRequestCardProps) => {
     <FollowingFrame
       follow={(onMove) => props.followAvatar({ accountId: props.request.playerId, kind: 'player' }, onMove)}
       place={placeOverHead}
+      isOverWindows
     >
       <section class={styles['card']} aria-label={from()}>
         <button class={styles['sender']} type="button" onClick={() => props.onOpenProfile(props.request.playerId)}>

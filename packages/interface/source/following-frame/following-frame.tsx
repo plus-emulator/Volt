@@ -1,4 +1,5 @@
 import { createSignal, type Element as SolidElement, onSettled } from 'solid-js';
+import { claimHighestLayer, raiseLayer } from '../panel/layers.ts';
 import type { ScreenPoint } from '../room-view.ts';
 import styles from './following-frame.module.css';
 import { type FramePlacer, type FrameSize, measureFrame } from './place-frame.ts';
@@ -8,10 +9,15 @@ interface FollowingFrameProps {
   readonly place: FramePlacer;
   readonly children: SolidElement;
   readonly isClearOfCards?: boolean;
+  readonly isOverWindows?: boolean;
 }
 
 export const FollowingFrame = (props: FollowingFrameProps) => {
   const [frame, setFrame] = createSignal<HTMLElement>();
+  const [layer, setLayer] = createSignal(props.isOverWindows ? claimHighestLayer() : undefined);
+  const raise = (): void => {
+    if (props.isOverWindows) setLayer((shown) => raiseLayer(shown ?? 0));
+  };
 
   onSettled(() => {
     const element = frame();
@@ -46,7 +52,7 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
   });
 
   return (
-    <div ref={setFrame} class={styles['frame']} hidden>
+    <div ref={setFrame} class={styles['frame']} style={{ 'z-index': layer() }} hidden onPointerDown={raise}>
       {props.children}
     </div>
   );
