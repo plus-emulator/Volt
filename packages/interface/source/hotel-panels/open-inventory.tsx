@@ -36,15 +36,17 @@ interface OpenInventoryProps {
 }
 
 export const OpenInventory = (props: OpenInventoryProps) => {
+  const [section, setSection] = createSignal<string | undefined>((previous) => props.opening?.section ?? previous);
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
       <OpenPanel opening={props.building.isCarrying() ? undefined : props.opening}>
         <InventoryPanel
           {...props}
-          wantedSection={props.opening?.section}
+          section={section()}
           music={props.shop.music}
           openPreview={props.shop.openPreview}
+          onChooseSection={setSection}
           onSell={setSoldStack}
           onClose={props.onClose}
         />

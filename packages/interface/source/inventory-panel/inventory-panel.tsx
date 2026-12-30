@@ -1,5 +1,5 @@
 import type { Player, Room } from '@volt/world';
-import { createEffect, createSignal, Loading, Match, Switch } from 'solid-js';
+import { Loading, Match, Switch } from 'solid-js';
 import { BadgeBrowser } from '../badge-browser/badge-browser.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
@@ -29,8 +29,9 @@ interface InventoryPanelProps {
   readonly newThings: NewThingsControls;
   readonly room: Room;
   readonly canBuild: boolean;
-  readonly wantedSection: string | undefined;
+  readonly section: string | undefined;
   readonly openPreview: ProductPreviewOpener;
+  readonly onChooseSection: (section: string) => void;
   readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly onClose: () => void;
@@ -44,19 +45,12 @@ const SECTIONS = [
   { value: 'effect', title: 'Effects' },
 ] as const;
 
-const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('furniture');
-
 export const InventoryPanel = (props: InventoryPanelProps) => {
-  createEffect(
-    () => SECTIONS.find(({ value }) => value === props.wantedSection)?.value,
-    (wanted) => {
-      if (wanted) setSection(wanted);
-    },
-  );
+  const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
   return (
     <Panel title="Inventory" onClose={props.onClose}>
       <div class={styles['inventory']}>
-        <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection}>
+        <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
           {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
         </TabBar>
         <Loading>
