@@ -1,37 +1,44 @@
 @layer components {
   .card {
+    --bonus-rare-edge: rgb(130 130 130 / 20%);
+    --bonus-rare-shine: rgb(240 240 240 / 20%);
+    --bonus-rare-fill: rgb(255 255 255 / 20%);
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: 0.3125rem 0 0.4375rem 0.0625rem;
+  }
+
+  .box {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: end;
-    row-gap: 0.5rem;
+    align-items: start;
     box-sizing: border-box;
-    inline-size: 37.5rem;
-    max-inline-size: 100%;
     min-block-size: 3.9375rem;
-    border-radius: var(--radius-field);
-    background: var(--color-shade);
+    border: 0.0625rem solid var(--bonus-rare-edge);
+    border-radius: var(--radius-inner);
+    background: linear-gradient(var(--bonus-rare-shine) 0.0625rem, var(--bonus-rare-fill) 0.0625rem) padding-box;
   }
 
   .teaser {
     flex: none;
-    inline-size: 6rem;
-    block-size: 2.375rem;
+    inline-size: 5.9375rem;
+    block-size: 3.8125rem;
     object-fit: none;
   }
 
   .offer {
-    flex: 1 1 12rem;
+    flex: none;
     display: grid;
     gap: 0.25rem;
-    min-inline-size: 0;
-    padding-block: 0.3125rem;
+    inline-size: 19.1875rem;
+    max-inline-size: 100%;
+    padding-block: 0.25rem;
   }
 
   .title {
     margin: 0;
-    padding-inline-start: 1.8125rem;
-    text-align: start;
+    text-align: center;
     font-size: 1rem;
     line-height: 1.3125rem;
   }
@@ -40,8 +47,9 @@
     position: relative;
     display: grid;
     place-items: center;
+    inline-size: 18.6875rem;
     block-size: 1.4375rem;
-    margin-inline: 0.125rem;
+    margin-inline-start: 0.125rem;
     border-radius: var(--radius-inner);
     background:
       var(--icon-bar-start) left no-repeat,
@@ -86,9 +94,12 @@
   }
 
   .open {
-    --size-control: 3.1875rem;
-
     display: grid;
-    flex: 0 0 12.5rem;
+    flex: none;
+    margin: 0.9375rem 0.6875rem 0;
+
+    & button {
+      min-block-size: max(1.75rem, var(--size-control));
+    }
   }
 }

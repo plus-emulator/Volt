@@ -20,25 +20,27 @@ export const BonusRareCard = (props: BonusRareCardProps) => {
     <Show when={description()}>
       {(rare) => (
         <section class={styles['card']}>
-          <img class={styles['teaser']} src={rare().iconUrl} alt="" />
-          <div class={styles['offer']}>
-            <h2 class={styles['title']}>
-              {rare().title} every {props.bonusRare.credits} credits!
-            </h2>
-            <div class={styles['bar']}>
-              <progress
-                class={styles['fill']}
-                aria-label="Credits spent for the bonus rare"
-                value={spentCredits()}
-                max={Math.max(1, props.bonusRare.credits)}
-              />
-              <span class={styles['status']}>
-                {spentCredits().toLocaleString()} / {props.bonusRare.credits.toLocaleString()}
-              </span>
+          <div class={styles['box']}>
+            <img class={styles['teaser']} src={rare().iconUrl} alt="" />
+            <div class={styles['offer']}>
+              <h2 class={styles['title']}>
+                {rare().title} every {props.bonusRare.credits} credits!
+              </h2>
+              <div class={styles['bar']}>
+                <progress
+                  class={styles['fill']}
+                  aria-label="Credits spent for the bonus rare"
+                  value={spentCredits()}
+                  max={Math.max(1, props.bonusRare.credits)}
+                />
+                <span class={styles['status']}>
+                  {spentCredits().toLocaleString()} / {props.bonusRare.credits.toLocaleString()}
+                </span>
+              </div>
             </div>
-          </div>
-          <div class={styles['open']}>
-            <PushButton onPress={() => props.controls.links.follow(SHOP_LINK)}>Open the shop</PushButton>
+            <div class={styles['open']}>
+              <PushButton onPress={() => props.controls.links.follow(SHOP_LINK)}>Open the shop</PushButton>
+            </div>
           </div>
         </section>
       )}
