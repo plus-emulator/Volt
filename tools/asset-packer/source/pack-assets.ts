@@ -4,6 +4,7 @@ import { keepAchievementTexts, packBadgeTexts } from './pack-badge-texts.ts';
 import {
   packCarriedItemTitles,
   packEffectTitles,
+  packGroupTexts,
   packMessageTexts,
   packPosterTitles,
   packQuizTexts,
@@ -74,6 +75,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'badge-texts.txt'), badgeTexts),
   writeFile(join(outputFolder, 'achievement-texts.txt'), keepAchievementTexts(badgeTexts)),
   writeFile(join(outputFolder, 'message-texts.txt'), packMessageTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'group-texts.txt'), packGroupTexts(hotelTexts)),
   writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quiz-texts.txt'), packQuizTexts(hotelTexts)),

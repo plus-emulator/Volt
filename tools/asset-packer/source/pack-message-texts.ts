@@ -6,6 +6,8 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
     .map(([key, text]) => `${key}\t${String(text).replaceAll(/\r?\n|\\r|\\n/g, '<br>')}`)
     .join('\n');
 
+export const packGroupTexts = (texts: JsonObject): string => packTexts(texts, /^groups?\./);
+
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
