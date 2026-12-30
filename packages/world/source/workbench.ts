@@ -28,3 +28,9 @@ export const EMPTY_WORKBENCH: Omit<WorkbenchContent, 'furnitureId'> = {
   outcome: undefined,
   isCrafting: false,
 };
+
+export const failCrafting = (workbench: WorkbenchContent): WorkbenchContent => ({
+  ...workbench,
+  outcome: { madeClassName: undefined },
+  isCrafting: false,
+});

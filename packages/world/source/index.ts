@@ -228,7 +228,7 @@ export {
   type StaffReport,
 } from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';
-export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
+export { type Craftable, EMPTY_WORKBENCH, failCrafting, type Ingredient, type WorkbenchContent } from './workbench.ts';
 export { type RunningVideo, type Video, VideoScreen } from './video-screen.ts';
 export { canWalkUnder } from './walk-height.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';

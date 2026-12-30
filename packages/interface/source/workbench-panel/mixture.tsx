@@ -41,7 +41,7 @@ export const Mixture = (props: MixtureProps) => {
         onSelect={props.onRemove}
       />
       <p>{describeMixture(readText, props.workbench.mixture)}</p>
-      <Show when={!props.workbench.isCrafting && !props.workbench.outcome}>
+      <Show when={!props.workbench.isCrafting && !props.workbench.outcome?.madeClassName}>
         <PushButton
           isMainAction
           isDisabled={!props.isOwn || !isComplete()}

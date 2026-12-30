@@ -26,7 +26,7 @@ export const RecipeDetails = (props: RecipeDetailsProps) => {
   return (
     <Show when={props.workbench.recipe} fallback={<p>{readText('crafting.info.working')}</p>}>
       <MaterialGrid title="This recipe needs" materials={listNeeded()} />
-      <Show when={!props.workbench.isCrafting && !props.workbench.outcome}>
+      <Show when={!props.workbench.isCrafting && !props.workbench.outcome?.madeClassName}>
         <PushButton
           isMainAction
           isDisabled={!props.isOwn || !hasEverything()}

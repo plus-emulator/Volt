@@ -1,4 +1,10 @@
-import type { FurnitureContents, FurnitureReference, MoodLightPreset, WorkbenchContent } from '@volt/world';
+import {
+  failCrafting,
+  type FurnitureContents,
+  type FurnitureReference,
+  type MoodLightPreset,
+  type WorkbenchContent,
+} from '@volt/world';
 import { SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
@@ -7,6 +13,9 @@ const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
 const DEFAULT_NOTE_COLOR = 'FFFF33';
 const UNKNOWN_FURNITURE = 0;
 const WALL_PRODUCT = /^[iw]/i;
+const REFUSED_MIXTURE = 1303;
+const REFUSED_COUNT = 1304;
+const NO_RECIPE = { isComplete: false, otherRecipeCount: 0 };
 
 const readColor = (color: string): number => Number(color.replace('#', '0x')) || 0;
 
@@ -53,6 +62,12 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   craftablesListed: (contents, { craftables, ingredients }) => updateWorkbench(contents, { craftables, ingredients }),
   recipeDescribed: (contents, { ingredients }) => updateWorkbench(contents, { recipe: ingredients }),
   recipesCounted: (contents, mixture) => updateWorkbench(contents, { mixture }),
+  serverFailed: (contents, { messageId }) => {
+    const { shown } = contents;
+    if (shown?.kind !== 'workbench') return;
+    if (messageId === REFUSED_MIXTURE && shown.isCrafting) contents.show(failCrafting(shown));
+    if (messageId === REFUSED_COUNT && !shown.mixture) contents.show({ ...shown, mixture: NO_RECIPE });
+  },
   craftingFinished: (contents, { isSuccessful, product }) =>
     updateWorkbench(contents, {
       outcome: { madeClassName: isSuccessful ? product.className : undefined },
