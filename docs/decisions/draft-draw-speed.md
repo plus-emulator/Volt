@@ -16,6 +16,12 @@ The official client draws a bare figure, `hd-99999-99999`, at alpha 150 of 255 w
 
 The official client composes the figure into one picture before it applies the alpha. We draw each part with the alpha, so a part that covers another shows a faint edge. Composing would need a new kind of sprite in the draw list.
 
+## Avatars nearest to the door get their first pose first
+
+When more avatars wait for their first pose than an update allows, the update chooses those nearest to the room's entry tile. A player who enters a room appears at the door, so their own avatar is almost always among the first. The cast keeps the three chosen avatars in one array that it reuses, so the choice allocates nothing per frame.
+
+The scene does not know the player's own avatar. The smallest way to tell it is one method on the room scene that passes the account id function, which the room canvas already receives in `keepInView`, on to the cast. The room scene belongs to another worker at the moment, so that step waits.
+
 ## The atlas clears a new texture itself
 
 Firefox fills a texture with zeros before the first upload that covers only part of it, and warns that this may be slow. For the atlas that is 4 MB for each page. The atlas now clears each page of a new texture through a framebuffer, which the graphics card does, and Firefox no longer warns. The draw list texture uploads its whole height when it grows, for the same reason. Other browsers already clear a texture when they make it, so the clear costs them one more pass over the pages, only when the atlas grows.

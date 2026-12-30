@@ -29,6 +29,8 @@ export interface CastMember {
   readonly sprites: readonly Sprite[];
 }
 
+type Actor = AvatarActor | PetActor;
+
 const FADED_OPACITY = 0.5;
 const STAND_IN_FIGURE: EquippedFigure = { figure: BARE_BODY, carriedItemId: 0, signNumber: undefined };
 const FIRST_POSES_PER_UPDATE = 3;
@@ -51,7 +53,8 @@ export class AvatarCast {
   readonly #room: Room;
   readonly #artSource: AvatarArtSource;
   readonly #onChange: () => void;
-  readonly #actors = new Map<number, AvatarActor | PetActor>();
+  readonly #actors = new Map<number, Actor>();
+  readonly #firstPoses: Actor[] = [];
   #marks: AvatarMarks = new Map();
   #standIn: FigureArt | undefined;
   #preview: Avatar | undefined;
@@ -94,16 +97,36 @@ export class AvatarCast {
   }
 
   update(now: number): boolean {
+    this.#chooseFirstPoses(now);
     let hasChanged = false;
-    let firstPoseCount = 0;
     for (const actor of this.#actors.values()) {
-      const { hasUnshownArt } = actor;
-      if (actor.nextChangeAt > now || (hasUnshownArt && firstPoseCount >= FIRST_POSES_PER_UPDATE)) continue;
+      if (actor.nextChangeAt > now || (actor.hasUnshownArt && !this.#firstPoses.includes(actor))) continue;
       actor.update(now, this.#marks, this.#standIn);
-      if (hasUnshownArt) firstPoseCount += 1;
       hasChanged = true;
     }
     return hasChanged;
+  }
+
+  #chooseFirstPoses(now: number): void {
+    const chosen = this.#firstPoses;
+    chosen.length = 0;
+    for (const actor of this.#actors.values()) {
+      if (!actor.hasUnshownArt || actor.nextChangeAt > now) continue;
+      const distance = this.#measureDoorDistance(actor);
+      let place = chosen.length;
+      for (let before = chosen[place - 1]; before && distance < this.#measureDoorDistance(before); ) {
+        chosen[place] = before;
+        place -= 1;
+        before = chosen[place - 1];
+      }
+      chosen[place] = actor;
+      chosen.length = Math.min(chosen.length, FIRST_POSES_PER_UPDATE);
+    }
+  }
+
+  #measureDoorDistance({ position }: Actor): number {
+    const door = this.#room.entryTile;
+    return door ? (position.x - door.x) ** 2 + (position.y - door.y) ** 2 : 0;
   }
 
   #isFaded(avatar: Avatar): boolean {
