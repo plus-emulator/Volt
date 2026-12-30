@@ -18,13 +18,11 @@ export const GARMENT_TABS = {
 };
 
 export const EARNING_SHEETS: Readonly<Record<string, string>> = {
-  tutorial: 'tutorial',
   dailyGift: 'dailygift',
   achievements: 'achievements',
   marketplace: 'marketplace',
   club: 'hcpayday',
   levels: 'levelprogression',
-  roomBundles: 'roombundle',
   bonusBag: 'bonusbag',
   donations: 'donations',
   surpriseBoxes: 'surprise',

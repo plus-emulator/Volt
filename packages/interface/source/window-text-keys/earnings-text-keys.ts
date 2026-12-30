@@ -11,10 +11,8 @@ export const EARNINGS_TEXT_KEYS = [
   'earnings.hc.label',
   'earnings.levelprogression.label',
   'earnings.marketplace.label',
-  'earnings.roombundle.label',
   'earnings.snowstorm.label',
   'earnings.surpriseboxes.label',
   'earnings.title',
-  'earnings.tutorial.label',
   'earnings.wiredchest.label',
 ] as const;

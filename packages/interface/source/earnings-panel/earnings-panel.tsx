@@ -1,4 +1,4 @@
-import type { Earning, EarningSource } from '@volt/world';
+import type { EarningSource } from '@volt/world';
 import { For, onSettled } from 'solid-js';
 import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
@@ -15,42 +15,20 @@ interface EarningsPanelProps {
   readonly onClose: () => void;
 }
 
-const SOURCE_KEYS = {
-  tutorial: 'earnings.tutorial.label',
-  dailyGift: 'earnings.dailygift.label',
-  achievements: 'earnings.achievements.label',
-  marketplace: 'earnings.marketplace.label',
-  club: 'earnings.hc.label',
-  levels: 'earnings.levelprogression.label',
-  roomBundles: 'earnings.roombundle.label',
-  bonusBag: 'earnings.bonusbag.label',
-  donations: 'earnings.donations.label',
-  surpriseBoxes: 'earnings.surpriseboxes.label',
-  snowstorm: 'earnings.snowstorm.label',
-  games: 'earnings.games.label',
-  wiredChests: 'earnings.wiredchest.label',
-  agencies: 'earnings.agency.label',
-} as const satisfies Record<EarningSource, string>;
-
-const OFFICIAL_ORDER: readonly EarningSource[] = [
-  'dailyGift',
-  'games',
-  'wiredChests',
-  'achievements',
-  'marketplace',
-  'club',
-  'levels',
-  'donations',
-  'bonusBag',
-  'surpriseBoxes',
-  'snowstorm',
-  'agencies',
-];
-
-const listSources = (earnings: readonly Earning[]): readonly EarningSource[] => [
-  ...OFFICIAL_ORDER,
-  ...earnings.map(({ source }) => source).filter((source) => !OFFICIAL_ORDER.includes(source)),
-];
+const EARNING_ROWS = [
+  { source: 'dailyGift', titleKey: 'earnings.dailygift.label' },
+  { source: 'games', titleKey: 'earnings.games.label' },
+  { source: 'wiredChests', titleKey: 'earnings.wiredchest.label' },
+  { source: 'achievements', titleKey: 'earnings.achievements.label' },
+  { source: 'marketplace', titleKey: 'earnings.marketplace.label' },
+  { source: 'club', titleKey: 'earnings.hc.label' },
+  { source: 'levels', titleKey: 'earnings.levelprogression.label' },
+  { source: 'donations', titleKey: 'earnings.donations.label' },
+  { source: 'bonusBag', titleKey: 'earnings.bonusbag.label' },
+  { source: 'surpriseBoxes', titleKey: 'earnings.surpriseboxes.label' },
+  { source: 'snowstorm', titleKey: 'earnings.snowstorm.label' },
+  { source: 'agencies', titleKey: 'earnings.agency.label' },
+] as const;
 
 const EARNINGS_RULES: WindowRules = { size: [422, 536], place: 'center', margins: [35, 6, 6] };
 
@@ -65,11 +43,11 @@ export const EarningsPanel = (props: EarningsPanelProps) => {
     <Panel title={readText('earnings.title')} rules={EARNINGS_RULES} onClose={props.onClose}>
       <div class={styles['earnings']}>
         <div class={styles['sources']}>
-          <For each={listSources(earnings())}>
-            {(source) => (
+          <For each={EARNING_ROWS}>
+            {({ source, titleKey }) => (
               <EarningRow
                 source={source}
-                title={readText(SOURCE_KEYS[source])}
+                title={readText(titleKey)}
                 rewards={findRewards(source)}
                 controls={props.controls}
               />
