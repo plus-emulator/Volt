@@ -10,7 +10,7 @@
       position: absolute;
       inset-block-start: calc((var(--icon-top) + 1) * 0.0625rem);
       inset-inline-start: calc(var(--icon-start) * 0.0625rem);
-      filter: drop-shadow(0.0625rem 0.0625rem 0 var(--color-shadow));
+      filter: var(--etching);
     }
 
     & > img {
@@ -19,12 +19,8 @@
       object-fit: contain;
     }
 
-    &:hover > :first-child {
-      filter: drop-shadow(0.125rem 0.125rem 0 var(--color-shadow-strong));
-    }
-
     &:active > :first-child {
-      filter: brightness(0.7) opacity(0.85) drop-shadow(-0.0625rem -0.0625rem 0 var(--color-shadow));
+      filter: var(--etching) url("#pressed");
     }
 
     &:focus-visible {

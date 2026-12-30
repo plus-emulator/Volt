@@ -14,6 +14,7 @@ import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
 import type { StaffControls } from '../staff-controls.ts';
+import { PressedFilter } from '../toolbar/pressed-filter.tsx';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
@@ -27,6 +28,7 @@ import { RoomPanelButtons } from './room-panel-buttons.tsx';
 import { StaffButton } from './staff-button.tsx';
 import { ToolbarFriends } from './toolbar-friends.tsx';
 import { TravelButtons } from './travel-buttons.tsx';
+import { WiredButton } from './wired-button.tsx';
 
 export interface HotelToolbarProps extends PanelToggles {
   readonly contributions: Contributions;
@@ -56,14 +58,15 @@ const WideToolbar = (props: HotelToolbarProps) => {
       foldedEnd={<StaffButton player={props.player} staff={props.staff} button={ToolbarButton} />}
       end={<ToolbarFriends {...props} />}
     >
+      <PanelButton name="snowstorm" iconAt={[10, 3]} title="Games" toggles={props} />
       <PanelButton name="catalogue" iconAt={[4, 1]} title="Shop" toggles={props} />
       <PanelButton name="warehouse" iconAt={[6, 3]} title="BC Warehouse" toggles={props} />
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} />
+      <WiredButton {...props} button={ToolbarButton} />
       <Show when={isInRoom()}>
         <PanelButton name="camera" iconAt={[3, 0]} title="Habbo Camera" toggles={props} />
       </Show>
-      <PanelButton name="snowstorm" iconAt={[10, 3]} title="SnowStorm" toggles={props} />
       <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
     </Toolbar>
   );
@@ -71,6 +74,7 @@ const WideToolbar = (props: HotelToolbarProps) => {
 
 export const HotelToolbar = (props: HotelToolbarProps) => (
   <>
+    <PressedFilter />
     <Show when={props.visit.phase === 'inside'}>
       <RoomPanelButtons {...props} />
     </Show>

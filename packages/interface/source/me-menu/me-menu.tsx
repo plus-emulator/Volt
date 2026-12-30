@@ -1,11 +1,7 @@
 import type { Player } from '@volt/world';
-import { createUniqueId, type Element as SolidElement, Loading, Show, useContext } from 'solid-js';
-import { followSource } from '../follow-source.ts';
-import { PainterProvider } from '../painters.ts';
-import { TurnedFigureImage } from '../turned-figure-image/turned-figure-image.tsx';
+import { createUniqueId, type Element as SolidElement } from 'solid-js';
 import styles from './me-menu.module.css';
-
-const FRONT_DIRECTION = 3;
+import { OwnPortrait } from './own-portrait.tsx';
 
 interface MeMenuProps {
   readonly player: Player;
@@ -15,11 +11,9 @@ interface MeMenuProps {
 }
 
 export const MeMenu = (props: MeMenuProps) => {
-  const { loadTurnedFigure } = useContext(PainterProvider);
   const menuId = createUniqueId();
   const openerId = createUniqueId();
   const countId = createUniqueId();
-  const figure = followSource(props.player, ({ details }) => details?.figure);
   return (
     <>
       <button
@@ -32,19 +26,7 @@ export const MeMenu = (props: MeMenuProps) => {
         aria-labelledby={`${openerId} ${countId}`}
         popovertarget={menuId}
       >
-        <span class={styles['portrait']}>
-          <Loading>
-            <Show when={figure()}>
-              {(ownFigure) => (
-                <TurnedFigureImage
-                  figure={ownFigure()}
-                  direction={FRONT_DIRECTION}
-                  loadTurnedFigure={loadTurnedFigure}
-                />
-              )}
-            </Show>
-          </Loading>
-        </span>
+        <OwnPortrait player={props.player} />
         <span id={countId} class={styles['count']}>
           {props.count}
         </span>

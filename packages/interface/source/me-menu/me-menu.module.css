@@ -4,17 +4,35 @@
     flex: none;
     inline-size: 2.8125rem;
     block-size: 2.8125rem;
-    background: var(--icon-portrait-backdrop) center no-repeat;
 
-    &::after {
-      position: absolute;
-      inset: 0;
-      background: var(--icon-portrait-ring) center no-repeat;
-      content: "";
+    &:active > * {
+      filter: url("#pressed");
     }
 
     &:focus-visible {
       outline-offset: -0.125rem;
+    }
+  }
+
+  .face,
+  .face::before,
+  .face::after,
+  .portrait {
+    position: absolute;
+    inset: 0;
+  }
+
+  .face {
+    &::before,
+    &::after {
+      background: var(--icon-portrait-backdrop) center no-repeat;
+      opacity: 0.9;
+      content: "";
+    }
+
+    &::after {
+      background-image: var(--icon-portrait-ring);
+      opacity: 1;
     }
   }
 
@@ -23,20 +41,20 @@
     --middle: 1.4375rem;
     --zoom: 0.0625rem;
 
-    position: absolute;
-    inset: 0;
     clip-path: circle(1.25rem);
+    filter: var(--etching);
   }
 
   .count {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: 0.0625rem;
     inset-inline-end: 0;
     z-index: 1;
   }
 
   .menu {
-    inset: auto auto calc(var(--edge-bottom) + 0.5rem) calc(var(--edge-start) + 0.75rem);
+    inset: auto auto var(--edge-bottom) calc(var(--edge-start) + 0.1875rem);
+    margin: 0;
     box-sizing: border-box;
     max-inline-size: 100%;
     min-block-size: 3.3125rem;
@@ -44,6 +62,15 @@
 
     @media (pointer: coarse) {
       --choice-filter: none;
+
+      @supports (position-area: block-start) {
+        inset: auto;
+        margin: 0 0 0.3125rem 0.0625rem;
+        position-area: block-start;
+        position-try-fallbacks:
+          block-start span-inline-end,
+          block-start span-inline-start;
+      }
 
       inline-size: 24rem;
       padding-block-end: 0.25rem;
@@ -59,7 +86,7 @@
     border-image: var(--art-card);
     border-radius: var(--radius-window);
     background: var(--color-card) padding-box;
-    color: var(--color-text-on-backdrop);
+    color: var(--color-text-on-dark);
     image-rendering: pixelated;
 
     @media not (pointer: coarse) {
@@ -78,15 +105,6 @@
         grid-template-columns: repeat(auto-fill, 4.5rem);
         justify-content: center;
       }
-    }
-
-    @supports (position-area: block-start) {
-      inset: auto;
-      margin: 0 0 0.3125rem 0.0625rem;
-      position-area: block-start;
-      position-try-fallbacks:
-        block-start span-inline-end,
-        block-start span-inline-start;
     }
   }
 }

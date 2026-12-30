@@ -47,18 +47,27 @@
   }
 
   .toolbar [data-label] {
+    --etching: drop-shadow(0.0625rem 0.0625rem 0 var(--color-etching));
+
     @media not (pointer: coarse) {
+      &:hover {
+        --etching: drop-shadow(0.125rem 0.125rem 0 var(--color-shadow-strong));
+      }
+
+      &:hover > * {
+        translate: -0.0625rem -0.0625rem;
+      }
+
       &::before {
         position: fixed;
         inset-block-end: calc(var(--edge-bottom) - 0.125rem);
         z-index: 1;
-        padding: 0.5rem 0.75rem;
+        padding-inline: 0.5rem;
         border-radius: var(--radius-field);
         background: var(--color-tooltip);
-        box-shadow: 0 0.125rem 0 var(--color-shadow-strong);
-        color: var(--color-text-on-backdrop);
-        font-size: var(--font-size-label);
-        line-height: 0.625rem;
+        color: var(--color-text-on-dark);
+        font-size: var(--font-size-tools);
+        line-height: 1.375rem;
         white-space: nowrap;
         opacity: 0;
         content: attr(data-label);
@@ -70,6 +79,14 @@
         opacity: 1;
         transition: opacity 0s 0.5s;
       }
+    }
+
+    &:active {
+      --etching: drop-shadow(-0.0625rem -0.0625rem 0 var(--color-etching));
+    }
+
+    &:active > * {
+      translate: 0.0625rem 0;
     }
   }
 

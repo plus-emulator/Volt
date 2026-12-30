@@ -7,6 +7,7 @@ import { HomeButton } from './home-button.tsx';
 import type { HotelToolbarProps } from './hotel-toolbar.tsx';
 import type { PanelName } from './panel-names.ts';
 import { StaffButton } from './staff-button.tsx';
+import { WiredButton } from './wired-button.tsx';
 
 export const MovedButtons = (props: HotelToolbarProps) => {
   const isInRoom = () => props.visit.phase === 'inside';
@@ -29,7 +30,9 @@ export const MovedButtons = (props: HotelToolbarProps) => {
           <ProgressCount progress={props.progress.progress} />
         </IconChoice>
       </Show>
+      <PanelChoice name="snowstorm" title="Games" />
       <PanelChoice name="warehouse" title="BC Warehouse" />
+      <WiredButton {...props} button={IconChoice} />
       <Show when={isInRoom()}>
         <PanelChoice name="camera" title="Habbo Camera" />
       </Show>
@@ -38,7 +41,6 @@ export const MovedButtons = (props: HotelToolbarProps) => {
         title="Search friends"
         onPress={props.onFindFriends}
       />
-      <PanelChoice name="snowstorm" title="SnowStorm" />
       <StaffButton player={props.player} staff={props.staff} button={IconChoice} />
       <ContributedButtons button={IconChoice} buttons={props.contributions.toolbarButtons} />
     </>
