@@ -28,6 +28,7 @@ const USUAL_RULES: ClickRules = { avatars: 'usual', furniture: 'usual' };
 export class Clicks extends Subscribable {
   #rules = USUAL_RULES;
   #isAnswered = false;
+  #isInTeamGame = false;
   #answer: AvatarClickAnswer | undefined;
   #menu: HolderMenu | undefined;
 
@@ -37,6 +38,7 @@ export class Clicks extends Subscribable {
       if (kind !== 'cleared') return;
       this.#rules = USUAL_RULES;
       this.#isAnswered = false;
+      this.#isInTeamGame = false;
       this.#answer = undefined;
       this.closeMenu();
     });
@@ -48,6 +50,10 @@ export class Clicks extends Subscribable {
 
   get isAnswered(): boolean {
     return this.#isAnswered;
+  }
+
+  get isInTeamGame(): boolean {
+    return this.#isInTeamGame;
   }
 
   get answer(): AvatarClickAnswer | undefined {
@@ -64,6 +70,10 @@ export class Clicks extends Subscribable {
 
   expectAnswers(isAnswered: boolean): void {
     this.#isAnswered = isAnswered;
+  }
+
+  playTeamGame(isPlaying: boolean): void {
+    this.#isInTeamGame = isPlaying;
   }
 
   answerAvatar(answer: AvatarClickAnswer, entries: readonly MenuEntry[]): void {

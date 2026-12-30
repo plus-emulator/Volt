@@ -343,6 +343,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | nest            | Furniture in which two pets breed                  | breeding box       |
 | effect          | A look around an avatar that lasts for some time   | enable, FX         |
 | effect stage    | One effect in a short row, such as a splash        | phase              |
+| team game       | A game that players join in a room, such as Banzai | minigame           |
 | SnowStorm       | The snowball game between a blue and a red team    | SnowWar            |
 | match           | One round of SnowStorm, from countdown to result   | game, session      |
 | match offer     | A number of matches a player can buy               | tokens             |

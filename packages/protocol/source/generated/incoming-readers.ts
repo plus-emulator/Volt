@@ -1510,6 +1510,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [2897, (reader) => ({ kind: 'teamGameChanged', isPlaying: reader.readBoolean() })],
+
     [
       3102,
       (reader) => ({

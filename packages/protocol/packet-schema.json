@@ -2597,6 +2597,12 @@
         "furnitureClicks": "integer"
       }
     },
+    "teamGameChanged": {
+      "header": 2897,
+      "fields": {
+        "isPlaying": "boolean"
+      }
+    },
     "avatarClickAnswered": {
       "header": 3102,
       "fields": {

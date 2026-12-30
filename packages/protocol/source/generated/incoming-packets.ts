@@ -2541,6 +2541,11 @@ export interface ClickRulesChangedPacket {
   readonly furnitureClicks: number;
 }
 
+export interface TeamGameChangedPacket {
+  readonly kind: 'teamGameChanged';
+  readonly isPlaying: boolean;
+}
+
 export interface AvatarClickAnsweredPacket {
   readonly kind: 'avatarClickAnswered';
   readonly roomIndex: number;
@@ -4117,6 +4122,7 @@ export type IncomingPacket =
   | PictureValuesRemovedPacket
   | WiredEnvironmentChangedPacket
   | ClickRulesChangedPacket
+  | TeamGameChangedPacket
   | AvatarClickAnsweredPacket
   | FurnitureClickAnsweredPacket
   | ScreenSetupOfferedPacket

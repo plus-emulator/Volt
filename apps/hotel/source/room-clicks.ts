@@ -58,8 +58,8 @@ export class RoomClicks {
   readonly findWalkTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined => {
     const { scene, wiredRoom } = this.#sources;
     if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
-    if (owner?.kind === 'avatar' && !this.#isClickedThrough(owner.roomIndex)) return this.#findAvatarTile(owner);
-    return scene.findWalkTile(point, this.#findReached(owner));
+    if (owner?.kind !== 'avatar') return scene.findWalkTile(point, this.#findReached(owner));
+    return this.#isWalkedUnder(owner.roomIndex) ? scene.findWalkTile(point, undefined) : this.#findAvatarTile(owner);
   };
 
   readonly findMarkedTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined =>
@@ -87,12 +87,22 @@ export class RoomClicks {
     return isClickThrough() && room.avatars.get(roomIndex)?.kind === 'player';
   }
 
+  #isWalkedUnder(roomIndex: number): boolean {
+    const { isInTeamGame, rules } = this.#sources.wiredRoom.clicks;
+    return (isInTeamGame && rules.avatars === 'usual') || this.#isClickedThrough(roomIndex);
+  }
+
   #findReached(owner: SpriteOwner | undefined): SpriteOwner | undefined {
     return owner && this.isPassedThrough(owner) ? undefined : owner;
   }
 
-  #select(owner: SpriteOwner | undefined): void {
+  #findSelectable(owner: SpriteOwner | undefined): SpriteOwner | undefined {
+    return owner?.kind === 'avatar' && this.#sources.wiredRoom.clicks.isInTeamGame ? undefined : owner;
+  }
+
+  #select(touched: SpriteOwner | undefined): void {
     const { player, room, selection, session } = this.#sources;
+    const owner = this.#findSelectable(touched);
     selection.select(owner);
     const avatar = owner?.kind === 'avatar' ? room.avatars.get(owner.roomIndex) : undefined;
     const isOther = avatar && !(avatar.kind === 'player' && avatar.accountId === player.details?.id);

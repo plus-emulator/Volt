@@ -11,6 +11,7 @@ export const applyClicksPacket = createApplier<Clicks>({
       avatars: AVATAR_RULES[avatarClicks] ?? 'usual',
       furniture: FURNITURE_RULES[furnitureClicks] ?? 'usual',
     }),
+  teamGameChanged: (clicks, { isPlaying }) => clicks.playTeamGame(isPlaying),
   avatarClickAnswered: (clicks, { entries, ...answer }) => clicks.answerAvatar(answer, entries),
   furnitureClickAnswered: (clicks, { entries, furnitureId }) =>
     clicks.openMenu({ holder: readPick(furnitureId), entries }),
