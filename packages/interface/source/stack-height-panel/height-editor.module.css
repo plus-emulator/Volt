@@ -68,6 +68,10 @@
     inline-size: 1.1875rem;
     margin-inline-start: -0.0625rem;
 
+    @media (pointer: coarse) {
+      inline-size: var(--size-control);
+    }
+
     & > button {
       min-inline-size: 0;
       block-size: 1.25rem;

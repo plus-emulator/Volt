@@ -56,6 +56,11 @@
     gap: 0.25rem;
     block-size: 6.75rem;
     overflow-y: auto;
+
+    @media (pointer: coarse) {
+      grid-template-columns: repeat(auto-fill, calc(var(--size-control) + 0.125rem));
+      grid-auto-rows: calc(var(--size-control) + 0.125rem);
+    }
   }
 
   .mixer {
