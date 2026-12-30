@@ -1,44 +1,40 @@
-import { For, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
-import { PageTurner } from '../page-turner/page-turner.tsx';
-import type { ForumPageProps } from './forums-panel-props.ts';
-import { Well } from '../well/well.tsx';
+import type { ForumThreadPage } from '@volt/world';
+import { For } from 'solid-js';
+import { countPages } from '../count-pages.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './forums-panel.module.css';
+import { describeRefusal } from './describe-refusal.ts';
+import { FORUM_PAGE_SIZE } from './forum-page-size.ts';
+import { ForumView } from './forum-view.tsx';
+import type { OpenForumProps } from './forums-panel-props.ts';
+import styles from './row-list.module.css';
 import { ThreadRow } from './thread-row.tsx';
 
-const THREADS_PER_PAGE = 20;
+interface ThreadListProps extends OpenForumProps {
+  readonly page: ForumThreadPage;
+  readonly onWrite: () => void;
+}
 
-export const ThreadList = (props: ForumPageProps) => {
+export const ThreadList = (props: ThreadListProps) => {
   const readText = useWindowTexts();
-  const { commands, openForum } = props.groups.forums;
-  const threadPage = followSource(openForum, (source) => source.threadPage);
+  const { commands } = props.groups.forums;
   return (
-    <Show when={threadPage()} fallback={<p>{readText('generic.loading')}</p>}>
-      {(page) => (
-        <>
-          <div class={styles['list']}>
-            <Well>
-              <ul class={styles['rows']}>
-                <For each={page().threads} fallback={<li class={styles['empty']}>Nobody started a thread yet.</li>}>
-                  {(thread) => (
-                    <ThreadRow
-                      thread={thread}
-                      canOpen={thread.visibility === 'visible' || props.forum.canModerate}
-                      onOpen={() => openForum.enterThread(thread)}
-                    />
-                  )}
-                </For>
-              </ul>
-            </Well>
-          </div>
-          <PageTurner
-            pageNumber={page().pageNumber}
-            pageCount={Math.ceil(props.forum.threadCount / THREADS_PER_PAGE)}
-            onTurn={commands.requestThreads}
-          />
-        </>
-      )}
-    </Show>
+    <ForumView
+      heading={readText('groupforum.view.all_threads')}
+      leaveTitle={readText('groupforum.view.mark_read')}
+      writeTitle={readText('groupforum.view.start_thread')}
+      canWrite={!props.forum.refusals.start}
+      status={describeRefusal(readText, props.forum.refusals.start, 'post_thread')}
+      pageNumber={props.page.pageNumber}
+      pageCount={countPages({ total: props.forum.threadCount, pageSize: FORUM_PAGE_SIZE })}
+      onLeave={commands.markForumRead}
+      onWrite={props.onWrite}
+      onTurn={commands.requestThreads}
+    >
+      <ul class={styles['rows']}>
+        <For each={props.page.threads} keyed={({ id }) => id}>
+          {(thread) => <ThreadRow {...props} thread={thread()} />}
+        </For>
+      </ul>
+    </ForumView>
   );
 };

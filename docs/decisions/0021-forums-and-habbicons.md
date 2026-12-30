@@ -8,19 +8,19 @@ PlusEMU ignores a message that is too short, too soon or not allowed. The client
 
 ## Unread messages have one mark for each forum
 
-The hotel stores only the last message that a player read in a forum. Reading the newest message therefore marks older threads as read too. The client moves the mark when a page of messages arrives.
+The hotel stores only the last message that a player read in a forum. Reading the newest message therefore marks older threads as read too. The official client counts what the player read in each thread while a forum is open, and moves the mark when the player leaves the forum. Our client does the same.
 
 The hotel does not announce new forum messages. The client counts unread forums at login and after the player read something. It does not ask again while nothing happens, so a new message shows after the next login or visit to the forum.
 
-## The list and the heading of a forum
+## The windows follow the official layouts
 
-The hotel sends no name for a last author whose account is gone. The official client then shows its details line with a gap in place of the name. We show no details line for that forum.
+The list of forums, the threads of a forum and the messages of a thread share one window. Each shows one page of 20 rows with four page buttons, so no list needs virtual rows. A new message and the forum rules open in a second window to the right of the first one. On a phone each window fills the width of the screen.
 
-The heading of a forum shows the name and the description of its group, as the official client does. The number of messages is in the list of forums only.
+A thread opens at the first message that the player did not read.
 
-## A long thread is a list with measured rows
+## The hotel says why a player may not read a forum
 
-Messages differ in height, so `VirtualGrid` cannot show them. `VirtualList` starts with a likely height, measures each row that it shows and loads messages by page.
+The hotel sends a reason with each right that a player lacks. When a player may not read a forum, the client closes it and shows that reason. For the other rights the reason stands under the button that is off.
 
 ## Habbicons are one packed file
 

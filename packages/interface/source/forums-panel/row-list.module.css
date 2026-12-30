@@ -1,0 +1,220 @@
+@layer components {
+  .rows {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    gap: 0.0625rem;
+    margin: 0;
+    padding: 0 0.125rem 0 0;
+    overflow: hidden auto;
+    list-style: none;
+  }
+
+  .row {
+    --row-fill: #eefeff;
+    --row-hidden: #aaa;
+    --row-removed: #ffb0a5;
+
+    position: relative;
+    display: grid;
+    gap: 0.0625rem;
+    min-inline-size: 0;
+
+    &:nth-child(even) {
+      --row-fill: #b2e6fa;
+    }
+
+    &[data-visibility="hidden"] {
+      --row-fill: var(--row-hidden);
+    }
+
+    &[data-visibility="removed"] {
+      --row-fill: var(--row-removed);
+    }
+  }
+
+  .forum {
+    grid-template-columns: 2.5625rem minmax(0, 1fr) 6.25rem;
+    block-size: 2.5625rem;
+    padding-inline-end: 0;
+    background: var(--row-fill);
+  }
+
+  .badge {
+    padding: 0.0625rem;
+  }
+
+  .thread {
+    grid-template-columns: 1.25rem minmax(0, 1fr) 8.75rem 3.125rem;
+    block-size: 2.5rem;
+
+    & > * {
+      background: var(--row-fill);
+    }
+  }
+
+  .marks {
+    --icon-place: 0.0625rem 0 0 0.1875rem;
+
+    display: grid;
+    grid-auto-rows: 1.25rem;
+
+    & > :last-child {
+      --icon-place: 0.125rem 0 0 0.1875rem;
+    }
+  }
+
+  .words {
+    padding-inline-start: 0.125rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .open {
+    display: block;
+    max-inline-size: 100%;
+    padding-block-start: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    text-align: start;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    &:focus-visible {
+      outline: 0;
+
+      &::after {
+        outline: 0.125rem solid var(--color-focus);
+        outline-offset: -0.125rem;
+      }
+    }
+
+    [data-unread] & {
+      font-weight: bold;
+    }
+  }
+
+  .thread .open::after {
+    inset-inline: 1.3125rem 3.1875rem;
+  }
+
+  .details {
+    margin: 0;
+    padding-block-start: 0.125rem;
+    font-size: 0.625rem;
+    line-height: 0.75rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+    & button {
+      position: relative;
+      z-index: 1;
+      min-block-size: 0;
+      text-decoration: none;
+    }
+  }
+
+  .counts {
+    display: grid;
+    align-content: start;
+    grid-auto-rows: 0.9375rem;
+    padding: 0.125rem 0.125rem 0;
+    font-size: 0.625rem;
+    line-height: 0.75rem;
+
+    [data-unread] & {
+      font-weight: bold;
+    }
+  }
+
+  .commands {
+    --icon-place: 0.75rem 0 0 0.25rem;
+    --hide-icon-place: 0.6875rem 0 0 0.3125rem;
+
+    display: flex;
+
+    & > button {
+      inline-size: 1.5625rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .forum {
+      grid-template-columns: 2.5625rem minmax(0, 1fr) 5.5rem;
+      block-size: auto;
+      min-block-size: 3.25rem;
+    }
+
+    .thread {
+      grid-template: auto var(--size-control) / auto minmax(0, 1fr);
+      gap: 0;
+      block-size: auto;
+    }
+
+    .words {
+      grid-area: 1 / 1 / 2 / 3;
+      padding: 0.25rem 0.375rem;
+    }
+
+    .forum .words {
+      grid-area: auto;
+    }
+
+    .open {
+      font-size: 0.875rem;
+      line-height: 1.125rem;
+    }
+
+    .thread .open::after {
+      inset: 0 0 var(--size-control);
+    }
+
+    .details {
+      font-size: 0.75rem;
+      line-height: 1rem;
+      white-space: normal;
+
+      & button {
+        pointer-events: none;
+      }
+    }
+
+    .counts {
+      grid-auto-rows: 1rem;
+      padding: 0.25rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .thread .counts {
+      grid-area: 2 / 2;
+      padding-inline: 0.5rem 0;
+      padding-block: 0.375rem;
+    }
+
+    .marks {
+      grid-area: 2 / 1;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--size-control);
+      grid-auto-rows: var(--size-control);
+    }
+
+    .commands {
+      position: absolute;
+      inset: auto 0 0 auto;
+      block-size: var(--size-control);
+
+      & > button {
+        inline-size: var(--size-control);
+      }
+    }
+  }
+}

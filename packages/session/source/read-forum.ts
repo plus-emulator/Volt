@@ -1,5 +1,6 @@
 import type {
   ForumMessage as MessageEntry,
+  ForumMessagesListedPacket,
   ForumOpenedPacket,
   ForumsListedPacket,
   ForumThread as ThreadEntry,
@@ -10,7 +11,9 @@ import {
   FORUM_AUDIENCES,
   type ForumAudience,
   type ForumMessage,
+  type ForumMessagePage,
   type ForumPage,
+  type ForumRefusal,
   type ForumThread,
   type ForumVisibility,
   type ListedForum,
@@ -27,6 +30,11 @@ const readVisibility = (visibility: number): ForumVisibility => {
   return visibility === VISIBILITY_NUMBERS.hidden ? 'hidden' : 'visible';
 };
 
+const readRefusal = (refusal: string): ForumRefusal | undefined => {
+  if (refusal === '') return undefined;
+  return refusal === 'not_member' || refusal === 'not_admin' ? refusal : 'not_owner';
+};
+
 const readListedForum = (entry: ForumEntry): ListedForum => ({
   groupId: entry.groupId,
   name: entry.name,
@@ -37,6 +45,7 @@ const readListedForum = (entry: ForumEntry): ListedForum => ({
   messageCount: entry.messageCount,
   unreadCount: entry.unreadCount,
   lastMessageId: entry.lastMessageId,
+  lastAuthorId: entry.lastAuthorId,
   lastAuthorName: entry.lastAuthorName,
   lastMessageAt: readMoment(entry.secondsSinceLast),
 });
@@ -56,10 +65,13 @@ export const readForum = (packet: ForumOpenedPacket): Forum => ({
     starters: readAudience(packet.starters),
     moderators: readAudience(packet.moderators),
   },
-  canRead: packet.readRefusal === '',
-  canReply: packet.replyRefusal === '',
-  canStart: packet.startRefusal === '',
-  canModerate: packet.moderateRefusal === '',
+  refusals: {
+    read: readRefusal(packet.readRefusal),
+    reply: readRefusal(packet.replyRefusal),
+    start: readRefusal(packet.startRefusal),
+    moderate: readRefusal(packet.moderateRefusal),
+    report: readRefusal(packet.reportRefusal),
+  },
   canChangeRules: packet.canChangeSettings,
   isStaff: packet.isStaff,
 });
@@ -75,6 +87,7 @@ export const readForumThread = (entry: ThreadEntry): ForumThread => ({
   messageCount: entry.messageCount,
   unreadCount: entry.unreadCount,
   lastMessageId: entry.lastMessageId,
+  lastAuthorId: entry.lastAuthorId,
   lastAuthorName: entry.lastAuthorName,
   lastMessageAt: readMoment(entry.secondsSinceLast),
   visibility: readVisibility(entry.visibility),
@@ -92,4 +105,9 @@ export const readForumMessage = (entry: MessageEntry): ForumMessage => ({
   text: entry.text,
   visibility: readVisibility(entry.visibility),
   moderatorName: entry.moderatorName,
+});
+
+export const readForumMessagePage = ({ messages, start }: ForumMessagesListedPacket): ForumMessagePage => ({
+  pageNumber: Math.floor(start / FORUM_PAGE_SIZE),
+  messages: messages.map(readForumMessage),
 });

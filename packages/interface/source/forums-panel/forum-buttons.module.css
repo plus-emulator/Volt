@@ -1,0 +1,32 @@
+@layer components {
+  .looks {
+    --art-thick-button: var(--art-forum-button);
+    --art-thick-button-hovered: var(--art-forum-button-hovered);
+    --art-thick-button-pressed: var(--art-forum-button-pressed);
+    --art-thick-main-button: var(--art-forum-main-button);
+    --art-thick-main-button-hovered: var(--art-forum-main-button-hovered);
+    --art-thick-main-button-pressed: var(--art-forum-main-button-pressed);
+    --art-thick-main-button-off: var(--art-forum-main-button-off);
+  }
+
+  .looks button {
+    padding-block: 0.125rem 0;
+
+    &:disabled {
+      color: var(--color-window-title);
+      -webkit-text-fill-color: currentcolor;
+    }
+  }
+
+  .pair {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+
+    & button {
+      min-inline-size: 7.5rem;
+      block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}

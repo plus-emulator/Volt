@@ -2,6 +2,10 @@ export const FORUM_AUDIENCES = ['everyone', 'members', 'administrators', 'owner'
 
 export type ForumAudience = (typeof FORUM_AUDIENCES)[number];
 
+export type ForumTask = 'read' | 'reply' | 'start' | 'moderate' | 'report';
+
+export type ForumRefusal = 'not_member' | 'not_admin' | 'not_owner';
+
 export type ForumListName = 'active' | 'popular' | 'own';
 
 export type ForumVisibility = 'visible' | 'hidden' | 'removed';
@@ -17,6 +21,7 @@ interface LastMessage {
   readonly messageCount: number;
   readonly unreadCount: number;
   readonly lastMessageId: number;
+  readonly lastAuthorId: number;
   readonly lastAuthorName: string;
   readonly lastMessageAt: number;
 }
@@ -32,10 +37,7 @@ export interface ListedForum extends LastMessage {
 
 export interface Forum extends ListedForum {
   readonly rules: ForumRules;
-  readonly canRead: boolean;
-  readonly canReply: boolean;
-  readonly canStart: boolean;
-  readonly canModerate: boolean;
+  readonly refusals: Readonly<Record<ForumTask, ForumRefusal | undefined>>;
   readonly canChangeRules: boolean;
   readonly isStaff: boolean;
 }
@@ -73,4 +75,9 @@ export interface ForumMessage extends ForumPost {
   readonly authorMessageCount: number;
   readonly sentAt: number;
   readonly text: string;
+}
+
+export interface ForumMessagePage {
+  readonly pageNumber: number;
+  readonly messages: readonly ForumMessage[];
 }

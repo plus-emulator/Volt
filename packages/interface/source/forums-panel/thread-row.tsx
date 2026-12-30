@@ -1,54 +1,53 @@
 import type { ForumThread } from '@volt/world';
-import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { readPlainText } from '../read-plain-text.ts';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { describeAge } from './describe-age.ts';
-import { describeModeration } from './describe-moderation.ts';
-import styles from './forum-row.module.css';
-import { MessageCount } from './message-count.tsx';
+import { canRead, describeModeration } from './describe-moderation.ts';
+import type { OpenForumProps } from './forums-panel-props.ts';
+import { MessageCounts } from './message-counts.tsx';
+import styles from './row-list.module.css';
+import { ThreadCommands } from './thread-commands.tsx';
+import { ThreadMarks } from './thread-marks.tsx';
 
-interface ThreadRowProps {
+export interface ThreadRowProps extends OpenForumProps {
   readonly thread: ForumThread;
-  readonly canOpen: boolean;
-  readonly onOpen: () => void;
 }
 
-const describeThread = (readText: TextReader, thread: ForumThread): string => {
-  const details = readText('groupforum.view.thread_details', {
-    thread_author_name: thread.authorName,
-    creation_time: describeAge(readText, thread.startedAt),
-    last_author_name: thread.lastAuthorName,
-    update_time: describeAge(readText, thread.lastMessageAt),
-  });
-  const moderation = thread.title && describeModeration(readText, 'thread', thread);
-  return [moderation, readPlainText(details)].filter(Boolean).join(' · ');
-};
+const THREAD_AUTHOR = /thread_author/i;
 
 export const ThreadRow = (props: ThreadRowProps) => {
   const readText = useWindowTexts();
+  const { commands } = props.groups.forums;
   return (
-    <li class={styles['item']}>
-      <button
-        class={[styles['row'], props.thread.visibility !== 'visible' && styles['hidden']]}
-        type="button"
-        disabled={!props.canOpen}
-        onClick={() => props.onOpen()}
-      >
-        <span class={styles['marks']}>
-          <Show when={props.thread.isLocked}>
-            <ArtIcon name="thread-locked" title="Locked" />
-          </Show>
-          <Show when={props.thread.isPinned}>
-            <ArtIcon name="thread-pinned" title="Pinned" />
-          </Show>
-        </span>
-        <span class={styles['words']}>
-          <b class={styles['title']}>{props.thread.title || describeModeration(readText, 'thread', props.thread)}</b>
-          <span class={styles['note']}>{describeThread(readText, props.thread)}</span>
-        </span>
-        <MessageCount messageCount={props.thread.messageCount} unreadCount={props.thread.unreadCount} />
-      </button>
+    <li
+      class={[styles['row'], styles['thread']]}
+      data-visibility={props.thread.visibility}
+      data-unread={props.thread.unreadCount > 0 ? '' : undefined}
+    >
+      <ThreadMarks thread={props.thread} canChange={!props.forum.refusals.moderate} onChange={commands.changeThread} />
+      <div class={styles['words']}>
+        <button class={styles['open']} type="button" onClick={() => commands.openThread(props.thread)}>
+          {canRead(props.forum, props.thread)
+            ? props.thread.title
+            : describeModeration(readText, 'thread', props.thread)}
+        </button>
+        <p class={styles['details']}>
+          <StyledText
+            name="groupforum.view.thread_details"
+            values={{
+              thread_author_name: props.thread.authorName,
+              creation_time: describeAge(readText, props.thread.startedAt),
+              last_author_name: props.thread.lastAuthorName,
+              update_time: describeAge(readText, props.thread.lastMessageAt),
+            }}
+            onFollow={(link) =>
+              props.onOpenProfile(THREAD_AUTHOR.test(link) ? props.thread.authorId : props.thread.lastAuthorId)
+            }
+          />
+        </p>
+      </div>
+      <MessageCounts messageCount={props.thread.messageCount} unreadCount={props.thread.unreadCount} />
+      <ThreadCommands {...props} />
     </li>
   );
 };

@@ -6,6 +6,7 @@ export interface SelectOption<Value> {
   readonly value: Value;
   readonly title: string;
   readonly icon?: string;
+  readonly isDisabled?: boolean;
 }
 
 export interface SelectFieldProps<Value> {

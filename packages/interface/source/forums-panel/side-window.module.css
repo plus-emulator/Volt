@@ -1,0 +1,13 @@
+@layer components {
+  .content {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0 0.0625rem;
+    font-size: 0.75rem;
+
+    @media (width < 48rem) {
+      inline-size: calc(100vw - 0.625rem);
+    }
+  }
+}

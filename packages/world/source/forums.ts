@@ -48,5 +48,6 @@ export class Forums extends Subscribable {
 
   pausePosting(): void {
     this.#nextPostAt = Date.now() + POST_PAUSE_MILLISECONDS;
+    this.announce();
   }
 }

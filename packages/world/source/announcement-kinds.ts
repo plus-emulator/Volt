@@ -6,6 +6,7 @@ export type Alert = Extract<
     readonly kind:
       | 'closing'
       | 'contractRefused'
+      | 'forumClosed'
       | 'friendMeeting'
       | 'message'
       | 'questExpired'
@@ -26,6 +27,7 @@ export type Notice = Exclude<Announcement, Exclude<Alert, HotelMessage> | Window
 const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'closing',
   'contractRefused',
+  'forumClosed',
   'friendMeeting',
   'questExpired',
   'refused',

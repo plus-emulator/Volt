@@ -1,0 +1,36 @@
+@layer components {
+  .command {
+    display: grid;
+    place-content: start;
+    padding: var(--icon-place);
+    min-inline-size: 0;
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+
+    &[data-look="hide"] {
+      padding: var(--hide-icon-place);
+      background: #de4537;
+    }
+
+    &[data-look="report"] {
+      background: #ff9c65;
+    }
+
+    &[data-look="quote"] {
+      background: #45a3d9;
+    }
+
+    @media (pointer: coarse) {
+      &,
+      &[data-look] {
+        place-content: center;
+        padding: 0;
+      }
+
+      min-inline-size: var(--size-control);
+      min-block-size: var(--size-control);
+    }
+  }
+}

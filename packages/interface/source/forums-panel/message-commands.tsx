@@ -1,13 +1,11 @@
 import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { followSource } from '../follow-source.ts';
-import { canChangeVisibility } from './can-change-visibility.ts';
-import type { MessageRowProps } from './forums-panel-props.ts';
+import { canChangeVisibility } from './describe-moderation.ts';
+import { IconCommand } from './icon-command.tsx';
+import type { MessageRowProps } from './message-row.tsx';
 import styles from './message-row.module.css';
 
 export const MessageCommands = (props: MessageRowProps) => {
   const { commands } = props.groups.forums;
-  const ownId = followSource(props.player, ({ details }) => details?.id);
   const isVisible = () => props.message.visibility === 'visible';
   const report = (): void => {
     const { authorId, authorName, id } = props.message;
@@ -22,27 +20,20 @@ export const MessageCommands = (props: MessageRowProps) => {
   };
   return (
     <span class={styles['commands']}>
-      <Show when={canChangeVisibility(props.forum, props.message.visibility)}>
-        <button
-          class={styles['hide']}
-          type="button"
+      <span class={styles['number']}>#{props.message.position + 1}</span>
+      <Show when={canChangeVisibility(props.forum, props.message)}>
+        <IconCommand
+          look="hide"
+          icon={isVisible() ? 'message-hide' : 'message-restore'}
           title={isVisible() ? 'Hide' : 'Restore'}
-          onClick={() => commands.moderateMessage(props.open.thread.id, props.message)}
-        >
-          <Show when={isVisible()} fallback={<ArtIcon name="message-restore" title="Restore" />}>
-            <ArtIcon name="message-hide" title="Hide" />
-          </Show>
-        </button>
+          onPress={() => commands.moderateMessage(props.open.thread.id, props.message)}
+        />
       </Show>
-      <Show when={props.message.authorId !== ownId() && isVisible()}>
-        <button class={styles['report']} type="button" title="Report" onClick={report}>
-          <ArtIcon name="message-report" title="Report" />
-        </button>
+      <Show when={!props.forum.refusals.report}>
+        <IconCommand look="report" icon="message-report" title="Report" onPress={report} />
       </Show>
-      <Show when={props.canReply && isVisible()}>
-        <button class={styles['quoter']} type="button" title="Quote" onClick={() => props.onQuote()}>
-          <ArtIcon name="message-quote" title="Quote" />
-        </button>
+      <Show when={!props.forum.refusals.reply}>
+        <IconCommand look="quote" icon="message-quote" title="Quote" onPress={() => props.onQuote(props.message)} />
       </Show>
     </span>
   );

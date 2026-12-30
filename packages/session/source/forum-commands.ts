@@ -19,7 +19,6 @@ import {
   type ForumRules,
   type Forums,
   type ForumThread,
-  type ListedForum,
   type OpenForum,
 } from '@volt/world';
 import type { ForumsWorld } from './apply-forums-packet.ts';
@@ -46,23 +45,20 @@ export class ForumCommands {
     this.#send(encodeCountUnreadForums());
   };
 
-  readonly browse = (): void => {
-    this.#openForum.choose(undefined);
+  readonly browse = (list: ForumListName = 'own', pageNumber = 0): void => {
+    this.#choose(undefined);
     this.#forums.open();
-  };
-
-  readonly close = (): void => {
-    this.#openForum.choose(undefined);
-    this.#forums.close();
-  };
-
-  readonly requestList = (list: ForumListName, pageNumber: number): void => {
     const listNumber = FORUM_LISTS.indexOf(list);
     this.#send(encodeRequestForums({ listNumber, start: pageNumber * FORUM_PAGE_SIZE, count: FORUM_PAGE_SIZE }));
   };
 
+  readonly close = (): void => {
+    this.#choose(undefined);
+    this.#forums.close();
+  };
+
   readonly open = (groupId: number): void => {
-    this.#openForum.choose(groupId);
+    this.#choose(groupId);
     this.#forums.open();
     this.requestThreads(0);
   };
@@ -73,17 +69,22 @@ export class ForumCommands {
     this.#send(encodeRequestForumThreads({ groupId, start: pageNumber * FORUM_PAGE_SIZE, count: FORUM_PAGE_SIZE }));
   };
 
+  readonly openThread = (thread: ForumThread): void => {
+    this.#openForum.enterThread(thread);
+    const firstUnread = Math.min(thread.messageCount - thread.unreadCount, thread.messageCount - 1);
+    this.requestMessages(Math.floor(firstUnread / FORUM_PAGE_SIZE));
+  };
+
+  readonly requestMessages = (pageNumber: number): void => {
+    const threadId = this.#openForum.openThread?.thread.id;
+    if (threadId === undefined) return;
+    const start = pageNumber * FORUM_PAGE_SIZE;
+    this.#send(encodeRequestForumMessages({ groupId: this.#groupId, threadId, start, count: FORUM_PAGE_SIZE }));
+  };
+
   readonly leaveThread = (): void => {
     this.#openForum.leaveThread();
     this.requestThreads(this.#openForum.threadPage?.pageNumber ?? 0);
-  };
-
-  readonly requestMessage = (position: number): void => {
-    const pageNumber = Math.floor(position / FORUM_PAGE_SIZE);
-    const threadId = this.#openForum.openThread?.thread.id;
-    if (threadId === undefined || !this.#openForum.askPage(pageNumber)) return;
-    const start = pageNumber * FORUM_PAGE_SIZE;
-    this.#send(encodeRequestForumMessages({ groupId: this.#groupId, threadId, start, count: FORUM_PAGE_SIZE }));
   };
 
   readonly startThread = (title: string, text: string): void => {
@@ -122,29 +123,42 @@ export class ForumCommands {
     );
   };
 
-  readonly markRead = (forums: readonly ListedForum[]): void => {
-    for (const { groupId, lastMessageId } of forums) this.#markRead(groupId, lastMessageId, true);
+  readonly markListRead = (): void => {
+    for (const { groupId, lastMessageId, unreadCount } of this.#forums.page?.forums ?? []) {
+      if (unreadCount > 0) this.#markRead(groupId, lastMessageId, true);
+    }
     this.countUnread();
-    if (this.#openForum.groupId === undefined) this.requestList('own', this.#forums.page?.pageNumber ?? 0);
-    else this.requestThreads(this.#openForum.threadPage?.pageNumber ?? 0);
+    this.close();
+  };
+
+  readonly markForumRead = (): void => {
+    const { forum, lastReadId } = this.#openForum;
+    if (forum) this.#markRead(forum.groupId, Math.max(forum.lastMessageId, lastReadId), true);
+    this.countUnread();
+    const { page } = this.#forums;
+    if (page) this.browse(page.list, page.pageNumber);
+    else this.close();
   };
 
   follow(packet: IncomingPacket): void {
-    if (packet.kind === 'forumReplySent' || packet.kind === 'forumThreadStarted') this.#recount(packet.groupId);
-    if (packet.kind === 'forumMessagesListed') this.#see(packet.groupId, packet.messages.at(-1)?.id ?? 0);
-    if (packet.kind === 'forumReplySent') this.#see(packet.groupId, packet.message.id);
-    if (packet.kind === 'forumThreadStarted') this.#see(packet.groupId, packet.thread.lastMessageId);
+    if (packet.kind === 'forumReplySent' && packet.threadId === this.#openForum.openThread?.thread.id) {
+      this.requestMessages(Math.floor(packet.message.position / FORUM_PAGE_SIZE));
+    }
+    if (packet.kind === 'forumThreadStarted' && packet.groupId === this.#openForum.groupId) {
+      const { id, lastMessageId, messageCount } = packet.thread;
+      this.#openForum.markRead(id, messageCount, lastMessageId);
+      this.#openForum.leaveThread();
+      this.requestThreads(0);
+    }
   }
 
-  #recount(groupId: number): void {
-    if (groupId === this.#openForum.groupId) this.#send(encodeRequestForum({ groupId }));
-  }
-
-  #see(groupId: number, messageId: number): void {
-    const { forum } = this.#openForum;
-    if (forum?.groupId !== groupId || messageId <= forum.lastMessageId - forum.unreadCount) return;
-    this.#markRead(groupId, messageId, false);
-    this.countUnread();
+  #choose(groupId: number | undefined): void {
+    const { forum, lastReadId } = this.#openForum;
+    if (forum && lastReadId > forum.lastMessageId - forum.unreadCount) {
+      this.#markRead(forum.groupId, lastReadId, false);
+      this.countUnread();
+    }
+    this.#openForum.choose(groupId);
   }
 
   #markRead(groupId: number, messageId: number, isWholeForum: boolean): void {

@@ -48,6 +48,13 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'wiredfurni.error.title' },
     text: { key: 'wiredcontracts.error.invalid_rules' },
   }),
+  forumClosed: ({ refusal }) => ({
+    title: { key: 'notification.forums.error.access_denied.title' },
+    text: {
+      key: `groupforum.view.error.${refusal}`,
+      values: { operation: { key: 'groupforum.view.error.operation_read' } },
+    },
+  }),
   friendMeeting: ({ isFound }) =>
     isFound
       ? { title: { key: 'friendbar.find.success.title' }, text: { key: 'friendbar.find.success.text' } }

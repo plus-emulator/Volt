@@ -26,6 +26,7 @@ export const RadioField = <Value extends string | number>(props: RadioFieldProps
                 type="radio"
                 name={name}
                 aria-label={option().title}
+                disabled={option().isDisabled}
                 checked={props.value === option().value}
                 onChange={() => props.onChange(option().value)}
               />

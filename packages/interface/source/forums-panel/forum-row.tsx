@@ -1,44 +1,41 @@
 import type { ListedForum } from '@volt/world';
-import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import { readPlainText } from '../read-plain-text.ts';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { describeAge } from './describe-age.ts';
-import styles from './forum-row.module.css';
-import { MessageCount } from './message-count.tsx';
+import { MessageCounts } from './message-counts.tsx';
+import styles from './row-list.module.css';
 
 interface ForumRowProps {
   readonly forum: ListedForum;
-  readonly groups: GroupControls;
+  readonly onOpen: () => void;
+  readonly onOpenProfile: (accountId: number) => void;
 }
-
-const describeForum = (readText: TextReader, forum: ListedForum): string => {
-  if (forum.messageCount === 0) return 'No messages yet';
-  if (forum.lastAuthorName === '') return '';
-  const details = readText('groupforum.view.forum_details', {
-    rating: forum.score,
-    last_author_name: forum.lastAuthorName,
-    update_time: describeAge(readText, forum.lastMessageAt),
-  });
-  return readPlainText(details);
-};
 
 export const ForumRow = (props: ForumRowProps) => {
   const readText = useWindowTexts();
   return (
-    <li class={styles['item']}>
-      <button
-        class={styles['row']}
-        type="button"
-        onClick={() => props.groups.forums.commands.open(props.forum.groupId)}
-      >
+    <li class={[styles['row'], styles['forum']]} data-unread={props.forum.unreadCount > 0 ? '' : undefined}>
+      <span class={styles['badge']}>
         <GroupBadgeImage code={props.forum.badge} />
-        <span class={styles['words']}>
-          <b class={styles['title']}>{props.forum.name}</b>
-          <span class={styles['note']}>{describeForum(readText, props.forum)}</span>
-        </span>
-        <MessageCount messageCount={props.forum.messageCount} unreadCount={props.forum.unreadCount} />
-      </button>
+      </span>
+      <div class={styles['words']}>
+        <button class={styles['open']} type="button" onClick={() => props.onOpen()}>
+          {props.forum.name}
+        </button>
+        <p class={styles['details']}>
+          <StyledText
+            name="groupforum.view.forum_details"
+            values={{
+              rating: props.forum.score,
+              last_author_name: props.forum.lastAuthorName,
+              update_time: describeAge(readText, props.forum.lastMessageAt),
+            }}
+            onFollow={() => props.onOpenProfile(props.forum.lastAuthorId)}
+          />
+        </p>
+      </div>
+      <MessageCounts messageCount={props.forum.messageCount} unreadCount={props.forum.unreadCount} />
     </li>
   );
 };

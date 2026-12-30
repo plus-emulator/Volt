@@ -1,36 +1,49 @@
-import type { Forums } from '@volt/world';
-import { onCleanup } from 'solid-js';
-import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
-import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
-import type { TextReader } from '../window-texts.tsx';
+import type { Forums, ForumThread } from '@volt/world';
+import { createEffect, createSignal } from 'solid-js';
+import { createConfirmation } from '../create-confirmation.ts';
+import { createCountdown } from '../create-countdown.ts';
+import { followSource } from '../follow-source.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 const SILENCE_NOTICE = 'The hotel did not accept this message.';
+const SHORTEST_TEXT = 11;
 
-export interface Writing extends Pick<Confirmation, 'notice' | 'stage'> {
-  readonly send: (sendMessage: () => void) => void;
+interface WritingOptions {
+  readonly forums: Forums;
+  readonly thread: () => ForumThread | undefined;
+  readonly text: () => string;
+  readonly onSend: (title: string) => void;
+  readonly onSent: () => void;
 }
 
-export const createWriting = (forums: Forums, readText: TextReader, onSent: () => void): Writing => {
-  const { ask, notice, send, settle, stage } = createConfirmation(SILENCE_NOTICE);
-  const measurePause = (): number => Math.ceil((forums.nextPostAt - Date.now()) / MILLISECONDS_PER_SECOND);
-  const describePause = (pause: number): string =>
-    readText('groupforum.compose.post_cooldown', {
-      time_remaining: readText('friendlytime.seconds', { amount: pause }),
-    });
-  onCleanup(
-    forums.subscribe(() => {
-      if (stage() !== 'waiting' || measurePause() <= 0) return;
-      settle('');
-      onSent();
-    }),
-  );
+export const createWriting = (options: WritingOptions) => {
+  const readText = useWindowTexts();
+  const { notice, send, settle, stage } = createConfirmation(SILENCE_NOTICE);
+  const [title, setTitle] = createSignal('');
+  const nextPostAt = followSource(options.forums, (forums) => forums.nextPostAt);
+  const pause = createCountdown(() => nextPostAt() - Date.now() + performance.now());
+  const isSending = () => stage() === 'waiting';
+  const findProblem = (): string => {
+    if (!options.thread() && title().trim().length < SHORTEST_TEXT) {
+      return readText('groupforum.compose.subject_too_short');
+    }
+    if (options.text().trim().length < SHORTEST_TEXT) return readText('groupforum.compose.message_too_short');
+    if (pause() === 0) return '';
+    const time = readText('friendlytime.seconds', { amount: pause() });
+    return readText('groupforum.compose.post_cooldown', { time_remaining: time });
+  };
+
+  createEffect(nextPostAt, () => {
+    if (!isSending()) return;
+    settle('');
+    options.onSent();
+  });
   return {
-    notice,
-    stage,
-    send: (sendMessage) => {
-      const pause = measurePause();
-      if (pause > 0) ask(describePause(pause));
-      else send(sendMessage);
-    },
+    title,
+    setTitle,
+    isSending,
+    canSend: () => !isSending() && findProblem() === '',
+    status: () => (isSending() ? readText('groupforum.compose.posting') : findProblem() || notice()),
+    send: () => send(() => options.onSend(title().trim())),
   };
 };

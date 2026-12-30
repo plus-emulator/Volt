@@ -1,18 +1,21 @@
-import type { Forum, ForumMessage, ForumThread, ForumThreadPage } from './forum.ts';
+import type { Forum, ForumMessage, ForumMessagePage, ForumThread, ForumThreadPage } from './forum.ts';
 import { Subscribable } from './subscribable.ts';
 
 export interface OpenThread {
   readonly thread: ForumThread;
   readonly firstUnreadPosition: number;
-  readonly messages: ReadonlyMap<number, ForumMessage>;
+  readonly page: ForumMessagePage | undefined;
 }
+
+const countRead = ({ messageCount, unreadCount }: ForumThread): number => messageCount - unreadCount;
 
 export class OpenForum extends Subscribable {
   #groupId: number | undefined;
   #forum: Forum | undefined;
   #threadPage: ForumThreadPage | undefined;
   #openThread: OpenThread | undefined;
-  readonly #askedPages = new Set<number>();
+  #lastReadId = 0;
+  readonly #readCounts = new Map<number, number>();
 
   get groupId(): number | undefined {
     return this.#groupId;
@@ -30,11 +33,18 @@ export class OpenForum extends Subscribable {
     return this.#openThread;
   }
 
+  get lastReadId(): number {
+    return this.#lastReadId;
+  }
+
   choose(groupId: number | undefined): void {
     this.#groupId = groupId;
     this.#forum = undefined;
     this.#threadPage = undefined;
-    this.#showThread(undefined);
+    this.#openThread = undefined;
+    this.#lastReadId = 0;
+    this.#readCounts.clear();
+    this.announce();
   }
 
   describe(forum: Forum): void {
@@ -43,52 +53,59 @@ export class OpenForum extends Subscribable {
     this.announce();
   }
 
-  listThreads(groupId: number, threadPage: ForumThreadPage): void {
+  listThreads(groupId: number, { pageNumber, threads }: ForumThreadPage): void {
     if (groupId !== this.#groupId) return;
-    this.#threadPage = threadPage;
+    this.#threadPage = { pageNumber, threads: threads.map(this.#countUnread) };
     this.announce();
   }
 
-  readonly enterThread = (thread: ForumThread): void => {
-    this.#askedPages.clear();
-    this.#showThread({ thread, firstUnreadPosition: thread.messageCount - thread.unreadCount, messages: new Map() });
-  };
+  enterThread(thread: ForumThread): void {
+    this.#openThread = { thread, firstUnreadPosition: countRead(thread), page: undefined };
+    this.announce();
+  }
 
-  readonly leaveThread = (): void => this.#showThread(undefined);
-
-  changeThread(groupId: number, changed: ForumThread): void {
-    if (groupId !== this.#groupId) return;
-    if (this.#openThread?.thread.id === changed.id) this.#openThread = { ...this.#openThread, thread: changed };
+  leaveThread(): void {
+    this.#openThread = undefined;
     if (this.#threadPage) {
-      const threads = this.#threadPage.threads.map((thread) => (thread.id === changed.id ? changed : thread));
-      this.#threadPage = { ...this.#threadPage, threads };
+      this.#threadPage = { ...this.#threadPage, threads: this.#threadPage.threads.map(this.#countUnread) };
     }
     this.announce();
   }
 
-  askPage(pageNumber: number): boolean {
-    const isNew = !this.#askedPages.has(pageNumber);
-    this.#askedPages.add(pageNumber);
-    return isNew;
-  }
-
-  addMessages(threadId: number, messages: readonly ForumMessage[]): void {
-    const open = this.#openThread;
-    if (open?.thread.id !== threadId) return;
-    const added = messages.map((message) => [message.position, message] as const);
-    this.#showThread({ ...open, messages: new Map([...open.messages, ...added]) });
-  }
-
-  addReply(threadId: number, reply: ForumMessage): void {
-    const open = this.#openThread;
-    if (open?.thread.id !== threadId) return;
-    this.#askedPages.clear();
-    this.#openThread = { ...open, thread: { ...open.thread, messageCount: reply.position + 1 } };
-    this.addMessages(threadId, [reply]);
-  }
-
-  #showThread(openThread: OpenThread | undefined): void {
-    this.#openThread = openThread;
+  changeThread(groupId: number, changed: ForumThread): void {
+    if (groupId !== this.#groupId || !this.#threadPage) return;
+    const threads = this.#threadPage.threads.map((thread) =>
+      thread.id === changed.id ? this.#countUnread(changed) : thread,
+    );
+    this.#threadPage = { ...this.#threadPage, threads };
     this.announce();
   }
+
+  showMessages(threadId: number, page: ForumMessagePage): void {
+    const open = this.#openThread;
+    const last = page.messages.at(-1);
+    if (open?.thread.id !== threadId || !last) return;
+    const thread = { ...open.thread, messageCount: Math.max(open.thread.messageCount, last.position + 1) };
+    this.#openThread = { thread, page, firstUnreadPosition: this.#readCounts.get(threadId) ?? countRead(open.thread) };
+    this.markRead(threadId, last.position + 1, last.id);
+    this.announce();
+  }
+
+  changeMessage(threadId: number, changed: ForumMessage): void {
+    const open = this.#openThread;
+    if (open?.thread.id !== threadId || !open.page) return;
+    const messages = open.page.messages.map((message) => (message.id === changed.id ? changed : message));
+    this.#openThread = { ...open, page: { ...open.page, messages } };
+    this.announce();
+  }
+
+  markRead(threadId: number, messageCount: number, messageId: number): void {
+    this.#readCounts.set(threadId, Math.max(this.#readCounts.get(threadId) ?? 0, messageCount));
+    this.#lastReadId = Math.max(this.#lastReadId, messageId);
+  }
+
+  readonly #countUnread = (thread: ForumThread): ForumThread => {
+    const readCount = this.#readCounts.get(thread.id);
+    return readCount === undefined ? thread : { ...thread, unreadCount: Math.max(0, thread.messageCount - readCount) };
+  };
 }

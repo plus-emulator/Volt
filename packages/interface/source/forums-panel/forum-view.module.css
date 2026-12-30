@@ -1,0 +1,112 @@
+@layer components {
+  .heading {
+    --forum-heading: #a6a6a2;
+
+    flex: none;
+    box-sizing: border-box;
+    block-size: 1.6875rem;
+    margin: 0;
+    padding: 0.25rem 0.4375rem 0;
+    color: var(--forum-heading);
+    font-size: 1rem;
+    line-height: 1.125rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .list {
+    flex: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    box-sizing: border-box;
+    min-block-size: 0;
+    margin-inline: 0.3125rem;
+    padding: 0.1875rem;
+    border: 0 solid;
+    border-image: var(--art-forum-list);
+    image-rendering: pixelated;
+  }
+
+  .footer {
+    flex: none;
+    position: relative;
+    display: flex;
+    align-items: start;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    block-size: 4.8125rem;
+    padding: 0.8125rem 0.5rem 0 0.9375rem;
+  }
+
+  .command {
+    font-size: 0.75rem;
+
+    & button {
+      min-inline-size: 5.9375rem;
+      padding-inline: 0.4375rem;
+      block-size: 1.875rem;
+    }
+  }
+
+  .write {
+    margin-inline-start: auto;
+  }
+
+  .pages {
+    margin-inline-start: auto;
+  }
+
+  .write + .pages {
+    margin-inline-start: 0;
+  }
+
+  .status {
+    position: absolute;
+    inset-block-start: 3.75rem;
+    inset-inline-end: 4.125rem;
+    inline-size: 18.75rem;
+    font-size: 0.6875rem;
+    text-align: center;
+
+    & button {
+      min-block-size: 0;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .footer {
+      flex-wrap: wrap;
+      block-size: auto;
+      padding: 0.5rem;
+    }
+
+    .command {
+      flex: 1;
+
+      & button {
+        inline-size: 100%;
+        block-size: var(--size-control);
+      }
+    }
+
+    .pages {
+      inline-size: 100%;
+    }
+
+    .status {
+      position: static;
+      inline-size: 100%;
+      font-size: 0.8125rem;
+
+      & button {
+        min-inline-size: var(--size-control);
+        min-block-size: var(--size-control);
+      }
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+}

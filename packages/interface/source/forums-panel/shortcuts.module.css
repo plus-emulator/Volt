@@ -1,0 +1,39 @@
+@layer components {
+  .shortcuts {
+    --shortcut-link: #1b79ab;
+
+    flex: none;
+    display: flex;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    block-size: 1.5625rem;
+    padding: 0.3125rem 0 0 0.4375rem;
+    background: var(--color-field-hovered);
+    font-size: 0.6875rem;
+    line-height: 0.75rem;
+    white-space: nowrap;
+
+    & > b {
+      margin-inline-end: -0.125rem;
+    }
+
+    & button {
+      min-block-size: 0;
+      color: var(--shortcut-link);
+    }
+
+    @media (pointer: coarse) {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 1rem;
+      block-size: auto;
+      padding-block-start: 0;
+      font-size: 0.8125rem;
+
+      & button {
+        min-inline-size: var(--size-control);
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+}

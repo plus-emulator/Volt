@@ -1,4 +1,5 @@
 import { isAlert, isBlockingAlert, isNotice, isReward } from './announcement-kinds.ts';
+import type { ForumRefusal } from './forum.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
@@ -54,6 +55,7 @@ export type Announcement =
       readonly reason: number;
       readonly playerName?: string;
     }
+  | { readonly kind: 'forumClosed'; readonly refusal: ForumRefusal }
   | { readonly kind: 'tradeCancelled' }
   | { readonly kind: 'tradeCompleted' }
   | { readonly kind: 'questExpired' }

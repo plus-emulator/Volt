@@ -1,0 +1,36 @@
+@layer components {
+  .pages {
+    --page-text: #949491;
+    --art-thick-button-off: var(--art-forum-page-button-off);
+
+    display: grid;
+    grid-template-columns: 1.5625rem 1.5625rem 2.8125rem 1.5625rem 1.5625rem;
+    column-gap: 0.3125rem;
+    font-size: 0.75rem;
+
+    & button {
+      block-size: 1.875rem;
+      padding: 0.125rem 0 0;
+
+      &:disabled {
+        -webkit-text-fill-color: currentcolor;
+      }
+    }
+
+    @media (pointer: coarse) {
+      grid-template-columns: repeat(2, var(--size-control)) 1fr repeat(2, var(--size-control));
+
+      & button {
+        block-size: var(--size-control);
+      }
+    }
+  }
+
+  .text {
+    padding-block-start: 0.4375rem;
+    line-height: 0.8125rem;
+    color: var(--page-text);
+    text-align: center;
+    white-space: nowrap;
+  }
+}

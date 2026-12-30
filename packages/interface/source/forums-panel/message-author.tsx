@@ -1,12 +1,12 @@
 import type { ForumMessage } from '@volt/world';
 import { Loading } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import type { ForumsPanelProps } from './forums-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './message-row.module.css';
 
-interface MessageAuthorProps extends Pick<ForumsPanelProps, 'onOpenProfile'> {
+interface MessageAuthorProps {
   readonly message: ForumMessage;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const MessageAuthor = (props: MessageAuthorProps) => {
@@ -14,7 +14,7 @@ export const MessageAuthor = (props: MessageAuthorProps) => {
   return (
     <button class={styles['author']} type="button" onClick={() => props.onOpenProfile(props.message.authorId)}>
       <b class={styles['name']}>{props.message.authorName}</b>
-      <span>
+      <span class={styles['count']}>
         {props.message.authorMessageCount} {readText('messageboard.messages')}
       </span>
       <span class={styles['figure']}>
