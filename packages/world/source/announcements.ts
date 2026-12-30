@@ -1,4 +1,4 @@
-import { isAlert, isNotice } from './announcement-kinds.ts';
+import { isAlert, isBlockingAlert, isNotice, isReward } from './announcement-kinds.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
@@ -69,7 +69,6 @@ export type Announcement =
   | { readonly kind: 'progress'; readonly news: ProgressNews };
 
 const MOST_WAITING = 30;
-const NEXT_AFTER_OPEN_ALERT = 1;
 
 const hasSameContent = (first: Announcement, second: Announcement): boolean => {
   const content = new Map<string, unknown>(Object.entries(second));
@@ -78,8 +77,9 @@ const hasSameContent = (first: Announcement, second: Announcement): boolean => {
 };
 
 const dropOldest = (waiting: readonly Announcement[]): readonly Announcement[] => {
-  const oldestNotice = waiting.findIndex(isNotice);
-  return waiting.toSpliced(oldestNotice === -1 ? NEXT_AFTER_OPEN_ALERT : oldestNotice, 1);
+  const [, nextAlert] = waiting.filter(isBlockingAlert);
+  const dropped = waiting.find(isNotice) ?? nextAlert ?? waiting[0];
+  return waiting.filter((announcement) => announcement !== dropped);
 };
 
 export class Announcements extends Subscribable {
@@ -92,7 +92,8 @@ export class Announcements extends Subscribable {
   add(announcement: Announcement): void {
     const isWaiting = isAlert(announcement) && this.#shown.some((shown) => hasSameContent(shown, announcement));
     if (isWaiting) return;
-    const kept = this.#shown.length < MOST_WAITING ? this.#shown : dropOldest(this.#shown);
+    const others = isReward(announcement) ? this.#shown.filter((shown) => !isReward(shown)) : this.#shown;
+    const kept = others.length < MOST_WAITING ? others : dropOldest(others);
     this.#replace([...kept, announcement]);
   }
 

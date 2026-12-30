@@ -18,6 +18,22 @@ const ROOM_IN_MAINTENANCE = 4013;
 const REWARDED = 6;
 const BADGE_REWARDED = 7;
 
+const describeReward = (result: number | undefined): AlertDescription => {
+  if (result === REWARDED) {
+    return { title: { key: 'wiredfurni.rewardsuccess.title' }, text: { key: 'wiredfurni.rewardsuccess.body' } };
+  }
+  if (result === BADGE_REWARDED) {
+    return { title: { key: 'wiredfurni.badgereceived.title' }, text: { key: 'wiredfurni.badgereceived.body' } };
+  }
+  return {
+    title: { key: 'wiredfurni.rewardfailed.title' },
+    text:
+      result === undefined
+        ? 'There is no reward for you here.'
+        : nameReason(`wiredfurni.rewardfailed.reason.${result}`),
+  };
+};
+
 const ALERT_DESCRIBERS: AlertDescribers = {
   closing: ({ closedMinutes, minutes }) => ({
     look: 'summarised',
@@ -59,21 +75,7 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'inventory.trading.notification.title' },
     text: { key: 'inventory.trading.info.closed' },
   }),
-  wiredReward: ({ result }) => {
-    if (result === REWARDED) {
-      return { title: { key: 'wiredfurni.rewardsuccess.title' }, text: { key: 'wiredfurni.rewardsuccess.body' } };
-    }
-    if (result === BADGE_REWARDED) {
-      return { title: { key: 'wiredfurni.badgereceived.title' }, text: { key: 'wiredfurni.badgereceived.body' } };
-    }
-    return {
-      title: { key: 'wiredfurni.rewardfailed.title' },
-      text:
-        result === undefined
-          ? 'There is no reward for you here.'
-          : nameReason(`wiredfurni.rewardfailed.reason.${result}`),
-    };
-  },
+  wiredReward: ({ result }) => ({ ...describeReward(result), canPlayOn: true }),
 };
 
 export const describeAlert = <Kind extends keyof ContentByKind>(

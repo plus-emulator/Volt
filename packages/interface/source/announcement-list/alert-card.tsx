@@ -15,6 +15,7 @@ export interface AlertDescription {
   readonly link?: { readonly url: string; readonly title: Wording } | undefined;
   readonly imageUrl?: string | undefined;
   readonly isCritical?: boolean;
+  readonly canPlayOn?: boolean;
 }
 
 export interface AlertCardProps {
@@ -29,6 +30,7 @@ export const AlertCard = (props: AlertCardProps) => {
     <ModalCard
       look={props.description.look && 'alert'}
       hasPicture={props.description.look === 'staff'}
+      canPlayOn={props.description.canPlayOn}
       title={write(props.description.title)}
       text={props.description.summary ? undefined : write(props.description.text)}
       field={() => (

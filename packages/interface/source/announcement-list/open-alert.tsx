@@ -19,8 +19,8 @@ export const OpenAlert = (props: OpenAlertProps) => {
   const description = createMemo(() => describeAlert(props.alert.kind, props.alert, props.controls));
   return (
     <Loading>
-      <Show when={description()} keyed>
-        {(shown) => <Card links={props.controls.links} description={shown} onClose={props.onClose} />}
+      <Show when={description()}>
+        {(shown) => <Card links={props.controls.links} description={shown()} onClose={props.onClose} />}
       </Show>
     </Loading>
   );

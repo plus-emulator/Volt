@@ -21,6 +21,13 @@
       background: none;
     }
 
+    &:not(:modal) {
+      position: fixed;
+      inset: 0;
+      block-size: fit-content;
+      margin: auto;
+    }
+
     & > header {
       order: -1;
       margin-inline: 0.125rem;

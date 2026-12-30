@@ -1,8 +1,9 @@
-import { createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
+import { createSignal, type Element as SolidElement, onSettled, Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createShift } from '../panel/create-shift.ts';
 import frameStyles from '../panel/frame.module.css';
 import { followFrame, type Frame } from '../panel/frames.ts';
+import { claimHighestLayer, raiseLayer } from '../panel/layers.ts';
 import { PanelHeader } from '../panel/panel-header.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -18,6 +19,7 @@ interface ModalCardProps {
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
+  readonly canPlayOn?: boolean | undefined;
   readonly onClose: () => void;
 }
 
@@ -27,18 +29,26 @@ export const ModalCard = (props: ModalCardProps) => {
   const frame = followFrame(() => props.frame);
   loadPanelArt('alert');
   const close = (): void => card()?.close();
-  onSettled(() => card()?.showModal());
+  const canPlayOn = untrack(() => props.canPlayOn ?? false);
+  const [layer, setLayer] = createSignal(claimHighestLayer());
+  onSettled(() => {
+    if (!canPlayOn) card()?.showModal();
+  });
   return (
     <dialog
       ref={setCard}
+      open={canPlayOn}
       class={[frameStyles['frame'], styles['card']]}
       aria-label={props.title}
       data-look={props.look}
       data-frame={frame()?.shape}
       data-locked={props.isLocked ? '' : undefined}
-      style={frame()?.style}
+      style={{ ...frame()?.style, 'z-index': layer() }}
+      onPointerDown={() => setLayer(raiseLayer)}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && props.isLocked) event.preventDefault();
+        if (event.key !== 'Escape') return;
+        if (props.isLocked) event.preventDefault();
+        else if (canPlayOn) close();
       }}
       onCancel={(event) => {
         if (props.isLocked) event.preventDefault();
