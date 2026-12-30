@@ -4,7 +4,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.75rem;
-    padding-block-start: 0.5rem;
+    min-block-size: 2.75rem;
+    margin-block-start: -0.125rem;
+    padding-block-start: 0.75rem;
+    box-sizing: border-box;
+    align-content: start;
     border-block-start: 0.0625rem solid var(--color-well-edge);
   }
 }

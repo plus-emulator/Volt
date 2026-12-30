@@ -3,8 +3,9 @@
     display: flex;
     flex: none;
     align-items: start;
-    gap: 0.875rem;
-    padding: 0.625rem 0.75rem;
+    box-sizing: border-box;
+    min-block-size: 6.6875rem;
+    padding: 0.5rem 0.5rem 0 0.625rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
     background-image: var(--icon-group-page-pattern);
@@ -13,6 +14,8 @@
 
   .badge {
     zoom: 2;
+    margin-inline-end: 0.4375rem;
+    padding: 0.125rem;
     image-rendering: pixelated;
   }
 
@@ -21,11 +24,14 @@
     flex: 1;
     gap: 0.25rem;
     min-inline-size: 0;
+    margin-block-start: 0.1875rem;
+    margin-inline-end: 0.125rem;
     overflow-wrap: anywhere;
   }
 
   .name {
     color: var(--color-text-on-dark);
     font-size: 1.25rem;
+    line-height: 1.625rem;
   }
 }

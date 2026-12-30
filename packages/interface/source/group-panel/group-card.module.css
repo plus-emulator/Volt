@@ -3,11 +3,11 @@
     position: relative;
     display: grid;
     grid-template-columns: 1.25rem minmax(0, 1fr);
-    align-content: center;
+    align-content: start;
     align-items: center;
-    gap: 0.125rem 0.5rem;
+    gap: 0 0.5rem;
     min-block-size: 3rem;
-    padding: 0.25rem 1.75rem 0.25rem 0.75rem;
+    padding: 0.4375rem 1.75rem 0.4375rem 0.75rem;
     border-radius: var(--radius-field);
     background: var(--color-field);
     color: var(--color-text-on-field);
@@ -26,6 +26,11 @@
       grid-row: span 2;
     }
 
+    & > b {
+      font-size: 0.8125rem;
+      line-height: 1.125rem;
+    }
+
     &:hover {
       background: var(--color-field-hovered);
     }
@@ -33,6 +38,8 @@
 
   .note {
     grid-column: 2;
+    font-size: 0.6875rem;
+    line-height: 1rem;
     color: var(--color-placeholder);
   }
 }

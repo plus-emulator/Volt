@@ -8,12 +8,13 @@
   .body {
     display: grid;
     gap: 0.875rem;
-    padding: 1rem;
+    padding: 1.0625rem 1rem 0;
     overflow-y: auto;
   }
 
   .description {
     margin: 0;
+    font-size: 0.8125rem;
     overflow-wrap: anywhere;
     white-space: pre-line;
   }
