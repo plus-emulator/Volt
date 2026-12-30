@@ -16,8 +16,7 @@
 
   .report {
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    row-gap: 0;
+    align-content: start;
     padding: 0.375rem 0.4375rem 0 0.5625rem;
   }
 
@@ -40,8 +39,8 @@
 
   .suspects {
     display: grid;
-    min-block-size: 0;
     inline-size: 16.875rem;
+    block-size: 21.0625rem;
   }
 
   .suspect {
