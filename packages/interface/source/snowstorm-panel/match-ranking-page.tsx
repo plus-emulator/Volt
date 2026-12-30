@@ -2,7 +2,6 @@ import { type MatchRanking, type MatchRankingScope, RANKING_PAGE_SIZE } from '@v
 import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
@@ -15,7 +14,6 @@ import { WeekTurner } from './week-turner.tsx';
 
 interface MatchRankingPageProps {
   readonly controls: SnowstormControls;
-  readonly onReturn: () => void;
 }
 
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 46 : 40;
@@ -93,7 +91,6 @@ export const MatchRankingPage = (props: MatchRankingPageProps) => {
           </>
         )}
       </Show>
-      <PushButton onPress={props.onReturn}>{readText('snowwar.instructions.back')}</PushButton>
     </>
   );
 };

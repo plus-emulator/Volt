@@ -1,4 +1,4 @@
-import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -21,9 +21,14 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
   loadPanelArt('snowstorm');
   const [pageName, setPageName] = createSignal<SnowstormPageName>('start');
+  const [isRankingOpen, setIsRankingOpen] = createSignal(false);
   const lobby = followSource(snowstorm, (source) => source.lobby);
   const showStart = (): void => {
     setPageName('start');
+  };
+  const openPage = (name: SnowstormPageName): void => {
+    if (name === 'ranking') setIsRankingOpen(true);
+    else setPageName(name);
   };
   const close = (): void => {
     if (lobby()) commands.leave();
@@ -31,24 +36,31 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
   };
   onSettled(() => commands.request());
   return (
-    <Panel title="SnowStorm" rules={SNOWSTORM_RULES} onClose={close}>
-      <div class={styles['snowstorm']}>
-        <Show
-          when={lobby()}
-          fallback={
-            <Switch fallback={<StartPage controls={props.controls} onOpenPage={setPageName} />}>
-              <Match when={pageName() === 'lessons'}>
+    <>
+      <Panel title="SnowStorm" rules={SNOWSTORM_RULES} onClose={close}>
+        <div class={styles['snowstorm']}>
+          <Show
+            when={lobby()}
+            fallback={
+              <Show
+                when={pageName() === 'lessons'}
+                fallback={<StartPage controls={props.controls} onOpenPage={openPage} />}
+              >
                 <LessonPage onReturn={showStart} />
-              </Match>
-              <Match when={pageName() === 'ranking'}>
-                <MatchRankingPage controls={props.controls} onReturn={showStart} />
-              </Match>
-            </Switch>
-          }
-        >
-          {(opened) => <LobbyPage lobby={opened()} controls={props.controls} />}
-        </Show>
-      </div>
-    </Panel>
+              </Show>
+            }
+          >
+            {(opened) => <LobbyPage lobby={opened()} controls={props.controls} />}
+          </Show>
+        </div>
+      </Panel>
+      <Show when={isRankingOpen()}>
+        <Panel title="Leaderboard" onClose={() => setIsRankingOpen(false)}>
+          <div class={styles['ranking']}>
+            <MatchRankingPage controls={props.controls} />
+          </div>
+        </Panel>
+      </Show>
+    </>
   );
 };
