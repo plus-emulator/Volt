@@ -4,6 +4,7 @@
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./source/index.ts",
     "./marks": "./source/marks/index.ts",
