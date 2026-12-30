@@ -1,7 +1,8 @@
-import type { PastSpeech, Player, RoomEntry } from '@volt/world';
+import type { PastSpeech, Player } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { describeMoment } from '../describe-moment.ts';
 import { followSource } from '../follow-source.ts';
+import { asSpeech, findMoment, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
@@ -15,12 +16,6 @@ interface PastChatProps {
 }
 
 const ROW_HEIGHT = 48;
-
-type PastLine = PastSpeech | RoomEntry;
-
-const asSpeech = (line: PastLine): PastSpeech | undefined => ('speaker' in line ? line : undefined);
-
-const findMoment = (line: PastLine): number => ('spokenAt' in line ? line.spokenAt : line.enteredAt);
 
 const PastRoom = (props: { readonly entry: PastLine }) => (
   <div class={[styles['row'], styles['entered']]}>
@@ -36,8 +31,7 @@ export const PastChat = (props: PastChatProps) => {
   const foundSpeeches = createMemo(() => {
     const wanted = query().trim().toLowerCase();
     const found = speeches().filter(({ speaker, text }) => `${speaker.name}: ${text}`.toLowerCase().includes(wanted));
-    const entries = wanted === '' ? roomEntries() : [];
-    return [...found, ...entries].toSorted((line, other) => findMoment(other) - findMoment(line));
+    return listPastLines(found, wanted === '' ? roomEntries() : []).toReversed();
   });
   const canReport = ({ speaker }: PastSpeech): boolean =>
     speaker.kind === 'player' && speaker.accountId !== props.player.details?.id;

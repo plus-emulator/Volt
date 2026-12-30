@@ -2,8 +2,8 @@ import type { Speech } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
 import { WIDEST_BUBBLES } from '../chat-log/describe-chat-display.ts';
 import type { BubbleBox, BubbleSize } from '../chat-log/stack-bubbles.ts';
-import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { AUDIENCE_COLORS } from './audience-colors.ts';
+import { BubbleWords } from './bubble-words.tsx';
 import styles from './chat-bubble.module.css';
 
 interface ChatBubbleProps {
@@ -12,11 +12,6 @@ interface ChatBubbleProps {
   readonly hasPointer: boolean;
   readonly onMeasure: (size: BubbleSize) => void;
 }
-
-const BOT_BUBBLE_STYLE = 2;
-
-const findBubbleStyle = ({ bubbleStyle, speaker }: Speech): number =>
-  speaker.kind === 'bot' ? BOT_BUBBLE_STYLE : bubbleStyle;
 
 const describePlace = ({ bubbleWidth }: Speech, box: BubbleBox | undefined): Record<string, string> => ({
   '--center': `${box?.center ?? 0}px`,
@@ -40,27 +35,17 @@ export const ChatBubble = (props: ChatBubbleProps) => {
   });
 
   return (
-    <p
+    <BubbleWords
       ref={setBubble}
-      class={[
-        styles['bubble'],
-        styles[props.speech.volume],
-        props.hasPointer && styles['pointing'],
-        props.box && styles['placed'],
-      ]}
-      data-bubble={findBubbleStyle(props.speech)}
+      speech={props.speech}
+      class={[styles['floating'], props.hasPointer && styles['pointing'], props.box && styles['placed']]}
       style={describePlace(props.speech, props.box)}
     >
-      <SpeakerFace speaker={props.speech.speaker} />
       <Show when={AUDIENCE_COLORS[props.speech.audienceNumber]}>
         {(color) => (
           <span class={styles['audience']} title="Only some players see this" style={{ '--audience-color': color() }} />
         )}
       </Show>
-      <Show when={!props.speech.isNameHidden}>
-        <b data-name>{props.speech.speaker.name}: </b>
-      </Show>
-      {props.speech.text}
-    </p>
+    </BubbleWords>
   );
 };

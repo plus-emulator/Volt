@@ -8,9 +8,11 @@ const LONGEST_HISTORY = 1000;
 export interface PastSpeech {
   readonly id: number;
   readonly roomId: number;
-  readonly speaker: Pick<Avatar, 'accountId' | 'kind' | 'name'>;
+  readonly speaker: Pick<Avatar, 'accountId' | 'figure' | 'kind' | 'name'>;
   readonly text: string;
   readonly volume: Speech['volume'];
+  readonly bubbleStyle: number;
+  readonly isNameHidden: boolean;
   readonly spokenAt: number;
 }
 
@@ -46,9 +48,10 @@ export class ChatHistory extends Subscribable {
     return this.#speeches.filter(({ speaker }) => speaker.kind === 'player' && speaker.accountId === accountId);
   }
 
-  #remember({ speaker: { accountId, kind, name }, text, volume }: Speech, roomId: number): void {
+  #remember({ speaker: { accountId, figure, kind, name }, text, volume, bubbleStyle, isNameHidden }: Speech, roomId: number): void {
     this.#lastId += 1;
-    const speech = { id: this.#lastId, roomId, speaker: { accountId, kind, name }, text, volume, spokenAt: Date.now() };
+    const speaker = { accountId, figure, kind, name };
+    const speech = { id: this.#lastId, roomId, speaker, text, volume, bubbleStyle, isNameHidden, spokenAt: Date.now() };
     this.#speeches = [...this.#speeches.slice(1 - LONGEST_HISTORY), speech];
     this.announce();
   }

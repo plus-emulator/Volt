@@ -3,9 +3,7 @@
     --face-width: 1.625rem;
     --face-divider: 0.0625rem solid var(--color-bubble-border);
 
-    position: absolute;
-    inset-block-start: calc(100% + 0.125rem);
-    inset-inline-start: 0;
+    position: relative;
     box-sizing: border-box;
     inline-size: max-content;
     max-inline-size: min(var(--widest-bubble), 100% - 0.5rem);
@@ -19,6 +17,12 @@
     font-size: calc(0.75rem * var(--text-scale));
     line-height: 1.25;
     overflow-wrap: anywhere;
+  }
+
+  .floating {
+    position: absolute;
+    inset-block-start: calc(100% + 0.125rem);
+    inset-inline-start: 0;
     visibility: hidden;
   }
 
