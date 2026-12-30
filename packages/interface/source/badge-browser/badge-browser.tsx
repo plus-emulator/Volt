@@ -3,6 +3,7 @@ import { Loading, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { OwnedBrowser } from '../inventory-panel/owned-browser.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './badge-browser.module.css';
 import { BadgeCommands } from './badge-commands.tsx';
 import { BadgeGrid } from './badge-grid.tsx';
@@ -17,6 +18,7 @@ interface BadgeBrowserProps {
 }
 
 export const BadgeBrowser = (props: BadgeBrowserProps) => {
+  const readText = useWindowTexts();
   const { chosenBadge, chosenCode, describer, owned, query, setChosenCode, setQuery, shownBadges, slots } =
     createBadgeChoice(props);
 
@@ -28,7 +30,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
         details={
           <>
             <div class={styles['worn']}>
-              <strong>Wearing</strong>
+              <strong>{readText('inventory.badges.activebadges')}</strong>
               <WornBadges
                 slots={slots()}
                 chosenCode={chosenCode()}
@@ -54,7 +56,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               newThings={props.newThings}
               describe={describer()}
               locateBadge={props.controls.locateBadge}
-              notice={owned() ? 'No badges found.' : 'Loading your badges…'}
+              notice={owned() ? readText('inventory.search.notfound') : 'Loading your badges…'}
               onSelect={setChosenCode}
               onChoose={(badge) => props.controls.wear(wearBadge(slots(), badge))}
             />

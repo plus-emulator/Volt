@@ -6,6 +6,7 @@ import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { StackCell } from '../inventory-panel/stack-grid.tsx';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './trade-offer.module.css';
 
 const SLOTS = Array.from({ length: 9 }, (_slot, position) => ({
@@ -30,6 +31,7 @@ const CreditCell = (props: Pick<TradeSide, 'credits'>) => (
 );
 
 export const TradeOffer = (props: TradeOfferProps) => {
+  const readText = useWindowTexts();
   const offered = createMemo((): readonly { readonly stack?: FurnitureStack }[] => [
     ...(props.side.credits > 0 ? [{}] : []),
     ...stackFurniture(props.side.furniture).map((stack) => ({ stack })),
@@ -62,8 +64,8 @@ export const TradeOffer = (props: TradeOfferProps) => {
         <span class={styles['lock']}>
           <ArtIcon name={props.isLocked ? 'offer-locked' : 'offer-open'} title={props.isLocked ? 'Accepted' : ''} />
         </span>
-        <span>{props.side.furniture.length} items</span>
-        <span>{props.side.credits} credits</span>
+        <span>{readText('inventory.trading.info.itemcount', { value: props.side.furniture.length })}</span>
+        <span>{readText('inventory.trading.info.creditvalue', { value: props.side.credits })}</span>
       </p>
     </section>
   );

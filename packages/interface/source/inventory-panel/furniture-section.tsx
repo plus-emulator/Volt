@@ -10,6 +10,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { DiscPreview } from '../song-preview/disc-preview.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 
@@ -27,6 +28,7 @@ interface FurnitureSectionProps {
 }
 
 export const FurnitureSection = (props: FurnitureSectionProps) => {
+  const readText = useWindowTexts();
   const place = ({ top }: FurnitureStack): void => {
     if (props.canBuild) props.building.carryFromInventory(top);
   };
@@ -48,10 +50,10 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
               <DiscPreview disc={stack().top} controls={props.music} />
             </Show>
             <PushButton isMainAction={IS_COARSE} isDisabled={!props.canBuild} onPress={() => place(stack())}>
-              Place in room
+              {readText('inventory.furni.placetoroom')}
             </PushButton>
             <Show when={stack().top.canSell}>
-              <PushButton onPress={() => props.onSell(stack())}>Sell in Marketplace</PushButton>
+              <PushButton onPress={() => props.onSell(stack())}>{readText('inventory.marketplace.sell')}</PushButton>
             </Show>
             <TargetButtons buttons={props.buttons} target={stack()} />
           </>

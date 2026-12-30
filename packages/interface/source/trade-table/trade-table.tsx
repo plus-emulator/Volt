@@ -1,6 +1,7 @@
 import type { TradeSide } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { TradeControls } from '../trade-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { OfferBrowser, type OfferSources } from './offer-browser.tsx';
 import { TradeCommands } from './trade-commands.tsx';
 import { TradeOffer } from './trade-offer.tsx';
@@ -19,6 +20,7 @@ interface TradeTableProps extends OfferSources {
 }
 
 export const TradeTable = (props: TradeTableProps) => {
+  const readText = useWindowTexts();
   const describer = createMemo(() => props.building.loadDescriber());
   const isLocked = () => props.isAwaitingConfirmation || props.ownSide.hasAccepted;
   return (
@@ -27,8 +29,8 @@ export const TradeTable = (props: TradeTableProps) => {
       <div class={styles['offers']}>
         <output class={styles['advice']}>{props.advice}</output>
         <TradeOffer
-          traderName="You"
-          verb="are offering"
+          traderName={readText('inventory.trading.you')}
+          verb={readText('inventory.trading.areoffering')}
           side={props.ownSide}
           isLocked={isLocked()}
           describe={describer()}

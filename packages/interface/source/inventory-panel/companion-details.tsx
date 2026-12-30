@@ -4,6 +4,7 @@ import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './companion-details.module.css';
 import { readPetType } from './find-companions.ts';
 
@@ -14,10 +15,12 @@ interface CompanionDetailsProps {
   readonly onPlace: () => void;
 }
 
+const PLACE_TITLES = { pet: 'inventory.pets.placetoroom', bot: 'inventory.bot.placetoroom' } as const;
 const PREVIEW_DIRECTION = 4;
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
 export const CompanionDetails = (props: CompanionDetailsProps) => {
+  const readText = useWindowTexts();
   const { loadFigureImage } = useContext(PainterProvider);
   const petNames = createMemo(() => props.loadPetNames());
   const describe = ({ figure, kind, motto }: OwnedCompanion): string =>
@@ -34,7 +37,7 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
       <span class={styles['text']}>{describe(props.companion)}</span>
       <div class={styles['place']}>
         <PushButton isMainAction={IS_COARSE} isDisabled={!props.canPlace} onPress={props.onPlace}>
-          Place in room
+          {readText(PLACE_TITLES[props.companion.kind])}
         </PushButton>
       </div>
     </section>

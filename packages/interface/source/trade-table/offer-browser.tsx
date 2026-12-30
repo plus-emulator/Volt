@@ -6,6 +6,7 @@ import { NumberInput } from '../number-field/number-input.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './trade-table.module.css';
 
 const MOST_IN_TRADE = 500;
@@ -26,6 +27,7 @@ const findTradable = ({ furniture }: FurnitureStack): readonly OwnedFurniture[] 
   furniture.filter(({ canTrade }) => canTrade);
 
 export const OfferBrowser = (props: OfferBrowserProps) => {
+  const readText = useWindowTexts();
   const [wanted, setWanted] = createSignal(1);
   const offeredIds = createMemo(() => new Set(props.ownSide.furniture.map(({ id }) => id)));
   const canShow = (owned: OwnedFurniture): boolean => !offeredIds().has(owned.id) && (props.canOffer?.(owned) ?? true);
@@ -64,7 +66,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
               </PushButton>
             </div>
             <PushButton isDisabled={!canOfferFrom(stack())} onPress={() => offerFrom(stack(), wanted())}>
-              Offer
+              {readText('inventory.trading.offer')}
             </PushButton>
           </>
         );

@@ -7,6 +7,7 @@ import type {
 } from '../building-controls.ts';
 import type { StackOrder } from './sort-stacks.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 type FurnitureFilter = (furniture: OwnedFurniture, hasTrait?: FurnitureTraitFinder) => boolean;
 
@@ -17,6 +18,13 @@ export interface FurnitureQuery {
   readonly type: string;
   readonly order: StackOrder;
 }
+
+interface KeyedOption<Value> {
+  readonly value: Value;
+  readonly key: WindowTextKey;
+}
+
+export type FurnitureOption<Value> = KeyedOption<Value> | SelectOption<Value>;
 
 interface FurnitureFacts {
   readonly classifier: FurnitureClassifier | undefined;
@@ -87,34 +95,34 @@ const TYPE_FILTERS = {
 } as const satisfies Readonly<Record<string, FurnitureFilter>>;
 
 export const PLACE_OPTIONS = [
-  { value: 'all', title: 'All' },
-  { value: 'floor', title: 'Floor items' },
-  { value: 'wall', title: 'Wall items' },
-  { value: 'decoration', title: 'Room Layout' },
-  { value: 'furnitureType', title: 'Furniture type' },
-  { value: 'clothingType', title: 'Clothing type' },
-  { value: 'design', title: 'Design' },
-  { value: 'environment', title: 'Environment' },
+  { value: 'all', key: 'inventory.furni.filter.main.all' },
+  { value: 'floor', key: 'inventory.furni.filter.main.floor_items' },
+  { value: 'wall', key: 'inventory.furni.filter.main.wall_items' },
+  { value: 'decoration', key: 'inventory.furni.filter.main.room_layout' },
+  { value: 'furnitureType', key: 'inventory.filter.furnitype' },
+  { value: 'clothingType', key: 'inventory.filter.clothingtype' },
+  { value: 'design', key: 'inventory.filter.design' },
+  { value: 'environment', key: 'inventory.filter.environment' },
   { value: 'others', title: 'Other' },
 ] as const;
 
-const ANY_TYPE = { value: 'any', title: 'Any type' } as const;
+const ANY_TYPE = { value: 'any', key: 'inventory.furni.filter.type.any' } as const;
 const USE_OPTIONS = [
-  { value: 'collectibles', title: 'Collectibles' },
-  { value: 'tradable', title: 'Tradable' },
-  { value: 'untradable', title: 'Non-tradable' },
-  { value: 'recyclable', title: 'Recyclable' },
+  { value: 'collectibles', key: 'inventory.furni.filter.type.collectibles' },
+  { value: 'tradable', key: 'inventory.furni.filter.type.tradable' },
+  { value: 'untradable', key: 'inventory.furni.filter.type.non_tradable' },
+  { value: 'recyclable', key: 'inventory.furni.filter.type.recyclable' },
 ] as const;
 const FLOOR_OPTIONS = [
   ANY_TYPE,
-  { value: 'seats', title: 'Sittable' },
-  { value: 'beds', title: 'Layable' },
-  { value: 'rugs', title: 'Tiles/rugs' },
-  { value: 'limited', title: 'Ltd' },
-  { value: 'wired', title: 'Wired' },
-  { value: 'credits', title: 'Credit furni' },
-  { value: 'clothes', title: 'Clothes' },
-  { value: 'petFood', title: 'Pet food' },
+  { value: 'seats', key: 'inventory.furni.filter.type.sittable' },
+  { value: 'beds', key: 'inventory.furni.filter.type.layable' },
+  { value: 'rugs', key: 'inventory.furni.filter.type.tiles_or_rugs' },
+  { value: 'limited', key: 'inventory.furni.filter.type.ltd' },
+  { value: 'wired', key: 'inventory.furni.filter.type.wired' },
+  { value: 'credits', key: 'inventory.furni.filter.type.credit_furni' },
+  { value: 'clothes', key: 'inventory.furni.filter.type.clothes' },
+  { value: 'petFood', key: 'inventory.furni.filter.type.pet_food' },
   ...USE_OPTIONS,
 ] as const;
 
@@ -123,35 +131,35 @@ const TYPE_OPTIONS = {
   floor: FLOOR_OPTIONS,
   wall: [
     ANY_TYPE,
-    { value: 'windows', title: 'Windows' },
-    { value: 'moodLights', title: 'Dimmers' },
-    { value: 'notes', title: 'Stickies' },
-    { value: 'paintings', title: 'Paintings' },
+    { value: 'windows', key: 'inventory.furni.filter.type.windows' },
+    { value: 'moodLights', key: 'inventory.furni.filter.type.dimmers' },
+    { value: 'notes', key: 'inventory.furni.filter.type.stickies' },
+    { value: 'paintings', key: 'inventory.furni.filter.type.paintings' },
     ...USE_OPTIONS,
   ],
   decoration: [
     ANY_TYPE,
-    { value: 'floors', title: 'Floors' },
-    { value: 'wallpapers', title: 'Wallpapers' },
-    { value: 'landscapes', title: 'Landscape' },
+    { value: 'floors', key: 'inventory.furni.filter.type.floors' },
+    { value: 'wallpapers', key: 'inventory.furni.filter.type.wallpapers' },
+    { value: 'landscapes', key: 'inventory.furni.filter.type.landscape' },
   ],
   others: [
     ANY_TYPE,
-    { value: 'sellable', title: 'Sellable' },
+    { value: 'sellable', key: 'inventory.filter.sellable' },
     { value: 'unsellable', title: 'Not sellable' },
-    { value: 'recyclable', title: 'Recyclable' },
+    { value: 'recyclable', key: 'inventory.furni.filter.type.recyclable' },
     { value: 'unrecyclable', title: 'Not recyclable' },
-    { value: 'tradable', title: 'Tradable' },
+    { value: 'tradable', key: 'inventory.furni.filter.type.tradable' },
     { value: 'untradable', title: 'Not tradable' },
-    { value: 'collectibles', title: 'Collectibles' },
+    { value: 'collectibles', key: 'inventory.furni.filter.type.collectibles' },
     { value: 'uncollectible', title: 'No collectibles' },
     { value: 'limited', title: 'Limited editions' },
     { value: 'unlimited', title: 'No limited editions' },
-    { value: 'clothes', title: 'Clothes' },
+    { value: 'clothes', key: 'inventory.furni.filter.type.clothes' },
     { value: 'unclothed', title: 'No clothes' },
   ],
 } as const satisfies Readonly<
-  Record<Exclude<FurniturePlace, FurnitureClass>, readonly SelectOption<keyof typeof TYPE_FILTERS>[]>
+  Record<Exclude<FurniturePlace, FurnitureClass>, readonly FurnitureOption<keyof typeof TYPE_FILTERS>[]>
 >;
 
 export const isClassPlace = (place: FurniturePlace): place is FurnitureClass => !Object.hasOwn(TYPE_OPTIONS, place);
@@ -162,7 +170,7 @@ export const listTypeOptions = (
   place: FurniturePlace,
   furniture: Iterable<OwnedFurniture>,
   classifier: FurnitureClassifier | undefined,
-): readonly SelectOption<string>[] => {
+): readonly FurnitureOption<string>[] => {
   if (!isClassPlace(place)) return TYPE_OPTIONS[place];
   if (!classifier) return [ANY_TYPE];
   const values = new Set(Array.from(furniture, (owned) => classifier.classify(owned, place)));

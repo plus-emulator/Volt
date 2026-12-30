@@ -3,6 +3,7 @@ import { createMemo, lazy, Loading, onCleanup, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { nameOptions } from '../name-options.ts';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -10,6 +11,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { TradeControls } from '../trade-controls.ts';
 import { MinimizedTrade } from '../trade-panel/minimized-trade.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './inventory-panel.module.css';
 import { type InventoryControls, InventorySection } from './inventory-section.tsx';
 
@@ -26,10 +28,10 @@ interface InventoryPanelProps extends InventoryControls {
 }
 
 const SECTIONS = [
-  { value: 'furniture', title: 'Furniture' },
-  { value: 'pet', title: 'Pets' },
-  { value: 'badge', title: 'Badges' },
-  { value: 'bot', title: 'Bots' },
+  { value: 'furniture', title: 'inventory.furni' },
+  { value: 'pet', title: 'inventory.furni.tab.pets' },
+  { value: 'badge', title: 'inventory.badges' },
+  { value: 'bot', title: 'inventory.bots' },
 ] as const;
 
 const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRefitted: true };
@@ -39,6 +41,7 @@ const TRADE_RULES: WindowRules = { ...INVENTORY_RULES, size: [490, 'auto'] };
 const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
 
 export const InventoryPanel = (props: InventoryPanelProps) => {
+  const readText = useWindowTexts();
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
   const sides = followSource(props.trade.trade, findSides);
   const shownSides = () => (section() === 'furniture' ? sides() : undefined);
@@ -49,10 +52,10 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
   });
   return (
     <>
-      <Panel title="Inventory" rules={rules()} onClose={props.onClose}>
+      <Panel title={readText('inventory.title')} rules={rules()} onClose={props.onClose}>
         <div class={styles['inventory']}>
           <fieldset class={styles['tabs']} disabled={isTrading()}>
-            <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
+            <TabBar tabs={nameOptions(SECTIONS, readText)} chosen={section()} onChoose={props.onChooseSection}>
               {(tab) => <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
             </TabBar>
           </fieldset>

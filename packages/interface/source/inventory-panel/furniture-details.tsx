@@ -1,10 +1,10 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
-import { describePlantRarity } from '../describe-plant-rarity.ts';
 import { PlateNumber } from '../furniture-card/limited-plate.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-details.module.css';
 import { StackDetails } from './stack-details.tsx';
 import { StackMarks } from './stack-marks.tsx';
@@ -19,16 +19,15 @@ interface FurnitureDetailsProps {
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
-const describeSeed = (rarity: number): string => `Rarity: ${describePlantRarity(rarity)}`;
-
 const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' | 'stack'>) => {
+  const readText = useWindowTexts();
   const findDescription = createMemo(() => props.loadDescriptions());
   return (
     <>
       {findDescription()(props.stack.top)}
       <Show when={props.stack.top.seedRarity !== undefined}>
         <br />
-        {describeSeed(props.stack.top.seedRarity ?? 0)}
+        {readText('inventory.rarity', { rarity: props.stack.top.seedRarity ?? 0 })}
       </Show>
     </>
   );

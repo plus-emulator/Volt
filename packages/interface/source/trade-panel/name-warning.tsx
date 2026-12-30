@@ -5,6 +5,7 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { findSimilarNames } from './find-similar-names.ts';
 import styles from './name-warning.module.css';
 
@@ -39,6 +40,7 @@ const SimilarNames = (props: SimilarNamesProps) => (
 );
 
 const PartnerWarning = (props: PartnerWarningProps) => {
+  const readText = useWindowTexts();
   const { loadCompanionHead } = useContext(PainterProvider);
   const readyAt = performance.now() + READING_MILLISECONDS;
   const secondsLeft = createCountdown(() => readyAt);
@@ -46,29 +48,30 @@ const PartnerWarning = (props: PartnerWarningProps) => {
     if (secondsLeft() === 0) props.onClose();
   };
   return (
-    <Panel title="Is this who you think it is?" frame="red" rules={{ place: 'center' }} onClose={close}>
+    <Panel title={readText('inventory.trading.namescam.title')} frame="red" rules={{ place: 'center' }} onClose={close}>
       <div class={styles['warning']}>
         <p class={styles['text']}>
-          The name {props.partner.name} looks almost the same as another name you may know. Check who you are trading
-          with before you give anything away.
+          {readText('inventory.trading.namescam.warning', { trader_name: props.partner.name })}
         </p>
         <div class={styles['partner']}>
           <span class={styles['figure']}>
             <FigureImage avatar={props.partner} loadFigureImage={loadCompanionHead} />
           </span>
           <span>
-            <span class={styles['label']}>You are trading with</span>
+            <span class={styles['label']}>{readText('inventory.trading.namescam.trader')}</span>
             <strong class={styles['name']}>{props.partner.name}</strong>
           </span>
-          <PushButton onPress={props.onOpenProfile}>Show profile</PushButton>
+          <PushButton onPress={props.onOpenProfile}>{readText('inventory.trading.namescam.open_profile')}</PushButton>
         </div>
         {props.children}
         <div class={styles['commands']}>
           <PushButton isDisabled={secondsLeft() > 0} onPress={close}>
-            Close
+            {readText('inventory.trading.namescam.close')}
           </PushButton>
           <Show when={secondsLeft() > 0}>
-            <span class={styles['label']}>{secondsLeft()} s</span>
+            <span class={styles['label']}>
+              {readText('inventory.trading.namescam.close_countdown', { seconds: secondsLeft() })}
+            </span>
           </Show>
         </div>
       </div>
@@ -80,6 +83,7 @@ const readNames = (named: Iterable<{ readonly name: string }>): readonly string[
   Array.from(named, ({ name }) => name);
 
 export const NameWarning = (props: NameWarningProps) => {
+  const readText = useWindowTexts();
   const [isRead, setIsRead] = createSignal(false);
   const partner = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerId));
   const namesInRoom = createMemo(() => {
@@ -98,8 +102,8 @@ export const NameWarning = (props: NameWarningProps) => {
           onOpenProfile={() => props.onOpenProfile(props.partnerId)}
           onClose={() => setIsRead(true)}
         >
-          <SimilarNames title="Similar names in this room" names={namesInRoom()} />
-          <SimilarNames title="Similar names among your friends" names={friendNames()} />
+          <SimilarNames title={readText('inventory.trading.namescam.similar_in_room')} names={namesInRoom()} />
+          <SimilarNames title={readText('inventory.trading.namescam.similar_in_friends')} names={friendNames()} />
         </PartnerWarning>
       )}
     </Show>

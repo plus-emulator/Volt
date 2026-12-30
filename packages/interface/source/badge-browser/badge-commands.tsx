@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { BadgeDetails } from '../badge-details/badge-details.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './badge-commands.module.css';
 
 interface BadgeCommandsProps {
@@ -12,6 +13,7 @@ interface BadgeCommandsProps {
 }
 
 export const BadgeCommands = (props: BadgeCommandsProps) => {
+  const readText = useWindowTexts();
   const isWorn = () => props.slots.some((worn) => worn?.code === props.badge.code);
   const isFull = () => !props.slots.includes(undefined);
   return (
@@ -23,12 +25,12 @@ export const BadgeCommands = (props: BadgeCommandsProps) => {
           when={isWorn()}
           fallback={
             <PushButton isDisabled={isFull()} onPress={() => props.controls.wear(wearBadge(props.slots, props.badge))}>
-              Wear badge
+              {readText('inventory.badges.wearbadge')}
             </PushButton>
           }
         >
           <PushButton onPress={() => props.controls.wear(removeBadge(props.slots, props.badge.code))}>
-            Clear badge
+            {readText('inventory.badges.clearbadge')}
           </PushButton>
         </Show>
       </div>

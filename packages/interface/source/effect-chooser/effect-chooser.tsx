@@ -8,6 +8,7 @@ import { createShift } from '../panel/create-shift.ts';
 import { followPointer } from '../panel/follow-pointer.ts';
 import { holdFocus } from '../panel/hold-focus.ts';
 import { loadPanelArt } from '../panel-art.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './effect-chooser.module.css';
 import { EffectRow } from './effect-row.tsx';
 
@@ -19,6 +20,7 @@ interface EffectChooserProps {
 }
 
 export const EffectChooser = (props: EffectChooserProps) => {
+  const readText = useWindowTexts();
   const { commands, effects, loadTitles, locateIcon } = props.controls;
   loadPanelArt('effects');
   const [frame, setFrame] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
@@ -36,13 +38,13 @@ export const EffectChooser = (props: EffectChooserProps) => {
       ref={setFrame}
       class={styles['chooser']}
       tabindex={-1}
-      aria-label="My effects"
+      aria-label={readText('widget.memenu.effects')}
       style={{ 'z-index': layer() }}
       onPointerDown={raise}
       onFocusIn={raise}
     >
       <header class={styles['header']} {...followPointer(() => shift)}>
-        <h2 class={styles['title']}>My effects</h2>
+        <h2 class={styles['title']}>{readText('widget.memenu.effects')}</h2>
       </header>
       <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
         <ArtIcon name="close" title="×" />
@@ -51,7 +53,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
         <For
           each={[...owned().values()]}
           keyed={({ id }) => id}
-          fallback={<p class={styles['notice']}>You have no effects. The shop sells them.</p>}
+          fallback={<p class={styles['notice']}>{readText('widget.memenu.effects.info')}</p>}
         >
           {(effect) => (
             <EffectRow
