@@ -1,5 +1,5 @@
 import type { OwnedFurniture } from '@volt/world';
-import { createMemo, Repeat, Show } from 'solid-js';
+import { type Accessor, createEffect, createMemo, createSignal, Repeat, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -54,14 +54,28 @@ const Indicator = (props: { readonly recycling: Recycling }) => {
   );
 };
 
+const followSpinFocus = (widget: Accessor<HTMLElement | undefined>, isSpinning: Accessor<boolean>): void => {
+  let isShownSpinning = false;
+  createEffect(isSpinning, (isNowSpinning) => {
+    if (isNowSpinning === isShownSpinning) return;
+    isShownSpinning = isNowSpinning;
+    const target = widget()?.querySelector<HTMLButtonElement>(
+      isNowSpinning ? `.${styles['abort']}` : `.${styles['recycle']} > button`,
+    );
+    if (document.activeElement === document.body || widget()?.contains(document.activeElement)) target?.focus();
+  });
+};
+
 export const RecyclerWidget = (props: RecyclerWidgetProps) => {
   const readText = useWindowTexts();
+  const [widget, setWidget] = createSignal<HTMLElement>();
+  followSpinFocus(widget, props.recycling.isSpinning);
   const caption = () =>
     props.secondsToWait > 0
       ? readText('catalog.recycler.button.wait', { s: props.secondsToWait })
       : readText('catalog.recycler.button.recycle');
   return (
-    <div class={styles['widget']} data-is-spinning={props.recycling.isSpinning() ? '' : undefined}>
+    <div ref={setWidget} class={styles['widget']} data-is-spinning={props.recycling.isSpinning() ? '' : undefined}>
       <strong class={styles['cost']}>
         <PriceTag price={props.recycling.price} locateImage={props.controls.locateImage} />
       </strong>
