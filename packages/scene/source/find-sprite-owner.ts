@@ -1,6 +1,6 @@
 import type { Point } from './projection.ts';
 import type { Frame, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';
-import type { SceneLayer, Surface } from './surfaces/surface.ts';
+import type { SceneLayer, SpriteRun, Surface } from './surfaces/surface.ts';
 
 const HALF_OPAQUE = 128;
 const ALPHA_SHIFT = 24;
@@ -23,10 +23,19 @@ const isHit = ({ images, x, y }: Sprite, point: Point): boolean => {
   return false;
 };
 
-const findOwner = (sprites: readonly Sprite[], point: Point): SpriteOwner | undefined => {
-  for (let index = sprites.length - 1; index >= 0; index -= 1) {
+const findOwner = ({ end, sprites, start }: SpriteRun, point: Point): SpriteOwner | undefined => {
+  for (let index = end - 1; index >= start; index -= 1) {
     const sprite = sprites[index];
     if (sprite?.owner && isHit(sprite, point)) return sprite.owner;
+  }
+  return undefined;
+};
+
+const findOwnerInRuns = (spriteRuns: readonly SpriteRun[], point: Point): SpriteOwner | undefined => {
+  for (let index = spriteRuns.length - 1; index >= 0; index -= 1) {
+    const spriteRun = spriteRuns[index];
+    const owner = spriteRun && findOwner(spriteRun, point);
+    if (owner) return owner;
   }
   return undefined;
 };
@@ -42,8 +51,8 @@ const isCovered = (point: Point, { across, down, origin }: Surface): boolean => 
 
 export const findSpriteOwner = (layers: readonly SceneLayer[], point: Point): SpriteOwner | undefined => {
   for (let index = layers.length - 1; index >= 0; index -= 1) {
-    const { sprites, surfaces } = layers[index] ?? { sprites: [], surfaces: [] };
-    const owner = findOwner(sprites, point);
+    const { spriteRuns, surfaces } = layers[index] ?? { spriteRuns: [], surfaces: [] };
+    const owner = findOwnerInRuns(spriteRuns, point);
     if (owner || surfaces.some((surface) => isCovered(point, surface))) return owner;
   }
   return undefined;

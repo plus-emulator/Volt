@@ -9,9 +9,11 @@ import type {
   SceneLayer,
   Sprite,
   SpriteImage,
+  SpriteRun,
   Surface,
 } from '@volt/scene';
 import { projectPosition } from '@volt/scene';
+import { ChangedRows, type RowRun } from './changed-rows.ts';
 import { describePlane, describeShape, UNLIT } from './describe-shape.ts';
 import type { FrameAtlas } from './frame-atlas.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
@@ -62,11 +64,6 @@ export interface EntryRun {
   count: number;
 }
 
-export interface RowRun {
-  readonly start: number;
-  end: number;
-}
-
 const chooseBlendGroup = (blend: Blend): BlendGroup => (blend === 'normal' || blend === 'add' ? 'over' : blend);
 
 const numberBlockers = (lampLight: LampLight | undefined): ReadonlyMap<LightShape | undefined, number> =>
@@ -79,7 +76,7 @@ export class DrawList {
   #words = new Uint32Array(this.#storage);
   #count = 0;
   #runs: EntryRun[] = [];
-  #changedRows: RowRun[] = [];
+  readonly #changedRows = new ChangedRows();
   #written: (WrittenEntries | undefined)[] = [];
   #blendGroups: BlendGroup[] = [];
   #blockerNumbers: ReadonlyMap<LightShape | undefined, number> = new Map();
@@ -89,7 +86,7 @@ export class DrawList {
   }
 
   get changedRows(): readonly RowRun[] {
-    return this.#changedRows;
+    return this.#changedRows.runs;
   }
 
   get rowCount(): number {
@@ -107,18 +104,25 @@ export class DrawList {
   fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
     this.#count = 0;
     this.#runs = [];
-    this.#changedRows = [];
+    this.#changedRows.clear();
     this.#blockerNumbers = numberBlockers(lampLight);
-    for (const { sprites, surfaces, windowViews } of layers) {
+    for (const { spriteRuns, surfaces, windowViews } of layers) {
       this.#addSurfaces(surfaces, 'over', atlas);
       if (windowViews) {
         this.#addSurfaces(windowViews.openings, 'opening', atlas);
         this.#addSurfaces(windowViews.views, 'view', atlas);
       }
-      for (const sprite of sprites) this.#addSprite(sprite, lampLight?.shapes.get(sprite.images), atlas);
+      for (const spriteRun of spriteRuns) this.#addRun(spriteRun, lampLight, atlas);
     }
     for (const lamp of lampLight?.lamps ?? []) this.#addHalo(lamp);
     this.#written.length = this.#count;
+  }
+
+  #addRun({ end, sprites, start }: SpriteRun, lampLight: LampLight | undefined, atlas: FrameAtlas): void {
+    for (let place = start; place < end; place += 1) {
+      const sprite = sprites[place];
+      if (sprite) this.#addSprite(sprite, lampLight?.shapes.get(sprite.images), atlas);
+    }
   }
 
   #addSurfaces(surfaces: readonly Surface[], blendGroup: BlendGroup, atlas: FrameAtlas): void {
@@ -223,14 +227,8 @@ export class DrawList {
     this.#words[this.#count * WORDS_PER_ENTRY + TINT_WORD] = tint;
     this.#written[this.#count] = undefined;
     this.#blendGroups[this.#count] = blendGroup;
-    this.#markRow(Math.floor(this.#count / ENTRIES_PER_ROW));
+    this.#changedRows.mark(Math.floor(this.#count / ENTRIES_PER_ROW));
     this.#countEntry(blendGroup);
-  }
-
-  #markRow(row: number): void {
-    const run = this.#changedRows.at(-1);
-    if (run && row <= run.end) run.end = row + 1;
-    else this.#changedRows.push({ start: row, end: row + 1 });
   }
 
   #countEntry(blendGroup: BlendGroup): void {

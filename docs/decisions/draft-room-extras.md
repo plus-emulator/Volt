@@ -1,0 +1,23 @@
+# An update costs what changed, not what the room holds
+
+Accepted on 30 December 2026.
+
+## One animating piece
+
+The display knows which pieces still change and composes only those. The new sprites of a piece take the places of its old ones in the sorted list. This works because an animation step keeps the number of sprites and their depths. When a depth or the number changes, as on a roller, the whole room is sorted again.
+
+The lamps keep the shapes within their reach. A piece that only changes its size replaces its own shape there. A piece that changes its place lights the room again.
+
+## Clouds move twice a second
+
+Views behind windows are built again only when the clouds move, at fixed half seconds of the clock. A cloud then jumps up to 3 pixels. Before, clouds moved at this pace in a quiet room and glided while somebody walked. Now they move the same way in both.
+
+## Layers are runs
+
+A layer names ranges in two sorted lists, one with furniture and one with avatars and tile marks. Before, every step of an avatar copied all furniture sprites into a new list.
+
+The list of furniture sprites changes in place. A layer is therefore valid only until the next update.
+
+## Left out
+
+The draw list still visits every sprite to see that its entry may stay. Entries of furniture could keep their places if avatars had entries of their own, but every avatar would then split the furniture into another draw call. Twenty avatars would need about forty, and the target is ten.

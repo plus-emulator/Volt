@@ -29,10 +29,16 @@ export interface WindowViews {
   readonly views: readonly Surface[];
 }
 
+export interface SpriteRun {
+  readonly sprites: readonly Sprite[];
+  readonly start: number;
+  readonly end: number;
+}
+
 export interface SceneLayer {
   readonly surfaces: readonly Surface[];
   readonly windowViews: WindowViews | undefined;
-  readonly sprites: readonly Sprite[];
+  readonly spriteRuns: readonly SpriteRun[];
 }
 
 export const shade = (tint: number, light: number): number => {
