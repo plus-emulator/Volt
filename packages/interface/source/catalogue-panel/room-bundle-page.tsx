@@ -20,25 +20,28 @@ export const RoomBundlePage = (props: RoomBundlePageProps) => {
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
     <div class={styles['roomBundle']}>
-      <div class={styles['picture']}>
-        <span class={styles['price']}>
-          <img src={describer()(props.offer).iconUrl} alt="" />
-          <strong>
-            <PriceTag price={props.offer} locateImage={props.controls.locateImage} />
-          </strong>
-        </span>
-        <Show when={props.page.images[1]}>
-          {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
-        </Show>
-      </div>
+      <p class={styles['description']}>
+        <LinkedText markup={props.page.texts[1] ?? ''} links={props.controls.links} />
+      </p>
+      <Show when={props.page.images[1]}>
+        {(image) => (
+          <img class={styles['teaser']} src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />
+        )}
+      </Show>
+      <strong class={styles['price']}>
+        <PriceTag price={props.offer} locateImage={props.controls.locateImage} />
+      </strong>
+      <strong class={styles['heading']}>
+        <LinkedText markup={props.page.texts[2] || "What's included:"} links={props.controls.links} />
+      </strong>
       <div class={styles['included']}>
-        <strong class={styles['heading']}>
-          <LinkedText markup={props.page.texts[2] || "What's included:"} links={props.controls.links} />
-        </strong>
         <Well>
           <OfferContents offer={props.offer} describe={describer()} />
         </Well>
       </div>
+      <p class={styles['note']}>
+        <LinkedText markup={props.page.texts[3] ?? ''} links={props.controls.links} />
+      </p>
       <OfferFooter page={props.page} offer={props.offer} controls={props.controls} groupChoice={undefined} />
     </div>
   );
