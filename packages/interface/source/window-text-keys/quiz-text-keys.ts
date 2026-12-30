@@ -1,0 +1,15 @@
+export const QUIZ_TEXT_KEYS = [
+  'habbo.way.next.button',
+  'habbo.way.quiz.exit.button',
+  'habbo.way.quiz.failure.advice',
+  'habbo.way.quiz.failure.results',
+  'habbo.way.quiz.question.page',
+  'habbo.way.quiz.question.title',
+  'habbo.way.quiz.success.results',
+  'quiz.SafetyQuiz1.exit.button',
+  'quiz.SafetyQuiz1.failure.advice',
+  'quiz.SafetyQuiz1.failure.results',
+  'quiz.SafetyQuiz1.question.page',
+  'quiz.SafetyQuiz1.question.title',
+  'quiz.SafetyQuiz1.success.results',
+] as const;

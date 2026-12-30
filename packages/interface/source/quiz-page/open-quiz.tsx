@@ -3,6 +3,8 @@ import { createMemo, createSignal, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PollQuestionForm } from '../poll-panel/poll-question-form.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { findQuizKeys } from './quiz-keys.ts';
 import { QuizResult } from './quiz-result.tsx';
 import { type QuizTexts, readQuestion } from './read-question.ts';
 
@@ -13,6 +15,7 @@ interface OpenQuizProps {
 }
 
 export const OpenQuiz = (props: OpenQuizProps) => {
+  const readText = useWindowTexts();
   const { commands, quizzes } = props.controls;
   const [answers, setAnswers] = createSignal<readonly number[]>([]);
   const wrongIds = followSource(quizzes, (source) => source.wrongIds);
@@ -37,9 +40,16 @@ export const OpenQuiz = (props: OpenQuizProps) => {
         {(asked) => (
           <>
             <span>
-              Question {answers().length + 1} of {props.quiz.questionIds.length}
+              {readText(findQuizKeys(props.quiz.code).page, {
+                current_page: answers().length + 1,
+                page_count: props.quiz.questionIds.length,
+              })}
             </span>
-            <PollQuestionForm question={asked} answerTitle="Next" onAnswer={([choice]) => answer(Number(choice))} />
+            <PollQuestionForm
+              question={asked}
+              answerTitle={readText('habbo.way.next.button')}
+              onAnswer={([choice]) => answer(Number(choice))}
+            />
           </>
         )}
       </Match>

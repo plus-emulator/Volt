@@ -28,6 +28,7 @@ import { POLL_TEXT_KEYS } from './poll-text-keys.ts';
 import { PROFILE_TEXT_KEYS } from './profile-text-keys.ts';
 import { PROGRESS_MENU_TEXT_KEYS } from './progress-menu-text-keys.ts';
 import { QUESTION_TEXT_KEYS } from './question-text-keys.ts';
+import { QUIZ_TEXT_KEYS } from './quiz-text-keys.ts';
 import { RARITY_TEXT_KEYS } from './rarity-text-keys.ts';
 import { REASON_TEXT_KEYS } from './reason-text-keys.ts';
 import { REFUSAL_TEXT_KEYS } from './refusal-text-keys.ts';
@@ -91,6 +92,7 @@ export const WINDOW_TEXT_KEYS = [
   ...PROFILE_TEXT_KEYS,
   ...PROGRESS_MENU_TEXT_KEYS,
   ...QUESTION_TEXT_KEYS,
+  ...QUIZ_TEXT_KEYS,
   ...RARITY_TEXT_KEYS,
   ...REASON_TEXT_KEYS,
   ...REFUSAL_TEXT_KEYS,
