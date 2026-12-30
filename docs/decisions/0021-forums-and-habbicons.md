@@ -12,6 +12,12 @@ The hotel stores only the last message that a player read in a forum. Reading th
 
 The hotel does not announce new forum messages. The client counts unread forums at login and after the player read something. It does not ask again while nothing happens, so a new message shows after the next login or visit to the forum.
 
+## The list and the heading of a forum
+
+The hotel sends no name for a last author whose account is gone. The official client then shows its details line with a gap in place of the name. We show no details line for that forum.
+
+The heading of a forum shows the name and the description of its group, as the official client does. The number of messages is in the list of forums only.
+
 ## A long thread is a list with measured rows
 
 Messages differ in height, so `VirtualGrid` cannot show them. `VirtualList` starts with a likely height, measures each row that it shows and loads messages by page.
