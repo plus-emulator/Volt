@@ -121,7 +121,6 @@ export class Tailor {
   }
 
   #replaceGarment(figure: ChosenFigure, type: string): ChosenFigure {
-    if (this.canOmit(type, figure.gender)) return this.omitGarment(figure, type);
     const substitute = this.listGarments(type, figure.gender).find(
       (garment) => this.canWear(garment) && !garment.isSold,
     );
