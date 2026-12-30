@@ -22,3 +22,7 @@ canvas {
     image-rendering: auto;
   }
 }
+
+section[tabindex] .roomCanvas {
+  filter: opacity(1);
+}
