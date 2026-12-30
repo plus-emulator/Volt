@@ -3,6 +3,7 @@ import { createMemo, Loading } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { GiftCommands } from './gift-commands.tsx';
 import styles from './opened-gift-panel.module.css';
 
@@ -13,12 +14,14 @@ export interface OpenedGiftPanelProps {
   readonly onClose: () => void;
 }
 
+const GIFT_RULES: WindowRules = { size: [342, 'auto'], margins: [36, 3, 3], dragArea: 'window' };
+
 export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   loadPanelArt('opened-gift');
   const describer = createMemo(() => props.building.loadDescriber());
   const description = () => describer()(props.gift.product);
   return (
-    <Panel title="Your gift" rules={{ dragArea: 'window' }} onClose={props.onClose}>
+    <Panel title="Your gift" rules={GIFT_RULES} onClose={props.onClose}>
       <div class={styles['gift']}>
         <Loading fallback="…">
           <div class={styles['product']}>

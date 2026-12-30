@@ -5,6 +5,7 @@ import type { ContentsControls } from '../contents-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './gift-panel.module.css';
 
@@ -13,12 +14,14 @@ interface GiftPanelProps {
   readonly controls: ContentsControls;
 }
 
+const GIFT_RULES: WindowRules = { size: [334, 'auto'], margins: [36, 3, 3], dragArea: 'window' };
+
 export const GiftPanel = (props: GiftPanelProps) => {
   loadPanelArt('furniture-warnings');
   return (
     <Panel
       title={props.gift.senderName ? `A gift from ${props.gift.senderName}` : 'A gift'}
-      rules={{ dragArea: 'window' }}
+      rules={GIFT_RULES}
       onClose={props.controls.contents.close}
     >
       <div class={styles['gift']}>
