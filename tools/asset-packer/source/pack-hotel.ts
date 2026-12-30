@@ -29,7 +29,8 @@ const run = (script: string, ...paths: readonly string[]): void => {
 };
 
 run('convert-assets', assets);
-run('pack-assets', gamedata, join(configuration, 'pets.json'), packed);
+const officialTexts = official ? [join(official, 'habbo-localization-com.hab')] : [];
+run('pack-assets', gamedata, join(configuration, 'pets.json'), packed, ...officialTexts);
 run('pack-room-art', join(renderer, 'packages/assets/src/assets'), packed);
 run('pack-photo-effects', join(configuration, 'ui-config.json'), hotelTexts, packed);
 if (habbicons) run('pack-habbicons', habbicons, hotelTexts, packed);

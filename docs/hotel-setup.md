@@ -16,7 +16,7 @@ pnpm install
 
 pnpm may say that packages await approval. The client does not need them.
 
-The windows, chat bubbles and Wired pictures of Habbo come from the official client. They are optional: without them the client uses its own plain look. Install the Habbo launcher from habbo.com, find `app.asar` in its folder `resources`, and run `npx @electron/asar extract <app.asar> ../habbo`. The bundles are in the folder that holds `habbo-window-manager-com.hab`.
+The windows, chat bubbles and Wired pictures of Habbo come from the official client. So do the texts of windows that your `ExternalTexts.json` lacks. They are optional: without them the client uses its own plain look. Install the Habbo launcher from habbo.com, find `app.asar` in its folder `resources`, and run `npx @electron/asar extract <app.asar> ../habbo`. The bundles are in the folder that holds `habbo-window-manager-com.hab`.
 
 ## 2. Prepare the art
 

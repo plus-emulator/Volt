@@ -31,11 +31,12 @@ import { packEffectNames, packPetNames } from './pack-art-names.ts';
 import { packProgressTexts, packQuestTexts } from './pack-progress-texts.ts';
 import { packTreatments } from './pack-treatments.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
+import { loadOfficialTexts } from './load-official-texts.ts';
 import { loadJson } from './read-json.ts';
 
-const [gamedataFolder, petsPath, outputFolder] = process.argv.slice(2);
+const [gamedataFolder, petsPath, outputFolder, officialTextsPath] = process.argv.slice(2);
 if (!gamedataFolder || !petsPath || !outputFolder) {
-  throw new Error('Usage: pack-assets <gamedata folder> <pets.json> <output folder>');
+  throw new Error('Usage: pack-assets <gamedata folder> <pets.json> <output folder> [habbo-localization-com.hab]');
 }
 
 const [
@@ -70,6 +71,8 @@ const isComplete =
   hotelTexts;
 if (!isComplete) throw new Error('The gamedata folder is incomplete');
 
+const officialTexts = officialTextsPath ? await loadOfficialTexts(officialTextsPath) : {};
+const listedTexts = { ...officialTexts, ...hotelTexts };
 const badgeTexts = packBadgeTexts(hotelTexts);
 await mkdir(outputFolder, { recursive: true });
 await Promise.all([
@@ -92,10 +95,10 @@ await Promise.all([
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quiz-texts.txt'), packQuizTexts(hotelTexts)),
   writeFile(join(outputFolder, 'targeted-offer-texts.txt'), packTargetedOfferTexts(hotelTexts)),
-  writeFile(join(outputFolder, 'first-room-texts.txt'), packFirstRoomTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'first-room-texts.txt'), packFirstRoomTexts(listedTexts)),
   writeFile(join(outputFolder, 'waiting-lines.txt'), packWaitingLines(hotelTexts)),
-  writeFile(join(outputFolder, 'window-texts.txt'), packWindowTexts(hotelTexts)),
-  writeFile(join(outputFolder, 'wired-texts.txt'), packWiredTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'window-texts.txt'), packWindowTexts(listedTexts)),
+  writeFile(join(outputFolder, 'wired-texts.txt'), packWiredTexts(listedTexts)),
   writeFile(join(outputFolder, 'report-topics.txt'), packReportTopics(hotelTexts)),
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'effect-titles.txt'), packEffectTitles(hotelTexts)),
@@ -111,8 +114,8 @@ await Promise.all([
   ),
 ]);
 
-const missingKeys = listMissingTexts(hotelTexts);
+const missingKeys = listMissingTexts(listedTexts);
 if (missingKeys.length > 0) {
-  console.warn(`ExternalTexts.json lacks these texts, so the client shows their keys:`);
+  console.warn('No text was found for these keys, so the client shows the keys:');
   for (const key of missingKeys) console.warn(`  ${key}`);
 }
