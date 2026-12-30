@@ -6,14 +6,32 @@
     flex-direction: column;
     gap: 0.375rem;
     box-sizing: border-box;
-    inline-size: 16.9375rem;
-    min-block-size: 14.4375rem;
+    inline-size: 17.1875rem;
+    min-block-size: 14.75rem;
     max-inline-size: 100%;
-    padding: 0.5rem 0.5rem 0.25rem 0.25rem;
+    padding: 0.5rem 0.625rem 0.5625rem;
   }
 
   .light fieldset {
     gap: 0.1875rem;
+  }
+
+  .well,
+  .darkness {
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered);
+    font-size: var(--font-size-small);
+  }
+
+  .well {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    min-block-size: 11.6875rem;
+    margin-block-start: -0.4375rem;
+    padding: 0.625rem 1.25rem;
   }
 
   .darkness {
@@ -21,13 +39,9 @@
     grid-template-rows: auto 1fr;
     justify-items: center;
     gap: 0.1875rem;
-    box-sizing: border-box;
     block-size: 11.0625rem;
-    margin: 0 0 0 0.125rem;
+    margin: 1.1875rem 0 0;
     padding: 0.6875rem 1.0625rem 0;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-field);
-    background: var(--color-field);
   }
 
   .hint {

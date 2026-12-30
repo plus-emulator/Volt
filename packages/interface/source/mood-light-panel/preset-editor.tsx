@@ -4,6 +4,7 @@ import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx'
 import { SliderField } from '../slider-field/slider-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { writeColorCode } from '../write-color.ts';
+import styles from './mood-light-panel.module.css';
 
 interface PresetEditorProps {
   readonly presets: readonly MoodLightPreset[];
@@ -35,23 +36,26 @@ export const PresetEditor = (props: PresetEditorProps) => {
         chosen={props.preset.number}
         onChoose={choosePreset}
       />
-      <ColorChoice
-        options={LIGHT_COLORS}
-        chosenCode={writeColorCode(props.preset.color)}
-        onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
-      />
-      <SliderField
-        title="Brightness"
-        value={props.preset.intensity}
-        least={DIMMEST}
-        most={BRIGHTEST}
-        onChange={(intensity) => props.onChange({ ...props.preset, intensity })}
-      />
-      <CheckField
-        title="Colour only the walls and the floor"
-        isChecked={props.preset.isForSurfacesOnly}
-        onChange={(isForSurfacesOnly) => props.onChange({ ...props.preset, isForSurfacesOnly })}
-      />
+      <div class={styles['well']}>
+        <ColorChoice
+          options={LIGHT_COLORS}
+          chosenCode={writeColorCode(props.preset.color)}
+          onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
+        />
+        <SliderField
+          title="Brightness"
+          value={props.preset.intensity}
+          least={DIMMEST}
+          most={BRIGHTEST}
+          onChange={(intensity) => props.onChange({ ...props.preset, intensity })}
+        />
+        <CheckField
+          title="Colour only the walls and the floor"
+          isChecked={props.preset.isForSurfacesOnly}
+          onChange={(isForSurfacesOnly) => props.onChange({ ...props.preset, isForSurfacesOnly })}
+        />
+        <p class={styles['hint']}>Only you see this light until you apply it to the room.</p>
+      </div>
     </>
   );
 };

@@ -42,15 +42,10 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
             </p>
           }
         >
-          {(preset) => (
-            <>
-              <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />
-              <p class={styles['hint']}>Only you see this light until you apply it to the room.</p>
-            </>
-          )}
+          {(preset) => <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />}
         </Show>
         <div class={styles['buttons']}>
-          <PushButton isMainAction isDisabled={!isOn()} onPress={applyDraft}>
+          <PushButton isDisabled={!isOn()} onPress={applyDraft}>
             Apply to the room
           </PushButton>
           <PushButton onPress={switchMoodLight}>{isOn() ? 'Switch off' : 'Switch on'}</PushButton>
