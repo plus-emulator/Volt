@@ -18,6 +18,7 @@ export const CalendarDoor = (props: CalendarDoorProps) => {
       <button
         class={styles['door']}
         type="button"
+        tabindex={props.isChosen ? 0 : -1}
         data-status={props.status}
         aria-label={readText('campaign.calendar.heading.day', { number: props.day + 1 })}
         aria-current={props.isChosen ? 'date' : undefined}

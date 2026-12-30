@@ -1,5 +1,5 @@
 import { type Calendar, listDoors } from '@volt/world';
-import { createEffect, createMemo, createSignal, For, Loading, Show, untrack } from 'solid-js';
+import { createMemo, createSignal, For, Loading, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -18,33 +18,17 @@ interface CalendarPanelProps {
 
 const CALENDAR_RULES: WindowRules = { size: ['auto', 607], margins: [36, 3, 3] };
 
-const followChosenDoor = (row: HTMLElement, day: number) => {
-  const observer = new ResizeObserver(() => {
-    const door = row.children[day];
-    if (!(door instanceof HTMLElement)) return;
-    door.scrollIntoView({ block: 'nearest', inline: 'center' });
-    row.style.setProperty('--chosen-start', `${door.offsetLeft - row.scrollLeft}px`);
-  });
-  observer.observe(row);
-  return () => observer.disconnect();
-};
-
 const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar }) => {
   const { commands, progress } = props.controls;
   const doorReward = followSource(progress, (source) => source.doorReward);
   const [chosenDay, setChosenDay] = createSignal(untrack(() => props.calendar.today));
   const statuses = createMemo(() => listDoors(props.calendar));
   const description = createMemo(() => describeDoorReward(doorReward(), props.controls));
-  const [row, setRow] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const choose = (day: number): void => {
     if (day >= 0 && day < props.calendar.dayCount) setChosenDay(day);
   };
-  createEffect(
-    () => [row(), chosenDay()] as const,
-    ([shownRow, day]) => shownRow && followChosenDoor(shownRow, day),
-  );
   return (
-    <div class={styles['calendar']}>
+    <div class={styles['calendar']} style={{ '--day-count': props.calendar.dayCount, '--chosen-day': chosenDay() }}>
       <Loading fallback={<CalendarHeading day={chosenDay()} status={statuses()[chosenDay()]} />}>
         <CalendarHeading
           day={chosenDay()}
@@ -52,7 +36,7 @@ const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar
           rewardName={doorReward()?.day === chosenDay() ? description()?.title : undefined}
         />
       </Loading>
-      <ol ref={setRow} class={styles['doors']}>
+      <ol class={styles['doors']}>
         <For each={statuses()} keyed={false}>
           {(status, day) => (
             <CalendarDoor

@@ -2,8 +2,9 @@
   .slot {
     position: relative;
     flex: none;
-    inline-size: 12.625rem;
+    inline-size: var(--day-width);
     block-size: 27.9375rem;
+    translate: var(--row-shift);
     background: var(--icon-calendar-day, linear-gradient(#fc852d, #fd6f42 50%, #d8372f));
 
     &:has([data-status="ahead"], [data-status="missed"])::before {
