@@ -1,40 +1,26 @@
-import type { Player, Room } from '@volt/world';
-import { Loading, Match, Switch } from 'solid-js';
-import { BadgeBrowser } from '../badge-browser/badge-browser.tsx';
-import type { BadgeControls } from '../badge-controls.ts';
-import type { BuildingControls } from '../building-controls.ts';
-import type { CompanionControls } from '../companion-controls.ts';
-import type { Contributions } from '../contributions.ts';
-import { EffectChooser } from '../effect-chooser/effect-chooser.tsx';
-import type { EffectControls } from '../effect-controls.ts';
-import styles from './inventory-panel.module.css';
-import type { ProductPreviewOpener } from '../product-preview.ts';
+import type { Trade } from '@volt/world';
+import { lazy, Loading, onCleanup, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import type { FriendsControls } from '../friends-controls.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { MusicControls } from '../music-controls.ts';
-import type { NewThingsControls } from '../new-things-controls.ts';
-import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
+import type { ProfileControls } from '../profile-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import type { FurnitureStack } from '../stack-furniture.ts';
-import { CompanionBrowser } from './companion-browser.tsx';
-import { FurnitureSection } from './furniture-section.tsx';
+import type { TradeControls } from '../trade-controls.ts';
+import { MinimizedTrade } from '../trade-panel/minimized-trade.tsx';
+import styles from './inventory-panel.module.css';
+import { type InventoryControls, InventorySection } from './inventory-section.tsx';
 
-interface InventoryPanelProps {
-  readonly player: Player;
-  readonly badges: BadgeControls;
-  readonly building: BuildingControls;
-  readonly companions: CompanionControls;
-  readonly contributions: Contributions;
-  readonly effects: EffectControls;
-  readonly music: MusicControls;
-  readonly newThings: NewThingsControls;
-  readonly room: Room;
-  readonly canBuild: boolean;
+const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { export: 'TradeSection' });
+
+interface InventoryPanelProps extends InventoryControls {
+  readonly profile: Pick<ProfileControls, 'open'>;
+  readonly friends: Pick<FriendsControls, 'friends'>;
+  readonly trade: TradeControls;
   readonly section: string | undefined;
-  readonly openPreview: ProductPreviewOpener;
   readonly onChooseSection: (section: string) => void;
-  readonly onOpenShop: () => void;
-  readonly onSell: (stack: FurnitureStack) => void;
   readonly onClose: () => void;
 }
 
@@ -48,47 +34,40 @@ const SECTIONS = [
 
 const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150] };
 
+const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
+
 export const InventoryPanel = (props: InventoryPanelProps) => {
   const section = () => SECTIONS.find(({ value }) => value === props.section)?.value ?? 'furniture';
+  const sides = followSource(props.trade.trade, findSides);
+  const shownSides = () => (section() === 'furniture' ? sides() : undefined);
+  onCleanup(() => {
+    if (props.trade.trade.partnerSide) props.trade.commands.cancel();
+  });
   return (
-    <Panel title="Inventory" rules={INVENTORY_RULES} onClose={props.onClose}>
-      <div class={styles['inventory']}>
-        <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
-          {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
-        </TabBar>
-        <Loading>
-          <Switch>
-            <Match when={section() === 'furniture'}>
-              <FurnitureSection
-                building={props.building}
-                canBuild={props.canBuild}
-                music={props.music}
-                newThings={props.newThings}
-                openPreview={props.openPreview}
-                onOpenShop={props.onOpenShop}
-                onSell={props.onSell}
-                buttons={props.contributions.buttons.ownedFurniture}
-              />
-            </Match>
-            <Match when={section() === 'pet'}>
-              <CompanionBrowser kind="pet" {...props} />
-            </Match>
-            <Match when={section() === 'bot'}>
-              <CompanionBrowser kind="bot" {...props} />
-            </Match>
-            <Match when={section() === 'badge'}>
-              <BadgeBrowser
-                accountId={props.player.details?.id ?? 0}
-                controls={props.badges}
-                newThings={props.newThings}
-              />
-            </Match>
-            <Match when={section() === 'effect'}>
-              <EffectChooser controls={props.effects} player={props.player} room={props.room} />
-            </Match>
-          </Switch>
-        </Loading>
-      </div>
-    </Panel>
+    <>
+      <Panel title="Inventory" rules={INVENTORY_RULES} onClose={props.onClose}>
+        <div class={styles['inventory']}>
+          <fieldset class={styles['tabs']} disabled={sides() !== undefined}>
+            <TabBar tabs={SECTIONS} chosen={section()} onChoose={props.onChooseSection}>
+              {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
+            </TabBar>
+          </fieldset>
+          <LoadedPanel when={shownSides()}>
+            {(shown) => <TradeSection {...props} controls={props.trade} {...shown()} />}
+          </LoadedPanel>
+          <Loading>
+            <Show when={!shownSides()}>
+              <InventorySection {...props} section={section()} />
+            </Show>
+          </Loading>
+          <Show when={sides() && !shownSides()}>
+            <MinimizedTrade
+              onContinue={() => props.onChooseSection('furniture')}
+              onCancel={props.trade.commands.cancel}
+            />
+          </Show>
+        </div>
+      </Panel>
+    </>
   );
 };

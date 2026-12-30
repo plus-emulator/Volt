@@ -27,6 +27,7 @@ export const INVENTORY_ART: PanelArt = {
     { name: 'limited-label-shine', sheet: 'unique_item_label_glass_shine' },
     { name: 'offer-open', sheet: 'inventory_trading_trading_unlocked_icon' },
     { name: 'offer-locked', sheet: 'inventory_trading_trading_locked_icon' },
+    { name: 'trade-flag', sheet: 'icons_panic' },
   ],
 };
 

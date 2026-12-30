@@ -27,6 +27,7 @@ import type { SnowstormControls } from '../snowstorm-controls.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
+import type { TradeControls } from '../trade-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import { TargetedOfferBar } from '../targeted-offer-bar/targeted-offer-bar.tsx';
@@ -78,6 +79,7 @@ interface HotelPanelsProps {
   readonly selection: RoomSelection;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
+  readonly trade: TradeControls;
   readonly view: RoomView;
   readonly visit: RoomVisit;
   readonly warehouse: WarehouseCatalogueControls;
@@ -115,6 +117,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         {...props}
         opening={findOpening('inventory')}
         onOpenShop={() => open('catalogue')}
+        onStartTrade={() => open('inventory', 'furniture')}
         onClose={() => toggle('inventory')}
       />
       <OpenFigure controls={props.figure} opening={findOpening('figure')} onClose={() => toggle('figure')} />

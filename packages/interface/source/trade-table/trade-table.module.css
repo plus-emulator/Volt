@@ -36,7 +36,7 @@
   .offers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-inline: 0.1875rem;
+    margin-inline: var(--board-margin, 0.1875rem);
     border: 0 solid;
     border-image: var(--art-offer-table);
     image-rendering: pixelated;

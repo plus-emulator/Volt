@@ -1,0 +1,30 @@
+@layer components {
+  .trade {
+    display: grid;
+    align-content: space-between;
+    box-sizing: border-box;
+    min-block-size: 4.25rem;
+    margin-block-start: 0.3125rem;
+    padding: 0.5rem 0.5625rem 0.25rem 0.4375rem;
+    border: 0 solid;
+    border-image: var(--art-offer-table);
+    image-rendering: pixelated;
+  }
+
+  .title {
+    padding: 0.125rem 0 0 2.3125rem;
+    background: var(--icon-trade-flag) 0.4375rem 0.125rem no-repeat;
+    font-size: 1.125rem;
+    line-height: 1.25rem;
+    min-block-size: 1.5rem;
+  }
+
+  .commands {
+    display: flex;
+    justify-content: space-between;
+
+    @media not (pointer: coarse) {
+      --size-control: 1.75rem;
+    }
+  }
+}

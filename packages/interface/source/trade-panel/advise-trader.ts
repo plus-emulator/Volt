@@ -7,17 +7,17 @@ interface TradeState {
 }
 
 export const adviseTrader = ({ isAwaitingConfirmation, ownSide }: TradeState): string => {
-  if (!isAwaitingConfirmation) return "Add the items you'd like to trade in the box below.";
+  if (!isAwaitingConfirmation) return 'Choose above what you want to give.';
   return ownSide.hasAccepted
-    ? 'Waiting for other user to confirm the trade.'
-    : 'WARNING: ensure the items displayed are the ones you agreed to trade.';
+    ? 'You confirmed. The other player still has to.'
+    : 'Look again: is this what you both agreed on?';
 };
 
 export const warnTrader = ({ ownSide, partnerSide }: TradeState): string | undefined => {
   if (ownSide.furniture.length > 0 && partnerSide.furniture.length === 0) {
-    return 'The other Habbo has not put anything into trade. This might be a scamming attempt!';
+    return 'You give something and get nothing back. Is that what you want?';
   }
   return ownSide.credits > 0 || partnerSide.credits > 0
-    ? "Any credit furni offered will be converted to credits in the recipient's purse!"
+    ? 'Credit furniture turns into credits for the player who gets it.'
     : undefined;
 };
