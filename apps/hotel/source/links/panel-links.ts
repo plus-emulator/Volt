@@ -92,7 +92,10 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     avatareditor: openFigure,
     'badge-leaderboard': openProgress('badge-ranking'),
     badge_leaderboard: openProgress('badge-ranking'),
-    catalog: ([action, ...page]) => (action === 'warehouse' ? () => openPanel('warehouse') : openShop(page.join('/'))),
+    catalog: ([action, ...page]) => {
+      if (action === 'warehouse') return () => openPanel('warehouse');
+      return action === 'club_buy' ? () => openPanel('club') : openShop(page.join('/'));
+    },
     cursed_dragon_adoption: ([action]) => (action === 'open' ? () => openPanel('dragon-adoption') : undefined),
     dailytasks: settings.hasDailyTasks === false ? () => ignoreLink : openProgress('daily-tasks'),
     friends: openFriends,
