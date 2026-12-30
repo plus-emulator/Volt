@@ -1,0 +1,92 @@
+@layer components {
+  .widget {
+    position: relative;
+    flex: none;
+    block-size: 13rem;
+
+    & > * {
+      position: absolute;
+    }
+  }
+
+  .cost {
+    inset: 0.8125rem auto auto 1.1875rem;
+  }
+
+  .recycle {
+    inset: 2.5625rem auto auto 1.1875rem;
+    inline-size: 12.125rem;
+
+    & > button {
+      inline-size: 100%;
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+
+  .container {
+    display: flex;
+    inset-block-start: 5.3125rem;
+    pointer-events: none;
+
+    & > :nth-child(2) {
+      block-size: 7.1875rem;
+    }
+
+    &[data-name="slots"] {
+      inset-inline-start: 1rem;
+
+      & > :nth-child(2) {
+        inline-size: 9.875rem;
+      }
+    }
+
+    &[data-name="indicator"] {
+      inset-inline-start: 13.375rem;
+
+      & > :nth-child(2) {
+        inline-size: 6rem;
+      }
+    }
+  }
+
+  .slots {
+    inset: 6.3125rem auto auto 2.3125rem;
+    display: grid;
+    grid-template-columns: repeat(4, 2.125rem);
+    grid-auto-rows: 2.125rem;
+    gap: 0.625rem 0.1875rem;
+  }
+
+  .slot {
+    position: relative;
+    display: grid;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .take {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .furniture {
+    max-inline-size: 2.125rem;
+    max-block-size: 2.125rem;
+  }
+
+  .indicator {
+    inset: 5.3125rem auto auto 13.4375rem;
+    pointer-events: none;
+
+    & > :nth-child(n + 2) {
+      position: absolute;
+      inset: 2.6875rem auto auto 2.3125rem;
+    }
+  }
+}

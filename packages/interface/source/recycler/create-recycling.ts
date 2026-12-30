@@ -17,7 +17,6 @@ export interface Recycling {
   readonly choose: (stack: FurnitureStack) => void;
   readonly putBack: (furnitureId: number) => void;
   readonly ask: () => void;
-  readonly recycle: () => void;
 }
 
 export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
@@ -46,7 +45,10 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
       if (confirmation.stage() !== 'choosing') return;
       setChosen((furniture) => furniture.filter(({ id }) => id !== furnitureId));
     },
-    ask: () => confirmation.ask(describeShortage(purse, price)),
-    recycle: () => confirmation.send(() => commands.recycle(chosen().map(({ id }) => id))),
+    ask: () => {
+      const refusal = describeShortage(purse, price);
+      if (refusal === '') confirmation.send(() => commands.recycle(chosen().map(({ id }) => id)));
+      else confirmation.ask(refusal);
+    },
   };
 };

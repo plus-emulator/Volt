@@ -37,6 +37,8 @@ export const SHOP_TEXT_KEYS = [
   'catalog.purchase_confirmation.buy',
   'catalog.purchase_confirmation.cancel',
   'catalog.purchase_confirmation.title',
+  'catalog.recycler.button.recycle',
+  'catalog.recycler.button.wait',
   'catalog.start.guild.purchase.button',
   'roomad.catalog_description',
   'roomad.catalog_name',
