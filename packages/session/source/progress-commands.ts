@@ -20,7 +20,7 @@ import type { PacketSender } from './packet-sender.ts';
 import { writeRankingScope } from './ranking-scope.ts';
 
 const TALENT_TRACK_NAMES = ['citizenship', 'helper'];
-const RANKED_PLAYERS_PER_PAGE = 10;
+export const RANKED_PLAYERS_PER_PAGE = 10;
 const EVERY_SOURCE = 255;
 const EARNINGS_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set(['earningsAdded', 'earningsClaimed']);
 

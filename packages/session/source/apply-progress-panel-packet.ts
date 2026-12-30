@@ -2,6 +2,7 @@ import { claimReward } from '@volt/world';
 import { announceProgress, type ProgressWorld } from './apply-progress-packet.ts';
 import { keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
+import { RANKED_PLAYERS_PER_PAGE } from './progress-commands.ts';
 import { readRankingScope } from './ranking-scope.ts';
 import { readCalendar } from './read-calendar.ts';
 import { readQuestCategory, readTalentLevel } from './read-progress.ts';
@@ -36,6 +37,13 @@ export const applyProgressPanelPacket = createPanelApplier<ProgressWorld>({
     if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });
     else progress.refuseDoor();
   },
-  badgeRankingListed: ({ progress }, { ownRank, page, pageSize, playerCount, players, ...scope }) =>
-    progress.showBadgeRanking({ scope: readRankingScope(scope), players, ownRank, page, pageSize, playerCount }),
+  badgeRankingListed: ({ progress }, { ownRank, page, playerCount, players, ...scope }) =>
+    progress.showBadgeRanking({
+      scope: readRankingScope(scope),
+      players: players.slice(0, RANKED_PLAYERS_PER_PAGE),
+      ownRank,
+      page,
+      pageSize: RANKED_PLAYERS_PER_PAGE,
+      playerCount,
+    }),
 });
