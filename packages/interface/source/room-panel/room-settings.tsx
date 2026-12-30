@@ -98,7 +98,7 @@ export const RoomSettings = (props: RoomSettingsProps) => {
     onError: (field) => setTab(TAB_OF_FIELD[field]),
   });
   const tabs = () =>
-    TABS.filter(([value]) => props.friendsInside || !INSIDE_TABS.has(value)).map(([value, key]) => ({
+    TABS.filter(([value]) => props.friendsInside || value === tab() || !INSIDE_TABS.has(value)).map(([value, key]) => ({
       value,
       title: text(key),
     }));
