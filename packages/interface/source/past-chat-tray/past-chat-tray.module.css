@@ -7,7 +7,7 @@
     --tray-easing: cubic-bezier(0.33, 1, 0.68, 1);
 
     position: absolute;
-    inset-block: 0 calc(var(--edge-bottom) + max(3.125rem, var(--size-control) + 1rem));
+    inset-block: var(--edge-top) calc(var(--edge-bottom) + max(3.125rem, var(--size-control) + 1rem));
     inset-inline-start: 0;
     inline-size: var(--tray-width);
     container-type: inline-size;
