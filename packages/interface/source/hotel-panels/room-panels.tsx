@@ -17,6 +17,9 @@ import { OpenPanel } from './open-panel.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
+const RoomPictureCamera = lazy(() => import('../camera-panel/room-picture-camera.tsx'), {
+  export: 'RoomPictureCamera',
+});
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
@@ -57,7 +60,10 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     <OpenWarehouse {...props} />
     <Show when={props.visit.phase === 'inside'}>
       <OpenPanel opening={props.openPanels.get('camera')}>
-        <CameraPanel controls={props.camera} room={props.room} onClose={() => props.onToggle('camera')} />
+        <CameraPanel controls={props.camera} onClose={() => props.onToggle('camera')} />
+      </OpenPanel>
+      <OpenPanel opening={props.openPanels.get('room-picture')}>
+        <RoomPictureCamera controls={props.camera} onClose={() => props.onToggle('room-picture')} />
       </OpenPanel>
       <OpenPanel opening={props.openPanels.get('room')}>
         <RoomPanel
@@ -65,7 +71,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           events={props.shop.events}
           wantedPage={props.openPanels.get('room')?.section}
           onOpenCamera={() => {
-            if (!props.openPanels.has('camera')) props.onToggle('camera');
+            if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
             props.onToggle('room');
           }}
           onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}

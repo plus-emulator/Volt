@@ -1,4 +1,4 @@
-import type { CameraPhoto, Room } from '@volt/world';
+import type { CameraPhoto } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -10,7 +10,6 @@ import { PrintPage } from './print-page.tsx';
 
 interface CameraPanelProps {
   readonly controls: CameraControls;
-  readonly room: Room;
   readonly onClose: () => void;
 }
 
@@ -31,7 +30,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
       <Show
         when={shot()}
         keyed
-        fallback={<AimPage controls={props.controls} room={props.room} onChooseShot={editShot} />}
+        fallback={<AimPage controls={props.controls} onChooseShot={editShot} />}
       >
         {(chosen) => (
           <>

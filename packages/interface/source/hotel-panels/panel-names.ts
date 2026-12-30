@@ -18,6 +18,7 @@ export type PanelName =
   | 'earnings'
   | 'safety'
   | 'room'
+  | 'room-picture'
   | 'settings'
   | 'snowstorm'
   | 'warehouse'
