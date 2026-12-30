@@ -22,7 +22,7 @@ export const DailyTaskSection = (props: SectionProps) => {
   return (
     <>
       <div class={styles['rows']}>
-        <For each={listed()} keyed={({ id }) => id} fallback={<p>There are no daily tasks today.</p>}>
+        <For each={listed()} keyed={({ id }) => id} fallback={<p>{text('dailytasks.no_tasks')}</p>}>
           {(task) => (
             <DailyTaskCard
               task={task()}

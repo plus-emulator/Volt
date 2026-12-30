@@ -1,12 +1,11 @@
 import { type Achievement, countReachedLevels } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { fillText } from '../fill-text.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
-import type { ProgressDescriber } from '../progress-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { AchievementDetails } from './achievement-details.tsx';
 import styles from './category-achievements.module.css';
 import type { SectionProps } from './section-props.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 const CELL_WIDTH = 62;
 const CELL_HEIGHT = 60;
@@ -16,13 +15,13 @@ interface CategoryAchievementsProps {
   readonly achievements: readonly Achievement[];
   readonly reachedCount: number;
   readonly levelCount: number;
-  readonly describe: ProgressDescriber;
   readonly controls: SectionProps['controls'];
   readonly onBack: () => void;
 }
 
 export const CategoryAchievements = (props: CategoryAchievementsProps) => {
   const [chosenId, setChosenId] = createSignal<number>();
+  const text = useWindowTexts();
   const describeBadge = createMemo(() => props.controls.badges.loadAchievementDescriber());
   const chosen = () => props.achievements.find(({ id }) => id === chosenId()) ?? props.achievements[0];
   return (
@@ -33,7 +32,7 @@ export const CategoryAchievements = (props: CategoryAchievementsProps) => {
         </button>
         <strong class={styles['name']}>{props.title}</strong>
         <span class={styles['count']}>
-          {fillText(props.describe('achievements.details.categoryprogress').title || '%progress%/%limit%', {
+          {text('achievements.details.categoryprogress', {
             progress: props.reachedCount,
             limit: props.levelCount,
           })}
@@ -60,9 +59,7 @@ export const CategoryAchievements = (props: CategoryAchievementsProps) => {
         </VirtualGrid>
       </div>
       <Show when={chosen()}>
-        {(achievement) => (
-          <AchievementDetails achievement={achievement()} describe={props.describe} controls={props.controls} />
-        )}
+        {(achievement) => <AchievementDetails achievement={achievement()} controls={props.controls} />}
       </Show>
     </>
   );

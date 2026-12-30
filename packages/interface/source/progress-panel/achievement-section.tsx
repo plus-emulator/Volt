@@ -3,11 +3,11 @@ import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
 import type { ProgressDescriber } from '../progress-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { fillText } from '../fill-text.ts';
 import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
 import { CategoryAchievements } from './category-achievements.tsx';
 import styles from './progress-panel.module.css';
 import type { SectionProps } from './section-props.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 const countReached = (achievements: readonly Achievement[]): number =>
   achievements.reduce((count, achievement) => count + countReachedLevels(achievement), 0);
@@ -36,8 +36,7 @@ interface CategoryGridProps {
 
 const CategoryGrid = (props: CategoryGridProps) => {
   const listed = createMemo(() => props.grouped.flatMap(([, entries]) => entries));
-  const text = (key: string, fallback: string, values: Readonly<Record<string, number | string>>) =>
-    fillText(props.describe(key).title || fallback, values);
+  const text = useWindowTexts();
   return (
     <>
       <div class={styles['categories']}>
@@ -55,7 +54,7 @@ const CategoryGrid = (props: CategoryGridProps) => {
       </div>
       <span class={styles['total']}>
         <AchievementBar
-          text={text('achievements.categories.totalprogress', 'Total achievements: %progress%/%limit%', {
+          text={text('achievements.categories.totalprogress', {
             progress: countReached(listed()),
             limit: countLevels(listed()),
           })}
@@ -63,9 +62,7 @@ const CategoryGrid = (props: CategoryGridProps) => {
           goal={countLevels(listed())}
         />
       </span>
-      <p class={styles['score']}>
-        {text('achievements.categories.score', 'Achievement score: %score%', { score: props.score.toLocaleString() })}
-      </p>
+      <p class={styles['score']}>{text('achievements.categories.score', { score: props.score.toLocaleString() })}</p>
     </>
   );
 };
@@ -100,7 +97,6 @@ export const AchievementSection = (props: SectionProps) => {
               achievements={chosenEntries()}
               reachedCount={countReached(chosenEntries())}
               levelCount={countLevels(chosenEntries())}
-              describe={describer()}
               controls={props.controls}
               onBack={() => setChosenCategory()}
             />

@@ -5,7 +5,7 @@ import type { JsonObject } from './read-json.ts';
 const writeText = ([key, text]: readonly [key: string, text: unknown]): readonly string[] =>
   typeof text === 'string' ? [`${key}\t${text.replaceAll(/\r?\n|\\r|\\n/g, '<br>')}`] : [];
 
-export const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
+const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
   Object.entries(texts)
     .filter(([key]) => keyPattern.test(key))
     .flatMap(writeText)

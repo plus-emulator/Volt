@@ -7,6 +7,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { RewardImage } from '../reward-image/reward-image.tsx';
 import styles from './daily-task-card.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface DailyTaskCardProps {
   readonly task: DailyTask;
@@ -45,6 +46,7 @@ const TaskPrizes = (props: TaskPrizesProps) => (
 );
 
 export const DailyTaskCard = (props: DailyTaskCardProps) => {
+  const text = useWindowTexts();
   const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber(props.task.rewards));
   const claim = createConfirmation('');
   return (
@@ -63,10 +65,10 @@ export const DailyTaskCard = (props: DailyTaskCardProps) => {
         <Show when={props.note}>{(note) => <span class={styles['note']}>{note()}</span>}</Show>
       </p>
       <Show when={props.task.rewardStatus === 'claimed'}>
-        <strong class={styles['complete']}>Task complete</strong>
+        <strong class={styles['complete']}>{text('dailytasks.task.complete')}</strong>
       </Show>
       <div class={styles['reward']}>
-        <h4 class={styles['heading']}>Reward</h4>
+        <h4 class={styles['heading']}>{text('dailytasks.reward')}</h4>
         <TaskPrizes rewards={props.task.rewards} describe={describe()} />
         <Switch>
           <Match when={props.task.rewardStatus === 'ready'}>
@@ -75,7 +77,7 @@ export const DailyTaskCard = (props: DailyTaskCardProps) => {
               isDisabled={claim.stage() === 'waiting'}
               onPress={() => claim.send(() => props.onClaim())}
             >
-              Claim
+              {text('dailytasks.claim')}
             </PushButton>
           </Match>
           <Match when={props.task.rewardStatus === 'ahead'}>

@@ -1,4 +1,3 @@
-import { packTexts } from './pack-message-texts.ts';
 import type { JsonObject } from './read-json.ts';
 
 const SUBJECT_PATTERN =
@@ -24,7 +23,6 @@ const packSubjects = (texts: JsonObject, pattern: RegExp): string => {
     .join('\n');
 };
 
-export const packProgressTexts = (texts: JsonObject): string =>
-  [packSubjects(texts, SUBJECT_PATTERN), packTexts(texts, /^achievements\.(?:details|categories)\./)].join('\n');
+export const packProgressTexts = (texts: JsonObject): string => packSubjects(texts, SUBJECT_PATTERN);
 
 export const packQuestTexts = (texts: JsonObject): string => packSubjects(texts, QUEST_PATTERN);
