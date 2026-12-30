@@ -22,7 +22,7 @@ const placeLabel = ({
 export const Toolbar = (props: ToolbarProps) => {
   const [isFolded, setIsFolded] = createSignal(false);
   return (
-    <nav class={styles['toolbar']} aria-label="Hotel" onPointerMove={placeLabel}>
+    <nav class={styles['toolbar']} aria-label="Hotel" onPointerOver={placeLabel} onPointerMove={placeLabel}>
       <FoldArrow
         side="start"
         label={isFolded() ? 'Show the hotel buttons' : 'Hide the hotel buttons'}
