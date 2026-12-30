@@ -1,7 +1,7 @@
 @layer components {
   .frame {
     --owned-width: 17.5625rem;
-    --search-columns: 8.875rem 6.375rem 7rem;
+    --search-columns: 8.875rem 6.375rem 7rem 5.8125rem;
     --search-gap: 0.25rem;
 
     container-type: inline-size;

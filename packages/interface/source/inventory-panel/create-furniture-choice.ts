@@ -7,10 +7,12 @@ import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import type { NewThingsView } from '../view-new-things.ts';
 import { PLACE_FILTERS, TYPE_FILTERS } from './furniture-filters.ts';
 import { searchStacks } from './search-stacks.ts';
+import { sortStacks, type StackOrder } from './sort-stacks.ts';
 
 export interface FurnitureQuery {
   readonly place: keyof typeof PLACE_FILTERS;
   readonly type: keyof typeof TYPE_FILTERS;
+  readonly order: StackOrder;
 }
 
 export interface FurnitureSources {
@@ -24,7 +26,7 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
   const furniture = followSource(props.building.inventory, (inventory) => inventory.furniture);
   const [selectedKey, setSelectedKey] = createSignal<string>();
   const [searchText, setSearchText] = createSignal('');
-  const [query, setQuery] = createSignal<FurnitureQuery>({ place: 'all', type: 'any' });
+  const [query, setQuery] = createSignal<FurnitureQuery>({ place: 'all', type: 'any', order: 'default' });
   const describer = createMemo(() => props.building.loadDescriber());
   const hasTypeFilter = createMemo(() => query().type !== 'any');
   const hasTrait = createMemo(() => (hasTypeFilter() ? props.loadTraits?.() : undefined));
@@ -35,8 +37,9 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
     stacked.some(({ id }) => props.newThings?.newIds().has(id));
   const isFirst = ({ furniture: stacked }: FurnitureStack): boolean =>
     stacked.some(({ id }) => props.newThings?.firstIds().has(id));
-  const stacks = createMemo(() => putNewFirst(stackFurniture(shownFurniture()).filter(isWanted), isFirst));
-  const foundStacks = createMemo(() => searchStacks(stacks(), searchText(), describer()));
+  const stacks = createMemo(() => stackFurniture(shownFurniture()).filter(isWanted));
+  const sortedStacks = createMemo(() => putNewFirst(sortStacks(stacks(), query().order, describer()), isFirst));
+  const foundStacks = createMemo(() => searchStacks(sortedStacks(), searchText(), describer()));
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()) ?? foundStacks()[0]);
 
   const select = ({ furniture: stacked, key }: FurnitureStack): void => {
