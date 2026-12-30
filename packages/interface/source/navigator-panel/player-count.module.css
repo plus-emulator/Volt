@@ -16,8 +16,9 @@
 
     &::before {
       inline-size: 0.8125rem;
-      block-size: 0.8125rem;
-      background: var(--icon-visitors) center / contain;
+      block-size: 0.875rem;
+      background: var(--icon-visitors) 0 0 / 100% 100%;
+      image-rendering: pixelated;
       content: "";
     }
 

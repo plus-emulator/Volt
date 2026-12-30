@@ -1,13 +1,16 @@
 @layer components {
   .section {
     position: relative;
-    min-block-size: 2rem;
     margin-block-end: 0.3125rem;
     background: var(--color-field-hovered);
 
-    &:not(:has([open])) {
-      min-block-size: 0;
+    @media (width >= 48rem) and (not (pointer: coarse)) {
+      inline-size: 24.625rem;
     }
+  }
+
+  .section > [open] {
+    min-block-size: 1.875rem;
   }
 
   .title {
@@ -30,7 +33,7 @@
       display: grid;
       flex: 0 0 1.125rem;
       place-items: center;
-      margin-block-start: var(--fold-sign-shift, 0.125rem);
+      margin-block-start: var(--fold-sign-shift, 0.25rem);
       content: var(--icon-unfold, "+");
     }
 
@@ -55,7 +58,7 @@
   .rooms {
     display: grid;
     margin: -0.0625rem 0 0;
-    padding: 0 0.0625rem 0.1875rem 0.25rem;
+    padding: 0 0.4375rem 0 0.25rem;
     list-style: none;
 
     &[data-tiles] {
