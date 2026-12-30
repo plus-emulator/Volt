@@ -142,14 +142,12 @@
   }
 
   .gifts {
-    align-self: start;
-    margin: 0.375rem 0.5625rem 0 0;
-  }
-
-  .gifts {
     --art-button: var(--art-club-button);
     --art-button-hovered: var(--art-club-button-hovered);
     --art-button-pressed: var(--art-club-button-pressed);
+
+    align-self: start;
+    margin: 0.375rem 0.5625rem 0 0;
   }
 
   .gifts button {
