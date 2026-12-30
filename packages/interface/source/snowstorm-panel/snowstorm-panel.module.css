@@ -30,7 +30,7 @@
     max-inline-size: 100%;
     block-size: 29.5rem;
     max-block-size: calc(100dvb - 9rem);
-    background: var(--icon-snowstorm-leaderboard) 0 0 / 26.9375rem 29.5rem no-repeat;
+    background: var(--icon-snowstorm-ranking) 0 0 / 26.9375rem 29.5rem no-repeat;
     image-rendering: pixelated;
     color: var(--color-text-on-bright);
     overflow: auto;

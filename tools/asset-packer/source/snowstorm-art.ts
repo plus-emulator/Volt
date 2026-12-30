@@ -6,7 +6,7 @@ export const SNOWSTORM_ICONS: SnowstormIcons = {
   'snowstorm-sky': 'quick_play_background',
   'snowstorm-teaser': 'quick_play_teaser',
   'snowstorm-club': 'hc_icon',
-  'snowstorm-leaderboard': 'leaderboard_bg',
+  'snowstorm-ranking': 'leaderboard_bg',
   'snowstorm-previous': 'scroll_left',
   'snowstorm-next': 'scroll_right',
   'snowstorm-scroll-up': 'scroll_up_normal',
