@@ -1,4 +1,13 @@
 @layer components {
+  .place {
+    display: contents;
+
+    @media (width >= 48rem) {
+      --panel-start: calc(50% - 13.625rem);
+      --panel-top: max(var(--edge-top) + 0.25rem, 50% - 7.125rem);
+    }
+  }
+
   .messages {
     display: grid;
     align-content: start;

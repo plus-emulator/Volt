@@ -12,12 +12,14 @@ interface DailyMessagesPanelProps {
 const MESSAGES_RULES: WindowRules = { size: [436, 227], place: 'center', dragArea: 'window' };
 
 export const DailyMessagesPanel = (props: DailyMessagesPanelProps) => (
-  <Panel title="Messages of the day" frame="black" rules={MESSAGES_RULES} onClose={props.onClose}>
-    <div class={styles['messages']}>
-      <ul class={styles['list']}>
-        <For each={props.texts}>{(text) => <li>{text}</li>}</For>
-      </ul>
-      <PushButton onPress={props.onClose}>OK</PushButton>
-    </div>
-  </Panel>
+  <div class={styles['place']}>
+    <Panel title="Messages of the day" frame="black" rules={MESSAGES_RULES} onClose={props.onClose}>
+      <div class={styles['messages']}>
+        <ul class={styles['list']}>
+          <For each={props.texts}>{(text) => <li>{text}</li>}</For>
+        </ul>
+        <PushButton onPress={props.onClose}>OK</PushButton>
+      </div>
+    </Panel>
+  </div>
 );

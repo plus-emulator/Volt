@@ -54,24 +54,26 @@ export const RoomPanel = (props: RoomPanelProps) => {
   };
   onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (
-    <Panel title={TITLES[page()]} rules={PAGE_RULES[page()]} onClose={props.onClose}>
-      <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
-        <Match when={page() === 'settings'}>
-          <div class={styles['room']}>
-            <OwnerTabs
-              navigation={props.navigation}
-              controls={props.ownership}
-              friends={props.friends.friends}
-              room={props.room}
-            />
-          </div>
-        </Match>
-        <Match when={page() === 'words'}>
-          <div class={styles['room']}>
-            <FilteredWords controls={props.ownership} />
-          </div>
-        </Match>
-      </Switch>
-    </Panel>
+    <div class={styles['place']} data-page={page()}>
+      <Panel title={TITLES[page()]} rules={PAGE_RULES[page()]} onClose={props.onClose}>
+        <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
+          <Match when={page() === 'settings'}>
+            <div class={styles['room']}>
+              <OwnerTabs
+                navigation={props.navigation}
+                controls={props.ownership}
+                friends={props.friends.friends}
+                room={props.room}
+              />
+            </div>
+          </Match>
+          <Match when={page() === 'words'}>
+            <div class={styles['room']}>
+              <FilteredWords controls={props.ownership} />
+            </div>
+          </Match>
+        </Switch>
+      </Panel>
+    </div>
   );
 };
