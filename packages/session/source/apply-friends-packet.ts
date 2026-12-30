@@ -83,7 +83,6 @@ const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {
   const friend = readFriend(entry);
   const wasOnline = world.friends.friendsById.get(friend.id)?.isOnline;
   if (wasOnline === !friend.isOnline) world.conversations.notePresence(friend.id, friend.isOnline);
-  if (friend.isOnline && wasOnline !== true) world.friends.countArrival();
   announceArrival(world, friend);
   world.friends.describe([friend]);
 };

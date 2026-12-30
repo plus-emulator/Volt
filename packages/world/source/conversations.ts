@@ -22,12 +22,11 @@ export interface Conversation {
   readonly lines: readonly ConversationLine[];
   readonly unreadCount: number;
   readonly history: 'unasked' | 'loading' | 'partial' | 'complete';
-  readonly isFirst: boolean;
 }
 
 const LONGEST_CONVERSATION = 500;
 
-const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked', isFirst: false };
+const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
 
 const createEventLine = (kind: ConversationLine['kind'], text: string): ConversationLine => ({
   kind,
@@ -48,7 +47,6 @@ export class Conversations extends Subscribable {
   #conversationsById: ReadonlyMap<number, Conversation> = new Map();
   #openFriendId: number | undefined;
   #lastConfirmationId = 0;
-  #hasStarted = false;
 
   get openFriendId(): number | undefined {
     return this.#openFriendId;
@@ -167,9 +165,7 @@ export class Conversations extends Subscribable {
   }
 
   #change(friendId: number, change: Partial<Conversation>): void {
-    const conversation = this.#conversationsById.get(friendId) ?? { ...EMPTY_CONVERSATION, isFirst: !this.#hasStarted };
-    this.#hasStarted = true;
-    this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...conversation, ...change });
+    this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change });
     this.announce();
   }
 }

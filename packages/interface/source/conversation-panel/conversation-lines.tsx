@@ -17,6 +17,8 @@ interface ConversationLinesProps {
 const LIKELY_LINE_HEIGHT = 40;
 const LONGEST_PAUSE = 600_000;
 
+let firstFriendId: number | undefined;
+
 const isContinuing = (line: ConversationLine | undefined, earlier: ConversationLine | undefined): boolean =>
   line?.kind === 'message' &&
   earlier?.kind === 'message' &&
@@ -47,7 +49,7 @@ const Advice = (props: AdviceProps) => {
 export const ConversationLines = (props: ConversationLinesProps) => {
   const { conversations, requestPastMessages } = props.controls;
   const lines = followSource(conversations, (source) => source.find(props.friend.id).lines);
-  const isFirst = followSource(conversations, (source) => source.find(props.friend.id).isFirst);
+  firstFriendId ??= conversations.friendIds[0];
   const player = followSource(props.player, ({ details }) => details);
   const speakers = createMemo(() => ({
     own: { name: player()?.name ?? '', figure: player()?.figure ?? '' },
@@ -68,7 +70,7 @@ export const ConversationLines = (props: ConversationLinesProps) => {
             keyed
             fallback={
               <Advice
-                isFirstConversation={isFirst()}
+                isFirstConversation={props.friend.id === firstFriendId}
                 isFriendOnline={props.friend.isOnline}
                 onShown={() => requestPastMessages(props.friend.id)}
               />
