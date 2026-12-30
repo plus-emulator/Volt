@@ -32,8 +32,7 @@ import {
   POWER_POLICIES,
   TRADE_POLICIES,
 } from './room-policy-numbers.ts';
-
-const MOST_TAGS = 2;
+import { MOST_TAGS } from './room-tags.ts';
 
 interface OwnershipSurroundings {
   readonly navigator: Navigator;

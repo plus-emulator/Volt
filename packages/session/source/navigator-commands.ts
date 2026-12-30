@@ -20,6 +20,7 @@ import {
   type IncomingPacket,
 } from '@volt/protocol';
 import {
+  joinRoomQuery,
   type Navigator,
   type NavigatorWindow,
   type NewRoom,
@@ -29,6 +30,7 @@ import {
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
+import { shortenTag } from './room-tags.ts';
 import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
 const CLOSED_PANE_WIDTH = 425;
@@ -65,7 +67,9 @@ export class NavigatorCommands {
   };
 
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
-    this.#send(encodeSearchRooms({ category, query: splitRoomQuery(query).text.trim() && query }));
+    const { filter, text } = splitRoomQuery(query);
+    const sentText = filter === 'tag' ? shortenTag(text) : text;
+    this.#send(encodeSearchRooms({ category, query: sentText.trim() && joinRoomQuery({ filter, text: sentText }) }));
   };
 
   readonly enterRandomRoom = (): void => this.#send(encodeEnterRandomRoom());

@@ -16,6 +16,7 @@ import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
 import { readSpeech } from './read-speech.ts';
+import { boundRoomTags } from './room-tags.ts';
 
 const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
@@ -115,7 +116,7 @@ export const applyRoomPacket = createApplier<Room>({
   roomDescribed: (room, description) => {
     if (description.room.id !== room.visit.roomId) return;
     const { name, ownerName, tags } = description.room;
-    room.describe({ name, ownerName, tags });
+    room.describe({ name, ownerName, tags: boundRoomTags(tags) });
     const policies = readRoomPolicies(description);
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },
