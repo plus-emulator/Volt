@@ -11,6 +11,7 @@ export interface SkinPart {
   readonly region: Region;
   readonly slices: readonly number[];
   readonly tint?: SkinTint;
+  readonly shine?: Region;
 }
 
 export interface SkinIcon {
@@ -19,6 +20,7 @@ export interface SkinIcon {
   readonly sheet: string;
   readonly region?: Region;
   readonly tint?: SkinTint;
+  readonly shine?: Region;
 }
 
 const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';

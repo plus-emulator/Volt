@@ -36,13 +36,33 @@ const tintPicture = (picture: Picture, tint: SkinTint): Picture => ({
   ),
 });
 
+const mixChannel = (level: number, light: number, opacity: number): number =>
+  Math.round((light * opacity) / FULL_CHANNEL) + ((level * (FULL_CHANNEL + 1 - opacity)) >>> 8);
+
+const shinePixel = (pixel: number, light: number): number => {
+  const opacity = light >>> 24;
+  return [0, 8, 16].reduce(
+    (mixed, shift) =>
+      mixed | (mixChannel((pixel >>> shift) & FULL_CHANNEL, (light >>> shift) & FULL_CHANNEL, opacity) << shift),
+    pixel & 0xff_00_00_00,
+  );
+};
+
+const shinePicture = (picture: Picture, shine: Picture): Picture => ({
+  ...picture,
+  pixels: picture.pixels.map((pixel, position) => shinePixel(pixel, shine.pixels[position] ?? 0)),
+});
+
+type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine'>;
+
 export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
 
-const cutImage = (sheet: Buffer, region: Region | undefined, tint: SkinTint | undefined): string => {
+const cutImage = (sheet: Buffer, { region, tint, shine }: Cut): string => {
   if (!region && !tint) return writeImage(stripPng(sheet));
   const whole = readPng(sheet);
   const picture = region ? cutRegion(whole, region) : whole;
-  return writeImage(writePng(tint ? tintPicture(picture, tint) : picture));
+  const tinted = tint ? tintPicture(picture, tint) : picture;
+  return writeImage(writePng(shine ? shinePicture(tinted, cutRegion(whole, shine)) : tinted));
 };
 
 export const cutArt = async (bundlePath: string, { icons, parts }: ArtList): Promise<readonly string[]> => {
@@ -55,13 +75,13 @@ export const cutArt = async (bundlePath: string, { icons, parts }: ArtList): Pro
       ),
     ),
   );
-  const describePart = ({ name, region, sheet, slices, tint }: SkinPart): string => {
+  const describePart = ({ name, sheet, slices, ...cut }: SkinPart): string => {
     const widths = slices.map((slice) => `${slice}px`).join(' ');
-    return `--art-${name}:${cutImage(findSheet(sheet), region, tint)} ${slices.join(' ')} fill/${widths}`;
+    return `--art-${name}:${cutImage(findSheet(sheet), cut)} ${slices.join(' ')} fill/${widths}`;
   };
-  const describeIcon = ({ bundle, name, region, sheet, tint }: SkinIcon): string => {
+  const describeIcon = ({ bundle, name, sheet, ...cut }: SkinIcon): string => {
     const findIconSheet = (bundle && findOtherSheets.get(bundle)) || findSheet;
-    return `--icon-${name}:${cutImage(findIconSheet(sheet), region, tint)}`;
+    return `--icon-${name}:${cutImage(findIconSheet(sheet), cut)}`;
   };
   return [...parts.map(describePart), ...icons.map(describeIcon)];
 };
