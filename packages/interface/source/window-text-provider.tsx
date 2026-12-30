@@ -1,6 +1,6 @@
 import { type Accessor, createContext, createMemo, type Element as SolidElement } from 'solid-js';
 
-type WindowTexts = ReadonlyMap<string, string>;
+export type WindowTexts = ReadonlyMap<string, string>;
 
 const NO_TEXTS: WindowTexts = new Map();
 

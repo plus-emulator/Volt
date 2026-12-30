@@ -7,6 +7,7 @@ import type { CameraControls } from '../camera-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import { ConnectionScreen, type ConnectionStatus } from '../connection-screen/connection-screen.tsx';
+import { FirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -34,7 +35,7 @@ import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
 import { PanelArtLoader } from '../panel-art.ts';
 import { type Painters, PainterProvider } from '../painters.ts';
-import { WindowTextProvider } from '../window-text-provider.tsx';
+import { type WindowTexts, WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
@@ -46,7 +47,8 @@ export interface HotelControls extends RoomControls {
   readonly waitingLines: Accessor<readonly string[]>;
   readonly habboPages: HabboPageControls;
   readonly loadPanelArt: (name: string) => void;
-  readonly loadWindowTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
+  readonly loadWindowTexts: () => Promise<WindowTexts>;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
@@ -140,7 +142,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
         <PanelArtLoader value={controls.loadPanelArt}>
           <PainterProvider value={controls.painters}>
             <WindowTextProvider load={controls.loadWindowTexts}>
-              <HotelInterface {...controls} />
+              <FirstRoomTexts value={controls.firstRoomTexts}>
+                <HotelInterface {...controls} />
+              </FirstRoomTexts>
             </WindowTextProvider>
           </PainterProvider>
         </PanelArtLoader>

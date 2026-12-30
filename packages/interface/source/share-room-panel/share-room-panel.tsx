@@ -1,4 +1,5 @@
 import { onSettled } from 'solid-js';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { Panel } from '../panel/panel.tsx';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -11,6 +12,7 @@ interface ShareRoomPanelProps {
 
 export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
   const readText = useWindowTexts();
+  const readFirstRoomText = useFirstRoomTexts();
   const link = () => `${location.origin}${location.pathname}?room=${props.roomId}`;
   onSettled(() => {
     void navigator.clipboard.writeText(link()).catch(() => undefined);
@@ -32,7 +34,7 @@ export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
             class={styles['field']}
             type="text"
             readonly
-            aria-label={readText('navigator.embed.caption')}
+            aria-label={readFirstRoomText('navigator.embed.caption')}
             value={link()}
             onFocus={(event) => event.currentTarget.select()}
           />

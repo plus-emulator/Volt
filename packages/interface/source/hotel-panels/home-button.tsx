@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { PanelToggles } from './panel-names.ts';
 
 interface HomeButtonProps extends PanelToggles {
@@ -13,6 +14,7 @@ interface HomeButtonProps extends PanelToggles {
 }
 
 export const HomeButton = (props: HomeButtonProps) => {
+  const readText = useFirstRoomTexts();
   const homeRoomId = followSource(props.navigation.navigator, (navigator) => navigator.homeRoomId);
   const goHome = (): void => {
     if (homeRoomId() > 0) props.navigation.enterRoom(homeRoomId());
@@ -25,7 +27,7 @@ export const HomeButton = (props: HomeButtonProps) => {
         <props.button
           icon={<ArtIcon name="home-room" title="Home" />}
           iconAt={[6, 5]}
-          title="Go to your home room"
+          title={readText('toolbar.icon.tooltip.exitroom.home')}
           onPress={goHome}
         />
       }
@@ -33,7 +35,7 @@ export const HomeButton = (props: HomeButtonProps) => {
       <props.button
         icon={<ArtIcon name="hotel-view" title="Leave" />}
         iconAt={[8, 5]}
-        title="Go to the Hotel view"
+        title={readText('toolbar.icon.tooltip.exitroom.hotelview')}
         onPress={props.navigation.leaveRoom}
       />
     </Show>

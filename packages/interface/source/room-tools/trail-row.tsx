@@ -2,6 +2,7 @@ import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import styles from './room-tools.module.css';
 import { VisitedRooms } from './visited-rooms.tsx';
 
@@ -13,6 +14,7 @@ interface TrailRowProps {
 const MOST_SHOWN = 8;
 
 export const TrailRow = (props: TrailRowProps) => {
+  const readText = useFirstRoomTexts();
   const { enterRoom, trail } = props.navigation;
   const [isListOpen, setListOpen] = createSignal(false);
   const previousId = followSource(trail, (source) => source.previousId);
@@ -31,7 +33,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
-        title="Go to previous room in history"
+        title={readText('room.history.button.back.tooltip')}
         disabled={previousId() === undefined}
         onClick={() => enterRoom(previousId() ?? 0)}
       >
@@ -40,7 +42,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['middle']}
         type="button"
-        title="Show room history"
+        title={readText('room.history.button.tooltip')}
         aria-expanded={listsRooms() ? 'true' : 'false'}
         disabled={otherRooms().length === 0}
         onClick={() => setListOpen(!isListOpen())}
@@ -50,7 +52,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
-        title="Go to next room in history"
+        title={readText('room.history.button.forward.tooltip')}
         disabled={nextId() === undefined}
         onClick={() => enterRoom(nextId() ?? 0)}
       >

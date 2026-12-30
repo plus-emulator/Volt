@@ -2,7 +2,6 @@ import { ChatField, type ConnectionStatus, createContributions, showHotelInterfa
 import { HotelSession, type HotelWorld } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addStylesheet } from './add-stylesheet.ts';
-import { announceModeration } from './announce-moderation.ts';
 import type { Connection } from './connection.ts';
 import { createArtSources } from './create-art-sources.ts';
 import { createFigureControls } from './figure-controls.ts';
@@ -11,6 +10,7 @@ import { createHotelControls } from './hotel-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { keepLoaded } from './keep-loaded.ts';
+import { loadFirstRoomTexts } from './load-first-room-texts.ts';
 import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
@@ -42,7 +42,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const world = createHotelWorld();
   void loader.failure.then(() => announceMissingArt(world));
-  announceModeration(world, `${assetUrl}/packed`);
+  const firstRoomTexts = loadFirstRoomTexts(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);
   const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);
@@ -73,6 +73,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
     world,
     stage,
     connection: status,
+    firstRoomTexts,
     waitingLines: loadingExtras.waitingLines,
     chatField,
   });

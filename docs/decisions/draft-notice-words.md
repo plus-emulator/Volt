@@ -10,7 +10,9 @@ What the official client shows as an alert is an alert here as well: refusals of
 
 ## The first room
 
-The first notice says that staff may read the chat. Every player gets it before any window is open, and the window texts are 10 KB compressed. So `pack:assets` writes this one text to `chat-disclaimer.txt`. It is 67 bytes and one request, sent after the room is entered. A hotel without the text shows no notice. Another notice in the first room, such as a friend who comes online, loads the window texts when it is drawn.
+The room tools, the home button and the first notice, which says that staff may read the chat, need the hotel's words before any window is open. The window texts are 10 KB compressed. So `pack:assets` writes these few texts to `first-room-texts.txt`, and the client asks for that one file when it starts. A component reads it with `useFirstRoomTexts`.
+
+The room does not wait for the file. A caption is empty until the file arrives, because a key that turns into a word would flicker. After that a key without a word shows the key, as in a window. A hotel without the text of the first notice shows no notice. Another notice in the first room, such as a friend who comes online, loads the window texts when it is drawn.
 
 ## A lost connection
 

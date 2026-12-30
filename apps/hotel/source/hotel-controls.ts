@@ -35,6 +35,7 @@ export interface ControlSources {
   readonly figure: FigureControls;
   readonly stage: RoomStage;
   readonly connection: HotelControls['connection'];
+  readonly firstRoomTexts: HotelControls['firstRoomTexts'];
   readonly waitingLines: HotelControls['waitingLines'];
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
@@ -156,6 +157,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     contributions: sources.contributions,
     effects: createEffectControls(sources),
     figure,
+    firstRoomTexts: sources.firstRoomTexts,
     friends: session.friends,
     groups,
     habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),

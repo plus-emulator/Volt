@@ -12,6 +12,7 @@ import { RoomTools } from '../room-tools/room-tools.tsx';
 import { TrailRow } from '../room-tools/trail-row.tsx';
 import { ZoomRow } from '../room-tools/zoom-row.tsx';
 import type { RoomView } from '../room-view.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { OpenPastChat } from './open-past-chat.tsx';
 import type { PanelName, PanelToggles } from './panel-names.ts';
@@ -28,6 +29,7 @@ interface RoomPanelButtonsProps extends PanelToggles {
 }
 
 export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
+  const readText = useFirstRoomTexts();
   const PanelTool = (tool: { readonly icon: string; readonly name: PanelName; readonly title: string }) => (
     <RoomTool
       icon={<ArtIcon name={tool.icon} title="" />}
@@ -44,10 +46,10 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         beside={<ArrivalCard navigation={props.navigation} visit={props.visit} />}
       >
         <ZoomRow zoom={props.view.zoom} />
-        <PanelTool icon="room" name="room" title="Settings" />
-        <PanelTool icon="past-chat" name="past-chat" title="Chat history" />
+        <PanelTool icon="room" name="room" title={readText('room.settings.button.text')} />
+        <PanelTool icon="past-chat" name="past-chat" title={readText('room.chathistory.button.text')} />
         <PraiseTool controls={props.reputation} />
-        <PanelTool icon="room-link" name="share-room" title="Link to this room" />
+        <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
         <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
         <TrailRow navigation={props.navigation} roomId={props.visit.roomId} />
       </RoomTools>

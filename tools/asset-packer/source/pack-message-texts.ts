@@ -1,3 +1,4 @@
+import { FIRST_ROOM_TEXT_KEYS } from '@volt/interface/first-room-text-keys';
 import { WINDOW_TEXT_KEYS } from '@volt/interface/window-text-keys';
 import type { JsonObject } from './read-json.ts';
 
@@ -13,11 +14,15 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
-export const packWindowTexts = (texts: JsonObject): string =>
-  WINDOW_TEXT_KEYS.flatMap((key) => writeText([key, texts[key]])).join('\n');
+const packListedTexts = (texts: JsonObject, keys: readonly string[]): string =>
+  keys.flatMap((key) => writeText([key, texts[key]])).join('\n');
 
-export const listMissingWindowTexts = (texts: JsonObject): readonly string[] =>
-  WINDOW_TEXT_KEYS.filter((key) => typeof texts[key] !== 'string');
+export const packFirstRoomTexts = (texts: JsonObject): string => packListedTexts(texts, FIRST_ROOM_TEXT_KEYS);
+
+export const packWindowTexts = (texts: JsonObject): string => packListedTexts(texts, WINDOW_TEXT_KEYS);
+
+export const listMissingTexts = (texts: JsonObject): readonly string[] =>
+  [...FIRST_ROOM_TEXT_KEYS, ...WINDOW_TEXT_KEYS].filter((key) => typeof texts[key] !== 'string');
 
 export const packEffectTitles = (texts: JsonObject): string =>
   packTexts(texts, /^fx_\d+$/)
@@ -38,8 +43,5 @@ export const packFurnitureClassTitles = (texts: JsonObject): string =>
 
 export const packWaitingLines = ({ 'client.starting.revolving': lines }: JsonObject): string =>
   typeof lines === 'string' ? lines.split('/').join('\n') : '';
-
-export const packChatDisclaimer = ({ 'mod.chatdisclaimer': text }: JsonObject): string =>
-  typeof text === 'string' ? text : '';
 
 export const packReportTopics = (texts: JsonObject): string => packTexts(texts, /^help\.cfh\.(?:reason|topic)\./);
