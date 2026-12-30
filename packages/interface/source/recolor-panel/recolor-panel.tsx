@@ -5,7 +5,7 @@ import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { Well } from '../well/well.tsx';
 import { writeColorCode } from '../write-color.ts';
@@ -33,7 +33,8 @@ export const RecolorPanel = (props: LivePanelProps) => {
     });
   return (
     <Panel title="Change the colour" rules={{ place: 'center' }} onClose={props.onClose}>
-      <PanelBody>
+      <div class={styles['recolor']}>
+        <p>Palette</p>
         <Well>
           <div class={styles['palette']}>
             <Loading>
@@ -45,11 +46,13 @@ export const RecolorPanel = (props: LivePanelProps) => {
             </Loading>
           </div>
         </Well>
-        <SelectField look="boxed" title="Change" options={SCOPES} value={scope()} onChange={setScope} />
-        <LookButton look="thick" isMainAction onPress={recolor}>
-          Change the colour
-        </LookButton>
-      </PanelBody>
+        <div class={styles['scope']}>
+          <SelectField look="boxed" title="Change" options={SCOPES} value={scope()} onChange={setScope} />
+          <LookButton look="thick" isMainAction onPress={recolor}>
+            Apply
+          </LookButton>
+        </div>
+      </div>
     </Panel>
   );
 };
