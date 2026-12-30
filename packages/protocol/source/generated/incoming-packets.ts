@@ -611,7 +611,7 @@ export interface ReportPattern {
 export interface StaffReport {
   readonly id: number;
   readonly state: number;
-  readonly subjectType: number;
+  readonly sourceId: number;
   readonly topicId: number;
   readonly ageInMilliseconds: number;
   readonly priority: number;

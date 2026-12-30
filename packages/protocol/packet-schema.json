@@ -501,7 +501,7 @@
     "StaffReport": {
       "id": "integer",
       "state": "integer",
-      "subjectType": "integer",
+      "sourceId": "integer",
       "topicId": "integer",
       "ageInMilliseconds": "integer",
       "priority": "integer",

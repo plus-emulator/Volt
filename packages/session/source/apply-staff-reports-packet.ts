@@ -9,7 +9,7 @@ const readPlayer = (id: number, name: string): NamedPlayer | undefined => (id > 
 const readReport = (report: StaffReportEntry): StaffReport => ({
   id: report.id,
   topicId: report.topicId,
-  sourceId: report.subjectType,
+  sourceId: report.sourceId,
   priority: report.priority,
   text: report.text,
   sentAt: Date.now() - report.ageInMilliseconds,

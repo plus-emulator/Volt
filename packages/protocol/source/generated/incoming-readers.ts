@@ -506,7 +506,7 @@ const readReportPattern = (reader: PacketReader): ReportPattern => ({
 const readStaffReport = (reader: PacketReader): StaffReport => ({
   id: reader.readInteger(),
   state: reader.readInteger(),
-  subjectType: reader.readInteger(),
+  sourceId: reader.readInteger(),
   topicId: reader.readInteger(),
   ageInMilliseconds: reader.readInteger(),
   priority: reader.readInteger(),
