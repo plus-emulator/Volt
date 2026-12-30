@@ -133,6 +133,15 @@ location = /ws {
 
 With another web server, let browsers keep `next/client` and the `assets` folder of each plugin for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
 
+### The camera
+
+PlusEMU draws every photo and room picture itself, in its `CameraRenderer` service. Without it, the client only says "The hotel did not take this photo" or "The hotel did not save this picture", and the emulator logs `Camera renderer is not configured`.
+
+1. Start the service as `CameraRenderer/README.md` in the emulator's folder says, with `CAMERA_RENDERER_SECRET` set to a random secret of at least 32 characters. Its `CAMERA_PAGE_ROOT` must point at a Volt build, because the service draws with Volt's `camera.html`.
+2. In the emulator's `Config/config.json`, set `Camera.Bearer` to the same secret. The emulator refuses every capture while the bearer is shorter than 32 characters. `Camera.RendererUrl` stays `http://127.0.0.1:3921/render` unless the service runs elsewhere: it must be a private `http` address that ends in `/render`.
+3. Restart the emulator.
+4. Serve the emulator's `Camera.OutputDirectory` at `/camera/`, with GET and HEAD only, no directory listing and `X-Content-Type-Options: nosniff`. The client loads photos from `/camera/<id>.png` and room pictures from `/camera/thumbnail/<room id>.png`.
+
 ## 6. Let players in
 
 Send a player to `/next/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room. To make this the hotel's client, let the website's play page open `/next/` instead of `/client/`.
