@@ -39,9 +39,7 @@ export const BackdropPanel = (props: LivePanelProps) => {
           </For>
         </div>
         <div class={styles['buttons']}>
-          <PushButton onPress={() => settings.changeBackdrop(props.furnitureId, tone())}>
-            Apply to the room
-          </PushButton>
+          <PushButton onPress={() => settings.changeBackdrop(props.furnitureId, tone())}>Apply to the room</PushButton>
           <PushButton onPress={() => switchFurniture(props.furnitureId)}>
             {readBackdrop(furniture()).isOn ? 'Switch off' : 'Switch on'}
           </PushButton>
