@@ -43,6 +43,8 @@ export const applyNavigatorPacket = createApplier<Navigator>({
   favouritesListed: (navigator, { roomIds }) => navigator.listFavourites(roomIds),
   favouriteChanged: (navigator, { isFavourite, roomId }) => navigator.changeFavourite(roomId, isFavourite),
   savedSearchesListed: (navigator, { searches }) => navigator.listSavedSearches(searches),
+  navigatorWindowRemembered: (navigator, { height, isPaneOpen, x, y }) =>
+    navigator.rememberWindow({ x, y, height, isPaneOpen }),
   foldedSectionsListed: (navigator, { codes }) => navigator.listFoldedSections(codes),
   homeRoomChosen: (navigator, { homeRoomId }) => navigator.chooseHomeRoom(homeRoomId),
 });

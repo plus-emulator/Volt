@@ -167,6 +167,7 @@ export class HotelSession {
     this.friends.requestEverything();
     this.community.forums.countUnread();
     this.preferences.request();
+    this.navigator.requestChoices();
     if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
     this.progress.requestEarnings();
   }

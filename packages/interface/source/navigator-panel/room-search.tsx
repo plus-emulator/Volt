@@ -1,4 +1,4 @@
-import { createSignal, onSettled, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
@@ -23,14 +23,15 @@ interface RoomSearchProps {
 }
 
 export const RoomSearch = (props: RoomSearchProps) => {
-  const { navigator, searchRooms } = props.controls;
+  const { choices, navigator, searchRooms } = props.controls;
   const search = followSource(navigator, (source) => source.search);
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
   const findShownRooms = () => (foundRooms()?.category === search().category ? foundRooms() : undefined);
-  const [hasSavedSearches, setHasSavedSearches] = createSignal(false);
+  const hasSavedSearches = followSource(navigator, ({ window }) => window.isPaneOpen);
+  const toggleSavedSearches = (): void =>
+    choices.rememberWindow({ ...navigator.window, isPaneOpen: !hasSavedSearches() });
 
   followSearch(search, searchRooms);
-  onSettled(props.controls.choices.requestChoices);
 
   return (
     <div class={styles['navigator']}>
@@ -41,7 +42,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
           title="Toggle visibility of the left panel"
           aria-label="Saved searches"
           aria-expanded={hasSavedSearches() ? 'true' : 'false'}
-          onClick={() => setHasSavedSearches((isShown) => !isShown)}
+          onClick={toggleSavedSearches}
         >
           <ArtIcon name="save-search" title="★" />
         </button>

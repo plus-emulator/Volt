@@ -2038,6 +2038,19 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [2575, (reader) => ({ kind: 'savedSearchesListed', searches: reader.readList(readSavedSearch) })],
 
+    [
+      1412,
+      (reader) => ({
+        kind: 'navigatorWindowRemembered',
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        width: reader.readInteger(),
+        height: reader.readInteger(),
+        isPaneOpen: reader.readBoolean(),
+        resultsMode: reader.readInteger(),
+      }),
+    ],
+
     [2253, (reader) => ({ kind: 'foldedSectionsListed', codes: reader.readList((entry) => entry.readString()) })],
 
     [

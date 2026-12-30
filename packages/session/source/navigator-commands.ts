@@ -6,6 +6,7 @@ import {
   encodeEnterRandomRoom,
   encodeFoldSection,
   encodeForgetSearch,
+  encodeRememberNavigatorWindow,
   encodeRemoveFavourite,
   encodeRequestBonusRare,
   encodeRequestHotelPromotions,
@@ -18,10 +19,20 @@ import {
   encodeUnfoldSection,
   type IncomingPacket,
 } from '@volt/protocol';
-import { type Navigator, type NewRoom, type Room, type RoomSearch, splitRoomQuery } from '@volt/world';
+import {
+  type Navigator,
+  type NavigatorWindow,
+  type NewRoom,
+  type Room,
+  type RoomSearch,
+  splitRoomQuery,
+} from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
 import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
+
+const CLOSED_PANE_WIDTH = 425;
+const OPEN_PANE_WIDTH = 578;
 
 interface NavigatorWorld {
   readonly navigator: Navigator;
@@ -60,6 +71,12 @@ export class NavigatorCommands {
   readonly enterRandomRoom = (): void => this.#send(encodeEnterRandomRoom());
 
   readonly requestChoices = (): void => this.#send(encodeRequestNavigatorChoices());
+
+  readonly rememberWindow = (window: NavigatorWindow): void => {
+    this.#navigator.rememberWindow(window);
+    const width = window.isPaneOpen ? OPEN_PANE_WIDTH : CLOSED_PANE_WIDTH;
+    this.#send(encodeRememberNavigatorWindow({ ...window, width, resultsMode: 0 }));
+  };
 
   readonly saveSearch = ({ category, query }: RoomSearch): void => {
     this.#send(encodeSaveSearch({ category, query }));

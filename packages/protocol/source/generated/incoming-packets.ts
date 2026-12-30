@@ -3413,6 +3413,16 @@ export interface SavedSearchesListedPacket {
   readonly searches: readonly SavedSearch[];
 }
 
+export interface NavigatorWindowRememberedPacket {
+  readonly kind: 'navigatorWindowRemembered';
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly isPaneOpen: boolean;
+  readonly resultsMode: number;
+}
+
 export interface FoldedSectionsListedPacket {
   readonly kind: 'foldedSectionsListed';
   readonly codes: readonly string[];
@@ -4213,6 +4223,7 @@ export type IncomingPacket =
   | QuickPollFinishedPacket
   | CarriedItemReceivedPacket
   | SavedSearchesListedPacket
+  | NavigatorWindowRememberedPacket
   | FoldedSectionsListedPacket
   | NameCheckedPacket
   | NameChangedPacket

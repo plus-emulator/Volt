@@ -1,3 +1,4 @@
+import type { NavigatorWindow } from '@volt/world';
 import { Match, onCleanup, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -16,26 +17,40 @@ interface NavigatorPanelProps {
   readonly onClose: () => void;
 }
 
-const SEARCH_RULES: WindowRules = {
-  size: ['auto', 628],
-  resize: { height: [500] },
-};
+const LEAST_HEIGHT = 500;
+const HAS_PLACE = matchMedia('(width >= 60rem) and (height >= 30rem) and (not (pointer: coarse))');
+
+const describeRules = ({ height, x, y }: NavigatorWindow): WindowRules => ({
+  place: [x, y],
+  size: ['auto', Math.max(LEAST_HEIGHT, Math.min(height, innerHeight))],
+  resize: { height: [LEAST_HEIGHT] },
+  isKeptInside: true,
+});
 
 export const NavigatorPanel = (props: NavigatorPanelProps) => {
   loadPanelArt('navigator');
-  const { navigator } = props.controls;
+  const { choices, navigator } = props.controls;
+  const searchRules = describeRules(navigator.window);
   const isCreating = followSource(navigator, (source) => source.isCreating);
   const editedRoom = followSource(navigator, (source) => source.editedRoom);
   const stopEditing = (): void => navigator.edit(undefined);
   const title = () => (isCreating() ? 'Create a room' : (editedRoom()?.name ?? 'Navigator'));
   const isSearching = () => !isCreating() && !editedRoom();
+  const rememberPlace = ({ currentTarget }: PointerEvent & { readonly currentTarget: Element }): void => {
+    const box = currentTarget.firstElementChild?.getBoundingClientRect();
+    if (!box || !HAS_PLACE.matches || !isSearching()) return;
+    const { window } = navigator;
+    const place = { x: Math.round(box.x), y: Math.round(box.y), height: Math.round(box.height) };
+    const isSamePlace = place.x === window.x && place.y === window.y && place.height === window.height;
+    if (!isSamePlace) choices.rememberWindow({ ...window, ...place });
+  };
   onCleanup(navigator.stopCreating);
   onCleanup(stopEditing);
   return (
-    <div class={styles['place']}>
+    <div class={styles['place']} onPointerUp={rememberPlace}>
       <Panel
         title={title()}
-        rules={isSearching() ? SEARCH_RULES : undefined}
+        rules={isSearching() ? searchRules : undefined}
         onHelp={props.controls.openHelp}
         onClose={props.onClose}
       >

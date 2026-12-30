@@ -59,6 +59,13 @@ export interface OwnRoomLimit {
   readonly isReached: boolean;
 }
 
+export interface NavigatorWindow {
+  readonly x: number;
+  readonly y: number;
+  readonly height: number;
+  readonly isPaneOpen: boolean;
+}
+
 export interface FoundRooms extends RoomSearch {
   readonly sections: readonly RoomSection[];
 }
@@ -66,8 +73,11 @@ export interface FoundRooms extends RoomSearch {
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
+const FIRST_WINDOW: NavigatorWindow = { x: 68, y: 42, height: 628, isPaneOpen: false };
+
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
+  #window = FIRST_WINDOW;
   #isCreating = false;
   #editedRoom: RoomListing | undefined;
   #lockedRoom: RoomListing | undefined;
@@ -85,6 +95,10 @@ export class Navigator extends Subscribable {
 
   get search(): RoomSearch {
     return this.#search;
+  }
+
+  get window(): NavigatorWindow {
+    return this.#window;
   }
 
   get isCreating(): boolean {
@@ -141,6 +155,11 @@ export class Navigator extends Subscribable {
     this.#editedRoom = undefined;
     this.announce();
   };
+
+  rememberWindow(window: NavigatorWindow): void {
+    this.#window = window;
+    this.announce();
+  }
 
   readonly startCreating = (): void => this.#switchCreating(true);
 

@@ -1,9 +1,9 @@
-import type { Navigator, NewRoom, Player, RoomListing, RoomSearch, RoomTrail } from '@volt/world';
+import type { Navigator, NavigatorWindow, NewRoom, Player, RoomListing, RoomSearch, RoomTrail } from '@volt/world';
 import type { Contributions } from './contributions.ts';
 import type { GroupControls } from './group-controls.ts';
 
 interface NavigatorChoices {
-  readonly requestChoices: () => void;
+  readonly rememberWindow: (window: NavigatorWindow) => void;
   readonly saveSearch: (search: RoomSearch) => void;
   readonly forgetSearch: (searchId: number) => void;
   readonly foldSection: (code: string, isFolded: boolean) => void;

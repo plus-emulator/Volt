@@ -1866,6 +1866,23 @@ export const encodeSaveSearch = (packet: {
   readonly query: string;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(1534).writeString(packet.category).writeString(packet.query).finish();
 
+export const encodeRememberNavigatorWindow = (packet: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly isPaneOpen: boolean;
+  readonly resultsMode: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2955)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.width)
+    .writeInteger(packet.height)
+    .writeBoolean(packet.isPaneOpen)
+    .writeInteger(packet.resultsMode)
+    .finish();
+
 export const encodeForgetSearch = (packet: { readonly searchId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(19).writeInteger(packet.searchId).finish();
 

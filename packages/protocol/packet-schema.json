@@ -3585,6 +3585,17 @@
         "searches": "SavedSearch[]"
       }
     },
+    "navigatorWindowRemembered": {
+      "header": 1412,
+      "fields": {
+        "x": "integer",
+        "y": "integer",
+        "width": "integer",
+        "height": "integer",
+        "isPaneOpen": "boolean",
+        "resultsMode": "integer"
+      }
+    },
     "foldedSectionsListed": {
       "header": 2253,
       "fields": {
@@ -6480,6 +6491,17 @@
       "fields": {
         "category": "string",
         "query": "string"
+      }
+    },
+    "rememberNavigatorWindow": {
+      "header": 2955,
+      "fields": {
+        "x": "integer",
+        "y": "integer",
+        "width": "integer",
+        "height": "integer",
+        "isPaneOpen": "boolean",
+        "resultsMode": "integer"
       }
     },
     "forgetSearch": {
