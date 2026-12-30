@@ -1,4 +1,11 @@
 @layer components {
+  :where(.frame) {
+    --bar-side: 3px;
+    --bar-end: 33px;
+    --body-side: 3px;
+    --body-end: 5px;
+  }
+
   .frame {
     --frame: var(--art-window);
     --frame-corner: var(--icon-corner);
