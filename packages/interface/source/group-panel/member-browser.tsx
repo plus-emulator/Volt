@@ -1,21 +1,16 @@
 import type { MemberFilter } from '@volt/world';
 import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
-import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { SelectField } from '../select-field/select-field.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import { listMemberFilters } from './member-filters.ts';
 import styles from './member-browser.module.css';
+import { MemberFinder } from './member-finder.tsx';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import type { GroupWord } from '../group-words/group-words.ts';
-
-const LONGEST_NAME = 125;
 
 interface MemberBrowserProps extends GroupPanelProps {
   readonly word: GroupWord;
@@ -51,21 +46,15 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
       onClose={() => props.onClose()}
     >
       <div class={styles['members']}>
-        <div class={styles['header']}>
-          <GroupBadgeImage code={props.details.badge} />
-          <TextField
-            type="search"
-            label={props.word('group.members.searchinfo', 'Search for user...')}
-            longestText={LONGEST_NAME}
-            onInput={setQuery}
-          />
-          <span class={styles['searching']}>
-            <Show when={!shownPage()}>
-              <ArtIcon name="group-searching" title="" />
-            </Show>
-          </span>
-          <SelectField title="Show" isTitleHidden options={filters()} value={filter()} onChange={setFilter} />
-        </div>
+        <MemberFinder
+          badge={props.details.badge}
+          word={props.word}
+          filters={filters()}
+          filter={filter()}
+          isSearching={!shownPage()}
+          onFilter={setFilter}
+          onType={setQuery}
+        />
         <ul class={styles['rows']}>
           <For each={shownPage()?.members ?? []}>{(member) => <MemberRow member={member} {...props} />}</For>
         </ul>

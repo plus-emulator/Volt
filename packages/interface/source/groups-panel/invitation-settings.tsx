@@ -36,6 +36,7 @@ export const InvitationSettings = (props: InvitationSettingsProps) => {
         <Show when={policy()}>
           {(chosen) => (
             <SelectField
+              look="boxed"
               title={props.word('groups.settings.allow', 'Who may invite me to groups')}
               isTitleHidden
               options={POLICY_OPTIONS}
