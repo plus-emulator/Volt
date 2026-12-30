@@ -7,6 +7,7 @@ import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx'
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './message-form.module.css';
 
 interface MessageFormProps {
@@ -19,6 +20,7 @@ interface MessageFormProps {
 const LONGEST_MESSAGE = 255;
 
 export const MessageForm = (props: MessageFormProps) => {
+  const readText = useWindowTexts();
   const [text, setText] = createSignal('');
   const send = (): void => {
     const message = text().trim();
@@ -32,13 +34,13 @@ export const MessageForm = (props: MessageFormProps) => {
         <div class={styles['entry']}>
           <TextField
             type="text"
-            label={`Click here to type to ${props.friend.name}`}
+            label={readText('messenger.window.input.default', { FRIEND_NAME: props.friend.name })}
             text={text()}
             longestText={LONGEST_MESSAGE}
             onInput={setText}
             onEnter={send}
           />
-          <PushButton onPress={send}>Say</PushButton>
+          <PushButton onPress={send}>{readText('widgets.chatinput.say')}</PushButton>
         </div>
         <OpenHabbiconPicker
           look="field"

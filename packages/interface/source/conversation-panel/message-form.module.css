@@ -4,81 +4,154 @@
 
     display: flex;
     gap: 0.25rem;
-    margin-block-start: 0.375rem;
+    margin-block-start: 0.5625rem;
 
     & > button {
-      min-inline-size: max(1.875rem, var(--size-control));
-      min-block-size: max(1.75rem, var(--size-control));
-      padding: 0;
-      border-radius: 0.3125rem;
-      background: var(--button-face);
+      --curve: linear-gradient(#d9d9d9);
+
+      position: relative;
+      display: grid;
+      place-content: start;
+      box-sizing: border-box;
+      min-inline-size: max(1.875rem, var(--touch-size, 0rem));
+      min-block-size: max(1.75rem, var(--touch-size, 0rem));
+      padding: 0.375rem 0 0 0.4375rem;
+      border-image: var(--art-conversation-button);
+      background: none;
+
+      &::after {
+        position: absolute;
+        inset: calc(50% - 0.125rem) 0 auto;
+        block-size: 0.125rem;
+        background:
+          var(--curve) 0 0 / 0.0625rem 0.125rem no-repeat,
+          var(--curve) 100% 0 / 0.0625rem 0.125rem no-repeat,
+          var(--curve) 0 100% / 0.1875rem 0.0625rem no-repeat,
+          var(--curve) 100% 100% / 0.1875rem 0.0625rem no-repeat;
+        content: "";
+      }
 
       &:hover {
-        background: var(--button-face-hovered);
+        --curve: linear-gradient(#e5e5e5);
+
+        border-image: var(--art-conversation-button-hovered);
       }
 
       &:active {
-        background: var(--button-shade);
+        --curve: none;
+
+        border-image: var(--art-conversation-button-pressed);
+      }
+    }
+
+    @media (pointer: coarse) {
+      --touch-size: var(--size-control);
+
+      & > button {
+        place-content: center;
+        padding: 0;
       }
     }
   }
 
   .entry {
-    --art-button: none;
-    --art-button-hovered: none;
-    --art-button-pressed: none;
+    --art-button: var(--art-conversation-button);
+    --art-button-hovered: var(--art-conversation-button-hovered);
+    --art-button-pressed: var(--art-conversation-button-pressed);
 
+    position: relative;
     flex: 1;
     display: flex;
     align-items: center;
     box-sizing: border-box;
     min-inline-size: 0;
     min-block-size: 1.75rem;
-    padding-inline: 0.25rem;
     border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-conversation-field);
     border-radius: 0.3125rem;
-    background: var(--color-field-hovered);
+    background: var(--color-field-hovered) padding-box;
+    image-rendering: pixelated;
 
-    &:focus-within {
+    &::before {
+      position: absolute;
+      inset: -0.0625rem;
+      border: 0.0625rem solid transparent;
+      border-image: var(--art-conversation-edge);
+      pointer-events: none;
+      content: "";
+    }
+
+    &:has(> input:focus)::before {
       border-color: var(--color-text-on-field);
+      border-image: none;
+      border-radius: 0.25rem;
     }
 
     & > input {
+      position: relative;
       flex: 1;
-      padding: 0;
+      min-block-size: 1rem;
+      margin-block-end: 0.125rem;
+      padding: 0 0.25rem 0 0.4375rem;
       border: 0;
       outline: none;
       background: none;
+      color: var(--color-text-on-bubble);
+
+      &::placeholder {
+        color: #888;
+      }
     }
 
     & > button {
-      flex: none;
-      inline-size: 4rem;
-      min-block-size: 1.1875rem;
-      padding: 0;
-      border-radius: var(--radius-field);
-      background: var(--button-face);
-      font-weight: bold;
+      --curve: linear-gradient(#d9d9d9);
 
-      @media not (pointer: coarse) {
-        font-size: 0.625rem;
+      position: relative;
+      flex: none;
+      box-sizing: border-box;
+      min-block-size: 1.25rem;
+      margin-inline-end: 0.1875rem;
+      padding: 0.125rem 0.8125rem 0 0.875rem;
+      background: none;
+      color: var(--color-text-on-bubble);
+      font-size: var(--font-size-small);
+      font-weight: bold;
+      line-height: 0.75rem;
+      text-shadow: var(--text-etching);
+
+      &::before {
+        position: absolute;
+        inset: calc(50% - 0.125rem) 0 auto;
+        block-size: 0.125rem;
+        background:
+          var(--curve) 0 0 / 0.0625rem 0.125rem no-repeat,
+          var(--curve) 100% 0 / 0.0625rem 0.125rem no-repeat,
+          var(--curve) 0 100% / 0.1875rem 0.0625rem no-repeat,
+          var(--curve) 100% 100% / 0.1875rem 0.0625rem no-repeat;
+        content: "";
+      }
+
+      &:active {
+        --curve: none;
+
+        background: none;
+      }
+
+      &::after {
+        position: absolute;
+        inset: -0.75rem;
+        inline-size: auto;
+        pointer-events: none;
+      }
+
+      &:hover::after,
+      &:active::after {
+        border: 0 solid transparent;
+        border-image: var(--art-conversation-glow);
       }
 
       @media (pointer: coarse) {
         min-block-size: var(--size-control);
-      }
-
-      &::after {
-        display: none;
-      }
-
-      &:hover {
-        background: var(--button-face);
-      }
-
-      &:active {
-        background: var(--button-shade);
-        box-shadow: inset 0 0.125rem 0.125rem var(--color-shadow);
       }
     }
   }
@@ -91,11 +164,16 @@
 
   [data-phone] .entry {
     gap: 0.375rem;
-    padding: 0;
     border: 0;
+    border-image: none;
     background: none;
 
+    &::before {
+      display: none;
+    }
+
     & > input {
+      min-block-size: var(--size-control);
       padding-inline: 0.75rem;
       border: 0.0625rem solid var(--color-field-border);
       background: var(--color-field-hovered);
@@ -107,7 +185,7 @@
 
     & > button {
       inline-size: 4.5rem;
-      border-radius: var(--radius-field);
+      margin: 0;
     }
   }
 }

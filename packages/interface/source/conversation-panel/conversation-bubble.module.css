@@ -2,6 +2,7 @@
   .line {
     display: flex;
     align-items: start;
+    margin-inline-end: 0.125rem;
   }
 
   .friend {
@@ -32,9 +33,11 @@
   .name {
     display: block;
     margin-block-start: 0.9375rem;
-    color: var(--color-placeholder);
-    font-size: 0.625rem;
+    padding-inline-start: 0.125rem;
+    color: var(--color-conversation-name);
+    font-size: var(--font-size-small);
     line-height: 0.9375rem;
+    text-shadow: var(--text-etching);
 
     @media (pointer: coarse) {
       font-size: var(--font-size-dense);
@@ -43,46 +46,50 @@
 
   .bubble {
     position: relative;
-    padding: 0.4375rem 0.3125rem 0.4375rem 0.625rem;
-    border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
+    padding: 0.5625rem 1.0625rem 0.5437rem 0.75rem;
+    border: 0 solid var(--color-field-hovered);
+    border-image: var(--art-conversation-bubble);
+    border-radius: 0.25rem;
+    background: var(--color-field-hovered) content-box;
+    color: var(--color-text-on-bubble);
+    image-rendering: pixelated;
     overflow-wrap: anywhere;
   }
 
-  [data-phone] .bubble {
-    padding: 0.5rem 0.3125rem 0.5rem 0.75rem;
-    line-height: 1.125rem;
-  }
-
-  .pointing::before {
+  .arrow {
     position: absolute;
     inset-block-start: 0.5625rem;
-    inset-inline: -0.3125rem auto;
-    border: solid transparent;
-    border-width: 0.3125rem 0.3125rem 0.3125rem 0;
-    border-inline-end-color: var(--color-field-hovered);
-    content: "";
+    inset-inline-start: -0.3125rem;
+    display: flex;
+    scale: -1 1;
   }
 
-  .friend .pointing::before {
+  .friend .arrow {
     inset-inline: auto -0.3125rem;
-    rotate: 180deg;
+    scale: none;
+  }
+
+  .time,
+  .kept {
+    display: block;
+    box-sizing: border-box;
+    min-block-size: 1rem;
+    padding: 0.125rem 0 0 0.125rem;
+    text-shadow: var(--text-etching);
   }
 
   .time {
-    display: block;
-    color: var(--color-placeholder);
-    line-height: 1rem;
+    color: var(--color-conversation-name);
   }
 
-  [data-phone] .time {
-    font-size: var(--font-size-small);
+  .kept {
+    padding-inline-start: 0.0625rem;
+    color: var(--color-text-on-bubble);
   }
 
   .continued .bubble {
-    padding-block-start: 0;
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
+    padding-block-start: 0.125rem;
+    border-image-width: 0 0.25rem 0.4375rem;
   }
 
   .unfinished .face {
@@ -90,35 +97,13 @@
   }
 
   .unfinished .bubble {
-    padding-block-end: 0;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
+    padding-block-end: 0.1062rem;
+    border-image-width: 0.3125rem 0.25rem 0;
   }
 
-  .invitation {
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    min-block-size: 3.5625rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-inner);
-    background: #d1efde;
-    color: var(--color-text-on-bright);
-
-    & > :first-child {
-      flex: none;
-      display: grid;
-      place-items: center;
-      inline-size: 3.0625rem;
-    }
-
-    & > p {
-      flex: 1;
-      min-inline-size: 0;
-      margin: 0;
-      padding: 0.5rem 0.3125rem 0.5rem 0;
-      overflow-wrap: anywhere;
-    }
+  .continued.unfinished .bubble {
+    border-image-width: 0;
+    background-clip: border-box;
   }
 
   .waiting {
@@ -130,8 +115,11 @@
     margin: 0;
   }
 
-  .refusal {
-    display: block;
-    color: var(--color-alert-text);
+  .news {
+    margin: 0 0.125rem 0 0;
+    padding: 0.75rem 0.75rem 0.7375rem;
+    color: var(--color-text-on-bubble);
+    text-align: center;
+    text-shadow: var(--text-etching);
   }
 }

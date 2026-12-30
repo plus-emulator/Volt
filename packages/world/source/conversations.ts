@@ -6,7 +6,7 @@ export interface MessageRefusal {
 }
 
 export interface ConversationLine {
-  readonly kind: 'message' | 'invitation';
+  readonly kind: 'message' | 'invitation' | 'arrival' | 'departure';
   readonly id: string;
   readonly confirmationId: number;
   readonly text: string;
@@ -27,6 +27,19 @@ export interface Conversation {
 const LONGEST_CONVERSATION = 500;
 
 const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
+
+const createEventLine = (kind: ConversationLine['kind'], text: string): ConversationLine => ({
+  kind,
+  id: '',
+  confirmationId: 0,
+  text,
+  habbiconId: 0,
+  isOwn: false,
+  isWaiting: false,
+  isSentOffline: false,
+  sentAt: Date.now(),
+  refusal: undefined,
+});
 
 const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
 
@@ -97,6 +110,16 @@ export class Conversations extends Subscribable {
     const isUnread = !line.isOwn && friendId !== this.#openFriendId;
     this.#append(friendId, line);
     if (isUnread) this.#change(friendId, { unreadCount: unreadCount + 1 });
+  }
+
+  receiveInvitation(friendId: number, text: string): void {
+    this.receive(friendId, createEventLine('invitation', text));
+  }
+
+  notePresence(friendId: number, isOnline: boolean): void {
+    if (this.#conversationsById.has(friendId)) {
+      this.#append(friendId, createEventLine(isOnline ? 'arrival' : 'departure', ''));
+    }
   }
 
   startHistory(friendId: number): string | undefined {

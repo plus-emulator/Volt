@@ -81,6 +81,8 @@ const announceArrival = ({ announcements, friends, preferences }: FriendsWorld, 
 
 const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {
   const friend = readFriend(entry);
+  const wasOnline = world.friends.friendsById.get(friend.id)?.isOnline;
+  if (wasOnline === !friend.isOnline) world.conversations.notePresence(friend.id, friend.isOnline);
   announceArrival(world, friend);
   world.friends.describe([friend]);
 };
@@ -131,17 +133,5 @@ export const applyFriendsPacket = createApplier<FriendsWorld>({
       friendId,
       messages.map((message) => readLine(message, friendId)),
     ),
-  invitationReceived: ({ conversations }, { friendId, text }) =>
-    conversations.receive(friendId, {
-      kind: 'invitation',
-      id: '',
-      confirmationId: 0,
-      text,
-      habbiconId: 0,
-      isOwn: false,
-      isWaiting: false,
-      isSentOffline: false,
-      sentAt: Date.now(),
-      refusal: undefined,
-    }),
+  invitationReceived: ({ conversations }, { friendId, text }) => conversations.receiveInvitation(friendId, text),
 });

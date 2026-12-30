@@ -1,6 +1,5 @@
 import type { Friend, Player } from '@volt/world';
 import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -9,8 +8,8 @@ import { isPhone } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { ConversationButtons } from './conversation-buttons.tsx';
 import { ConversationClock, createConversationClock } from './conversation-clock.ts';
 import { ConversationFaces } from './conversation-faces.tsx';
 import { ConversationLines } from './conversation-lines.tsx';
@@ -36,41 +35,21 @@ const CONVERSATION_RULES: WindowRules = {
 export const ConversationPanel = (props: ConversationPanelProps) => {
   loadPanelArt('people');
   const now = createConversationClock();
-  const { conversations, follow, leaveConversation } = props.controls;
+  const { conversations } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
+  const readText = useWindowTexts();
   return (
     <Panel
-      title={`Your open chats (${friendIds().length})`}
+      title={readText('messenger.window.title', { OPEN_CHAT_COUNT: friendIds().length })}
       frame="illumina"
       rules={CONVERSATION_RULES}
       phoneForm={isPhone() ? 'screen' : undefined}
       onClose={() => conversations.close()}
     >
       <div class={styles['conversation']}>
-        <div class={styles['faces']}>
-          <ConversationFaces {...props} friendIds={friendIds()} />
-        </div>
-        <h3 class={styles['partner']}>
-          You + {props.friend.name}
-          {props.friend.isOnline ? '' : ' (Offline)'}
-        </h3>
-        <div class={styles['buttons']}>
-          <Show when={props.friend.isOnline}>
-            <PushButton label="Go to the room your friend is in" onPress={() => follow(props.friend.id)}>
-              <ArtIcon name="small-follow" title="Follow" />
-            </PushButton>
-          </Show>
-          <PushButton label={`Profile of ${props.friend.name}`} onPress={() => props.onOpenProfile(props.friend.id)}>
-            <ArtIcon name="small-profile" title="Profile" />
-          </PushButton>
-          <PushButton label="Report this player to the hotel staff" onPress={() => props.onReport(props.friend)}>
-            Report
-          </PushButton>
-          <TargetButtons buttons={props.contributions.buttons.friend} target={props.friend} />
-          <PushButton label="Close this chat" onPress={() => leaveConversation(props.friend.id)}>
-            ✖
-          </PushButton>
-        </div>
+        <ConversationFaces {...props} friendIds={friendIds()} />
+        <h3 class={styles['partner']}>{readText('messenger.window.separator', { FRIEND_NAME: props.friend.name })}</h3>
+        <ConversationButtons {...props} />
         <Show when={props.friend.id} keyed>
           <ConversationClock value={now}>
             <ConversationLines {...props} />

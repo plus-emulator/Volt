@@ -1,11 +1,12 @@
 import type { ConversationLine, Friend, Player } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ConversationBubble } from './conversation-bubble.tsx';
 import styles from './conversation-lines.module.css';
+import { AdviceBox } from './advice-box.tsx';
 
 interface ConversationLinesProps {
   readonly controls: FriendsControls;
@@ -22,17 +23,14 @@ const isContinuing = (line: ConversationLine | undefined, earlier: ConversationL
   line.isOwn === earlier.isOwn &&
   line.sentAt - earlier.sentAt < LONGEST_PAUSE;
 
-const Advice = (props: { readonly isEmpty: boolean; readonly onShown: () => void }) => {
+const Advice = (props: { readonly isFriendOnline: boolean; readonly onShown: () => void }) => {
+  const readText = useWindowTexts();
   onSettled(() => props.onShown());
   return (
     <>
-      <p class={styles['advice']}>
-        <ArtIcon name="conversation-caution" title="" />
-        Sharing your password or personal details online is dangerous. We may monitor these conversations for your
-        safety.
-      </p>
-      <Show when={props.isEmpty}>
-        <p>No messages yet.</p>
+      <AdviceBox>{readText('messenger.moderationinfo')}</AdviceBox>
+      <Show when={!props.isFriendOnline}>
+        <AdviceBox>{readText('messenger.notification.persisted_messages')}</AdviceBox>
       </Show>
     </>
   );
@@ -59,7 +57,9 @@ export const ConversationLines = (props: ConversationLinesProps) => {
           <Show
             when={lines()[position - 1]}
             keyed
-            fallback={<Advice isEmpty={lines().length === 0} onShown={() => requestPastMessages(props.friend.id)} />}
+            fallback={
+              <Advice isFriendOnline={props.friend.isOnline} onShown={() => requestPastMessages(props.friend.id)} />
+            }
           >
             {(line) => (
               <ConversationBubble

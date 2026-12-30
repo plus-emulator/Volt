@@ -1,118 +1,45 @@
 @layer components {
   .conversation {
-    --button-shade: color-mix(in srgb, var(--color-conversation) 96%, #000);
-    --button-light: color-mix(in srgb, var(--color-conversation) 60%, var(--color-field-hovered));
-    --button-face: linear-gradient(
-      var(--color-field-hovered) 12%,
-      var(--color-conversation) 12% 58%,
-      var(--button-shade) 58%
-    );
-    --button-face-hovered: linear-gradient(
-      var(--color-field-hovered) 12%,
-      var(--button-light) 12% 58%,
-      var(--color-conversation) 58%
-    );
+    --text-etching: 0 0.0625rem 0 rgb(255 255 255 / 70%);
+    --color-conversation-name: #555;
+    --color-text-on-bubble: #010101;
 
     display: flex;
     flex-direction: column;
-    gap: 0.1875rem;
     box-sizing: border-box;
     inline-size: 17.5rem;
     max-inline-size: 100%;
-    block-size: 22.1875rem;
-    padding: 0.625rem 0.4375rem;
+    block-size: 22.125rem;
+    padding: 0.625rem 0.4375rem 0.6875rem;
+    font-size: var(--font-size-news);
+    line-height: 0.7688rem;
 
     @media (pointer: coarse) {
       inline-size: 21rem;
       block-size: 30rem;
+      line-height: 1.125rem;
     }
-
-    @media not (pointer: coarse) {
-      font-size: 0.6875rem;
-      line-height: 0.8125rem;
-    }
-  }
-
-  .faces {
-    padding-inline: 0.5625rem;
   }
 
   .partner {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
-    margin: 0 -0.4375rem;
-    color: var(--color-placeholder);
-    font-size: inherit;
+    gap: 0.3125rem;
+    margin: 0.25rem -0.4375rem 0;
+    padding-inline-start: 0.5rem;
+    color: #444;
+    font-size: var(--font-size-small);
     line-height: 0.9375rem;
+    text-shadow: var(--text-etching);
     white-space: nowrap;
 
-    @media not (pointer: coarse) {
-      font-size: 0.625rem;
-    }
-
-    &::before,
     &::after {
       flex: 1;
-      border-block-start: 0.0625rem solid var(--color-well-edge);
-      box-shadow: 0 0.0625rem 0 var(--color-well-rim);
-      opacity: 0.6;
+      block-size: 0.0625rem;
+      margin-block-start: -0.1875rem;
+      background: #b4b4b4;
+      box-shadow: 0 0.0625rem 0 #f3f3f3;
       content: "";
-    }
-  }
-
-  .buttons {
-    --art-button: none;
-    --art-button-hovered: none;
-    --art-button-pressed: none;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
-    margin-block-end: 0.25rem;
-
-    & > button {
-      min-block-size: 1.25rem;
-      padding: 0 0.3125rem;
-      border-radius: 0.3125rem;
-      background: var(--button-face);
-      font-size: inherit;
-      font-weight: bold;
-
-      @media not (pointer: coarse) {
-        font-size: 0.625rem;
-      }
-
-      @media (pointer: coarse) {
-        min-inline-size: var(--size-control);
-        min-block-size: var(--size-control);
-      }
-
-      &::after {
-        display: none;
-      }
-
-      &:hover {
-        background: var(--button-face-hovered);
-      }
-
-      &:active {
-        background: var(--button-shade);
-        box-shadow: inset 0 0.125rem 0.125rem var(--color-shadow);
-      }
-    }
-
-    & > :last-child {
-      min-inline-size: var(--size-control);
-      margin-inline-start: auto;
-      padding: 0;
-      color: var(--color-placeholder);
-
-      @media not (pointer: coarse) {
-        min-inline-size: 1.25rem;
-        font-size: 0.875rem;
-      }
     }
   }
 
@@ -122,26 +49,8 @@
     background: var(--color-conversation);
   }
 
-  [data-phone] .faces {
-    --row-spread: safe center;
-
-    padding: 0;
-  }
-
   [data-phone] .partner {
     margin: 0;
     font-size: var(--font-size-phone);
-  }
-
-  [data-phone] .buttons {
-    gap: 0.375rem;
-    margin: 0;
-    padding-block-end: 0.5rem;
-    border-block-end: 0.0625rem solid var(--color-well-edge);
-    font-size: var(--font-size-phone);
-
-    & > button {
-      min-inline-size: 3rem;
-    }
   }
 }

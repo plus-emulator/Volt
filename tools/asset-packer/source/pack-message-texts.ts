@@ -14,7 +14,7 @@ export const packMessageTexts = (texts: JsonObject): string =>
 export const packWindowTexts = (texts: JsonObject): string =>
   packTexts(
     texts,
-    /^(?:friendlist|messenger|infostand|extendedprofile|widget\.memenu|avatar\.widget)\.|^generic\.(?:back|cancel|ok|search)$|^widget\.avatar\./,
+    /^(?:friendlist|messenger|infostand|extendedprofile|widget\.memenu|avatar\.widget)\.|^generic\.(?:back|cancel|ok|search)$|^friendlytime\.\w+\.ago$|^widget\.avatar\.|^widgets\.chatinput\.say$/,
   );
 
 export const packEffectTitles = (texts: JsonObject): string =>

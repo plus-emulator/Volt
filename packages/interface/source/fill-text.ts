@@ -1,2 +1,12 @@
+const chooseForm = (forms: readonly string[], amount: number): string =>
+  (forms[amount] ?? forms.at(-1) ?? '').replaceAll('%%', String(amount));
+
+const fillValue = (text: string, name: string, value: string | number): string =>
+  text
+    .replaceAll(`%${name}%`, String(value))
+    .replaceAll(/%\{(\w+)\|([^}]*)\}/g, (choice, chosenBy: string, forms: string) =>
+      chosenBy.toLowerCase() === name.toLowerCase() ? chooseForm(forms.split('|'), Number(value)) : choice,
+    );
+
 export const fillText = (text: string, values: Readonly<Record<string, string | number>>): string =>
-  Object.entries(values).reduce((filled, [name, value]) => filled.replaceAll(`%${name}%`, String(value)), text);
+  Object.entries(values).reduce((filled, [name, value]) => fillValue(filled, name, value), text);

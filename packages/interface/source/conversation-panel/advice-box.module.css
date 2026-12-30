@@ -1,0 +1,51 @@
+@layer components {
+  .advice {
+    --advice-fill: var(--art-conversation-field);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.125rem 1fr;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 3.125rem;
+    margin-inline-end: 0.125rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--advice-fill);
+    border-radius: 0.3125rem;
+    background: var(--color-field-hovered) padding-box;
+    color: var(--color-text-on-bubble);
+    image-rendering: pixelated;
+
+    &::before {
+      position: absolute;
+      inset: -0.0625rem;
+      border: 0.0625rem solid transparent;
+      border-image: var(--art-conversation-edge);
+      content: "";
+    }
+
+    & > * {
+      position: relative;
+    }
+
+    & > :first-child {
+      inline-size: 3.0625rem;
+      block-size: 3.0625rem;
+      margin: -0.0625rem;
+      align-self: start;
+      object-fit: none;
+    }
+
+    & > p {
+      margin: 0;
+      padding: 0.4688rem 0.0625rem 0.6438rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .invitation {
+    --advice-fill: var(--art-conversation-invitation);
+
+    background-color: #d1efde;
+  }
+}

@@ -2,17 +2,29 @@
   .viewport {
     flex: 1;
     min-block-size: 0;
-  }
 
-  .advice {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
-    color: var(--color-text-on-field);
+    @media not (pointer: coarse) {
+      & ::-webkit-scrollbar {
+        inline-size: 0.5625rem;
+      }
+
+      & ::-webkit-scrollbar-track {
+        border: 0 solid transparent;
+        border-image: var(--art-conversation-track);
+        background: none;
+      }
+
+      & ::-webkit-scrollbar-thumb,
+      & ::-webkit-scrollbar-thumb:active {
+        min-block-size: 0.5625rem;
+        border: 0 solid transparent;
+        border-image: var(--art-conversation-thumb);
+        background: none;
+      }
+
+      & ::-webkit-scrollbar-button:single-button {
+        display: none;
+      }
+    }
   }
 }
