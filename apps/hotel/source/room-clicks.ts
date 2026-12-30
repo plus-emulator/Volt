@@ -5,6 +5,7 @@ import type { FurnitureUser } from './furniture-user.ts';
 import type { RoomSelection } from './room-selection.ts';
 
 interface ClickSources {
+  readonly isClickThrough: () => boolean;
   readonly player: Player;
   readonly wiredRoom: WiredRoom;
   readonly room: Room;
@@ -38,7 +39,10 @@ export class RoomClicks {
   readonly isPassedThrough = (owner: SpriteOwner): boolean => {
     const { cinematic, clicks } = this.#sources.wiredRoom;
     const { avatars, furniture } = clicks.rules;
-    if (owner.kind === 'avatar') return avatars === 'passThrough' || cinematic.rules?.canClickAvatars === false;
+    if (owner.kind === 'avatar') {
+      const isUnclickable = avatars === 'passThrough' || cinematic.rules?.canClickAvatars === false;
+      return isUnclickable || this.#isClickedThrough(owner.roomIndex);
+    }
     return (furniture === 'passThrough' && owner.kind === 'floor') || cinematic.rules?.canClickFurniture === false;
   };
 
@@ -52,11 +56,10 @@ export class RoomClicks {
   }
 
   readonly findWalkTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined => {
-    const { room, scene, wiredRoom } = this.#sources;
+    const { scene, wiredRoom } = this.#sources;
     if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
-    if (owner?.kind !== 'avatar') return scene.findWalkTile(point, this.#findReached(owner));
-    if (wiredRoom.clicks.rules.avatars === 'walkBehind') return findTileBehind(room, owner.roomIndex);
-    return this.isPassedThrough(owner) ? room.avatars.get(owner.roomIndex)?.position : undefined;
+    if (owner?.kind === 'avatar' && !this.#isClickedThrough(owner.roomIndex)) return this.#findAvatarTile(owner);
+    return scene.findWalkTile(point, this.#findReached(owner));
   };
 
   readonly findMarkedTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined =>
@@ -72,6 +75,17 @@ export class RoomClicks {
     if (this.#awaited) session.wired.room.clicks.clickAvatar(this.#awaited.roomIndex);
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
+
+  #findAvatarTile(owner: Extract<SpriteOwner, { kind: 'avatar' }>): Tile | undefined {
+    const { room, wiredRoom } = this.#sources;
+    if (wiredRoom.clicks.rules.avatars === 'walkBehind') return findTileBehind(room, owner.roomIndex);
+    return this.isPassedThrough(owner) ? room.avatars.get(owner.roomIndex)?.position : undefined;
+  }
+
+  #isClickedThrough(roomIndex: number): boolean {
+    const { isClickThrough, room } = this.#sources;
+    return isClickThrough() && room.avatars.get(roomIndex)?.kind === 'player';
+  }
 
   #findReached(owner: SpriteOwner | undefined): SpriteOwner | undefined {
     return owner && this.isPassedThrough(owner) ? undefined : owner;

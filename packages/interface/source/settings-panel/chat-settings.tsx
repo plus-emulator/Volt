@@ -1,65 +1,60 @@
 import type { BubbleWidth, ChatSpeed } from '@volt/world';
-import { CheckField } from '../check-field/check-field.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './chat-settings.module.css';
+import { SettingsFrame } from './settings-frame.tsx';
 
 interface ChatSettingsProps {
   readonly controls: PreferenceControls;
+  readonly onClose: () => void;
 }
 
-const TEXT_SIZE_OPTIONS: readonly SelectOption<number>[] = [
-  { value: 0, title: 'Normal' },
-  { value: 1, title: 'Medium' },
-  { value: 2, title: 'Large' },
-  { value: 3, title: 'Extra large' },
-  { value: 4, title: 'Huge' },
+const LINE_BY_LINE = 'lineByLine';
+const MODES: readonly (readonly [string, WindowTextKey])[] = [
+  ['freeFlow', 'navigator.roomsettings.chat.mode.free.flow'],
+  [LINE_BY_LINE, 'navigator.roomsettings.chat.mode.line.by.line'],
 ];
-const BUBBLE_WIDTH_OPTIONS: readonly SelectOption<BubbleWidth>[] = [
-  { value: 'wide', title: 'Wide' },
-  { value: 'normal', title: 'Normal' },
-  { value: 'thin', title: 'Thin' },
+const BUBBLE_WIDTHS: readonly (readonly [BubbleWidth, WindowTextKey])[] = [
+  ['wide', 'navigator.roomsettings.chat.bubbles.width.wide'],
+  ['normal', 'navigator.roomsettings.chat.bubbles.width.normal'],
+  ['thin', 'navigator.roomsettings.chat.bubbles.width.thin'],
 ];
-const SPEED_OPTIONS: readonly SelectOption<ChatSpeed>[] = [
-  { value: 'fast', title: 'Fast' },
-  { value: 'normal', title: 'Normal' },
-  { value: 'slow', title: 'Slow' },
+const SPEEDS: readonly (readonly [ChatSpeed, WindowTextKey])[] = [
+  ['fast', 'navigator.roomsettings.chat.speed.fast'],
+  ['normal', 'navigator.roomsettings.chat.speed.normal'],
+  ['slow', 'navigator.roomsettings.chat.speed.slow'],
 ];
 
 export const ChatSettings = (props: ChatSettingsProps) => {
-  const { changeChatDisplay, chooseTextSize, hideWhispersFromWired, preferences } = props.controls;
+  const { changeChatDisplay, preferences } = props.controls;
   const display = followSource(preferences, (source) => source.chatDisplay);
-  const isHiddenFromWired = followSource(preferences, ({ wired }) => wired.isWiredWhisperDisabled);
+  const readText = useWindowTexts();
   return (
-    <>
-      <SelectField
-        title="Chat text size"
-        options={TEXT_SIZE_OPTIONS}
-        value={display().textSize}
-        onChange={chooseTextSize}
-      />
-      <SelectField
-        title="Chat bubble width"
-        options={BUBBLE_WIDTH_OPTIONS}
-        value={display().bubbleWidth}
-        onChange={(bubbleWidth) => changeChatDisplay({ bubbleWidth })}
-      />
-      <SelectField
-        title="Chat speed"
-        options={SPEED_OPTIONS}
-        value={display().speed}
-        onChange={(speed) => changeChatDisplay({ speed })}
-      />
-      <CheckField
-        title="Show chat line by line"
-        isChecked={display().isLineByLine}
-        onChange={(isLineByLine) => changeChatDisplay({ isLineByLine })}
-      />
-      <CheckField
-        title="Hide my whispers from Wired"
-        isChecked={isHiddenFromWired()}
-        onChange={hideWhispersFromWired}
-      />
-    </>
+    <SettingsFrame name="chat" title={readText('toolbar.chat.settings.title')} onClose={props.onClose}>
+      <p class={styles['purpose']}>{readText('toolbar.chat.settings.info')}</p>
+      <div class={styles['fields']}>
+        <SelectField
+          title={readText('toolbar.chat.settings.mode')}
+          options={MODES.map(([value, key]) => ({ value, title: readText(key) }))}
+          value={display().isLineByLine ? LINE_BY_LINE : 'freeFlow'}
+          onChange={(mode) => changeChatDisplay({ isLineByLine: mode === LINE_BY_LINE })}
+        />
+        <SelectField
+          title={readText('toolbar.chat.settings.bubble_width')}
+          options={BUBBLE_WIDTHS.map(([value, key]) => ({ value, title: readText(key) }))}
+          value={display().bubbleWidth}
+          onChange={(bubbleWidth) => changeChatDisplay({ bubbleWidth })}
+        />
+        <SelectField
+          title={readText('toolbar.chat.settings.scroll_speed')}
+          options={SPEEDS.map(([value, key]) => ({ value, title: readText(key) }))}
+          value={display().speed}
+          onChange={(speed) => changeChatDisplay({ speed })}
+        />
+      </div>
+    </SettingsFrame>
   );
 };

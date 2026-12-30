@@ -5,62 +5,93 @@ import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './other-settings.module.css';
 import { ScreenWarningField } from './screen-warning-field.tsx';
-import { SettingsGroup } from './settings-group.tsx';
+import { SettingsFrame } from './settings-frame.tsx';
 import { ThemeField } from './theme-field.tsx';
 
 interface OtherSettingsProps {
   readonly controls: PreferenceControls;
   readonly contributions: Contributions;
+  readonly onClose: () => void;
 }
 
 const NO_PLACE = {};
-const ONLINE_NOTICE_OPTIONS: readonly SelectOption<OnlineNotice>[] = [
-  { value: 'everyone', title: 'All friends' },
-  { value: 'relationships', title: 'Friends with a relationship' },
-  { value: 'nobody', title: 'Nobody' },
+const ONLINE_NOTICES: readonly (readonly [OnlineNotice, WindowTextKey])[] = [
+  ['everyone', 'memenu.settings.other.friend.online.notification.0'],
+  ['relationships', 'memenu.settings.other.friend.online.notification.1'],
+  ['nobody', 'memenu.settings.other.friend.online.notification.2'],
 ];
 
-export const OtherSettings = (props: OtherSettingsProps) => {
-  const { arrowWalking, chooseOnlineNotice, ignoreInvitations, keepCameraStill, preferences } = props.controls;
+const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
+  const { chooseOnlineNotice, clickThrough, ignoreInvitations, keepCameraStill, preferences } = props.controls;
   const isIgnoringInvitations = followSource(preferences, (source) => source.isIgnoringInvitations);
   const isCameraStill = followSource(preferences, (source) => source.isCameraStill);
   const onlineNotice = followSource(preferences, (source) => source.onlineNotice);
-  const settings = followSource(props.contributions.settings, ({ entries }) => entries);
+  const readText = useWindowTexts();
   return (
     <>
-      <Show when={props.controls.theme.themes.length > 0}>
-        <SettingsGroup title="Look">
-          <ThemeField controls={props.controls.theme} />
-        </SettingsGroup>
+      <CheckField
+        title={readText('memenu.settings.other.ignore.room.invites')}
+        isChecked={isIgnoringInvitations()}
+        onChange={ignoreInvitations}
+      />
+      <CheckField
+        title={readText('memenu.settings.other.disable.room.camera.follow')}
+        isChecked={isCameraStill()}
+        onChange={keepCameraStill}
+      />
+      <CheckField
+        title={readText('memenu.settings.other.avatar.clickthrough')}
+        isChecked={clickThrough.isOn()}
+        onChange={clickThrough.turn}
+      />
+      <ScreenWarningField controls={props.controls} />
+      <SelectField
+        title={readText('memenu.settings.other.friend.online.notification.title')}
+        options={ONLINE_NOTICES.map(([value, key]) => ({ value, title: readText(key) }))}
+        value={onlineNotice()}
+        onChange={chooseOnlineNotice}
+      />
+    </>
+  );
+};
+
+const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>) => {
+  const { arrowWalking, hideWhispersFromWired, preferences, theme } = props.controls;
+  const isHiddenFromWired = followSource(preferences, ({ wired }) => wired.isWiredWhisperDisabled);
+  const settings = followSource(props.contributions.settings, ({ entries }) => entries);
+  const readText = useWindowTexts();
+  return (
+    <>
+      <CheckField title="Walk with the arrow keys" isChecked={arrowWalking.isOn()} onChange={arrowWalking.turn} />
+      <CheckField
+        title={readText('memenu.settings.wired_whisper_read_disable')}
+        isChecked={isHiddenFromWired()}
+        onChange={hideWhispersFromWired}
+      />
+      <Show when={theme.themes.length > 0}>
+        <ThemeField controls={theme} />
       </Show>
-      <SettingsGroup title="Room">
-        <CheckField
-          title="Move the room along when I walk"
-          isChecked={!isCameraStill()}
-          onChange={(isMoving) => keepCameraStill(!isMoving)}
-        />
-        <CheckField title="Walk with the arrow keys" isChecked={arrowWalking.isOn()} onChange={arrowWalking.turn} />
-        <ScreenWarningField controls={props.controls} />
-      </SettingsGroup>
-      <SettingsGroup title="Friends">
-        <SelectField
-          title="Tell me who comes online"
-          options={ONLINE_NOTICE_OPTIONS}
-          value={onlineNotice()}
-          onChange={chooseOnlineNotice}
-        />
-        <CheckField title="Ignore invitations" isChecked={isIgnoringInvitations()} onChange={ignoreInvitations} />
-      </SettingsGroup>
-      <Show when={settings().length > 0}>
-        <SettingsGroup title="Plugins">
-          <For each={settings()}>
-            {({ isOn, onChange, title }) => <CheckField title={title} isChecked={isOn()} onChange={onChange} />}
-          </For>
-        </SettingsGroup>
-      </Show>
+      <For each={settings()}>
+        {({ isOn, onChange, title }) => <CheckField title={title} isChecked={isOn()} onChange={onChange} />}
+      </For>
       <PlacedParts parts={props.contributions.parts.settings} place={NO_PLACE} />
     </>
+  );
+};
+
+export const OtherSettings = (props: OtherSettingsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <SettingsFrame name="other" title={readText('widget.memenu.other.settings.title')} onClose={props.onClose}>
+      <div class={styles['fields']}>
+        <OfficialFields controls={props.controls} />
+        <OwnFields controls={props.controls} contributions={props.contributions} />
+      </div>
+    </SettingsFrame>
   );
 };

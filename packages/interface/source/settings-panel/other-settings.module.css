@@ -1,0 +1,24 @@
+@layer components {
+  .fields {
+    --settings-label-gap: 0.4375rem;
+
+    display: grid;
+    gap: 0.4375rem;
+    margin-block-start: 0.625rem;
+
+    @media (pointer: coarse) {
+      row-gap: 0;
+    }
+
+    & label:has(> [type="checkbox"]) {
+      box-sizing: border-box;
+      gap: 0.4375rem;
+      min-block-size: 1rem;
+      padding-block-start: 0.0625rem;
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+}

@@ -67,7 +67,7 @@ export {
 export type { MarketplaceControls } from './marketplace-controls.ts';
 export type { HotelNewsControls } from './hotel-news-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
-export type { ArrowWalking, PreferenceControls } from './preference-controls.ts';
+export type { KeptSwitch, PreferenceControls } from './preference-controls.ts';
 export type { Theme, ThemeControls } from './theme-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
 export type { ProgressControls, ProgressDescriber } from './progress-controls.ts';

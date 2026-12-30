@@ -1,13 +1,9 @@
-import type { ArrowWalking } from '@volt/interface';
-import { createSignal } from 'solid-js';
+import type { KeptSwitch } from '@volt/interface';
+import { createKeptSwitch } from './create-kept-switch.ts';
 import type { WalkSources } from './follow-arrow-keys.ts';
-import { keepChoice, readChoice } from './kept-choice.ts';
 
-const CHOICE_KEY = 'arrow-walking';
-const ON = 'on';
-
-export const createArrowWalking = (sources: WalkSources): ArrowWalking => {
-  const [isOn, setIsOn] = createSignal(readChoice(CHOICE_KEY) === ON);
+export const createArrowWalking = (sources: WalkSources): KeptSwitch => {
+  const { isOn, turn } = createKeptSwitch('arrow-walking');
   let isFollowing = false;
   const follow = async (): Promise<void> => {
     if (isFollowing) return;
@@ -19,9 +15,8 @@ export const createArrowWalking = (sources: WalkSources): ArrowWalking => {
   return {
     isOn,
     turn: (isWanted) => {
-      setIsOn(isWanted);
+      turn(isWanted);
       if (isWanted) void follow();
-      keepChoice(CHOICE_KEY, isWanted ? ON : '');
     },
   };
 };

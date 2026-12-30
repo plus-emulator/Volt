@@ -1,18 +1,18 @@
-import type { ArrowWalking, PreferenceControls } from '@volt/interface';
-import type { HotelSession } from '@volt/session';
+import type { PreferenceControls } from '@volt/interface';
 import { addStylesheet } from './add-stylesheet.ts';
-import type { HotelSettings } from './hotel-settings.ts';
+import { createArrowWalking } from './arrow-walking.ts';
+import type { ControlSources } from './hotel-controls.ts';
 import { createThemeControls } from './theme-controls.ts';
 
-export const createPreferenceControls = (
-  { preferences }: HotelSession,
-  { assetUrl, themes }: HotelSettings,
-  arrowWalking: ArrowWalking,
-): PreferenceControls => {
+export const createPreferenceControls = (sources: ControlSources): PreferenceControls => {
+  const { session, settings, stage } = sources;
+  const { assetUrl, themes } = settings;
+  const { preferences } = session;
   const bubbleUrl = `${assetUrl}/packed/bubbles`;
   addStylesheet(`${bubbleUrl}/bubbles.css`);
   return {
-    arrowWalking,
+    arrowWalking: createArrowWalking(sources),
+    clickThrough: stage.clickThrough,
     preferences: preferences.preferences,
     theme: createThemeControls(themes),
     saveVolumes: preferences.saveVolumes,

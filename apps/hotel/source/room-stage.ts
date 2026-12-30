@@ -4,6 +4,7 @@ import type {
   Contributions,
   FigureControls,
   FurnitureDescriber,
+  KeptSwitch,
   LinkControls,
   RoomLighting,
   RoomPicking,
@@ -15,6 +16,7 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import type { Accessor } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
+import { createKeptSwitch } from './create-kept-switch.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
@@ -43,6 +45,7 @@ interface StageSources extends HotelWorld {
 }
 
 export interface RoomStage extends InterfaceRequests {
+  readonly clickThrough: KeptSwitch;
   readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly links: LinkControls;
   readonly building: BuildingControls;
@@ -75,9 +78,10 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });
   const selection = new RoomSelection(room);
   const picker = new RoomPicker(room, scene);
+  const clickThrough = createKeptSwitch('click-through');
   const pointer = new RoomPointer({
     ...sources,
-    clicks: new RoomClicks({ ...sources, scene, selection, user }),
+    clicks: new RoomClicks({ ...sources, scene, selection, user, isClickThrough: clickThrough.isOn }),
     picker,
     roomCanvas,
     zoom: viewing.zoom,
@@ -89,6 +93,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   return {
     ...viewing,
     building: createBuildingControls({ ...sources, builder, followLink: links.follow, openPanel, scene, user }),
+    clickThrough,
     links,
     ...requests,
     furnitureSounds: scene.furnitureSounds,

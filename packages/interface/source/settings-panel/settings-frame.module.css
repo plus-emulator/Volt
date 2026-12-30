@@ -10,7 +10,7 @@
     inset-inline-end: 12.5rem;
     box-sizing: border-box;
     inline-size: 15.125rem;
-    padding: 0.25rem 0.5625rem 0.5rem;
+    padding: 0.25rem 0.5625rem 0.625rem;
     border: solid #000;
     border-width: 0.0625rem 0.0625rem 0.125rem;
     border-radius: 0.25rem;
@@ -21,10 +21,21 @@
 
     &[data-name="sound"] {
       inline-size: 19.5rem;
+      padding-block-end: 0.5rem;
     }
 
     &[data-name="chat"] {
       inline-size: 16.0625rem;
+    }
+
+    & label:has(select) {
+      gap: var(--settings-label-gap, 0.25rem);
+      line-height: 1.0625rem;
+
+      & > span {
+        padding-inline-start: 0.125rem;
+        font-weight: normal;
+      }
     }
 
     &:focus-visible {

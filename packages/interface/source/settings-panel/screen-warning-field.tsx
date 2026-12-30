@@ -5,35 +5,37 @@ import { ModalCard } from '../modal-card/modal-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface ScreenWarningFieldProps {
   readonly controls: PreferenceControls;
 }
 
-const QUESTION = `Players can write text in their own windows and decide what each button does. Scammers can make such a window look official.
-
-This turns the warning off in every room, also after you log in again. You can turn it back on here.`;
-
 export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
   const { preferences, warnAboutScreens } = props.controls;
   const [isAsking, setIsAsking] = createSignal(false);
   const isWarning = followSource(preferences, (source) => source.isWarningAboutScreens);
+  const readText = useWindowTexts();
   return (
     <>
       <CheckField
-        title="Warn me about windows that players built"
-        isChecked={isWarning() && !isAsking()}
-        onChange={(isWanted) => (isWanted ? warnAboutScreens(true) : setIsAsking(true))}
+        title={readText('memenu.settings.other.ignore.wired.ui.warning')}
+        isChecked={!isWarning() || isAsking()}
+        onChange={(isSkipping) => (isSkipping ? setIsAsking(true) : warnAboutScreens(true))}
       />
       <Show when={isAsking()}>
-        <ModalCard title="Turn off window warnings?" text={QUESTION} onClose={() => setIsAsking(false)}>
+        <ModalCard
+          title={readText('wired.ui.safety.ignore.title')}
+          text={`${readText('wired.ui.safety.ignore.message')}\n\n${readText('wired.ui.safety.ignore.note')}`}
+          onClose={() => setIsAsking(false)}
+        >
           {(close) => {
             const secondsLeft = waitForReading();
             return (
               <>
-                <LinkButton onPress={close}>Keep warnings on</LinkButton>
+                <LinkButton onPress={close}>{readText('wired.ui.safety.ignore.cancel')}</LinkButton>
                 <CountdownButton
-                  title="Turn off warnings"
+                  title={readText('wired.ui.safety.ignore.confirm')}
                   secondsLeft={secondsLeft()}
                   onPress={() => {
                     warnAboutScreens(false);

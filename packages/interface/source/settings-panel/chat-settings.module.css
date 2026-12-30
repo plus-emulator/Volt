@@ -1,0 +1,13 @@
+@layer components {
+  .purpose {
+    min-block-size: 2rem;
+    margin: 0.5rem 0 0.3125rem;
+    padding-inline-start: 0.125rem;
+    line-height: 1.0625rem;
+  }
+
+  .fields {
+    display: grid;
+    gap: 0.25rem;
+  }
+}

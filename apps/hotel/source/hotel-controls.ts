@@ -1,7 +1,6 @@
 import type { ChatField, Contributions, FigureControls, FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from './add-stylesheet.ts';
-import { createArrowWalking } from './arrow-walking.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
 import { createCommandReader } from './chat-commands.ts';
@@ -142,7 +141,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const groups = createGroupControls({ ...world, ...settings, session, badgeComposer: artSources.badgeComposer });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
-  const preferences = createPreferenceControls(session, settings, createArrowWalking(sources));
+  const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
   return {
     ...createHotelFileControls(sources),

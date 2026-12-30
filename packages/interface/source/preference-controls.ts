@@ -2,13 +2,14 @@ import type { Accessor } from 'solid-js';
 import type { ThemeControls } from './theme-controls.ts';
 import type { ChatDisplay, OnlineNotice, Preferences } from '@volt/world';
 
-export interface ArrowWalking {
+export interface KeptSwitch {
   readonly isOn: Accessor<boolean>;
   readonly turn: (isOn: boolean) => void;
 }
 
 export interface PreferenceControls {
-  readonly arrowWalking: ArrowWalking;
+  readonly arrowWalking: KeptSwitch;
+  readonly clickThrough: KeptSwitch;
   readonly preferences: Preferences;
   readonly theme: ThemeControls;
   readonly saveVolumes: () => void;
