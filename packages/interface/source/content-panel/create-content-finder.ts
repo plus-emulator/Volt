@@ -7,7 +7,9 @@ const hasKind = <Kind extends FurnitureContent['kind']>(
   kind: Kind,
 ): content is ContentOfKind<Kind> => content.kind === kind;
 
-export const findContent = <Kind extends FurnitureContent['kind']>(
-  content: FurnitureContent,
-  kind: Kind,
-): ContentOfKind<Kind> | undefined => (hasKind(content, kind) ? content : undefined);
+export const createContentFinder =
+  (readContent: () => FurnitureContent) =>
+  <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined => {
+    const content = readContent();
+    return hasKind(content, kind) ? content : undefined;
+  };

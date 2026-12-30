@@ -609,6 +609,12 @@ export const encodeRequestGroup = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1034).writeInteger(packet.groupId).writeBoolean(packet.isOpening).finish();
 
+export const encodeRequestGroupFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly groupId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3789).writeInteger(packet.furnitureId).writeInteger(packet.groupId).finish();
+
 export const encodeRequestFoundingOptions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2792).finish();
 
 export const encodeRequestBadgeParts = (): Uint8Array<ArrayBuffer> => new PacketWriter(1485).finish();

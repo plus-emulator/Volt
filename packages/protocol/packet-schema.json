@@ -2022,6 +2022,17 @@
         "isInvitingOwnerOnly": "boolean"
       }
     },
+    "groupFurnitureDescribed": {
+      "header": 2281,
+      "fields": {
+        "furnitureId": "integer",
+        "groupId": "integer",
+        "groupName": "string",
+        "roomId": "integer",
+        "isMember": "boolean",
+        "hasForum": "boolean"
+      }
+    },
     "foundingOptionsListed": {
       "header": 2767,
       "fields": {
@@ -4191,6 +4202,7 @@
     "breedsListed",
     "petNameChecked",
     "groupDescribed",
+    "groupFurnitureDescribed",
     "foundingOptionsListed",
     "groupManagementOpened",
     "groupMembersListed",
@@ -5126,6 +5138,13 @@
       "fields": {
         "groupId": "integer",
         "isOpening": "boolean"
+      }
+    },
+    "requestGroupFurniture": {
+      "header": 3789,
+      "fields": {
+        "furnitureId": "integer",
+        "groupId": "integer"
       }
     },
     "requestFoundingOptions": {

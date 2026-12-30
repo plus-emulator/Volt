@@ -70,7 +70,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenFriendRequests friends={props.friends} profile={props.profile} room={props.room} view={props.view} />
       <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
       <SelectionCards {...props} />
-      <OpenContent controls={props} canBuild={props.canBuild} />
+      <OpenContent controls={props} canBuild={props.canBuild} onEnterRoom={props.navigation.enterRoom} />
       <OpenWired controls={props.wired} picking={props.picking} />
       <OpenChests controls={props.wiredChests} />
       <OpenHighScores room={props.room} view={props.view} />

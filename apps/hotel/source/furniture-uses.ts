@@ -32,6 +32,7 @@ export class FurnitureUses {
       friendLock: (lock) => this.#useFriendLock(lock),
       gate: ({ id }) => furniture.enterGate(id),
       gift: ({ id }) => this.#lookAtGift(id),
+      groupFurniture: (item) => this.#useGroupFurniture(item),
       link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
@@ -84,10 +85,20 @@ export class FurnitureUses {
     });
   }
 
+  #findGroupId(id: number): number | undefined {
+    return this.#options.room.floorFurniture.get(id)?.groupLook?.id;
+  }
+
   #openForum(id: number): void {
-    const { room, session } = this.#options;
-    const groupId = room.floorFurniture.get(id)?.groupLook?.id;
-    if (groupId) session.community.forums.open(groupId);
+    const groupId = this.#findGroupId(id);
+    if (groupId) this.#options.session.community.forums.open(groupId);
+  }
+
+  #useGroupFurniture(furniture: TouchedFurniture): void {
+    const { session } = this.#options;
+    const groupId = this.#findGroupId(furniture.id);
+    session.furniture.use(furniture);
+    if (groupId) session.contents.openGroupFurniture(furniture.id, groupId);
   }
 
   #useFriendLock(lock: TouchedFurniture): void {

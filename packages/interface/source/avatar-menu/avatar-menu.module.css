@@ -90,6 +90,10 @@
     white-space: nowrap;
     overflow: hidden;
 
+    :where([data-group]) > & {
+      padding-inline: 0.25rem;
+    }
+
     :where([data-pet]) > & {
       block-size: 1.8125rem;
       line-height: 1.75rem;
@@ -178,7 +182,7 @@
     margin-inline: 0;
   }
 
-  [data-pet] > .commands {
+  :is([data-pet], [data-group]) > .commands {
     margin-inline: 0.0625rem;
   }
 

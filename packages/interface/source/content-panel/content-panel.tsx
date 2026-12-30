@@ -1,31 +1,19 @@
-import type { FurnitureContent } from '@volt/world';
-import { lazy, Match, Switch } from 'solid-js';
+import { Match, Switch } from 'solid-js';
 import { CreditsPanel } from '../credits-panel/credits-panel.tsx';
 import { FriendLockPanel } from '../friend-lock-panel/friend-lock-panel.tsx';
 import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
-import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PetPackagePanel } from '../pet-package-panel/pet-package-panel.tsx';
-import type { RoomControls } from '../room-controls.ts';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 import { BoxPanels } from './box-panels.tsx';
-import { findContent } from './find-content.ts';
-
-const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
-const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx'), { export: 'WorkbenchPanel' });
-
-interface ContentPanelProps {
-  readonly content: FurnitureContent;
-  readonly controls: RoomControls;
-  readonly canBuild: boolean;
-}
+import { createContentFinder } from './create-content-finder.ts';
+import { type ContentPanelProps, LoadedContent } from './loaded-content.tsx';
 
 export const ContentPanel = (props: ContentPanelProps) => {
   loadPanelArt('furniture');
   const { building, contents, room } = props.controls;
-  const { close } = contents.contents;
-  const find = <Kind extends FurnitureContent['kind']>(kind: Kind) => findContent(props.content, kind);
+  const find = createContentFinder(() => props.content);
   return (
     <>
       <Switch fallback={<BoxPanels content={props.content} controls={props.controls} />}>
@@ -44,12 +32,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
           {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}
         </Match>
       </Switch>
-      <LoadedPanel when={find('workbench')}>
-        {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}
-      </LoadedPanel>
-      <LoadedPanel when={find('live')}>
-        {(live) => <LivePanels content={live()} controls={props.controls} canBuild={props.canBuild} onClose={close} />}
-      </LoadedPanel>
+      <LoadedContent {...props} />
     </>
   );
 };

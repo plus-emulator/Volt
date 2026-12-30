@@ -8,6 +8,7 @@ import {
   encodeRedeemCredits,
   encodeReleaseMysteryBox,
   encodeRemoveNote,
+  encodeRequestGroupFurniture,
   encodeRequestVideos,
   encodeSkipVideo,
   encodeSwitchMoodLight,
@@ -96,6 +97,10 @@ export class ContentsCommands {
     this.#send(encodeAnswerFriendLock({ furnitureId, isConfirmed }));
     this.contents.close();
   };
+
+  openGroupFurniture(furnitureId: number, groupId: number): void {
+    this.#send(encodeRequestGroupFurniture({ furnitureId, groupId }));
+  }
 
   readonly releaseMysteryBox = (): void => {
     this.#send(encodeReleaseMysteryBox({ ownerId: EVERY_OWNER }));

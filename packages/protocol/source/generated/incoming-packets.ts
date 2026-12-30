@@ -2036,6 +2036,16 @@ export interface GroupDescribedPacket {
   readonly isInvitingOwnerOnly: boolean;
 }
 
+export interface GroupFurnitureDescribedPacket {
+  readonly kind: 'groupFurnitureDescribed';
+  readonly furnitureId: number;
+  readonly groupId: number;
+  readonly groupName: string;
+  readonly roomId: number;
+  readonly isMember: boolean;
+  readonly hasForum: boolean;
+}
+
 export interface FoundingOptionsListedPacket {
   readonly kind: 'foundingOptionsListed';
   readonly price: number;
@@ -4047,6 +4057,7 @@ export type IncomingPacket =
   | WarehousePlacedCountedPacket
   | WarehousePlacementQuestionedPacket
   | GroupDescribedPacket
+  | GroupFurnitureDescribedPacket
   | FoundingOptionsListedPacket
   | BadgePartsListedPacket
   | GroupManagementOpenedPacket
@@ -4359,6 +4370,7 @@ export type PanelPacket =
   | BreedsListedPacket
   | PetNameCheckedPacket
   | GroupDescribedPacket
+  | GroupFurnitureDescribedPacket
   | FoundingOptionsListedPacket
   | GroupManagementOpenedPacket
   | GroupMembersListedPacket

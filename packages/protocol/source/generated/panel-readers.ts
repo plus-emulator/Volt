@@ -842,6 +842,19 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [
+    2281,
+    (reader) => ({
+      kind: 'groupFurnitureDescribed',
+      furnitureId: reader.readInteger(),
+      groupId: reader.readInteger(),
+      groupName: reader.readString(),
+      roomId: reader.readInteger(),
+      isMember: reader.readBoolean(),
+      hasForum: reader.readBoolean(),
+    }),
+  ],
+
+  [
     2767,
     (reader) => ({
       kind: 'foundingOptionsListed',

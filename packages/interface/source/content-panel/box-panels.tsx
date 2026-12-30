@@ -5,7 +5,7 @@ import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { MysteryPrizePanel } from '../mystery-prize-panel/mystery-prize-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
-import { findContent } from './find-content.ts';
+import { createContentFinder } from './create-content-finder.ts';
 
 interface BoxPanelsProps {
   readonly content: FurnitureContent;
@@ -17,7 +17,7 @@ const STAR_PATH = 'Quests/ach_receive_star.png';
 export const BoxPanels = (props: BoxPanelsProps) => {
   const { building, contents, player, room } = props.controls;
   const { close } = contents.contents;
-  const find = <Kind extends FurnitureContent['kind']>(kind: Kind) => findContent(props.content, kind);
+  const find = createContentFinder(() => props.content);
   return (
     <Switch>
       <Match when={find('gift')}>{(gift) => <GiftPanel gift={gift()} controls={contents} />}</Match>

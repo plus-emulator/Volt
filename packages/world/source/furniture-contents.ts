@@ -77,6 +77,16 @@ export interface PetPackageContent {
   readonly refusal: PetNameRefusal | undefined;
 }
 
+export interface GroupFurnitureContent {
+  readonly kind: 'groupFurniture';
+  readonly furnitureId: number;
+  readonly groupId: number;
+  readonly groupName: string;
+  readonly roomId: number;
+  readonly isMember: boolean;
+  readonly hasForum: boolean;
+}
+
 export type LiveTopic =
   | 'areaHider'
   | 'backdrop'
@@ -111,6 +121,7 @@ export type FurnitureContent =
   | MysteryBoxContent
   | MysteryPrizeContent
   | PetPackageContent
+  | GroupFurnitureContent
   | WorkbenchContent
   | LiveContent;
 
