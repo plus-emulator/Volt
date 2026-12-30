@@ -38,7 +38,7 @@
   .access {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: start;
     align-self: start;
     gap: 0.25rem;
     min-block-size: 1.125rem;
