@@ -93,6 +93,9 @@ const MOST_WINDOWS = 12;
 const isSameWindow = (page: StaffPage, kind: StaffPage['kind'], id: number | undefined): boolean =>
   page.kind === kind && (!('id' in page) || page.id === id);
 
+const isPlayerTool = (page: StaffPage, accountId: number | undefined): boolean =>
+  (page.kind === 'message' || page.kind === 'sanction') && page.id === accountId;
+
 export class StaffDesk extends Subscribable {
   #reportsById: ReadonlyMap<number, StaffReport> = new Map();
   #playerTexts: readonly string[] = [];
@@ -137,7 +140,8 @@ export class StaffDesk extends Subscribable {
 
   open(page: StaffPage): void {
     const id = 'id' in page ? page.id : undefined;
-    this.#turnTo([...this.#windows.filter((shown) => !isSameWindow(shown, page.kind, id)), page].slice(-MOST_WINDOWS));
+    const kept = this.#windows.find((shown) => isSameWindow(shown, page.kind, id)) ?? page;
+    this.#turnTo([...this.#windows.filter((shown) => shown !== kept), kept].slice(-MOST_WINDOWS));
   }
 
   complete(answered: NumberedPage): void {
@@ -145,7 +149,9 @@ export class StaffDesk extends Subscribable {
   }
 
   readonly closeWindow = (kind: StaffPage['kind'], id?: number): void =>
-    this.#turnTo(this.#windows.filter((page) => !isSameWindow(page, kind, id)));
+    this.#turnTo(
+      this.#windows.filter((page) => !isSameWindow(page, kind, id) && !(kind === 'player' && isPlayerTool(page, id))),
+    );
 
   readonly close = (): void => this.#turnTo([]);
 
