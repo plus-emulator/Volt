@@ -1,0 +1,14 @@
+@layer components {
+  .explanation {
+    position: absolute;
+    inset: 3.875rem auto auto 1.75rem;
+    color: inherit;
+    font-weight: normal;
+
+    @media (pointer: coarse) {
+      display: grid;
+      align-items: center;
+      min-block-size: var(--size-control);
+    }
+  }
+}

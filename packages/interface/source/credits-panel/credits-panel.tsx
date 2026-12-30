@@ -1,7 +1,11 @@
 import type { CreditsContent } from '@volt/world';
+import { Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
+import { isWebAddress } from '../is-web-address.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './credits-panel.module.css';
 
 interface CreditsPanelProps {
   readonly offer: CreditsContent;
@@ -10,21 +14,28 @@ interface CreditsPanelProps {
 
 export const CreditsPanel = (props: CreditsPanelProps) => {
   loadPanelArt('plain-buttons');
+  const readText = useWindowTexts();
   const { close } = props.controls.contents;
   const redeem = (): void => {
     props.controls.redeemCredits(props.offer.furnitureId);
     close();
   };
+  const explanationUrl = () => readText('widget.furni.info.url');
   return (
     <QuestionPanel
-      title="Exchange for credits"
+      title={readText('catalog.redeem.dialog.title')}
       look="exchange"
-      refusal="Keep it"
-      consent="Exchange"
+      refusal={readText('generic.cancel')}
+      consent={readText('catalog.redeem.dialog.button.exchange')}
       onRefuse={close}
       onConsent={redeem}
     >
-      Exchange this furniture for {props.offer.credits} credits? It leaves the room for good.
+      {readText('widgets.furniture.credit.redeem.value', { value: props.offer.credits })}
+      <Show when={isWebAddress(explanationUrl())}>
+        <a class={styles['explanation']} href={explanationUrl()} target="_blank" rel="noreferrer">
+          {readText('catelog.redeem.dialog.readmore.description')}
+        </a>
+      </Show>
     </QuestionPanel>
   );
 };

@@ -1,21 +1,24 @@
+import { createMemo } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { describePlantRarity } from '../describe-plant-rarity.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 export const SeedPanel = (props: LivePanelProps) => {
   loadPanelArt('seed');
+  const readText = useWindowTexts();
   const seed = followFurniture(props);
-  const rarity = () => seed().properties.get('rarity');
+  const describer = createMemo(() => props.controls.building.loadDescriber());
+  const title = () => describer()({ kind: 'floor', typeId: seed().typeId }).title;
   const plant = (): void => {
     props.controls.contents.consumeFurniture(props.furnitureId);
     props.onClose();
   };
   return (
     <QuestionPanel
-      title="Plant the seed"
+      title={readText('useproduct.widget.title.plant_seed', { name: title() })}
       look="product"
       picture={
         <>
@@ -23,14 +26,13 @@ export const SeedPanel = (props: LivePanelProps) => {
           <ArtIcon name="seed-plant" title="" />
         </>
       }
-      warning="You can use it only once."
-      refusal="Cancel"
-      consent="Plant it"
+      warning={readText('useproduct.widget.info.plant_seed')}
+      refusal={readText('useproduct.widget.cancel')}
+      consent={readText('useproduct.widget.plant_seed')}
       onRefuse={props.onClose}
       onConsent={plant}
     >
-      The seed grows into a monster plant.
-      {rarity() && ` Its rarity is: ${describePlantRarity(Number(rarity()))}.`}
+      {readText('useproduct.widget.text.plant_seed', { productName: title() })}
     </QuestionPanel>
   );
 };
