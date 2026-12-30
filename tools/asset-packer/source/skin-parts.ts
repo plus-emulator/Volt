@@ -65,6 +65,21 @@ const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly Ski
     ...(tint && { tint }),
   }));
 
+const SCROLLBAR_ICONS: readonly SkinIcon[] = [
+  { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 57, 16] },
+  { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 57, 16] },
+  { name: 'scroll-left', sheet: UBUNTU_SHEET, region: [260, 70, 16, 57] },
+  { name: 'scroll-right', sheet: UBUNTU_SHEET, region: [330, 70, 16, 57] },
+  { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
+  { name: 'scroll-track-horizontal', sheet: UBUNTU_SHEET, region: [320, 70, 2, 17] },
+  { name: 'thumb-top', sheet: UBUNTU_SHEET, region: [160, 90, 57, 5] },
+  { name: 'thumb-grip', sheet: UBUNTU_SHEET, region: [160, 100, 57, 16] },
+  { name: 'thumb-bottom', sheet: UBUNTU_SHEET, region: [160, 119, 57, 5] },
+  { name: 'thumb-left', sheet: UBUNTU_SHEET, region: [280, 70, 5, 57] },
+  { name: 'thumb-grip-horizontal', sheet: UBUNTU_SHEET, region: [290, 70, 16, 57] },
+  { name: 'thumb-right', sheet: UBUNTU_SHEET, region: [309, 70, 5, 57] },
+];
+
 export const SKIN_PARTS: readonly SkinPart[] = [
   { name: 'window', sheet: UBUNTU_SHEET, region: [10, 10, 26, 55], slices: [33, 10, 10], tint: WINDOW_BLUE },
   { name: 'card', sheet: UBUNTU_SHEET, region: [80, 10, 20, 20], slices: [8], tint: NIGHT_BROWN },
@@ -73,8 +88,6 @@ export const SKIN_PARTS: readonly SkinPart[] = [
   { name: 'tab', sheet: UBUNTU_SHEET, region: [70, 100, 20, 32], slices: [0, 9] },
   { name: 'tab-hovered', sheet: UBUNTU_SHEET, region: [40, 100, 22, 32], slices: [0, 9] },
   { name: 'tab-chosen', sheet: UBUNTU_SHEET, region: [10, 100, 22, 32], slices: [0, 9] },
-  { name: 'thumb', sheet: UBUNTU_SHEET, region: [160, 90, 17, 34], slices: [5] },
-  { name: 'thumb-pressed', sheet: UBUNTU_SHEET, region: [180, 90, 17, 34], slices: [5] },
   ...listButtonParts('button', 75),
   ...listButtonParts('main-button', 75, MAIN_ACTION_GREEN),
   ...listButtonParts('night-button', 175),
@@ -100,9 +113,7 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'arrow-down', sheet: ARROW_SHEET, region: [0, 0, 9, 10], tint: ARROW_GRAY },
   { name: 'slider-track', sheet: 'wired_styles_volter_slider_bg', tint: ARROW_GRAY },
   { name: 'slider-thumb', sheet: 'toolbar_memenu_settings_slider_button' },
-  { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 17, 16] },
-  { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 17, 16] },
-  { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
+  ...SCROLLBAR_ICONS,
   { name: 'hotel-view', sheet: 'bottom_bar_logo' },
   { name: 'home-room', sheet: 'bottom_bar_home' },
   { name: 'navigator', sheet: 'bottom_bar_navigator' },

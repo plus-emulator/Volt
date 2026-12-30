@@ -201,23 +201,40 @@
       block-size: 1.0625rem;
     }
 
-    ::-webkit-scrollbar-track {
-      background: var(--icon-scroll-track) var(--color-field);
+    ::-webkit-scrollbar-corner {
+      background: none;
     }
 
-    ::-webkit-scrollbar-thumb {
-      min-block-size: 2.125rem;
-      border: 0.0625rem solid var(--color-field-border);
-      border-image: var(--art-thumb);
-      background: var(--color-bubble);
+    ::-webkit-scrollbar-track:vertical {
+      background: var(--icon-scroll-track);
     }
 
-    ::-webkit-scrollbar-thumb:active {
-      border-image: var(--art-thumb-pressed);
+    ::-webkit-scrollbar-track:horizontal {
+      background: var(--icon-scroll-track-horizontal);
+    }
+
+    ::-webkit-scrollbar-thumb:vertical {
+      min-block-size: 0.625rem;
+      background:
+        var(--icon-thumb-top) 0 0 no-repeat,
+        var(--icon-thumb-bottom) 0 100% no-repeat,
+        var(--icon-thumb-grip) 0 0.3125rem repeat-y;
+    }
+
+    ::-webkit-scrollbar-thumb:horizontal {
+      min-inline-size: 0.625rem;
+      background:
+        var(--icon-thumb-left) 0 0 no-repeat,
+        var(--icon-thumb-right) 100% 0 no-repeat,
+        var(--icon-thumb-grip-horizontal) 0.3125rem 0 repeat-x;
     }
 
     ::-webkit-scrollbar-button:single-button:vertical {
       block-size: 1rem;
+    }
+
+    ::-webkit-scrollbar-button:single-button:horizontal {
+      inline-size: 1rem;
     }
 
     ::-webkit-scrollbar-button:single-button:vertical:decrement {
@@ -226,6 +243,34 @@
 
     ::-webkit-scrollbar-button:single-button:vertical:increment {
       background: var(--icon-scroll-down);
+    }
+
+    ::-webkit-scrollbar-button:single-button:horizontal:decrement {
+      background: var(--icon-scroll-left);
+    }
+
+    ::-webkit-scrollbar-button:single-button:horizontal:increment {
+      background: var(--icon-scroll-right);
+    }
+
+    ::-webkit-scrollbar-thumb:vertical:hover,
+    ::-webkit-scrollbar-button:single-button:vertical:hover {
+      background-position-x: -2.5rem;
+    }
+
+    ::-webkit-scrollbar-thumb:horizontal:hover,
+    ::-webkit-scrollbar-button:single-button:horizontal:hover {
+      background-position-y: -2.5rem;
+    }
+
+    ::-webkit-scrollbar-thumb:vertical:active,
+    ::-webkit-scrollbar-button:single-button:vertical:active {
+      background-position-x: -1.25rem;
+    }
+
+    ::-webkit-scrollbar-thumb:horizontal:active,
+    ::-webkit-scrollbar-button:single-button:horizontal:active {
+      background-position-y: -1.25rem;
     }
   }
 }
