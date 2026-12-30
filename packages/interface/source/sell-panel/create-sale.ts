@@ -4,11 +4,13 @@ import { type Confirmation, createConfirmation } from '../create-confirmation.ts
 import { followSource } from '../follow-source.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import type { TextReader } from '../window-texts.tsx';
 
 interface SaleOptions {
   readonly stack: FurnitureStack;
   readonly rules: MarketplaceRules;
   readonly controls: MarketplaceControls;
+  readonly readText: TextReader;
   readonly onClose: () => void;
 }
 
@@ -26,13 +28,12 @@ export interface Sale {
 }
 
 const SILENCE_NOTICE = 'The marketplace did not answer.';
-const REFUSAL_NOTICE = 'The marketplace did not accept this.';
-const SELLING_NOTICES: Readonly<Record<SellingRefusal, string>> = {
-  locked: 'You cannot sell while your trading is locked.',
-  forbidden: 'You are not allowed to sell in the marketplace.',
-};
+const SELLING_KEYS = {
+  locked: 'inventory.marketplace.result.8',
+  forbidden: 'inventory.marketplace.no_trading_privilege.info',
+} as const satisfies Record<SellingRefusal, string>;
 
-export const createSale = ({ controls, onClose, rules, stack }: SaleOptions): Sale => {
+export const createSale = ({ controls, onClose, readText, rules, stack }: SaleOptions): Sale => {
   const { commands, marketplace } = controls;
   const { furniture, top } = stack;
   const confirmation = createConfirmation(SILENCE_NOTICE);
@@ -45,7 +46,7 @@ export const createSale = ({ controls, onClose, rules, stack }: SaleOptions): Sa
   onCleanup(
     marketplace.subscribe((change) => {
       if (change.kind !== 'offerPlaced') return;
-      confirmation.settle(REFUSAL_NOTICE);
+      confirmation.settle(readText('inventory.marketplace.result.2'));
       if (change.isAccepted) onClose();
     }),
   );
@@ -53,7 +54,7 @@ export const createSale = ({ controls, onClose, rules, stack }: SaleOptions): Sa
     confirmation,
     notice: () => {
       const refused = refusal();
-      return refused ? SELLING_NOTICES[refused] : confirmation.notice();
+      return refused ? readText(SELLING_KEYS[refused]) : confirmation.notice();
     },
     canStart: () => refusal() === undefined && proceeds() >= 0,
     price,

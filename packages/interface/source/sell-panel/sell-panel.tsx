@@ -5,12 +5,14 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { followSource } from '../follow-source.ts';
 import { MarketHistory } from '../marketplace/market-history.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
-import { NumberInput } from '../number-field/number-input.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { Well } from '../well/well.tsx';
-import { createSale, type Sale } from './create-sale.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { createSale } from './create-sale.ts';
+import { SaleFields } from './sale-fields.tsx';
+import { SaleTerms } from './sale-terms.tsx';
 import styles from './sell-panel.module.css';
 
 interface SellPanelProps {
@@ -23,24 +25,12 @@ interface SaleFormProps extends SellPanelProps {
   readonly rules: MarketplaceRules;
 }
 
-const SaleTerms = (props: Pick<Sale, 'amount' | 'confirmation' | 'price' | 'proceeds'>) => (
-  <p class={styles['terms']}>
-    <Show
-      when={props.confirmation.stage() === 'choosing'}
-      fallback={
-        <>
-          Sell {props.amount()} for <b>{props.price()} credits</b> each?
-        </>
-      }
-    >
-      A buyer pays {props.price()} credits and you get <b>{props.proceeds()} credits</b> for each.
-    </Show>
-  </p>
-);
+const HOURS_PER_DAY = 24;
 
 const SaleForm = (props: SaleFormProps) => {
-  const sale = createSale(props);
-  const { amount, confirmation, mostAmount, price } = sale;
+  const readText = useWindowTexts();
+  const sale = createSale({ ...props, readText });
+  const { confirmation } = sale;
   const describer = createMemo(() => props.controls.loadDescriber());
   const description = () => describer()(props.stack.top);
   return (
@@ -51,31 +41,20 @@ const SaleForm = (props: SaleFormProps) => {
         </span>
         <h3 class={styles['title']}>{description().title}</h3>
       </div>
-      <p>Unsold furniture waits for you after {props.rules.offerHours} hours.</p>
-      <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
-        <div class={styles['field']}>
-          <span>Price of each</span>
-          <NumberInput
-            label="Price of each"
-            value={price()}
-            least={props.rules.lowestPrice}
-            most={props.rules.highestPrice}
-            onChange={sale.setPrice}
-          />
-        </div>
-        <div class={styles['field']}>
-          <span>How many of {mostAmount}</span>
-          <NumberInput label="How many" value={amount()} least={1} most={mostAmount} onChange={sale.setAmount} />
-        </div>
-      </fieldset>
+      <p>
+        {readText('inventory.marketplace.make_offer.expiration_info_days', {
+          days: props.rules.offerHours / HOURS_PER_DAY,
+        })}
+      </p>
+      <SaleFields sale={sale} rules={props.rules} />
       <MarketHistory furniture={props.stack.top} controls={props.controls} />
       <Well>
-        <SaleTerms {...sale} />
+        <SaleTerms {...sale} title={description().title} />
       </Well>
       <output>{sale.notice()}</output>
       <ButtonRow>
         <ConfirmationButtons
-          title="Sell"
+          title={readText('inventory.marketplace.make_offer.post')}
           confirmation={confirmation}
           canStart={sale.canStart()}
           onStart={() => confirmation.ask()}
@@ -87,15 +66,16 @@ const SaleForm = (props: SaleFormProps) => {
 };
 
 export const SellPanel = (props: SellPanelProps) => {
+  const readText = useWindowTexts();
   const { commands, marketplace } = props.controls;
   const rules = followSource(marketplace, (source) => source.rules);
   onSettled(commands.requestRules);
   return (
-    <Panel title="Sell in the marketplace" onClose={props.onClose}>
+    <Panel title={readText('inventory.marketplace.make_offer.title')} onClose={props.onClose}>
       <PanelBody>
-        <Show when={rules()} fallback="Loading…">
+        <Show when={rules()} fallback={readText('generic.loading')}>
           {(loadedRules) => (
-            <Show when={loadedRules().isOpen} fallback="The marketplace is closed.">
+            <Show when={loadedRules().isOpen} fallback={readText('inventory.marketplace.result.3')}>
               <SaleForm {...props} rules={loadedRules()} />
             </Show>
           )}
