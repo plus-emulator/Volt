@@ -8,7 +8,6 @@ import { CHEST_TEXT_KEYS } from './chest-text-keys.ts';
 import { CINEMATIC_TEXT_KEYS } from './cinematic-text-keys.ts';
 import { CLUB_TEXT_KEYS } from './club-text-keys.ts';
 import { COMPANION_TEXT_KEYS } from './companion-text-keys.ts';
-import { CONNECTION_TEXT_KEYS } from './connection-text-keys.ts';
 import { EARNINGS_TEXT_KEYS } from './earnings-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FIGURE_GATE_TEXT_KEYS } from './figure-gate-text-keys.ts';
@@ -79,7 +78,6 @@ export const WINDOW_TEXT_KEYS = [
   ...CINEMATIC_TEXT_KEYS,
   ...CLUB_TEXT_KEYS,
   ...COMPANION_TEXT_KEYS,
-  ...CONNECTION_TEXT_KEYS,
   ...EARNINGS_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FIGURE_GATE_TEXT_KEYS,

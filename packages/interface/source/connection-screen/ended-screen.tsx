@@ -1,13 +1,14 @@
 import { createSignal, Show } from 'solid-js';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import { useWording, type Wording } from '../window-texts.tsx';
+import type { FirstRoomTextKey } from '../window-text-keys/first-room-text-keys.ts';
 import type { ConnectionEnding } from './connection-screen.tsx';
 import { UNREACHABLE_MESSAGE } from './unreachable-message.ts';
 
 interface ConnectionMessage {
-  readonly title: Wording;
+  readonly title: string | { readonly key: FirstRoomTextKey };
   readonly explanation: string;
 }
 
@@ -51,9 +52,12 @@ interface EndedScreenProps {
 
 export const EndedScreen = (props: EndedScreenProps) => {
   const [isAlertClosed, setIsAlertClosed] = createSignal(false);
-  const write = useWording();
+  const readText = useFirstRoomTexts();
   const message = () => CONNECTION_MESSAGES[props.ending];
-  const title = () => write(message().title);
+  const title = () => {
+    const { title: words } = message();
+    return typeof words === 'string' ? words : readText(words.key);
+  };
   return (
     <Show
       when={isAlertClosed()}

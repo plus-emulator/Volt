@@ -8,4 +8,6 @@ A close without a reason was titled "Logged out!" before. The official client us
 
 ## Where the sentences are
 
-The sentences of all endings left the first room and load with the alert that shows them. If that code cannot be loaded, the loading screen says that the hotel cannot be reached. Before, it named the exact ending, as decision 0063 says. We accept this, because the code fails to load only when the network or the web server is gone.
+The titles that the hotel names are in `first-room-texts.txt`, which is in memory from the start. So an ending needs no text at the moment when the web server may be gone too. When that file never loaded, the alert has no title and still says how to come back.
+
+Our own sentences of all endings left the first room and load with the alert that shows them. If that code cannot be loaded, the loading screen says that the hotel cannot be reached. Before, it named the exact ending, as decision 0063 says. We accept this, because the code fails to load only when the network or the web server is gone.

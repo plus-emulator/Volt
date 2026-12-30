@@ -1,5 +1,12 @@
 export const FIRST_ROOM_TEXT_KEYS = [
   'camera.interface.title',
+  'disconnected.concurrent_login',
+  'disconnected.generic',
+  'disconnected.hotel_closed',
+  'disconnected.idle',
+  'disconnected.just_banned',
+  'disconnected.logged_out',
+  'disconnected.maintenance',
   'friend.bar.friends.title',
   'friend.bar.search.title',
   'mod.chatdisclaimer',
