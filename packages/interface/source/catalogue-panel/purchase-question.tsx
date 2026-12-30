@@ -26,7 +26,9 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConf
     </div>
     <div class={styles['properties']}>
       <strong class={styles['name']}>{props.summary.title}</strong>
-      <strong>X {props.summary.quantity ?? 1}</strong>
+      <Show when={(props.summary.quantity ?? 1) > 1}>
+        <strong>X {props.summary.quantity}</strong>
+      </Show>
       <Show when={props.summary.price}>
         {(price) => (
           <span class={styles['cost']}>
