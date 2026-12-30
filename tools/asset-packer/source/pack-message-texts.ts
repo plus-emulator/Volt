@@ -14,7 +14,7 @@ export const packMessageTexts = (texts: JsonObject): string =>
 export const packWindowTexts = (texts: JsonObject): string =>
   packTexts(
     texts,
-    /^(?:friendlist|messenger|infostand|extendedprofile|extended\.profile|widget\.memenu|avatar\.widget|navigator|campaign\.calendar|trading\.mode)\.|^generic\.(?:alert\.title|back|cancel|close|level|ok|search)$|^room\.error\.kicked$|^roomad\.event\.expiration_time$|^inventory\.badges$|^help\.tutorial\.button\.changename$|^groups?\.(?:buyfurni|created|delete|join|leave|linktobase|manage|membercount|membershippending|pendingmembercount|requestmembership|showforum)$|^badge\.(?:owner_count$|rarity\.)|^friendlytime\.\w+\.ago$|^widget\.avatar\.|^widgets\.chatinput\.say$/,
+    /^(?:friendlist|messenger|infostand|extendedprofile|extended\.profile|widget\.memenu|avatar\.widget|navigator|campaign\.calendar|trading\.mode)\.|^generic\.(?:alert\.title|back|cancel|close|level|ok|search)$|^room\.error\.kicked$|^roomad\.event\.expiration_time$|^inventory\.badges$|^help\.tutorial\.button\.changename$|^groups?\.(?:buyfurni|created|delete|join|leave|linktobase|manage|membercount|membershippending|pendingmembercount|requestmembership|showforum)$|^badge\.(?:owner_count$|rarity\.)|^friendlytime\.\w+\.ago$|^widget\.avatar\.|^widgets\.chatinput\.say$|^open\.floor\.plan\.editor$|^tooltip\.navigator\.room\.info\.|^create\.room\.report$/,
   );
 
 export const packEffectTitles = (texts: JsonObject): string =>

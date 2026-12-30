@@ -12,6 +12,7 @@ import { FilteredWords } from './filtered-words.tsx';
 import { OwnerTabs } from './owner-tabs.tsx';
 import { RoomSummary } from './room-summary.tsx';
 import styles from './room-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
@@ -31,9 +32,9 @@ export interface RoomPanelProps {
 export type RoomPage = 'summary' | 'settings' | 'words';
 
 const TITLES: Readonly<Record<RoomPage, string>> = {
-  summary: 'Room info',
-  settings: 'Room settings',
-  words: 'Room Filter',
+  summary: 'navigator.roomsettings.roominfo',
+  settings: 'navigator.roomsettings',
+  words: 'navigator.roomsettings.roomfilter',
 };
 
 const PAGE_RULES: Readonly<Record<RoomPage, WindowRules>> = {
@@ -43,6 +44,7 @@ const PAGE_RULES: Readonly<Record<RoomPage, WindowRules>> = {
 };
 
 export const RoomPanel = (props: RoomPanelProps) => {
+  const text = useWindowTexts();
   const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
   const [wantedPage, setWantedPage] = createSignal<RoomPage>(() =>
     props.wantedPage === 'settings' ? 'settings' : 'summary',
@@ -55,7 +57,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
   onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
-      <Panel title={TITLES[page()]} rules={PAGE_RULES[page()]} onClose={props.onClose}>
+      <Panel title={text(TITLES[page()])} rules={PAGE_RULES[page()]} onClose={props.onClose}>
         <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
           <Match when={page() === 'settings'}>
             <div class={styles['room']}>

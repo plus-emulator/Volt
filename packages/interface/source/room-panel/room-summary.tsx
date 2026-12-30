@@ -11,6 +11,7 @@ import { RoomSummaryMarks } from './room-summary-marks.tsx';
 import styles from './room-summary.module.css';
 import type { RoomPage, RoomPanelProps } from './room-panel.tsx';
 import { RunningEvent } from './running-event.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 export interface RoomSummaryProps extends RoomPanelProps {
   readonly rightsLevel: number;
@@ -18,6 +19,7 @@ export interface RoomSummaryProps extends RoomPanelProps {
 }
 
 export const RoomSummary = (props: RoomSummaryProps) => {
+  const text = useWindowTexts();
   loadPanelArt('room-summary');
   const { groups, locatePicture, navigator } = props.navigation;
   const roomId = () => props.room.visit.roomId;
@@ -37,7 +39,7 @@ export const RoomSummary = (props: RoomSummaryProps) => {
                 <ArtButton
                   icon="room-camera"
                   title="◉"
-                  label="Capture a new thumbnail for this room"
+                  label={text('tooltip.navigator.room.info.add.thumbnail')}
                   onPress={props.onOpenCamera}
                 />
               </span>

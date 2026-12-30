@@ -2,6 +2,7 @@
   .pair {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    align-items: end;
     gap: 0.5rem;
   }
 }

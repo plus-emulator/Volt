@@ -5,6 +5,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import styles from './room-panel.module.css';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface RightsForFriendProps {
   readonly controls: OwnershipControls;
@@ -14,6 +15,7 @@ interface RightsForFriendProps {
 const NOBODY = 0;
 
 export const RightsForFriend = (props: RightsForFriendProps) => {
+  const text = useWindowTexts();
   const [chosenId, setChosenId] = createSignal(NOBODY);
   const friendsById = followSource(props.friends, (friends) => friends.friendsById);
   const holders = followSource(props.controls.ownership, ({ rightsHolders }) => rightsHolders);
@@ -31,7 +33,7 @@ export const RightsForFriend = (props: RightsForFriendProps) => {
   return (
     <div class={styles['friend']}>
       <SelectField
-        title="Give rights to a friend"
+        title={text('navigator.roomsettings.give_rights_friend')}
         options={options()}
         value={chosenId()}
         isDisabled={options().length === 0}
