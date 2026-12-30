@@ -4,7 +4,11 @@ Accepted on 30 December 2026.
 
 An announcement or question carries a wording: a sentence of our own, or the key of a hotel text with its values. The window that shows it looks the key up, so the code that announces something loads no texts. A value can be a wording too, because a hotel puts the reason of a failure inside a longer text.
 
-A refusal travels as the number the hotel sent. The alert finds its key in `reason-text-keys.ts`. A number without a key shows our own sentence. Our own sentences stay where the official client has no key, where it opens the shop instead (a refusal for want of a club), and where this hotel has no text for the key (three plant treatments, the sandbox answers).
+A refusal travels as the number the hotel sent. The alert finds its key in `reason-text-keys.ts`. A number without a key shows our own sentence.
+
+PlusEMU numbers the results of a Wired reward in its own way: 4 is a badge and 5 is furniture, where the official client reads 7 and 6. So the session translates them. Reason 2 of PlusEMU says that the player can have no reward now, whether the box gives one per player, one per day, hour or minute, or has no new reward left. Only the official sentence 5, "already collected all the rewards that you could collect", is true for all of these. For any other reason we keep our own sentence.
+
+Our own sentences stay where the official client has no key, where it opens the shop instead (a refusal for want of a club), and where this hotel has no text for the key (three plant treatments, the sandbox answers).
 
 What the official client shows as an alert is an alert here as well: refusals of friends, groups, trades and nests, Wired rewards, a sent report, a new name and an expired quest.
 

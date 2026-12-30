@@ -11,6 +11,14 @@ export interface AnnouncementsWorld {
 
 const FADING_DISPLAY = 'BUBBLE';
 
+const OFFICIAL_REWARD_RESULTS: ReadonlyMap<number, number> = new Map([
+  [1, 0],
+  [2, 5],
+  [3, 4],
+  [4, 7],
+  [5, 6],
+]);
+
 type NoticeTexts = Readonly<
   Partial<Record<'alertStyle' | 'display' | 'image' | 'linkTitle' | 'linkUrl' | 'message' | 'title', string>>
 >;
@@ -62,6 +70,7 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
     if (giftCount > 0) announcements.add({ kind: 'clubGiftsReady', giftCount });
   },
   nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
-  wiredRewardGiven: ({ announcements }, { result }) => announcements.add({ kind: 'wiredReward', result }),
+  wiredRewardGiven: ({ announcements }, { result }) =>
+    announcements.add({ kind: 'wiredReward', result: OFFICIAL_REWARD_RESULTS.get(result) }),
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
 });

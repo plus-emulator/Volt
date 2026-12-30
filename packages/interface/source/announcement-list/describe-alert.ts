@@ -77,7 +77,10 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     }
     return {
       title: { key: 'wiredfurni.rewardfailed.title' },
-      text: nameReason(`wiredfurni.rewardfailed.reason.${result}`),
+      text:
+        result === undefined
+          ? 'There is no reward for you here.'
+          : nameReason(`wiredfurni.rewardfailed.reason.${result}`),
     };
   },
 };

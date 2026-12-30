@@ -56,7 +56,7 @@ export type Announcement =
   | { readonly kind: 'achieved'; readonly badgeCode: string }
   | { readonly kind: 'pet'; readonly news: PetNews }
   | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string }
-  | { readonly kind: 'wiredReward'; readonly result: number }
+  | { readonly kind: 'wiredReward'; readonly result: number | undefined }
   | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };
 
 export class Announcements extends Subscribable {
