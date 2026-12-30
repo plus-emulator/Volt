@@ -67,9 +67,6 @@
         inset: auto;
         margin: 0 0 0.3125rem 0.0625rem;
         position-area: block-start;
-        position-try-fallbacks:
-          block-start span-inline-end,
-          block-start span-inline-start;
       }
 
       inline-size: 24rem;
@@ -104,6 +101,9 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, 4.5rem);
         justify-content: center;
+        position-try-fallbacks:
+          block-start span-inline-end,
+          block-start span-inline-start;
       }
     }
   }
