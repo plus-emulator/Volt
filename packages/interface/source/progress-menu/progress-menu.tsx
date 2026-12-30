@@ -1,4 +1,5 @@
-import { For, onSettled } from 'solid-js';
+import { countReady } from '@volt/world';
+import { createMemo, For, onSettled } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
@@ -28,7 +29,9 @@ const nameEntry = (readText: TextReader, name: string): string => {
 export const ProgressMenu = (props: ProgressMenuProps) => {
   loadPanelArt('progress-menu');
   const readText = useWindowTexts();
-  const entries = followSource(props.controls.progress, (progress) => listMenuEntries(progress, props.controls));
+  const rewardTracks = followSource(props.controls.progress, (progress) => progress.rewardTracks);
+  const readyTaskCount = followSource(props.controls.progress, (progress) => countReady(progress).dailyTasks);
+  const entries = createMemo(() => listMenuEntries(rewardTracks(), readyTaskCount(), props.controls));
   let menu: HTMLDivElement | undefined;
   onSettled(() => {
     let closing: ReturnType<typeof setTimeout> | undefined;

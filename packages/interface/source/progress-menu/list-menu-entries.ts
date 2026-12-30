@@ -1,4 +1,4 @@
-import { countReady, countReadyRewards, type Progress } from '@volt/world';
+import { countReadyRewards, type Progress } from '@volt/world';
 import type { ProgressName } from '../hotel-panels/panel-names.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 
@@ -13,10 +13,10 @@ interface MenuEntry {
 const INTRODUCTION = 'introduction';
 
 export const listMenuEntries = (
-  progress: Progress,
+  rewardTracks: Progress['rewardTracks'],
+  readyTaskCount: number,
   { hasDailyTasks, hasQuests }: Pick<ProgressControls, 'hasDailyTasks' | 'hasQuests'>,
 ): readonly MenuEntry[] => {
-  const { rewardTracks } = progress;
   const introduction = rewardTracks.get(INTRODUCTION);
   const describeTrack = (name: string, trackId: string, count: number): MenuEntry => ({
     name,
@@ -29,7 +29,7 @@ export const listMenuEntries = (
     name: 'dailytasks',
     window: 'daily-tasks',
     icon: 'daily-tasks',
-    count: countReady(progress).dailyTasks,
+    count: readyTaskCount,
   };
   const quests: MenuEntry = { name: 'quests', window: 'quests', icon: 'quests', count: 0 };
   return [
