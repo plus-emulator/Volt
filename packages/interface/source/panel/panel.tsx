@@ -9,7 +9,7 @@ import { PanelBanner } from './panel-banner.tsx';
 import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
-import type { WindowRules } from './window-rules.ts';
+import { describeReach, type WindowRules } from './window-rules.ts';
 
 interface PanelProps {
   readonly title: string;
@@ -47,7 +47,7 @@ export const Panel = (props: PanelProps) => {
       data-art={props.art}
       data-phone={props.phoneForm}
       data-frame={look()?.shape}
-      data-sized={props.rules?.size ? '' : undefined}
+      data-sized={describeReach(props.rules)}
       data-drag-area={dragArea()}
       style={{ ...style(), 'z-index': layer(), ...look()?.style, ...describeArt(props.art) }}
       {...body}

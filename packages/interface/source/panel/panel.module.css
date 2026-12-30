@@ -191,7 +191,10 @@
         inline-size: auto;
         max-inline-size: none;
         max-block-size: none;
-        margin-inline: min(0px, var(--margin-side, 3px) - 1px);
+      }
+
+      &[data-sized="edge"] > :not(.header, .corner, .banner) {
+        margin-inline: -1px;
       }
     }
 

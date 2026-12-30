@@ -25,6 +25,11 @@ export const describeSize = (rules: WindowRules | undefined, chosenSize: Size | 
   };
 };
 
+export const describeReach = (rules: WindowRules | undefined): 'edge' | 'inside' | undefined => {
+  if (!rules?.size) return undefined;
+  return rules.margins?.[1] === 0 ? 'edge' : 'inside';
+};
+
 export const describePlace = ({ place }: WindowRules) =>
   place && { '--window-start': `${place[0]}px`, '--window-top': `${place[1]}px` };
 
