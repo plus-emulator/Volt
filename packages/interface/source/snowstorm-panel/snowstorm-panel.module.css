@@ -11,7 +11,7 @@
     block-size: 30.6875rem;
     max-block-size: calc(100dvb - 9rem);
     padding: 6.5rem 0.75rem 0.5rem;
-    background: var(--icon-snowstorm-sky) top center / 25.4375rem 22.1875rem no-repeat;
+    background: var(--icon-snowstorm-sky) 0 0 no-repeat;
     image-rendering: pixelated;
     color: var(--color-text-on-bright);
     overflow: auto;
