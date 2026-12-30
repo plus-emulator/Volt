@@ -16,7 +16,7 @@ interface MessageScreenProps {
 export const MessageScreen = (props: MessageScreenProps) => {
   const usual = () => USUAL_TEXTS[props.message.kind];
   return (
-    <Panel title={SCREEN_TITLE} onClose={() => props.onAnswer('close')}>
+    <Panel title={SCREEN_TITLE} frame={`dialog-${props.message.kind}`} onClose={() => props.onAnswer('close')}>
       <PanelBody>
         <strong>{props.title || usual().title}</strong>
         <p class={styles['message']}>{props.message.body}</p>

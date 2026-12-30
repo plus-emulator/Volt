@@ -37,7 +37,7 @@ export const WiredPanel = (props: WiredPanelProps) => {
     if (received?.kind === 'saved') wired.close();
   });
   return (
-    <Panel title="Wired" onClose={wired.close}>
+    <Panel title="Wired" frame="wired" onClose={wired.close}>
       <div class={styles['box']}>
         <WiredHeading category={box.category} title={description.title} />
         <div class={styles['scroll']}>

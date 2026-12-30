@@ -18,7 +18,7 @@ export const KeyboardScreen = (props: KeyboardScreenProps) => {
     (input) => props.onAnswer(input),
   );
   return (
-    <Panel title={SCREEN_TITLE} onClose={props.onClose}>
+    <Panel title={SCREEN_TITLE} frame="dialog-keyboard" onClose={props.onClose}>
       <PanelBody>
         <strong>{props.title || USUAL_TEXTS.keyboard.title}</strong>
         <ScreenKeys keys={props.keyboard.keys} pressedKeys={heldKeys()} onPress={press} />
