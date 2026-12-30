@@ -16,6 +16,8 @@ export const FURNITURE_ART: PanelArt = {
     { name: 'note-paper-bin', sheet: 'stickie_remove' },
     { name: 'name-pen', sheet: 'small_pen' },
     { name: 'light-switched-off', sheet: 'dimmer_info' },
+    { name: 'dimmer-slider-track', sheet: 'dimmer_slider_base' },
+    { name: 'dimmer-slider-thumb', sheet: 'dimmer_slider_button' },
     { name: 'gift-card', sheet: 'giftcard_blank' },
   ],
 };

@@ -33,6 +33,7 @@ export const BackdropPanel = (props: LivePanelProps) => {
           <For each={TONES}>
             {(name) => (
               <SliderField
+                look="dimmer"
                 title={text(`widget.backgroundcolor.${name}`)}
                 value={tone()[name]}
                 most={HIGHEST_TONE}

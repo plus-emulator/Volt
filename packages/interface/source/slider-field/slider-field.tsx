@@ -1,6 +1,7 @@
-import { Show } from 'solid-js';
+import { Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './slider-field.module.css';
 
@@ -12,9 +13,34 @@ interface SliderFieldProps {
   readonly exactMost?: number;
   readonly step?: number;
   readonly exactStep?: number;
+  readonly look?: 'dimmer';
   readonly onChange: (value: number) => void;
   readonly onSettle?: (value: number) => void;
 }
+
+interface SliderHeadingProps extends Pick<SliderFieldProps, 'title' | 'value' | 'exactStep'> {
+  readonly least: number;
+  readonly most: number;
+  readonly onChange: (value: number) => void;
+}
+
+const SliderHeading = (props: SliderHeadingProps) => (
+  <div class={styles['heading']}>
+    <span class={styles['title']}>{props.title}</span>
+    <Show when={props.exactStep}>
+      {(exactStep) => (
+        <NumberInput
+          label={props.title}
+          least={props.least}
+          most={props.most}
+          step={exactStep()}
+          value={props.value}
+          onChange={props.onChange}
+        />
+      )}
+    </Show>
+  </div>
+);
 
 export const SliderField = (props: SliderFieldProps) => {
   const least = () => props.least ?? 0;
@@ -24,28 +50,18 @@ export const SliderField = (props: SliderFieldProps) => {
     props.onChange(value);
     props.onSettle?.(value);
   };
+  const isDimmer = untrack(() => props.look === 'dimmer');
+  if (isDimmer) loadPanelArt('furniture');
   const move = (distance: number): void => choose(Math.min(exactMost(), Math.max(least(), props.value + distance)));
   return (
-    <div class={styles['field']}>
-      <div class={styles['heading']}>
-        <span class={styles['title']}>{props.title}</span>
-        <Show when={props.exactStep}>
-          {(exactStep) => (
-            <NumberInput
-              label={props.title}
-              least={least()}
-              most={exactMost()}
-              step={exactStep()}
-              value={props.value}
-              onChange={choose}
-            />
-          )}
-        </Show>
-      </div>
+    <div class={styles['field']} data-look={props.look}>
+      <SliderHeading {...props} least={least()} most={exactMost()} onChange={choose} />
       <div class={styles['steps']}>
-        <PushButton label={`Lower ${props.title}`} onPress={() => move(-step())}>
-          <ArtIcon name="arrow-left" title="←" />
-        </PushButton>
+        <Show when={!isDimmer}>
+          <PushButton label={`Lower ${props.title}`} onPress={() => move(-step())}>
+            <ArtIcon name="arrow-left" title="←" />
+          </PushButton>
+        </Show>
         <input
           class={styles['slider']}
           type="range"
@@ -57,9 +73,11 @@ export const SliderField = (props: SliderFieldProps) => {
           onInput={(event) => props.onChange(event.currentTarget.valueAsNumber)}
           onChange={(event) => props.onSettle?.(event.currentTarget.valueAsNumber)}
         />
-        <PushButton label={`Raise ${props.title}`} onPress={() => move(step())}>
-          <ArtIcon name="arrow-right" title="→" />
-        </PushButton>
+        <Show when={!isDimmer}>
+          <PushButton label={`Raise ${props.title}`} onPress={() => move(step())}>
+            <ArtIcon name="arrow-right" title="→" />
+          </PushButton>
+        </Show>
       </div>
     </div>
   );
