@@ -3,7 +3,6 @@
     --bar-edge: var(--color-text-on-dark);
     --bar-light: #bacad3;
     --bar-dark: #8ca1ad;
-    --bar-well: #000;
 
     position: absolute;
     inset: 0;
@@ -63,7 +62,7 @@
     block-size: 1.625rem;
     padding: 0.125rem 0.0625rem 0.0625rem 0.125rem;
     border: 0.0625rem solid var(--bar-edge);
-    background: linear-gradient(var(--bar-well), var(--bar-well)) content-box;
+    background: #000 content-box;
 
     &::before {
       display: block;
