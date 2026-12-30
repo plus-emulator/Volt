@@ -58,6 +58,7 @@ export const INVENTORY_TEXT_KEYS = [
   'inventory.placement.option.anywhere',
   'inventory.rarity',
   'inventory.search.notfound',
+  'inventory.sort.classic',
   'inventory.title',
   'inventory.trading.accept',
   'inventory.trading.areoffering',

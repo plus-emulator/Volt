@@ -6,8 +6,7 @@ import type {
   FurnitureTraitFinder,
 } from '../building-controls.ts';
 import type { StackOrder } from './sort-stacks.ts';
-import type { SelectOption } from '../select-field/select-field.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import type { FurnitureOption } from './name-furniture-options.ts';
 
 type FurnitureFilter = (furniture: OwnedFurniture, hasTrait?: FurnitureTraitFinder) => boolean;
 
@@ -18,13 +17,6 @@ export interface FurnitureQuery {
   readonly type: string;
   readonly order: StackOrder;
 }
-
-interface KeyedOption<Value> {
-  readonly value: Value;
-  readonly key: WindowTextKey;
-}
-
-export type FurnitureOption<Value> = KeyedOption<Value> | SelectOption<Value>;
 
 interface FurnitureFacts {
   readonly classifier: FurnitureClassifier | undefined;

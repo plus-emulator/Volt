@@ -1,11 +1,11 @@
 import type { FurnitureDescriber } from '../building-controls.ts';
-import type { SelectOption } from '../select-field/select-field.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import type { FurnitureOption } from './name-furniture-options.ts';
 
 export type StackOrder = 'default' | 'newest' | 'oldest' | 'mostOwned' | 'leastOwned' | 'nameUp' | 'nameDown';
 
-export const ORDER_OPTIONS: readonly SelectOption<StackOrder>[] = [
-  { value: 'default', title: 'Default order' },
+export const ORDER_OPTIONS: readonly FurnitureOption<StackOrder>[] = [
+  { value: 'default', key: 'inventory.sort.classic' },
   { value: 'newest', title: 'Newest' },
   { value: 'oldest', title: 'Oldest' },
   { value: 'mostOwned', title: 'Most owned' },
