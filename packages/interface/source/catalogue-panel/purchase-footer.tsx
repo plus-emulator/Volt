@@ -1,15 +1,17 @@
 import type { Price } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import type { Confirmation } from '../create-confirmation.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import styles from './purchase-footer.module.css';
+import { PurchaseQuestion, type PurchaseSummary } from './purchase-question.tsx';
 
 interface PurchaseFooterProps {
   readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
   readonly title?: string;
   readonly notice: string;
   readonly price?: Price | undefined;
+  readonly summary?: PurchaseSummary;
   readonly canStart: boolean;
   readonly isStretched?: boolean;
   readonly children?: SolidElement;
@@ -30,13 +32,21 @@ export const PurchaseFooter = (props: PurchaseFooterProps) => (
           </strong>
         )}
       </Show>
-      <ConfirmationButtons
-        title={props.title ?? 'Buy'}
-        confirmation={props.purchase}
-        canStart={props.canStart}
-        onStart={props.onStart}
+      <PushButton
+        isMainAction
+        isDisabled={!props.canStart || props.purchase.stage() !== 'choosing'}
+        onPress={props.onStart}
+      >
+        {props.title ?? 'Buy'}
+      </PushButton>
+    </div>
+    <Show when={props.purchase.stage() !== 'choosing'}>
+      <PurchaseQuestion
+        purchase={props.purchase}
+        summary={props.summary ?? { price: props.price }}
+        locateImage={props.locateImage}
         onConfirm={props.onConfirm}
       />
-    </div>
+    </Show>
   </footer>
 );

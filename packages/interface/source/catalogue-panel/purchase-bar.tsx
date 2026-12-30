@@ -1,5 +1,5 @@
 import { type CatalogueOffer, type CataloguePage, priceOffer } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -26,6 +26,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
     successNotice: props.successNotice,
   });
   const [quantity, setQuantity] = createSignal(1);
+  const describer = createMemo(() => props.controls.loadOfferDescriber());
   const [typedRequest, setTypedRequest] = createSignal('');
   const { catalogue } = props.controls;
   const recipientName = followSource(catalogue, (source) => source.recipientName);
@@ -47,6 +48,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         purchase={purchase}
         notice={purchase.notice()}
         price={props.offer.canChooseQuantity ? priceOffer(props.offer, quantity()) : undefined}
+        summary={{ ...describer()(props.offer), quantity: quantity(), price: priceOffer(props.offer, quantity()) }}
         canStart={canStart()}
         isStretched
         locateImage={props.controls.locateImage}

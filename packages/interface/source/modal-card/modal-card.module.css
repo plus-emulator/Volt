@@ -43,6 +43,15 @@
       }
     }
 
+    &[data-look="purchase"] {
+      inline-size: min(20.3125rem, 100% - 2rem);
+      padding-block-end: 0.5rem;
+
+      &::backdrop {
+        background: none;
+      }
+    }
+
     &[data-look="news"] {
       --color-title-bar: #578ca5;
 
@@ -67,6 +76,11 @@
     .card[data-look="news"] > & {
       min-block-size: 0;
       margin-inline: 0.1875rem;
+    }
+
+    .card[data-look="purchase"] > & {
+      margin: 0.5rem 0 0;
+      padding: 0;
     }
 
     .card[data-look="alert"] > & {
@@ -167,6 +181,15 @@
 
       & > :last-child:where(:not(:first-child)) {
         font-weight: normal;
+      }
+    }
+
+    .card[data-look="purchase"] > & {
+      margin-inline: 0.8125rem 0.875rem;
+
+      & > * {
+        inline-size: 6.875rem;
+        min-block-size: 1.6875rem;
       }
     }
 

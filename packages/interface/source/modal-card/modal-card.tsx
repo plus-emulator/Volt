@@ -8,8 +8,8 @@ import styles from './modal-card.module.css';
 
 interface ModalCardProps {
   readonly title: string;
-  readonly text: string;
-  readonly look?: 'alert' | 'news';
+  readonly text?: string;
+  readonly look?: 'alert' | 'news' | 'purchase';
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
@@ -42,7 +42,9 @@ export const ModalCard = (props: ModalCardProps) => {
         <Show when={props.look === 'alert'}>
           <ArtIcon name="alert-frank" title="" />
         </Show>
-        <p class={styles['text']}>{props.text}</p>
+        <Show when={props.text}>
+          <p class={styles['text']}>{props.text}</p>
+        </Show>
         {props.field?.(close)}
       </div>
       <div class={styles['commands']}>{props.children(close)}</div>

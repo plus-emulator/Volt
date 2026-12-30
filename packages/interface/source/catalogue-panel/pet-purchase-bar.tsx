@@ -47,6 +47,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
       <PurchaseFooter
         purchase={purchase}
         notice={notice()}
+        summary={{ title: `${name()} (${props.typeName})`, price: props.offer }}
         canStart={name() !== ''}
         isStretched
         locateImage={locateImage}

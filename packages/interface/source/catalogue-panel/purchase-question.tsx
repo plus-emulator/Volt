@@ -1,0 +1,65 @@
+import type { Price } from '@volt/world';
+import { Show } from 'solid-js';
+import type { OfferDescription } from '../catalogue-controls.ts';
+import type { Confirmation } from '../create-confirmation.ts';
+import { ModalCard } from '../modal-card/modal-card.tsx';
+import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import styles from './purchase-question.module.css';
+
+export interface PurchaseSummary extends Partial<OfferDescription> {
+  readonly quantity?: number;
+  readonly price?: Price | undefined;
+}
+
+interface PurchaseQuestionProps {
+  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
+  readonly summary: PurchaseSummary;
+  readonly locateImage: (path: string) => string;
+  readonly onConfirm: () => void;
+}
+
+const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => (
+  <div class={styles['details']}>
+    <div class={styles['picture']}>
+      <Show when={props.summary.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>
+    </div>
+    <div class={styles['properties']}>
+      <strong class={styles['name']}>{props.summary.title}</strong>
+      <strong>X {props.summary.quantity ?? 1}</strong>
+      <Show when={props.summary.price}>
+        {(price) => (
+          <span class={styles['cost']}>
+            Price: <PriceTag price={price()} locateImage={props.locateImage} />
+          </span>
+        )}
+      </Show>
+    </div>
+  </div>
+);
+
+export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
+  const isWaiting = () => props.purchase.stage() === 'waiting';
+  return (
+    <ModalCard
+      title="Confirm purchase"
+      look="purchase"
+      isLocked={isWaiting()}
+      field={() => <PurchaseDetails summary={props.summary} locateImage={props.locateImage} />}
+      onClose={() => {
+        if (!isWaiting()) props.purchase.cancel();
+      }}
+    >
+      {(close) => (
+        <>
+          <PushButton isDisabled={isWaiting()} onPress={close}>
+            Cancel
+          </PushButton>
+          <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
+            Buy
+          </PushButton>
+        </>
+      )}
+    </ModalCard>
+  );
+};
