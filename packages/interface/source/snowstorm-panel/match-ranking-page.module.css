@@ -130,6 +130,7 @@
   .scope {
     position: absolute;
     display: flex;
+    box-sizing: border-box;
     inline-size: 9.375rem;
     padding-inline-start: 0.125rem;
     font-size: 0.8125rem;
