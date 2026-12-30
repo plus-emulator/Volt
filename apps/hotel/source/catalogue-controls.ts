@@ -105,6 +105,10 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     loadPetNames: sources.loadPetNames,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
     loadOfferDescriber: keepLoaded(() => loadDescriberOfOffers(sources)),
+    loadShapeFinder: keepLoaded(async () => {
+      const { loadShapeFinder } = await import('./shape-finder.ts');
+      return loadShapeFinder(`${artSources.assetUrl}/packed/furniture-colors.txt`, await artSources.names);
+    }),
     loadOfferTitles: sources.loadOfferTitles,
     openPreview: (container) => openLazyPreview(container, sources),
   };

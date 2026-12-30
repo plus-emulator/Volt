@@ -11,6 +11,7 @@ import {
   packWaitingLines,
 } from './pack-message-texts.ts';
 import { packFigureRules } from './pack-figure-rules.ts';
+import { packFurnitureColors } from './pack-furniture-colors.ts';
 import { packFurnitureNames } from './pack-furniture-names.ts';
 import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture-titles.ts';
 import { packFurnitureTraits } from './pack-furniture-traits.ts';
@@ -66,6 +67,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'furniture-titles.txt'), packFurnitureTitles(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-descriptions.txt'), packFurnitureDescriptions(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-traits.txt'), packFurnitureTraits(furnitureCatalogue)),
+  writeFile(join(outputFolder, 'furniture-colors.txt'), packFurnitureColors(furnitureCatalogue)),
   writeFile(join(outputFolder, 'shop-offer-ids.txt'), packShopOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'warehouse-offer-ids.txt'), packWarehouseOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'product-titles.txt'), packProductTitles(productCatalogue, furnitureCatalogue)),

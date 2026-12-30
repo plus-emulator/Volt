@@ -69,6 +69,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | offer           | One thing a player can buy, with its price         | deal, item         |
 | product         | What an offer delivers                             | article            |
 | room bundle     | An offer of the furniture for a whole room         | set, pack          |
+| shape           | Furniture sold in several colours, one Shop cell   | family, group      |
 | promotion       | News with a picture that can open a page           | advert, article    |
 | dragon adoption | The one free cursed dragon a player may take       | claim              |
 | purse           | The credits and points a player owns               | wallet             |

@@ -10,6 +10,8 @@ import { OfferCell } from './offer-cell.tsx';
 import { OfferContents } from './offer-contents.tsx';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
+import { followShapes } from './group-by-shape.ts';
+import { ShapeColors } from './shape-colors.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
 const CELL_WIDTH = 55;
@@ -37,8 +39,9 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
     props.page.offers.find(({ id }) => id === props.page.chosenOfferId),
   );
   const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const shapes = followShapes(props, offer);
   return (
-    <div class={styles['browser']}>
+    <div class={styles['browser']} data-grouped={shapes.isGrouped() ? '' : undefined}>
       <Show when={offer()} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
         {(shownOffer) => (
           <OfferPreview
@@ -54,20 +57,23 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
       </Show>
       <div class={styles['offers']}>
         <Well>
-          <VirtualGrid entries={props.page.offers} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
+          <VirtualGrid entries={shapes.cells()} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
             {(entry) => (
               <OfferCell
-                offer={entry()}
-                description={describer()(entry())}
-                isSelected={entry() === offer()}
+                offer={shapes.showChosen(entry())}
+                description={describer()(shapes.showChosen(entry()))}
+                isSelected={shapes.showChosen(entry()) === offer()}
                 locateImage={props.controls.locateImage}
                 hasPrice={!props.controls.warehouse}
-                onSelect={() => setOffer(entry())}
+                onSelect={() => setOffer(shapes.showChosen(entry()))}
               />
             )}
           </VirtualGrid>
         </Well>
       </div>
+      <Show when={shapes.isGrouped()}>
+        <ShapeColors colors={shapes.shownColors()} offer={offer()} describe={describer()} onChoose={setOffer} />
+      </Show>
       <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
     </div>
   );

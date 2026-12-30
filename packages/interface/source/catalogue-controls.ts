@@ -21,6 +21,13 @@ export interface OfferDescription {
 
 export type OfferDescriber = (offer: CatalogueOffer) => OfferDescription;
 
+interface OfferShape {
+  readonly shape: string;
+  readonly color: string;
+}
+
+export type ShapeFinder = (offer: CatalogueOffer) => OfferShape | undefined;
+
 export interface OfferTitle {
   readonly offerId: number;
   readonly title: string;
@@ -73,6 +80,7 @@ export interface CatalogueControls {
   readonly loadPetNames: () => Promise<PetNames>;
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
+  readonly loadShapeFinder: () => Promise<ShapeFinder>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
   readonly openPreview: ProductPreviewOpener;
   readonly locateImage: (path: string) => string;

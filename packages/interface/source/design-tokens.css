@@ -83,6 +83,8 @@
     --color-buy-edge: #000;
     --color-buy-hovered: #e4e4e4;
     --color-buy-text: #151515;
+    --color-swatch-edge: #1d1d1d;
+    --color-swatch-line: rgb(28 28 28 / 40%);
     --color-toolbar: rgb(46 45 41 / 64%);
     --color-toolbar-edge: rgb(104 102 97 / 64%);
     --color-bar: rgb(46 45 41 / 85%);

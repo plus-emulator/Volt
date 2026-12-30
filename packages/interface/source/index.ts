@@ -6,6 +6,7 @@ export type {
   OfferDescriber,
   OfferDescription,
   OfferTitle,
+  ShapeFinder,
   WarehouseCatalogueControls,
   WarehouseControls,
 } from './catalogue-controls.ts';
