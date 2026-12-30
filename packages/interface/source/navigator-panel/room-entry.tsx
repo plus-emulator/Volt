@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { notePress } from '../panel/press-point.ts';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { findRowStyles } from './find-row-styles.ts';
@@ -23,16 +24,15 @@ const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey
 };
 
 export const RoomEntry = (props: RoomEntryProps) => {
-  const { enterRoom, locatePicture } = props.controls;
+  const { enterRoom, locatePicture, navigator } = props.controls;
   const readText = useWindowTexts();
   const styles = () => findRowStyles(props.hasPicture);
+  const enter = (event: MouseEvent): void => {
+    enterRoom(props.listing.id);
+    if (navigator.lockedRoom) notePress(event);
+  };
   return (
-    <button
-      class={styles()['entry']}
-      type="button"
-      title={props.listing.description}
-      onClick={() => enterRoom(props.listing.id)}
-    >
+    <button class={styles()['entry']} type="button" title={props.listing.description} onClick={enter}>
       <Show when={props.hasPicture}>
         <span class={styles()['picture']}>
           <RoomPicture

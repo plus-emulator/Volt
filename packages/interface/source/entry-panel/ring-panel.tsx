@@ -25,7 +25,7 @@ export const RingPanel = (props: RingPanelProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['place']} data-kind="doorbell">
-      <Panel title={readText('navigator.doorbell.title')} rules={{ place: 'center' }} onClose={props.onClose}>
+      <Panel title={readText('navigator.doorbell.title')} rules={{ place: 'press' }} onClose={props.onClose}>
         <div class={styles['entry']}>
           <strong class={styles['name']}>{props.roomName}</strong>
           <output class={styles['text']}>{readText(STAGE_TEXTS[props.stage])}</output>

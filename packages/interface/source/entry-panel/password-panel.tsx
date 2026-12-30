@@ -30,7 +30,7 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
     <div class={styles['place']} data-kind="password">
       <Panel
         title={readText('navigator.password.title')}
-        rules={{ place: 'center', isKeptInside: true }}
+        rules={{ place: 'press', isKeptInside: true }}
         onClose={props.onClose}
       >
         <div class={styles['entry']}>

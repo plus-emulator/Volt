@@ -11,13 +11,13 @@ export interface ChosenSize {
 
 export type Limits = readonly [least: number, most?: number];
 
-export type Position = number | 'center' | { readonly end: number };
+export type Position = number | 'center' | { readonly end: number } | { readonly middle: number };
 
 export type Place = 'center' | readonly [x: Position, y: Position];
 
 export interface WindowRules {
   readonly size?: OpeningSize;
-  readonly place?: Place;
+  readonly place?: Place | 'press';
   readonly margins?: readonly [top: number, side: number, bottom: number];
   readonly resize?: { readonly width?: Limits; readonly height: Limits };
   readonly dragArea?: 'title' | 'window' | 'none';

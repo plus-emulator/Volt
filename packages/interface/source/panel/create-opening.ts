@@ -1,16 +1,24 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 import { followStyle } from './follow-style.ts';
 import { isSamePoint, type Point } from './point.ts';
+import { pressPoint } from './press-point.ts';
 import type { Place, Position, WindowRules } from './window-rules.ts';
 
 const findPosition = (position: Position, length: number, room: number): number => {
   if (typeof position === 'number') return position;
-  return position === 'center' ? Math.round((room - length) / 2) : room - length - position.end;
+  if (position === 'center') return Math.round((room - length) / 2);
+  return 'end' in position ? room - length - position.end : Math.trunc(position.middle - length / 2);
 };
 
 const findCorner = (place: Place, width: number, height: number): Point => {
   const [x, y] = place === 'center' ? [place, place] : place;
   return { x: findPosition(x, width, innerWidth), y: findPosition(y, height, innerHeight) };
+};
+
+const readPlace = (rules: WindowRules | undefined): Place | undefined => {
+  if (rules?.place !== 'press') return rules?.place;
+  const point = pressPoint();
+  return point ? [{ middle: point.x }, { middle: point.y }] : 'center';
 };
 
 const refit = ({ x, y }: Point, width: number, height: number): Point => ({
@@ -38,7 +46,7 @@ export const createOpening = (
     setCorner({ x: fitting.x - x, y: fitting.y - y });
   };
   createEffect(
-    () => ({ target: frame(), chosen: rules()?.place }),
+    () => ({ target: frame(), chosen: readPlace(rules()) }),
     ({ target, chosen }) => {
       if (!target || !chosen) {
         setCorner(undefined);
