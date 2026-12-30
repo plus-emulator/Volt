@@ -3,7 +3,7 @@ import { createEffect, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeInView } from '../following-frame/place-frame.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { followSpeechTime } from './follow-speech-time.ts';
 import { readSpeechText } from './read-speech-text.ts';
@@ -57,9 +57,9 @@ export const SpeechCard = (props: SpeechCardProps) => {
         </p>
         <Show when={props.card.canContinueAfter !== undefined}>
           <div class={[styles['next'], !canContinue() && styles['untyped']]}>
-            <PushButton isDisabled={!canContinue()} onPress={() => finishSpeech(props, 'continued')}>
+            <LinkButton isDisabled={!canContinue()} onPress={() => finishSpeech(props, 'continued')}>
               Next
-            </PushButton>
+            </LinkButton>
           </div>
         </Show>
       </article>
