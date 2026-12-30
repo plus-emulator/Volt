@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import type { CompanionTask } from './companion-task.ts';
 import { followCondition } from './follow-condition.ts';
 import { HorseCommands } from './horse-commands.tsx';
@@ -19,6 +20,7 @@ interface PetCommandListProps {
 export const PetCommandList = (props: PetCommandListProps) => {
   const { companions, player } = props.controls;
   const { care, scratch } = companions.commands;
+  const readText = useWindowTexts();
   const condition = followCondition(companions.companions, () => props.pet.accountId);
   const isCarrying = followCarriedItem(props.controls);
   const species = () => findPetSpecies(props.pet);
@@ -44,7 +46,9 @@ export const PetCommandList = (props: PetCommandListProps) => {
         <ScratchButton petId={props.pet.accountId} player={player} onScratch={scratch} />
       </Show>
       <Show when={isCarrying()}>
-        <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>Give hand item</PushButton>
+        <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>
+          {readText('infostand.button.give_handitem_to_pet')}
+        </PushButton>
       </Show>
       <Show when={props.isOwn && species() !== 'other'}>
         <PushButton onPress={() => props.onStart('treatment')}>
@@ -52,7 +56,7 @@ export const PetCommandList = (props: PetCommandListProps) => {
         </PushButton>
       </Show>
       <Show when={props.isOwn && species() !== 'plant'}>
-        <PushButton onPress={() => props.onStart('training')}>Train</PushButton>
+        <PushButton onPress={() => props.onStart('training')}>{readText('infostand.button.train')}</PushButton>
       </Show>
     </>
   );

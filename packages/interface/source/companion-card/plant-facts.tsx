@@ -1,6 +1,7 @@
 import type { PlantCondition } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { describePlantRarity } from '../describe-plant-rarity.ts';
+import { nameRarity } from '../name-rarity.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { splitSeconds, writeClockPart } from '../write-duration.ts';
 import { Gauge } from './gauge.tsx';
 import styles from './pet-facts.module.css';
@@ -30,23 +31,30 @@ const GrowthClock = (props: { readonly seconds: number }) => (
   </div>
 );
 
-export const PlantFacts = (props: { readonly plant: PlantCondition }) => (
-  <div class={styles['plant']}>
-    <Gauge
-      title="Remaining Wellbeing"
-      amount={props.plant.secondsToLive}
-      highest={props.plant.longestSecondsToLive}
-      text={describeWellbeing(props.plant.secondsToLive)}
-      look="wellbeing"
-    />
-    <Show
-      when={props.plant.secondsToGrow > 0 && props.plant.secondsToLive > 0}
-      fallback={<p class={styles['line']}>{describeGrown(props.plant)}</p>}
-    >
-      <p class={styles['line']}>Time until grown-up</p>
-      <GrowthClock seconds={props.plant.secondsToGrow} />
-    </Show>
-    <p class={styles['line']}>Rarity level: {describePlantRarity(props.plant.rarity)}</p>
-    <b class={styles['rarity']}>{props.plant.rarity}</b>
-  </div>
-);
+export const PlantFacts = (props: { readonly plant: PlantCondition }) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['plant']}>
+      <Gauge
+        title={readText('infostand.pet.text.wellbeing')}
+        amount={props.plant.secondsToLive}
+        highest={props.plant.longestSecondsToLive}
+        text={describeWellbeing(props.plant.secondsToLive)}
+        look="wellbeing"
+      />
+      <Show
+        when={props.plant.secondsToGrow > 0 && props.plant.secondsToLive > 0}
+        fallback={<p class={styles['line']}>{describeGrown(props.plant)}</p>}
+      >
+        <p class={styles['line']}>{readText('infostand.pet.text.growth')}</p>
+        <GrowthClock seconds={props.plant.secondsToGrow} />
+      </Show>
+      <p class={styles['line']}>
+        {readText('infostand.pet.text.raritylevel', {
+          level: nameRarity(readText, props.plant.rarity),
+        })}
+      </p>
+      <b class={styles['rarity']}>{props.plant.rarity}</b>
+    </div>
+  );
+};

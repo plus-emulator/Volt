@@ -27,6 +27,7 @@ import { SECTION_TITLE_TEXT_KEYS } from './section-title-text-keys.ts';
 import { SHARE_ROOM_TEXT_KEYS } from './share-room-text-keys.ts';
 
 const SHARED_TEXT_KEYS = [
+  'cancel',
   'generic.alert.title',
   'generic.back',
   'generic.cancel',
@@ -35,6 +36,7 @@ const SHARED_TEXT_KEYS = [
   'generic.loading',
   'generic.ok',
   'generic.search',
+  'save',
 ] as const;
 
 export const WINDOW_TEXT_KEYS = [

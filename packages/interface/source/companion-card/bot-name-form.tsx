@@ -2,6 +2,7 @@ import { createDraft } from '../create-draft.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bot-bubble.module.css';
 
 const LONGEST_NAME = 15;
@@ -13,6 +14,7 @@ interface BotNameFormProps {
 }
 
 export const BotNameForm = (props: BotNameFormProps) => {
+  const readText = useWindowTexts();
   const [draft, setDraft] = createDraft(() => props.name);
   const save = (): void => {
     props.onRename(draft().trim());
@@ -20,7 +22,7 @@ export const BotNameForm = (props: BotNameFormProps) => {
   };
   return (
     <div class={styles['name']}>
-      <LabelledField title="Give a name:">
+      <LabelledField title={readText('bot.skill.name.configuration.new.name')}>
         <TextField
           type="text"
           label="Name of the bot"
@@ -31,9 +33,9 @@ export const BotNameForm = (props: BotNameFormProps) => {
         />
       </LabelledField>
       <div class={styles['buttons']}>
-        <PushButton onPress={props.onClose}>Cancel</PushButton>
+        <PushButton onPress={props.onClose}>{readText('cancel')}</PushButton>
         <PushButton isMainAction isDisabled={draft().trim() === ''} onPress={save}>
-          Save
+          {readText('save')}
         </PushButton>
       </div>
     </div>

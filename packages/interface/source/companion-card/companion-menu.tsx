@@ -3,6 +3,7 @@ import { Match, Show, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { BotCommandList } from './bot-command-list.tsx';
 import type { CompanionTask } from './companion-task.ts';
 import { PetCommandList } from './pet-command-list.tsx';
@@ -17,6 +18,7 @@ interface CompanionMenuProps {
 
 export const CompanionMenu = (props: CompanionMenuProps) => {
   const { companions, view } = props.controls;
+  const readText = useWindowTexts();
   const pickUp = (): void => companions.commands.pickUp({ kind: props.kind, id: props.target.accountId });
   return (
     <AvatarMenu avatar={props.target} followAvatar={view.followAvatar}>
@@ -34,7 +36,7 @@ export const CompanionMenu = (props: CompanionMenuProps) => {
         </Match>
       </Switch>
       <Show when={props.kind === 'pet' && props.permissions.canPickUp}>
-        <PushButton onPress={pickUp}>Pick up</PushButton>
+        <PushButton onPress={pickUp}>{readText('infostand.button.pickup')}</PushButton>
       </Show>
     </AvatarMenu>
   );

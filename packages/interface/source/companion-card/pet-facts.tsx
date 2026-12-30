@@ -2,6 +2,7 @@ import type { Avatar, PetCondition } from '@volt/world';
 import { createEffect, Loading, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { followCondition } from './follow-condition.ts';
 import { PetGauges } from './pet-gauges.tsx';
 import { PetStanding } from './pet-standing.tsx';
@@ -14,8 +15,6 @@ interface PetFactsProps {
   readonly controls: CompanionControls;
 }
 
-const countDays = (days: number): string => (days === 1 ? '1 day' : `${days} days`);
-
 const ConditionFacts = (props: { readonly condition: PetCondition }) => (
   <Show when={props.condition.plant} fallback={<PetGauges condition={props.condition} />}>
     {(plant) => <PlantFacts plant={plant()} />}
@@ -24,6 +23,7 @@ const ConditionFacts = (props: { readonly condition: PetCondition }) => (
 
 export const PetFacts = (props: PetFactsProps) => {
   const { commands, companions } = props.controls;
+  const readText = useWindowTexts();
   const condition = followCondition(companions, () => props.pet.accountId);
   createEffect(() => props.pet.accountId, commands.requestCondition);
   return (
@@ -43,11 +43,11 @@ export const PetFacts = (props: PetFactsProps) => {
         {(shown) => (
           <>
             <ConditionFacts condition={shown()} />
-            <p class={styles['line']}>Age: {countDays(shown().ageInDays)}</p>
+            <p class={styles['line']}>{readText('pet.age', { age: shown().ageInDays })}</p>
           </>
         )}
       </Show>
-      <p class={styles['line']}>Owner: {props.pet.owner?.name}</p>
+      <p class={styles['line']}>{readText('infostand.text.petowner', { name: props.pet.owner?.name ?? '' })}</p>
     </div>
   );
 };

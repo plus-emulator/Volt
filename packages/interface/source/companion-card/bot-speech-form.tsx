@@ -5,6 +5,7 @@ import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bot-bubble.module.css';
 
 const FEWEST_SECONDS = 7;
@@ -18,6 +19,7 @@ interface BotSpeechFormProps {
 }
 
 export const BotSpeechForm = (props: BotSpeechFormProps) => {
+  const readText = useWindowTexts();
   const [draft, setDraft] = createSignal<BotSpeech>(() => props.speech);
   const change = (changed: Partial<BotSpeech>): void => {
     setDraft((speech) => ({ ...speech, ...changed }));
@@ -28,25 +30,29 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
   };
   return (
     <div class={styles['speech']}>
-      <LabelledField title="Chat text source:">
+      <LabelledField title={readText('bot.skill.chatter.configuration.chat.text')}>
         <LongTextField
           label="Chat text"
-          hint="The bot will chat whole sentences, randomly re-combined from your input."
+          hint={readText('bot.skill.chatter.configuration.text.placeholder')}
           text={draft().lines.join('\n')}
           longestText={LONGEST_SPEECH}
           onInput={(text) => change({ lines: text.split('\n') })}
         />
       </LabelledField>
       <CheckField
-        title="Automatic chat:"
+        title={readText('bot.skill.chatter.configuration.automatic.chat')}
         isChecked={draft().isAutomatic}
         onChange={(isAutomatic) => change({ isAutomatic })}
       />
-      <CheckField title="mix sentences" isChecked={draft().isMixed} onChange={(isMixed) => change({ isMixed })} />
+      <CheckField
+        title={readText('bot.skill.chatter.configuration.markov')}
+        isChecked={draft().isMixed}
+        onChange={(isMixed) => change({ isMixed })}
+      />
       <div class={styles['delay']}>
-        <span>Chat delay (seconds):</span>
+        <span>{readText('bot.skill.chatter.configuration.chat.delay')}</span>
         <NumberInput
-          label="Chat delay (seconds)"
+          label={readText('bot.skill.chatter.configuration.chat.delay')}
           value={draft().secondsBetweenLines}
           least={FEWEST_SECONDS}
           most={MOST_SECONDS}
@@ -54,9 +60,9 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
         />
       </div>
       <div class={styles['buttons']}>
-        <PushButton onPress={props.onClose}>Cancel</PushButton>
+        <PushButton onPress={props.onClose}>{readText('cancel')}</PushButton>
         <PushButton isMainAction onPress={save}>
-          Save
+          {readText('save')}
         </PushButton>
       </div>
     </div>

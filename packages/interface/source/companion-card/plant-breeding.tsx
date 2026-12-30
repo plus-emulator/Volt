@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectField } from '../select-field/select-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { BreedingPlant } from './breeding-plant.tsx';
 import styles from './plant-breeding.module.css';
 
@@ -15,6 +16,7 @@ interface PlantBreedingProps {
 
 export const PlantBreeding = (props: PlantBreedingProps) => {
   const { companions, room } = props.controls;
+  const readText = useWindowTexts();
   const isPartner = (avatar: Avatar): boolean =>
     avatar.canBreed &&
     avatar.roomIndex !== props.plant.roomIndex &&
@@ -29,8 +31,8 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
   };
   return (
     <div class={styles['breeding']}>
-      <p>Do you want to breed these plants and generate new seeds?</p>
-      <p class={styles['info']}>Plants can be bred only once!</p>
+      <p>{readText('breedpets.widget.text')}</p>
+      <p class={styles['info']}>{readText('breedpets.widget.info')}</p>
       <Show when={partners().length > 1}>
         <SelectField
           title="Partner"
@@ -48,9 +50,9 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
         )}
       </Show>
       <div class={styles['buttons']}>
-        <PushButton onPress={props.onClose}>Cancel</PushButton>
+        <PushButton onPress={props.onClose}>{readText('breedpets.widget.cancel')}</PushButton>
         <PushButton isMainAction isDisabled={!partner()} onPress={() => breed(partner()?.accountId ?? 0)}>
-          Breed
+          {readText('breedpets.widget.use')}
         </PushButton>
       </div>
     </div>
