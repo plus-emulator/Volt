@@ -16,6 +16,7 @@
     overflow: hidden;
     background:
       var(--icon-track-prizes-background-stars) no-repeat 0 0,
+      linear-gradient(#cee2f5e6, #c7d9f5e6),
       var(--icon-track-prizes-background) no-repeat 0.125rem -0.125rem,
       var(--color-track-header);
 
