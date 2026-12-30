@@ -33,7 +33,7 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
     <>
       <GroupFormHeading page={props.page} isEditing word={props.word} locateImage={props.controls.locateImage}>
         <div class={windowStyles['tabs']}>
-          <TabBar tabs={tabs()} chosen={props.page} onChoose={props.onChoosePage} />
+          <TabBar look="low" tabs={tabs()} chosen={props.page} onChoose={props.onChoosePage} />
         </div>
       </GroupFormHeading>
       <GroupForm

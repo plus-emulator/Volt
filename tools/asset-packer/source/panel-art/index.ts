@@ -15,6 +15,7 @@ export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
 export { HELP_ART } from './help.ts';
 export { HOTEL_VIEW_ART } from './hotel-view.ts';
 export { EMPTY_INVENTORY_ART, INVENTORY_ART } from './inventory.ts';
+export { LOW_TABS_ART } from './low-tabs.ts';
 export { MUSIC_ART } from './music.ts';
 export { MYSTERY_KEYS_ART } from './mystery-keys.ts';
 export { NAVIGATOR_ART } from './navigator.ts';

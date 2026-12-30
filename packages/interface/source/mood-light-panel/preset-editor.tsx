@@ -45,6 +45,7 @@ export const PresetEditor = (props: PresetEditorProps) => {
   return (
     <>
       <TabBar
+        look="low"
         tabs={props.presets.map(({ number }) => ({ value: number, title: readTabTitle(number) }))}
         chosen={props.preset.number}
         onChoose={choosePreset}

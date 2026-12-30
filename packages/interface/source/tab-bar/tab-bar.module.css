@@ -37,4 +37,25 @@
       padding-inline: 0.375rem;
     }
   }
+
+  .tabs[data-look="low"] {
+    --art-tab: var(--art-low-tab);
+    --art-tab-hovered: var(--art-low-tab-hovered);
+    --art-tab-chosen: var(--art-low-tab-chosen);
+
+    padding-inline: 0.375rem;
+    box-shadow: var(--tabs-line, inset 0 -0.0625rem 0 rgb(0 0 0 / 60%));
+
+    & .tab {
+      block-size: max(1.3125rem, var(--size-control));
+      padding: 0 0.625rem;
+      background: none;
+      font: var(--font-card);
+
+      @media not (pointer: coarse) {
+        min-inline-size: 0;
+        block-size: 1.3125rem;
+      }
+    }
+  }
 }
