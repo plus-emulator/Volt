@@ -113,7 +113,10 @@ export class GroupCommands {
     this.#send(encodeRequestFoundingOptions());
   };
 
-  readonly found = ({ badgePieces, ...group }: NewGroup): void => {
+  readonly found = (requestedGroup: NewGroup): void => {
+    if (this.#groups.requestedGroup === requestedGroup) return;
+    const { badgePieces, ...group } = requestedGroup;
+    this.#groups.followFounding(requestedGroup);
     this.#send(encodeFoundGroup({ ...group, badgeNumbers: writePieces(badgePieces) }));
     this.requestOwn();
   };

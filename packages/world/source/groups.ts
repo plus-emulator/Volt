@@ -1,4 +1,12 @@
-import type { FoundingOptions, GroupDetails, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
+import type {
+  FoundingOptions,
+  GroupDetails,
+  GroupInvitationPolicy,
+  GroupLook,
+  GroupPage,
+  NewGroup,
+  RoomGroup,
+} from './group.ts';
 import { forgetOldest } from './forget-oldest.ts';
 import type { BadgeKit } from './group-badge.ts';
 import { Subscribable } from './subscribable.ts';
@@ -14,6 +22,7 @@ export class Groups extends Subscribable {
   #own: readonly OwnGroup[] | undefined;
   #page: GroupPage | undefined;
   #foundingOptions: FoundingOptions | undefined;
+  #requestedGroup: NewGroup | undefined;
   #badgeKit: BadgeKit | undefined;
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
@@ -30,6 +39,10 @@ export class Groups extends Subscribable {
 
   get foundingOptions(): FoundingOptions | undefined {
     return this.#foundingOptions;
+  }
+
+  get requestedGroup(): NewGroup | undefined {
+    return this.#requestedGroup;
   }
 
   get badgeKit(): BadgeKit | undefined {
@@ -73,12 +86,19 @@ export class Groups extends Subscribable {
   };
 
   prepareFounding(options: FoundingOptions): void {
+    this.#requestedGroup = undefined;
     this.#foundingOptions = options;
+    this.announce();
+  }
+
+  followFounding(requestedGroup: NewGroup | undefined): void {
+    this.#requestedGroup = requestedGroup;
     this.announce();
   }
 
   readonly stopFounding = (): void => {
     this.#foundingOptions = undefined;
+    this.#requestedGroup = undefined;
     this.announce();
   };
 

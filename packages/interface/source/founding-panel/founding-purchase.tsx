@@ -12,6 +12,9 @@ interface FoundingPurchaseProps extends FoundingPanelProps {
 
 export const FoundingPurchase = (props: FoundingPurchaseProps) => {
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
+  const credits = followSource(props.purse, (purse) => purse.credits);
+  const requestedGroup = followSource(props.controls.groups, (groups) => groups.requestedGroup);
+  const canBuy = () => isClubMember() && credits() >= props.options.price && requestedGroup() !== props.draft;
   return (
     <div class={styles['buy']} data-locked={isClubMember() ? undefined : ''}>
       <img src={props.controls.locateImage('guilds/gcreate_icon_credit.png')} alt="" />
@@ -20,7 +23,7 @@ export const FoundingPurchase = (props: FoundingPurchaseProps) => {
           amount: String(props.options.price),
         })}
       </span>
-      <PushButton isDisabled={!isClubMember()} onPress={() => props.controls.commands.found(props.draft)}>
+      <PushButton isDisabled={!canBuy()} onPress={() => props.controls.commands.found(props.draft)}>
         {props.word('group.create.confirm.buy')}
       </PushButton>
     </div>

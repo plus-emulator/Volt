@@ -47,7 +47,8 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
     if (reason === CLUB_NEEDED_TO_JOIN) openGroup.needClub('join');
     else announcements.add({ kind: 'refused', action: 'groupJoining', reason });
   },
-  groupEditRefused: ({ announcements, openGroup }, { reason }) => {
+  groupEditRefused: ({ announcements, groups, openGroup }, { reason }) => {
+    groups.followFounding(undefined);
     if (reason === CLUB_NEEDED_TO_MANAGE) openGroup.needClub('manage');
     else announcements.add({ kind: 'refused', action: 'groupEditing', reason });
   },
