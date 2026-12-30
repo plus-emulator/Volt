@@ -181,6 +181,7 @@ export {
   type TrackTask,
 } from './reward-track.ts';
 export {
+  type BullyReportOutcome,
   type Report,
   type ReportNews,
   Reports,

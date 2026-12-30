@@ -40,10 +40,13 @@ export type ReportNews = 'tooSoon' | 'alreadyWaiting' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
+export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported';
+
 export class Reports extends Subscribable {
   #topicGroups: readonly ReportTopicGroup[] = [];
   #subject: ReportSubject | undefined;
   #waitingText: string | undefined;
+  #bullyReportOutcome: BullyReportOutcome | undefined;
 
   get topicGroups(): readonly ReportTopicGroup[] {
     return this.#topicGroups;
@@ -56,6 +59,20 @@ export class Reports extends Subscribable {
   get waitingText(): string | undefined {
     return this.#waitingText;
   }
+
+  get bullyReportOutcome(): BullyReportOutcome | undefined {
+    return this.#bullyReportOutcome;
+  }
+
+  answerBullyReport(outcome: BullyReportOutcome): void {
+    this.#bullyReportOutcome = outcome;
+    this.announce();
+  }
+
+  readonly dismissBullyReportOutcome = (): void => {
+    this.#bullyReportOutcome = undefined;
+    this.announce();
+  };
 
   listTopics(topicGroups: readonly ReportTopicGroup[]): void {
     this.#topicGroups = topicGroups;

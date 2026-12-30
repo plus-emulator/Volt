@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
+import { BullyReportPanel } from '../bully-report/bully-report-panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -38,35 +39,40 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   const [tab, setTab] = createSignal<SafetyTab>();
   loadPanelArt('help');
   return (
-    <Panel
-      title={readText('help.button.cfh')}
-      rules={tab() === 'report' ? REPORT_RULES : HELP_RULES}
-      onClose={props.onClose}
+    <Show
+      when={tab() !== 'bully'}
+      fallback={<BullyReportPanel controls={props.controls} player={props.player} onClose={props.onClose} />}
     >
-      <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
-        {(chosen) => (
-          <div class={styles['safety']}>
-            <PushButton onPress={() => setTab(undefined)}>‹ {readText('help.main.frame.title')}</PushButton>
-            <TabBar tabs={listTabs(readText)} chosen={chosen()} onChoose={setTab} />
-            <div class={styles['page']}>
-              <Switch>
-                <Match when={chosen() === 'chat'}>
-                  <PastChat controls={props.controls} player={props.player} />
-                </Match>
-                <Match when={chosen() === 'report'}>
-                  <OwnReport controls={props.controls} />
-                </Match>
-                <Match when={chosen() === 'blocked'}>
-                  <BlockedPlayers controls={props.controls} />
-                </Match>
-                <Match when={chosen() === 'quiz'}>
-                  <QuizPage controls={props.controls} />
-                </Match>
-              </Switch>
+      <Panel
+        title={readText('help.button.cfh')}
+        rules={tab() === 'report' ? REPORT_RULES : HELP_RULES}
+        onClose={props.onClose}
+      >
+        <Show when={tab()} fallback={<HelpStart onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />}>
+          {(chosen) => (
+            <div class={styles['safety']}>
+              <PushButton onPress={() => setTab(undefined)}>‹ {readText('help.main.frame.title')}</PushButton>
+              <TabBar tabs={listTabs(readText)} chosen={chosen()} onChoose={setTab} />
+              <div class={styles['page']}>
+                <Switch>
+                  <Match when={chosen() === 'chat'}>
+                    <PastChat controls={props.controls} player={props.player} />
+                  </Match>
+                  <Match when={chosen() === 'report'}>
+                    <OwnReport controls={props.controls} />
+                  </Match>
+                  <Match when={chosen() === 'blocked'}>
+                    <BlockedPlayers controls={props.controls} />
+                  </Match>
+                  <Match when={chosen() === 'quiz'}>
+                    <QuizPage controls={props.controls} />
+                  </Match>
+                </Switch>
+              </div>
             </div>
-          </div>
-        )}
-      </Show>
-    </Panel>
+          )}
+        </Show>
+      </Panel>
+    </Show>
   );
 };

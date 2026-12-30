@@ -5,6 +5,7 @@ import {
   encodeReportForumMessage,
   encodeReportForumThread,
   encodeRequestBlocked,
+  encodeSendBullyReport,
   encodeSendReport,
   encodeStartQuiz,
   encodeUnblockPlayer,
@@ -72,6 +73,10 @@ export class SafetyCommands {
     this.#send(encodeWithdrawReport());
     this.#reports.finish();
     this.#announcements.add({ kind: 'report', news: 'withdrawn' });
+  };
+
+  readonly sendBullyReport = (accountId: number): void => {
+    this.#send(encodeSendBullyReport({ accountId }));
   };
 
   readonly requestBlocked = (): void => {

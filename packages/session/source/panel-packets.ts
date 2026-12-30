@@ -1,4 +1,5 @@
 import type { IncomingPacket } from '@volt/protocol';
+import { applyBullyReportPacket } from './apply-bully-report-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyCompanionsPacket } from './apply-companions-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
@@ -45,4 +46,5 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applySnowstormPacket(world.snowstorm, packet.kind, packet);
   applyStaffPacket(world.staffDesk, packet.kind, packet);
   applyProgressPanelPacket(world, packet.kind, packet);
+  applyBullyReportPacket(world.reports, packet.kind, packet);
 };

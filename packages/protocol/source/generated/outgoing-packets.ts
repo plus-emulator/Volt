@@ -1376,6 +1376,9 @@ export const encodeSendReport = (packet: {
 
 export const encodeWithdrawReport = (): Uint8Array<ArrayBuffer> => new PacketWriter(981).finish();
 
+export const encodeSendBullyReport = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(796).writeInteger(packet.accountId).finish();
+
 export const encodeRequestBlocked = (): Uint8Array<ArrayBuffer> => new PacketWriter(1811).finish();
 
 export const encodeBlockPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>

@@ -4,6 +4,7 @@ import type { Contributions } from './contributions.ts';
 interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
   readonly withdrawReport: () => void;
+  readonly sendBullyReport: (accountId: number) => void;
   readonly block: (accountId: number) => void;
   readonly unblock: (accountId: number) => void;
   readonly requestBlockedName: (accountId: number) => void;

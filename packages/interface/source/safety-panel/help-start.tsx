@@ -26,6 +26,9 @@ export const HelpStart = (props: HelpStartProps) => {
         <PushButton isMainAction onPress={() => props.onChoose('report')}>
           {readText('help.main.my.reports.status')}
         </PushButton>
+        <PushButton isMainAction onPress={() => props.onChoose('bully')}>
+          {readText('help.main2.bully.button')}
+        </PushButton>
       </div>
       <ul class={styles['links']}>
         <li>

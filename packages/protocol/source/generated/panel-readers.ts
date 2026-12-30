@@ -1194,6 +1194,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
+  [1788, (reader) => ({ kind: 'bullyReportAnswered', outcome: reader.readInteger() })],
+
   [2730, (reader) => ({ kind: 'occupiedTilesListed', tiles: reader.readList(readOccupiedTile) })],
 
   [

@@ -2886,6 +2886,11 @@ export interface ReportAnsweredPacket {
   readonly text: string;
 }
 
+export interface BullyReportAnsweredPacket {
+  readonly kind: 'bullyReportAnswered';
+  readonly outcome: number;
+}
+
 export interface BlockedListedPacket {
   readonly kind: 'blockedListed';
   readonly accountIds: readonly number[];
@@ -4162,6 +4167,7 @@ export type IncomingPacket =
   | ReportTopicsListedPacket
   | OwnReportsListedPacket
   | ReportAnsweredPacket
+  | BullyReportAnsweredPacket
   | BlockedListedPacket
   | BlockedChangedPacket
   | PlayerMutedPacket
@@ -4485,4 +4491,5 @@ export type PanelPacket =
   | WeeklyFriendScoresListedPacket
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
-  | MatchOffersListedPacket;
+  | MatchOffersListedPacket
+  | BullyReportAnsweredPacket;

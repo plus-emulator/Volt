@@ -21,6 +21,7 @@ import { FURNITURE_TEXT_KEYS } from './furniture-text-keys.ts';
 import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { HABBICON_TEXT_KEYS } from './habbicon-text-keys.ts';
+import { HELP_TEXT_KEYS } from './help-text-keys.ts';
 import { HOTEL_VIEW_TEXT_KEYS } from './hotel-view-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
 import { MARKETPLACE_TEXT_KEYS } from './marketplace-text-keys.ts';
@@ -94,6 +95,7 @@ export const WINDOW_TEXT_KEYS = [
   ...GROUP_FORM_TEXT_KEYS,
   ...GROUP_TEXT_KEYS,
   ...HABBICON_TEXT_KEYS,
+  ...HELP_TEXT_KEYS,
   ...HOTEL_VIEW_TEXT_KEYS,
   ...INVENTORY_TEXT_KEYS,
   ...MARKETPLACE_TEXT_KEYS,

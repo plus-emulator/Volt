@@ -2992,6 +2992,12 @@
         "text": "string"
       }
     },
+    "bullyReportAnswered": {
+      "header": 1788,
+      "fields": {
+        "outcome": "integer"
+      }
+    },
     "blockedListed": {
       "header": 3834,
       "fields": {
@@ -4317,7 +4323,8 @@
     "weeklyFriendScoresListed",
     "groupScoresListed",
     "weeklyGroupScoresListed",
-    "matchOffersListed"
+    "matchOffersListed",
+    "bullyReportAnswered"
   ],
   "outgoing": {
     "clientHello": {
@@ -5923,6 +5930,12 @@
     "withdrawReport": {
       "header": 981,
       "fields": {}
+    },
+    "sendBullyReport": {
+      "header": 796,
+      "fields": {
+        "accountId": "integer"
+      }
     },
     "requestBlocked": {
       "header": 1811,
