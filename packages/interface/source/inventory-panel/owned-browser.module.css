@@ -44,7 +44,7 @@
 
   @container (width < 28rem) {
     :is([data-things="furniture"], [data-things="pets"]) > .browser > .search > div {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
       grid-auto-flow: row;
 
       & > :first-child {
@@ -81,6 +81,12 @@
 
       & input {
         max-inline-size: 8.6875rem;
+        background: none;
+      }
+
+      & select:disabled {
+        color: #7f7f7f;
+        opacity: 1;
       }
     }
   }
@@ -97,6 +103,7 @@
       }
 
       & select {
+        padding-inline: 0.6875rem 0.375rem;
         font: var(--font-card);
       }
     }
