@@ -68,7 +68,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         </ChatBar>
       </Show>
       <OpenPolls {...props} />
-      <OpenFriendRequests friends={props.friends} profile={props.profile} view={props.view} />
+      <OpenFriendRequests friends={props.friends} profile={props.profile} room={props.room} view={props.view} />
       <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
       <SelectionCards {...props} />
       <OpenContent controls={props} canBuild={props.canBuild} />
