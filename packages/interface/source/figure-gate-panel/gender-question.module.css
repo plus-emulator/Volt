@@ -6,6 +6,7 @@
 
     display: grid;
     grid-template: minmax(4.125rem, 1fr) auto / 6.25rem 6.25rem;
+    column-gap: 0.5rem;
     justify-content: space-between;
     margin: 0 0.3125rem 0.375rem;
     padding: 0.9375rem 1.3125rem 0.875rem 1.125rem;
