@@ -1,0 +1,28 @@
+@layer components {
+  .result {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    justify-items: center;
+    gap: 1rem;
+    padding-block-start: 1.5rem;
+    text-align: center;
+
+    & > h3 {
+      max-inline-size: 26.3125rem;
+      margin: 0;
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    & > p {
+      inline-size: 18.1875rem;
+      margin: 0;
+    }
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    grid-row: 3;
+  }
+}

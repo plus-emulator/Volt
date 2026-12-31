@@ -1,1 +1,1 @@
-export type SafetyTab = 'chat' | 'report' | 'blocked' | 'quiz' | 'bully';
+export type SafetyTab = 'chat' | 'report' | 'blocked' | 'bully';

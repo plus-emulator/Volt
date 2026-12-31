@@ -1,0 +1,32 @@
+@layer components {
+  .large {
+    display: grid;
+
+    &[data-color="gray"] {
+      --art-button: var(--art-help-gray-button);
+      --art-button-hovered: var(--art-help-gray-button-hovered);
+      --art-button-pressed: var(--art-help-gray-button-pressed);
+    }
+
+    &[data-color="green"] {
+      --art-button: var(--art-help-green-button);
+      --art-button-hovered: var(--art-help-green-button-hovered);
+      --art-button-pressed: var(--art-help-green-button-pressed);
+    }
+
+    &[data-color="red"] {
+      --art-button: var(--art-help-red-button);
+      --art-button-hovered: var(--art-help-red-button-hovered);
+      --art-button-pressed: var(--art-help-red-button-pressed);
+    }
+
+    & > button {
+      min-block-size: max(2.5rem, var(--size-control));
+      padding-block-end: 0.125rem;
+      color: var(--color-text-on-dark);
+      font-size: var(--font-size-title);
+      font-weight: bold;
+      white-space: normal;
+    }
+  }
+}

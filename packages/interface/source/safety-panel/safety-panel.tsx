@@ -5,13 +5,12 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { QuizPage } from '../quiz-page/quiz-page.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { BlockedPlayers } from './blocked-players.tsx';
-import { HelpStart } from './help-start.tsx';
+import { HelpStart, type HelpWindow } from './help-start.tsx';
 import { OwnReport } from './own-report.tsx';
 import { PastChat } from './past-chat.tsx';
 import styles from './safety-panel.module.css';
@@ -20,7 +19,7 @@ import type { SafetyTab } from './safety-tab.ts';
 interface SafetyPanelProps {
   readonly controls: SafetyControls;
   readonly player: Player;
-  readonly onOpenLicenses: () => void;
+  readonly onOpen: (name: HelpWindow) => void;
   readonly onClose: () => void;
 }
 
@@ -28,7 +27,6 @@ const listTabs = (readText: TextReader): readonly SelectOption<SafetyTab>[] => [
   { value: 'chat', title: readText('tooltip.chathistory') },
   { value: 'report', title: readText('report.status.title') },
   { value: 'blocked', title: 'Blocked players' },
-  { value: 'quiz', title: 'Quiz' },
 ];
 
 const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
@@ -50,9 +48,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
       >
         <Show
           when={tab()}
-          fallback={
-            <HelpStart faqUrl={props.controls.faqUrl} onChoose={setTab} onOpenLicenses={props.onOpenLicenses} />
-          }
+          fallback={<HelpStart faqUrl={props.controls.faqUrl} onChoose={setTab} onOpen={props.onOpen} />}
         >
           {(chosen) => (
             <div class={styles['safety']}>
@@ -68,9 +64,6 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
                   </Match>
                   <Match when={chosen() === 'blocked'}>
                     <BlockedPlayers controls={props.controls} />
-                  </Match>
-                  <Match when={chosen() === 'quiz'}>
-                    <QuizPage controls={props.controls} />
                   </Match>
                 </Switch>
               </div>

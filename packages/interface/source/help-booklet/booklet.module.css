@@ -1,0 +1,74 @@
+@layer components {
+  .booklet {
+    --turn-height: 2rem;
+    --turn-arrow: 1.5625rem;
+    --turn-gap: 0.4375rem;
+    --turn-label-end: 0.4375rem;
+
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+    padding: 0 1.8125rem 1.3125rem 1.875rem;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    text-shadow: 0 0.0625rem 0 rgb(255 255 255 / 70%);
+    overflow: visible;
+
+    & h3 {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .marks {
+    display: flex;
+    grid-row: 1;
+    align-items: center;
+    justify-self: center;
+    gap: 0.1875rem;
+    block-size: 1.5625rem;
+    margin-block-start: -1.125rem;
+    pointer-events: none;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    inline-size: 1.5625rem;
+    margin-inline-start: -0.0625rem;
+  }
+
+  .page {
+    display: grid;
+    grid-row: 3;
+  }
+
+  .end {
+    display: grid;
+    grid-template-rows: 1.875rem 13.125rem 1fr;
+    justify-items: center;
+    margin-block-start: 1.75rem;
+    border-block-end: 0.0625rem solid rgb(0 0 0 / 20%);
+    box-shadow: 0 0.0625rem 0 rgb(255 255 255 / 60%);
+
+    & > p {
+      inline-size: 18.75rem;
+    }
+  }
+
+  .endPicture {
+    display: grid;
+    place-items: center;
+  }
+
+  .turns {
+    display: flex;
+    grid-row: 4;
+    justify-content: space-between;
+    margin-block-start: 0.75rem;
+  }
+}

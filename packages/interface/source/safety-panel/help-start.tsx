@@ -1,20 +1,29 @@
-import { Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { isWebAddress } from '../is-web-address.ts';
-import { LinkButton } from '../link-button/link-button.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LargeButton } from '../large-button/large-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { HelpLinks } from './help-links.tsx';
 import styles from './safety-panel.module.css';
 import type { SafetyTab } from './safety-tab.ts';
 
-interface HelpStartProps {
+export type HelpWindow = 'habbo-way' | 'licenses' | 'safety-booklet';
+
+export interface HelpStartProps {
   readonly faqUrl: string | undefined;
   readonly onChoose: (tab: SafetyTab) => void;
-  readonly onOpenLicenses: () => void;
+  readonly onOpen: (name: HelpWindow) => void;
 }
+
+const Choice = (props: { readonly children: string; readonly onPress: () => void }) => (
+  <LookButton look="thick" isMainAction onPress={props.onPress}>
+    {props.children}
+  </LookButton>
+);
 
 export const HelpStart = (props: HelpStartProps) => {
   const readText = useWindowTexts();
+  const [isInstructing, setIsInstructing] = createSignal(false);
   return (
     <div class={styles['start']}>
       <strong class={styles['heading']}>{readText('help.main.frame.title')}</strong>
@@ -23,41 +32,32 @@ export const HelpStart = (props: HelpStartProps) => {
         <p class={styles['text']}>{readText('help.main.frame.description')}</p>
       </div>
       <div class={styles['choices']}>
-        <PushButton isMainAction onPress={() => props.onChoose('chat')}>
-          {readText('help.main.bully.subtitle')}
-        </PushButton>
-        <PushButton isMainAction onPress={() => props.onChoose('bully')}>
-          {readText('help.main2.bully.button')}
-        </PushButton>
-      </div>
-      <ul class={styles['links']}>
-        <Show when={props.faqUrl && isWebAddress(props.faqUrl) && props.faqUrl}>
-          {(address) => (
-            <li>
-              <ArtIcon name="help-link" title="" />
-              <a href={address()} target="_blank" rel="noreferrer">
-                {readText('help.main.faq.link.text')}
-              </a>
-            </li>
-          )}
+        <Show
+          when={isInstructing()}
+          fallback={
+            <>
+              <Choice onPress={() => setIsInstructing(true)}>{readText('help.main.help.title')}</Choice>
+              <Choice onPress={() => props.onChoose('chat')}>{readText('help.main.bully.subtitle')}</Choice>
+              <Choice onPress={() => props.onChoose('bully')}>{readText('help.main2.bully.button')}</Choice>
+            </>
+          }
+        >
+          <Choice onPress={() => props.onOpen('safety-booklet')}>{readText('help.main.button.self_help')}</Choice>
+          <Choice onPress={() => props.onOpen('habbo-way')}>{readText('help.main2.habboway.button')}</Choice>
         </Show>
-        <li>
-          <ArtIcon name="help-link" title="" />
-          <LinkButton onPress={() => props.onChoose('quiz')}>{readText('quiz.SafetyQuiz1.question.title')}</LinkButton>
-        </li>
-        <li>
-          <ArtIcon name="help-link" title="" />
-          <LinkButton onPress={() => props.onChoose('report')}>{readText('help.main.my.reports.status')}</LinkButton>
-        </li>
-        <li>
-          <ArtIcon name="help-link" title="" />
-          <LinkButton onPress={() => props.onChoose('blocked')}>Blocked players</LinkButton>
-        </li>
-        <li>
-          <ArtIcon name="help-link" title="" />
-          <LinkButton onPress={props.onOpenLicenses}>Third-party licenses</LinkButton>
-        </li>
-      </ul>
+      </div>
+      <Show
+        when={!isInstructing()}
+        fallback={
+          <div class={styles['back']}>
+            <LargeButton color="gray" onPress={() => setIsInstructing(false)}>
+              {readText('generic.back')}
+            </LargeButton>
+          </div>
+        }
+      >
+        <HelpLinks {...props} />
+      </Show>
     </div>
   );
 };

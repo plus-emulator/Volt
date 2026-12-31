@@ -38,12 +38,12 @@
 
   .choices {
     display: grid;
+    font-size: var(--font-size-title);
     gap: 0.3125rem;
     margin-block-start: 2.6875rem;
 
-    & > button {
-      min-block-size: max(2.5rem, var(--size-control));
-      font-size: 1rem;
+    @media not (pointer: coarse) {
+      --size-control: 2.5rem;
     }
   }
 
@@ -73,6 +73,12 @@
     & button {
       font-weight: bold;
     }
+  }
+
+  .back {
+    align-self: end;
+    inline-size: 11.8125rem;
+    margin: 0 0 0.25rem -0.125rem;
   }
 
   .safety > button:first-child {

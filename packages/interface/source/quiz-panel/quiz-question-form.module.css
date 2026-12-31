@@ -1,0 +1,39 @@
+@layer components {
+  .form {
+    display: grid;
+    grid-template-columns: 21.1875rem 1fr;
+    gap: 0;
+    padding: 0.25rem 0 0 1.6875rem;
+  }
+
+  .question {
+    --icon-unchosen: var(--icon-help-answer);
+    --icon-chosen: var(--icon-help-answer-chosen);
+
+    min-block-size: 0;
+    margin-block-start: 1.6875rem;
+    overflow-y: auto;
+
+    & legend {
+      margin-block-end: 0.5625rem;
+      color: #555;
+    }
+
+    & label {
+      align-items: start;
+
+      @media not (pointer: coarse) {
+        min-block-size: 0;
+      }
+    }
+
+    & legend + div {
+      gap: 0.625rem;
+      padding-inline-start: 0.1875rem;
+    }
+  }
+
+  .picture {
+    margin-inline-start: -0.6875rem;
+  }
+}
