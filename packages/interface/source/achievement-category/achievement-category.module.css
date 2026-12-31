@@ -44,6 +44,7 @@
 
   .title {
     inset-block-start: 0.4375rem;
+    padding-inline-start: 0.3125rem;
     white-space: nowrap;
   }
 
@@ -69,6 +70,7 @@
     font-weight: bold;
 
     [data-official] ~ & {
+      padding-inline-start: 0.3125rem;
       border-color: transparent;
       background: none;
     }
