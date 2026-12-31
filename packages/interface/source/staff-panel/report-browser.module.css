@@ -82,7 +82,7 @@
   .age {
     display: flex;
     gap: 0.125rem;
-    align-items: center;
+    align-items: start;
 
     .texts > & {
       padding-inline-start: 0;
