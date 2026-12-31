@@ -5,8 +5,6 @@
     --bully-heading: #555;
     --bully-text: #333;
     --bully-room: #444;
-    --bully-edge: #bfbfbf;
-    --bully-rim: #d4d4d4;
 
     box-sizing: border-box;
     block-size: 100%;
@@ -29,7 +27,6 @@
   .text,
   .answerText {
     margin: 0;
-    color: var(--bully-text);
   }
 
   .text {
@@ -37,6 +34,8 @@
   }
 
   .suspects {
+    --grid-gutter: auto;
+
     display: grid;
     inline-size: min(16.875rem, 100%);
     max-block-size: 21.0625rem;
@@ -49,6 +48,7 @@
     align-content: start;
     box-sizing: border-box;
     inline-size: 16.0625rem;
+    max-inline-size: calc(100% - 0.0625rem);
     block-size: 2.6875rem;
     margin-inline-start: 0.0625rem;
     padding: 0.5625rem 0.25rem 0 0.125rem;
@@ -59,12 +59,28 @@
     text-align: start;
     image-rendering: pixelated;
 
-    &[aria-pressed="true"] {
+    &[data-look="sunk"][aria-pressed="true"] {
       border-image: var(--art-help-sunk);
+    }
+
+    &[data-look="card"] {
+      grid-template-columns: 2.8125rem 1fr;
+      inline-size: 22.9375rem;
+      block-size: 3.25rem;
+      margin-inline-start: 0.1875rem;
+      padding: 0.75rem 0.25rem 0 1rem;
+      font-size: var(--font-size-tools);
+      border-radius: var(--radius-field);
+
+      &[aria-pressed="true"] {
+        background: var(--color-field-hovered);
+      }
     }
   }
 
   .face {
+    display: grid;
+    justify-content: center;
     grid-area: face;
     align-self: start;
     block-size: 2.125rem;
@@ -127,10 +143,9 @@
     block-size: 3.125rem;
     margin: 0;
     padding-inline-start: 1.125rem;
-    border: 0.0625rem solid var(--bully-edge);
-    border-radius: var(--radius-inner);
-    box-shadow: inset 1px 1px var(--bully-rim);
-    color: var(--bully-text);
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-help-sunk);
+    image-rendering: pixelated;
   }
 
   .close {

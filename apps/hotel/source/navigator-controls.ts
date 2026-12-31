@@ -70,7 +70,7 @@ export const createNavigatorControls = ({
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
     else navigator.edit(listing);
   },
-  reportRoom: (roomId) => reports.start({ kind: 'room', roomId }),
+  reportRoom: ({ id, name }) => reports.start({ kind: 'room', roomId: id, name }),
   choices: session.navigator,
   searchRooms: session.navigator.searchRooms,
   enterRoom: (roomId, password) => {

@@ -1,37 +1,61 @@
-import type { Report, ReportSubject } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import type { ReportSubject } from '@volt/world';
+import { Show, untrack } from 'solid-js';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { PeopleControls } from '../people-controls.ts';
-import { ChatReportPanel } from './chat-report-panel.tsx';
-import { MessagePanel } from './message-panel.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { createDraftReport } from './create-draft-report.ts';
+import { PlayerPicker } from './player-picker.tsx';
+import styles from './report-panel.module.css';
+import { ReportSteps } from './report-steps.tsx';
+import { SubjectBand } from './subject-band.tsx';
 
 interface ReportPanelProps {
   readonly subject: ReportSubject;
-  readonly people: Pick<PeopleControls, 'friends' | 'room' | 'safety'>;
+  readonly people: Pick<PeopleControls, 'friends' | 'player' | 'room' | 'safety'>;
 }
 
-type Draft = Pick<Report, 'topicId' | 'text'>;
+const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
 
 export const ReportPanel = (props: ReportPanelProps) => {
-  const [draft, setDraft] = createSignal<Draft>();
-  const reportedPlayer = () => (props.subject.kind === 'player' ? props.subject : undefined);
-  const write = (topicId: number, text: string): void => {
-    const player = reportedPlayer();
-    if (player && props.people.safety.chatHistory.listSpeechesOf(player.accountId).length > 0) {
-      setDraft({ topicId, text });
-      return;
-    }
-    props.people.safety.commands.sendReport({ subject: props.subject, topicId, text, evidence: [] });
+  const readText = useWindowTexts();
+  const { chatHistory, openHelp, reports } = props.people.safety;
+  const draft = createDraftReport(chatHistory, () => props.subject);
+  const isSilent = untrack(() => props.subject.kind === 'player' && draft.evidence.speeches().length === 0);
+  const reportedId = () => (props.subject.kind === 'player' ? props.subject.accountId : undefined);
+  const figure = () => {
+    if (props.subject.kind !== 'friend') return draft.evidence.speeches()[0]?.speaker.figure;
+    return props.people.friends.friends.friendsById.get(props.subject.accountId)?.figure;
   };
-  const chatReport = createMemo(() => {
-    const player = reportedPlayer();
-    const written = draft();
-    return player && written ? { player, written } : undefined;
-  });
+  const leave = (): void => {
+    reports.close();
+    openHelp();
+  };
+  if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reports.close} />;
   return (
-    <Show when={chatReport()} fallback={<MessagePanel subject={props.subject} people={props.people} onWrite={write} />}>
-      {(report) => (
-        <ChatReportPanel subject={report().player} draft={report().written} controls={props.people.safety} />
-      )}
-    </Show>
+    <Panel title={readText('help.button.cfh')} rules={REPORT_RULES} onClose={reports.close}>
+      <div class={styles['report']}>
+        <Show
+          when={draft.page() !== 'players'}
+          fallback={
+            <PlayerPicker
+              chatHistory={chatHistory}
+              player={props.people.player}
+              chosenId={reportedId()}
+              onBack={leave}
+              onPick={reports.start}
+            />
+          }
+        >
+          <SubjectBand
+            subject={props.subject}
+            figure={figure()}
+            onChange={reportedId() === undefined ? undefined : () => draft.setPage('players')}
+          />
+          <ReportSteps subject={props.subject} people={props.people} draft={draft} />
+        </Show>
+      </div>
+    </Panel>
   );
 };

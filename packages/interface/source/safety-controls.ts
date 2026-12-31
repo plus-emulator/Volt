@@ -28,6 +28,7 @@ export interface SafetyControls {
   readonly chatHistory: ChatHistory;
   readonly quizzes: Quizzes;
   readonly commands: SafetyCommands;
+  readonly openHelp: () => void;
   readonly locateImage: (path: string) => string;
   readonly loadLicenses: () => Promise<readonly License[]>;
   readonly loadQuizTexts: () => Promise<ReadonlyMap<string, string>>;

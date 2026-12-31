@@ -1,3 +1,4 @@
+import type { RoomVisit } from './room-change.ts';
 import { Subscribable } from './subscribable.ts';
 
 interface ReportTopic {
@@ -19,7 +20,7 @@ export type ReportSubject =
       readonly speechId: number | undefined;
     }
   | { readonly kind: 'friend'; readonly accountId: number; readonly name: string }
-  | { readonly kind: 'room'; readonly roomId: number }
+  | { readonly kind: 'room'; readonly roomId: number; readonly name: string }
   | {
       readonly kind: 'forum';
       readonly accountId: number;
@@ -28,6 +29,12 @@ export type ReportSubject =
       readonly threadId: number;
       readonly messageId: number | undefined;
     };
+
+export const chooseVisitedRoom = ({ details, roomId }: Pick<RoomVisit, 'details' | 'roomId'>): ReportSubject => ({
+  kind: 'room',
+  roomId,
+  name: details?.name ?? '',
+});
 
 export interface Report {
   readonly subject: ReportSubject;

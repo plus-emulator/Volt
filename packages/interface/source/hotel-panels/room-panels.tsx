@@ -1,4 +1,4 @@
-import type { Player, RoomVisit } from '@volt/world';
+import { chooseVisitedRoom, type Player, type RoomVisit } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
@@ -78,7 +78,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
             if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
             props.onToggle('room');
           }}
-          onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
+          onReport={() => props.safety.reports.start(chooseVisitedRoom(props.visit))}
           onEditFloor={() => props.onToggle('floor')}
           onClose={() => props.onToggle('room')}
         />

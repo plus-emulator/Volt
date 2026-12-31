@@ -63,7 +63,7 @@ export const CardCommands = (props: CardCommandsProps) => {
             title={readText('navigator.room.popup.report.room')}
             onPress={() => {
               props.onClose();
-              reportRoom(props.listing.id);
+              reportRoom(props.listing);
             }}
           />
         }

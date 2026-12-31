@@ -1,5 +1,5 @@
 import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
-import { canUseChooser, isRoomOwner, type Preferences } from '@volt/world';
+import { canUseChooser, chooseVisitedRoom, isRoomOwner, type Preferences } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -122,7 +122,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     'friends-messenger': openFriends,
     help: ([action]) =>
       action === 'report' && room.visit.phase === 'inside'
-        ? () => reports.start({ kind: 'room', roomId: room.visit.roomId })
+        ? () => reports.start(chooseVisitedRoom(room.visit))
         : () => openPanel('safety'),
     inventory:
       ([, tab = '']) =>

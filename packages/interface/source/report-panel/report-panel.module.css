@@ -1,12 +1,28 @@
 @layer components {
-  .heading {
-    margin: 0;
-    font-size: 0.875rem;
+  .report {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: 100%;
+  }
+
+  .message {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    & p {
+      margin: 0.25rem 0 0;
+    }
   }
 
   .problem {
+    align-self: start;
+    margin: 1.25rem 1.875rem 0;
     padding: 0.5rem 0.625rem;
     border-radius: var(--radius-field);
     background: #fc9228;
+  }
+
+  .hint {
+    margin: 1rem 0 0;
   }
 }

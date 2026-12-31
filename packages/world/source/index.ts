@@ -182,6 +182,7 @@ export {
   type TrackTask,
 } from './reward-track.ts';
 export {
+  chooseVisitedRoom,
   type BullyReportOutcome,
   type Report,
   type ReportAnswer,

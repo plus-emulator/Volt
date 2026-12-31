@@ -15,7 +15,6 @@ export const NOTICE_TEXT_KEYS = [
   'help.cfh.closed.abusive',
   'help.cfh.closed.resolved',
   'help.cfh.closed.useless',
-  'help.cfh.error.pending',
   'help.cfh.sent.text',
   'help.cfh.sent.title',
   'help.tutorial.name.changed',

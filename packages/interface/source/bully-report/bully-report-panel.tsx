@@ -1,9 +1,9 @@
 import type { Player } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { LookButton } from '../look-button/look-button.tsx';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bully-report.module.css';
@@ -16,7 +16,7 @@ interface BullyReportPanelProps {
   readonly onClose: () => void;
 }
 
-const BULLY_REPORT_RULES: WindowRules = { size: [289, 491], margins: [40, 12, 9], dragArea: 'title' };
+const BULLY_REPORT_RULES: WindowRules = { size: [289, 491], place: 'center', margins: [40, 12, 9], dragArea: 'title' };
 
 export const BullyReportPanel = (props: BullyReportPanelProps) => {
   const text = useWindowTexts();
@@ -42,10 +42,12 @@ export const BullyReportPanel = (props: BullyReportPanelProps) => {
           <h3 class={styles['heading']}>{text('help.bully.subtitle')}</h3>
           <p class={styles['text']}>{text('help.bully.description')}</p>
           <div class={styles['suspects']}>
-            <SuspectList suspects={suspects()} chosenId={chosenId()} onChoose={choose} />
+            <SuspectList look="sunk" suspects={suspects()} chosenId={chosenId()} onChoose={choose} />
           </div>
           <div class={styles['submit']}>
-            <PushButton onPress={send}>{text('help.bully.submit')}</PushButton>
+            <LookButton look="etched" onPress={send}>
+              {text('help.bully.submit')}
+            </LookButton>
           </div>
         </div>
       </Panel>

@@ -85,6 +85,7 @@ const createSafetyControls = ({
   contributions,
   session,
   settings,
+  stage,
   world,
 }: ControlSources): HotelControls['safety'] => ({
   buttons: contributions.buttons.pastSpeech,
@@ -94,6 +95,7 @@ const createSafetyControls = ({
   chatHistory: world.chatHistory,
   quizzes: world.quizzes,
   commands: session.panelCommands.safety,
+  openHelp: () => stage.openPanel('safety'),
   locateImage: (path) => `${settings.imageUrl}/${path}`,
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),

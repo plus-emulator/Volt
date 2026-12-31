@@ -1,0 +1,29 @@
+@layer components {
+  .lines {
+    display: grid;
+    contain: size;
+    padding: 0.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    border-image: var(--art-field);
+    background: var(--color-field-hovered);
+    image-rendering: pixelated;
+  }
+
+  .line {
+    padding: 0.125rem;
+
+    & > label {
+      align-items: start;
+      gap: 0.25rem;
+      min-block-size: 1rem;
+      line-height: 1rem;
+      overflow-wrap: anywhere;
+
+      @media (pointer: coarse) {
+        align-items: center;
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+}

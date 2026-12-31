@@ -21,7 +21,7 @@
     }
 
     & > button {
-      min-block-size: max(2.5rem, var(--size-control));
+      min-block-size: max(var(--large-button-height, 2.5rem), var(--size-control));
       padding-block-end: 0.125rem;
       color: var(--color-text-on-dark);
       font-size: var(--font-size-title);

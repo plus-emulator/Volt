@@ -25,7 +25,7 @@ export interface NavigatorControls {
   readonly openClub: () => void;
   readonly openHelp: (() => void) | undefined;
   readonly openSettings: (listing: RoomListing) => void;
-  readonly reportRoom: (roomId: number) => void;
+  readonly reportRoom: (listing: RoomListing) => void;
   readonly searchRooms: (search: RoomSearch) => void;
   readonly enterRoom: (roomId: number, password?: string) => void;
   readonly enterRandomRoom: () => void;

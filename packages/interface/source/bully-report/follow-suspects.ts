@@ -6,6 +6,7 @@ export interface Suspect {
   readonly accountId: number;
   readonly name: string;
   readonly figure: string;
+  readonly roomId: number;
   readonly roomName: string;
 }
 
@@ -23,8 +24,8 @@ export const followSuspects = (chatHistory: ChatHistory, ownAccountId: () => num
     const found = new Map<string, Suspect>();
     for (const { roomId, speaker } of latestSpeeches.values()) {
       const roomName = roomNames.get(roomId) ?? '';
-      const key = `${speaker.accountId} ${speaker.name} ${speaker.figure} ${roomName}`;
-      found.set(key, knownSuspects.get(key) ?? { ...speaker, roomName });
+      const key = `${speaker.accountId} ${speaker.name} ${speaker.figure} ${roomId} ${roomName}`;
+      found.set(key, knownSuspects.get(key) ?? { ...speaker, roomId, roomName });
     }
     knownSuspects = found;
     return [...found.values()].toReversed();

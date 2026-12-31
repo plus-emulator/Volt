@@ -1,9 +1,9 @@
 import type { BullyReportOutcome } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { readPlainText } from '../read-plain-text.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -48,7 +48,7 @@ const ANSWER_KEYS: Readonly<Record<BullyReportOutcome, AnswerKeys>> = {
   },
 };
 
-const ANSWER_RULES: WindowRules = { size: [369, 304], margins: [44, 12, 6], dragArea: 'title' };
+const ANSWER_RULES: WindowRules = { size: [369, 304], place: 'center', margins: [44, 12, 6], dragArea: 'title' };
 
 export const BullyReportAnswer = (props: BullyReportAnswerProps) => {
   loadPanelArt('help');
@@ -72,7 +72,9 @@ export const BullyReportAnswer = (props: BullyReportAnswerProps) => {
           {word('note')}
         </p>
         <div class={styles['close']}>
-          <PushButton onPress={props.onClose}>{text('alert.close.button')}</PushButton>
+          <LookButton look="etched" onPress={props.onClose}>
+            {text('alert.close.button')}
+          </LookButton>
         </div>
       </div>
     </Panel>
