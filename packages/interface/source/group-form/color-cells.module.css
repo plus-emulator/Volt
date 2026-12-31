@@ -1,5 +1,7 @@
 @layer components {
   .cells {
+    --group-cell: #bdbba5;
+
     & fieldset {
       gap: 0;
     }
@@ -12,7 +14,7 @@
       min-block-size: 0;
       border: 0;
       border-radius: 0;
-      background: var(--icon-group-color-back);
+      background: var(--group-cell) var(--icon-group-color-back);
 
       &:not(:focus-visible) {
         outline: none;

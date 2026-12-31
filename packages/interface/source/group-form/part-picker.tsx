@@ -9,6 +9,7 @@ interface PartPickerProps {
   readonly piece: BadgePiece;
   readonly isBase: boolean;
   readonly word: TextReader;
+  readonly previewedPartId: number | undefined;
   readonly onPreview: (partId: number) => void;
   readonly onChoose: (partId: number) => void;
 }
@@ -21,6 +22,7 @@ export const PartPicker = (props: PartPickerProps) => (
         badgeKit={props.badgeKit}
         piece={props.piece}
         isBase={props.isBase}
+        previewedPartId={props.previewedPartId}
         onPreview={props.onPreview}
         onChoose={props.onChoose}
       />

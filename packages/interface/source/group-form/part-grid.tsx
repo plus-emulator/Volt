@@ -11,6 +11,7 @@ interface PartGridProps {
   readonly badgeKit: BadgeKit;
   readonly piece: BadgePiece;
   readonly isBase: boolean;
+  readonly previewedPartId: number | undefined;
   readonly onPreview: (partId: number) => void;
   readonly onChoose: (partId: number) => void;
 }
@@ -30,9 +31,9 @@ export const PartGrid = (props: PartGridProps) => {
           <button
             class={styles['part']}
             type="button"
-            title={describePart(part())}
             aria-label={describePart(part())}
             aria-pressed={part().id === props.piece.partId ? 'true' : 'false'}
+            data-previewed={part().id === props.previewedPartId ? '' : undefined}
             onPointerEnter={() => props.onPreview(part().id)}
             onClick={() => props.onChoose(part().id)}
           >

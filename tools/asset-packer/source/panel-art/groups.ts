@@ -34,6 +34,13 @@ const FORM_PARTS: readonly SkinPart[] = [
     tint: { color: [0xe9, 0xe9, 0xe1], rows: EVERY_ROW },
   },
   {
+    name: 'group-slot-previewed',
+    sheet: 'habbo_blue_skin_png',
+    region: [20, 30, 8, 8],
+    slices: [3],
+    tint: { color: [0xd8, 0xd6, 0xc9], rows: EVERY_ROW },
+  },
+  {
     name: 'group-grid',
     sheet: 'habbo_blue_skin_png',
     region: [20, 30, 8, 8],

@@ -25,7 +25,7 @@ const ResetButton = (props: Pick<BadgeEditorProps, 'word'> & { readonly onReset:
 );
 
 export const BadgeEditor = (props: BadgeEditorProps) => {
-  const { close, change, pick, pickedIndex, pieces, preview, shownPieces } = createPartPicking(props);
+  const { close, change, pick, pickedIndex, pieces, preview, previewedPartId, shownPieces } = createPartPicking(props);
   return (
     <>
       <b class={styles['badgeTitle']}>{props.word('group.edit.badge.badge')}</b>
@@ -43,6 +43,7 @@ export const BadgeEditor = (props: BadgeEditorProps) => {
           piece={findPiece(pieces(), pickedIndex() ?? BASE_INDEX)}
           isBase={pickedIndex() === BASE_INDEX}
           word={props.word}
+          previewedPartId={previewedPartId()}
           onPreview={preview}
           onChoose={(partId) => {
             change(pickedIndex() ?? BASE_INDEX, { partId });
