@@ -14,9 +14,12 @@
   }
 
   .refusal {
+    order: -1;
     margin: 0;
     color: var(--color-alert);
     font-size: var(--font-size-dense);
+    font-weight: normal;
+    text-align: center;
     contain: inline-size;
   }
 }
