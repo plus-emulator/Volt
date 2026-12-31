@@ -85,7 +85,7 @@ export class WiredMenuCommands {
 
   readonly changeHolding = (owner: HoldingOwner, { change, ...write }: VariableWrite): void => {
     this.#menu.show({ refusal: undefined });
-    this.#send(encodeChangePlayerHolding({ ...write, ...owner, change: CHANGE_NUMBERS[change] }));
+    this.#send(encodeChangePlayerHolding({ ...owner, ...write, change: CHANGE_NUMBERS[change] }));
   };
 
   readonly inspect = (subject: WiredSubject): void => this.#send(encodeInspectWiredObject(subject));
