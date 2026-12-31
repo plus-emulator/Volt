@@ -1,6 +1,6 @@
 import type { GroupInvitationAnswer, GroupInvitationChange, GroupInvitationPolicyShownPacket } from '@volt/protocol';
 import type { Announcements, GroupInvitations, GroupNews, Groups } from '@volt/world';
-import { GROUP_INVITATION_POLICIES } from './group-numbers.ts';
+import { GROUP_INVITATION_POLICIES, SUCCEEDED } from './group-numbers.ts';
 
 export interface InvitationsWorld {
   readonly announcements: Announcements;
@@ -8,7 +8,6 @@ export interface InvitationsWorld {
   readonly groups: Groups;
 }
 
-export const SUCCEEDED = 0;
 const DECLINE_ALL = 3;
 
 export const announceGroupNews = ({ announcements }: Pick<InvitationsWorld, 'announcements'>, news: GroupNews): void =>

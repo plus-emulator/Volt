@@ -6,3 +6,4 @@ export const GROUP_LISTS = ['joined', 'owned', 'administered', 'invitations', 'p
 export const GROUP_INVITATION_POLICIES = ['friends', 'relationships', 'nobody'] as const;
 export const MEMBERS_DECORATE = 0;
 export const ADMINISTRATORS_DECORATE = 1;
+export const SUCCEEDED = 0;

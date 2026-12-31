@@ -12,6 +12,7 @@ import {
   MEMBER_FILTERS,
   MEMBER_ROLES,
   MEMBERS_DECORATE,
+  SUCCEEDED,
 } from './group-numbers.ts';
 
 const ROLES_BY_MEMBERSHIP: readonly GroupRole[] = ['none', 'member', 'requested'];
@@ -71,8 +72,6 @@ export const readMemberPage = (packet: GroupMembersListedPacket): MemberPage => 
   pageCount: Math.ceil(packet.memberCount / packet.pageSize),
   members: packet.members.map((member) => ({ ...member, role: MEMBER_ROLES[member.role] ?? 'none' })),
 });
-
-const SUCCEEDED = 0;
 
 export const readGroupPage = ({
   groupCount,

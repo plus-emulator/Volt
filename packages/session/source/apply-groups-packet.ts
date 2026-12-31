@@ -5,8 +5,8 @@ import {
   applyInvitationChange,
   applyInvitationPolicy,
   type InvitationsWorld,
-  SUCCEEDED,
 } from './apply-group-invitation.ts';
+import { SUCCEEDED } from './group-numbers.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
 
