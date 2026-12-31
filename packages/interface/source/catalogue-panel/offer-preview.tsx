@@ -2,7 +2,7 @@ import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type Gro
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PriceBox } from '../price-box/price-box.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import { SongFacts } from '../song-preview/song-facts.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
@@ -20,13 +20,6 @@ interface OfferPreviewProps {
   readonly price?: Price | undefined;
   readonly controls: CatalogueControls;
 }
-
-const DUCKETS = 0;
-
-const findCurrency = ({ credits, pointsType }: Price): string => {
-  if (credits > 0) return 'credits';
-  return pointsType === DUCKETS ? 'duckets' : 'points';
-};
 
 const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'pet', 'effect']);
 
@@ -102,9 +95,9 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       </Show>
       <Show when={props.price}>
         {(price) => (
-          <strong class={styles['price']} data-currency={findCurrency(price())}>
-            <PriceTag price={price()} locateImage={props.controls.locateImage} />
-          </strong>
+          <div class={styles['price']}>
+            <PriceBox price={price()} locateImage={props.controls.locateImage} />
+          </div>
         )}
       </Show>
     </section>

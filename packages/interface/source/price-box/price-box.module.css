@@ -1,0 +1,23 @@
+@layer components {
+  .box {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: max-content;
+    block-size: 1.8125rem;
+    padding: 0 0.375rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-price-credits);
+    color: var(--color-text-on-bright);
+    font-size: 0.875rem;
+
+    &[data-currency="duckets"] {
+      background: var(--color-price-duckets);
+    }
+
+    &[data-currency="points"] {
+      background: var(--color-price-points);
+    }
+  }
+}
