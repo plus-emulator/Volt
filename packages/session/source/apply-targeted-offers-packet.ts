@@ -1,5 +1,6 @@
 import type { TargetedOffers } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
+import { keepImagePath } from './image-names.ts';
 import { createApplier } from './packet-appliers.ts';
 import { MINIMIZED_OFFER } from './targeted-offer-states.ts';
 
@@ -12,7 +13,8 @@ export const applyTargetedOffersPacket = createApplier<TargetedOffers>({
       id: packet.id,
       title: packet.title,
       text: packet.text,
-      imagePath: packet.imagePath,
+      imagePath: keepImagePath(packet.imagePath),
+      iconPath: keepImagePath(packet.iconPath),
       credits: packet.credits,
       points: packet.points,
       pointsType: packet.pointsType,

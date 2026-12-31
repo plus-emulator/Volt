@@ -6,6 +6,7 @@ export interface TargetedOffer extends Price {
   readonly title: string;
   readonly text: string;
   readonly imagePath: string;
+  readonly iconPath: string;
   readonly mostPerPurchase: number;
   readonly endsAt: Date | undefined;
   readonly isMinimized: boolean;
