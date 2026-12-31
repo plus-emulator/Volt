@@ -1,6 +1,6 @@
 # A running room event is shown in Room info
 
-Draft of 31 December 2026.
+Accepted on 31 December 2026.
 
 The official client shows the event of a room in a panel of its own under the purse. The hotel files we pack from hold no art for that panel.
 

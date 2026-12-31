@@ -1,6 +1,6 @@
 # The room dimmer follows the AIR layout and the background toner the HTML5 layout
 
-Proposed on 31 December 2026.
+Accepted on 31 December 2026.
 
 The two official clients differ in these windows. The HTML5 client adds a field for a colour code to both, and a box "Keep furniture lights unchanged" to the dimmer. The AIR client has neither.
 

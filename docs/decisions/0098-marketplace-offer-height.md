@@ -1,6 +1,6 @@
 # The marketplace offer window is as high as its content
 
-Draft of 31 December 2026.
+Accepted on 31 December 2026.
 
 The official window is always 485 pixels high. It has two rows to offer furniture to one friend. PlusEMU has no such offer: `MakeOfferEvent` reads a price, a kind and the furniture, and nothing about a friend. We leave the two rows out.
 

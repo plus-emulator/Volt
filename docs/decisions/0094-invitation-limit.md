@@ -1,6 +1,6 @@
 # An invitation goes to at most 100 friends
 
-Draft of 31 December 2026.
+Accepted on 31 December 2026.
 
 PlusEMU reads an invitation for up to 500 friends but delivers it only to the first 100, and tells the sender nothing about the rest. The official client counts and sends every chosen friend, so with 101 friends its card names one friend too many.
 

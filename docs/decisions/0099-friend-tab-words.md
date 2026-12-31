@@ -1,6 +1,6 @@
 # The first room reads two more texts for the friend tabs
 
-Draft of 31 December 2026.
+Accepted on 31 December 2026.
 
 The friend bar stands in the first room. Its blue tab said "Find new friends" in our own words, although the hotel has a text for it, and the face of a friend had no tip. A window shows the words of the hotel, so `friend.bar.find.title` and `infostand.profile.link.tooltip` join the first-room texts. The limit on their number rises from 62 to 64. The two texts are 92 bytes before compression.
 
