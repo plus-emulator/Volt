@@ -129,6 +129,10 @@
     box-sizing: border-box;
     block-size: 26.1875rem;
     padding: 0.4375rem;
+
+    &[inert] {
+      opacity: 0.5;
+    }
   }
 
   .rows {
@@ -333,11 +337,12 @@
 
   .status {
     position: absolute;
-    inset-block-start: 14.9375rem;
+    inset-block-start: 14.8125rem;
     inset-inline-start: 0.625rem;
     inline-size: 29.875rem;
     margin: 0;
     color: var(--groups-status);
+    line-height: 1.0625rem;
     text-align: center;
   }
 

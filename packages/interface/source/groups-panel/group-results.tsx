@@ -16,6 +16,7 @@ import { RejectAllButton } from './reject-all-button.tsx';
 interface GroupResultsProps {
   readonly list: GroupListName;
   readonly page: GroupPage | undefined;
+  readonly isLoading: boolean;
   readonly controls: GroupControls;
   readonly word: TextReader;
   readonly onSearch: (query: string) => void;
@@ -25,10 +26,10 @@ interface GroupResultsProps {
 
 const LONGEST_SEARCH = 30;
 
-const createListStatus = (props: Pick<GroupResultsProps, 'page' | 'word'>): (() => string) => {
+const createListStatus = (props: Pick<GroupResultsProps, 'isLoading' | 'page' | 'word'>): (() => string) => {
   const write = useWording();
   return () => {
-    if (!props.page) return props.word('groups.loading');
+    if (props.isLoading || !props.page) return props.word('groups.loading');
     const { groups, list, query, refusal } = props.page;
     if (refusal !== undefined) return write(nameReason(`groups.result.${refusal}`));
     if (groups.length > 0) return '';
@@ -39,7 +40,7 @@ const createListStatus = (props: Pick<GroupResultsProps, 'page' | 'word'>): (() 
 };
 
 const GroupRows = (props: Omit<GroupResultsProps, 'onSearch' | 'onTurn'>) => (
-  <div class={[etchedStyles['box'], styles['box']]}>
+  <div class={[etchedStyles['box'], styles['box']]} inert={props.isLoading}>
     <Show when={props.page && `${props.page.list}/${props.page.query}/${props.page.pageNumber}`} keyed>
       <ul class={[scrollStyles['thin'], styles['rows']]}>
         <For each={props.page?.groups ?? []} keyed={({ id }) => id}>
@@ -82,6 +83,7 @@ export const GroupResults = (props: GroupResultsProps) => {
       <Show when={status()}>{(text) => <p class={styles['status']}>{text()}</p>}</Show>
       <div class={styles['paging']}>
         <PageTurner
+          isDisabled={props.isLoading}
           pageNumber={pageNumber()}
           pageCount={pageCount()}
           hotelText={props.word('groups.page', {

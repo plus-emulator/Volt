@@ -50,6 +50,7 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
           <GroupResults
             list={groupSearch.list()}
             page={groupSearch.page()}
+            isLoading={groupSearch.isLoading()}
             controls={props.controls}
             word={word}
             onSearch={groupSearch.search}
