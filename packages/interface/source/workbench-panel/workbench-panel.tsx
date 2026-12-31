@@ -6,6 +6,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import { createPreparation } from './create-preparation.ts';
 import { createWorkshop } from './create-workshop.ts';
 import { MaterialGrid } from './material-grid.tsx';
 import { Mixture } from './mixture.tsx';
@@ -39,7 +40,9 @@ const Shelves = (props: { readonly workshop: ReturnType<typeof createWorkshop> }
 
 const Workbench = (props: WorkbenchPanelProps) => {
   const { contents, player, room } = props.controls;
-  const workshop = createWorkshop(props.controls, () => props.workbench);
+  const preparation = createPreparation();
+  const canChange = () => !preparation.isPreparing() && !props.workbench.isCrafting;
+  const workshop = createWorkshop(props.controls, () => props.workbench, canChange);
   const { findMaterial, mixture, recipeCode } = workshop;
   const isOwn = followSource(
     room,
@@ -59,6 +62,7 @@ const Workbench = (props: WorkbenchPanelProps) => {
                 findMaterial={findMaterial()}
                 isOwn={isOwn()}
                 controls={contents.workbench}
+                preparation={preparation}
               />
             )}
           </Match>
@@ -68,6 +72,7 @@ const Workbench = (props: WorkbenchPanelProps) => {
               mixture={mixture()}
               isOwn={isOwn()}
               controls={contents.workbench}
+              preparation={preparation}
               onRemove={workshop.removeIngredient}
             />
           </Match>
