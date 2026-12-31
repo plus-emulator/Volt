@@ -11,7 +11,7 @@ const SECTION_TEXTS = {
 
 const countSubjects = ({ foundPlayers, friendsById, requests }: Friends, section: FriendsSection): number => {
   if (section === 'requests') return requests.length;
-  if (section === 'search') return foundPlayers.length;
+  if (section === 'search') return foundPlayers?.length ?? 0;
   return friendsById.values().reduce((count, { isOnline }) => count + Number(isOnline), 0);
 };
 

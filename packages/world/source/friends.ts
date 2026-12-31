@@ -11,6 +11,7 @@ export interface Friend {
   readonly motto: string;
   readonly isOnline: boolean;
   readonly canFollow: boolean;
+  readonly canReceiveOffline: boolean;
   readonly categoryId: number;
   readonly relationship: Relationship;
 }
@@ -43,7 +44,7 @@ export class Friends extends Subscribable {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
   #categories: readonly FriendCategory[] = [];
   #requests: readonly FriendRequest[] = [];
-  #foundPlayers: readonly FoundPlayer[] = [];
+  #foundPlayers: readonly FoundPlayer[] | undefined;
   #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
@@ -60,7 +61,7 @@ export class Friends extends Subscribable {
     return this.#requests;
   }
 
-  get foundPlayers(): readonly FoundPlayer[] {
+  get foundPlayers(): readonly FoundPlayer[] | undefined {
     return this.#foundPlayers;
   }
 

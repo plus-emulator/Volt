@@ -14,7 +14,6 @@ export type FriendEntry = Friend | FriendHeading;
 interface FriendArrangement {
   readonly categories: readonly FriendCategory[];
   readonly foldedIds: ReadonlySet<number>;
-  readonly searchText: string;
 }
 
 export const OFFLINE_CATEGORY_ID = -1;
@@ -33,12 +32,12 @@ const readCategoryId = ({ categoryId, isOnline }: Friend): number => (isOnline ?
 
 export const arrangeFriends = (
   foundFriends: readonly Friend[],
-  { categories, foldedIds, searchText }: FriendArrangement,
+  { categories, foldedIds }: FriendArrangement,
 ): readonly FriendEntry[] => {
   const friendsByCategory = Map.groupBy(foundFriends, readCategoryId);
   return categories.flatMap(({ id, name }): readonly FriendEntry[] => {
     const friends = friendsByCategory.get(id) ?? [];
-    const isFolded = searchText.trim() === '' && foldedIds.has(id);
+    const isFolded = foldedIds.has(id);
     const friendIds = new Set(friends.map((friend) => friend.id));
     const heading = { categoryId: id, name, friendCount: friends.length, friendIds, isFolded };
     return isFolded ? [heading] : [heading, ...friends];

@@ -14,6 +14,7 @@ interface FoundPlayerRowProps {
   readonly isFriend: boolean;
   readonly canAsk: boolean;
   readonly controls: FriendsControls;
+  readonly onAsk: (playerName: string) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -51,7 +52,7 @@ export const FoundPlayerRow = (props: FoundPlayerRowProps) => {
           title="+"
           label={`${readText('friendlist.tip.addfriend')}: ${props.player.name}`}
           tip={readText('friendlist.tip.addfriend')}
-          onPress={() => props.controls.requestFriendship(props.player.name)}
+          onPress={() => props.onAsk(props.player.name)}
         />
       </Show>
       <Show when={props.isFriend}>

@@ -10,6 +10,7 @@ interface FoundPlayersProps {
   readonly players: readonly FoundPlayer[];
   readonly ownId: number;
   readonly controls: FriendsControls;
+  readonly onAsk: (playerName: string) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 

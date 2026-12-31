@@ -1,10 +1,10 @@
-import type { Friend, Player } from '@volt/world';
+import type { FoundPlayer, Friend, Player } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { isPhone } from '../is-phone.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { FriendAlert } from './friend-alert.tsx';
 import { FoundPlayers } from './found-players.tsx';
 import { MeetingOffer } from './meeting-offer.tsx';
 import styles from './player-row.module.css';
@@ -17,51 +17,82 @@ interface PlayerSearchProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-export const PlayerSearch = (props: PlayerSearchProps) => {
-  const { friends } = props.controls;
+interface SearchResultsProps extends PlayerSearchProps {
+  readonly players: readonly FoundPlayer[];
+  readonly onAsk: (playerName: string) => void;
+}
+
+const SearchResults = (props: SearchResultsProps) => {
   const readText = useWindowTexts();
   const describeCount = (
     caption: 'friendscaption' | 'otherscaption',
     nobody: 'nofriendsfound' | 'noothersfound',
     count: number,
   ): string => readText(`friendlist.search.${count > 0 ? caption : nobody}`, { cnt: count });
-  const [query, setQuery] = createSignal('');
-  const name = createMemo(() => query().trim());
-  const foundPlayers = followSource(friends, (source) => source.foundPlayers);
   const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
   const playersByFriendship = createMemo(() =>
-    Object.groupBy(foundPlayers(), ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others')),
+    Object.groupBy(props.players, ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others')),
   );
   const foundFriends = () => playersByFriendship().friends ?? [];
   const foundOthers = () => playersByFriendship().others ?? [];
-
-  const search = (wanted: string): void => {
-    if (wanted !== '') props.controls.searchPlayers(wanted);
-  };
-  followSearch(
-    () => ({ query: name() }),
-    (wanted) => search(wanted.query),
+  return (
+    <>
+      <FoundPlayers
+        {...props}
+        heading={describeCount('friendscaption', 'nofriendsfound', foundFriends().length)}
+        players={foundFriends()}
+        ownId={ownId()}
+      />
+      <FoundPlayers
+        {...props}
+        heading={describeCount('otherscaption', 'noothersfound', foundOthers().length)}
+        players={foundOthers()}
+        ownId={ownId()}
+      />
+    </>
   );
+};
+
+export const PlayerSearch = (props: PlayerSearchProps) => {
+  const { friends } = props.controls;
+  const readText = useWindowTexts();
+  const [query, setQuery] = createSignal('');
+  const [askedName, setAskedName] = createSignal<string | undefined>();
+  const foundPlayers = followSource(friends, (source) => source.foundPlayers);
+  const name = () => query().trim();
+  const canMeetPlayers = () => isPhone() && name() === '';
+  const search = (): void => {
+    if (name() !== '') props.controls.searchPlayers(name());
+  };
+  const ask = (playerName: string): void => {
+    props.controls.requestFriendship(playerName);
+    if (friends.askedNames.has(playerName)) setAskedName(playerName);
+  };
 
   return (
     <>
       <div class={styles['rows']}>
-        <Show when={name() !== ''} fallback={isPhone() && <MeetingOffer onAccept={props.controls.meetPlayers} />}>
-          <FoundPlayers
-            {...props}
-            heading={describeCount('friendscaption', 'nofriendsfound', foundFriends().length)}
-            players={foundFriends()}
-            ownId={ownId()}
-          />
-          <FoundPlayers
-            {...props}
-            heading={describeCount('otherscaption', 'noothersfound', foundOthers().length)}
-            players={foundOthers()}
-            ownId={ownId()}
-          />
+        <Show
+          when={canMeetPlayers()}
+          fallback={
+            <Show when={foundPlayers()}>
+              {(players) => <SearchResults {...props} players={players()} onAsk={ask} />}
+            </Show>
+          }
+        >
+          <MeetingOffer onAccept={props.controls.meetPlayers} />
         </Show>
       </div>
-      <SearchFooter text={query()} onInput={setQuery} onSearch={() => search(name())} />
+      <Show when={askedName()}>
+        {(playerName) => (
+          <FriendAlert
+            title={readText('friendlist.friendrequestsent.title')}
+            text={readText('friendlist.friendrequestsent.text', { user_name: playerName() })}
+            onClose={() => setAskedName(undefined)}
+          />
+        )}
+      </Show>
+      <SearchFooter text={query()} onInput={setQuery} onSearch={search} />
     </>
   );
 };

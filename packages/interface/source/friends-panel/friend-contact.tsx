@@ -13,7 +13,7 @@ interface FriendContactProps {
 const FollowButton = (props: FriendContactProps) => {
   const readText = useWindowTexts();
   return (
-    <Show when={props.friend.canFollow}>
+    <Show when={props.friend.isOnline && props.friend.canFollow}>
       <ArtButton
         icon={isPhone() ? 'follow' : 'friend-follow-friend'}
         title="→"

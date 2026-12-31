@@ -11,14 +11,15 @@ import { ProfileChoice } from './profile-choice.tsx';
 interface FriendRequestRowProps {
   readonly controls: FriendsControls;
   readonly request: FriendRequest;
-  readonly isAccepted: boolean;
+  readonly outcome: string | undefined;
+  readonly onDecline: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const FriendRequestRow = (props: FriendRequestRowProps) => {
   const readText = useWindowTexts();
   return (
-    <li class={[styles['row'], styles[props.isAccepted ? 'answered' : 'request']]}>
+    <li class={[styles['row'], styles[props.outcome ? 'answered' : 'request']]}>
       <Show
         when={isPhone()}
         fallback={
@@ -34,10 +35,7 @@ export const FriendRequestRow = (props: FriendRequestRowProps) => {
       >
         <ProfileChoice player={props.request} note="" onPress={() => props.onOpenProfile(props.request.playerId)} />
       </Show>
-      <Show
-        when={!props.isAccepted}
-        fallback={<span class={styles['outcome']}>{readText('friendlist.request.accepted')}</span>}
-      >
+      <Show when={props.outcome === undefined} fallback={<span class={styles['outcome']}>{props.outcome}</span>}>
         <ArtButton
           icon="friend-accept"
           title="✓"
@@ -50,7 +48,7 @@ export const FriendRequestRow = (props: FriendRequestRowProps) => {
           title="✕"
           label={`${readText('friendlist.tip.decline')}: ${props.request.name}`}
           tip={readText('friendlist.tip.decline')}
-          onPress={() => props.controls.declineRequest(props.request.playerId)}
+          onPress={props.onDecline}
         />
       </Show>
     </li>

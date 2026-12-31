@@ -51,7 +51,6 @@ const createArrangement = (
     arrangeFriends(foundFriends(), {
       categories: categories(),
       foldedIds: foldedIds(),
-      searchText: searchText(),
     }),
   );
   const fold = ({ categoryId, friendIds, isFolded }: FriendHeading): void => {

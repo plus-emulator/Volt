@@ -13,7 +13,7 @@ interface SearchFooterProps {
   readonly onSearch: () => void;
 }
 
-const LONGEST_NAME = 125;
+const LONGEST_NAME = 25;
 
 export const SearchFooter = (props: SearchFooterProps) => {
   const readText = useWindowTexts();
@@ -25,6 +25,7 @@ export const SearchFooter = (props: SearchFooterProps) => {
         longestText={LONGEST_NAME}
         text={props.text}
         onInput={props.onInput}
+        onEnter={props.onSearch}
       />
       <PushButton onPress={props.onSearch}>
         <ArtIcon name="friend-search" title="" />

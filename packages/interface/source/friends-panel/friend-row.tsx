@@ -58,7 +58,7 @@ export const FriendRow = (props: FriendRowProps) => (
         onChoose={(relationship) => props.controls.changeRelationship(props.friend.id, relationship)}
       />
     </Show>
-    <Show when={props.friend.isOnline} fallback={<span class={styles['absent']} />}>
+    <Show when={props.friend.isOnline || props.friend.canReceiveOffline} fallback={<span class={styles['absent']} />}>
       <FriendContact friend={props.friend} controls={props.controls} />
     </Show>
   </div>
