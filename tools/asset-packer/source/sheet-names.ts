@@ -32,6 +32,9 @@ export const EARNING_SHEETS: Readonly<Record<string, string>> = {
   agencies: 'rpgs',
 };
 
+const tintWhole = (color: SkinTint['color'] | undefined): Pick<SkinPart, 'tint'> =>
+  color ? { tint: { color, rows: Number.POSITIVE_INFINITY } } : {};
+
 const THICK_BUTTON_STATES = [
   { suffix: '', region: [32, 50, 11, 24] },
   { suffix: '-hovered', region: [44, 50, 12, 24] },
@@ -45,5 +48,16 @@ export const cutThickButtons = (name: string, color?: SkinTint['color']): readon
     sheet: 'habbo_blue_skin_png',
     region,
     slices: [5],
-    ...(color && { tint: { color, rows: Number.POSITIVE_INFINITY } }),
+    ...tintWhole(color),
+  }));
+
+const LARGE_BUTTON_COLUMNS = { '': 110, '-hovered': 170, '-pressed': 140 };
+
+export const cutLargeButtons = (name: string, color?: SkinTint['color']): readonly SkinPart[] =>
+  Object.entries(LARGE_BUTTON_COLUMNS).map(([suffix, left]) => ({
+    name: `${name}${suffix}`,
+    sheet: 'habbo_skin_ubuntu_png',
+    region: [left, 190, 20, 34],
+    slices: [6, 6, 7],
+    ...tintWhole(color),
   }));

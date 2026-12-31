@@ -1,4 +1,4 @@
-import { listButtonParts, type SkinTint } from '../skin-parts.ts';
+import { listButtonParts, omitOffState, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const REMOVAL_RED: SkinTint = { color: [0x7a, 0x00, 0x30], rows: Number.POSITIVE_INFINITY };
@@ -6,7 +6,7 @@ const REMOVAL_RED: SkinTint = { color: [0x7a, 0x00, 0x30], rows: Number.POSITIVE
 export const HABBICONS_ART: PanelArt = {
   fileName: 'habbicons.css',
   bundle: 'habbo-window-manager-com.hab',
-  parts: listButtonParts('habbicon-removal', 75, REMOVAL_RED),
+  parts: omitOffState(listButtonParts('habbicon-removal', 75, REMOVAL_RED)),
   icons: [
     { name: 'habbicon-album', sheet: 'habbicons_habbicons_logo' },
     { name: 'habbicon-pattern', sheet: 'bg_pattern_001' },

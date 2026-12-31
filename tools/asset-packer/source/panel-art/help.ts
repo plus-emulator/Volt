@@ -1,19 +1,8 @@
-import type { SkinPart, SkinTint } from '../skin-parts.ts';
+import { cutLargeButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const ANSWER_SHEET = 'illumina_light_radio_button_png';
 const PAGE_SHEET = 'illumina_light_progress_indicator_etched_png';
-
-const LARGE_BUTTON_COLUMNS = { '': 110, '-hovered': 170, '-pressed': 140 };
-
-const cutLargeButtons = (name: string, color: SkinTint['color']): readonly SkinPart[] =>
-  Object.entries(LARGE_BUTTON_COLUMNS).map(([state, left]) => ({
-    name: `${name}${state}`,
-    sheet: 'habbo_skin_ubuntu_png',
-    region: [left, 190, 20, 34],
-    slices: [6, 6, 7],
-    tint: { color, rows: Number.POSITIVE_INFINITY },
-  }));
 
 export const HELP_ART: PanelArt = {
   fileName: 'help.css',

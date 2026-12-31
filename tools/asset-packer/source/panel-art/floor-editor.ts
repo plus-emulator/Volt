@@ -1,16 +1,7 @@
-import { cutThickButtons } from '../sheet-names.ts';
-import type { SkinPart } from '../skin-parts.ts';
+import { cutLargeButtons, cutThickButtons } from '../sheet-names.ts';
+import { omitOffState } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 import { INPUT_EDGE, INPUT_FILL } from './people.ts';
-
-const TURN_BUTTONS = Object.entries({ '': 110, '-pressed': 140, '-hovered': 170 }).map(
-  ([suffix, left]): SkinPart => ({
-    name: `turn-button${suffix}`,
-    sheet: 'habbo_skin_ubuntu_png',
-    region: [left, 190, 20, 34],
-    slices: [6, 6, 7, 6],
-  }),
-);
 
 export const FLOOR_EDITOR_ART: PanelArt = {
   fileName: 'floor-editor.css',
@@ -18,8 +9,8 @@ export const FLOOR_EDITOR_ART: PanelArt = {
   parts: [
     { ...INPUT_EDGE, name: 'plan-text-edge' },
     { ...INPUT_FILL, name: 'plan-text-fill' },
-    ...cutThickButtons('plan-button', [0x0b, 0xb3, 0xe3]),
-    ...TURN_BUTTONS,
+    ...omitOffState(cutThickButtons('plan-button', [0x0b, 0xb3, 0xe3])),
+    ...cutLargeButtons('turn-button'),
   ],
   icons: [
     { name: 'brush-draw', sheet: 'floor_plan_editor_add_tile', region: [5, 13, 30, 16] },

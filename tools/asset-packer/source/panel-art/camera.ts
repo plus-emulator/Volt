@@ -1,5 +1,5 @@
 import { cutThickButtons } from '../sheet-names.ts';
-import { listButtonParts } from '../skin-parts.ts';
+import { listButtonParts, omitOffState } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 export const CAMERA_ART: PanelArt = {
@@ -9,7 +9,7 @@ export const CAMERA_ART: PanelArt = {
     ...cutThickButtons('thumbnail-cancel', [0xff, 0x00, 0x00]),
     ...cutThickButtons('thumbnail-capture', [0x00, 0xff, 0x00]),
     ...cutThickButtons('photo-action', [0x00, 0x9e, 0x00]),
-    ...listButtonParts('photo-cancel', 75, { color: [0xcc, 0xcc, 0xcc], rows: Number.POSITIVE_INFINITY }),
+    ...omitOffState(listButtonParts('photo-cancel', 75, { color: [0xcc, 0xcc, 0xcc], rows: Number.POSITIVE_INFINITY })),
     { name: 'shot-roll', sheet: 'habbo_skin_ubuntu_png', region: [10, 190, 25, 22], slices: [6, 6, 7, 6] },
   ],
   icons: [

@@ -7,8 +7,6 @@ export const PROGRESS_ART: PanelArt = {
   fileName: 'progress.css',
   bundle: 'habbo-window-manager-com.hab',
   icons: [
-    { name: 'reward-tracks', sheet: 'reward_track_point_large' },
-    { name: 'calendar', sheet: 'vault_icon_calendar' },
     ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),
     ...RANKING_EMBLEMS.slice(1).map((rarity) => ({
       name: `ranking${rarity}-extended`,
@@ -61,7 +59,6 @@ const TRACK_SHEETS = [
   'frank_tips',
   'free_track',
   'locked_reward',
-  'locked_small',
   'not_available_icon',
   'point_large',
   'point_small',

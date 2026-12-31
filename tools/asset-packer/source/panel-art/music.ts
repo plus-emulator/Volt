@@ -1,4 +1,5 @@
 import { cutThickButtons } from '../sheet-names.ts';
+import { omitOffState } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const ROOM_BUNDLE = 'habbo-room-ui-com.hab';
@@ -6,10 +7,10 @@ const ROOM_BUNDLE = 'habbo-room-ui-com.hab';
 export const MUSIC_ART: PanelArt = {
   fileName: 'music.css',
   bundle: 'habbo-window-manager-com.hab',
-  parts: [
+  parts: omitOffState([
     ...cutThickButtons('music-start-button', [0x22, 0xbb, 0x00]),
     ...cutThickButtons('music-stop-button', [0xcc, 0x00, 0x00]),
-  ],
+  ]),
   icons: [
     { name: 'music-disc-large', bundle: ROOM_BUNDLE, sheet: 'icon_cd_big' },
     { name: 'music-disc', bundle: ROOM_BUNDLE, sheet: 'icon_cd_small' },

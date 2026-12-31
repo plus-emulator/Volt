@@ -1,4 +1,4 @@
-import { listButtonParts, type SkinPart, type SkinTint } from '../skin-parts.ts';
+import { listButtonParts, omitOffState, type SkinPart, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const CHOICE_SHEET = 'habbo_cutscene_borders_png';
@@ -29,10 +29,12 @@ export const WIRED_SCREENS_ART: PanelArt = {
   parts: [
     { name: 'choices', sheet: CHOICE_SHEET, region: [0, 0, 17, 17], slices: [8] },
     ...CHOICE_PARTS,
-    ...listButtonParts('confirmation-button', BUTTON_ROW, CONFIRMATION_BLUE),
-    ...listButtonParts('warning-button', BUTTON_ROW, WARNING_YELLOW),
-    ...listButtonParts('held-key', BUTTON_ROW, HELD_BLUE),
-    ...listButtonParts('chosen-key', BUTTON_ROW, CHOSEN_BLUE),
+    ...omitOffState([
+      ...listButtonParts('confirmation-button', BUTTON_ROW, CONFIRMATION_BLUE),
+      ...listButtonParts('warning-button', BUTTON_ROW, WARNING_YELLOW),
+      ...listButtonParts('chosen-key', BUTTON_ROW, CHOSEN_BLUE),
+    ]),
+    ...listButtonParts('held-key', BUTTON_ROW, HELD_BLUE).filter(({ name }) => name.endsWith('-pressed')),
   ],
   icons: [
     { name: 'keyboard-pattern', sheet: 'wired_keyboard_background' },
