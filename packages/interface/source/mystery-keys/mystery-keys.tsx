@@ -1,10 +1,10 @@
 import type { Purse } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { isMysteryColor, MysteryThing } from '../mystery-thing/mystery-thing.tsx';
 import styles from './mystery-keys.module.css';
 import { loadPanelArt } from '../panel-art.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MysteryKeysProps {
   readonly purse: Purse;
@@ -17,7 +17,7 @@ interface HeldThingProps {
 }
 
 const HeldThing = (props: HeldThingProps) => {
-  const readText = useFirstRoomTexts();
+  const readText = useWindowTexts();
   const title = () => {
     const color = props.color.toLowerCase();
     return isMysteryColor(color) ? readText(`mysterybox.tracker.${props.thing}.${color}`) : undefined;
@@ -31,7 +31,7 @@ const HeldThing = (props: HeldThingProps) => {
 
 export const MysteryKeys = (props: MysteryKeysProps) => {
   loadPanelArt('mystery-keys');
-  const readText = useFirstRoomTexts();
+  const readText = useWindowTexts();
   const keys = followSource(props.purse, ({ mysteryKeys }) => mysteryKeys);
   const [isFolded, setIsFolded] = createSignal(false);
   return (

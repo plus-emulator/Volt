@@ -15,7 +15,7 @@ import { PurseBalances } from './purse-balances.tsx';
 import styles from './purse-card.module.css';
 
 interface PurseCardProps {
-  readonly controls: Pick<CatalogueControls, 'club' | 'purse' | 'locateImage'>;
+  readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'purse' | 'locateImage'>;
   readonly logoutUrl: string | undefined;
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
@@ -36,13 +36,18 @@ export const PurseCard = (props: PurseCardProps) => {
   return (
     <div class={styles['corner']}>
       <div class={styles['purse']}>
-        <PurseBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />
+        <PurseBalances {...props.controls} />
         <div class={styles['offers']}>
           <ClubButton controls={props.controls.club} onPress={() => props.onTogglePanel('club')} />
           <EarningsButton progress={props.progress} onPress={() => props.onTogglePanel('earnings')} />
         </div>
         <div class={styles['commands']}>
-          <button class={styles['help']} type="button" onClick={() => props.onTogglePanel('safety')}>
+          <button
+            class={styles['help']}
+            type="button"
+            title={readText('toolbar.help')}
+            onClick={() => props.onTogglePanel('safety')}
+          >
             {readText('toolbar.help')}
           </button>
           <Show when={props.logoutUrl}>
@@ -55,7 +60,7 @@ export const PurseCard = (props: PurseCardProps) => {
           <SettingsMenu openerClass={styles['settings']} onOpen={props.onOpenSettings} />
         </div>
       </div>
-      <SeasonalBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />
+      <SeasonalBalances {...props.controls} />
       <Show when={hasMysteryKeys()}>
         <Loading>
           <MysteryKeys purse={props.controls.purse} />

@@ -15,6 +15,7 @@
 
   .balance {
     display: flex;
+    inline-size: 100%;
     block-size: 1.1875rem;
     align-items: center;
     justify-content: end;
@@ -30,7 +31,6 @@
     }
 
     &[data-currency="diamonds"] {
-      order: -1;
       color: #38caeb;
     }
 

@@ -16,7 +16,7 @@ export const EarningsButton = (props: EarningsButtonProps) => {
     <button
       class={styles['offer']}
       type="button"
-      title={hasEarnings() ? 'Something is waiting for you' : undefined}
+      title={readText('earnings.title')}
       data-ready={hasEarnings() ? '' : undefined}
       onClick={() => props.onPress()}
     >
