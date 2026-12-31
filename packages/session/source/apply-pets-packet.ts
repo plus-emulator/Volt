@@ -16,7 +16,8 @@ const findName = (room: Room, kind: 'player' | 'pet', accountId: number): string
 export const applyPetsPacket = createApplier<PetsWorld>({
   horseChanged: ({ room }, { hasSaddle, isRidden, roomIndex, ...horse }) =>
     room.changeAvatar(roomIndex, { figure: writePetFigure(horse), hasSaddle, isRidden }),
-  plantChanged: ({ room }, { canBreed, canRevive, roomIndex }) => room.changeAvatar(roomIndex, { canBreed, canRevive }),
+  plantChanged: ({ room }, { canBreed, canRevive, hasBreedingPermission, roomIndex }) =>
+    room.changeAvatar(roomIndex, { canBreed, canRevive, hasBreedingPermission }),
   plantLeveledUp: ({ room }, { level, petId, roomIndex }) => {
     const pet = room.avatars.get(roomIndex);
     if (pet?.kind === 'pet' && pet.accountId === petId) room.changeAvatar(roomIndex, { petLevel: level });
