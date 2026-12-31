@@ -120,6 +120,7 @@ export const FURNITURE_TEXT_KEYS = [
   'widget.furniture.button.join.group',
   'widget.furniture.button.open_group_forum',
   'widgets.furniture.credit.redeem.value',
+  'widgets.petpackage.alert.petname.title',
   'widgets.petpackage.name.pick',
   'widgets.petpackage.name.select',
   'widgets.petpackage.name.title',

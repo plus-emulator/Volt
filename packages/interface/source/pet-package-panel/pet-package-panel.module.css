@@ -1,7 +1,8 @@
 @layer components {
   .package {
+    --choice-start: 0.3125rem;
     --choice-gap: 1.9375rem;
-    --choice-end: 6.625rem;
+    --choice-end: 6.375rem;
 
     display: grid;
     box-sizing: border-box;
@@ -24,11 +25,7 @@
 
     & > span {
       position: absolute;
-      inset-inline-end: 0.5rem;
+      inset-inline-end: 0.4375rem;
     }
-  }
-
-  .refusal {
-    margin: 0.25rem 2.375rem 0 0.875rem;
   }
 }
