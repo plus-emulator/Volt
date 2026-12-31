@@ -13,13 +13,15 @@ interface FriendContactProps {
 const FollowButton = (props: FriendContactProps) => {
   const readText = useWindowTexts();
   return (
-    <ArtButton
-      icon={isPhone() ? 'follow' : 'friend-follow-friend'}
-      title="→"
-      label={`${readText('friendlist.tip.follow')}: ${props.friend.name}`}
-      tip={readText('friendlist.tip.follow')}
-      onPress={() => props.controls.follow(props.friend.id)}
-    />
+    <Show when={props.friend.canFollow}>
+      <ArtButton
+        icon={isPhone() ? 'follow' : 'friend-follow-friend'}
+        title="→"
+        label={`${readText('friendlist.tip.follow')}: ${props.friend.name}`}
+        tip={readText('friendlist.tip.follow')}
+        onPress={() => props.controls.follow(props.friend.id)}
+      />
+    </Show>
   );
 };
 

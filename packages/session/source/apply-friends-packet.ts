@@ -41,12 +41,13 @@ const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map(
   [10, 'undelivered'],
 ]);
 
-const readFriend = ({ category, figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
+const readFriend = ({ canFollow, category, figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
   id,
   name: limitName(name),
   figure,
   motto,
   isOnline,
+  canFollow,
   categoryId: category,
   relationship: RELATIONSHIPS[relationship] ?? 'none',
 });

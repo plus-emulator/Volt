@@ -10,6 +10,7 @@ export interface Friend {
   readonly figure: string;
   readonly motto: string;
   readonly isOnline: boolean;
+  readonly canFollow: boolean;
   readonly categoryId: number;
   readonly relationship: Relationship;
 }
