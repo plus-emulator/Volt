@@ -1,6 +1,7 @@
 import type { RankingColumn, RankingRow } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { PlayerFace } from '../player-face/player-face.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './ranking-boards.module.css';
 import { writeRankingFact } from './write-ranking-fact.ts';
 
@@ -11,7 +12,7 @@ interface RankingRowCellsProps {
 }
 
 const RankedPlayer = (props: Omit<RankingRowCellsProps, 'columns'>) => (
-  <Show when={props.row.name} fallback="Unknown player">
+  <Show when={props.row.name}>
     <button
       class={styles['player']}
       type="button"
@@ -26,17 +27,20 @@ const RankedPlayer = (props: Omit<RankingRowCellsProps, 'columns'>) => (
   </Show>
 );
 
-export const RankingRowCells = (props: RankingRowCellsProps) => (
-  <tr>
-    <td class={styles['rank']}>{props.row.rank}</td>
-    <For each={props.columns} keyed={false}>
-      {(column) => (
-        <td title={writeRankingFact(props.row, column().fact)}>
-          <Show when={column().fact === 'name'} fallback={writeRankingFact(props.row, column().fact)}>
-            <RankedPlayer {...props} />
-          </Show>
-        </td>
-      )}
-    </For>
-  </tr>
-);
+export const RankingRowCells = (props: RankingRowCellsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <tr>
+      <td class={styles['rank']}>{props.row.rank}</td>
+      <For each={props.columns} keyed={false}>
+        {(column) => (
+          <td title={writeRankingFact(props.row, column().fact, readText)}>
+            <Show when={column().fact === 'name'} fallback={writeRankingFact(props.row, column().fact, readText)}>
+              <RankedPlayer {...props} />
+            </Show>
+          </td>
+        )}
+      </For>
+    </tr>
+  );
+};

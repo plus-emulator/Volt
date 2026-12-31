@@ -38,6 +38,7 @@ import { PROGRESS_TEXT_KEYS } from './progress-text-keys.ts';
 import { QUEST_TEXT_KEYS } from './quest-text-keys.ts';
 import { QUESTION_TEXT_KEYS } from './question-text-keys.ts';
 import { QUIZ_TEXT_KEYS } from './quiz-text-keys.ts';
+import { RANKING_TEXT_KEYS } from './ranking-text-keys.ts';
 import { RARITY_TEXT_KEYS } from './rarity-text-keys.ts';
 import { REASON_TEXT_KEYS } from './reason-text-keys.ts';
 import { REFUSAL_TEXT_KEYS } from './refusal-text-keys.ts';
@@ -114,6 +115,7 @@ export const WINDOW_TEXT_KEYS = [
   ...QUESTION_TEXT_KEYS,
   ...QUEST_TEXT_KEYS,
   ...QUIZ_TEXT_KEYS,
+  ...RANKING_TEXT_KEYS,
   ...RARITY_TEXT_KEYS,
   ...REASON_TEXT_KEYS,
   ...REFUSAL_TEXT_KEYS,

@@ -1,0 +1,18 @@
+export const RANKING_TEXT_KEYS = [
+  'wiredfurni.params.time.month.1',
+  'wiredfurni.params.time.month.2',
+  'wiredfurni.params.time.month.3',
+  'wiredfurni.params.time.month.4',
+  'wiredfurni.params.time.month.5',
+  'wiredfurni.params.time.month.6',
+  'wiredfurni.params.time.month.7',
+  'wiredfurni.params.time.month.8',
+  'wiredfurni.params.time.month.9',
+  'wiredfurni.params.time.month.10',
+  'wiredfurni.params.time.month.11',
+  'wiredfurni.params.time.month.12',
+  'wiredfurni.variable_leaderboard.loading',
+  'wiredfurni.variable_leaderboard.minutes_ago',
+  'wiredfurni.variable_leaderboard.no_entries',
+  'wiredfurni.variable_leaderboard.page',
+] as const;

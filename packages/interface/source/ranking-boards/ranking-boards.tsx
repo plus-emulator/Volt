@@ -40,7 +40,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
       <RankingBoard
         ranking={props.ranking}
         isOpen={isOpen()}
-        onFold={fold}
+        onFold={SMALL_SCREEN.matches ? fold : undefined}
         onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
         onTurn={(pageNumber) => snapshot.rankings.turnPage(props.ranking.id, pageNumber)}
         onOpenProfile={props.controls.profile.open}
