@@ -1,6 +1,5 @@
 import type { Friends } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { NameList } from '../name-list/name-list.tsx';
@@ -8,6 +7,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './rights-holders.module.css';
+import { RoomConfirmation } from './room-confirmation.tsx';
 
 interface RightsHoldersProps {
   readonly controls: OwnershipControls;
@@ -39,10 +39,9 @@ const RightsClearing = (props: Pick<RightsHoldersProps, 'controls'>) => {
         {text('navigator.flatctrls.clear')}
       </LookButton>
       <Show when={isAsking()}>
-        <ConfirmationCard
-          question={text('navigator.flatctrls.removeconfirm.title')}
-          consequence={text('navigator.flatctrls.removeconfirm.info')}
-          confirmTitle={text('generic.ok')}
+        <RoomConfirmation
+          title={text('navigator.flatctrls.removeconfirm.title')}
+          text={text('navigator.flatctrls.removeconfirm.info')}
           onConfirm={props.controls.commands.removeAllRights}
           onClose={() => setIsAsking(false)}
         />

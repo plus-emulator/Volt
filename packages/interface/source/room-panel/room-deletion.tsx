@@ -1,12 +1,12 @@
 import { Portal } from '@solidjs/web';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './general-page.module.css';
+import { RoomConfirmation } from './room-confirmation.tsx';
 
 export interface RoomDeletionProps {
   readonly isInside: boolean;
@@ -32,10 +32,9 @@ export const RoomDeletion = (props: RoomDeletionProps) => {
     <Show
       when={findRefusal()}
       fallback={
-        <ConfirmationCard
-          question={text('navigator.roomsettings')}
-          consequence={text('navigator.roomsettings.deleteroom.confirm.message')}
-          confirmTitle={text('generic.ok')}
+        <RoomConfirmation
+          title={text('navigator.roomsettings')}
+          text={text('navigator.roomsettings.deleteroom.confirm.message')}
           onConfirm={props.onDelete}
           onClose={stopAsking}
         />
