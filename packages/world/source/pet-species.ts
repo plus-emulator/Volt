@@ -4,6 +4,10 @@ export type PetSpecies = 'horse' | 'plant' | 'other';
 
 const HORSE_TYPE = 15;
 const PLANT_TYPE = 16;
+const GROOMED_HAIR = '2 -1 1 3 -1 1';
+
+export const groomHorse = (paletteNumber: number, customParts = GROOMED_HAIR): string =>
+  `${HORSE_TYPE} ${paletteNumber} FFFFFF 2 ${customParts}`;
 
 export const findPetSpecies = ({ figure }: Pick<Avatar, 'figure'>): PetSpecies => {
   const typeId = Number.parseInt(figure, 10);

@@ -18,6 +18,7 @@ import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
 import { followShapes } from './group-by-shape.ts';
 import { ShapeColors } from './shape-colors.tsx';
+import { TREATMENT_LAYOUT, TreatedHorse } from './treated-horse.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
 const BADGE_LAYOUT = 'badge_display';
@@ -34,12 +35,21 @@ interface OfferBrowserProps {
 
 const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueControls, 'links' | 'locateImage'>) => (
   <div class={styles['teaser']}>
-    <Show when={props.page.images[1]}>
-      {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
+    <Show
+      when={props.page.layout === TREATMENT_LAYOUT}
+      fallback={
+        <>
+          <Show when={props.page.images[1]}>
+            {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
+          </Show>
+          <p>
+            <PageText markup={props.page.texts[1]} links={props.links} />
+          </p>
+        </>
+      }
+    >
+      <TreatedHorse />
     </Show>
-    <p>
-      <PageText markup={props.page.texts[1]} links={props.links} />
-    </p>
   </div>
 );
 
@@ -113,6 +123,7 @@ const StagedOffer = (props: StagedOfferProps) => (
         controls={props.controls}
         groupLook={props.groupChoice?.group()}
         songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
+        isWorn={props.page.layout === TREATMENT_LAYOUT}
         price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
       />
     )}

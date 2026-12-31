@@ -1,9 +1,10 @@
-import type { CatalogueOffer } from '@volt/world';
+import { type CatalogueOffer, findPetSpecies } from '@volt/world';
 import { useContext } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { type Painters, PainterProvider } from '../painters.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
+import { hasDyes } from './pet-colors.ts';
 import styles from './pet-order.module.css';
 
 interface PetStageProps {
@@ -13,14 +14,14 @@ interface PetStageProps {
   readonly controls: CatalogueControls;
 }
 
-const HORSE = '15 ';
-const HORSE_DIRECTION = 2;
-const PET_DIRECTION = 3;
+const FRONT_DIRECTION = 2;
+const CORNER_DIRECTION = 3;
 
-const isHorse = (figure: string): boolean => figure.startsWith(HORSE);
+const isHorse = (figure: string): boolean => findPetSpecies({ figure }) === 'horse';
+const isFacingFront = (figure: string): boolean => isHorse(figure) || hasDyes(Number.parseInt(figure, 10));
 
 export const paintOfferedPet = (loadFigureImage: Painters['loadFigureImage'], figure: string) =>
-  loadFigureImage({ kind: 'pet', figure }, isHorse(figure) ? HORSE_DIRECTION : PET_DIRECTION);
+  loadFigureImage({ kind: 'pet', figure }, isFacingFront(figure) ? FRONT_DIRECTION : CORNER_DIRECTION);
 
 export const PetStage = (props: PetStageProps) => {
   const { loadFigureImage } = useContext(PainterProvider);

@@ -10,6 +10,7 @@ import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { locateMessageImage } from './locate-message-image.ts';
@@ -41,6 +42,11 @@ export interface ControlSources {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
+const createLazyHorsePainter = (art: RoomArt, artSources: ArtSources) => {
+  const loadPainter = keepLoaded(async () => (await import('./treated-horse.ts')).createHorsePainter(art, artSources));
+  return async (treatmentTypeId: number | undefined) => (await loadPainter())(treatmentTypeId);
+};
+
 const createHotelFileControls = (
   { art, artSources, session, settings, stage, world }: ControlSources,
   { loadRewardDescriber }: Pick<HotelControls['progress'], 'loadRewardDescriber'>,
@@ -71,6 +77,7 @@ const createHotelFileControls = (
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),
+    loadTreatedHorse: createLazyHorsePainter(art, artSources),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     loadHabbiconImage: async (habbiconId, isPlain = false) => {
       const picture = await artSources.habbicons.loadPicture(habbiconId, isPlain);

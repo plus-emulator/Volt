@@ -18,12 +18,14 @@ import { BotPicture } from './bot-picture.tsx';
 import { findLimitedEdition, LimitedSupply } from './limited-supply.tsx';
 import { OfferFacts } from './offer-facts.tsx';
 import styles from './offer-preview.module.css';
+import { TreatedHorse } from './treated-horse.tsx';
 
 interface OfferPreviewProps {
   readonly offer: CatalogueOffer;
   readonly groupLook?: GroupLook | undefined;
   readonly description: OfferDescription;
   readonly contents?: SolidElement;
+  readonly isWorn?: boolean;
   readonly songKey?: string | undefined;
   readonly price?: Price | undefined;
   readonly controls: CatalogueControls;
@@ -36,19 +38,23 @@ const findStagedProduct = (offer: CatalogueOffer): CatalogueProduct | undefined 
   return product && STAGED_KINDS.has(product.kind) ? product : undefined;
 };
 
-const OfferPicture = (props: Pick<OfferPreviewProps, 'offer' | 'description'>) => (
+const OfferPicture = (props: Pick<OfferPreviewProps, 'offer' | 'description' | 'isWorn'>) => (
   <span class={styles['picture']}>
-    <BotPicture offer={props.offer} view="whole" fallback={<img src={props.description.iconUrl} alt="" />} />
+    <Show
+      when={props.isWorn}
+      fallback={
+        <BotPicture offer={props.offer} view="whole" fallback={<img src={props.description.iconUrl} alt="" />} />
+      }
+    >
+      <TreatedHorse offer={props.offer} />
+    </Show>
   </span>
 );
 
 const OfferStage = (props: OfferPreviewProps) => {
-  const stagedProduct = createMemo(() => findStagedProduct(props.offer));
+  const stagedProduct = createMemo(() => (props.isWorn ? undefined : findStagedProduct(props.offer)));
   return (
-    <Show
-      when={stagedProduct()}
-      fallback={props.contents || <OfferPicture offer={props.offer} description={props.description} />}
-    >
+    <Show when={stagedProduct()} fallback={props.contents || <OfferPicture {...props} />}>
       {(product) => (
         <ProductStage
           canTurn
@@ -86,7 +92,8 @@ export const OfferPreview = (props: OfferPreviewProps) => {
     <section
       class={styles['preview']}
       data-bundle={props.contents ? '' : undefined}
-      data-unstaged={findStagedProduct(props.offer) ? undefined : ''}
+      data-unstaged={findStagedProduct(props.offer) && !props.isWorn ? undefined : ''}
+      data-worn={props.isWorn ? '' : undefined}
       data-limited={findLimitedEdition(props.offer) ? '' : undefined}
       aria-label={props.description.title}
     >

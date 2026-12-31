@@ -31,6 +31,7 @@ export interface Painters {
   readonly loadFigureImage: (avatar: Likeness, direction?: number) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
   readonly loadBreedColors: (typeId: number) => Promise<ReadonlyMap<number, BreedColors>>;
+  readonly loadTreatedHorse: (treatmentTypeId: number | undefined) => Promise<ImageData | undefined>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
   readonly loadHabbiconImage: (habbiconId: number, isPlain?: boolean) => Promise<ImageData | undefined>;
   readonly loadHabbiconSetImage: (setId: number) => Promise<ImageData | undefined>;

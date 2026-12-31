@@ -28,6 +28,7 @@ import { packPetTitles } from './pack-pet-titles.ts';
 import { packProductTitles } from './pack-product-titles.ts';
 import { packEffectNames, packPetNames } from './pack-art-names.ts';
 import { packProgressTexts, packQuestTexts } from './pack-progress-texts.ts';
+import { packTreatments } from './pack-treatments.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
 import { loadJson } from './read-json.ts';
 
@@ -75,6 +76,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'furniture-titles.txt'), packFurnitureTitles(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-descriptions.txt'), packFurnitureDescriptions(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-garments.txt'), packFurnitureGarments(furnitureCatalogue, figureCatalogue)),
+  writeFile(join(outputFolder, 'furniture-treatments.txt'), packTreatments(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-traits.txt'), packFurnitureTraits(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-classes.txt'), packFurnitureClasses(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-class-titles.txt'), packFurnitureClassTitles(hotelTexts)),

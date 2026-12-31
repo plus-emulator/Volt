@@ -1,4 +1,4 @@
-import type { Breed, CatalogueOffer, CataloguePage } from '@volt/world';
+import { type Breed, type CatalogueOffer, type CataloguePage, findPetSpecies, groomHorse } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
@@ -71,7 +71,10 @@ const BreedOrder = (props: BreedOrderProps) => {
   const [color, setColor] = createSignal(() => listPetColors(typeId())[0]?.hexCode ?? WHITE);
   const isDyed = () => hasDyes(typeId());
   const breedName = () => petNames().nameBreed(typeId(), breed().breedNumber);
-  const figure = () => `${typeId()} ${breed().paletteNumber} ${color()}`;
+  const figure = () => {
+    const plainFigure = `${typeId()} ${breed().paletteNumber} ${color()}`;
+    return findPetSpecies({ figure: plainFigure }) === 'horse' ? groomHorse(breed().paletteNumber) : plainFigure;
+  };
   const chooseBreed = (paletteNumber: number): void => {
     setBreed((current) => props.breeds.find((entry) => entry.paletteNumber === paletteNumber) ?? current);
   };
