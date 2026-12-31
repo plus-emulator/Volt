@@ -130,9 +130,9 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
         tab === 'effects' ? openPanel('effects') : openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
     openView: ([view]) => (view === 'calendar' ? () => openPanel('calendar') : undefined),
     questengine:
-      ([section]) =>
+      ([section, category]) =>
       () =>
-        openPanel(section === 'achievements' ? section : 'quests'),
+        section === 'achievements' ? openPanel(section, category) : openPanel('quests'),
     quests: openProgress('quests'),
     reward_track: readTrackLink(openPanel),
     talent: openProgress('talents'),

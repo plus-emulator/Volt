@@ -84,18 +84,18 @@ export const AchievementSection = (props: SectionProps) => {
   const { commands, loadDescriber, progress } = props.controls;
   const achievements = followSource(progress, (source) => source.achievements);
   const score = followSource(progress, (source) => source.achievementScore);
-  const [chosenCategory, setChosenCategory] = createSignal<string>();
+  const [chosenCategory, setChosenCategory] = createSignal(() => props.section);
   const describer = createMemo(() => loadDescriber());
   const grouped = createMemo(() => groupByCategory([...(achievements()?.values() ?? [])]));
   const text = useWindowTexts();
-  const chosenEntries = () => grouped().find(([category]) => category === chosenCategory())?.[1] ?? [];
+  const chosen = createMemo(() => grouped().find(([category]) => category === chosenCategory()));
   onSettled(commands.requestAchievements);
   return (
     <SectionWindow title={text('inventory.achievements')} rules={ACHIEVEMENT_RULES} onClose={props.onClose}>
       <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
         <div class={styles['achievements']}>
           <Show
-            when={chosenCategory()}
+            when={chosen()}
             fallback={
               <CategoryGrid
                 grouped={grouped()}
@@ -106,12 +106,12 @@ export const AchievementSection = (props: SectionProps) => {
               />
             }
           >
-            {(category) => (
+            {(group) => (
               <CategoryAchievements
-                title={describer()(`quests.${category()}`).title}
-                achievements={chosenEntries()}
-                reachedCount={countReached(chosenEntries())}
-                levelCount={countLevels(chosenEntries())}
+                title={describer()(`quests.${group()[0]}`).title}
+                achievements={group()[1]}
+                reachedCount={countReached(group()[1])}
+                levelCount={countLevels(group()[1])}
                 controls={props.controls}
                 onBack={() => setChosenCategory()}
               />

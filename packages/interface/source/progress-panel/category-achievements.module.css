@@ -6,7 +6,7 @@
     block-size: 4.6875rem;
     margin-inline: 0.0625rem;
     border-block-end: 0.0625rem solid var(--color-field-border);
-    background: var(--color-notes-panel);
+    background: var(--color-group-header);
     color: var(--color-text-on-backdrop);
   }
 
@@ -47,19 +47,16 @@
 
   .picture {
     position: absolute;
-    inset: 0.1875rem auto auto 18.5rem;
+    inset: 0.1875rem 0 auto auto;
     inline-size: 5.25rem;
     block-size: 4.5rem;
     object-fit: none;
   }
 
   .badges {
-    flex: 1;
-    inline-size: 24.3125rem;
-    max-inline-size: 100%;
+    flex: 1 1 15rem;
     min-block-size: 0;
-    max-block-size: 15.3125rem;
-    margin-inline-start: 0.625rem;
+    max-block-size: 15rem;
   }
 
   .cell {
