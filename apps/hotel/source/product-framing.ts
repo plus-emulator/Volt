@@ -56,10 +56,9 @@ const findDrop = (spare: number, isAvatar: boolean): number => {
 const frameProduct = (canvas: RoomCanvas, roomCenter: Point, bounds: ProductBounds): void => {
   const width = bounds.right - bounds.left;
   const height = bounds.bottom - bounds.top;
-  const { zoom } = canvas;
-  const isTooLarge =
-    width > canvas.element.width * zoom * ALLOWED_CUT || height > canvas.element.height * zoom * ALLOWED_CUT;
-  canvas.zoomTo(isTooLarge ? SMALL_ZOOM : 1);
+  canvas.zoomTo(1);
+  const isTooLarge = width > canvas.element.width * ALLOWED_CUT || height > canvas.element.height * ALLOWED_CUT;
+  if (isTooLarge) canvas.zoomTo(SMALL_ZOOM);
   const pixelSize = canvas.pixelSize();
   const shownHeight = canvas.element.clientHeight / pixelSize;
   const spare = ((shownHeight - height) / 2) * pixelSize;
