@@ -65,7 +65,12 @@ export const MANNEQUIN_ART: PanelArt = {
 export const OPENED_GIFT_ART: PanelArt = {
   fileName: 'opened-gift.css',
   bundle: 'habbo-room-ui-com.hab',
-  icons: [{ name: 'gift-star', sheet: 'gift_icon_background' }],
+  icons: [
+    { name: 'gift-star', sheet: 'gift_icon_background' },
+    { name: 'gift-floor', sheet: 'packagecard_icon_floor' },
+    { name: 'gift-landscape', sheet: 'packagecard_icon_landscape' },
+    { name: 'gift-wallpaper', sheet: 'packagecard_icon_wallpaper' },
+  ],
 };
 
 export const RECOLOR_ART: PanelArt = {

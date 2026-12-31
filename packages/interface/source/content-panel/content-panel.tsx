@@ -12,7 +12,7 @@ import { type ContentPanelProps, LoadedContent } from './loaded-content.tsx';
 
 export const ContentPanel = (props: ContentPanelProps) => {
   loadPanelArt('furniture');
-  const { building, contents, room } = props.controls;
+  const { contents, room } = props.controls;
   const find = createContentFinder(() => props.content);
   return (
     <>
@@ -20,9 +20,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
         <Match when={find('note')}>
           {(note) => <NotePanel note={note()} canWrite={props.canBuild} room={room} controls={contents} />}
         </Match>
-        <Match when={find('trophy')}>
-          {(trophy) => <TrophyPanel trophy={trophy()} building={building} controls={contents} />}
-        </Match>
+        <Match when={find('trophy')}>{(trophy) => <TrophyPanel trophy={trophy()} controls={contents} />}</Match>
         <Match when={find('moodLight')}>
           {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
         </Match>

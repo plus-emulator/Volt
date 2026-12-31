@@ -28,9 +28,11 @@
 
   .prize {
     grid-area: 2 / 1;
+    inline-size: 2.4375rem;
+    block-size: 2.4375rem;
     place-self: center;
-    max-inline-size: 100%;
-    max-block-size: 100%;
+    object-fit: none;
+    object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
   }
 
   .message {
