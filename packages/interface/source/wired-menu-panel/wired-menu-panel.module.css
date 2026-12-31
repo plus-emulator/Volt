@@ -30,7 +30,7 @@
     flex: none;
     box-sizing: border-box;
     block-size: 3.125rem;
-    margin: 0;
+    margin: 0 0.0625rem;
     padding-block-start: 0.8125rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
@@ -38,7 +38,6 @@
     font-size: var(--font-size-title);
     line-height: 1.3125rem;
     text-align: center;
-    overflow: hidden;
 
     &::before {
       position: absolute;
