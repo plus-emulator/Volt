@@ -9,6 +9,7 @@ import { MaterialGrid } from './material-grid.tsx';
 interface MixtureProps {
   readonly workbench: WorkbenchContent;
   readonly mixture: readonly { readonly id: number; readonly material: Material }[];
+  readonly hasLostIngredient: boolean;
   readonly isOwn: boolean;
   readonly controls: WorkbenchControls;
   readonly preparation: Preparation;
@@ -33,7 +34,7 @@ const captionCraft = (readText: TextReader, isOwn: boolean, isComplete: boolean)
 
 export const Mixture = (props: MixtureProps) => {
   const readText = useWindowTexts();
-  const isComplete = () => props.workbench.mixture?.isComplete ?? false;
+  const isComplete = () => !props.hasLostIngredient && (props.workbench.mixture?.isComplete ?? false);
   const start = (): void => {
     const { furnitureId } = props.workbench;
     const ingredientIds = props.mixture.map(({ id }) => id);
@@ -46,7 +47,11 @@ export const Mixture = (props: MixtureProps) => {
         materials={props.mixture.map(({ material }) => material)}
         onSelect={props.onRemove}
       />
-      <p>{describeMixture(readText, props.workbench.mixture)}</p>
+      <p>
+        {props.hasLostIngredient
+          ? readText('crafting.status.recipe.incomplete')
+          : describeMixture(readText, props.workbench.mixture)}
+      </p>
       <CraftButton
         title={captionCraft(readText, props.isOwn, isComplete())}
         workbench={props.workbench}

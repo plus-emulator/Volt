@@ -14,6 +14,7 @@ interface Workshop {
   readonly recipes: Accessor<readonly ShownMaterial[]>;
   readonly stock: Accessor<readonly ShownMaterial[]>;
   readonly mixture: Accessor<readonly { readonly id: number; readonly material: Material }[]>;
+  readonly hasLostIngredient: Accessor<boolean>;
   readonly openRecipe: (position: number) => void;
   readonly addIngredient: (position: number) => void;
   readonly removeIngredient: (position: number) => void;
@@ -36,7 +37,8 @@ const createMixture = (materials: Accessor<readonly Material[]>) => {
       return { ...material, ownedIds, note: String(ownedIds.length) };
     });
   });
-  return { mixture, setChosenIds, stock };
+  const hasLostIngredient = () => mixture().length < chosenIds().length;
+  return { hasLostIngredient, mixture, setChosenIds, stock };
 };
 
 export const createWorkshop = (
@@ -48,7 +50,7 @@ export const createWorkshop = (
   const findMaterial = followStock(controls);
   const [recipeCode, setRecipeCode] = createSignal('');
   const materials = createMemo(() => workbench().ingredients.map(findMaterial()));
-  const { mixture, setChosenIds, stock } = createMixture(materials);
+  const { hasLostIngredient, mixture, setChosenIds, stock } = createMixture(materials);
   const mix = (furnitureIds: readonly number[]): void => {
     if (!canChange()) return;
     setRecipeCode('');
@@ -66,6 +68,7 @@ export const createWorkshop = (
       })),
     stock,
     mixture,
+    hasLostIngredient,
     openRecipe: (position) => {
       const code = workbench().craftables?.[position]?.recipeCode;
       if (!code || !canChange()) return;

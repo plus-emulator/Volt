@@ -70,6 +70,7 @@ const Workbench = (props: WorkbenchPanelProps) => {
             <Mixture
               workbench={props.workbench}
               mixture={mixture()}
+              hasLostIngredient={workshop.hasLostIngredient()}
               isOwn={isOwn()}
               controls={contents.workbench}
               preparation={preparation}
