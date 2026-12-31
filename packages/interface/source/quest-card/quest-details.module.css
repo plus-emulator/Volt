@@ -1,7 +1,8 @@
 @layer components {
   .hint {
+    block-size: calc-size(auto, round(size, 1px));
     margin: 0 0 0.5625rem;
-    line-height: 0.875rem;
+    line-height: 0.84rem;
   }
 
   .link {
