@@ -1,6 +1,6 @@
 import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
 import type { CatalogueOffer, CatalogueProduct } from '@volt/world';
-import { keepImagePath } from './image-names.ts';
+import { keepImageName, keepImagePath } from './image-names.ts';
 
 const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
   ['s', 'floor'],
@@ -15,7 +15,8 @@ const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
 const readProducts = (entries: readonly ProductEntry[]): readonly CatalogueProduct[] =>
   entries.flatMap((entry) => {
     const kind = PRODUCT_KINDS.get(entry.kind);
-    return kind ? [{ ...entry, kind }] : [];
+    if (!kind) return [];
+    return [{ ...entry, kind, variant: kind === 'badge' ? keepImageName(entry.variant) : entry.variant }];
   });
 
 export const readCatalogueOffer = (entry: OfferEntry): CatalogueOffer => ({

@@ -17,7 +17,7 @@ const PATTERN_IMAGES: Readonly<Record<string, (variant: string) => string>> = {
   landscape: (variant) => `catalogue/th_landscape_${variant.replace('.', '_')}_001.png`,
 };
 const PRODUCT_IMAGES: Readonly<Partial<Record<CatalogueProduct['kind'], (product: CatalogueProduct) => string>>> = {
-  badge: ({ variant }) => `album1584/${variant}.gif`,
+  badge: ({ variant }) => variant && `album1584/${variant}.gif`,
   effect: ({ typeId }) => `effects/fx_icon_${typeId}.png`,
 };
 
