@@ -19,6 +19,7 @@ interface ProgressCommands {
   readonly startQuest: (questId: number) => void;
   readonly startNextQuest: () => void;
   readonly cancelQuest: (questId: number) => void;
+  readonly requestDailyTasks: () => void;
   readonly claimDailyTask: (taskId: number) => void;
   readonly claimTrackReward: (trackId: string, rewardId: string) => void;
   readonly buyPremium: (trackId: string) => void;

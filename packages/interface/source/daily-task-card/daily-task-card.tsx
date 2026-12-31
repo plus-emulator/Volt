@@ -1,5 +1,5 @@
 import type { DailyTask, Reward } from '@volt/world';
-import { createMemo, For, Match, Show, Switch } from 'solid-js';
+import { createMemo, For, Show } from 'solid-js';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import type { RewardDescriber } from '../load-reward-describer.ts';
@@ -15,7 +15,6 @@ interface DailyTaskCardProps {
   readonly title: string;
   readonly text: string;
   readonly hint: string;
-  readonly note: string | undefined;
   readonly controls: Pick<ProgressControls, 'loadRewardDescriber'>;
   readonly onClaim: () => void;
 }
@@ -24,6 +23,8 @@ const findLook = ({ isBonus, rewardStatus }: DailyTask): string => {
   if (isBonus) return 'bonus';
   return rewardStatus === 'ahead' ? 'ahead' : 'done';
 };
+
+const countPercent = ({ progress, goal }: DailyTask): number => Math.floor((100 * progress) / Math.max(1, goal));
 
 const countReward = (reward: Reward): number => ('amount' in reward ? reward.amount : 1);
 
@@ -60,34 +61,31 @@ export const DailyTaskCard = (props: DailyTaskCardProps) => {
         </Show>
       </h3>
       <img class={styles['picture']} src={props.iconUrl} alt="" loading="lazy" decoding="async" />
-      <p class={styles['text']}>
-        {props.text}
-        <Show when={props.note}>{(note) => <span class={styles['note']}>{note()}</span>}</Show>
-      </p>
-      <Show when={props.task.rewardStatus === 'claimed'}>
+      <p class={styles['text']}>{props.text}</p>
+      <Show when={props.task.rewardStatus !== 'ahead'}>
         <strong class={styles['complete']}>{text('dailytasks.task.complete')}</strong>
       </Show>
       <div class={styles['reward']}>
         <h4 class={styles['heading']}>{text('dailytasks.reward')}</h4>
         <TaskPrizes rewards={props.task.rewards} describe={describe()} />
-        <Switch>
-          <Match when={props.task.rewardStatus === 'ready'}>
+        <Show
+          when={props.task.rewardStatus === 'ahead'}
+          fallback={
             <PushButton
               isMainAction
-              isDisabled={claim.stage() === 'waiting'}
+              isDisabled={props.task.rewardStatus === 'claimed' || claim.stage() === 'waiting'}
               onPress={() => claim.send(() => props.onClaim())}
             >
-              {text('dailytasks.claim')}
+              {text(props.task.rewardStatus === 'claimed' ? 'dailytasks.claimed' : 'dailytasks.claim')}
             </PushButton>
-          </Match>
-          <Match when={props.task.rewardStatus === 'ahead'}>
-            <ProgressBar
-              text={`${props.task.progress}/${props.task.goal}`}
-              progress={props.task.progress}
-              goal={props.task.goal}
-            />
-          </Match>
-        </Switch>
+          }
+        >
+          <ProgressBar
+            text={text('quests.tracker.progress', { progress: countPercent(props.task) })}
+            progress={props.task.progress}
+            goal={props.task.goal}
+          />
+        </Show>
       </div>
     </article>
   );

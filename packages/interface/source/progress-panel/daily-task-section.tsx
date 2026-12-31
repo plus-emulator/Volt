@@ -1,47 +1,70 @@
 import type { DailyTask } from '@volt/world';
-import { createMemo, For } from 'solid-js';
-import { DailyTaskCard } from '../daily-task-card/daily-task-card.tsx';
+import { createEffect, createMemo, createSignal, Show } from 'solid-js';
+import { createClock } from '../create-clock.ts';
 import { followSource } from '../follow-source.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { measureAge } from '../measure-age.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './progress-panel.module.css';
+import { ClubNote } from './club-note.tsx';
+import { DailyTaskList } from './daily-task-list.tsx';
+import styles from './daily-task-section.module.css';
 import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';
-import type { WindowRules } from '../panel/window-rules.ts';
+import { UnclaimedTasks } from './unclaimed-tasks.tsx';
 
-const DAILY_TASK_RULES: WindowRules = { size: [428, 'auto'], place: ['center', 20] };
+const NARROW_RULES: WindowRules = { size: [428, 'auto'], place: ['center', 20], margins: [38, 13, 5] };
+const WIDE_RULES: WindowRules = { ...NARROW_RULES, size: [452, 'auto'] };
+const MOST_VISIBLE_TASKS = 4;
+const FEWEST_UNITS = 3;
 
-const describeDay = ({ endsAt, isBonus }: DailyTask): string | undefined => {
-  if (endsAt === undefined) return 'From an earlier day';
-  return isBonus ? 'Bonus task' : undefined;
-};
+const putBonusLast = (tasks: readonly DailyTask[]): readonly DailyTask[] =>
+  tasks.toSorted((left, right) => Number(left.isBonus) - Number(right.isBonus));
 
 export const DailyTaskSection = (props: SectionProps) => {
-  const { commands, loadDescriber, locateImage, player, progress } = props.controls;
-  const isClubMember = followSource(player, (source) => source.isClubMember);
+  const { commands, player, progress } = props.controls;
   const tasks = followSource(progress, ({ dailyTasks }) => dailyTasks);
-  const describer = createMemo(() => loadDescriber());
   const text = useWindowTexts();
-  const listed = () => [...tasks().values()];
-  const describe = ({ code }: DailyTask) => describer()(`dailytask.${code}`);
+  const now = createClock(MILLISECONDS_PER_SECOND);
+  const [isShowingUnclaimed, setIsShowingUnclaimed] = createSignal(false);
+  const current = createMemo(() => putBonusLast([...tasks().values()].filter(({ endsAt }) => endsAt !== undefined)));
+  const unclaimed = createMemo(() => [...tasks().values()].filter(({ endsAt }) => endsAt === undefined));
+  const refreshesAt = createMemo(() => Math.max(0, ...current().map(({ endsAt = 0 }) => endsAt)));
+  const describeTitle = (): string => {
+    const secondsLeft = (refreshesAt() - now()) / MILLISECONDS_PER_SECOND;
+    if (secondsLeft <= 0) return text('dailytasks.title');
+    const { amount, unit } = measureAge(secondsLeft, FEWEST_UNITS);
+    const time = text(`friendlytime.${unit}`, { amount });
+    return `${text('dailytasks.title')} - ${text('dailytasks.refreshes', { time })}`;
+  };
+  createEffect(
+    () => refreshesAt() < now(),
+    (isOutdated) => {
+      if (isOutdated) commands.requestDailyTasks();
+    },
+  );
   return (
-    <SectionWindow title={text('dailytasks.title')} rules={DAILY_TASK_RULES} onClose={props.onClose}>
-      <div class={styles['rows']}>
-        <For each={listed()} keyed={({ id }) => id} fallback={<p>{text('dailytasks.no_tasks')}</p>}>
-          {(task) => (
-            <DailyTaskCard
-              task={task()}
-              iconUrl={locateImage(`dailytasks/${task().code}${task().imageVersion}.png`)}
-              title={describe(task()).title}
-              text={describe(task()).text}
-              hint={describe(task()).hint}
-              note={describeDay(task())}
-              controls={props.controls}
-              onClaim={() => commands.claimDailyTask(task().id)}
-            />
-          )}
-        </For>
+    <SectionWindow
+      title={describeTitle()}
+      rules={current().length > MOST_VISIBLE_TASKS ? WIDE_RULES : NARROW_RULES}
+      onClose={props.onClose}
+    >
+      <Show when={unclaimed().length > 0}>
+        <div class={styles['unclaimed']} title={text('dailytasks.unclaimed.tooltip')}>
+          <PushButton onPress={() => setIsShowingUnclaimed(true)}>{text('dailytasks.unclaimed')}</PushButton>
+        </div>
+      </Show>
+      <div class={styles['tasks']}>
+        <DailyTaskList tasks={current()} controls={props.controls} />
       </div>
-      <p class={styles['hint']}>{text(isClubMember() ? 'hc.has.double_duckets.info' : 'hc.get.double_duckets.info')}</p>
+      <div class={styles['note']}>
+        <ClubNote player={player} links={props.links} />
+      </div>
+      <LoadedPanel when={isShowingUnclaimed()}>
+        <UnclaimedTasks tasks={unclaimed()} controls={props.controls} onClose={() => setIsShowingUnclaimed(false)} />
+      </LoadedPanel>
     </SectionWindow>
   );
 };

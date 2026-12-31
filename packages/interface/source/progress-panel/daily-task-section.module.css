@@ -1,0 +1,23 @@
+@layer components {
+  .unclaimed {
+    flex: none;
+    display: grid;
+    justify-content: end;
+    margin: 0 0.1875rem 0.3125rem;
+
+    & button {
+      block-size: max(1.875rem, var(--size-control));
+    }
+  }
+
+  .tasks {
+    min-block-size: 0;
+    max-block-size: 31.25rem;
+    overflow-y: auto;
+  }
+
+  .note {
+    flex: none;
+    padding: 0.3125rem 0.1875rem 0 0;
+  }
+}

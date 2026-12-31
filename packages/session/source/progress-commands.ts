@@ -9,6 +9,7 @@ import {
   encodeOpenCalendarDoorAsStaff,
   encodeRequestAchievements,
   encodeRequestBadgeRanking,
+  encodeRequestDailyTasks,
   encodeRequestQuests,
   encodeRequestTalentTrack,
   encodeStartNextQuest,
@@ -52,6 +53,10 @@ export class ProgressCommands {
 
   readonly cancelQuest = (questId: number): void => {
     this.#send(encodeCancelQuest({ questId }));
+  };
+
+  readonly requestDailyTasks = (): void => {
+    this.#send(encodeRequestDailyTasks());
   };
 
   readonly claimDailyTask = (taskId: number): void => {

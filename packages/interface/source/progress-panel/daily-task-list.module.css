@@ -1,0 +1,14 @@
+@layer components {
+  .list {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .empty {
+    display: grid;
+    place-items: center;
+    block-size: 7.4375rem;
+    font-size: 0.75rem;
+  }
+}

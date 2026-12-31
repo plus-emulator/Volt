@@ -970,6 +970,8 @@ export const encodeStartQuest = (packet: { readonly questId: number }): Uint8Arr
 export const encodeCancelQuest = (packet: { readonly questId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(454).writeInteger(packet.questId).finish();
 
+export const encodeRequestDailyTasks = (): Uint8Array<ArrayBuffer> => new PacketWriter(4100).finish();
+
 export const encodeClaimDailyTask = (packet: { readonly taskId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(4101).writeInteger(packet.taskId).finish();
 

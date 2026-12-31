@@ -4524,6 +4524,7 @@
     "startNextQuest",
     "startQuest",
     "cancelQuest",
+    "requestDailyTasks",
     "claimDailyTask",
     "claimTrackReward",
     "buyPremium",
@@ -6195,6 +6196,10 @@
       "fields": {
         "questId": "integer"
       }
+    },
+    "requestDailyTasks": {
+      "header": 4100,
+      "fields": {}
     },
     "claimDailyTask": {
       "header": 4101,
