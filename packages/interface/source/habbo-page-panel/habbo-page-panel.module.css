@@ -4,8 +4,9 @@
     inline-size: 26.125rem;
     max-inline-size: 100%;
     max-block-size: 30rem;
-    margin: 0;
-    padding: 0.5rem 0.75rem 0.75rem;
+    margin: 0.4375rem 0.1875rem 1.5rem 0.25rem;
+    padding: 0.125rem 0.625rem 0.25rem 0.3125rem;
+    background: linear-gradient(var(--color-field-hovered) 0 0) 0 0 / calc(100% - 0.25rem) no-repeat;
     overflow-y: auto;
     white-space: pre-line;
     overflow-wrap: anywhere;
