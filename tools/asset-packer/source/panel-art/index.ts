@@ -13,7 +13,15 @@ export { FORUMS_ART } from './forums.ts';
 export { FRIEND_REQUEST_ART } from './friend-request.ts';
 export { FRIENDS_ART } from './friends.ts';
 export { FURNITURE_WARNINGS_ART } from './furniture-warnings.ts';
-export { FURNITURE_ART, HIGH_SCORE_ART, MANNEQUIN_ART, NOTES_ART, OPENED_GIFT_ART, RECOLOR_ART } from './furniture.ts';
+export {
+  FURNITURE_ART,
+  FURNITURE_CARD_ART,
+  HIGH_SCORE_ART,
+  MANNEQUIN_ART,
+  NOTES_ART,
+  OPENED_GIFT_ART,
+  RECOLOR_ART,
+} from './furniture.ts';
 export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
 export { HELP_ART } from './help.ts';
 export { HELP_BUBBLE_ART } from './help-bubble.ts';

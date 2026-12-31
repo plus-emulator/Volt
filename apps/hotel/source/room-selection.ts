@@ -8,6 +8,7 @@ import {
   type HolderReference,
   PLAIN_FURNITURE,
   readBillboard,
+  readChestSettings,
   type Room,
   type WallFurniture,
 } from '@volt/world';
@@ -21,10 +22,17 @@ const isSameHolder = (first: HolderReference | undefined, second: HolderReferenc
 
 const describeExtras = (
   furniture: FloorFurniture | WallFurniture,
-): Pick<SelectedFurniture, 'billboard' | 'damage' | 'groupId' | 'limitedEdition' | 'seedRarity'> => {
+): Pick<SelectedFurniture, 'billboard' | 'chest' | 'damage' | 'groupId' | 'limitedEdition' | 'seedRarity'> => {
   const floorFurniture = 'damage' in furniture ? furniture : PLAIN_FURNITURE;
-  const { damage, groupLook, limitedEdition, seedRarity } = floorFurniture;
-  return { billboard: readBillboard(floorFurniture), damage, limitedEdition, groupId: groupLook?.id, seedRarity };
+  const { damage, groupLook, limitedEdition, properties, seedRarity } = floorFurniture;
+  return {
+    billboard: readBillboard(floorFurniture),
+    chest: properties.has('contents_count') ? readChestSettings(properties) : undefined,
+    damage,
+    limitedEdition,
+    groupId: groupLook?.id,
+    seedRarity,
+  };
 };
 
 export class RoomSelection implements SelectionControls {

@@ -26,6 +26,19 @@ export const FURNITURE_ART: PanelArt = {
   ],
 };
 
+export const FURNITURE_CARD_ART: PanelArt = {
+  fileName: 'furniture-card.css',
+  bundle: 'habbo-window-manager-com.hab',
+  icons: [
+    { name: 'chest-locked', sheet: 'forum_forum_locked' },
+    { name: 'limited-iron', sheet: 'unique_item_large_iron' },
+    { name: 'limited-glass', sheet: 'unique_item_large_glass_mid' },
+    { name: 'limited-glass-top', sheet: 'unique_item_large_glass_top' },
+    { name: 'limited-glass-bottom', sheet: 'unique_item_large_glass_bottom' },
+    { name: 'limited-glass-shine', sheet: 'unique_item_large_glass_shine' },
+  ],
+};
+
 const NOTE_PICTURES = ['dreams', 'juninas', 'shakesp', 'vd', 'xmas'];
 
 export const NOTES_ART: PanelArt = {

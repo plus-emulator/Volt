@@ -34,7 +34,9 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
         </PushButton>
       </Show>
       <Show when={canUse()}>
-        <PushButton onPress={() => building.use(props.furniture)}>{readText('infostand.button.use')}</PushButton>
+        <PushButton onPress={() => building.use(props.furniture)}>
+          {readText(building.isRecolorable(props.furniture) ? 'infostand.button.recolor' : 'infostand.button.use')}
+        </PushButton>
       </Show>
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
     </div>

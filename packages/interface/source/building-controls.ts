@@ -1,4 +1,11 @@
-import type { Billboard, FloorFurniture, FurnitureReference, Inventory, OwnedFurniture } from '@volt/world';
+import type {
+  Billboard,
+  ChestSettings,
+  FloorFurniture,
+  FurnitureReference,
+  Inventory,
+  OwnedFurniture,
+} from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 
@@ -56,6 +63,7 @@ export interface SelectedFurniture
   readonly groupId: number | undefined;
   readonly billboard: Billboard;
   readonly seedRarity: number | undefined;
+  readonly chest: Pick<ChestSettings, 'amount' | 'isLocked' | 'isWired' | 'name'> | undefined;
 }
 
 export interface Carrying {
@@ -87,6 +95,7 @@ export interface BuildingControls {
   readonly use: (furniture: FurnitureReference) => void;
   readonly hasPurposeForPlayer: (furniture: FurnitureReference) => boolean;
   readonly isMusicPlayer: (furniture: FurnitureReference) => boolean;
+  readonly isRecolorable: (furniture: FurnitureReference) => boolean;
   readonly isBillboard: (furniture: FurnitureReference) => boolean;
   readonly saveBillboard: (furnitureId: number, billboard: Billboard) => void;
   readonly loadShopOffer: (

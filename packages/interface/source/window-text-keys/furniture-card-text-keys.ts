@@ -1,11 +1,17 @@
 export const FURNITURE_CARD_TEXT_KEYS = [
+  'builder.catalog.title',
   'infostand.button.buy',
   'infostand.button.eject',
+  'infostand.button.recolor',
   'infostand.button.savebranding',
   'infostand.button.use',
+  'infostand.chest_contents.coin',
+  'infostand.chest_contents.furni',
   'infostand.crackable_furni.hits_remaining',
   'infostand.group.link.tooltip',
   'infostand.jukebox.text.not.playing',
+  'infostand.profile.link.tooltip',
   'soundmachine.notification.playing',
+  'temp.catalog.title',
   'tooltip.groupinfo',
 ] as const;

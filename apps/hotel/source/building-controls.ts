@@ -55,6 +55,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     use: ({ id, kind }) => user.use({ id, kind, layerTag: '' }),
     hasPurposeForPlayer: (furniture) => user.hasPurposeForPlayer(furniture),
     isMusicPlayer: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'musicPlayer',
+    isRecolorable: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'recolorable',
     isBillboard: (furniture) => {
       const art = sources.scene.findFurnitureArt(furniture);
       return art !== undefined && isBillboard(art);
