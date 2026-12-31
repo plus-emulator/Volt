@@ -38,6 +38,7 @@ const placeOnFloor = ({ typeId, variant }: StagedProduct, groupLook: GroupLook |
   typeId,
   state: variant,
   properties: readColorVariant(variant),
+  texts: ['', variant],
   rotation: FRONT_ROTATION,
   position: CENTER,
   groupLook,

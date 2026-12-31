@@ -16,12 +16,14 @@ interface PurchaseBarProps {
   readonly offer: CatalogueOffer;
   readonly controls: CatalogueControls;
   readonly groupChoice?: GroupChoice | undefined;
+  readonly badgeCode?: string | undefined;
 }
 
-const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice'>) => {
+const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice' | 'badgeCode'>) => {
   const [typedRequest, setTypedRequest] = createSignal('');
-  const request = () => (props.groupChoice ? String(props.groupChoice.group()?.id ?? '') : typedRequest());
-  const isRequestNeeded = () => hasRequestField(props.page.layout) || props.groupChoice !== undefined;
+  const chosenRequest = () => (props.groupChoice ? String(props.groupChoice.group()?.id ?? '') : props.badgeCode);
+  const request = () => chosenRequest() ?? typedRequest();
+  const isRequestNeeded = () => hasRequestField(props.page.layout) || chosenRequest() !== undefined;
   return { request, setTypedRequest, canStart: () => !isRequestNeeded() || request() !== '' };
 };
 

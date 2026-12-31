@@ -17,6 +17,7 @@ interface OfferFooterProps {
   readonly offer: CatalogueOffer | undefined;
   readonly controls: CatalogueControls;
   readonly groupChoice: GroupChoice | undefined;
+  readonly badgeCode?: string | undefined;
 }
 
 export const OfferFooter = (props: OfferFooterProps) => {
@@ -35,7 +36,13 @@ export const OfferFooter = (props: OfferFooterProps) => {
       </Match>
       <Match when={props.offer} keyed>
         {(offer) => (
-          <PurchaseBar page={props.page} offer={offer} controls={props.controls} groupChoice={props.groupChoice} />
+          <PurchaseBar
+            page={props.page}
+            offer={offer}
+            controls={props.controls}
+            groupChoice={props.groupChoice}
+            badgeCode={props.badgeCode}
+          />
         )}
       </Match>
       <Match when={!props.offer}>

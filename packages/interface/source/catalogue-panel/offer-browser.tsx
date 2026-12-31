@@ -5,11 +5,12 @@ import { loadPanelArt } from '../panel-art.ts';
 import { PageText } from './page-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
+import { BadgeRequest } from './badge-request.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
 import { GroupField } from './group-field.tsx';
 import { ColorRequest } from './color-request.tsx';
-import { createRecoloring } from './create-recoloring.ts';
+import { changeVariant, createRecoloring } from './create-recoloring.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
 import { OfferContents } from './offer-contents.tsx';
@@ -19,6 +20,7 @@ import { followShapes } from './group-by-shape.ts';
 import { ShapeColors } from './shape-colors.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
+const BADGE_LAYOUT = 'badge_display';
 const BARE_CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 39;
 const CELL_WIDTH = 56;
 const CELL_HEIGHT = 77;
@@ -87,29 +89,45 @@ const OfferGrid = (props: OfferGridProps) => (
   </div>
 );
 
+interface StagedOfferProps extends OfferBrowserProps {
+  readonly offer: CatalogueOffer | undefined;
+  readonly describe: OfferDescriber;
+}
+
+const StagedOffer = (props: StagedOfferProps) => (
+  <Show when={props.offer} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
+    {(shownOffer) => (
+      <OfferPreview
+        offer={shownOffer()}
+        description={props.describe(shownOffer())}
+        contents={isBundle(shownOffer()) && <OfferContents offer={shownOffer()} describe={props.describe} />}
+        controls={props.controls}
+        groupLook={props.groupChoice?.group()}
+        songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
+        price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
+      />
+    )}
+  </Show>
+);
+
+const findFirstOffer = ({ chosenOfferId, layout, offers }: CataloguePage): CatalogueOffer | undefined =>
+  offers.find(({ id }) => id === chosenOfferId) ?? (layout === BADGE_LAYOUT ? offers[0] : undefined);
+
 export const OfferBrowser = (props: OfferBrowserProps) => {
-  const [offer, setOffer] = createSignal<CatalogueOffer | undefined>(() =>
-    props.page.offers.find(({ id }) => id === props.page.chosenOfferId),
-  );
+  const hasBadgeChoice = () => props.page.layout === BADGE_LAYOUT;
+  const [offer, setOffer] = createSignal<CatalogueOffer | undefined>(() => findFirstOffer(props.page));
+  const [badgeCode, setBadgeCode] = createSignal('');
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   const shapes = followShapes(props, offer);
   const recoloring = createRecoloring(props, offer);
+  const stagedOffer = createMemo(() => {
+    const painted = recoloring.paintedOffer();
+    return painted && changeVariant(painted, badgeCode());
+  });
   loadPanelArt('shop');
   return (
     <div class={styles['browser']} data-layout={props.page.layout} data-grouped={shapes.isGrouped() ? '' : undefined}>
-      <Show when={recoloring.paintedOffer()} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
-        {(shownOffer) => (
-          <OfferPreview
-            offer={shownOffer()}
-            description={describer()(shownOffer())}
-            contents={isBundle(shownOffer()) && <OfferContents offer={shownOffer()} describe={describer()} />}
-            controls={props.controls}
-            groupLook={props.groupChoice?.group()}
-            songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
-            price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
-          />
-        )}
-      </Show>
+      <StagedOffer {...props} offer={stagedOffer()} describe={describer()} />
       <OfferGrid
         shapes={shapes}
         offer={offer()}
@@ -124,6 +142,9 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
       <Show when={shapes.isGrouped()}>
         <ShapeColors colors={shapes.shownColors()} offer={offer()} describe={describer()} onChoose={setOffer} />
       </Show>
+      <Show when={hasBadgeChoice()}>
+        <BadgeRequest controls={props.controls.badges} chosenCode={badgeCode()} onChoose={setBadgeCode} />
+      </Show>
       <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} links={props.controls.links} />}</Show>
       <Show when={!props.groupChoice || props.groupChoice.group()}>
         <OfferFooter
@@ -131,6 +152,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
           offer={recoloring.paintedOffer()}
           controls={props.controls}
           groupChoice={props.groupChoice}
+          badgeCode={hasBadgeChoice() ? badgeCode() : undefined}
         />
       </Show>
     </div>

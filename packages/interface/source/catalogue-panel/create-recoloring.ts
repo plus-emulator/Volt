@@ -16,13 +16,14 @@ export interface Recoloring {
   readonly chooseColor: (color: string) => void;
 }
 
+export const changeVariant = (offer: CatalogueOffer, variant: string): CatalogueOffer => {
+  const [product, ...otherProducts] = offer.products;
+  return variant === '' || !product ? offer : { ...offer, products: [{ ...product, variant }, ...otherProducts] };
+};
+
 export const createRecoloring = (props: RecoloredPage, offer: Accessor<CatalogueOffer | undefined>): Recoloring => {
   const [color, chooseColor] = createSignal('');
-  const paint = (plainOffer: CatalogueOffer): CatalogueOffer => {
-    const [product, ...otherProducts] = plainOffer.products;
-    if (color() === '' || !product) return plainOffer;
-    return { ...plainOffer, products: [{ ...product, variant: color() }, ...otherProducts] };
-  };
+  const paint = (plainOffer: CatalogueOffer): CatalogueOffer => changeVariant(plainOffer, color());
   return {
     product: () =>
       props.controls.warehouse && props.page.layout === RECOLOR_LAYOUT ? offer()?.products[0] : undefined,

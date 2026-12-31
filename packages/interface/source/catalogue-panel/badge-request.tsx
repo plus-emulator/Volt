@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Loading, onSettled } from 'solid-js';
+import { createEffect, createMemo, createSignal, Loading, onSettled } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
@@ -9,10 +9,12 @@ import styles from './request-field.module.css';
 
 interface BadgeRequestProps {
   readonly controls: BadgeControls;
-  readonly onChange: (badgeCode: string) => void;
+  readonly chosenCode: string;
+  readonly onChoose: (badgeCode: string) => void;
 }
 
-const CELL_SIZE = 47;
+const CELL_SIZE = 44;
+const CELL_GAP = 1;
 
 export const BadgeRequest = (props: BadgeRequestProps) => {
   const readText = useWindowTexts();
@@ -20,12 +22,17 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
   const owned = followSource(badges, (source) => source.owned);
   const describer = createMemo(() => loadDescriber());
   const [needle, setNeedle] = createSignal('');
-  const [chosenCode, setChosenCode] = createSignal('');
   const shownBadges = createMemo(() =>
     (owned() ?? []).filter(({ code }) => {
       const { text, title } = describer()(code);
       return `${code} ${title} ${text}`.toLowerCase().includes(needle());
     }),
+  );
+  createEffect(
+    () => shownBadges().some(({ code }) => code === props.chosenCode),
+    (isShown) => {
+      if (!isShown) props.onChoose('');
+    },
   );
   onSettled(() => {
     if (!badges.owned) requestOwned();
@@ -34,17 +41,14 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
     <div class={styles['badges']}>
       <SearchRow label={readText('generic.search')} onSearch={(text) => setNeedle(text.trim().toLowerCase())} />
       <Loading>
-        <VirtualGrid entries={shownBadges()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
+        <VirtualGrid entries={shownBadges()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE} cellGap={CELL_GAP}>
           {(badge) => (
             <IconCell
               title={describer()(badge().code).title}
               label={describer()(badge().code).title}
               iconUrl={locateBadge(badge().code)}
-              isSelected={badge().code === chosenCode()}
-              onSelect={() => {
-                setChosenCode(badge().code);
-                props.onChange(badge().code);
-              }}
+              isSelected={badge().code === props.chosenCode}
+              onSelect={() => props.onChoose(badge().code)}
             />
           )}
         </VirtualGrid>

@@ -27,39 +27,15 @@
   }
 
   .colors {
+    --swatch-tint: var(--icon-offer-swatch);
+    --swatch-frame: var(--icon-offer-swatch-frame);
+    --swatch-chosen: var(--icon-offer-swatch-chosen), var(--icon-offer-swatch-frame);
+
     display: grid;
 
     & > * {
       padding: 0.0625rem;
       overflow-y: auto;
-    }
-
-    & fieldset {
-      gap: 0.125rem;
-    }
-
-    & button {
-      inline-size: 1.6875rem;
-      block-size: 1.375rem;
-      border-color: var(--color-swatch-edge);
-      border-radius: 0.125rem;
-      box-shadow:
-        inset 0 0 0 0.125rem var(--color-field-hovered),
-        inset 0 0 0 0.1875rem var(--color-swatch-line);
-    }
-
-    @media (pointer: coarse) {
-      & button {
-        inline-size: var(--size-control);
-        block-size: var(--size-control);
-      }
-    }
-
-    & button[aria-pressed="true"]:not(:focus-visible) {
-      outline: none;
-      box-shadow:
-        inset 0 0 0 0.1875rem var(--color-field-hovered),
-        inset 0 0 0 0.25rem var(--color-swatch-line);
     }
   }
 
@@ -125,6 +101,10 @@
     }
   }
 
+  .browser[data-layout="soundmachine"] > .offers {
+    margin-block-end: 0;
+  }
+
   .browser[data-layout="recolorable_furniture"] > :first-child {
     flex-basis: 9.375rem;
   }
@@ -133,6 +113,10 @@
     display: grid;
     grid-template: 15rem 10.9375rem auto / 5.9375rem minmax(0, 1fr);
     column-gap: 0.625rem;
+
+    & > footer {
+      margin-block-start: 0.3125rem;
+    }
 
     & > :first-child,
     & > footer {
@@ -148,7 +132,7 @@
     --browser-gap: 0.1875rem;
 
     display: grid;
-    grid-template-rows: minmax(0, 15rem) 4.5rem 5.6875rem minmax(min-content, 1fr);
+    grid-template-rows: minmax(0, 15rem) 3.9375rem 5.6875rem minmax(min-content, 1fr);
 
     & > .offers,
     & > .colors {
@@ -157,7 +141,7 @@
 
     & > .offers {
       align-self: end;
-      block-size: 4.5rem;
+      block-size: 3.8125rem;
     }
 
     & > :nth-child(n + 4) {
@@ -168,6 +152,10 @@
   @media (width < 40rem) {
     .browser[data-layout="recolorable_furniture"] > .offers {
       min-block-size: 3.25rem;
+    }
+
+    .browser[data-layout="badge_display"] {
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto;
     }
 
     .colors[data-all] {
