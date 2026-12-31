@@ -85,7 +85,7 @@
 
   .shopLink {
     grid-column: 1;
-    padding-block-start: 0.25rem;
+    padding: 0.0625rem 0 0 0.125rem;
   }
 
   .nextQuest {
