@@ -4,11 +4,11 @@
     align-items: center;
     block-size: var(--turn-height, 1.625rem);
     margin: 0.125rem -0.8125rem 0 -0.9375rem;
-    padding-inline-start: 0.6875rem;
+    padding-inline: var(--turn-label-start, 0.6875rem) var(--turn-end, 0);
 
     &[data-is-back] {
       flex-direction: row-reverse;
-      padding-inline: 0 var(--turn-label-end, 0.875rem);
+      padding-inline: var(--turn-end, 0) var(--turn-label-end, 0.875rem);
     }
   }
 
@@ -17,7 +17,9 @@
     place-items: center;
     inline-size: var(--turn-arrow, 1.5625rem);
     block-size: 1.25rem;
+    margin-block-end: var(--turn-sink, 0);
     margin-inline-start: var(--turn-gap, 0.75rem);
+    padding-block-start: var(--turn-sink, 0);
     border-inline-start: 0.0625rem solid rgb(0 0 0 / 20%);
     box-shadow: inset 0.0625rem 0 rgb(255 255 255 / 60%);
 
