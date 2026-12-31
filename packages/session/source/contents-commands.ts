@@ -16,14 +16,21 @@ import {
   encodeUnpackPet,
   encodeWriteNote,
 } from '@volt/protocol/panel-packets.ts';
-import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent, VideoScreen } from '@volt/world';
+import type {
+  FriendLockContent,
+  FurnitureContents,
+  MoodLightPreset,
+  NoteContent,
+  SkipDirection,
+  VideoScreen,
+} from '@volt/world';
 import type { HotelWorld } from './hotel-world.ts';
 import { EVERYTHING_COVERAGE, SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const COLOR_DIGITS = 6;
 const EVERY_OWNER = -1;
-const NEXT_VIDEO = 1;
+const SKIP_DIRECTIONS = { previous: 0, next: 1 } as const;
 
 const writeColor = (color: number): string => `#${color.toString(16).padStart(COLOR_DIGITS, '0').toUpperCase()}`;
 
@@ -119,7 +126,7 @@ export class ContentsCommands {
     this.#send(encodeChooseVideo({ furnitureId, videoId }));
   };
 
-  readonly skipVideo = (furnitureId: number): void => {
-    this.#send(encodeSkipVideo({ furnitureId, direction: NEXT_VIDEO }));
+  readonly skipVideo = (furnitureId: number, direction: SkipDirection): void => {
+    this.#send(encodeSkipVideo({ furnitureId, direction: SKIP_DIRECTIONS[direction] }));
   };
 }

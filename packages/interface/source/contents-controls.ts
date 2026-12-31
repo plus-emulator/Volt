@@ -7,6 +7,7 @@ import type {
   MysteryKeys,
   NoteContent,
   OwnedFurniture,
+  SkipDirection,
   VideoScreen,
   WorkbenchContent,
 } from '@volt/world';
@@ -45,7 +46,7 @@ export interface ContentsControls {
   readonly locateImage: (path: string) => string;
   readonly videoScreen: VideoScreen;
   readonly chooseVideo: (furnitureId: number, videoId: string) => void;
-  readonly skipVideo: (furnitureId: number) => void;
+  readonly skipVideo: (furnitureId: number, direction: SkipDirection) => void;
   readonly switchFurniture: (furnitureId: number) => void;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadColorNumber: (typeId: number) => Promise<number>;

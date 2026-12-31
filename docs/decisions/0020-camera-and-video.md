@@ -15,6 +15,6 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - The hotel refuses a poster with an ordinary alert. The camera treats any alert as a refusal while it waits for a poster.
 - `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.
 
-A video plays in a card over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
+A video plays in the official window, which opens over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
 
 PlusEMU starts a video only for the player who asked and always sends 0 as the start. Players in one room therefore do not see the same moment. The client uses the start and end when a hotel sends them.

@@ -5,7 +5,10 @@ import { Subscribable } from './subscribable.ts';
 export interface Video {
   readonly id: string;
   readonly title: string;
+  readonly text: string;
 }
+
+export type SkipDirection = 'previous' | 'next';
 
 export interface RunningVideo {
   readonly id: string;
