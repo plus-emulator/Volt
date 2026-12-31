@@ -2,6 +2,7 @@ import { createEffect } from 'solid-js';
 import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import { dragToScroll } from './drag-to-scroll.ts';
 import { PastChatLines, type PastChatLinesProps } from './past-chat-lines.tsx';
 import styles from './past-chat-tray.module.css';
 
@@ -21,6 +22,7 @@ export const PastChatTray = (props: PastChatTrayProps) => {
       <div
         ref={(element) => {
           list = element;
+          dragToScroll(element);
         }}
         class={[styles['lines'], scrollStyles['thin']]}
       >
