@@ -20,7 +20,8 @@ export const chooseGroup = (
   onSettled(commands.requestOwn);
   return {
     groups,
-    group: () => groups().find(({ id }) => id === chosenId()) ?? groups()[0],
+    group: () =>
+      groups().find(({ id }) => id === chosenId()) ?? groups().find(({ isFavourite }) => isFavourite) ?? groups()[0],
     choose,
   };
 };

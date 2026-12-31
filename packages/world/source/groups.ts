@@ -7,6 +7,7 @@ const MOST_GROUP_BADGES = 500;
 
 export interface OwnGroup extends RoomGroup, GroupLook {
   readonly hasForum: boolean;
+  readonly isFavourite: boolean;
   readonly isOwner: boolean;
 }
 
