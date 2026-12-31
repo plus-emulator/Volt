@@ -7,6 +7,7 @@ import type { PollControls } from '../poll-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FarewellCard } from './farewell-card.tsx';
 import { PollHeader } from './poll-header.tsx';
+import { POLL_RULES } from './poll-rules.ts';
 import styles from './poll-panel.module.css';
 import { PollQuestionForm } from './poll-question-form.tsx';
 import { StopPollCard } from './stop-poll-card.tsx';
@@ -32,7 +33,7 @@ export const PollPanel = (props: PollPanelProps) => {
       when={question() !== undefined}
       fallback={<FarewellCard farewell={props.poll.farewell} onClose={closePoll} />}
     >
-      <Panel title={readText('poll_question_title')} onClose={() => setIsStopping(true)}>
+      <Panel title={readText('poll_question_title')} rules={POLL_RULES} onClose={() => setIsStopping(true)}>
         <div class={styles['poll']}>
           <PollHeader icon="poll-question" headline={props.poll.title} />
           <div class={styles['question']}>

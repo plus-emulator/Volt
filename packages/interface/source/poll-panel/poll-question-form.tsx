@@ -1,7 +1,7 @@
 import type { PollQuestion } from '@volt/world';
 import { createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { SeveralChoices } from './several-choices.tsx';
@@ -52,9 +52,9 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
       </Switch>
       <ButtonRow>
         {props.children}
-        <PushButton isMainAction isDisabled={!hasAnswer()} onPress={() => props.onAnswer(answers())}>
+        <LookButton look="thick" isMainAction isDisabled={!hasAnswer()} onPress={() => props.onAnswer(answers())}>
           {props.answerTitle}
-        </PushButton>
+        </LookButton>
       </ButtonRow>
     </>
   );

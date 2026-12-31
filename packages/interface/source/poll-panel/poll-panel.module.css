@@ -29,10 +29,21 @@
     display: flex;
     align-items: center;
     justify-content: end;
-    gap: 1.5rem;
+    padding: 0 0.0625rem 0.125rem 0;
 
-    & > :last-child {
+    & > button {
+      min-inline-size: 4.625rem;
+      padding-block-start: 0.0625rem;
+      text-align: start;
+    }
+
+    & > span {
       min-inline-size: 5rem;
+      margin-inline-start: 1.0625rem;
+    }
+
+    & > :last-child > button {
+      min-block-size: 2.5rem;
     }
   }
 
@@ -74,11 +85,18 @@
     margin-inline-end: auto;
 
     & + * {
-      margin-inline-end: 1rem;
+      min-inline-size: 4.5rem;
+      padding-block-start: 0.0625rem;
+      text-align: start;
     }
 
     & ~ :last-child {
       min-inline-size: 5rem;
+      margin-inline-end: 0.6875rem;
+    }
+
+    & ~ :last-child > button {
+      min-block-size: 2.5rem;
     }
   }
 }
