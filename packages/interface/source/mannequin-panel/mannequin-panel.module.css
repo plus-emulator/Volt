@@ -18,6 +18,7 @@
     display: grid;
     grid-template-columns: 5.1875rem 1fr;
     grid-template-rows: 8.125rem minmax(1.75rem, auto);
+    align-content: start;
     gap: 0.0625rem 1.4375rem;
     box-sizing: border-box;
     inline-size: 24.125rem;
@@ -56,11 +57,18 @@
   .story {
     grid-column: 2;
     min-inline-size: 0;
+    max-inline-size: 15.0625rem;
     margin: 0;
     padding: 1.375rem 0 0 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 0.9375rem;
 
     & p {
       margin: 0;
+    }
+
+    & > b + p {
+      max-inline-size: 12.0625rem;
     }
 
     &:is(p) {
@@ -83,12 +91,13 @@
     grid-row: 2;
     place-self: end start;
     min-block-size: var(--size-control);
-    margin-inline-start: -0.1875rem;
+    margin: 0 0 0.0625rem -0.1875rem;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     font: inherit;
+    font-size: 0.8125rem;
     text-decoration: underline;
     cursor: pointer;
   }
@@ -101,6 +110,11 @@
     block-size: 1.8125rem;
     margin: 0 0 0.0625rem 3.75rem;
     background: var(--icon-mannequin-club) center no-repeat;
+  }
+
+  .story[data-club] {
+    padding-block-start: 2.6875rem;
+    font-size: var(--font-size-body);
   }
 
   .story[data-club] + span:last-child {
@@ -117,7 +131,10 @@
     & > input {
       flex: 0 1 11.875rem;
       min-block-size: 1.3125rem;
-      padding-block: 0;
+      padding: 0 0.125rem;
+      border-image-source: none;
+      border-radius: 0;
+      font-size: 0.8125rem;
 
       @media (pointer: coarse) {
         min-block-size: var(--size-control);

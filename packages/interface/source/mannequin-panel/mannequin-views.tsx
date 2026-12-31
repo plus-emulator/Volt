@@ -6,6 +6,8 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
 
+const quoteName = (name: string): string => (name === '' ? '' : `'${name}'`);
+
 export const OutfitPreview = (props: { readonly figure: string }) => (
   <span class={styles['mannequin']}>
     <Loading>
@@ -25,7 +27,7 @@ export const SavingView = (props: SavingViewProps) => {
   return (
     <>
       <div class={styles['story']}>
-        <b class={styles['name']}>{props.name}</b>
+        <b class={styles['name']}>{quoteName(props.name)}</b>
         <p>{text('mannequin.widget.savetext')}</p>
       </div>
       <button class={styles['back']} type="button" onClick={() => props.onBack()}>
@@ -80,7 +82,7 @@ export const VisitView = (props: VisitViewProps) => {
       }
     >
       <div class={styles['story']}>
-        <i class={styles['name']}>{props.name}</i>
+        <i class={styles['name']}>{quoteName(props.name)}</i>
         <p>{text('mannequin.widget.weartext')}</p>
       </div>
       <LookButton look="thick" onPress={props.onWear}>
