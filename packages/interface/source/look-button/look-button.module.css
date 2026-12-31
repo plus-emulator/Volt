@@ -34,5 +34,23 @@
         font-size: var(--font-size-small);
       }
     }
+
+    &[data-look="plain"] {
+      --least-touch: 0rem;
+      --art-button: var(--art-plain-button);
+      --art-button-hovered: var(--art-plain-button-hovered);
+      --art-button-pressed: var(--art-plain-button-pressed);
+      --art-button-off: var(--art-plain-button-off);
+
+      @media (pointer: coarse) {
+        --least-touch: var(--size-control);
+      }
+
+      & > button {
+        min-block-size: max(var(--plain-button-height, 1.5rem), var(--least-touch));
+        padding: 0.125rem 0.5625rem 0;
+        font: var(--font-card);
+      }
+    }
   }
 }
