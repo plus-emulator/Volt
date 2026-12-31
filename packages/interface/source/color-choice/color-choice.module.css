@@ -28,8 +28,8 @@
     & > .color {
       position: relative;
       box-sizing: border-box;
-      inline-size: 1.6875rem;
-      block-size: 1.375rem;
+      inline-size: var(--swatch-width, 1.6875rem);
+      block-size: var(--swatch-height, 1.375rem);
       padding: 0;
       border: 0;
       border-radius: 0;
@@ -45,8 +45,9 @@
 
       &::before {
         background-color: var(--color);
-        background-image: var(--swatch-tint);
-        background-blend-mode: multiply;
+        background-image:
+          var(--swatch-tint), linear-gradient(90deg, transparent 50%, var(--second-color, transparent) 50%);
+        background-blend-mode: multiply, normal;
         mask-image: var(--swatch-tint);
         mask-size: 100% 100%;
       }

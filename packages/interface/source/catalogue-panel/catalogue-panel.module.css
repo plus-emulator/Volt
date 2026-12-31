@@ -8,8 +8,6 @@
     --color-price-credits: #e4c57d;
     --color-price-duckets: #abc6d7;
     --color-price-points: #89d3c8;
-    --color-swatch-edge: #1d1d1d;
-    --color-swatch-line: rgb(28 28 28 / 40%);
 
     display: flex;
     flex-direction: column;

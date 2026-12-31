@@ -34,6 +34,7 @@ export const ColorRequest = (props: ColorRequestProps) => {
         <Well>
           <Loading>
             <ColorChoice
+              look="swatch"
               options={palette().map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
               chosenCode={chosenCode()}
               onChoose={setChosenCode}

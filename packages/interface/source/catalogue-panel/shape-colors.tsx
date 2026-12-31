@@ -16,6 +16,7 @@ export const ShapeColors = (props: ShapeColorsProps) => (
   <div class={styles['colors']}>
     <Well>
       <ColorChoice
+        look="swatch"
         options={props.colors.map(({ hexCode, offer }) => ({ name: props.describe(offer).title, hexCode }))}
         chosenCode={props.colors.find(({ offer }) => offer === props.offer)?.hexCode ?? ''}
         onChoose={(chosenCode) => {
