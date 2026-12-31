@@ -19,11 +19,15 @@
 
   @media not (pointer: coarse) {
     .subtitle {
-      inset-block-start: -0.875rem;
+      inset: -1.25rem auto auto 1.25rem;
     }
 
     :has(> .talents) {
       overflow: visible;
+    }
+
+    :has(> * > .talents) {
+      --title-inset: -0.25rem 1.25rem auto;
     }
   }
 
