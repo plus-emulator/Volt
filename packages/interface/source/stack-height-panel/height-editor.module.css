@@ -26,6 +26,14 @@
 
   .height {
     --slider-edge: #808080;
+    --thumb-edge: 0.0625rem solid #919191;
+    --thumb: linear-gradient(var(--color-field-hovered) 0.1875rem, #e2e2e2 0.1875rem 50%, var(--color-row-tools) 50%);
+    --hollow:
+      inset 0 0 0 0.0625rem var(--slider-edge),
+      inset 0 0.125rem #f0f0f0,
+      inset 0 0.1875rem #f4f4f4,
+      inset 0 0.25rem #fbfbfb,
+      0 0.0625rem var(--color-field-hovered);
 
     display: grid;
     grid-template-columns: 1.1875rem 1fr 3.625rem;
@@ -40,9 +48,10 @@
     & input[type="number"] {
       box-sizing: border-box;
       block-size: max(1.875rem, var(--size-control));
-      padding-inline: 0.4375rem;
-      border-color: var(--slider-edge);
+      padding-inline: 0.625rem 0.4375rem;
+      border: 0;
       border-radius: 0.25rem;
+      box-shadow: var(--hollow);
     }
   }
 
@@ -51,9 +60,9 @@
     inline-size: calc(100% - 0.125rem);
     block-size: max(1.875rem, var(--size-control));
     margin: 0;
-    border: 0.0625rem solid var(--slider-edge);
     border-radius: 0.25rem;
     background: var(--color-field-hovered);
+    box-shadow: var(--hollow);
     cursor: pointer;
     appearance: none;
 
@@ -61,10 +70,9 @@
       box-sizing: border-box;
       inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
-      margin-block: -0.0625rem;
-      border: 0.0625rem solid var(--slider-edge);
+      border: var(--thumb-edge);
       border-radius: 0.25rem;
-      background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
+      background: var(--thumb);
       appearance: none;
 
       @media (pointer: coarse) {
@@ -76,9 +84,9 @@
       box-sizing: border-box;
       inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
-      border: 0.0625rem solid var(--slider-edge);
+      border: var(--thumb-edge);
       border-radius: 0.25rem;
-      background: linear-gradient(var(--color-field-hovered) 0.125rem, var(--color-row-tools) 50%);
+      background: var(--thumb);
 
       @media (pointer: coarse) {
         inline-size: var(--size-control);
@@ -101,7 +109,7 @@
     }
   }
 
-  .nudges span > span {
+  .nudges button > span {
     opacity: 0.75;
   }
 
