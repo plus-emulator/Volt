@@ -22,8 +22,8 @@
     inset: 0.6875rem auto auto 0.5625rem;
     display: grid;
     place-items: center;
-    inline-size: 5.3125rem;
-    block-size: 5.3125rem;
+    inline-size: 5.25rem;
+    block-size: 5.25rem;
 
     & > img {
       image-rendering: pixelated;
@@ -39,7 +39,7 @@
   .text,
   .reward {
     position: absolute;
-    inset-inline: 7.125rem 0.4375rem;
+    inset-inline: 7.1875rem 0.4375rem;
     margin: 0;
     font-size: inherit;
   }
@@ -51,7 +51,7 @@
   }
 
   .text {
-    inset-block-start: 2.0625rem;
+    inset-block-start: 2.1875rem;
     block-size: 2.625rem;
     overflow: hidden;
     line-height: 0.875rem;
