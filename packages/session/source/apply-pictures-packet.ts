@@ -12,11 +12,13 @@ const MOMENTS: readonly VariablePicture['moment'][] = ['always', 'whenChanged', 
 
 const ART_NAME = /^[a-z\d_]+(?:\.[a-z\d_]+)?$/;
 const COLOR = /^#[\da-f]{6}$/i;
+const LEVEL = /^\d{1,5}$/;
 const OPTION_PATTERNS: ReadonlyMap<string, RegExp> = new Map([
   ['design', ART_NAME],
   ['icon', ART_NAME],
   ['color', COLOR],
   ['delegated_color', COLOR],
+  ['current_level', LEVEL],
 ]);
 
 const isSafeOption = ({ name, value }: PictureOption): boolean => OPTION_PATTERNS.get(name)?.test(value) ?? true;

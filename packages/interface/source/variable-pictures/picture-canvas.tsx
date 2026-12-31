@@ -1,6 +1,6 @@
 import type { ShownPicture } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, untrack } from 'solid-js';
-import { type MovingAmount, moveAmount } from './ease-amount.ts';
+import { approachTarget, type MovingAmount, moveAmount } from './ease-amount.ts';
 import type { PictureArt } from './layers.ts';
 import { loadArt } from './load-art.ts';
 import { type PaintedSize, paintPicture, type PictureCanvases } from './paint-picture.ts';
@@ -49,7 +49,7 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
       if (!(loaded && hasWholeArt(drawn, loaded))) return undefined;
       const { motion, readTarget } = findPictureKind(drawn.picture.shape);
       const target = readTarget(drawn);
-      let state = drawn.isFirst || !moving ? { value: target, speed: 0 } : moving;
+      let state = drawn.isFirst || !moving ? { value: target, speed: 0 } : approachTarget(moving, target, motion);
       let drawnAt = performance.now();
       let frame = 0;
       const draw = (now: number): void => {

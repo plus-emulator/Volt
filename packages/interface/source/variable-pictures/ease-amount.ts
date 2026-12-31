@@ -2,6 +2,7 @@ export interface Motion {
   readonly gain: number;
   readonly brake: number;
   readonly fastest: number;
+  readonly furthest?: number;
 }
 
 export interface MovingAmount {
@@ -28,6 +29,15 @@ const takeStep = (moving: MovingAmount, target: number, motion: Motion): MovingA
   const nextSpeed = Math.min(motion.fastest, speed + push * STEP_MILLISECONDS);
   return { value: moving.value + moved * direction, speed: nextSpeed * direction };
 };
+
+export const approachTarget = (
+  moving: MovingAmount,
+  target: number,
+  { furthest = Infinity }: Motion,
+): MovingAmount => ({
+  value: Math.max(target - furthest, Math.min(target + furthest, moving.value)),
+  speed: moving.speed,
+});
 
 const LONGEST_FRAME = 1000;
 

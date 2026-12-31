@@ -12,3 +12,4 @@ The client paints each picture on its own small canvas in the same order. It rep
 
 - The colour of a picture changes at once. The official client fades it in 0.3 seconds.
 - The points of a level change at once. The official client counts them up while the bar moves.
+- A level that changes by more than 10 starts 10 levels before the new level. The official client passes every level, at most 20 in one second. A level can be as high as 10,000, so that would keep the room busy for eight minutes.

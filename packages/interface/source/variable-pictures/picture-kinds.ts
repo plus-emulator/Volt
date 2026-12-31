@@ -43,6 +43,8 @@ const HEARTS: PictureKind = {
   paint: paintHearts,
 };
 
+const MOST_MOVING_LEVELS = 10;
+
 const readLevel = ({ options }: ShownPicture): number =>
   Math.max(0, Math.trunc(Number(options.get('current_level')) || 0));
 
@@ -50,7 +52,7 @@ const hasLastLevel = (shown: ShownPicture): boolean =>
   readFilledPart(shown) === 1 && shown.options.get('is_maxed') === 'true';
 
 const LEVEL: PictureKind = {
-  motion: { gain: 8e-6, brake: 6e-6, fastest: 0.02 },
+  motion: { gain: 8e-6, brake: 6e-6, fastest: 0.02, furthest: MOST_MOVING_LEVELS },
   listArt: listLevelArt,
   readTarget: (shown) => readLevel(shown) + (hasLastLevel(shown) ? 0 : readFilledPart(shown)),
   readAmount: (value, shown) => {
