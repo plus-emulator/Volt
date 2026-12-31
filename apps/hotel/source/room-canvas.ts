@@ -30,7 +30,7 @@ export class RoomCanvas {
   readonly #onShift: CanvasOptions['onShift'];
   readonly #fixedPixelSize: number | undefined;
   readonly #fitter = new ResizeObserver(() => this.#keepCorner());
-  readonly #schedule = new DrawSchedule((now) => this.#draw(now));
+  readonly #schedule = new DrawSchedule((now) => (this.#hasSize() ? this.#draw(now) : Number.POSITIVE_INFINITY));
   #pan: Point = { x: 0, y: 0 };
   #findKeptPlayer = (): number => NO_PLAYER;
   #keptPoint: Point | undefined;
@@ -199,6 +199,10 @@ export class RoomCanvas {
     this.element.style.width = `${this.element.width * this.#cssPixelsPerPixel}px`;
     this.element.style.height = `${this.element.height * this.#cssPixelsPerPixel}px`;
     this.#schedule.request();
+  }
+
+  #hasSize(): boolean {
+    return this.element.width > 0 && this.element.height > 0;
   }
 
   #draw(now: number, uploadDeadline = now + FRAME_WORK_MILLISECONDS): number {
