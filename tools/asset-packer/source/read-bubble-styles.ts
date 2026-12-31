@@ -22,6 +22,7 @@ export interface BubbleStyle {
   readonly pointer: BubbleImage | undefined;
   readonly icon: BubbleImage | undefined;
   readonly emblem: BubbleImage | undefined;
+  readonly tallEmblem: BubbleImage | undefined;
 }
 
 type FileFinder = (name: string) => Buffer | undefined;
@@ -56,6 +57,7 @@ const readStyle = (tag: string, findFile: FileFinder): BubbleStyle => {
     pointer: readImage(findFile(`${prefix}_chat_bubble_pointer`)),
     icon: readImage(findFile(`${prefix}_icon`)),
     emblem: readImage(findFile(`${prefix}_chat_bubble_emblem`)),
+    tallEmblem: readImage(findFile(`${prefix}_chat_bubble_emblem_multiline`)),
   };
 };
 

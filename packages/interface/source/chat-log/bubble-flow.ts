@@ -1,17 +1,15 @@
 import type { ChatDisplay, Speech } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 import { RISE_INTERVAL_MILLISECONDS } from './describe-chat-display.ts';
-import { type BubbleBox, type BubbleSize, stackBubbles } from './stack-bubbles.ts';
+import { keepInView, placeNearNeighbours, type Span } from './place-bubble.ts';
+import { type BubbleBox, stackBubbles } from './stack-bubbles.ts';
 
 const LONGEST_LOG = 40;
 const RISE_STEP = 19;
+const SILENCE: BubbleBox = { start: 0, width: 0, height: RISE_STEP, rise: 0, isSilence: true };
 
-type BoxBySpeech = ReadonlyMap<Speech, BubbleBox>;
-
-interface Span {
-  readonly start: number;
-  readonly end: number;
-}
+export type BubbleSize = Pick<BubbleBox, 'height' | 'width'>;
+type BoxByLine = ReadonlyMap<object, BubbleBox>;
 
 interface BubbleFlowOptions {
   readonly findVisibleSpan: () => Span;
@@ -19,23 +17,16 @@ interface BubbleFlowOptions {
   readonly readDisplay: () => ChatDisplay;
 }
 
-const EDGE_GAP = 4;
-
-const keepInside = (center: number, width: number, { end, start }: Span): number => {
-  const reach = width / 2 + EDGE_GAP;
-  return Math.max(start + reach, Math.min(center, end - reach));
-};
-
-const restack = (boxBySpeech: BoxBySpeech, isLineByLine: boolean): BoxBySpeech => {
-  const boxes = stackBubbles([...boxBySpeech.values()], isLineByLine);
-  return new Map([...boxBySpeech.keys()].flatMap((speech, order) => (boxes[order] ? [[speech, boxes[order]]] : [])));
+const restack = (boxByLine: BoxByLine, isLineByLine: boolean): BoxByLine => {
+  const boxes = stackBubbles([...boxByLine.values()], isLineByLine);
+  return new Map([...boxByLine.keys()].flatMap((line, order) => (boxes[order] ? [[line, boxes[order]]] : [])));
 };
 
 export class BubbleFlow {
   readonly speeches: Accessor<readonly Speech[]>;
   readonly #setSpeeches: Setter<readonly Speech[]>;
-  readonly #boxBySpeech: Accessor<BoxBySpeech>;
-  readonly #setBoxBySpeech: Setter<BoxBySpeech>;
+  readonly #boxByLine: Accessor<BoxByLine>;
+  readonly #setBoxByLine: Setter<BoxByLine>;
   readonly #speakerCenters = new WeakMap<Speech, number>();
   readonly #options: BubbleFlowOptions;
   #riseTimer: ReturnType<typeof setTimeout> | undefined;
@@ -43,41 +34,49 @@ export class BubbleFlow {
   constructor(options: BubbleFlowOptions) {
     this.#options = options;
     [this.speeches, this.#setSpeeches] = createSignal<readonly Speech[]>([]);
-    [this.#boxBySpeech, this.#setBoxBySpeech] = createSignal<BoxBySpeech>(new Map());
+    [this.#boxByLine, this.#setBoxByLine] = createSignal<BoxByLine>(new Map());
   }
 
   findBox(speech: Speech): BubbleBox | undefined {
-    return this.#boxBySpeech().get(speech);
+    return this.#boxByLine().get(speech);
   }
 
-  isLatestOfSpeaker(speech: Speech): boolean {
-    const { roomIndex } = speech.speaker;
-    return this.speeches().findLast(({ speaker }) => speaker.roomIndex === roomIndex) === speech;
+  findSpeakerCenter(speech: Speech): number {
+    return this.#speakerCenters.get(speech) ?? 0;
   }
 
   add(speech: Speech, speakerCenter: number): void {
     this.#speakerCenters.set(speech, speakerCenter);
     this.#setSpeeches((speeches) => [...speeches.slice(1 - LONGEST_LOG), speech]);
+    if (this.#options.readDisplay().isLineByLine) this.stop();
     this.#riseTimer ??= this.#scheduleRise();
   }
 
   resize(speech: Speech, size: BubbleSize): void {
-    const shownSpeeches = new Set(this.speeches());
-    if (!shownSpeeches.has(speech)) return;
-    this.#setBoxBySpeech((boxBySpeech) => {
-      const speakerCenter = this.#speakerCenters.get(speech) ?? 0;
-      const center = keepInside(speakerCenter, size.width, this.#options.findVisibleSpan());
-      const rise = boxBySpeech.get(speech)?.rise ?? 0;
-      const shownBoxes = new Map([...boxBySpeech].filter(([shown]) => shownSpeeches.has(shown)));
-      return restack(
-        shownBoxes.set(speech, { ...size, center, pointerShift: speakerCenter - center, rise }),
-        this.#options.readDisplay().isLineByLine,
-      );
+    if (!this.speeches().includes(speech)) return;
+    const { isLineByLine } = this.#options.readDisplay();
+    this.#setBoxByLine((boxByLine) => {
+      const shownBoxes = this.#keepShown(boxByLine);
+      const box = boxByLine.get(speech) ?? { rise: 0, start: this.#place(speech, size.width, shownBoxes) };
+      return restack(shownBoxes.set(speech, { ...box, ...size }), isLineByLine);
     });
   }
 
   stop(): void {
     clearTimeout(this.#riseTimer);
+    this.#riseTimer = undefined;
+  }
+
+  #keepShown(boxByLine: BoxByLine): Map<object, BubbleBox> {
+    const shownSpeeches = new Set<object>(this.speeches());
+    return new Map([...boxByLine].filter(([line, { isSilence }]) => isSilence || shownSpeeches.has(line)));
+  }
+
+  #place(speech: Speech, width: number, boxByLine: BoxByLine): number {
+    const { isLineByLine } = this.#options.readDisplay();
+    const neighbours = isLineByLine ? [] : [...boxByLine.values()];
+    const start = placeNearNeighbours(this.findSpeakerCenter(speech), width, neighbours);
+    return keepInView({ start, width }, this.#options.findVisibleSpan(), isLineByLine);
   }
 
   #scheduleRise(): ReturnType<typeof setTimeout> {
@@ -86,15 +85,18 @@ export class BubbleFlow {
 
   readonly #rise = (): void => {
     const highestRise = this.#options.findHighestRise();
-    const boxes = [...this.#boxBySpeech()].map(
-      ([speech, box]) => [speech, { ...box, rise: box.rise + RISE_STEP }] as const,
+    const { isLineByLine } = this.#options.readDisplay();
+    const risenBoxes = new Map(
+      [...this.#boxByLine()]
+        .map(([line, box]) => [line, { ...box, rise: box.rise + RISE_STEP }] as const)
+        .filter(([, { height, rise }]) => rise - height < highestRise),
     );
-    const goneSpeeches = new Set(
-      boxes.filter(([, box]) => box.rise - box.height >= highestRise).map(([speech]) => speech),
-    );
-    const keptSpeeches = this.speeches().filter((speech) => !goneSpeeches.has(speech));
-    this.#setBoxBySpeech(new Map(boxes.filter(([speech]) => !goneSpeeches.has(speech))));
+    const isGone = (speech: Speech): boolean => this.#boxByLine().has(speech) && !risenBoxes.has(speech);
+    const keptSpeeches = this.speeches().filter((speech) => !isGone(speech));
     this.#setSpeeches(keptSpeeches);
-    this.#riseTimer = keptSpeeches.length > 0 ? this.#scheduleRise() : undefined;
+    const hasSpeeches = keptSpeeches.length > 0;
+    if (isLineByLine) risenBoxes.set({}, SILENCE);
+    this.#setBoxByLine(hasSpeeches ? restack(risenBoxes, isLineByLine) : new Map());
+    this.#riseTimer = hasSpeeches ? this.#scheduleRise() : undefined;
   };
 }

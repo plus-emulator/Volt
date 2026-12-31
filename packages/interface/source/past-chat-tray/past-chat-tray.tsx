@@ -1,16 +1,22 @@
 import { createEffect } from 'solid-js';
+import { describeChatDisplay } from '../chat-log/describe-chat-display.ts';
+import { followSource } from '../follow-source.ts';
 import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { dragToScroll } from './drag-to-scroll.ts';
 import { PastChatLines, type PastChatLinesProps } from './past-chat-lines.tsx';
 import styles from './past-chat-tray.module.css';
 
-export interface PastChatTrayProps extends PanelToggles, PastChatLinesProps {}
+export interface PastChatTrayProps extends PanelToggles, PastChatLinesProps {
+  readonly preferences: PreferenceControls;
+}
 
 export const PastChatTray = (props: PastChatTrayProps) => {
   loadPanelArt('past-chat');
   const isOpen = (): boolean => props.openPanels.has('past-chat');
+  const display = followSource(props.preferences.preferences, ({ chatDisplay }) => chatDisplay);
   let list: HTMLDivElement | undefined;
   createEffect(isOpen, (hasOpened) => {
     const viewport = list?.firstElementChild;
@@ -18,7 +24,12 @@ export const PastChatTray = (props: PastChatTrayProps) => {
   });
 
   return (
-    <aside class={styles['tray']} aria-label="Chat history" data-open={isOpen() ? '' : undefined}>
+    <aside
+      class={styles['tray']}
+      aria-label="Chat history"
+      data-open={isOpen() ? '' : undefined}
+      style={describeChatDisplay(display())}
+    >
       <div
         ref={(element) => {
           list = element;

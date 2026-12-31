@@ -34,7 +34,7 @@ const keepLastColor = (marks: readonly string[]): readonly string[] => {
   return marks.filter((mark) => STYLES.has(mark) || mark === color);
 };
 
-const splitWholeColor = (written: string): { readonly body: string; readonly marks: string[] } => {
+export const splitWholeColor = (written: string): { readonly body: string; readonly marks: string[] } => {
   const [prefix = '', color = ''] = WHOLE_COLOR.exec(written) ?? [];
   return COLORS.has(color) ? { body: written.slice(prefix.length), marks: [color] } : { body: written, marks: [] };
 };

@@ -1,15 +1,21 @@
 import type { BubbleImage, BubbleStyle } from './read-bubble-styles.ts';
 import { readPng } from './read-png.ts';
+import { type Declarations, listSelectors, select, writePixels, writeRule } from './style-rules.ts';
 import { traceOutline } from './trace-outline.ts';
+import { writeWordRules } from './write-word-rules.ts';
 
 const PIXELS_PER_REM = 16;
 const TEXT_INSET = 2;
 const TEXT_OUTSET = 3;
 const FACE_SINK = 10;
-
-type Declarations = Readonly<Record<string, string>>;
-
+const STACKING_OVERLAP = 10;
+const LINE_OVERLAP = 8;
+const PLAIN_LIFT = 2;
+const LINE_HEIGHT = 1.2;
+const LINES_BEFORE_TALL = 1.5;
+const EMBLEM_SHIFT = 10;
 const SHARED_BUBBLE: Declarations = {
+  isolation: 'isolate',
   border: '0 solid transparent',
   'border-radius': '0',
   background: 'none',
@@ -34,19 +40,9 @@ const SHARED_TINT: Declarations = {
   'inset-inline-start': '0',
   content: '""',
 };
-const SHARED_POINTER: Declarations = { border: '0', rotate: 'none', translate: '-50%' };
+const SHARED_POINTER: Declarations = { border: '0', rotate: 'none', translate: 'none' };
+const ANONYMOUS_BUBBLE: Declarations = { 'font-style': 'normal', '-webkit-text-fill-color': 'currentcolor' };
 const SHARED_SYMBOL: Declarations = { position: 'absolute', content: '""' };
-
-const writePixels = (...lengths: readonly number[]): string => lengths.map((length) => `${length}px`).join(' ');
-
-const writeRule = (selector: string, declarations: Declarations): string =>
-  `${selector}{${Object.entries(declarations)
-    .map(([property, value]) => `${property}:${value}`)
-    .join(';')}}`;
-
-const select = ({ id }: BubbleStyle): string => `[data-bubble="${id}"]`;
-
-const listSelectors = (styles: readonly BubbleStyle[]): string => `:is(${styles.map(select).join()})`;
 
 const findSymbol = ({ emblem, icon }: BubbleStyle): BubbleImage | undefined => icon ?? emblem;
 
@@ -54,6 +50,16 @@ const hasPointer = ({ isAnonymous, pointer }: BubbleStyle): boolean => pointer !
 
 const hasFace = ({ icon, isAnonymous, measures }: BubbleStyle): boolean =>
   !isAnonymous && !icon && measures('faceXY').length > 0;
+
+const describeStacking = ({ base, isAnonymous, measures, pointer }: BubbleStyle): Declarations => {
+  const [left = 0, top = 0, width = 0, height = 0] = measures('overlapRect');
+  const [pointerTop = base.height] = measures('pointerY');
+  const tail = isAnonymous || !pointer ? 0 : Math.max(0, pointer.height - base.height + pointerTop);
+  return {
+    '--stacking': [left, top, left + width, top + height + STACKING_OVERLAP - tail].join(' '),
+    '--line-spacing': writePixels(-top - PLAIN_LIFT, tail - LINE_OVERLAP + PLAIN_LIFT),
+  };
+};
 
 const describeArt = ({ base, id, measures }: BubbleStyle): Declarations => {
   const [left = 0, top = 0] = measures('9sliceXY');
@@ -94,7 +100,12 @@ const describePreview = ({ id, preview }: BubbleStyle): Declarations => ({
 
 const describePointer = ({ base, id, measures, pointer }: BubbleStyle): Declarations => {
   const [top = base.height] = measures('pointerY');
+  const [start, end] = measures('pointerXMargins');
   return {
+    ...(start !== undefined &&
+      end !== undefined && {
+        'inset-inline-start': `clamp(${start}px,var(--pointer,0px),100% - ${end}px)`,
+      }),
     'inset-block-start': `calc(100% - ${writePixels(base.height - top)})`,
     'inline-size': writePixels(pointer?.width ?? 0),
     'block-size': writePixels(pointer?.height ?? 0),
@@ -142,6 +153,18 @@ const describeSymbol = (style: BubbleStyle): Declarations => {
   };
 };
 
+const describeTallEmblem = ({ base, id, measures }: BubbleStyle): Declarations => {
+  const [, top = 0, , bottom = 0] = measures('textFieldMargins');
+  const [fontSize = 0] = measures('fontSize');
+  const lineShift = Math.round(fontSize * LINE_HEIGHT * LINES_BEFORE_TALL * EMBLEM_SHIFT);
+  const restShift = (base.height - top - bottom) * EMBLEM_SHIFT;
+  return {
+    'block-size': 'auto',
+    'inset-block-end': '0',
+    background: `url(${id}-symbol.png) 0 min(0px,${lineShift}px*var(--text-scale) - ${restShift}px - ${EMBLEM_SHIFT * 100}%) no-repeat,url(${id}-tall.png) no-repeat`,
+  };
+};
+
 export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
   const facedStyles = styles.filter(hasFace);
   const pointedStyles = styles.filter(hasPointer);
@@ -156,8 +179,12 @@ export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
     writeRule(`${listSelectors(styles.filter(({ isAnonymous }) => isAnonymous))} [data-name]`, HIDDEN),
     writeRule(`${listSelectors(styles.filter(({ isNotice }) => isNotice))} [data-ignore]`, HIDDEN),
     writeRule(`${listSelectors(symbolStyles)}::before`, SHARED_SYMBOL),
+    writeRule(listSelectors(styles.filter(({ isAnonymous }) => isAnonymous)), ANONYMOUS_BUBBLE),
+    ...writeWordRules(styles),
     ...styles.map((style) => writeRule(`[data-bubble-preview="${style.id}"]`, describePreview(style))),
-    ...styles.map((style) => writeRule(select(style), { ...describeArt(style), ...describeText(style) })),
+    ...styles.map((style) =>
+      writeRule(select(style), { ...describeArt(style), ...describeText(style), ...describeStacking(style) }),
+    ),
     ...facedStyles.map((style) => writeRule(`${select(style)} [data-face]`, describeFace(style))),
     ...tintedStyles.flatMap((style) => [
       writeRule(`${select(style)} [data-face]`, TINTED_FACE),
@@ -167,5 +194,8 @@ export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
     ]),
     ...pointedStyles.map((style) => writeRule(`${select(style)}::after`, describePointer(style))),
     ...symbolStyles.map((style) => writeRule(`${select(style)}::before`, describeSymbol(style))),
+    ...styles
+      .filter(({ tallEmblem }) => tallEmblem)
+      .map((style) => writeRule(`${select(style)}::before`, describeTallEmblem(style))),
   ].join('\n');
 };

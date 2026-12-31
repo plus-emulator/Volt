@@ -15,9 +15,10 @@ const listImages = ({
   id,
   pointer,
   preview,
+  tallEmblem,
   tint,
 }: BubbleStyle): readonly (readonly [string, Buffer])[] =>
-  Object.entries({ base, pointer, preview, symbol: icon ?? emblem, tint }).flatMap(([part, image]) =>
+  Object.entries({ base, pointer, preview, symbol: icon ?? emblem, tall: tallEmblem, tint }).flatMap(([part, image]) =>
     image ? [[`${id}-${part}.png`, stripPng(image.content)] as const] : [],
   );
 

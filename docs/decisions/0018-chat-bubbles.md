@@ -23,3 +23,7 @@ Each style has a small preview image. The previews add 44 KB, which the browser 
 ## The hotel decides who may use a style
 
 The picker shows the choosable styles that are also on the list the hotel sends. The hotel keeps the choice and does not send it back at login, so the picker marks a style only after the player chose one in this visit.
+
+## Words carry marks
+
+A line that starts with a colour name between two `@` signs gets that colour. A notice style also reads tags such as `[b]` and `[red]`, keeps its line breaks and puts the parts between `[a]` tags in columns, as in the official client. Wired writes such notices. The packed stylesheet holds the colours, because a bubble with white words has a brighter set.

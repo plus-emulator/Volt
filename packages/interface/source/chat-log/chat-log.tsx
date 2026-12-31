@@ -1,4 +1,4 @@
-import type { Preferences } from '@volt/world';
+import type { Preferences, Speech } from '@volt/world';
 import { createSignal, For, onCleanup } from 'solid-js';
 import { ChatBubble } from '../chat-bubble/chat-bubble.tsx';
 import { clickSpeaker, type SpeakerClicks } from '../click-speaker.ts';
@@ -30,6 +30,8 @@ export const ChatLog = (props: ChatLogProps) => {
     const { speech } = change;
     flow.add(speech, props.view.locateSpeaker(speech.speaker.roomIndex));
   });
+  const followSpeaker = ({ speaker }: Speech, onMove: (center: number | undefined) => void): (() => void) =>
+    props.view.followAvatar(speaker, (head) => onMove(head && props.view.locateSpeaker(speaker.roomIndex)));
   onCleanup(() => {
     stopFollowing();
     flow.stop();
@@ -49,7 +51,8 @@ export const ChatLog = (props: ChatLogProps) => {
           <ChatBubble
             speech={speech}
             box={flow.findBox(speech)}
-            hasPointer={flow.isLatestOfSpeaker(speech)}
+            speakerCenter={flow.findSpeakerCenter(speech)}
+            followSpeaker={(onMove) => followSpeaker(speech, onMove)}
             onMeasure={(size) => flow.resize(speech, size)}
             onPress={() => clickSpeaker(props, speech.speaker)}
           />
