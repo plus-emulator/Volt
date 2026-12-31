@@ -1,34 +1,69 @@
-import type { Holding, WiredVariable } from '@volt/world';
-import { describeMoment } from '../describe-moment.ts';
-import { NotedLine } from '../noted-line/noted-line.tsx';
-import { SelectableRow } from '../selectable-row/selectable-row.tsx';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { describeValue } from './describe-value.ts';
-import styles from './wired-menu-panel.module.css';
+import type { Holding, HoldingOwner, WiredVariable } from '@volt/world';
+import { createMemo } from 'solid-js';
+import { useWiredTexts } from '../wired-texts.tsx';
+import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
+import { WiredTable } from '../wired-table/wired-table.tsx';
+import { nameKnown } from '../name-known.ts';
+import { HOLDER_TYPES } from './holdings-filters.tsx';
+import { readValueCell } from './read-variable.ts';
 
 interface HoldingRowsProps {
-  readonly variable: WiredVariable;
+  readonly variable: WiredVariable | undefined;
   readonly holdings: readonly Holding[];
-  readonly onOpen: (accountId: number) => void;
+  readonly onManage: (owner: HoldingOwner) => void;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
-const ROW_HEIGHT = 44;
+interface HoldingRow {
+  readonly id: string;
+  readonly holding: Holding;
+}
 
-export const HoldingRows = (props: HoldingRowsProps) => (
-  <VirtualGrid entries={props.holdings} cellHeight={ROW_HEIGHT}>
-    {(holding) => (
-      <SelectableRow
-        label={`Open ${holding().name}`}
-        isSelected={false}
-        onSelect={() => props.onOpen(holding().accountId)}
-      >
-        <NotedLine note={`Changed ${describeMoment(holding().changedAt)}`}>
-          <span class={styles['holding']}>
-            <span>{holding().name}</span>
-            <b>{describeValue(props.variable, holding().value)}</b>
-          </span>
-        </NotedLine>
-      </SelectableRow>
-    )}
-  </VirtualGrid>
-);
+const PLAYER_TYPE = 1;
+
+export const HoldingRows = (props: HoldingRowsProps) => {
+  const text = useWiredTexts();
+  const rows = createMemo(() =>
+    props.holdings.map((holding) => ({ id: `${holding.holderType}-${holding.accountId}`, holding })),
+  );
+  const readName = ({ accountId, holderType, name }: Holding) => ({
+    text: name,
+    copiedText: name,
+    ...(holderType === PLAYER_TYPE && { onOpen: () => props.onOpenProfile(accountId) }),
+  });
+  const columns: readonly WiredColumn<HoldingRow>[] = [
+    {
+      title: text('wiredmenu.variable_management.col.usertype'),
+      share: 0.1,
+      read: ({ holding: { holderType } }) => ({
+        text: nameKnown(HOLDER_TYPES, holderType, (known) => text(`wiredfurni.params.usertype.${known}`)),
+      }),
+    },
+    { title: text('wiredmenu.variable_management.col.name'), share: 0.18, read: ({ holding }) => readName(holding) },
+    {
+      title: text('wiredmenu.variable_management.col.creation_time'),
+      share: 0.21,
+      read: ({ holding: { createdAtText } }) => ({ text: createdAtText, copiedText: createdAtText }),
+    },
+    {
+      title: text('wiredmenu.variable_management.col.last_update_time'),
+      share: 0.21,
+      read: ({ holding: { changedAtText } }) => ({ text: changedAtText, copiedText: changedAtText }),
+    },
+    {
+      title: text('wiredmenu.variable_management.col.value'),
+      share: 0.18,
+      read: ({ holding: { value } }) =>
+        props.variable ? readValueCell({ value, variable: props.variable }, text) : { text: '' },
+    },
+    {
+      title: text('wiredmenu.variable_management.col.manage'),
+      share: 0.12,
+      read: ({ holding }) => ({
+        text: text('wiredmenu.variable_management.manage'),
+        onOpen: () => props.onManage(holding),
+      }),
+    },
+  ];
+  return <WiredTable label={text('wiredmenu.variable_management.title')} columns={columns} rows={rows()} />;
+};

@@ -7,7 +7,7 @@ import { NumberField } from '../number-field/number-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
-import styles from './wired-menu-panel.module.css';
+import parts from './wired-parts.module.css';
 
 const MOST_FURNITURE = 500;
 const POSTER_CLASS = 'poster';
@@ -27,7 +27,7 @@ export const SandboxFurniture = (props: { readonly controls: WiredChestControls 
   };
   return (
     <>
-      <h3 class={styles['heading']}>Give yourself furniture for this sandbox</h3>
+      <h4 class={parts['heading']}>Give yourself furniture for this sandbox</h4>
       <FurniturePicker loadSearch={building.loadSearch} picked={picked()} onPick={setPicked} />
       <Show when={isPoster()}>
         <LabelledField title="Number of the poster">

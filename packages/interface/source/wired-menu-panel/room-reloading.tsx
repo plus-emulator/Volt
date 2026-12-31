@@ -1,38 +1,41 @@
 import { isRoomOwner } from '@volt/world';
-import { Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
+import { createSignal, Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { useWiredTexts } from '../wired-texts.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import styles from './wired-menu-panel.module.css';
+import styles from './room-settings-page.module.css';
+import parts from './wired-parts.module.css';
 
-interface RoomReloadingProps {
-  readonly controls: WiredMenuControls;
-}
-
-export const RoomReloading = (props: RoomReloadingProps) => {
+export const RoomReloading = (props: { readonly controls: WiredMenuControls }) => {
+  const text = useWiredTexts();
   const { commands, room, wired } = props.controls;
-  const canChange = followSource(wired, (source) => source.canChange);
+  const [isAsking, setIsAsking] = createSignal(false);
   const isOwner = followSource(room, isRoomOwner);
+  const canChange = followSource(wired, (source) => source.canChange);
   return (
-    <Show when={canChange()}>
-      <h3 class={styles['heading']}>State of the room</h3>
-      <ButtonRow>
-        <ConfirmedButton
-          title="Reload the room"
-          question="Reload the room?"
-          consequence="Everybody enters the room again. Furniture stays where it is now."
-          onConfirm={() => commands.reloadRoom(false)}
+    <div class={[parts['slot'], styles['choice']]}>
+      <h5 class={styles['title']}>{text('wiredmenu.settings.room_settings.room_state')}</h5>
+      <div class={styles['commands']}>
+        <PushButton isDisabled={!canChange()} onPress={() => commands.reloadRoom(false)}>
+          {text('wiredmenu.settings.room_state.reload')}
+        </PushButton>
+        <span class={parts['danger']}>
+          <PushButton isDisabled={!isOwner()} onPress={() => setIsAsking(true)}>
+            {text('wiredmenu.settings.room_state.roll_back')}
+          </PushButton>
+        </span>
+      </div>
+      <Show when={isAsking()}>
+        <ConfirmationCard
+          question={text('wiredmenu.settings.room_state.roll_back')}
+          consequence={text('wiredmenu.settings.room_state.roll_back.warning')}
+          confirmTitle={text('generic.ok')}
+          onConfirm={() => commands.reloadRoom(true)}
+          onClose={() => setIsAsking(false)}
         />
-        <Show when={isOwner()}>
-          <ConfirmedButton
-            title="Roll back"
-            question="Roll back the room?"
-            consequence="Everybody enters the room again. Furniture that moved or switched since the last reload goes back."
-            onConfirm={() => commands.reloadRoom(true)}
-          />
-        </Show>
-      </ButtonRow>
-    </Show>
+      </Show>
+    </div>
   );
 };

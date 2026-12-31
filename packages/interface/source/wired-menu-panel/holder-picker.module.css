@@ -1,0 +1,31 @@
+@layer components {
+  .kinds {
+    display: flex;
+    gap: 0.625rem;
+    inline-size: fit-content;
+    block-size: max(2.9375rem, calc(var(--size-control) + 0.625rem));
+    padding: 0.25rem;
+  }
+
+  .kind {
+    display: grid;
+    place-items: center;
+    inline-size: max(2.3125rem, var(--size-control));
+    block-size: max(2.25rem, var(--size-control));
+    padding: 0 0.0625rem 0 0;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-button);
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+    image-rendering: pixelated;
+
+    &:hover {
+      border-image: var(--art-button-hovered);
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+      border-image: var(--art-button-pressed);
+    }
+  }
+}

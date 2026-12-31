@@ -1,6 +1,6 @@
 import type { Accessor } from 'solid-js';
 import type { ThemeControls } from './theme-controls.ts';
-import type { ChatDisplay, OnlineNotice, Preferences } from '@volt/world';
+import type { ChatDisplay, OnlineNotice, Preferences, WiredPreferences } from '@volt/world';
 
 export interface KeptSwitch {
   readonly isOn: Accessor<boolean>;
@@ -21,7 +21,6 @@ export interface PreferenceControls {
   readonly keepCameraStill: (isStill: boolean) => void;
   readonly showRoomTools: (isShown: boolean) => void;
   readonly warnAboutScreens: (isWarning: boolean) => void;
-  readonly hideWhispersFromWired: (isHidden: boolean) => void;
-  readonly switchPlayTest: (isPlayTest: boolean) => void;
+  readonly changeWired: (change: Partial<WiredPreferences>) => void;
   readonly ignoreInvitations: (isIgnoring: boolean) => void;
 }

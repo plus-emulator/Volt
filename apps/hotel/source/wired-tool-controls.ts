@@ -1,10 +1,10 @@
-import type { HotelControls, PreferenceControls } from '@volt/interface';
+import type { HotelControls, WiredMenuControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
+import { keepLoaded } from './keep-loaded.ts';
+import { loadMessageTexts } from './message-texts.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 import { createWiredRoomControls } from './wired-room-controls.ts';
-
-const UNKNOWN_HASH = 0;
 
 const REMOVAL_TEXT = 'Wired forgets this variable and everything it kept, and the boxes that use it lose it.';
 
@@ -33,9 +33,10 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSo
 
 export const createWiredToolControls = (
   sources: ControlSources,
-  preferences: PreferenceControls,
+  { preferences, locateImage }: Pick<WiredMenuControls, 'preferences' | 'locateImage'>,
 ): Pick<HotelControls, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => {
-  const { loadDescriber, session, settings, stage, world } = sources;
+  const { session, settings, stage, world } = sources;
+  const loadTexts = keepLoaded(() => loadMessageTexts(`${settings.assetUrl}/packed/wired-texts.txt`));
   const wiredChests = createWiredChestControls(sources);
   askBeforeRemovingVariables(sources);
   return {
@@ -50,8 +51,14 @@ export const createWiredToolControls = (
       picking: stage.picking,
       preferences,
       chests: wiredChests,
-      refreshVariables: () => session.panelCommands.wired.refreshVariables(UNKNOWN_HASH),
-      loadDescriber,
+      checkVariables: session.panelCommands.wired.checkVariables,
+      selection: stage.selection,
+      locateImage,
+      view: stage.view,
+      loadFurniturePainter: stage.building.loadFurniturePainter,
+      loadTexts,
+      openProfile: session.profile.open,
+      showNotice: (text) => world.announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined }),
     },
   };
 };

@@ -1,0 +1,72 @@
+@layer components {
+  .window {
+    display: grid;
+    grid-template-rows: 3.5625rem 7.125rem minmax(0, 1fr);
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    inline-size: 21.0625rem;
+    block-size: 29.875rem;
+    max-inline-size: 100vi;
+    padding: 0.4375rem 1.0625rem 1.0625rem;
+    font-size: var(--font-size-dense);
+    line-height: 1.0625rem;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    & > button {
+      margin-block-end: 0.0625rem;
+      inline-size: 3.875rem;
+      block-size: max(1.875rem, var(--size-control));
+      padding: 0 0 0.125rem;
+    }
+  }
+
+  .note {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 14.25rem;
+    block-size: 100%;
+    margin: 0;
+    padding: 0 0.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-wired-note);
+    background: var(--color-field-hovered) padding-box;
+    line-height: 0.875rem;
+    text-align: center;
+    image-rendering: pixelated;
+  }
+
+  .holder {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    block-size: 5.875rem;
+  }
+
+  .figure {
+    display: grid;
+    place-items: center;
+    inline-size: 5.875rem;
+    overflow: hidden;
+  }
+
+  .facts {
+    box-sizing: border-box;
+    inline-size: 12.125rem;
+    margin: 0;
+    padding: 0.4375rem;
+    border: 0.0625rem solid var(--color-field-hovered);
+    border-image: var(--art-wired-paper);
+    background: var(--color-field-hovered) content-box;
+    line-height: 0.8375rem;
+    image-rendering: pixelated;
+    white-space: pre-line;
+    overflow: hidden;
+  }
+}

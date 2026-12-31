@@ -113,6 +113,7 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   commands.members.follow(packet.kind);
   commands.inventory.follow(packet);
   commands.companions.follow(packet);
+  if (packet.kind === 'wiredVariablesHashed') commands.wired.refreshVariables(packet.hash);
   commands.wiredChests.follow(packet);
   commands.wiredTrade.follow(packet);
   commands.snowstorm.follow(packet.kind);

@@ -2488,6 +2488,12 @@
         "canRead": "boolean"
       }
     },
+    "wiredVariablesHashed": {
+      "header": 940,
+      "fields": {
+        "hash": "integer"
+      }
+    },
     "wiredVariablesChanged": {
       "header": 1020,
       "fields": {
@@ -4258,6 +4264,7 @@
     "wiredVariableOpened",
     "wiredSaved",
     "wiredRefused",
+    "wiredVariablesHashed",
     "wiredVariablesChanged",
     "wiredKeyCreated",
     "achievementsListed",
@@ -4484,6 +4491,7 @@
     "saveWiredSelector",
     "saveWiredAddon",
     "saveWiredVariable",
+    "requestWiredVariablesHash",
     "requestWiredVariables",
     "applyWiredSnapshot",
     "shareWiredAddons",
@@ -5931,6 +5939,10 @@
         "variableIds": "string[]",
         "secondPicks": "integer[]"
       }
+    },
+    "requestWiredVariablesHash": {
+      "header": 1002,
+      "fields": {}
     },
     "requestWiredVariables": {
       "header": 2633,

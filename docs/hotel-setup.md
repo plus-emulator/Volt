@@ -37,6 +37,7 @@ Leave out `--habbicons` or `--official` if you do not have them. The first run t
 
 - `assets` holds the `.hab` or `.nitro` bundles in `figure`, `furniture`, `effect` and `pet`. Each gets a `.volt` file beside it. The client loads only those, so a server that does not run Volt does not need the sources. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole.
 - `gamedata` holds `FurnitureData.json`, `FigureData.json`, `FigureMap.json`, `HabboAvatarActions.json`, `EffectMap.json`, `ProductData.json` and `ExternalTexts.json`.
+- Include the Wired menu texts in `ExternalTexts.json`. The packer writes `wired-texts.txt` separately so only players who open Wired need to download it.
 - `configuration` holds Volt's `pets.json` and `ui-config.json`.
 
 `package.json` lists the single steps as `convert:assets` and `pack:*`. Each prints what it needs when you run it without arguments.

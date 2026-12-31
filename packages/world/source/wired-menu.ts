@@ -20,6 +20,7 @@ export interface WiredLoad {
 }
 
 export interface WiredFault {
+  readonly id: number;
   readonly name: string;
   readonly isWarning: boolean;
   readonly count: number;
@@ -33,10 +34,11 @@ interface CountedPage {
 }
 
 export interface RoomLogLine {
+  readonly id: number;
   readonly level: number;
   readonly origin: number;
   readonly text: string;
-  readonly writtenAt: number;
+  readonly writtenAtText: string;
 }
 
 export interface RoomLogPage extends CountedPage {
@@ -60,9 +62,15 @@ interface KeptValue {
   readonly changedAt: number;
 }
 
-export interface Holding extends KeptValue {
+export interface HoldingOwner {
+  readonly holderType: number;
   readonly accountId: number;
+}
+
+export interface Holding extends HoldingOwner, KeptValue {
   readonly name: string;
+  readonly createdAtText: string;
+  readonly changedAtText: string;
 }
 
 export interface HoldingsPage extends CountedPage {
@@ -70,8 +78,7 @@ export interface HoldingsPage extends CountedPage {
   readonly holdings: readonly Holding[];
 }
 
-export interface PlayerHoldings {
-  readonly accountId: number;
+export interface PlayerHoldings extends HoldingOwner {
   readonly name: string;
   readonly figure: string;
   readonly values: ReadonlyMap<string, KeptValue>;

@@ -2448,6 +2448,11 @@ export interface WiredPermissionsPacket {
   readonly canRead: boolean;
 }
 
+export interface WiredVariablesHashedPacket {
+  readonly kind: 'wiredVariablesHashed';
+  readonly hash: number;
+}
+
 export interface WiredVariablesChangedPacket {
   readonly kind: 'wiredVariablesChanged';
   readonly hash: number;
@@ -4132,6 +4137,7 @@ export type IncomingPacket =
   | WiredSavedPacket
   | WiredRefusedPacket
   | WiredPermissionsPacket
+  | WiredVariablesHashedPacket
   | WiredVariablesChangedPacket
   | WiredKeyCreatedPacket
   | WiredMovedPacket
@@ -4428,6 +4434,7 @@ export type PanelPacket =
   | WiredVariableOpenedPacket
   | WiredSavedPacket
   | WiredRefusedPacket
+  | WiredVariablesHashedPacket
   | WiredVariablesChangedPacket
   | WiredKeyCreatedPacket
   | AchievementsListedPacket

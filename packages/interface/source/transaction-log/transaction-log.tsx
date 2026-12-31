@@ -14,17 +14,18 @@ interface TransactionLogProps {
 }
 
 const FIRST_PAGE = 1;
+const PAGE_SIZE = 50;
 const ROW_HEIGHT = 44;
 
 export const TransactionLog = (props: TransactionLogProps) => {
   const { chests, commands } = props.controls;
   const [wantedPage, setWantedPage] = createSignal(FIRST_PAGE);
   const page = followSource(chests, ({ content: { transactions } }) =>
-    transactions?.chestId === props.chestId ? transactions : undefined,
+    transactions?.chestId === props.chestId && transactions?.pageSize === PAGE_SIZE ? transactions : undefined,
   );
   createEffect(
     () => ({ chestId: props.chestId, pageNumber: wantedPage() }),
-    ({ chestId, pageNumber }) => commands.requestTransactions(chestId, pageNumber),
+    ({ chestId, pageNumber }) => commands.requestTransactions(chestId, { pageNumber, pageSize: PAGE_SIZE }),
   );
   return (
     <Show when={page()} fallback={<p class={styles['text']}>Loading the transactions…</p>}>

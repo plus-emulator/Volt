@@ -14,10 +14,9 @@ import {
   encodeRequestWiredLoad,
   encodeRequestWiredSettings,
 } from '@volt/protocol/panel-packets.ts';
-import type { ValueChange, WiredRoomSettings, WiredMenu, WiredSubject } from '@volt/world';
+import type { HoldingOwner, ValueChange, WiredRoomSettings, WiredMenu, WiredSubject } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
-const PLAYER = 1;
 const ROOM_LOG_PAGE_SIZE = 50;
 const HOLDINGS_PAGE_SIZE = 50;
 const CHANGE_NUMBERS: Readonly<Record<ValueChange, number>> = { set: 0, create: 1, delete: 2 };
@@ -33,6 +32,7 @@ interface HoldingsSearch {
   readonly variableId: string;
   readonly pageNumber: number;
   readonly order: number;
+  readonly holderType: number;
 }
 
 interface VariableWrite {
@@ -75,17 +75,17 @@ export class WiredMenuCommands {
 
   readonly searchHoldings = (search: HoldingsSearch): void => {
     this.#menu.show({ refusal: undefined });
-    this.#send(encodeRequestHoldings({ ...search, pageSize: HOLDINGS_PAGE_SIZE, holderType: PLAYER }));
+    this.#send(encodeRequestHoldings({ ...search, pageSize: HOLDINGS_PAGE_SIZE }));
   };
 
-  readonly openPlayerHoldings = (accountId: number): void => {
+  readonly openPlayerHoldings = (owner: HoldingOwner): void => {
     this.#menu.show({ refusal: undefined });
-    this.#send(encodeRequestPlayerHoldings({ holderType: PLAYER, accountId }));
+    this.#send(encodeRequestPlayerHoldings(owner));
   };
 
-  readonly changeHolding = (accountId: number, { change, ...write }: VariableWrite): void => {
+  readonly changeHolding = (owner: HoldingOwner, { change, ...write }: VariableWrite): void => {
     this.#menu.show({ refusal: undefined });
-    this.#send(encodeChangePlayerHolding({ ...write, holderType: PLAYER, accountId, change: CHANGE_NUMBERS[change] }));
+    this.#send(encodeChangePlayerHolding({ ...write, ...owner, change: CHANGE_NUMBERS[change] }));
   };
 
   readonly inspect = (subject: WiredSubject): void => this.#send(encodeInspectWiredObject(subject));

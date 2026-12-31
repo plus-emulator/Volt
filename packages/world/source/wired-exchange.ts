@@ -58,6 +58,7 @@ export interface TransactionReward {
 export interface WiredTransaction {
   readonly id: number;
   readonly origin: number;
+  readonly accountId: number;
   readonly playerName: string;
   readonly happenedAt: number;
   readonly takenFurniture: number;

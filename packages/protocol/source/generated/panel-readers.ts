@@ -1100,6 +1100,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
+  [940, (reader) => ({ kind: 'wiredVariablesHashed', hash: reader.readInteger() })],
+
   [
     1020,
     (reader) => ({

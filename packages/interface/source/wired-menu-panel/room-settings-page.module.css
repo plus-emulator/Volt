@@ -1,0 +1,73 @@
+@layer components {
+  .page {
+    display: grid;
+    grid-template: 1.25rem 6.9375rem 4.75rem 2rem 6.9375rem / 14.1875rem 14.1875rem;
+    align-content: start;
+    gap: 0 1.125rem;
+    padding: 1.125rem 0.8125rem 0;
+
+    @media (width < 32rem) {
+      grid-template: none / minmax(0, 1fr);
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .preferences {
+    margin-block-start: 0.75rem;
+  }
+
+  .options,
+  .choice {
+    padding: 0.4375rem 0.625rem 0.4375rem 0.5625rem;
+  }
+
+  .options label {
+    gap: 0.4375rem;
+    min-block-size: max(1.1875rem, calc(var(--size-control) - 0.3125rem));
+    white-space: nowrap;
+  }
+
+  .choice {
+    align-self: start;
+    margin-block-start: 0.75rem;
+    block-size: 4rem;
+
+    @media (width < 32rem) {
+      block-size: auto;
+      margin: 0;
+    }
+  }
+
+  .preferences ~ .choice {
+    margin-block-start: 0;
+  }
+
+  .title {
+    block-size: 1.3125rem;
+    margin: 0;
+    padding-inline: 0.125rem;
+    font-size: var(--font-size-dense);
+    line-height: 1.125rem;
+  }
+
+  .options .title {
+    block-size: 1.1875rem;
+  }
+
+  .commands {
+    display: flex;
+    gap: 0.6875rem;
+
+    & button {
+      flex: none;
+      inline-size: 6.125rem;
+      block-size: max(1.75rem, var(--size-control));
+      padding: 0 0 0.125rem;
+    }
+  }
+}

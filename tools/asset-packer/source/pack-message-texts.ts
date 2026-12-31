@@ -1,5 +1,6 @@
 import { FIRST_ROOM_TEXT_KEYS } from '@volt/interface/first-room-text-keys';
 import { WINDOW_TEXT_KEYS } from '@volt/interface/window-text-keys';
+import { WIRED_TEXT_KEYS } from '@volt/interface/wired-text-keys';
 import type { JsonObject } from './read-json.ts';
 
 const writeText = ([key, text]: readonly [key: string, text: unknown]): readonly string[] =>
@@ -21,8 +22,10 @@ export const packFirstRoomTexts = (texts: JsonObject): string => packListedTexts
 
 export const packWindowTexts = (texts: JsonObject): string => packListedTexts(texts, WINDOW_TEXT_KEYS);
 
+export const packWiredTexts = (texts: JsonObject): string => packListedTexts(texts, WIRED_TEXT_KEYS);
+
 export const listMissingTexts = (texts: JsonObject): readonly string[] =>
-  [...FIRST_ROOM_TEXT_KEYS, ...WINDOW_TEXT_KEYS].filter((key) => typeof texts[key] !== 'string');
+  [...FIRST_ROOM_TEXT_KEYS, ...WINDOW_TEXT_KEYS, ...WIRED_TEXT_KEYS].filter((key) => typeof texts[key] !== 'string');
 
 export const packEffectTitles = (texts: JsonObject): string =>
   packTexts(texts, /^fx_\d+$/)

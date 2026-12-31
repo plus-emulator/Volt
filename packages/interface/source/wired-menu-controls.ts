@@ -1,7 +1,10 @@
-import type { Room, ValueChange, Wired, WiredMenu, WiredRoomSettings, WiredSubject } from '@volt/world';
+import type { HoldingOwner, Room, ValueChange, Wired, WiredMenu, WiredRoomSettings, WiredSubject } from '@volt/world';
 import type { BuildingControls } from './building-controls.ts';
 import type { PreferenceControls } from './preference-controls.ts';
+import type { ProfileControls } from './profile-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
+import type { RoomSelection } from './room-selection.ts';
+import type { RoomView } from './room-view.ts';
 import type { WiredChestControls } from './wired-chest-controls.ts';
 
 export interface RoomLogSearch {
@@ -11,10 +14,11 @@ export interface RoomLogSearch {
   readonly query: string;
 }
 
-interface HoldingsSearch {
+export interface HoldingsSearch {
   readonly variableId: string;
   readonly pageNumber: number;
   readonly order: number;
+  readonly holderType: number;
 }
 
 export interface VariableWrite {
@@ -33,8 +37,8 @@ interface WiredMenuCommands {
   readonly requestHolders: (variableId: string) => void;
   readonly clearVariable: (variableId: string) => void;
   readonly searchHoldings: (search: HoldingsSearch) => void;
-  readonly openPlayerHoldings: (accountId: number) => void;
-  readonly changeHolding: (accountId: number, write: VariableWrite) => void;
+  readonly openPlayerHoldings: (owner: HoldingOwner) => void;
+  readonly changeHolding: (owner: HoldingOwner, write: VariableWrite) => void;
   readonly inspect: (subject: WiredSubject) => void;
   readonly changeValue: (subject: WiredSubject, write: VariableWrite) => void;
 }
@@ -45,8 +49,14 @@ export interface WiredMenuControls {
   readonly room: Room;
   readonly commands: WiredMenuCommands;
   readonly picking: RoomPicking;
+  readonly selection: RoomSelection;
+  readonly locateImage: (path: string) => string;
+  readonly view: RoomView;
   readonly preferences: PreferenceControls;
   readonly chests: WiredChestControls;
-  readonly refreshVariables: () => void;
-  readonly loadDescriber: BuildingControls['loadDescriber'];
+  readonly checkVariables: () => void;
+  readonly loadFurniturePainter: BuildingControls['loadFurniturePainter'];
+  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly openProfile: ProfileControls['open'];
+  readonly showNotice: (text: string) => void;
 }

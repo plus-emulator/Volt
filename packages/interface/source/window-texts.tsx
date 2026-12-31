@@ -10,12 +10,16 @@ interface HotelText {
 
 export type Wording = string | HotelText;
 
-export type TextReader = (key: WindowTextKey, values?: Readonly<Record<string, string | number>>) => string;
+export type ReadText<Key extends string> = (key: Key, values?: Readonly<Record<string, string | number>>) => string;
 
-export const useWindowTexts = (): TextReader => {
+export type TextReader = ReadText<WindowTextKey>;
+
+export const useTexts = <Key extends string>(): ReadText<Key> => {
   const texts = useContext(LoadedTexts);
   return (key, values = {}) => fillText(texts().get(key) ?? key, values);
 };
+
+export const useWindowTexts = (): TextReader => useTexts();
 
 export const useWording = (): ((wording: Wording) => string) => {
   const readText = useWindowTexts();

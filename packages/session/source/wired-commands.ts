@@ -2,6 +2,7 @@ import {
   encodeApplyWiredSnapshot,
   encodeCreateWiredKey,
   encodeRequestWiredVariables,
+  encodeRequestWiredVariablesHash,
   encodeSaveWiredAction,
   encodeSaveWiredAddon,
   encodeSaveWiredCondition,
@@ -37,6 +38,8 @@ export class WiredCommands {
     this.#wired.answer(undefined);
     this.#send(SAVE_ENCODERS[category]({ ...settings, furnitureId }));
   };
+
+  readonly checkVariables = (): void => this.#send(encodeRequestWiredVariablesHash());
 
   readonly refreshVariables = (hash: number): void => {
     if (hash !== 0 && hash === this.#wired.variablesHash) return;

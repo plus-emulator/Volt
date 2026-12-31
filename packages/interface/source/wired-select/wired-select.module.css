@@ -1,0 +1,39 @@
+@layer components {
+  .select {
+    --art-select: var(--art-wired-select);
+
+    position: relative;
+    min-inline-size: 0;
+
+    &::before {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: 0.375rem;
+      border-block: 0.0625rem solid;
+      border-image: var(--art-wired-select-end);
+      image-rendering: pixelated;
+      pointer-events: none;
+      content: "";
+    }
+
+    &::after {
+      position: absolute;
+      inset-block-start: calc(50% - 0.6563rem);
+      inset-inline-end: 0.125rem;
+      image-rendering: pixelated;
+      pointer-events: none;
+      content: var(--icon-wired-select-arrow);
+    }
+
+    & select {
+      block-size: var(--select-height, max(1.5625rem, var(--size-control)));
+      min-block-size: 0;
+      padding-inline-start: 0.375rem;
+
+      &:not(:focus-visible) {
+        clip-path: inset(0 0.375rem 0 0);
+      }
+    }
+  }
+}

@@ -844,6 +844,8 @@ export const encodeSaveWiredVariable = (packet: {
     .writeIntegerList(packet.secondPicks)
     .finish();
 
+export const encodeRequestWiredVariablesHash = (): Uint8Array<ArrayBuffer> => new PacketWriter(1002).finish();
+
 export const encodeRequestWiredVariables = (packet: {
   readonly knownVariables: ReadonlyMap<string, number>;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(2633).writeHashedIds(packet.knownVariables).finish();

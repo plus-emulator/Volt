@@ -29,10 +29,8 @@ const FLOOR_EDITOR: ChatCommand = {
     if (isRoomOwner(world.room)) stage.openPanel('floor');
   },
 };
-const openWiredMenu = (page?: string): ChatCommand => ({
-  run: ({ stage, world }) => {
-    if (world.wired.canRead) stage.openPanel('wired', page);
-  },
+const openWiredMenu = (place = ''): ChatCommand => ({
+  run: ({ stage }) => stage.links.follow(`wiredmenu/open${place}`),
 });
 
 const CLIENT_CARD: ChatCommand = { run: showClientCard };
@@ -102,15 +100,15 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':bcfloor', FLOOR_EDITOR],
   [':wired', openWiredMenu()],
   [':wf', openWiredMenu()],
-  [':var', openWiredMenu('variables')],
-  [':variables', openWiredMenu('variables')],
-  [':inspect', openWiredMenu('inspection')],
-  [':inspection', openWiredMenu('inspection')],
+  [':var', openWiredMenu('/variable_overview')],
+  [':variables', openWiredMenu('/variable_overview')],
+  [':inspect', openWiredMenu('/inspection')],
+  [':inspection', openWiredMenu('/inspection')],
   [
     ':playtest',
     {
       run: ({ session, world }) =>
-        session.panelCommands.preferences.switchPlayTest(!world.preferences.wired.isWiredPlayTest),
+        session.panelCommands.preferences.changeWired({ isWiredPlayTest: !world.preferences.wired.isWiredPlayTest }),
     },
   ],
   [

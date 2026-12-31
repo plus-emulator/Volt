@@ -11,6 +11,7 @@
     "./push-button": "./source/push-button/push-button.tsx",
     "./first-room-text-keys": "./source/window-text-keys/first-room-text-keys.ts",
     "./window-text-keys": "./source/window-text-keys/window-text-keys.ts",
+    "./wired-text-keys": "./source/window-text-keys/wired-text-keys.ts",
     "./design-tokens.css": "./source/design-tokens.css"
   },
   "dependencies": {

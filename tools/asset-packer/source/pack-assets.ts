@@ -13,6 +13,7 @@ import {
   packReportTopics,
   packWaitingLines,
   packWindowTexts,
+  packWiredTexts,
 } from './pack-message-texts.ts';
 import { packFigureRules } from './pack-figure-rules.ts';
 import { packFurnitureColors } from './pack-furniture-colors.ts';
@@ -89,6 +90,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'first-room-texts.txt'), packFirstRoomTexts(hotelTexts)),
   writeFile(join(outputFolder, 'waiting-lines.txt'), packWaitingLines(hotelTexts)),
   writeFile(join(outputFolder, 'window-texts.txt'), packWindowTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'wired-texts.txt'), packWiredTexts(hotelTexts)),
   writeFile(join(outputFolder, 'report-topics.txt'), packReportTopics(hotelTexts)),
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'effect-titles.txt'), packEffectTitles(hotelTexts)),

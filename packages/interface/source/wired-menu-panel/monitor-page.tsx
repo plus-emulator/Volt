@@ -1,80 +1,55 @@
-import type { WiredCount, WiredLoad } from '@volt/world';
-import { For, Show } from 'solid-js';
+import type { WiredFault } from '@volt/world';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { FaultList } from './fault-list.tsx';
+import { useWiredTexts } from '../wired-texts.tsx';
+import { createPause } from './create-pause.ts';
+import { FaultTable } from './fault-table.tsx';
+import { hasTrouble } from './load-lines.ts';
+import { LoadStatistics } from './load-statistics.tsx';
+import styles from './monitor-page.module.css';
 import { repeatRequest } from './repeat-request.ts';
-import styles from './wired-menu-panel.module.css';
 import type { WiredPageProps } from './wired-page-props.ts';
+import parts from './wired-parts.module.css';
 
-interface LoadRow {
-  readonly title: string;
-  readonly read: (load: WiredLoad) => WiredCount;
-  readonly highShare: number;
-  readonly fullShare: number;
-}
-
-const FURNITURE_SHARES = { highShare: 0.6, fullShare: 0.85 };
-const VARIABLE_SHARES = { highShare: 0.5, fullShare: 0.8 };
-
-const LOAD_ROWS: readonly LoadRow[] = [
-  { title: 'Wired load', read: ({ cost }) => cost, highShare: 0.3, fullShare: 0.7 },
-  { title: 'Floor furniture', read: ({ floorFurniture }) => floorFurniture, ...FURNITURE_SHARES },
-  { title: 'Wall furniture', read: ({ wallFurniture }) => wallFurniture, ...FURNITURE_SHARES },
-  { title: 'Kept furniture variables', read: ({ furnitureVariables }) => furnitureVariables, ...VARIABLE_SHARES },
-  { title: 'Kept avatar variables', read: ({ playerVariables }) => playerVariables, ...VARIABLE_SHARES },
-  { title: 'Kept room variables', read: ({ roomVariables }) => roomVariables, ...VARIABLE_SHARES },
-];
-
-const describeCount = ({ amount, limit }: WiredCount): string =>
-  `${Math.round(amount).toLocaleString()} / ${Math.round(limit).toLocaleString()}`;
-
-const LoadMeter = (props: { readonly load: WiredLoad; readonly row: LoadRow }) => {
-  const count = () => props.row.read(props.load);
-  return (
-    <>
-      <span>{props.row.title}</span>
-      <meter
-        class={styles['meter']}
-        aria-label={props.row.title}
-        max={count().limit}
-        low={count().limit * props.row.highShare}
-        high={count().limit * props.row.fullShare}
-        optimum={0}
-        value={count().amount}
-      />
-      <b class={styles['number']}>{describeCount(count())}</b>
-    </>
-  );
-};
+const CLEARING_PAUSE = 4000;
+const NO_FAULTS: readonly WiredFault[] = [];
 
 export const MonitorPage = (props: WiredPageProps) => {
+  const text = useWiredTexts();
   const { commands, menu, wired } = props.controls;
   const load = followSource(menu, ({ content }) => content.load);
-  const faults = followSource(menu, ({ content }) => content.faults);
+  const faults = followSource(menu, ({ content }) => content.faults ?? NO_FAULTS);
   const canChange = followSource(wired, (source) => source.canChange);
+  const { isPausing, start } = createPause(CLEARING_PAUSE);
   repeatRequest(() => undefined, commands.measureLoad);
+  const clear = (): void => {
+    commands.clearFaults();
+    start();
+  };
   return (
     <div class={styles['page']}>
-      <Show when={load()} fallback={<p class={styles['text']}>Measuring…</p>}>
-        {(shown) => (
-          <div class={styles['meters']}>
-            <For each={LOAD_ROWS}>{(row) => <LoadMeter load={shown()} row={row} />}</For>
-          </div>
-        )}
-      </Show>
-      <Show when={load()?.isHeavy}>
-        <p class={styles['alert']}>This room runs so much Wired that the hotel slows it down.</p>
-      </Show>
-      <div class={styles['bar']}>
-        <h3 class={styles['heading']}>Faults</h3>
-        <Show when={canChange()}>
-          <PushButton isDisabled={!faults()?.some(({ count }) => count > 0)} onPress={commands.clearFaults}>
-            Clear
-          </PushButton>
-        </Show>
+      <section>
+        <h4 class={parts['heading']}>{text('wiredmenu.monitor.statistics')}</h4>
+        <LoadStatistics load={load()} />
+      </section>
+      <div class={styles['picture']}>
+        <ArtIcon name={hasTrouble(load(), faults()) ? 'wired-trouble' : 'wired-calm'} title="" />
       </div>
-      <FaultList faults={faults() ?? []} />
+      <h4 class={[parts['heading'], styles['wide']]}>{text('wiredmenu.monitor.log')}</h4>
+      <div class={styles['wide']}>
+        <FaultTable faults={faults()} onOpen={(fault) => props.onOpenWindow({ fault })} />
+      </div>
+      <div class={[styles['commands'], styles['wide']]}>
+        <span class={parts['danger']}>
+          <PushButton isDisabled={!canChange() || isPausing()} onPress={clear}>
+            {text('wiredmenu.monitor.clear_all')}
+          </PushButton>
+        </span>
+        <PushButton onPress={() => props.onOpenWindow({ hasRoomLog: true })}>
+          {text('wiredmenu.monitor.log_overview')}
+        </PushButton>
+      </div>
     </div>
   );
 };

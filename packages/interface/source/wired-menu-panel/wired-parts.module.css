@@ -1,0 +1,35 @@
+@layer components {
+  .heading {
+    box-sizing: border-box;
+    block-size: 1.25rem;
+    margin: 0;
+    padding-inline: 0.125rem;
+    font-size: var(--font-size-dense);
+    line-height: 1.125rem;
+    white-space: nowrap;
+  }
+
+  .slot {
+    box-sizing: border-box;
+    margin: 0;
+    min-inline-size: 0;
+    border: 0.0625rem solid var(--color-well);
+    border-image: var(--art-wired-slot);
+    background: var(--color-well) content-box;
+    font-size: var(--font-size-dense);
+    image-rendering: pixelated;
+  }
+
+  .danger {
+    display: contents;
+
+    --art-button: var(--art-danger-button);
+    --art-button-hovered: var(--art-danger-button-hovered);
+    --art-button-pressed: var(--art-danger-button-pressed);
+    --art-button-off: var(--art-danger-button-off);
+
+    & button {
+      color: var(--color-text-on-dark);
+    }
+  }
+}

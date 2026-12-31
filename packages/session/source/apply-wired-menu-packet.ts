@@ -23,7 +23,8 @@ export const applyWiredMenuPacket = createPanelApplier<WiredMenu>({
     }),
   wiredFaultsListed: (menu, { faults }) =>
     menu.show({
-      faults: faults.map(({ category, count, millisecondsAgo, name }) => ({
+      faults: faults.map(({ category, count, id, millisecondsAgo, name }) => ({
+        id,
         name,
         isWarning: category === 'WARNING',
         count,
@@ -43,9 +44,10 @@ export const applyWiredMenuPacket = createPanelApplier<WiredMenu>({
     }),
   holdingsListed: (menu, { holdingCount, holdings, pageNumber, pageSize, variableId }) =>
     menu.show({ holdings: { variableId, total: holdingCount, pageNumber, pageSize, holdings } }),
-  playerHoldingsListed: (menu, { accountId, figure, holdings, name }) =>
+  playerHoldingsListed: (menu, { accountId, figure, holderType, holdings, name }) =>
     menu.show({
       playerHoldings: {
+        holderType,
         accountId,
         name,
         figure,

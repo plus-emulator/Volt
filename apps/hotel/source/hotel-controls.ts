@@ -185,6 +185,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     staff: { desk: world.staffDesk, ...stage.staff },
     trade: { trade: world.trade, commands: session.panelCommands.trade },
     view: stage.view,
-    ...createWiredToolControls(sources, preferences),
+    ...createWiredToolControls(sources, { preferences, locateImage: shopControls.shop.locateImage }),
   };
 };

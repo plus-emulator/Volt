@@ -95,7 +95,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       <OpenPanel opening={props.openPanels.get('wired')}>
         <WiredMenuPanel
           controls={props.wiredMenu}
-          wantedPage={props.openPanels.get('wired')?.section}
+          opening={props.openPanels.get('wired')}
           onClose={() => props.onToggle('wired')}
         />
       </OpenPanel>

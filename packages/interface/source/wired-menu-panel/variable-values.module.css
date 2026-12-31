@@ -1,0 +1,20 @@
+@layer components {
+  .values {
+    display: grid;
+    grid-template-rows: 1.25rem minmax(0, 1fr) auto;
+    min-block-size: 0;
+  }
+
+  .commands {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: 0.5625rem;
+
+    & > button {
+      inline-size: 9.0625rem;
+      block-size: max(1.5625rem, var(--size-control));
+      padding: 0 0 0.125rem;
+    }
+  }
+}

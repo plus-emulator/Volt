@@ -1,0 +1,60 @@
+@layer components {
+  .page {
+    display: grid;
+    grid-template-rows: 6.875rem 11.75rem 1.875rem;
+    row-gap: 0.6875rem;
+    padding: 1.125rem 0.8125rem 0;
+
+    @media (width < 32rem) {
+      grid-template-rows: auto minmax(14rem, 1fr) auto;
+      padding: 0.5rem;
+    }
+  }
+
+  .locks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    padding: 0.5625rem;
+
+    @media (width < 32rem) {
+      grid-template-columns: 1fr;
+    }
+
+    & button {
+      block-size: max(1.875rem, var(--size-control));
+      padding: 0 0 0.125rem;
+    }
+  }
+
+  .transactions {
+    display: grid;
+    grid-template-rows: 1.25rem minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    padding-inline-end: 0.3125rem;
+  }
+
+  .note {
+    font-weight: normal;
+    opacity: 0.5;
+
+    @media (width < 32rem) {
+      display: none;
+    }
+  }
+
+  .commands {
+    margin-block-start: -0.125rem;
+
+    & button {
+      inline-size: 7.125rem;
+      block-size: max(1.875rem, var(--size-control));
+      padding: 0 0 0.125rem;
+    }
+  }
+}

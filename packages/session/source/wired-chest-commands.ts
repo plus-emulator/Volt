@@ -15,10 +15,8 @@ import {
   encodeWithdrawChestCredits,
   encodeWithdrawChestFurniture,
 } from '@volt/protocol/panel-packets.ts';
-import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, WiredChests } from '@volt/world';
+import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, TransactionPage, WiredChests } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
-
-const TRANSACTIONS_PAGE_SIZE = 50;
 
 export class WiredChestCommands {
   readonly #chests: WiredChests;
@@ -65,8 +63,10 @@ export class WiredChestCommands {
   readonly lockAll = (isLocked: boolean, isForEveryone: boolean): void =>
     this.#send(encodeLockChests({ isLocked, isForEveryone }));
 
-  readonly requestTransactions = (chestId: number | undefined, pageNumber: number): void => {
-    const page = { pageSize: TRANSACTIONS_PAGE_SIZE, pageNumber };
+  readonly requestTransactions = (
+    chestId: number | undefined,
+    page: Pick<TransactionPage, 'pageNumber' | 'pageSize'>,
+  ): void => {
     this.#send(
       chestId === undefined
         ? encodeRequestRoomTransactions(page)

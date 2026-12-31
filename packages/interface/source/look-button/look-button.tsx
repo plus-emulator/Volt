@@ -10,6 +10,7 @@ export type ButtonLook = keyof typeof LOOK_ART;
 interface LookButtonProps {
   readonly look: ButtonLook | undefined;
   readonly children: SolidElement;
+  readonly label?: string;
   readonly isDisabled?: boolean;
   readonly isMainAction?: boolean;
   readonly onPress: () => void;

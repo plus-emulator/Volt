@@ -67,12 +67,9 @@ export class PreferenceCommands {
     this.#send(encodeKeepCameraStill({ isStill }));
   };
 
-  readonly switchPlayTest = (isWiredPlayTest: boolean): void => {
-    this.#changeWired({ isWiredPlayTest });
-  };
-
-  readonly hideWhispersFromWired = (isWiredWhisperDisabled: boolean): void => {
-    this.#changeWired({ isWiredWhisperDisabled });
+  readonly changeWired = (change: Partial<WiredPreferences>): void => {
+    this.#preferences.changeWired({ ...this.#preferences.wired, ...change });
+    this.#send(encodeChangeWiredPreferences(this.#preferences.wired));
   };
 
   readonly warnAboutScreens = (isWarning: boolean): void => {
@@ -92,10 +89,5 @@ export class PreferenceCommands {
 
   #saveInterfaceFlags(): void {
     this.#send(encodeChangeInterfaceFlags({ flags: this.#preferences.interfaceFlags }));
-  }
-
-  #changeWired(change: Partial<WiredPreferences>): void {
-    this.#preferences.changeWired({ ...this.#preferences.wired, ...change });
-    this.#send(encodeChangeWiredPreferences(this.#preferences.wired));
   }
 }

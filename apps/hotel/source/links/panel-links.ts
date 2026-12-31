@@ -11,12 +11,7 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
 
 const TRACK_ID_PATTERN = /^\w{1,64}$/;
 
-const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
-  ['variable_overview', 'variables'],
-  ['inspection', 'inspection'],
-  ['chests', 'chests'],
-  ['settings', 'settings'],
-]);
+const VOLT_WIRED_PAGES: ReadonlyMap<string, string> = new Map([['variables', 'variable_overview']]);
 
 const BUBBLE_CHOICES: ReadonlyMap<string, (isHidden: boolean) => boolean> = new Map<
   string,
@@ -55,9 +50,9 @@ export const createToolLinks = ({ openPanel, preferences, room }: LinkSources): 
       () =>
         openPanel('settings', section),
     'wired-tools':
-      ([action, page]) =>
+      ([action, page = '']) =>
       () =>
-        openPanel('wired', action === 'tab' ? page : undefined),
+        openPanel('wired', action === 'tab' ? `open/${VOLT_WIRED_PAGES.get(page) ?? page}` : undefined),
   };
 };
 
@@ -72,6 +67,14 @@ const refuseWiredMenu = ({ contributions }: LinkSources): void => {
     onAnswer: () => close(),
   });
 };
+
+const readWiredLink =
+  (sources: LinkSources): LinkReader =>
+  ([action, ...place]) =>
+    action === 'open' || action === 'logs'
+      ? () =>
+          sources.wired.canRead ? sources.openPanel('wired', [action, ...place].join('/')) : refuseWiredMenu(sources)
+      : undefined;
 
 const ignoreLink = (): void => undefined;
 
@@ -99,7 +102,7 @@ export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkRead
 };
 
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
-  const { openPanel, reports, room, settings, wired } = sources;
+  const { openPanel, reports, room, settings } = sources;
   const openFigure: LinkReader = () => () => openPanel('figure');
   const openFriends: LinkReader = () => () => openPanel('friends');
   const openProgress =
@@ -133,9 +136,6 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     quests: openProgress('quests'),
     reward_track: readTrackLink(openPanel),
     talent: openProgress('talents'),
-    wiredmenu:
-      ([, page = '']) =>
-      () =>
-        wired.canRead ? openPanel('wired', WIRED_PAGES.get(page)) : refuseWiredMenu(sources),
+    wiredmenu: readWiredLink(sources),
   };
 };

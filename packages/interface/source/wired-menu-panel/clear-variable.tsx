@@ -1,51 +1,41 @@
-import { createEffect } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
-import { createConfirmation } from '../create-confirmation.ts';
-import { followSource } from '../follow-source.ts';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import { describeRefusal } from './describe-refusal.ts';
-import styles from './wired-menu-panel.module.css';
+import type { WiredVariable } from '@volt/world';
+import { createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import { useWiredTexts } from '../wired-texts.tsx';
+import parts from './wired-parts.module.css';
 
 interface ClearVariableProps {
-  readonly controls: WiredMenuControls;
-  readonly variableId: string;
+  readonly variable: WiredVariable | undefined;
+  readonly onClear: (variableId: string) => void;
 }
 
-const CLEARED = 'Nobody in this room holds it any more.';
-
 export const ClearVariable = (props: ClearVariableProps) => {
-  const { commands, menu } = props.controls;
-  const confirmation = createConfirmation('The hotel did not answer.');
-  const holders = followSource(menu, ({ content }) => content.holders);
-  const refusal = followSource(menu, ({ content }) => content.refusal);
-  const clear = (): void => {
-    commands.clearVariable(props.variableId);
-    commands.requestHolders(props.variableId);
-  };
-  createEffect(holders, (shown) => {
-    if (shown?.variableId === props.variableId) {
-      confirmation.settle(shown.values.size === 0 ? CLEARED : describeRefusal('failed'));
-    }
-  });
-  createEffect(refusal, (reason) => {
-    if (reason) confirmation.settle(describeRefusal(reason));
-  });
+  const text = useWiredTexts();
+  const [pendingId, setPendingId] = createSignal<string | undefined>((previous) =>
+    previous === props.variable?.id ? previous : undefined,
+  );
   return (
-    <>
-      <p class={styles['text']}>
-        {confirmation.stage() === 'confirming'
-          ? 'Everybody loses this variable and its value, also players who are away. This cannot be undone.'
-          : confirmation.notice()}
-      </p>
-      <ButtonRow>
-        <ConfirmationButtons
-          title="Take it from everybody"
-          confirmation={confirmation}
-          onStart={() => confirmation.ask()}
-          onConfirm={() => confirmation.send(clear)}
-        />
-      </ButtonRow>
-    </>
+    <span class={parts['danger']}>
+      <PushButton
+        label={text('wiredmenu.variable_overview.delete_all.title')}
+        isDisabled={!props.variable}
+        onPress={() => setPendingId(props.variable?.id)}
+      >
+        <ArtIcon name="wired-bin" title="" />
+      </PushButton>
+      <Show when={pendingId()} keyed>
+        {(variableId) => (
+          <ConfirmationCard
+            question={text('wiredmenu.variable_overview.delete_all.title')}
+            consequence={text('wiredmenu.variable_overview.delete_all.desc')}
+            confirmTitle={text('generic.ok')}
+            onConfirm={() => props.onClear(variableId)}
+            onClose={() => setPendingId(undefined)}
+          />
+        )}
+      </Show>
+    </span>
   );
 };

@@ -61,7 +61,7 @@ const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
 };
 
 const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>) => {
-  const { arrowWalking, hideWhispersFromWired, preferences, theme } = props.controls;
+  const { arrowWalking, changeWired, preferences, theme } = props.controls;
   const isHiddenFromWired = followSource(preferences, ({ wired }) => wired.isWiredWhisperDisabled);
   const settings = followSource(props.contributions.settings, ({ entries }) => entries);
   const readText = useWindowTexts();
@@ -71,7 +71,7 @@ const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>
       <CheckField
         title={readText('memenu.settings.wired_whisper_read_disable')}
         isChecked={isHiddenFromWired()}
-        onChange={hideWhispersFromWired}
+        onChange={(isWiredWhisperDisabled) => changeWired({ isWiredWhisperDisabled })}
       />
       <Show when={theme.themes.length > 0}>
         <ThemeField controls={theme} />

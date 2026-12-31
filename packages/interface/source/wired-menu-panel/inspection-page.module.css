@@ -1,0 +1,59 @@
+@layer components {
+  .page {
+    display: grid;
+    grid-template: 21.9375rem / 8.8125rem 18.9375rem;
+    column-gap: 1.75rem;
+    padding: 1.0625rem 0.8125rem 0;
+
+    @media (width < 32rem) {
+      grid-template: auto 24rem / minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 0.5rem;
+    }
+  }
+
+  .choice {
+    display: grid;
+    align-content: start;
+    row-gap: 0.5625rem;
+    padding-block-start: 0.0625rem;
+  }
+
+  .pin {
+    margin-block-start: -0.125rem;
+
+    & label {
+      gap: 0.4375rem;
+    }
+  }
+
+  .preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: 14.0625rem;
+    overflow: hidden;
+
+    @media (width < 32rem) {
+      block-size: 9rem;
+    }
+  }
+
+  .instruction {
+    opacity: 0.6;
+  }
+
+  .mark {
+    position: absolute;
+    inset-block-start: 0.3125rem;
+    inset-inline-end: 0.3125rem;
+
+    & button {
+      display: grid;
+      place-items: center;
+      inline-size: max(1.5625rem, var(--size-control));
+      block-size: max(1.625rem, var(--size-control));
+      padding: 0;
+    }
+  }
+}
