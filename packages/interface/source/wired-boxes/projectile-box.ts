@@ -3,6 +3,7 @@ import { note, usage } from '../wired-fields/note.tsx';
 import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
 import { bitRows, check, checks, named, radios, radiosOf, select, titled } from '../wired-fields/plain-fields.tsx';
 import { enabledWhen, section } from '../wired-fields/section.tsx';
+import { turnSystemPicture } from '../wired-fields/turn-system-picture.tsx';
 import { nameTag } from '../wired-fields/text-fields.tsx';
 import { amount } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
@@ -14,6 +15,7 @@ const LONGEST_TIME = 100_000;
 const STRONGEST_CURVE = 1000;
 const FURTHEST = 64;
 const TURN_AT = 0;
+const TURN_SYSTEM_AT = 1;
 const TIMED_AT = 2;
 const TURN_SHOOTER_AT = 12;
 const DISTANCE_AT = 14;
@@ -69,11 +71,12 @@ const direction = checks(
         named(
           'wiredfurni.params.projectile.directional_system',
           select(
-            1,
+            TURN_SYSTEM_AT,
             'wiredfurni.params.projectile.directional_system',
             titled([0, 1, 2, 3], (value) => `wiredfurni.params.projectile.directional_system.${value}`),
           ),
         ),
+        turnSystemPicture(TURN_SYSTEM_AT),
         check(TURN_SHOOTER_AT, 'wiredfurni.params.projectile.change_shooter_direction', {
           below: [check(13, 'wiredfurni.params.projectile.bunny_hop')],
         }),

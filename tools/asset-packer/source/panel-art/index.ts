@@ -69,6 +69,7 @@ export { SOUND_SETTINGS_ART } from './sound-settings.ts';
 export { STAFF_ART } from './staff.ts';
 export { WIRED_CITY_ART, WIRED_SKY_ART } from './wired-holidays.ts';
 export { WIRED_CHEST_ART } from './wired-chests.ts';
+export { WIRED_PROJECTILE_ART } from './wired-projectile.ts';
 export { WIRED_SCREENS_ART } from './wired-screens.ts';
 export { WIRED_TRADE_ART } from './wired-trade.ts';
 export { WIRED_TRAX_ART } from './wired-trax.ts';
