@@ -52,12 +52,17 @@
   }
 
   .day {
+    --squeeze: 0.815;
+
+    block-size: 1.625rem;
     margin: 0 0 0.1875rem;
     color: var(--color-day);
-    font-size: 1.25rem;
+    font-size: calc(var(--squeeze) * 1.25rem);
     font-weight: normal;
-    font-stretch: condensed;
-    line-height: 1.625rem;
+    line-height: calc(var(--squeeze) * 1.625rem);
+    scale: 1 calc(1 / var(--squeeze));
+    transform-origin: top;
+    -webkit-text-stroke: 0.0156rem;
   }
 
   .text {
