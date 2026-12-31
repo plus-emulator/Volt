@@ -2,7 +2,6 @@ import type { OwnedFurniture } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal, Repeat, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { Recycling } from './create-recycling.ts';
@@ -117,9 +116,12 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
       : readText('catalog.recycler.button.recycle');
   return (
     <div ref={setWidget} class={styles['widget']} data-is-spinning={props.recycling.isSpinning() ? '' : undefined}>
-      <strong class={styles['cost']}>
-        <PriceTag price={props.recycling.price} locateImage={props.controls.locateImage} />
-      </strong>
+      <Show when={props.recycling.price.points > 0}>
+        <strong class={styles['cost']}>
+          {props.recycling.price.points}
+          <ArtIcon name="recycler-duckets" title="duckets" />
+        </strong>
+      </Show>
       <span class={styles['recycle']}>
         <PushButton
           isMainAction

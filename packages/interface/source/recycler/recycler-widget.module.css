@@ -10,23 +10,21 @@
   }
 
   .cost {
-    inset: 0.8125rem auto auto 1.1875rem;
+    inset: 0.6875rem auto auto 1.3125rem;
+    display: flex;
+    gap: 0.1875rem;
+    align-items: center;
   }
 
   .recycle {
     inset: 2.5625rem auto auto 1.1875rem;
-    inline-size: 12.125rem;
     border-radius: var(--radius-inner);
     background: var(--color-panel);
 
-    & > button {
-      inline-size: 100%;
+    & > button[data-main-action] {
       min-block-size: max(1.875rem, var(--size-control));
-
-      &:disabled {
-        background: var(--color-panel-header);
-        -webkit-text-fill-color: var(--color-window-title);
-      }
+      padding-inline: 0.6875rem;
+      font-weight: normal;
     }
   }
 

@@ -56,13 +56,13 @@
     }
 
     & > .title {
-      inset-inline-start: 5.8125rem;
-      inline-size: 15.125rem;
+      inset: 2.375rem auto auto 5.9375rem;
+      inline-size: 14.875rem;
     }
 
     & > .text {
-      inset-inline-start: 1.5625rem;
-      inline-size: 19.1875rem;
+      inset: 5.25rem auto auto 1.6875rem;
+      inline-size: 18.9375rem;
       max-block-size: 20rem;
     }
   }

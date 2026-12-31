@@ -8,6 +8,7 @@ export const RECYCLER_ART: PanelArt = {
       name: `prize-star-${color}`,
       sheet: `star_small_${color}`,
     })),
+    { name: 'recycler-duckets', sheet: 'habbo_icons_png', region: [160, 16, 22, 22] },
     { name: 'recycler-machine', sheet: 'recycler_furnimatic_machine' },
     { name: 'recycler-title', sheet: 'recycler_furnimatic_title' },
     { name: 'recycler-container-left', sheet: 'recycler_furnimatic_container_left' },
