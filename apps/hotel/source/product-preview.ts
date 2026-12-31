@@ -9,6 +9,7 @@ import {
   Room,
   type WallFurniture,
 } from '@volt/world';
+import type { FurnitureNames } from './furniture-names.ts';
 import { ProductFraming } from './product-framing.ts';
 import { poseAvatar } from './pose-avatar.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
@@ -48,43 +49,64 @@ const hangOnWall = (typeId: number, state: string): WallFurniture => ({
   spot: { side: 'right', x: 1, y: -1, stepsAcross: 16, stepsDown: 64 },
 });
 
+const findWindow = ({ wall }: FurnitureNames): number | undefined =>
+  wall.entries().find(([, { className }]) => className === WINDOW_CLASS)?.[0];
+
+interface WallStage {
+  readonly room: Room;
+  readonly framing: ProductFraming;
+  readonly names: FurnitureNames;
+}
+
+const hangProduct = ({ framing, names, room }: WallStage, { typeId, variant }: StagedProduct): void => {
+  const decoration = DECORATIONS[names.wall.get(typeId)?.className ?? ''];
+  if (!decoration) {
+    room.placeWallFurniture(hangOnWall(typeId, variant));
+    return;
+  }
+  room.decorate({ [decoration]: variant });
+  if (decoration !== 'landscape') {
+    framing.frameTile(CENTER);
+    return;
+  }
+  const window = findWindow(names);
+  if (window !== undefined) room.placeWallFurniture(hangOnWall(window, ''));
+};
+
 interface PreviewOptions {
   readonly artSources: ArtSources;
   readonly findFigure: () => string;
+  readonly loadDressedFigure: (typeId: number) => Promise<string | undefined>;
 }
 
-export const openProductPreview = (container: Element, { artSources, findFigure }: PreviewOptions): ProductPreview => {
+export const openProductPreview = (
+  container: Element,
+  { artSources, findFigure, loadDressedFigure }: PreviewOptions,
+): ProductPreview => {
   const room = new Room();
   const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), { onShift: () => framing.frameShown() });
   const framing = new ProductFraming(room, roomCanvas, SHOWN_ID);
   let shownProduct: StagedProduct | undefined;
 
   const showWallProduct = async (product: StagedProduct): Promise<void> => {
-    const { typeId, variant } = product;
     const names = await artSources.names;
-    if (shownProduct !== product) return;
-    const decoration = DECORATIONS[names.wall.get(typeId)?.className ?? ''];
-    if (!decoration) {
-      room.placeWallFurniture(hangOnWall(typeId, variant));
-      return;
-    }
-    room.decorate({ [decoration]: variant });
-    if (decoration !== 'landscape') {
-      framing.frameTile(CENTER);
-      return;
-    }
-    const window = names.wall.entries().find(([, { className }]) => className === WINDOW_CLASS);
-    if (window) room.placeWallFurniture(hangOnWall(window[0], ''));
+    if (shownProduct === product) hangProduct({ room, framing, names }, product);
   };
   const showAvatar = (kind: Avatar['kind'], figure: string, effectNumber = 0): void =>
     room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
+  const showFloorProduct = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<void> => {
+    const dressedFigure = await loadDressedFigure(product.typeId).catch(() => undefined);
+    if (shownProduct !== product) return;
+    if (dressedFigure) showAvatar('player', dressedFigure);
+    else room.placeFloorFurniture(placeOnFloor(product, groupLook));
+  };
   const show = (product: StagedProduct, groupLook: GroupLook | undefined): void => {
     shownProduct = product;
     framing.reset();
     room.clear();
     room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
     room.decorate(NEUTRAL_APPEARANCE);
-    if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product, groupLook));
+    if (product.kind === 'floor') void showFloorProduct(product, groupLook);
     else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
     else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);
     else void showWallProduct(product);

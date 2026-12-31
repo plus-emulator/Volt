@@ -47,7 +47,8 @@ const createFigureDresser = ({
   });
   return async (typeId) => {
     const dress = await loadDresser();
-    return figure.player.details ? dress(figure.player.details, typeId) : '';
+    const { details } = figure.player;
+    return details ? (dress(details, typeId) ?? details.figure) : '';
   };
 };
 

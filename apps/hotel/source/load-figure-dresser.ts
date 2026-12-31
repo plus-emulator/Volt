@@ -2,7 +2,7 @@ import type { PlayerDetails } from '@volt/world';
 import { loadText } from './load-text.ts';
 import type { ArtSources } from './room-art.ts';
 
-export type FigureDresser = (player: PlayerDetails, typeId: number) => string;
+export type FigureDresser = (player: PlayerDetails, typeId: number) => string | undefined;
 
 const GARMENT = /^([FMU])([a-z]{2})-(\d+)$/;
 const ANY_GENDER = 'U';
@@ -39,6 +39,6 @@ export const loadFigureDresser = async ({
   }
   return (player, typeId) => {
     const cell = cellsByTypeId.get(typeId);
-    return cell ? wearGarments(player, cell) : player.figure;
+    return cell && wearGarments(player, cell);
   };
 };
