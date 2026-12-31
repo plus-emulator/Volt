@@ -3,6 +3,7 @@ import type { ControlSources } from './hotel-controls.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { offerInspection } from './offer-inspection.ts';
+import { createTraxControls } from './trax-controls.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 import { createWiredRoomControls } from './wired-room-controls.ts';
@@ -46,7 +47,9 @@ export const createWiredToolControls = (
     wired: createWiredControls(session.panelCommands.wired, {
       ...world,
       ...art,
+      trax: createTraxControls(sources),
       followLink: stage.links.follow,
+      loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
       requestGroups: session.panelCommands.groups.requestOwn,
     }),
     wiredChests,

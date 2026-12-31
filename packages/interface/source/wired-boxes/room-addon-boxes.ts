@@ -36,7 +36,7 @@ export const ROOM_ADDON_BOXES: WiredDescriptions = {
   2001: describe(
     longText('wiredfurni.params.achievement_enabler', {
       longest: LONGEST_ACHIEVEMENTS,
-      rows: 7,
+      height: 60,
       hint: 'wiredfurni.params.achievement_enabler.placeholder',
     }),
   ),

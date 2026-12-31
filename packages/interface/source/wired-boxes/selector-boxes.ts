@@ -3,7 +3,7 @@ import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import { area } from '../wired-fields/area-field.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
 import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
-import { check, checks, menu, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { randomAmount } from '../wired-fields/random-amount.tsx';
 import { rowAtEnd, section } from '../wired-fields/section.tsx';
 import { names } from '../wired-fields/text-fields.tsx';
@@ -11,6 +11,7 @@ import { nearbyTiles } from '../wired-fields/tile-field.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
 import { MATCHED_VALUE, matchedValue } from './matched-value.ts';
 import { groupChoice } from './player-fields.ts';
+import { carriedItem } from '../wired-fields/carried-item-field.tsx';
 import { ANY_TEAM, AVATAR_KINDS, CARRIED_ITEMS, compare, TARGET_HOLDERS } from './shared-choices.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
@@ -61,7 +62,7 @@ export const SELECTOR_BOXES: WiredDescriptions = {
   11: describe(names('wiredfurni.params.enter_names', LONGEST_NAMES)),
   12: neighbourhood,
   13: describe(area),
-  14: describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS)),
+  14: describe(carriedItem('wiredfurni.tooltip.handitem', CARRIED_ITEMS)),
   15: describe(groupChoice),
   16: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, { least: 0, most: 8000, scale: 0.01 })),
   17: matching(FURNITURE_HOLDER),

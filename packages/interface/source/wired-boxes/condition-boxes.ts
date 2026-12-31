@@ -1,8 +1,9 @@
+import { carriedItem } from '../wired-fields/carried-item-field.tsx';
 import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
 import { number, slider, sliderOf } from '../wired-fields/number-fields.tsx';
-import { bitRows, check, checks, menu, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { bitRows, check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { section } from '../wired-fields/section.tsx';
 import { moment } from '../wired-fields/special-fields.tsx';
 import { text, textBox, textMenu } from '../wired-fields/text-fields.tsx';
@@ -67,7 +68,7 @@ const effectNumber = describe(
   ]),
 );
 
-const item = describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS));
+const item = describe(carriedItem('wiredfurni.tooltip.handitem', CARRIED_ITEMS));
 
 const action = describe(...avatarAction);
 

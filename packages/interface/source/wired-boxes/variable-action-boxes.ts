@@ -1,9 +1,10 @@
+import type { AmountRow } from '../wired-fields/amount-row.ts';
 import { usage } from '../wired-fields/note.tsx';
 import { namedNumber } from '../wired-fields/number-fields.tsx';
 import { check, checks, menu, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
 import { enabledWhen, section } from '../wired-fields/section.tsx';
 import { longTextBox } from '../wired-fields/text-fields.tsx';
-import { amount, type AmountRow, variableOf } from '../wired-fields/variable-fields.tsx';
+import { amount, variableOf } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import { hasAmount, OPERATIONS } from './operations.ts';
 import { EVERY_HOLDER, referTo, RUN_HOLDERS } from './shared-choices.ts';
@@ -63,7 +64,7 @@ const giveFromChest = (choice: WiredField): WiredDescription =>
     section('wiredfurni.reward_contract.reward_popup', [
       longTextBox('wiredfurni.reward_contract.reward_popup.text', {
         longest: LONGEST_REWARD_TEXT,
-        rows: 3,
+        height: 45,
         hint: 'wiredfurni.reward_contract.reward_popup.text.tooltip',
       }),
       check(4, 'wiredfurni.reward_contract.reward_popup.show_by_default'),

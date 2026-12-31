@@ -19,3 +19,5 @@ export const isHolidaySeason = (today: Date): boolean =>
 
 export const isCelebration = (today: Date): boolean =>
   today.getUTCMonth() === 0 || today.getUTCDate() >= FIRST_CELEBRATION;
+
+export const findBoxFrame = (style: WiredStyle) => (style === 'light' ? 'wired' : (`wired-${style}` as const));

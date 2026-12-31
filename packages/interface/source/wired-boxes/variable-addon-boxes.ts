@@ -88,7 +88,7 @@ const progression = section(
         below: [
           longTextBox('wiredfurni.params.levelup.mode.0', {
             longest: LONGEST_TEXTS,
-            rows: 4,
+            height: 60,
             hint: 'wiredfurni.params.levelup.interpolation_placeholder',
           }),
         ],
@@ -109,7 +109,7 @@ export const VARIABLE_ADDON_BOXES: WiredDescriptions = {
   1000: describe(
     longText('wiredfurni.params.variables.connect_text.title', {
       longest: LONGEST_TEXTS,
-      rows: 7,
+      height: 100,
       hint: 'wiredfurni.params.variables.connect_text.caption',
     }),
   ),

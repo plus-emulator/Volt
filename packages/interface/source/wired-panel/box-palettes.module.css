@@ -13,12 +13,14 @@
     --color-hovered: #b2b2b2;
     --color-warned: #b45f06;
     --color-refused: #c00;
+    --color-faulty: #ffc6c9;
     --color-text-on-field: #000;
   }
 
   .palettes:not([data-wired-style="light"]) {
     --color-warned: #ffbd70;
     --color-refused: #ff888b;
+    --color-faulty: #86343d;
     --color-scroll-track: var(--color-base);
     --color-scroll-thumb: var(--etch);
     --menu: var(--color-input);
@@ -37,6 +39,7 @@
   .palettes:is([data-wired-style="rose"], [data-wired-style="frost"]) {
     --color-warned: #b45f06;
     --color-refused: #c00;
+    --color-faulty: #ffc6c9;
     --chooser-alternate: var(--chooser-tab);
   }
 

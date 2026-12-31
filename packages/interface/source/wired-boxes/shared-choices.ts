@@ -1,3 +1,4 @@
+import type { AmountRow } from '../wired-fields/amount-row.ts';
 import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
 import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
@@ -5,7 +6,7 @@ import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { section } from '../wired-fields/section.tsx';
 import { slider, sliderOf } from '../wired-fields/number-fields.tsx';
-import { type AmountRow, usesVariable } from '../wired-fields/variable-fields.tsx';
+import { usesVariable } from '../wired-fields/variable-fields.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 
 export const LONGEST_NAME = 32;
@@ -93,4 +94,4 @@ export const clockTime = (at: number, titles: ClockTitles): readonly WiredField[
   ),
 ];
 
-export const CARRIED_ITEMS = titled([2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128], (item) => `handitem${item}`);
+export const CARRIED_ITEMS = [0, 2, 5, 7, 8, 9, 10, 27];

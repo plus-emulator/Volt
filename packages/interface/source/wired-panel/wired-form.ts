@@ -12,6 +12,7 @@ import { followSource } from '../follow-source.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
+import type { WiredStyle } from '../wired-styles.ts';
 import type { WiredTextReader } from '../wired-texts.tsx';
 import { type HolderRow, locateSource, type SourceKind, type SourceRow } from './source-rows.ts';
 
@@ -22,6 +23,7 @@ interface FormSources {
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
   readonly rows: readonly SourceRow[];
+  readonly style: WiredStyle;
   readonly text: WiredTextReader;
 }
 
@@ -37,6 +39,7 @@ export class WiredForm {
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
   readonly rows: readonly SourceRow[];
+  readonly style: WiredStyle;
   readonly text: (text: FieldText, values?: TextValues) => string;
   readonly settings: Accessor<WiredSettings>;
   readonly revision: Accessor<number>;
@@ -48,7 +51,7 @@ export class WiredForm {
   readonly #setSettings: Setter<WiredSettings>;
   readonly #setRevision: Setter<number>;
 
-  constructor({ box, controls, picking, rows, text }: FormSources) {
+  constructor({ box, controls, picking, rows, style, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
     const [revision, setRevision] = createSignal(1);
     const [pickList, choosePickList] = createSignal<PickList>('picks');
@@ -61,6 +64,7 @@ export class WiredForm {
     this.controls = controls;
     this.picking = picking;
     this.rows = rows;
+    this.style = style;
     this.text = (title, values) => {
       if (typeof title === 'string') return text(title, values);
       return 'words' in title ? title.words : text(title.key, title.values);

@@ -1,10 +1,12 @@
-import { Show } from 'solid-js';
+import { createSignal, Show, untrack } from 'solid-js';
 import type { FieldText } from './field-text.ts';
 import { readPlainText } from '../read-plain-text.ts';
 import textStyles from '../text-field/text-field.module.css';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
+import { LimitedField } from './limited-field.tsx';
+import { OptionRow } from './option-rows.tsx';
 import { type FormOptions, named, nameOptions } from './plain-fields.tsx';
 import { section } from './section.tsx';
 import styles from './text-fields.module.css';
@@ -13,9 +15,9 @@ interface TextLimits {
   readonly longest: number;
   readonly part?: number;
   readonly partCount?: number;
-  readonly hint?: FieldText;
+  readonly hint?: FieldText | undefined;
   readonly placeholder?: FieldText;
-  readonly rows?: number;
+  readonly height?: number;
   readonly mark?: string;
 }
 
@@ -25,17 +27,19 @@ const SPACES = / /g;
 export const textBox =
   (title: FieldText, { hint, longest, part = 0, partCount, placeholder }: TextLimits): WiredField =>
   (props) => (
-    <input
-      class={textStyles['field']}
-      type="text"
-      aria-label={props.form.text(title)}
-      title={hint && props.form.text(hint)}
-      placeholder={placeholder && props.form.text(placeholder)}
-      autocomplete="off"
-      maxlength={longest}
-      value={props.form.readPart(part)}
-      onInput={(event) => props.form.writePart(part, event.currentTarget.value, partCount)}
-    />
+    <LimitedField length={props.form.readPart(part).length} longest={longest}>
+      <input
+        class={textStyles['field']}
+        type="text"
+        aria-label={props.form.text(title)}
+        title={hint && props.form.text(hint)}
+        placeholder={placeholder && props.form.text(placeholder)}
+        autocomplete="off"
+        maxlength={longest}
+        value={props.form.readPart(part)}
+        onInput={(event) => props.form.writePart(part, event.currentTarget.value, partCount)}
+      />
+    </LimitedField>
   );
 
 export const text = (title: FieldText, limits: TextLimits): WiredField => section(title, [textBox(title, limits)]);
@@ -47,17 +51,40 @@ export const nameTag =
 export const namedText = (title: FieldText, limits: TextLimits): WiredField =>
   named(title, textBox(title, limits), 'fitted');
 
+export const optionalText =
+  (title: FieldText, Field: WiredField): WiredField =>
+  (props) => {
+    const written = untrack(() => props.form.readPart(0));
+    const [isUsed, setIsUsed] = createSignal(written !== '');
+    let kept = written;
+    const use = (isChosen: boolean): void => {
+      if (!isChosen) kept = props.form.readPart(0);
+      props.form.writePart(0, isChosen ? kept : '');
+      setIsUsed(isChosen);
+    };
+    return (
+      <>
+        <OptionRow form={props.form} type="checkbox" option={{ title }} isChosen={isUsed()} onChange={use} />
+        <Show when={isUsed()}>
+          <Field form={props.form} />
+        </Show>
+      </>
+    );
+  };
+
 export const longTextBox =
-  (title: FieldText, { hint, longest, part = 0, rows = 5 }: TextLimits): WiredField =>
+  (title: FieldText, { hint, longest, part = 0, height = 60 }: TextLimits): WiredField =>
   (props) => (
-    <div class={styles['long']} style={{ '--rows': rows }}>
-      <LongTextField
-        label={props.form.text(title)}
-        hint={hint === undefined ? '' : readPlainText(props.form.text(hint))}
-        longestText={longest}
-        text={props.form.readPart(part)}
-        onInput={(written) => props.form.writePart(part, written)}
-      />
+    <div class={styles['long']} style={{ '--height': height }}>
+      <LimitedField length={props.form.readPart(part).length} longest={longest}>
+        <LongTextField
+          label={props.form.text(title)}
+          hint={hint === undefined ? '' : readPlainText(props.form.text(hint))}
+          longestText={longest}
+          text={props.form.readPart(part)}
+          onInput={(written) => props.form.writePart(part, written)}
+        />
+      </LimitedField>
     </div>
   );
 
@@ -67,7 +94,7 @@ export const longText = (title: FieldText, limits: TextLimits): WiredField =>
 export const names = (title: FieldText, longest: number): WiredField =>
   section(title, [
     (props) => (
-      <div class={styles['long']} style={{ '--rows': 10 }}>
+      <div class={styles['long']} style={{ '--height': 140 }}>
         <LongTextField
           label={props.form.text(title)}
           longestText={longest}
@@ -122,16 +149,4 @@ export const variableName = (title: FieldText, { longest, mark }: TextLimits): W
         </>
       );
     },
-  ]);
-
-export const placeholderNames: WiredField = (props) => (
-  <Show when={props.form.box.suggestions.placeholders.length > 0}>
-    <p class={styles['preview']}>{props.form.box.suggestions.placeholders.map((name) => `$(${name})`).join(' ')}</p>
-  </Show>
-);
-
-export const messageBox = (limits: Omit<TextLimits, 'rows'>): WiredField =>
-  section('wiredfurni.params.message', [
-    longTextBox('wiredfurni.params.message', { ...limits, rows: 8 }),
-    placeholderNames,
   ]);

@@ -1,10 +1,11 @@
-import { type FieldText, filled } from '../wired-fields/field-text.ts';
+import type { FieldText } from '../wired-fields/field-text.ts';
 import { PLAYER_HOLDER } from '@volt/world';
+import { traxField } from '../trax-field/trax-field.tsx';
 import { note, usage } from '../wired-fields/note.tsx';
 import { number } from '../wired-fields/number-fields.tsx';
 import { bitRows, check, checks, menu, radios, select, titled } from '../wired-fields/plain-fields.tsx';
 import { enabledWhen, section, when } from '../wired-fields/section.tsx';
-import { messageBox } from '../wired-fields/text-fields.tsx';
+import { messageBox } from '../wired-fields/message-field.tsx';
 import { amount, variableSelect } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import { hasAmount, OPERATIONS } from './operations.ts';
@@ -14,12 +15,6 @@ import { describeWith, type WiredDescriptions } from './wired-description.ts';
 const LONGEST_EFFECT = 60_000;
 const SHORTEST_EFFECT = 1000;
 const LONGEST_SPEECH = 400;
-const LOOSE_TRAX_PACKS = [80, 81];
-
-const TRAX_PACKS = [...Array.from({ length: 72 }, (_unused, position) => position + 1), ...LOOSE_TRAX_PACKS].map(
-  (pack) => ({ value: pack, title: filled('wiredfurni.params.trax_sound.pack_name', { id: pack }) }),
-);
-
 const viewers = playerRow(0, 'wiredfurni.params.cinematic.viewers');
 
 const subject = (title: FieldText, holderAt: number) => ({
@@ -124,7 +119,7 @@ export const SCENE_ACTION_BOXES: WiredDescriptions = {
   80: describeWith(
     { ...speech, sources: [...speech.sources, speechOperand], width: 1.5 },
     usage('wiredfurni.params.cinematic.speech.usage', 'folded'),
-    messageBox({ longest: LONGEST_SPEECH }),
+    messageBox({ longest: LONGEST_SPEECH, height: 58 }),
     checks('wiredfurni.params.cinematic.speech.lifetime', [
       check(4, 'wiredfurni.params.cinematic.speech.show_next', {
         beside: [
@@ -178,18 +173,15 @@ export const SCENE_ACTION_BOXES: WiredDescriptions = {
       ],
       hasPicksInSources: true,
     },
+    traxField({ ...sample, packAt: 0, packSourceAt: 4 }),
     radios('wiredfurni.params.trax_sound.pack_source', 4, [
       {
         value: 0,
         title: 'wiredfurni.params.trax_sound.configured',
-        below: [
-          select(0, 'wiredfurni.params.trax_sound.pack_source', TRAX_PACKS),
-          note('wiredfurni.params.trax_sound.pack_required'),
-        ],
+        below: [note('wiredfurni.params.trax_sound.pack_required')],
       },
       { value: 1, title: 'wiredfurni.params.trax_sound.custom_pack' },
     ]),
-    amount(sample, 'wiredfurni.params.trax_sound.sample'),
     radios('wiredfurni.params.trax_sound.audience', 5, [
       { value: 0, title: 'wiredfurni.params.trax_sound.everyone' },
       { value: 1, title: 'wiredfurni.params.trax_sound.custom_audience' },

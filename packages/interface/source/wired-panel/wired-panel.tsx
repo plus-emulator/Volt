@@ -9,6 +9,7 @@ import type { WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import { Fields } from '../wired-fields/section.tsx';
 import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
+import { findBoxFrame } from '../wired-styles.ts';
 import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
 import { BoxMenu } from './box-menu.tsx';
 import { DelaySection } from './delay-section.tsx';
@@ -70,7 +71,7 @@ const WiredEditor = (props: WiredPanelProps) => {
   const { isHoliday, style } = followBoxStyle(controls);
   const { box, description } = describeBox(props.box, controls);
   const rows = listSourceRows(box, description.sources);
-  const form = new WiredForm({ box, controls, picking: props.controls.picking, rows, text: useWiredTexts() });
+  const form = new WiredForm({ box, controls, picking: props.controls.picking, rows, style, text: useWiredTexts() });
   const canChange = followSource(wired, (source) => source.canChange);
   const name = createMemo(() => nameBox(box.furnitureId, props.controls));
   if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
@@ -79,7 +80,7 @@ const WiredEditor = (props: WiredPanelProps) => {
   return (
     <Panel
       title="Wired"
-      frame={style === 'light' ? 'wired' : `wired-${style}`}
+      frame={findBoxFrame(style)}
       rules={{ size: [Math.trunc(USUAL_WIDTH * (form.width() ?? description.width ?? 1)), 'auto'], isKeptInside: true }}
       onClose={wired.close}
     >

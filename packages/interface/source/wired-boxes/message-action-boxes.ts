@@ -1,3 +1,4 @@
+import type { AmountRow } from '../wired-fields/amount-row.ts';
 import type { ColorOption } from '../color-choice/color-choice.tsx';
 import type { FieldText } from '../wired-fields/field-text.ts';
 import { usage, warning } from '../wired-fields/note.tsx';
@@ -14,9 +15,11 @@ import {
   titled,
 } from '../wired-fields/plain-fields.tsx';
 import { rows, rowText } from '../wired-fields/row-fields.tsx';
-import { type Fold, section, when } from '../wired-fields/section.tsx';
-import { messageBox, text } from '../wired-fields/text-fields.tsx';
-import { amountInput, type AmountRow, variableSelect } from '../wired-fields/variable-fields.tsx';
+import { enabledWhen, type Fold, section, when } from '../wired-fields/section.tsx';
+import { describeNotice, messageBox } from '../wired-fields/message-field.tsx';
+import { text } from '../wired-fields/text-fields.tsx';
+import { amountInput, variableSelect } from '../wired-fields/variable-fields.tsx';
+import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { furnitureRow, playerRow, type SourceRow } from '../wired-panel/source-rows.ts';
 import { BUBBLE_WIDTHS, EVERY_HOLDER, REFERENCE_TITLE } from './shared-choices.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
@@ -89,10 +92,12 @@ const SENT_VALUES = [
   { value: 3, title: 'wiredfurni.params.link.source.message' },
 ] as const;
 
+const isOwnMessage = (form: WiredForm): boolean => form.readNumber(0) === 1;
+
 export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
   7: describe(
     usage('wiredfurni.params.show_message.usage_info', 'folded'),
-    messageBox({ longest: LONGEST_MESSAGE }),
+    messageBox({ longest: LONGEST_MESSAGE, height: 40, readLook: describeNotice }),
     section(
       'wiredfurni.params.show_message.visibility_selection.title',
       [
@@ -127,7 +132,7 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
       { value: 0, title: 'wiredfurni.params.link.from_trigger' },
       { value: 1, title: 'wiredfurni.params.link.custom_message' },
     ]),
-    when(0, [1], [messageBox({ longest: 1000 })]),
+    enabledWhen(isOwnMessage, [messageBox({ longest: 1000, height: 60, isUsed: isOwnMessage })]),
   ),
   64: describeWith(
     { sources: [links, ...listRowSources()], hasPicksInSources: true, width: 1.4 },

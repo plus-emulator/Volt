@@ -5,8 +5,54 @@
   }
 
   .long textarea {
-    block-size: calc(var(--rows) * 0.875rem + 0.3125rem);
+    block-size: calc(var(--height) * 0.0625rem);
     line-height: 0.875rem;
+  }
+
+  .limited {
+    position: relative;
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .limit {
+    position: absolute;
+    inset-block-start: -1.25rem;
+    inset-inline-end: 0;
+    z-index: 1;
+    padding: 0 0.3125rem 0.0625rem;
+    border-radius: 0.25rem;
+    background: rgb(34 34 34 / 70%);
+    color: #fff;
+    line-height: 1rem;
+    pointer-events: none;
+  }
+
+  .message {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.3125rem;
+  }
+
+  .opener {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: max(1.5625rem, var(--size-touch));
+    block-size: max(1.5625rem, var(--size-touch));
+    border: 0.0625rem solid;
+    border-image: var(--art-button);
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-button-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-button-pressed);
+    }
   }
 
   .preview {

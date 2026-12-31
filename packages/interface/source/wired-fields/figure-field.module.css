@@ -1,0 +1,10 @@
+@layer components {
+  .figure {
+    display: grid;
+    place-items: end center;
+    inline-size: 5.625rem;
+    block-size: 7.5rem;
+    margin-inline: auto;
+    overflow: hidden;
+  }
+}

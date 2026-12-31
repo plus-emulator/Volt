@@ -1,0 +1,110 @@
+@layer components {
+  .value {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+
+    &[data-faulty] > input {
+      background: var(--color-faulty);
+    }
+  }
+
+  .typed.typed {
+    padding-inline-end: max(1.3125rem, var(--size-touch));
+
+    &[data-has-holder] {
+      padding-inline-end: calc(max(1.3125rem, var(--size-touch)) + 1.3125rem);
+    }
+  }
+
+  .icons {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0.0625rem;
+    display: flex;
+  }
+
+  .holder,
+  .opener {
+    display: grid;
+    place-items: center;
+    inline-size: 1.1875rem;
+  }
+
+  .opener {
+    inline-size: max(1.1875rem, var(--size-touch));
+    cursor: pointer;
+  }
+
+  .holder {
+    --glow: #1d838d;
+
+    filter: drop-shadow(0 0 0.1875rem hsl(from var(--glow) h s calc(l * 1.26)));
+
+    &[data-holder="furni"] {
+      --glow: #ba9816;
+    }
+
+    &[data-holder="users"] {
+      --glow: #268e29;
+    }
+
+    &[data-holder="context"] {
+      --glow: #b05e1e;
+    }
+  }
+
+  .problem {
+    position: absolute;
+    inset-block-end: calc(100% + 0.4375rem);
+    inset-inline: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    padding: 0.1875rem 0.4375rem;
+    border: 0.0625rem solid var(--ruler);
+    border-radius: 0.25rem;
+    background: var(--menu);
+    pointer-events: none;
+
+    &::after {
+      position: absolute;
+      inset-block-start: calc(100% - 0.1875rem);
+      inset-inline-start: calc(50% - 0.1875rem);
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border: solid var(--ruler);
+      border-width: 0 0.0625rem 0.0625rem 0;
+      background: inherit;
+      content: "";
+      rotate: 45deg;
+    }
+  }
+
+  .extras {
+    padding: 0.3125rem;
+    border-block-end: 0.0625rem solid var(--ruler);
+    line-height: var(--line-height);
+
+    & > fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .same {
+    margin-block-start: 0.3125rem;
+    padding-block-start: 0.3125rem;
+    border-block-start: 0.0625rem solid var(--ruler);
+  }
+}

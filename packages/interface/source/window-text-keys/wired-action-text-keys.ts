@@ -119,7 +119,6 @@ export const WIRED_ACTION_TEXT_KEYS = [
   'wiredfurni.params.sources.furni.title.signal_forward',
   'wiredfurni.params.sources.merged.title.custom_target',
   'wiredfurni.params.sources.merged.title.target_location',
-  'wiredfurni.params.sources.merged.title.variables',
   'wiredfurni.params.sources.merged.title.variables_destination',
   'wiredfurni.params.sources.users.title.reward_user',
   'wiredfurni.params.sources.users.title.signal_forward',

@@ -1,6 +1,7 @@
 import type { WiredControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Announcements, Groups, Player, PluginMessages, Preferences, Wired } from '@volt/world';
+import type { Announcements, Groups, Player, PluginMessages, Preferences, Room, Wired } from '@volt/world';
+import { findPlayerAvatar } from '@volt/world';
 
 interface WiredSources {
   readonly announcements: Announcements;
@@ -8,7 +9,10 @@ interface WiredSources {
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
   readonly preferences: Preferences;
+  readonly room: Room;
   readonly wired: Wired;
+  readonly trax: Pick<WiredControls, 'loadTraxPacks' | 'playTraxSample'>;
+  readonly loadCarriedItemTitles: WiredControls['loadCarriedItemTitles'];
   readonly loadTexts: WiredControls['loadTexts'];
   readonly pictureArtUrl: string;
   readonly followLink: (link: string) => void;
@@ -27,6 +31,9 @@ export const createWiredControls = (
     pluginMessages,
     preferences,
     requestGroups,
+    loadCarriedItemTitles,
+    room,
+    trax,
     wired,
   }: WiredSources,
 ): WiredControls => ({
@@ -43,6 +50,11 @@ export const createWiredControls = (
   applySnapshot: commands.applySnapshot,
   shareAddons: commands.shareAddons,
   createKey: commands.createKey,
-  readOwnFigure: () => player.details?.figure ?? '',
+  readOwnAvatar: () => ({
+    figure: player.details?.figure ?? '',
+    carriedItemId: findPlayerAvatar(room.avatars, player.details?.id ?? 0)?.carriedItemId ?? 0,
+  }),
+  loadCarriedItemTitles,
+  ...trax,
   readServerForms: () => pluginMessages.wiredForms,
 });

@@ -136,6 +136,7 @@ const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
     { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: chooserTint },
     { name: 'chooser-clear', sheet: `${art.chooser}_cancel_search` },
     ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `${art.chooser}_${tab}` })),
+    { name: 'open-editor', sheet: `${art.pictures}_message_editor_popout` },
     { name: 'more-tiles', sheet: `${art.pictures}_enlarge_image` },
     { name: 'fewer-tiles', sheet: `${art.pictures}_reduce_image` },
     ...TILE_TOOLS.map((tool) => ({ name: `${tool}-tiles`, sheet: `wired_${tool}` })),

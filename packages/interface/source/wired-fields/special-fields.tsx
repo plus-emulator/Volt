@@ -71,12 +71,6 @@ export const shareButton: WiredField = (props) => (
   </PushButton>
 );
 
-export const ownFigureButton: WiredField = (props) => (
-  <PushButton onPress={() => props.form.writePart(1, props.form.controls.readOwnFigure())}>
-    {props.form.text('wiredfurni.params.capture.figure')}
-  </PushButton>
-);
-
 const storeKey = (form: WiredForm, part: number, key: string): void => {
   const keys = [READ_KEY, WRITE_KEY].map((position) => (position === part ? key : form.readPart(position)));
   const numbers = keys[WRITE_KEY] === '' ? [0] : form.settings().numbers;

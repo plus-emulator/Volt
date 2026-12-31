@@ -1,60 +1,21 @@
-import { NO_VARIABLE, type WiredVariable } from '@volt/world';
+import { NO_VARIABLE } from '@volt/world';
+import {
+  type AmountRow,
+  hasVariableOption,
+  listVariables,
+  type VariableNeeds,
+  type VariableRow,
+} from './amount-row.ts';
 import type { FieldText } from './field-text.ts';
-import { createMemo, createSignal, Show, untrack } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { LARGEST_INTEGER } from '../integer-limits.ts';
-import { NumberInput } from '../number-field/number-input.tsx';
+import { createMemo, createSignal, untrack } from 'solid-js';
 import { VariableChooser } from '../variable-chooser/variable-chooser.tsx';
-import type { SourceRow } from '../wired-panel/source-rows.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
 import { HolderChoice } from './holder-choice.tsx';
-import { check } from './plain-fields.tsx';
 import { Fields, Section, section } from './section.tsx';
-import { SourceStepper } from './source-stepper.tsx';
-import styles from './variable-fields.module.css';
-
-interface VariableNeeds {
-  readonly slot: number;
-  readonly holder?: number;
-  readonly holderAt?: number;
-  readonly need?: 'canBeGiven' | 'canBeWritten' | 'hasValue' | undefined;
-}
-
-interface VariableRow extends SourceRow {
-  readonly slot: number;
-  readonly need?: VariableNeeds['need'];
-}
-
-export interface AmountRow extends VariableRow {
-  readonly optionAt: number;
-  readonly firstOption?: number;
-  readonly numberAt: number;
-  readonly highAt?: number;
-  readonly least?: number;
-  readonly most?: number;
-}
+import { ValueInput } from './value-input.tsx';
 
 const VARIABLE_TITLE = 'wiredfurni.params.variables.variable_selection';
-const SAME_HOLDER_TITLE = 'wiredfurni.params.variables.reference_value.same_holder';
-
-const largestNumber = (highAt: number | undefined): number =>
-  highAt === undefined ? LARGEST_INTEGER : Number.MAX_SAFE_INTEGER;
-
-const hasVariableOption = (
-  form: WiredForm,
-  { firstOption = 0, optionAt }: Pick<AmountRow, 'firstOption' | 'optionAt'>,
-): boolean => form.readNumber(optionAt) === firstOption + 1;
-
-const listVariables = (form: WiredForm, { holder, holderAt, slot }: VariableNeeds): readonly WiredVariable[] => {
-  const wantedHolder = holderAt === undefined ? holder : form.readNumber(holderAt);
-  const chosenId = form.readVariable(slot);
-  return [...form.variables().values()].filter(
-    (variable) =>
-      (!variable.isHidden || variable.id === chosenId) &&
-      (wantedHolder === undefined || variable.holder === wantedHolder),
-  );
-};
 
 const VariableSelect = (props: { readonly form: WiredForm; readonly wanted: VariableNeeds }) => {
   const variables = createMemo(() => listVariables(props.form, props.wanted));
@@ -85,78 +46,12 @@ export const variableOf =
     </Section>
   );
 
-const Literal = (props: { readonly form: WiredForm; readonly row: AmountRow; readonly title: string }) => {
-  const read = (): number => {
-    const { highAt, numberAt } = props.row;
-    return highAt === undefined ? props.form.readNumber(numberAt) : props.form.readLong(highAt, numberAt);
-  };
-  const write = (value: number): void => {
-    const { highAt, numberAt } = props.row;
-    if (highAt === undefined) props.form.writeNumber(numberAt, value);
-    else props.form.writeLong(highAt, numberAt, value);
-  };
-  return (
-    <NumberInput
-      label={props.title}
-      least={props.row.least ?? -largestNumber(props.row.highAt)}
-      most={props.row.most ?? largestNumber(props.row.highAt)}
-      value={read()}
-      onChange={write}
-    />
-  );
-};
+export const amountInput =
+  (row: AmountRow, title: FieldText): WiredField =>
+  (props) => <ValueInput form={props.form} row={row} title={props.form.text(title)} />;
 
-const AmountInput = (props: { readonly form: WiredForm; readonly row: AmountRow; readonly title: string }) => {
-  const hasVariable = () => hasVariableOption(props.form, props.row);
-  const title = () => props.form.text('wiredfurni.params.variables.reference_value.from_variable');
-  return (
-    <div class={styles['amount']}>
-      <Show when={hasVariable()} fallback={<Literal form={props.form} row={props.row} title={props.title} />}>
-        <VariableSelect form={props.form} wanted={props.row} />
-      </Show>
-      <button
-        class={styles['toggle']}
-        type="button"
-        title={title()}
-        aria-label={title()}
-        aria-pressed={hasVariable() ? 'true' : 'false'}
-        onClick={() =>
-          props.form.writeNumber(props.row.optionAt, (props.row.firstOption ?? 0) + (hasVariable() ? 0 : 1))
-        }
-      >
-        <ArtIcon name="pick-variable" title="" />
-      </button>
-    </div>
-  );
-};
-
-export const amount = (
-  row: AmountRow,
-  title: FieldText = 'wiredfurni.params.variables.reference_value',
-): WiredField => {
-  const SameHolder = row.sameHolderAt === undefined ? undefined : check(row.sameHolderAt, SAME_HOLDER_TITLE);
-  return (props) => {
-    const hasVariable = () => hasVariableOption(props.form, row);
-    return (
-      <Section
-        title={props.form.text(title)}
-        aside={
-          <Show when={hasVariable()}>
-            <HolderChoice form={props.form} row={row} />
-          </Show>
-        }
-      >
-        <AmountInput form={props.form} row={row} title={props.form.text(title)} />
-        <Show when={hasVariable()}>
-          <Fields form={props.form} fields={SameHolder && [SameHolder]} />
-          <Show when={props.form.isRowUsed(row)}>
-            <SourceStepper form={props.form} row={row} />
-          </Show>
-        </Show>
-      </Section>
-    );
-  };
-};
+export const amount = (row: AmountRow, title: FieldText = 'wiredfurni.params.variables.reference_value'): WiredField =>
+  section(title, [amountInput(row, title)]);
 
 export const usesVariable =
   (row: Omit<AmountRow, 'title'>) =>
@@ -203,7 +98,3 @@ export const sharedVariable =
       </>
     );
   };
-
-export const amountInput =
-  (row: AmountRow, title: FieldText): WiredField =>
-  (props) => <AmountInput form={props.form} row={row} title={props.form.text(title)} />;

@@ -1,4 +1,9 @@
-import type { Groups, Preferences, Wired, WiredBox, WiredEdit, WiredSettings } from '@volt/world';
+import type { Avatar, Groups, Preferences, Wired, WiredBox, WiredEdit, WiredSettings } from '@volt/world';
+
+export interface TraxPack {
+  readonly title: string;
+  readonly iconUrl: string;
+}
 
 export interface WiredControls {
   readonly wired: Wired;
@@ -13,7 +18,10 @@ export interface WiredControls {
   readonly applySnapshot: (furnitureId: number) => void;
   readonly shareAddons: (furnitureId: number) => void;
   readonly requestGroups: () => void;
-  readonly readOwnFigure: () => string;
+  readonly readOwnAvatar: () => Pick<Avatar, 'carriedItemId' | 'figure'>;
+  readonly loadCarriedItemTitles: () => Promise<ReadonlyMap<string, string>>;
   readonly readServerForms: () => string;
+  readonly loadTraxPacks: () => Promise<(pack: number) => TraxPack>;
+  readonly playTraxSample: (sampleId: number) => () => void;
   readonly createKey: (furnitureId: number, isReadKey: boolean) => void;
 }
