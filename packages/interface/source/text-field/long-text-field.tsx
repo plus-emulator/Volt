@@ -6,6 +6,7 @@ interface LongTextFieldProps {
   readonly text: string;
   readonly longestText: number;
   readonly hint?: string;
+  readonly isDisabled?: boolean;
   readonly onInput: (text: string) => void;
   readonly onLeave?: () => void;
   readonly onFinish?: (field: HTMLElement) => void;
@@ -19,6 +20,7 @@ export const LongTextField = (props: LongTextFieldProps) => (
     rows="3"
     value={props.text}
     maxlength={props.longestText}
+    disabled={props.isDisabled}
     onInput={(event) => props.onInput(event.currentTarget.value)}
     onBlur={() => props.onLeave?.()}
     onKeyDown={(event) => {
