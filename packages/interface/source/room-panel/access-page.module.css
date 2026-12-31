@@ -20,7 +20,12 @@
     .access {
       --page-start: 0.625rem;
 
-      grid-template: 1rem 4.25rem 6.3125rem 4.5rem 1.875rem / 19.375rem;
+      grid-template: 1rem 4.25rem 7.5625rem 4.5rem / 19.375rem;
+
+      & > :nth-last-child(2):is(p) {
+        block-size: 1.875rem;
+        box-sizing: border-box;
+      }
 
       & > fieldset {
         --check-gap: 0.0625rem;

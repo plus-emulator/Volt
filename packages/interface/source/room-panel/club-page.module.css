@@ -48,6 +48,10 @@
       & select {
         inline-size: 17.25rem;
       }
+
+      & select:disabled {
+        color: rgb(0 0 0 / 50%);
+      }
     }
 
     .look {
@@ -68,6 +72,10 @@
       gap: 0.3125rem;
       margin-block-start: 0.25rem;
       line-height: 1.0625rem;
+
+      & input {
+        translate: 0 0.0625rem;
+      }
     }
   }
 }

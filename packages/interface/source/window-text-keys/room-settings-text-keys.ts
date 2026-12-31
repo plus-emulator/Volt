@@ -73,4 +73,7 @@ export const ROOM_SETTINGS_TEXT_KEYS = [
   'navigator.roomsettings.wall_thickness.thin',
   'navigator.roomsettings.wall_thickness.thinnest',
   'navigator.tags',
+  'notification.builders_club.room_locked.linkTitle',
+  'notification.builders_club.room_locked.message',
+  'notification.builders_club.room_locked.title',
 ] as const;

@@ -25,10 +25,7 @@ export const createNavigatorLinks = ({ navigator, openPanel, session }: LinkSour
     tag: (path) => search({ ...EVERY_ROOM, query: `tag:${path.join('/')}` }),
     tab: ([tab = '']) => search({ category: TABS.has(tab) ? tab : 'myworld_view', query: '' }),
     me: () => search(OWN_ROOMS),
-    create: () => () => {
-      session.navigator.startCreating();
-      openPanel('navigator');
-    },
+    create: () => session.navigator.startCreating,
   };
   return {
     navigator: ([action = '', ...path]) => {

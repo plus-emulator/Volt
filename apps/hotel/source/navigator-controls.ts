@@ -65,7 +65,7 @@ export const createNavigatorControls = ({
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openClub: () => links.follow('habboUI/open/hccenter'),
-  openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,
+  openHelpPage: habboPagesUrl ? (page) => links.follow(`habbopages/${page}`) : undefined,
   openSettings: (listing) => {
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
     else navigator.edit(listing);

@@ -1,9 +1,11 @@
 import type { Friends } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
 import { followFavourite } from '../follow-favourite.ts';
+import { createHelpOpener } from '../help-page-opener.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
+import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -17,12 +19,13 @@ import styles from './room-settings.module.css';
 import { RulesPage } from './rules-page.tsx';
 import type { SettingsField, SettingsPageProps } from './settings-page-props.ts';
 
-export interface RoomSettingsProps {
+interface RoomSettingsProps {
   readonly navigation: NavigatorControls;
   readonly controls: OwnershipControls;
   readonly roomId: number;
   readonly hasGroup: boolean;
   readonly friendsInside?: Friends;
+  readonly onClose: () => void;
 }
 
 type Tab = 'general' | 'access' | 'rights' | 'club' | 'rules';
@@ -43,7 +46,8 @@ const TAB_OF_FIELD: Readonly<Record<SettingsField, Tab>> = {
   secondsToIdleKick: 'club',
 };
 
-export const ROOM_SETTINGS_RULES: WindowRules = { size: [341, 477], place: 'center', margins: [33, 0, 3] };
+const FLOOD_HELP_PAGE = 'chat/options';
+const SETTINGS_RULES: WindowRules = { size: [341, 477], place: 'center', margins: [33, 0, 3] };
 
 interface SettingsPagesProps extends RoomSettingsProps {
   readonly tab: Tab;
@@ -65,7 +69,7 @@ const SettingsPages = (props: SettingsPagesProps) => {
         />
       </Match>
       <Match when={props.tab === 'access'}>
-        <AccessPage {...props.page} hasGroup={props.hasGroup} />
+        <AccessPage {...props.page} hasGroup={props.hasGroup} navigation={props.navigation} />
       </Match>
       <Match when={props.tab === 'rights' && props.friendsInside}>
         {(friends) => (
@@ -87,10 +91,11 @@ const SettingsPages = (props: SettingsPagesProps) => {
   );
 };
 
-export const RoomSettings = (props: RoomSettingsProps) => {
+export const RoomSettingsWindow = (props: RoomSettingsProps) => {
   loadPanelArt('room-settings');
   const text = useWindowTexts();
   const [tab, setTab] = createSignal<Tab>('general');
+  const openHelp = createHelpOpener(props.navigation, FLOOD_HELP_PAGE);
   const { describePage, draft } = createSettingsDraft({
     controls: props.controls,
     navigation: props.navigation,
@@ -104,9 +109,16 @@ export const RoomSettings = (props: RoomSettingsProps) => {
     }));
 
   return (
-    <div class={styles['settings']} style={{ '--tab-count': tabs().length }}>
-      <TabBar tabs={tabs()} chosen={tab()} onChoose={setTab} />
-      <Show when={draft()}>{(shown) => <SettingsPages {...props} tab={tab()} page={describePage(shown())} />}</Show>
-    </div>
+    <Panel
+      title={text('navigator.roomsettings')}
+      rules={SETTINGS_RULES}
+      onHelp={tab() === 'club' ? openHelp : undefined}
+      onClose={props.onClose}
+    >
+      <div class={styles['settings']} style={{ '--tab-count': tabs().length }}>
+        <TabBar tabs={tabs()} chosen={tab()} onChoose={setTab} />
+        <Show when={draft()}>{(shown) => <SettingsPages {...props} tab={tab()} page={describePage(shown())} />}</Show>
+      </div>
+    </Panel>
   );
 };

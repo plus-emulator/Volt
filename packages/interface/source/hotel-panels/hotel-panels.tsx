@@ -40,6 +40,7 @@ import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
+import { OpenCreator } from './open-creator.tsx';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 import { PlayerPanels } from './player-panels.tsx';
@@ -110,6 +111,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenPanel opening={findOpening('navigator')}>
         <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
       </OpenPanel>
+      <OpenCreator controls={props.navigation} />
       <OpenShop
         controls={props.shop}
         opening={findOpening('catalogue')}

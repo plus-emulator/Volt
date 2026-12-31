@@ -1,6 +1,8 @@
 import type { RoomSettings } from '@volt/world';
 import { Show } from 'solid-js';
+import type { NavigatorControls } from '../navigator-controls.ts';
 import { CheckField } from '../check-field/check-field.tsx';
+import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import { FieldWithError } from '../room-basics/field-with-error.tsx';
@@ -8,11 +10,13 @@ import { TextField } from '../text-field/text-field.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './access-page.module.css';
+import { LockedNotice } from './locked-notice.tsx';
 import settingsStyles from './room-settings.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
 
 interface AccessPageProps extends SettingsPageProps {
   readonly hasGroup: boolean;
+  readonly navigation: NavigatorControls;
 }
 
 interface PasswordFieldProps extends SettingsPageProps {
@@ -21,6 +25,7 @@ interface PasswordFieldProps extends SettingsPageProps {
 }
 
 const LONGEST_PASSWORD = 30;
+const ENTER_LOCKED_ROOMS = 'room.owner.any';
 const ACCESS_OPTIONS: readonly (readonly [RoomSettings['access'], WindowTextKey])[] = [
   ['open', 'navigator.roomsettings.doormode.open'],
   ['doorbell', 'navigator.roomsettings.doormode.doorbell'],
@@ -49,12 +54,10 @@ const PasswordField = (props: PasswordFieldProps) => (
   </LabelledField>
 );
 
-export const AccessPage = (props: AccessPageProps) => {
+const AccessChoice = (props: SettingsPageProps) => {
   const text = useWindowTexts();
   return (
-    <div class={[settingsStyles['page'], styles['access']]}>
-      <h3>{text('navigator.roomsettings.roomaccess.caption')}</h3>
-      <p>{text('navigator.roomsettings.roomaccess.info')}</p>
+    <>
       <RadioField
         title={text('navigator.roomsettings.doormode')}
         options={ACCESS_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
@@ -67,7 +70,23 @@ export const AccessPage = (props: AccessPageProps) => {
           <PasswordField {...props} field="passwordAgain" title={text('navigator.roomsettings.passwordconfirm')} />
         </Show>
       </div>
-      <p>{props.hasGroup ? text('navigator.roomsettings.roomaccess.guild.disclaimer') : ''}</p>
+    </>
+  );
+};
+
+export const AccessPage = (props: AccessPageProps) => {
+  const text = useWindowTexts();
+  const isStaff = followSource(props.navigation.player, ({ permissions }) => permissions.has(ENTER_LOCKED_ROOMS));
+  return (
+    <div class={[settingsStyles['page'], styles['access']]}>
+      <h3>{text('navigator.roomsettings.roomaccess.caption')}</h3>
+      <p>{text('navigator.roomsettings.roomaccess.info')}</p>
+      <Show when={props.draft.isLocked && !isStaff()} fallback={<AccessChoice {...props} />}>
+        <LockedNotice navigation={props.navigation} />
+      </Show>
+      <Show when={props.hasGroup}>
+        <p>{text('navigator.roomsettings.roomaccess.guild.disclaimer')}</p>
+      </Show>
       <div>
         <strong>{text('navigator.roomsettings.pets')}</strong>
         {PET_OPTIONS.map(([name, key]) => (

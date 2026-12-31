@@ -23,7 +23,7 @@ export interface NavigatorControls {
   readonly openProfile: (accountId: number) => void;
   readonly openEventShop: () => void;
   readonly openClub: () => void;
-  readonly openHelp: (() => void) | undefined;
+  readonly openHelpPage: ((page: string) => void) | undefined;
   readonly openSettings: (listing: RoomListing) => void;
   readonly reportRoom: (listing: RoomListing) => void;
   readonly searchRooms: (search: RoomSearch) => void;

@@ -15,6 +15,7 @@ export interface NewRoom extends RoomBasics {
 
 export interface RoomSettings extends RoomBasics {
   readonly roomId: number;
+  readonly isLocked: boolean;
   readonly tags: readonly string[];
   readonly access: RoomListing['access'];
   readonly canPetsEnter: boolean;

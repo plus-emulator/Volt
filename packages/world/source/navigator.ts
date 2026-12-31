@@ -10,6 +10,7 @@ export interface RoomModel {
 export interface RoomCategory {
   readonly id: number;
   readonly name: string;
+  readonly canChoose: boolean;
 }
 
 export interface OwnRoomLimit {
@@ -115,8 +116,6 @@ export class Navigator extends Subscribable {
 
   readonly changeSearch = (search: RoomSearch): void => {
     this.#search = search;
-    this.#isAskingToCreate = false;
-    this.#isCreating = false;
     this.announce();
   };
 

@@ -8,7 +8,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
-import { ROOM_SETTINGS_RULES, RoomSettings } from './room-settings.tsx';
+import { RoomSettingsWindow } from './room-settings-window.tsx';
 import { RoomSummary } from './room-summary.tsx';
 import styles from './room-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -30,15 +30,15 @@ export interface RoomPanelProps {
 
 export type RoomPage = 'summary' | 'settings' | 'words';
 
-const TITLES: Readonly<Record<RoomPage, WindowTextKey>> = {
+type FramedPage = Exclude<RoomPage, 'settings'>;
+
+const TITLES: Readonly<Record<FramedPage, WindowTextKey>> = {
   summary: 'navigator.roomsettings.roominfo',
-  settings: 'navigator.roomsettings',
   words: 'navigator.roomsettings.roomfilter',
 };
 
-const PAGE_RULES: Readonly<Record<RoomPage, WindowRules>> = {
+const PAGE_RULES: Readonly<Record<FramedPage, WindowRules>> = {
   summary: { size: [236, 'auto'], place: 'center', margins: [36, 3, 3] },
-  settings: ROOM_SETTINGS_RULES,
   words: { size: [250, 230], place: 'center', margins: [36, 3, 3] },
 };
 
@@ -56,22 +56,29 @@ export const RoomPanel = (props: RoomPanelProps) => {
   onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
-      <Panel title={text(TITLES[page()])} rules={PAGE_RULES[page()]} onClose={props.onClose}>
-        <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
-          <Match when={page() === 'settings'}>
-            <RoomSettings
-              navigation={props.navigation}
-              controls={props.ownership}
-              friendsInside={props.friends.friends}
-              hasGroup={hasGroup()}
-              roomId={props.room.visit.roomId}
-            />
-          </Match>
-          <Match when={page() === 'words'}>
+      <Switch
+        fallback={
+          <Panel title={text(TITLES.summary)} rules={PAGE_RULES.summary} onClose={props.onClose}>
+            <RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />
+          </Panel>
+        }
+      >
+        <Match when={page() === 'settings'}>
+          <RoomSettingsWindow
+            navigation={props.navigation}
+            controls={props.ownership}
+            friendsInside={props.friends.friends}
+            hasGroup={hasGroup()}
+            roomId={props.room.visit.roomId}
+            onClose={props.onClose}
+          />
+        </Match>
+        <Match when={page() === 'words'}>
+          <Panel title={text(TITLES.words)} rules={PAGE_RULES.words} onClose={props.onClose}>
             <FilteredWords controls={props.ownership} />
-          </Match>
-        </Switch>
-      </Panel>
+          </Panel>
+        </Match>
+      </Switch>
     </div>
   );
 };
