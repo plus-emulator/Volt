@@ -94,7 +94,7 @@
 
   .nothing {
     margin: 0;
-    padding-block: 1.875rem 1.5rem;
+    padding-block: 1.0625rem;
     color: var(--habbicon-title);
     font-size: 0.6875rem;
     text-align: center;
