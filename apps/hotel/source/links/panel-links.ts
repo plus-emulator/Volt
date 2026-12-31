@@ -1,5 +1,5 @@
 import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
-import { canUseChooser, chooseVisitedRoom, isRoomOwner, type Preferences } from '@volt/world';
+import { DONATE_TO_SELF, canUseChooser, chooseVisitedRoom, isRoomOwner, type Preferences } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -34,7 +34,7 @@ const readBubbleLink =
     return choose && (() => preferences.hideBubbles(choose(preferences.hasHiddenBubbles)));
   };
 
-export const createToolLinks = ({ openPanel, preferences, room }: LinkSources): LinkReaders => {
+export const createToolLinks = ({ openPanel, player, preferences, room }: LinkSources): LinkReaders => {
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
@@ -49,6 +49,7 @@ export const createToolLinks = ({ openPanel, preferences, room }: LinkSources): 
     habbopages: (path) => () => openPanel('habbo-page', path.join('/')),
     'user-chooser': open('avatars', canUseChooser(room)),
     voltbubblehidden: readBubbleLink(preferences),
+    selfdonation: open('donation', player.permissions.has(DONATE_TO_SELF)),
     settings: open('settings'),
     'user-settings':
       ([, section]) =>

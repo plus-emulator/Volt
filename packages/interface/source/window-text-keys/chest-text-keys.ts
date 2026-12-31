@@ -96,7 +96,5 @@ export const CHEST_TEXT_KEYS = [
   'wiredchests.withdraw_all',
   'wiredchests.withdraw_all.confirm.desc',
   'wiredchests.withdraw_all.confirm.title',
-  'wiredcontracts.element.itemtype.furni_code',
-  'wiredcontracts.element.itemtype.selection',
-  'wiredcontracts.element.show_count',
+  'wiredcontracts.element.type.0',
 ] as const;

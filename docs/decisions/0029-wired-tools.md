@@ -14,4 +14,4 @@ A contract keeps changes in the panel until the player saves it. The search cann
 
 PlusEMU sends no result when chests are locked together. The new state arrives with the properties of each chest.
 
-The donation tool gives staff furniture for a sandbox. It appears in the settings of the menu for players with `catalog.self_donation`, and the hotel checks the permission again.
+The donation tool gives staff furniture for a sandbox. It is the official window, opened by `:donate`, for players with `catalog.self_donation`, and the hotel checks the permission again.

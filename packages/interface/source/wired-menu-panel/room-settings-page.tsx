@@ -1,5 +1,5 @@
 import { isRoomOwner, type WiredRoomSettings } from '@volt/world';
-import { lazy, Loading, onSettled, Show } from 'solid-js';
+import { onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { AccountPreferences } from './account-preferences.tsx';
@@ -11,17 +11,13 @@ import { TimeZoneSlot } from './time-zone-slot.tsx';
 import type { WiredPageProps } from './wired-page-props.ts';
 import parts from './wired-parts.module.css';
 
-const SandboxFurniture = lazy(() => import('./sandbox-furniture.tsx'), { export: 'SandboxFurniture' });
-
-const SANDBOX_PERMISSION = 'catalog.self_donation';
 const UNKNOWN_SETTINGS: WiredRoomSettings = { changers: 0, readers: 0, timeZone: '' };
 
 export const RoomSettingsPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { chests, commands, menu, preferences, room } = props.controls;
+  const { commands, menu, preferences, room } = props.controls;
   const settings = followSource(menu, ({ content }) => content.roomSettings ?? UNKNOWN_SETTINGS);
   const isOwner = followSource(room, isRoomOwner);
-  const canFillSandbox = followSource(chests.player, ({ permissions }) => permissions.has(SANDBOX_PERMISSION));
   const change = (wanted: Partial<WiredRoomSettings>): void =>
     commands.changeRoomSettings({ ...settings(), ...wanted });
   onSettled(commands.requestRoomSettings);
@@ -51,13 +47,6 @@ export const RoomSettingsPage = (props: WiredPageProps) => {
       <TimeZoneSlot chosen={settings().timeZone} canChange={isOwner()} onChange={(timeZone) => change({ timeZone })} />
       <RoomReloading controls={props.controls} />
       <AccountPreferences controls={preferences} />
-      <Show when={canFillSandbox()}>
-        <div class={styles['wide']}>
-          <Loading>
-            <SandboxFurniture controls={chests} />
-          </Loading>
-        </div>
-      </Show>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import type { ChestNews, TransactionKind, TransactionReward } from '@volt/world';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
-import { nameReason, UNKNOWN_REASON } from './name-reason.ts';
+import { nameReason } from './name-reason.ts';
 
 type CodedNews = Extract<ChestNews, { readonly code: number }>;
 
@@ -14,10 +14,9 @@ const TRANSACTION_KEYS: Readonly<Record<TransactionKind, WindowTextKey>> = {
   trade: 'wired_transactions.notification.success.4',
 };
 
-const SANDBOX_MESSAGES: ReadonlyMap<number, string> = new Map([
-  [0, 'The furniture is in your inventory.'],
-  [1, 'You may not give yourself furniture.'],
-  [2, 'The hotel cannot give you this furniture.'],
+const DONATION_KEYS: ReadonlyMap<number, WindowTextKey> = new Map([
+  [0, 'selfdonation.result.success'],
+  [1, 'selfdonation.result.not_allowed'],
 ]);
 
 const CODED_DESCRIBERS: Readonly<Record<CodedNews['kind'], (code: number) => Wording>> = {
@@ -36,7 +35,7 @@ const CODED_DESCRIBERS: Readonly<Record<CodedNews['kind'], (code: number) => Wor
     key: 'wired_transactions.notification.trade_error',
     values: { error: nameReason(`wired_transactions.notification.trade_error.${code}`) },
   }),
-  sandboxAnswered: (code) => SANDBOX_MESSAGES.get(code) ?? UNKNOWN_REASON,
+  sandboxAnswered: (code) => ({ key: DONATION_KEYS.get(code) ?? 'selfdonation.result.failed' }),
 };
 
 const SETTINGS_SAVED = 'The chest is saved.';

@@ -17,7 +17,7 @@ The official client shows no notice when a contract is saved: the window closes.
 Our own sentences stay in these places:
 
 - This hotel has no text for the official key: the three plant treatments.
-- The official client has no such message: a friend who is in the same room, a request to join a group, a report sent too soon or withdrawn, earnings that were not paid, a Wired box without a reward, saved chest settings, the sandbox answers, an unknown refusal number and a part of the client that did not load.
+- The official client has no such message: a friend who is in the same room, a request to join a group, a report sent too soon or withdrawn, earnings that were not paid, a Wired box without a reward, saved chest settings, an unknown refusal number and a part of the client that did not load.
 - The question before a billboard opens a website and the question before a Wired variable is picked up.
 - The labels for a screen reader: hide, show and put away.
 

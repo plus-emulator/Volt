@@ -3,6 +3,7 @@ import type { FloorFurniture } from './furniture.ts';
 import type { Player } from './player.ts';
 import type { Room } from './room.ts';
 
+export const DONATE_TO_SELF = 'catalog.self_donation';
 const ACT_AS_ANY_OWNER = 'room.owner.any';
 const CHANGE_BILLBOARDS = 'room.item_save_branding_items';
 

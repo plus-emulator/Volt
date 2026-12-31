@@ -16,24 +16,30 @@ interface PartProps {
   readonly describe: FurnitureDescriber;
 }
 
-const Part = (props: PartProps) => (
-  <li class={styles['part']}>
-    <Show when={!props.isFirst}>
-      <span>&amp;</span>
-    </Show>
-    <Show when={props.part.amount > 1}>
-      <span>{props.part.amount}x</span>
-    </Show>
-    <span class={styles['picture']}>
-      <Show when={props.part.furniture} fallback={<ArtIcon name="terms-credits" title="Credits" />}>
-        {(furniture) => {
-          const description = () => props.describe({ ...furniture(), state: furniture().posterId });
-          return <img src={description().iconUrl} alt={description().title} title={description().title} />;
-        }}
+const Part = (props: PartProps) => {
+  const readText = useWindowTexts();
+  return (
+    <li class={styles['part']}>
+      <Show when={!props.isFirst}>
+        <span>&amp;</span>
       </Show>
-    </span>
-  </li>
-);
+      <Show when={props.part.amount > 1}>
+        <span>{props.part.amount}x</span>
+      </Show>
+      <span class={styles['picture']}>
+        <Show
+          when={props.part.furniture}
+          fallback={<ArtIcon name="terms-credits" title={readText('wiredcontracts.element.type.0')} />}
+        >
+          {(furniture) => {
+            const description = () => props.describe({ ...furniture(), state: furniture().posterId });
+            return <img src={description().iconUrl} alt={description().title} title={description().title} />;
+          }}
+        </Show>
+      </span>
+    </li>
+  );
+};
 
 export const ExchangeRules = (props: ExchangeRulesProps) => {
   const readText = useWindowTexts();

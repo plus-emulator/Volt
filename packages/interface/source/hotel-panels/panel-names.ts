@@ -16,6 +16,7 @@ export type PanelName =
   | 'navigator'
   | 'calendar'
   | 'camera'
+  | 'donation'
   | 'catalogue'
   | 'change-name'
   | 'club'

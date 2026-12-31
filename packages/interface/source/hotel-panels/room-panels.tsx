@@ -21,6 +21,7 @@ const ShareRoomPanel = lazy(() => import('../share-room-panel/share-room-panel.t
 const RoomPictureCamera = lazy(() => import('../camera-panel/room-picture-camera.tsx'), {
   export: 'RoomPictureCamera',
 });
+const DonationWindow = lazy(() => import('../donation-window/donation-window.tsx'), { export: 'DonationWindow' });
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
@@ -98,6 +99,9 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           opening={props.openPanels.get('wired')}
           onClose={() => props.onToggle('wired')}
         />
+      </OpenPanel>
+      <OpenPanel opening={props.openPanels.get('donation')}>
+        <DonationWindow controls={props.wiredMenu.chests} onClose={() => props.onToggle('donation')} />
       </OpenPanel>
       <OpenChoosers {...props} />
     </Show>

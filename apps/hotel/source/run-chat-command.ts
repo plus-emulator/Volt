@@ -1,4 +1,4 @@
-import { canUseChooser, type Expression, isRoomOwner } from '@volt/world';
+import { canUseChooser, DONATE_TO_SELF, type Expression, isRoomOwner } from '@volt/world';
 import { askToCollect } from './ask-to-collect.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { shakeRoom, swingRoom } from './play-room-prank.ts';
@@ -98,6 +98,13 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   ],
   [':floor', FLOOR_EDITOR],
   [':bcfloor', FLOOR_EDITOR],
+  [
+    ':donate',
+    {
+      run: ({ stage }) => stage.links.follow('selfdonation/open'),
+      canRun: ({ world }) => world.player.permissions.has(DONATE_TO_SELF),
+    },
+  ],
   [':wired', openWiredMenu()],
   [':wf', openWiredMenu()],
   [':var', openWiredMenu('/variable_overview')],

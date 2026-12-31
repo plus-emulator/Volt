@@ -6,11 +6,11 @@ import type { ListedFurniture } from '../wired-chest-controls.ts';
 import { Section } from '../wired-fields/section.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import styles from './contract-panel.module.css';
+import styles from './furniture-type-section.module.css';
 import { findChosen, listFurnitureColumns, searchFurniture } from './furniture-types.ts';
 
 interface FurnitureTypeSectionProps {
-  readonly isDisabled: boolean;
+  readonly isDisabled?: boolean;
   readonly loadList: () => Promise<readonly ListedFurniture[]>;
   readonly describe: FurnitureDescriber;
   readonly chosen: FurnitureType | undefined;

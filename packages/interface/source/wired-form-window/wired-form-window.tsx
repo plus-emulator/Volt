@@ -11,6 +11,7 @@ interface WiredFormWindowProps {
   readonly title: string;
   readonly width: number;
   readonly place?: Place;
+  readonly saveTitle?: string;
   readonly canSave: boolean;
   readonly children: SolidElement;
   readonly onSave: () => void;
@@ -32,7 +33,7 @@ export const WiredFormWindow = (props: WiredFormWindowProps) => {
         </fieldset>
         <footer class={styles['footer']}>
           <PushButton isDisabled={!props.canSave} onPress={() => props.onSave()}>
-            {readText('wiredfurni.ready')}
+            {props.saveTitle ?? readText('wiredfurni.ready')}
           </PushButton>
           <PushButton onPress={() => props.onClose()}>{readText('cancel')}</PushButton>
         </footer>

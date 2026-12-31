@@ -1,0 +1,5 @@
+@layer components {
+  .amount {
+    inline-size: 5rem;
+  }
+}

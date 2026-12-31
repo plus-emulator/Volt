@@ -15,8 +15,7 @@
   }
 
   .rules,
-  .popup,
-  .types {
+  .popup {
     display: grid;
     gap: 0.3125rem;
     min-inline-size: 0;
@@ -49,54 +48,5 @@
 
   .count {
     inline-size: 5.625rem;
-  }
-
-  .line {
-    display: grid;
-    grid-template-columns: 4.6875rem 14.375rem;
-    align-items: center;
-    padding-inline-start: 0.125rem;
-
-    @media (width < 48rem) {
-      grid-template-columns: 4.6875rem 1fr;
-    }
-  }
-
-  .code {
-    box-sizing: border-box;
-    min-block-size: 1.5rem;
-    padding: 0.1875rem 0.5rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-field);
-    background: var(--color-field-hovered);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-inline-size: 0;
-    overflow: clip visible;
-    image-rendering: pixelated;
-
-    &[data-empty] {
-      color: rgb(0 0 0 / 50%);
-    }
-  }
-
-  .table {
-    block-size: 14.625rem;
-  }
-
-  .total {
-    margin: 0;
-    padding-inline-start: 0.125rem;
-    color: #666;
-  }
-
-  .picture {
-    display: grid;
-    place-items: center;
-    inline-size: 2.625rem;
-    block-size: 2.625rem;
-    border-radius: 0.1875rem;
-    background: #dadada;
-    overflow: hidden;
   }
 }

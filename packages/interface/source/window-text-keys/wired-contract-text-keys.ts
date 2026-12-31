@@ -1,6 +1,10 @@
 export const WIRED_CONTRACT_TEXT_KEYS = [
   'inventory.filter.placement.floor',
   'inventory.filter.placement.wall',
+  'selfdonation.amount',
+  'selfdonation.donate',
+  'selfdonation.select_item',
+  'selfdonation.title',
   'wiredcontracts.add_element.title',
   'wiredcontracts.edit_element.title',
   'wiredcontracts.element.amount',
@@ -15,7 +19,6 @@ export const WIRED_CONTRACT_TEXT_KEYS = [
   'wiredcontracts.element.show_count',
   'wiredcontracts.element.too_many_items',
   'wiredcontracts.element.type',
-  'wiredcontracts.element.type.0',
   'wiredcontracts.element.type.1',
   'wiredcontracts.payment_add_more',
   'wiredcontracts.payment_contract.layout_type',

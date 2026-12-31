@@ -2,6 +2,7 @@ import type { ExchangePart } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './exchange-parts.module.css';
 
 interface ExchangePartCellProps {
@@ -12,11 +13,12 @@ interface ExchangePartCellProps {
 }
 
 export const ExchangePartCell = (props: ExchangePartCellProps) => {
+  const readText = useWindowTexts();
   const description = () => {
     const { furniture } = props.part;
     return furniture && props.describe({ ...furniture, state: furniture.posterId });
   };
-  const title = () => description()?.title ?? 'Credits';
+  const title = () => description()?.title ?? readText('wiredcontracts.element.type.0');
   const picture = () => (
     <Show when={description()} fallback={<ArtIcon name="credit-pile" title={title()} />}>
       {(shown) => <img src={shown().iconUrl} alt={shown().title} />}

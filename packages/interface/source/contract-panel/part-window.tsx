@@ -1,12 +1,11 @@
 import { type ExchangePart, type FurnitureType, MOST_FURNITURE_IN_PART } from '@volt/world';
 import { createSignal, Show, untrack } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { ModalCard } from '../modal-card/modal-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { FurnitureTypeSection } from '../furniture-type-section/furniture-type-section.tsx';
 import type { ListedFurniture } from '../wired-chest-controls.ts';
+import { ProblemAlert } from '../wired-form-window/problem-alert.tsx';
 import { WiredFormWindow } from '../wired-form-window/wired-form-window.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import { FurnitureTypeSection } from './furniture-type-section.tsx';
 import { CREDITS, FURNITURE, PartBasics } from './part-basics.tsx';
 
 interface PartWindowProps {
@@ -54,13 +53,7 @@ export const PartWindow = (props: PartWindowProps) => {
           onChoose={setFurniture}
         />
       </WiredFormWindow>
-      <Show when={problem()}>
-        {(shown) => (
-          <ModalCard title={text('wiredfurni.error.title')} text={shown()} onClose={() => setProblem(undefined)}>
-            {(close) => <PushButton onPress={close}>{text('generic.ok')}</PushButton>}
-          </ModalCard>
-        )}
-      </Show>
+      <Show when={problem()}>{(shown) => <ProblemAlert text={shown()} onClose={() => setProblem(undefined)} />}</Show>
     </>
   );
 };
