@@ -19,7 +19,6 @@
       translate 100ms linear,
       clip-path 100ms linear,
       visibility 0s 100ms;
-    cursor: default;
 
     @media (width >= 40rem) {
       inset-block-end: 3.3125rem;

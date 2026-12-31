@@ -184,12 +184,8 @@
     }
   }
 
-  .zoom ~ .tool {
+  .tool ~ .tool {
     color: #bbb;
-  }
-
-  .zoom + .tool {
-    color: inherit;
   }
 
   .zoom + .tool > .title {

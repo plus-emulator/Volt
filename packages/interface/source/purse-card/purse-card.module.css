@@ -113,7 +113,7 @@
 
   .commands {
     gap: 0.125rem;
-    margin-block-start: 0.0625rem;
+    margin-block: 0.0625rem -0.125rem;
     padding-inline-start: 0.3125rem;
     background: linear-gradient(#444 0 0) 0 0.1875rem / 0.0625rem calc(100% - 0.25rem) no-repeat;
   }
@@ -123,6 +123,7 @@
   .logout {
     display: grid;
     place-items: center;
+    box-sizing: border-box;
     min-inline-size: 3.125rem;
     min-block-size: var(--size-command);
     border: 0.0625rem solid var(--color-field-border);
@@ -142,6 +143,5 @@
 
   .logout {
     background: #de5347;
-    text-decoration: none;
   }
 }
