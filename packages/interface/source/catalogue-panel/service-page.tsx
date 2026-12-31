@@ -3,6 +3,9 @@ import { lazy } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 
+const BuildersClubFrontPage = lazy(() => import('../club/builders-club-front-page.tsx'), {
+  export: 'BuildersClubFrontPage',
+});
 const BuildersClubPage = lazy(() => import('../club/builders-club-page.tsx'), { export: 'BuildersClubPage' });
 const ClubPage = lazy(() => import('../club/club-page.tsx'), { export: 'ClubPage' });
 const ClubGiftsPage = lazy(() => import('../club/club-gifts-page.tsx'), { export: 'ClubGiftsPage' });
@@ -16,6 +19,7 @@ const RoomEventPage = lazy(() => import('../room-event/room-event-page.tsx'), { 
 
 export const SERVICE_LAYOUTS: ReadonlySet<string> = new Set([
   'builders_club_addons',
+  'builders_club_frontpage',
   'builders_club_loyalty',
   'club_buy',
   'club_gifts',
@@ -36,6 +40,9 @@ export const ServicePage = (props: ServicePageProps) => (
   <>
     <LoadedPanel when={props.page.layout === 'vip_buy' || props.page.layout === 'club_buy'}>
       <ClubPage page={props.page} controls={props.controls} />
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'builders_club_frontpage'}>
+      <BuildersClubFrontPage page={props.page} controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'builders_club_loyalty' || props.page.layout === 'builders_club_addons'}>
       <BuildersClubPage page={props.page} controls={props.controls} />

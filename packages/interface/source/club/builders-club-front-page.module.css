@@ -1,0 +1,48 @@
+@layer components {
+  .page {
+    display: grid;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-inline-size: 0;
+    padding: 0.625rem 0 0.625rem 0.9375rem;
+  }
+
+  .description {
+    max-inline-size: 20.625rem;
+    overflow-y: auto;
+    white-space: pre-line;
+  }
+
+  .subscribe,
+  .try {
+    & button {
+      color: var(--color-text-on-backdrop);
+    }
+  }
+
+  .subscribe {
+    --art-thick-button: var(--art-place-many);
+    --art-thick-button-hovered: var(--art-place-many-hovered);
+    --art-thick-button-pressed: var(--art-place-many-pressed);
+
+    margin-inline-start: 4.6875rem;
+
+    & > [data-look] > button {
+      inline-size: 11.25rem;
+      min-block-size: 3.125rem;
+    }
+  }
+
+  .try {
+    --art-thick-button: var(--art-place-one);
+    --art-thick-button-hovered: var(--art-place-one-hovered);
+    --art-thick-button-pressed: var(--art-place-one-pressed);
+
+    margin-inline-start: 0.625rem;
+
+    & > [data-look] > button {
+      inline-size: 8.75rem;
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}

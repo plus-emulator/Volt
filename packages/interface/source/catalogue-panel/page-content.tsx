@@ -23,7 +23,12 @@ const GROUP_FOUNDING_LAYOUT = 'guild_frontpage';
 const PET_LAYOUT = 'pets';
 const FRONT_PAGE_LAYOUTS = new Set(['frontpage', 'frontpage4', 'frontpage_featured']);
 
-const BODY_TEXT_LAYOUTS = new Set(['builders_club_addons', 'builders_club_loyalty', TROPHIES_LAYOUT]);
+const BODY_TEXT_LAYOUTS = new Set([
+  'builders_club_addons',
+  'builders_club_frontpage',
+  'builders_club_loyalty',
+  TROPHIES_LAYOUT,
+]);
 
 const isLoneArticle = ({ layout, offers, texts }: CataloguePage): boolean =>
   offers.length === 0 &&
