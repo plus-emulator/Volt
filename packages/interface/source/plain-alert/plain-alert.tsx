@@ -11,12 +11,7 @@ interface PlainAlertProps {
 export const PlainAlert = (props: PlainAlertProps) => {
   const readText = useWindowTexts();
   return (
-    <ModalCard
-      look="alert"
-      title={props.title ?? readText('generic.alert.title')}
-      text={props.text}
-      onClose={props.onClose}
-    >
+    <ModalCard title={props.title ?? readText('generic.alert.title')} text={props.text} onClose={props.onClose}>
       {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
     </ModalCard>
   );
