@@ -96,6 +96,7 @@ export interface BuildingControls {
   readonly use: (furniture: FurnitureReference) => void;
   readonly hasPurposeForPlayer: (furniture: FurnitureReference) => boolean;
   readonly isMusicPlayer: (furniture: FurnitureReference) => boolean;
+  readonly findDiscSongId: (furniture: FurnitureReference) => number | undefined;
   readonly isRecolorable: (furniture: FurnitureReference) => boolean;
   readonly isBillboard: (furniture: FurnitureReference) => boolean;
   readonly saveBillboard: (furnitureId: number, billboard: Billboard) => void;

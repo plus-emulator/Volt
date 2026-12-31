@@ -8,6 +8,7 @@ import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { ChestContents } from './chest-facts.tsx';
 import { BillboardForm } from './billboard-form.tsx';
 import styles from './furniture-card.module.css';
+import { DiscSong } from './disc-song.tsx';
 import { FurnitureCommands } from './furniture-commands.tsx';
 import { FurnitureFacts } from './furniture-facts.tsx';
 import { FurnitureGroup } from './furniture-group.tsx';
@@ -47,6 +48,9 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <FurnitureFacts furniture={props.furniture} />
       <Show when={building.isMusicPlayer(props.furniture)}>
         <PlayingSong music={music.music} />
+      </Show>
+      <Show when={building.findDiscSongId(props.furniture)}>
+        {(songId) => <DiscSong songId={songId()} controls={music} />}
       </Show>
       <Show when={permissions().canChangeBillboard && building.isBillboard(props.furniture)}>
         <BillboardForm

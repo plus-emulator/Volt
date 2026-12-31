@@ -1,13 +1,14 @@
 import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, Inventory } from '@volt/world';
+import type { FurnitureContents, Inventory, Room } from '@volt/world';
 import { createColumnLoaders } from './furniture-columns.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
 interface ControlSources {
+  readonly room: Room;
   readonly contents: FurnitureContents;
   readonly inventory: Inventory;
   readonly session: HotelSession;
@@ -20,6 +21,8 @@ interface ControlSources {
   readonly followLink: (link: string) => void;
   readonly openPanel: (name: PanelName) => void;
 }
+
+const DISC_CLASS = 'song_disk';
 
 const createPainterLoader =
   (art: RoomArt): FurniturePainterLoader =>
@@ -58,6 +61,10 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     use: ({ id, kind }) => user.use({ id, kind, layerTag: '' }),
     hasPurposeForPlayer: (furniture) => user.hasPurposeForPlayer(furniture),
     isMusicPlayer: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'musicPlayer',
+    findDiscSongId: (furniture) =>
+      sources.scene.findFurnitureArt(furniture)?.name === DISC_CLASS
+        ? sources.room.floorFurniture.get(furniture.id)?.wrapping
+        : undefined,
     isRecolorable: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'recolorable',
     isBillboard: (furniture) => {
       const art = sources.scene.findFurnitureArt(furniture);
