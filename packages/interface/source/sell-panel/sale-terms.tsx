@@ -1,5 +1,6 @@
 import type { MarketFurniture, MarketplaceRules } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
+import { copyText } from '../copy-text.ts';
 import { followSource } from '../follow-source.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -25,7 +26,7 @@ const MarketPrices = (props: SaleTermsProps) => {
   const suggestedPrice = () => history()?.suggestedPrice ?? 0;
   const copySuggestedPrice = (): void => {
     const price = props.sale.setPrice(suggestedPrice());
-    void globalThis.navigator.clipboard.writeText(String(price)).catch(() => undefined);
+    copyText(String(price));
   };
   createEffect(
     () => ({ kind: props.furniture.kind, typeId: props.furniture.typeId }),

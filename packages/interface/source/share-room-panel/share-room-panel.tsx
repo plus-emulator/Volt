@@ -1,5 +1,7 @@
 import { onSettled } from 'solid-js';
+import { copyText } from '../copy-text.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -11,12 +13,11 @@ interface ShareRoomPanelProps {
 }
 
 export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
+  loadPanelArt('room-summary');
   const readText = useWindowTexts();
   const readFirstRoomText = useFirstRoomTexts();
   const link = () => `${location.origin}${location.pathname}?room=${props.roomId}`;
-  onSettled(() => {
-    void navigator.clipboard.writeText(link()).catch(() => undefined);
-  });
+  onSettled(() => copyText(link()));
   return (
     <Panel title={readText('navigator.embed.title')} onClose={props.onClose}>
       <div class={styles['share']}>
@@ -29,7 +30,7 @@ export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
           <a class={styles['link']} href={link()}>
             {link()}
           </a>
-          <p class={[styles['text'], styles['direct']]}>{readText('navigator.embed.direct.info')}</p>
+          <p class={styles['text']}>{readText('navigator.embed.direct.info')}</p>
           <input
             class={styles['field']}
             type="text"

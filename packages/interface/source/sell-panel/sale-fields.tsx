@@ -39,12 +39,12 @@ export const SaleFields = (props: { readonly sale: Sale }) => {
       <span>{readText('inventory.marketplace.make_offer.price_request')}</span>
       <DigitInput
         label={readText('inventory.marketplace.make_offer.price_request')}
-        text=""
+        text={props.sale.price() ? String(props.sale.price()) : ''}
         canBeEmpty
         onChange={props.sale.setPrice}
       />
       <span>{nameAmount()}</span>
-      <DigitInput label={nameAmount()} text="1" onChange={props.sale.setAmount} />
+      <DigitInput label={nameAmount()} text={String(props.sale.amount())} onChange={props.sale.setAmount} />
     </fieldset>
   );
 };
