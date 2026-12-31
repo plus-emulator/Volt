@@ -14,9 +14,10 @@
   .product {
     display: grid;
     grid-template-columns: 5.0625rem 11.5rem;
-    align-items: center;
+    align-items: start;
     column-gap: 0.625rem;
     min-block-size: 5.0625rem;
+    margin-inline-end: 0.0625rem;
   }
 
   .star {
@@ -29,6 +30,7 @@
 
   .place {
     margin: 0;
+    padding: 1.375rem 0.125rem 0;
   }
 
   .commands {
@@ -36,7 +38,7 @@
     gap: 0.625rem;
     inline-size: 12.875rem;
     max-inline-size: 100%;
-    margin-block-start: 0.625rem;
+    margin: 0.625rem 0.125rem 0 0;
 
     & > button {
       min-block-size: max(1.75rem, var(--size-control));
@@ -50,7 +52,7 @@
     justify-self: stretch;
     box-sizing: border-box;
     min-block-size: 4.375rem;
-    margin-block: 0.6875rem -0.75rem;
+    margin-block-end: -0.75rem;
     background: var(--give-fill);
 
     & > span {
