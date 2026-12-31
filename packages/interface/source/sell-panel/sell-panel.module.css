@@ -18,16 +18,29 @@
     padding: 0.75rem 0.625rem 0.375rem;
   }
 
-  .picture {
+  .box {
     position: relative;
     box-sizing: border-box;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-conversation-field);
+    border-radius: var(--radius-inner);
+    background: var(--color-field-hovered) padding-box;
+    image-rendering: pixelated;
+
+    &::before {
+      position: absolute;
+      inset: -0.0625rem;
+      border: 0.0625rem solid transparent;
+      border-image: var(--art-conversation-edge);
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  .picture {
     inline-size: 4.375rem;
     block-size: 4.375rem;
-    overflow: hidden;
-    border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-field);
-    border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
+    clip-path: inset(0);
 
     & > canvas {
       position: absolute;
@@ -73,10 +86,12 @@
       padding: 0 0.125rem 0.125rem 0;
     }
 
-    & > input {
-      box-sizing: border-box;
+    & input {
       min-block-size: max(1.625rem, var(--size-control));
-      padding: 0.0625rem 0.5rem 0.1875rem 0.5625rem;
+      margin: -0.0625rem;
+      padding: 0 0.5rem 0.25rem 0.625rem;
+      border: 0;
+      background: none;
       font-size: var(--font-size-body);
       font-weight: normal;
     }
@@ -109,13 +124,8 @@
   .finalPrice {
     display: grid;
     place-items: center;
-    box-sizing: border-box;
     min-block-size: 3.375rem;
     padding: 0.375rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-field);
-    border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
     text-align: center;
   }
 

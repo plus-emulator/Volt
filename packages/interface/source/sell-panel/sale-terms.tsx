@@ -74,7 +74,7 @@ export const SaleTerms = (props: SaleTermsProps) => {
   return (
     <div class={styles['terms']}>
       <MarketPrices {...props} />
-      <output class={styles['finalPrice']}>{describeFinalPrice()}</output>
+      <output class={[styles['box'], styles['finalPrice']]}>{describeFinalPrice()}</output>
     </div>
   );
 };

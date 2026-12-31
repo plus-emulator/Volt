@@ -8,6 +8,7 @@ import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
@@ -34,9 +35,10 @@ interface SaleProps extends SellPanelProps {
 
 const SaleForm = (props: SaleProps) => {
   const readText = useWindowTexts();
+  loadPanelArt('people');
   return (
     <div class={styles['form']}>
-      <span class={styles['picture']}>
+      <span class={[styles['box'], styles['picture']]}>
         <FurnitureFront furniture={props.stack.top} loadPainter={props.controls.loadFurniturePainter} />
       </span>
       <Show when={props.stack.top.limitedEdition}>

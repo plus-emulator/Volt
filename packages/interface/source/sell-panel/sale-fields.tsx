@@ -14,21 +14,23 @@ interface DigitInputProps {
 }
 
 const DigitInput = (props: DigitInputProps) => (
-  <input
-    class={textStyles['field']}
-    type="text"
-    inputmode="numeric"
-    autocomplete="off"
-    aria-label={props.label}
-    maxlength={LONGEST_NUMBER}
-    value={props.text}
-    onInput={(event) => {
-      const input = event.currentTarget;
-      const digits = input.value.replaceAll(NOT_DIGITS, '');
-      const kept = props.onChange(digits === '' ? 0 : Number(digits));
-      input.value = digits === '' && props.canBeEmpty ? '' : String(kept);
-    }}
-  />
+  <div class={styles['box']}>
+    <input
+      class={textStyles['field']}
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-label={props.label}
+      maxlength={LONGEST_NUMBER}
+      value={props.text}
+      onInput={(event) => {
+        const input = event.currentTarget;
+        const digits = input.value.replaceAll(NOT_DIGITS, '');
+        const kept = props.onChange(digits === '' ? 0 : Number(digits));
+        input.value = digits === '' && props.canBeEmpty ? '' : String(kept);
+      }}
+    />
+  </div>
 );
 
 export const SaleFields = (props: { readonly sale: Sale }) => {
