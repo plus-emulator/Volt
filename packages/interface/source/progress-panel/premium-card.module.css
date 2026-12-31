@@ -25,7 +25,7 @@
     &::after {
       display: block;
       block-size: 100%;
-      background: var(--icon-track-premium-track) no-repeat 50% 47%;
+      background: var(--icon-track-premium-track) no-repeat 50% calc(47% + 0.0625rem);
       content: "";
     }
   }
@@ -103,6 +103,7 @@
     display: flex;
     align-items: center;
     gap: 0.3125rem;
+    block-size: 1.375rem;
     color: var(--color-text-on-field);
     font-size: 0.8125rem;
   }
