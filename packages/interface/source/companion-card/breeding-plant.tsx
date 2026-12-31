@@ -1,6 +1,5 @@
 import type { Avatar } from '@volt/world';
-import { Loading } from 'solid-js';
-import { FigureImage } from '../figure-image/figure-image.tsx';
+import { PetFigure } from '../pet-figure/pet-figure.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './plant-breeding.module.css';
 
@@ -14,14 +13,11 @@ export const BreedingPlant = (props: BreedingPlantProps) => {
     <figure class={styles['plant']}>
       <strong>{props.plant.name}</strong>
       <span class={styles['preview']}>
-        <Loading>
-          <FigureImage avatar={props.plant} />
-        </Loading>
+        <PetFigure pet={props.plant} />
       </span>
       <figcaption>
-        {readText('breedpets.widget.plant1.raritylevel', { level: props.plant.plantRarity })}
-        <br />
-        {readText('breedpets.widget.plant1.description', { name: props.plant.owner?.name ?? '' })}
+        <span>{readText('breedpets.widget.plant1.raritylevel', { level: props.plant.plantRarity })}</span>
+        <span>{readText('breedpets.widget.plant1.description', { name: props.plant.owner?.name ?? '' })}</span>
       </figcaption>
     </figure>
   );

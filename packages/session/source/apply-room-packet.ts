@@ -41,6 +41,7 @@ const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
     ? {
         petPosture: details.posture,
         isRidden: details.isRidden,
+        hasSaddle: details.hasSaddle,
         canBreed: details.canBreed,
         canRevive: details.canRevive,
         petLevel: details.level,

@@ -1,7 +1,7 @@
 import type { Avatar, PetCondition } from '@volt/world';
-import { createEffect, Loading, Show } from 'solid-js';
+import { createEffect, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
-import { FigureImage } from '../figure-image/figure-image.tsx';
+import { PetFigure } from '../pet-figure/pet-figure.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { followCondition } from './follow-condition.ts';
 import { PetGauges } from './pet-gauges.tsx';
@@ -32,11 +32,7 @@ export const PetFacts = (props: PetFactsProps) => {
         <p class={styles['breed']}>{props.breed}</p>
       </Show>
       <div class={styles['looks']}>
-        <span class={styles['picture']}>
-          <Loading>
-            <FigureImage avatar={props.pet} />
-          </Loading>
-        </span>
+        <PetFigure pet={props.pet} />
         <Show when={condition()}>{(shown) => <PetStanding pet={props.pet} condition={shown()} />}</Show>
       </div>
       <Show when={condition()}>

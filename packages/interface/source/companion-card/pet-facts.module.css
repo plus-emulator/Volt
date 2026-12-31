@@ -21,19 +21,6 @@
     }
   }
 
-  .picture {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-
-    & > * {
-      place-content: center;
-      place-items: center;
-      inline-size: 5rem;
-      block-size: 100%;
-    }
-  }
-
   .standing {
     display: grid;
     align-content: start;

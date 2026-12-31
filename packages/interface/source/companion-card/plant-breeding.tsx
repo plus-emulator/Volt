@@ -1,13 +1,10 @@
 import { type Avatar, findPetSpecies } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { LookButton } from '../look-button/look-button.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { PetPicker } from '../pet-picker/pet-picker.tsx';
 import type { RoomControls } from '../room-controls.ts';
-import { SelectField } from '../select-field/select-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { BreedingPlant } from './breeding-plant.tsx';
-import styles from './plant-breeding.module.css';
+import { BreedingQuestion } from './breeding-question.tsx';
 
 interface PlantBreedingProps {
   readonly plant: Avatar;
@@ -24,38 +21,32 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
     avatar.owner?.id === props.plant.owner?.id &&
     findPetSpecies(avatar) === 'plant';
   const partners = followSource(room, ({ avatars }) => [...avatars.values()].filter(isPartner));
-  const [chosenId, setChosenId] = createSignal<number>();
-  const partner = createMemo(() => partners().find(({ accountId }) => accountId === chosenId()) ?? partners()[0]);
+  const [pickedId, setPickedId] = createSignal<number>();
   const breed = (partnerId: number): void => {
     companions.care.breed(props.plant.accountId, partnerId);
     props.onClose();
   };
   return (
-    <div class={styles['breeding']}>
-      <p>{readText('breedpets.widget.text')}</p>
-      <p class={styles['info']}>{readText('breedpets.widget.info')}</p>
-      <Show when={partners().length > 1}>
-        <SelectField
-          title="Partner"
-          options={partners().map(({ accountId, name }) => ({ value: accountId, title: name }))}
-          value={partner()?.accountId ?? 0}
-          onChange={setChosenId}
+    <Show
+      when={partners().find(({ accountId }) => accountId === pickedId())}
+      fallback={
+        <PetPicker
+          pets={partners()}
+          controls={props.controls}
+          nameCommand={() => readText('infostand.button.breed')}
+          onPick={setPickedId}
+          onClose={props.onClose}
         />
-      </Show>
-      <Show when={partner()} fallback={<p>You need a second plant that is fully grown, alive and has not bred yet.</p>}>
-        {(shown) => (
-          <div class={styles['plants']}>
-            <BreedingPlant plant={props.plant} />
-            <BreedingPlant plant={shown()} />
-          </div>
-        )}
-      </Show>
-      <div class={styles['buttons']}>
-        <PushButton onPress={props.onClose}>{readText('breedpets.widget.cancel')}</PushButton>
-        <LookButton look="thick" isMainAction isDisabled={!partner()} onPress={() => breed(partner()?.accountId ?? 0)}>
-          {readText('breedpets.widget.use')}
-        </LookButton>
-      </div>
-    </div>
+      }
+    >
+      {(partner) => (
+        <BreedingQuestion
+          plant={props.plant}
+          partner={partner()}
+          onRefuse={props.onClose}
+          onConsent={() => breed(partner().accountId)}
+        />
+      )}
+    </Show>
   );
 };

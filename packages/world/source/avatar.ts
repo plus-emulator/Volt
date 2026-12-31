@@ -41,6 +41,7 @@ export interface Avatar extends AvatarPlacement {
   readonly isTyping: boolean;
   readonly isJumping: boolean;
   readonly isRidden: boolean;
+  readonly hasSaddle: boolean;
   readonly canBreed: boolean;
   readonly canRevive: boolean;
   readonly petLevel: number;
@@ -69,6 +70,7 @@ export const PLAIN_AVATAR: Omit<Avatar, AvatarIdentity | AvatarStance> = {
   isTyping: false,
   isJumping: false,
   isRidden: false,
+  hasSaddle: false,
   canBreed: false,
   canRevive: false,
   petLevel: 0,

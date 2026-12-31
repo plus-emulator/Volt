@@ -1,15 +1,13 @@
 import { findPetSpecies } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
-import { FigureImage } from '../figure-image/figure-image.tsx';
+import { createMemo, Show } from 'solid-js';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import type { TreatmentChoice } from './create-treatment-choice.ts';
-import { describeTreatment } from './describe-treatment.ts';
+import { describeTreatment, type TreatmentChoice } from './describe-treatment.ts';
+import { PatientPicture } from './patient-picture.tsx';
 import { PlantQuestion } from './plant-question.tsx';
 
 interface TreatmentQuestionProps {
   readonly choice: TreatmentChoice;
-  readonly isWaiting: boolean;
   readonly onRefuse: () => void;
   readonly onConsent: () => void;
 }
@@ -24,15 +22,10 @@ export const TreatmentQuestionPanel = (props: TreatmentQuestionProps) => {
         <QuestionPanel
           title={question().title}
           look="product"
-          picture={
-            <Loading>
-              <FigureImage avatar={props.choice.pet} />
-            </Loading>
-          }
+          picture={<PatientPicture pet={props.choice.pet} />}
           warning={question().warning}
           refusal={readText('useproduct.widget.cancel')}
           consent={question().consent}
-          isDisabled={props.isWaiting}
           onRefuse={props.onRefuse}
           onConsent={props.onConsent}
         >
@@ -43,7 +36,6 @@ export const TreatmentQuestionPanel = (props: TreatmentQuestionProps) => {
       <PlantQuestion
         plant={props.choice.pet}
         question={question()}
-        isDisabled={props.isWaiting}
         onRefuse={props.onRefuse}
         onConsent={props.onConsent}
       />

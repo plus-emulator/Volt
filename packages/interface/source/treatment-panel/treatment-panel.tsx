@@ -1,54 +1,54 @@
-import { type Avatar, findPetSpecies, type Treatment } from '@volt/world';
-import { createMemo } from 'solid-js';
+import { canTreat, findTreatment } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
-import { TreatmentWindow } from '../treatment-window/treatment-window.tsx';
+import { PetPicker } from '../pet-picker/pet-picker.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { nameUse } from './describe-treatment.ts';
+import { TreatmentQuestionPanel } from './treatment-question.tsx';
 
-const PATIENTS = {
-  coat: 'horse',
-  hairstyle: 'horse',
-  hairDye: 'horse',
-  saddle: 'horse',
-  revived: 'plant',
-  rebred: 'plant',
-  fertilised: 'plant',
-} as const satisfies Record<Treatment, string>;
-
-const ADULT_PLANT_LEVEL = 7;
-
-const isReadyFor = (treatment: Treatment, plant: Avatar): boolean => {
-  if (treatment === 'revived') return plant.canRevive;
-  if (treatment === 'rebred') return plant.petLevel >= ADULT_PLANT_LEVEL && !plant.canRevive && !plant.canBreed;
-  if (treatment === 'fertilised') return plant.petLevel < ADULT_PLANT_LEVEL && !plant.canRevive;
-  return true;
-};
-
-export const createTreatmentPanel = (treatment: Treatment) => (props: LivePanelProps) => {
+export const TreatmentPanel = (props: LivePanelProps) => {
   const { building, companions, player, room } = props.controls;
-  const furniture = followFurniture(props);
+  const readText = useWindowTexts();
+  const placed = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId));
+  const owned = followSource(building.inventory, ({ furniture }) => furniture?.get(props.furnitureId));
+  const product = createMemo(() => ({ kind: 'floor', typeId: (placed() ?? owned())?.typeId ?? 0 }) as const);
+  const className = createMemo(() => building.loadClassName(product()));
   const describer = createMemo(() => building.loadDescriber());
-  const productName = () => describer()({ kind: 'floor', typeId: furniture().typeId }).title;
-  const isPatient = (avatar: Avatar): boolean =>
-    avatar.kind === 'pet' &&
-    avatar.owner?.id === player.details?.id &&
-    findPetSpecies(avatar) === PATIENTS[treatment] &&
-    isReadyFor(treatment, avatar);
-  const patients = followSource(room, ({ avatars }) => [...avatars.values()].filter(isPatient));
+  const ownPets = followSource(room, ({ avatars }) =>
+    [...avatars.values()].filter(({ kind, owner }) => kind === 'pet' && owner?.id === player.details?.id),
+  );
+  const patients = createMemo(() => ownPets().filter((pet) => canTreat(className(), pet)));
+  const [pickedId, setPickedId] = createSignal<number>();
+  const choice = createMemo(() => {
+    const pet = patients().find(({ accountId }) => accountId === pickedId());
+    const treatment = findTreatment(className());
+    return pet && treatment && { pet, treatment, productName: describer()(product()).title };
+  });
+  const treat = (petId: number): void => {
+    companions.care.treat(petId, props.furnitureId);
+    props.onClose();
+  };
   return (
-    <TreatmentWindow
-      title="Use on a pet"
-      choices={patients().map((pet) => ({
-        id: pet.accountId,
-        title: pet.name,
-        pet,
-        productName: productName(),
-        treatment,
-      }))}
-      prompt="Choose the pet to use this on."
-      emptyNotice="None of your pets in this room can use this."
-      onTreat={(petId) => companions.care.treat(petId, props.furnitureId)}
-      onClose={props.onClose}
-    />
+    <Show
+      when={choice()}
+      fallback={
+        <PetPicker
+          pets={patients()}
+          controls={props.controls}
+          nameCommand={(pet) => nameUse(readText, className(), pet)}
+          onPick={setPickedId}
+          onClose={props.onClose}
+        />
+      }
+    >
+      {(shown) => (
+        <TreatmentQuestionPanel
+          choice={shown()}
+          onRefuse={props.onClose}
+          onConsent={() => treat(shown().pet.accountId)}
+        />
+      )}
+    </Show>
   );
 };

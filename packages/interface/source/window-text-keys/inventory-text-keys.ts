@@ -49,6 +49,7 @@ export const INVENTORY_TEXT_KEYS = [
   'inventory.furni.preview.recyclable_amount',
   'inventory.furni.preview.tradeable_amount',
   'inventory.furni.tab.pets',
+  'inventory.furni.use',
   'inventory.marketplace.sell',
   'inventory.open.catalog',
   'inventory.pets.filter.rarity.all',

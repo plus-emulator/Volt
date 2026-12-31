@@ -1,13 +1,14 @@
 import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Inventory } from '@volt/world';
+import type { FurnitureContents, Inventory } from '@volt/world';
 import { createColumnLoaders } from './furniture-columns.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
 interface ControlSources {
+  readonly contents: FurnitureContents;
   readonly inventory: Inventory;
   readonly session: HotelSession;
   readonly user: FurnitureUser;
@@ -41,6 +42,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     isRearranging: builder.isRearranging,
     rearrange: (isWanted) => builder.rearrange(isWanted),
     loadDescriber,
+    loadClassName: async ({ kind, typeId }) => (await artSources.names)[kind].get(typeId)?.className ?? '',
     ...createColumnLoaders(artSources),
     loadSearch: async () => {
       const { createFurnitureSearch } = await import('./furniture-search.ts');
@@ -49,6 +51,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     loadFurniturePainter: createPainterLoader(sources.art),
     requestInventory: session.panelCommands.inventory.request,
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
+    treatPet: ({ id }) => sources.contents.show({ kind: 'live', topic: 'treatment', furnitureId: id }),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
     pickUp: (furniture) => builder.pickUp(furniture),

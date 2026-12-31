@@ -15,7 +15,7 @@ import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';
 import { SeedPanel } from '../seed-panel/seed-panel.tsx';
 import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
-import { createTreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
+import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
 import type { LivePanelProps } from './live-panel-props.ts';
 
 const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
@@ -31,17 +31,11 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   recyclerBox: RecyclerBoxPanel,
   seed: SeedPanel,
   stackHeight: StackHeightPanel,
+  treatment: TreatmentPanel,
   walkHeight: WalkHeightPanel,
   engraving: createEngravingPanel('love'),
   skullEngraving: createEngravingPanel('skull'),
   wantedEngraving: createEngravingPanel('wanted'),
-  coat: createTreatmentPanel('coat'),
-  hairstyle: createTreatmentPanel('hairstyle'),
-  hairDye: createTreatmentPanel('hairDye'),
-  saddle: createTreatmentPanel('saddle'),
-  revived: createTreatmentPanel('revived'),
-  rebred: createTreatmentPanel('rebred'),
-  fertilised: createTreatmentPanel('fertilised'),
 };
 
 interface LivePanelsProps extends Omit<LivePanelProps, 'furnitureId' | 'topic'> {

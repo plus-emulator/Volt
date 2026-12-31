@@ -83,12 +83,14 @@ export interface BuildingControls {
   readonly rearrange: (isWanted: boolean) => void;
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadClassName: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => Promise<string>;
   readonly loadDescriptions: () => Promise<FurnitureDescriptionFinder>;
   readonly loadTraits: () => Promise<FurnitureTraitFinder>;
   readonly loadClassifier: () => Promise<FurnitureClassifier>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadSearch: () => Promise<FurnitureSearch>;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
+  readonly treatPet: (furniture: OwnedFurniture) => void;
   readonly carryFromRoom: (furniture: FurnitureReference) => void;
   readonly turn: (furniture: FurnitureReference) => void;
   readonly pickUp: (furniture: FurnitureReference) => void;

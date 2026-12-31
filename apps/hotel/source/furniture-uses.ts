@@ -1,5 +1,5 @@
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
-import { findTreatmentByClass, type LiveTopic, readBillboard, readEngraving } from '@volt/world';
+import { type LiveTopic, readBillboard, readEngraving } from '@volt/world';
 import type { UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -40,10 +40,7 @@ export class FurnitureUses {
       musicPlayer: this.#show('musicPlayer'),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
-      petTreatment: (product, { name }) => {
-        const treatment = findTreatmentByClass(name);
-        if (treatment) this.#show(treatment)(product);
-      },
+      petTreatment: this.#show('treatment'),
       photo: this.#show('photo'),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),

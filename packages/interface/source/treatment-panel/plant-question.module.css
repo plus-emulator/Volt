@@ -16,10 +16,10 @@
     gap: 0.0625rem;
     inline-size: 7.625rem;
     min-block-size: 11.5rem;
+    line-height: 1.0625rem;
     text-align: center;
 
     & > strong {
-      block-size: 1.0625rem;
       font-weight: normal;
     }
   }
@@ -39,8 +39,8 @@
   .story {
     display: grid;
     align-content: start;
-    gap: 0.875rem;
-    padding-block-start: 1.125rem;
+    gap: 1rem;
+    padding: 1.25rem 0.125rem 0;
 
     & > p {
       margin: 0;

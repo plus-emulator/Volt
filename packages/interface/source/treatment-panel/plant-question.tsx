@@ -1,20 +1,16 @@
 import type { Avatar } from '@volt/world';
-import { Loading } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { FigureImage } from '../figure-image/figure-image.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
-import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { TreatmentQuestion } from './describe-treatment.ts';
+import { PatientPicture } from './patient-picture.tsx';
 import styles from './plant-question.module.css';
 
 interface PlantQuestionProps {
   readonly plant: Avatar;
   readonly question: TreatmentQuestion;
-  readonly isDisabled: boolean;
   readonly onRefuse: () => void;
   readonly onConsent: () => void;
 }
@@ -22,7 +18,6 @@ interface PlantQuestionProps {
 const PLANT_RULES: WindowRules = { size: [296, 'auto'], place: 'center', margins: [36, 3, 3] };
 
 export const PlantQuestion = (props: PlantQuestionProps) => {
-  loadPanelArt('furniture');
   const readText = useWindowTexts();
   return (
     <Panel title={props.question.title} rules={PLANT_RULES} onClose={props.onRefuse}>
@@ -30,10 +25,7 @@ export const PlantQuestion = (props: PlantQuestionProps) => {
         <div class={styles['plant']}>
           <strong>{readText('useproduct.widget.monsterplant.plant.name', { name: props.plant.name })}</strong>
           <span class={styles['preview']}>
-            <ArtIcon name="product-backdrop" title="" />
-            <Loading>
-              <FigureImage avatar={props.plant} />
-            </Loading>
+            <PatientPicture pet={props.plant} />
           </span>
           <span>
             {readText('useproduct.widget.monsterplant.plant.raritylevel', { level: props.plant.plantRarity })}
@@ -47,10 +39,8 @@ export const PlantQuestion = (props: PlantQuestionProps) => {
           <i>{props.question.warning}</i>
         </div>
         <div class={styles['commands']}>
-          <PushButton isDisabled={props.isDisabled} onPress={props.onRefuse}>
-            {readText('useproduct.widget.cancel')}
-          </PushButton>
-          <LookButton look="thick" isMainAction isDisabled={props.isDisabled} onPress={props.onConsent}>
+          <PushButton onPress={props.onRefuse}>{readText('useproduct.widget.cancel')}</PushButton>
+          <LookButton look="thick" isMainAction onPress={props.onConsent}>
             {props.question.consent}
           </LookButton>
         </div>

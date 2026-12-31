@@ -13,6 +13,7 @@ import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { UseOnPet } from './use-on-pet.tsx';
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
@@ -52,6 +53,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
             <PushButton isMainAction={IS_COARSE} isDisabled={!props.canBuild} onPress={() => place(stack())}>
               {readText('inventory.furni.placetoroom')}
             </PushButton>
+            <UseOnPet furniture={stack().top} building={props.building} />
             <Show when={stack().top.canSell}>
               <PushButton onPress={() => props.onSell(stack())}>{readText('inventory.marketplace.sell')}</PushButton>
             </Show>
