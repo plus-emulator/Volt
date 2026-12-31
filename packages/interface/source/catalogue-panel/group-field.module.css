@@ -1,5 +1,6 @@
 @layer components {
   .group {
+    position: relative;
     inline-size: 10.625rem;
     margin-inline-start: 5.625rem;
 
@@ -10,6 +11,17 @@
         margin-block-end: 1.5rem;
       }
     }
+  }
+
+  .colors {
+    position: absolute;
+    inset: calc(50% - 0.4375rem) 1.9375rem auto auto;
+    box-sizing: border-box;
+    inline-size: 1.3125rem;
+    block-size: 0.875rem;
+    border: 0.0625rem solid #000;
+    background: linear-gradient(90deg, var(--first-color) 0.625rem, var(--second-color) 0);
+    pointer-events: none;
   }
 
   .membersOnly {
