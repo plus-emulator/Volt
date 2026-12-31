@@ -9,6 +9,7 @@ export interface VirtualListProps {
   readonly firstPosition: number;
   readonly likelyRowHeight: number | ((position: number) => number);
   readonly isLastRowOwn: boolean;
+  readonly spaceAfter?: number;
   readonly keyOf?: (position: number) => unknown;
   readonly children: (position: number) => SolidElement;
 }
@@ -41,6 +42,7 @@ export const VirtualList = (props: VirtualListProps) => {
 
   const rowTops = createMemo(() => stackRows(props, rowHeights(), keyOf));
   const findTop = (position: number): number => rowTops()[position] ?? 0;
+  const findEnd = (): number => findTop(props.count) + (props.spaceAfter ?? 0);
   const findFirstRow = (top: number): number => findRowAt(rowTops(), props.count, top);
   const firstRow = () => findFirstRow(scrollTop());
   const endRow = () => {
@@ -51,6 +53,7 @@ export const VirtualList = (props: VirtualListProps) => {
   const rememberAnchor = followPlace(props, {
     keyOf,
     findTop,
+    findEnd,
     rowTops,
     findFirstRow,
     viewportHeight,
@@ -77,7 +80,7 @@ export const VirtualList = (props: VirtualListProps) => {
           </MeasuredRow>
         )}
       </Repeat>
-      <div class={styles['space']} style={{ 'block-size': `${findTop(props.count) - findTop(endRow())}px` }} />
+      <div class={styles['space']} style={{ 'block-size': `${findEnd() - findTop(endRow())}px` }} />
     </div>
   );
 };

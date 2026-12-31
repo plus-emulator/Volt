@@ -53,12 +53,6 @@
       @media (pointer: coarse) {
         scrollbar-width: none;
       }
-
-      &::after {
-        display: block;
-        block-size: 6.25rem;
-        content: "";
-      }
     }
   }
 

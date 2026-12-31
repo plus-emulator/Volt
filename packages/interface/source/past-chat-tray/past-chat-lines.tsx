@@ -18,6 +18,7 @@ export interface PastChatLinesProps extends SpeakerClicks {
 }
 
 const LIKELY_LINE_HEIGHT = 22;
+const SPACE_UNDER_LINES = 100;
 
 export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boolean }) => {
   const lines = followSource(props.safety.chatHistory, (history) =>
@@ -45,6 +46,7 @@ export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boo
         count={lines().length}
         firstPosition={lines().length - 1}
         likelyRowHeight={LIKELY_LINE_HEIGHT}
+        spaceAfter={SPACE_UNDER_LINES}
         isLastRowOwn={isOwn(lines().at(-1))}
         keyOf={(position) => lines()[position]}
       >
