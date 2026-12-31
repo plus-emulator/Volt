@@ -1,8 +1,8 @@
 import type { Camera, Price } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
+import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { createConfirmation } from '../create-confirmation.ts';
-import { findPointsName } from '../currency.ts';
 import { followSource } from '../follow-source.ts';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { TextReader } from '../window-texts.tsx';
@@ -48,13 +48,11 @@ export const createPhotoOrder = ({ camera, commands, purse }: CameraControls, re
   const print = followSource(camera, (source) => source.print);
   const { confirmation, ...answers } = followAnswers(camera, readText);
   const [hasOrdered, setHasOrdered] = createSignal(false);
-  const [shortCurrency, setShortCurrency] = createSignal('');
+  const { canPay, ...shortage } = createShortage(purse);
   const isWaiting = () => confirmation.stage() === 'waiting';
   const send = (price: Price, order: (printId: string) => void): void => {
     const { print: shown } = camera;
-    const shortage = purse.findShortage(price);
-    if (shortage) setShortCurrency(shortage === 'credits' ? shortage : findPointsName(price.pointsType));
-    if (shortage || !shown) return;
+    if (!canPay(price) || !shown) return;
     setHasOrdered(true);
     confirmation.send(() => order(shown.id));
   };
@@ -69,7 +67,7 @@ export const createPhotoOrder = ({ camera, commands, purse }: CameraControls, re
     describeState,
     hasOrdered,
     print,
-    shortage: { shortCurrency, dismissShortage: () => setShortCurrency('') },
+    shortage,
     buy: (price: Price) => send(price, commands.buyPoster),
     publish: (price: Price) => send(price, commands.publish),
   };

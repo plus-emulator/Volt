@@ -32,7 +32,7 @@ const EffectSample = (props: EffectSampleProps) => {
     return picture && { effect, picture, strength: 1 };
   });
   return (
-    <Show when={layer()} keyed>
+    <Show when={layer()} keyed fallback={<span data-missing="" />}>
       {(shown) => {
         props.onReady(shown);
         return <DevelopedPhoto photo={props.photo} layers={[shown]} isZoomed={false} size={SAMPLE_SIZE} />;

@@ -1,11 +1,11 @@
-import type { Price } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './photo-checkout.module.css';
 
 interface PhotoPriceProps {
-  readonly price: Price;
+  readonly credits?: number;
+  readonly duckets: number;
 }
 
 export const PhotoPrice = (props: PhotoPriceProps) => {
@@ -13,12 +13,12 @@ export const PhotoPrice = (props: PhotoPriceProps) => {
   return (
     <span class={styles['price']}>
       {readText('catalog.purchase.confirmation.dialog.cost')}
-      <Show when={props.price.credits > 0}>
-        <strong>{props.price.credits}</strong>
+      <Show when={props.credits !== undefined}>
+        <strong>{props.credits}</strong>
         <ArtIcon name="price-credits" title="credits" />
       </Show>
-      <Show when={props.price.points > 0}>
-        <strong>{props.price.points}</strong>
+      <Show when={props.credits === undefined || props.duckets > 0}>
+        <strong>{props.duckets}</strong>
         <ArtIcon name="price-duckets" title="duckets" />
       </Show>
     </span>

@@ -19,7 +19,7 @@ const PosterOffer = (props: PhotoOffersProps) => {
   return (
     <section class={styles['offer']}>
       <strong class={styles['title']}>{readText('camera.purchase.header')}</strong>
-      <PhotoPrice price={props.prices.poster} />
+      <PhotoPrice credits={props.prices.poster.credits} duckets={props.prices.poster.points} />
       <Show when={props.order.posterCount() > 0}>
         <span class={styles['bought']}>
           <strong>{readText('camera.purchase.count.info')}</strong>
@@ -55,7 +55,7 @@ const PublishingOffer = (props: PhotoOffersProps) => {
         )}
       </span>
       <Show when={!props.order.isPublished()}>
-        <PhotoPrice price={props.prices.publishing} />
+        <PhotoPrice duckets={props.prices.publishing.points} />
         <div class={styles['order']}>
           <PushButton
             isMainAction

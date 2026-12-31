@@ -78,6 +78,10 @@
     position: relative;
     background: var(--icon-effect);
 
+    &:has([data-missing]) {
+      display: none;
+    }
+
     &[data-locked]::before {
       position: absolute;
       inset: 0 0 auto 0.125rem;
@@ -152,13 +156,21 @@
     font-weight: bold;
     line-height: 0.875rem;
 
+    &::before {
+      position: absolute;
+      inset: auto 0.875rem 1rem;
+      block-size: 0.5rem;
+      border-radius: 0.1875rem;
+      background: #000;
+      content: "";
+    }
+
     & > input {
+      position: relative;
       inline-size: 100%;
       block-size: var(--size-thumb);
       margin: 0;
-      background:
-        var(--icon-strength) 0.75rem 0.5625rem / calc(18rem * var(--strength)) 0.375rem no-repeat,
-        linear-gradient(#000 0 0) 0.625rem 0.5rem / 18.25rem 0.5rem no-repeat;
+      background: var(--icon-strength) 0.75rem 0.5625rem / calc(18rem * var(--strength)) 0.375rem no-repeat;
       cursor: pointer;
       appearance: none;
 
@@ -182,9 +194,13 @@
       block-size: 5rem;
       padding-block-end: 0.375rem;
 
+      &::before {
+        inset-block-end: 1.5rem;
+      }
+
       & > input {
         block-size: 2.75rem;
-        background-position-y: 1.1875rem, 1.125rem;
+        background-position-y: 1.1875rem;
       }
     }
   }
