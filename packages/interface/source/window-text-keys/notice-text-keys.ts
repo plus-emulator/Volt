@@ -1,4 +1,10 @@
 export const NOTICE_TEXT_KEYS = [
+  'claim_product.name.cursed_dragon_adoption',
+  'claim_product.result.0',
+  'claim_product.result.1',
+  'claim_product.result.2',
+  'claim_product.result.3',
+  'claim_product.result.4',
   'connection.room.maintenance.desc',
   'connection.room.maintenance.title',
   'connection.server.error.desc',

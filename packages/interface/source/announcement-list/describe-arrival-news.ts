@@ -1,5 +1,6 @@
 import type { ArrivalNews } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import type { NoticePictureContent } from './notice-picture.tsx';
 
@@ -21,6 +22,14 @@ type ArrivalDescribers = {
 
 const EARNINGS_LINK = 'habboUI/open/vault';
 
+const CLAIM_FAILED = 'claim_product.result.4';
+const CLAIM_KEYS: ReadonlyMap<number, WindowTextKey> = new Map([
+  [0, 'claim_product.result.0'],
+  [1, 'claim_product.result.1'],
+  [2, 'claim_product.result.2'],
+  [3, 'claim_product.result.3'],
+]);
+
 const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
   diamonds: ({ amount }) => ({
     message: { key: 'notifications.text.loyalty.received', values: { AMOUNT: amount } },
@@ -30,6 +39,12 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
     const imageUrl = gift && (await loadRewardDescriber([gift]))(gift).iconUrl;
     return { message: { key: 'notifications.text.club_gift.received' }, ...(imageUrl && { imageUrl }) };
   },
+  dragonClaim: ({ answer }) => ({
+    message: {
+      key: CLAIM_KEYS.get(answer) ?? CLAIM_FAILED,
+      values: { claim_name: { key: 'claim_product.name.cursed_dragon_adoption' } },
+    },
+  }),
   recyclerBox: () => ({ message: { key: 'notifications.text.recycle.ok' }, picture: { art: 'notice-recycled' } }),
   earnings: () => ({
     message: { key: 'notification.earning.new' },

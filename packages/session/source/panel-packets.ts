@@ -35,7 +35,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyContentsPacket(world.contents, packet.kind, packet);
   applyCompanionsPacket(world.companions, packet.kind, packet);
   applyDiscRefusalPacket(world.announcements, packet.kind, packet);
-  applyDragonAdoptionPacket(world.dragonAdoption, packet.kind, packet);
+  applyDragonAdoptionPacket(world, packet.kind, packet);
   applyForumsPacket(world, packet.kind, packet);
   applyGroupsPacket(world, packet.kind, packet);
   applyHabbiconsPacket(world.habbicons, packet.kind, packet);
