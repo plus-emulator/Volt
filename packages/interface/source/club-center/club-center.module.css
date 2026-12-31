@@ -59,13 +59,12 @@
     position: absolute;
     inset-block-start: 0.8125rem;
     inset-inline-end: 0.625rem;
-    display: grid;
-    place-items: end center;
     inline-size: 5.625rem;
     block-size: 8.125rem;
     overflow: clip;
 
-    & > * {
+    & canvas {
+      display: block;
       zoom: 2;
       image-rendering: pixelated;
     }

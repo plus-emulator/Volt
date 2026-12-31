@@ -1,12 +1,13 @@
 import type { Player } from '@volt/world';
-import { onSettled, Show } from 'solid-js';
+import { onSettled, Show, useContext } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
-import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { LoadedImage } from '../painted-image/painted-image.tsx';
+import { PainterProvider } from '../painters.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -21,6 +22,7 @@ import { PaydayNote } from './payday-note.tsx';
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 const PAYDAY_PAGE_LINK = 'habbopages/hcpayday';
 const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
+const TOWARDS_THE_COVER = 4;
 
 interface ClubCenterProps {
   readonly controls: Pick<CatalogueControls, 'club' | 'links'>;
@@ -37,6 +39,7 @@ interface ClubCoverProps {
 
 const ClubCover = (props: ClubCoverProps) => {
   const readText = useWindowTexts();
+  const { loadFigureImage } = useContext(PainterProvider);
   return (
     <header class={styles['cover']}>
       <span class={styles['logo']}>
@@ -48,7 +51,10 @@ const ClubCover = (props: ClubCoverProps) => {
         </PushButton>
       </span>
       <span class={styles['figure']}>
-        <FigureImage avatar={{ kind: 'player', figure: props.figure }} />
+        <LoadedImage
+          source={props.figure}
+          load={(figure) => loadFigureImage({ kind: 'player', figure }, TOWARDS_THE_COVER)}
+        />
       </span>
     </header>
   );
