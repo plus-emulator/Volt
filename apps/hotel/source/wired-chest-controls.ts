@@ -16,6 +16,10 @@ export const createWiredChestControls = (
   trading: session.panelCommands.wiredTrade,
   building: stage.building,
   links: stage.links,
+  loadFurnitureList: async () => {
+    const { listFurniture } = await import('./list-furniture.ts');
+    return listFurniture(await artSources.names, await stage.building.loadDescriber());
+  },
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,
   loadCreditTypeIds: async () => {
     const { floor } = await artSources.names;

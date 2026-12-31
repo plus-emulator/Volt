@@ -1,49 +1,62 @@
-import type { ExchangePart, ExchangeRule } from '@volt/world';
+import { type ExchangePart, type ExchangeRule, MOST_PARTS } from '@volt/world';
 import { For, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
+import { ExchangePartCell } from './exchange-part-cell.tsx';
 import styles from './exchange-parts.module.css';
 
+export interface RuleEditing {
+  readonly addTitle: string;
+  readonly onAdd: () => void;
+  readonly onRemove: (position: number) => void;
+}
+
 interface ExchangePartsProps {
+  readonly title: string;
   readonly parts: ExchangeRule;
   readonly describe: FurnitureDescriber;
-  readonly onRemove?: (part: ExchangePart) => void;
+  readonly editing?: RuleEditing;
+  readonly onPress?: (part: ExchangePart, position: number) => void;
+  readonly onRemove?: (() => void) | undefined;
 }
 
-interface PartTextProps {
-  readonly part: ExchangePart;
-  readonly describe: FurnitureDescriber;
-}
-
-const PartText = (props: PartTextProps) => (
-  <Show when={props.part.furniture} fallback={`${props.part.amount.toLocaleString()} credits`}>
-    {(furniture) => {
-      const description = () => props.describe({ ...furniture(), state: furniture().posterId });
-      return (
-        <>
-          <img class={styles['icon']} src={description().iconUrl} alt="" />
-          {props.part.amount.toLocaleString()} × {description().title}
-        </>
-      );
-    }}
-  </Show>
-);
-
-export const ExchangeParts = (props: ExchangePartsProps) => (
-  <ul class={styles['parts']}>
-    <For each={props.parts}>
-      {(part) => (
-        <li class={styles['part']}>
-          <PartText part={part} describe={props.describe} />
-          <Show when={props.onRemove}>
-            {(remove) => (
-              <PushButton label="Remove" onPress={() => remove()(part)}>
-                ×
-              </PushButton>
-            )}
-          </Show>
-        </li>
-      )}
-    </For>
-  </ul>
-);
+export const ExchangeParts = (props: ExchangePartsProps) => {
+  loadPanelArt('inventory', 'wired-chest');
+  return (
+    <div class={styles['slot']}>
+      <h5 class={styles['title']}>{props.title}</h5>
+      <ul class={styles['parts']}>
+        <For each={props.parts}>
+          {(part, position) => (
+            <ExchangePartCell
+              part={part}
+              describe={props.describe}
+              onPress={props.onPress && (() => props.onPress?.(part, position()))}
+              onRemove={props.editing && (() => props.editing?.onRemove(position()))}
+            />
+          )}
+        </For>
+        <Show when={props.parts.length < MOST_PARTS && props.editing}>
+          {(editing) => (
+            <li class={styles['add']}>
+              <button type="button" aria-label={editing().addTitle} onClick={() => editing().onAdd()} />
+            </li>
+          )}
+        </Show>
+      </ul>
+      <Show when={props.onRemove}>
+        {(remove) => (
+          <button
+            class={styles['remove']}
+            type="button"
+            aria-label={`Remove ${props.title}`}
+            onClick={() => remove()()}
+          >
+            <ArtIcon name="part-remove" title="×" />
+          </button>
+        )}
+      </Show>
+    </div>
+  );
+};

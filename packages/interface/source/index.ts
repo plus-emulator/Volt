@@ -80,7 +80,7 @@ export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export type { License, SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';
 export type { StaffControls } from './staff-controls.ts';
-export type { WiredChestControls } from './wired-chest-controls.ts';
+export type { ListedFurniture, WiredChestControls } from './wired-chest-controls.ts';
 export type { WiredControls } from './wired-controls.ts';
 export type { WiredMenuControls } from './wired-menu-controls.ts';
 export type { WiredRoomControls } from './wired-room-controls.ts';

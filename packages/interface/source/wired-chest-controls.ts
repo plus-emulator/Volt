@@ -16,6 +16,13 @@ import type { BuildingControls } from './building-controls.ts';
 import type { FurnitureFinder } from './contents-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 
+export interface ListedFurniture extends FurnitureType {
+  readonly id: string;
+  readonly title: string;
+  readonly code: string;
+  readonly searched: string;
+}
+
 interface WiredChestCommands {
   readonly close: () => void;
   readonly startDeposit: (furnitureId: number) => void;
@@ -58,6 +65,7 @@ export interface WiredChestControls {
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly locateImage: (path: string) => string;
   readonly openProfile: (accountId: number) => void;
+  readonly loadFurnitureList: () => Promise<readonly ListedFurniture[]>;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadCreditTypeIds: () => Promise<ReadonlySet<number>>;
 }

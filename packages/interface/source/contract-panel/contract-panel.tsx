@@ -1,72 +1,75 @@
-import { isContractComplete, type WiredContract } from '@volt/world';
-import { createSignal, Loading, Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
+import type { WiredContract } from '@volt/world';
+import { createMemo, Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
-import styles from './contract-panel.module.css';
-import { PaymentFields } from './payment-fields.tsx';
-import { PaymentRules } from './payment-rules.tsx';
-import { RewardFields } from './reward-fields.tsx';
-import { RuleEditor } from './rule-editor.tsx';
+import { WiredFormWindow } from '../wired-form-window/wired-form-window.tsx';
+import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
+import { createContractDraft } from './contract-draft.ts';
+import { PartWindow } from './part-window.tsx';
+import { PaymentRequirements } from './payment-requirements.tsx';
+import { PaymentSections } from './payment-sections.tsx';
+import { RewardRequirements } from './reward-requirements.tsx';
+import { RewardSections } from './reward-sections.tsx';
 
 interface ContractPanelProps {
   readonly controls: WiredChestControls;
   readonly contract: WiredContract;
 }
 
-const CONTRACT_TITLES: Readonly<Record<WiredContract['kind'], string>> = {
-  payment: 'Payment contract',
-  trade: 'Trade contract',
-  reward: 'Reward contract',
-};
+const WIDTH = 262;
+const TITLES = {
+  payment: 'wiredcontracts.payment_contract.title',
+  trade: 'wiredcontracts.trade_contract.title',
+  reward: 'wiredcontracts.reward_contract.title',
+} as const;
 
-export const ContractPanel = (props: ContractPanelProps) => {
-  const { building, trading, wired } = props.controls;
+const ContractEditor = (props: ContractPanelProps) => {
+  const text = useWiredTexts();
+  const { building, loadFurnitureList, trading, wired } = props.controls;
   const canChange = followSource(wired, (source) => source.canChange);
-  const [draft, setDraft] = createSignal<WiredContract>(() => props.contract);
-  const change = (wanted: Partial<WiredContract>): void => {
-    setDraft((previous) => ({ ...previous, ...wanted }));
-  };
+  const describer = createMemo(() => building.loadDescriber());
+  const draft = createContractDraft(() => props.contract);
+  const { contract, edited, editedPart, savePart, stopEditing } = draft;
   const save = (): void =>
-    trading.saveContract({ ...draft(), payments: draft().payments.filter((payment) => payment.length > 0) });
-  const fields = () => ({ contract: draft(), building, canChange: canChange(), onChange: change });
+    trading.saveContract({ ...contract(), payments: contract().payments.filter((payment) => payment.length > 0) });
+  const sections = () => ({ draft, describe: describer() });
   return (
-    <Panel title={CONTRACT_TITLES[draft().kind]} onClose={trading.closeContract}>
-      <Loading>
-        <div>
-          <fieldset class={styles['contract']} disabled={!canChange()}>
-            <Show when={draft().kind === 'payment'}>
-              <PaymentFields {...fields()} />
-            </Show>
-            <Show when={draft().kind === 'trade'}>
-              <PaymentRules {...fields()} />
-            </Show>
-            <Show when={draft().kind !== 'payment'}>
-              <RuleEditor
-                title="Players get"
-                rule={draft().reward}
-                building={building}
-                canChange={canChange()}
-                onChange={(reward) => change({ reward })}
-              />
-            </Show>
-            <Show when={draft().kind === 'reward'}>
-              <RewardFields {...fields()} />
-            </Show>
-          </fieldset>
-        </div>
-        <Show when={canChange()} fallback={<p class={styles['notice']}>You may look at this contract only.</p>}>
-          <div class={styles['commands']}>
-            <ButtonRow>
-              <PushButton isMainAction isDisabled={!isContractComplete(draft())} onPress={save}>
-                Save
-              </PushButton>
-            </ButtonRow>
-          </div>
-        </Show>
-      </Loading>
-    </Panel>
+    <>
+      <WiredFormWindow
+        title={text(TITLES[contract().kind])}
+        width={WIDTH}
+        canSave={canChange()}
+        onSave={save}
+        onClose={trading.closeContract}
+      >
+        <Switch>
+          <Match when={contract().kind === 'payment'}>
+            <PaymentSections {...sections()} />
+          </Match>
+          <Match when={contract().kind === 'trade'}>
+            <PaymentRequirements {...sections()} />
+            <RewardRequirements {...sections()} />
+          </Match>
+          <Match when={contract().kind === 'reward'}>
+            <RewardSections {...sections()} />
+          </Match>
+        </Switch>
+      </WiredFormWindow>
+      <Show when={canChange() && edited()} keyed>
+        <PartWindow
+          part={editedPart()}
+          describe={describer()}
+          loadFurnitureList={loadFurnitureList}
+          onSave={savePart}
+          onClose={stopEditing}
+        />
+      </Show>
+    </>
   );
 };
+
+export const ContractPanel = (props: ContractPanelProps) => (
+  <WiredTextProvider load={props.controls.loadTexts}>
+    <ContractEditor {...props} />
+  </WiredTextProvider>
+);

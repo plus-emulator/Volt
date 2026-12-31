@@ -1,5 +1,6 @@
 import { WIRED_ACTION_TEXT_KEYS } from './wired-action-text-keys.ts';
 import { WIRED_ADDON_TEXT_KEYS } from './wired-addon-text-keys.ts';
+import { WIRED_CONTRACT_TEXT_KEYS } from './wired-contract-text-keys.ts';
 import { WIRED_EDITOR_TEXT_KEYS } from './wired-editor-text-keys.ts';
 import { WIRED_LINK_TEXT_KEYS } from './wired-link-text-keys.ts';
 import { WIRED_MENU_TEXT_KEYS } from './wired-menu-text-keys.ts';
@@ -13,6 +14,7 @@ import { WIRED_TRANSACTION_TEXT_KEYS } from './wired-transaction-text-keys.ts';
 export const WIRED_TEXT_KEYS = [
   ...WIRED_ACTION_TEXT_KEYS,
   ...WIRED_ADDON_TEXT_KEYS,
+  ...WIRED_CONTRACT_TEXT_KEYS,
   ...WIRED_EDITOR_TEXT_KEYS,
   ...WIRED_LINK_TEXT_KEYS,
   ...WIRED_MENU_TEXT_KEYS,

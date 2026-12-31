@@ -1,46 +1,101 @@
 @layer components {
-  .contract {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    box-sizing: border-box;
-    inline-size: 26rem;
+  .group {
     min-inline-size: 0;
-    max-inline-size: 100%;
     margin: 0;
-    padding: 0.5rem;
+    padding: 0;
     border: 0;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+
+    &[data-locked] {
+      pointer-events: none;
+    }
   }
 
-  .rule {
+  .rules,
+  .popup,
+  .types {
     display: grid;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-field);
+    gap: 0.3125rem;
+    min-inline-size: 0;
   }
 
-  .title,
-  .text,
-  .notice {
-    margin: 0;
-    font-size: var(--font-size-body);
-  }
-
-  .editor {
-    display: grid;
-    gap: 0.5rem;
+  .popup > textarea {
+    block-size: 3.25rem;
   }
 
   .pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+
+    & > * {
+      align-content: start;
+    }
+
+    & > :last-child {
+      position: relative;
+
+      &::before {
+        position: absolute;
+        inset: 0 auto -0.4375rem 0;
+        inline-size: 0.0625rem;
+        background: var(--ruler);
+        content: "";
+      }
+    }
   }
 
-  .commands,
-  .notice {
-    flex: none;
-    padding: 0.5rem;
+  .count {
+    inline-size: 5.625rem;
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: 4.6875rem 14.375rem;
+    align-items: center;
+    padding-inline-start: 0.125rem;
+
+    @media (width < 48rem) {
+      grid-template-columns: 4.6875rem 1fr;
+    }
+  }
+
+  .code {
+    box-sizing: border-box;
+    min-block-size: 1.5rem;
+    padding: 0.1875rem 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-field);
+    background: var(--color-field-hovered);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    image-rendering: pixelated;
+
+    &[data-empty] {
+      color: rgb(0 0 0 / 50%);
+    }
+  }
+
+  .table {
+    block-size: 14.625rem;
+  }
+
+  .total {
+    margin: 0;
+    padding-inline-start: 0.125rem;
+    color: #666;
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    inline-size: 2.625rem;
+    block-size: 2.625rem;
+    border-radius: 0.1875rem;
+    background: #dadada;
+    overflow: hidden;
   }
 }
