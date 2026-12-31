@@ -2,9 +2,9 @@
   .details {
     display: grid;
     grid-template-columns: 7.875rem minmax(0, 11rem);
-    gap: 0.4375rem;
+    gap: 0.5625rem;
     align-items: start;
-    min-block-size: 10.6875rem;
+    min-block-size: 10.1875rem;
     padding-inline-start: 0.625rem;
   }
 
@@ -14,8 +14,9 @@
     place-items: center;
     box-sizing: border-box;
     block-size: 9.5rem;
-    margin-block-start: 0.75rem;
+    margin-block-start: 0.25rem;
     border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-inner);
     background: var(--color-field);
 
     & > :is(canvas, img) {
@@ -29,25 +30,26 @@
     display: flex;
     flex-direction: column;
     gap: 0.4375rem;
-    margin-block-start: 0.5rem;
+    font-size: 0.875rem;
     font-weight: bold;
   }
 
   .details[data-layout="targeted"] {
     grid-template-columns: 4.25rem minmax(0, 11rem);
-    gap: 1.3125rem;
+    gap: 1.4375rem;
     padding-inline-start: 0.8125rem;
 
     & > .picture {
       place-items: start;
       block-size: auto;
-      margin-block-start: 1.4375rem;
+      margin-block-start: 0.9375rem;
       border: 0;
       background: none;
     }
 
     & > .properties {
-      margin-block-start: 2.8125rem;
+      gap: 0.25rem;
+      margin-block-start: 1rem;
     }
   }
 

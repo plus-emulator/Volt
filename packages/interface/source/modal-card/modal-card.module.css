@@ -93,7 +93,7 @@
 
     &[data-look="purchase"] {
       inline-size: min(20.3125rem, 100% - 2rem);
-      padding-block-end: 0.5625rem;
+      padding-block-end: 0.7188rem;
 
       &::backdrop {
         background: none;
