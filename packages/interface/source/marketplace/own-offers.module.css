@@ -95,13 +95,18 @@
     inset: auto 1.3125rem 0.125rem auto;
 
     & > button,
-    & > button:hover {
+    & > button:is(:hover, :disabled) {
       inline-size: 4rem;
       min-block-size: max(1.5rem, var(--size-control));
       padding-inline: 0;
-      border-image: none;
+      border-image-source: none;
       background: var(--color-recall);
       color: var(--color-text-on-backdrop);
+      -webkit-text-fill-color: currentcolor;
+    }
+
+    & > button:disabled {
+      opacity: 0.6;
     }
   }
 

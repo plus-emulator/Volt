@@ -1,0 +1,122 @@
+@layer components {
+  .details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow-y: auto;
+
+    & > button {
+      align-self: start;
+      min-inline-size: 6.875rem;
+      min-block-size: max(1.375rem, var(--size-control));
+    }
+  }
+
+  .summary {
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-template: 2.3125rem auto / 4.125rem minmax(0, 1fr);
+    column-gap: 0.5625rem;
+    margin-block-start: 0.625rem;
+  }
+
+  .picture {
+    display: grid;
+    grid-row: 1 / -1;
+    place-items: center;
+    box-sizing: border-box;
+    isolation: isolate;
+    position: relative;
+    block-size: 3.875rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-inner);
+    background: var(--color-field);
+  }
+
+  .name {
+    padding: 0.0625rem 3.75rem 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .facts {
+    display: grid;
+    font-size: var(--font-size-small);
+    line-height: 0.8125rem;
+  }
+
+  .buy {
+    position: absolute;
+    inset: 0.1875rem 0.625rem auto auto;
+
+    & > button {
+      min-inline-size: 2.5625rem;
+      min-block-size: max(1.375rem, var(--size-control));
+    }
+  }
+
+  .charts {
+    display: grid;
+    flex: none;
+    grid-template-columns: 10rem 10rem;
+    margin-block-start: 0.5rem;
+
+    & > button {
+      min-block-size: max(1.375rem, var(--size-control));
+      border-radius: 0;
+      font-size: var(--font-size-small);
+    }
+
+    & > :first-child {
+      border-start-start-radius: var(--radius-field);
+      border-end-start-radius: var(--radius-field);
+    }
+
+    & > :last-child {
+      border-start-end-radius: var(--radius-field);
+      border-end-end-radius: var(--radius-field);
+    }
+  }
+
+  .chartTitle {
+    flex: none;
+    margin: 0.4375rem 0 0.1875rem 0.125rem;
+  }
+
+  .plot {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 21.25rem;
+    max-inline-size: 100%;
+    block-size: 13.75rem;
+    padding: 0.5625rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-inner);
+    background: #fff;
+  }
+
+  .chart {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    font-size: 0.625rem;
+
+    & > text {
+      fill: var(--color-text-on-field);
+      text-anchor: end;
+    }
+
+    & > line {
+      stroke: #ccc;
+    }
+
+    & > polyline {
+      fill: none;
+      stroke: #00f;
+      stroke-width: 2;
+    }
+  }
+}
