@@ -2,7 +2,6 @@ import { Portal } from '@solidjs/web';
 import type { Friend } from '@volt/world';
 import { createSignal } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
-import { LinkButton } from '../link-button/link-button.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
@@ -29,6 +28,7 @@ export const InvitationCard = (props: InvitationCardProps) => {
       <ModalCard
         title={readText('friendlist.invite.title')}
         frame="blue"
+        look="invitation"
         text={readText('friendlist.invite.summary', { count: props.friends.length })}
         field={() => (
           <>
@@ -45,7 +45,6 @@ export const InvitationCard = (props: InvitationCardProps) => {
       >
         {(close) => (
           <>
-            <LinkButton onPress={close}>{readText('generic.cancel')}</LinkButton>
             <PushButton
               isDisabled={text().trim() === '' || props.friends.length === 0}
               onPress={() => {
@@ -55,6 +54,7 @@ export const InvitationCard = (props: InvitationCardProps) => {
             >
               {readText('friendlist.invite.send')}
             </PushButton>
+            <PushButton onPress={close}>{readText('generic.cancel')}</PushButton>
           </>
         )}
       </ModalCard>
