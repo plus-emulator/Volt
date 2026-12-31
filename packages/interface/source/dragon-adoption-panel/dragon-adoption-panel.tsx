@@ -1,67 +1,68 @@
-import { type AdoptionStatus, DRAGON_COLORS, type DragonColor } from '@volt/world';
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
-import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
+import { DRAGON_COLORS, type DragonColor } from '@volt/world';
+import { createSignal, For, onSettled, Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { DragonAdoptionControls } from '../dragon-adoption-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
-import type { ProductPreviewOpener } from '../product-preview.ts';
-import { ProductStage } from '../product-stage/product-stage.tsx';
-import { RadioField } from '../radio-field/radio-field.tsx';
-import type { SelectOption } from '../select-field/select-field.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { readPlainText } from '../read-plain-text.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './dragon-adoption-panel.module.css';
+import { DragonChoice } from './dragon-choice.tsx';
 
 interface DragonAdoptionPanelProps {
   readonly controls: DragonAdoptionControls;
-  readonly openPreview: ProductPreviewOpener;
   readonly onClose: () => void;
 }
 
-const DRAGON_TYPE = 37;
-const DRAGON_TINT = 'ffffff';
-const COLOR_OPTIONS: readonly SelectOption<DragonColor>[] = [
-  { value: 'blue', title: 'Blue' },
-  { value: 'purple', title: 'Purple' },
-];
-const STATUS_TEXTS: Readonly<Record<AdoptionStatus, string>> = {
-  checking: 'Loading…',
-  open: 'Choose the dragon you want. You can adopt only one, and it is free.',
-  asking: 'Asking the hotel…',
-  failed: 'That did not work. Try again.',
-  adopted: 'You adopted your dragon. Look for it among the pets in your inventory.',
-  closed: 'You cannot adopt a dragon right now.',
-};
+const ADOPTION_RULES: WindowRules = { size: [788, 626], place: 'center', margins: [33, 0, 0] };
 
 export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
   const { adoption, commands } = props.controls;
-  const [color, setColor] = createSignal<DragonColor>('blue');
+  const readText = useWindowTexts();
+  const [askedColor, setAskedColor] = createSignal<DragonColor>();
   const status = followSource(adoption, (source) => source.status);
   const canAdopt = () => status() === 'open' || status() === 'failed';
-  const dragon = createMemo(() => ({
-    kind: 'pet' as const,
-    typeId: DRAGON_TYPE,
-    variant: `${DRAGON_TYPE} ${DRAGON_COLORS.indexOf(color())} ${DRAGON_TINT}`,
-  }));
+  loadPanelArt('dragon-adoption');
   onSettled(commands.check);
   return (
-    <Panel title="Adopt a cursed dragon" frame="plum" onClose={props.onClose}>
-      <PanelBody>
-        <Show when={status() !== 'adopted'}>
-          <div class={styles['stage']}>
-            <ProductStage canTurn product={dragon()} groupLook={undefined} openPreview={props.openPreview} />
-          </div>
-        </Show>
-        <p>{STATUS_TEXTS[status()]}</p>
-        <Show when={canAdopt()}>
-          <RadioField isInRow title="Colour" options={COLOR_OPTIONS} value={color()} onChange={setColor} />
-          <ConfirmedButton
-            title="Adopt"
-            question={`Adopt the ${color()} dragon?`}
-            consequence="You cannot change your mind later."
+    <Panel title={readText('cursed_dragon_adoption.title')} frame="plum" rules={ADOPTION_RULES} onClose={props.onClose}>
+      <div class={styles['adoption']}>
+        <header class={styles['introduction']}>
+          <small>{readText('cursed_dragon_adoption.eyebrow')}</small>
+          <h3>{readText('cursed_dragon_adoption.intro.title')}</h3>
+          <p>{readPlainText(readText('cursed_dragon_adoption.intro.body'))}</p>
+        </header>
+        <strong class={styles['hint']}>{readText('cursed_dragon_adoption.choose')}</strong>
+        <div class={styles['choices']}>
+          <For each={DRAGON_COLORS}>
+            {(color) => (
+              <DragonChoice
+                color={color}
+                isAdopted={status() === 'adopted'}
+                canAdopt={canAdopt()}
+                onAdopt={() => setAskedColor(color)}
+              />
+            )}
+          </For>
+        </div>
+      </div>
+      <Show when={askedColor()}>
+        {(color) => (
+          <ConfirmationCard
+            question={readText('cursed_dragon_adoption.confirm.title')}
+            consequence={readPlainText(
+              readText('cursed_dragon_adoption.confirm.desc', {
+                colour: readText(`cursed_dragon_adoption.${color()}.name`),
+              }),
+            )}
+            confirmTitle={readText('generic.ok')}
             onConfirm={() => commands.adopt(color())}
+            onClose={() => setAskedColor(undefined)}
           />
-        </Show>
-      </PanelBody>
+        )}
+      </Show>
     </Panel>
   );
 };

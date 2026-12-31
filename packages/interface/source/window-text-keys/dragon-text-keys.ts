@@ -1,0 +1,15 @@
+export const DRAGON_TEXT_KEYS = [
+  'cursed_dragon_adoption.adopt',
+  'cursed_dragon_adoption.adopted',
+  'cursed_dragon_adoption.blue',
+  'cursed_dragon_adoption.blue.name',
+  'cursed_dragon_adoption.choose',
+  'cursed_dragon_adoption.confirm.desc',
+  'cursed_dragon_adoption.confirm.title',
+  'cursed_dragon_adoption.eyebrow',
+  'cursed_dragon_adoption.intro.body',
+  'cursed_dragon_adoption.intro.title',
+  'cursed_dragon_adoption.purple',
+  'cursed_dragon_adoption.purple.name',
+  'cursed_dragon_adoption.title',
+] as const;

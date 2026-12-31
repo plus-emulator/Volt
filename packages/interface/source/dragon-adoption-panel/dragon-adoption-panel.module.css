@@ -1,6 +1,151 @@
 @layer components {
-  .stage {
+  .adoption {
     display: grid;
-    block-size: 12rem;
+    grid-template-rows: auto auto 1fr;
+    box-sizing: border-box;
+    min-block-size: 37rem;
+    background: var(--icon-dragon-background);
+    image-rendering: pixelated;
+  }
+
+  .introduction {
+    --edge-of-blue: #52818b;
+    --edge-of-purple: #8b6a9c;
+
+    position: relative;
+    box-sizing: border-box;
+    min-block-size: 11.25rem;
+    margin-inline: 0.0625rem;
+    padding: 0.9375rem 8.1875rem 0.5rem 1.875rem;
+    border-block-end: 0.0625rem solid;
+    border-image: linear-gradient(90deg, var(--edge-of-blue) 50%, var(--edge-of-purple) 50%) 1;
+    background: rgb(37 33 46 / 85.5%);
+    color: #d1c8d9;
+
+    &::after {
+      position: absolute;
+      inset: 1.125rem 1.375rem 0 auto;
+      inline-size: 4.125rem;
+      background: var(--icon-dragon-evil-frank) top / 100% auto no-repeat;
+      content: "";
+    }
+
+    & > small {
+      display: block;
+      color: #b9a8cd;
+      font-weight: bold;
+      font-size: var(--font-size-news);
+      line-height: 1.0625rem;
+    }
+
+    & > h3 {
+      margin: 0.25rem 0 0;
+      color: #fff8ff;
+      font-size: 1.375rem;
+      line-height: 2rem;
+    }
+
+    & > p {
+      margin: 0.625rem 0 0;
+      line-height: 1rem;
+      white-space: pre-line;
+    }
+  }
+
+  .hint {
+    justify-self: center;
+    box-sizing: border-box;
+    inline-size: 36.125rem;
+    max-inline-size: calc(100% - 1.25rem);
+    margin-block-start: 0.8125rem;
+    padding: 0.4375rem 0.875rem;
+    border-radius: var(--radius-field);
+    background: rgb(35 31 44 / 90%);
+    color: #e8e1ee;
+    line-height: 1rem;
+    text-align: center;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 388fr 390fr;
+    align-items: end;
+    padding: 5rem 0.25rem 2.25rem 0.375rem;
+  }
+
+  .choice {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 0;
+
+    &[data-color="blue"] {
+      --package: var(--icon-dragon-blue-package);
+      --offer: rgb(30 32 41 / 90%);
+      --offer-edge: #6acdd2;
+      --offer-title: #b9f0ee;
+      --art-button: var(--art-blue-dragon-button);
+      --art-button-hovered: var(--art-blue-dragon-button-hovered);
+      --art-button-pressed: var(--art-blue-dragon-button-pressed);
+      --art-button-off: var(--art-blue-dragon-button-off);
+    }
+
+    &[data-color="purple"] {
+      --package: var(--icon-dragon-purple-package);
+      --offer: rgb(37 31 44 / 90%);
+      --offer-edge: #ba91db;
+      --offer-title: #e7c6f9;
+      --art-button: var(--art-purple-dragon-button);
+      --art-button-hovered: var(--art-purple-dragon-button-hovered);
+      --art-button-pressed: var(--art-purple-dragon-button-pressed);
+      --art-button-off: var(--art-purple-dragon-button-off);
+    }
+  }
+
+  .package {
+    position: relative;
+    inline-size: 8.5rem;
+    block-size: 9.375rem;
+    background: var(--package) 0 0 / 100% 100%;
+  }
+
+  .dragon {
+    position: absolute;
+    inset: auto 0 6.5rem;
+    display: grid;
+    justify-items: center;
+    scale: 2;
+    transform-origin: bottom;
+  }
+
+  .offer {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 17.875rem;
+    max-inline-size: calc(100% - 0.5rem);
+    min-block-size: 5.25rem;
+    margin-block-start: -3.1875rem;
+    padding: 0.625rem 0.875rem 0.5625rem;
+    border-radius: var(--radius-field);
+    background:
+      linear-gradient(var(--offer-edge) 0 0) top / calc(100% - 1.75rem) 0.125rem no-repeat,
+      var(--offer);
+    text-align: center;
+
+    & > strong {
+      color: var(--offer-title);
+      font-size: var(--font-size-title);
+      line-height: 1.3125rem;
+    }
+
+    & > button {
+      inline-size: 10.125rem;
+      max-inline-size: 100%;
+      min-block-size: max(2rem, var(--size-control));
+      color: var(--color-text-on-dark);
+    }
   }
 }
