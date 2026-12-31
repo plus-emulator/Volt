@@ -3,11 +3,11 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import type { HotelControls } from '../hotel-interface/hotel-interface.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-required-window.module.css';
 
@@ -49,7 +49,9 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
           <LinkButton onPress={close}>{word('generic.cancel')}</LinkButton>
         </span>
         <span class={styles['join']}>
-          <PushButton onPress={join}>{word('group.hcrequired.join')}</PushButton>
+          <LookButton look="thick" onPress={join}>
+            {word('group.hcrequired.join')}
+          </LookButton>
         </span>
       </div>
     </Panel>
