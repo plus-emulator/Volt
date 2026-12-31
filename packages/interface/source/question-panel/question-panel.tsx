@@ -27,7 +27,6 @@ interface QuestionPanelProps {
   readonly refusal: string;
   readonly consent: string;
   readonly hasWideConsent?: boolean;
-  readonly isDisabled?: boolean;
   readonly onRefuse: () => void;
   readonly onConsent: () => void;
 }
@@ -55,7 +54,7 @@ export const QuestionPanel = (props: QuestionPanelProps) => {
           >
             <LinkButton onPress={props.onRefuse}>{props.refusal}</LinkButton>
           </Show>
-          <LookButton look={look().button} isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
+          <LookButton look={look().button} onPress={props.onConsent}>
             {props.consent}
           </LookButton>
         </div>
