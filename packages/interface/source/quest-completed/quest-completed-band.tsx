@@ -1,5 +1,6 @@
 import type { Quest } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
+import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { readPlainText } from '../read-plain-text.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { findPointsName } from '../currency.ts';
@@ -16,23 +17,10 @@ interface QuestCompletedBandProps {
 
 export const QuestCompletedBand = (props: QuestCompletedBandProps) => {
   const text = useWindowTexts();
-  const [missingPictures, setMissingPictures] = createSignal<ReadonlySet<string>>(new Set());
-  const picture = (path: string) => {
-    const source = props.locateImage(path);
-    return (
-      <Show when={!missingPictures().has(source)}>
-        <img
-          class={styles['picture']}
-          src={source}
-          alt=""
-          onError={() => setMissingPictures((missing) => new Set(missing).add(source))}
-        />
-      </Show>
-    );
-  };
+  const picture = (path: string) => <HotelPicture class={styles['picture']} url={props.locateImage(path)} />;
   return (
     <div class={styles['band']}>
-      <div class={styles['pictures']}>
+      <div class={styles['pictures']} data-campaign={props.isCampaignFinished ? '' : undefined}>
         <Show when={props.isCampaignFinished} fallback={picture('Quests/quest_doneicon.png')}>
           {picture('Quests/ach_receive_star.png')}
           {picture(`Quests/${props.quest.category}.png`)}

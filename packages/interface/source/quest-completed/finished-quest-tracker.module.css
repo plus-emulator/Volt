@@ -1,0 +1,17 @@
+@keyframes show-briefly {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .check {
+    opacity: 0;
+    animation: show-briefly 80ms;
+
+    &:last-child {
+      animation-fill-mode: forwards;
+    }
+  }
+}

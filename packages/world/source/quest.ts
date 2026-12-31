@@ -4,6 +4,7 @@ export interface Quest {
   readonly id: number;
   readonly category: string;
   readonly name: string;
+  readonly actionName: string;
   readonly imageVersion: string;
   readonly isActive: boolean;
   readonly progress: number;

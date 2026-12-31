@@ -1,0 +1,20 @@
+@layer components {
+  .note {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    min-block-size: 1.875rem;
+
+    & button {
+      block-size: max(1.875rem, var(--size-control));
+    }
+  }
+
+  .words {
+    padding-block-start: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.0625rem;
+  }
+}

@@ -6,6 +6,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { FinishedQuestTracker } from './finished-quest-tracker.tsx';
 import { QuestCompletedBand } from './quest-completed-band.tsx';
 import { QuestCompletedCommands } from './quest-completed-commands.tsx';
 import styles from './quest-completed-dialog.module.css';
@@ -26,15 +27,18 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const timer = setTimeout(() => setIsShown(true), SHOW_DELAY);
   onCleanup(() => clearTimeout(timer));
   const isCampaignFinished = () => props.quest.finishedCount >= props.quest.questCount;
+  const describeQuest = () => describer()(`quests.${props.quest.category}.${props.quest.name}`);
   const kind = () => (isCampaignFinished() ? 'campaign' : 'quest');
   return (
-    <Show when={isShown()}>
+    <Show
+      when={isShown()}
+      fallback={<FinishedQuestTracker quest={props.quest} describe={describeQuest()} controls={props.controls} />}
+    >
       <Portal>
         <Panel
           title={text(`quests.completed.${kind()}.title`, {
             category: describer()(`quests.${props.quest.category}`).title,
           })}
-          frame="light"
           rules={DIALOG_RULES}
           onClose={props.controls.commands.startNextQuest}
         >
@@ -42,7 +46,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
             <QuestCompletedBand
               quest={props.quest}
               isCampaignFinished={isCampaignFinished()}
-              completion={describer()(`quests.${props.quest.category}.${props.quest.name}`).completion}
+              completion={describeQuest().completion}
               locateImage={props.controls.locateImage}
             />
             <QuestCompletedCommands

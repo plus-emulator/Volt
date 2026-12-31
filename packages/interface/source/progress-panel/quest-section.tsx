@@ -1,25 +1,26 @@
 import { createMemo, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './progress-panel.module.css';
+import { ClubNote } from './club-note.tsx';
+import styles from './quest-section.module.css';
 import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';
-import type { WindowRules } from '../panel/window-rules.ts';
 
-const QUEST_RULES: WindowRules = { size: [512, 'auto'], place: ['center', 20] };
+const QUEST_RULES: WindowRules = { size: [512, 448], place: 'center', margins: [43, 8, 6] };
 
 export const QuestSection = (props: SectionProps) => {
-  const { commands, loadQuestDescriber, progress } = props.controls;
+  const { commands, loadQuestDescriber, player, progress } = props.controls;
   const categories = followSource(progress, (source) => source.questCategories);
   const describer = createMemo(() => loadQuestDescriber());
   const text = useWindowTexts();
   onSettled(commands.requestQuests);
   return (
     <SectionWindow title={text('quests.list.caption')} rules={QUEST_RULES} onClose={props.onClose}>
-      <Show when={categories()} fallback={<p>Loading the quests…</p>}>
-        {(listed) => (
-          <div class={styles['rows']}>
+      <div class={styles['entries']}>
+        <Show when={categories()} fallback={<p>Loading the quests…</p>}>
+          {(listed) => (
             <For each={listed()} keyed={({ name }) => name} fallback={<p>{text('quests.list.no_quests')}</p>}>
               {(category) => (
                 <QuestEntry
@@ -30,9 +31,12 @@ export const QuestSection = (props: SectionProps) => {
                 />
               )}
             </For>
-          </div>
-        )}
-      </Show>
+          )}
+        </Show>
+      </div>
+      <div class={styles['note']}>
+        <ClubNote player={player} links={props.links} />
+      </div>
     </SectionWindow>
   );
 };

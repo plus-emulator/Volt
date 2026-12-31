@@ -1,4 +1,5 @@
 import { For, lazy } from 'solid-js';
+import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
@@ -11,6 +12,7 @@ const ProgressWindow = lazy(() => import('../progress-panel/progress-window.tsx'
 interface OpenProgressProps extends PanelToggles {
   readonly progress: ProgressControls;
   readonly profile: ProfileControls;
+  readonly shop: CatalogueControls;
 }
 
 export const OpenProgress = (props: OpenProgressProps) => (
@@ -29,6 +31,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
             name={name}
             section={props.openPanels.get(name)?.section}
             controls={props.progress}
+            links={props.shop.links}
             onOpenProfile={props.profile.open}
             onClose={() => props.onToggle(name)}
           />

@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { findPaidReward } from './find-paid-reward.ts';
@@ -43,13 +43,17 @@ export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
               )}
             </Show>
             <span class={styles['nextQuest']}>
-              <PushButton onPress={props.controls.commands.startNextQuest}>{text('quests.completed.next')}</PushButton>
+              <LookButton look="thick" onPress={props.controls.commands.startNextQuest}>
+                {text('quests.completed.next')}
+              </LookButton>
             </span>
           </>
         }
       >
         <span class={styles['moreQuests']}>
-          <PushButton onPress={showMoreQuests}>{text('quests.campaigncompleted.more')}</PushButton>
+          <LookButton look="thick" onPress={showMoreQuests}>
+            {text('quests.campaigncompleted.more')}
+          </LookButton>
         </span>
       </Show>
     </div>

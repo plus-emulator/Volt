@@ -28,6 +28,14 @@
   .picture {
     grid-area: 1 / 1;
     image-rendering: pixelated;
+
+    [data-campaign] > & {
+      translate: -0.3125rem -0.5rem;
+    }
+
+    [data-campaign] > & + & {
+      translate: -0.25rem -0.375rem;
+    }
   }
 
   .words {
