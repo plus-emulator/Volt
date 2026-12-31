@@ -66,6 +66,7 @@ export const createWiredToolControls = (
       loadFurniturePainter: stage.building.loadFurniturePainter,
       loadTexts,
       openProfile: session.profile.open,
+      openHoldingsHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/wct_uservars') : undefined,
       showNotice: (text) => world.announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined }),
     },
   };

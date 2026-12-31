@@ -58,5 +58,6 @@ export interface WiredMenuControls {
   readonly loadFurniturePainter: BuildingControls['loadFurniturePainter'];
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openProfile: ProfileControls['open'];
+  readonly openHoldingsHelp: (() => void) | undefined;
   readonly showNotice: (text: string) => void;
 }
