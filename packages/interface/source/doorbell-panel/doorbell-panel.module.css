@@ -33,7 +33,11 @@
     display: flex;
     align-items: center;
     padding-inline: 0.1875rem 0.0625rem;
-    background: var(--color-row-striped);
+    background: var(--color-row);
+
+    &:nth-child(even) {
+      background: var(--color-row-striped);
+    }
 
     & > button {
       min-block-size: 1.25rem;
