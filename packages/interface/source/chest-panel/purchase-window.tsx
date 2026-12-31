@@ -1,4 +1,4 @@
-import { createMemo, type Element as SolidElement } from 'solid-js';
+import { createMemo, createSignal, type Element as SolidElement } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
@@ -13,6 +13,7 @@ interface PurchaseWindowProps extends ChestWindowProps {
   readonly mark?: SolidElement;
   readonly price: SolidElement;
   readonly problem: string | undefined;
+  readonly amount: number;
   readonly children: SolidElement;
   readonly onBuy: () => void;
 }
@@ -23,6 +24,12 @@ const FRONT = 2;
 export const PurchaseWindow = (props: PurchaseWindowProps) => {
   const readText = useWindowTexts();
   const { building, room } = props.controls;
+  const [boughtAmount, setBoughtAmount] = createSignal<number>();
+  const canBuy = () => props.problem === undefined && boughtAmount() !== props.amount;
+  const buy = (): void => {
+    setBoughtAmount(props.amount);
+    props.onBuy();
+  };
   const typeId = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.chest.furnitureId)?.typeId);
   const picture = createMemo(async () => {
     const chestType = typeId();
@@ -44,7 +51,7 @@ export const PurchaseWindow = (props: PurchaseWindowProps) => {
         <p class={styles['problem']}>{props.problem}</p>
         <div class={styles['buttons']}>
           <PushButton onPress={props.onClose}>{readText('catalog.purchase_confirmation.cancel')}</PushButton>
-          <LookButton look="thick" isMainAction isDisabled={props.problem !== undefined} onPress={props.onBuy}>
+          <LookButton look="thick" isMainAction isDisabled={!canBuy()} onPress={buy}>
             {readText('catalog.purchase_confirmation.buy')}
           </LookButton>
         </div>

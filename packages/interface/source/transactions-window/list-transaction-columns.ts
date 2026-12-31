@@ -39,10 +39,10 @@ const AMOUNTS = {
   },
 } as const;
 
-const SHARES = { menu: { type: 0.31, other: 0.23 }, window: { type: 0.2, other: 0.17 } } as const;
+const SHARES = { menu: { type: 0.28, other: 0.24 }, window: { type: 0.2, other: 0.16 } } as const;
 
 const TIME_SHARE = 0.18;
-const CHESTS_SHARE = 0.11;
+const CHESTS_SHARE = 0.14;
 
 export const listTransactionColumns = ({ openProfile, place, text }: TransactionColumnSources) => {
   const titles = TITLES[place];

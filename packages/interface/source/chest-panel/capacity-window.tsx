@@ -36,6 +36,7 @@ export const CapacityWindow = (props: ChestWindowProps) => {
     <PurchaseWindow
       {...props}
       problem={describeProblem()}
+      amount={upgrades()}
       price={
         <>
           <b>{cost()}</b>

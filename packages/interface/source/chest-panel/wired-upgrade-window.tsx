@@ -5,6 +5,8 @@ import type { ChestWindowProps } from './chest-window-props.ts';
 import { followStarter } from './follow-starter.ts';
 import { PurchaseWindow } from './purchase-window.tsx';
 
+const ONE = 1;
+
 interface WiredUpgradeWindowProps extends ChestWindowProps {
   readonly onBuy: () => void;
 }
@@ -24,6 +26,7 @@ export const WiredUpgradeWindow = (props: WiredUpgradeWindowProps) => {
       mark={<img src={props.controls.locateImage('catalogue/icon_80.png')} alt="" />}
       price={<b>{readText('wiredchests.upgrade.wired.cost')}</b>}
       problem={problem()}
+      amount={ONE}
     >
       <h4>{readText('wiredchests.upgrade.wired.info')}</h4>
       <p class={styles['warning']}>
