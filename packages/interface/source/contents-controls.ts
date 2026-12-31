@@ -33,6 +33,7 @@ export interface ContentsControls {
   readonly previewMoodLight: (preset: MoodLightPreset | undefined) => void;
   readonly redeemCredits: (furnitureId: number) => void;
   readonly openGift: (furnitureId: number, senderName: string) => void;
+  readonly openRecyclerBox: (furnitureId: number, typeId: number) => void;
   readonly giveBack: (recipientName: string) => void;
   readonly consumeFurniture: (furnitureId: number) => void;
   readonly loadFigureRules: () => Promise<string>;

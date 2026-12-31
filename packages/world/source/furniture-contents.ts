@@ -53,11 +53,13 @@ export interface OpenedGiftContent {
   readonly senderFigure: string;
   readonly product: { readonly kind: FurnitureReference['kind']; readonly typeId: number };
   readonly isInRoom: boolean;
+  readonly recyclerBoxTypeId: number | undefined;
 }
 
 export interface FriendLockContent {
   readonly kind: 'friendLock';
   readonly furnitureId: number;
+  readonly hasFriendConfirmed: boolean;
 }
 
 interface MysteryBoxContent {
@@ -128,6 +130,7 @@ export type FurnitureContent =
 export class FurnitureContents extends Subscribable {
   lastSenderName = '';
   lastSenderFigure = '';
+  lastRecyclerBoxTypeId: number | undefined;
   lastUsedFurnitureId = 0;
   #shown: FurnitureContent | undefined;
 

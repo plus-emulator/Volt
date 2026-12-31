@@ -79,7 +79,13 @@ export class ContentsCommands {
     const { shown } = this.#contents;
     this.#contents.lastSenderName = senderName;
     this.#contents.lastSenderFigure = shown?.kind === 'gift' ? shown.senderFigure : '';
+    this.#contents.lastRecyclerBoxTypeId = undefined;
     this.#send(encodeOpenGift({ furnitureId }));
+  };
+
+  readonly openRecyclerBox = (furnitureId: number, typeId: number): void => {
+    this.openGift(furnitureId, '');
+    this.#contents.lastRecyclerBoxTypeId = typeId;
   };
 
   readonly unpackGarment = (furnitureId: number): void => {

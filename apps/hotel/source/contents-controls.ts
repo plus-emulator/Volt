@@ -67,6 +67,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     previewMoodLight: (preset) => scene.previewLight(preset),
     redeemCredits: contents.redeemCredits,
     openGift: contents.openGift,
+    openRecyclerBox: contents.openRecyclerBox,
     giveBack: (recipientName) => {
       catalogue.chooseRecipient(recipientName);
       openPanel('catalogue');

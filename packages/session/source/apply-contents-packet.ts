@@ -54,8 +54,15 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
       senderFigure: contents.lastSenderFigure,
       product: { kind: readProductKind(productKind), typeId },
       isInRoom,
+      recyclerBoxTypeId: contents.lastRecyclerBoxTypeId,
     }),
-  friendLockStarted: (contents, { furnitureId }) => contents.show({ kind: 'friendLock', furnitureId }),
+  friendLockStarted: (contents, { furnitureId }) =>
+    contents.show({ kind: 'friendLock', furnitureId, hasFriendConfirmed: false }),
+  friendLockAwaited: (contents, { furnitureId }) => {
+    const { shown } = contents;
+    if (shown?.kind !== 'friendLock' || shown.furnitureId !== furnitureId) return;
+    contents.show({ ...shown, hasFriendConfirmed: true });
+  },
   friendLockClosed: (contents) => {
     if (contents.shown?.kind === 'friendLock') contents.close();
   },
