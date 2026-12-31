@@ -1,4 +1,4 @@
-import type { PollChoice, PollQuestion } from '@volt/world';
+import type { PollQuestion } from '@volt/world';
 import { createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -6,12 +6,8 @@ import { RadioField } from '../radio-field/radio-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { SeveralChoices } from './several-choices.tsx';
 
-export interface AskedQuestion extends Pick<PollQuestion, 'kind' | 'text'> {
-  readonly choices: readonly Pick<PollChoice, 'title' | 'value'>[];
-}
-
 interface PollQuestionFormProps {
-  readonly question: AskedQuestion;
+  readonly question: PollQuestion;
   readonly answerTitle: string;
   readonly children?: SolidElement;
   readonly onAnswer: (answers: readonly string[]) => void;

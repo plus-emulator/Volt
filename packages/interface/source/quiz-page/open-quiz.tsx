@@ -1,11 +1,11 @@
 import type { Quiz } from '@volt/world';
 import { createMemo, createSignal, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { PollQuestionForm } from '../poll-panel/poll-question-form.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { findQuizKeys } from './quiz-keys.ts';
-import { QuizResult } from './quiz-result.tsx';
+import { QuizQuestionForm } from './quiz-question-form.tsx';
+import { type QuizAnswers, QuizResult } from './quiz-result.tsx';
 import { type QuizTexts, readQuestion } from './read-question.ts';
 
 interface OpenQuizProps {
@@ -17,16 +17,21 @@ interface OpenQuizProps {
 export const OpenQuiz = (props: OpenQuizProps) => {
   const readText = useWindowTexts();
   const { commands, quizzes } = props.controls;
-  const [answers, setAnswers] = createSignal<readonly number[]>([]);
+  const [position, setPosition] = createSignal(0);
+  const [answers, setAnswers] = createSignal<QuizAnswers>(new Map());
   const wrongIds = followSource(quizzes, (source) => source.wrongIds);
   const question = createMemo(() => {
-    const questionId = props.quiz.questionIds[answers().length];
+    const questionId = props.quiz.questionIds[position()];
     return questionId === undefined ? undefined : readQuestion(props.texts, props.quiz.code, questionId);
   });
-  const answer = (choice: number): void => {
-    const given = [...answers(), choice];
-    setAnswers(given);
-    if (given.length === props.quiz.questionIds.length) commands.answerQuiz(props.quiz.code, given);
+  const goOn = (): void => {
+    const next = position() + 1;
+    setPosition(next);
+    if (next !== props.quiz.questionIds.length) return;
+    commands.answerQuiz(
+      props.quiz.code,
+      props.quiz.questionIds.map((questionId) => Number(answers().get(questionId))),
+    );
   };
   return (
     <Switch fallback="Checking your answers…">
@@ -41,14 +46,17 @@ export const OpenQuiz = (props: OpenQuizProps) => {
           <>
             <span>
               {readText(findQuizKeys(props.quiz.code).page, {
-                current_page: answers().length + 1,
+                current_page: position() + 1,
                 page_count: props.quiz.questionIds.length,
               })}
             </span>
-            <PollQuestionForm
+            <QuizQuestionForm
               question={asked}
-              answerTitle={readText('habbo.way.next.button')}
-              onAnswer={([choice]) => answer(Number(choice))}
+              answer={answers().get(asked.id)}
+              isFirst={position() === 0}
+              onAnswer={(answer) => setAnswers((known) => new Map(known).set(asked.id, answer))}
+              onPrevious={() => setPosition(position() - 1)}
+              onNext={goOn}
             />
           </>
         )}

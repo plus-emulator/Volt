@@ -1,5 +1,6 @@
 export const QUIZ_TEXT_KEYS = [
   'habbo.way.next.button',
+  'habbo.way.previous.button',
   'habbo.way.quiz.exit.button',
   'habbo.way.quiz.failure.advice',
   'habbo.way.quiz.failure.results',
