@@ -5,12 +5,13 @@ import type { ModerationControls } from '../moderation-controls.ts';
 import { asSpeech, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
+import { clickSpeaker, type SpeakerClicks } from './click-speaker.ts';
 import { createIgnoring } from './create-ignoring.ts';
 import { IgnoreButton } from './ignore-button.tsx';
 import { IgnoreQuestion } from './ignore-question.tsx';
 import { PastChatLine } from './past-chat-line.tsx';
 
-export interface PastChatLinesProps {
+export interface PastChatLinesProps extends SpeakerClicks {
   readonly moderation: ModerationControls;
   readonly player: Player;
   readonly safety: SafetyControls;
@@ -26,6 +27,11 @@ export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boo
     line !== undefined && asSpeech(line)?.speaker.accountId === props.player.details?.id;
 
   const { chosen, choose, isAsking, ask, forget } = createIgnoring(untrack(() => props.player));
+  const press = (line: PastLine): void => {
+    const speech = asSpeech(line);
+    if (speech) clickSpeaker(props, speech.speaker);
+    choose(line);
+  };
   createEffect(
     () => props.isOpen,
     (isOpen) => {
@@ -45,7 +51,7 @@ export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boo
         {(position) => (
           <Show when={lines()[position]}>
             {(entry) => (
-              <PastChatLine entry={entry()} onChoose={() => choose(entry())}>
+              <PastChatLine entry={entry()} onPress={() => press(entry())}>
                 <Show when={chosen() === entry()}>
                   <IgnoreButton onPress={ask} />
                 </Show>

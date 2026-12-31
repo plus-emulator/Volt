@@ -47,6 +47,7 @@ interface StageSources extends HotelWorld {
 }
 
 export interface RoomStage extends InterfaceRequests {
+  readonly clickAvatar: RoomClicks['clickAvatar'];
   readonly clickThrough: KeptSwitch;
   readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly links: LinkControls;
@@ -81,9 +82,10 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const selection = new RoomSelection(room, session.loadPanelCommands);
   const picker = new RoomPicker(room, scene);
   const clickThrough = createKeptSwitch('click-through');
+  const clicks = new RoomClicks({ ...sources, scene, selection, user, isClickThrough: clickThrough.isOn });
   const pointer = new RoomPointer({
     ...sources,
-    clicks: new RoomClicks({ ...sources, scene, selection, user, isClickThrough: clickThrough.isOn }),
+    clicks,
     picker,
     roomCanvas,
     zoom: viewing.zoom,
@@ -95,6 +97,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   return {
     ...viewing,
     building: createBuildingControls({ ...sources, builder, followLink: links.follow, openPanel, scene, user }),
+    clickAvatar: clicks.clickAvatar,
     clickThrough,
     links,
     ...requests,

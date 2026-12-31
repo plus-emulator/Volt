@@ -43,6 +43,7 @@ const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: '
 export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly camera: CameraControls;
+  readonly clickAvatar: (roomIndex: number) => void;
   readonly connection: Accessor<ConnectionStatus>;
   readonly waitingLines: Accessor<readonly string[]>;
   readonly habboPages: HabboPageControls;

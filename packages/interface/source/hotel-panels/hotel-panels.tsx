@@ -56,6 +56,7 @@ interface HotelPanelsProps {
   readonly camera: CameraControls;
   readonly figure: FigureControls;
   readonly companions: CompanionControls;
+  readonly clickAvatar: (roomIndex: number) => void;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly effects: EffectControls;

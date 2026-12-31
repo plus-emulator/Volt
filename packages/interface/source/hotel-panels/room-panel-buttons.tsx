@@ -1,4 +1,4 @@
-import type { Player, RoomVisit } from '@volt/world';
+import type { Player, Room, RoomVisit } from '@volt/world';
 import { ArrivalCard } from '../arrival-card/arrival-card.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
@@ -19,12 +19,14 @@ import { OpenPastChat } from './open-past-chat.tsx';
 import type { PanelName, PanelToggles } from './panel-names.ts';
 
 interface RoomPanelButtonsProps extends PanelToggles {
+  readonly clickAvatar: (roomIndex: number) => void;
   readonly contributions: Contributions;
   readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;
   readonly player: Player;
   readonly preferences: PreferenceControls;
   readonly reputation: RoomReputationControls;
+  readonly room: Room;
   readonly safety: SafetyControls;
   readonly view: RoomView;
   readonly visit: RoomVisit;

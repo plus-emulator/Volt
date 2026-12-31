@@ -66,15 +66,21 @@ export class RoomClicks {
     this.findWalkTile(point, owner) ?? this.findWalkTile(point, undefined);
 
   readonly click = (touched: SpriteOwner | undefined): void => {
+    const owner = this.#findReached(touched);
+    this.#choose(owner);
+    if (owner && owner.kind !== 'avatar') this.#press(owner);
+  };
+
+  readonly clickAvatar = (roomIndex: number): void => this.#choose({ kind: 'avatar', roomIndex });
+
+  #choose(owner: SpriteOwner | undefined): void {
     const { session, wiredRoom } = this.#sources;
     const { clicks } = wiredRoom;
-    const owner = this.#findReached(touched);
     clicks.closeMenu();
     this.#awaited = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
     this.#select(this.#awaited ? undefined : owner);
     if (this.#awaited) session.clicks.clickAvatar(this.#awaited.roomIndex);
-    if (owner && owner.kind !== 'avatar') this.#press(owner);
-  };
+  }
 
   #findAvatarTile(owner: Extract<SpriteOwner, { kind: 'avatar' }>): Tile | undefined {
     const { room, wiredRoom } = this.#sources;

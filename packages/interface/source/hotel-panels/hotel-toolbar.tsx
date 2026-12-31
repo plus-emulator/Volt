@@ -1,4 +1,4 @@
-import type { Player, RoomVisit } from '@volt/world';
+import type { Player, Room, RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { Contributions } from '../contributions.ts';
@@ -34,6 +34,7 @@ import { TravelButtons } from './travel-buttons.tsx';
 import { WiredButton } from './wired-button.tsx';
 
 export interface HotelToolbarProps extends ToolbarToggles {
+  readonly clickAvatar: (roomIndex: number) => void;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
@@ -46,6 +47,7 @@ export interface HotelToolbarProps extends ToolbarToggles {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly reputation: RoomReputationControls;
+  readonly room: Room;
   readonly safety: SafetyControls;
   readonly selection: RoomSelection;
   readonly shop: CatalogueControls;

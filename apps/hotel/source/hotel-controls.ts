@@ -119,8 +119,9 @@ const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelCo
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
-const createAvatarControls = ({ session }: ControlSources): Pick<HotelControls, 'avatar'> => ({
+const createAvatarControls = ({ session, stage }: ControlSources): Pick<HotelControls, 'avatar' | 'clickAvatar'> => ({
   avatar: session.avatar,
+  clickAvatar: stage.clickAvatar,
 });
 
 const createChatControls = (

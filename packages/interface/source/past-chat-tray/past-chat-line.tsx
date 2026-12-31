@@ -5,7 +5,7 @@ import styles from './past-chat-tray.module.css';
 
 interface PastChatLineProps {
   readonly entry: PastLine;
-  readonly onChoose: () => void;
+  readonly onPress: () => void;
   readonly children: SolidElement;
 }
 
@@ -17,6 +17,7 @@ const CLOCK_FORMAT = new Intl.DateTimeFormat('en-GB', {
 });
 
 export const PastChatLine = (props: PastChatLineProps) => {
+  let pressedAt = 0;
   const name = (): string => ('name' in props.entry ? props.entry.name : props.entry.speaker.name);
   return (
     <div class={styles['line']}>
@@ -28,7 +29,18 @@ export const PastChatLine = (props: PastChatLineProps) => {
           </BubbleWords>
         )}
       </Show>
-      <button type="button" class={styles['choice']} aria-label={name()} onClick={() => props.onChoose()} />
+      <button
+        type="button"
+        class={styles['choice']}
+        aria-label={name()}
+        onMouseDown={({ clientY }) => {
+          pressedAt = clientY;
+        }}
+        onClick={({ clientY, detail }) => {
+          const hasDragged = detail > 0 && clientY !== pressedAt;
+          if (!hasDragged) props.onPress();
+        }}
+      />
     </div>
   );
 };
