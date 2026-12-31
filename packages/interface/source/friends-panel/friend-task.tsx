@@ -1,8 +1,8 @@
 import type { Friend } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
-import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { FriendAlert } from './friend-alert.tsx';
 import type { QuestionPlace } from './friend-question.tsx';
 import { InvitationQuestion } from './invitation-question.tsx';
 import { RemovalQuestion } from './removal-question.tsx';
@@ -56,7 +56,7 @@ export const FriendTask = (props: FriendTaskProps) => {
         )}
       </Match>
       <Match when={started('waiting')}>
-        <PlainAlert
+        <FriendAlert
           title={readText('friendlist.invite.frequentalert.title')}
           text={readText('friendlist.invite.frequentalert.text')}
           onClose={props.onClose}

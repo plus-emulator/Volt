@@ -1,9 +1,9 @@
 import type { Friend } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
-import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { FriendAlert } from './friend-alert.tsx';
 import { FriendQuestion, type QuestionPlace } from './friend-question.tsx';
 import { noteInvitation } from './invitation-pause.ts';
 import styles from './invitation-question.module.css';
@@ -55,7 +55,7 @@ export const InvitationQuestion = (props: InvitationQuestionProps) => {
         <span>{readText('friendlist.invite.note')}</span>
       </div>
       <Show when={isWarned()}>
-        <PlainAlert
+        <FriendAlert
           title={readText('friendlist.invite.emptyalert.title')}
           text={readText('friendlist.invite.emptyalert.text')}
           onClose={() => setWarned(false)}
