@@ -98,14 +98,6 @@
     }
   }
 
-  .notice {
-    grid-column: 1 / -1;
-
-    &:empty {
-      display: none;
-    }
-  }
-
   .builders {
     display: grid;
     position: relative;

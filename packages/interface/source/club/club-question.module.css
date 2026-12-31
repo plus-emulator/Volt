@@ -1,0 +1,74 @@
+@layer components {
+  .membership {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.625rem 0.625rem 0.625rem 0.6875rem;
+  }
+
+  .terms {
+    display: grid;
+    align-content: start;
+    gap: 0.3125rem;
+    padding: 0.3125rem 0 0 6.375rem;
+    background: var(--icon-club-emblem) 0.1875rem 0.8125rem no-repeat;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+
+    & > strong {
+      font-size: 1rem;
+      line-height: 1.1875rem;
+    }
+
+    & > span {
+      min-block-size: 1.1875rem;
+    }
+  }
+
+  .cost {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .commands,
+  .choices {
+    display: flex;
+    justify-content: space-between;
+
+    & button {
+      inline-size: 7.5rem;
+      min-block-size: max(1.5625rem, var(--size-control));
+    }
+  }
+
+  .gift {
+    display: grid;
+    grid-template-columns: 3.1875rem minmax(0, 1fr);
+    column-gap: 0.5625rem;
+    padding: 0.25rem 1rem 0.75rem 0.875rem;
+
+    & > :nth-child(2) {
+      margin-block-start: 1.125rem;
+      line-height: 1.0625rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    box-sizing: border-box;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 0.0625rem solid #666;
+    border-radius: 0.5rem;
+    background: #f1f1f1;
+    overflow: hidden;
+  }
+
+  .choices {
+    grid-column: 1 / -1;
+    margin-block-start: 1.0625rem;
+  }
+}

@@ -22,5 +22,8 @@ export const CLUB_CENTER_ART: PanelArt = {
 export const CLUB_PAGE_ART: PanelArt = {
   fileName: 'club-page.css',
   bundle: 'habbo-catalog-com.hab',
-  icons: [{ name: 'club-mark', sheet: 'vip_icon_medium' }],
+  icons: [
+    { name: 'club-mark', sheet: 'vip_icon_medium' },
+    { name: 'club-emblem', bundle: WINDOW_BUNDLE, sheet: 'habbo_icons_png', region: [177, 49, 85, 41] },
+  ],
 };

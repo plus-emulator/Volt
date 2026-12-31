@@ -1,6 +1,7 @@
 import type { CataloguePage } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { followSource } from '../follow-source.ts';
 import { PageText } from '../catalogue-panel/page-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -42,6 +43,18 @@ export const BuildersClubPage = (props: BuildersClubPageProps) => {
                 title={nameOffer(offer.productCode)}
                 controls={props.controls}
                 isDisabled={isLocked()}
+                question={(purchase, onConfirm) => (
+                  <PurchaseQuestion
+                    purchase={purchase}
+                    summary={{
+                      title: nameOffer(offer.productCode),
+                      iconUrl: props.controls.locateImage(BUILDERS_ICON),
+                      price: offer,
+                    }}
+                    locateImage={props.controls.locateImage}
+                    onConfirm={onConfirm}
+                  />
+                )}
               >
                 <img src={props.controls.locateImage(BUILDERS_ICON)} alt="" />
               </ClubOfferCard>

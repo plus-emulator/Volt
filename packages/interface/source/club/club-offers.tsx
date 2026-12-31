@@ -1,10 +1,9 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { createPurchase } from '../catalogue-panel/create-purchase.ts';
+import { createPurchase, type OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,6 +15,7 @@ interface ClubOfferCardProps {
   readonly title: string;
   readonly controls: CatalogueControls;
   readonly isDisabled?: boolean;
+  readonly question: (purchase: OngoingPurchase, onConfirm: () => void) => SolidElement;
   readonly children: SolidElement;
 }
 
@@ -37,21 +37,24 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
         <PriceTag price={props.offer} locateImage={props.controls.locateImage} />
       </strong>
       <div class={styles['buy']}>
-        <Show when={props.offer.canGift && purchase.stage() === 'choosing'}>
+        <Show when={props.offer.canGift}>
           <PushButton isDisabled={props.isDisabled === true} onPress={orderGift}>
             {readText('catalog.purchase_confirmation.gift')}
           </PushButton>
         </Show>
-        <ConfirmationButtons
-          title={readText('catalog.club.button.buy')}
-          confirmation={purchase}
-          canStart={!props.isDisabled}
-          onStart={() => purchase.start(1)}
-          onConfirm={() => purchase.confirm({ quantity: 1, request: '' })}
-        />
+        <PushButton
+          isMainAction
+          isDisabled={props.isDisabled === true || purchase.stage() !== 'choosing'}
+          onPress={() => purchase.start(1)}
+        >
+          {readText('catalog.club.button.buy')}
+        </PushButton>
       </div>
       <PurchaseAlert notice={purchase.notice()} onClose={purchase.cancel} />
       <ShortageCard purchase={purchase} links={props.controls.links} />
+      <Show when={purchase.stage() !== 'choosing'}>
+        {props.question(purchase, () => purchase.confirm({ quantity: 1, request: '' }))}
+      </Show>
     </article>
   );
 };

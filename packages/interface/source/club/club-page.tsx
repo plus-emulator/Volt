@@ -8,6 +8,7 @@ import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubOfferCard } from './club-offers.tsx';
 import styles from './club-page.module.css';
+import { MembershipQuestion } from './membership-question.tsx';
 
 interface ClubPageProps {
   readonly page: CataloguePage;
@@ -39,16 +40,44 @@ const ClubInvitation = (props: { readonly membership: Membership | undefined }) 
   );
 };
 
+interface MembershipCardProps extends ClubPageProps {
+  readonly offer: ClubOffer;
+  readonly isMember: boolean;
+}
+
+const MembershipCard = (props: MembershipCardProps) => {
+  const readText = useWindowTexts();
+  const describeLength = ({ extraDays, months }: ClubOffer): string =>
+    months > 0
+      ? readText('catalog.vip.item.header.months', { num_months: months })
+      : readText('catalog.vip.item.header.days', { num_days: extraDays });
+  return (
+    <ClubOfferCard
+      page={props.page}
+      offer={props.offer}
+      title={describeLength(props.offer)}
+      controls={props.controls}
+      question={(purchase, onConfirm) => (
+        <MembershipQuestion
+          offer={props.offer}
+          isExtension={props.isMember}
+          purchase={purchase}
+          locateImage={props.controls.locateImage}
+          onConfirm={onConfirm}
+        />
+      )}
+    >
+      <span class={styles['mark']} />
+    </ClubOfferCard>
+  );
+};
+
 export const ClubPage = (props: ClubPageProps) => {
   const readText = useWindowTexts();
   const { catalogue } = props.controls;
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const offers = followSource(club, (source) => source.offers ?? []);
-  const describeLength = ({ extraDays, months }: ClubOffer): string =>
-    months > 0
-      ? readText('catalog.vip.item.header.months', { num_months: months })
-      : readText('catalog.vip.item.header.days', { num_days: extraDays });
   loadPanelArt('club-page');
   onSettled(commands.requestOffers);
   onCleanup(
@@ -68,14 +97,12 @@ export const ClubPage = (props: ClubPageProps) => {
         <For each={offers()} keyed={({ id }) => id}>
           {(offer) => (
             <li>
-              <ClubOfferCard
+              <MembershipCard
                 page={props.page}
                 offer={offer()}
-                title={describeLength(offer())}
+                isMember={(membership()?.minutesLeft ?? 0) > 0}
                 controls={props.controls}
-              >
-                <span class={styles['mark']} />
-              </ClubOfferCard>
+              />
             </li>
           )}
         </For>

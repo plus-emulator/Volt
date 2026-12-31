@@ -7,9 +7,9 @@ import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubGiftList } from './club-gift-list.tsx';
-import { ClubGiftConfirmation } from './club-gift-confirmation.tsx';
 import styles from './club-gifts-page.module.css';
 import { describeClubDays } from './describe-club-days.ts';
+import { GiftQuestion } from './gift-question.tsx';
 
 interface ClubGiftsPageProps {
   readonly controls: CatalogueControls;
@@ -88,13 +88,7 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
           </div>
           <p class={styles['past']}>{describeClubDays(readText, 'past', elapsedDays())}</p>
           <Show when={confirmation.stage() !== 'choosing' && chosen()}>
-            {(gift) => (
-              <ClubGiftConfirmation
-                confirmation={confirmation}
-                description={describer()(gift().offer)}
-                onConfirm={take}
-              />
-            )}
+            {(gift) => <GiftQuestion gift={describer()(gift().offer)} confirmation={confirmation} onConfirm={take} />}
           </Show>
           <PurchaseAlert notice={confirmation.notice()} onClose={confirmation.cancel} />
         </div>
