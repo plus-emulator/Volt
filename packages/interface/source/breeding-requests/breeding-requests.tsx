@@ -33,7 +33,7 @@ export const BreedingRequests = (props: { readonly controls: RoomControls }) => 
             question={readText('breedpets.confirmation.notification.title')}
             consequence={readText('breedpets.confirmation.notification.text')}
             confirmTitle={readText('generic.ok')}
-            onConfirm={() => breeding.show({ awaited: undefined })}
+            onConfirm={breeding.stopWaiting}
             onClose={() => care.cancelBreeding(pair)}
           />
         )}
@@ -42,7 +42,7 @@ export const BreedingRequests = (props: { readonly controls: RoomControls }) => 
         <PlainAlert
           title={readText('breedpets.cancel.notification.title')}
           text={readText('breedpets.cancel.notification.text')}
-          onClose={() => breeding.show({ isCancelled: false })}
+          onClose={breeding.forgetCancellation}
         />
       </Show>
     </>

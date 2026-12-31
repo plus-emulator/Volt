@@ -76,6 +76,14 @@ export class Breeding extends RoomContent<BreedingContent> {
     if (this.#hasTwoOwners(awaited)) this.show({ awaited });
   }
 
+  readonly stopWaiting = (): void => this.show({ awaited: undefined });
+
+  readonly forgetCancellation = (): void => this.show({ isCancelled: false });
+
+  forgetBredSeeds(): void {
+    this.show({ bredSeeds: undefined });
+  }
+
   close(pair: PlantPair): boolean {
     const isAwaited = isSamePair(pair, this.content.awaited);
     const isRequested = isSamePair(pair, this.content.request);
