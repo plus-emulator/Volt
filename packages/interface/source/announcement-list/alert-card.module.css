@@ -1,6 +1,7 @@
 @layer components {
   .summarised {
     padding: 0.125rem 0 0 0.125rem;
+    margin-inline-end: 0.4375rem;
     overflow-y: auto;
     overflow-wrap: anywhere;
 
