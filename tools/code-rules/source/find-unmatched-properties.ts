@@ -1,5 +1,5 @@
 const SETTING = /(--[a-z][a-z\d-]*)['"]?\s*:|setProperty\(\s*['"](--[a-z][a-z\d-]*)/g;
-const USE = /var\(\s*(--[a-z][a-z\d-]*)\s*[,)]/g;
+const USE = /var\(\s*(--[a-z][a-z\d-]*)\s*[,)]|getPropertyValue\(\s*['"](--[a-z][a-z\d-]*)/g;
 const ART_PROPERTY = /^--(?:art|icon)-/;
 
 const listNames = (content: string, pattern: RegExp): readonly string[] =>

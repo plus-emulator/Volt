@@ -44,6 +44,24 @@ const SHARED_POINTER: Declarations = { border: '0', rotate: 'none', translate: '
 const ANONYMOUS_BUBBLE: Declarations = { 'font-style': 'normal', '-webkit-text-fill-color': 'currentcolor' };
 const SHARED_SYMBOL: Declarations = { position: 'absolute', content: '""' };
 
+const AUDIENCE_MARK: Declarations = {
+  inset: '-2px auto auto -3px',
+  'inline-size': '9px',
+  'block-size': '9px',
+  border: '0',
+  'border-radius': '0',
+  background: 'url(audience.png) var(--audience-color)',
+  'background-blend-mode': 'multiply',
+  mask: 'url(audience.png)',
+};
+const AUDIENCE_SHINE: Declarations = {
+  position: 'absolute',
+  inset: '0',
+  background: 'url(audience_shine.png)',
+  'mix-blend-mode': 'plus-lighter',
+  content: '""',
+};
+
 const findSymbol = ({ emblem, icon }: BubbleStyle): BubbleImage | undefined => icon ?? emblem;
 
 const hasPointer = ({ isAnonymous, pointer }: BubbleStyle): boolean => pointer !== undefined && !isAnonymous;
@@ -180,6 +198,8 @@ export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
     writeRule(`${listSelectors(styles.filter(({ isNotice }) => isNotice))} [data-ignore]`, HIDDEN),
     writeRule(`${listSelectors(symbolStyles)}::before`, SHARED_SYMBOL),
     writeRule(listSelectors(styles.filter(({ isAnonymous }) => isAnonymous)), ANONYMOUS_BUBBLE),
+    writeRule(`${listSelectors(styles)} [data-audience]`, AUDIENCE_MARK),
+    writeRule('[data-audience]::after', AUDIENCE_SHINE),
     ...writeWordRules(styles),
     ...styles.map((style) => writeRule(`[data-bubble-preview="${style.id}"]`, describePreview(style))),
     ...styles.map((style) =>

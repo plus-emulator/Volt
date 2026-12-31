@@ -65,7 +65,12 @@ export const ChatBubble = (props: ChatBubbleProps) => {
     >
       <Show when={AUDIENCE_COLORS[props.speech.audienceNumber]}>
         {(color) => (
-          <span class={styles['audience']} title="Only some players see this" style={{ '--audience-color': color() }} />
+          <span
+            class={styles['audience']}
+            data-audience
+            title="Only some players see this"
+            style={{ '--audience-color': color() }}
+          />
         )}
       </Show>
     </BubbleWords>
