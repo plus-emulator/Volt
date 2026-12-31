@@ -7,7 +7,7 @@ interface FactWords {
 }
 
 const NOTHING = '-';
-const MILLISECONDS_PER_MINUTE = 60_000;
+export const MILLISECONDS_PER_MINUTE = 60_000;
 const MINUTES_PER_HOUR = 60;
 const CLOCK_DIGITS = 2;
 const WHOLE_NUMBER = /^[+-]?\d+$/;
