@@ -1,10 +1,11 @@
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { ownWords } from '../wired-fields/field-text.ts';
 import { note, usage } from '../wired-fields/note.tsx';
-import { namedNumber, number, slider, sliderOf } from '../wired-fields/number-fields.tsx';
+import { namedNumber, number, sliderOf } from '../wired-fields/number-fields.tsx';
 import { check, checks, menu, radioRows, radios, radiosOf, select, titled } from '../wired-fields/plain-fields.tsx';
+import { rewardLimit, rewardRows } from '../wired-fields/reward-fields.tsx';
 import { enabledWhen, section, shownWhen } from '../wired-fields/section.tsx';
-import { longTextBox, namedText, text } from '../wired-fields/text-fields.tsx';
+import { namedText, text } from '../wired-fields/text-fields.tsx';
 import { amount } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
@@ -13,7 +14,6 @@ import { DIRECTIONS, referTo, TEAMS } from './shared-choices.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_CODE = 100;
-const LONGEST_REWARDS = 2000;
 const ENDLESS_TIMES = 11;
 
 const TURNS: readonly FieldOption[] = [
@@ -78,34 +78,26 @@ export const PLAYER_ACTION_BOXES: WiredDescriptions = {
   10: describe(),
   14: describe(...pointFields, section('wiredfurni.params.team', [radioRows(2, TEAMS, 2)])),
   17: describe(
-    slider('wiredfurni.params.prizelimit', 2, {
-      name: 'amount',
-      nameValue: (limit) => limit || 'none',
-      least: 0,
-      most: 1000,
-    }),
-    section(ownWords('Next reward for the same player'), [
+    rewardLimit,
+    section(ownWords('How often can a player get a reward'), [
       radioRows(
         0,
         [
-          { value: 0, title: ownWords('Never') },
-          { value: 1, title: ownWords('After days') },
-          { value: 2, title: ownWords('After hours') },
-          { value: 3, title: ownWords('After minutes') },
+          { value: 0, title: ownWords('Once') },
+          { value: 1, title: ownWords('Every n days') },
+          { value: 2, title: ownWords('Every n hours') },
+          { value: 3, title: ownWords('Every n minutes') },
         ],
         2,
       ),
-      enabledWhen((form) => form.readNumber(0) > 0, [namedNumber(3, ownWords('How many:'), { least: 1, most: 1000 })]),
+      enabledWhen((form) => form.readNumber(0) > 0, [namedNumber(3, ownWords('n ='), { least: 1, most: 1000 })]),
     ]),
-    checks(ownWords('No repeats'), [
-      check(1, ownWords('Never give a player the same reward again'), {
-        below: [note(ownWords('The chances below then do nothing.'))],
+    checks(ownWords('Unique rewards'), [
+      check(1, ownWords('Give each reward once'), {
+        below: [note(ownWords('Each player gets every reward one time. The chances are not used.'))],
       }),
     ]),
-    section(ownWords('Rewards'), [
-      longTextBox(ownWords('Rewards'), { longest: LONGEST_REWARDS }),
-      note(ownWords('Write kind,code,chance and put ; between rewards. Kind 0 is a badge and kind 1 is furniture.')),
-    ]),
+    rewardRows,
   ),
   31: describe(
     section('wiredfurni.params.freeze.effect_selection', [

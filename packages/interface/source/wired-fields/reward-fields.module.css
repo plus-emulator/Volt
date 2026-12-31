@@ -1,0 +1,22 @@
+@layer components {
+  .rewards {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 3.125rem;
+    align-items: center;
+    gap: 0.3125rem;
+    line-height: var(--text-line);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--size-touch);
+  }
+
+  .problem {
+    margin: 0;
+    padding-inline: var(--text-gutter);
+    color: #ff888b;
+    line-height: var(--text-line);
+  }
+}
