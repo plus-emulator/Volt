@@ -60,15 +60,20 @@
 
   .end {
     display: grid;
-    grid-template-rows: 1.875rem 13.125rem 1fr;
+    grid-template-rows: 0.75rem 13.125rem 1fr;
     justify-items: center;
-    margin-block-start: 1.75rem;
+    margin: 1.4375rem -1.3125rem 0.9375rem -1.25rem;
     border-block-end: 0.0625rem solid rgb(0 0 0 / 20%);
     box-shadow: 0 0.0625rem 0 rgb(255 255 255 / 60%);
 
     & > p {
-      inline-size: 18.75rem;
+      inline-size: 18.5rem;
+      margin-block-start: 0.3125rem;
     }
+  }
+
+  .marks:has(+ :not(.page)) ~ .page > .end {
+    margin-block-start: 1.5625rem;
   }
 
   .endPicture {
@@ -86,6 +91,19 @@
     & > :first-child {
       --turn-gap: 0.5rem;
       --turn-end: 0.125rem;
+    }
+
+    & button {
+      position: relative;
+
+      &:is(:hover, :active)::before {
+        position: absolute;
+        inset: -0.75rem;
+        border: 0 solid;
+        border-image: var(--art-etched-button-glow);
+        pointer-events: none;
+        content: "";
+      }
     }
   }
 }
