@@ -1,7 +1,7 @@
 import { indexPixels } from '../index-pixels.ts';
 import type { SpriteImage } from '../sprite.ts';
+import { tintPalette } from '../tint-palette.ts';
 
-const FULL_CHANNEL = 0xff;
 const ALPHA_MASK = 0xff000000;
 const WHITE = 0xffffff;
 
@@ -12,17 +12,10 @@ interface Canvas {
   readonly width: number;
 }
 
-const tintPixel = (pixel: number, tint: number): number => {
-  const red = ((pixel & FULL_CHANNEL) * ((tint >> 16) & FULL_CHANNEL)) / FULL_CHANNEL;
-  const green = (((pixel >> 8) & FULL_CHANNEL) * ((tint >> 8) & FULL_CHANNEL)) / FULL_CHANNEL;
-  const blue = (((pixel >> 16) & FULL_CHANNEL) * (tint & FULL_CHANNEL)) / FULL_CHANNEL;
-  return (pixel & ALPHA_MASK) | Math.round(red) | (Math.round(green) << 8) | (Math.round(blue) << 16);
-};
-
 const stampImage = ({ left, pixels, top, width }: Canvas, image: SpriteImage): void => {
   const { frame, isFlipped, offsetX, offsetY, tint } = image;
   const { colorIndexes, palette, width: sheetWidth } = frame.sheet;
-  const colors = Array.from(palette, (color) => tintPixel(color, tint));
+  const colors = tintPalette(palette, tint);
   for (let row = 0; row < frame.height; row += 1) {
     const source = (frame.y + row) * sheetWidth + frame.x;
     const target = (offsetY - top + row) * width + offsetX - left;

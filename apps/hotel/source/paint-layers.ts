@@ -1,11 +1,9 @@
 import type { TurnedFigure } from '@volt/interface';
-import type { SpriteImage } from '@volt/scene';
-import { splitColor } from '@volt/world';
+import { type SpriteImage, tintPalette } from '@volt/scene';
 import { paintImage } from './paint-image.ts';
 
 const FULL_CHANNEL = 255;
 const CHANNEL_COUNT = 4;
-const PLAIN_TINT = 0xffffff;
 
 const turnDarknessClear = ({ data: channels }: ImageData): void => {
   for (let index = 0; index < channels.length; index += CHANNEL_COUNT) {
@@ -15,15 +13,9 @@ const turnDarknessClear = ({ data: channels }: ImageData): void => {
   }
 };
 
-const tintPixels = ({ data: channels }: ImageData, tint: number): void => {
-  const { blue, green, red } = splitColor(tint);
-  for (let index = 0; index < channels.length; index += CHANNEL_COUNT) {
-    const [pixelRed = 0, pixelGreen = 0, pixelBlue = 0] = channels.subarray(index, index + CHANNEL_COUNT);
-    channels.set(
-      [(pixelRed * red) / FULL_CHANNEL, (pixelGreen * green) / FULL_CHANNEL, (pixelBlue * blue) / FULL_CHANNEL],
-      index,
-    );
-  }
+const paintTinted = ({ frame, tint }: SpriteImage): ImageData => {
+  const { sheet } = frame;
+  return paintImage({ frame: { ...frame, sheet: { ...sheet, palette: tintPalette(sheet.palette, tint) } } });
 };
 
 const openCanvas = (width: number, height: number): OffscreenCanvasRenderingContext2D => {
@@ -41,8 +33,7 @@ export const paintLayers = (layers: readonly SpriteImage[]): TurnedFigure | unde
   const picture = openCanvas(width, height);
   for (const layer of layers) {
     const isGlow = layer.blend === 'add';
-    const image = paintImage(layer);
-    if (layer.tint !== PLAIN_TINT) tintPixels(image, layer.tint);
+    const image = paintTinted(layer);
     if (isGlow) turnDarknessClear(image);
     const painted = openCanvas(image.width, image.height);
     painted.putImageData(image, 0, 0);

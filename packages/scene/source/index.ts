@@ -48,3 +48,4 @@ export { type ArtBundle, readSpriteAssets, type SpriteAsset } from './sprite-ass
 export { type Landscape, readLandscape } from './surfaces/landscape.ts';
 export type { SceneLayer, SpriteRun, Surface, SurfacePlane } from './surfaces/surface.ts';
 export { readSurfacePatterns, type SurfacePatterns } from './surfaces/surface-patterns.ts';
+export { tintPalette } from './tint-palette.ts';
