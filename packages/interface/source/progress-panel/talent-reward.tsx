@@ -1,9 +1,10 @@
-import type { Reward, TalentLevel } from '@volt/world';
+import type { TalentLevel } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
 import type { ProgressControls } from '../progress-controls.ts';
-import { RewardOffer } from '../reward-offer/reward-offer.tsx';
+import { TalentProduct } from '../talent-product/talent-product.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './talent-section.module.css';
+import styles from './talent-reward.module.css';
 
 interface TalentRewardProps {
   readonly level: TalentLevel;
@@ -13,32 +14,30 @@ interface TalentRewardProps {
 export const TalentReward = (props: TalentRewardProps) => {
   const text = useWindowTexts();
   const describer = createMemo(() => props.controls.loadDescriber());
-  const findFurniture = createMemo(() => props.controls.loadFurnitureFinder());
-  const rewards = createMemo(() =>
-    props.level.furnitureNames.flatMap((className): readonly Reward[] => {
-      const furniture = findFurniture()(className);
-      return furniture ? [{ ...furniture, amount: 1 }] : [];
-    }),
-  );
   return (
     <div class={styles['reward']}>
-      <Show when={props.level.status !== 'locked'}>
+      <Show when={props.level.status === 'finished'}>
         <small>{text('talent.track.common.unlocked')}</small>
       </Show>
-      <For each={props.level.perks}>
-        {(perk) => (
-          <p>
-            <b>{describer()(`perk.${perk}`).title}</b> {describer()(`perk.${perk}`).text}
-          </p>
-        )}
-      </For>
-      <Show when={rewards().length > 0}>
-        <RewardOffer
-          rewards={rewards()}
-          status={props.level.status === 'finished' ? 'claimed' : 'ahead'}
-          controls={props.controls}
-        />
-      </Show>
+      <ul class={[styles['rewards'], scrollStyles['thin']]}>
+        <For each={props.level.rewards}>
+          {(reward) => (
+            <li>
+              <span class={styles['slot']} data-is-club={reward.clubDays > 0 ? '' : undefined}>
+                <TalentProduct reward={reward} locateImage={props.controls.locateImage} />
+              </span>
+            </li>
+          )}
+        </For>
+        <For each={props.level.perks}>
+          {(perk) => (
+            <li class={styles['perk']}>
+              <b>{describer()(`perk.${perk}`).title}</b>
+              {describer()(`perk.${perk}`).text}
+            </li>
+          )}
+        </For>
+      </ul>
     </div>
   );
 };

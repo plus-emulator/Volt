@@ -1,15 +1,15 @@
-import type { TalentLevel, TalentTask } from '@volt/world';
+import type { TalentLevel, TalentTask, TalentTrackName } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { ProgressControls } from '../progress-controls.ts';
 import { TalentReward } from './talent-reward.tsx';
 import { TalentTaskCard } from './talent-task-card.tsx';
-import styles from './talent-section.module.css';
-import type { TrackName } from './talent-section.tsx';
+import styles from './talent-level.module.css';
 
 interface TalentLevelCardProps {
-  readonly trackName: TrackName;
+  readonly trackName: TalentTrackName;
   readonly level: TalentLevel;
   readonly controls: ProgressControls;
+  readonly onChoose: (task: TalentTask) => void;
 }
 
 const splitRows = (tasks: readonly TalentTask[]): readonly (readonly TalentTask[])[] => [
@@ -42,7 +42,7 @@ export const TalentLevelCard = (props: TalentLevelCardProps) => {
           {(row) => (
             <div class={styles['row']}>
               <For each={row()} keyed={({ badgeCode }) => badgeCode}>
-                {(task) => <TalentTaskCard task={task()} controls={props.controls} />}
+                {(task) => <TalentTaskCard task={task()} controls={props.controls} onChoose={props.onChoose} />}
               </For>
             </div>
           )}

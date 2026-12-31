@@ -1,0 +1,73 @@
+@layer components {
+  .beginning {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 15.625rem;
+    block-size: 17.5rem;
+    padding: 1.3125rem 0.125rem 0 1.375rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.25rem;
+  }
+
+  .words {
+    margin: 0.4375rem 0 0;
+    font-size: 0.6875rem;
+    line-height: 0.75rem;
+    white-space: pre-line;
+  }
+
+  .label {
+    position: absolute;
+    inset: 12.6875rem 3.8125rem auto auto;
+    inline-size: 4.75rem;
+    font-size: 0.625rem;
+    font-weight: bold;
+    line-height: 0.6875rem;
+    text-align: end;
+
+    &[data-is-citizen] {
+      inset: 10.5rem 3.1875rem auto auto;
+      color: #333;
+    }
+  }
+
+  .figure {
+    position: absolute;
+    inset: 9rem auto auto 10.5625rem;
+    inline-size: 5.625rem;
+    block-size: 8.125rem;
+
+    &::after {
+      position: absolute;
+      inset: 1.75rem auto auto 2.9375rem;
+      inline-size: 1.0625rem;
+      block-size: 1.125rem;
+      background: var(--icon-talent-check) no-repeat;
+      content: "";
+    }
+  }
+
+  .passport {
+    position: absolute;
+    inset: 11.375rem auto auto 12.6875rem;
+    inline-size: 2rem;
+    block-size: 2.875rem;
+    background: var(--icon-talent-citizenship) no-repeat;
+  }
+
+  .button {
+    position: absolute;
+    inset: 14.1875rem 0.4375rem auto auto;
+  }
+
+  @media (width < 52rem) {
+    .beginning {
+      inline-size: 100%;
+    }
+  }
+}

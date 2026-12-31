@@ -239,7 +239,7 @@ export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
 export * from './pet-species.ts';
 export * from './treatments.ts';
 export { Trade, type TradeSide } from './trade.ts';
-export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
+export * from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
 export * from './wired-room.ts';

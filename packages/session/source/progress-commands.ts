@@ -15,11 +15,17 @@ import {
   encodeStartNextQuest,
   encodeStartQuest,
 } from '@volt/protocol/panel-packets.ts';
-import { type Calendar, EARNING_SOURCES, type EarningSource, type Progress, type RankingScope } from '@volt/world';
+import {
+  type Calendar,
+  EARNING_SOURCES,
+  type EarningSource,
+  type Progress,
+  type RankingScope,
+  TALENT_TRACK_NAMES,
+} from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { writeRankingScope } from './ranking-scope.ts';
 
-const TALENT_TRACK_NAMES = ['citizenship', 'helper'];
 export const RANKED_PLAYERS_PER_PAGE = 10;
 const EVERY_SOURCE = 255;
 const PREMIUM_WAIT_MILLISECONDS = 10_000;

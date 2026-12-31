@@ -1,0 +1,177 @@
+@layer components {
+  .level {
+    position: relative;
+    flex: none;
+    inline-size: 62.5rem;
+    block-size: 17.5rem;
+    box-sizing: border-box;
+    padding: 1.9375rem 0 0 3.25rem;
+
+    &::before {
+      position: absolute;
+      inset: 1.875rem auto 0 1.5625rem;
+      border-inline: 0.0625rem solid #b4b4b4;
+      border-inline-end-color: #f3f3f3;
+      content: "";
+    }
+  }
+
+  .illustration {
+    position: absolute;
+    inset: 0 auto auto 43.75rem;
+    inline-size: 10.625rem;
+    block-size: 7.5rem;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+  }
+
+  .description {
+    inline-size: 20rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.6875rem;
+    line-height: 0.75rem;
+  }
+
+  .tasks {
+    position: absolute;
+    inset: 6.25rem auto auto 23.125rem;
+    display: grid;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.625rem;
+    block-size: 5rem;
+  }
+
+  .task {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 13.125rem;
+    block-size: 3.75rem;
+    margin-block-start: 1.25rem;
+    padding: 0.625rem 0.25rem 0 3.75rem;
+    border: 0.0625rem solid #c6c6c6;
+    border-radius: var(--radius-inner);
+    box-shadow: inset 0 0.0625rem 0.25rem rgb(0 0 0 / 8%);
+    font-size: 0.6875rem;
+    line-height: 0.75rem;
+    overflow-wrap: anywhere;
+
+    &[data-status="open"] {
+      border-color: #3c3c3c;
+      box-shadow:
+        inset 0 0.1875rem #fff,
+        inset 0 -0.3125rem #d3d3d3;
+    }
+
+    &[data-status="locked"] {
+      border-color: #777;
+      background: #bdbdbd;
+      box-shadow:
+        inset 0 0 0.3125rem rgb(0 0 0 / 25%),
+        0 0.0625rem #fff;
+    }
+
+    &[data-status="finished"]::after {
+      position: absolute;
+      inset: -0.5625rem 0.5625rem auto auto;
+      inline-size: 1.0625rem;
+      block-size: 1.125rem;
+      background: var(--icon-talent-check) no-repeat;
+      content: "";
+    }
+  }
+
+  .badge,
+  .locked {
+    position: absolute;
+    inset: -0.0625rem auto auto -0.0625rem;
+    inline-size: 3.75rem;
+    block-size: 3.75rem;
+    object-fit: none;
+    image-rendering: pixelated;
+
+    [data-status="open"] > & {
+      inset-block-start: 0.25rem;
+      block-size: 2.8125rem;
+    }
+  }
+
+  .locked {
+    background: var(--icon-talent-locked) center no-repeat;
+  }
+
+  .taskTitle {
+    max-block-size: 1.375rem;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.625rem;
+    line-height: 0.6875rem;
+  }
+
+  .taskText {
+    max-block-size: 2.25rem;
+    margin: 0.125rem 0 0;
+    overflow: hidden;
+  }
+
+  .choose {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .taskBar {
+    position: absolute;
+    inset: 2.9375rem auto auto 0.25rem;
+    inline-size: 3.125rem;
+    block-size: 0.375rem;
+    border-inline: 0.0625rem solid #000;
+    border-radius: 0.125rem;
+    box-sizing: border-box;
+    background:
+      var(--icon-talent-task-fill) 0 0 / calc(var(--done) * 100%) 100% no-repeat,
+      var(--icon-talent-task-track) 0 0 / 100% 100% no-repeat;
+  }
+
+  @media (width < 52rem) {
+    .level {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+      inline-size: 100%;
+      block-size: auto;
+      padding: 0.5rem 0.625rem;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    .illustration {
+      display: none;
+    }
+
+    .description {
+      inline-size: auto;
+    }
+
+    .tasks {
+      position: relative;
+      inset: auto;
+      min-block-size: 3.75rem;
+    }
+
+    .row {
+      flex-wrap: wrap;
+      block-size: auto;
+    }
+  }
+}

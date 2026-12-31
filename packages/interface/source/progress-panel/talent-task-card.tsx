@@ -1,11 +1,12 @@
 import type { TalentTask } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { ProgressControls } from '../progress-controls.ts';
-import styles from './talent-section.module.css';
+import styles from './talent-level.module.css';
 
 interface TalentTaskCardProps {
   readonly task: TalentTask;
   readonly controls: ProgressControls;
+  readonly onChoose: (task: TalentTask) => void;
 }
 
 export const TalentTaskCard = (props: TalentTaskCardProps) => {
@@ -20,6 +21,12 @@ export const TalentTaskCard = (props: TalentTaskCardProps) => {
       <h4 class={styles['taskTitle']}>{description().title.toUpperCase()}</h4>
       <p class={styles['taskText']}>{description().text}</p>
       <Show when={props.task.status === 'open'}>
+        <button
+          type="button"
+          class={styles['choose']}
+          aria-label={description().title}
+          onClick={() => props.onChoose(props.task)}
+        />
         <span
           class={styles['taskBar']}
           title={`${props.task.progress}/${props.task.goal}`}

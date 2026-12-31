@@ -1,7 +1,7 @@
 import type { JsonObject } from './read-json.ts';
 
 const SUBJECT_PATTERN =
-  /^(dailytask\.[^.]+|reward_track\.[^.]+(?:\.task\.[^.]+)?|talent\.track\.[a-z]+\.level\.\d+|campaign\.calendar\.[^.]+|perk\.[^.]+|quests\.[^.]+)\.(?:name|title)$/;
+  /^(dailytask\.[^.]+|reward_track\.[^.]+(?:\.task\.[^.]+)?|talent\.track\.[a-z]+\.level\.\d+|campaign\.calendar\.[^.]+|perk\.[^.]+|quests\.[^.]+)\.(?:name|title)$|^(talent\.track\.task\.action\.[a-z]+\.\w+)\.description$/;
 const QUEST_PATTERN = /^(quests\.[^.]+(?:\.[^.]+)?)\.name$/;
 
 const packSubjects = (texts: JsonObject, pattern: RegExp): string => {
@@ -10,7 +10,7 @@ const packSubjects = (texts: JsonObject, pattern: RegExp): string => {
     return (text ?? '').replaceAll(/<[^>]*>|\s+/g, ' ').trim();
   };
   return Object.keys(texts)
-    .flatMap((key) => pattern.exec(key)?.[1] ?? [])
+    .flatMap((key) => pattern.exec(key)?.slice(1).find(Boolean) ?? [])
     .map((subject) =>
       [
         subject,

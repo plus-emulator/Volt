@@ -1,5 +1,4 @@
 import type { ProgressNews } from '@volt/world';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import { nameReason } from './name-reason.ts';
 
@@ -16,21 +15,12 @@ type ProgressNewsDescribers = {
 
 const DAILY_TASKS_LINK = 'event:dailytasks/open';
 
-const LEVEL_KEYS: ReadonlyMap<string, WindowTextKey> = new Map([
-  ['citizenship', 'talent.track.citizenship.levelup.message'],
-  ['helper', 'talent.track.helper.levelup.message'],
-]);
-
 const PROGRESS_NEWS_DESCRIBERS: ProgressNewsDescribers = {
   taskFinished: () => ({ message: { key: 'dailytasks.completed.caption' }, link: DAILY_TASKS_LINK }),
   bonusTaskAdded: () => ({ message: { key: 'dailytasks.bonus_available' }, link: DAILY_TASKS_LINK }),
   trackPointsGained: ({ points }) => ({
     message: { key: 'reward_track.task.notification.completed', values: { points } },
     link: 'event:reward_track/open',
-  }),
-  talentLevelReached: ({ trackName }) => ({
-    message: { key: LEVEL_KEYS.get(trackName) ?? 'talent.track.common.levelup.caption' },
-    link: 'event:talent/open',
   }),
   rewardRefused: ({ reason }) => ({ message: nameReason(`reward_track.claim.notification.fail.${reason}`) }),
   premiumBought: () => ({ message: { key: 'reward_track.premium.notification.success' } }),

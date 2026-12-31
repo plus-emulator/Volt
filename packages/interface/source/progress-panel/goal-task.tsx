@@ -1,0 +1,33 @@
+import type { TalentTrackName } from '@volt/world';
+import { createMemo, Show } from 'solid-js';
+import type { ProgressControls } from '../progress-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './talent-goal.module.css';
+
+interface GoalTaskProps {
+  readonly trackName: TalentTrackName;
+  readonly badgeCode: string;
+  readonly controls: ProgressControls;
+}
+
+export const GoalTask = (props: GoalTaskProps) => {
+  const { badges, loadDescriber } = props.controls;
+  const text = useWindowTexts();
+  const describer = createMemo(() => loadDescriber());
+  const describeBadge = createMemo(() => badges.loadAchievementDescriber());
+  const badge = () => describeBadge()(props.badgeCode);
+  const guidance = () => describer()(`talent.track.task.action.${props.trackName}.${props.badgeCode}`).text;
+  return (
+    <div class={styles['task']}>
+      <img class={styles['badge']} src={badges.locateBadge(props.badgeCode)} alt="" />
+      <h3>{badge().text}</h3>
+      <p class={styles['name']}>{badge().title}</p>
+      <Show when={guidance()}>
+        <div class={styles['guidance']}>
+          <h3>{text('talent.track.task.action.title')}</h3>
+          <p>{guidance()}</p>
+        </div>
+      </Show>
+    </div>
+  );
+};

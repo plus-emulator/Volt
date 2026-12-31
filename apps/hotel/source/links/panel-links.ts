@@ -135,7 +135,10 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
         section === 'achievements' ? openPanel(section, category) : openPanel('quests'),
     quests: openProgress('quests'),
     reward_track: readTrackLink(openPanel),
-    talent: openProgress('talents'),
+    talent:
+      ([, trackName]) =>
+      () =>
+        openPanel('talents', trackName),
     wiredmenu: readWiredLink(sources),
   };
 };

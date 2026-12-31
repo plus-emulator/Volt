@@ -5,13 +5,12 @@ import type { DailyTask } from './daily-task.ts';
 import type { Earning } from './earnings.ts';
 import type { Quest, QuestCategory } from './quest.ts';
 import type { RewardTrack } from './reward-track.ts';
-import type { TalentLevel } from './talent-track.ts';
+import type { ReachedLevel, TalentLevel } from './talent-track.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
   | { readonly kind: 'taskFinished' | 'bonusTaskAdded' | 'earningsRefused' | 'premiumBought' }
   | { readonly kind: 'trackPointsGained'; readonly points: number }
-  | { readonly kind: 'talentLevelReached'; readonly trackName: string }
   | { readonly kind: 'rewardRefused' | 'premiumRefused'; readonly reason: number };
 
 export class Progress extends Subscribable {
@@ -23,6 +22,7 @@ export class Progress extends Subscribable {
   #dailyTasks: ReadonlyMap<number, DailyTask> = new Map();
   #rewardTracks: ReadonlyMap<string, RewardTrack> = new Map();
   #talentTracks: ReadonlyMap<string, readonly TalentLevel[]> = new Map();
+  #reachedLevel: ReachedLevel | undefined;
   #calendar: Calendar | undefined;
   #openingDay: number | undefined;
   #premiumTrackId: string | undefined;
@@ -60,6 +60,10 @@ export class Progress extends Subscribable {
 
   get talentTracks(): ReadonlyMap<string, readonly TalentLevel[]> {
     return this.#talentTracks;
+  }
+
+  get reachedLevel(): ReachedLevel | undefined {
+    return this.#reachedLevel;
   }
 
   get calendar(): Calendar | undefined {
@@ -166,6 +170,16 @@ export class Progress extends Subscribable {
     this.#talentTracks = new Map(this.#talentTracks).set(trackName, levels);
     this.announce();
   }
+
+  reachLevel(level: ReachedLevel): void {
+    this.#reachedLevel = level;
+    this.announce();
+  }
+
+  readonly dismissReachedLevel = (): void => {
+    this.#reachedLevel = undefined;
+    this.announce();
+  };
 
   showCalendar(calendar: Calendar): void {
     this.#calendar = calendar;

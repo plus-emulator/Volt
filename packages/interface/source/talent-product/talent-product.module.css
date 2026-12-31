@@ -1,0 +1,10 @@
+@layer components {
+  .club {
+    display: grid;
+    align-items: center;
+    min-block-size: 2.0625rem;
+    padding-inline-start: 2.3125rem;
+    background: var(--icon-talent-club) 0 50% no-repeat;
+    white-space: nowrap;
+  }
+}

@@ -1,4 +1,4 @@
-import { claimReward, type Purse } from '@volt/world';
+import { claimReward, type Purse, TALENT_TRACK_NAMES } from '@volt/world';
 import { announceProgress, type ProgressWorld } from './apply-progress-packet.ts';
 import { keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
@@ -48,7 +48,10 @@ export const applyProgressPanelPacket = createPanelApplier<PremiumWorld>({
     } else announceProgress(world, { kind: 'premiumRefused', reason: findPremiumRefusal(world, trackId, result) });
   },
   talentTrackListed: ({ progress }, { levels, name }) => progress.listTalentLevels(name, levels.map(readTalentLevel)),
-  talentLevelReached: (world, { name }) => announceProgress(world, { kind: 'talentLevelReached', trackName: name }),
+  talentLevelReached: ({ progress }, { name, ...reached }) => {
+    const trackName = TALENT_TRACK_NAMES.find((known) => known === name);
+    if (trackName) progress.reachLevel({ ...reached, trackName });
+  },
   calendarShown: ({ progress }, packet) => progress.showCalendar(readCalendar(packet)),
   calendarDoorOpened: ({ progress }, { className, image, isOpened, productCode }) => {
     if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });

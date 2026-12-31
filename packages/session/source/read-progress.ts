@@ -89,7 +89,7 @@ export const readTalentLevel = ({ level, perks, rewards, status, tasks }: SentTa
   status: readTalentStatus(status),
   tasks: tasks.map((task) => ({ ...task, status: readTalentStatus(task.status) })),
   perks,
-  furnitureNames: rewards.map(({ productCode }) => productCode),
+  rewards,
 });
 
 export const readEarnings = (earnings: readonly SentEarning[]): readonly Earning[] =>
