@@ -20,6 +20,7 @@ export const SeedPanel = (props: LivePanelProps) => {
     <QuestionPanel
       title={readText('useproduct.widget.title.plant_seed', { name: title() })}
       look="product"
+      hasWideConsent
       picture={
         <>
           <ArtIcon name="seed-ground" title="" />

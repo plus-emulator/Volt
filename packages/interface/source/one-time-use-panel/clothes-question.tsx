@@ -20,6 +20,7 @@ export const ClothesQuestion = (props: ClothesQuestionProps) => {
     <QuestionPanel
       title={text('useproduct.widget.title.bind_clothing', { name: title() })}
       look="product"
+      hasWideConsent
       picture={
         <Loading>
           <span class={styles['figure']}>

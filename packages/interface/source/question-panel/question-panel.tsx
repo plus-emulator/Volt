@@ -26,6 +26,7 @@ interface QuestionPanelProps {
   readonly warning?: string;
   readonly refusal: string;
   readonly consent: string;
+  readonly hasWideConsent?: boolean;
   readonly isDisabled?: boolean;
   readonly onRefuse: () => void;
   readonly onConsent: () => void;
@@ -43,7 +44,7 @@ export const QuestionPanel = (props: QuestionPanelProps) => {
         <Show when={props.warning}>
           <em class={styles['warning']}>{props.warning}</em>
         </Show>
-        <div class={styles['answers']}>
+        <div class={styles['answers']} data-wide={props.hasWideConsent ? '' : undefined}>
           <Show
             when={props.look === 'product'}
             fallback={
