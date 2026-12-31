@@ -12,16 +12,4 @@
   :where(.section) p {
     margin: 0;
   }
-
-  .rows {
-    flex: 1;
-    min-block-size: 0;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
-
-  .hint {
-    color: var(--color-placeholder);
-    font-size: 0.8125rem;
-  }
 }
