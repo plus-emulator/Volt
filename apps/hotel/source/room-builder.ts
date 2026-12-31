@@ -53,6 +53,7 @@ export class RoomBuilder {
   #movedFurniture: FurnitureReference | undefined;
   #placeCompanion: ((tile: Tile) => void) | undefined;
   #warehouseFurniture: WarehouseFurniture | undefined;
+  #isPlacedOnce = false;
 
   constructor(options: BuilderOptions) {
     this.#options = options;
@@ -91,11 +92,12 @@ export class RoomBuilder {
     if (wallFurniture) void scene.wallCarrier.carry(wallFurniture);
   }
 
-  carryFromWarehouse(furniture: WarehouseFurniture): () => void {
+  carryFromWarehouse(furniture: WarehouseFurniture, isPlacedOnce = false): () => void {
     const { floorCarrier, wallCarrier } = this.#options.scene;
     const { height, kind, rotation = 0, state = '', typeId, variant } = furniture;
     this.stopCarrying();
     this.#warehouseFurniture = furniture;
+    this.#isPlacedOnce = isPlacedOnce;
     this.#setHeldFurniture(() => furniture);
     this.#setCarrying({ kind, isPlaced: false });
     if (kind === 'wall') void wallCarrier.carry({ id: WAREHOUSE_PREVIEW_ID, typeId, state: variant });
@@ -150,8 +152,10 @@ export class RoomBuilder {
 
   #dropOnFloor(furniture: FloorFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.panelCommands.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
-    else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
+    if (this.#warehouseFurniture) {
+      session.panelCommands.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
+      if (this.#isPlacedOnce) this.stopCarrying();
+    } else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
     else {
       this.stopCarrying();
       session.furniture.moveOnFloor(furniture);
@@ -160,8 +164,10 @@ export class RoomBuilder {
 
   #dropOnWall(furniture: WallFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.panelCommands.warehouse.hang(this.#warehouseFurniture, furniture);
-    else if (this.#placedFurniture) session.furniture.hang(furniture);
+    if (this.#warehouseFurniture) {
+      session.panelCommands.warehouse.hang(this.#warehouseFurniture, furniture);
+      if (this.#isPlacedOnce) this.stopCarrying();
+    } else if (this.#placedFurniture) session.furniture.hang(furniture);
     else {
       this.stopCarrying();
       session.furniture.moveOnWall(furniture);

@@ -41,7 +41,10 @@ export class RoomPointer {
     const { element, scene } = roomCanvas;
     element.addEventListener('pointerdown', (event) => this.#press(event));
     element.addEventListener('pointermove', (event) => {
-      if (event.buttons === 0) this.#hover(event);
+      if (event.buttons === 0 || builder.isCarrying()) this.#hover(event);
+    });
+    element.addEventListener('pointerup', ({ pointerId }) => {
+      if (builder.isCarrying() && !element.hasPointerCapture(pointerId)) builder.drop();
     });
     element.addEventListener('pointerleave', () => {
       scene.pointAt(undefined);
@@ -65,7 +68,7 @@ export class RoomPointer {
     const { builder } = this.#options;
     if (!builder.isCarrying()) return undefined;
     this.#hover(start);
-    return { move: (event) => this.#hover(event), finish: () => builder.drop() };
+    return { move: () => undefined, finish: () => builder.drop() };
   }
 
   #startArea(start: PointerEvent): Gesture | undefined {

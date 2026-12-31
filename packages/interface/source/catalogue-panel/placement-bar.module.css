@@ -1,14 +1,53 @@
 @layer components {
   .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-rows: 1.5625rem auto;
+    row-gap: 0.3125rem;
+    align-items: start;
+  }
+
+  .hint {
+    padding: 0.1875rem 0.3125rem;
+    font-size: var(--font-size-small);
   }
 
   .refusal {
-    flex: 1;
-    color: var(--color-alert-text);
-    text-align: end;
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    block-size: 1.375rem;
+    margin-block-start: 0.125rem;
+    padding-inline-start: 0.25rem;
+    border-radius: var(--radius-field);
+    background: #f2d193;
+    color: #de0e0a;
+    font-size: var(--font-size-small);
+    font-weight: bold;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 1.875rem 1.8125rem;
+
+    & button {
+      inline-size: 8.125rem;
+      min-block-size: max(1.875rem, var(--size-control));
+      color: var(--color-text-on-backdrop);
+    }
+
+    & > :first-child {
+      --art-thick-button: var(--art-place-one);
+      --art-thick-button-hovered: var(--art-place-one-hovered);
+      --art-thick-button-pressed: var(--art-place-one-pressed);
+      --art-thick-button-off: var(--art-place-one-off);
+    }
+
+    & > :last-child {
+      --art-thick-button: var(--art-place-many);
+      --art-thick-button-hovered: var(--art-place-many-hovered);
+      --art-thick-button-pressed: var(--art-place-many-pressed);
+      --art-thick-button-off: var(--art-place-many-off);
+    }
   }
 }

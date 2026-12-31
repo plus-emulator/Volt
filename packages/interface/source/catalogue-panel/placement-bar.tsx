@@ -1,8 +1,12 @@
-import { canManageRoom, type CatalogueOffer, type Room } from '@volt/world';
+import type { CatalogueOffer } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { WarehouseControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { findRoomRefusal, isFull, type PlacementRefusal } from './find-placement-refusal.ts';
 import styles from './placement-bar.module.css';
 
 interface PlacementBarProps {
@@ -10,31 +14,44 @@ interface PlacementBarProps {
   readonly controls: WarehouseControls;
 }
 
-const explainRefusal = (room: Room): string => {
-  if (room.visit.phase !== 'inside') return 'You need to be in a room to place furniture.';
-  return canManageRoom(room) ? '' : 'Only the owner and group administrators can place this furniture here.';
-};
+const REFUSALS = {
+  outside: 'builder.placement_widget.error.not_in_room',
+  refused: 'builder.placement_widget.error.not_group_admin',
+  full: 'builder.placement_widget.error.limit_reached',
+} as const satisfies Record<PlacementRefusal, string>;
 
 export const PlacementBar = (props: PlacementBarProps) => {
+  const readText = useWindowTexts();
   const { isChoosing, room, take, warehouse } = props.controls;
-  const usage = followSource(warehouse, ({ limit, placedCount }) => ({ limit, placedCount }));
-  const refusal = followSource(room, explainRefusal);
-  const shownRefusal = () => (isChoosing() ? '' : refusal());
-  const isFull = () => !isChoosing() && usage().placedCount >= usage().limit;
-  const takeOffer = (): void => {
-    if (props.offer) take(props.offer);
+  const roomRefusal = followSource(room, findRoomRefusal);
+  const hasReachedLimit = followSource(warehouse, isFull);
+  const refusal = (): PlacementRefusal | undefined => {
+    if (!props.offer || isChoosing()) return undefined;
+    return hasReachedLimit() ? 'full' : roomRefusal();
   };
+  const canTake = () => props.offer !== undefined && refusal() === undefined;
+  const takeOffer = (isPlacedOnce: boolean) => (): void => {
+    if (props.offer) take(props.offer, isPlacedOnce);
+  };
+  loadPanelArt('shop');
   return (
     <footer class={styles['bar']}>
-      <span>
-        {usage().placedCount} of {usage().limit} placed
-      </span>
-      <Show when={shownRefusal()}>
-        <output class={styles['refusal']}>{shownRefusal()}</output>
+      <Show when={refusal()} fallback={<span class={styles['hint']}>{readText('builder.placement_widget.hint')}</span>}>
+        {(reason) => (
+          <output class={styles['refusal']}>
+            <ArtIcon name={`placement-${reason()}`} title="" />
+            {readText(REFUSALS[reason()])}
+          </output>
+        )}
       </Show>
-      <PushButton isDisabled={!props.offer || isFull() || shownRefusal() !== ''} onPress={takeOffer}>
-        {isChoosing() ? 'Choose' : 'Place'}
-      </PushButton>
+      <div class={styles['buttons']}>
+        <LookButton look="thick" isDisabled={!canTake()} onPress={takeOffer(true)}>
+          {readText('builder.placement_widget.place_one')}
+        </LookButton>
+        <LookButton look="thick" isDisabled={!canTake() || isChoosing()} onPress={takeOffer(false)}>
+          {readText('builder.placement_widget.place_many')}
+        </LookButton>
+      </div>
     </footer>
   );
 };

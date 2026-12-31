@@ -55,7 +55,7 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
   askBeforeHiding(sources);
   return {
     ...shop,
-    title: 'Warehouse',
+    title: 'builder.catalog.title',
     catalogue: warehouse.stock,
     requestCatalogue: () => session.panelCommands.warehouse.request(),
     openPage: (pageId, chosenOfferId) => session.panelCommands.warehouse.openPage(pageId, chosenOfferId),
@@ -65,18 +65,19 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
       room: sources.room,
       heldFurniture,
       isChoosing: () => choice() !== undefined,
-      hold: carryFromWarehouse,
+      hold: (furniture) => carryFromWarehouse(furniture),
       choose: (onChoose) => {
         setChoice({ onChoose });
         return stopChoosing;
       },
       stopChoosing,
-      take: (offer) => {
+      take: (offer, isPlacedOnce) => {
         const furniture = readFurniture(offer);
         if (!furniture) return;
-        const { onChoose = carryFromWarehouse } = choice() ?? {};
+        const wanted = choice();
         stopChoosing();
-        onChoose(furniture);
+        if (wanted) wanted.onChoose(furniture);
+        else carryFromWarehouse(furniture, isPlacedOnce);
       },
     },
   };

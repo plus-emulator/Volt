@@ -11,6 +11,7 @@ interface IconCellProps {
   readonly children?: SolidElement;
   readonly onSelect: () => void;
   readonly onChoose?: () => void;
+  readonly onPull?: (() => void) | undefined;
 }
 
 export const IconCell = (props: IconCellProps) => (
@@ -23,6 +24,12 @@ export const IconCell = (props: IconCellProps) => (
     aria-pressed={props.isSelected ? 'true' : 'false'}
     onClick={() => props.onSelect()}
     onDblClick={() => props.onChoose?.()}
+    onDragStart={(event) => {
+      if (props.onPull) event.preventDefault();
+    }}
+    onPointerLeave={({ currentTarget, pointerType }) => {
+      if (pointerType === 'mouse' && currentTarget.matches(':active')) props.onPull?.();
+    }}
   >
     <Show when={props.iconUrl}>
       {(iconUrl) => <img class={styles['icon']} src={iconUrl()} alt="" decoding="async" />}

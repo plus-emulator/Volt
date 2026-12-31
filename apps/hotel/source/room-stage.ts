@@ -102,7 +102,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     picking: picker,
     selection,
     heldFurniture: builder.heldFurniture,
-    carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
+    carryFromWarehouse: (furniture, isPlacedOnce) => builder.carryFromWarehouse(furniture, isPlacedOnce),
     companionMover: builder.companionMover,
     canvas: roomCanvas,
     attachTo: (container) => {
