@@ -1,6 +1,7 @@
 import type { TalentLevel } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
 import type { ProgressControls } from '../progress-controls.ts';
+import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { TalentProduct } from '../talent-product/talent-product.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -32,8 +33,11 @@ export const TalentReward = (props: TalentRewardProps) => {
         <For each={props.level.perks}>
           {(perk) => (
             <li class={styles['perk']}>
+              <Show when={props.level.status === 'finished'} fallback={<span class={styles['lock']} />}>
+                <HotelPicture url={props.controls.locateImage(`perk/${encodeURIComponent(perk)}.png`)} />
+              </Show>
               <b>{describer()(`perk.${perk}`).title}</b>
-              {describer()(`perk.${perk}`).text}
+              <span class={styles['perkText']}>{describer()(`perk.${perk}`).text}</span>
             </li>
           )}
         </For>

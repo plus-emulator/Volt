@@ -1,9 +1,10 @@
 import type { Player, TalentTrackName } from '@volt/world';
-import { Show } from 'solid-js';
-import { FigureImage } from '../figure-image/figure-image.tsx';
+import { Loading, Show, useContext } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import { PainterProvider } from '../painters.ts';
 import { readPlainText } from '../read-plain-text.ts';
+import { TurnedFigureImage } from '../turned-figure-image/turned-figure-image.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './talent-beginning.module.css';
 
@@ -13,7 +14,10 @@ interface TalentBeginningProps {
   readonly onShowCitizenship: () => void;
 }
 
+const AVATAR_DIRECTION = 2;
+
 export const TalentBeginning = (props: TalentBeginningProps) => {
+  const { loadTurnedFigure } = useContext(PainterProvider);
   const text = useWindowTexts();
   const figure = followSource(props.player, ({ details }) => details?.figure);
   return (
@@ -26,9 +30,17 @@ export const TalentBeginning = (props: TalentBeginningProps) => {
             <p class={styles['words']}>{readPlainText(text('talent.track.citizenship.begin.description'))}</p>
             <span class={styles['label']}>{text('talent.track.citizenship.begin.register')}</span>
             <span class={styles['figure']}>
-              <Show when={figure()}>
-                {(ownFigure) => <FigureImage avatar={{ figure: ownFigure(), kind: 'player' }} />}
-              </Show>
+              <Loading>
+                <Show when={figure()}>
+                  {(ownFigure) => (
+                    <TurnedFigureImage
+                      figure={ownFigure()}
+                      direction={AVATAR_DIRECTION}
+                      loadTurnedFigure={loadTurnedFigure}
+                    />
+                  )}
+                </Show>
+              </Loading>
             </span>
           </>
         }
