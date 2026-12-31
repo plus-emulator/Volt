@@ -977,6 +977,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     (reader) => ({ kind: 'friendLockStarted', furnitureId: reader.readInteger(), isStarting: reader.readBoolean() }),
   ],
 
+  [2624, (reader) => ({ kind: 'friendLockAwaited', furnitureId: reader.readInteger() })],
+
   [2896, (reader) => ({ kind: 'friendLockClosed', furnitureId: reader.readInteger() })],
 
   [

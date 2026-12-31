@@ -1,0 +1,16 @@
+@layer components {
+  .lock {
+    display: block;
+    margin: 0.75rem 0 0.5625rem 6.875rem;
+  }
+
+  .message {
+    display: block;
+    margin-block-start: -0.625rem;
+    margin-inline-end: -1rem;
+    font-size: var(--font-size-news);
+    font-weight: normal;
+    line-height: 0.625rem;
+    text-shadow: none;
+  }
+}

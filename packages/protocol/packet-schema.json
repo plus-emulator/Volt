@@ -2277,6 +2277,12 @@
         "isStarting": "boolean"
       }
     },
+    "friendLockAwaited": {
+      "header": 2624,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
     "friendLockClosed": {
       "header": 2896,
       "fields": {
@@ -4244,6 +4250,7 @@
     "groupInvitationPolicyShown",
     "groupInvitationSent",
     "friendLockStarted",
+    "friendLockAwaited",
     "friendLockClosed",
     "craftablesListed",
     "recipeDescribed",

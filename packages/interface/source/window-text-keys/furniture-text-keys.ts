@@ -23,6 +23,7 @@ export const FURNITURE_TEXT_KEYS = [
   'friend.furniture.confirm.lock.button.cancel',
   'friend.furniture.confirm.lock.button.confirm',
   'friend.furniture.confirm.lock.caption',
+  'friend.furniture.confirm.lock.other.locked',
   'friend.furniture.confirm.lock.subtitle',
   'furniture.above.stack',
   'furniture.floor.level',
