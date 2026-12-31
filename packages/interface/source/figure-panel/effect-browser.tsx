@@ -1,5 +1,6 @@
 import type { OwnedEffect } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { EffectControls } from '../effect-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
@@ -62,7 +63,12 @@ export const EffectBrowser = (props: EffectBrowserProps) => {
   return (
     <>
       <div class={styles['effects']}>
-        <h3 class={styles['title']}>{readText('inventory.effects')}</h3>
+        <header class={styles['heading']}>
+          <span class={styles['wand']}>
+            <ArtIcon name="effects-wand" title="" />
+          </span>
+          <h3 class={styles['title']}>{readText('inventory.effects')}</h3>
+        </header>
         <Show
           when={owned().size > 0}
           fallback={

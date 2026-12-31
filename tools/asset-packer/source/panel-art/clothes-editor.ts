@@ -18,6 +18,7 @@ export const CLOTHES_EDITOR_ART: PanelArt = {
     { name: 'gender-M-off', sheet: 'avatar_editor_tabs_gender_male_off' },
     { name: 'gender-F', sheet: 'avatar_editor_tabs_gender_female' },
     { name: 'gender-F-off', sheet: 'avatar_editor_tabs_gender_female_off' },
+    { name: 'effects-wand', sheet: 'avatar_editor_tabs_effects_fx' },
     { name: 'garment-hilite', sheet: 'avatar_editor_parts_hilite' },
     { name: 'swatch-frame', sheet: 'avatar_editor_editor_clr_13x21_1' },
     { name: 'swatch-frame-chosen', sheet: 'avatar_editor_editor_clr_13x21_3' },
