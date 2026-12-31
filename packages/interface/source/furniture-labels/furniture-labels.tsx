@@ -7,7 +7,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { LabelBubble } from './label-bubble.tsx';
 import { LabelStyleWindow } from './label-style-window.tsx';
 
-type LabelSources = Pick<RoomControls, 'selection' | 'view' | 'wired' | 'wiredRoom'>;
+type LabelSources = Pick<RoomControls, 'room' | 'selection' | 'view' | 'wired' | 'wiredRoom'>;
 
 const followOpenLabels = ({ pressed }: LabelSources['selection']) => {
   const [openIds, setOpenIds] = createSignal<ReadonlySet<number>>(new Set());
@@ -29,6 +29,9 @@ export const FurnitureLabels = (props: LabelSources) => {
     const holder = props.selection.pointed();
     return holder?.kind === 'floor' && holder.id === furnitureId;
   };
+  const write = (furnitureId: number, text: string): void => {
+    if (props.room.visit.phase === 'inside') controls.write(furnitureId, text);
+  };
   const shown = () => [...labels().values()].filter((label) => isOpen(label) || isPointedAt(label));
   const styled = () =>
     [...labels().values()].filter(({ furnitureId }) => canChange() && furnitureId === controls.styledId());
@@ -44,7 +47,7 @@ export const FurnitureLabels = (props: LabelSources) => {
               label={label()}
               isOpen={isOpen(label())}
               canWrite={canChange() && isOpen(label())}
-              onWrite={controls.write}
+              onWrite={write}
             />
           </FollowingFrame>
         )}
