@@ -48,7 +48,7 @@
 
     & .tab {
       block-size: max(1.3125rem, var(--size-control));
-      padding: 0 0.625rem;
+      padding: 0.0625rem 0.5625rem 0;
       background: none;
       font: var(--font-card);
 
