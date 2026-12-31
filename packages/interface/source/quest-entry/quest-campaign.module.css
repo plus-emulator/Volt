@@ -25,10 +25,10 @@
 
   .title {
     position: absolute;
-    inset: 0 0.125rem auto;
+    inset: 0.125rem 0.125rem auto;
     display: grid;
-    place-content: center;
-    block-size: 2.3125rem;
+    place-content: end center;
+    min-block-size: 1.5rem;
     text-align: center;
     overflow-wrap: anywhere;
   }
