@@ -86,7 +86,7 @@
 
   .name {
     grid-column: 2;
-    margin-inline-start: -0.0625rem;
+    margin-inline: -0.0625rem -0.25rem;
     padding-inline-start: 0.0625rem;
     white-space: nowrap;
     text-overflow: ellipsis;
