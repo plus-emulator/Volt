@@ -159,10 +159,10 @@ const picture = (kind: PictureKind, { extras, hasRange = false }: PictureParts):
     section('wiredfurni.params.variablefx.visibility.audience', audience, 'folded'),
     ...(hasRange ? [rangeOverrides] : []),
     section(
-      ownWords('Order:'),
+      'wiredfurni.params.variablefx.stack_order',
       [
-        note(ownWords('Pictures with a lower number are shown below the others.')),
-        number(22, ownWords('Order:'), { least: -LARGEST_INTEGER, most: LARGEST_INTEGER }),
+        note('wiredfurni.params.variablefx.stack_order.info'),
+        number(22, 'wiredfurni.params.variablefx.stack_order', { least: -LARGEST_INTEGER, most: LARGEST_INTEGER }),
       ],
       'folded',
     ),

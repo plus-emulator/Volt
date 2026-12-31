@@ -120,6 +120,8 @@ export const WIRED_PICTURE_TEXT_KEYS = [
   'wiredfurni.params.variablefx.show_mode.always',
   'wiredfurni.params.variablefx.show_mode.never',
   'wiredfurni.params.variablefx.show_mode.when_variable_changes',
+  'wiredfurni.params.variablefx.stack_order',
+  'wiredfurni.params.variablefx.stack_order.info',
   'wiredfurni.params.variablefx.style.boss_bar.0',
   'wiredfurni.params.variablefx.style.boss_bar.1',
   'wiredfurni.params.variablefx.style.boss_bar.2',
