@@ -21,6 +21,7 @@
 
     inline-size: 1.9375rem;
     block-size: 2.25rem;
+    margin-block-end: 0.0625rem;
     mask: var(--base) center no-repeat;
     background:
       var(--base) center no-repeat,
@@ -32,6 +33,7 @@
 
       inline-size: 2.4375rem;
       block-size: 2.4375rem;
+      margin: 0;
     }
 
     [data-small][data-thing="box"] > & {
@@ -39,6 +41,7 @@
 
       inline-size: 1.1875rem;
       block-size: 1.25rem;
+      margin: 0 0.0625rem 0 0;
     }
 
     [data-small][data-thing="key"] > & {
@@ -54,7 +57,7 @@
     block-size: 100%;
 
     .thing:not([data-small])[data-thing="box"] > & {
-      background: var(--icon-mystery-box-overlay, none) center no-repeat;
+      background: var(--icon-mystery-box-overlay, none) 50% round(down, 50%, 1px) no-repeat;
     }
 
     .thing:not([data-small])[data-thing="key"] > & {
