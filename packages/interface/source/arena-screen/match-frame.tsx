@@ -13,30 +13,32 @@ interface MatchFrameProps {
 const TEAMS = [1, 2];
 
 export const MatchFrame = (props: MatchFrameProps) => (
-  <div class={styles['shade']}>
+  <>
     <SnowScenery />
-    <section class={styles['frame']} aria-label={props.title}>
-      <div class={styles['top']}>
+    <div class={styles['shade']}>
+      <section class={styles['frame']} aria-label={props.title}>
+        <div class={styles['top']}>
+          <For each={TEAMS}>
+            {(team) => (
+              <span class={styles['teamScore']} data-team={team}>
+                {props.teamScores?.[team - 1]}
+              </span>
+            )}
+          </For>
+          <span class={styles['logo']} />
+        </div>
+        <h2 class={styles['title']} data-team={props.titleTeam}>
+          {props.title}
+        </h2>
         <For each={TEAMS}>
           {(team) => (
-            <span class={styles['teamScore']} data-team={team}>
-              {props.teamScores?.[team - 1]}
-            </span>
+            <div class={styles['team']} data-team={team}>
+              {props.listTeam(team)}
+            </div>
           )}
         </For>
-        <span class={styles['logo']} />
-      </div>
-      <h2 class={styles['title']} data-team={props.titleTeam}>
-        {props.title}
-      </h2>
-      <For each={TEAMS}>
-        {(team) => (
-          <div class={styles['team']} data-team={team}>
-            {props.listTeam(team)}
-          </div>
-        )}
-      </For>
-      {props.children}
-    </section>
-  </div>
+        {props.children}
+      </section>
+    </div>
+  </>
 );
