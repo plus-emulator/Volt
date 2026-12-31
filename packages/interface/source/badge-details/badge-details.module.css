@@ -54,9 +54,10 @@
 
       & > strong {
         grid-column: 1 / -1;
+        min-inline-size: 0;
         white-space: nowrap;
         text-overflow: ellipsis;
-        overflow: hidden;
+        overflow: clip visible;
       }
 
       & > .text {
