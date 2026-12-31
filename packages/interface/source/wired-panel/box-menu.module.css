@@ -5,6 +5,12 @@
     inline-size: max(1.25rem, var(--size-touch));
     block-size: max(1.25rem, var(--size-touch));
     cursor: pointer;
+
+    @media not (pointer: coarse) {
+      position: absolute;
+      inset-block-start: -1.3125rem;
+      inset-inline-start: 0.4375rem;
+    }
   }
 
   .menu {
