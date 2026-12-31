@@ -253,9 +253,9 @@
       margin: 0.5625rem 0 0 -0.1875rem;
     }
 
-    & select {
+    & select[data-look] {
       min-block-size: max(1.5625rem, var(--size-control));
-      padding-inline: 0.25rem 1.375rem;
+      padding-inline: 0.25rem 1.5rem;
     }
   }
 
