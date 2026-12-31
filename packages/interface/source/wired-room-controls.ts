@@ -7,10 +7,14 @@ import type {
   WiredRoom,
   WiredScreen,
 } from '@volt/world';
+import type { Accessor } from 'solid-js';
 
-interface LabelControls {
+export interface LabelControls {
   readonly write: (furnitureId: number, text: string) => void;
   readonly style: (furnitureId: number, style: LabelStyle) => void;
+  readonly styledId: Accessor<number | undefined>;
+  readonly openStyle: (furnitureId: number) => void;
+  readonly closeStyle: () => void;
 }
 
 interface CinematicControls {

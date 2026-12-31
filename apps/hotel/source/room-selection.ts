@@ -38,11 +38,13 @@ const describeExtras = (
 export class RoomSelection implements SelectionControls {
   readonly furniture: Accessor<SelectedFurniture | undefined>;
   readonly avatar: Accessor<Avatar | undefined>;
+  readonly pressed: Accessor<HolderReference | undefined>;
   readonly pointed: Accessor<HolderReference | undefined>;
   readonly isMenuOpen: Accessor<boolean>;
   readonly #setMenuOpen: Setter<boolean>;
   readonly #setFurniture: Setter<SelectedFurniture | undefined>;
   readonly #setAvatar: Setter<Avatar | undefined>;
+  readonly #setPressed: Setter<HolderReference | undefined>;
   readonly #setPointed: Setter<HolderReference | undefined>;
   readonly #room: Room;
   readonly #loadPanelCommands: () => void;
@@ -54,6 +56,7 @@ export class RoomSelection implements SelectionControls {
     this.#loadPanelCommands = loadPanelCommands;
     [this.furniture, this.#setFurniture] = createSignal<SelectedFurniture>();
     [this.avatar, this.#setAvatar] = createSignal<Avatar>();
+    [this.pressed, this.#setPressed] = createSignal<HolderReference>();
     [this.pointed, this.#setPointed] = createSignal<HolderReference | undefined>(undefined, { equals: isSameHolder });
     [this.isMenuOpen, this.#setMenuOpen] = createSignal(false);
     room.subscribe((change) => {
@@ -64,6 +67,7 @@ export class RoomSelection implements SelectionControls {
 
   select(owner: SpriteOwner | undefined): void {
     this.#owner = owner;
+    this.#setPressed(owner && identifyHolder(owner));
     this.#setFurniture(owner && owner.kind !== 'avatar' ? this.#describeFurniture(owner) : undefined);
     this.#setMenuOpen(owner?.kind === 'avatar');
     if (owner) this.#loadPanelCommands();

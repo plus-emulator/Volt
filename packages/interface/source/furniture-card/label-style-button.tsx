@@ -1,0 +1,26 @@
+import { Show } from 'solid-js';
+import type { SelectedFurniture } from '../building-controls.ts';
+import { followSource } from '../follow-source.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import type { RoomControls } from '../room-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+
+interface LabelStyleButtonProps {
+  readonly furniture: SelectedFurniture;
+  readonly controls: Pick<RoomControls, 'wired' | 'wiredRoom'>;
+}
+
+export const LabelStyleButton = (props: LabelStyleButtonProps) => {
+  const readText = useWindowTexts();
+  const { wired, wiredRoom } = props.controls;
+  const canChange = followSource(wired.wired, (source) => source.canChange);
+  const labels = followSource(wiredRoom.snapshot.labels, ({ byFurnitureId }) => byFurnitureId);
+  const isLabel = () => props.furniture.kind === 'floor' && labels().has(props.furniture.id);
+  return (
+    <Show when={canChange() && isLabel()}>
+      <PushButton onPress={() => wiredRoom.labels.openStyle(props.furniture.id)}>
+        {readText('infostand.button.label_settings')}
+      </PushButton>
+    </Show>
+  );
+};

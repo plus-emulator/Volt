@@ -3,6 +3,7 @@ export const FURNITURE_CARD_TEXT_KEYS = [
   'infostand.button.buy',
   'infostand.button.eject',
   'infostand.button.recolor',
+  'infostand.button.label_settings',
   'infostand.button.savebranding',
   'infostand.button.use',
   'infostand.chest_contents.coin',

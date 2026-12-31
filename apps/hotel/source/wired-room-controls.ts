@@ -1,6 +1,21 @@
-import type { WiredRoomControls } from '@volt/interface';
+import type { LabelControls, WiredRoomControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { WiredRoom } from '@volt/world';
+import type { Labels, WiredRoom } from '@volt/world';
+import { createSignal } from 'solid-js';
+
+const createLabelControls = (
+  labels: Labels,
+  { style, write }: HotelSession['panelCommands']['labels'],
+): LabelControls => {
+  const [styledId, setStyledId] = createSignal<number>();
+  const closeStyle = (): void => {
+    setStyledId(undefined);
+  };
+  labels.subscribe(() => {
+    if (!labels.byFurnitureId.has(styledId() ?? 0)) closeStyle();
+  });
+  return { write, style, styledId, openStyle: (furnitureId) => setStyledId(furnitureId), closeStyle };
+};
 
 export const createWiredRoomControls = (
   snapshot: WiredRoom,
@@ -10,7 +25,7 @@ export const createWiredRoomControls = (
   snapshot,
   loadTexts,
   cinematic: panelCommands.cinematic,
-  labels: panelCommands.labels,
+  labels: createLabelControls(snapshot.labels, panelCommands.labels),
   links: panelCommands.links,
   rankings,
   screens: panelCommands.screens,

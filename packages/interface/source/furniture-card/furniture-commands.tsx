@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import { LabelStyleButton } from './label-style-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-card.module.css';
@@ -39,6 +40,7 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
         </PushButton>
       </Show>
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
+      <LabelStyleButton furniture={props.furniture} controls={props.controls} />
     </div>
   );
 };
