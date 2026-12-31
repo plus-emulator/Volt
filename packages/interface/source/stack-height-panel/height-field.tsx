@@ -1,8 +1,8 @@
-import { createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { createHeightDrag } from './create-height-drag.ts';
 import styles from './height-editor.module.css';
 
 interface HeightFieldProps {
@@ -16,12 +16,12 @@ const SLIDER_TOP = 10;
 const HIGHEST_STACK = 40;
 const SLIDER_STEP = 0.05;
 const EXACT_STEP = 0.01;
-const HEIGHT_DIGITS = 2;
-
-const roundHeight = (height: number): number => Number(height.toFixed(HEIGHT_DIGITS));
 
 export const HeightField = (props: HeightFieldProps) => {
-  const [draft, setDraft] = createSignal(() => roundHeight(props.height));
+  const { drag, release, settle, shownHeight } = createHeightDrag(
+    () => props.height,
+    (height) => props.onChange(height),
+  );
   const text = useWindowTexts();
   return (
     <div class={styles['height']}>
@@ -40,20 +40,20 @@ export const HeightField = (props: HeightFieldProps) => {
         min={0}
         max={SLIDER_TOP}
         step={SLIDER_STEP}
-        value={draft()}
-        onInput={(event) => setDraft(event.currentTarget.valueAsNumber)}
-        onChange={(event) => props.onChange(event.currentTarget.valueAsNumber)}
+        value={shownHeight()}
+        onInput={(event) => drag(event.currentTarget.valueAsNumber)}
+        onChange={release}
+        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onLostPointerCapture={release}
+        onDblClick={() => settle(Math.trunc(shownHeight()))}
       />
       <NumberInput
         label={props.title}
         least={0}
         most={HIGHEST_STACK}
         step={EXACT_STEP}
-        value={draft()}
-        onChange={(height) => {
-          setDraft(height);
-          props.onChange(height);
-        }}
+        value={shownHeight()}
+        onChange={settle}
       />
     </div>
   );
