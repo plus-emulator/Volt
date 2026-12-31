@@ -67,6 +67,15 @@
       }
     }
 
+    &[data-look="stop"] {
+      inline-size: min(13.8125rem, 100% - 2rem);
+      padding-block-end: 0.625rem;
+
+      &::backdrop {
+        background: none;
+      }
+    }
+
     &[data-look="alert"] {
       inline-size: min(22rem, 100% - 2rem);
       padding-block-end: 0.125rem;
@@ -106,6 +115,11 @@
 
     &:focus-visible {
       outline-offset: -0.125rem;
+    }
+
+    .card[data-look="stop"] > & {
+      min-block-size: 0;
+      margin-inline: 0.4375rem;
     }
 
     .card[data-look="news"] > & {
