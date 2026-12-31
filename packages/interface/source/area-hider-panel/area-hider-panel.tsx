@@ -2,8 +2,8 @@ import { type AreaHider, readAreaHider, type TileArea } from '@volt/world';
 import { createEffect, createSignal, onCleanup } from 'solid-js';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './area-hider-panel.module.css';
 import { AreaOptions } from './area-options.tsx';
@@ -25,30 +25,31 @@ export const AreaHiderPanel = (props: LivePanelProps) => {
     setIsPicking(false);
     changeArea(area);
   };
+  const clearArea = (): void => finishPicking(NO_AREA);
   createEffect(isPicking, (hasStarted) => (hasStarted ? pickArea(finishPicking, 'drag') : undefined));
   createEffect(() => (hider().isOn || !hasArea() ? undefined : hider().area), showArea);
   onCleanup(() => showArea(undefined));
   return (
     <Panel title={readText('widget.areahide.title')} frame="light" rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['hider']}>
-        <div class={styles['box']}>
+        <div class={styles['box']} data-off={hider().isOn ? '' : undefined}>
           <h3>{readText('widget.areahide.area_selection')}</h3>
-          <p>{readText('widget.areahide.area_selection.info')}</p>
+          <p class={styles['advice']}>{readText('widget.areahide.area_selection.info')}</p>
           <div class={styles['choice']}>
-            <PushButton isDisabled={hider().isOn || isPicking()} onPress={() => setIsPicking(true)}>
+            <LookButton look="plain" isDisabled={hider().isOn || isPicking()} onPress={() => setIsPicking(true)}>
               {readText('widget.areahide.area_selection.select')}
-            </PushButton>
-            <PushButton isDisabled={hider().isOn || !hasArea()} onPress={() => changeArea(NO_AREA)}>
+            </LookButton>
+            <LookButton look="plain" isDisabled={hider().isOn} onPress={clearArea}>
               {readText('widget.areahide.area_selection.clear')}
-            </PushButton>
+            </LookButton>
           </div>
           <h3>{readText('widget.areahide.options')}</h3>
           <AreaOptions hider={hider()} onChange={change} />
         </div>
         <div class={styles['switch']}>
-          <PushButton isMainAction onPress={() => switchFurniture(props.furnitureId)}>
+          <LookButton look="plain" onPress={() => switchFurniture(props.furnitureId)}>
             {readText(hider().isOn ? 'widget.areahide.button.off' : 'widget.areahide.button.on')}
-          </PushButton>
+          </LookButton>
         </div>
       </div>
     </Panel>

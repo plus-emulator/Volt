@@ -1,6 +1,7 @@
 import type { AreaHider } from '@volt/world';
 import { CheckField } from '../check-field/check-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import styles from './area-hider-panel.module.css';
 
 interface AreaOptionsProps {
   readonly hider: AreaHider;
@@ -10,7 +11,7 @@ interface AreaOptionsProps {
 export const AreaOptions = (props: AreaOptionsProps) => {
   const readText = useWindowTexts();
   return (
-    <>
+    <div class={styles['options']}>
       <CheckField
         title={readText('widget.areahide.options.wallitems')}
         isChecked={props.hider.hasWallFurniture}
@@ -31,6 +32,6 @@ export const AreaOptions = (props: AreaOptionsProps) => {
         onChange={(isInvisible) => props.onChange({ isInvisible })}
       />
       <p>{readText('widget.areahide.options.invisibility.info')}</p>
-    </>
+    </div>
   );
 };
