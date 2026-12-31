@@ -1,5 +1,5 @@
 import type { Friend } from '@volt/world';
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -21,7 +21,8 @@ interface ShiftButtonProps {
   readonly onPress: () => void;
 }
 
-const MOST_SHOWN_FACES = 7;
+const FACE_WIDTH = 35;
+const FEWEST_SHOWN_FACES = 7;
 
 const ShiftButton = (props: ShiftButtonProps) => (
   <button
@@ -37,12 +38,17 @@ const ShiftButton = (props: ShiftButtonProps) => (
 export const ConversationFaces = (props: ConversationFacesProps) => {
   const countUnread = followUnreadCounts(props.controls.conversations);
   const [shift, setShift] = createSignal(0);
+  const [capacity, setCapacity] = createSignal(FEWEST_SHOWN_FACES);
+  const observer = new ResizeObserver(([measured]) => {
+    if (measured) setCapacity(Math.max(FEWEST_SHOWN_FACES, Math.floor(measured.contentRect.width / FACE_WIDTH)));
+  });
+  onCleanup(() => observer.disconnect());
   const friends = () => props.friendIds.flatMap((friendId) => props.friendsById.get(friendId) ?? []);
-  const hiddenCount = () => (isPhone() ? 0 : Math.max(0, friends().length - MOST_SHOWN_FACES));
+  const hiddenCount = () => (isPhone() ? 0 : Math.max(0, friends().length - capacity()));
   const firstShown = () => Math.min(shift(), hiddenCount());
-  const shownFriends = () => (isPhone() ? friends() : friends().slice(firstShown(), firstShown() + MOST_SHOWN_FACES));
+  const shownFriends = () => (isPhone() ? friends() : friends().slice(firstShown(), firstShown() + capacity()));
   return (
-    <div class={styles['faces']}>
+    <div ref={(faces) => observer.observe(faces)} class={styles['faces']}>
       <Show when={firstShown() > 0}>
         <ShiftButton look="earlier" label="Earlier chats" onPress={() => setShift(firstShown() - 1)} />
       </Show>
