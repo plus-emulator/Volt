@@ -11,7 +11,7 @@ import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { createPhotoEdit, type PhotoEdit } from './create-photo-edit.ts';
 import { DevelopedPhoto } from './developed-photo.tsx';
 import { EffectBrowser } from './effect-browser.tsx';
-import { loadPicture } from './load-picture.ts';
+import { loadPicture } from '../load-picture.ts';
 import { PhotoAction } from './photo-action.tsx';
 import styles from './photo-editor.module.css';
 import { savePhoto } from './save-photo.ts';

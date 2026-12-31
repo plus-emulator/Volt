@@ -11,8 +11,6 @@
   }
 
   .picture {
-    display: flex;
-    align-items: center;
     transition:
       opacity 0.35s,
       display 0.35s allow-discrete;
@@ -27,210 +25,29 @@
     opacity: 0;
   }
 
-  .icon {
+  .canvas {
     position: relative;
-    margin-inline: calc(-5 * var(--art-pixel));
-
-    &:first-child {
-      margin-inline-start: 0;
-    }
-
-    &:last-child {
-      margin-inline-end: 0;
-    }
-
-    .spaced & {
-      margin-inline: 0;
-    }
+    isolation: isolate;
+    line-height: 0;
   }
 
-  .spaced {
-    gap: calc(6 * var(--art-pixel));
-  }
-
-  .bar {
-    --shine: rgb(255 255 255 / 45%);
-    --shade: rgb(0 0 0 / 25%);
-
-    box-sizing: border-box;
-    inline-size: calc(var(--bar-length) * var(--art-pixel));
-    block-size: calc(13 * var(--art-pixel));
-    padding: calc(2 * var(--art-pixel));
-    border: var(--art-pixel) solid var(--color-field-border);
-    border-radius: calc(4 * var(--art-pixel));
-    background: var(--color-card);
-    box-shadow: inset 0 0 0 var(--art-pixel) var(--color-bubble);
-  }
-
-  .fill {
-    position: relative;
-    inline-size: calc(var(--filled) * 100%);
-    block-size: 100%;
+  .stripes {
+    position: absolute;
+    inset-block-start: calc(var(--y) * var(--art-pixel));
+    inset-inline-start: calc(var(--x) * var(--art-pixel));
+    inline-size: calc(var(--width) * var(--art-pixel));
+    block-size: calc(var(--height) * var(--art-pixel));
     overflow: hidden;
-    border-radius: calc(2 * var(--art-pixel));
-    background: linear-gradient(var(--shine), transparent 45%, var(--shade)), var(--picture-color);
-    transition: inline-size 0.3s;
+    mix-blend-mode: multiply;
 
-    &::after {
-      position: absolute;
-      inset: 0;
+    & canvas {
+      animation: move-stripes 0.7s steps(10) infinite;
     }
   }
+}
 
-  .thin {
-    block-size: calc(8 * var(--art-pixel));
-    padding: var(--art-pixel);
-    border-radius: calc(2 * var(--art-pixel));
-    box-shadow: none;
-  }
-
-  .boss {
-    block-size: calc(19 * var(--art-pixel));
-    border-radius: calc(6 * var(--art-pixel));
-  }
-
-  .blocks .fill::after {
-    background: repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(7 * var(--art-pixel)),
-      var(--color-field-border) 0 calc(8 * var(--art-pixel))
-    );
-    content: "";
-  }
-
-  .stripes .fill::after {
-    background: repeating-linear-gradient(
-      115deg,
-      transparent 0 calc(5 * var(--art-pixel)),
-      var(--shine) 0 calc(9 * var(--art-pixel))
-    );
-    content: "";
-  }
-
-  .arrows .fill::after {
-    --point: transparent 0 calc(6.4 * var(--art-pixel)), var(--color-field-border) 0 calc(7.8 * var(--art-pixel));
-
-    background:
-      repeating-linear-gradient(60deg, var(--point)) 0 0 / 100% 50% no-repeat,
-      repeating-linear-gradient(120deg, var(--point)) 0 100% / 100% 50% no-repeat;
-    content: "";
-  }
-
-  .thermometer {
-    --picture-color: #45cf3f;
-
-    block-size: calc(9 * var(--art-pixel));
-    background: #c8102e;
-
-    & .fill::after {
-      background: repeating-linear-gradient(
-        90deg,
-        transparent 0 calc(4 * var(--art-pixel)),
-        var(--shade) 0 calc(5 * var(--art-pixel))
-      );
-      content: "";
-    }
-  }
-
-  .level {
-    display: flex;
-    align-items: center;
-  }
-
-  .levelNumber {
-    z-index: 1;
-    box-sizing: border-box;
-    min-inline-size: calc(21 * var(--art-pixel));
-    margin-inline-end: calc(-3 * var(--art-pixel));
-    padding-inline: calc(3 * var(--art-pixel));
-    border: calc(3 * var(--art-pixel)) solid var(--picture-color);
-    border-radius: calc(4 * var(--art-pixel));
-    outline: var(--art-pixel) solid var(--color-field-border);
-    outline-offset: calc(-1 * var(--art-pixel));
-    background: var(--color-card);
-    font-size: 0.6875rem;
-    font-weight: bold;
-    line-height: calc(15 * var(--art-pixel));
-    text-align: center;
-  }
-
-  .points {
-    display: grid;
-    gap: calc(2 * var(--art-pixel));
-    font-size: 0.625rem;
-    line-height: 1;
-    text-align: center;
-  }
-
-  .detailed {
-    gap: calc(6 * var(--art-pixel));
-    padding: calc(3 * var(--art-pixel)) calc(5 * var(--art-pixel));
-    border: var(--art-pixel) solid var(--color-field-border);
-    border-radius: calc(4 * var(--art-pixel));
-    background: var(--color-card);
-    box-shadow: inset 0 0 0 var(--art-pixel) var(--color-bubble);
-  }
-
-  .hearts {
-    display: grid;
-    justify-items: center;
-  }
-
-  .heartRows {
-    inline-size: calc(var(--columns) * 14 * var(--art-pixel));
-    block-size: calc(var(--rows) * 12 * var(--art-pixel));
-    background: var(--art) 0 0 / calc(14 * var(--art-pixel)) var(--picture-color);
-    background-blend-mode: multiply;
-    mask: var(--art) 0 0 / calc(14 * var(--art-pixel));
-  }
-
-  .heart {
-    inline-size: calc(23 * var(--art-pixel));
-    block-size: calc(20 * var(--art-pixel));
-    background: var(--art) 0 0 / 100%;
-
-    &::before {
-      display: block;
-      block-size: 100%;
-      background: var(--picture-color);
-      clip-path: inset(calc(100% - var(--filled) * 100%) 0 0);
-      mask: var(--shape) 0 0 / 100%;
-      transition: clip-path 0.3s;
-      content: "";
-    }
-  }
-
-  .number {
-    display: flex;
-    gap: calc(3 * var(--art-pixel));
-  }
-
-  .digit {
-    --place: calc(var(--digit-start) * -1 * var(--art-pixel)) calc(var(--digit-row) * -1 * var(--art-pixel));
-
-    inline-size: calc(var(--digit-width) * var(--art-pixel));
-    block-size: calc(23 * var(--art-pixel));
-    background: var(--art) var(--place);
-  }
-
-  .painted .digit {
-    --place: calc(var(--digit-start) * -1 * var(--art-pixel)) 0;
-
-    background:
-      var(--shine) var(--place),
-      var(--shade) var(--place),
-      var(--art) var(--place),
-      var(--picture-color);
-    background-blend-mode: screen, multiply, multiply;
-    mask: var(--art) var(--place);
-  }
-
-  .freeze {
-    gap: 0;
-
-    & .digit {
-      block-size: calc(21 * var(--art-pixel));
-      margin-inline: calc(-2 * var(--art-pixel));
-    }
+@keyframes move-stripes {
+  from {
+    translate: calc(-10 * var(--art-pixel));
   }
 }

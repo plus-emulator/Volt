@@ -3,7 +3,7 @@ import type { PhotoEffect } from '../camera-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PhotoLayer } from './develop-photo.ts';
 import { DevelopedPhoto } from './developed-photo.tsx';
-import { loadPicture } from './load-picture.ts';
+import { loadPicture } from '../load-picture.ts';
 import styles from './photo-editor.module.css';
 
 interface EffectSampleProps {
