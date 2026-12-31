@@ -24,7 +24,7 @@ export const LevelRewards = (props: LevelRewardsProps) => {
             {(perk) => (
               <li>
                 <HotelPicture url={props.locateImage(`perk/${encodeURIComponent(perk)}.png`)} />
-                {props.describe(`perk.${perk}`).title}
+                <span>{props.describe(`perk.${perk}`).title}</span>
               </li>
             )}
           </For>
