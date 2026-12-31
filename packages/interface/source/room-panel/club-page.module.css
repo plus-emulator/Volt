@@ -44,6 +44,10 @@
       & > label {
         --title-height: 1.4375rem;
       }
+
+      & select {
+        inline-size: 17.25rem;
+      }
     }
 
     .look {
@@ -60,8 +64,10 @@
       --field-height: 1.25rem;
 
       grid-template-columns: 3.125rem 1fr;
+      align-items: end;
       gap: 0.3125rem;
       margin-block-start: 0.25rem;
+      line-height: 1.0625rem;
     }
   }
 }
