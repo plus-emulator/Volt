@@ -65,6 +65,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     },
     saveBillboard: (furnitureId, billboard) =>
       session.panelCommands.furnitureSettings.changeBillboard(furnitureId, billboard),
+    openDiscShop: () => followLink('catalog/open/trax_songs'),
     openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),
     openWarehouse: () => sources.openPanel('warehouse'),
   };

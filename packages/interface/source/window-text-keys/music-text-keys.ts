@@ -1,9 +1,9 @@
 export const MUSIC_TEXT_KEYS = [
   'catalog.song.length',
-  'infostand.jukebox.text.now.playing',
   'play_preview',
   'play_preview_button',
   'playlist.editor.add.songs.to.your.playlist',
+  'playlist.editor.button.open.catalogue',
   'playlist.editor.button.play.now',
   'playlist.editor.button.preview.stop',
   'playlist.editor.my.music',
@@ -11,6 +11,7 @@ export const MUSIC_TEXT_KEYS = [
   'playlist.editor.text.click.song.to.choose.click.again.to.move',
   'playlist.editor.text.get.more.music',
   'playlist.editor.text.now.playing.in.your.room',
+  'playlist.editor.text.preview.playing.for.you',
   'playlist.editor.text.you.can.buy.some.from.the.catalogue',
   'playlist.editor.text.you.have.no.songdisks.available',
   'playlist.editor.title',

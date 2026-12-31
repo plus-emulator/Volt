@@ -1,0 +1,20 @@
+@layer components {
+  .disc {
+    --disc: var(--icon-music-disc);
+
+    flex: none;
+    inline-size: 2.375rem;
+    block-size: 2.375rem;
+    background: var(--disc) #fff;
+    background-blend-mode: multiply;
+    mask: var(--disc);
+    image-rendering: pixelated;
+
+    &[data-size="large"] {
+      --disc: var(--icon-music-disc-large);
+
+      inline-size: 4.75rem;
+      block-size: 4.75rem;
+    }
+  }
+}

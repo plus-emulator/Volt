@@ -46,7 +46,6 @@ export class MusicCommands {
   };
 
   readonly play = (furnitureId: number, position: number): void => {
-    if (this.music.playback) this.stop(furnitureId);
     this.#send(encodeUseFurniture({ furnitureId, parameter: position }));
   };
 

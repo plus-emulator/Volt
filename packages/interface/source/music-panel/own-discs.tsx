@@ -1,68 +1,64 @@
-import type { Playlist, Song } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
-import type { MusicControls } from '../music-controls.ts';
+import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { ChosenDisc } from './chosen-disc.tsx';
+import { DiscCell } from './disc-cell.tsx';
+import type { DiscListProps } from './disc-list-props.ts';
 import styles from './music-panel.module.css';
+import { PreviewNotice } from './preview-notice.tsx';
+import { ShopInvitation } from './shop-invitation.tsx';
 
-interface OwnDiscsProps {
-  readonly controls: MusicControls;
-  readonly playlist: Playlist;
-  readonly songs: ReadonlyMap<number, Song>;
+interface OwnDiscsProps extends DiscListProps {
+  readonly onOpenShop: () => void;
 }
 
-const TILE_WIDTH = 91;
-const TILE_HEIGHT = 104;
+const CELL_WIDTH = 91;
+const CELL_HEIGHT = 104;
+const FEW_DISCS = 6;
 
 export const OwnDiscs = (props: OwnDiscsProps) => {
   const readText = useWindowTexts();
-  const discs = followSource(props.controls.music, (music) => music.discs);
-  const [chosenDiscId, setChosenDiscId] = createSignal<number | undefined>(undefined);
-  const chosenDisc = () => discs().find(({ discId }) => discId === chosenDiscId());
-  const isFull = () => props.playlist.tracks.length >= props.playlist.capacity;
+  const { music } = props.controls;
+  const discs = followSource(music, (source) => source.discs);
+  const previewedId = followSource(music, ({ preview }) => preview?.songId);
+  const choose = (discId: number | undefined): void => {
+    if (discId !== props.chosenDiscId) music.endPreview();
+    props.onChoose(discId);
+  };
   const add = (discId: number): void => {
-    if (isFull()) return;
     props.controls.addDisc(discId);
-    setChosenDiscId(undefined);
+    choose(undefined);
   };
   return (
-    <Well>
-      <section class={styles['pane']}>
-        <h3 class={styles['band']} data-tone="discs">
-          {readText('playlist.editor.my.music')}
-        </h3>
-        <div class={styles['discs']}>
-          <VirtualGrid entries={discs()} cellWidth={TILE_WIDTH} cellHeight={TILE_HEIGHT}>
-            {(disc) => {
-              const title = () => props.songs.get(disc().songId)?.title ?? 'Unknown song';
-              return (
-                <IconCell
-                  title={title()}
-                  label={title()}
-                  isSelected={disc().discId === chosenDiscId()}
-                  onSelect={() => setChosenDiscId((chosen) => (chosen === disc().discId ? undefined : disc().discId))}
-                  onChoose={() => add(disc().discId)}
-                >
-                  <span class={styles['picture']} />
-                  <span class={styles['label']}>{title()}</span>
-                </IconCell>
-              );
-            }}
-          </VirtualGrid>
-        </div>
-        <ChosenDisc
-          discId={chosenDisc()?.discId}
-          song={props.songs.get(chosenDisc()?.songId ?? 0)}
-          music={props.controls.music}
-          hasDiscs={discs().length > 0}
-          isFull={isFull()}
-          onAdd={add}
-        />
-      </section>
-    </Well>
+    <section class={styles['pane']}>
+      <h3 class={styles['band']} data-tone="discs">
+        {readText('playlist.editor.my.music')}
+      </h3>
+      <div class={[styles['discs'], scrollStyles['plain']]}>
+        <VirtualGrid entries={discs()} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
+          {(disc) => (
+            <DiscCell
+              song={props.songs.get(disc().songId)}
+              music={music}
+              isChosen={disc().discId === props.chosenDiscId}
+              isPreviewed={disc().songId === previewedId()}
+              onChoose={() => choose(disc().discId)}
+              onAdd={() => add(disc().discId)}
+            />
+          )}
+        </VirtualGrid>
+      </div>
+      <Show
+        when={previewedId()}
+        fallback={
+          <Show when={discs().length <= FEW_DISCS}>
+            <ShopInvitation onOpenShop={props.onOpenShop} />
+          </Show>
+        }
+      >
+        {(songId) => <PreviewNotice song={props.songs.get(songId())} onStop={music.endPreview} />}
+      </Show>
+    </section>
   );
 };

@@ -1,0 +1,59 @@
+@layer components {
+  .row {
+    position: relative;
+    inline-size: 14.3125rem;
+
+    @media (width < 40rem) {
+      inline-size: 100%;
+    }
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0 0.1875rem 0 0.25rem;
+    border: 0.1875rem solid transparent;
+    border-radius: 0.375rem;
+    background: #f1f1f1 padding-box;
+    text-align: start;
+
+    &:hover {
+      background-color: #f8f8f8;
+    }
+
+    &[aria-pressed="true"] {
+      padding-inline: 0.375rem 0.3125rem;
+      border: 0.0625rem solid var(--color-disc-edge);
+      background-color: #d9f0fa;
+      box-shadow: inset 0 0 0 0.125rem #fff;
+    }
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .notes {
+    flex: none;
+    inline-size: 2.375rem;
+    block-size: 2.375rem;
+    background: var(--icon-music-notes);
+    image-rendering: pixelated;
+  }
+
+  .command {
+    position: absolute;
+    inset: 0.25rem auto auto 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    background: #658da0;
+
+    @media (pointer: coarse) {
+      padding: 0;
+    }
+  }
+}

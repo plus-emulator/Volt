@@ -1,50 +1,57 @@
-import type { Playlist, Song } from '@volt/world';
+import type { Playlist } from '@volt/world';
 import { followSource } from '../follow-source.ts';
-import type { MusicControls } from '../music-controls.ts';
-import { Well } from '../well/well.tsx';
+import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { DiscListProps } from './disc-list-props.ts';
 import styles from './music-panel.module.css';
 import { PlaylistFooter } from './playlist-footer.tsx';
-import { TrackList } from './track-list.tsx';
+import { PlaylistRow } from './playlist-row.tsx';
 
-interface PlayerDiscsProps {
+interface PlayerDiscsProps extends DiscListProps {
   readonly furnitureId: number;
-  readonly controls: MusicControls;
-  readonly playlist: Playlist;
-  readonly songs: ReadonlyMap<number, Song>;
-  readonly canPlay: boolean;
-  readonly isOwn: boolean;
 }
+
+const NO_TRACKS: Playlist['tracks'] = [];
+const ROW_HEIGHT = 52;
 
 export const PlayerDiscs = (props: PlayerDiscsProps) => {
   const readText = useWindowTexts();
+  const tracks = followSource(props.controls.music, ({ playlist }) => playlist?.tracks ?? NO_TRACKS);
   const playback = followSource(props.controls.music, (music) => music.playback);
+  const remove = (position: number): void => {
+    props.controls.removeDisc(position);
+    props.onChoose(undefined);
+  };
+  const play = (): void => {
+    const chosenPosition = tracks().findIndex(({ discId }) => discId === props.chosenDiscId);
+    props.controls.play(props.furnitureId, Math.max(0, chosenPosition));
+  };
   return (
-    <Well>
-      <section class={styles['pane']}>
-        <h3 class={styles['band']} data-tone="playlist">
-          {readText('playlist.editor.playlist')}
-          <small>{`${props.playlist.tracks.length} of ${props.playlist.capacity} discs`}</small>
-        </h3>
-        <TrackList
-          furnitureId={props.furnitureId}
-          controls={props.controls}
-          tracks={props.playlist.tracks}
-          songs={props.songs}
-          playedPosition={playback()?.position}
-          canPlay={props.canPlay}
-          isOwn={props.isOwn}
-        />
-        <PlaylistFooter
-          playback={playback()}
-          songs={props.songs}
-          trackCount={props.playlist.tracks.length}
-          canPlay={props.canPlay}
-          isOwn={props.isOwn}
-          onPlay={() => props.controls.play(props.furnitureId, 0)}
-          onStop={() => props.controls.stop(props.furnitureId)}
-        />
-      </section>
-    </Well>
+    <section class={styles['pane']}>
+      <h3 class={styles['band']} data-tone="playlist">
+        {readText('playlist.editor.playlist')}
+      </h3>
+      <div class={[styles['tracks'], scrollStyles['plain']]}>
+        <VirtualGrid entries={tracks()} cellHeight={ROW_HEIGHT}>
+          {(track, position) => (
+            <PlaylistRow
+              song={props.songs.get(track().songId)}
+              isChosen={track().discId === props.chosenDiscId}
+              isPlayed={position === playback()?.position}
+              onChoose={() => props.onChoose(track().discId)}
+              onRemove={() => remove(position)}
+            />
+          )}
+        </VirtualGrid>
+      </div>
+      <PlaylistFooter
+        playback={playback()}
+        songs={props.songs}
+        hasTracks={tracks().length > 0}
+        onPlay={play}
+        onStop={() => props.controls.stop(props.furnitureId)}
+      />
+    </section>
   );
 };

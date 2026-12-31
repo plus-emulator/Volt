@@ -20,6 +20,7 @@ const BUILDER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
   'areaHider',
   'backdrop',
   'figureGate',
+  'musicPlayer',
   'recolorable',
   'stackHeight',
 ]);

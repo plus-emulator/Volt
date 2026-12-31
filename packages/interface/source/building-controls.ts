@@ -101,6 +101,7 @@ export interface BuildingControls {
   readonly isBillboard: (furniture: FurnitureReference) => boolean;
   readonly saveBillboard: (furnitureId: number, billboard: Billboard) => void;
   readonly loadShopOffer: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => Promise<number | undefined>;
+  readonly openDiscShop: () => void;
   readonly openShopOffer: (offerId: number) => void;
   readonly openWarehouse: () => void;
 }

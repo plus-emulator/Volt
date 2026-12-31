@@ -9,6 +9,7 @@ const RESTING_DICE_STATES = new Set(['', '0', '100']);
 const TROPHY_LINE_SEPARATOR = '\t';
 const WALK_HEIGHT_CLASS = 'tile_walkmagic';
 const RESET_SCORE = 3;
+const START_OR_STOP_MUSIC = -2;
 const START_CLOCK = 1;
 const RESET_CLOCK = 2;
 
@@ -37,7 +38,7 @@ export class FurnitureUses {
       link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
-      musicPlayer: this.#show('musicPlayer'),
+      musicPlayer: (player) => this.#useMusicPlayer(player),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
       petTreatment: this.#show('treatment'),
@@ -99,6 +100,12 @@ export class FurnitureUses {
     const groupId = this.#findGroupId(furniture.id);
     session.furniture.use(furniture);
     if (groupId) session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
+  }
+
+  #useMusicPlayer(musicPlayer: TouchedFurniture): void {
+    const { player, room, session } = this.#options;
+    if (room.floorFurniture.get(musicPlayer.id)?.ownerId === player.details?.id) this.#show('musicPlayer')(musicPlayer);
+    else session.furniture.use(musicPlayer, START_OR_STOP_MUSIC);
   }
 
   #useFriendLock(engraving: LiveTopic): (lock: TouchedFurniture) => void {

@@ -1,0 +1,62 @@
+@layer components {
+  .footer {
+    display: flex;
+    align-items: start;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    block-size: 3.5rem;
+    padding: 0.1875rem 0.25rem 0 0.4375rem;
+  }
+
+  .lines {
+    flex: 1;
+    min-inline-size: 0;
+    line-height: 0.9375rem;
+
+    & > strong {
+      display: block;
+      font-size: 0.875rem;
+      line-height: 1.0625rem;
+    }
+  }
+
+  .stop > button {
+    inline-size: 2.875rem;
+    block-size: 2.875rem;
+    padding: 0;
+    border: 0;
+    border-image-source: none;
+    border-radius: 0.1875rem;
+    background: #c00;
+
+    &:hover {
+      border-image-source: none;
+      background: #db1f1f;
+    }
+
+    &:active {
+      border-image-source: none;
+      background: #a30000;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .start {
+    --art-thick-button: var(--art-music-start-button);
+    --art-thick-button-hovered: var(--art-music-start-button-hovered);
+    --art-thick-button-pressed: var(--art-music-start-button-pressed);
+
+    flex: 1;
+    display: grid;
+    margin-inline-start: -0.125rem;
+
+    & button {
+      block-size: 3.125rem;
+      background: #2b0;
+      color: var(--color-text-on-dark);
+    }
+  }
+}

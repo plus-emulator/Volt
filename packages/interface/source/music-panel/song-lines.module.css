@@ -1,0 +1,38 @@
+@layer components {
+  .song {
+    flex: 1;
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .title,
+  .creator {
+    min-inline-size: 0;
+    overflow: clip visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 0.875rem;
+
+    &::before {
+      display: inline-block;
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      margin-inline-end: 0.125rem;
+      vertical-align: top;
+      content: var(--icon-music-song);
+      image-rendering: pixelated;
+    }
+  }
+
+  .title {
+    font-size: 0.75rem;
+  }
+
+  .creator {
+    font-size: 0.625rem;
+
+    &::before {
+      content: var(--icon-music-composer);
+    }
+  }
+}

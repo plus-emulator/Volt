@@ -1,0 +1,59 @@
+@layer components {
+  .cell {
+    position: relative;
+  }
+
+  .choice {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0.25rem 0 0 0.25rem;
+    border: 0.1875rem solid transparent;
+    border-radius: 0.375rem;
+    background: #f1f1f1 padding-box;
+
+    &:hover {
+      background-color: #f8f8f8;
+    }
+
+    &[aria-pressed="true"] {
+      padding: 0.375rem 0.125rem 0 0.375rem;
+      border: 0.0625rem solid var(--color-disc-edge);
+      background-color: #def6bf;
+      box-shadow: inset 0 0 0 0.125rem #fff;
+    }
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .title {
+    inline-size: 100%;
+    box-sizing: border-box;
+    margin-block-start: 0.125rem;
+    padding-inline-end: 0.125rem;
+    line-height: 0.9375rem;
+    overflow: hidden;
+    white-space: nowrap;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 0.375rem), transparent);
+  }
+
+  .commands {
+    position: absolute;
+    inset: auto 0.25rem 0.1875rem 0.1875rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    background: #86a762;
+
+    @media (pointer: coarse) {
+      inset-inline: 0;
+      padding-inline: 0;
+    }
+  }
+}
