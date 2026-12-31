@@ -9,6 +9,23 @@ import { loadPanelArt } from '../panel-art.ts';
 import { PhotoBin } from './photo-bin.tsx';
 import styles from './photo-panel.module.css';
 
+interface PhotoSize {
+  readonly width: number;
+  readonly height: number;
+}
+
+interface PhotoPictureProps {
+  readonly photo: Photo | undefined;
+  readonly size: PhotoSize;
+  readonly onSize: (size: PhotoSize) => void;
+}
+
+interface PhotoSignatureProps {
+  readonly photo: Photo;
+  readonly onOpenProfile: (accountId: number) => void;
+}
+
+const FIRST_SIZE: PhotoSize = { width: 320, height: 320 };
 const PHOTO_RULES: WindowRules = { place: 'center', dragArea: 'window' };
 
 const writeDate = (date: Date): string => [date.getDate(), date.getMonth() + 1, date.getFullYear()].join('-');
@@ -21,20 +38,41 @@ const findPhotoIds = ({ wallFurniture }: Room, furnitureId: number): IteratorObj
     .map(({ id }) => id);
 };
 
-const PhotoPicture = (props: { readonly photo: Photo }) => {
-  const [isMissing, setIsMissing] = createSignal(false);
+const PhotoPicture = (props: PhotoPictureProps) => {
+  const [isShown, setIsShown] = createSignal(false);
   return (
-    <Show when={!isMissing()} fallback={<p class={styles['message']}>The hotel no longer has this picture.</p>}>
-      <img
-        class={styles['picture']}
-        src={props.photo.path}
-        alt={`Taken by ${props.photo.takenBy}`}
-        draggable={false}
-        onError={() => setIsMissing(true)}
-      />
-    </Show>
+    <span
+      class={styles['picture']}
+      style={isShown() ? {} : { 'inline-size': `${props.size.width}px`, 'block-size': `${props.size.height}px` }}
+    >
+      <Show when={props.photo}>
+        {(photo) => (
+          <img
+            src={photo().path}
+            alt={`Taken by ${photo().takenBy}`}
+            hidden={!isShown()}
+            draggable={false}
+            onLoad={({ currentTarget }) => {
+              setIsShown(true);
+              props.onSize({ width: currentTarget.naturalWidth, height: currentTarget.naturalHeight });
+            }}
+          />
+        )}
+      </Show>
+    </span>
   );
 };
+
+const PhotoSignature = (props: PhotoSignatureProps) => (
+  <>
+    <span class={styles['date']}>{props.photo.takenAt && writeDate(props.photo.takenAt)}</span>
+    <Show when={props.photo.takenById > 0} fallback={<span class={styles['taker']}>{props.photo.takenBy}</span>}>
+      <button class={styles['taker']} type="button" onClick={() => props.onOpenProfile(props.photo.takenById)}>
+        {props.photo.takenBy}
+      </button>
+    </Show>
+  </>
+);
 
 export const PhotoPanel = (props: LivePanelProps) => {
   loadPanelArt('photo');
@@ -42,7 +80,8 @@ export const PhotoPanel = (props: LivePanelProps) => {
   const canRemove = followSource(room, isRoomOwner);
   const [shownId, setShownId] = createSignal(() => props.furnitureId);
   const state = followSource(room, ({ wallFurniture }) => wallFurniture.get(shownId())?.state ?? '');
-  const photo = createMemo(() => readPhoto(state()));
+  const photo = createMemo(() => ({ picture: readPhoto(state()) }));
+  const [size, setSize] = createSignal(FIRST_SIZE);
   const hasOthers = followSource(room, (source) => findPhotoIds(source, shownId()).some((id) => id !== shownId()));
   const turn = (step: number): void => {
     const ids = [...findPhotoIds(room, shownId())];
@@ -56,18 +95,11 @@ export const PhotoPanel = (props: LivePanelProps) => {
   return (
     <Panel title="Photo" art="photo" rules={PHOTO_RULES} onClose={props.onClose}>
       <div class={styles['viewer']}>
-        <Show when={photo()} keyed fallback={<p class={styles['message']}>This photo is gone.</p>}>
-          {(shown) => (
-            <>
-              <PhotoPicture photo={shown} />
-              <span class={styles['date']}>{shown.takenAt && writeDate(shown.takenAt)}</span>
-              <Show when={shown.takenById > 0} fallback={<span class={styles['taker']}>{shown.takenBy}</span>}>
-                <button class={styles['taker']} type="button" onClick={() => profile.open(shown.takenById)}>
-                  {shown.takenBy}
-                </button>
-              </Show>
-            </>
-          )}
+        <Show when={photo()} keyed>
+          {({ picture }) => <PhotoPicture photo={picture} size={size()} onSize={setSize} />}
+        </Show>
+        <Show when={photo().picture} keyed>
+          {(shown) => <PhotoSignature photo={shown} onOpenProfile={profile.open} />}
         </Show>
         <Show when={canRemove()}>
           <PhotoBin onRemove={remove} />

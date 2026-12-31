@@ -27,18 +27,18 @@
     grid-area: picture;
     box-sizing: content-box;
     max-inline-size: calc(100% - 0.125rem);
-    max-block-size: calc(100dvb - 18rem);
     border: 0.0625rem solid #000;
-  }
+    background: #000;
 
-  .message {
-    grid-area: picture;
-    display: grid;
-    place-items: center;
-    inline-size: 20.125rem;
-    max-inline-size: 100%;
-    min-block-size: 20.125rem;
-    margin: 0;
+    & > img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: calc(100dvb - 18rem);
+
+      &[hidden] {
+        display: none;
+      }
+    }
   }
 
   .date,
