@@ -32,7 +32,9 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
         onClose={props.onClose}
       >
         <div class={styles['entry']}>
-          <strong class={styles['name']}>{props.roomName}</strong>
+          <strong class={styles['name']} title={props.roomName}>
+            {props.roomName}
+          </strong>
           <output class={styles['text']}>
             {readText(props.isRetry ? 'navigator.password.retryinfo' : 'navigator.password.info')}
           </output>

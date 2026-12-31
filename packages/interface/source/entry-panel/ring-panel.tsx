@@ -33,7 +33,9 @@ export const RingPanel = (props: RingPanelProps) => {
     <div class={styles['place']} data-kind="doorbell">
       <Panel title={readText('navigator.doorbell.title')} rules={{ place: 'press' }} onClose={props.onClose}>
         <div class={styles['entry']}>
-          <strong class={styles['name']}>{props.roomName}</strong>
+          <strong class={styles['name']} title={props.roomName}>
+            {props.roomName}
+          </strong>
           <output class={styles['text']}>{readText(STAGE_TEXTS[props.stage])}</output>
           <div class={styles['commands']}>
             <LinkButton onPress={props.onClose}>{readText(CLOSE_TEXTS[props.stage])}</LinkButton>
