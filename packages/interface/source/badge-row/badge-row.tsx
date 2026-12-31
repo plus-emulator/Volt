@@ -11,6 +11,10 @@ interface BadgeRowProps {
   readonly children?: SolidElement;
 }
 
+const replayGlow = (badge: Element | null): void => {
+  for (const glow of badge?.getAnimations({ subtree: true }) ?? []) glow.play();
+};
+
 export const BadgeRow = (props: BadgeRowProps) => {
   const [describedBadge, setDescribedBadge] = createSignal<Badge | undefined>();
   const worn = followSource(props.controls.badges, (badges) => badges.findWorn(props.accountId));
@@ -29,11 +33,21 @@ export const BadgeRow = (props: BadgeRowProps) => {
                 class={styles['badge']}
                 type="button"
                 aria-label={`Badge ${badge().code}`}
-                onPointerEnter={() => setDescribedBadge(badge())}
+                data-rarity={badge().rarity}
+                style={{ '--badge-picture': `url("${props.controls.locateBadge(badge().code)}")` }}
+                onPointerEnter={(event) => {
+                  setDescribedBadge(badge());
+                  replayGlow(event.currentTarget);
+                }}
                 onFocus={() => setDescribedBadge(badge())}
                 onBlur={() => setDescribedBadge(undefined)}
               >
-                <img src={props.controls.locateBadge(badge().code)} alt="" decoding="async" />
+                <img
+                  src={props.controls.locateBadge(badge().code)}
+                  alt=""
+                  decoding="async"
+                  onLoad={(event) => replayGlow(event.currentTarget.parentElement)}
+                />
                 <Loading>
                   <Show when={describedBadge()?.code === badge().code}>
                     <span class={styles['note']} role="tooltip">

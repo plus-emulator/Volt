@@ -16,8 +16,79 @@
     background: var(--badge-backdrop, none);
     cursor: default;
 
+    &[data-rarity="uncommon"] {
+      --badge-glow: #b36e07;
+    }
+
+    &[data-rarity="rare"] {
+      --badge-glow: #85f97f;
+    }
+
+    &[data-rarity="epic"] {
+      --badge-glow: #66baff;
+    }
+
+    &[data-rarity="mythical"] {
+      --badge-glow: #c376d6;
+    }
+
+    &[data-rarity="legendary"] {
+      --badge-glow: #d62f24;
+    }
+
+    &[data-rarity="unique"] {
+      --badge-glow: #cc9200;
+    }
+
+    & > img,
+    &[data-rarity]::after {
+      grid-area: 1 / 1;
+    }
+
+    &[data-rarity]:not([data-rarity="common"]) {
+      & > img {
+        animation: badge-glow 500ms ease-out both;
+      }
+
+      &::after {
+        place-self: stretch;
+        background: var(--badge-glow);
+        mask: var(--badge-picture) center no-repeat;
+        animation: badge-tint 500ms ease-out both;
+        content: "";
+      }
+    }
+
     @media (width >= 48rem) and (height >= 36rem) {
       position: relative;
+    }
+  }
+
+  @keyframes badge-glow {
+    0% {
+      filter: drop-shadow(0 0 1.5px var(--badge-glow));
+    }
+
+    40% {
+      filter: drop-shadow(0 0 2px var(--badge-glow)) drop-shadow(0 0 3px var(--badge-glow));
+    }
+
+    100% {
+      filter: none;
+    }
+  }
+
+  @keyframes badge-tint {
+    0% {
+      opacity: 0.2;
+    }
+
+    40% {
+      opacity: 0.4;
+    }
+
+    100% {
+      opacity: 0;
     }
   }
 

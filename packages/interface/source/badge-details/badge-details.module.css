@@ -24,6 +24,10 @@
     background-size: var(--pixel-corners);
     color: #fff;
 
+    &[data-rarity="uncommon"] {
+      --rarity-color: #ffb74d;
+    }
+
     &[data-rarity="rare"] {
       --rarity-color: #56a152;
     }

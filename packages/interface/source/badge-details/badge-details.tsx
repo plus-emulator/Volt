@@ -1,5 +1,5 @@
 import type { Badge } from '@volt/world';
-import { createMemo } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './badge-details.module.css';
@@ -10,6 +10,8 @@ interface BadgeDetailsProps {
   readonly isWide?: boolean;
 }
 
+const UNCOUNTED_OWNERS = 1000;
+
 export const BadgeDetails = (props: BadgeDetailsProps) => {
   const readText = useWindowTexts();
   const describer = createMemo(() => props.controls.loadDescriber());
@@ -17,11 +19,13 @@ export const BadgeDetails = (props: BadgeDetailsProps) => {
   return (
     <span class={styles['details']} data-wide={props.isWide ? '' : undefined}>
       <strong>{description().title}</strong>
-      <span class={styles['text']}>{description().text}</span>
+      <Show when={description().text}>{(text) => <span class={styles['text']}>{text()}</span>}</Show>
       <b class={styles['rarity']} data-rarity={props.badge.rarity}>
         {readText('badge.rarity.badge', { rarity: readText(`badge.rarity.${props.badge.rarity}`) })}
       </b>
-      <span class={styles['owners']}>{readText('badge.owner_count', { count: props.badge.ownerCount })}</span>
+      <Show when={props.badge.ownerCount > 0 && props.badge.ownerCount < UNCOUNTED_OWNERS}>
+        <span class={styles['owners']}>{readText('badge.owner_count', { count: props.badge.ownerCount })}</span>
+      </Show>
     </span>
   );
 };
