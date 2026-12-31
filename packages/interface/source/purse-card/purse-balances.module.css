@@ -3,7 +3,7 @@
     display: grid;
     align-content: start;
     margin: 0;
-    padding: 0.125rem 0.125rem 0 0;
+    padding: 0.1875rem 0.125rem 0 0;
     list-style: none;
 
     @media (width < 60rem) or (height < 30rem) {
@@ -19,7 +19,6 @@
     align-items: center;
     justify-content: end;
     gap: 0.125rem;
-    line-height: 1.4375rem;
     text-shadow: 0 0.0625rem var(--color-etching);
 
     &[data-currency="credits"] {
@@ -36,6 +35,7 @@
     }
 
     & > img {
+      margin-block-end: 0.125rem;
       content: var(--icon);
       image-rendering: pixelated;
     }

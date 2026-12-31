@@ -131,6 +131,7 @@
     background: #217bb5;
     color: var(--color-text-on-dark);
     font-weight: normal;
+    text-indent: 0.25rem;
 
     &:hover {
       filter: brightness(1.15);
