@@ -30,6 +30,6 @@
     box-sizing: border-box;
     block-size: 0.3125rem;
     border: 0.0625rem solid #ddd;
-    background: linear-gradient(#20bf20 0 0) 0 0 / calc(100% * var(--share)) 100% no-repeat #ddd;
+    background: linear-gradient(#20bf20 0 0) 0 0 / round(down, 100% * var(--share), 1px) 100% no-repeat #000;
   }
 }

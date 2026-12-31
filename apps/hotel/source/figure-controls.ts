@@ -22,10 +22,9 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
     const art = new RoomArt(artSources);
     return {
       loadGarmentImage: art.loadGarmentImage,
-      loadTurnedFigure: art.loadTurnedFigure,
       loadFigureImage: art.loadFigureImage,
-      loadEffectWearer: async (figure, direction, effectNumber) =>
-        (await import('./load-effect-wearer.ts')).loadEffectWearer(art, { figure, direction, effectNumber }),
+      openPreview: async (stage, zoom) =>
+        (await import('./figure-preview.ts')).openFigurePreview(stage, zoom, new RoomArt(artSources)),
       releaseOldArt: () => art.leaveRoom(),
     };
   },

@@ -1,6 +1,6 @@
 import type { DragonPreview } from '@volt/interface';
-import { type Point, projectPosition } from '@volt/scene';
-import { type Position, Room } from '@volt/world';
+import { Room } from '@volt/world';
+import { findStagePosition } from './find-stage-position.ts';
 import { poseAvatar } from './pose-avatar.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
@@ -27,17 +27,10 @@ const SECONDS_PER_ROUND = 24;
 const MILLISECONDS_PER_SECOND = 1000;
 const ZOOM = 2;
 const FOOT_SHARE = 0.24;
-const TILE_STEP = projectPosition({ x: 1, y: 0, z: 0 });
 
 const findPosture = ({ delay }: Dragon, seconds: number): string => {
   const second = (seconds + SECONDS_PER_ROUND - delay) % SECONDS_PER_ROUND;
   return ACTS.find(({ endsAt, startsAt }) => second >= startsAt && second < endsAt)?.posture ?? STILL_POSTURE;
-};
-
-const findPosition = ({ x, y }: Point): Position => {
-  const across = x / TILE_STEP.x;
-  const down = y / TILE_STEP.y;
-  return { x: (down + across) / 2, y: (down - across) / 2, z: 0 };
 };
 
 const locateFoot = ({ offsetHeight, offsetLeft, offsetTop, offsetWidth }: HTMLElement, stage: HTMLElement) => ({
@@ -66,7 +59,7 @@ export const openDragonPreview = async (
   roomCanvas.attachTo(stage);
   const placer = new ResizeObserver(() => {
     for (const [index, element] of packages.entries()) {
-      const position = findPosition(roomCanvas.locatePointer(locateFoot(element, stage)));
+      const position = findStagePosition(roomCanvas, locateFoot(element, stage));
       room.changeAvatar(DRAGONS[index]?.roomIndex ?? 0, { position });
     }
   });

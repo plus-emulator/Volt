@@ -34,7 +34,7 @@ export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
 export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export { createStaffWindows } from './staff-controls.ts';
 export type { EffectControls } from './effect-controls.ts';
-export type { FigureControls } from './figure-controls.ts';
+export type { FigureControls, FigurePreview } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
 export { CLUB_PAGE_LINK } from './club-controls.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';

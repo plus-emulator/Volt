@@ -17,6 +17,7 @@ interface GarmentBrowserProps {
   readonly tailor: Tailor;
   readonly chosen: ChosenFigure;
   readonly onChoose: (figure: ChosenFigure) => void;
+  readonly onLocked: () => void;
 }
 
 export const GarmentBrowser = (props: GarmentBrowserProps) => {
@@ -40,7 +41,7 @@ export const GarmentBrowser = (props: GarmentBrowserProps) => {
               canWear={props.tailor.canWear(garment())}
               isSelected={(props.chosen.garmentIds.get(props.type) ?? NO_GARMENT.id) === garment().id}
               loadGarmentImage={props.painter.loadGarmentImage}
-              onSelect={() => props.onChoose(tryOn(garment()))}
+              onSelect={() => (props.tailor.canWear(garment()) ? props.onChoose(tryOn(garment())) : props.onLocked())}
             />
           )}
         </VirtualGrid>
@@ -50,7 +51,9 @@ export const GarmentBrowser = (props: GarmentBrowserProps) => {
         tailor={props.tailor}
         chosen={props.chosen}
         onChoose={(color, position) =>
-          props.onChoose(props.tailor.chooseColor(props.chosen, props.type, { position, colorId: color.id }))
+          props.tailor.canWear(color)
+            ? props.onChoose(props.tailor.chooseColor(props.chosen, props.type, { position, colorId: color.id }))
+            : props.onLocked()
         }
       />
     </>

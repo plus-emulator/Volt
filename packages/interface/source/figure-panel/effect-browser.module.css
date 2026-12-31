@@ -89,7 +89,9 @@
   .time {
     box-sizing: border-box;
     block-size: 1.125rem;
-    background: linear-gradient(#20bf20 0 0) 0 0.0625rem / calc(100% * var(--share)) 1rem no-repeat;
+    background:
+      linear-gradient(#20bf20 0 0) 0.0625rem 0.0625rem / round(down, 100% * var(--share), 1px) 1rem no-repeat,
+      linear-gradient(#000 0 0) 0.0625rem 0.0625rem / 100% 1rem no-repeat;
     line-height: 1.125rem;
   }
 

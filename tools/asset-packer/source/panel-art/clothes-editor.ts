@@ -22,6 +22,7 @@ export const CLOTHES_EDITOR_ART: PanelArt = {
     { name: 'swatch-frame', sheet: 'avatar_editor_editor_clr_13x21_1' },
     { name: 'swatch-frame-chosen', sheet: 'avatar_editor_editor_clr_13x21_3' },
     { name: 'garment-none', sheet: 'avatar_editor_generic_remove_selection' },
+    { name: 'garment-missing', sheet: 'avatar_editor_avatar_editor_download_icon' },
     { name: 'club-small', sheet: 'icons_hc_icon_small' },
     { name: 'garment-sold', sheet: 'icons_wearable' },
     { name: 'figure-turn', sheet: 'avatar_editor_rotate_avatar_button' },

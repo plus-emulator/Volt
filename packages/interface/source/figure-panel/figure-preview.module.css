@@ -1,22 +1,15 @@
 @layer components {
   .preview {
-    --floor: 11.4375rem;
-    --middle: 50%;
-    --zoom: 2px;
-
     position: relative;
     inline-size: 7.8125rem;
   }
 
   .figure {
     position: relative;
-    block-size: 13.125rem;
-    background: radial-gradient(
-      2.125rem 1.0625rem at 50% var(--floor),
-      color-mix(in srgb, var(--color-field-border) 20%, transparent) 97%,
-      transparent
-    );
-    clip-path: inset(-2.1875rem 0 0);
+    block-size: 15.3125rem;
+    margin-block-start: -2.1875rem;
+    overflow: clip;
+    pointer-events: none;
   }
 
   .turn {
@@ -40,13 +33,9 @@
   }
 
   @media (width < 40rem) {
-    .preview {
-      --floor: 7.5rem;
-      --zoom: 1px;
-    }
-
     .figure {
-      block-size: 9rem;
+      block-size: 9.1875rem;
+      margin-block-start: 0;
     }
 
     .turn {

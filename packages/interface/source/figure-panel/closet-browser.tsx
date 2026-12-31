@@ -1,5 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { useWindowTexts, useWording, type Wording } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
@@ -106,6 +107,7 @@ const GarmentCloset = (props: GarmentClosetProps) => (
           tailor={props.tailor}
           chosen={props.chosen}
           onChoose={props.onChoose}
+          onLocked={() => props.controls.links?.follow(CLUB_CENTER_LINK)}
           type={type}
         />
       )}

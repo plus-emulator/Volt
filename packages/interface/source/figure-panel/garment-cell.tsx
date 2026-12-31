@@ -17,10 +17,12 @@ interface GarmentCellProps extends GarmentImageProps {
   readonly onSelect: () => void;
 }
 
+const MissingImage = () => <ArtIcon name="garment-missing" title="" />;
+
 const GarmentImage = (props: GarmentImageProps) => {
   const image = createMemo(() => props.loadGarmentImage(props.description));
   return (
-    <Show when={image()} keyed>
+    <Show when={image()} keyed fallback={<MissingImage />}>
       {(shown) => <canvas ref={(canvas) => paintCanvas(canvas, shown)} class={styles['image']} />}
     </Show>
   );
@@ -45,7 +47,7 @@ export const GarmentCell = (props: GarmentCellProps) => {
       onClick={() => props.onSelect()}
     >
       <Show when={props.description} fallback={<ArtIcon name="garment-none" title="None" />}>
-        <Loading>
+        <Loading fallback={<MissingImage />}>
           <GarmentImage description={props.description} loadGarmentImage={props.loadGarmentImage} />
         </Loading>
       </Show>

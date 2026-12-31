@@ -5,7 +5,6 @@ export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figu
 export { type HabbiconArt, readHabbicons } from './avatar/habbicon-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { readPetFigure } from './avatar/pet-figure.ts';
-export { drawEffectWearer } from './avatar/draw-effect-wearer.ts';
 export { BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
 export {
   chooseDirection,

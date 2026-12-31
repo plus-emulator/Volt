@@ -3,15 +3,21 @@ import type { EffectControls } from './effect-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 import type { Painters } from './painters.ts';
 
+interface PreviewedFigure {
+  readonly figure: string;
+  readonly effectNumber: number;
+  readonly direction: number;
+}
+
+export interface FigurePreview {
+  readonly show: (previewed: PreviewedFigure) => void;
+  readonly close: () => void;
+}
+
 export interface FigurePainter {
   readonly loadGarmentImage: (garment: string) => Promise<ImageData | undefined>;
-  readonly loadTurnedFigure: Painters['loadTurnedFigure'];
   readonly loadFigureImage: Painters['loadFigureImage'];
-  readonly loadEffectWearer: (
-    figure: string,
-    direction: number,
-    effectNumber: number,
-  ) => ReturnType<Painters['loadTurnedFigure']>;
+  readonly openPreview: (stage: HTMLElement, zoom: number) => Promise<FigurePreview>;
   readonly releaseOldArt: () => void;
 }
 
