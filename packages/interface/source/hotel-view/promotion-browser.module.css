@@ -36,6 +36,16 @@
     }
   }
 
+  .shown {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.5s linear;
+    }
+
+    &[data-is-leaving] {
+      opacity: 0;
+    }
+  }
+
   .choices {
     position: absolute;
     inset-block-start: 1.4375rem;
@@ -67,7 +77,7 @@
       content: "";
     }
 
-    &[aria-pressed="true"]::before {
+    &:is(:hover, [aria-pressed="true"])::before {
       background-image: var(--icon-promotion-dot-shown);
     }
 

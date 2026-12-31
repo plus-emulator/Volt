@@ -1,6 +1,8 @@
 import type { HotelPromotion } from '@volt/world';
-import { createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show } from 'solid-js';
+import { createTimedHold } from '../create-timed-hold.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
+import { isPageStill } from '../is-page-still.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PromotionArticle } from './promotion-article.tsx';
@@ -11,20 +13,33 @@ interface PromotionBrowserProps {
   readonly controls: HotelNewsControls;
 }
 
+const FADE_MILLISECONDS = 500;
+const MOST_PROMOTIONS = 10;
+
+const holdEarlier = (
+  shown: HotelPromotion | undefined,
+  latest: HotelPromotion | undefined,
+): HotelPromotion | undefined => (shown?.id === latest?.id || isPageStill() ? undefined : shown);
+
 export const PromotionBrowser = (props: PromotionBrowserProps) => {
   loadPanelArt('hotel-view');
   const readText = useWindowTexts();
   const [chosenId, choose] = createSignal<number>();
-  const shown = () => props.promotions.find(({ id }) => id === chosenId()) ?? props.promotions[0];
+  const chosen = createMemo(() => props.promotions.find(({ id }) => id === chosenId()) ?? props.promotions[0]);
+  const { isHeld: isLeaving, shown } = createTimedHold(chosen, holdEarlier, () => FADE_MILLISECONDS);
   return (
     <section class={styles['browser']} aria-label={readText('landing.view.promo.article.header')}>
       <h2 class={styles['heading']}>{readText('landing.view.promo.article.header')}</h2>
       <Show when={shown()}>
-        {(promotion) => <PromotionArticle promotion={promotion()} controls={props.controls} />}
+        {(promotion) => (
+          <div class={styles['shown']} data-is-leaving={isLeaving() ? '' : undefined}>
+            <PromotionArticle promotion={promotion()} controls={props.controls} />
+          </div>
+        )}
       </Show>
       <Show when={props.promotions.length > 1}>
         <div class={styles['choices']}>
-          <For each={props.promotions}>
+          <For each={props.promotions.slice(0, MOST_PROMOTIONS)}>
             {({ id, title }) => (
               <button
                 class={styles['choice']}

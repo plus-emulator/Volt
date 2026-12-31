@@ -1,5 +1,5 @@
-import { createEffect, createMemo } from 'solid-js';
-import { createHeldValue } from '../create-held-value.ts';
+import { createMemo } from 'solid-js';
+import { createTimedHold } from '../create-timed-hold.ts';
 import { isPageStill } from '../is-page-still.ts';
 import { createBarMotion } from './create-bar-motion.ts';
 import styles from './track-bar.module.css';
@@ -17,18 +17,12 @@ export const TrackBar = (props: TrackBarProps) => {
     stage: props.level,
     share: props.goal <= 0 ? 1 : Math.min(1, Math.max(0, props.progress / props.goal)),
   }));
-  const { isHeld, release, shown } = createHeldValue(place, (before, after) =>
-    before.stage !== after.stage && !isPageStill() ? { ...before, share: 1 } : undefined,
+  const { shown } = createTimedHold(
+    place,
+    (before, after) => (before.stage !== after.stage && !isPageStill() ? { ...before, share: 1 } : undefined),
+    () => motion().milliseconds + COLOR_MILLISECONDS,
   );
   const motion = createBarMotion(shown);
-  createEffect(
-    () => (isHeld() ? motion().milliseconds + COLOR_MILLISECONDS : undefined),
-    (wait) => {
-      if (wait === undefined) return undefined;
-      const timer = setTimeout(release, wait);
-      return () => clearTimeout(timer);
-    },
-  );
   return (
     <span class={styles['bar']}>
       <span

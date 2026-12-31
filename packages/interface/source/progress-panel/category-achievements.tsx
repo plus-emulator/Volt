@@ -1,7 +1,7 @@
 import { type Achievement, findReachedBadge, type NewThingId } from '@volt/world';
-import { createEffect, createMemo, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { MissingPictures } from '../achievement-category/category-picture.tsx';
-import { createHeldValue } from '../create-held-value.ts';
+import { createTimedHold } from '../create-timed-hold.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { AchievementDetails } from './achievement-details.tsx';
 import { AchievementGrid } from './achievement-grid.tsx';
@@ -29,16 +29,11 @@ export const CategoryAchievements = (props: CategoryAchievementsProps) => {
     const { achievements } = props.group;
     return achievements.find(({ id }) => id === chosenId()) ?? achievements[0];
   });
-  const { isHeld, release, shown: chosen } = createHeldValue(latest, holdFullLevel);
+  const { isHeld, shown: chosen } = createTimedHold(latest, holdFullLevel, () => FULL_LEVEL_MILLISECONDS);
   const group = createMemo(() => {
     const shown = chosen();
     if (!(shown && isHeld())) return props.group;
     return { ...props.group, achievements: props.group.achievements.map((one) => (one.id === shown.id ? shown : one)) };
-  });
-  createEffect(isHeld, (hasFullLevel) => {
-    if (!hasFullLevel) return undefined;
-    const timer = setTimeout(release, FULL_LEVEL_MILLISECONDS);
-    return () => clearTimeout(timer);
   });
   const describe = (achievement: Achievement) => describeBadge()(findReachedBadge(achievement));
   return (

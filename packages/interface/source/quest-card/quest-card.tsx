@@ -1,6 +1,6 @@
 import type { Quest } from '@volt/world';
-import { createEffect, createMemo, createSignal, lazy, Show } from 'solid-js';
-import { createHeldValue } from '../create-held-value.ts';
+import { createMemo, createSignal, lazy, Show } from 'solid-js';
+import { createTimedHold } from '../create-timed-hold.ts';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
@@ -20,20 +20,12 @@ const LEAVE_MILLISECONDS = 184;
 
 export const QuestCard = (props: QuestCardProps) => {
   const { loadQuestDescriber, locateImage, progress } = props.controls;
-  const {
-    isHeld: isLeaving,
-    release,
-    shown: active,
-  } = createHeldValue(
+  const { isHeld: isLeaving, shown: active } = createTimedHold(
     followSource(progress, ({ activeQuest }) => activeQuest),
     (shown, latest) =>
       shown && !(latest ?? progress.finishedQuest) ? { ...shown, id: NO_QUEST, progress: 0 } : undefined,
+    () => LEAVE_MILLISECONDS,
   );
-  createEffect(isLeaving, (hasLeft) => {
-    if (!hasLeft) return undefined;
-    const timer = setTimeout(release, LEAVE_MILLISECONDS);
-    return () => clearTimeout(timer);
-  });
   const [detailedId, setDetailedId] = createSignal<number | undefined>((previous) =>
     previous === active()?.id ? previous : undefined,
   );
