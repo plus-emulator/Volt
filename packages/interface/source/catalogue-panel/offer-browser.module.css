@@ -1,9 +1,11 @@
 @layer components {
   .browser {
+    --browser-gap: 0.3125rem;
+
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.3125rem;
+    gap: var(--browser-gap);
     min-inline-size: 0;
     min-block-size: 0;
   }
@@ -117,9 +119,10 @@
   }
 
   .browser[data-grouped] {
+    --browser-gap: 0.1875rem;
+
     display: grid;
     grid-template-rows: minmax(0, 15rem) 4.5rem 5.6875rem minmax(min-content, 1fr);
-    gap: 0.1875rem;
 
     & > .offers,
     & > .colors {

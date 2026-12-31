@@ -4,6 +4,7 @@
     grid-template-columns: 4.0625rem 7.1875rem 5.25rem minmax(0, 1fr);
     align-items: center;
     min-block-size: 1.5625rem;
+    margin-block-end: calc(-1 * var(--browser-gap));
 
     & > input {
       inline-size: 1.875rem;
