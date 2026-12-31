@@ -68,7 +68,5 @@ export const PEOPLE_ART: PanelArt = {
     { name: 'conversation-invitation', sheet: 'messenger_notification_icon' },
     { name: 'conversation-habbicons', sheet: 'habbicons_habbicons_dm' },
     { name: 'habbicon-search-end', sheet: 'common_promo_arrow_close' },
-    { name: 'group-list-owned', sheet: 'newnavigator_icon_group_owner' },
-    { name: 'group-list-administered', sheet: 'newnavigator_icon_group_admin' },
   ],
 };

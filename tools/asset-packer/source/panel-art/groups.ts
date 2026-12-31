@@ -54,6 +54,8 @@ export const GROUPS_ART: PanelArt = {
     ...FORM_PARTS,
   ],
   icons: [
+    { name: 'group-list-owned', sheet: 'newnavigator_icon_group_owner' },
+    { name: 'group-list-administered', sheet: 'newnavigator_icon_group_admin' },
     { name: 'group-list-popular', sheet: 'group_groups_trending_icon' },
     { name: 'group-list-newest', sheet: 'group_groups_new_icon' },
     { name: 'group-list-joined', sheet: 'group_groups_small_icon' },
