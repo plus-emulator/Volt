@@ -1,5 +1,5 @@
 import type { SavedFigure } from '@volt/world';
-import { createSignal, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './wear-button.module.css';
@@ -24,6 +24,12 @@ export const WearButton = (props: WearButtonProps) => {
   const isWorn = (): boolean => isSameFigure(props.worn, props.chosen);
   let pause: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(pause));
+  createEffect(
+    () => props.chosen,
+    () => {
+      setIsRefused(false);
+    },
+  );
 
   const wear = (): void => {
     if (props.hasClubParts) {
@@ -36,7 +42,7 @@ export const WearButton = (props: WearButtonProps) => {
     setIsPausing(true);
     pause = setTimeout(() => {
       setIsPausing(false);
-      setIsRefused(!isSameFigure(props.worn, sentFigure));
+      setIsRefused(isSameFigure(props.chosen, sentFigure) && !isWorn());
     }, PAUSE_MILLISECONDS);
   };
 
