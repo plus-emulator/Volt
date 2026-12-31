@@ -100,10 +100,10 @@ export const openProductPreview = (
 ): ProductPreview => {
   const room = new Room();
   const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), { onShift: () => framing.frameShown() });
-  const framing = new ProductFraming(room, roomCanvas, SHOWN_ID);
+  const spot = { room, position: CENTER, roomIndex: SHOWN_ID };
+  const framing = new ProductFraming(spot, roomCanvas);
+  const player = new StagedPlayer(spot);
   let shownProduct: StagedProduct | undefined;
-
-  const player = new StagedPlayer({ room, position: CENTER, roomIndex: SHOWN_ID });
 
   const showWallProduct = async (product: StagedProduct): Promise<void> => {
     const names = await artSources.names;

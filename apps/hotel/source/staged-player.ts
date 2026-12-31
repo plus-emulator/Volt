@@ -7,6 +7,7 @@ const STAGED_HEAD_ROTATION = 3;
 const SEAT_HEIGHT = 0.55;
 const BED_HEIGHT = 0.8;
 const LAYING_TURN = 2;
+const LAYING_STEPS_BACK = 1;
 const WAVE = { name: 'wave', signNumber: undefined } as const;
 
 const POSES = [
@@ -30,11 +31,14 @@ const turnPosed = ({ posture }: Avatar, rotation: number, step: TurnStep): numbe
   return (rotation + (posture === 'sit' ? 2 * step : step) + ROTATION_COUNT) % ROTATION_COUNT;
 };
 
-interface StageSpot {
+export interface StageSpot {
   readonly room: Room;
   readonly position: Avatar['position'];
   readonly roomIndex: number;
 }
+
+const placePose = ({ posture }: Pose, spot: Avatar['position']): Avatar['position'] =>
+  posture === 'lay' ? { ...spot, x: spot.x - LAYING_STEPS_BACK, y: spot.y - LAYING_STEPS_BACK } : spot;
 
 export class StagedPlayer {
   readonly #spot: StageSpot;
@@ -78,10 +82,11 @@ export class StagedPlayer {
       canPose(pose, rotation),
     );
     if (!next) return;
-    const [position, { danceNumber, posture, postureHeight, ...pose }] = next;
-    const { room, roomIndex } = this.#spot;
-    this.#pose = position;
-    this.#change({ danceNumber, posture, postureHeight });
+    const [poseNumber, pose] = next;
+    const { danceNumber, posture, postureHeight } = pose;
+    const { position, room, roomIndex } = this.#spot;
+    this.#pose = poseNumber;
+    this.#change({ danceNumber, posture, postureHeight, position: placePose(pose, position) });
     if ('isWaving' in pose) room.perform({ kind: 'expression', roomIndex, expression: WAVE });
   }
 

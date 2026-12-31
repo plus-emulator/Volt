@@ -1,6 +1,7 @@
 import { type Point, projectPosition } from '@volt/scene';
-import type { FurnitureReference, Position, Room } from '@volt/world';
+import type { FurnitureReference, Position } from '@volt/world';
 import type { RoomCanvas } from './room-canvas.ts';
+import type { StageSpot } from './staged-player.ts';
 
 interface ProductBounds {
   readonly left: number;
@@ -75,15 +76,13 @@ const frameProduct = (canvas: RoomCanvas, roomCenter: Point, bounds: ProductBoun
 const measureCanvas = ({ element, zoom }: RoomCanvas): string => `${element.width * zoom}x${element.height * zoom}`;
 
 export class ProductFraming {
-  readonly #room: Room;
-  readonly #shownId: number;
+  readonly #spot: StageSpot;
   readonly #canvas: RoomCanvas;
   #framed: { readonly bounds: ProductBounds; readonly size: string } | undefined;
 
-  constructor(room: Room, canvas: RoomCanvas, shownId: number) {
-    this.#room = room;
+  constructor(spot: StageSpot, canvas: RoomCanvas) {
+    this.#spot = spot;
     this.#canvas = canvas;
-    this.#shownId = shownId;
   }
 
   reset(): void {
@@ -100,17 +99,17 @@ export class ProductFraming {
 
   #frame(bounds: ProductBounds | undefined): void {
     if (!bounds) return;
-    const { length, width } = this.#room.floorPlan;
+    const { length, width } = this.#spot.room.floorPlan;
     frameProduct(this.#canvas, projectPosition({ x: width / 2, y: length / 2, z: 0 }), bounds);
     this.#framed = { bounds, size: measureCanvas(this.#canvas) };
   }
 
   #findBounds(): ProductBounds | undefined {
     const { scene } = this.#canvas;
-    const avatarPoint = scene.findAvatarPoint(this.#shownId);
-    if (avatarPoint) return boundAvatar(avatarPoint);
-    const kind = this.#room.floorFurniture.has(this.#shownId) ? 'floor' : 'wall';
-    const reference: FurnitureReference = { id: this.#shownId, kind };
+    const { position, room, roomIndex } = this.#spot;
+    if (scene.findAvatarPoint(roomIndex)) return boundAvatar(projectPosition(position));
+    const kind = room.floorFurniture.has(roomIndex) ? 'floor' : 'wall';
+    const reference: FurnitureReference = { id: roomIndex, kind };
     const base = scene.findFurniturePoint(reference);
     const top = scene.findFurnitureTop(reference);
     return base && top && boundFurniture(base, top);
