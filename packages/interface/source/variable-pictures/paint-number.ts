@@ -1,5 +1,5 @@
 import type { ShownPicture } from '@volt/world';
-import { type Blending, drawBlended, type Layer, paintLayer, tintLayer } from './layers.ts';
+import { type Blending, drawBlended, type Layer } from './layers.ts';
 import { findPictureColor, TEAM_COLOR } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 
@@ -51,9 +51,9 @@ const findFreezeRow = ({ amount, shown }: PictureToPaint): number => {
   return (shown.picture.color === TEAM_COLOR ? FREEZE_WHITE : FREEZE_GREEN) * FREEZE_ROW_HEIGHT;
 };
 
-const paintSheet = (numbers: Layer, { amount, art, shown }: PictureToPaint): HTMLCanvasElement =>
-  paintLayer(numbers, (context) => {
-    context.drawImage(tintLayer(numbers, findPictureColor(shown, amount)), 0, 0);
+const paintSheet = (numbers: Layer, { amount, art, shelf, shown }: PictureToPaint): Layer =>
+  shelf.repaint('sheet', numbers, (context) => {
+    context.drawImage(shelf.tint('numbers', numbers, findPictureColor(shown, amount)), 0, 0);
     for (const [name, blending] of findDesign(shown).layers) {
       const layer = art.get(`number_${nameDesign(shown)}_${name}`);
       if (layer) drawBlended(context, blending, () => context.drawImage(layer, 0, 0));
@@ -73,13 +73,13 @@ const placeDigits = (text: string, { digitWidth, gap, oneWidth }: NumberDesign) 
 };
 
 export const paintNumber = (toPaint: PictureToPaint): PaintedContent => {
-  const { art, shown } = toPaint;
+  const { art, shelf, shown } = toPaint;
   const design = findDesign(shown);
   const numbers = art.get(`number_${nameDesign(shown)}_numbers`);
   const digits = placeDigits(String(shown.value), design);
   const last = digits.at(-1);
   const size = { width: last ? last.x + last.width : 0, height: design.height };
-  const layer = paintLayer(size, (context) => {
+  const layer = shelf.repaint('number', size, (context) => {
     if (!numbers) return;
     const sheet = design === FREEZE ? numbers : paintSheet(numbers, toPaint);
     const top = design === FREEZE ? findFreezeRow(toPaint) : 0;

@@ -1,6 +1,7 @@
 import type { ShownPicture } from '@volt/world';
 import { LARGE } from './bar-design.ts';
-import { drawBlended, type Layer, paintLayer, tintLayer } from './layers.ts';
+import type { LayerShelf } from './layer-shelf.ts';
+import { drawBlended, type Layer } from './layers.ts';
 import { findPictureColor, isMetallic } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 import { readRange } from './picture-range.ts';
@@ -10,6 +11,7 @@ const COLUMN_GAP = 1;
 const ROW_GAP = 3;
 const HEART_INSET = 2;
 const FILL_EDGE = '#cccccc';
+const NOTHING = { width: 0, height: 0 };
 
 const countInRow = ({ picture }: ShownPicture): number => (picture.size === LARGE ? 5 : 3);
 
@@ -38,16 +40,22 @@ const shadeHeart = (context: CanvasRenderingContext2D, { art, shown }: PictureTo
   }
 };
 
-const paintSmallHeart = (background: Layer, toPaint: PictureToPaint): HTMLCanvasElement =>
-  paintLayer(background, (context) => {
-    context.drawImage(tintLayer(background, findPictureColor(toPaint.shown, toPaint.amount)), 0, 0);
-    shadeHeart(context, toPaint, 'stacked_health_points');
+const paintSmallHeart = (background: Layer, toPaint: PictureToPaint): Layer => {
+  const { amount, shelf, shown } = toPaint;
+  const color = findPictureColor(shown, amount);
+  return shelf.keep('small heart', color, {
+    size: background,
+    paint: (context) => {
+      context.drawImage(shelf.tint('background', background, color), 0, 0);
+      shadeHeart(context, toPaint, 'stacked_health_points');
+    },
   });
+};
 
 export const paintHearts = (toPaint: PictureToPaint): PaintedContent => {
-  const { amount, art, shown } = toPaint;
+  const { amount, art, shelf, shown } = toPaint;
   const background = art.get('stacked_health_points_background');
-  if (!background) return { layer: paintLayer({ width: 0, height: 0 }, () => undefined) };
+  if (!background) return { layer: shelf.repaint('hearts', NOTHING, () => undefined) };
   const heart = paintSmallHeart(background, toPaint);
   const count = Math.ceil(amount.level);
   const inRow = countInRow(shown);
@@ -57,7 +65,7 @@ export const paintHearts = (toPaint: PictureToPaint): PaintedContent => {
     width: columns * (heart.width + COLUMN_GAP) - COLUMN_GAP,
     height: rows * (heart.height + ROW_GAP) - ROW_GAP,
   };
-  const layer = paintLayer(size, (context) => {
+  const layer = shelf.repaint('hearts', size, (context) => {
     for (let position = 0; position < count; position += 1) {
       const row = rows - 1 - Math.floor(position / inRow);
       context.globalAlpha = Math.min(1, amount.level - position);
@@ -67,39 +75,42 @@ export const paintHearts = (toPaint: PictureToPaint): PaintedContent => {
   return { layer };
 };
 
-const paintEdge = (mask: Layer): HTMLCanvasElement =>
-  paintLayer(mask, (context) => {
-    context.drawImage(mask, 0, 0);
-    for (const [blending, color] of [
-      ['difference', '#ffffff'],
-      ['lighter', FILL_EDGE],
-    ] as const) {
-      drawBlended(context, blending, () => {
-        context.fillStyle = color;
-        context.fillRect(0, 0, mask.width, mask.height);
-      });
-    }
+const paintEdge = (mask: Layer, shelf: LayerShelf): Layer =>
+  shelf.keep('edge', FILL_EDGE, {
+    size: mask,
+    paint: (context) => {
+      context.drawImage(mask, 0, 0);
+      for (const [blending, color] of [
+        ['difference', '#ffffff'],
+        ['lighter', FILL_EDGE],
+      ] as const) {
+        drawBlended(context, blending, () => {
+          context.fillStyle = color;
+          context.fillRect(0, 0, mask.width, mask.height);
+        });
+      }
+    },
   });
 
 export const paintHeart = (toPaint: PictureToPaint): PaintedContent => {
-  const { amount, art, shown } = toPaint;
+  const { amount, art, shelf, shown } = toPaint;
   const background = art.get('masked_heart_fill_background');
   const bar = art.get('masked_heart_fill_bar');
   const mask = art.get('masked_heart_fill_mask');
-  if (!(background && bar && mask)) return { layer: paintLayer({ width: 0, height: 0 }, () => undefined) };
+  if (!(background && bar && mask)) return { layer: shelf.repaint('heart', NOTHING, () => undefined) };
   const filledWidth = Math.trunc((background.width - 2 * HEART_INSET) * amount.filled);
   const end = HEART_INSET + filledWidth;
-  const fill = paintLayer({ width: end, height: background.height }, (context) => {
-    context.drawImage(tintLayer(bar, findPictureColor(shown, amount)), 0, 0);
+  const fill = shelf.repaint('fill', { width: end, height: background.height }, (context) => {
+    context.drawImage(shelf.tint('bar', bar, findPictureColor(shown, amount)), 0, 0);
     const height = background.height - 2 * HEART_INSET;
     drawBlended(context, 'multiply', () =>
-      context.drawImage(paintEdge(mask), end - 1, HEART_INSET, 1, height, end - 1, HEART_INSET, 1, height),
+      context.drawImage(paintEdge(mask, shelf), end - 1, HEART_INSET, 1, height, end - 1, HEART_INSET, 1, height),
     );
     drawBlended(context, 'destination-in', () => context.drawImage(bar, 0, 0));
     shadeHeart(context, toPaint, 'masked_heart_fill');
     context.clearRect(0, 0, HEART_INSET, background.height);
   });
-  const layer = paintLayer(background, (context) => {
+  const layer = shelf.repaint('heart', background, (context) => {
     context.drawImage(background, 0, 0);
     if (filledWidth > 0) context.drawImage(fill, 0, 0);
   });

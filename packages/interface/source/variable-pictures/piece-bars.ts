@@ -8,7 +8,7 @@ import {
   shadeWith,
   SMALL,
 } from './bar-design.ts';
-import { drawBlended, paintLayer, tintLayer } from './layers.ts';
+import { drawBlended } from './layers.ts';
 
 const PIECES = new Map([
   [EXTRA_SMALL, 3],
@@ -65,8 +65,8 @@ export const ARROWS: BarDesign = {
   paintFill: (context, bar) => {
     const chunk = bar.find('chunk');
     if (!chunk) return;
-    const arrow = paintLayer(chunk, (piece) => {
-      piece.drawImage(tintLayer(chunk, bar.color), 0, 0);
+    const arrow = bar.shelf.repaint('arrow', chunk, (piece) => {
+      piece.drawImage(bar.shelf.tint('chunk', chunk, bar.color), 0, 0);
       const metallic = bar.find('metallic');
       if (metallic) drawBlended(piece, 'lighter', () => piece.drawImage(metallic, 0, 0));
       shadeArrow(piece, { ...bar, width: ARROW_SHADE_WIDTH });

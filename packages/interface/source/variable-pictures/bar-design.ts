@@ -1,3 +1,4 @@
+import type { LayerShelf } from './layer-shelf.ts';
 import { type Blending, drawBlended, drawStrip, type Layer, type Strip } from './layers.ts';
 
 type Context = CanvasRenderingContext2D;
@@ -7,6 +8,7 @@ export interface BarPaint {
   readonly isMetallic: boolean;
   readonly width: number;
   readonly height: number;
+  readonly shelf: LayerShelf;
   readonly find: (layer: string) => Layer | undefined;
 }
 

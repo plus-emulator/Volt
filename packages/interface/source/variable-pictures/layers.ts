@@ -11,23 +11,22 @@ export interface Strip {
   readonly isTiled?: boolean;
 }
 
-interface LayerSize {
+export interface LayerSize {
   readonly width: number;
   readonly height: number;
 }
 
 export const paintLayer = (
+  canvas: HTMLCanvasElement,
   { height, width }: LayerSize,
   paint: (context: CanvasRenderingContext2D) => void,
-  canvas = document.createElement('canvas'),
-): HTMLCanvasElement => {
+): void => {
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  if (!context) return canvas;
+  if (!context) return;
   context.imageSmoothingEnabled = false;
   paint(context);
-  return canvas;
 };
 
 export const drawBlended = (context: CanvasRenderingContext2D, blending: Blending, draw: () => void): void => {
@@ -55,8 +54,9 @@ export const drawStrip = (context: CanvasRenderingContext2D, layer: Layer | unde
 const CHANNELS = 4;
 const BRIGHTEST = 255;
 
-export const tintLayer = (layer: Layer, color: string): HTMLCanvasElement =>
-  paintLayer(layer, (context) => {
+export const tintWith =
+  (layer: Layer, color: string) =>
+  (context: CanvasRenderingContext2D): void => {
     context.fillStyle = color;
     context.fillRect(0, 0, 1, 1);
     const [red = 0, green = 0, blue = 0] = context.getImageData(0, 0, 1, 1).data;
@@ -66,4 +66,4 @@ export const tintLayer = (layer: Layer, color: string): HTMLCanvasElement =>
     const image = context.getImageData(0, 0, layer.width, layer.height);
     image.data.set(image.data.map((value, position) => (value * (tint[position % CHANNELS] ?? 0)) / BRIGHTEST));
     context.putImageData(image, 0, 0);
-  });
+  };

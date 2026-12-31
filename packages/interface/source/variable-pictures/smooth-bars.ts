@@ -9,7 +9,7 @@ import {
   shadeWith,
   SMALL,
 } from './bar-design.ts';
-import { drawStrip, tintLayer } from './layers.ts';
+import { drawStrip } from './layers.ts';
 
 const LAYERS = ['background', 'fill', 'darkening', 'lighting'];
 const PROGRESS_LENGTHS = new Map([
@@ -28,7 +28,7 @@ const describeSmooth = (end: number): Pick<BarDesign, 'layers' | 'metallicLayers
     shade,
     paintFill: (context, bar) => {
       const fill = bar.find('fill');
-      drawStrip(context, fill && tintLayer(fill, bar.color), { ...ends, x: 0, y: 0, width: bar.width });
+      drawStrip(context, fill && bar.shelf.tint('fill', fill, bar.color), { ...ends, x: 0, y: 0, width: bar.width });
       drawAcross(context, bar, ['metallic', 'lighter', ends]);
       shade(context, bar);
     },

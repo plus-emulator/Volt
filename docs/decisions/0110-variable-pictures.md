@@ -6,6 +6,8 @@ The official client builds each picture of a variable from small layers: a backg
 
 The client paints each picture on its own small canvas in the same order. It repaints only when the value, the range or the settings of that picture change, and while a bar moves to its new value. The stripes of a striped bar move with a CSS animation, so they need no script.
 
+While a picture moves, it draws on the same canvases in every frame. It tints and shades a layer again only when the colour of the picture changes. It gives the canvases back when the value has arrived.
+
 `pnpm pack:pictures` packs every layer. A hotel must run it again. Until then, a picture whose layers are missing shows the browser's own meter.
 
 ## Known differences

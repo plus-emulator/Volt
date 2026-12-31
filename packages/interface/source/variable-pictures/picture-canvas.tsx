@@ -1,6 +1,7 @@
 import type { ShownPicture } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, untrack } from 'solid-js';
 import { approachTarget, type MovingAmount, moveAmount } from './ease-amount.ts';
+import { LayerShelf } from './layer-shelf.ts';
 import type { PictureArt } from './layers.ts';
 import { loadArt } from './load-art.ts';
 import { type PaintedSize, paintPicture, type PictureCanvases } from './paint-picture.ts';
@@ -50,15 +51,17 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
       const { motion, readTarget } = findPictureKind(drawn.picture.shape);
       const target = readTarget(drawn);
       let state = drawn.isFirst || !moving ? { value: target, speed: 0 } : approachTarget(moving, target, motion);
+      const shelf = new LayerShelf();
       let drawnAt = performance.now();
       let frame = 0;
       const draw = (now: number): void => {
         state = moveAmount(state, { milliseconds: Math.max(0, now - drawnAt), target }, motion);
         moving = state;
         drawnAt = now;
-        setStripedArea(paintPicture(canvases, { art: loaded, shown: drawn, value: state.value }));
+        setStripedArea(paintPicture(canvases, { art: loaded, shelf, shown: drawn, value: state.value }));
         props.onPaint?.(canvases.picture);
-        if (state.value !== target) frame = requestAnimationFrame(draw);
+        if (state.value === target) shelf.clear();
+        else frame = requestAnimationFrame(draw);
       };
       draw(drawnAt);
       return () => cancelAnimationFrame(frame);

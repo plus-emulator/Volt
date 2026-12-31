@@ -1,5 +1,5 @@
 import type { ShownPicture } from '@volt/world';
-import { drawBlended, drawStrip, type Layer, paintLayer, tintLayer } from './layers.ts';
+import { drawBlended, drawStrip, type Layer } from './layers.ts';
 import { findBarDesign, listBarArt, paintBar, placeStripes } from './paint-bar.ts';
 import { findPictureColor, isMetallic, type ShownAmount } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
@@ -48,12 +48,15 @@ export const listLevelArt = (shown: ShownPicture): readonly string[] => {
   ];
 };
 
-const cutBadge = (layer: Layer | undefined): Layer | undefined =>
-  layer && layer.width > BADGE_SIZE
-    ? paintLayer({ width: BADGE_SIZE, height: BADGE_SIZE }, (context) =>
-        context.drawImage(layer, -DETAILS.badgeX, -DETAILS.badgeY),
-      )
-    : layer;
+const findBadgeLayer = ({ art, shelf, shown: { picture } }: PictureToPaint, part: string): Layer | undefined => {
+  const name = `${nameArt(picture.shape)}_${nameShade(part, isMetallic(picture))}`;
+  const layer = art.get(name);
+  if (!layer || layer.width <= BADGE_SIZE) return layer;
+  return shelf.keep(part, name, {
+    size: { width: BADGE_SIZE, height: BADGE_SIZE },
+    paint: (context) => context.drawImage(layer, -DETAILS.badgeX, -DETAILS.badgeY),
+  });
+};
 
 const paintDigits = (context: CanvasRenderingContext2D, numbers: Layer | undefined, digits: string): void => {
   if (!numbers) return;
@@ -70,30 +73,29 @@ const measureBadge = ({ level }: ShownAmount): number => {
   return length === 1 ? BADGE_SIZE : 11 + length * DIGIT_WIDTH;
 };
 
-const paintBadge = (context: CanvasRenderingContext2D, { amount, art, shown }: PictureToPaint): void => {
-  const { picture } = shown;
+const paintBadge = (context: CanvasRenderingContext2D, toPaint: PictureToPaint): void => {
+  const { amount, art, shelf, shown } = toPaint;
   const strip = { x: 0, y: 0, width: measureBadge(amount), start: BADGE_END, end: BADGE_END };
-  const find = (layer: string) =>
-    cutBadge(art.get(`${nameArt(picture.shape)}_${nameShade(layer, isMetallic(picture))}`));
+  const find = (part: string) => findBadgeLayer(toPaint, part);
   const frame = find('frame');
-  if (!hasPoints(picture.shape)) drawStrip(context, find('background'), strip);
+  if (!hasPoints(shown.picture.shape)) drawStrip(context, find('background'), strip);
   drawStrip(context, frame, strip);
-  drawStrip(context, frame && tintLayer(frame, findPictureColor(shown, amount)), strip);
+  drawStrip(context, frame && shelf.tint('frame', frame, findPictureColor(shown, amount)), strip);
   paintDigits(context, art.get(NUMBERS), String(amount.level));
   drawBlended(context, 'multiply', () => drawStrip(context, find('darkening'), strip));
   drawBlended(context, 'lighter', () => drawStrip(context, find('lighting'), strip));
 };
 
-const paintLevelBar = (toPaint: PictureToPaint): HTMLCanvasElement => paintBar(findDesign(toPaint.shown), toPaint);
+const paintLevelBar = (toPaint: PictureToPaint): Layer => paintBar(findDesign(toPaint.shown), toPaint);
 
-const paintDetails = (toPaint: PictureToPaint): HTMLCanvasElement => {
-  const { art, shown } = toPaint;
+const paintDetails = (toPaint: PictureToPaint): Layer => {
+  const { art, shelf } = toPaint;
   const bar = paintLevelBar(toPaint);
   const barX = DETAILS.badgeX + measureBadge(toPaint.amount) + DETAILS.gap;
   const width = barX + bar.width + DETAILS.end;
   const start = DETAILS.badgeX + BADGE_SIZE + DETAILS.gap;
-  return paintLayer({ width, height: DETAILS.height }, (context) => {
-    const points = paintPoints(art.get(SMALL_NUMBERS), shown, bar.width);
+  return shelf.repaint('details', { width, height: DETAILS.height }, (context) => {
+    const points = paintPoints(art.get(SMALL_NUMBERS), toPaint, bar.width);
     drawStrip(context, art.get('level_details_background'), { x: 0, y: 0, width, start, end: DETAILS.end });
     context.drawImage(bar, barX, DETAILS.barY);
     if (points) context.drawImage(points, barX + Math.trunc((bar.width - points.width) / 2), DETAILS.textY);
@@ -110,7 +112,7 @@ export const paintLevel = (toPaint: PictureToPaint): PaintedContent => {
   const y = Math.trunc((height - bar.height) / 2);
   const stripes = placeStripes(findDesign(toPaint.shown), toPaint);
   return {
-    layer: paintLayer({ width: x + bar.width, height }, (context) => {
+    layer: toPaint.shelf.repaint('level', { width: x + bar.width, height }, (context) => {
       context.drawImage(bar, x, y);
       paintBadge(context, toPaint);
     }),

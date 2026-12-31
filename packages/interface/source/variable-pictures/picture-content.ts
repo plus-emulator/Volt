@@ -1,11 +1,13 @@
 import type { ShownPicture } from '@volt/world';
-import type { PictureArt } from './layers.ts';
+import type { LayerShelf } from './layer-shelf.ts';
+import type { Layer, PictureArt } from './layers.ts';
 import type { ShownAmount } from './picture-color.ts';
 
 export interface PictureToPaint {
   readonly art: PictureArt;
   readonly shown: ShownPicture;
   readonly amount: ShownAmount;
+  readonly shelf: LayerShelf;
 }
 
 export interface FillArea {
@@ -16,6 +18,6 @@ export interface FillArea {
 }
 
 export interface PaintedContent {
-  readonly layer: HTMLCanvasElement;
+  readonly layer: Layer;
   readonly stripes?: FillArea | undefined;
 }

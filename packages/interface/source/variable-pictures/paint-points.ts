@@ -1,5 +1,6 @@
 import type { ShownPicture } from '@volt/world';
-import { type Layer, paintLayer } from './layers.ts';
+import type { Layer } from './layers.ts';
+import type { PictureToPaint } from './picture-content.ts';
 import { readRange } from './picture-range.ts';
 
 type Glyph = readonly [start: number, width: number];
@@ -41,18 +42,21 @@ const listTexts = (shown: ShownPicture): readonly string[] => {
 
 export const paintPoints = (
   numbers: Layer | undefined,
-  shown: ShownPicture,
+  { shelf, shown }: PictureToPaint,
   widest: number,
-): HTMLCanvasElement | undefined => {
+): Layer | undefined => {
   const glyphs = listTexts(shown)
     .map(listGlyphs)
     .find((offered) => measureGlyphs(offered) <= widest);
   if (!(numbers && glyphs)) return undefined;
-  return paintLayer({ width: measureGlyphs(glyphs), height: numbers.height }, (context) => {
-    let x = 0;
-    for (const [start, width] of glyphs) {
-      context.drawImage(numbers, start, 0, width, numbers.height, x, 0, width, numbers.height);
-      x += width - GLYPH_OVERLAP;
-    }
+  return shelf.keep('points', String(widest), {
+    size: { width: measureGlyphs(glyphs), height: numbers.height },
+    paint: (context) => {
+      let x = 0;
+      for (const [start, width] of glyphs) {
+        context.drawImage(numbers, start, 0, width, numbers.height, x, 0, width, numbers.height);
+        x += width - GLYPH_OVERLAP;
+      }
+    },
   });
 };

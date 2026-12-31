@@ -1,6 +1,5 @@
 import type { ShownPicture } from '@volt/world';
-import { type Layer, paintLayer } from './layers.ts';
-import type { PaintedContent } from './picture-content.ts';
+import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 import { hasFreezeStyle } from './paint-number.ts';
 
 const BOSS = 100;
@@ -48,7 +47,8 @@ const readSpacing = (shown: ShownPicture) => {
   return { overlap: BAR_OVERLAP, drop, shift: ICON_SHIFTS.get(options.get('icon') ?? '') ?? UNMOVED };
 };
 
-export const frameIcon = (content: PaintedContent, icon: Layer | undefined, shown: ShownPicture): PaintedContent => {
+export const frameIcon = (content: PaintedContent, { art, shelf, shown }: PictureToPaint): PaintedContent => {
+  const icon = art.get(nameIcon(shown) ?? '');
   if (!icon) return content;
   const { layer, stripes } = content;
   const { drop, overlap, shift } = readSpacing(shown);
@@ -70,7 +70,7 @@ export const frameIcon = (content: PaintedContent, icon: Layer | undefined, show
     height: Math.max(y + layer.height, iconY + top + icon.height),
   };
   return {
-    layer: paintLayer(size, (context) => {
+    layer: shelf.repaint('framed', size, (context) => {
       context.drawImage(layer, x, y);
       for (const iconX of iconXs) context.drawImage(icon, iconX + left, iconY + top);
     }),

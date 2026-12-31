@@ -1,6 +1,6 @@
 import type { VariablePicture } from '@volt/world';
 import type { BarDesign, BarPaint } from './bar-design.ts';
-import { drawStrip, paintLayer } from './layers.ts';
+import { drawStrip, type Layer } from './layers.ts';
 import { ARROWS, BLOCKS, THERMOMETER } from './piece-bars.ts';
 import { findPictureColor, isMetallic } from './picture-color.ts';
 import type { FillArea, PictureToPaint } from './picture-content.ts';
@@ -37,24 +37,28 @@ const measureBar = (design: BarDesign, picture: VariablePicture): number => {
 const measureFill = (design: BarDesign, picture: VariablePicture, filled: number): number =>
   Math.trunc((measureBar(design, picture) - 2 * design.inset) * filled);
 
-const paintCap = (fill: HTMLCanvasElement, bar: BarPaint, { cap, shade }: BarDesign): HTMLCanvasElement | undefined =>
+const paintCap = (fill: Layer, bar: BarPaint, { cap, shade }: BarDesign): Layer | undefined =>
   cap &&
-  paintLayer({ width: cap.length, height: bar.height }, (context) => {
-    context.translate(cap.length - bar.width, 0);
-    context.drawImage(fill, 0, 0);
-    if (cap.isShadedAgain) shade?.(context, bar);
+  bar.shelf.keep('cap', bar.color, {
+    size: { width: cap.length, height: bar.height },
+    paint: (context) => {
+      context.translate(cap.length - bar.width, 0);
+      context.drawImage(fill, 0, 0);
+      if (cap.isShadedAgain) shade?.(context, bar);
+    },
   });
 
-const paintFilled = (bar: BarPaint, design: BarDesign, filledWidth: number): HTMLCanvasElement => {
-  const fill = paintLayer(bar, (context) => design.paintFill(context, bar));
+const paintFilled = (bar: BarPaint, design: BarDesign, filledWidth: number): Layer => {
+  const { color, height, shelf } = bar;
+  const fill = shelf.keep('whole fill', color, { size: bar, paint: (context) => design.paintFill(context, bar) });
   const cap = filledWidth >= (design.cap?.least ?? 0) ? paintCap(fill, bar, design) : undefined;
-  return paintLayer({ width: filledWidth, height: bar.height }, (context) => {
+  return shelf.repaint('filled', { width: filledWidth, height }, (context) => {
     context.drawImage(fill, 0, 0);
     if (cap) context.drawImage(cap, filledWidth - cap.width, 0);
   });
 };
 
-export const paintBar = (design: BarDesign, { amount, art, shown }: PictureToPaint): HTMLCanvasElement => {
+export const paintBar = (design: BarDesign, { amount, art, shelf, shown }: PictureToPaint): Layer => {
   const { picture } = shown;
   const color = findPictureColor(shown, amount);
   const { backgroundEnd, inset, paintMarks } = design;
@@ -62,9 +66,10 @@ export const paintBar = (design: BarDesign, { amount, art, shown }: PictureToPai
   const background = find('background');
   const width = measureBar(design, picture);
   const height = background?.height ?? 0;
-  const bar = { color, find, isMetallic: isMetallic(picture), width: width - 2 * inset, height: height - 2 * inset };
+  const inner = { width: width - 2 * inset, height: height - 2 * inset };
+  const bar = { ...inner, color, find, isMetallic: isMetallic(picture), shelf };
   const filledWidth = measureFill(design, picture, amount.filled);
-  return paintLayer({ width, height }, (context) => {
+  return shelf.repaint('bar', { width, height }, (context) => {
     drawStrip(context, background, { x: 0, y: 0, width, start: backgroundEnd, end: backgroundEnd });
     context.translate(inset, inset);
     if (filledWidth > 0) context.drawImage(paintFilled(bar, design, filledWidth), 0, 0);
