@@ -10,7 +10,6 @@ import { useWindowTexts } from '../window-texts.tsx';
 import type { AvatarCardProps } from './avatar-card.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
 import styles from './avatar-sheet.module.css';
-import { ChangeName } from '../change-name/change-name.tsx';
 import { OwnSheetButtons } from './own-sheet-buttons.tsx';
 import { PlayerSheetButtons } from './player-sheet-buttons.tsx';
 
@@ -21,7 +20,7 @@ interface AvatarSheetProps extends AvatarCardProps {
 export const AvatarSheet = (props: AvatarSheetProps) => {
   const readText = useWindowTexts();
   loadPanelArt('friends');
-  const { avatar, badges, contributions, groups, player, profile } = props.people;
+  const { avatar, badges, contributions, groups, profile } = props.people;
   return (
     <Panel title={props.target.name} phoneForm="sheet" onClose={props.onClose}>
       <div class={styles['sheet']}>
@@ -51,9 +50,6 @@ export const AvatarSheet = (props: AvatarSheetProps) => {
             </span>
           </div>
         </div>
-        <Show when={props.isChangingName}>
-          <ChangeName avatar={avatar} player={player} />
-        </Show>
         <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
         <div class={styles['commands']}>
           <Show when={props.isOwnAvatar} fallback={<PlayerSheetButtons {...props} />}>

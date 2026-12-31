@@ -17,6 +17,7 @@ export type PanelName =
   | 'calendar'
   | 'camera'
   | 'catalogue'
+  | 'change-name'
   | 'club'
   | 'effects'
   | 'inventory'

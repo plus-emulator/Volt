@@ -9,7 +9,6 @@ interface SelectedMenuProps {
   readonly target: Avatar;
   readonly controls: RoomControls;
   readonly isOwnAvatar: boolean;
-  readonly onChangeName: () => void;
   readonly onClose: () => void;
 }
 
@@ -28,7 +27,6 @@ export const SelectedMenu = (props: SelectedMenuProps) => {
           selection={selection}
           care={companions.care}
           followAvatar={view.followAvatar}
-          onChangeName={props.onChangeName}
         />
       </Show>
     </MenuClosing>

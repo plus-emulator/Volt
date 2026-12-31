@@ -8,6 +8,7 @@ import type { PeopleControls } from '../people-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
 
+const CHANGE_NAME_LINK = 'avatareditor/namechange';
 const EFFECTS_LINK = 'inventory/open/effects';
 
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
@@ -16,7 +17,6 @@ export interface MainButtonsProps extends RearrangeButtonProps {
   readonly people: PeopleControls;
   readonly danceNumber: number;
   readonly isRiding: boolean;
-  readonly onChangeName: () => void;
   readonly onOpenSubmenu: (submenu: OwnSubmenu) => void;
 }
 
@@ -30,7 +30,7 @@ export const MainButtons = (props: MainButtonsProps) => {
   return (
     <>
       <Show when={canChangeName()}>
-        <MenuCommand onPress={props.onChangeName}>
+        <MenuCommand onPress={() => announcements.links.follow(CHANGE_NAME_LINK)}>
           <u>{readText('widget.avatar.change_name')}</u>
         </MenuCommand>
       </Show>

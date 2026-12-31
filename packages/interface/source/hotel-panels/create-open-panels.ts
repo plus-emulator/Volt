@@ -21,6 +21,7 @@ export interface OpenPanels {
 
 const PANELS_WITHOUT_COMMANDS: ReadonlySet<PanelName> = new Set([
   'avatars',
+  'change-name',
   'friends',
   'furniture',
   'habbo-page',

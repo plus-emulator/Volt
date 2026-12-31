@@ -1,4 +1,5 @@
 import { lazy } from 'solid-js';
+import type { AvatarControls } from '../avatar-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
@@ -15,6 +16,7 @@ import { OpenProgress } from './open-progress.tsx';
 import { OpenSnowstorm } from './open-snowstorm.tsx';
 import { OpenPanel } from './open-panel.tsx';
 
+const ChangeName = lazy(() => import('../change-name/change-name.tsx'), { export: 'ChangeName' });
 const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });
 const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-adoption-panel.tsx'), {
   export: 'DragonAdoptionPanel',
@@ -25,6 +27,7 @@ const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.t
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 
 interface PlayerPanelsProps extends OpenEffectsProps {
+  readonly avatar: AvatarControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
   readonly habboPages: HabboPageControls;
@@ -57,6 +60,9 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenPanel>
     <OpenProgress {...props} />
+    <OpenPanel opening={props.openPanels.get('change-name')}>
+      <ChangeName avatar={props.avatar} player={props.player} onClose={() => props.onToggle('change-name')} />
+    </OpenPanel>
     <OpenPanel opening={props.openPanels.get('club')}>
       <ClubCenter controls={props.shop} player={props.player} onClose={() => props.onToggle('club')} />
     </OpenPanel>

@@ -13,7 +13,6 @@ interface SelectedPlayerProps {
 
 export const SelectedPlayer = (props: SelectedPlayerProps) => {
   const { player, selection } = props.controls;
-  const [isChangingName, setChangingName] = createSignal(false);
   const [isMoreShown, setMoreShown] = createSignal(false);
   const isOwnAvatar = () => props.target.accountId === player.details?.id;
   const hasSheet = () => isPhone() && !props.target.isBlocked;
@@ -21,7 +20,6 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
   const card = () => ({
     target: props.target,
     isOwnAvatar: isOwnAvatar(),
-    isChangingName: isChangingName(),
     people: props.controls,
     onClose: selection.deselect,
   });
@@ -37,7 +35,6 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
           target={props.target}
           controls={props.controls}
           isOwnAvatar={isOwnAvatar()}
-          onChangeName={() => setChangingName(true)}
           onClose={() => {
             setMoreShown(false);
             selection.closeMenu();

@@ -13,12 +13,10 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
-import { ChangeName } from '../change-name/change-name.tsx';
 
 export interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
-  readonly isChangingName: boolean;
   readonly people: PeopleControls;
   readonly onClose: () => void;
 }
@@ -67,9 +65,6 @@ export const AvatarCard = (props: AvatarCardProps) => {
         </div>
       </div>
       <AvatarMotto avatar={props.target} isOwnAvatar={props.isOwnAvatar} onChange={avatar.changeMotto} />
-      <Show when={props.isChangingName}>
-        <ChangeName avatar={avatar} player={props.people.player} />
-      </Show>
       <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
       <div class={styles['relationships']}>
         <RelationshipList accountId={props.target.accountId} controls={profile} />

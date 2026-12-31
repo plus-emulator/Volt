@@ -103,7 +103,10 @@ export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkRead
 
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
   const { openPanel, reports, room, settings } = sources;
-  const openFigure: LinkReader = () => () => openPanel('figure');
+  const openFigure: LinkReader =
+    ([part]) =>
+    () =>
+      openPanel(part === 'namechange' ? 'change-name' : 'figure');
   const openFriends: LinkReader = () => () => openPanel('friends');
   const openProgress =
     (name: PanelName): LinkReader =>
