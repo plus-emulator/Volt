@@ -1,38 +1,82 @@
-import { readPhoto } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { isRoomOwner, type Photo, readPhoto, type Room } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { loadPanelArt } from '../panel-art.ts';
+import { PhotoBin } from './photo-bin.tsx';
 import styles from './photo-panel.module.css';
 
-export const PhotoPanel = (props: LivePanelProps) => {
-  const state = followSource(props.controls.room, (room) => room.wallFurniture.get(props.furnitureId)?.state ?? '');
-  const [isMissing, setMissing] = createSignal(false);
+const PHOTO_RULES: WindowRules = { place: 'center', dragArea: 'window' };
+
+const writeDate = (date: Date): string => [date.getDate(), date.getMonth() + 1, date.getFullYear()].join('-');
+
+const listPhotoIds = ({ wallFurniture }: Room, furnitureId: number): readonly number[] => {
+  const typeId = wallFurniture.get(furnitureId)?.typeId;
+  const photos = wallFurniture.values().filter((furniture) => furniture.typeId === typeId);
+  return [...photos].map(({ id }) => id);
+};
+
+const PhotoPicture = (props: { readonly photo: Photo }) => {
+  const [isMissing, setIsMissing] = createSignal(false);
   return (
-    <Panel title="Photo" onClose={props.onClose}>
-      <div class={styles['photo']}>
-        <Show when={readPhoto(state())} fallback={<p>This photo is gone.</p>}>
-          {(photo) => (
+    <Show when={!isMissing()} fallback={<p class={styles['message']}>The hotel no longer has this picture.</p>}>
+      <img
+        class={styles['picture']}
+        src={props.photo.path}
+        alt={`Taken by ${props.photo.takenBy}`}
+        draggable={false}
+        onError={() => setIsMissing(true)}
+      />
+    </Show>
+  );
+};
+
+export const PhotoPanel = (props: LivePanelProps) => {
+  loadPanelArt('photo');
+  const { contents, profile, room } = props.controls;
+  const canRemove = followSource(room, isRoomOwner);
+  const [shownId, setShownId] = createSignal(() => props.furnitureId);
+  const state = followSource(room, ({ wallFurniture }) => wallFurniture.get(shownId())?.state ?? '');
+  const photo = createMemo(() => readPhoto(state()));
+  const hasOthers = followSource(room, (source) => listPhotoIds(source, shownId()).length > 1);
+  const turn = (step: number): void => {
+    const ids = listPhotoIds(room, shownId());
+    const nextId = ids.at((ids.indexOf(shownId()) + step) % ids.length);
+    if (nextId !== undefined) setShownId(nextId);
+  };
+  const remove = (): void => {
+    contents.removeNote(shownId());
+    props.onClose();
+  };
+  return (
+    <Panel title="Photo" art="photo" rules={PHOTO_RULES} onClose={props.onClose}>
+      <div class={styles['viewer']}>
+        <Show when={photo()} keyed fallback={<p class={styles['message']}>This photo is gone.</p>}>
+          {(shown) => (
             <>
-              <Show when={!isMissing()} fallback={<p>The hotel no longer has this picture.</p>}>
-                <img
-                  class={styles['image']}
-                  src={photo().path}
-                  alt={`Taken by ${photo().takenBy}`}
-                  onError={() => setMissing(true)}
-                />
+              <PhotoPicture photo={shown} />
+              <span class={styles['date']}>{shown.takenAt && writeDate(shown.takenAt)}</span>
+              <Show when={shown.takenById > 0} fallback={<span class={styles['taker']}>{shown.takenBy}</span>}>
+                <button class={styles['taker']} type="button" onClick={() => profile.open(shown.takenById)}>
+                  {shown.takenBy}
+                </button>
               </Show>
-              <div class={styles['origin']}>
-                <span>{photo().takenAt?.toLocaleDateString()}</span>
-                <Show when={photo().takenById > 0} fallback={<b>{photo().takenBy}</b>}>
-                  <PushButton onPress={() => props.controls.profile.open(photo().takenById)}>
-                    {photo().takenBy}
-                  </PushButton>
-                </Show>
-              </div>
             </>
           )}
+        </Show>
+        <Show when={canRemove()}>
+          <PhotoBin onRemove={remove} />
+        </Show>
+        <Show when={hasOthers()}>
+          <button class={styles['previous']} type="button" onClick={() => turn(-1)}>
+            <ArtIcon name="photo-next" title="Previous photo" />
+          </button>
+          <button class={styles['next']} type="button" onClick={() => turn(1)}>
+            <ArtIcon name="photo-next" title="Next photo" />
+          </button>
         </Show>
       </div>
     </Panel>

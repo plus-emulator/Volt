@@ -1,0 +1,33 @@
+@layer components {
+  .bin {
+    --art-button: var(--art-photo-button);
+    --art-button-hovered: var(--art-photo-button-hovered);
+    --art-button-pressed: var(--art-photo-button-pressed);
+
+    position: absolute;
+    inset: 0.1875rem 1.875rem auto auto;
+    z-index: 2;
+
+    & > button {
+      display: grid;
+      place-content: center;
+      inline-size: max(1.1875rem, var(--size-control));
+      min-block-size: max(1.25rem, var(--size-control));
+      block-size: 0;
+      padding: 0;
+      background: #de4537;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    @media not (pointer: coarse) {
+      --size-control: 0rem;
+    }
+
+    @media (pointer: coarse) {
+      inset-inline-end: 3rem;
+    }
+  }
+}

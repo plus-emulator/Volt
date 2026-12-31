@@ -37,6 +37,7 @@ export { NOTICES_ART } from './notices.ts';
 export { PAST_CHAT_ART } from './past-chat.ts';
 export { PEOPLE_ART } from './people.ts';
 export { PLAIN_SCROLLBAR_ART } from './plain-scrollbar.ts';
+export { PHOTO_ART } from './photo.ts';
 export { POLLS_ART } from './polls.ts';
 export { PROFILE_ART } from './profile.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART, PROGRESS_MENU_ART, REWARD_TRACK_ART } from './progress.ts';
