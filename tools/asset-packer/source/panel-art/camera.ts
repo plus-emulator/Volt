@@ -1,7 +1,6 @@
 import { cutThickButtons } from '../sheet-names.ts';
 import { listButtonParts } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
-import { PANEL_HELP_ICONS } from './panel-help.ts';
 
 export const CAMERA_ART: PanelArt = {
   fileName: 'camera.css',
@@ -14,7 +13,6 @@ export const CAMERA_ART: PanelArt = {
     { name: 'shot-roll', sheet: 'habbo_skin_ubuntu_png', region: [10, 190, 25, 22], slices: [6, 6, 7, 6] },
   ],
   icons: [
-    ...PANEL_HELP_ICONS,
     { name: 'camera-body', sheet: 'camera_cam_bg' },
     { name: 'viewfinder', sheet: 'camera_viewfinder' },
     { name: 'shutter', sheet: 'camera_camera_btn' },

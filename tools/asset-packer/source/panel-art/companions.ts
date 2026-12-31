@@ -1,6 +1,5 @@
 import { cutThickButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
-import { PANEL_HELP_ICONS } from './panel-help.ts';
 
 const PET_GAUGES = ['happiness', 'experience', 'energy', 'wellbeing'];
 const SKILL_LEVELS = [0, 1, 2, 3, 4];
@@ -19,7 +18,6 @@ export const COMPANIONS_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   parts: cutThickButtons('save-button', [0x3f, 0x9f, 0x3f]),
   icons: [
-    ...PANEL_HELP_ICONS,
     ...PET_PICTURES.map((picture) => ({ ...picture, bundle: ROOM_BUNDLE })),
     { name: 'rarity-plate', sheet: 'rarity_item_rarity_preview_bg' },
     { name: 'clock-cell', sheet: 'illumina_light_clock_background_png' },

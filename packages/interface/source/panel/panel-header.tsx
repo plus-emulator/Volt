@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { followPointer, type Grip } from './follow-pointer.ts';
 import styles from './panel.module.css';
 
@@ -21,6 +22,11 @@ const FrameButton = (props: FrameButtonProps) => (
   </button>
 );
 
+const HelpButton = (props: Pick<FrameButtonProps, 'onPress'>) => {
+  loadPanelArt('frame-help');
+  return <FrameButton kind="help" label="Help" mark="?" onPress={props.onPress} />;
+};
+
 interface PanelHeaderProps {
   readonly title: string;
   readonly subtitle?: string | undefined;
@@ -35,9 +41,7 @@ export const PanelHeader = (props: PanelHeaderProps) => (
       <p class={styles['subtitle']}>{props.subtitle}</p>
     </Show>
     <h2 class={styles['title']}>{props.title}</h2>
-    <Show when={props.onHelp}>
-      {(showHelp) => <FrameButton kind="help" label="Help" mark="?" onPress={() => showHelp()()} />}
-    </Show>
+    <Show when={props.onHelp}>{(showHelp) => <HelpButton onPress={() => showHelp()()} />}</Show>
     <FrameButton kind="close" label="Close" mark="×" onPress={() => props.onClose()} />
   </header>
 );

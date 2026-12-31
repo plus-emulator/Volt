@@ -12,6 +12,7 @@ export { DRAGON_ADOPTION_ART } from './dragon-adoption.ts';
 export { EFFECTS_ART } from './effects.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
+export { FRAME_HELP_ART } from './frame-help.ts';
 export { FRIEND_REQUEST_ART } from './friend-request.ts';
 export { FRIENDS_ART } from './friends.ts';
 export { FURNITURE_WARNINGS_ART } from './furniture-warnings.ts';
