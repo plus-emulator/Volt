@@ -24,7 +24,7 @@
     box-sizing: border-box;
     inline-size: 21.5625rem;
     max-inline-size: 100%;
-    min-block-size: 12.75rem;
+    min-block-size: 12.6875rem;
     padding: 0.5625rem 0.5625rem 0.5625rem 3.8125rem;
     border: 0.0625rem solid #777;
     border-radius: var(--radius-inner);
@@ -59,7 +59,7 @@
 
   .bar {
     block-size: 1rem;
-    margin-block-start: 0.9375rem;
+    margin-block-start: 1rem;
     border-start-start-radius: 0.1875rem;
     background:
       var(--icon-talent-achieved) 0 0 / calc(var(--done) * 100%) 100% no-repeat,
@@ -84,7 +84,7 @@
   .commands {
     display: grid;
     justify-content: center;
-    padding-block: 0.75rem;
+    padding-block: 0.75rem 0.6875rem;
     border-block-start: 0.0625rem solid var(--color-goal-line);
     box-shadow: inset 0 0.0625rem #fff;
   }
