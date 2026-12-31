@@ -1,0 +1,25 @@
+@layer components {
+  .warning {
+    margin: 0;
+    padding: var(--section-gap) var(--section-inset);
+    line-height: var(--text-line);
+  }
+
+  .names {
+    display: grid;
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
+    gap: 0.3125rem;
+  }
+
+  .line {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .variable {
+    overflow-wrap: anywhere;
+    line-height: 1rem;
+  }
+}

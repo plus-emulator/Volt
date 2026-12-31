@@ -40,6 +40,18 @@ export interface WiredVariable {
   readonly fallbackName: string | undefined;
 }
 
+export interface LeaderboardStack {
+  readonly x: number;
+  readonly y: number;
+  readonly variableCount: number;
+  readonly variables: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly isPermanent: boolean;
+    readonly hasValue: boolean;
+  }[];
+}
+
 export interface WiredSuggestions {
   readonly variablesHash: number | undefined;
   readonly sharedVariables: readonly { readonly roomName: string; readonly variable: WiredVariable }[];
@@ -47,6 +59,7 @@ export interface WiredSuggestions {
   readonly inputNames: readonly string[];
   readonly menuItems: readonly { readonly buttonId: string; readonly isForPlayers: boolean }[];
   readonly effectIds: readonly number[];
+  readonly leaderboard: LeaderboardStack | undefined;
   readonly placeholders: readonly string[];
 }
 

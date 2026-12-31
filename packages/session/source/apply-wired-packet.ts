@@ -29,6 +29,7 @@ const readSuggestions = (contexts: readonly WiredContext[]): WiredSuggestions =>
     inputNames: [],
     menuItems: [],
     effectIds: [],
+    leaderboard: undefined,
   };
   for (const context of contexts) Object.assign(suggestions, context);
   return suggestions;

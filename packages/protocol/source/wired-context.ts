@@ -18,6 +18,20 @@ interface OwnedGroup {
   readonly name: string;
 }
 
+interface StackedVariable {
+  readonly id: string;
+  readonly name: string;
+  readonly isPermanent: boolean;
+  readonly hasValue: boolean;
+}
+
+interface LeaderboardStack {
+  readonly x: number;
+  readonly y: number;
+  readonly variableCount: number;
+  readonly variables: readonly StackedVariable[];
+}
+
 export interface WiredContext {
   readonly variablesHash?: number;
   readonly sharedVariables?: readonly SharedVariable[];
@@ -26,9 +40,8 @@ export interface WiredContext {
   readonly inputNames?: readonly string[];
   readonly menuItems?: readonly MenuItem[];
   readonly effectIds?: readonly number[];
+  readonly leaderboard?: LeaderboardStack;
 }
-
-const LEADERBOARD_NUMBERS = 4;
 
 const readString = (reader: PacketReader): string => reader.readString();
 const readInteger = (reader: PacketReader): number => reader.readInteger();
@@ -51,18 +64,27 @@ const readSharedVariable = (reader: PacketReader): SharedVariable => ({
   variable: readWiredVariable(reader),
 });
 
-const skipLeaderboardVariable = (reader: PacketReader): void => {
-  reader.readString();
-  reader.readString();
-  reader.readBoolean();
-  reader.readBoolean();
+const readStackedVariable = (reader: PacketReader): StackedVariable => {
+  const variable = {
+    id: reader.readString(),
+    name: reader.readString(),
+    isPermanent: reader.readBoolean(),
+    hasValue: reader.readBoolean(),
+  };
   reader.readInteger();
+  return variable;
 };
 
 const readLeaderboard = (reader: PacketReader): WiredContext => {
-  for (let position = 0; position < LEADERBOARD_NUMBERS; position += 1) reader.readInteger();
-  reader.readList(skipLeaderboardVariable);
-  return {};
+  reader.readInteger();
+  return {
+    leaderboard: {
+      x: reader.readInteger(),
+      y: reader.readInteger(),
+      variableCount: reader.readInteger(),
+      variables: reader.readList(readStackedVariable),
+    },
+  };
 };
 
 const readTextNames = (reader: PacketReader): WiredContext => {
