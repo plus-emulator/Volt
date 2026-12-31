@@ -1,9 +1,8 @@
 @layer components {
   .rows {
-    --art-button: var(--art-night-button);
-    --art-button-hovered: var(--art-night-button-hovered);
-    --art-button-pressed: var(--art-night-button-pressed);
-    --art-button-off: var(--art-night-button-off);
+    --art-button: var(--art-flat-night-button);
+    --art-button-hovered: var(--art-flat-night-button-hovered);
+    --art-button-pressed: var(--art-flat-night-button-pressed);
     --color-text-on-field: #fff;
     --grid-align: start;
 
@@ -81,13 +80,13 @@
     color: #eee;
     font: var(--font-card-on-dark);
     line-height: inherit;
-    text-align: center;
+    padding-inline-start: 0.125rem;
   }
 
   .name {
     grid-column: 2;
-    margin-inline: -0.0625rem -0.25rem;
-    padding-inline-start: 0.0625rem;
+    margin-inline-end: -0.25rem;
+    padding: 0.0625rem 0 0 0.125rem;
     white-space: nowrap;
     text-overflow: ellipsis;
     min-inline-size: 0;
@@ -105,7 +104,7 @@
     }
 
     & > button {
-      padding: 0;
+      padding: 0.125rem 0 0;
       font: inherit;
     }
   }
