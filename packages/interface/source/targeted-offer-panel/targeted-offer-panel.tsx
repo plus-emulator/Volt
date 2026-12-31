@@ -62,13 +62,15 @@ const OfferCommands = (props: OfferCommandsProps) => {
       <strong class={styles['status']}>{isShort() && readText('targeted.offer.not.enough.credits')}</strong>
       <div class={styles['commands']}>
         <Show when={props.offer.mostPerPurchase > 1}>
-          <span class={styles['label']}>{readText('catalog.bundlewidget.quantity')}</span>
-          <QuantityField
-            quantity={quantity()}
-            most={props.offer.mostPerPurchase}
-            isDisabled={props.purchase.stage() !== 'choosing'}
-            onChange={setQuantity}
-          />
+          <span class={styles['amount']}>
+            <span class={styles['label']}>{readText('catalog.bundlewidget.quantity')}</span>
+            <QuantityField
+              quantity={quantity()}
+              most={props.offer.mostPerPurchase}
+              isDisabled={props.purchase.stage() !== 'choosing'}
+              onChange={setQuantity}
+            />
+          </span>
         </Show>
         <Show when={isShort()}>
           <LookButton look="thick" isMainAction onPress={() => links.follow(FRONT_PAGE_LINK)}>

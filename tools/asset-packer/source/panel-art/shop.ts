@@ -6,7 +6,11 @@ const CATALOGUE_BUNDLE = 'habbo-catalog-com.hab';
 export const SHOP_ART: PanelArt = {
   fileName: 'shop.css',
   bundle: 'habbo-window-manager-com.hab',
-  parts: [...cutThickButtons('place-one', [0xdd, 0xa1, 0x00]), ...cutThickButtons('place-many', [0x0a, 0x9b, 0xc5])],
+  parts: [
+    ...cutThickButtons('place-one', [0xdd, 0xa1, 0x00]),
+    ...cutThickButtons('place-many', [0x0a, 0x9b, 0xc5]),
+    ...cutThickButtons('offer-button', [0x4f, 0xaf, 0x4f]),
+  ],
   icons: [
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
