@@ -119,8 +119,13 @@ const createAvatarControls = ({ session }: ControlSources): Pick<HotelControls, 
   avatar: session.avatar,
 });
 
-const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatField' | 'readChatCommand'> => ({
+const createChatControls = (
+  sources: ControlSources,
+): Pick<HotelControls, 'chatField' | 'openChatHelp' | 'readChatCommand'> => ({
   chatField: sources.chatField,
+  openChatHelp: sources.settings.habboPagesUrl
+    ? () => sources.stage.links.follow('habbopages/chat/commands')
+    : undefined,
   readChatCommand: createCommandReader(sources),
 });
 

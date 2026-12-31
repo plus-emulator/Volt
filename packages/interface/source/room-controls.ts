@@ -25,6 +25,7 @@ export interface RoomControls extends PeopleControls {
   readonly newThings: NewThingsControls;
   readonly picking: RoomPicking;
   readonly polls: PollControls;
+  readonly openChatHelp: (() => void) | undefined;
   readonly readChatCommand: (line: string) => Promise<string>;
   readonly reputation: RoomReputationControls;
   readonly selection: RoomSelection;

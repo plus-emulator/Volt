@@ -1,0 +1,29 @@
+@layer components {
+  .help {
+    --icon: var(--icon-panel-help);
+
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 4.125rem;
+    visibility: hidden;
+    transition: visibility 0s 400ms;
+
+    &:hover {
+      --icon: var(--icon-panel-help-hovered);
+    }
+
+    &:active {
+      --icon: var(--icon-panel-help-pressed);
+    }
+
+    :hover > & {
+      visibility: visible;
+      transition-delay: 0s;
+    }
+  }
+
+  .picture {
+    display: block;
+    content: var(--icon);
+  }
+}
