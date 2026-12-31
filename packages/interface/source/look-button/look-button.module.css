@@ -39,6 +39,7 @@
       & > button {
         min-block-size: max(1.625rem, var(--size-control));
         padding: 0 0.8125rem 0 0.9375rem;
+        background: none;
         font-size: var(--font-size-small);
         line-height: normal;
       }
