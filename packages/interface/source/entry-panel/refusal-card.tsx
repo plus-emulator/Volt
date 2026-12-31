@@ -36,8 +36,8 @@ export const RefusalCard = (props: RefusalCardProps) => {
     <Show
       when={STOPPED_ENTRIES.has(props.refusal)}
       fallback={
-        <ModalCard look="alert" title={title()} text={text()} onClose={props.onClose}>
-          {(close) => <PushButton onPress={close}>{readText('generic.close')}</PushButton>}
+        <ModalCard title={title()} text={text()} onClose={props.onClose}>
+          {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
         </ModalCard>
       }
     >
