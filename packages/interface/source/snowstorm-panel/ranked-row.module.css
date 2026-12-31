@@ -16,7 +16,8 @@
 
   .name {
     flex: 1;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;

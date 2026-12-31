@@ -59,7 +59,8 @@
     font-size: var(--font-size-phone-name);
     text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
   }
 
   .badges {

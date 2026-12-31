@@ -182,7 +182,8 @@
   .members {
     position: absolute;
     inset-inline-start: 3.9375rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     line-height: 1.125rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -235,7 +236,8 @@
     inset-inline-start: 1rem;
     max-inline-size: 26.875rem;
     margin: 0;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     color: var(--groups-description);
     line-height: 1.0625rem;
     text-overflow: ellipsis;

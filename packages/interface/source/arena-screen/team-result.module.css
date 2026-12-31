@@ -65,7 +65,8 @@
   }
 
   .name {
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: 0.875rem;
     line-height: 1.1875rem;
     text-align: center;

@@ -79,7 +79,8 @@
 
   .room {
     grid-area: room;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     color: var(--bully-room);
     white-space: nowrap;
     text-overflow: ellipsis;

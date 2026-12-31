@@ -164,7 +164,7 @@
     line-height: 1.25rem;
     text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    overflow: clip visible;
   }
 
   .heading {

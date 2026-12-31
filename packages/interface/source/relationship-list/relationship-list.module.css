@@ -30,6 +30,6 @@
     font-weight: bold;
     text-decoration: underline;
     text-overflow: ellipsis;
-    overflow: hidden;
+    overflow: clip visible;
   }
 }

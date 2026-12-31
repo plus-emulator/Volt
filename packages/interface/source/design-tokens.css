@@ -129,6 +129,7 @@
   }
 
   ::placeholder {
+    overflow: clip visible;
     color: var(--color-placeholder);
     opacity: 1;
   }

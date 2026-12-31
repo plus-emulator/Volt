@@ -176,7 +176,8 @@
   .title {
     align-self: start;
     margin-block-start: 0.25rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-decoration: underline;
     text-overflow: ellipsis;
     white-space: nowrap;

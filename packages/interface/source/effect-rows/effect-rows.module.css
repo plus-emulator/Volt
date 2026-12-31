@@ -90,7 +90,8 @@
     padding-inline-start: 0.0625rem;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
   }
 
   .start {

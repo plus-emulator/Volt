@@ -4,13 +4,14 @@
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: var(--size-control);
-    padding: 0.25rem 0.5rem;
+    padding: 0.1875rem 0.5rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-field);
     border-radius: var(--radius-field);
     background: var(--color-field-hovered);
     color: inherit;
     font: inherit;
+    line-height: 1.25;
     text-overflow: ellipsis;
     image-rendering: pixelated;
 
@@ -24,6 +25,7 @@
   }
 
   .long {
+    line-height: normal;
     resize: none;
   }
 }

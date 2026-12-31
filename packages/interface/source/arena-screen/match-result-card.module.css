@@ -161,7 +161,8 @@
   .awardName {
     max-inline-size: 100%;
     font-size: 0.875rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

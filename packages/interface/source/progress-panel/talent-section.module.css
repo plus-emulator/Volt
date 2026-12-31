@@ -173,7 +173,8 @@
 
   .taskTitle {
     margin: 0;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: 0.625rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -181,7 +182,8 @@
 
   .taskText {
     margin: 0;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: 0.6875rem;
     text-overflow: ellipsis;
     white-space: nowrap;

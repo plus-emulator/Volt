@@ -101,7 +101,8 @@
   .taskText {
     inset: 1.4375rem auto auto 4.1875rem;
     inline-size: 12.625rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: var(--font-size-tools);
     line-height: 1rem;
     white-space: nowrap;

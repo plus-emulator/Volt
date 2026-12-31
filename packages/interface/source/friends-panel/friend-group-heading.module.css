@@ -47,7 +47,8 @@
   .title {
     margin-inline-start: -0.0625rem;
     padding-inline-start: 0.0625rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
   }
 

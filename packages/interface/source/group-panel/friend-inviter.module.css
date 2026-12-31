@@ -16,7 +16,8 @@
     inset-block-start: 0.625rem;
     inset-inline-start: 0.875rem;
     inline-size: 21.125rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: 0.875rem;
     line-height: 1.3125rem;
     text-overflow: ellipsis;
@@ -82,7 +83,8 @@
     inset-block-start: 1rem;
     inset-inline-start: 3.625rem;
     max-inline-size: 10.1875rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: 0.75rem;
     font-weight: bold;
     line-height: 1.1875rem;

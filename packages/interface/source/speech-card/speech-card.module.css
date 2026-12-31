@@ -82,7 +82,8 @@
     max-inline-size: calc(100% - 1.625rem);
     block-size: 1.75rem;
     padding: 0.25rem 0.625rem 0 0.75rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     border-radius: 0.375rem;
     background: var(--speech-ink);
     color: var(--color-text-on-backdrop);

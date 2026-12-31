@@ -76,7 +76,8 @@
       box-sizing: border-box;
       block-size: var(--row-height);
       padding: 0 0.1875rem;
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -115,7 +116,8 @@
   }
 
   .name {
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
   }
 

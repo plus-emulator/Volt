@@ -31,7 +31,8 @@
 
   .name {
     grid-column: 2;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-decoration: underline;
     text-overflow: ellipsis;
     white-space: nowrap;

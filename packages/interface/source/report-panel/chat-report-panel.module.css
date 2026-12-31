@@ -40,7 +40,8 @@
   .roomName {
     margin: 0;
     padding-block-start: 0.5rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     font-size: var(--font-size-small);
     white-space: nowrap;
     text-overflow: ellipsis;

@@ -12,7 +12,8 @@
     line-height: 1.125rem;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
   }
 
   .list {

@@ -63,7 +63,8 @@
     line-height: 1.3125rem;
     text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
   }
 
   .tags {

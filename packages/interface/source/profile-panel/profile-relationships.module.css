@@ -67,7 +67,7 @@
     text-decoration: underline;
     text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    overflow: clip visible;
   }
 
   .face {

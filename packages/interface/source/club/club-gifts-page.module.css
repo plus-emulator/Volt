@@ -55,7 +55,8 @@
     position: absolute;
     inset-inline: 3.5625rem 3.875rem;
     padding-inline-start: 0.125rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
 

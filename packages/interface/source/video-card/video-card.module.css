@@ -84,7 +84,8 @@
   .title {
     justify-self: start;
     padding-inline: 0.5rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     color: var(--color-text-on-field);
     text-overflow: ellipsis;
     white-space: nowrap;

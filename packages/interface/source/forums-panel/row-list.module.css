@@ -79,7 +79,8 @@
     line-height: 0.875rem;
     text-align: start;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
 
     &::after {
       position: absolute;
@@ -112,7 +113,8 @@
     line-height: 0.75rem;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
 
     & button {
       position: relative;

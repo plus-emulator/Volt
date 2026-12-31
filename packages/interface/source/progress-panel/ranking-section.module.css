@@ -116,7 +116,8 @@
   }
 
   .player {
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     padding-inline-start: 0.1875rem;
     text-overflow: ellipsis;
     white-space: nowrap;

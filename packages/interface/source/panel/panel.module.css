@@ -101,7 +101,8 @@
     line-height: 0.9375rem;
     text-align: center;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
   }
 

@@ -48,7 +48,8 @@
     text-align: center;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
 
     &[data-alignment="start"] {
       text-align: start;
@@ -117,7 +118,8 @@
     color: var(--color-wired-link);
     text-decoration: underline;
     text-overflow: ellipsis;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
 
     @media (pointer: coarse) {
       min-block-size: 2.75rem;

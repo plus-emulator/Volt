@@ -24,7 +24,8 @@
   }
 
   .name {
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     padding-inline-start: 0.375rem;
     text-overflow: ellipsis;
     white-space: nowrap;

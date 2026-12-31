@@ -45,7 +45,8 @@
 
   .name {
     max-inline-size: calc(100% - 0.5rem);
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

@@ -23,7 +23,8 @@
     place-self: center;
     max-inline-size: 16rem;
     padding-inline: 0.5rem;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     background: var(--color-metal);
     text-overflow: ellipsis;
     white-space: nowrap;

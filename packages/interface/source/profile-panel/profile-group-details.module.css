@@ -96,7 +96,8 @@
       & > strong {
         padding-inline-start: 0;
         white-space: nowrap;
-        overflow: hidden;
+        min-inline-size: 0;
+        overflow: clip visible;
         text-overflow: ellipsis;
       }
     }
