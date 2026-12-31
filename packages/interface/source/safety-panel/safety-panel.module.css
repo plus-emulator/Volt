@@ -83,9 +83,9 @@
     margin: 0 0 0.25rem -0.125rem;
   }
 
-  .safety > button:first-child {
+  .safety > .back {
     align-self: start;
-    margin: 0 0.5rem 0.5rem;
+    margin: 0.3125rem 0 0.625rem 1.875rem;
   }
 
   .page {
@@ -105,6 +105,8 @@
   }
 
   .rows {
+    --grid-gutter: auto;
+
     flex: 1;
     min-block-size: 0;
   }
@@ -115,9 +117,14 @@
     gap: 0.5rem;
     min-inline-size: 0;
     margin-block-end: 0.125rem;
-    padding-inline-start: 0.5rem;
+    padding-inline: 0.5rem;
     border-radius: var(--radius-inner);
     background: var(--color-field);
+  }
+
+  .waiting {
+    justify-content: space-between;
+    padding-block: 0.5rem;
   }
 
   .entered {

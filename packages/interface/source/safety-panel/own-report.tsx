@@ -13,23 +13,17 @@ export const OwnReport = (props: OwnReportProps) => {
   const readText = useWindowTexts();
   const waitingText = followSource(props.controls.reports, (reports) => reports.waitingText);
   return (
-    <>
-      <Show when={waitingText()} fallback={<p class={styles['text']}>{readText('report.status.no_reports')}</p>}>
-        {(text) => (
-          <>
-            <p class={styles['text']}>
-              <b>{readText('report.status.info.sanction_pending')}:</b> {text()}
-            </p>
-            <div>
-              <PushButton onPress={props.controls.commands.withdrawReport}>Delete this call for help</PushButton>
-            </div>
-          </>
-        )}
-      </Show>
-      <p class={styles['text']}>
-        To report somebody, choose their avatar, a line of past chat, a conversation with a friend, or a message in a
-        forum. You can report a room under “This room”.
-      </p>
-    </>
+    <Show when={waitingText()} fallback={<p class={styles['text']}>{readText('report.status.no_reports')}</p>}>
+      {(text) => (
+        <div class={[styles['row'], styles['waiting']]}>
+          <p class={styles['text']}>
+            <b>{readText('report.status.info.sanction_pending')}</b>
+            <br />
+            {text()}
+          </p>
+          <PushButton onPress={props.controls.commands.withdrawReport}>Delete this report</PushButton>
+        </div>
+      )}
+    </Show>
   );
 };

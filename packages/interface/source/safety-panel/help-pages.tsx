@@ -1,6 +1,6 @@
 import type { Player } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LargeButton } from '../large-button/large-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
@@ -28,7 +28,6 @@ export const HelpPages = (props: HelpPagesProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['safety']}>
-      <PushButton onPress={() => props.onChoose(undefined)}>‹ {readText('help.main.frame.title')}</PushButton>
       <TabBar tabs={listTabs(readText)} chosen={props.chosen} onChoose={props.onChoose} />
       <div class={styles['page']}>
         <Switch>
@@ -42,6 +41,11 @@ export const HelpPages = (props: HelpPagesProps) => {
             <BlockedPlayers controls={props.controls} />
           </Match>
         </Switch>
+      </div>
+      <div class={styles['back']}>
+        <LargeButton color="gray" onPress={() => props.onChoose(undefined)}>
+          {readText('generic.back')}
+        </LargeButton>
       </div>
     </div>
   );

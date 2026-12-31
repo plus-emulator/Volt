@@ -19,7 +19,6 @@ interface SafetyPanelProps {
 }
 
 const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
-const REPORT_RULES: WindowRules = { place: 'center', margins: [33, 1, 5] };
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const readText = useWindowTexts();
@@ -34,11 +33,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
       when={tab() !== 'bully'}
       fallback={<BullyReportPanel controls={props.controls} player={props.player} onClose={props.onClose} />}
     >
-      <Panel
-        title={readText('help.button.cfh')}
-        rules={tab() === 'report' ? REPORT_RULES : HELP_RULES}
-        onClose={props.onClose}
-      >
+      <Panel title={readText('help.button.cfh')} rules={HELP_RULES} onClose={props.onClose}>
         <Switch
           fallback={
             <HelpStart
