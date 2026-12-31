@@ -10,6 +10,7 @@ export const CAMERA_TEXT_KEYS = [
   'camera.full.body',
   'camera.full.header',
   'camera.interface.title',
+  'camera.link.to.published',
   'camera.loading',
   'camera.open.inventory',
   'camera.preview.button.text',

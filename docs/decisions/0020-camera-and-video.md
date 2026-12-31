@@ -8,7 +8,7 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - The viewpoint counts from the corner of the first tile. Volt counts from the middle of the room, but both name the same pixels. The hotel accepts views of 320 to 2048 pixels, so a larger or smaller canvas moves the view and keeps the frame.
 - Effects show in the browser before the hotel applies them. The player pays only for the finished print from the hotel, which is what the poster shows.
 - The camera has five places, as the official client does. PlusEMU also keeps five photos for a player and refuses a sixth. A photo that replaces another one therefore first removes the old one, and the old one stays lost when the hotel refuses the new one.
-- The official window shows a link to a published photo on the hotel's website. We leave the link out. PlusEMU sends the photo's number but no address, and no hotel setting names one.
+- The official window links a published photo to a page of the player's profile on the hotel's website. PlusEMU has no such page. It answers with the address of the picture itself, which is the address of the finished print. The link therefore opens the picture in a new tab.
 - The official texts have no words for a refused photo, for too many effects and for a room without photos. Those three messages are our own.
 - The official client has a text for a player who reached the limit of previews for a day. We do not show it. PlusEMU sends the same empty answer for every print it refuses, so the client cannot know that the limit was the reason. Our own message names both.
 - The hotel does not answer a photo request in some cases, so the client stops waiting after 30 seconds.

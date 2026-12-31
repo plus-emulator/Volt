@@ -113,6 +113,18 @@
     line-height: 0.8125rem;
   }
 
+  .published {
+    inline-size: fit-content;
+    margin-block-start: 0.125rem;
+    padding: 0.125rem;
+    color: inherit;
+
+    @media (pointer: coarse) {
+      margin-block-start: 0;
+      line-height: var(--size-control);
+    }
+  }
+
   .order {
     position: absolute;
     inset: 1.25rem 0.4375rem auto auto;

@@ -54,6 +54,13 @@ const PublishingOffer = (props: PhotoOffersProps) => {
           props.order.isPublished() ? 'camera.publish.success.short.info' : 'camera.publish.detailed.explanation',
         )}
       </span>
+      <Show when={props.order.isPublished() && props.order.print()}>
+        {(print) => (
+          <a class={styles['published']} href={print().path} target="_blank" rel="noreferrer">
+            {readText('camera.link.to.published')}
+          </a>
+        )}
+      </Show>
       <Show when={!props.order.isPublished()}>
         <PhotoPrice duckets={props.prices.publishing.points} />
         <div class={styles['order']}>
