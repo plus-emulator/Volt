@@ -61,7 +61,7 @@
     font: var(--font-card-on-dark);
 
     @media (width < 40rem) or (height < 36rem) {
-      overflow-y: auto;
+      overflow: hidden auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
     }
