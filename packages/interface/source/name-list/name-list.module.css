@@ -9,7 +9,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-field);
     border-radius: var(--radius-field);
-    background: #fff;
+    background: #fff padding-box;
 
     & > :first-child {
       overflow-y: auto;

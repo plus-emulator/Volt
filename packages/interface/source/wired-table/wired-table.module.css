@@ -18,7 +18,8 @@
     padding: 0.25rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-field);
-    background: var(--color-field-hovered);
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered) padding-box;
     font-size: var(--font-size-dense);
     line-height: 1.0625rem;
     image-rendering: pixelated;
