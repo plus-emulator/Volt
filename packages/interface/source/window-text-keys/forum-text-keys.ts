@@ -7,6 +7,7 @@ export const FORUM_TEXT_KEYS = [
   'groupforum.compose.post',
   'groupforum.compose.post_cooldown',
   'groupforum.compose.posting',
+  'groupforum.compose.reply_hint',
   'groupforum.compose.reply_template',
   'groupforum.compose.skipped_quote',
   'groupforum.compose.subject',

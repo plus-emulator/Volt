@@ -7,6 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 const SILENCE_NOTICE = 'The hotel did not accept this message.';
 const SHORTEST_TEXT = 11;
+const HINT_MILLISECONDS = 1000;
 
 interface WritingOptions {
   readonly forums: Forums;
@@ -22,6 +23,8 @@ export const createWriting = (options: WritingOptions) => {
   const [title, setTitle] = createSignal('');
   const nextPostAt = followSource(options.forums, (forums) => forums.nextPostAt);
   const pause = createCountdown(() => nextPostAt() - Date.now() + performance.now());
+  const hintEndsAt = performance.now() + HINT_MILLISECONDS;
+  const hintSeconds = createCountdown(() => hintEndsAt);
   const isSending = () => stage() === 'waiting';
   const findProblem = (): string => {
     if (!options.thread() && title().trim().length < SHORTEST_TEXT) {
@@ -43,7 +46,10 @@ export const createWriting = (options: WritingOptions) => {
     setTitle,
     isSending,
     canSend: () => !isSending() && findProblem() === '',
-    status: () => (isSending() ? readText('groupforum.compose.posting') : findProblem() || notice()),
+    status: () => {
+      if (isSending()) return readText('groupforum.compose.posting');
+      return findProblem() || notice() || (hintSeconds() > 0 ? readText('groupforum.compose.reply_hint') : '');
+    },
     send: () => send(() => options.onSend(title().trim())),
   };
 };
