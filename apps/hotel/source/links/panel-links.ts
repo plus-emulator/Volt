@@ -9,6 +9,11 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['badges', 'badge'],
 ]);
 
+const HELP_PANELS: ReadonlyMap<string, PanelName> = new Map([
+  ['habboway', 'habbo-way'],
+  ['safetybooklet', 'safety-booklet'],
+]);
+
 const TRACK_ID_PATTERN = /^\w{1,64}$/;
 
 const VOLT_WIRED_PAGES: ReadonlyMap<string, string> = new Map([['variables', 'variable_overview']]);
@@ -123,10 +128,10 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     dailytasks: settings.hasDailyTasks === false ? () => ignoreLink : openProgress('daily-tasks'),
     friends: openFriends,
     'friends-messenger': openFriends,
-    help: ([action]) =>
+    help: ([action = '']) =>
       action === 'report' && room.visit.phase === 'inside'
         ? () => reports.start(chooseVisitedRoom(room.visit))
-        : () => openPanel('safety'),
+        : () => openPanel(HELP_PANELS.get(action) ?? 'safety'),
     inventory:
       ([, tab = '']) =>
       () =>

@@ -19,14 +19,13 @@ interface TalentGoalProps {
 }
 
 const GOAL_RULES: WindowRules = { size: [378, 'auto'], place: 'center', margins: [40, 11, 10] };
-const HELP_LINK = 'help/show';
 const NAVIGATOR_LINK = 'navigator/show';
 const TASK_LINKS: ReadonlyMap<string, string> = new Map([
   ['ACH_AvatarLooks1', 'avatareditor/open'],
-  ['ACH_HabboWayGraduate1', HELP_LINK],
+  ['ACH_HabboWayGraduate1', 'help/habboway'],
   ['ACH_RoomEntry1', NAVIGATOR_LINK],
   ['ACH_RoomEntry2', NAVIGATOR_LINK],
-  ['ACH_SafetyQuizGraduate1', HELP_LINK],
+  ['ACH_SafetyQuizGraduate1', 'help/safetybooklet'],
 ]);
 
 export const TalentGoal = (props: TalentGoalProps) => {
