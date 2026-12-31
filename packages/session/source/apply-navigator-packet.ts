@@ -38,7 +38,7 @@ export const applyNavigatorPacket = createApplier<Navigator>({
   roomDescribed: (navigator, { room }) => navigator.describeRoom(readRoomListing(room)),
   roomModelsListed: (navigator, { models }) => navigator.listModels(models),
   roomCategoriesListed: (navigator, { categories }) =>
-    navigator.listCategories(categories.filter(({ canChoose }) => canChoose)),
+    navigator.listCategories(categories.filter(({ isAutomatic }) => !isAutomatic)),
   ownRoomLimitDescribed: (navigator, { most, refusal }) => navigator.limitOwnRooms({ most, isReached: refusal !== 0 }),
   favouritesListed: (navigator, { roomIds }) => navigator.listFavourites(roomIds),
   favouriteChanged: (navigator, { isFavourite, roomId }) => navigator.changeFavourite(roomId, isFavourite),

@@ -25,7 +25,9 @@ export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
   const text = useWindowTexts();
   const type = (change: Partial<RoomBasics>): void => (props.onType ?? props.onChange)(change);
   const categories = followSource(props.navigator, (navigator) =>
-    navigator.categories.map(({ id, name }) => ({ value: id, title: name })),
+    navigator.categories
+      .filter(({ canChoose, id }) => canChoose || id === props.basics.category)
+      .map(({ id, name }) => ({ value: id, title: name })),
   );
   return (
     <>

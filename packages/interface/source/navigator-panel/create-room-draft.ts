@@ -18,7 +18,7 @@ export const createRoomDraft = ({ createRoom, navigator }: NavigatorControls) =>
   });
   const room = (): NewRoom => ({
     ...EMPTY_ROOM,
-    category: categories()[0]?.id ?? 0,
+    category: categories().find(({ canChoose }) => canChoose)?.id ?? 0,
     modelName: models()[0]?.name ?? '',
     ...draft(),
   });
