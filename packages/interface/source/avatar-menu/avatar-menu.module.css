@@ -18,35 +18,9 @@
     --color-command-cell-pressed: #2b627a;
     --color-text-on-command-off: #585553;
 
-    position: relative;
-    isolation: isolate;
     inline-size: 8.6875rem;
-    margin-block-end: 0.5625rem;
     margin-inline-end: 0.0625rem;
-    color: var(--color-text-on-field);
     font-size: 0.6875rem;
-    image-rendering: pixelated;
-    pointer-events: auto;
-
-    &::before {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border: solid transparent;
-      border-image: var(--art-avatar-menu);
-      content: "";
-    }
-
-    &::after {
-      position: absolute;
-      inset-block-start: calc(100% - 0.1875rem);
-      inset-inline-start: calc(50% + clamp(-3rem, var(--pointer-shift), 3rem) - 0.4063rem);
-      inline-size: 0.8125rem;
-      block-size: 0.5625rem;
-      background: var(--icon-avatar-menu-pointer);
-      pointer-events: none;
-      content: "";
-    }
 
     &[data-own] {
       inline-size: 6.4375rem;
@@ -77,14 +51,6 @@
     &[data-folded] {
       inline-size: 2.0625rem;
     }
-
-    &:focus-visible {
-      outline: none;
-    }
-  }
-
-  [data-beside] > .menu::after {
-    display: none;
   }
 
   .name {

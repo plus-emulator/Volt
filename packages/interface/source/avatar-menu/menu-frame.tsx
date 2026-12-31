@@ -5,6 +5,7 @@ import { isTyping } from '../is-typing.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { ScreenPoint } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import bubbleStyles from './avatar-bubble.module.css';
 import styles from './avatar-menu.module.css';
 
 interface MenuFrameProps {
@@ -61,7 +62,7 @@ export const MenuFrame = (props: MenuFrameProps) => {
     <FollowingFrame follow={follow} place={placeAroundAvatar} isClearOfCards>
       <nav
         ref={setMenu}
-        class={styles['menu']}
+        class={[bubbleStyles['bubble'], styles['menu']]}
         {...describeLook(props.look)}
         data-folded={isShownFolded() ? '' : undefined}
         tabindex={-1}

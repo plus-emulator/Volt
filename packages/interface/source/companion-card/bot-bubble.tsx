@@ -1,5 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { createSignal, type Element as SolidElement } from 'solid-js';
+import bubbleStyles from '../avatar-menu/avatar-bubble.module.css';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeAroundAvatar } from '../following-frame/place-frame.ts';
 import { holdFocus } from '../panel/hold-focus.ts';
@@ -19,7 +20,12 @@ export const BotBubble = (props: BotBubbleProps) => {
   holdFocus(bubble, () => props.onClose());
   return (
     <FollowingFrame follow={(onMove) => props.followAvatar(props.bot, onMove)} place={placeAroundAvatar} isClearOfCards>
-      <section ref={setBubble} class={styles['bubble']} tabindex={-1} aria-label={props.title}>
+      <section
+        ref={setBubble}
+        class={[bubbleStyles['bubble'], styles['bubble']]}
+        tabindex={-1}
+        aria-label={props.title}
+      >
         <h2 class={styles['title']}>{props.title}</h2>
         <div class={styles['items']}>{props.children}</div>
       </section>

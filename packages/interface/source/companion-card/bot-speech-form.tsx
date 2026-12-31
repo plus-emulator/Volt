@@ -3,10 +3,10 @@ import { createSignal } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bot-bubble.module.css';
+import { BubbleButtons } from './bubble-buttons.tsx';
 
 const FEWEST_SECONDS = 7;
 const MOST_SECONDS = 86_400;
@@ -59,12 +59,7 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
           onChange={(secondsBetweenLines) => change({ secondsBetweenLines })}
         />
       </div>
-      <div class={styles['buttons']}>
-        <PushButton onPress={props.onClose}>{readText('cancel')}</PushButton>
-        <PushButton isMainAction onPress={save}>
-          {readText('save')}
-        </PushButton>
-      </div>
+      <BubbleButtons onCancel={props.onClose} onSave={save} />
     </div>
   );
 };
