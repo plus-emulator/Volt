@@ -22,6 +22,7 @@ import { FurnitureUser } from './furniture-user.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { createLinks } from './links/create-links.ts';
+import type { FigureDresser } from './load-figure-dresser.ts';
 import { RoomBuilder } from './room-builder.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
@@ -41,6 +42,7 @@ interface StageSources extends HotelWorld {
   readonly art: RoomArt;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadDresser: () => Promise<FigureDresser>;
   readonly settings: HotelSettings;
 }
 

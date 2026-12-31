@@ -25,6 +25,7 @@ import type {
 } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
 import { keepLoaded, keepText } from './keep-loaded.ts';
+import type { FigureDresser } from './load-figure-dresser.ts';
 import { readMessageTexts } from './message-texts.ts';
 import type { ArtSources } from './room-art.ts';
 
@@ -48,6 +49,7 @@ interface CatalogueSources {
   readonly artSources: ArtSources;
   readonly locateImage: (path: string) => string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadDresser: () => Promise<FigureDresser>;
   readonly loadOfferTitles: CatalogueControls['loadOfferTitles'];
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadPetNames: () => Promise<PetNames>;
@@ -56,15 +58,13 @@ interface CatalogueSources {
 
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
 
-const createPreviewOpener = ({
-  artSources,
-  player,
-}: Pick<CatalogueSources, 'artSources' | 'player'>): CatalogueControls['openPreview'] => {
-  const loadDresser = keepLoaded(async () => {
-    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
-    return loadFigureDresser(artSources);
-  });
-  return async (container) => {
+const createPreviewOpener =
+  ({
+    artSources,
+    loadDresser,
+    player,
+  }: Pick<CatalogueSources, 'artSources' | 'loadDresser' | 'player'>): CatalogueControls['openPreview'] =>
+  async (container) => {
     const { openProductPreview } = await import('./product-preview.ts');
     return openProductPreview(container, {
       artSources,
@@ -75,7 +75,6 @@ const createPreviewOpener = ({
       },
     });
   };
-};
 
 const loadDescriberOfOffers = async ({
   artSources,

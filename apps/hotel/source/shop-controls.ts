@@ -35,7 +35,7 @@ const createMarketControls = (
 });
 
 export const createShopControls = (
-  { artSources, contributions, loadDescriber, session, settings, stage, world }: ControlSources,
+  { artSources, contributions, loadDescriber, loadDresser, session, settings, stage, world }: ControlSources,
   { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
   const { names } = artSources;
@@ -62,6 +62,7 @@ export const createShopControls = (
     artSources,
     locateImage,
     loadDescriber,
+    loadDresser,
     loadOfferTitles: createTitleLoader('shop-offer-ids.txt'),
     loadPetNames,
     loadFurniturePainter: stage.building.loadFurniturePainter,

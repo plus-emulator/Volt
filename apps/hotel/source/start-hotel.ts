@@ -65,7 +65,11 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const figure = createFigureControls({ ...world, session, artSources });
   const contributions = createContributions();
   const art = new RoomArt(artSources);
-  const parts = { session, settings, art, artSources, figure, loadDescriber, contributions };
+  const loadDresser = keepLoaded(async () => {
+    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
+    return loadFigureDresser(artSources);
+  });
+  const parts = { session, settings, art, artSources, figure, loadDescriber, loadDresser, contributions };
   const stage = createRoomStage({ ...world, ...parts });
   const chatField = new ChatField();
   const controls = createHotelControls({

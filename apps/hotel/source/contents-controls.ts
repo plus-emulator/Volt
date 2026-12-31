@@ -6,7 +6,7 @@ import type { HotelSettings } from './hotel-settings.ts';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
-import { keepLoaded } from './keep-loaded.ts';
+import type { FigureDresser } from './load-figure-dresser.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface ContentsSources {
@@ -14,6 +14,7 @@ interface ContentsSources {
   readonly catalogue: Catalogue;
   readonly contents: FurnitureContents;
   readonly figure: FigureControls;
+  readonly loadDresser: () => Promise<FigureDresser>;
   readonly purse: Purse;
   readonly room: Room;
   readonly session: HotelSession;
@@ -31,26 +32,13 @@ export const createPaletteLoader =
     return findRecolorPalette((await names).floor.get(typeId)?.className ?? '');
   };
 
-const createFigureDresser = ({
-  artSources,
-  figure,
-  room,
-}: Pick<ContentsSources, 'artSources' | 'figure' | 'room'>): ContentsControls['loadDressedFigure'] => {
-  const loadDresser = keepLoaded(async (forget) => {
-    const stop = room.subscribe(({ kind }) => {
-      if (kind !== 'cleared') return;
-      stop();
-      forget();
-    });
-    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
-    return loadFigureDresser(artSources);
-  });
-  return async (typeId) => {
+const createFigureDresser =
+  ({ figure, loadDresser }: Pick<ContentsSources, 'figure' | 'loadDresser'>): ContentsControls['loadDressedFigure'] =>
+  async (typeId) => {
     const dress = await loadDresser();
     const { details } = figure.player;
     return details ? (dress(details, typeId) ?? details.figure) : '';
   };
-};
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
   const { catalogue, figure, openPanel, purse, room, scene, session, settings, user } = sources;
