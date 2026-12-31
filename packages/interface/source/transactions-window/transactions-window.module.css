@@ -43,6 +43,16 @@
     }
   }
 
+  .refresh {
+    position: relative;
+  }
+
+  .searching {
+    position: absolute;
+    inset-block-start: 0.4375rem;
+    inset-inline-end: calc(100% + 0.5625rem);
+  }
+
   .refresh button {
     inline-size: 3.875rem;
     block-size: max(1.875rem, var(--size-control));

@@ -41,6 +41,7 @@ export const WIRED_ART: PanelArt = {
     { name: 'wired-trouble', sheet: 'wired_monitor_element2_png' },
     { name: 'wired-page-left', sheet: 'habbo_icons_png', region: [42, 0, 5, 10] },
     { name: 'wired-page-right', sheet: 'habbo_icons_png', region: [48, 0, 5, 10] },
+    { name: 'wired-searching', sheet: 'habbo_icons_png', region: [181, 0, 63, 15] },
     { name: 'wired-globe', sheet: 'wired_global_placeholder_png' },
     { name: 'wired-bin', sheet: 'forum_forum_hide' },
     { name: 'wired-bubble-pointer', sheet: UBUNTU_SHEET, region: [342, 44, 16, 11] },

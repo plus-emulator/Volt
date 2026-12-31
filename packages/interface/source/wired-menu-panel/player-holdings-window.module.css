@@ -13,6 +13,7 @@
   }
 
   .top {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -24,6 +25,12 @@
       block-size: max(1.875rem, var(--size-control));
       padding: 0 0 0.125rem;
     }
+  }
+
+  .searching {
+    position: absolute;
+    inset-block-start: 3rem;
+    inset-inline-end: 0;
   }
 
   .note {

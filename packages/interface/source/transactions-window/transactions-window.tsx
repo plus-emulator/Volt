@@ -7,6 +7,7 @@ import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
+import { createPageTurning } from './create-page-turning.ts';
 import { listTransactionColumns } from './list-transaction-columns.ts';
 import { TransactionsTop } from './transactions-top.tsx';
 import styles from './transactions-window.module.css';
@@ -34,17 +35,19 @@ export const TransactionsWindow = (props: TransactionsWindowProps) => {
     const newest = received();
     return newest?.chestId === props.chestId && newest?.pageSize === PAGE_SIZE ? newest : previous;
   });
-  const request = (pageNumber: number): void =>
-    commands.requestTransactions(props.chestId, { pageNumber, pageSize: PAGE_SIZE });
+  const { isSearching, turn } = createPageTurning(page, (pageNumber) =>
+    commands.requestTransactions(props.chestId, { pageNumber, pageSize: PAGE_SIZE }),
+  );
   const columns = listTransactionColumns({ text, place: 'window', openProfile });
-  onSettled(() => request(FIRST_PAGE));
+  onSettled(() => turn(FIRST_PAGE));
   return (
     <Panel title={text('wiredchests.logs.title')} rules={TRANSACTIONS_RULES} onClose={props.onClose}>
       <div class={styles['window']}>
         <TransactionsTop
           chestId={props.chestId}
           roomId={room.visit.roomId}
-          onRefresh={() => request(page()?.pageNumber ?? FIRST_PAGE)}
+          isSearching={isSearching()}
+          onRefresh={() => turn(page()?.pageNumber ?? FIRST_PAGE)}
         />
         <div class={styles['list']}>
           <WiredTable
@@ -60,12 +63,7 @@ export const TransactionsWindow = (props: TransactionsWindowProps) => {
             rows={page()?.transactions ?? []}
           />
         </div>
-        <WiredPager
-          textKey="wiredchests.logs.bottom_text"
-          countName="transaction_count"
-          page={page()}
-          onTurn={request}
-        />
+        <WiredPager textKey="wiredchests.logs.bottom_text" countName="transaction_count" page={page()} onTurn={turn} />
       </div>
     </Panel>
   );
