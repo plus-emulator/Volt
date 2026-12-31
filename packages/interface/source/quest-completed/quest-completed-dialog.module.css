@@ -28,6 +28,7 @@
   .picture {
     grid-area: 1 / 1;
     image-rendering: pixelated;
+    translate: 0 -0.0625rem;
 
     [data-campaign] > & {
       translate: -0.3125rem -0.5rem;
@@ -41,7 +42,7 @@
   .words {
     display: grid;
     align-content: start;
-    padding: 1.5rem 0.3125rem 0 0;
+    padding: 1.5rem 0.3125rem 0 0.0625rem;
   }
 
   .congratulation {
@@ -52,19 +53,16 @@
   }
 
   .description {
-    min-block-size: 1.5rem;
+    min-block-size: 1.625rem;
     margin: 0 0 0 0.0625rem;
     white-space: pre-line;
   }
 
   .reward {
     margin: 0;
-    line-height: 1;
 
     & b {
       color: var(--quest-reward);
-      font-size: calc(var(--font-size-title) * 1.875);
-      line-height: 1;
     }
   }
 
@@ -79,6 +77,7 @@
   .moreQuests {
     & button {
       block-size: 1.8125rem;
+      padding-block-start: 0.125rem;
       font-weight: bold;
     }
   }
@@ -98,6 +97,7 @@
     grid-column: 1 / -1;
     justify-self: center;
     min-inline-size: 9.8125rem;
+    margin-inline-end: 0.3125rem;
     display: grid;
   }
 }
