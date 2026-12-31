@@ -13,7 +13,7 @@ interface FriendListEntryProps {
   readonly onChooseCategory: (friendIds: ReadonlySet<number>) => void;
   readonly countUnread: (friendId: number) => number;
   readonly onChoose: (friendId: number) => void;
-  readonly onFold: (categoryId: number) => void;
+  readonly onFold: (heading: FriendHeading) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -29,7 +29,7 @@ export const FriendListEntry = (props: FriendListEntryProps) => (
           heading={heading()}
           isStriped={props.isStriped}
           hasEveryoneChosen={props.chosenIds.isSupersetOf(heading().friendIds)}
-          onFold={() => props.onFold(heading().categoryId)}
+          onFold={() => props.onFold(heading())}
           onChooseEveryone={() => props.onChooseCategory(heading().friendIds)}
         />
       )}

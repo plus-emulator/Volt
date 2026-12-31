@@ -1,0 +1,19 @@
+@layer components {
+  .invitation {
+    --art-field: none;
+
+    display: grid;
+    margin: -0.3125rem -0.1875rem -0.3125rem -0.125rem;
+
+    & > span {
+      padding-inline-start: 0.125rem;
+    }
+
+    & > textarea {
+      block-size: 4.375rem;
+      margin-block: 0.4375rem 0.375rem;
+      padding: 0.125rem;
+      border-radius: 0;
+    }
+  }
+}

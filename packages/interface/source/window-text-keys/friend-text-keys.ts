@@ -1,6 +1,10 @@
 export const FRIEND_TEXT_KEYS = [
   'friendlist.friends',
   'friendlist.friends.offlinecaption',
+  'friendlist.invite.emptyalert.text',
+  'friendlist.invite.emptyalert.title',
+  'friendlist.invite.frequentalert.text',
+  'friendlist.invite.frequentalert.title',
   'friendlist.invite.note',
   'friendlist.invite.send',
   'friendlist.invite.summary',

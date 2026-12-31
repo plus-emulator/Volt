@@ -1,0 +1,56 @@
+@layer components {
+  .question {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sheet {
+    flex: 1;
+
+    --color-field-border: var(--color-text-on-bubble);
+
+    box-sizing: border-box;
+    min-block-size: 0;
+    padding: 0.6875rem;
+    border: 0.0625rem solid rgb(0 0 0 / 60%);
+    border-image: var(--icon-friend-sheet) 6 fill / 0.375rem;
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered) padding-box;
+    color: var(--color-text-on-bubble);
+    font: var(--font-card);
+    line-height: 0.625rem;
+    overflow: hidden auto;
+    overflow-wrap: anywhere;
+    image-rendering: pixelated;
+  }
+
+  .answers {
+    --art-button: var(--art-plain-button);
+    --art-button-hovered: var(--art-plain-button-hovered);
+    --art-button-pressed: var(--art-plain-button-pressed);
+    --art-button-off: var(--art-plain-button-off);
+
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    font: var(--font-card);
+
+    @media not (pointer: coarse) {
+      --size-control: 1.3125rem;
+    }
+
+    & > * {
+      min-inline-size: 3.75rem;
+    }
+
+    & > :first-child {
+      --art-button: var(--art-plain-thick-button);
+      --art-button-hovered: var(--art-plain-thick-button-hovered);
+      --art-button-pressed: var(--art-plain-thick-button-pressed);
+      --art-button-off: var(--art-plain-thick-button-off);
+
+      font-weight: bold;
+    }
+  }
+}

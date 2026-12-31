@@ -1,42 +1,64 @@
 import type { Friend } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { InvitationCard } from './invitation-card.tsx';
+import type { QuestionPlace } from './friend-question.tsx';
+import { InvitationQuestion } from './invitation-question.tsx';
+import { RemovalQuestion } from './removal-question.tsx';
 
-export type FriendTaskName = 'inviting' | 'removing';
+export type FriendTaskName = 'inviting' | 'removing' | 'waiting';
+
+export interface StartedTask {
+  readonly name: FriendTaskName;
+  readonly friendIds: readonly number[];
+  readonly place: QuestionPlace;
+}
 
 interface FriendTaskProps {
-  readonly task: FriendTaskName | undefined;
+  readonly task: StartedTask | undefined;
   readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
-  readonly chosenFriends: readonly Friend[];
+  readonly friendsById: ReadonlyMap<number, Friend>;
   readonly onClose: () => void;
 }
 
-const MOST_NAMES = 5;
 const MOST_INVITED = 100;
-
-const describeFriends = (friends: readonly Friend[]): string =>
-  friends.length > MOST_NAMES ? `${friends.length} friends` : friends.map(({ name }) => name).join(', ');
 
 export const FriendTask = (props: FriendTaskProps) => {
   const readText = useWindowTexts();
-  const invitedFriends = () => props.chosenFriends.filter(({ isOnline }) => isOnline).slice(0, MOST_INVITED);
+  const started = (name: FriendTaskName) => (props.task?.name === name ? props.task : undefined);
+  const listFriends = ({ friendIds }: StartedTask): readonly Friend[] =>
+    friendIds.flatMap((friendId) => props.friendsById.get(friendId) ?? []);
+  const listInvited = (task: StartedTask): readonly Friend[] =>
+    listFriends(task)
+      .filter(({ isOnline }) => isOnline)
+      .slice(0, MOST_INVITED);
   return (
     <Switch>
-      <Match when={props.task === 'inviting'}>
-        <InvitationCard friends={invitedFriends()} onInvite={props.controls.invite} onClose={props.onClose} />
+      <Match when={started('inviting')}>
+        {(task) => (
+          <InvitationQuestion
+            friends={listInvited(task())}
+            place={task().place}
+            onInvite={props.controls.invite}
+            onClose={props.onClose}
+          />
+        )}
       </Match>
-      <Match when={props.task === 'removing'}>
-        <ConfirmationCard
-          frame="blue"
-          question={readText('friendlist.removefriendconfirm.title')}
-          consequence={readText('friendlist.removefriendconfirm.userlist', {
-            user_names: describeFriends(props.chosenFriends),
-          })}
-          confirmTitle={readText('generic.ok')}
-          onConfirm={() => props.controls.remove(props.chosenFriends.map(({ id }) => id))}
+      <Match when={started('removing')}>
+        {(task) => (
+          <RemovalQuestion
+            friends={listFriends(task())}
+            place={task().place}
+            onRemove={props.controls.remove}
+            onClose={props.onClose}
+          />
+        )}
+      </Match>
+      <Match when={started('waiting')}>
+        <PlainAlert
+          title={readText('friendlist.invite.frequentalert.title')}
+          text={readText('friendlist.invite.frequentalert.text')}
           onClose={props.onClose}
         />
       </Match>

@@ -50,15 +50,6 @@
       background: rgb(0 0 0 / 75%);
     }
 
-    &[data-look="invitation"] {
-      inline-size: min(13.1875rem, 100% - 2rem);
-      padding-block-end: 0.375rem;
-
-      &::backdrop {
-        background: none;
-      }
-    }
-
     &[data-look="choice"] {
       inline-size: min(17.375rem, 100% - 2rem);
 
@@ -129,19 +120,6 @@
     .card[data-look="news"] > & {
       min-block-size: 0;
       margin-inline: 0.1875rem;
-    }
-
-    .card[data-look="invitation"] > & {
-      gap: 0.25rem;
-      margin-inline: 0.3125rem;
-      padding: 0.25rem 0.5625rem;
-      border: 0.0625rem solid var(--color-well);
-      border-radius: var(--radius-inner);
-      font-size: 0.75rem;
-
-      & > textarea {
-        block-size: 4.375rem;
-      }
     }
 
     .card[data-look="choice"] > & {
@@ -278,30 +256,6 @@
 
       & > :last-child:where(:not(:first-child)) {
         font-weight: normal;
-      }
-    }
-
-    .card[data-look="invitation"] > & {
-      --art-button: inherit;
-      --art-button-hovered: inherit;
-      --art-button-pressed: inherit;
-      --art-button-off: inherit;
-
-      min-block-size: 0;
-      margin: 0.25rem 0.3125rem 0;
-
-      & > * {
-        min-inline-size: 3.75rem;
-        font-weight: normal;
-      }
-
-      & > :first-child {
-        --art-button: var(--art-thick-button);
-        --art-button-hovered: var(--art-thick-button-hovered);
-        --art-button-pressed: var(--art-thick-button-pressed);
-        --art-button-off: var(--art-thick-button-off);
-
-        font-weight: bold;
       }
     }
 

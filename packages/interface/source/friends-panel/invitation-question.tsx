@@ -1,63 +1,66 @@
-import { Portal } from '@solidjs/web';
 import type { Friend } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
-import { ModalCard } from '../modal-card/modal-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { FriendQuestion, type QuestionPlace } from './friend-question.tsx';
+import { noteInvitation } from './invitation-pause.ts';
+import styles from './invitation-question.module.css';
 
-interface InvitationCardProps {
+interface InvitationQuestionProps {
   readonly friends: readonly Friend[];
+  readonly place: QuestionPlace;
   readonly onInvite: FriendsControls['invite'];
   readonly onClose: () => void;
 }
 
 const LONGEST_INVITATION = 120;
 
-export const InvitationCard = (props: InvitationCardProps) => {
+export const InvitationQuestion = (props: InvitationQuestionProps) => {
   const readText = useWindowTexts();
   const [text, setText] = createSignal('');
-  const invite = (): void =>
+  const [isWarned, setWarned] = createSignal(false);
+  const invite = (): void => {
+    if (text().trim() === '') {
+      setWarned(true);
+      return;
+    }
+    noteInvitation();
     props.onInvite(
       props.friends.map(({ id }) => id),
       text().trim(),
     );
+    props.onClose();
+  };
   return (
-    <Portal>
-      <ModalCard
-        title={readText('friendlist.invite.title')}
-        frame="blue"
-        look="invitation"
-        text={readText('friendlist.invite.summary', { count: props.friends.length })}
-        field={() => (
-          <>
-            <LongTextField
-              label={readText('friendlist.invite.title')}
-              text={text()}
-              longestText={LONGEST_INVITATION}
-              onInput={setText}
-            />
-            <span>{readText('friendlist.invite.note')}</span>
-          </>
-        )}
-        onClose={props.onClose}
-      >
-        {(close) => (
-          <>
-            <PushButton
-              isDisabled={text().trim() === '' || props.friends.length === 0}
-              onPress={() => {
-                invite();
-                close();
-              }}
-            >
-              {readText('friendlist.invite.send')}
-            </PushButton>
-            <PushButton onPress={close}>{readText('generic.cancel')}</PushButton>
-          </>
-        )}
-      </ModalCard>
-    </Portal>
+    <FriendQuestion
+      title={readText('friendlist.invite.title')}
+      size={[211, 175]}
+      place={props.place}
+      confirmTitle={readText('friendlist.invite.send')}
+      isConfirmable={props.friends.length > 0}
+      onConfirm={invite}
+      onClose={props.onClose}
+    >
+      <div class={styles['invitation']}>
+        <span>{readText('friendlist.invite.summary', { count: props.friends.length })}</span>
+        <LongTextField
+          label={readText('friendlist.invite.title')}
+          text={text()}
+          longestText={LONGEST_INVITATION}
+          onInput={setText}
+          onFinish={invite}
+        />
+        <span>{readText('friendlist.invite.note')}</span>
+      </div>
+      <Show when={isWarned()}>
+        <PlainAlert
+          title={readText('friendlist.invite.emptyalert.title')}
+          text={readText('friendlist.invite.emptyalert.text')}
+          onClose={() => setWarned(false)}
+        />
+      </Show>
+    </FriendQuestion>
   );
 };

@@ -8,12 +8,13 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import {
   arrangeFriends,
   findFriends,
-  type FriendEntry,
+  type FriendHeading,
   OFFLINE_CATEGORY_ID,
   sortFriends,
   UNSORTED_CATEGORY_ID,
 } from './arrange-friends.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { createFriendChoice } from './create-friend-choice.ts';
 import { FriendFilterBar } from './friend-filter-bar.tsx';
 import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
@@ -28,19 +29,12 @@ interface FriendListProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-const listFirstFoldedIds = ({ friendsById }: FriendsControls['friends']): ReadonlySet<number> =>
-  new Set(friendsById.values().some(({ isOnline }) => isOnline) ? [OFFLINE_CATEGORY_ID] : []);
-
-const toggle = (ids: ReadonlySet<number>, id: number): ReadonlySet<number> => ids.symmetricDifference(new Set([id]));
-
-const toggleAll = (ids: ReadonlySet<number>, shownIds: ReadonlySet<number>): ReadonlySet<number> =>
-  ids.isSupersetOf(shownIds) ? ids.difference(shownIds) : ids.union(shownIds);
-
-const followEntries = (
+const createArrangement = (
   props: FriendListProps,
   searchText: Accessor<string>,
-  foldedIds: Accessor<ReadonlySet<number>>,
-): Accessor<readonly FriendEntry[]> => {
+  onHide: (friendIds: ReadonlySet<number>) => void,
+) => {
+  const [foldedIds, setFoldedIds] = createSignal<ReadonlySet<number>>(new Set([OFFLINE_CATEGORY_ID]));
   const readText = useWindowTexts();
   const ownCategories = followSource(props.controls.friends, (friends) => friends.categories);
   const categories = createMemo(() => [
@@ -50,24 +44,27 @@ const followEntries = (
   ]);
   const sortedFriends = createMemo(() => sortFriends(props.friendsById));
   const foundFriends = createMemo(() => findFriends(sortedFriends(), searchText()));
-  return createMemo(() =>
+  const entries = createMemo(() =>
     arrangeFriends(foundFriends(), {
       categories: categories(),
       foldedIds: foldedIds(),
       searchText: searchText(),
     }),
   );
+  const fold = ({ categoryId, friendIds, isFolded }: FriendHeading): void => {
+    setFoldedIds((ids) => ids.symmetricDifference(new Set([categoryId])));
+    if (!isFolded) onHide(friendIds);
+  };
+  return { entries, fold };
 };
 
 export const FriendList = (props: FriendListProps) => {
-  const { conversations, friends } = props.controls;
+  const { conversations } = props.controls;
   const readText = useWindowTexts();
   const [searchText, setSearchText] = createSignal('');
-  const [foldedIds, setFoldedIds] = createSignal(listFirstFoldedIds(friends));
-  const [chosenIds, setChosenIds] = createSignal<ReadonlySet<number>>(new Set());
+  const choice = createFriendChoice(() => props.friendsById);
   const countUnread = followUnreadCounts(conversations);
-  const entries = followEntries(props, searchText, foldedIds);
-  const chosenFriends = () => [...chosenIds()].flatMap((friendId) => props.friendsById.get(friendId) ?? []);
+  const { entries, fold } = createArrangement(props, searchText, choice.leaveOut);
 
   return (
     <>
@@ -85,20 +82,21 @@ export const FriendList = (props: FriendListProps) => {
                 {...props}
                 entry={entry()}
                 isStriped={position % 2 === 0}
-                chosenIds={chosenIds()}
-                onChooseCategory={(friendIds) => setChosenIds((ids) => toggleAll(ids, friendIds))}
+                chosenIds={choice.chosenIds()}
+                onChooseCategory={choice.toggleAll}
                 countUnread={countUnread}
-                onChoose={(friendId) => setChosenIds((ids) => toggle(ids, friendId))}
-                onFold={(categoryId) => setFoldedIds((ids) => toggle(ids, categoryId))}
+                onChoose={choice.toggle}
+                onFold={fold}
               />
             )}
           </VirtualGrid>
         </Show>
       </div>
-      <Show when={!isPhone() || chosenFriends().length > 0}>
+      <Show when={!isPhone() || choice.chosenFriends().length > 0}>
         <FriendListFooter
           controls={props.controls}
-          chosenFriends={chosenFriends()}
+          friendsById={props.friendsById}
+          chosenFriends={choice.chosenFriends()}
           searchText={searchText()}
           onSearch={setSearchText}
           onOpenProfile={props.onOpenProfile}

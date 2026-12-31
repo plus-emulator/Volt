@@ -12,7 +12,7 @@ import styles from './modal-card.module.css';
 interface ModalCardProps {
   readonly title: string;
   readonly text?: string | undefined;
-  readonly look?: 'alert' | 'choice' | 'invitation' | 'news' | 'purchase' | 'stop' | undefined;
+  readonly look?: 'alert' | 'choice' | 'news' | 'purchase' | 'stop' | undefined;
   readonly hasPicture?: boolean;
   readonly frame?: Frame | undefined;
   readonly rules?: Pick<WindowRules, 'isKeptInside'>;

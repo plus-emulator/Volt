@@ -7,10 +7,12 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FriendFilter } from './friend-filter.tsx';
 import styles from './friend-list-footer.module.css';
-import { FriendTask, type FriendTaskName } from './friend-task.tsx';
+import { FriendTask, type FriendTaskName, type StartedTask } from './friend-task.tsx';
+import { hasInvitedLately } from './invitation-pause.ts';
 
 interface FriendListFooterProps {
   readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
+  readonly friendsById: ReadonlyMap<number, Friend>;
   readonly chosenFriends: readonly Friend[];
   readonly searchText: string;
   readonly onSearch: (text: string) => void;
@@ -19,14 +21,24 @@ interface FriendListFooterProps {
 
 export const FriendListFooter = (props: FriendListFooterProps) => {
   const readText = useWindowTexts();
-  const [task, setTask] = createSignal<FriendTaskName>();
+  const [footer, setFooter] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  const [task, setTask] = createSignal<StartedTask>();
   const onlyFriend = () => (props.chosenFriends.length === 1 ? props.chosenFriends[0] : undefined);
+  const start = (name: FriendTaskName): void => {
+    const list = footer()?.closest('section')?.getBoundingClientRect();
+    if (!list) return;
+    setTask({
+      name,
+      friendIds: props.chosenFriends.map(({ id }) => id),
+      place: { middleX: list.x + list.width / 2, middleY: list.y + list.height / 2 },
+    });
+  };
   return (
-    <footer class={[styles['footer'], styles['tools']]}>
+    <footer ref={setFooter} class={[styles['footer'], styles['tools']]}>
       <PushButton
         label={readText('friendlist.tip.invite')}
         isDisabled={!props.chosenFriends.some(({ isOnline }) => isOnline)}
-        onPress={() => setTask('inviting')}
+        onPress={() => start(hasInvitedLately() ? 'waiting' : 'inviting')}
       >
         <ArtIcon name="friend-room-invite" title="Invite" />
       </PushButton>
@@ -43,7 +55,7 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
       <PushButton
         label={readText('friendlist.tip.remove')}
         isDisabled={props.chosenFriends.length === 0}
-        onPress={() => setTask('removing')}
+        onPress={() => start('removing')}
       >
         <ArtIcon name="friend-remove-friend" title="Remove" />
       </PushButton>

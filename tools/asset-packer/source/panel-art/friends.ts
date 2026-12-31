@@ -28,6 +28,7 @@ export const FRIENDS_ART: PanelArt = {
     { ...BUTTON_SHEET, name: 'friend-tool-pressed', region: [109, 0, 9, 22] },
     { ...BUTTON_SHEET, name: 'friend-tool-off', region: [99, 0, 9, 22] },
     { ...BUTTON_SHEET, sheet: 'illumina_light_border_etched_png', name: 'friend-choices' },
+    { ...BUTTON_SHEET, name: 'friend-sheet', region: TRAY_REGION },
     { ...BUTTON_SHEET, name: 'friend-tray', region: TRAY_REGION, tint: { color: [0xd9, 0xd9, 0xd9], rows: 18 } },
     { ...BUTTON_SHEET, name: 'friend-search-tray', region: TRAY_REGION, tint: { color: [0x84, 0x84, 0x84], rows: 18 } },
   ],
