@@ -8,7 +8,7 @@
 
     &[data-plain] {
       padding-block-start: 0;
-      border-image: none;
+      border-image-source: none;
     }
   }
 
