@@ -13,6 +13,8 @@
   @media not (pointer: coarse) {
     .earnings > :last-child {
       --size-control: 1.875rem;
+
+      margin-inline-end: 1.25rem;
     }
   }
 
