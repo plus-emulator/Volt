@@ -16,7 +16,7 @@
 
   .link > button {
     @media (pointer: fine) {
-      min-block-size: 0;
+      margin-block: calc((1lh - var(--size-control)) / 2);
     }
   }
 }
