@@ -10,8 +10,8 @@ export const FURNITURE_CARD_TEXT_KEYS = [
   'infostand.crackable_furni.hits_remaining',
   'infostand.group.link.tooltip',
   'infostand.jukebox.text.not.playing',
+  'infostand.jukebox.text.now.playing',
   'infostand.profile.link.tooltip',
-  'soundmachine.notification.playing',
   'temp.catalog.title',
   'tooltip.groupinfo',
 ] as const;
