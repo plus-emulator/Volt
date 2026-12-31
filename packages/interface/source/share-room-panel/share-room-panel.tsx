@@ -19,7 +19,7 @@ export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
   const link = () => `${location.origin}${location.pathname}?room=${props.roomId}`;
   onSettled(() => copyText(link()));
   return (
-    <Panel title={readText('navigator.embed.title')} onClose={props.onClose}>
+    <Panel title={readText('navigator.embed.title')} rules={{ place: 'center' }} onClose={props.onClose}>
       <div class={styles['share']}>
         <div class={styles['picture']}>
           <RoomPicture roomId={props.roomId} />
