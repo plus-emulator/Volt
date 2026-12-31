@@ -104,7 +104,10 @@ export class HotelSession {
     this.targetedOffers = new TargetedOfferCommands(options.world.targetedOffers, send);
     followSocket(options.earlySocket, {
       onMessage: (chunk) => this.#receive(chunk),
-      onEnd: (ending) => this.#ending.endSocket(ending, this.#isArriving),
+      onEnd: (ending) => {
+        options.world.targetedOffers.receive(undefined);
+        this.#ending.endSocket(ending, this.#isArriving);
+      },
     });
     setTimeout(() => {
       if (this.#isArriving) this.disconnect();
