@@ -47,7 +47,7 @@
 
     @media (width >= 48rem) {
       @supports (inset-inline-start: anchor(right)) {
-        inset: calc(anchor(center) - 0.0625rem) auto auto calc(anchor(right) + 0.25rem);
+        inset: calc(anchor(center) - 0.0625rem) auto auto calc(anchor(right) + var(--bubble-gap, 0.25rem));
         margin: 0;
         position-try-fallbacks: none;
         translate: 0 round(-50%, 0.0625rem);
