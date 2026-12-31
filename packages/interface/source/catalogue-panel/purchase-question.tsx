@@ -1,8 +1,9 @@
-import { type CatalogueOffer, type CatalogueProduct, countFreeItems, findSingleProduct, type Price } from '@volt/world';
+import { type CatalogueOffer, countFreeItems, findSingleProduct, type Price } from '@volt/world';
 import { createMemo, Loading, Show, useContext } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import type { FurniturePainterLoader } from '../furniture-painter.ts';
+import { paintFurniture } from '../paint-furniture.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
@@ -12,21 +13,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './purchase-question.module.css';
 
-const FRONT_ROTATION = 2;
-
 export type OfferPainting = () => Promise<ImageData | undefined>;
-
-const paintFurniture = (
-  loadFurniturePainter: FurniturePainterLoader,
-  { kind, typeId, variant }: CatalogueProduct,
-): OfferPainting | undefined => {
-  if (kind !== 'floor' && kind !== 'wall') return undefined;
-  return async () => {
-    const painter = await loadFurniturePainter({ kind, typeId, state: variant });
-    const rotation = painter?.rotations.includes(FRONT_ROTATION) ? FRONT_ROTATION : painter?.rotations[0];
-    return rotation === undefined ? undefined : painter?.paint(rotation, variant);
-  };
-};
 
 export const useOfferPainter = (
   loadFurniturePainter: FurniturePainterLoader,
@@ -35,9 +22,11 @@ export const useOfferPainter = (
   return (offer) => {
     const product = findSingleProduct(offer);
     if (!product) return undefined;
-    return product.kind === 'bot'
-      ? () => loadBotImage(product.variant, 'waving')
-      : paintFurniture(loadFurniturePainter, product);
+    const { kind, typeId, variant } = product;
+    if (kind === 'bot') return () => loadBotImage(variant, 'waving');
+    return kind === 'floor' || kind === 'wall'
+      ? () => paintFurniture(loadFurniturePainter, { kind, typeId, state: variant })
+      : undefined;
   };
 };
 

@@ -20,13 +20,14 @@ interface StackGridProps {
 
 interface StackCellProps extends Omit<StackGridProps, 'stacks'> {
   readonly stack: FurnitureStack;
+  readonly hasCard?: boolean;
 }
 
 export const StackCell = (props: StackCellProps) => {
   const description = createMemo(() => props.describe(props.stack.top));
   return (
     <IconCell
-      title={description().title}
+      title={props.hasCard ? '' : description().title}
       label={`${description().title}, ${props.stack.furniture.length}`}
       iconUrl={hasOwnColors(props.stack.top) ? undefined : description().iconUrl}
       isFramed

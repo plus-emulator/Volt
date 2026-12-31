@@ -2,6 +2,7 @@ import type { TradeSide, WiredTrade } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import type { FurniturePainterLoader } from '../furniture-painter.ts';
 import { TradeOffer } from '../trade-table/trade-offer.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { isPayment } from './is-payment.ts';
@@ -11,6 +12,7 @@ interface WiredOffersProps {
   readonly trade: WiredTrade;
   readonly isLocked: boolean;
   readonly describe: FurnitureDescriber;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly onWithdraw: (furnitureId: number) => void;
 }
 
@@ -33,6 +35,7 @@ export const WiredOffers = (props: WiredOffersProps) => {
         title={readText('inventory.wired_trading.offering')}
         side={props.trade.given}
         describe={props.describe}
+        loadFurniturePainter={props.loadFurniturePainter}
         onWithdraw={props.isLocked ? undefined : props.onWithdraw}
       >
         <OfferCounts side={props.trade.given} />
@@ -55,6 +58,7 @@ export const WiredOffers = (props: WiredOffersProps) => {
           title={readText('inventory.wired_trading.receiving')}
           side={props.trade.received}
           describe={props.describe}
+          loadFurniturePainter={props.loadFurniturePainter}
         >
           <OfferCounts side={props.trade.received} />
         </TradeOffer>

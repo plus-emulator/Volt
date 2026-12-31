@@ -1,5 +1,6 @@
 import type { TradeSide } from '@volt/world';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import type { FurniturePainterLoader } from '../furniture-painter.ts';
 import { TradeOffer } from '../trade-table/trade-offer.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { OfferSummary } from './offer-summary.tsx';
@@ -10,6 +11,7 @@ interface PlayerOffersProps {
   readonly partnerName: string;
   readonly isAwaitingConfirmation: boolean;
   readonly describe: FurnitureDescriber;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly onWithdraw: (furnitureId: number) => void;
 }
 
@@ -30,6 +32,7 @@ export const PlayerOffers = (props: PlayerOffersProps) => {
         }
         side={props.ownSide}
         describe={props.describe}
+        loadFurniturePainter={props.loadFurniturePainter}
         onWithdraw={isLocked(props.ownSide) ? undefined : props.onWithdraw}
       >
         <OfferSummary side={props.ownSide} isLocked={isLocked(props.ownSide)} />
@@ -38,6 +41,7 @@ export const PlayerOffers = (props: PlayerOffersProps) => {
         title={<OfferTitle traderName={props.partnerName} verb={readText('inventory.trading.isoffering')} />}
         side={props.partnerSide}
         describe={props.describe}
+        loadFurniturePainter={props.loadFurniturePainter}
       >
         <OfferSummary side={props.partnerSide} isLocked={isLocked(props.partnerSide)} />
       </TradeOffer>

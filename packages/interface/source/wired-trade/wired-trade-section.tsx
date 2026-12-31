@@ -48,7 +48,13 @@ export const WiredTradeSection = (props: WiredTradeSectionProps) => {
       note={<TimeLeft endsAt={props.trade.endsAt} />}
     >
       <TradeTerms trade={props.trade} typeName={typeName()} describe={describer()} />
-      <WiredOffers trade={props.trade} isLocked={isChecking()} describe={describer()} onWithdraw={trading.withdraw} />
+      <WiredOffers
+        trade={props.trade}
+        isLocked={isChecking()}
+        describe={describer()}
+        loadFurniturePainter={building.loadFurniturePainter}
+        onWithdraw={trading.withdraw}
+      />
     </TradeTable>
   );
 };
