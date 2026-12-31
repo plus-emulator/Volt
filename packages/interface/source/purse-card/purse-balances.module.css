@@ -2,9 +2,8 @@
   .balances {
     display: grid;
     align-content: start;
-    gap: 0;
     margin: 0;
-    padding: 0;
+    padding: 0.125rem 0.125rem 0 0;
     list-style: none;
 
     @media (width < 60rem) or (height < 30rem) {
@@ -19,7 +18,9 @@
     block-size: 1.1875rem;
     align-items: center;
     justify-content: end;
-    gap: 0.25rem;
+    gap: 0.125rem;
+    line-height: 1.4375rem;
+    text-shadow: 0 0.0625rem var(--color-etching);
 
     &[data-currency="credits"] {
       color: #d5af22;

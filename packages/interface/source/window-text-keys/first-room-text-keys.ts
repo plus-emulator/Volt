@@ -1,5 +1,9 @@
 export const FIRST_ROOM_TEXT_KEYS = [
+  'achievements.activitypoint.0',
+  'achievements.activitypoint.5',
   'camera.interface.title',
+  'catalog.club.hc',
+  'chat.input.alert.flood',
   'disconnected.concurrent_login',
   'disconnected.generic',
   'disconnected.hotel_closed',
@@ -11,6 +15,12 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'friend.bar.find.title',
   'friend.bar.friends.title',
   'friend.bar.search.title',
+  'friendlytime.days.short',
+  'friendlytime.hours.short',
+  'friendlytime.minutes.short',
+  'friendlytime.months.short',
+  'friendlytime.seconds.short',
+  'friendlytime.years.short',
   'infostand.profile.link.tooltip',
   'mod.chatdisclaimer',
   'mysterybox.tracker.box.blue',
@@ -32,6 +42,8 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'mysterybox.tracker.key.yellow',
   'mysterybox.tracker.title',
   'navigator.embed.caption',
+  'purse.clubdays.zero.amount.text',
+  'purse_coins',
   'room.chathistory.button.text',
   'room.history.button.back.tooltip',
   'room.history.button.forward.tooltip',
@@ -53,6 +65,7 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'toolbar.icon.label.progression',
   'toolbar.icon.tooltip.exitroom.home',
   'toolbar.icon.tooltip.exitroom.hotelview',
+  'toolbar.logout',
   'widget.memenu.editavatar',
   'widget.memenu.forums',
   'widget.memenu.groups',
@@ -63,6 +76,7 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'widget.memenu.settings.chat',
   'widget.memenu.settings.other',
   'widget.memenu.talents',
+  'widgets.chatinput.default',
 ] as const;
 
 export type FirstRoomTextKey = (typeof FIRST_ROOM_TEXT_KEYS)[number];

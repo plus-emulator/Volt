@@ -1,9 +1,13 @@
-import { onSettled } from 'solid-js';
+import { onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ClubControls } from '../club-controls.ts';
-import { describeDuration } from '../describe-duration.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
+import { measureAge } from '../measure-age.ts';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './purse-card.module.css';
+
+const FEWEST_UNITS = 3;
 
 interface ClubButtonProps {
   readonly controls: ClubControls;
@@ -11,13 +15,23 @@ interface ClubButtonProps {
 }
 
 export const ClubButton = (props: ClubButtonProps) => {
+  const readText = useFirstRoomTexts();
   const { club, commands } = props.controls;
   const minutesLeft = followSource(club, ({ membership }) => membership?.minutesLeft ?? 0);
+  const describeTimeLeft = (): string => {
+    const { amount, unit } = measureAge(minutesLeft() * SECONDS_PER_MINUTE, FEWEST_UNITS);
+    return readText(`friendlytime.${unit}.short`).replace('%amount%', String(amount));
+  };
   onSettled(commands.requestMembership);
   return (
-    <button class={styles['offer']} type="button" title="Habbo Club" onClick={() => props.onPress()}>
+    <button class={styles['offer']} type="button" title={readText('catalog.club.hc')} onClick={() => props.onPress()}>
       <ArtIcon name="club" title="" />
-      {minutesLeft() > 0 ? describeDuration(minutesLeft()) : 'Join'}
+      <Show
+        when={minutesLeft() > 0}
+        fallback={<b class={styles['join']}>{readText('purse.clubdays.zero.amount.text')}</b>}
+      >
+        {describeTimeLeft()}
+      </Show>
     </button>
   );
 };

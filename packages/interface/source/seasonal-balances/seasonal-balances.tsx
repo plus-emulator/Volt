@@ -11,6 +11,7 @@ const listBalances = ({ points }: Purse) =>
   [...points]
     .filter(([pointsType]) => isSeasonalType(pointsType))
     .map(([pointsType, amount]) => ({
+      pointsType,
       name: findPointsName(pointsType),
       amount,
       image: locatePointsImage(pointsType),
@@ -21,7 +22,7 @@ export const SeasonalBalances = (props: SeasonalBalancesProps) => {
   return (
     <Show when={balances().length > 0}>
       <ul class={styles['balances']} aria-label="Your seasonal points">
-        <For each={balances()} keyed={({ name }) => name}>
+        <For each={balances()} keyed={({ pointsType }) => pointsType}>
           {(balance) => (
             <li class={styles['balance']} data-currency={balance().name} title={balance().name}>
               <span class={styles['name']}>{balance().name}</span>

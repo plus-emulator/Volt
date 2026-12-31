@@ -47,8 +47,8 @@ export const PurseCard = (props: PurseCardProps) => {
           </button>
           <Show when={props.logoutUrl}>
             {(logoutUrl) => (
-              <a class={styles['logout']} href={logoutUrl()} target="_top" title="Log out">
-                <ArtIcon name="logout" title="Log out" />
+              <a class={styles['logout']} href={logoutUrl()} target="_top" title={readText('toolbar.logout')}>
+                <ArtIcon name="logout" title={readText('toolbar.logout')} />
               </a>
             )}
           </Show>

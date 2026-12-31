@@ -4,5 +4,5 @@
     "js": { "brotliKilobytes": 147, "requests": 8 },
     "css": { "brotliKilobytes": 8.9, "requests": 4 }
   },
-  "hotelFiles": { "requests": 3, "textKeys": 64 }
+  "hotelFiles": { "requests": 3, "textKeys": 78 }
 }

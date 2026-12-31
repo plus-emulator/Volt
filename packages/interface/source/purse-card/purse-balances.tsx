@@ -2,10 +2,18 @@ import type { Purse } from '@volt/world';
 import { For } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CREDITS_IMAGE, findPointsName, isSeasonalType, locatePointsImage } from '../currency.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
+import type { FirstRoomTextKey } from '../window-text-keys/first-room-text-keys.ts';
 import styles from './purse-balances.module.css';
 
 type PurseBalancesProps = Pick<CatalogueControls, 'locateImage' | 'purse'>;
+
+const TITLE_KEYS: Readonly<Record<string, FirstRoomTextKey>> = {
+  credits: 'purse_coins',
+  diamonds: 'achievements.activitypoint.5',
+  duckets: 'achievements.activitypoint.0',
+};
 
 const listBalances = ({ credits, points }: Purse) => [
   { name: 'credits', amount: credits, image: CREDITS_IMAGE },
@@ -19,16 +27,21 @@ const listBalances = ({ credits, points }: Purse) => [
 ];
 
 export const PurseBalances = (props: PurseBalancesProps) => {
+  const readText = useFirstRoomTexts();
   const balances = followSource(props.purse, listBalances);
+  const readTitle = (name: string): string => {
+    const key = TITLE_KEYS[name];
+    return key ? readText(key) : name;
+  };
   return (
     <ul class={styles['balances']} aria-label="Your purse">
       <For each={balances()} keyed={({ name }) => name}>
         {(balance) => (
-          <li class={styles['balance']} data-currency={balance().name} title={balance().name}>
+          <li class={styles['balance']} data-currency={balance().name} title={readTitle(balance().name)}>
             {balance().amount}
             <img
               src={props.locateImage(balance().image)}
-              alt={balance().name}
+              alt={readTitle(balance().name)}
               style={{ '--icon': `var(--icon-${balance().name})` }}
             />
           </li>

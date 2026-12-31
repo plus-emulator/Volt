@@ -1,9 +1,5 @@
 @layer components {
   .tools {
-    --color-tool-text: #ccc;
-    --color-tool-title: #bbb;
-    --color-tool-rule: rgb(112 112 112 / 50%);
-    --color-tools: #24231e;
     --tool-etching: drop-shadow(0 0.0625rem 0 var(--color-etching));
     --tool-shift: none;
     --tool-tone: brightness(1);
@@ -14,8 +10,8 @@
     display: flex;
     border-start-end-radius: var(--radius-field);
     border-end-end-radius: var(--radius-field);
-    background: color-mix(in srgb, var(--color-tools) 80%, transparent);
-    color: var(--color-tool-text);
+    background: rgb(36 35 30 / 80%);
+    color: #ccc;
     font-size: var(--font-size-tools);
     line-height: 0.875rem;
     image-rendering: pixelated;
@@ -93,7 +89,7 @@
     margin-inline: 0.1875rem 0.125rem;
     padding-block: 0.1875rem 0.3125rem;
     padding-inline: 0.3125rem 0.1875rem;
-    border-block-end: 0.0625rem solid var(--color-tool-rule);
+    border-block-end: 0.0625rem solid rgb(112 112 112 / 50%);
     opacity: 0.8;
   }
 
@@ -189,7 +185,7 @@
   }
 
   .zoom ~ .tool {
-    color: var(--color-tool-title);
+    color: #bbb;
   }
 
   .zoom + .tool {
