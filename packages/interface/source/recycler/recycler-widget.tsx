@@ -13,6 +13,7 @@ interface RecyclerWidgetProps {
   readonly recycling: Recycling;
   readonly secondsToWait: number;
   readonly canRecycle: boolean;
+  readonly onAdd: () => void;
 }
 
 const Container = (props: { readonly name: string }) => (
@@ -32,6 +33,46 @@ const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: Ca
       alt={describer()(props.furniture).title}
       title={describer()(props.furniture).title}
     />
+  );
+};
+
+interface SlotsProps extends Pick<RecyclerWidgetProps, 'recycling' | 'onAdd'> {
+  readonly controls: CatalogueControls['recycling'];
+}
+
+const Slots = (props: SlotsProps) => {
+  const readText = useWindowTexts();
+  return (
+    <>
+      <Container name="slots" />
+      <div class={styles['slots']}>
+        <Repeat count={props.controls.settings.slotCount}>
+          {(position) => (
+            <span class={styles['slot']}>
+              <ArtIcon name="recycler-slot" title="" />
+              <Show
+                when={props.recycling.chosen()[position]}
+                fallback={
+                  <button
+                    type="button"
+                    class={styles['take']}
+                    aria-label={readText('navigator.roomsettings.roomfilter.addword')}
+                    disabled={props.recycling.isSpinning()}
+                    onClick={props.onAdd}
+                  />
+                }
+              >
+                {(furniture) => (
+                  <button type="button" class={styles['take']} onClick={() => props.recycling.putBack(furniture().id)}>
+                    <Slot furniture={furniture()} controls={props.controls} />
+                  </button>
+                )}
+              </Show>
+            </span>
+          )}
+        </Repeat>
+      </div>
+    </>
   );
 };
 
@@ -88,23 +129,7 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
           {caption()}
         </PushButton>
       </span>
-      <Container name="slots" />
-      <div class={styles['slots']}>
-        <Repeat count={props.controls.recycling.settings.slotCount}>
-          {(position) => (
-            <span class={styles['slot']}>
-              <ArtIcon name="recycler-slot" title="" />
-              <Show when={props.recycling.chosen()[position]}>
-                {(furniture) => (
-                  <button type="button" class={styles['take']} onClick={() => props.recycling.putBack(furniture().id)}>
-                    <Slot furniture={furniture()} controls={props.controls.recycling} />
-                  </button>
-                )}
-              </Show>
-            </span>
-          )}
-        </Repeat>
-      </div>
+      <Slots controls={props.controls.recycling} recycling={props.recycling} onAdd={props.onAdd} />
       <Indicator recycling={props.recycling} />
     </div>
   );

@@ -1,0 +1,73 @@
+@layer components {
+  .page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .preview {
+    position: relative;
+    display: grid;
+    flex: 0 1 15rem;
+    min-block-size: 6rem;
+    background: var(--color-hotel-backdrop);
+    color: var(--color-text-on-backdrop);
+    overflow: hidden;
+
+    & > [data-bubble-preview] {
+      place-self: center;
+    }
+  }
+
+  .name {
+    position: absolute;
+    inset: 1rem 0.625rem auto;
+    pointer-events: none;
+  }
+
+  .levels {
+    display: grid;
+    flex: 1 1 0;
+    align-content: start;
+    gap: 0.25rem;
+    min-block-size: 6rem;
+    overflow-y: auto;
+  }
+
+  .level {
+    box-sizing: border-box;
+    padding: 0.25rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-inner);
+    background: var(--color-field);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    block-size: 1.4375rem;
+    margin: 0;
+    font-size: var(--font-size-body);
+
+    & > em {
+      font-weight: normal;
+    }
+  }
+
+  .prizes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, max(2.5rem, var(--size-control)));
+    grid-auto-rows: max(2.5rem, var(--size-control));
+    padding: 0.125rem;
+    border-block-start: 0.0625rem solid #a8a8a8;
+    background: #e9e9e9;
+  }
+
+  .notice {
+    margin: 0;
+    padding: 0.5rem;
+  }
+}
