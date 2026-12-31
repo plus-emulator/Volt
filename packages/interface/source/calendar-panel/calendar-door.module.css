@@ -1,4 +1,35 @@
 @layer components {
+  @keyframes bounce {
+    0% {
+      margin-block-start: -0.625rem;
+    }
+
+    14%,
+    43%,
+    71%,
+    100% {
+      margin-block-start: 0;
+    }
+
+    29% {
+      margin-block-start: -0.4375rem;
+    }
+
+    57% {
+      margin-block-start: -0.25rem;
+    }
+
+    86% {
+      margin-block-start: -0.125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slot {
+      --bounce: bounce 0.8s ease-in-out;
+    }
+  }
+
   .slot {
     position: relative;
     flex: none;
@@ -33,6 +64,10 @@
         var(--icon-calendar-shine) center no-repeat;
     }
 
+    &[data-status="ready"][aria-current] {
+      animation: var(--bounce);
+    }
+
     &:focus-visible {
       outline-offset: -0.125rem;
     }
@@ -40,6 +75,7 @@
 
   .reward {
     translate: 0 -0.375rem;
+    animation: var(--bounce);
     image-rendering: pixelated;
   }
 }

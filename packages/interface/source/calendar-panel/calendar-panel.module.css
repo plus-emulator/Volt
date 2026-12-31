@@ -7,6 +7,10 @@
     --panel-top: calc(50% - 18.9688rem);
 
     display: contents;
+
+    &:has(.calendar) h2 {
+      opacity: 0;
+    }
   }
 
   .notice {
