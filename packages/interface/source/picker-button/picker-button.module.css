@@ -84,15 +84,13 @@
   }
 
   .picker {
-    --picker-backing: rgb(36 35 30 / 80%);
-
     outline: none;
     inset-block: auto calc(var(--edge-bottom) + 3.5rem);
     max-inline-size: calc(100% - 1rem);
     padding: 0;
     border: 0;
     border-radius: var(--radius-window);
-    background: var(--picker-backing);
+    background: rgb(36 35 30 / 80%);
     color: var(--color-text-on-backdrop);
     overflow: hidden;
 
