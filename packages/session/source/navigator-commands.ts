@@ -35,6 +35,11 @@ import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
 const CLOSED_PANE_WIDTH = 425;
 const OPEN_PANE_WIDTH = 578;
+const CLOSED_ROOM_ANSWERS: ReadonlySet<IncomingPacket['kind']> = new Set([
+  'doorbellRung',
+  'doorKeptShut',
+  'hotelError',
+]);
 
 interface NavigatorWorld {
   readonly navigator: Navigator;
@@ -54,7 +59,7 @@ export class NavigatorCommands {
 
   readonly follow = (packet: IncomingPacket): void => {
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.requestRoomDetails(packet.roomId);
-    if (packet.kind === 'doorbellRung' || packet.kind === 'hotelError') this.#nameClosedRoom();
+    if (CLOSED_ROOM_ANSWERS.has(packet.kind)) this.#nameClosedRoom();
   };
 
   readonly requestRoomDetails = (roomId: number): void => {
