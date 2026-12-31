@@ -6,6 +6,8 @@ type SubjectReaders = { readonly [Kind in keyof NoticeByKind]: (notice: NoticeBy
 
 const SUBJECT_READERS: SubjectReaders = {
   achieved: ({ badgeCode }) => badgeCode,
+  arrived: ({ news }) => Object.values(news).join(' '),
+  blockChanged: ({ isBlocked }) => Number(isBlocked),
   chestNews: ({ news }) => Object.values(news).join(' '),
   friendOnline: ({ name }) => name,
   friendInSameRoom: ({ kind }) => kind,
@@ -17,7 +19,6 @@ const SUBJECT_READERS: SubjectReaders = {
   pet: ({ news }) => Object.values(news).join(' '),
   progress: ({ news }) => Object.values(news).join(' '),
   report: ({ news }) => news,
-  respected: ({ respectCount = '' }) => respectCount,
   tradeCompleted: ({ kind }) => kind,
   wiredEdited: ({ result }) => result,
 };

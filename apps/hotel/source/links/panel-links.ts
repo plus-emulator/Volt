@@ -16,6 +16,8 @@ const HELP_PANELS: ReadonlyMap<string, PanelName> = new Map([
 
 const TRACK_ID_PATTERN = /^\w{1,64}$/;
 
+const PLAYER_ID_PATTERN = /^[1-9]\d{0,9}$/;
+
 const VOLT_WIRED_PAGES: ReadonlyMap<string, string> = new Map([['variables', 'variable_overview']]);
 
 const BUBBLE_CHOICES: ReadonlyMap<string, (isHidden: boolean) => boolean> = new Map<
@@ -108,7 +110,7 @@ export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkRead
 };
 
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
-  const { openPanel, reports, room, settings } = sources;
+  const { openPanel, reports, room, session, settings } = sources;
   const openFigure: LinkReader =
     ([part]) =>
     () =>
@@ -137,6 +139,8 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
       ([, tab = '']) =>
       () =>
         tab === 'effects' ? openPanel('effects') : openPanel('inventory', INVENTORY_SECTIONS.get(tab)),
+    messenger: ([id = '']) =>
+      PLAYER_ID_PATTERN.test(id) ? () => session.friends.openConversation(Number(id)) : openFriends([]),
     openView: ([view]) => (view === 'calendar' ? () => openPanel('calendar') : undefined),
     questengine:
       ([section, category]) =>

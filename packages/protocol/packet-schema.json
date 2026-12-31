@@ -2999,6 +2999,13 @@
         "isPaid": "boolean"
       }
     },
+    "bubbleStyleChanged": {
+      "header": 3142,
+      "fields": {
+        "isAdded": "boolean",
+        "bubbleStyle": "integer"
+      }
+    },
     "earningsAdded": {
       "header": 505,
       "fields": {
@@ -3276,7 +3283,10 @@
     },
     "clubGiftTaken": {
       "header": 2581,
-      "fields": {}
+      "fields": {
+        "name": "string",
+        "products": "CatalogueProduct[]"
+      }
     },
     "paydayDescribed": {
       "header": 3178,
@@ -3682,7 +3692,12 @@
       "fields": {
         "petId": "integer",
         "name": "string",
-        "level": "integer"
+        "level": "integer",
+        "typeId": "integer",
+        "paletteNumber": "integer",
+        "color": "string",
+        "breedNumber": "integer",
+        "parts": "PetPart[]"
       }
     },
     "plantLeveledUp": {

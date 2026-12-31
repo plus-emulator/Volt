@@ -1,0 +1,22 @@
+@layer components {
+  .art {
+    display: grid;
+
+    & > * {
+      max-inline-size: 3.125rem;
+      max-block-size: 3.125rem;
+    }
+  }
+
+  .pet {
+    display: grid;
+    block-size: 6.25rem;
+    zoom: 0.5;
+
+    & > span {
+      place-items: center;
+      block-size: 100%;
+      image-rendering: auto;
+    }
+  }
+}

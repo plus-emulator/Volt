@@ -1,4 +1,4 @@
-import { createSignal, Show } from 'solid-js';
+import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './notice-box.module.css';
@@ -7,6 +7,7 @@ import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
 interface NoticeBoxProps extends NoticePlaceProps {
   readonly message: string;
   readonly imageUrl: string | undefined;
+  readonly picture?: SolidElement;
   readonly onPress: (() => void) | undefined;
 }
 
@@ -27,7 +28,7 @@ export const NoticeBox = (props: NoticeBoxProps) => {
           }}
         >
           <span class={styles['picture']}>
-            <Show when={hasPicture()} fallback={<ArtIcon name="notice" title="" />}>
+            <Show when={hasPicture()} fallback={props.picture ?? <ArtIcon name="notice" title="" />}>
               <img src={props.imageUrl} alt="" onError={() => setHasPicture(false)} />
             </Show>
           </span>

@@ -30,8 +30,11 @@ export const applyPetsPacket = createApplier<PetsWorld>({
     announcements.add({ kind: 'pet', news: { kind: 'treated', treatment, petName, playerName } });
   },
   petGainedExperience: ({ room }, { amount, roomIndex }) => room.perform({ kind: 'experience', roomIndex, amount }),
-  petLeveledUp: ({ announcements }, { level, name }) =>
-    announcements.add({ kind: 'pet', news: { kind: 'leveledUp', petName: name, level } }),
+  petLeveledUp: ({ announcements }, { level, name, ...look }) =>
+    announcements.add({
+      kind: 'pet',
+      news: { kind: 'leveledUp', petName: name, level, figure: writePetFigure(look) },
+    }),
   petScratched: ({ announcements, player, room }, { name, roomIndex }) => {
     const isOwn = room.avatars.get(roomIndex)?.owner?.id === player.details?.id;
     if (isOwn) announcements.add({ kind: 'pet', news: { kind: 'scratched', petName: name } });

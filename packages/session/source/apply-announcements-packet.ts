@@ -1,4 +1,5 @@
-import type { Announcements, Conversations, HotelMessage, Player, Room } from '@volt/world';
+import type { CatalogueProduct } from '@volt/protocol';
+import type { Announcements, ArrivalNews, Conversations, HotelMessage, Player, Reward, Room } from '@volt/world';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 
@@ -10,6 +11,8 @@ export interface AnnouncementsWorld {
 }
 
 const FADING_DISPLAY = 'BUBBLE';
+const DIAMONDS_TYPE = 5;
+const RECYCLED = 1;
 
 const OFFICIAL_REWARD_RESULTS: ReadonlyMap<number, number> = new Map([
   [1, 0],
@@ -38,6 +41,15 @@ const readMessage = (
   alertStyle,
 });
 
+const readGift = ({ kind, typeId }: CatalogueProduct): Reward | undefined => {
+  if (kind === 's') return { kind: 'floor', typeId, amount: 1 };
+  if (kind === 'i') return { kind: 'wall', typeId, amount: 1 };
+  return kind === 'e' ? { kind: 'effect', typeId, minutes: 0 } : undefined;
+};
+
+const announceArrival = (announcements: Announcements, news: ArrivalNews): void =>
+  announcements.add({ kind: 'arrived', news });
+
 export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   alertShown: ({ announcements, conversations }, { text }) => {
     if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) {
@@ -54,11 +66,6 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   hotelCloses: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
   maintenanceAnnounced: ({ announcements }, { duration, minutes }) =>
     announcements.add({ kind: 'closing', minutes, closedMinutes: duration }),
-  playerRespected: ({ announcements, player }, { accountId, respectCount }) => {
-    if (accountId !== player.details?.id) return;
-    announcements.add({ kind: 'respected' });
-    announcements.add({ kind: 'respected', respectCount });
-  },
   carriedItemReceived: ({ announcements, player, room }, { giverIndex, itemId }) => {
     const giver = room.avatars.get(giverIndex);
     if (!giver || player.ignoredIds.has(giver.accountId)) return;
@@ -72,5 +79,19 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
   wiredRewardGiven: ({ announcements }, { result }) =>
     announcements.add({ kind: 'wiredReward', result: OFFICIAL_REWARD_RESULTS.get(result) }),
-  achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
+  achievementReached: ({ announcements }, { badgeCode, category }) =>
+    announcements.add({ kind: 'achieved', badgeCode, category }),
+  pointsChanged: ({ announcements }, { change, pointsType }) => {
+    if (change <= 0 || pointsType !== DIAMONDS_TYPE) return;
+    announceArrival(announcements, { kind: 'diamonds', amount: change });
+  },
+  clubGiftTaken: ({ announcements }, { products: [product] }) => {
+    if (product) announceArrival(announcements, { kind: 'clubGift', gift: readGift(product) });
+  },
+  recyclingFinished: ({ announcements }, { answer }) => {
+    if (answer === RECYCLED) announceArrival(announcements, { kind: 'recyclerBox' });
+  },
+  earningsAdded: ({ announcements }) => announceArrival(announcements, { kind: 'earnings' }),
+  bubbleStyleChanged: ({ announcements }, { bubbleStyle, isAdded }) =>
+    announceArrival(announcements, { kind: 'bubbleStyle', bubbleStyle, isAdded }),
 });

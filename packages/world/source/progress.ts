@@ -4,13 +4,19 @@ import type { Calendar, DoorReward } from './calendar.ts';
 import type { DailyTask } from './daily-task.ts';
 import type { Earning } from './earnings.ts';
 import type { Quest, QuestCategory } from './quest.ts';
-import type { RewardTrack } from './reward-track.ts';
+import type { RewardTrack, TrackTask } from './reward-track.ts';
 import type { ReachedLevel, TalentLevel } from './talent-track.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
-  | { readonly kind: 'taskFinished' | 'bonusTaskAdded' | 'earningsRefused' | 'premiumBought' }
-  | { readonly kind: 'trackPointsGained'; readonly points: number }
+  | { readonly kind: 'taskFinished' | 'taskClaimed' | 'bonusTaskAdded' | 'earningsRefused' | 'premiumBought' }
+  | {
+      readonly kind: 'trackPointsGained';
+      readonly points: number;
+      readonly trackId: string;
+      readonly task: TrackTask | undefined;
+    }
+  | { readonly kind: 'rewardClaimed'; readonly isPremium: boolean }
   | { readonly kind: 'rewardRefused' | 'premiumRefused'; readonly reason: number };
 
 export class Progress extends Subscribable {

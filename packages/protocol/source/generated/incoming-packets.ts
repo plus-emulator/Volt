@@ -2895,6 +2895,12 @@ export interface EarningsClaimedPacket {
   readonly isPaid: boolean;
 }
 
+export interface BubbleStyleChangedPacket {
+  readonly kind: 'bubbleStyleChanged';
+  readonly isAdded: boolean;
+  readonly bubbleStyle: number;
+}
+
 export interface EarningsAddedPacket {
   readonly kind: 'earningsAdded';
   readonly category: number;
@@ -3140,6 +3146,8 @@ export interface ClubGiftsCountedPacket {
 
 export interface ClubGiftTakenPacket {
   readonly kind: 'clubGiftTaken';
+  readonly name: string;
+  readonly products: readonly CatalogueProduct[];
 }
 
 export interface PaydayDescribedPacket {
@@ -3500,6 +3508,11 @@ export interface PetLeveledUpPacket {
   readonly petId: number;
   readonly name: string;
   readonly level: number;
+  readonly typeId: number;
+  readonly paletteNumber: number;
+  readonly color: string;
+  readonly breedNumber: number;
+  readonly parts: readonly PetPart[];
 }
 
 export interface PlantLeveledUpPacket {
@@ -4209,6 +4222,7 @@ export type IncomingPacket =
   | BadgeRankingListedPacket
   | EarningsListedPacket
   | EarningsClaimedPacket
+  | BubbleStyleChangedPacket
   | EarningsAddedPacket
   | BubbleStylesAllowedPacket
   | ReportTopicsListedPacket

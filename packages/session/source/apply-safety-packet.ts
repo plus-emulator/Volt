@@ -33,8 +33,10 @@ export const applySafetyPacket = createApplier<SafetyWorld>({
   quizGraded: ({ quizzes }, { wrongIds }) => quizzes.grade(wrongIds),
   playerMuted: ({ announcements }, { seconds }) => announcements.add({ kind: 'muted', seconds }),
   blockedListed: ({ blockList }, { accountIds }) => blockList.replace(accountIds),
-  blockedChanged: ({ blockList }, { accountId, outcome }) => {
-    if (outcome === BLOCKED) blockList.block(accountId);
+  blockedChanged: ({ announcements, blockList }, { accountId, outcome }) => {
+    const isBlocked = outcome === BLOCKED;
+    if (isBlocked) blockList.block(accountId);
     else blockList.unblock(accountId);
+    announcements.add({ kind: 'blockChanged', isBlocked });
   },
 });

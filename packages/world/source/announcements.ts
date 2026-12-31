@@ -1,4 +1,5 @@
 import { isAlert, isBlockingAlert, isNotice, isReward } from './announcement-kinds.ts';
+import type { ArrivalNews } from './arrival-news.ts';
 import type { ForumRefusal } from './forum.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
@@ -44,10 +45,9 @@ export type Announcement =
   | { readonly kind: 'wiredEdited'; readonly result: WiredEdit }
   | { readonly kind: 'dailyMessages'; readonly texts: readonly string[] }
   | { readonly kind: 'closing'; readonly minutes: number; readonly closedMinutes?: number }
-  | { readonly kind: 'respected'; readonly respectCount?: number }
   | { readonly kind: 'itemReceived'; readonly giverName: string; readonly itemId: number }
   | { readonly kind: 'renamed'; readonly name: string }
-  | { readonly kind: 'friendOnline'; readonly name: string; readonly figure: string }
+  | { readonly kind: 'friendOnline'; readonly friendId: number; readonly name: string; readonly figure: string }
   | { readonly kind: 'clubGiftsReady'; readonly giftCount: number }
   | { readonly kind: 'friendInSameRoom' }
   | { readonly kind: 'contractRefused' }
@@ -68,7 +68,9 @@ export type Announcement =
   | { readonly kind: 'report'; readonly news: ReportNews }
   | { readonly kind: 'reportSent' }
   | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict; readonly text: string }
-  | { readonly kind: 'achieved'; readonly badgeCode: string }
+  | { readonly kind: 'achieved'; readonly badgeCode: string; readonly category: string }
+  | { readonly kind: 'blockChanged'; readonly isBlocked: boolean }
+  | { readonly kind: 'arrived'; readonly news: ArrivalNews }
   | { readonly kind: 'pet'; readonly news: PetNews }
   | { readonly kind: 'group'; readonly news: GroupNews }
   | { readonly kind: 'wiredReward'; readonly result: number | undefined }

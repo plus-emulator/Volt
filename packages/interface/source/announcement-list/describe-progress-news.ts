@@ -1,10 +1,12 @@
 import type { ProgressNews } from '@volt/world';
 import type { Wording } from '../window-texts.tsx';
 import { nameReason } from './name-reason.ts';
+import type { NoticePictureContent } from './notice-picture.tsx';
 
 interface ProgressDescription {
   readonly message: Wording;
   readonly link?: string;
+  readonly picture?: NoticePictureContent;
 }
 
 type NewsByKind = { readonly [News in ProgressNews as News['kind']]: News };
@@ -13,14 +15,20 @@ type ProgressNewsDescribers = {
   readonly [Kind in keyof NewsByKind]: (news: NewsByKind[Kind]) => ProgressDescription;
 };
 
-const DAILY_TASKS_LINK = 'event:dailytasks/open';
+const DAILY_TASKS = { link: 'event:dailytasks/open', picture: { art: 'notice-daily-tasks' } } as const;
 
 const PROGRESS_NEWS_DESCRIBERS: ProgressNewsDescribers = {
-  taskFinished: () => ({ message: { key: 'dailytasks.completed.caption' }, link: DAILY_TASKS_LINK }),
-  bonusTaskAdded: () => ({ message: { key: 'dailytasks.bonus_available' }, link: DAILY_TASKS_LINK }),
-  trackPointsGained: ({ points }) => ({
+  taskFinished: () => ({ message: { key: 'dailytasks.completed.caption' }, ...DAILY_TASKS }),
+  taskClaimed: () => ({ message: { key: 'dailytasks.claimed.caption' }, ...DAILY_TASKS }),
+  bonusTaskAdded: () => ({ message: { key: 'dailytasks.bonus_available' }, ...DAILY_TASKS }),
+  trackPointsGained: ({ points, task, trackId }) => ({
     message: { key: 'reward_track.task.notification.completed', values: { points } },
-    link: 'event:reward_track/open',
+    link: `event:reward_track/open/${trackId}`,
+    ...(task && { picture: { task, trackId } }),
+  }),
+  rewardClaimed: ({ isPremium }) => ({
+    message: { key: 'reward_track.claim.notification.success' },
+    picture: { art: isPremium ? 'notice-track-premium' : 'notice-track-free' },
   }),
   rewardRefused: ({ reason }) => ({ message: nameReason(`reward_track.claim.notification.fail.${reason}`) }),
   premiumBought: () => ({ message: { key: 'reward_track.premium.notification.success' } }),

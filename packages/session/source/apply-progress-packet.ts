@@ -35,9 +35,8 @@ export const applyProgressPacket = createApplier<ProgressWorld>({
     const task = world.progress.dailyTasks.get(id);
     const rewardStatus = readRewardStatus(status);
     world.progress.changeDailyTask(id, { progress, rewardStatus });
-    if (task?.rewardStatus === 'ahead' && rewardStatus === 'ready') {
-      announceProgress(world, { kind: 'taskFinished' });
-    }
+    if (!task || task.rewardStatus === rewardStatus || rewardStatus === 'ahead') return;
+    announceProgress(world, { kind: rewardStatus === 'ready' ? 'taskFinished' : 'taskClaimed' });
   },
   rewardTracksListed: ({ progress }, { tracks }) => progress.listRewardTracks(tracks.map(readRewardTrack)),
   trackTaskAdvanced: (world, { progress, taskId, trackId, trackPoints }) => {
@@ -47,7 +46,8 @@ export const applyProgressPacket = createApplier<ProgressWorld>({
       tasks: advanceTask(track, taskId, progress),
     }));
     const points = trackPoints - pointsBefore;
-    if (points > 0) announceProgress(world, { kind: 'trackPointsGained', points });
+    const task = world.progress.rewardTracks.get(trackId)?.tasks.find(({ id }) => id === taskId);
+    if (points > 0) announceProgress(world, { kind: 'trackPointsGained', points, trackId, task });
   },
   earningsListed: ({ progress }, { earnings }) => progress.listEarnings(readEarnings(earnings)),
   earningsClaimed: (world, { isPaid }) => {

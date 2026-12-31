@@ -5,6 +5,7 @@ import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
 interface FriendNoticeProps extends NoticePlaceProps {
   readonly message: string;
   readonly figure: string;
+  readonly onPress: (() => void) | undefined;
 }
 
 const SHOWN_MILLISECONDS = 8800;
@@ -15,7 +16,14 @@ export const FriendNotice = (props: FriendNoticeProps) => {
       {(leave) => (
         <span class={styles['card']} data-look="friend">
           <button class={styles['swipe']} type="button" aria-label="Put away" onClick={() => leave('swiped')} />
-          <button class={styles['message']} type="button" onClick={() => leave('faded')}>
+          <button
+            class={styles['message']}
+            type="button"
+            onClick={() => {
+              props.onPress?.();
+              leave('faded');
+            }}
+          >
             {props.message}
             <span class={styles['face']}>
               <PlayerFace figure={props.figure} />

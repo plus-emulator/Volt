@@ -2,8 +2,14 @@ import type { ChestNews, TransactionKind, TransactionReward } from '@volt/world'
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import { nameReason } from './name-reason.ts';
+import type { NoticePictureContent } from './notice-picture.tsx';
 
 type CodedNews = Extract<ChestNews, { readonly code: number }>;
+
+interface ChestNewsDescription {
+  readonly message: Wording;
+  readonly picture?: NoticePictureContent;
+}
 
 const UPGRADED = 0;
 
@@ -19,23 +25,33 @@ const DONATION_KEYS: ReadonlyMap<number, WindowTextKey> = new Map([
   [1, 'selfdonation.result.not_allowed'],
 ]);
 
-const CODED_DESCRIBERS: Readonly<Record<CodedNews['kind'], (code: number) => Wording>> = {
+const SUCCEEDED = { art: 'notice-chest-succeeded' } as const;
+
+const CODED_DESCRIBERS: Readonly<Record<CodedNews['kind'], (code: number) => ChestNewsDescription>> = {
   transactionFailed: (code) => ({
-    key: 'wired_transactions.notification.fail',
-    values: { reason: nameReason(`wired_transactions.notification.fail.${code}`) },
+    message: {
+      key: 'wired_transactions.notification.fail',
+      values: { reason: nameReason(`wired_transactions.notification.fail.${code}`) },
+    },
+    picture: { art: 'notice-chest-rejected' },
   }),
-  upgraded: (code) =>
-    code === UPGRADED
-      ? { key: 'wiredchests.upgrade.result.success' }
-      : {
-          key: 'wiredchests.upgrade.result.error',
-          values: { reason: nameReason(`wiredchests.upgrade.result.error.${code}`) },
-        },
+  upgraded: (code) => ({
+    message:
+      code === UPGRADED
+        ? { key: 'wiredchests.upgrade.result.success' }
+        : {
+            key: 'wiredchests.upgrade.result.error',
+            values: { reason: nameReason(`wiredchests.upgrade.result.error.${code}`) },
+          },
+  }),
   offerRefused: (code) => ({
-    key: 'wired_transactions.notification.trade_error',
-    values: { error: nameReason(`wired_transactions.notification.trade_error.${code}`) },
+    message: {
+      key: 'wired_transactions.notification.trade_error',
+      values: { error: nameReason(`wired_transactions.notification.trade_error.${code}`) },
+    },
+    picture: { art: 'notice-chest-trade' },
   }),
-  sandboxAnswered: (code) => ({ key: DONATION_KEYS.get(code) ?? 'selfdonation.result.failed' }),
+  sandboxAnswered: (code) => ({ message: { key: DONATION_KEYS.get(code) ?? 'selfdonation.result.failed' } }),
 };
 
 const SETTINGS_SAVED = 'The chest is saved.';
@@ -46,9 +62,12 @@ const nameReward = ({ isShownAtOnce }: TransactionReward): Wording => ({
     : 'wired_transactions.notification.success.2.click_to_popup',
 });
 
-export const describeChestNews = (news: ChestNews): Wording => {
+export const describeChestNews = (news: ChestNews): ChestNewsDescription => {
   if ('code' in news) return CODED_DESCRIBERS[news.kind](news.code);
-  if (news.kind === 'transactionCompleted') return { key: TRANSACTION_KEYS[news.transaction] };
-  if (news.kind === 'rewarded') return nameReward(news.reward);
-  return SETTINGS_SAVED;
+  if (news.kind === 'transactionCompleted') {
+    return { message: { key: TRANSACTION_KEYS[news.transaction] }, picture: SUCCEEDED };
+  }
+  return news.kind === 'rewarded'
+    ? { message: nameReward(news.reward), picture: SUCCEEDED }
+    : { message: SETTINGS_SAVED };
 };

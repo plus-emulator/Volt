@@ -1745,6 +1745,11 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
 
+    [
+      3142,
+      (reader) => ({ kind: 'bubbleStyleChanged', isAdded: reader.readBoolean(), bubbleStyle: reader.readInteger() }),
+    ],
+
     [505, (reader) => ({ kind: 'earningsAdded', category: reader.readByte() })],
 
     [9340, (reader) => ({ kind: 'bubbleStylesAllowed', styleIds: reader.readList((entry) => entry.readInteger()) })],
@@ -1825,7 +1830,14 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [855, (reader) => ({ kind: 'clubGiftsCounted', giftCount: reader.readInteger() })],
 
-    [2581, () => ({ kind: 'clubGiftTaken' })],
+    [
+      2581,
+      (reader) => ({
+        kind: 'clubGiftTaken',
+        name: reader.readString(),
+        products: reader.readList(readCatalogueProduct),
+      }),
+    ],
 
     [
       3178,
@@ -2083,6 +2095,11 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         petId: reader.readInteger(),
         name: reader.readString(),
         level: reader.readInteger(),
+        typeId: reader.readInteger(),
+        paletteNumber: reader.readInteger(),
+        color: reader.readString(),
+        breedNumber: reader.readInteger(),
+        parts: reader.readList(readPetPart),
       }),
     ],
 

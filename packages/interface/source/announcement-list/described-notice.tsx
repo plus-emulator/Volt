@@ -1,8 +1,10 @@
-import { createMemo, Match, Switch } from 'solid-js';
+import { createMemo, Match, Show, Switch } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useWording } from '../window-texts.tsx';
 import { describeNotice, type NoticeContent, type NoticeSources } from './describe-notice.ts';
 import { FriendNotice } from './friend-notice.tsx';
 import { NoticeBox } from './notice-box.tsx';
+import { NoticePicture } from './notice-picture.tsx';
 import type { NoticePlaceProps } from './notice-place.tsx';
 import { WiredNotice } from './wired-notice.tsx';
 
@@ -20,6 +22,11 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
         <NoticeBox
           message={message()}
           imageUrl={notice().imageUrl}
+          picture={
+            <Show when={notice().picture} fallback={<ArtIcon name="notice" title="" />}>
+              {(picture) => <NoticePicture picture={picture()} />}
+            </Show>
+          }
           onPress={notice().onPress}
           isCrowdedOut={props.isCrowdedOut}
           onFade={props.onFade}
@@ -28,7 +35,13 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
     >
       <Match when={notice().figure}>
         {(figure) => (
-          <FriendNotice message={message()} figure={figure()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
+          <FriendNotice
+            message={message()}
+            figure={figure()}
+            onPress={notice().onPress}
+            isCrowdedOut={props.isCrowdedOut}
+            onFade={props.onFade}
+          />
         )}
       </Match>
       <Match when={notice().isFromWired}>

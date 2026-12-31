@@ -41,14 +41,10 @@ export interface ControlSources {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
-const createHotelFileControls = ({
-  art,
-  artSources,
-  session,
-  settings,
-  stage,
-  world,
-}: ControlSources): Pick<
+const createHotelFileControls = (
+  { art, artSources, session, settings, stage, world }: ControlSources,
+  { loadRewardDescriber }: Pick<HotelControls['progress'], 'loadRewardDescriber'>,
+): Pick<
   HotelControls,
   'announcements' | 'habboPages' | 'loadPanelArt' | 'loadPanelCommands' | 'loadWindowTexts' | 'painters'
 > => ({
@@ -57,6 +53,7 @@ const createHotelFileControls = ({
     links: stage.links,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
     loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
+    loadRewardDescriber,
     loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
   },
   habboPages: {
@@ -119,6 +116,15 @@ const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelCo
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
+const createStaffControls = ({
+  session,
+  stage,
+  world,
+}: ControlSources): Pick<HotelControls, 'moderation' | 'staff'> => ({
+  moderation: session.panelCommands.moderation,
+  staff: { desk: world.staffDesk, ...stage.staff },
+});
+
 const createAvatarControls = ({ session, stage }: ControlSources): Pick<HotelControls, 'avatar' | 'clickAvatar'> => ({
   avatar: session.avatar,
   clickAvatar: stage.clickAvatar,
@@ -159,8 +165,9 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
+  const progress = createProgressControls(sources, { badges, shop: shopControls.shop });
   return {
-    ...createHotelFileControls(sources),
+    ...createHotelFileControls(sources, progress),
     ...createAvatarControls(sources),
     badges,
     building: stage.building,
@@ -176,7 +183,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     friends: session.friends,
     groups,
     habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
-    moderation: session.panelCommands.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
     newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
@@ -191,10 +197,10 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     room: world.room,
     safety: createSafetyControls(sources),
     selection: stage.selection,
-    progress: createProgressControls(sources, { badges, shop: shopControls.shop }),
+    progress,
     ...shopControls,
     snowstorm: createSnowstormControls(sources, { friends: session.friends, groups, profile, shop: shopControls.shop }),
-    staff: { desk: world.staffDesk, ...stage.staff },
+    ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
     view: stage.view,
     ...createWiredToolControls(sources, { preferences, locateImage: shopControls.shop.locateImage }),
