@@ -62,6 +62,7 @@
     position: relative;
     display: grid;
     grid-row: 1 / -1;
+    grid-template-columns: 100%;
     place-items: center;
     block-size: 8.75rem;
     margin-block-end: -0.4375rem;
@@ -71,23 +72,37 @@
     }
 
     & > :last-child {
-      place-items: center;
+      place-items: start;
       max-inline-size: 100%;
       max-block-size: 4.5rem;
+    }
+
+    & > :only-child:empty {
+      justify-self: start;
+      margin-inline-start: 0.6875rem;
+    }
+
+    & canvas {
+      translate: round(down, 1.875rem - 50%, 1px) round(down, 2.25rem - 50%, 1px);
     }
   }
 
   .staff {
     position: absolute;
     inset-block-start: 1.25rem;
-    display: grid;
-    place-items: center;
+    box-sizing: border-box;
     inline-size: 3.375rem;
     block-size: 3.375rem;
+    padding: 0.625rem;
     background: var(--icon-gift-staff-star);
 
     &:only-child {
-      inset-block-start: 2.6875rem;
+      inset-block-start: 2.875rem;
+    }
+
+    & > span {
+      inline-size: 100%;
+      block-size: 100%;
     }
   }
 
@@ -101,7 +116,7 @@
 
   .message {
     max-block-size: 5.3125rem;
-    margin-block-start: 1.9375rem;
+    margin-block-start: 1.8125rem;
     line-height: 1.0625rem;
     overflow-y: auto;
     white-space: pre-line;
