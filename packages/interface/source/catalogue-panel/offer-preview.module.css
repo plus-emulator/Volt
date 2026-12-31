@@ -87,5 +87,13 @@
       flex-basis: 9rem;
       min-block-size: 5.5rem;
     }
+
+    .preview[data-bundle] {
+      background: none;
+
+      & > ul {
+        inset-block: 2.25rem 0.25rem;
+      }
+    }
   }
 }
