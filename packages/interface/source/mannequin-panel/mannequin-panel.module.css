@@ -79,6 +79,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    text-decoration: underline;
     cursor: pointer;
   }
 
