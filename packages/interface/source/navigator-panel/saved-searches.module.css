@@ -68,7 +68,7 @@
   .open {
     flex: 1;
     min-inline-size: 0;
-    overflow: hidden;
+    overflow: clip visible;
     white-space: nowrap;
 
     @media (pointer: coarse) {
