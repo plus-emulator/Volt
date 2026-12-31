@@ -74,7 +74,7 @@
     position: absolute;
     inset: 0.125rem 0.125rem auto auto;
     display: grid;
-    place-items: center;
+    place-content: end;
     inline-size: 2.0625rem;
     block-size: 2.125rem;
     pointer-events: none;
