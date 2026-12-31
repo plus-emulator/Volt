@@ -9,8 +9,6 @@ interface CommandParts {
   readonly onSave: () => void;
 }
 
-const NO_CHANGE = {};
-
 export const listBoxCommands = (form: WiredForm, parts: CommandParts): readonly BoxCommand[] => {
   const { box, controls, settings } = form;
   const isDisabled = !parts.canChange;
@@ -30,7 +28,7 @@ export const listBoxCommands = (form: WiredForm, parts: CommandParts): readonly 
       name: 'wiredfurni.params.menu.paste',
       hint: 'wiredfurni.params.menu.copy_paste.tooltip',
       isDisabled: isDisabled || !copied,
-      run: () => form.change(copied ?? NO_CHANGE),
+      run: () => copied && form.replace(copied),
     },
     {
       name: 'wiredfurni.params.menu.paste_into',
@@ -45,7 +43,7 @@ export const listBoxCommands = (form: WiredForm, parts: CommandParts): readonly 
       isDisabled: isDisabled || !hasPicks,
       run: () => form.change({ picks: [], secondPicks: [] }),
     },
-    { name: 'wiredfurni.params.menu.reset', isDisabled, run: () => form.change(box.usualSettings) },
+    { name: 'wiredfurni.params.menu.reset', isDisabled, run: () => form.replace(box.usualSettings) },
     { name: 'wiredfurni.params.menu.open_menu', hasRuler: true, run: () => controls.openMenu('open') },
     {
       name: 'wiredfurni.params.menu.save',

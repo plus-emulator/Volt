@@ -90,10 +90,10 @@ const Quantifier = (props: { readonly form: WiredForm; readonly quantified: Quan
   </Section>
 );
 
-const hasOtherSources = ({ box: { settings, usualSettings } }: WiredForm): boolean =>
-  settings.quantifier !== 0 ||
+const hasOtherSources = ({ box: { usualSettings }, settings }: WiredForm): boolean =>
+  settings().quantifier !== 0 ||
   (['furnitureSources', 'playerSources'] as const).some((kind) =>
-    settings[kind].some((source, slot) => source !== usualSettings[kind][slot]),
+    settings()[kind].some((source, slot) => source !== usualSettings[kind][slot]),
   );
 
 export const SourceSection = (props: SourceSectionProps) => {

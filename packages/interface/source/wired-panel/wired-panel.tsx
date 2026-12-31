@@ -99,7 +99,9 @@ const WiredEditor = (props: WiredPanelProps) => {
             />
           }
         />
-        <BoxFields form={form} description={description} canChange={canChange()} />
+        <Show when={form.revision()} keyed>
+          <BoxFields form={form} description={description} canChange={canChange()} />
+        </Show>
         <WiredRefusalText reply={reply()} />
         <WiredFooter form={form} canChange={canChange()} onSave={save} onClose={wired.close} />
       </div>

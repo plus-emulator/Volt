@@ -39,13 +39,16 @@ export class WiredForm {
   readonly rows: readonly SourceRow[];
   readonly text: (text: FieldText, values?: TextValues) => string;
   readonly settings: Accessor<WiredSettings>;
+  readonly revision: Accessor<number>;
   readonly pickList: Accessor<PickList>;
   readonly choosePickList: Setter<PickList>;
   readonly variables: Accessor<ReadonlyMap<string, WiredVariable>>;
   readonly #setSettings: Setter<WiredSettings>;
+  readonly #setRevision: Setter<number>;
 
   constructor({ box, controls, picking, rows, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
+    const [revision, setRevision] = createSignal(1);
     const [pickList, choosePickList] = createSignal<PickList>('picks');
     this.box = box;
     this.pickList = pickList;
@@ -58,11 +61,18 @@ export class WiredForm {
       return 'words' in title ? title.words : text(title.key, title.values);
     };
     this.settings = settings;
+    this.revision = revision;
     this.variables = followSource(controls.wired, ({ variables }) => variables);
     this.#setSettings = setSettings;
+    this.#setRevision = setRevision;
   }
 
   readonly change = (change: Partial<WiredSettings>): void => this.#update(() => change);
+
+  replace(settings: WiredSettings): void {
+    this.change(settings);
+    this.#setRevision((revision) => revision + 1);
+  }
 
   readNumber(position: number): number {
     return this.settings().numbers[position] ?? 0;
