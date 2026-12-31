@@ -12,13 +12,13 @@ export const followStaffAnswer = (desk: StaffDesk, kind: string, id: number) => 
       const shown = answer();
       return shown?.kind === 'room' ? shown.record : undefined;
     },
-    visits: () => {
+    pastVisits: () => {
       const shown = answer();
-      return shown?.kind === 'visits' ? shown.visits : undefined;
+      return shown?.kind === 'visits' ? shown : undefined;
     },
-    chats: () => {
+    chatLog: () => {
       const shown = answer();
-      return shown && 'chats' in shown ? shown.chats : undefined;
+      return shown && 'chats' in shown ? shown : undefined;
     },
   };
 };

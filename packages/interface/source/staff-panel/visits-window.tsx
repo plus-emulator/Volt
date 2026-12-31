@@ -1,4 +1,4 @@
-import type { PastVisit } from '@volt/world';
+import type { PastVisit, StaffAnswer } from '@volt/world';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -8,7 +8,7 @@ import { openStaffWindow } from './open-staff-window.ts';
 
 interface VisitsWindowProps extends StaffPageProps {
   readonly id: number;
-  readonly visits: readonly PastVisit[] | undefined;
+  readonly visited: Extract<StaffAnswer, { readonly kind: 'visits' }> | undefined;
 }
 
 const VISITS_RULES: WindowRules = {
@@ -24,15 +24,15 @@ const describeTime = ({ hour, minute }: PastVisit): string =>
 
 export const VisitsWindow = (props: VisitsWindowProps) => (
   <Panel
-    title="Room visits"
+    title={props.visited ? `Room visits: ${props.visited.playerName}` : 'Room visits'}
     frame="blue"
     rules={VISITS_RULES}
     onClose={() => props.controls.staff.windows.closeWindow('visits', props.id)}
   >
     <div class={styles['visits']}>
-      <VirtualGrid entries={props.visits ?? []} cellHeight={ROW_HEIGHT}>
-        {(visit) => (
-          <div class={styles['visit']}>
+      <VirtualGrid entries={props.visited?.visits ?? []} cellHeight={ROW_HEIGHT}>
+        {(visit, position) => (
+          <div class={styles['visit']} data-striped={position % 2 === 0 ? '' : undefined}>
             <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'room', visit().roomId)}>
               {visit().roomName}
             </button>

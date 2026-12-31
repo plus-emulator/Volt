@@ -1,4 +1,3 @@
-import { Show } from 'solid-js';
 import { SelectField } from '../select-field/select-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 
@@ -14,20 +13,18 @@ const TEMPLATES_TITLE = 'Select from message templates';
 
 export const StaffTextField = (props: StaffTextFieldProps) => (
   <>
-    <Show when={props.readyTexts.length > 0}>
-      <SelectField
-        title={TEMPLATES_TITLE}
-        isTitleHidden
-        options={[
-          { value: '', title: TEMPLATES_TITLE },
-          ...props.readyTexts.map((text) => ({ value: text, title: text })),
-        ]}
-        value={props.readyTexts.includes(props.text) ? props.text : ''}
-        onChange={(text) => {
-          if (text) props.onChange(text);
-        }}
-      />
-    </Show>
+    <SelectField
+      title={TEMPLATES_TITLE}
+      isTitleHidden
+      options={[
+        { value: '', title: TEMPLATES_TITLE },
+        ...props.readyTexts.map((text) => ({ value: text, title: text })),
+      ]}
+      value={props.readyTexts.includes(props.text) ? props.text : ''}
+      onChange={(text) => {
+        if (text) props.onChange(text);
+      }}
+    />
     <LongTextField
       label={props.hint}
       hint={props.hint}

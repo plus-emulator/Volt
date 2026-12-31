@@ -1,10 +1,10 @@
 import type { PlayerRecord } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { describeElapsed } from '../describe-time.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
+import { describeStaffAge } from './describe-staff-age.ts';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './player-record-window.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
@@ -25,11 +25,11 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
   [6, 'Last sanction', ''],
   [7, 'Trade locks', String(record.tradeLockCount)],
   [8, 'Lock Expires', record.tradeLockEnd ?? 'No active lock'],
-  [9, 'Last Login', describeElapsed(record.minutesSinceVisit * SECONDS_PER_MINUTE)],
+  [9, 'Last Login', describeStaffAge(record.minutesSinceVisit * SECONDS_PER_MINUTE)],
   [10, 'Online', record.isOnline ? 'Yes' : 'No'],
   [11, 'Purchase', record.lastPurchase || 'No purchases'],
   [13, 'Banned Accs.', String(record.identityBanCount)],
-  [14, 'Registered', describeElapsed(record.minutesSinceRegistration * SECONDS_PER_MINUTE)],
+  [14, 'Registered', describeStaffAge(record.minutesSinceRegistration * SECONDS_PER_MINUTE)],
 ];
 
 export const PlayerRecordFacts = (props: PlayerRecordWindowProps) => {

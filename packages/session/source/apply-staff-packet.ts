@@ -17,9 +17,27 @@ export const applyStaffPacket = createPanelApplier<StaffDesk>({
     }),
   roomInspected: (desk, { ownerId, ownerName, roomId, ...record }) =>
     desk.answer({ kind: 'room', id: roomId, record: { ...record, owner: { id: ownerId, name: ownerName } } }),
-  pastVisitsListed: (desk, { accountId, visits }) => desk.answer({ kind: 'visits', id: accountId, visits }),
-  playerChatListed: (desk, { accountId, chats }) => desk.answer({ kind: 'playerChat', id: accountId, chats }),
-  roomChatListed: (desk, { chat }) => desk.answer({ kind: 'roomChat', id: chat.roomId, chats: [chat] }),
-  reportChatListed: (desk, { chat, reportId, reportedId }) =>
-    desk.answer({ kind: 'reportChat', id: reportId, chats: [readReportChat(chat, reportedId)] }),
+  pastVisitsListed: (desk, { accountId, playerName, visits }) =>
+    desk.answer({ kind: 'visits', id: accountId, playerName, visits }),
+  playerChatListed: (desk, { accountId, chats, playerName }) =>
+    desk.answer({
+      kind: 'playerChat',
+      id: accountId,
+      subject: playerName,
+      partyRoles: new Map([[accountId, 'inspected']]),
+      chats,
+    }),
+  roomChatListed: (desk, { chat }) =>
+    desk.answer({ kind: 'roomChat', id: chat.roomId, subject: chat.roomName, partyRoles: new Map(), chats: [chat] }),
+  reportChatListed: (desk, { chat, reportId, reportedId, senderId }) =>
+    desk.answer({
+      kind: 'reportChat',
+      id: reportId,
+      subject: '',
+      partyRoles: new Map([
+        [senderId, 'inspected'],
+        [reportedId, 'reported'],
+      ]),
+      chats: [readReportChat(chat, reportedId)],
+    }),
 });

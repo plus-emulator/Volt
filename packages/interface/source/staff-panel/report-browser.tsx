@@ -1,6 +1,7 @@
 import type { StaffReport } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -42,13 +43,16 @@ const REPORT_SOURCES: ReadonlyMap<number, string> = new Map([
 
 export const describeReportSource = (sourceId: number): string => REPORT_SOURCES.get(sourceId) ?? 'Unknown';
 
-export const describeAge = ({ sentAt }: StaffReport): string => {
-  const seconds = Math.max(0, Math.floor((Date.now() - sentAt) / MILLISECONDS_PER_SECOND));
+export const REPORT_CLOCK_MILLISECONDS = 15_000;
+
+export const describeAge = ({ sentAt }: StaffReport, now: number): string => {
+  const seconds = Math.max(0, Math.floor((now - sentAt) / MILLISECONDS_PER_SECOND));
   return `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
 };
 
 interface ReportRowProps extends StaffPageProps {
   readonly report: StaffReport;
+  readonly now: number;
   readonly tab: ReportTab;
   readonly isStriped: boolean;
 }
@@ -66,7 +70,7 @@ const ReportRow = (props: ReportRowProps) => {
         <span title={props.report.reported?.name}>{props.report.reported?.name}</span>
         <span class={styles['age']}>
           <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />
-          {describeAge(props.report)}
+          {describeAge(props.report, props.now)}
         </span>
         <Show when={props.tab === 'mine'}>
           <span>{props.report.text === '' ? 0 : 1}</span>
@@ -115,17 +119,20 @@ interface ReportListProps extends StaffPageProps {
   readonly tab: ReportTab;
 }
 
-const ReportList = (props: ReportListProps) => (
-  <div class={styles['list']}>
-    <Loading>
-      <VirtualGrid entries={props.reports} cellHeight={ROW_HEIGHT}>
-        {(report, position) => (
-          <ReportRow {...props} report={report()} tab={props.tab} isStriped={position % 2 === 0} />
-        )}
-      </VirtualGrid>
-    </Loading>
-  </div>
-);
+const ReportList = (props: ReportListProps) => {
+  const now = createClock(REPORT_CLOCK_MILLISECONDS);
+  return (
+    <div class={styles['list']}>
+      <Loading>
+        <VirtualGrid entries={props.reports} cellHeight={ROW_HEIGHT}>
+          {(report, position) => (
+            <ReportRow {...props} report={report()} now={now()} tab={props.tab} isStriped={position % 2 === 0} />
+          )}
+        </VirtualGrid>
+      </Loading>
+    </div>
+  );
+};
 
 export const ReportBrowser = (props: StaffPageProps) => {
   const { staff } = props.controls;

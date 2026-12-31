@@ -1,5 +1,5 @@
-import type { ChatRecord, ChatRecordLine } from '@volt/world';
-import { createMemo, Match, Show, Switch } from 'solid-js';
+import type { ChatRecord, ChatRecordLine, PartyRole, StaffAnswer } from '@volt/world';
+import { createMemo, Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -8,10 +8,12 @@ import styles from './chat-log-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 import { openStaffWindow } from './open-staff-window.ts';
 
+type ChatAnswer = Extract<StaffAnswer, { readonly subject: string }>;
+
 interface ChatLogWindowProps extends StaffPageProps {
   readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
   readonly id: number;
-  readonly chats: readonly ChatRecord[] | undefined;
+  readonly log: ChatAnswer | undefined;
 }
 
 interface ChatRow {
@@ -29,14 +31,17 @@ const CHAT_LOG_RULES: WindowRules = {
 const LIKELY_ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
 
 const listRows = (chats: readonly ChatRecord[]): readonly ChatRow[] =>
-  chats.flatMap((chat, index): readonly ChatRow[] => {
-    const lines = chat.lines.map((line, position) => ({ line, isStriped: position % 2 === 0 }));
-    return index === 0 ? lines : [{ chat, isStriped: false }, { isStriped: false }, ...lines];
-  });
+  chats.flatMap((chat): readonly ChatRow[] => [
+    { chat, isStriped: false },
+    ...chat.lines.map((line, position) => ({ line, isStriped: position % 2 === 0 })),
+  ]);
+
+const findRowBeforeHighlighted = (rows: readonly ChatRow[]): number =>
+  Math.max(0, rows.findIndex(({ line }) => line?.isHighlighted) - 1);
 
 const RoomHeader = (props: StaffPageProps & { readonly chat: ChatRecord }) => (
   <div class={styles['room']}>
-    <strong>Room: {props.chat.roomName}</strong>
+    <strong>{props.chat.roomName ? `Room: ${props.chat.roomName}` : `Room #${props.chat.roomId}`}</strong>
     <Show when={props.chat.roomId > 0}>
       <PushButton onPress={() => props.onEnterRoom(props.chat.roomId)}>View room</PushButton>
       <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', props.chat.roomId)}>
@@ -54,14 +59,11 @@ const nameSpeaker = ({ accountId, playerName }: ChatRecordLine): string => {
 interface ChatLineProps extends StaffPageProps {
   readonly chatLine: ChatRecordLine;
   readonly isStriped: boolean;
+  readonly partyRole: PartyRole | undefined;
 }
 
 const ChatLine = (props: ChatLineProps) => (
-  <p
-    class={styles['line']}
-    data-highlighted={props.chatLine.isHighlighted ? '' : undefined}
-    data-striped={props.isStriped ? '' : undefined}
-  >
+  <p class={styles['line']} data-party={props.partyRole} data-striped={props.isStriped ? '' : undefined}>
     <b>{props.chatLine.time}</b>
     <button
       type="button"
@@ -74,30 +76,48 @@ const ChatLine = (props: ChatLineProps) => (
   </p>
 );
 
-export const ChatLog = (props: StaffPageProps & { readonly chats: readonly ChatRecord[] | undefined }) => {
-  const rows = createMemo(() => listRows(props.chats ?? []));
+export const ChatLog = (props: StaffPageProps & { readonly log: ChatAnswer | undefined }) => {
+  const rows = createMemo(() => listRows(props.log?.chats ?? []));
   return (
     <div class={styles['log']}>
-      <Show when={props.chats} fallback={<p class={styles['line']}>Loading...</p>}>
-        <Show when={props.chats?.[0]}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Show>
-        <VirtualList count={rows().length} firstPosition={0} likelyRowHeight={LIKELY_ROW_HEIGHT} isLastRowOwn={false}>
-          {(position) => (
-            <Switch fallback={<div class={styles['gap']} />}>
-              <Match when={rows()[position]?.chat}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Match>
-              <Match when={rows()[position]?.line}>
-                {(line) => <ChatLine {...props} chatLine={line()} isStriped={rows()[position]?.isStriped ?? false} />}
-              </Match>
-            </Switch>
-          )}
-        </VirtualList>
+      <Show when={props.log} fallback={<p class={styles['line']}>Loading...</p>}>
+        {(log) => (
+          <VirtualList
+            count={rows().length}
+            firstPosition={findRowBeforeHighlighted(rows())}
+            likelyRowHeight={LIKELY_ROW_HEIGHT}
+            isLastRowOwn={false}
+          >
+            {(position) => (
+              <>
+                <Show when={rows()[position]?.chat}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Show>
+                <Show when={rows()[position]?.line}>
+                  {(line) => (
+                    <ChatLine
+                      {...props}
+                      chatLine={line()}
+                      isStriped={rows()[position]?.isStriped ?? false}
+                      partyRole={log().partyRoles.get(line().accountId)}
+                    />
+                  )}
+                </Show>
+              </>
+            )}
+          </VirtualList>
+        )}
       </Show>
     </div>
   );
 };
 
+const nameLog = ({ id, kind, subject }: ChatAnswer): string => {
+  if (kind === 'reportChat') return `Call For Help Evidence #${id}`;
+  return `${kind === 'roomChat' ? 'Room' : 'User'} Chatlog: ${subject}`;
+};
+
 export const ChatLogWindow = (props: ChatLogWindowProps) => (
   <Panel
-    title="Chatlog"
+    title={props.log ? nameLog(props.log) : 'Chatlog'}
     frame="blue"
     rules={CHAT_LOG_RULES}
     onClose={() => props.controls.staff.windows.closeWindow(props.kind, props.id)}

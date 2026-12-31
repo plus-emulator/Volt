@@ -35,13 +35,13 @@ const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow 
         <PlayerRecordWindow id={id()} record={answer.playerRecord()} {...props} />
       </Match>
       <Match when={props.window.kind === 'visits'}>
-        <VisitsWindow id={id()} visits={answer.visits()} {...props} />
+        <VisitsWindow id={id()} visited={answer.pastVisits()} {...props} />
       </Match>
       <Match when={props.window.kind === 'room'}>
         <RoomToolWindow id={id()} record={answer.roomRecord()} {...props} />
       </Match>
       <Match when={findChatKind(props.window)}>
-        {(kind) => <ChatLogWindow kind={kind()} id={id()} chats={answer.chats()} {...props} />}
+        {(kind) => <ChatLogWindow kind={kind()} id={id()} log={answer.chatLog()} {...props} />}
       </Match>
       <Match when={props.window.kind === 'message'}>
         <MessageWindow id={id()} {...props} />

@@ -63,6 +63,8 @@ export interface ChatRecord {
   readonly lines: readonly ChatRecordLine[];
 }
 
+export type PartyRole = 'inspected' | 'reported';
+
 export type Sanction =
   | 'message'
   | 'caution'
@@ -71,6 +73,7 @@ export type Sanction =
   | 'banFor18Hours'
   | 'banFor7Days'
   | 'banFor30Days'
+  | 'banFor30DaysAgain'
   | 'banForever'
   | 'lockTradingFor7Days'
   | 'lockTradingFor365Days';
@@ -90,11 +93,13 @@ export interface RoomClosing {
 
 export type StaffAnswer =
   | { readonly kind: 'player'; readonly id: number; readonly record: PlayerRecord }
-  | { readonly kind: 'visits'; readonly id: number; readonly visits: readonly PastVisit[] }
+  | { readonly kind: 'visits'; readonly id: number; readonly playerName: string; readonly visits: readonly PastVisit[] }
   | { readonly kind: 'room'; readonly id: number; readonly record: RoomRecord }
   | {
       readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
       readonly id: number;
+      readonly subject: string;
+      readonly partyRoles: ReadonlyMap<number, PartyRole>;
       readonly chats: readonly ChatRecord[];
     };
 

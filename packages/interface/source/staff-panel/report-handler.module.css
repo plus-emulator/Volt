@@ -46,6 +46,7 @@
     display: grid;
     align-content: start;
     background: var(--color-field-hovered);
+    overflow-y: auto;
   }
 
   .header > span,
@@ -59,12 +60,9 @@
 
   .text {
     box-sizing: border-box;
-    inline-size: 16.5rem;
-    block-size: 3.0625rem;
     margin: 0;
     padding: 0.25rem;
     background: var(--report-text);
-    overflow: auto;
     overflow-wrap: anywhere;
   }
 

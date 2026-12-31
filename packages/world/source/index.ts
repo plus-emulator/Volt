@@ -207,6 +207,7 @@ export {
   type ChatRecord,
   type ChatRecordLine,
   type PastVisit,
+  type PartyRole,
   type PlayerRecord,
   type RoomClosing,
   type RoomRecord,

@@ -1,3 +1,5 @@
+import type { Avatar } from '@volt/world';
+import { createMemo } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -11,10 +13,10 @@ const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
 export const StartPanel = (props: StaffPageProps) => {
   const { loadCommands, windows } = props.controls.staff;
   const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
-  const player = () => {
+  const player = createMemo<Avatar | undefined>((lastChosen) => {
     const avatar = props.controls.selection.avatar();
-    return avatar?.kind === 'player' ? avatar : undefined;
-  };
+    return avatar?.kind === 'player' ? avatar : lastChosen;
+  });
   return (
     <Panel title="Mod Tools" frame="illumina" rules={START_PANEL_RULES} onClose={() => windows.closeWindow('start')}>
       <div class={styles['tools']} onPointerEnter={loadCommands}>

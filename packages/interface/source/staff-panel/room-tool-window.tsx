@@ -6,6 +6,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './room-tool-window.module.css';
+import { StaffAlert } from './staff-alert.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import { StaffTextField } from './staff-text-field.tsx';
 import { openStaffWindow } from './open-staff-window.ts';
@@ -21,34 +22,38 @@ const NOTHING_CHOSEN: RoomClosing = { isLocking: false, isRenaming: false, isKic
 const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord }) => (
   <>
     <div class={[styles['box'], styles['room']]}>
-      <b class={styles['name']} title={props.record.name}>
-        {props.record.name}
-      </b>
-      <span class={styles['description']} title={props.record.description}>
-        {props.record.description}
-      </span>
-      <span class={styles['tags']}>
-        Tags: <span>{props.record.tags.join(', ')}</span>
-      </span>
+      <b>{props.record.name}</b>
+      <span class={styles['description']}>{props.record.description}</span>
+      <Show when={props.record.tags.length > 0}>
+        <span class={styles['tags']}>
+          Tags: <span>{props.record.tags.join(', ')}</span>
+        </span>
+      </Show>
     </div>
-    <dl class={[styles['box'], styles['facts']]}>
-      <dt>Room owner:</dt>
-      <dd>
-        <button
-          type="button"
-          title={props.record.owner.name}
-          onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}
-        >
-          {props.record.owner.name}
-        </button>
-      </dd>
-      <dt>Users in room:</dt>
-      <dd>{props.record.visitorCount}</dd>
-      <dt>Owner in room:</dt>
-      <dd>{props.record.isOwnerInside ? 'Yes' : 'No'}</dd>
-      <dt>Has event:</dt>
-      <dd>{props.record.hasEvent ? 'Yes' : 'No'}</dd>
-    </dl>
+    <div class={[styles['box'], styles['summary']]}>
+      <dl class={styles['facts']}>
+        <dt>Room owner:</dt>
+        <dd>
+          <button
+            type="button"
+            title={props.record.owner.name}
+            onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}
+          >
+            {props.record.owner.name}
+          </button>
+        </dd>
+        <dt>Users in room:</dt>
+        <dd>{props.record.visitorCount}</dd>
+        <dt>Owner in room:</dt>
+        <dd>{props.record.isOwnerInside ? 'Yes' : 'No'}</dd>
+        <dt>Has event:</dt>
+        <dd>{props.record.hasEvent ? 'Yes' : 'No'}</dd>
+      </dl>
+      <div class={styles['enter']}>
+        <PushButton onPress={() => props.onEnterRoom(props.id)}>Enter room</PushButton>
+        <PushButton onPress={() => openStaffWindow(props.controls.staff, 'roomChat', props.id)}>Chatlog</PushButton>
+      </div>
+    </div>
   </>
 );
 
@@ -90,12 +95,16 @@ const RoomActions = (props: RoomToolWindowProps) => {
   const change = (part: Partial<RoomClosing>): void => {
     setClosing((previous) => ({ ...previous, ...part }));
   };
+  const [problem, setProblem] = createSignal<string>();
   const send = (tone: 'caution' | 'message'): void => {
+    if (text().trim() === '') {
+      setProblem('You must input a message to the user');
+      return;
+    }
     commands.addressRoom(tone, text().trim());
     if (isClosing()) commands.closeRoom(props.id, closing());
     windows.closeWindow('room', props.id);
   };
-  const isSendDisabled = () => text().trim() === '' || !canAddress();
   return (
     <>
       <ClosingChecks closing={closing()} onChange={change} />
@@ -108,13 +117,14 @@ const RoomActions = (props: RoomToolWindowProps) => {
         />
       </div>
       <div class={styles['send']}>
-        <PushButton isDisabled={isSendDisabled()} onPress={() => send('caution')}>
+        <PushButton isDisabled={!canAddress()} onPress={() => send('caution')}>
           Send Caution
         </PushButton>
-        <PushButton isDisabled={isSendDisabled()} onPress={() => send('message')}>
+        <PushButton isDisabled={!canAddress()} onPress={() => send('message')}>
           Send message
         </PushButton>
       </div>
+      <StaffAlert text={problem()} onClose={() => setProblem(undefined)} />
     </>
   );
 };
@@ -125,14 +135,14 @@ export const RoomToolWindow = (props: RoomToolWindowProps) => {
     <Panel title="Room Info" frame="blue" rules={ROOM_TOOL_RULES} onClose={() => windows.closeWindow('room', props.id)}>
       <div class={styles['tool']}>
         <Show when={props.record} fallback={<p class={styles['room']}>Loading...</p>}>
-          {(record) => <RoomFacts {...props} record={record()} />}
+          {(record) => (
+            <>
+              <RoomFacts {...props} record={record()} />
+              <span class={[styles['box'], styles['event']]} />
+              <RoomActions {...props} />
+            </>
+          )}
         </Show>
-        <div class={styles['enter']}>
-          <PushButton onPress={() => props.onEnterRoom(props.id)}>Enter room</PushButton>
-          <PushButton onPress={() => openStaffWindow(props.controls.staff, 'roomChat', props.id)}>Chatlog</PushButton>
-        </div>
-        <span class={[styles['box'], styles['event']]} />
-        <RoomActions {...props} />
       </div>
     </Panel>
   );

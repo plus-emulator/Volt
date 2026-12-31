@@ -1,6 +1,7 @@
 import type { ReportVerdict, StaffReport } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
+import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -11,7 +12,12 @@ import type { StaffPageProps } from './staff-page-props.ts';
 import { ChatLog } from './chat-log-window.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import { PlayerRecordFacts } from './player-record-window.tsx';
-import { describeAge, describeReportSource, listMostUrgentFirst } from './report-browser.tsx';
+import {
+  describeAge,
+  describeReportSource,
+  listMostUrgentFirst,
+  REPORT_CLOCK_MILLISECONDS,
+} from './report-browser.tsx';
 
 interface ReportHandlerProps extends StaffPageProps {
   readonly id: number;
@@ -36,6 +42,7 @@ const PartyRecord = (props: StaffPageProps & { readonly id: number }) => {
 
 const ReportParties = (props: ReportDetailsProps) => {
   const texts = createMemo(() => props.controls.safety.loadTopicTexts());
+  const now = createClock(REPORT_CLOCK_MILLISECONDS);
   const topic = () => describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts());
   return (
     <div class={styles['reports']}>
@@ -50,14 +57,16 @@ const ReportParties = (props: ReportDetailsProps) => {
           <span>{props.report.sender.name}</span>
           <span title={topic()}>{topic()}</span>
           <span>{describeReportSource(props.report.sourceId)}</span>
-          <span>{describeAge(props.report)}</span>
+          <span>{describeAge(props.report, now())}</span>
         </div>
       </div>
       <b class={styles['caption']}>Caller User Info</b>
       <PartyRecord {...props} id={props.report.sender.id} />
       <b class={styles['caption']}>Messages</b>
       <div class={styles['list']}>
-        <p class={styles['text']}>{props.report.text}</p>
+        <p class={styles['text']}>
+          {props.report.sender.name}: {props.report.text}
+        </p>
       </div>
       <Show when={props.report.reported}>
         {(reported) => (
@@ -106,10 +115,10 @@ const ReportButtons = (props: ReportDetailsProps) => {
 
 const ReportChat = (props: ReportHandlerProps) => {
   props.controls.staff.commands.openReportChat(props.id);
-  const chats = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).chats;
+  const log = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).chatLog;
   return (
     <span class={styles['chat']}>
-      <ChatLog {...props} chats={chats()} />
+      <ChatLog {...props} log={log()} />
     </span>
   );
 };

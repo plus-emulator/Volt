@@ -30,6 +30,7 @@ const SANCTION_ENCODERS: Readonly<Record<Sanction, SanctionEncoder>> = {
   banFor18Hours: banWith(3),
   banFor7Days: banWith(4),
   banFor30Days: banWith(5),
+  banFor30DaysAgain: banWith(7),
   banForever: banWith(6),
   lockTradingFor7Days: lockTradingFor(7),
   lockTradingFor365Days: lockTradingFor(365),
