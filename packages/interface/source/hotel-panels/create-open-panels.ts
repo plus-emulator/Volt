@@ -37,6 +37,7 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const [openPanels, setOpenPanels] = createSignal<OpenPanelMap>((panels) => {
     const shown = new Map(panels);
     if (phase() !== 'outside') shown.delete('navigator');
+    if (phase() !== 'inside') shown.delete('floor');
     return shown;
   });
   const [friendsSection, setFriendsSection] = createSignal<FriendsSection | undefined>('friends');
