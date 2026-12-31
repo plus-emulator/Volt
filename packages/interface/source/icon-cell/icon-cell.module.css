@@ -54,7 +54,7 @@
     &[data-new] {
       --color-new: #9ccc65;
 
-      border-image: none;
+      border-image-source: none;
       background: var(--color-new);
       box-shadow: inset 0 0 0 0.0625rem var(--color-field-border);
     }
