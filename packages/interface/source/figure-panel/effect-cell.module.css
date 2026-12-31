@@ -1,0 +1,35 @@
+@layer components {
+  .picture {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    object-fit: none;
+    image-rendering: pixelated;
+  }
+
+  .count {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-end: 0.125rem;
+    box-sizing: border-box;
+    min-inline-size: 1.125rem;
+    block-size: 0.875rem;
+    padding-inline: 0.125rem;
+    border: 0.0625rem solid #ddd;
+    background: #666;
+    color: #eee;
+    font: var(--font-card-on-dark);
+    font-size: 0.5625rem;
+    line-height: 0.75rem;
+    text-align: center;
+  }
+
+  .time {
+    position: absolute;
+    inset-block-start: 2.5625rem;
+    inset-inline: 0.25rem;
+    box-sizing: border-box;
+    block-size: 0.3125rem;
+    border: 0.0625rem solid #ddd;
+    background: linear-gradient(#20bf20 0 0) 0 0 / calc(100% * var(--share)) 100% no-repeat #ddd;
+  }
+}

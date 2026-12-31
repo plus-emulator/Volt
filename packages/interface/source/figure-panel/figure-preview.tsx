@@ -9,16 +9,21 @@ const DIRECTION_COUNT = 8;
 
 interface FigurePreviewProps {
   readonly figure: string;
-  readonly loadTurnedFigure: FigurePainter['loadTurnedFigure'];
+  readonly effectNumber: number;
+  readonly painter: FigurePainter;
 }
 
 export const FigurePreview = (props: FigurePreviewProps) => {
+  const loadPreview: FigurePainter['loadTurnedFigure'] = (figure, direction) =>
+    props.effectNumber > 0
+      ? props.painter.loadEffectWearer(figure, direction, props.effectNumber)
+      : props.painter.loadTurnedFigure(figure, direction);
   const [direction, setDirection] = createSignal(FIRST_DIRECTION);
   return (
     <div class={styles['preview']}>
       <div class={styles['figure']}>
         <Loading>
-          <TurnedFigureImage {...props} direction={direction()} />
+          <TurnedFigureImage figure={props.figure} direction={direction()} loadTurnedFigure={loadPreview} />
         </Loading>
       </div>
       <button

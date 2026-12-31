@@ -1,4 +1,6 @@
 export const CLOTHES_TEXT_KEYS = [
+  'avatar.editor.content.notification',
+  'avatar.editor.content.title',
   'avatareditor.category.ca',
   'avatareditor.category.cc',
   'avatareditor.category.ch',
@@ -17,6 +19,9 @@ export const CLOTHES_TEXT_KEYS = [
   'avatareditor.category.torso',
   'avatareditor.category.wa',
   'avatareditor.category.wardrobe',
+  'avatareditor.effects.active.daysleft',
+  'avatareditor.effects.active.timeleft',
+  'avatareditor.effects.shop',
   'avatareditor.generic.boy',
   'avatareditor.generic.girl',
   'avatareditor.habboclub.info',
@@ -26,6 +31,8 @@ export const CLOTHES_TEXT_KEYS = [
   'avatareditor.palette.1',
   'avatareditor.palette.2',
   'avatareditor.save',
+  'avatareditor.save.to.activate',
   'avatareditor.title',
   'avatareditor.wardrobe.title',
+  'inventory.effects',
 ] as const;

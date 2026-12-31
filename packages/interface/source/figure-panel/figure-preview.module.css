@@ -16,7 +16,7 @@
       color-mix(in srgb, var(--color-field-border) 20%, transparent) 97%,
       transparent
     );
-    overflow: hidden;
+    clip-path: inset(-2.1875rem 0 0);
   }
 
   .turn {

@@ -24,6 +24,8 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
       loadGarmentImage: art.loadGarmentImage,
       loadTurnedFigure: art.loadTurnedFigure,
       loadFigureImage: art.loadFigureImage,
+      loadEffectWearer: async (figure, direction, effectNumber) =>
+        (await import('./load-effect-wearer.ts')).loadEffectWearer(art, { figure, direction, effectNumber }),
       releaseOldArt: () => art.leaveRoom(),
     };
   },

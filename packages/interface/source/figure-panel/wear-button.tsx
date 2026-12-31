@@ -10,8 +10,10 @@ const PAUSE_MILLISECONDS = 2250;
 interface WearButtonProps {
   readonly worn: SavedFigure;
   readonly chosen: SavedFigure;
+  readonly hasOtherEffect: boolean;
   readonly hasClubParts: boolean;
   readonly onWear: (figure: SavedFigure) => void;
+  readonly onWearEffect: () => void;
   readonly onClubParts: () => void;
 }
 
@@ -19,7 +21,8 @@ export const WearButton = (props: WearButtonProps) => {
   const readText = useWindowTexts();
   const [isPausing, setIsPausing] = createSignal(false);
   const [isRefused, setIsRefused] = createSignal(false);
-  const isWorn = (): boolean => isSameFigure(props.worn, props.chosen);
+  const isFigureWorn = (): boolean => isSameFigure(props.worn, props.chosen);
+  const isWorn = (): boolean => isFigureWorn() && !props.hasOtherEffect;
   let pause: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(pause));
   createEffect(
@@ -35,12 +38,13 @@ export const WearButton = (props: WearButtonProps) => {
       return;
     }
     const sentFigure = props.chosen;
-    props.onWear(sentFigure);
+    if (!isFigureWorn()) props.onWear(sentFigure);
+    props.onWearEffect();
     setIsRefused(false);
     setIsPausing(true);
     pause = setTimeout(() => {
       setIsPausing(false);
-      setIsRefused(isSameFigure(props.chosen, sentFigure) && !isWorn());
+      setIsRefused(isSameFigure(props.chosen, sentFigure) && !isFigureWorn());
     }, PAUSE_MILLISECONDS);
   };
 

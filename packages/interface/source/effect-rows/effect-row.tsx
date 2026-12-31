@@ -1,14 +1,16 @@
 import type { OwnedEffect } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { createCountdown } from '../create-countdown.ts';
+import { createEffectClock } from '../effect-clock.ts';
 import type { EffectControls } from '../effect-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { writeDuration } from '../write-duration.ts';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './effect-rows.module.css';
 
-const SECONDS_PER_DAY = 86_400;
+const TIME_LEFT_KEYS = {
+  days: 'widgets.memenu.effects.active.daysleft',
+  time: 'widgets.memenu.effects.active.timeleft',
+} as const;
 
 interface EffectRowProps {
   readonly effect: OwnedEffect;
@@ -17,11 +19,6 @@ interface EffectRowProps {
   readonly isWorn: boolean;
   readonly commands: EffectControls['commands'];
 }
-
-const describeTimeLeft = (seconds: number, readText: TextReader): string =>
-  seconds > SECONDS_PER_DAY
-    ? readText('widgets.memenu.effects.active.daysleft', { days_left: Math.floor(seconds / SECONDS_PER_DAY) })
-    : readText('widgets.memenu.effects.active.timeleft', { time_left: writeDuration(seconds) });
 
 const EffectLabel = (props: Pick<EffectRowProps, 'effect' | 'title' | 'iconUrl'> & { children: SolidElement }) => (
   <>
@@ -36,11 +33,7 @@ const EffectLabel = (props: Pick<EffectRowProps, 'effect' | 'title' | 'iconUrl'>
 
 const StartedEffect = (props: EffectRowProps) => {
   const readText = useWindowTexts();
-  const secondsLeft = createCountdown(() => {
-    const { endsAt, isPermanent } = props.effect;
-    return isPermanent || endsAt === undefined ? undefined : endsAt - Date.now() + performance.now();
-  });
-  const share = () => (props.effect.isPermanent ? 1 : Math.min(1, secondsLeft() / Math.max(1, props.effect.seconds)));
+  const clock = createEffectClock(() => props.effect);
   return (
     <button
       class={styles['row']}
@@ -52,10 +45,8 @@ const StartedEffect = (props: EffectRowProps) => {
         <span class={styles['hint']}>
           <ArtIcon name={props.isWorn ? 'effect-pause' : 'effect-play'} title="" />
         </span>
-        <span class={styles['time']} style={{ '--share': share() }}>
-          {props.effect.isPermanent
-            ? readText('avatareditor.effects.active.permanent')
-            : describeTimeLeft(secondsLeft(), readText)}
+        <span class={styles['time']} style={{ '--share': clock.share() }}>
+          {clock.describe(readText, TIME_LEFT_KEYS)}
         </span>
       </EffectLabel>
     </button>

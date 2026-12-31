@@ -7,6 +7,11 @@ export interface FigurePainter {
   readonly loadGarmentImage: (garment: string) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: Painters['loadTurnedFigure'];
   readonly loadFigureImage: Painters['loadFigureImage'];
+  readonly loadEffectWearer: (
+    figure: string,
+    direction: number,
+    effectNumber: number,
+  ) => ReturnType<Painters['loadTurnedFigure']>;
   readonly releaseOldArt: () => void;
 }
 

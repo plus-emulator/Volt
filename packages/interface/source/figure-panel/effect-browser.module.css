@@ -1,0 +1,98 @@
+@layer components {
+  .effects {
+    --grid-align: start;
+
+    display: grid;
+    grid-area: closet;
+    grid-template-rows: 2.375rem minmax(0, 12.5rem) 1fr;
+    gap: 0.625rem;
+    min-block-size: 0;
+    margin-block-end: 1.125rem;
+    padding: 0.625rem 0 0 1.25rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+    box-shadow: inset 0 0.0625rem var(--color-tab-shelf);
+    background: var(--clothes-content);
+  }
+
+  .title {
+    margin: 0.25rem 0 0 2.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.625rem;
+  }
+
+  .cells {
+    position: relative;
+    display: grid;
+    min-block-size: 0;
+  }
+
+  .empty > .title {
+    margin: 0;
+  }
+
+  .notice {
+    margin: 0;
+  }
+
+  .hint {
+    align-self: end;
+    margin: 0 1.25rem 0.8125rem 0;
+    color: #666;
+    text-align: center;
+  }
+
+  .shop {
+    --size-control: 1.75rem;
+    --art-main-button: var(--art-thick-main-button);
+    --art-main-button-hovered: var(--art-thick-main-button-hovered);
+    --art-main-button-pressed: var(--art-thick-main-button-pressed);
+    --art-main-button-off: var(--art-thick-main-button-off);
+
+    position: relative;
+    z-index: 1;
+    grid-area: model;
+    place-self: start end;
+    margin: 0.8125rem 1rem 0 0;
+
+    @media (pointer: coarse) {
+      --size-control: 2.75rem;
+    }
+  }
+
+  .details {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-area: model;
+    place-self: start end;
+    inline-size: 7.5rem;
+    margin: 18.1875rem 0.8125rem 0 0;
+    color: #666;
+    text-align: center;
+  }
+
+  .name {
+    line-height: 1.0625rem;
+  }
+
+  .time {
+    box-sizing: border-box;
+    block-size: 1.125rem;
+    background: linear-gradient(#20bf20 0 0) 0 0.0625rem / calc(100% * var(--share)) 1rem no-repeat;
+    line-height: 1.125rem;
+  }
+
+  @media (width < 40rem) {
+    .shop {
+      grid-area: closet;
+      margin: 0.625rem 0.625rem 0 0;
+    }
+
+    .details {
+      grid-area: closet;
+      align-self: end;
+      margin: 0 0.625rem 1.25rem 0;
+    }
+  }
+}

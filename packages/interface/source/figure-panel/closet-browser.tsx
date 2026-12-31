@@ -1,10 +1,11 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { EffectRows } from '../effect-rows/effect-rows.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { useWindowTexts, useWording, type Wording } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
+import type { EffectChoice } from './create-effect-choice.ts';
+import { EffectBrowser } from './effect-browser.tsx';
 import { GARMENT_GROUPS } from './garment-groups.ts';
 import { GarmentBrowser } from './garment-browser.tsx';
 import { GenderButtons } from './gender-buttons.tsx';
@@ -15,6 +16,7 @@ interface ClosetBrowserProps {
   readonly painter: FigurePainter;
   readonly tailor: Tailor;
   readonly chosen: ChosenFigure;
+  readonly effectChoice: EffectChoice | undefined;
   readonly onChoose: (figure: ChosenFigure) => void;
 }
 
@@ -125,7 +127,7 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
     })).filter(({ types }) => types.length > 0),
   );
   const effectsTab = () => ({ title: readText('avatareditor.category.effects'), icon: EFFECTS_ICON });
-  const tabs = () => [...groups(), ...(props.controls.effects ? [effectsTab()] : [])];
+  const tabs = () => [...groups(), ...(props.effectChoice ? [effectsTab()] : [])];
   const types = createMemo(() => groups().find(({ icon }) => icon === groupIcon())?.types ?? []);
   const shownType = createMemo(() => (types().find(({ type }) => type === chosenType()) ?? types()[0])?.type);
   const open = (icon: string): void => {
@@ -141,9 +143,9 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
         fallback={<GarmentCloset {...props} types={types()} shownType={shownType()} onChooseType={setChosenType} />}
       >
         {(effects) => (
-          <div class={styles['effects']}>
-            <EffectRows controls={effects.controls} player={props.controls.player} room={effects.room} />
-          </div>
+          <Show when={props.effectChoice} keyed>
+            {(choice) => <EffectBrowser controls={effects.controls} choice={choice} links={props.controls.links} />}
+          </Show>
         )}
       </Show>
     </>
