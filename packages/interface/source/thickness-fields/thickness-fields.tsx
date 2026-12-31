@@ -9,7 +9,7 @@ type Thickness = Pick<RoomAppearance, 'floorThickness' | 'wallThickness'>;
 interface ThicknessFieldsProps {
   readonly draft: Thickness;
   readonly isClubMember: boolean;
-  readonly isTitleHidden?: boolean;
+  readonly look?: 'boxed';
   readonly onChange: (part: Partial<Thickness>) => void;
 }
 
@@ -31,7 +31,8 @@ export const ThicknessFields = (props: ThicknessFieldsProps) => {
   return (
     <div class={styles['pair']}>
       <SelectField
-        isTitleHidden={props.isTitleHidden ?? false}
+        isTitleHidden
+        look={props.look}
         title={text('navigator.roomsettings.wall')}
         options={WALL_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
         value={props.draft.wallThickness}
@@ -39,7 +40,8 @@ export const ThicknessFields = (props: ThicknessFieldsProps) => {
         onChange={(wallThickness) => props.onChange({ wallThickness })}
       />
       <SelectField
-        isTitleHidden={props.isTitleHidden ?? false}
+        isTitleHidden
+        look={props.look}
         title={text('navigator.roomsettings.floor')}
         options={FLOOR_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
         value={props.draft.floorThickness}

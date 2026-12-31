@@ -27,6 +27,6 @@ export const paintDraft = (
   if (kind !== 'door') {
     return { ...draft, plan: changeTiles(draft.plan, tiles, (tileHeight) => HEIGHT_CHANGES[kind](tileHeight, height)) };
   }
-  const doorTile = tiles.at(-1);
+  const doorTile = tiles.findLast((tile) => draft.plan.heightAt(tile) !== undefined);
   return doorTile ? { ...draft, entryTile: { ...doorTile, rotation: draft.entryTile.rotation } } : draft;
 };

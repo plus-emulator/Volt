@@ -1,9 +1,10 @@
 import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { colorFloorHeight, HEIGHT_STEPS } from './floor-colors.ts';
-import type { BrushKind, FloorBrush } from './floor-brush.ts';
-import styles from './floor-editor.module.css';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { BrushKind, FloorBrush } from './floor-brush.ts';
+import { colorFloorHeight, HEIGHT_STEPS } from './floor-colors.ts';
+import styles from './floor-editor.module.css';
 
 interface BrushBarProps {
   readonly brush: FloorBrush;
@@ -31,28 +32,27 @@ export const BrushBar = (props: BrushBarProps) => {
       <div class={styles['brushes']}>
         <For each={BRUSHES}>
           {({ kind, title }) => (
-            <button
-              class={styles['brush']}
-              type="button"
-              title={title}
-              aria-pressed={props.brush.kind === kind ? 'true' : 'false'}
-              onClick={() => props.onChange({ kind })}
+            <LookButton
+              look="thick"
+              label={title}
+              isPressed={props.brush.kind === kind}
+              onPress={() => props.onChange({ kind })}
             >
-              <ArtIcon name={`brush-${kind}`} title={title} />
-            </button>
+              <ArtIcon name={`brush-${kind}`} title="" />
+            </LookButton>
           )}
         </For>
       </div>
       <label class={styles['height']}>
         {text('floor.plan.editor.tile.height')}
         <input
-          class={styles['colors']}
+          class={styles['slider']}
           type="range"
           min="0"
           max={HEIGHT_STEPS - 1}
           step="1"
           value={props.brush.height}
-          style={{ background: COLOR_MAP }}
+          style={{ '--slider-line': COLOR_MAP }}
           onInput={(event) => props.onChange({ height: event.currentTarget.valueAsNumber })}
         />
       </label>

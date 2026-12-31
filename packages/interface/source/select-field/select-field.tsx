@@ -15,7 +15,7 @@ export interface SelectFieldProps<Value> {
   readonly options: readonly SelectOption<Value>[];
   readonly value: Value;
   readonly isDisabled?: boolean;
-  readonly look?: 'boxed';
+  readonly look?: 'boxed' | undefined;
   readonly onChange: (value: Value) => void;
 }
 

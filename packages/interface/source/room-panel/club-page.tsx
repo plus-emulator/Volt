@@ -26,7 +26,7 @@ const LookFields = (props: SettingsPageProps) => {
         isDisabled={!props.isClubMember}
         onChange={(hasHiddenWalls) => props.onChange({ hasHiddenWalls })}
       />
-      <ThicknessFields isTitleHidden draft={props.draft} isClubMember={props.isClubMember} onChange={props.onChange} />
+      <ThicknessFields draft={props.draft} isClubMember={props.isClubMember} onChange={props.onChange} />
     </div>
   );
 };

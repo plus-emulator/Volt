@@ -12,6 +12,7 @@ interface LookButtonProps {
   readonly children: SolidElement;
   readonly label?: string;
   readonly isDisabled?: boolean;
+  readonly isPressed?: boolean;
   readonly isMainAction?: boolean;
   readonly onPress: () => void;
 }

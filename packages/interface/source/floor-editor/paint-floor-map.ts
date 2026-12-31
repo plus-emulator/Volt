@@ -1,4 +1,4 @@
-import { colorFloorHeight } from './floor-colors.ts';
+import { colorFloorHeight, dullFloorHeight } from './floor-colors.ts';
 import { type FloorPlan, listAreaTiles, type Tile, type TileArea, writeTileKey } from '@volt/world';
 
 interface Ring {
@@ -17,30 +17,26 @@ export interface PaintedFloorMap {
 
 const TILE_PIXELS = 24;
 const GAP_PIXELS = 1;
-const FURNITURE_STRIPE_PIXELS = 5;
 const VOID_COLOR = '#1b2833';
 const INK_COLOR = '#16191c';
+const OCCUPIED_INK_COLOR = '#ffffff';
 const DOOR_RING: Ring = { color: '#ffd94a', pixels: 4 };
 const CURSOR_EDGE: Ring = { color: INK_COLOR, pixels: 6 };
 const CURSOR_RING: Ring = { color: '#ffffff', pixels: 3 };
 const MARK_COLOR = 'rgb(255 255 255 / 55%)';
-
-const colorHeight = (height: number | undefined): string =>
-  height === undefined ? VOID_COLOR : colorFloorHeight(height);
 
 const paintTile = (context: CanvasRenderingContext2D, { x, y }: Tile, map: PaintedFloorMap): void => {
   const height = map.plan.heightAt({ x, y });
   const side = TILE_PIXELS - GAP_PIXELS;
   const left = x * TILE_PIXELS;
   const top = y * TILE_PIXELS;
-  context.fillStyle = colorHeight(height);
+  const isOccupied = map.occupiedKeys.has(writeTileKey({ x, y }));
+  const colorHeight = isOccupied ? dullFloorHeight : colorFloorHeight;
+  context.fillStyle = height === undefined ? VOID_COLOR : colorHeight(height);
   context.fillRect(left, top, side, side);
   if (height === undefined) return;
-  context.fillStyle = INK_COLOR;
+  context.fillStyle = isOccupied ? OCCUPIED_INK_COLOR : INK_COLOR;
   context.fillText(String(height), left + side / 2, top + side / 2);
-  if (map.occupiedKeys.has(writeTileKey({ x, y }))) {
-    context.fillRect(left, top + side - FURNITURE_STRIPE_PIXELS, side, FURNITURE_STRIPE_PIXELS);
-  }
 };
 
 const ringTile = (context: CanvasRenderingContext2D, { x, y }: Tile, { color, pixels }: Ring): void => {

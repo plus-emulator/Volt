@@ -33,7 +33,7 @@ const EDITOR_RULES: WindowRules = {
 };
 
 export const FloorEditor = (props: FloorEditorProps) => {
-  loadPanelArt('floor-editor');
+  loadPanelArt('floor-editor', 'alert');
   const { brush, change, changeBrush, draft, occupiedKeys, paint, startOver } = untrack(() =>
     createFloorDraft(props.room, props.controls.ownership),
   );
@@ -61,7 +61,6 @@ export const FloorEditor = (props: FloorEditorProps) => {
             </div>
           </div>
           <EditorFooter
-            hasDoorOnFloor={draft().plan.heightAt(draft().entryTile) !== undefined}
             isPlanTextOpen={isPlanTextOpen()}
             onRevert={startOver}
             onTogglePlanText={() => setIsPlanTextOpen((isOpen) => !isOpen)}
