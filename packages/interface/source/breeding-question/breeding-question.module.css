@@ -37,6 +37,10 @@
     & > figcaption {
       display: grid;
       gap: 0.3125rem;
+
+      & > :first-child {
+        translate: 0.375rem;
+      }
     }
   }
 
