@@ -43,16 +43,17 @@
 
   .title {
     margin: 0;
-    padding-inline-start: 0.125rem;
+    padding: 0.1875rem 0 0 0.125rem;
     font-size: var(--font-size-title);
     overflow-wrap: anywhere;
   }
 
   .expiration {
     grid-column: 1 / -1;
+    box-sizing: border-box;
     min-block-size: 2.4375rem;
     margin: 0.3125rem 0 0;
-    padding-inline-start: 0.125rem;
+    padding: 0.125rem 0 0 0.125rem;
   }
 
   .fields {
