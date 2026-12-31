@@ -34,6 +34,7 @@ import type { HabbiconLoader } from './habbicon-loader.ts';
 import { keepText } from './keep-loaded.ts';
 import { loadText } from './load-text.ts';
 import { paintImage } from './paint-image.ts';
+import { paintPet } from './paint-pet.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
@@ -170,18 +171,16 @@ export class RoomArt {
 
   readonly loadPortrait = async ({ figure, kind }: Likeness): Promise<Portrait | undefined> => {
     if (kind === 'pet') {
-      const head = (await this.#loadPetOf(figure))?.portray(figure);
-      return head && { face: paintImage(head), shirtColor: PET_BACKDROP };
+      const face = await paintPet((await this.#loadPetOf(figure))?.portray(figure));
+      return face && { face, shirtColor: PET_BACKDROP };
     }
     const portrait = (await this.#loadPlainFigure(figure)).portray();
     return portrait && paintPortrait(portrait);
   };
 
   readonly loadFigureImage = async ({ figure, kind }: Likeness, direction?: number): Promise<ImageData | undefined> => {
-    const image =
-      kind === 'pet'
-        ? (await this.#loadPetOf(figure))?.drawFullFigure(figure, direction)
-        : (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
+    if (kind === 'pet') return paintPet((await this.#loadPetOf(figure))?.drawFullFigure(figure, direction));
+    const image = (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
     return image && paintImage(image);
   };
 

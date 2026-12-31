@@ -16,7 +16,6 @@ import {
 import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Frame, SpriteImage } from '../sprite.ts';
 import type { ArtBundle, SpriteAsset } from '../sprite-asset.ts';
-import { mergeImages } from './merge-images.ts';
 import { chooseCustomPart, type PetFigure, readPetFigure } from './pet-figure.ts';
 import { type ColorPalette, readColorPalettes, recolorPalette } from './recolor-palette.ts';
 
@@ -68,9 +67,6 @@ const readAnimationNumbers = (entries: unknown): AnimationNumbers =>
 const hasFrames = (animation: LayerAnimation | undefined): animation is LayerAnimation =>
   animation !== undefined && animation.frames.length > 0;
 
-const mergeLayers = (layers: readonly PosedLayer[]): SpriteImage | undefined =>
-  layers.length > 0 ? mergeImages(layers.map(({ image }) => image)) : undefined;
-
 export class PetArt {
   readonly #options: PetArtOptions;
   readonly #palettes = new Map<number, Uint32Array>();
@@ -86,14 +82,14 @@ export class PetArt {
     return asset && { ...asset, ...SHADOW };
   }
 
-  portray(figure: string, direction?: number): SpriteImage | undefined {
+  portray(figure: string, direction?: number): readonly SpriteImage[] {
     const layers = this.#poseStill(figure, direction);
     const headLayers = layers.filter(({ isHead }) => isHead);
-    return mergeLayers(headLayers.length > 0 ? headLayers : layers);
+    return (headLayers.length > 0 ? headLayers : layers).map(({ image }) => image);
   }
 
-  drawFullFigure(figure: string, direction?: number): SpriteImage | undefined {
-    return mergeLayers(this.#poseStill(figure, direction));
+  drawFullFigure(figure: string, direction?: number): readonly SpriteImage[] {
+    return this.#poseStill(figure, direction).map(({ image }) => image);
   }
 
   planPosture(queue: readonly number[], posture: string): readonly number[] {
