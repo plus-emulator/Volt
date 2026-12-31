@@ -24,14 +24,9 @@
     display: flex;
     grid-area: 1 / 2;
     flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    padding-block-start: 0.125rem;
-    text-align: center;
-
-    & strong {
-      font-size: 0.875rem;
-    }
+    gap: 0.5rem;
+    max-inline-size: 10.875rem;
+    padding: 0.125rem 0 0 0.125rem;
   }
 
   .cards {
@@ -153,7 +148,7 @@
 
   .crate {
     inset-block-start: 19.75rem;
-    inset-inline-end: 0.25rem;
+    inset-inline-end: -0.125rem;
   }
 
   @media (width < 40rem) {

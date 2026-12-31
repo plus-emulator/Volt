@@ -52,7 +52,8 @@
   .metals {
     flex: none;
     justify-content: center;
-    min-block-size: 2.5625rem;
+    min-block-size: 2.6875rem;
+    margin-block-start: 0.3125rem;
   }
 
   .trophies > footer {

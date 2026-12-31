@@ -18,11 +18,11 @@
   }
 
   .text {
-    margin: 0.875rem 0 -0.125rem;
-    padding-inline: 0.75rem;
-    font-size: var(--font-size-large);
+    margin: 0.875rem 0 -0.0625rem;
+    padding-inline: 0.75rem 0;
+    font-size: 0.875rem;
     font-weight: bold;
-    line-height: 1.25rem;
+    line-height: 1.1875rem;
   }
 
   .fields {
@@ -42,11 +42,11 @@
     }
 
     & > label > :first-child {
+      box-sizing: border-box;
       block-size: 0.9375rem;
-      padding-inline-start: 0.125rem;
+      padding: 0.125rem 0 0 0.125rem;
       font-size: var(--font-size-small);
       font-weight: normal;
-      line-height: 0.9375rem;
     }
 
     & select {
