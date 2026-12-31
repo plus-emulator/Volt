@@ -10,6 +10,7 @@ interface PickSectionProps {
   readonly form: WiredForm;
   readonly description: WiredDescription;
   readonly canChange: boolean;
+  readonly isPastingInto: boolean;
 }
 
 export const FIRST_PICKS = 100;
@@ -32,7 +33,7 @@ export const PickSection = (props: PickSectionProps) => {
     return (usedLists.find(({ list }) => list === props.form.pickList()) ?? usedLists[0])?.list;
   });
   createEffect(
-    activeList,
+    () => (props.isPastingInto ? undefined : activeList()),
     (list) => list && props.form.picking.pickFurniture((picked) => props.form.togglePick(list, picked)),
   );
   for (const { color, list, source } of PICK_LISTS) {

@@ -47,6 +47,7 @@ interface BoxFieldsProps {
   readonly form: WiredForm;
   readonly description: WiredDescription;
   readonly canChange: boolean;
+  readonly isPastingInto: boolean;
 }
 
 const BoxFields = (props: BoxFieldsProps) => (
@@ -55,7 +56,7 @@ const BoxFields = (props: BoxFieldsProps) => (
     <Show when={props.form.box.category === 'selector'}>
       <SelectorOptions form={props.form} />
     </Show>
-    <PickSection form={props.form} description={props.description} canChange={props.canChange} />
+    <PickSection {...props} />
     <Show when={props.form.box.category === 'action' && !props.description.isImmediate}>
       <DelaySection form={props.form} />
     </Show>
@@ -100,7 +101,7 @@ const WiredEditor = (props: WiredPanelProps) => {
           }
         />
         <Show when={form.revision()} keyed>
-          <BoxFields form={form} description={description} canChange={canChange()} />
+          <BoxFields form={form} description={description} canChange={canChange()} isPastingInto={isPastingInto()} />
         </Show>
         <WiredRefusalText reply={reply()} />
         <WiredFooter form={form} canChange={canChange()} onSave={save} onClose={wired.close} />
