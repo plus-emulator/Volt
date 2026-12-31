@@ -15,8 +15,14 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
+const readListedText = (texts: JsonObject, key: string): unknown => {
+  const text = texts[key];
+  if (typeof text === 'string' || key !== 'inventory.marketplace.trading_lock.info') return text;
+  return texts['shop.marketplace.trade.lock'];
+};
+
 const packListedTexts = (texts: JsonObject, keys: readonly string[]): string =>
-  keys.flatMap((key) => writeText([key, texts[key]])).join('\n');
+  keys.flatMap((key) => writeText([key, readListedText(texts, key)])).join('\n');
 
 export const packFirstRoomTexts = (texts: JsonObject): string => packListedTexts(texts, FIRST_ROOM_TEXT_KEYS);
 
@@ -25,7 +31,9 @@ export const packWindowTexts = (texts: JsonObject): string => packListedTexts(te
 export const packWiredTexts = (texts: JsonObject): string => packListedTexts(texts, WIRED_TEXT_KEYS);
 
 export const listMissingTexts = (texts: JsonObject): readonly string[] =>
-  [...FIRST_ROOM_TEXT_KEYS, ...WINDOW_TEXT_KEYS, ...WIRED_TEXT_KEYS].filter((key) => typeof texts[key] !== 'string');
+  [...FIRST_ROOM_TEXT_KEYS, ...WINDOW_TEXT_KEYS, ...WIRED_TEXT_KEYS].filter(
+    (key) => typeof readListedText(texts, key) !== 'string',
+  );
 
 export const packEffectTitles = (texts: JsonObject): string =>
   packTexts(texts, /^fx_\d+$/)
