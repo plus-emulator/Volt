@@ -53,7 +53,7 @@
       @media not (pointer: coarse) {
         min-inline-size: 0;
         inline-size: calc-size(max-content, round(up, size / 2 + 3.4375rem, 0.0625rem));
-        padding: 0.0625rem 0 0;
+        padding: 0.1875rem 0 0;
       }
     }
   }
@@ -127,7 +127,7 @@
 
     & > :nth-child(3) {
       margin-inline-start: -0.375rem;
-      padding-inline: 0.1875rem;
+      padding-inline: 0.25rem 0.125rem;
 
       @media not (pointer: coarse) {
         min-block-size: 0;
@@ -154,6 +154,8 @@
         block-size: 0.75rem;
         background: var(--icon-clear-search) no-repeat;
         translate: 0.4375rem 0.125rem;
+        opacity: 1;
+        pointer-events: auto;
         appearance: none;
       }
     }

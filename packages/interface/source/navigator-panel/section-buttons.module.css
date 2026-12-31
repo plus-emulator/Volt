@@ -16,7 +16,7 @@
     place-items: center;
     inline-size: 1rem;
     padding: 0 0 0 0.3125rem;
-    block-size: max(1.8125rem, var(--size-control));
+    block-size: max(1.875rem, var(--size-control));
     color: var(--color-heading);
 
     @media (pointer: coarse) {
