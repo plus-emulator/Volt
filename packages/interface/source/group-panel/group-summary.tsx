@@ -1,3 +1,4 @@
+import type { MemberFilter } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -10,7 +11,7 @@ import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends GroupPanelProps {
   readonly onOpenManagement: () => void;
-  readonly onOpenMembers: () => void;
+  readonly onOpenMembers: (filter: MemberFilter) => void;
   readonly onOpenInvitation: () => void;
 }
 
@@ -40,15 +41,17 @@ export const GroupSummary = (props: GroupSummaryProps) => {
               </PushButton>
             </span>
           </Show>
-          <Show when={props.details.canInvite}>
-            <PushButton onPress={() => props.onOpenInvitation()}>{word('groups.invite_friends.title')}</PushButton>
-          </Show>
-          <JoinButton
-            details={props.details}
-            word={word}
-            onJoin={props.controls.commands.join}
-            locateImage={props.controls.locateImage}
-          />
+          <span class={styles['second']}>
+            <Show when={props.details.canInvite}>
+              <PushButton onPress={() => props.onOpenInvitation()}>{word('groups.invite_friends.title')}</PushButton>
+            </Show>
+            <JoinButton
+              details={props.details}
+              word={word}
+              onJoin={props.controls.commands.join}
+              locateImage={props.controls.locateImage}
+            />
+          </span>
         </div>
         <GroupOverview {...props} word={word} />
       </div>

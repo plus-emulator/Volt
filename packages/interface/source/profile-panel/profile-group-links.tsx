@@ -20,7 +20,6 @@ const GROUP_FURNITURE_LINK = 'catalog/open/guild_custom_furni';
 export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
   const { commands, forums } = props.controls;
   const readText = useWindowTexts();
-  const openGroup = (): void => commands.open(props.details.id);
   return (
     <div class={styles['links']}>
       <div class={styles['counts']}>
@@ -33,7 +32,7 @@ export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
           </LinkButton>
         </Show>
         <Show when={props.details.role === 'owner'}>
-          <LinkButton onPress={openGroup}>{readText('group.manage')}</LinkButton>
+          <LinkButton onPress={() => commands.openManagement(props.details.id)}>{readText('group.manage')}</LinkButton>
           <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
             {(depart) => <LinkButton onPress={depart}>{readText('group.delete')}</LinkButton>}
           </GroupDeparture>
@@ -47,7 +46,9 @@ export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
         </Show>
         <LinkButton onPress={() => props.links.follow(GROUP_FURNITURE_LINK)}>{readText('group.buyfurni')}</LinkButton>
         <Show when={props.details.canInvite}>
-          <LinkButton onPress={openGroup}>{readText('groups.invite_friends.title')}</LinkButton>
+          <LinkButton onPress={() => commands.openInvitation(props.details.id)}>
+            {readText('groups.invite_friends.title')}
+          </LinkButton>
         </Show>
         <Show when={props.details.hasForum}>
           <LinkButton onPress={() => forums.commands.open(props.details.id)}>{readText('group.showforum')}</LinkButton>

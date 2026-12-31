@@ -1,9 +1,10 @@
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { createOpenParts } from './create-open-parts.ts';
 import { FoundedWindow } from './founded-window.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
@@ -16,42 +17,39 @@ const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margi
 
 export const GroupPanel = (props: GroupPanelProps) => {
   loadPanelArt('groups', 'group-page', 'people', 'alert');
-  const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
   const isFounded = followSource(props.controls.openGroup, (openGroup) => openGroup.isFounded);
-  const [isShowingMembers, setIsShowingMembers] = createSignal<boolean>(
-    (previous) => wantedMembers() !== undefined || (previous ?? false),
-  );
-  const [isInviting, setIsInviting] = createSignal(false);
-  const [isManaging, setIsManaging] = createSignal(false);
+  const { closePart, isOpen, openMembers, openPart } = createOpenParts(props);
   const word = useWindowTexts();
   return (
     <>
-      <Panel title={word('group.window.title')} rules={SUMMARY_RULES} onClose={props.controls.openGroup.close}>
-        <div class={styles['group']}>
-          <GroupSummary
-            onOpenManagement={() => setIsManaging(true)}
-            onOpenMembers={() => setIsShowingMembers(true)}
-            onOpenInvitation={() => setIsInviting(true)}
-            {...props}
-          />
-        </div>
-      </Panel>
+      <Show when={isOpen('summary')}>
+        <Panel title={word('group.window.title')} rules={SUMMARY_RULES} onClose={() => closePart('summary')}>
+          <div class={styles['group']}>
+            <GroupSummary
+              onOpenManagement={() => openPart('management')}
+              onOpenMembers={openMembers}
+              onOpenInvitation={() => openPart('invitation')}
+              {...props}
+            />
+          </div>
+        </Panel>
+      </Show>
       <Show when={isFounded()}>
         <FoundedWindow controls={props.controls} word={word} />
       </Show>
-      <Show when={isManaging() && props.details.role === 'owner'}>
+      <Show when={isOpen('management') && props.details.role === 'owner'}>
         <ManageWindow
           word={word}
-          onOpenMembers={() => setIsShowingMembers(true)}
-          onClose={() => setIsManaging(false)}
+          onOpenMembers={() => openMembers('everyone')}
+          onClose={() => closePart('management')}
           {...props}
         />
       </Show>
-      <Show when={isShowingMembers()}>
-        <MemberBrowser word={word} onClose={() => setIsShowingMembers(false)} {...props} />
+      <Show when={isOpen('members')}>
+        <MemberBrowser word={word} onClose={() => closePart('members')} {...props} />
       </Show>
-      <Show when={isInviting() && props.details.canInvite}>
-        <FriendInviter word={word} onClose={() => setIsInviting(false)} {...props} />
+      <Show when={isOpen('invitation') && props.details.canInvite}>
+        <FriendInviter word={word} onClose={() => closePart('invitation')} {...props} />
       </Show>
     </>
   );

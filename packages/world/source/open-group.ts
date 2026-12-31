@@ -5,7 +5,7 @@ import type {
   MemberPage,
   MemberRemoval,
   MemberSearch,
-  WantedMembers,
+  WantedGroupPart,
 } from './group.ts';
 import { Subscribable } from './subscribable.ts';
 
@@ -15,7 +15,7 @@ export class OpenGroup extends Subscribable {
   #memberPage: MemberPage | undefined;
   #memberSearch: MemberSearch | undefined;
   #removal: MemberRemoval | undefined;
-  #wantedMembers: WantedMembers | undefined;
+  #wantedPart: WantedGroupPart | undefined;
   #foundedId: number | undefined;
   readonly #invitationProgress = new Map<number, InvitationProgress>();
   #clubNeed: 'join' | 'manage' | undefined;
@@ -36,8 +36,8 @@ export class OpenGroup extends Subscribable {
     return this.#memberSearch;
   }
 
-  get wantedMembers(): WantedMembers | undefined {
-    return this.#wantedMembers?.groupId === this.#details?.id ? this.#wantedMembers : undefined;
+  get wantedPart(): WantedGroupPart | undefined {
+    return this.#wantedPart?.groupId === this.#details?.id ? this.#wantedPart : undefined;
   }
 
   get isFounded(): boolean {
@@ -70,6 +70,10 @@ export class OpenGroup extends Subscribable {
     this.announce();
   }
 
+  refuseJoining(): void {
+    if (this.#details) this.open({ ...this.#details });
+  }
+
   markFounded(groupId: number): void {
     this.#foundedId = groupId;
     this.announce();
@@ -80,8 +84,8 @@ export class OpenGroup extends Subscribable {
     this.announce();
   };
 
-  wantMembers(wanted: WantedMembers): void {
-    this.#wantedMembers = wanted;
+  wantPart(wanted: WantedGroupPart): void {
+    this.#wantedPart = wanted;
     this.announce();
   }
 
@@ -126,7 +130,7 @@ export class OpenGroup extends Subscribable {
     this.#management = undefined;
     this.#memberPage = undefined;
     this.#memberSearch = undefined;
-    this.#wantedMembers = undefined;
+    this.#wantedPart = undefined;
     this.#foundedId = undefined;
     this.forgetRemoval();
   };

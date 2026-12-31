@@ -81,6 +81,10 @@ export interface WantedMembers {
   readonly filter: MemberFilter;
 }
 
+export type WantedGroupPart =
+  | { readonly groupId: number; readonly part: 'summary' | 'management' | 'invitation' }
+  | (WantedMembers & { readonly part: 'members' });
+
 export interface MemberSearch {
   readonly groupId: number;
   readonly filter: MemberFilter;

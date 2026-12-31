@@ -1,6 +1,7 @@
 import type { GroupDetails, GroupRole, Player } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
+import { createJoining } from '../group-panel/create-joining.ts';
 import { GroupDeparture } from '../group-panel/group-departure.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -20,7 +21,7 @@ const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; r
 
 export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
   const readText = useWindowTexts();
-  const join = (): void => props.controls.commands.join(props.details.id);
+  const { isAsked, join } = createJoining(props, props.controls.commands.join);
   const canLeave = () => props.details.role === 'member' || props.details.role === 'administrator';
   const isStranger = () => props.details.role === 'none';
   return (
@@ -42,7 +43,7 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
         </Match>
         <Match when={props.details.role === 'requested'}>{readText('group.membershippending')}</Match>
         <Match when={isStranger() && props.details.access === 'open'}>
-          <LookButton look="thick" onPress={join}>
+          <LookButton look="thick" isDisabled={isAsked()} onPress={join}>
             {readText('group.join')}
           </LookButton>
         </Match>

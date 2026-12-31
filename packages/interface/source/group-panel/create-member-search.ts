@@ -10,15 +10,11 @@ import type { TextReader } from '../window-texts.tsx';
 export const createMemberSearch = (props: GroupPanelProps, word: TextReader) => {
   const groupId = createMemo(() => props.details.id);
   const filters = createMemo(() => listMemberFilters(props.details.role, word));
-  const wantedMembers = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedMembers);
+  const wantedPart = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedPart);
   const [filter, setFilter] = createSignal<MemberFilter>((previous) => {
-    const wanted = wantedMembers()?.filter;
-    return untrack(
-      () =>
-        filters().find(({ value }) => value === wanted)?.value ??
-        previous ??
-        (props.details.requestCount > 0 ? 'requested' : 'everyone'),
-    );
+    const wanted = wantedPart();
+    if (wanted?.part !== 'members') return previous ?? 'everyone';
+    return untrack(() => filters().find(({ value }) => value === wanted.filter)?.value ?? 'everyone');
   });
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);

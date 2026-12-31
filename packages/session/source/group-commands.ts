@@ -24,6 +24,7 @@ import {
   type GroupSearch,
   type NewGroup,
   type OpenGroup,
+  type WantedGroupPart,
   type WantedMembers,
 } from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
@@ -70,12 +71,19 @@ export class GroupCommands {
   }
 
   readonly open = (groupId: number): void => {
-    this.#send(encodeRequestGroup({ groupId, isOpening: true }));
+    this.#openPart({ groupId, part: 'summary' });
   };
 
   readonly openMembers = (wanted: WantedMembers): void => {
-    this.#openGroup.wantMembers({ ...wanted });
-    this.open(wanted.groupId);
+    this.#openPart({ ...wanted, part: 'members' });
+  };
+
+  readonly openManagement = (groupId: number): void => {
+    this.#openPart({ groupId, part: 'management' });
+  };
+
+  readonly openInvitation = (groupId: number): void => {
+    this.#openPart({ groupId, part: 'invitation' });
   };
 
   readonly describe = (groupId: number): void => {
@@ -153,6 +161,11 @@ export class GroupCommands {
   follow(kind: IncomingPacket['kind']): void {
     if (GROUP_CHANGES.has(kind)) this.#refreshGroup();
     if (LIST_CHANGES.has(kind) && this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
+  }
+
+  #openPart(wanted: WantedGroupPart): void {
+    this.#openGroup.wantPart(wanted);
+    this.#send(encodeRequestGroup({ groupId: wanted.groupId, isOpening: true }));
   }
 
   #refreshGroup(): void {

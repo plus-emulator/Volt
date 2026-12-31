@@ -1,3 +1,4 @@
+import type { MemberFilter } from '@volt/world';
 import { Show } from 'solid-js';
 import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
@@ -8,7 +9,7 @@ import type { TextReader } from '../window-texts.tsx';
 
 interface GroupOverviewProps extends GroupPanelProps {
   readonly word: TextReader;
-  readonly onOpenMembers: () => void;
+  readonly onOpenMembers: (filter: MemberFilter) => void;
 }
 
 export const GroupOverview = (props: GroupOverviewProps) => (
@@ -19,7 +20,7 @@ export const GroupOverview = (props: GroupOverviewProps) => (
         title={props.word('groups.detail.members')}
         note={props.word('groups.members', { count: props.details.memberCount })}
         isDisabled={false}
-        onOpen={() => props.onOpenMembers()}
+        onOpen={() => props.onOpenMembers('everyone')}
       />
       <GroupCard
         icon="group-list-forums"
@@ -30,7 +31,7 @@ export const GroupOverview = (props: GroupOverviewProps) => (
       />
     </div>
     <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>
-      <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers()}>
+      <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers('requested')}>
         {props.word('groups.detail.pending', { count: props.details.requestCount })}
       </button>
     </Show>
