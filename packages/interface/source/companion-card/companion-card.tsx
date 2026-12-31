@@ -9,6 +9,7 @@ import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotFacts } from './bot-facts.tsx';
 import { CompanionButtons } from './companion-buttons.tsx';
 import { CompanionMenu } from './companion-menu.tsx';
+import styles from './companion-card.module.css';
 import type { CompanionTask } from './companion-task.ts';
 import { CompanionTasks } from './companion-tasks.tsx';
 import { PetFacts } from './pet-facts.tsx';
@@ -19,12 +20,12 @@ interface CompanionCardProps {
 }
 
 const CompanionFacts = (props: CompanionCardProps) => {
-  const { badges, companions } = props.controls;
+  const { announcements, badges, companions } = props.controls;
   const petNames = createMemo(() => companions.loadPetNames());
   return (
     <Show
       when={props.target.kind === 'pet'}
-      fallback={<BotFacts bot={props.target} locateBadge={badges.locateBadge} />}
+      fallback={<BotFacts bot={props.target} announcements={announcements} locateBadge={badges.locateBadge} />}
     >
       <PetFacts pet={props.target} breed={petNames().nameFigure(props.target.figure)} controls={companions} />
     </Show>
@@ -46,7 +47,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
       <SelectionCard
         label={`Selected ${kind()}`}
         isCentred={isPet()}
-        title={props.target.name}
+        title={isPet() ? props.target.name : <span class={styles['name']}>{props.target.name}</span>}
         onClose={selection.deselect}
         commands={
           <CompanionButtons

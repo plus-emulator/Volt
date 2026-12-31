@@ -1,8 +1,17 @@
 @layer components {
+  .name {
+    display: block;
+    translate: 0.125rem 0.0625rem;
+  }
+
   .looks {
     display: flex;
     gap: 2.0625rem;
-    padding-block-end: 0.1875rem;
+    padding-block-end: 0.125rem;
+
+    & + p {
+      padding-block-start: 0.25rem;
+    }
   }
 
   .portrait {
@@ -29,16 +38,22 @@
     object-fit: none;
     inline-size: 2.625rem;
     block-size: 2.625rem;
-    margin-block-start: 1.3125rem;
+    margin-block-start: 1.375rem;
   }
 
   .words {
     display: grid;
     gap: 0.1875rem;
+    padding: 0.0625rem 0 0 0.125rem;
+    border: 0;
 
     & > p {
       margin: 0;
       overflow-wrap: anywhere;
+
+      &:first-child {
+        min-block-size: 1.9375rem;
+      }
     }
   }
 }
