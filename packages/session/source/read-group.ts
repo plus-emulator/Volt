@@ -72,6 +72,8 @@ export const readMemberPage = (packet: GroupMembersListedPacket): MemberPage => 
   members: packet.members.map((member) => ({ ...member, role: MEMBER_ROLES[member.role] ?? 'none' })),
 });
 
+const SUCCEEDED = 0;
+
 export const readGroupPage = ({
   groupCount,
   groups,
@@ -79,11 +81,13 @@ export const readGroupPage = ({
   pageNumber,
   pageSize,
   query,
+  result,
 }: GroupList): GroupPage => ({
   list: GROUP_LISTS[listNumber] ?? 'joined',
   query,
   pageNumber,
   groupCount,
   pageCount: Math.ceil(groupCount / pageSize),
+  refusal: result === SUCCEEDED ? undefined : result,
   groups: groups.map((group) => ({ ...group, role: LISTED_ROLES[group.role] ?? 'none' })),
 });

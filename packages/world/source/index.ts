@@ -109,15 +109,8 @@ export { findFurniturePermissions, type FurniturePermissions } from './furniture
 export { type FurnitureSource, findFurnitureSource } from './furniture-source.ts';
 export * from './furniture-contents.ts';
 export * from './group.ts';
-export {
-  type BadgeKit,
-  type BadgePart,
-  type BadgePiece,
-  type GroupColor,
-  MOST_BADGE_PIECES,
-  writeBadgeCode,
-  writePieceCode,
-} from './group-badge.ts';
+export * from './group-badge.ts';
+export { GroupInvitations, type QuietPlace } from './group-invitations.ts';
 export { Groups, type OwnGroup } from './groups.ts';
 export * from './guards.ts';
 export * from './forum.ts';

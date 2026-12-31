@@ -1,5 +1,6 @@
 import type { Mannequin, Player } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import type { ContentsControls } from '../contents-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
@@ -9,8 +10,6 @@ export interface WearChecks {
   readonly canWear: () => boolean;
   readonly isClubLocked: () => boolean;
 }
-
-const CLUB_CENTER_LINK = 'habboUI/open/hccenter';
 
 const followWearChecks = (
   player: Player,

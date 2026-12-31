@@ -134,6 +134,15 @@ export interface GroupPage extends Omit<GroupSearch, 'order'> {
   readonly groups: readonly ListedGroup[];
   readonly groupCount: number;
   readonly pageCount: number;
+  readonly refusal: number | undefined;
+}
+
+export interface RoomGroupInvitation {
+  readonly id: number;
+  readonly roomId: number;
+  readonly groupName: string;
+  readonly description: string;
+  readonly badge: string;
 }
 
 export type GroupInvitationPolicy = 'friends' | 'relationships' | 'nobody';
@@ -141,6 +150,6 @@ export type GroupInvitationPolicy = 'friends' | 'relationships' | 'nobody';
 export type InvitationProgress = 'sending' | 'sent';
 
 export type GroupNews =
-  | { readonly kind: 'invited' | 'invitationSent' }
+  | { readonly kind: 'invited' | 'invitationSent' | 'allDeclined' | 'clubNeeded' }
   | { readonly kind: 'membershipRequested'; readonly playerName: string }
   | { readonly kind: 'answerRefused' | 'invitationRefused'; readonly reason: number };

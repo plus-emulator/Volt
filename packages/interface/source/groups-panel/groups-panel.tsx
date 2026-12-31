@@ -1,21 +1,18 @@
-import type { GroupListName, GroupSearch } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
-import { followSearch } from '../follow-search.ts';
-import { followSource } from '../follow-source.ts';
-import type { GroupControls } from '../group-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { createGroupSearch } from './create-group-search.ts';
 import { GroupListHeader } from './group-list-header.tsx';
 import { readListWords } from './group-lists.ts';
+import { FoundingButton, type FoundingControls } from './founding-button.tsx';
 import { GroupNavigation } from './group-navigation.tsx';
 import { GroupResults } from './group-results.tsx';
 import styles from './groups-panel.module.css';
 import { InvitationSettings } from './invitation-settings.tsx';
 
-interface GroupsPanelProps {
-  readonly controls: GroupControls;
+interface GroupsPanelProps extends FoundingControls {
   readonly onEnterRoom: (roomId: number) => void;
   readonly onClose: () => void;
 }
@@ -24,22 +21,12 @@ const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: 
 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
-  const { commands, groups } = props.controls;
+  const { groups } = props.controls;
   const word = useWindowTexts();
-  const [list, setList] = createSignal<GroupListName>(groups.invitationCount > 0 ? 'invitations' : 'joined');
-  const [query, setQuery] = createSignal('');
+  const groupSearch = createGroupSearch(props.controls);
   const [isSetting, setIsSetting] = createSignal(false);
-  const page = followSource(groups, (source) => source.page);
-  const shownPage = () => (page()?.list === list() ? page() : undefined);
-  const listWords = () => readListWords(word, list());
-  const describeSearch = (pageNumber: number): GroupSearch => ({
-    list: list(),
-    query: query(),
-    order: 'name',
-    pageNumber,
-  });
+  const listWords = () => readListWords(word, groupSearch.list());
 
-  followSearch(() => describeSearch(0), commands.search);
   onCleanup(groups.closePage);
 
   return (
@@ -52,15 +39,22 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
             settingsTitle={word('groups.settings.title')}
             onOpenSettings={() => setIsSetting(true)}
           />
-          <GroupNavigation chosen={list()} controls={props.controls} word={word} onChoose={setList} />
-          <GroupResults
-            list={list()}
-            page={shownPage()}
+          <GroupNavigation
+            chosen={groupSearch.list()}
             controls={props.controls}
             word={word}
-            onSearch={setQuery}
+            onChoose={groupSearch.chooseList}
+          >
+            <FoundingButton {...props} word={word} />
+          </GroupNavigation>
+          <GroupResults
+            list={groupSearch.list()}
+            page={groupSearch.page()}
+            controls={props.controls}
+            word={word}
+            onSearch={groupSearch.search}
             onEnterRoom={props.onEnterRoom}
-            onTurn={(pageNumber) => commands.search(describeSearch(pageNumber))}
+            onTurn={groupSearch.turn}
           />
         </div>
       </Panel>

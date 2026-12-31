@@ -15,7 +15,7 @@ import {
   encodeRequestGroupInvitationPolicy,
   encodeRequestGroupMembers,
 } from '@volt/protocol/panel-packets.ts';
-import type { GroupInvitationPolicy, MemberSearch, OpenGroup } from '@volt/world';
+import type { GroupInvitationPolicy, GroupInvitations, MemberSearch, OpenGroup } from '@volt/world';
 import { GROUP_INVITATION_POLICIES, MEMBER_FILTERS } from './group-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -31,11 +31,18 @@ const MEMBER_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
   'groupInvitationSent',
 ]);
 
+interface MemberWorld {
+  readonly groupInvitations: GroupInvitations;
+  readonly openGroup: OpenGroup;
+}
+
 export class MemberCommands {
+  readonly #invitations: GroupInvitations;
   readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
 
-  constructor(openGroup: OpenGroup, send: PacketSender) {
+  constructor({ groupInvitations, openGroup }: MemberWorld, send: PacketSender) {
+    this.#invitations = groupInvitations;
     this.#openGroup = openGroup;
     this.#send = send;
   }
@@ -83,18 +90,22 @@ export class MemberCommands {
   };
 
   readonly answerInvitation = (invitationId: number, isAccepted: boolean): void => {
+    this.#invitations.followAnswer(invitationId);
     this.#send(encodeAnswerGroupInvitation({ invitationId, answer: isAccepted ? ACCEPT : DECLINE }));
   };
 
   readonly declineAllInvitations = (): void => {
+    this.#invitations.startDecliningAll();
     this.#send(encodeDeclineGroupInvitations());
   };
 
   readonly requestInvitationPolicy = (): void => {
+    this.#invitations.awaitPolicy();
     this.#send(encodeRequestGroupInvitationPolicy());
   };
 
   readonly changeInvitationPolicy = (policy: GroupInvitationPolicy): void => {
+    this.#invitations.awaitPolicy();
     this.#send(encodeChangeGroupInvitationPolicy({ policy: GROUP_INVITATION_POLICIES.indexOf(policy) }));
   };
 

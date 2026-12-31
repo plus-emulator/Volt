@@ -1,5 +1,6 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
 import { type Accessor, lazy } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
@@ -47,6 +48,7 @@ import { RoomPanels } from './room-panels.tsx';
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
 interface HotelPanelsProps {
+  readonly announcements: AnnouncementControls;
   readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
   readonly building: BuildingControls;

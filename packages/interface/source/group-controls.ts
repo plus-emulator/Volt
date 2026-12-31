@@ -1,6 +1,7 @@
 import type {
   BadgeKit,
   GroupInvitationPolicy,
+  GroupInvitations,
   GroupManagement,
   Groups,
   GroupSearch,
@@ -47,6 +48,7 @@ interface MemberCommands {
 export interface GroupControls {
   readonly groups: Groups;
   readonly openGroup: OpenGroup;
+  readonly invitations: GroupInvitations;
   readonly commands: GroupCommands;
   readonly members: MemberCommands;
   readonly forums: ForumControls;

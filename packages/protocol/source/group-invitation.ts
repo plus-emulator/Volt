@@ -1,4 +1,4 @@
-import { readGroupSummary } from './group-summary.ts';
+import { type GroupSummary, readGroupSummary } from './group-summary.ts';
 import type { PacketReader } from './packet-reader.ts';
 
 const ADDED = 0;
@@ -12,9 +12,15 @@ export interface GroupInvitationAnswer {
   readonly invitationCount: number | undefined;
 }
 
+interface NewGroupInvitation {
+  readonly roomId: number;
+  readonly group: GroupSummary;
+}
+
 export interface GroupInvitationChange {
+  readonly invitationId: number;
   readonly invitationCount: number;
-  readonly newGroupName: string | undefined;
+  readonly added: NewGroupInvitation | undefined;
 }
 
 export const readGroupInvitationAnswer = (reader: PacketReader): GroupInvitationAnswer => ({
@@ -26,17 +32,11 @@ export const readGroupInvitationAnswer = (reader: PacketReader): GroupInvitation
   invitationCount: reader.readBoolean() ? reader.readInteger() : undefined,
 });
 
-const readInvitingGroupName = (reader: PacketReader): string => {
-  reader.readInteger();
-  return readGroupSummary(reader).name;
-};
-
 export const readGroupInvitationChange = (reader: PacketReader): GroupInvitationChange => {
   const isAdded = reader.readInteger() === ADDED;
+  const invitationId = reader.readInteger();
   reader.readInteger();
-  reader.readInteger();
-  return {
-    invitationCount: reader.readInteger(),
-    newGroupName: isAdded ? readInvitingGroupName(reader) : undefined,
-  };
+  const invitationCount = reader.readInteger();
+  const added = isAdded ? { roomId: reader.readInteger(), group: readGroupSummary(reader) } : undefined;
+  return { invitationId, invitationCount, added };
 };

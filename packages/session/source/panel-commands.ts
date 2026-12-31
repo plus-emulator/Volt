@@ -78,7 +78,7 @@ const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
   forums: new ForumCommands(world, send),
   groups: new GroupCommands(world, send),
   market: new MarketplaceCommands(world.marketplace, send),
-  members: new MemberCommands(world.openGroup, send),
+  members: new MemberCommands(world, send),
   recycler: new RecyclerCommands(send),
   roomEvents: new RoomEventCommands(send),
   safety: new SafetyCommands(world, send),

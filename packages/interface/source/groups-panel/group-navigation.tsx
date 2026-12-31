@@ -1,5 +1,5 @@
 import type { GroupListName } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { type Element as SolidElement, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
@@ -13,6 +13,7 @@ interface GroupNavigationProps {
   readonly controls: GroupControls;
   readonly word: TextReader;
   readonly onChoose: (list: GroupListName) => void;
+  readonly children: SolidElement;
 }
 
 const SECTIONS = [
@@ -47,14 +48,7 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
           </section>
         )}
       </For>
-      <button
-        class={[etchedStyles['box'], styles['choice']]}
-        type="button"
-        onClick={() => props.controls.commands.prepareFounding()}
-      >
-        <ArtIcon name="group-list-founding" title="" />
-        <span class={styles['label']}>{props.word('groups.create')}</span>
-      </button>
+      {props.children}
     </nav>
   );
 };

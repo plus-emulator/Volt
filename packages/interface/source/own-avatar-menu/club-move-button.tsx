@@ -1,5 +1,6 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -11,8 +12,6 @@ interface ClubMoveButtonProps {
   readonly children: SolidElement;
 }
 
-const CLUB_LINK = 'habboUI/open/hccenter';
-
 export const ClubMoveButton = (props: ClubMoveButtonProps) => {
   const { announcements, player } = props.people;
   const isClubMember = followSource(player, (source) => source.isClubMember);
@@ -20,7 +19,7 @@ export const ClubMoveButton = (props: ClubMoveButtonProps) => {
     <Show
       when={isClubMember()}
       fallback={
-        <PushButton onPress={() => announcements.links.follow(CLUB_LINK)}>
+        <PushButton onPress={() => announcements.links.follow(CLUB_CENTER_LINK)}>
           <span data-locked>{props.children}</span>
           <ClubMark />
         </PushButton>

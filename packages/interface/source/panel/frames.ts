@@ -10,6 +10,7 @@ const FRAME_SHAPES = {
   gray: 'default',
   teal: 'default',
   plum: 'default',
+  'deep-blue': 'default',
   orange: 'default',
   red: 'default',
   brick: 'default',

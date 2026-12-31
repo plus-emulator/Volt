@@ -1,5 +1,6 @@
 import type { ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { TextReader } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
@@ -15,6 +16,9 @@ interface GroupRowActionsProps {
 
 export const GroupRowActions = (props: GroupRowActionsProps) => {
   const isInvitation = () => props.group.invitationId > 0;
+  const isAnswered = followSource(props.controls.invitations, ({ isAnswered: isDone }) =>
+    isDone(props.group.invitationId),
+  );
   const answer = (isAccepted: boolean): void =>
     props.controls.members.answerInvitation(props.group.invitationId, isAccepted);
   return (
@@ -31,8 +35,12 @@ export const GroupRowActions = (props: GroupRowActionsProps) => {
       }
     >
       <span class={styles['answers']}>
-        <PushButton onPress={() => answer(true)}>{props.word('groups.invitation.accept')}</PushButton>
-        <PushButton onPress={() => answer(false)}>{props.word('groups.invitation.reject')}</PushButton>
+        <PushButton isDisabled={isAnswered()} onPress={() => answer(true)}>
+          {props.word('groups.invitation.accept')}
+        </PushButton>
+        <PushButton isDisabled={isAnswered()} onPress={() => answer(false)}>
+          {props.word('groups.invitation.reject')}
+        </PushButton>
       </span>
     </Show>
   );

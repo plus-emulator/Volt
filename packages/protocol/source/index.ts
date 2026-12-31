@@ -5,6 +5,7 @@ export type { ChatRecord } from './chat-record.ts';
 export type { Friend } from './friend.ts';
 export type { FurnitureState } from './furniture-state.ts';
 export type { GroupMember } from './group-member.ts';
+export type { GroupInvitationAnswer, GroupInvitationChange } from './group-invitation.ts';
 export type { GroupList } from './group-list.ts';
 export type * from './generated/incoming-packets.ts';
 export * from './generated/outgoing-packets.ts';

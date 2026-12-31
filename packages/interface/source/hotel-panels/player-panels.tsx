@@ -1,6 +1,7 @@
 import { lazy } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
@@ -27,6 +28,7 @@ const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.t
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 
 interface PlayerPanelsProps extends OpenEffectsProps {
+  readonly announcements: AnnouncementControls;
   readonly avatar: AvatarControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
@@ -45,6 +47,8 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenPanel opening={props.openPanels.get('groups')}>
       <GroupsPanel
         controls={props.groups}
+        announcements={props.announcements}
+        player={props.player}
         onEnterRoom={props.navigation.enterRoom}
         onClose={() => props.onToggle('groups')}
       />

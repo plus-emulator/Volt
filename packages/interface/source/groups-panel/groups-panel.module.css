@@ -120,19 +120,24 @@
     }
   }
 
-  .rows {
+  .box {
     --box-fill: var(--groups-list);
 
     position: absolute;
     inset-block-start: 2.375rem;
     inset-inline: 0;
+    box-sizing: border-box;
+    block-size: 26.1875rem;
+    padding: 0.4375rem;
+  }
+
+  .rows {
     display: grid;
     align-content: start;
     gap: 0.4375rem;
-    box-sizing: border-box;
-    block-size: 26.1875rem;
+    block-size: 100%;
     margin: 0;
-    padding: 0.4375rem;
+    padding: 0;
     overflow: hidden auto;
     list-style: none;
   }
@@ -141,7 +146,7 @@
     --box-fill: var(--groups-row);
 
     position: relative;
-    min-inline-size: 29.625rem;
+    inline-size: round(down, 100%, 0.125rem);
     block-size: 7.6875rem;
 
     &::after {
@@ -385,20 +390,19 @@
 
     .search,
     .rejectAll,
-    .rows,
+    .box,
     .status,
     .paging {
       position: relative;
       inset: auto;
     }
 
-    .rows {
+    .box {
       block-size: auto;
       min-block-size: 8rem;
     }
 
     .row {
-      min-inline-size: 0;
       overflow: hidden;
     }
 
@@ -450,7 +454,7 @@
   }
 
   @media (pointer: coarse) and (width >= 44rem) {
-    .rows {
+    .box {
       inset-block-start: 3.3125rem;
       block-size: 24.625rem;
     }

@@ -1,4 +1,4 @@
-import type { GroupRole, ListedGroup } from '@volt/world';
+import type { GroupListName, GroupRole, ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import etchedStyles from '../etched-box/etched-box.module.css';
@@ -10,6 +10,7 @@ import { GroupRowActions } from './group-row-actions.tsx';
 import styles from './groups-panel.module.css';
 
 interface GroupRowProps {
+  readonly list: GroupListName;
   readonly group: ListedGroup;
   readonly controls: GroupControls;
   readonly word: TextReader;
@@ -23,19 +24,38 @@ const ROLE_KEYS: Readonly<Partial<Record<GroupRole, WindowTextKey>>> = {
   owner: 'groups.role.3',
 };
 
+const describeInviter = (word: TextReader, { inviterId, inviterName }: ListedGroup): string => {
+  if (inviterId === 0) return word('groups.invitation.by_wired');
+  return inviterName
+    ? word('groups.invitation.by_user', { name: inviterName })
+    : word('groups.invitation.by_user_unavailable');
+};
+
+const Byline = (props: Pick<GroupRowProps, 'group' | 'list' | 'word'>) => (
+  <Show
+    when={props.group.invitationId > 0}
+    fallback={
+      <Show when={props.list === 'newest' && props.group.creationDate}>
+        {(date) => <span class={styles['byline']}>{props.word('groups.created', { date: date() })}</span>}
+      </Show>
+    }
+  >
+    <span
+      class={styles['byline']}
+      title={
+        props.group.inviterName
+          ? props.word('groups.invitation.by_user.tooltip', { name: props.group.inviterName })
+          : undefined
+      }
+    >
+      {describeInviter(props.word, props.group)}
+    </span>
+  </Show>
+);
+
 export const GroupRow = (props: GroupRowProps) => {
   const isInvitation = () => props.group.invitationId > 0;
   const role = (): GroupRole => (isInvitation() ? 'invited' : props.group.role);
-  const describeInviter = (): string => {
-    if (props.group.inviterId === 0) return props.word('groups.invitation.by_wired');
-    return props.group.inviterName
-      ? props.word('groups.invitation.by_user', { name: props.group.inviterName })
-      : props.word('groups.invitation.by_user_unavailable');
-  };
-  const byline = (): string => {
-    if (isInvitation()) return describeInviter();
-    return props.group.creationDate ? props.word('groups.created', { date: props.group.creationDate }) : '';
-  };
   return (
     <li class={[etchedStyles['box'], styles['row']]}>
       <button
@@ -64,7 +84,7 @@ export const GroupRow = (props: GroupRowProps) => {
         word={props.word}
         onEnterRoom={props.onEnterRoom}
       />
-      <Show when={byline()}>{(text) => <span class={styles['byline']}>{text()}</span>}</Show>
+      <Byline {...props} />
       <span class={styles['details']}>
         <PushButton onPress={() => props.controls.commands.open(props.group.id)}>
           {props.word('groups.details')}
