@@ -2261,11 +2261,6 @@ export interface FriendLockStartedPacket {
   readonly isStarting: boolean;
 }
 
-export interface FriendLockAwaitedPacket {
-  readonly kind: 'friendLockAwaited';
-  readonly furnitureId: number;
-}
-
 export interface FriendLockClosedPacket {
   readonly kind: 'friendLockClosed';
   readonly furnitureId: number;
@@ -4113,7 +4108,6 @@ export type IncomingPacket =
   | AreaHiddenPacket
   | FurnitureRecoloredPacket
   | FriendLockStartedPacket
-  | FriendLockAwaitedPacket
   | FriendLockClosedPacket
   | CraftablesListedPacket
   | RecipeDescribedPacket
@@ -4420,7 +4414,6 @@ export type PanelPacket =
   | GroupInvitationPolicyShownPacket
   | GroupInvitationSentPacket
   | FriendLockStartedPacket
-  | FriendLockAwaitedPacket
   | FriendLockClosedPacket
   | CraftablesListedPacket
   | RecipeDescribedPacket

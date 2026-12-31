@@ -10,13 +10,11 @@ interface FriendLockPanelProps {
   readonly controls: ContentsControls;
 }
 
-const OPEN_LOCK_PATH = 'furniextras/unlocked_image.png';
-const CLOSED_LOCK_PATH = 'furniextras/locked_image.png';
+const LOCK_PATH = 'furniextras/unlocked_image.png';
 
 export const FriendLockPanel = (props: FriendLockPanelProps) => {
   const readText = useWindowTexts();
-  const [missingPath, setMissingPath] = createSignal<string>();
-  const path = () => (props.lock.hasFriendConfirmed ? CLOSED_LOCK_PATH : OPEN_LOCK_PATH);
+  const [isMissing, setIsMissing] = createSignal(false);
   return (
     <QuestionPanel
       title={readText('friend.furniture.confirm.lock.caption')}
@@ -27,16 +25,13 @@ export const FriendLockPanel = (props: FriendLockPanelProps) => {
       onConsent={() => props.controls.answerFriendLock(props.lock, true)}
     >
       {readText('friend.furniture.confirm.lock.subtitle')}
-      <Show when={missingPath() !== path()}>
+      <Show when={!isMissing()}>
         <img
           class={styles['lock']}
-          src={props.controls.locateImage(path())}
+          src={props.controls.locateImage(LOCK_PATH)}
           alt=""
-          onError={() => setMissingPath(path())}
+          onError={() => setIsMissing(true)}
         />
-      </Show>
-      <Show when={props.lock.hasFriendConfirmed}>
-        <span class={styles['message']}>{readText('friend.furniture.confirm.lock.other.locked')}</span>
       </Show>
     </QuestionPanel>
   );
