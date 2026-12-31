@@ -17,4 +17,4 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 
 A video plays in the official window, which opens over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
 
-PlusEMU starts a video only for the player who asked and always sends 0 as the start. Players in one room therefore do not see the same moment. The client uses the start and end when a hotel sends them.
+PlusEMU reads the direction of a step to another video and drops it, so the buttons for the previous and the next video both show a random one. PlusEMU starts a video only for the player who asked and always sends 0 as the start. Players in one room therefore do not see the same moment. The client uses the start and end when a hotel sends them.
