@@ -1,7 +1,9 @@
 import type { CatalogueNode } from '@volt/world';
-import { Loading, Show } from 'solid-js';
+import { createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { ArtButton } from '../art-button/art-button.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Well } from '../well/well.tsx';
@@ -23,10 +25,16 @@ export const PageBrowser = (props: PageBrowserProps) => {
   const readText = useWindowTexts();
   const nodes = () => props.path[0]?.children ?? [];
   const isSearching = () => props.search.needle() !== '';
+  const [searchBox, setSearchBox] = createSignal<HTMLDivElement>();
+  const clearSearch = (): void => {
+    props.search.type('');
+    searchBox()?.querySelector('input')?.focus();
+  };
+  loadPanelArt('shop');
   return (
     <Show when={nodes().length > 0}>
       <nav class={styles['browser']} aria-label="Pages">
-        <div class={styles['search']}>
+        <div class={styles['search']} ref={setSearchBox}>
           <TextField
             type="text"
             label={readText('catalog.search')}
@@ -35,14 +43,7 @@ export const PageBrowser = (props: PageBrowserProps) => {
             onEnter={props.search.submit}
           />
           <Show when={props.search.typed()} fallback={<ArtIcon name="pen" title="" />}>
-            <button
-              class={styles['clear']}
-              type="button"
-              aria-label="Clear search"
-              onClick={() => props.search.type('')}
-            >
-              ×
-            </button>
+            <ArtButton icon="clear-search" title="×" label="Clear the search" onPress={clearSearch} />
           </Show>
         </div>
         <Well>
