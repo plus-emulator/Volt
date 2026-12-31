@@ -1,5 +1,4 @@
 export const FURNITURE_TEXT_KEYS = [
-  'badge.display.engraving.text',
   'catalog.redeem.dialog.button.exchange',
   'catalog.redeem.dialog.title',
   'catelog.redeem.dialog.readmore.description',
