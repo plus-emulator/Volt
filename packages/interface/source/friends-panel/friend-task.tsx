@@ -15,13 +15,14 @@ interface FriendTaskProps {
 }
 
 const MOST_NAMES = 5;
+const MOST_INVITED = 100;
 
 const describeFriends = (friends: readonly Friend[]): string =>
   friends.length > MOST_NAMES ? `${friends.length} friends` : friends.map(({ name }) => name).join(', ');
 
 export const FriendTask = (props: FriendTaskProps) => {
   const readText = useWindowTexts();
-  const invitedFriends = () => props.chosenFriends.filter(({ isOnline }) => isOnline);
+  const invitedFriends = () => props.chosenFriends.filter(({ isOnline }) => isOnline).slice(0, MOST_INVITED);
   return (
     <Switch>
       <Match when={props.task === 'inviting'}>
