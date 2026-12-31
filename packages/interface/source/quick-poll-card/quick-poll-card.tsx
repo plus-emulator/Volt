@@ -1,5 +1,6 @@
 import type { Player, QuickPoll } from '@volt/world';
 import { createEffect, createSignal, For, Show } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import type { PollControls } from '../poll-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import styles from './quick-poll-card.module.css';
@@ -14,6 +15,7 @@ interface QuickPollCardProps {
 }
 
 export const QuickPollCard = (props: QuickPollCardProps) => {
+  loadPanelArt('polls');
   const { commands, roomPolls } = props.controls;
   const [votedQuestionId, setVotedQuestionId] = createSignal<number>();
   const hasVoted = () =>

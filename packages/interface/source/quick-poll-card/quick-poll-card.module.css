@@ -18,20 +18,42 @@
 
   .question {
     display: grid;
-    align-content: space-between;
+    grid-template-rows: 4.125rem auto;
     justify-items: center;
     box-sizing: border-box;
-    inline-size: 22.5rem;
-    max-inline-size: 100%;
-    min-block-size: 8.125rem;
-    padding: 0.3125rem 1rem 0.375rem;
+    min-inline-size: min(22.5rem, 100vw - 2rem);
+    max-inline-size: 41.25rem;
+    padding: 0.5rem 0.1875rem 0.375rem;
+  }
+
+  .topic,
+  .asked {
+    --squeeze: 0.815;
+
+    display: -webkit-box;
+    align-self: start;
+    font-size: calc(var(--squeeze) * var(--topic-size));
+    font-weight: normal;
+    line-height: calc(var(--squeeze) * var(--topic-line));
+    scale: 1 calc(1 / var(--squeeze));
+    transform-origin: top;
+    -webkit-text-stroke: 0.0156rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
   .topic {
-    font-size: 1.4375rem;
-    font-stretch: condensed;
-    font-weight: normal;
-    line-height: 2.125rem;
+    --topic-size: 1.75rem;
+    --topic-line: 1.9375rem;
+  }
+
+  .asked {
+    --topic-size: 1.5rem;
+    --topic-line: 1.6875rem;
+
+    text-align: start;
   }
 
   .votes {
@@ -41,12 +63,11 @@
 
   .result {
     display: grid;
-    grid-template-columns: 2rem 5.5rem 2rem;
-    gap: 1rem;
+    grid-template-columns: 2rem fit-content(41rem) 2rem;
+    gap: 1.4375rem;
     align-items: start;
     box-sizing: border-box;
-    inline-size: 12.5rem;
-    min-block-size: 3.9375rem;
+    block-size: 3.9375rem;
     padding: 0.375rem 0.5rem;
   }
 
@@ -61,18 +82,5 @@
     &[data-vote="no"] {
       background: var(--color-no);
     }
-  }
-
-  .asked {
-    display: -webkit-box;
-    margin: -0.1875rem 0.5rem 0 0;
-    font-size: 1.5rem;
-    font-stretch: condensed;
-    line-height: 1.6875rem;
-    text-align: start;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
   }
 }
