@@ -1,6 +1,5 @@
 import type { Region, SkinPart } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
-import { BUTTON_GLOW } from './people.ts';
 
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
 
@@ -39,7 +38,8 @@ export const PLAIN_BUTTONS_ART: PanelArt = {
   icons: [],
 };
 
-const ETCHED_BUTTON = { sheet: 'illumina_light_button_default_png', slices: [8, 4, 8, 6] } as const;
+const ETCHED_SHEET = 'illumina_light_button_default_png';
+const ETCHED_BUTTON = { sheet: ETCHED_SHEET, slices: [8, 4, 8, 6] } as const;
 
 export const ETCHED_BUTTONS_ART: PanelArt = {
   fileName: 'etched-buttons.css',
@@ -53,7 +53,13 @@ export const ETCHED_BUTTONS_ART: PanelArt = {
       cover: { region: [0, 117, 11, 5], top: 11 },
     },
     { ...ETCHED_BUTTON, name: 'etched-button-pressed', region: [0, 50, 11, 28] },
-    { ...BUTTON_GLOW, name: 'etched-button-glow' },
+    {
+      name: 'etched-button-glow',
+      sheet: ETCHED_SHEET,
+      region: [11, 0, 50, 50],
+      slices: [19],
+      tint: { color: [0xbb, 0xbb, 0xbb], rows: 50 },
+    },
   ],
   icons: [],
 };

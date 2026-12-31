@@ -1,15 +1,8 @@
 import type { SkinIcon, SkinPart } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const BUTTON_ROWS = { '': 0, '-hovered': 86, '-pressed': 50 };
 const CLOSE_COLUMNS = { '': 0, '-hovered': 52, '-pressed': 26 };
 const INPUT_SHEET = 'illumina_light_input_chat_png';
-export const BUTTON_GLOW = {
-  sheet: 'illumina_light_button_default_png',
-  region: [11, 0, 50, 50],
-  slices: [19],
-  tint: { color: [0xbb, 0xbb, 0xbb], rows: 50 },
-} as const;
 export const ETCHED_FIELD = {
   sheet: INPUT_SHEET,
   region: [30, 0, 29, 29],
@@ -18,15 +11,6 @@ export const ETCHED_FIELD = {
 } as const;
 
 const CONVERSATION_PARTS: readonly SkinPart[] = [
-  ...Object.entries(BUTTON_ROWS).map(
-    ([state, top]): SkinPart => ({
-      name: `conversation-button${state}`,
-      sheet: 'illumina_light_button_default_png',
-      region: [0, top, 11, 28],
-      slices: [8, 4, 8, 6],
-    }),
-  ),
-  { ...BUTTON_GLOW, name: 'conversation-glow' },
   {
     name: 'conversation-face',
     sheet: 'illumina_light_border_sunk_png',

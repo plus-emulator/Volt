@@ -1,9 +1,9 @@
 @layer components {
   .buttons {
-    --art-button: var(--art-conversation-button);
-    --art-button-hovered: var(--art-conversation-button-hovered);
-    --art-button-pressed: var(--art-conversation-button-pressed);
-    --art-button-off: var(--art-conversation-button);
+    --art-button: var(--art-etched-button);
+    --art-button-hovered: var(--art-etched-button-hovered);
+    --art-button-pressed: var(--art-etched-button-pressed);
+    --art-button-off: var(--art-etched-button);
 
     display: flex;
     flex-wrap: wrap;
@@ -12,9 +12,6 @@
     margin-block: 0.1875rem 0.4375rem;
 
     & > button {
-      --curve: linear-gradient(#d9d9d9);
-
-      position: relative;
       display: grid;
       place-items: center;
       box-sizing: border-box;
@@ -29,24 +26,10 @@
       text-shadow: var(--text-etching);
 
       &::after {
-        position: absolute;
-        inset: calc(50% - 0.125rem) 0 auto;
-        inline-size: auto;
-        block-size: 0.125rem;
-        background:
-          var(--curve) 0 0 / 0.0625rem 0.125rem no-repeat,
-          var(--curve) 100% 0 / 0.0625rem 0.125rem no-repeat,
-          var(--curve) 0 100% / 0.1875rem 0.0625rem no-repeat,
-          var(--curve) 100% 100% / 0.1875rem 0.0625rem no-repeat;
+        display: none;
       }
 
-      &:hover {
-        --curve: linear-gradient(#e5e5e5);
-      }
-
-      &:active {
-        --curve: none;
-
+      &:is(:hover, :active) {
         background: none;
       }
 

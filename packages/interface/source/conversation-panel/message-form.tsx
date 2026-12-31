@@ -4,8 +4,8 @@ import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './message-form.module.css';
@@ -40,7 +40,9 @@ export const MessageForm = (props: MessageFormProps) => {
             onInput={setText}
             onEnter={send}
           />
-          <PushButton onPress={send}>{readText('widgets.chatinput.say')}</PushButton>
+          <LookButton look="etched" onPress={send}>
+            {readText('widgets.chatinput.say')}
+          </LookButton>
         </div>
         <OpenHabbiconPicker
           look="field"
