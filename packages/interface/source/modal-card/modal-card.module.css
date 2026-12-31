@@ -60,7 +60,7 @@
 
     &[data-look="stop"] {
       inline-size: min(13.8125rem, 100% - 2rem);
-      padding-block-end: 0.625rem;
+      padding-block-end: 0.5625rem;
 
       &::backdrop {
         background: none;
