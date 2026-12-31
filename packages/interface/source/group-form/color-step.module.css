@@ -33,7 +33,7 @@
     position: absolute;
     inset-block-start: 1.8125rem;
     box-sizing: border-box;
-    block-size: 17.3125rem;
+    block-size: 17.25rem;
     padding: 0.1875rem;
     border: 0 solid;
     border-image: var(--art-group-grid);

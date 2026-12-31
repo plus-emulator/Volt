@@ -82,12 +82,12 @@
     inset-inline: -0.0625rem;
     block-size: 1.3125rem;
 
-    & > div {
+    & > div[data-look] {
       block-size: 100%;
       padding: 0;
     }
 
-    & button {
+    & > div[data-look] button[type] {
       min-inline-size: 4.6875rem;
       block-size: 1.25rem;
       padding: 0 1.125rem;
@@ -99,7 +99,7 @@
       vertical-align: top;
     }
 
-    & button[aria-pressed="true"] {
+    & > div[data-look] button[aria-pressed="true"] {
       block-size: 1.3125rem;
       background: none;
     }
@@ -211,8 +211,7 @@
     .tabs {
       block-size: var(--size-control);
 
-      & button,
-      & button[aria-pressed="true"] {
+      & > div[data-look] button[type] {
         block-size: var(--size-control);
       }
     }

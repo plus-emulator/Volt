@@ -87,6 +87,7 @@
     & > .since {
       color: var(--member-since);
       font-size: 0.625rem;
+      font-style: italic;
     }
   }
 
@@ -138,7 +139,7 @@
       border-color: var(--member-field);
       border-image-source: none;
       border-radius: 0;
-      background: none;
+      background: var(--member-card);
       font-size: 0.75rem;
     }
 
@@ -255,7 +256,7 @@
       border-color: var(--member-field);
       border-image-source: none;
       border-radius: 0;
-      background: none;
+      background: var(--member-card);
       font-size: inherit;
     }
   }

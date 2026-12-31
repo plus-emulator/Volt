@@ -15,7 +15,7 @@
   }
 
   .invitationCaption {
-    inset-block-start: 14.625rem;
+    inset-block-start: 14.6875rem;
   }
 
   .rightsCaption {
@@ -98,7 +98,7 @@
 
     & > span {
       inset-block-start: 1.0625rem;
-      inline-size: 8rem;
+      inline-size: 7.5625rem;
     }
 
     & > img {
@@ -113,7 +113,7 @@
     position: absolute;
     inset-block-start: 0.6875rem;
     inset-inline-start: 0.5625rem;
-    inline-size: 9.5rem;
+    inline-size: 9rem;
     align-items: start;
     gap: 0.4375rem;
     line-height: 0.8375rem;

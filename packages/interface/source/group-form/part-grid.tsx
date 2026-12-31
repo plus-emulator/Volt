@@ -1,6 +1,8 @@
 import { type BadgeKit, type BadgePart, type BadgePiece, writePieceCode } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { loadPanelArt } from '../panel-art.ts';
+import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './part-grid.module.css';
 import { NO_PART_ID } from './badge-pieces.ts';
@@ -19,9 +21,10 @@ const NO_PART: BadgePart = { id: NO_PART_ID, codeId: 0, images: [] };
 const describePart = ({ id }: BadgePart): string => (id === NO_PART_ID ? 'No symbol' : `Part ${id}`);
 
 export const PartGrid = (props: PartGridProps) => {
+  loadPanelArt('plain-scrollbar');
   const parts = createMemo(() => (props.isBase ? props.badgeKit.bases : [NO_PART, ...props.badgeKit.symbols]));
   return (
-    <div class={styles['parts']}>
+    <div class={[scrollStyles['plain'], styles['parts']]}>
       <VirtualGrid entries={parts()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
         {(part) => (
           <button
