@@ -11,13 +11,14 @@ interface FilteredWordsProps {
   readonly controls: OwnershipControls;
 }
 
+const SAMPLE_WORD = 'bobba';
 const LONGEST_WORD = 15;
 const MOST_WORDS = 100;
 
 export const FilteredWords = (props: FilteredWordsProps) => {
   const text = useWindowTexts();
   const { commands, ownership } = props.controls;
-  const [draft, setDraft] = createSignal('');
+  const [draft, setDraft] = createSignal(SAMPLE_WORD);
   const [chosenName, setChosenName] = createSignal<string | undefined>();
   const words = followSource(ownership, ({ filteredWords }) => filteredWords.map((name) => ({ name })));
   const word = () => draft().trim();
@@ -28,7 +29,7 @@ export const FilteredWords = (props: FilteredWordsProps) => {
   const add = (): void => {
     if (!canAdd()) return;
     commands.changeFilteredWord(word(), true);
-    setDraft('');
+    setDraft(SAMPLE_WORD);
   };
   const remove = (): void => {
     const name = chosenName();
