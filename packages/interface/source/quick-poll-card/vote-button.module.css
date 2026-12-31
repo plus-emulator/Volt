@@ -9,15 +9,11 @@
 
     & > * {
       position: relative;
-      inset-block-start: -0.0625rem;
+      inset-block-start: 0.0625rem;
     }
 
     &[data-vote="no"] {
       background: var(--color-no);
-
-      & > * {
-        inset-block-start: 0.1875rem;
-      }
     }
 
     &:hover {
