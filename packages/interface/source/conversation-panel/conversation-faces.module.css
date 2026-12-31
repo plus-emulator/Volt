@@ -9,7 +9,11 @@
     inset-block: 0;
     display: grid;
     place-content: center end;
-    inline-size: max(0.9375rem, var(--size-control));
+    inline-size: 0.9375rem;
+
+    @media (pointer: coarse) {
+      inline-size: var(--size-control);
+    }
 
     &:focus-visible {
       outline-offset: -0.125rem;

@@ -29,6 +29,7 @@ interface ConversationPanelProps {
 
 const CONVERSATION_RULES: WindowRules = {
   size: [282, 385],
+  place: [120, 120],
   resize: { width: [282], height: [275] },
 };
 
