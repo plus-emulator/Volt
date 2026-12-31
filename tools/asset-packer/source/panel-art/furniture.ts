@@ -1,6 +1,7 @@
 import type { SkinIcon } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
+const BUBBLE_SHEET = 'habbo_skin_ubuntu_png';
 const TROPHY_METALS = ['gold', 'silver', 'bronze'];
 
 export const FURNITURE_ART: PanelArt = {
@@ -81,5 +82,9 @@ export const RECOLOR_ART: PanelArt = {
 export const HIGH_SCORE_ART: PanelArt = {
   fileName: 'high-score.css',
   bundle: 'habbo-window-manager-com.hab',
-  icons: [{ name: 'high-score-cup', sheet: 'high_score_highscore_cup' }],
+  parts: [{ name: 'high-score-bubble', sheet: BUBBLE_SHEET, region: [10, 190, 25, 22], slices: [5, 5, 6, 5] }],
+  icons: [
+    { name: 'high-score-cup', sheet: 'high_score_highscore_cup' },
+    { name: 'high-score-pointer', sheet: BUBBLE_SHEET, region: [10, 230, 13, 9] },
+  ],
 };

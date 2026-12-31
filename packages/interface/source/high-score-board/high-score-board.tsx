@@ -3,6 +3,7 @@ import { For } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { pinAbove } from '../pin-above.ts';
 import type { RoomView } from '../room-view.ts';
+import thinScrollbar from '../thin-scrollbar/thin-scrollbar.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './high-score-board.module.css';
@@ -47,7 +48,7 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
           <span>{text('high.score.display.users.header')}</span>
           <span>{text(`high.score.display.${isTimed(props.highScores.rule) ? 'time' : 'score'}.header`)}</span>
         </p>
-        <ol class={styles['scores']}>
+        <ol class={`${styles['scores']} ${thinScrollbar['thin']}`}>
           <For each={props.highScores.scores}>
             {({ playerNames, score }) => (
               <li class={styles['row']}>
