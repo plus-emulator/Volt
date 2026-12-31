@@ -5,12 +5,9 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createMessageDraft } from './create-message-draft.ts';
-import { ForumContent } from './forum-content.tsx';
-import { ForumHeading } from './forum-heading.tsx';
-import { ForumList } from './forum-list.tsx';
+import { ForumBrowser } from './forum-browser.tsx';
 import type { ForumsPanelProps } from './forums-panel-props.ts';
 import styles from './forums-panel.module.css';
-import { Shortcuts } from './shortcuts.tsx';
 import { type Corner, SideWindows } from './side-windows.tsx';
 
 const FORUMS_RULES: WindowRules = {
@@ -24,11 +21,9 @@ const FORUMS_RULES: WindowRules = {
 export const ForumsPanel = (props: ForumsPanelProps) => {
   loadPanelArt('forums', 'groups');
   const readText = useWindowTexts();
-  const { commands, forums, openForum } = props.groups.forums;
+  const { commands, openForum, openHelp } = props.groups.forums;
   const draft = createMessageDraft();
-  const page = followSource(forums, (source) => source.page);
   const forum = followSource(openForum, (source) => (source.threadPage ? source.forum : undefined));
-  const list = () => page()?.list ?? 'own';
   const [corner, setCorner] = createSignal<Corner>({ x: 0, y: 0 });
   const [settledGroupId, setSettledGroupId] = createSignal<number>();
   let content: HTMLElement | undefined;
@@ -42,18 +37,19 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
   };
   return (
     <>
-      <Panel title={readText('groupforum.view.window_title')} rules={FORUMS_RULES} onClose={commands.close}>
+      <Panel
+        title={readText('groupforum.view.window_title')}
+        rules={FORUMS_RULES}
+        onHelp={openHelp}
+        onClose={commands.close}
+      >
         <div
           ref={(element) => {
             content = element;
           }}
           class={styles['forums']}
         >
-          <ForumHeading forum={forum()} list={list()} onOpenGroup={props.groups.commands.open} onChangeRules={change} />
-          <Shortcuts forums={forums} onBrowse={commands.browse} />
-          <Show when={forum()} fallback={<ForumList {...props} page={page()} list={list()} />}>
-            {(shown) => <ForumContent {...props} forum={shown()} draft={draft} onWrite={measureCorner} />}
-          </Show>
+          <ForumBrowser {...props} forum={forum()} draft={draft} onWrite={measureCorner} onChangeRules={change} />
         </div>
       </Panel>
       <Show when={forum()}>

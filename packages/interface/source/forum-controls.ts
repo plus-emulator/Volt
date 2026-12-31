@@ -22,4 +22,5 @@ export interface ForumControls {
   readonly forums: Forums;
   readonly openForum: OpenForum;
   readonly commands: ForumCommands;
+  readonly openHelp: (() => void) | undefined;
 }

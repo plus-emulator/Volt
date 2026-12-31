@@ -17,6 +17,9 @@
   }
 
   .help {
+    position: relative;
+    inset-block-start: 0.1875rem;
+    inset-inline-end: 0.125rem;
     font-size: 0.6875rem;
     color: var(--color-window-title);
 
@@ -95,6 +98,10 @@
 
     .text {
       min-block-size: 12rem;
+    }
+
+    .help {
+      inset-block-start: 0;
     }
 
     .help button {

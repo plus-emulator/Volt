@@ -18,6 +18,7 @@ export const SideWindow = (props: SideWindowProps) => (
   <Panel
     title={props.title}
     rules={{ size: props.size, place: props.place, margins: [33, 0, 3], resize: props.resize, isKeptInside: true }}
+    onHelp={props.groups.forums.openHelp}
     onClose={props.onClose}
   >
     <div class={styles['content']}>
