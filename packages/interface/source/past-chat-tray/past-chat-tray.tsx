@@ -28,6 +28,15 @@ const PastRoomLine = (props: { readonly entry: PastLine }) => (
   <p class={styles['room']}>{'name' in props.entry ? props.entry.name : ''}</p>
 );
 
+const PastChatLine = (props: { readonly entry: PastLine }) => (
+  <div class={styles['line']}>
+    <time class={styles['time']}>{CLOCK_FORMAT.format(findMoment(props.entry))}</time>
+    <Show when={asSpeech(props.entry)} fallback={<PastRoomLine entry={props.entry} />}>
+      {(speech) => <BubbleWords speech={speech()} class={styles['bubble']} />}
+    </Show>
+  </div>
+);
+
 export const PastChatTray = (props: PastChatTrayProps) => {
   loadPanelArt('past-chat');
   const lines = followSource(props.safety.chatHistory, (history) =>
@@ -58,18 +67,7 @@ export const PastChatTray = (props: PastChatTrayProps) => {
           isLastRowOwn={isOwn(lines().at(-1))}
           keyOf={(position) => lines()[position]}
         >
-          {(position) => (
-            <Show when={lines()[position]}>
-              {(line) => (
-                <div class={styles['line']}>
-                  <time class={styles['time']}>{CLOCK_FORMAT.format(findMoment(line()))}</time>
-                  <Show when={asSpeech(line())} fallback={<PastRoomLine entry={line()} />}>
-                    {(speech) => <BubbleWords speech={speech()} class={styles['bubble']} />}
-                  </Show>
-                </div>
-              )}
-            </Show>
-          )}
+          {(position) => <Show when={lines()[position]}>{(entry) => <PastChatLine entry={entry()} />}</Show>}
         </VirtualList>
       </div>
       <div class={styles['bar']}>
