@@ -27,10 +27,14 @@
 
     & > span:last-child {
       grid-column: 2;
-      justify-self: start;
+      justify-self: end;
       min-inline-size: 8.125rem;
       min-block-size: max(1.75rem, var(--size-control));
-      margin-inline-start: 6.3125rem;
+
+      @media not (pointer: coarse) {
+        justify-self: start;
+        margin-inline: var(--answer-start, 6.3125rem) 0;
+      }
 
       & > button {
         padding-inline: 1.6875rem;
@@ -53,18 +57,19 @@
     grid-column: 2;
     min-inline-size: 0;
     margin: 0;
-    padding-block-start: 1.25rem;
+    padding: 1.375rem 0 0 0.125rem;
 
     & p {
       margin: 0;
     }
 
     &:is(p) {
-      padding-block-start: 2.625rem;
+      padding-block-start: 2.75rem;
 
       & + span:last-child {
+        --answer-start: 10.1875rem;
+
         min-inline-size: 4.6875rem;
-        margin-inline-start: 10.1875rem;
       }
     }
   }
@@ -78,7 +83,7 @@
     grid-row: 2;
     place-self: end start;
     min-block-size: var(--size-control);
-    margin-inline-start: -0.3125rem;
+    margin-inline-start: -0.1875rem;
     padding: 0;
     border: 0;
     background: none;
@@ -99,8 +104,9 @@
   }
 
   .story[data-club] + span:last-child {
+    --answer-start: 5rem;
+
     min-inline-size: 10.25rem;
-    margin-inline-start: 5rem;
   }
 
   .naming {
