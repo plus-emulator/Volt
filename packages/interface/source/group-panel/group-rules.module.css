@@ -46,6 +46,10 @@
     inset-inline-start: 12.9375rem;
     block-size: 9rem;
 
+    & > :first-child::before {
+      inset-block-end: 0.3125rem;
+    }
+
     & label {
       font-weight: bold;
     }
