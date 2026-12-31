@@ -1,14 +1,14 @@
 import { NO_VARIABLE, type WiredVariable } from '@volt/world';
 import type { FieldText } from './field-text.ts';
-import { createSignal, Show, untrack } from 'solid-js';
+import { createMemo, createSignal, Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { NumberInput } from '../number-field/number-input.tsx';
-import type { SelectOption } from '../select-field/select-field.tsx';
+import { VariableChooser } from '../variable-chooser/variable-chooser.tsx';
 import type { SourceRow } from '../wired-panel/source-rows.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
-import { HolderChoice, titleHolder } from './holder-choice.tsx';
+import { HolderChoice } from './holder-choice.tsx';
 import { check } from './plain-fields.tsx';
 import { Fields, Section, section } from './section.tsx';
 import { SourceStepper } from './source-stepper.tsx';
@@ -35,7 +35,6 @@ export interface AmountRow extends VariableRow {
   readonly most?: number;
 }
 
-const USER_VARIABLE = 0;
 const VARIABLE_TITLE = 'wiredfurni.params.variables.variable_selection';
 const SAME_HOLDER_TITLE = 'wiredfurni.params.variables.reference_value.same_holder';
 
@@ -47,34 +46,28 @@ const hasVariableOption = (
   { firstOption = 0, optionAt }: Pick<AmountRow, 'firstOption' | 'optionAt'>,
 ): boolean => form.readNumber(optionAt) === firstOption + 1;
 
-const compareVariables = (first: WiredVariable, second: WiredVariable): number =>
-  Number(second.type === USER_VARIABLE) - Number(first.type === USER_VARIABLE) || first.name.localeCompare(second.name);
-
-const listVariables = (form: WiredForm, wanted: VariableNeeds): readonly SelectOption<string>[] => {
-  const holder = wanted.holderAt === undefined ? wanted.holder : form.readNumber(wanted.holderAt);
-  const fitting = [...form.variables().values()].filter(
+const listVariables = (form: WiredForm, { holder, holderAt, slot }: VariableNeeds): readonly WiredVariable[] => {
+  const wantedHolder = holderAt === undefined ? holder : form.readNumber(holderAt);
+  const chosenId = form.readVariable(slot);
+  return [...form.variables().values()].filter(
     (variable) =>
-      !variable.isHidden &&
-      (holder === undefined || variable.holder === holder) &&
-      (wanted.need === undefined || variable[wanted.need]),
+      (!variable.isHidden || variable.id === chosenId) &&
+      (wantedHolder === undefined || variable.holder === wantedHolder),
   );
-  return [
-    { value: NO_VARIABLE, title: '' },
-    ...fitting.toSorted(compareVariables).map(({ holder: ownHolder, id, name }) => ({
-      value: id,
-      title: holder === undefined ? `${name} (${form.text(titleHolder(ownHolder))})` : name,
-    })),
-  ];
 };
 
-const VariableSelect = (props: { readonly form: WiredForm; readonly wanted: VariableNeeds }) => (
-  <WiredSelect
-    title={props.form.text(VARIABLE_TITLE)}
-    options={listVariables(props.form, props.wanted)}
-    value={props.form.readVariable(props.wanted.slot)}
-    onChange={(id) => props.form.writeVariable(props.wanted.slot, id)}
-  />
-);
+const VariableSelect = (props: { readonly form: WiredForm; readonly wanted: VariableNeeds }) => {
+  const variables = createMemo(() => listVariables(props.form, props.wanted));
+  return (
+    <VariableChooser
+      title={props.form.text(VARIABLE_TITLE)}
+      variables={variables()}
+      chosenId={props.form.readVariable(props.wanted.slot)}
+      canChoose={(offered) => !props.wanted.need || offered[props.wanted.need]}
+      onChoose={(chosen) => props.form.writeVariable(props.wanted.slot, chosen?.id ?? NO_VARIABLE)}
+    />
+  );
+};
 
 export const variableSelect =
   (wanted: VariableNeeds): WiredField =>

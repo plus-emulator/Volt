@@ -19,7 +19,7 @@ const HOLDER_NAMES: ReadonlyMap<number, HolderName> = new Map([
 
 const nameHolder = (holder: number): HolderName => HOLDER_NAMES.get(holder) ?? 'context';
 
-export const titleHolder = (holder: number): FieldText => `wiredfurni.params.sourcetype.${nameHolder(holder)}`;
+const titleHolder = (holder: number): FieldText => `wiredfurni.params.sourcetype.${nameHolder(holder)}`;
 
 const describePiece = (position: number, count: number, state: string) => {
   const isStart = position === 0;

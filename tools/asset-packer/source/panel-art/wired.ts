@@ -7,12 +7,14 @@ const WIRED_TURNS = ['cw', 'ccw'];
 
 const WIRED_HOLDERS = ['furni', 'user', 'global', 'context'];
 const FAULT_CATEGORIES = ['error', 'warning'];
+export const CHOOSER_TABS = ['all', 'recent', 'usermade', 'smart', 'internal', 'search'] as const;
 const PLAIN_SHEET = 'habbo_blue_skin_png';
 const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
 const EVERY_ROW = Number.POSITIVE_INFINITY;
 const SLOT_GRAY: SkinTint = { color: [0xda, 0xda, 0xda], rows: EVERY_ROW };
 const VALUE_BLUE: SkinTint = { color: [0xad, 0xe6, 0xff], rows: EVERY_ROW };
 const FOLD_GRAY: SkinTint = { color: [0x99, 0x99, 0x99], rows: EVERY_ROW };
+const CHOOSER_GRAY: SkinTint = { color: [0x77, 0x77, 0x77], rows: EVERY_ROW };
 const DANGER_RED: SkinTint = { color: [0xe3, 0x39, 0x34], rows: EVERY_ROW };
 
 const BUTTON_STATES = [
@@ -68,6 +70,10 @@ export const WIRED_ART: PanelArt = {
     { name: 'wired-bubble-pointer', sheet: UBUNTU_SHEET, region: [342, 44, 16, 11] },
     { name: 'wired-value-pointer', sheet: UBUNTU_SHEET, region: [10, 230, 13, 9], tint: VALUE_BLUE },
     { name: 'wired-select-arrow', sheet: UBUNTU_SHEET, region: [20, 72, 22, 20] },
+    { name: 'chooser-down', sheet: 'habbo_icons_png', region: [54, 6, 10, 5], tint: CHOOSER_GRAY },
+    { name: 'chooser-branch', sheet: 'habbo_icons_png', region: [48, 0, 5, 10], tint: CHOOSER_GRAY },
+    { name: 'chooser-clear', sheet: 'var_picker_cancel_search' },
+    ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `var_picker_${tab}` })),
     { name: 'section-open', sheet: 'wired_volter_uparrow', tint: FOLD_GRAY },
     { name: 'section-folded', sheet: 'wired_volter_downarrow', tint: FOLD_GRAY },
     { name: 'wired-box-lines', sheet: 'wired_box_lines_png' },

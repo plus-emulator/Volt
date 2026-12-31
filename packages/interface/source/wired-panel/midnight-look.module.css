@@ -60,6 +60,15 @@
     --icon-source-users: var(--icon-midnight-source-users);
     --icon-source-global: var(--icon-midnight-source-global);
     --icon-source-context: var(--icon-midnight-source-context);
+    --icon-chooser-down: var(--icon-midnight-chooser-down);
+    --icon-chooser-branch: var(--icon-midnight-chooser-branch);
+    --icon-chooser-clear: var(--icon-midnight-chooser-clear);
+    --icon-chooser-all: var(--icon-midnight-chooser-all);
+    --icon-chooser-recent: var(--icon-midnight-chooser-recent);
+    --icon-chooser-usermade: var(--icon-midnight-chooser-usermade);
+    --icon-chooser-smart: var(--icon-midnight-chooser-smart);
+    --icon-chooser-internal: var(--icon-midnight-chooser-internal);
+    --icon-chooser-search: var(--icon-midnight-chooser-search);
     --icon-move-0: var(--icon-midnight-move-0);
     --icon-move-1: var(--icon-midnight-move-1);
     --icon-move-2: var(--icon-midnight-move-2);
@@ -100,6 +109,22 @@
     --color-field: var(--color-input);
     --color-field-hovered: var(--color-input);
     --color-text-on-field: #f0f6ff;
+    --chooser-stripe: #1e2f43;
+    --chooser-alternate: #162537;
+    --chooser-choice: #176273;
+    --chooser-name: #f0f6ff;
+    --chooser-tab: #304860;
+    --chooser-tab-shadow: #0e1927;
+    --chooser-tab-hovered: #354557;
+    --chooser-tab-hovered-shadow: #0e1927;
+    --chooser-tab-chosen-shadow: #62d9de;
+    --chooser-line: #485565;
+    --chooser-picture: 0.72;
+    --chooser-picture-hovered: 1;
+    --chooser-picture-chosen: 1;
+    --color-placeholder: #bac2cd;
+    --color-scroll-track: var(--color-base);
+    --color-scroll-thumb: var(--etch);
     --size-control: 1.375rem;
     --select-height: var(--size-control);
 

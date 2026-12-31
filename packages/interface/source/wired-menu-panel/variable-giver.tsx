@@ -3,13 +3,15 @@ import { createSignal } from 'solid-js';
 import { LARGEST_INTEGER, SMALLEST_INTEGER } from '../integer-limits.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { rememberVariables } from '../variable-chooser/recent-variables.ts';
+import { VariableChooser } from '../variable-chooser/variable-chooser.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import type { VariableWrite } from '../wired-menu-controls.ts';
 import styles from './variable-giver.module.css';
-import { WiredSelect } from '../wired-select/wired-select.tsx';
 
 interface VariableGiverProps {
   readonly variables: readonly WiredVariable[];
+  readonly canGive: (variable: WiredVariable) => boolean;
   readonly onGive: (write: VariableWrite) => void;
   readonly onClose: () => void;
 }
@@ -27,6 +29,7 @@ export const VariableGiver = (props: VariableGiverProps) => {
   const give = (): void => {
     const variable = chosen();
     if (!variable) return;
+    rememberVariables([variable.id]);
     props.onGive({ variableId: variable.id, value: variable.hasValue ? readValue(value()) : 0, change: 'create' });
     props.onClose();
   };
@@ -41,11 +44,12 @@ export const VariableGiver = (props: VariableGiverProps) => {
       }}
     >
       <b class={styles['name']}>{text('wiredmenu.inspection.select_variable')}</b>
-      <WiredSelect
+      <VariableChooser
         title={text('wiredmenu.inspection.select_variable')}
-        options={props.variables.map(({ id, name }) => ({ value: id, title: name }))}
-        value={chosenId()}
-        onChange={setChosenId}
+        variables={props.variables}
+        chosenId={chosenId()}
+        canChoose={props.canGive}
+        onChoose={(variable) => setChosenId(variable?.id ?? '')}
       />
       <b class={styles['name']}>{text('wiredmenu.inspection.select_value')}</b>
       <span class={styles['value']}>

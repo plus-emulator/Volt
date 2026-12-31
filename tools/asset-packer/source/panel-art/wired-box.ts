@@ -1,3 +1,4 @@
+import { CHOOSER_TABS } from './wired.ts';
 import type { SkinIcon, SkinPart, SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
@@ -35,6 +36,7 @@ const PIECE_STATES = [
     { suffix: `-${name}-hovered`, top: 25, shift: 0, tint: { color: hoveredColor, rows: EVERY_ROW } },
   ]),
 ];
+const CHOOSER_TINT: SkinTint = { color: [0xca, 0xd2, 0xdc], rows: EVERY_ROW };
 const TINT = { color: ARROW, rows: EVERY_ROW };
 
 const PARTS: readonly SkinPart[] = [
@@ -86,6 +88,10 @@ const ICONS: readonly SkinIcon[] = [
     }),
   ),
   { name: 'pick-variable', bundle: 'habbo-user-defined-room-events-com.hab', sheet: 'icon_variable_reference_png' },
+  { name: 'chooser-down', sheet: ARROW_SHEET, region: [54, 6, 10, 5], tint: CHOOSER_TINT },
+  { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: CHOOSER_TINT },
+  { name: 'chooser-clear', sheet: `${OWN}_var_picker_cancel_search` },
+  ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `${OWN}_var_picker_${tab}` })),
   { name: 'more-tiles', sheet: `${OWN}_enlarge_image` },
   { name: 'fewer-tiles', sheet: `${OWN}_reduce_image` },
 ];

@@ -21,12 +21,10 @@ export const ValueCommands = (props: ValueCommandsProps) => {
   const text = useWiredTexts();
   const [isGiving, setIsGiving] = createSignal(false);
   const canGive = (variable: WiredVariable): boolean =>
-    variable.holder === props.holder &&
-    variable.canBeGiven &&
-    !variable.isHidden &&
-    !props.values.has(variable.id) &&
-    (!props.isKeptOnly || isKept(variable));
-  const givable = createMemo(() => [...props.variables.values()].filter(canGive));
+    variable.canBeGiven && !props.values.has(variable.id) && (!props.isKeptOnly || isKept(variable));
+  const shown = createMemo(() =>
+    [...props.variables.values()].filter(({ holder, isHidden }) => holder === props.holder && !isHidden),
+  );
   return (
     <div class={styles['commands']}>
       <PushButton
@@ -39,7 +37,12 @@ export const ValueCommands = (props: ValueCommandsProps) => {
         {text('wiredmenu.inspection.add')}
       </PushButton>
       <Show when={isGiving() && !props.isDisabled}>
-        <VariableGiver variables={givable()} onGive={props.onChange} onClose={() => setIsGiving(false)} />
+        <VariableGiver
+          variables={shown()}
+          canGive={canGive}
+          onGive={props.onChange}
+          onClose={() => setIsGiving(false)}
+        />
       </Show>
     </div>
   );

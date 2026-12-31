@@ -76,6 +76,16 @@
     border: 0;
   }
 
+  .fields {
+    margin-block-end: -0.3125rem;
+    padding-block-end: 0.3125rem;
+
+    @media not (pointer: coarse) {
+      max-block-size: calc(100dvb - 9rem);
+      overflow-y: auto;
+    }
+  }
+
   .plain:disabled {
     opacity: 0.5;
   }

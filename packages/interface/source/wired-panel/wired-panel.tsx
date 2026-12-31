@@ -9,6 +9,8 @@ import { findDescription } from '../wired-boxes/find-description.ts';
 import type { WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import { Fields } from '../wired-fields/section.tsx';
+import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
+import { rememberVariables } from '../variable-chooser/recent-variables.ts';
 import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
 import { BoxMenu } from './box-menu.tsx';
 import { DelaySection } from './delay-section.tsx';
@@ -47,7 +49,7 @@ interface BoxFieldsProps {
 }
 
 const BoxFields = (props: BoxFieldsProps) => (
-  <fieldset class={styles['fields']} disabled={!props.canChange}>
+  <fieldset class={[styles['fields'], scrollStyles['flat']]} disabled={!props.canChange}>
     <Fields form={props.form} fields={props.description.fields} />
     <Show when={props.form.box.category === 'selector'}>
       <SelectorOptions form={props.form} />
@@ -76,7 +78,10 @@ const WiredEditor = (props: WiredPanelProps) => {
     if (received?.kind === 'saved' && !isKeptOpen) wired.close();
     isKeptOpen = false;
   });
-  const save = (): void => controls.save(box, form.settings());
+  const save = (): void => {
+    rememberVariables(form.settings().variableIds);
+    controls.save(box, form.settings());
+  };
   const saveOnly = (): void => {
     isKeptOpen = true;
     save();
@@ -85,7 +90,7 @@ const WiredEditor = (props: WiredPanelProps) => {
     <Panel
       title="Wired"
       frame="wired-midnight"
-      rules={{ size: [Math.trunc(USUAL_WIDTH * (description.width ?? 1)), 'auto'] }}
+      rules={{ size: [Math.trunc(USUAL_WIDTH * (description.width ?? 1)), 'auto'], isKeptInside: true }}
       onClose={wired.close}
     >
       <div class={look['box']}>
