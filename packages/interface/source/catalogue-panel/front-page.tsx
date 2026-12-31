@@ -41,6 +41,7 @@ const VoucherField = (props: Pick<FrontPageProps, 'controls'>) => {
       <TextField
         type="text"
         label={readText('shop.redeem.button')}
+        hint=""
         longestText={LONGEST_CODE}
         text={code()}
         onInput={setCode}
@@ -65,9 +66,16 @@ export const FrontPage = (props: FrontPageProps) => (
     <div class={styles['promotions']}>
       <For each={props.page.promotions}>
         {({ imagePath, pageLink, title }) => (
-          <button class={styles['promotion']} type="button" onClick={() => props.onOpenLink(pageLink)}>
+          <button
+            class={styles['promotion']}
+            type="button"
+            aria-label={title}
+            onClick={() => props.onOpenLink(pageLink)}
+          >
             <img class={styles['image']} src={props.controls.locateImage(imagePath)} alt="" />
-            <span class={styles['title']}>{title}</span>
+            <span class={styles['title']}>
+              <span class={styles['words']}>{title}</span>
+            </span>
           </button>
         )}
       </For>
