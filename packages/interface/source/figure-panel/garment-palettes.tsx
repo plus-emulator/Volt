@@ -26,7 +26,6 @@ export const GarmentPalettes = (props: GarmentPalettesProps) => {
             title={readText(paletteKey)}
             colors={props.tailor.listColors(props.type)}
             chosenId={props.chosen.colorIds.get(props.type)?.[position()]}
-            canWear={(color) => props.tailor.canWear(color)}
             onChoose={(color) => props.onChoose(color, position())}
           />
         )}

@@ -24,7 +24,7 @@
     inset-block-start: 12.9375rem;
     inset-inline-start: 2.375rem;
     display: grid;
-    place-items: start;
+    place-items: center;
     inline-size: 3.125rem;
     block-size: max(1.9375rem, var(--size-control));
     color: var(--color-panel-header);

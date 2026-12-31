@@ -2,9 +2,13 @@
   .palettes {
     display: flex;
     flex: none;
+    gap: 0.625rem;
+    inline-size: 20.625rem;
+    max-inline-size: 100%;
     block-size: 5.8125rem;
 
     @media (pointer: coarse) {
+      inline-size: auto;
       block-size: 6rem;
     }
   }

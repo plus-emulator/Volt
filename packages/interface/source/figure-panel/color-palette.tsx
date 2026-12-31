@@ -7,7 +7,6 @@ interface ColorPaletteProps {
   readonly title: string;
   readonly colors: readonly FigureColor[];
   readonly chosenId: number | undefined;
-  readonly canWear: (color: FigureColor) => boolean;
   readonly onChoose: (color: FigureColor) => void;
 }
 
@@ -25,7 +24,6 @@ export const ColorPalette = (props: ColorPaletteProps) => (
           aria-label={nameColor(color)}
           aria-pressed={props.chosenId === color.id ? 'true' : 'false'}
           data-club={color.isClubOnly ? '' : undefined}
-          data-locked={props.canWear(color) ? undefined : ''}
           style={{ '--color': color.hexCode }}
           onClick={() => props.onChoose(color)}
         >

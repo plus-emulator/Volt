@@ -1,9 +1,9 @@
 import type { SavedFigure } from '@volt/world';
-import { createMemo, For, Loading, onSettled, Show } from 'solid-js';
+import { createMemo, For, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
-import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
+import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { type ChosenFigure, readChosenFigure } from './chosen-figure.ts';
 import styles from './saved-figures.module.css';
@@ -31,39 +31,35 @@ interface FigureSlotProps {
 
 const FigureSlot = (props: FigureSlotProps) => {
   const readText = useWindowTexts();
+  const figure = () => (props.canKeep ? props.savedFigure : undefined);
   const wear = (): void => {
-    const savedFigure = props.savedFigure;
-    if (savedFigure) props.onChoose(readChosenFigure(savedFigure));
+    const shownFigure = figure();
+    if (shownFigure) props.onChoose(readChosenFigure(shownFigure));
   };
   return (
-    <li class={styles['slot']}>
-      <button
-        class={styles['keep']}
-        type="button"
-        title={props.canKeep ? `Keep this figure in slot ${props.slot}` : readText('avatareditor.habboclub.info')}
-        disabled={!props.canKeep}
-        onClick={() => props.onSave()}
-      >
-        <ArtIcon name="slot-keep" title="›" />
-      </button>
-      <button
-        class={styles['wear']}
-        type="button"
-        title={`Try on figure ${props.slot}`}
-        disabled={!props.savedFigure}
-        onClick={wear}
-      >
-        <ArtIcon name="slot-wear" title="‹" />
-      </button>
-      <button class={styles['picture']} type="button" tabindex="-1" disabled={!props.savedFigure} onClick={wear}>
-        <Show when={props.savedFigure}>
-          {(savedFigure) => (
-            <Loading>
-              <FigureImage
-                avatar={{ kind: 'player', figure: savedFigure().figure }}
-                loadFigureImage={props.loadFigureImage}
-              />
-            </Loading>
+    <li class={styles['slot']} title={props.canKeep ? undefined : readText('avatareditor.habboclub.info')}>
+      <Show when={props.canKeep}>
+        <button
+          class={styles['keep']}
+          type="button"
+          title={`Keep this figure in slot ${props.slot}`}
+          onClick={() => props.onSave()}
+        >
+          <ArtIcon name="slot-keep" title="›" />
+        </button>
+      </Show>
+      <Show when={figure()}>
+        <button class={styles['wear']} type="button" title={`Try on figure ${props.slot}`} onClick={wear}>
+          <ArtIcon name="slot-wear" title="‹" />
+        </button>
+      </Show>
+      <button class={styles['picture']} type="button" tabindex="-1" disabled={!figure()} onClick={wear}>
+        <Show when={figure()?.figure} fallback={<ArtIcon name="slot-empty" title="" />}>
+          {(shownFigure) => (
+            <LoadedImage
+              source={shownFigure()}
+              load={(source) => props.loadFigureImage({ kind: 'player', figure: source })}
+            />
           )}
         </Show>
       </button>

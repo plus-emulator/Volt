@@ -41,8 +41,8 @@
       border-image: var(--art-tab-chosen);
     }
 
-    &[data-icon="generic"] > * {
-      translate: 0.0625rem 0.0625rem;
+    & > * {
+      translate: 0.125rem 0;
     }
 
     &[data-icon="misc"] > * {
@@ -102,12 +102,8 @@
     font-size: 0.6875rem;
     image-rendering: pixelated;
 
-    &:hover {
-      filter: brightness(1.1);
-    }
-
-    &[aria-pressed="true"] {
-      font-weight: bold;
+    &:is(:hover, [aria-pressed="true"]) > * {
+      content: var(--lit-icon);
     }
   }
 }

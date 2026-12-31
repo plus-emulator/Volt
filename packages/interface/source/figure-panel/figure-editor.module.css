@@ -56,8 +56,7 @@
       background: var(--color-field-hovered);
     }
 
-    &:active,
-    &[aria-pressed="true"] {
+    &:active {
       border-image: var(--art-button-pressed);
     }
   }

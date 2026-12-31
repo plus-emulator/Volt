@@ -69,10 +69,11 @@ const KindButtons = (props: KindButtonsProps) => {
           class={styles['kind']}
           type="button"
           title={write(title)}
+          style={{ '--lit-icon': `var(--icon-garment-${type})` }}
           aria-pressed={props.shownType === type ? 'true' : 'false'}
           onClick={() => props.onChoose(type)}
         >
-          <ArtIcon name={props.shownType === type ? `garment-${type}` : `garment-${type}-off`} title={write(title)} />
+          <ArtIcon name={`garment-${type}-off`} title={write(title)} />
         </button>
       )}
     </For>

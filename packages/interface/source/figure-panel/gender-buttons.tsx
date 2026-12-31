@@ -30,11 +30,12 @@ export const GenderButtons = (props: GenderButtonsProps) => {
         <button
           class={styles['gender']}
           type="button"
+          style={{ '--lit-icon': `var(--icon-gender-${gender})` }}
           aria-pressed={props.chosen.gender === gender ? 'true' : 'false'}
           onClick={() => changeGender(gender)}
         >
           <span class={styles['icon']}>
-            <ArtIcon name={props.chosen.gender === gender ? `gender-${gender}` : `gender-${gender}-off`} title="" />
+            <ArtIcon name={`gender-${gender}-off`} title="" />
           </span>
           <span class={styles['title']}>{readText(textKey)}</span>
         </button>

@@ -35,8 +35,8 @@
 
   .slots {
     display: grid;
-    grid-template-columns: repeat(2, 3.5rem);
-    grid-auto-rows: 3.5rem;
+    grid-template: repeat(7, 3.5rem) / repeat(2, 3.5rem);
+    grid-auto-flow: column;
     gap: 0.1875rem 0.75rem;
     place-content: start;
     box-sizing: border-box;
@@ -64,11 +64,6 @@
     place-items: start;
     color: var(--color-text-on-field);
     font-weight: bold;
-
-    &:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
   }
 
   .keep {
@@ -83,7 +78,7 @@
 
   .wear {
     inset-block-start: 1.75rem;
-    inset-inline-start: 0.125rem;
+    inset-inline-start: 0.1875rem;
     inline-size: 1.375rem;
     block-size: 1.625rem;
     grid-template-rows: 0.9375rem;
@@ -95,25 +90,28 @@
     inset-inline-start: 1.8125rem;
     inline-size: 1.5rem;
     block-size: 3.125rem;
-    place-items: center;
+    place-content: center;
     border-radius: var(--closet-picture-radius);
     background: var(--closet-picture);
     overflow: hidden;
 
     &:disabled {
-      opacity: 1;
+      cursor: default;
     }
 
-    & canvas,
-    & img {
-      max-inline-size: 100%;
-      max-block-size: 100%;
+    & canvas {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      scale: 0.5;
+      transform-origin: 0 0;
+      translate: round(-25%, 1px) round(-25%, 1px);
     }
   }
 
   @media (pointer: coarse) {
     .slots {
-      grid-template-columns: repeat(auto-fill, 6rem);
+      grid-template: none / repeat(auto-fill, 6rem);
+      grid-auto-flow: row;
       grid-auto-rows: 5.75rem;
       inline-size: auto;
       margin-inline-end: 0.9375rem;
@@ -139,6 +137,11 @@
       inset-inline-start: 3rem;
       inline-size: 2.75rem;
       block-size: 5.25rem;
+
+      & canvas {
+        scale: 1;
+        translate: round(-50%, 1px) round(-50%, 1px);
+      }
     }
   }
 }

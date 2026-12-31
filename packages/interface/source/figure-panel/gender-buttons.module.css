@@ -7,8 +7,8 @@
     color: var(--color-text-on-field);
     font-weight: bold;
 
-    &:hover {
-      text-decoration: underline;
+    &:is(:hover, [aria-pressed="true"]) > .icon > * {
+      content: var(--lit-icon);
     }
 
     @media (pointer: coarse) {

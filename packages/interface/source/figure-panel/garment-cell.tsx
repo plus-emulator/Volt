@@ -44,7 +44,7 @@ export const GarmentCell = (props: GarmentCellProps) => {
       data-locked={props.canWear ? undefined : ''}
       onClick={() => props.onSelect()}
     >
-      <Show when={props.description} fallback={<span class={styles['none']}>None</span>}>
+      <Show when={props.description} fallback={<ArtIcon name="garment-none" title="None" />}>
         <Loading>
           <GarmentImage description={props.description} loadGarmentImage={props.loadGarmentImage} />
         </Loading>

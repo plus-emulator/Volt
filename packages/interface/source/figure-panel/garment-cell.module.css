@@ -7,15 +7,24 @@
     block-size: 3.125rem;
     border-radius: 50%;
     color: var(--color-text-on-field);
+    isolation: isolate;
 
-    &:hover {
-      background: var(--icon-garment-hilite, color-mix(in srgb, var(--color-well) 50%, transparent)) center no-repeat;
-      background-size: contain;
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--icon-garment-hilite, var(--color-well)) center / contain no-repeat;
+      opacity: 0;
+      content: "";
     }
 
-    &[aria-pressed="true"] {
-      background: var(--icon-garment-hilite, var(--color-well)) center no-repeat;
-      background-size: contain;
+    &:hover::before {
+      opacity: 0.5;
+    }
+
+    &[aria-pressed="true"]::before {
+      opacity: 1;
     }
 
     &:focus-visible {
@@ -29,12 +38,8 @@
     min-block-size: 0;
 
     [data-locked] > & {
-      opacity: 0.35;
+      opacity: 0.2;
     }
-  }
-
-  .none {
-    font-size: var(--font-size-dense);
   }
 
   .club {

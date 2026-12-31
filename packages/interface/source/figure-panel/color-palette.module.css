@@ -4,12 +4,12 @@
     --swatch-height: 1.4375rem;
 
     display: grid;
-    flex: none;
+    flex: 1 1 0;
     grid-template-columns: repeat(auto-fill, var(--swatch-width));
     grid-auto-rows: var(--swatch-height);
     align-content: start;
-    inline-size: 10.3125rem;
     min-inline-size: 0;
+    block-size: calc(4 * var(--swatch-height));
     margin: 0;
     padding: 0;
     border: 0;
@@ -20,39 +20,36 @@
       --swatch-width: 2.875rem;
       --swatch-height: 2.875rem;
 
-      flex: 1 1 0;
-      inline-size: auto;
+      block-size: auto;
     }
   }
 
   .color {
+    --frame: var(--icon-swatch-frame, none);
+
     position: relative;
     margin: 0 0.0625rem 0.125rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.125rem;
     background:
-      var(--icon-swatch-frame, none) center / 100% 100% no-repeat,
-      var(--color);
+      var(--frame) 0 0 / 100% 100% no-repeat,
+      linear-gradient(transparent 0.0625rem, rgb(0 0 0 / 13%) 0 0.875rem, rgb(0 0 0 / 27%) 0) 50% 0.125rem / 0.6875rem
+      0.9375rem no-repeat,
+      linear-gradient(var(--color) 0 0) 50% 0.125rem / 0.6875rem 0.9375rem no-repeat;
     image-rendering: pixelated;
 
-    &:hover {
-      background-image: var(--icon-swatch-frame-hovered, none);
+    &:is(:hover, [aria-pressed="true"]) {
+      --frame: var(--icon-swatch-frame-chosen, none);
     }
 
-    &[aria-pressed="true"] {
-      border-color: var(--color-field-border);
-      background-image: var(--icon-swatch-frame-chosen, none);
-      box-shadow: 0 0 0 0.0625rem var(--color-field-hovered);
-    }
-
-    &[data-locked] {
-      opacity: 0.45;
+    @media (pointer: coarse) {
+      background:
+        var(--frame) 0 0 / 100% 100% no-repeat,
+        linear-gradient(var(--color) 0 0) 50% 10% / 86% 72% no-repeat;
     }
   }
 
   .club {
     position: absolute;
-    inset-block-start: 0.5625rem;
+    inset-block-start: 0.625rem;
     inset-inline-start: 0.125rem;
     color: var(--color-text-on-bright);
     font-size: 0.4375rem;
