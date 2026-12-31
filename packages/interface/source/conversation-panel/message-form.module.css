@@ -60,7 +60,6 @@
     --art-button-pressed: var(--art-conversation-button-pressed);
     --art-button-off: var(--art-conversation-button);
 
-    position: relative;
     flex: 1;
     display: flex;
     align-items: center;
@@ -68,28 +67,12 @@
     min-inline-size: 0;
     min-block-size: 1.75rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-conversation-field);
+    border-image: var(--art-etched-field);
     border-radius: 0.3125rem;
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
 
-    &::before {
-      position: absolute;
-      inset: -0.0625rem;
-      border: 0.0625rem solid transparent;
-      border-image: var(--art-conversation-edge);
-      pointer-events: none;
-      content: "";
-    }
-
-    &:has(> input:focus)::before {
-      border-color: var(--color-text-on-field);
-      border-image-source: none;
-      border-radius: 0.25rem;
-    }
-
     & > input {
-      position: relative;
       flex: 1;
       min-block-size: 1rem;
       margin-block-end: 0.125rem;
@@ -168,10 +151,6 @@
     border: 0;
     border-image-source: none;
     background: none;
-
-    &::before {
-      display: none;
-    }
 
     & > input {
       min-block-size: var(--size-control);

@@ -34,7 +34,7 @@ const CONVERSATION_RULES: WindowRules = {
 };
 
 export const ConversationPanel = (props: ConversationPanelProps) => {
-  loadPanelArt('people');
+  loadPanelArt('people', 'etched-field');
   const now = createConversationClock();
   const { conversations } = props.controls;
   const friendIds = followSource(conversations, (source) => source.friendIds);
