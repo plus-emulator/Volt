@@ -87,7 +87,8 @@
     color: var(--name-ink);
 
     & > span {
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
