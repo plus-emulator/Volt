@@ -1,12 +1,12 @@
 import { Portal } from '@solidjs/web';
-import type { MarketplaceRules, OwnedFurniture } from '@volt/world';
-import { createMemo, Loading, onSettled, Show } from 'solid-js';
+import type { MarketplaceRules } from '@volt/world';
+import { createMemo, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
-import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -19,7 +19,6 @@ import styles from './sell-panel.module.css';
 
 const SELL_RULES: WindowRules = { size: [300, 'auto'], place: 'center', margins: [30, 6, 6] };
 const HOURS_PER_DAY = 24;
-const FRONT_ROTATION = 2;
 
 interface SellPanelProps {
   readonly stack: FurnitureStack;
@@ -33,27 +32,13 @@ interface SaleProps extends SellPanelProps {
   readonly title: string;
 }
 
-const FurniturePicture = (props: { readonly furniture: OwnedFurniture; readonly controls: MarketplaceControls }) => {
-  const image = createMemo(async () => {
-    const { kind, state, typeId } = props.furniture;
-    const painter = await props.controls.loadFurniturePainter({ kind, typeId, state });
-    const rotation = painter?.rotations.includes(FRONT_ROTATION) ? FRONT_ROTATION : painter?.rotations[0];
-    return rotation === undefined ? undefined : painter?.paint(rotation, state);
-  });
-  return (
-    <span class={styles['picture']}>
-      <Loading>
-        <PaintedImage image={image()} />
-      </Loading>
-    </span>
-  );
-};
-
 const SaleForm = (props: SaleProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['form']}>
-      <FurniturePicture furniture={props.stack.top} controls={props.controls} />
+      <span class={styles['picture']}>
+        <FurnitureFront furniture={props.stack.top} loadPainter={props.controls.loadFurniturePainter} />
+      </span>
       <Show when={props.stack.top.limitedEdition}>
         {(edition) => (
           <span class={styles['plaque']}>

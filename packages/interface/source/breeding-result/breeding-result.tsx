@@ -1,5 +1,5 @@
 import type { BredSeed } from '@volt/world';
-import { createMemo, For, onSettled } from 'solid-js';
+import { createMemo, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -50,13 +50,16 @@ export const BreedingResult = (props: BreedingResultProps) => {
               <BredSeedCard
                 seed={seed()}
                 describe={describer()}
+                loadPainter={building.loadFurniturePainter}
                 canPlace={isOwn(seed()) && furniture()?.has(seed().furnitureId) === true}
                 onPlace={() => place(seed())}
               />
             )}
           </For>
         </div>
-        <PushButton onPress={close}>{readText('breedpetsresult.widget.close')}</PushButton>
+        <Show when={!isLucky()}>
+          <PushButton onPress={close}>{readText('breedpetsresult.widget.close')}</PushButton>
+        </Show>
       </div>
     </Panel>
   );
