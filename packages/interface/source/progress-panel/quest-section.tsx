@@ -2,6 +2,7 @@ import { createMemo, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
+import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubNote } from './club-note.tsx';
 import styles from './quest-section.module.css';
@@ -18,7 +19,7 @@ export const QuestSection = (props: SectionProps) => {
   onSettled(commands.requestQuests);
   return (
     <SectionWindow title={text('quests.list.caption')} rules={QUEST_RULES} onClose={props.onClose}>
-      <div class={styles['entries']}>
+      <div class={[styles['entries'], scrollStyles['steady']]}>
         <Show when={categories()} fallback={<p>Loading the quests…</p>}>
           {(listed) => (
             <For each={listed()} keyed={({ name }) => name} fallback={<p>{text('quests.list.no_quests')}</p>}>

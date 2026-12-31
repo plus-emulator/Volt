@@ -6,7 +6,6 @@
     gap: 0.625rem;
     min-block-size: 0;
     padding-inline-start: 0.3125rem;
-    overflow-y: scroll;
   }
 
   .note {

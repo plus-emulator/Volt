@@ -3,9 +3,9 @@ import type { DailyTask } from '@volt/world';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DailyTaskList } from './daily-task-list.tsx';
-import styles from './unclaimed-tasks.module.css';
 
 interface UnclaimedTasksProps {
   readonly tasks: readonly DailyTask[];
@@ -20,7 +20,7 @@ export const UnclaimedTasks = (props: UnclaimedTasksProps) => {
   return (
     <Portal>
       <Panel title={text('dailytasks.unclaimed')} rules={UNCLAIMED_RULES} onClose={props.onClose}>
-        <div class={styles['tasks']}>
+        <div class={scrollStyles['steady']}>
           <DailyTaskList tasks={props.tasks} controls={props.controls} />
         </div>
       </Panel>

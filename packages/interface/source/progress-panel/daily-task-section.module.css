@@ -6,7 +6,10 @@
     margin: 0 0.1875rem 0.3125rem;
 
     & button {
+      inline-size: 6.75rem;
       block-size: max(1.875rem, var(--size-control));
+      padding: 0 0 0.125rem 0.0625rem;
+      white-space: nowrap;
     }
   }
 
