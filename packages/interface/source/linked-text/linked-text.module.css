@@ -1,0 +1,22 @@
+@layer components {
+  .piece {
+    &[data-bold] {
+      font-weight: bold;
+    }
+
+    &[data-italic] {
+      font-style: italic;
+    }
+
+    &[data-large] {
+      font-size: var(--font-size-title);
+      line-height: 1.25;
+    }
+  }
+
+  .link > button {
+    @media (pointer: fine) {
+      min-block-size: 0;
+    }
+  }
+}
