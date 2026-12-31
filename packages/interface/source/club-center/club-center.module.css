@@ -153,6 +153,7 @@
 
   .gifts button {
     min-block-size: max(2.0625rem, var(--size-control));
+    background: var(--color-panel-header);
     color: var(--color-text-on-dark);
     font-weight: bold;
   }

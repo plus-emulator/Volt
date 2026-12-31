@@ -20,6 +20,11 @@
     & > button {
       inline-size: 100%;
       min-block-size: max(1.875rem, var(--size-control));
+
+      &:disabled {
+        background: var(--color-panel-header);
+        -webkit-text-fill-color: var(--color-window-title);
+      }
     }
   }
 
