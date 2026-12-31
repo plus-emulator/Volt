@@ -1,6 +1,7 @@
 import type { PremiumOffer, RewardTrack } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { Frame } from '../panel/frames.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -12,7 +13,15 @@ import { TrackPrizes } from './track-prizes.tsx';
 import { TrackProfile } from './track-profile.tsx';
 import { TrackTasks } from './track-tasks.tsx';
 
-const TRACK_RULES: WindowRules = { size: [1103, 722], place: ['center', 20] };
+const TRACK_RULES: WindowRules = { size: [1103, 722], place: ['center', 20], margins: [44, 12, 11] };
+
+const THEME_FRAMES: Readonly<Record<RewardTrack['theme'], Frame>> = {
+  blue: 'track-blue',
+  orange: 'track-orange',
+  forest_green: 'track-forest-green',
+  red: 'track-red',
+  cyan: 'track-cyan',
+};
 
 export const TrackSection = (props: SectionProps) => {
   loadPanelArt('reward-track');
@@ -22,11 +31,17 @@ export const TrackSection = (props: SectionProps) => {
   const describer = createMemo(() => loadDescriber());
   const [upgradingOffer, setUpgradingOffer] = createSignal<PremiumOffer>();
   const shown = (): RewardTrack | undefined => tracks().get(props.section ?? '') ?? tracks().values().next().value;
+  const listed = () => [shown()].filter((track) => track !== undefined);
   return (
-    <SectionWindow title={text('reward_track.title')} rules={TRACK_RULES} frame="track-blue" onClose={props.onClose}>
-      <Show when={shown()} fallback={<p>There are no reward tracks now.</p>}>
+    <SectionWindow
+      title={text('reward_track.title')}
+      rules={TRACK_RULES}
+      frame={THEME_FRAMES[shown()?.theme ?? 'blue']}
+      onClose={props.onClose}
+    >
+      <For each={listed()} keyed={({ id }) => id} fallback={<p>There are no reward tracks now.</p>}>
         {(track) => (
-          <div class={styles['track']}>
+          <div class={styles['track']} data-theme={track().theme}>
             <header class={styles['header']}>
               <TrackProfile
                 track={track()}
@@ -49,7 +64,7 @@ export const TrackSection = (props: SectionProps) => {
             </Show>
           </div>
         )}
-      </Show>
+      </For>
     </SectionWindow>
   );
 };

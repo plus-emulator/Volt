@@ -1,0 +1,13 @@
+@layer components {
+  .picture {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--picture) no-repeat center;
+    image-rendering: pixelated;
+  }
+
+  .large {
+    zoom: 2;
+  }
+}

@@ -1,12 +1,49 @@
-import { type TrackTask } from '@volt/world';
-import { findTaskLevel } from './task-level.ts';
-import { For, Show } from 'solid-js';
+import type { TrackTask } from '@volt/world';
+import { createEffect, For, Show } from 'solid-js';
 import type { ProgressText } from '../progress-controls.ts';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './task-details.module.css';
+import { findTaskLevel } from './task-level.ts';
 import { TaskPicture } from './task-picture.tsx';
-import { describeLevelProgress } from './track-task-row.tsx';
-import taskStyles from './track-tasks.module.css';
+import pointStyles from './task-points.module.css';
+import { TrackBar } from './track-bar.tsx';
+import boxStyles from './track-box.module.css';
+
+interface TaskLevelsProps {
+  readonly task: TrackTask;
+}
+
+const TaskLevels = (props: TaskLevelsProps) => {
+  const text = useWindowTexts();
+  let list: HTMLOListElement | undefined;
+  createEffect(
+    () => props.task.id,
+    () => list?.children[findTaskLevel(props.task)]?.scrollIntoView({ block: 'nearest' }),
+  );
+  return (
+    <ol ref={(element) => (list = element)} class={[styles['levels'], scrollStyles['thin']]}>
+      <For each={props.task.levels}>
+        {(level, index) => (
+          <li
+            class={[boxStyles['box'], styles['level']]}
+            data-is-current={index() === findTaskLevel(props.task) ? '' : undefined}
+          >
+            <span class={styles['levelName']}>{text('reward_track.levels.level', { level: index() + 1 })}</span>
+            <TrackBar progress={props.task.progress} goal={level.goal} />
+            <span class={styles['progress']}>
+              {props.task.progress} / {level.goal}
+            </span>
+            <Show when={props.task.progress >= level.goal} fallback={<span />}>
+              <span class={styles['done']} />
+            </Show>
+            <span class={pointStyles['points']}>{level.trackPoints}</span>
+          </li>
+        )}
+      </For>
+    </ol>
+  );
+};
 
 interface TaskDetailsProps {
   readonly trackId: string;
@@ -17,26 +54,14 @@ interface TaskDetailsProps {
 export const TaskDetails = (props: TaskDetailsProps) => {
   const text = useWindowTexts();
   return (
-    <section class={taskStyles['details']}>
-      <TaskPicture trackId={props.trackId} task={props.task} isLarge />
+    <section class={[boxStyles['box'], boxStyles['plain'], styles['details']]}>
+      <span class={styles['picture']}>
+        <TaskPicture trackId={props.trackId} task={props.task} isLarge />
+      </span>
       <strong class={styles['name']}>{props.description.title}</strong>
       <p class={styles['text']}>{props.description.text}</p>
       <span class={styles['title']}>{text('reward_track.levels.title')}</span>
-      <ol class={styles['levels']}>
-        <For each={props.task.levels}>
-          {(level, index) => (
-            <li class={styles['level']} data-is-current={index() === findTaskLevel(props.task) ? '' : undefined}>
-              <span>{text('reward_track.levels.level', { level: index() + 1 })}</span>
-              <span class={taskStyles['taskBar']} style={describeLevelProgress(props.task.progress, level.goal)} />
-              <span class={styles['progress']}>
-                {props.task.progress} / {level.goal}
-              </span>
-              <span class={styles['done']} data-is-done={props.task.progress >= level.goal ? '' : undefined} />
-              <span class={taskStyles['taskPoints']}>{level.trackPoints}</span>
-            </li>
-          )}
-        </For>
-      </ol>
+      <TaskLevels task={props.task} />
       <Show when={props.description.hint}>
         <div class={styles['hint']}>
           <strong>{text('reward_track.levels.tip')}</strong>

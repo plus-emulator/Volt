@@ -1,0 +1,11 @@
+@layer components {
+  .points {
+    min-inline-size: 1.25rem;
+    padding-inline-end: 1.5rem;
+    background: var(--icon-track-point-small) no-repeat 100% 50%;
+    font-size: var(--font-size-large);
+    font-weight: bold;
+    line-height: 1.1875rem;
+    text-align: end;
+  }
+}

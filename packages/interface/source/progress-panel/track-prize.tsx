@@ -1,9 +1,8 @@
 import { findRewardStatus, type RewardTrack, type TrackReward } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { createConfirmation } from '../create-confirmation.ts';
-import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
-import { RewardImage } from '../reward-image/reward-image.tsx';
+import { RewardPicture } from '../reward-picture/reward-picture.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './track-prizes.module.css';
@@ -48,15 +47,11 @@ export const TrackPrize = (props: TrackPrizeProps) => {
         class={styles['cell']}
         type="button"
         title={text(findTooltipKey(props.track, props.reward, isLocked()))}
+        data-has-amount={countReward(props.reward) > 1 ? '' : undefined}
         disabled={claim.stage() === 'waiting'}
         onClick={press}
       >
-        <Show
-          when={props.reward.reward.kind === 'habbicon' && props.reward.reward.habbiconId}
-          fallback={<RewardImage reward={props.reward.reward} describe={describe()} isSmall />}
-        >
-          {(id) => <HabbiconImage habbiconId={id()} />}
-        </Show>
+        <RewardPicture reward={props.reward.reward} describe={describe()} />
         <Show when={countReward(props.reward) > 1}>
           <span class={styles['quantity']}>{countReward(props.reward)}</span>
         </Show>

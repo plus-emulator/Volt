@@ -178,6 +178,7 @@ export {
   findRewardStatus,
   type PremiumOffer,
   type RewardTrack,
+  TRACK_THEMES,
   type TrackReward,
   type TrackTask,
 } from './reward-track.ts';

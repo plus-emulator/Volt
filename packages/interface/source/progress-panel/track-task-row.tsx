@@ -1,8 +1,11 @@
-import { type TrackTask } from '@volt/world';
-import { findTaskLevel } from './task-level.ts';
+import type { TrackTask } from '@volt/world';
 import type { ProgressText } from '../progress-controls.ts';
+import { findTaskLevel } from './task-level.ts';
 import { TaskPicture } from './task-picture.tsx';
-import styles from './track-tasks.module.css';
+import pointStyles from './task-points.module.css';
+import { TrackBar } from './track-bar.tsx';
+import boxStyles from './track-box.module.css';
+import styles from './track-task-row.module.css';
 
 interface TrackTaskRowProps {
   readonly trackId: string;
@@ -12,28 +15,33 @@ interface TrackTaskRowProps {
   readonly onChoose: () => void;
 }
 
-export const describeLevelProgress = (progress: number, goal: number) => ({
-  '--done': goal <= 0 ? 1 : Math.min(1, Math.max(0, progress / goal)),
-});
-
 export const TrackTaskRow = (props: TrackTaskRowProps) => {
   const level = () => props.task.levels[findTaskLevel(props.task)];
+  const goal = () => level()?.goal ?? 0;
   return (
     <li>
       <button
-        class={styles['task']}
+        class={[boxStyles['box'], boxStyles['choice'], styles['task']]}
         type="button"
         aria-pressed={props.isChosen ? 'true' : 'false'}
         onClick={() => props.onChoose()}
       >
-        <TaskPicture trackId={props.trackId} task={props.task} />
-        <strong class={styles['taskName']}>{props.description.title}</strong>
-        <span class={styles['taskText']}>{props.description.text}</span>
-        <span class={styles['taskBar']} style={describeLevelProgress(props.task.progress, level()?.goal ?? 0)} />
-        <span class={styles['taskNumbers']}>
-          {props.task.progress} / {level()?.goal ?? 0}
+        <span class={styles['picture']}>
+          <TaskPicture trackId={props.trackId} task={props.task} />
         </span>
-        <span class={styles['taskPoints']}>{level()?.trackPoints ?? 0}</span>
+        <strong class={styles['name']}>{props.description.title}</strong>
+        <span class={styles['text']} title={props.description.text}>
+          {props.description.text}
+        </span>
+        <span class={styles['bar']}>
+          <TrackBar progress={props.task.progress} goal={goal()} />
+        </span>
+        <span class={styles['numbers']}>
+          {props.task.progress} / {goal()}
+        </span>
+        <span class={[boxStyles['box'], boxStyles['plain'], styles['points']]}>
+          <span class={pointStyles['points']}>{level()?.trackPoints ?? 0}</span>
+        </span>
       </button>
     </li>
   );

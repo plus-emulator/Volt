@@ -1,5 +1,7 @@
 import type { Reward, RewardStatus } from './reward.ts';
 
+export const TRACK_THEMES = ['blue', 'orange', 'forest_green', 'red', 'cyan'] as const;
+
 interface TaskLevel {
   readonly goal: number;
   readonly trackPoints: number;
@@ -31,6 +33,7 @@ export interface PremiumOffer {
 
 export interface RewardTrack {
   readonly id: string;
+  readonly theme: (typeof TRACK_THEMES)[number];
   readonly points: number;
   readonly hasPremium: boolean;
   readonly premiumOffer: PremiumOffer | undefined;

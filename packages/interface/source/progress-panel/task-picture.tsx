@@ -1,5 +1,5 @@
 import type { TrackTask } from '@volt/world';
-import styles from './track-tasks.module.css';
+import styles from './task-picture.module.css';
 
 const PICTURE_NAME = /^[\w-]{1,64}$/;
 
@@ -17,7 +17,7 @@ interface TaskPictureProps {
 
 export const TaskPicture = (props: TaskPictureProps) => (
   <span
-    class={[styles['picture'], props.isLarge && styles['largePicture']]}
+    class={[styles['picture'], props.isLarge && styles['large']]}
     style={{ '--picture': describePicture(props.trackId, props.task) }}
     aria-hidden="true"
   />

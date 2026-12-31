@@ -9,6 +9,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PremiumBenefits } from './premium-benefits.tsx';
 import styles from './premium-card.module.css';
+import boxStyles from './track-box.module.css';
 
 interface PremiumCardProps {
   readonly track: RewardTrack;
@@ -16,12 +17,12 @@ interface PremiumCardProps {
   readonly onClose: () => void;
 }
 
-const PREMIUM_RULES: WindowRules = { size: [390, 'auto'], place: 'center' };
+const PREMIUM_RULES: WindowRules = { size: [390, 'auto'], place: 'center', margins: [45, 12, 11] };
 const UNLOCK_DELAY = 500;
 
 export const PremiumCard = (props: PremiumCardProps) => {
   const text = useWindowTexts();
-  const { commands, locateImage, progress } = props.controls;
+  const { commands, progress } = props.controls;
   const isWaiting = followSource(progress, ({ premiumTrackId }) => premiumTrackId !== undefined);
   const [isLocked, setIsLocked] = createSignal(false, { ownedWrite: true });
   createEffect(isWaiting, (waiting) => {
@@ -44,14 +45,19 @@ export const PremiumCard = (props: PremiumCardProps) => {
             onClose={props.onClose}
           >
             <div class={styles['card']}>
-              <PremiumBenefits track={props.track} offer={shown()} locateImage={locateImage} />
+              <PremiumBenefits track={props.track} offer={shown()} />
               <div class={styles['commands']}>
                 <PushButton isDisabled={isLocked()} onPress={props.onClose}>
                   {text('reward_track.premium.confirm.cancel')}
                 </PushButton>
-                <PushButton isDisabled={isLocked()} isMainAction onPress={() => commands.buyPremium(props.track.id)}>
+                <button
+                  class={[boxStyles['shiny'], styles['buy']]}
+                  type="button"
+                  disabled={isLocked()}
+                  onClick={() => commands.buyPremium(props.track.id)}
+                >
                   {text('reward_track.premium.confirm.buy')}
-                </PushButton>
+                </button>
               </div>
             </div>
           </Panel>

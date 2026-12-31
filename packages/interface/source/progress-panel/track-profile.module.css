@@ -1,0 +1,112 @@
+@layer components {
+  .profile {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    flex: none;
+    inline-size: 16.5rem;
+    block-size: 15.1875rem;
+    pointer-events: none;
+  }
+
+  .ground {
+    --fill: var(--track-light);
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: inset(0 1.1875rem 0 0);
+  }
+
+  .bulge {
+    position: absolute;
+    inset: -3.5625rem auto auto 12.9375rem;
+    z-index: -1;
+    box-sizing: border-box;
+    inline-size: 4.375rem;
+    block-size: 18.75rem;
+    border: 0.125rem solid hwb(from var(--track-light) h calc((90 - b) * (w / (100 - b) - 0.2)) calc(b + 10));
+    border-radius: 50%;
+    background: var(--track-light);
+    clip-path: inset(3.6875rem 0 0 2.125rem);
+  }
+
+  .avatar {
+    --middle: 50%;
+    --floor: 7.125rem;
+    --zoom: 0.0625rem;
+
+    position: absolute;
+    inset: -0.9375rem auto auto -0.1875rem;
+    inline-size: 5.625rem;
+    block-size: 8.125rem;
+    overflow: hidden;
+  }
+
+  .about {
+    position: absolute;
+    inset: 0 auto auto 5.5625rem;
+    display: grid;
+    align-content: center;
+    gap: 0.3125rem;
+    inline-size: 10rem;
+    block-size: 7.625rem;
+    font-size: var(--font-size-tools);
+    line-height: 0.75rem;
+
+    & > * {
+      display: -webkit-box;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  .name {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .total {
+    --fill: var(--track-medium);
+
+    position: absolute;
+    inset: 7.625rem auto auto 2.6875rem;
+    display: grid;
+    justify-items: center;
+    inline-size: 11.1875rem;
+    block-size: 3.875rem;
+    padding-block-start: 0.3125rem;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    line-height: 0.875rem;
+  }
+
+  .points {
+    padding-inline-start: 2.0625rem;
+    background: var(--icon-track-point-large) no-repeat 0 50%;
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+
+  .collected {
+    position: absolute;
+    inset: 12.25rem auto auto 0.5625rem;
+    display: grid;
+    align-items: center;
+    inline-size: 14.4375rem;
+    block-size: 2.625rem;
+    padding: 0.0625rem 0 0 1.5625rem;
+    background: var(--icon-track-checkmark) no-repeat 0 55%;
+
+    &::before {
+      position: absolute;
+      inset: 0 auto auto 0.4375rem;
+      inline-size: 14.4375rem;
+      block-size: 0.125rem;
+      background: var(--track-rule);
+      content: "";
+    }
+  }
+}

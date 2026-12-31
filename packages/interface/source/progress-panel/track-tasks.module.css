@@ -6,22 +6,19 @@
     block-size: 26.125rem;
   }
 
-  .list,
-  .details {
+  .list {
     position: relative;
-    box-shadow: inset 0 0 0 0.0625rem var(--color-track-edge);
-    border-radius: var(--radius-inner);
-    background: var(--color-track-well);
   }
 
   .heading {
     position: absolute;
-    inset: 0.6875rem auto auto 2.875rem;
-    font-size: var(--font-size-body);
+    inset: 0.625rem auto auto 2.9375rem;
+    font-size: var(--font-size-large);
+    line-height: 1.1875rem;
 
     &::before {
       position: absolute;
-      inset: 0.375rem auto auto -1.6875rem;
+      inset: 0.375rem auto auto -1.8125rem;
       inline-size: 1.1875rem;
       block-size: 1.5625rem;
       background: var(--icon-track-task-list) no-repeat;
@@ -31,34 +28,42 @@
 
   .completion {
     position: absolute;
-    inset: 1.9375rem auto auto 2.875rem;
+    inset: 1.875rem auto auto 2.9375rem;
+    color: #3c3c3c;
+    line-height: 1.0625rem;
   }
 
   .tabs {
     position: absolute;
-    inset: 3.625rem auto auto 0.875rem;
+    inset: 3.5625rem auto auto 0.8125rem;
     display: flex;
     gap: 0.4375rem;
+  }
 
-    & button {
-      inline-size: 5.5rem;
-      block-size: 1.8125rem;
-      padding: 0;
-      border: 0;
-      border-radius: var(--radius-inner);
+  .tab {
+    --fill: var(--track-dark);
+
+    inline-size: 5.5rem;
+    block-size: 1.8125rem;
+
+    &[aria-pressed="false"] {
+      box-sizing: border-box;
+      border: 0.125rem solid #b7b7b7;
+      border-radius: 0.25rem;
       background: #dddcdc;
       color: #444;
-    }
+      font-weight: bold;
 
-    & button[aria-pressed="true"] {
-      background: var(--color-track-header);
-      color: var(--color-text-on-dark);
+      &:hover {
+        border-color: var(--track-dark);
+        background: var(--track-light);
+      }
     }
   }
 
   .tasks {
     position: absolute;
-    inset: 5.875rem auto auto 0.875rem;
+    inset: 5.8125rem auto auto 0.8125rem;
     display: grid;
     align-content: start;
     gap: 0.3125rem;
@@ -66,144 +71,69 @@
     block-size: 16.1875rem;
     margin: 0;
     padding: 0;
-    overflow-y: auto;
+    overflow: hidden auto;
     list-style: none;
   }
 
-  .task {
-    position: relative;
-    display: block;
-    inline-size: 25.375rem;
-    block-size: 3.8125rem;
-    padding: 0;
-    border: 0.0625rem solid var(--color-track-edge);
-    border-radius: var(--radius-inner);
-    background: var(--color-track-well);
-    text-align: start;
-
-    &:hover {
-      background: var(--color-track-edge);
-    }
-
-    &[aria-pressed="true"] {
-      background: var(--color-track-chosen);
-    }
-
-    & > * {
-      position: absolute;
-    }
-  }
-
-  .taskName {
-    inset: 0.4375rem auto auto 4.1875rem;
-  }
-
-  .taskText {
-    inset: 1.4375rem auto auto 4.1875rem;
-    inline-size: 12.625rem;
-    min-inline-size: 0;
-    overflow: clip visible;
-    font-size: var(--font-size-tools);
-    line-height: 1rem;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .taskBar {
-    block-size: 0.4375rem;
-    background:
-      linear-gradient(#eba60c, #eba60c) no-repeat 0 0 / calc(var(--done) * 100%) 100%,
-      #ccc;
-
-    .task & {
-      inset: 2.75rem auto auto 4.25rem;
-      inline-size: 12.5rem;
-    }
-  }
-
-  .taskNumbers {
-    inset: 2.375rem auto auto 17.5rem;
-    font-size: var(--font-size-tools);
-    line-height: 1rem;
-  }
-
-  .taskPoints {
-    padding-inline-end: 1.5625rem;
-    background: var(--icon-track-point-small) no-repeat 100% 50%;
-    font-weight: bold;
-
-    .task & {
-      inset: 0.9375rem auto auto 20.6875rem;
-      inline-size: 3.875rem;
-      box-sizing: border-box;
-      padding: 0.25rem 1.875rem 0.25rem 0.5rem;
-      border: 0.0625rem solid var(--color-track-edge);
-      border-radius: var(--radius-inner);
-      background-position: 2.3125rem 50%;
-      text-align: end;
-    }
-  }
-
   .tip {
+    --fill: #f5e1b9;
+
     position: absolute;
-    inset: 22.5625rem auto auto 0.5625rem;
+    inset: 22.5rem auto auto 0.5rem;
+    display: grid;
+    align-items: center;
     inline-size: 26.625rem;
     block-size: 3rem;
-    box-sizing: border-box;
     margin: 0;
-    padding: 0.5625rem 6rem 0 3.5625rem;
-    border-radius: var(--radius-inner);
-    background:
-      var(--icon-track-reward-gift) no-repeat 0.5rem 0.4375rem,
-      var(--icon-track-frank-and-piccolo) no-repeat 20.5625rem 0.4375rem,
-      #f5e1b9;
-    font-size: var(--font-size-dense);
+    padding: 0 6.3125rem 0 3.625rem;
+    line-height: 0.875rem;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: 0.375rem auto auto 0.4375rem;
+      inline-size: 2.5625rem;
+      block-size: 2.25rem;
+      background: var(--icon-track-reward-gift) no-repeat;
+      content: "";
+    }
+
+    &::after {
+      inset-inline-start: 20.5rem;
+      inline-size: 5.5rem;
+      block-size: 2.4375rem;
+      background-image: var(--icon-track-frank-and-piccolo);
+    }
   }
 
   .upgrade {
-    padding-inline-end: 7rem;
-    background:
-      var(--icon-track-reward-gift-premium) no-repeat 0.5rem 0.4375rem,
-      #f1def7;
+    --fill: #f1def7;
 
-    & button {
-      position: absolute;
-      inset: 0.5625rem auto auto 20.1875rem;
-      inline-size: 5.6875rem;
-      block-size: 1.875rem;
-      border: 0;
-      border-radius: var(--radius-inner);
-      background: #b265ce;
-      color: var(--color-text-on-dark);
-      font-weight: bold;
+    padding-inline-end: 8.8125rem;
+
+    &::before {
+      background-image: var(--icon-track-reward-gift-premium);
+    }
+
+    &::after {
+      content: none;
     }
   }
 
-  .picture {
-    inset: 0.375rem auto auto 0.5625rem;
-    inline-size: 3.25rem;
-    block-size: 3.125rem;
-    background: var(--picture) no-repeat center;
-  }
+  .buy {
+    --fill: #b265ce;
 
-  .largePicture {
     position: absolute;
-    inset: 1.4375rem auto auto 1.4375rem;
-    inline-size: 6.5rem;
-    block-size: 6.25rem;
-    background-size: contain;
-    image-rendering: pixelated;
+    inset: 0.5rem 0.6875rem auto auto;
+    min-inline-size: 5.6875rem;
+    block-size: 1.875rem;
   }
 
   @media (width < 60rem) {
     .body {
       grid-template-columns: 39.25rem;
+      grid-auto-rows: 26.125rem;
       block-size: auto;
-    }
-
-    .list,
-    .details {
-      block-size: 26.125rem;
     }
 
     .list {
@@ -212,16 +142,21 @@
   }
 
   @media (pointer: coarse) {
-    .tabs button {
+    .tab,
+    .buy {
       position: relative;
     }
 
-    .tabs button::before,
-    .upgrade button::before {
+    .tab::before,
+    .buy::before {
       position: absolute;
       z-index: 1;
       inset: calc(50% - var(--size-control) / 2) 0;
       content: "";
+    }
+
+    .buy {
+      position: absolute;
     }
   }
 }

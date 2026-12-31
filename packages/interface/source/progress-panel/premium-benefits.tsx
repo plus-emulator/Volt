@@ -1,16 +1,15 @@
 import type { PremiumOffer, RewardTrack } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { CREDITS_IMAGE, locatePointsImage } from '../currency.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import styles from './premium-card.module.css';
+import boxStyles from './track-box.module.css';
 
 interface PremiumBenefitsProps {
   readonly track: RewardTrack;
   readonly offer: PremiumOffer;
-  readonly locateImage: (path: string) => string;
 }
-
-const DIAMONDS_TYPE = 5;
 
 const listBenefits = (track: RewardTrack, { boost, instantPoints }: PremiumOffer, text: TextReader) =>
   [
@@ -24,30 +23,33 @@ const listBenefits = (track: RewardTrack, { boost, instantPoints }: PremiumOffer
 
 export const PremiumBenefits = (props: PremiumBenefitsProps) => {
   const text = useWindowTexts();
+  loadPanelArt('reward-pictures');
   return (
     <>
-      <div class={styles['track']}>
-        <span class={styles['icon']} />
-        <strong class={styles['title']}>{text('reward_track.rewards.premium')}</strong>
-        <span>{text('reward_track.rewards.premium.info')}</span>
+      <div class={[boxStyles['box'], styles['track']]}>
+        <span class={[boxStyles['box'], styles['icon']]} />
+        <span class={styles['about']}>
+          <strong>{text('reward_track.rewards.premium')}</strong>
+          {text('reward_track.rewards.premium.info')}
+        </span>
       </div>
       <div class={styles['benefits']}>
         <p>{text('reward_track.premium.confirm.desc')}</p>
         <For each={listBenefits(props.track, props.offer, text)}>
-          {(benefit) => <p class={styles['benefit']}>{benefit}</p>}
+          {(benefit) => <p class={[boxStyles['box'], styles['benefit']]}>{benefit}</p>}
         </For>
       </div>
-      <div class={styles['cost']}>
+      <div class={[boxStyles['box'], styles['cost']]}>
         <span>{text('catalog.purchase.confirmation.dialog.cost')}</span>
         <span class={styles['price']}>
           <Show when={props.offer.credits > 0}>
             {props.offer.credits}
-            <img src={props.locateImage(CREDITS_IMAGE)} alt="" />
+            <ArtIcon name="reward-credits" title="credits" />
           </Show>
           <Show when={props.offer.credits > 0 && props.offer.diamonds > 0}>+</Show>
           <Show when={props.offer.diamonds > 0}>
             {props.offer.diamonds}
-            <img src={props.locateImage(locatePointsImage(DIAMONDS_TYPE))} alt="" />
+            <ArtIcon name="reward-diamonds" title="diamonds" />
           </Show>
         </span>
       </div>

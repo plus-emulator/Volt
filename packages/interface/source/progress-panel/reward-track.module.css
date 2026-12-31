@@ -1,18 +1,44 @@
 @layer components {
   .track {
-    --color-track-edge: #ddebf9;
-    --color-track-header: #3576b9;
-    --color-track-box: #cfe2f9;
-    --color-track-well: #f0f0f0;
-    --color-track-chosen: #bdd6ef;
+    --track-dark: #3576b9;
+    --track-medium: #cfe2f9;
+    --track-light: #ddebf9;
+    --track-chosen: #bdd6ef;
+    --track-rule: hwb(from var(--track-light) h calc((95 - b) * (w / (100 - b) - 0.1)) calc(b + 5));
+    --track-mark: hwb(from var(--track-medium) h calc((82 - b) * (w / (100 - b) - 0.36)) calc(b + 18));
 
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     gap: 0.375rem;
-    inline-size: 67.4375rem;
     max-inline-size: 100%;
-    margin: 0 auto;
-    overflow: auto;
+
+    &[data-theme="orange"] {
+      --track-dark: #c97918;
+      --track-medium: #ffdfb2;
+      --track-light: #ffefd6;
+      --track-chosen: #ffcf91;
+    }
+
+    &[data-theme="forest_green"] {
+      --track-dark: #3f8a45;
+      --track-medium: #cdeacb;
+      --track-light: #e1f3df;
+      --track-chosen: #b8dfb6;
+    }
+
+    &[data-theme="red"] {
+      --track-dark: #b84b4b;
+      --track-medium: #f1cccc;
+      --track-light: #f8dddd;
+      --track-chosen: #e7b8b8;
+    }
+
+    &[data-theme="cyan"] {
+      --track-dark: #1f9eb3;
+      --track-medium: #c7eff5;
+      --track-light: #dcf7fb;
+      --track-chosen: #b5e9f1;
+    }
   }
 
   .header {
@@ -24,90 +50,11 @@
     }
   }
 
-  .profile {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    inline-size: 16.5rem;
-    box-sizing: border-box;
-    border: 0.0625rem solid var(--color-track-edge);
-    border-radius: var(--radius-inner);
-    background: var(--color-track-edge);
-  }
-
-  .avatar {
-    --middle: 50%;
-    --floor: 6.75rem;
-    --zoom: 0.0625rem;
-
-    position: absolute;
-    inset: -0.9375rem auto auto -0.1875rem;
-    inline-size: 5.625rem;
-    block-size: 8.125rem;
-    overflow: hidden;
-  }
-
-  .about {
-    position: absolute;
-    inset: 0 auto auto 5.4375rem;
-    display: grid;
-    align-content: center;
-    gap: 0.25rem;
-    inline-size: 10rem;
-    block-size: 7.625rem;
-
-    & > * {
-      display: -webkit-box;
-      overflow: hidden;
-      overflow-wrap: anywhere;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-    }
-
-    & small {
-      inline-size: 9.8125rem;
-      font-size: var(--font-size-dense);
-      line-height: 0.875rem;
-    }
-  }
-
-  .name {
-    font-size: 1.125rem;
-    line-height: 1.5rem;
-  }
-
-  .total {
-    position: absolute;
-    inset: 7.625rem auto auto 2.6875rem;
-    display: grid;
-    justify-items: center;
-    inline-size: 11.1875rem;
-    block-size: 3.875rem;
-    box-sizing: border-box;
-    padding-block-start: 0.5rem;
-    border-radius: var(--radius-inner);
-    background: var(--color-track-box);
-  }
-
-  .points {
-    padding-inline-start: 1.9375rem;
-    background: var(--icon-track-point-large) no-repeat 0 50%;
-    font-size: 1.5rem;
-    font-weight: bold;
-    line-height: 1.75rem;
-  }
-
-  .collected {
-    position: absolute;
-    inset: 12.25rem auto auto 0.5625rem;
-    inline-size: 14.4375rem;
-    box-sizing: border-box;
-    padding: 0.5rem 0 0 1.4375rem;
-    border-block-start: 0.125rem solid var(--color-track-box);
-    background: var(--icon-track-checkmark) no-repeat 0 0.5rem;
-  }
-
   @media (width < 60rem) {
+    .track {
+      overflow: auto;
+    }
+
     .header {
       flex-direction: column;
       gap: 0.375rem;
@@ -116,10 +63,6 @@
       & > :last-child {
         margin-inline-start: 0;
       }
-    }
-
-    .profile {
-      block-size: 15.1875rem;
     }
   }
 }

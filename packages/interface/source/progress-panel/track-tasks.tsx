@@ -1,10 +1,12 @@
-import { type RewardTrack, type TrackTask } from '@volt/world';
+import type { RewardTrack, TrackTask } from '@volt/world';
 import { isTaskComplete } from './task-level.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { ProgressDescriber } from '../progress-controls.ts';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { TaskDetails } from './task-details.tsx';
 import { TrackTaskRow } from './track-task-row.tsx';
+import boxStyles from './track-box.module.css';
 import styles from './track-tasks.module.css';
 
 interface TrackTasksProps {
@@ -30,6 +32,7 @@ const TaskTabs = (props: { readonly chosen: TaskTab; readonly onChoose: (tab: Ta
       <For each={TAB_NAMES}>
         {(name) => (
           <button
+            class={[styles['tab'], name === props.chosen && boxStyles['shiny']]}
             type="button"
             aria-pressed={name === props.chosen ? 'true' : 'false'}
             onClick={() => props.onChoose(name)}
@@ -45,10 +48,13 @@ const TaskTabs = (props: { readonly chosen: TaskTab; readonly onChoose: (tab: Ta
 const TrackTip = (props: { readonly isUpgradable: boolean; readonly onUpgrade: () => void }) => {
   const text = useWindowTexts();
   return (
-    <Show when={props.isUpgradable} fallback={<p class={styles['tip']}>{text('reward_track.tasks.tip')}</p>}>
-      <p class={[styles['tip'], styles['upgrade']]}>
+    <Show
+      when={props.isUpgradable}
+      fallback={<p class={[boxStyles['box'], styles['tip']]}>{text('reward_track.tasks.tip')}</p>}
+    >
+      <p class={[boxStyles['box'], styles['tip'], styles['upgrade']]}>
         {text('reward_track.tasks.tip_upgrade')}
-        <button type="button" onClick={() => props.onUpgrade()}>
+        <button class={[boxStyles['shiny'], styles['buy']]} type="button" onClick={() => props.onUpgrade()}>
           {text('reward_track.tasks.tip_upgrade.button')}
         </button>
       </p>
@@ -66,7 +72,7 @@ export const TrackTasks = (props: TrackTasksProps) => {
   const isUpgradable = () => props.track.premiumOffer !== undefined && !props.track.hasPremium;
   return (
     <div class={styles['body']}>
-      <section class={styles['list']}>
+      <section class={[boxStyles['box'], boxStyles['plain'], styles['list']]}>
         <strong class={styles['heading']}>{text('reward_track.tasks')}</strong>
         <span class={styles['completion']}>
           {text('reward_track.tasks.progress', {
@@ -75,7 +81,7 @@ export const TrackTasks = (props: TrackTasksProps) => {
           })}
         </span>
         <TaskTabs chosen={tab()} onChoose={setTab} />
-        <ol class={styles['tasks']}>
+        <ol class={[styles['tasks'], scrollStyles['thin']]}>
           <For each={listed()} keyed={({ id }) => id}>
             {(task) => (
               <TrackTaskRow

@@ -1,0 +1,40 @@
+@layer components {
+  .box {
+    --edge: hwb(from var(--fill) h calc((90 - b) * (w / (100 - b) - 0.2)) calc(b + 10));
+    --rim: hwb(from var(--fill) h calc((94 - b) * (w / (100 - b) - 0.12)) calc(b + 6));
+
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--edge);
+    border-radius: 0.3125rem;
+    background: var(--fill);
+    box-shadow: inset 0 0 0 0.0625rem var(--rim);
+  }
+
+  .plain,
+  .choice:not(:hover, [aria-pressed="true"]) {
+    --fill: #f0f0f0;
+    --edge: #bdbdbd;
+    --rim: #d1d1d1;
+  }
+
+  .shiny {
+    --bottom: color-mix(in srgb, var(--fill) 85%, #000);
+
+    box-sizing: border-box;
+    border: solid #000;
+    border-width: 0.0625rem 0.0625rem 0.125rem;
+    border-radius: 0.25rem;
+    background: linear-gradient(color-mix(in srgb, var(--fill) 95%, #000) 50%, var(--bottom) 0);
+    box-shadow: inset 0 0 0 0.0625rem var(--bottom);
+    color: var(--color-text-on-dark);
+    font-weight: bold;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      filter: brightness(0.9);
+    }
+  }
+}

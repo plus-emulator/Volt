@@ -34,6 +34,7 @@ interface TrackReward {
 
 export interface RewardTrack {
   readonly id: string;
+  readonly theme: string;
   readonly points: number;
   readonly premiumOffer: PremiumOffer | undefined;
   readonly hasPremium: boolean;
@@ -81,7 +82,7 @@ const readTrackReward = (reader: PacketReader): TrackReward => {
 
 export const readRewardTrack = (reader: PacketReader): RewardTrack => {
   const id = reader.readString();
-  reader.readString();
+  const theme = reader.readString();
   const points = reader.readInteger();
   const premiumOffer = reader.readBoolean() ? readPremiumOffer(reader) : undefined;
   const hasPremium = reader.readBoolean();
@@ -89,6 +90,7 @@ export const readRewardTrack = (reader: PacketReader): RewardTrack => {
   reader.readBoolean();
   return {
     id,
+    theme,
     points,
     premiumOffer,
     hasPremium,

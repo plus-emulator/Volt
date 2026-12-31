@@ -18,6 +18,7 @@ import {
   type RewardTrack,
   type TalentLevel,
   type TalentStatus,
+  TRACK_THEMES,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { readReward, readRewards } from './read-reward.ts';
@@ -72,8 +73,9 @@ export const readDailyTask = ({ rewards, secondsLeft, status, ...details }: Sent
   endsAt: secondsLeft < 0 ? undefined : readEnd(secondsLeft),
 });
 
-export const readRewardTrack = ({ rewards, tasks, ...details }: SentTrack): RewardTrack => ({
+export const readRewardTrack = ({ rewards, tasks, theme, ...details }: SentTrack): RewardTrack => ({
   ...details,
+  theme: TRACK_THEMES.find((known) => known === theme) ?? 'blue',
   tasks: tasks.map((task) => ({ ...task, actionType: keepImageName(task.actionType.toLowerCase()) })),
   rewards: rewards.flatMap((sent) => {
     const reward = readReward(sent);
