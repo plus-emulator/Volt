@@ -12,7 +12,9 @@ export const RadioField = <Value extends string | number>(props: RadioFieldProps
   const name = createUniqueId();
   return (
     <fieldset class={styles['field']} disabled={props.isDisabled}>
-      <legend class={styles['title']}>{props.title}</legend>
+      <legend class={styles['title']} data-hidden={props.isTitleHidden ? '' : undefined}>
+        {props.title}
+      </legend>
       <div
         class={styles['options']}
         data-in-row={props.isInRow ? '' : undefined}
