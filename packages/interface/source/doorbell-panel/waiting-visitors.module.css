@@ -1,7 +1,0 @@
-@layer components {
-  .reminder {
-    position: absolute;
-    inset-block-start: var(--panel-top);
-    inset-inline-start: calc(var(--edge-start) + 1rem);
-  }
-}

@@ -111,6 +111,7 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   commands.forums.follow(packet);
   commands.groups.follow(packet.kind);
   commands.members.follow(packet.kind);
+  commands.moderation.follow(packet);
   commands.inventory.follow(packet);
   commands.companions.follow(packet);
   if (packet.kind === 'wiredVariablesHashed') commands.wired.refreshVariables(packet.hash);

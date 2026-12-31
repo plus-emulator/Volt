@@ -33,14 +33,7 @@ interface DressSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
-const UNSEEN_CHANGES = new Set<RoomChange['kind']>([
-  'visit',
-  'rights',
-  'policies',
-  'visitors',
-  'doorbell',
-  'placementRefused',
-]);
+const UNSEEN_CHANGES = new Set<RoomChange['kind']>(['visit', 'rights', 'policies', 'visitors', 'placementRefused']);
 
 type WalkTileFinder = (point: Point, owner: SpriteOwner | undefined) => Tile | undefined;
 

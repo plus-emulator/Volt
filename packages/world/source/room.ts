@@ -20,6 +20,7 @@ import {
 import { RoomAvatars } from './room-avatars.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
+import { addVisitorAtDoor } from './visitors-at-door.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
   #visit = NO_VISIT;
@@ -169,8 +170,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   hearDoorbell(playerName: string): void {
-    this.#changeVisitors([...this.#visitorsAtDoor.filter((visitor) => visitor !== playerName), playerName]);
-    this.announce({ kind: 'doorbell' });
+    this.#changeVisitors(addVisitorAtDoor(this.#visitorsAtDoor, playerName));
   }
 
   forgetVisitor(playerName: string): void {

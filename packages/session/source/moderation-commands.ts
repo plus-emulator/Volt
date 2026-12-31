@@ -1,3 +1,4 @@
+import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeAnswerDoorbell,
   encodeBanPlayer,
@@ -26,6 +27,11 @@ export class ModerationCommands {
     this.#room.forgetVisitor(playerName);
     this.#send(encodeAnswerDoorbell({ playerName, isWelcome }));
   };
+
+  follow(packet: IncomingPacket): void {
+    if (packet.kind !== 'doorbellRung' || packet.playerName === '') return;
+    if (!this.#room.visitorsAtDoor.includes(packet.playerName)) this.answerDoorbell(packet.playerName, false);
+  }
 
   readonly kick = (accountId: number): void => {
     this.#send(encodeKickPlayer({ accountId }));

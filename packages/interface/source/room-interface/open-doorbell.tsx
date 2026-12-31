@@ -4,7 +4,7 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 
-const WaitingVisitors = lazy(() => import('../doorbell-panel/waiting-visitors.tsx'), { export: 'WaitingVisitors' });
+const DoorbellPanel = lazy(() => import('../doorbell-panel/doorbell-panel.tsx'), { export: 'DoorbellPanel' });
 
 interface OpenDoorbellProps {
   readonly room: Room;
@@ -13,9 +13,12 @@ interface OpenDoorbellProps {
 
 export const OpenDoorbell = (props: OpenDoorbellProps) => {
   const visitors = followSource(props.room, (room) => room.visitorsAtDoor);
+  const refuseAll = (): void => {
+    for (const playerName of visitors()) props.onAnswer(playerName, false);
+  };
   return (
     <LoadedPanel when={visitors().length > 0}>
-      <WaitingVisitors room={props.room} visitors={visitors()} onAnswer={props.onAnswer} />
+      <DoorbellPanel visitors={visitors()} onAnswer={props.onAnswer} onClose={refuseAll} />
     </LoadedPanel>
   );
 };
