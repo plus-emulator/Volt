@@ -7,6 +7,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
+import { GroupField } from './group-field.tsx';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
 import { OfferContents } from './offer-contents.tsx';
@@ -117,7 +118,10 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
       <Show when={shapes.isGrouped()}>
         <ShapeColors colors={shapes.shownColors()} offer={offer()} describe={describer()} onChoose={setOffer} />
       </Show>
-      <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
+      <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} links={props.controls.links} />}</Show>
+      <Show when={!props.groupChoice || props.groupChoice.group()}>
+        <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
+      </Show>
     </div>
   );
 };

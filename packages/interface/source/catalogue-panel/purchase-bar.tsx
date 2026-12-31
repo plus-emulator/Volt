@@ -5,7 +5,6 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
 import { createPurchase } from './create-purchase.ts';
-import { GroupField } from './group-field.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
 import { type PurchaseSummary, useOfferPainter } from './purchase-question.tsx';
 import { QuantityRow } from './quantity-row.tsx';
@@ -61,30 +60,27 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         locateImage={props.controls.locateImage}
         onChange={setQuantity}
       />
-      <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} links={props.controls.links} />}</Show>
-      <Show when={!props.groupChoice || props.groupChoice.group()}>
-        <PurchaseFooter
-          purchase={purchase}
-          notice={purchase.notice()}
-          summary={summary()}
-          canStart={canStart()}
-          isStretched
-          locateImage={props.controls.locateImage}
-          onStart={() => purchase.start(quantity())}
-          onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
-        >
-          <Show when={props.page.layout !== FORUM_LAYOUT}>
-            <PushButton
-              isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
-              onPress={() =>
-                props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() })
-              }
-            >
-              {readText('catalog.purchase_confirmation.gift')}
-            </PushButton>
-          </Show>
-        </PurchaseFooter>
-      </Show>
+      <PurchaseFooter
+        purchase={purchase}
+        notice={purchase.notice()}
+        summary={summary()}
+        canStart={canStart()}
+        isStretched
+        locateImage={props.controls.locateImage}
+        onStart={() => purchase.start(quantity())}
+        onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
+      >
+        <Show when={props.page.layout !== FORUM_LAYOUT}>
+          <PushButton
+            isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
+            onPress={() =>
+              props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() })
+            }
+          >
+            {readText('catalog.purchase_confirmation.gift')}
+          </PushButton>
+        </Show>
+      </PurchaseFooter>
       <ShortageCard purchase={purchase} links={props.controls.links} />
     </>
   );

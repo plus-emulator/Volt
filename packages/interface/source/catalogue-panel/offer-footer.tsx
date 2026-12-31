@@ -8,7 +8,7 @@ import { isSoldOut } from './limited-supply.tsx';
 import { PlacementBar } from './placement-bar.tsx';
 import { SoldOutBar } from './sold-out-bar.tsx';
 import styles from './purchase-footer.module.css';
-import { PushButton } from '../push-button/push-button.tsx';
+import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
 
@@ -39,10 +39,10 @@ export const OfferFooter = (props: OfferFooterProps) => {
         )}
       </Match>
       <Match when={!props.offer}>
-        <footer class={styles['purchase']} data-stretched>
-          <PushButton isDisabled onPress={() => undefined}>
-            {readText('catalog.purchase.select.info')}
-          </PushButton>
+        <footer class={styles['choice']}>
+          <Well>
+            <strong class={styles['hint']}>{readText('catalog.purchase.select.info')}</strong>
+          </Well>
         </footer>
       </Match>
     </Switch>

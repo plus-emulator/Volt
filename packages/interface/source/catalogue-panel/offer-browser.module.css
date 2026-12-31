@@ -84,12 +84,26 @@
     &[data-bare] {
       --color-chosen: var(--color-chosen-edge);
     }
+
+    @media not (pointer: coarse) {
+      &:has(+ footer) {
+        margin-block-end: 1.5625rem;
+      }
+    }
+  }
+
+  .offers[data-bare] + div:last-child {
+    margin-block-start: calc(-1 * var(--browser-gap));
   }
 
   .colors[data-all] {
     flex: 0 0 9.5rem;
     grid-template-rows: minmax(0, 1fr);
     min-block-size: 0;
+  }
+
+  .browser[data-layout="guild_custom_furni"] > .offers {
+    min-block-size: 7.8125rem;
   }
 
   .browser[data-layout="badge_display"],

@@ -6,6 +6,7 @@ import { PriceTag } from '../price-tag/price-tag.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import styles from './forum-page.module.css';
+import { GroupField } from './group-field.tsx';
 import { PageText } from './page-text.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
 import { useOfferPainter } from './purchase-question.tsx';
@@ -43,7 +44,15 @@ export const ForumPage = (props: ForumPageProps) => {
             <Show when={props.groupChoice.group()?.hasForum}>
               <p class={styles['warning']}>{readText('catalog.alert.group_has_forum')}</p>
             </Show>
-            <PurchaseBar page={props.page} offer={shown()} controls={props.controls} groupChoice={props.groupChoice} />
+            <GroupField choice={props.groupChoice} links={props.controls.links} />
+            <Show when={props.groupChoice.group()}>
+              <PurchaseBar
+                page={props.page}
+                offer={shown()}
+                controls={props.controls}
+                groupChoice={props.groupChoice}
+              />
+            </Show>
           </>
         )}
       </Show>

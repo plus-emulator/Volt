@@ -35,7 +35,7 @@ export const PlacementBar = (props: PlacementBarProps) => {
   };
   loadPanelArt('shop');
   return (
-    <footer class={styles['bar']}>
+    <div class={styles['bar']}>
       <Show when={refusal()} fallback={<span class={styles['hint']}>{readText('builder.placement_widget.hint')}</span>}>
         {(reason) => (
           <output class={styles['refusal']}>
@@ -52,6 +52,6 @@ export const PlacementBar = (props: PlacementBarProps) => {
           {readText('builder.placement_widget.place_many')}
         </LookButton>
       </div>
-    </footer>
+    </div>
   );
 };

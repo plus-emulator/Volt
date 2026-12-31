@@ -20,6 +20,18 @@
     }
   }
 
+  .choice {
+    display: grid;
+    min-block-size: 1.875rem;
+    opacity: 0.5;
+  }
+
+  .hint {
+    display: block;
+    font-size: var(--font-size-large);
+    text-align: center;
+  }
+
   .price {
     font-size: 1rem;
   }

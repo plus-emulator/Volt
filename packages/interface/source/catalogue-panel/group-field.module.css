@@ -2,19 +2,34 @@
   .group {
     inline-size: 10.625rem;
     margin-inline-start: 5.625rem;
+
+    @media not (pointer: coarse) {
+      --size-control: 1.625rem;
+
+      &:has(+ footer) {
+        margin-block-end: 1.5rem;
+      }
+    }
   }
 
   .membersOnly {
     display: grid;
     gap: 0.0625rem;
-    justify-items: center;
     align-content: space-between;
     box-sizing: border-box;
     min-block-size: 5.3125rem;
-    padding: 0.4375rem 0.4375rem 0.3125rem;
+    padding: 0.5625rem 0.5625rem 0.3125rem;
     border-radius: var(--radius-inner);
     background: #5ea1ab;
     color: var(--color-text-on-backdrop);
-    text-align: center;
+
+    & > button {
+      justify-self: start;
+      margin-inline-start: 0.625rem;
+
+      @media not (pointer: coarse) {
+        --size-control: 1.5625rem;
+      }
+    }
   }
 }
