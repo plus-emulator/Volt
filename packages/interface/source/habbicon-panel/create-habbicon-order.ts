@@ -1,7 +1,8 @@
 import type { Habbicon, HabbiconSet, Price } from '@volt/world';
-import { type Accessor, createSignal } from 'solid-js';
-import { createPurchaseConfirmation, type OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
-import { findPointsName } from '../currency.ts';
+import type { Accessor } from 'solid-js';
+import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
+import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
+import type { Confirmation } from '../create-confirmation.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 
 export interface HabbiconOrder {
@@ -9,7 +10,7 @@ export interface HabbiconOrder {
   readonly habbicon: Habbicon | undefined;
 }
 
-interface OngoingOrder extends Pick<OngoingPurchase, 'notice' | 'cancel' | 'shortCurrency' | 'dismissShortage'> {
+interface OngoingOrder extends Pick<Confirmation, 'notice' | 'cancel'>, Shortage {
   readonly price: Price;
   readonly isWaiting: Accessor<boolean>;
   readonly buy: () => void;
@@ -21,20 +22,17 @@ export const createHabbiconOrder = (
   onBought: () => void,
 ): OngoingOrder => {
   const { price } = habbicon ?? set;
-  const { cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { successNotice: '', onBought });
-  const [shortCurrency, setShortCurrency] = createSignal('');
+  const { cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { onBought });
+  const { canPay, ...shortage } = createShortage(purse);
   const order = (): void => (habbicon ? commands.buy(habbicon.id) : commands.buySet(set.id));
   return {
     price,
     notice,
     cancel,
-    shortCurrency,
-    dismissShortage: () => setShortCurrency(''),
+    ...shortage,
     isWaiting: () => stage() === 'waiting',
     buy: () => {
-      const shortage = purse.findShortage(price);
-      if (shortage) setShortCurrency(shortage === 'credits' ? 'credits' : findPointsName(price.pointsType));
-      else send(order);
+      if (canPay(price)) send(order);
     },
   };
 };
