@@ -36,6 +36,7 @@ interface CatalogueSources {
   readonly dragonAdoption: DragonAdoption;
   readonly groups: GroupControls;
   readonly links: LinkControls;
+  readonly openClubHelp: (() => void) | undefined;
   readonly market: MarketplaceControls;
   readonly purse: Purse;
   readonly recycling: RecyclerControls;
@@ -95,7 +96,12 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
   return {
     title: 'catalog.title',
     catalogue,
-    club: { club: sources.club, warehouse: sources.warehouse, commands: session.club },
+    club: {
+      club: sources.club,
+      warehouse: sources.warehouse,
+      openHelp: sources.openClubHelp,
+      commands: session.club,
+    },
     dragonAdoption: { adoption: sources.dragonAdoption, commands: session.panelCommands.dragonAdoption },
     groups: sources.groups,
     links: sources.links,

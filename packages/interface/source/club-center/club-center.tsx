@@ -1,6 +1,7 @@
 import type { Player } from '@volt/world';
 import { onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { BadgeControls } from '../badge-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
@@ -14,6 +15,7 @@ import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
 import { ClubStatus } from './club-status.tsx';
+import { findClubBadge } from './find-club-badge.ts';
 import { PaydayNote } from './payday-note.tsx';
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
@@ -21,7 +23,8 @@ const PAYDAY_PAGE_LINK = 'habbopages/hcpayday';
 const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
 
 interface ClubCenterProps {
-  readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'locateImage'>;
+  readonly controls: Pick<CatalogueControls, 'club' | 'links'>;
+  readonly badges: BadgeControls;
   readonly player: Player;
   readonly onClose: () => void;
 }
@@ -97,23 +100,27 @@ const CLUB_RULES: WindowRules = { size: [460, 597], place: 'center', margins: [3
 export const ClubCenter = (props: ClubCenterProps) => {
   loadPanelArt('club-center');
   const readText = useWindowTexts();
-  const { club, commands } = props.controls.club;
+  const { club, commands, openHelp } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const payday = followSource(club, (source) => source.payday);
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
+  const badge = followSource(props.badges.badges, ({ owned }) => findClubBadge(owned));
   const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
   const follow = (link: string): void => props.controls.links.follow(link);
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
+  onSettled(() => {
+    if (!props.badges.badges.owned) props.badges.requestOwned();
+  });
   return (
-    <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onClose={props.onClose}>
+    <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onHelp={openHelp} onClose={props.onClose}>
       <div class={styles['center']}>
         <ClubCover isMember={isMember()} figure={figure()} onBuy={() => follow(`catalog/open/${CLUB_PAGE_LINK}`)} />
         <ClubStatus
           membership={membership()}
           payday={payday()}
-          badgeUrl={props.controls.locateImage('album1584/HC1.gif')}
+          badgeUrl={props.badges.locateBadge(badge())}
           links={props.controls.links}
         />
         <section class={styles['special']}>
@@ -124,9 +131,13 @@ export const ClubCenter = (props: ClubCenterProps) => {
               <LinkButton onPress={() => follow(PAYDAY_PAGE_LINK)}>{readText('hccenter.special.infolink')}</LinkButton>
             </span>
           </div>
-          <Show when={payday()}>{(shown) => <PaydayNote payday={shown()} isMember={isMember()} />}</Show>
+          <Show when={payday()}>
+            {(shown) => (
+              <PaydayNote payday={shown()} isMember={isMember()} onOpenPage={() => follow(PAYDAY_PAGE_LINK)} />
+            )}
+          </Show>
         </section>
-        <ClubGifts giftCount={giftCount()} onOpen={() => follow(CLUB_GIFTS_LINK)} />
+        <ClubGifts giftCount={isMember() ? giftCount() : 0} onOpen={() => follow(CLUB_GIFTS_LINK)} />
         <ClubBenefits onOpenPage={() => follow(BENEFITS_PAGE_LINK)} />
       </div>
     </Panel>

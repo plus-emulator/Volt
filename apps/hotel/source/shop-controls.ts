@@ -57,6 +57,7 @@ export const createShopControls = (
     badges,
     groups,
     links: stage.links,
+    openClubHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/habboclub') : undefined,
     session,
     artSources,
     locateImage,
