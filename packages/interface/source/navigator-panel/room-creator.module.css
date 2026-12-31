@@ -90,6 +90,7 @@
       --art-button-pressed: var(--art-plain-thick-button-pressed);
       --art-button-off: var(--art-plain-thick-button-off);
 
+      padding-inline-end: 0.5625rem;
       font-weight: bold;
     }
   }
