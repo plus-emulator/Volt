@@ -22,7 +22,7 @@ interface FigureEffects {
 
 export interface FigureControls {
   readonly closet: Closet;
-  readonly hasFixedGender?: boolean;
+  readonly hasOnlyClothes?: boolean;
   readonly player: Player;
   readonly commands: {
     readonly wear: (figure: SavedFigure) => void;

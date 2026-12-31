@@ -1,47 +1,55 @@
 import type { GateGender } from '@volt/world';
-import { createMemo, createSignal, For, lazy, Loading, Show } from 'solid-js';
+import { createMemo, createSignal, lazy, Loading, Show } from 'solid-js';
+import type { FigureControls } from '../figure-controls.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './figure-gate-panel.module.css';
+import { GenderQuestion } from './gender-question.tsx';
 
 const FigureEditor = lazy(() => import('../figure-panel/figure-editor.tsx'), { export: 'FigureEditor' });
 
-const WEARERS = [
-  { gender: 'M', titleKey: 'widget.furni.clothingchange.gender.male' },
-  { gender: 'F', titleKey: 'widget.furni.clothingchange.gender.female' },
-] as const;
+interface GateEditorProps {
+  readonly figure: FigureControls;
+  readonly onClose: () => void;
+}
 
-export const FigureGatePanel = (props: LivePanelProps) => {
+const GateEditor = (props: GateEditorProps) => {
   const readText = useWindowTexts();
-  const [gender, setGender] = createSignal<GateGender>('M');
-  const figure = createMemo(() => props.controls.contents.openGateFigure(props.furnitureId, gender()));
   return (
     <Panel
       title={readText('widget.furni.clothingchange.editor.title')}
-      rules={{ isKeptInside: true }}
+      rules={{ place: [100, 30], isKeptInside: true }}
       onClose={props.onClose}
     >
-      <div class={styles['wearers']}>
-        <For each={WEARERS}>
-          {(wearer) => (
-            <PushButton isPressed={wearer.gender === gender()} onPress={() => setGender(wearer.gender)}>
-              {readText(wearer.titleKey)}
-            </PushButton>
-          )}
-        </For>
-      </div>
       <div class={styles['editor']}>
-        <Loading on={gender()} fallback={<p>{readText('generic.loading')}</p>}>
-          <Show when={figure()} keyed>
-            {(controls) => {
-              const rules = controls.loadFigureRules();
-              return <FigureEditor controls={controls} rules={rules} />;
-            }}
-          </Show>
+        <Loading fallback={<p class={styles['notice']}>{readText('generic.loading')}</p>}>
+          <FigureEditor controls={props.figure} rules={props.figure.loadFigureRules()} />
         </Loading>
       </div>
     </Panel>
+  );
+};
+
+export const FigureGatePanel = (props: LivePanelProps) => {
+  const [choice, setChoice] = createSignal<{ readonly furnitureId: number; readonly gender: GateGender }>();
+  const figure = createMemo(() => {
+    const chosen = choice();
+    if (chosen?.furnitureId !== props.furnitureId) return undefined;
+    return props.controls.contents.openGateFigure(chosen.furnitureId, chosen.gender, props.onClose);
+  });
+  return (
+    <Show
+      when={figure()}
+      keyed
+      fallback={
+        <GenderQuestion
+          onChoose={(gender) => setChoice({ furnitureId: props.furnitureId, gender })}
+          onClose={props.onClose}
+        />
+      }
+    >
+      {(controls) => <GateEditor figure={controls} onClose={props.onClose} />}
+    </Show>
   );
 };

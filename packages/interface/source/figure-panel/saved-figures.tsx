@@ -16,7 +16,6 @@ interface SavedFiguresProps {
   readonly painter: FigurePainter;
   readonly tailor: Tailor;
   readonly chosen: ChosenFigure;
-  readonly isClubMember: boolean;
   readonly onChoose: (figure: ChosenFigure) => void;
 }
 
@@ -69,11 +68,12 @@ const FigureSlot = (props: FigureSlotProps) => {
 
 export const SavedFigures = (props: SavedFiguresProps) => {
   const readText = useWindowTexts();
-  const { closet, commands } = props.controls;
+  const { closet, commands, player } = props.controls;
+  const isClubMember = followSource(player, (source) => source.isClubMember);
   const savedFigures = followSource(closet, (source) => source.savedFigures);
   const chosenFigure = createMemo(() => props.tailor.describe(props.chosen));
   onSettled(() => {
-    if (props.isClubMember && !closet.savedFigures) commands.requestSaved();
+    if (isClubMember() && !closet.savedFigures) commands.requestSaved();
   });
   return (
     <section class={styles['closet']} aria-label={readText('avatareditor.wardrobe.title')}>
@@ -89,7 +89,7 @@ export const SavedFigures = (props: SavedFiguresProps) => {
             <FigureSlot
               slot={slot}
               savedFigure={savedFigures()?.get(slot)}
-              canKeep={props.isClubMember}
+              canKeep={isClubMember()}
               loadFigureImage={props.painter.loadFigureImage}
               onChoose={props.onChoose}
               onSave={() => commands.save(slot, chosenFigure())}

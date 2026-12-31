@@ -10,6 +10,7 @@ const PAUSE_MILLISECONDS = 2250;
 interface WearButtonProps {
   readonly worn: SavedFigure;
   readonly chosen: SavedFigure;
+  readonly canWearAgain: boolean;
   readonly hasOtherEffect: boolean;
   readonly hasClubParts: boolean;
   readonly onWear: (figure: SavedFigure) => void;
@@ -38,7 +39,7 @@ export const WearButton = (props: WearButtonProps) => {
       return;
     }
     const sentFigure = props.chosen;
-    if (!isFigureWorn()) props.onWear(sentFigure);
+    if (!isFigureWorn() || props.canWearAgain) props.onWear(sentFigure);
     props.onWearEffect();
     setIsRefused(false);
     setIsPausing(true);
@@ -50,7 +51,7 @@ export const WearButton = (props: WearButtonProps) => {
 
   return (
     <div class={styles['wear']}>
-      <PushButton isDisabled={isPausing() || isWorn()} onPress={wear}>
+      <PushButton isDisabled={isPausing() || (isWorn() && !props.canWearAgain)} onPress={wear}>
         {isPausing() && isWorn() ? 'Saved' : readText('avatareditor.save')}
       </PushButton>
       <Show when={isRefused()}>

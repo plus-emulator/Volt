@@ -22,6 +22,7 @@ interface ClosetBrowserProps {
 
 const BODY_TYPE = 'hd';
 const EFFECTS_ICON = 'effects';
+const CLOTHES_ICONS = new Set(['torso', 'legs']);
 
 interface Kind {
   readonly type: string;
@@ -93,11 +94,7 @@ const GarmentCloset = (props: GarmentClosetProps) => (
     <fieldset class={styles['kinds']} aria-label="Kinds">
       <Show
         when={props.shownType !== BODY_TYPE}
-        fallback={
-          <Show when={!props.controls.hasFixedGender}>
-            <GenderButtons chosen={props.chosen} tailor={props.tailor} onChoose={props.onChoose} />
-          </Show>
-        }
+        fallback={<GenderButtons chosen={props.chosen} tailor={props.tailor} onChoose={props.onChoose} />}
       >
         <KindButtons types={props.types} shownType={props.shownType} onChoose={props.onChooseType} />
       </Show>
@@ -118,13 +115,17 @@ const GarmentCloset = (props: GarmentClosetProps) => (
 
 export const ClosetBrowser = (props: ClosetBrowserProps) => {
   const readText = useWindowTexts();
-  const [groupIcon, setGroupIcon] = createSignal(GARMENT_GROUPS[0]?.icon);
+  const { hasOnlyClothes } = props.controls;
+  const offeredGroups = GARMENT_GROUPS.filter(({ icon }) => !hasOnlyClothes || CLOTHES_ICONS.has(icon));
+  const [groupIcon, setGroupIcon] = createSignal(offeredGroups[0]?.icon);
   const [chosenType, setChosenType] = createSignal('');
   const groups = createMemo(() =>
-    GARMENT_GROUPS.map((group) => ({
-      ...group,
-      types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
-    })).filter(({ types }) => types.length > 0),
+    offeredGroups
+      .map((group) => ({
+        ...group,
+        types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
+      }))
+      .filter(({ types }) => types.length > 0),
   );
   const effectsTab = () => ({ title: readText('avatareditor.category.effects'), icon: EFFECTS_ICON });
   const tabs = () => [...groups(), ...(props.effectChoice ? [effectsTab()] : [])];

@@ -9,11 +9,11 @@ import { ClosetBrowser } from './closet-browser.tsx';
 import { ClubPartsDialog } from './club-parts-dialog.tsx';
 import { createEffectChoice, type EffectChoice, NO_EFFECT } from './create-effect-choice.ts';
 import { createFitting } from './create-fitting.ts';
+import { createTailor } from './create-tailor.ts';
 import { FigurePreview } from './figure-preview.tsx';
-import { readFigureRules } from './figure-rules.ts';
 import styles from './figure-editor.module.css';
 import { SavedFigures } from './saved-figures.tsx';
-import { Tailor } from './tailor.ts';
+import type { Tailor } from './tailor.ts';
 import { WearButton } from './wear-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
@@ -26,6 +26,7 @@ interface FigureEditorProps {
 interface NameplateProps {
   readonly name: string;
   readonly isClosetOpen: boolean;
+  readonly hasCloset: boolean;
   readonly onToggle: () => void;
 }
 
@@ -34,15 +35,17 @@ const Nameplate = (props: NameplateProps) => {
   return (
     <header class={styles['nameplate']}>
       <strong class={styles['name']}>{props.name}</strong>
-      <button
-        class={styles['toggle']}
-        type="button"
-        title={readText('avatareditor.wardrobe.title')}
-        aria-pressed={props.isClosetOpen ? 'true' : 'false'}
-        onClick={() => props.onToggle()}
-      >
-        <ArtIcon name="closet-wardrobe" title={readText('avatareditor.category.wardrobe')} />
-      </button>
+      <Show when={props.hasCloset}>
+        <button
+          class={styles['toggle']}
+          type="button"
+          title={readText('avatareditor.wardrobe.title')}
+          aria-pressed={props.isClosetOpen ? 'true' : 'false'}
+          onClick={() => props.onToggle()}
+        >
+          <ArtIcon name="closet-wardrobe" title={readText('avatareditor.category.wardrobe')} />
+        </button>
+      </Show>
     </header>
   );
 };
@@ -73,6 +76,7 @@ const FigureModel = (props: FigureModelProps) => {
       <WearButton
         worn={props.tailor.describe(props.worn)}
         chosen={chosenFigure()}
+        canWearAgain={props.controls.hasOnlyClothes ?? false}
         hasOtherEffect={props.effectChoice?.hasChanged() ?? false}
         hasClubParts={props.tailor.hasClubParts(props.chosen)}
         onWear={props.onWear}
@@ -92,22 +96,23 @@ const FigureModel = (props: FigureModelProps) => {
 
 export const FigureEditor = (props: FigureEditorProps) => {
   loadPanelArt('clothes', 'clothes-editor');
-  const { closet, openPainter, player } = props.controls;
+  const { openPainter, player } = props.controls;
   const painter = openPainter();
-  const rules = createMemo(async () => readFigureRules(await props.rules));
-  const isClubMember = followSource(player, (source) => source.isClubMember);
-  const ownedGarmentIds = followSource(closet, (source) => source.ownedGarmentIds);
-  const tailor = createMemo(
-    () => new Tailor(rules(), { isClubMember: isClubMember(), ownedGarmentIds: ownedGarmentIds() }),
-  );
+  const tailor = createTailor(props.controls, () => props.rules);
   const effectChoice = createEffectChoice(props.controls);
   const name = followSource(player, ({ details }) => details?.name ?? '');
   const { worn, chosen, choose, wear } = createFitting(props.controls, tailor);
-  const [isClosetOpen, setIsClosetOpen] = createSignal(true);
+  const hasCloset = !props.controls.hasOnlyClothes;
+  const [isClosetOpen, setIsClosetOpen] = createSignal(hasCloset);
   return (
     <div class={styles['editor']}>
       <div class={styles['stage']}>
-        <Nameplate name={name()} isClosetOpen={isClosetOpen()} onToggle={() => setIsClosetOpen((isOpen) => !isOpen)} />
+        <Nameplate
+          name={name()}
+          isClosetOpen={isClosetOpen()}
+          hasCloset={hasCloset}
+          onToggle={() => setIsClosetOpen((isOpen) => !isOpen)}
+        />
         <ClosetBrowser
           controls={props.controls}
           painter={painter}
@@ -133,7 +138,6 @@ export const FigureEditor = (props: FigureEditorProps) => {
           painter={painter}
           tailor={tailor()}
           chosen={chosen()}
-          isClubMember={isClubMember()}
           onChoose={choose}
         />
       </Show>

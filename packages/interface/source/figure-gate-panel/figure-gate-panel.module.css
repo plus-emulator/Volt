@@ -1,25 +1,13 @@
 @layer components {
   .editor {
     display: flex;
-    gap: 0.5rem;
-    box-sizing: border-box;
-    inline-size: 40rem;
     max-inline-size: 100%;
-    block-size: 30rem;
-    padding: 0.5rem;
+    min-inline-size: min(30.625rem, 100%);
+    min-block-size: 30.625rem;
+    overflow-y: auto;
   }
 
-  .wearers {
-    display: flex;
-    flex: none;
-    gap: 0.5rem;
-    padding: 0.5rem 0.5rem 0;
-  }
-
-  @media (width < 40rem) {
-    .editor {
-      flex-direction: column;
-      block-size: 100dvb;
-    }
+  .notice {
+    margin: auto;
   }
 }
