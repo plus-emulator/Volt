@@ -21,9 +21,12 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
     (room) => room.wallFurniture.get(props.moodLight.furnitureId)?.state ?? '',
   );
   const isOn = createMemo(() => readMoodLight(furnitureState())?.isOn ?? false);
-  const [draft, setDraft] = createSignal<MoodLightPreset | undefined>(() =>
-    props.moodLight.presets.find(({ number }) => number === props.moodLight.presetNumber),
-  );
+  const [presets, setPresets] = createSignal(() => props.moodLight.presets);
+  const [chosenNumber, setChosenNumber] = createSignal(() => props.moodLight.presetNumber);
+  const draft = createMemo(() => presets().find(({ number }) => number === chosenNumber()));
+  const changePreset = (changed: MoodLightPreset): void => {
+    setPresets((current) => current.map((preset) => (preset.number === changed.number ? changed : preset)));
+  };
   const { changeMoodLight, contents, previewMoodLight, switchMoodLight } = props.controls;
   const text = useWindowTexts();
   createEffect(() => (isOn() ? draft() : undefined), previewMoodLight);
@@ -44,7 +47,9 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
             </p>
           }
         >
-          {(preset) => <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />}
+          {(preset) => (
+            <PresetEditor presets={presets()} preset={preset()} onChoose={setChosenNumber} onChange={changePreset} />
+          )}
         </Show>
         <div class={styles['buttons']}>
           <LookButton look="plain" isDisabled={!isOn()} onPress={applyDraft}>

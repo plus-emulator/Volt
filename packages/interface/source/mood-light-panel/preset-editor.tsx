@@ -11,6 +11,7 @@ import styles from './mood-light-panel.module.css';
 interface PresetEditorProps {
   readonly presets: readonly MoodLightPreset[];
   readonly preset: MoodLightPreset;
+  readonly onChoose: (presetNumber: number) => void;
   readonly onChange: (preset: MoodLightPreset) => void;
 }
 
@@ -38,17 +39,13 @@ export const PresetEditor = (props: PresetEditorProps) => {
     const key = PRESET_TABS.get(number);
     return key ? text(key) : String(number);
   };
-  const choosePreset = (chosenNumber: number): void => {
-    const chosen = props.presets.find(({ number }) => number === chosenNumber);
-    if (chosen) props.onChange(chosen);
-  };
   return (
     <>
       <TabBar
         look="low"
         tabs={props.presets.map(({ number }) => ({ value: number, title: readTabTitle(number) }))}
         chosen={props.preset.number}
-        onChoose={choosePreset}
+        onChoose={props.onChoose}
       />
       <div class={styles['well']}>
         <ColorChoice
@@ -59,6 +56,7 @@ export const PresetEditor = (props: PresetEditorProps) => {
         />
         <SliderField
           look="dimmer"
+          isSettledOnRelease
           title="Brightness"
           value={props.preset.intensity}
           least={DIMMEST}

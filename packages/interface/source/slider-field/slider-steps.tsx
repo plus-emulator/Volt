@@ -9,6 +9,7 @@ interface SliderStepsProps {
   readonly least: number;
   readonly most: number;
   readonly look?: 'dimmer' | undefined;
+  readonly isSettledOnRelease?: boolean | undefined;
   readonly onChange: (value: number) => void;
 }
 
@@ -29,7 +30,12 @@ export const SliderSteps = (props: SliderStepsProps) => {
         min={props.least}
         max={props.most}
         value={props.value}
-        onInput={(event) => props.onChange(event.currentTarget.valueAsNumber)}
+        onInput={({ currentTarget }) => {
+          if (!props.isSettledOnRelease) props.onChange(currentTarget.valueAsNumber);
+        }}
+        onChange={({ currentTarget }) => {
+          if (props.isSettledOnRelease) props.onChange(currentTarget.valueAsNumber);
+        }}
       />
       <Show when={props.look !== 'dimmer'}>
         <PushButton label={`Raise ${props.title}`} onPress={() => move(1)}>

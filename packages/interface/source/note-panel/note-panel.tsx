@@ -25,6 +25,10 @@ export const NotePanel = (props: NotePanelProps) => {
     const typeId = props.room.wallFurniture.get(props.note.furnitureId)?.typeId;
     return PRINTED_PAPERS.find((name) => finder()(`post_it_${name}`)?.typeId === typeId) ?? PLAIN_PAPER;
   });
+  const write = (box: HTMLTextAreaElement): void => {
+    if (box.scrollHeight > box.clientHeight) box.value = box.value.slice(0, -1);
+    setText(box.value);
+  };
   const isPlain = () => paper() === PLAIN_PAPER;
   return (
     <Panel title="Note" art={`note-${paper()}`} onClose={props.controls.contents.close}>
@@ -42,7 +46,7 @@ export const NotePanel = (props: NotePanelProps) => {
           maxlength={LONGEST_TEXT}
           readonly={!props.canWrite}
           value={text()}
-          onInput={(event) => setText(event.currentTarget.value)}
+          onInput={(event) => write(event.currentTarget)}
           onChange={() => props.controls.writeNote({ ...props.note, text: text() })}
         />
       </div>

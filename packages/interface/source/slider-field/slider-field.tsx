@@ -9,6 +9,7 @@ interface SliderFieldProps {
   readonly least?: number;
   readonly most: number;
   readonly look?: 'dimmer';
+  readonly isSettledOnRelease?: boolean;
   readonly onChange: (value: number) => void;
 }
 
@@ -23,6 +24,7 @@ export const SliderField = (props: SliderFieldProps) => {
         least={props.least ?? 0}
         most={props.most}
         look={props.look}
+        isSettledOnRelease={props.isSettledOnRelease}
         onChange={props.onChange}
       />
     </div>
