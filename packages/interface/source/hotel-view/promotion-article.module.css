@@ -29,6 +29,8 @@
     overflow-wrap: anywhere;
 
     & > :nth-child(3) {
+      box-sizing: border-box;
+      align-content: center;
       min-inline-size: 11.125rem;
       min-block-size: max(1.625rem, var(--size-control));
       margin-block-start: 0.8125rem;
