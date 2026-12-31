@@ -1,16 +1,15 @@
 import type { ClubGift } from '@volt/world';
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { REFUSAL_MESSAGES } from '../catalogue-panel/create-purchase.ts';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
+import { describePurchaseRefusal } from '../catalogue-panel/create-purchase.ts';
+import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubGiftList } from './club-gift-list.tsx';
+import { ClubGiftConfirmation } from './club-gift-confirmation.tsx';
 import styles from './club-gifts-page.module.css';
-
-const SILENCE_NOTICE = 'The hotel did not answer.';
-const TAKEN_NOTICE = 'You find your gift in your inventory.';
+import { describeClubDays } from './describe-club-days.ts';
 
 interface ClubGiftsPageProps {
   readonly controls: CatalogueControls;
@@ -34,7 +33,8 @@ const GiftCountText = (props: GiftCountTextProps) => {
 
 const createGiftChoice = ({ catalogue, club }: CatalogueControls) => {
   const [chosen, setChosen] = createSignal<ClubGift>();
-  const confirmation = createConfirmation(SILENCE_NOTICE);
+  const readText = useWindowTexts();
+  const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   const ask = (gift: ClubGift): void => {
     if (confirmation.stage() === 'waiting') return;
     setChosen(gift);
@@ -46,12 +46,12 @@ const createGiftChoice = ({ catalogue, club }: CatalogueControls) => {
   };
   onCleanup(
     club.club.subscribe((change) => {
-      if (change === 'giftTaken') confirmation.settle(TAKEN_NOTICE);
+      if (change === 'giftTaken') confirmation.settle('');
     }),
   );
   onCleanup(
     catalogue.subscribe((change) => {
-      if (change.kind === 'purchaseRefused') confirmation.settle(REFUSAL_MESSAGES[change.reason]);
+      if (change.kind === 'purchaseRefused') confirmation.settle(describePurchaseRefusal(readText, change.reason));
     }),
   );
   return { ask, chosen, confirmation, take };
@@ -62,42 +62,41 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
   const { club, commands } = props.controls.club;
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   const listed = followSource(club, ({ gifts }) => gifts);
-  const membership = followSource(club, (source) => source.membership);
+  const elapsedDays = followSource(club, ({ membership }) => membership?.elapsedDays ?? 0);
+  const isMember = followSource(club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);
   const { ask, chosen, confirmation, take } = createGiftChoice(props.controls);
   const canTake = (gift: ClubGift) => (listed()?.availableCount ?? 0) > 0 && gift.isUnlocked;
   onSettled(commands.requestGifts);
   return (
-    <Show when={listed()} fallback="Loading…">
+    <Show when={listed()} fallback={readText('generic.loading')}>
       {(gifts) => (
         <div class={styles['gifts']}>
           <GiftCountText
             availableCount={gifts().availableCount}
             daysUntilNext={gifts().daysUntilNext}
-            isMember={(membership()?.minutesLeft ?? 0) > 0}
+            isMember={isMember()}
           />
           <div class={styles['rows']}>
             <ClubGiftList
               gifts={gifts().gifts}
-              elapsedDays={membership()?.elapsedDays ?? 0}
+              elapsedDays={elapsedDays()}
               describe={describer()}
               selectedId={chosen()?.offer.id}
               canTake={canTake}
               onTake={ask}
             />
           </div>
-          <output>
-            {confirmation.stage() === 'confirming' ? readText('catalog.club_gift.confirm') : confirmation.notice()}
-          </output>
-          <Show when={confirmation.stage() !== 'choosing'}>
-            <div class={styles['buttons']}>
-              <ConfirmationButtons
-                title={readText('catalog.club_gift.select')}
+          <p class={styles['past']}>{describeClubDays(readText, 'past', elapsedDays())}</p>
+          <Show when={confirmation.stage() !== 'choosing' && chosen()}>
+            {(gift) => (
+              <ClubGiftConfirmation
                 confirmation={confirmation}
-                onStart={() => confirmation.ask()}
+                description={describer()(gift().offer)}
                 onConfirm={take}
               />
-            </div>
+            )}
           </Show>
+          <PurchaseAlert notice={confirmation.notice()} onClose={confirmation.cancel} />
         </div>
       )}
     </Show>

@@ -2,6 +2,7 @@ import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchase } from '../catalogue-panel/create-purchase.ts';
+import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -13,7 +14,6 @@ interface ClubOfferCardProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly title: string;
-  readonly successNotice: string;
   readonly controls: CatalogueControls;
   readonly isDisabled?: boolean;
   readonly children: SolidElement;
@@ -21,11 +21,10 @@ interface ClubOfferCardProps {
 
 export const ClubOfferCard = (props: ClubOfferCardProps) => {
   const readText = useWindowTexts();
-  const purchase = createPurchase(props.controls, {
+  const purchase = createPurchase(props.controls, () => ({
     pageId: props.page.id,
     offer: props.offer,
-    successNotice: props.successNotice,
-  });
+  }));
   const orderGift = (): void =>
     props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: '' });
   return (
@@ -51,8 +50,8 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
           onConfirm={() => purchase.confirm({ quantity: 1, request: '' })}
         />
       </div>
-      <output class={styles['notice']}>{purchase.notice()}</output>
-      <ShortageCard purchase={purchase} />
+      <PurchaseAlert notice={purchase.notice()} onClose={purchase.cancel} />
+      <ShortageCard purchase={purchase} links={props.controls.links} />
     </article>
   );
 };

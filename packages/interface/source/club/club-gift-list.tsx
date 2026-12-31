@@ -5,9 +5,9 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-gifts-page.module.css';
+import { describeClubDays } from './describe-club-days.ts';
 
 const ROW_HEIGHT = 59;
-const DAYS_PER_MONTH = 31;
 
 interface ClubGiftListProps {
   readonly gifts: readonly ClubGift[];
@@ -20,16 +20,9 @@ interface ClubGiftListProps {
 
 export const ClubGiftList = (props: ClubGiftListProps) => {
   const readText = useWindowTexts();
-  const describeMissing = (missingDays: number): string => {
-    if (missingDays < DAYS_PER_MONTH) return readText('catalog.club_gift.vip_missing', { days: missingDays });
-    return readText('catalog.club_gift.vip_missing.long', {
-      days: missingDays % DAYS_PER_MONTH,
-      months: Math.floor(missingDays / DAYS_PER_MONTH),
-    });
-  };
   const describeRule = (gift: ClubGift): string => {
     const missingDays = gift.neededDays - props.elapsedDays;
-    if (!gift.isUnlocked && missingDays > 0) return describeMissing(missingDays);
+    if (!gift.isUnlocked && missingDays > 0) return describeClubDays(readText, 'missing', missingDays);
     return props.canTake(gift) ? readText('catalog.club_gift.selectable') : '';
   };
   return (

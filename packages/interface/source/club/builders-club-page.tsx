@@ -2,7 +2,7 @@ import type { CataloguePage } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { LinkedText } from '../linked-text/linked-text.tsx';
+import { PageText } from '../catalogue-panel/page-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';
 import { ClubOfferCard } from './club-offers.tsx';
@@ -14,7 +14,6 @@ interface BuildersClubPageProps {
 
 const DURATION = /(\d+)_(days|months)$/;
 const FURNITURE_COUNT = /(\d+)furnis$/;
-const SUCCESS_NOTICE = 'Bought. You can build with it at once.';
 const BUILDERS_ICON = 'catalogue/icon_193.png';
 
 const nameOffer = (productCode: string): string => {
@@ -31,7 +30,7 @@ export const BuildersClubPage = (props: BuildersClubPageProps) => {
   return (
     <div class={styles['builders']}>
       <div class={styles['description']}>
-        <LinkedText markup={props.page.texts[0] ?? ''} links={props.controls.links} />
+        <PageText markup={props.page.texts[0]} links={props.controls.links} />
       </div>
       <ul class={styles['cards']}>
         <For each={props.page.offers}>
@@ -41,7 +40,6 @@ export const BuildersClubPage = (props: BuildersClubPageProps) => {
                 page={props.page}
                 offer={offer}
                 title={nameOffer(offer.productCode)}
-                successNotice={SUCCESS_NOTICE}
                 controls={props.controls}
                 isDisabled={isLocked()}
               >

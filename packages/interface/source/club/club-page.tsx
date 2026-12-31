@@ -14,8 +14,6 @@ interface ClubPageProps {
   readonly controls: CatalogueControls;
 }
 
-const SUCCESS_NOTICE = 'Welcome to the club.';
-
 const MINUTES_PER_DAY = 1440;
 
 const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {
@@ -74,7 +72,6 @@ export const ClubPage = (props: ClubPageProps) => {
                 page={props.page}
                 offer={offer()}
                 title={describeLength(offer())}
-                successNotice={SUCCESS_NOTICE}
                 controls={props.controls}
               >
                 <span class={styles['mark']} />

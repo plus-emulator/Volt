@@ -6,6 +6,8 @@ export const CLUB_TEXT_KEYS = [
   'catalog.club_gift.days_until_next',
   'catalog.club_gift.no_club',
   'catalog.club_gift.not_available',
+  'catalog.club_gift.past_club',
+  'catalog.club_gift.past_club.long',
   'catalog.club_gift.select',
   'catalog.club_gift.selectable',
   'catalog.club_gift.vip_missing',
