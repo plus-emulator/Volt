@@ -1,6 +1,12 @@
 import type { GroupLook } from '@volt/world';
 import { createEffect, createMemo, createSignal, onCleanup, Show } from 'solid-js';
-import type { ProductPreview, ProductPreviewOpener, StagedProduct, TurnStep } from '../product-preview.ts';
+import type {
+  ProductPreview,
+  ProductPreviewOpener,
+  ProductTurns,
+  StagedProduct,
+  TurnStep,
+} from '../product-preview.ts';
 import { PlayerButtons } from './player-buttons.tsx';
 import { StageTurns } from './stage-turns.tsx';
 import styles from './product-stage.module.css';
@@ -9,6 +15,8 @@ interface ProductStageProps {
   readonly product: StagedProduct;
   readonly groupLook: GroupLook | undefined;
   readonly canTurn: boolean;
+  readonly isRaised?: boolean;
+  readonly isWithoutWalls?: boolean;
   readonly openPreview: ProductPreviewOpener;
 }
 
@@ -25,10 +33,15 @@ type PlayerView = 'arrived' | 'wide' | 'close';
 export const ProductStage = (props: ProductStageProps) => {
   let preview: Promise<ProductPreview> | undefined;
   const [view, setView] = createSignal<PlayerView>();
+  const [turns, setTurns] = createSignal<ProductTurns>('none');
   const shownProduct = createMemo(() => props.product, { equals: isSameProduct });
   const shownLook = createMemo(() => props.groupLook, { equals: isSameLook });
   const present = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<void> => {
-    const isPlayer = await (await preview)?.show(product, groupLook);
+    const isPlayer = await (await preview)?.show(product, {
+      groupLook,
+      isRaised: props.isRaised ?? false,
+      isWithoutWalls: props.isWithoutWalls ?? false,
+    });
     if (product === shownProduct()) setView((shown) => (isPlayer ? (shown ?? 'arrived') : undefined));
   };
   createEffect(
@@ -44,12 +57,12 @@ export const ProductStage = (props: ProductStageProps) => {
     <div class={styles['frame']} data-view={props.canTurn ? view() : undefined}>
       <div
         ref={(stage) => {
-          preview = props.openPreview(stage);
+          preview = props.openPreview(stage, setTurns);
         }}
         class={styles['stage']}
       />
-      <Show when={props.canTurn && props.product.kind !== 'wall'}>
-        <StageTurns onTurn={turn} />
+      <Show when={props.canTurn && turns() !== 'none'}>
+        <StageTurns isBlocked={turns() === 'blocked'} onTurn={turn} />
         <Show when={view()}>
           <PlayerButtons onZoom={zoom} onPose={() => void preview?.then(({ changePose }) => changePose())} />
         </Show>

@@ -82,6 +82,11 @@ export const readAnimations = (animations: unknown): ReadonlyMap<number, Animati
     }),
   );
 
+export const findStateAfter = (animations: ReadonlyMap<number, Animation>, changeCount: number): number | undefined => {
+  const states = [...animations.keys()].filter((state) => state < TRANSITION_TO);
+  return states[changeCount % states.length];
+};
+
 export const measureAnimation = (animation: Animation | undefined): number =>
   Math.max(
     0,

@@ -23,7 +23,7 @@ export type {
   FurnitureClassifier,
   SelectedFurniture,
 } from './building-controls.ts';
-export type { ProductPreview, StagedProduct, TurnStep } from './product-preview.ts';
+export type { ProductPreview, ProductSetting, ProductTurns, StagedProduct, TurnStep } from './product-preview.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export {
   type HotelControls,

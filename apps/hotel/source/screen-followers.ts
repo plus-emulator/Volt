@@ -38,7 +38,7 @@ export class ScreenFollowers {
   readonly followHolder: RoomView['followHolder'] = ({ id, kind }, onMove) => {
     const { room, scene } = this.#surroundings;
     return this.#follow(
-      () => (kind === 'avatar' ? this.#findHead(room.avatars.get(id)) : scene.findFurnitureTop({ id, kind })),
+      () => (kind === 'avatar' ? this.#findHead(room.avatars.get(id)) : scene.furnitureFinder.findTop({ id, kind })),
       onMove,
     );
   };

@@ -44,6 +44,7 @@ const OfferStage = (props: OfferPreviewProps) => {
       {(product) => (
         <ProductStage
           canTurn
+          isRaised={Boolean(product().limitedEdition)}
           product={product()}
           groupLook={props.groupLook}
           openPreview={props.controls.openPreview}

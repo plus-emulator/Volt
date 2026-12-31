@@ -1,5 +1,6 @@
 import { type FurnitureReference, isMoving, locate, type Posture, type Tile } from '@volt/world';
 import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
+import { type Bounds, measureBounds } from '../measure-bounds.ts';
 import { outline } from '../outline.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
@@ -127,6 +128,10 @@ export class FurnitureDisplay {
     if (!sprite) return undefined;
     const { left, right, top } = outline(placed.sprites, placed.furniture.position, HALF_VISIBLE);
     return { x: sprite.x + (left + right) / 2, y: sprite.y + top };
+  }
+
+  findBounds(id: number): Bounds | undefined {
+    return measureBounds(this.#placedFurniture.get(id)?.sprites ?? []);
   }
 
   findSeatTile(id: number, point: Point): Tile | undefined {

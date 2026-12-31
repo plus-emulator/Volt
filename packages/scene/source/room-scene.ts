@@ -104,6 +104,10 @@ export class RoomScene {
     return this.#dressedFurniture.highlights;
   }
 
+  get furnitureFinder(): Pick<Furnishings, 'findPoint' | 'findTop' | 'findBounds'> {
+    return this.#furnishings;
+  }
+
   get furnitureSounds(): Furnishings['sounds'] {
     return this.#furnishings.sounds;
   }
@@ -150,14 +154,6 @@ export class RoomScene {
 
   findFurnitureArt(furniture: FurnitureReference): FurnitureArt | undefined {
     return this.#furnishings.findArt(furniture);
-  }
-
-  findFurniturePoint({ id, kind }: FurnitureReference): Point | undefined {
-    return this.#furnishings[kind].findPoint(id);
-  }
-
-  findFurnitureTop({ id, kind }: FurnitureReference): Point | undefined {
-    return this.#furnishings[kind].findTop(id);
   }
 
   addDresser(dresser: Dresser, source: DressSource): void {

@@ -63,12 +63,15 @@ const createPreviewOpener =
     artSources,
     loadDresser,
     player,
-  }: Pick<CatalogueSources, 'artSources' | 'loadDresser' | 'player'>): CatalogueControls['openPreview'] =>
-  async (container) => {
+    room,
+  }: Pick<CatalogueSources, 'artSources' | 'loadDresser' | 'player' | 'room'>): CatalogueControls['openPreview'] =>
+  async (container, onTurnsChange) => {
     const { openProductPreview } = await import('./product-preview.ts');
     return openProductPreview(container, {
       artSources,
+      onTurnsChange,
       findFigure: () => player.details?.figure ?? PLAIN_FIGURE,
+      findRoomAppearance: () => (room.visit.phase === 'inside' ? room.appearance : undefined),
       loadDressedFigure: async (typeId) => {
         const dress = await loadDresser();
         return player.details && dress(player.details, typeId);

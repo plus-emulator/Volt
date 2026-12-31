@@ -1,142 +1,167 @@
-import type { ProductPreview, StagedProduct, TurnStep } from '@volt/interface';
-import {
-  type Avatar,
-  type FloorFurniture,
-  FloorPlan,
-  type GroupLook,
-  PLAIN_FURNITURE,
-  type Position,
-  readColorVariant,
-  Room,
-  type WallFurniture,
-} from '@volt/world';
-import type { FurnitureNames } from './furniture-names.ts';
+import type { ProductPreview, ProductSetting, ProductTurns, StagedProduct, TurnStep } from '@volt/interface';
+import { FloorPlan, Room, type RoomAppearance } from '@volt/world';
 import { ProductFraming } from './product-framing.ts';
-import { poseAvatar } from './pose-avatar.ts';
+import { ProductStates } from './product-states.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
+import {
+  type Decoration,
+  DECORATED_APPEARANCE,
+  findDecoration,
+  findWindow,
+  hangOnWall,
+  NEUTRAL_APPEARANCE,
+  placeOnFloor,
+  placePet,
+  SHOWN_ID,
+  STAGE_CENTER,
+} from './staged-placements.ts';
 import { StagedPlayer } from './staged-player.ts';
 import { turnProduct } from './turn-product.ts';
 
-const SHOWN_ID = 1;
 const WALL_STEPS_PER_TILE = 32;
 const ROOM_SIZE = 7;
 const FLOOR_PLAN = new FloorPlan(Array.from({ length: ROOM_SIZE }, () => '0'.repeat(ROOM_SIZE)).join('\n'), 0);
-const CENTER: Position = { x: 1, y: 1, z: 0 };
-const FRONT_ROTATION = 2;
-const NEUTRAL_APPEARANCE = { floor: '110', wallpaper: '99999', landscape: '1.1' };
-const WINDOW_CLASS = 'window_double_default';
-const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>> = {
-  floor: 'floor',
-  wallpaper: 'wallpaper',
-  landscape: 'landscape',
-};
-
-const placeOnFloor = ({ typeId, variant }: StagedProduct, groupLook: GroupLook | undefined): FloorFurniture => ({
-  ...PLAIN_FURNITURE,
-  id: SHOWN_ID,
-  typeId,
-  state: variant,
-  properties: readColorVariant(variant),
-  texts: ['', variant],
-  rotation: FRONT_ROTATION,
-  position: CENTER,
-  groupLook,
-});
-
-const hangOnWall = (typeId: number, state: string): WallFurniture => ({
-  id: SHOWN_ID,
-  typeId,
-  ownerId: PLAIN_FURNITURE.ownerId,
-  usableBy: PLAIN_FURNITURE.usableBy,
-  state,
-  spot: { side: 'right', x: 1, y: -1, stepsAcross: 16, stepsDown: 64 },
-});
-
-const findWindow = ({ wall }: FurnitureNames): number | undefined =>
-  wall.entries().find(([, { className }]) => className === WINDOW_CLASS)?.[0];
-
-const placePet = ({ variant }: StagedProduct): Avatar => ({
-  ...poseAvatar({ kind: 'pet', figure: variant }),
-  roomIndex: SHOWN_ID,
-  position: CENTER,
-});
-
-const clearStage = (room: Room): void => {
-  room.clear();
-  room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
-  room.decorate(NEUTRAL_APPEARANCE);
-};
-
-interface WallStage {
-  readonly room: Room;
-  readonly framing: ProductFraming;
-  readonly names: FurnitureNames;
-}
-
-const hangProduct = ({ framing, names, room }: WallStage, { typeId, variant }: StagedProduct): void => {
-  const decoration = DECORATIONS[names.wall.get(typeId)?.className ?? ''];
-  if (!decoration) {
-    room.placeWallFurniture(hangOnWall(typeId, variant));
-    return;
-  }
-  room.decorate({ [decoration]: variant });
-  if (decoration !== 'landscape') {
-    framing.frameTile(CENTER);
-    return;
-  }
-  const window = findWindow(names);
-  if (window !== undefined) room.placeWallFurniture(hangOnWall(window, ''));
-};
 
 interface PreviewOptions {
   readonly artSources: ArtSources;
   readonly findFigure: () => string;
+  readonly findRoomAppearance: () => RoomAppearance | undefined;
   readonly loadDressedFigure: (typeId: number) => Promise<string | undefined>;
+  readonly onTurnsChange: (turns: ProductTurns) => void;
 }
 
-export const openProductPreview = (
-  container: Element,
-  { artSources, findFigure, loadDressedFigure }: PreviewOptions,
-): ProductPreview => {
-  const room = new Room();
-  const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), { onShift: () => framing.frameShown() });
-  const spot = { room, position: CENTER, roomIndex: SHOWN_ID };
-  const framing = new ProductFraming(spot, roomCanvas);
-  const player = new StagedPlayer(spot);
-  let shownProduct: StagedProduct | undefined;
+class ProductRoom implements ProductPreview {
+  readonly #options: PreviewOptions;
+  readonly #room = new Room();
+  readonly #canvas: RoomCanvas;
+  readonly #framing: ProductFraming;
+  readonly #states: ProductStates;
+  readonly #player: StagedPlayer;
+  #appearance: Partial<RoomAppearance> = NEUTRAL_APPEARANCE;
+  #shownProduct: StagedProduct | undefined;
+  #turns: ProductTurns = 'none';
 
-  const showWallProduct = async (product: StagedProduct): Promise<void> => {
-    const names = await artSources.names;
-    if (shownProduct === product) hangProduct({ room, framing, names }, product);
+  constructor(container: Element, options: PreviewOptions) {
+    this.#options = options;
+    this.#canvas = new RoomCanvas(this.#room, new RoomArt(options.artSources), {
+      onShift: () => this.#followDrawing(),
+    });
+    const spot = { room: this.#room, position: STAGE_CENTER, roomIndex: SHOWN_ID };
+    this.#framing = new ProductFraming(spot, this.#canvas);
+    this.#player = new StagedPlayer(spot);
+    this.#states = new ProductStates(this.#room, this.#canvas, SHOWN_ID);
+    this.#canvas.attachTo(container);
+    this.#canvas.element.addEventListener('click', this.#states.advanceByHand);
+  }
+
+  readonly show = async (product: StagedProduct, setting: ProductSetting): Promise<boolean> => {
+    this.#shownProduct = product;
+    if (product.kind !== 'floor' && product.kind !== 'effect') this.#player.leave();
+    if (product.kind === 'floor') await this.#showFloorProduct(product, setting);
+    else if (product.kind === 'effect') this.#dressPlayer(this.#options.findFigure(), product.typeId);
+    else if (product.kind === 'pet') this.#showPet(product);
+    else await this.#showWallProduct(product);
+    return this.#player.isShown;
   };
-  const showFloorProduct = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<void> => {
-    const dressedFigure = await loadDressedFigure(product.typeId).catch(() => undefined);
-    if (shownProduct !== product) return;
+
+  readonly turn = (step: TurnStep): void => {
+    if (this.#player.isShown) this.#player.turn(step);
+    else {
+      if (this.#room.wallFurniture.has(SHOWN_ID)) this.#framing.reset();
+      turnProduct(this.#room, this.#canvas.scene, step);
+    }
+  };
+
+  readonly changePose = (): void => this.#player.changePose();
+
+  readonly close = (): void => {
+    this.#states.stop();
+    this.#canvas.close();
+  };
+
+  #followDrawing(): void {
+    this.#framing.frameShown();
+    this.#states.followDrawing();
+    if (this.#room.floorFurniture.has(SHOWN_ID)) this.#announceTurns(this.#canTurnFurniture() ? 'possible' : 'blocked');
+  }
+
+  #canTurnFurniture(): boolean {
+    const art = this.#canvas.scene.findFurnitureArt({ kind: 'floor', id: SHOWN_ID });
+    return art !== undefined && art.rotations.length > 1;
+  }
+
+  #announceTurns(turns: ProductTurns): void {
+    if (turns === this.#turns) return;
+    this.#turns = turns;
+    this.#options.onTurnsChange(turns);
+  }
+
+  #clearStage(isWithoutWalls = false): void {
+    const { pan } = this.#canvas;
+    this.#room.clear();
+    this.#canvas.panFrom(pan, { x: 0, y: 0 });
+    this.#room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
+    this.#room.decorate({ ...this.#appearance, hasHiddenWalls: isWithoutWalls });
+    this.#states.restart();
+  }
+
+  #dressPlayer(figure: string, effectNumber: number): void {
+    if (!this.#player.isShown) this.#framing.reset();
+    this.#clearStage();
+    this.#player.wear(figure, effectNumber);
+    this.#room.perform({ kind: 'gesture', roomIndex: SHOWN_ID, gesture: 'smile' });
+    this.#announceTurns('possible');
+  }
+
+  #showPet(product: StagedProduct): void {
+    this.#framing.reset();
+    this.#clearStage();
+    this.#room.addAvatar(placePet(product));
+    this.#announceTurns('none');
+  }
+
+  async #showFloorProduct(product: StagedProduct, setting: ProductSetting): Promise<void> {
+    const dressedFigure = await this.#options.loadDressedFigure(product.typeId).catch(() => undefined);
+    if (this.#shownProduct !== product) return;
     if (dressedFigure) {
-      player.wear(dressedFigure, 0);
+      this.#dressPlayer(dressedFigure, 0);
       return;
     }
-    player.leave();
-    room.placeFloorFurniture(placeOnFloor(product, groupLook));
-  };
-  const show = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<boolean> => {
-    shownProduct = product;
-    framing.reset();
-    clearStage(room);
-    if (product.kind !== 'floor' && product.kind !== 'effect') player.leave();
-    if (product.kind === 'floor') await showFloorProduct(product, groupLook);
-    else if (product.kind === 'effect') player.wear(findFigure(), product.typeId);
-    else if (product.kind === 'pet') room.addAvatar(placePet(product));
-    else await showWallProduct(product);
-    return player.isShown;
-  };
-  const turn = (step: TurnStep): void => {
-    framing.reset();
-    if (player.isShown) player.turn(step);
-    else turnProduct({ room, scene: roomCanvas.scene, shownId: SHOWN_ID }, step);
-  };
+    this.#player.leave();
+    this.#framing.reset(setting.isRaised);
+    this.#clearStage(setting.isWithoutWalls);
+    this.#room.placeFloorFurniture(placeOnFloor(product, setting.groupLook));
+  }
 
-  roomCanvas.attachTo(container);
-  return { show, turn, changePose: () => player.changePose(), close: () => roomCanvas.close() };
-};
+  async #showWallProduct(product: StagedProduct): Promise<void> {
+    const names = await this.#options.artSources.names;
+    if (this.#shownProduct !== product) return;
+    const decoration = findDecoration(names, product.typeId);
+    if (decoration) {
+      this.#decorate(decoration, product.variant);
+      if (decoration === 'landscape') this.#hang(findWindow(names), '');
+      this.#announceTurns('none');
+      return;
+    }
+    this.#clearStage();
+    this.#hang(product.typeId, product.variant);
+    this.#announceTurns('possible');
+  }
+
+  #decorate(decoration: Decoration, variant: string): void {
+    const { floor, landscape, wallpaper } = this.#options.findRoomAppearance() ?? DECORATED_APPEARANCE;
+    this.#appearance = { floor, landscape, wallpaper, [decoration]: variant };
+    this.#clearStage();
+    this.#framing.frameTile(STAGE_CENTER);
+  }
+
+  #hang(typeId: number | undefined, state: string): void {
+    if (typeId === undefined) return;
+    this.#framing.reset();
+    this.#room.placeWallFurniture(hangOnWall(typeId, state));
+  }
+}
+
+export const openProductPreview = (container: Element, options: PreviewOptions): ProductPreview =>
+  new ProductRoom(container, options);

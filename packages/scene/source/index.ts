@@ -16,6 +16,7 @@ export {
 export { type BadgePartAssets, composeGroupBadge } from './group-badge/compose-group-badge.ts';
 export { enlargeSmallArt } from './furniture/enlarge-art.ts';
 export { drawFurniture, listStates } from './furniture/draw-furniture.ts';
+export { findStateAfter } from './furniture/furniture-animation.ts';
 export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furniture/furniture-display.ts';
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
 export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
@@ -30,6 +31,7 @@ export {
   MOST_BLOCKERS,
   MOST_LAMPS,
 } from './lamps/lamp-light.ts';
+export { type Bounds, joinBounds } from './measure-bounds.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { indexPixels } from './index-pixels.ts';
 export { RoomScene } from './room-scene.ts';

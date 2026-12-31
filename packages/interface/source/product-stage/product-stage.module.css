@@ -24,8 +24,8 @@
       [data-view="wide"] > & > canvas,
       [data-view="close"] > & > canvas {
         transition:
-          scale 0.3s ease-in-out,
-          translate 0.3s ease-in-out;
+          scale 0.18s linear,
+          translate 0.18s linear;
       }
     }
   }
