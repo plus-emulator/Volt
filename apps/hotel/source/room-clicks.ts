@@ -77,9 +77,17 @@ export class RoomClicks {
     const { session, wiredRoom } = this.#sources;
     const { clicks } = wiredRoom;
     clicks.closeMenu();
-    this.#awaited = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
+    const clicked = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
+    this.#awaited = this.#hasOpenMenu(owner) ? undefined : clicked;
     this.#select(this.#awaited ? undefined : owner);
-    if (this.#awaited) session.clicks.clickAvatar(this.#awaited.roomIndex);
+    if (clicked) session.clicks.clickAvatar(clicked.roomIndex);
+  }
+
+  #hasOpenMenu(owner: SpriteOwner | undefined): boolean {
+    const { selection } = this.#sources;
+    const avatar = selection.avatar();
+    const isSamePlayer = owner?.kind === 'avatar' && avatar?.kind === 'player' && avatar.roomIndex === owner.roomIndex;
+    return isSamePlayer && selection.isMenuOpen();
   }
 
   #findAvatarTile(owner: Extract<SpriteOwner, { kind: 'avatar' }>): Tile | undefined {
@@ -109,7 +117,8 @@ export class RoomClicks {
   #select(touched: SpriteOwner | undefined): void {
     const { player, room, selection, session } = this.#sources;
     const owner = this.#findSelectable(touched);
-    selection.select(owner);
+    if (this.#hasOpenMenu(owner)) selection.closeMenu();
+    else selection.select(owner);
     const avatar = owner?.kind === 'avatar' ? room.avatars.get(owner.roomIndex) : undefined;
     const isOther = avatar && !(avatar.kind === 'player' && avatar.accountId === player.details?.id);
     if (isOther) session.avatar.turnTo(avatar.position);
