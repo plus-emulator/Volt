@@ -16,7 +16,7 @@
   .problem {
     margin: 0;
     padding-inline: var(--text-gutter);
-    color: #ff888b;
+    color: var(--color-refused);
     line-height: var(--text-line);
   }
 }

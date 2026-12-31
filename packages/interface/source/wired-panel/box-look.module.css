@@ -1,0 +1,81 @@
+@layer components {
+  .box {
+    --size-touch: 0rem;
+    --art-button-off: var(--art-button);
+    --ruler-size: 0.125rem;
+    --section-gap: 0.3125rem;
+    --section-inset: 0.3125rem;
+    --line-height: 1rem;
+    --text-line: 0.75rem;
+    --check-drop: 0;
+    --check-title-drop: 0.125rem;
+    --radio-drop: 0.125rem;
+    --row-height: 1.25rem;
+    --check-room: 0;
+    --radio-room: 0;
+    --text-gutter: 0;
+    --field-height: 1.3125rem;
+    --field-inset: 0.25rem;
+    --button-text: 0.625rem;
+    --button-weight: bold;
+    --color-field: var(--color-input);
+    --color-field-hovered: var(--color-input);
+    --size-control: 1.375rem;
+    --select-height: var(--size-control);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    box-sizing: border-box;
+    inline-size: 21rem;
+    max-inline-size: 100%;
+    padding: 0 0.1875rem 0.1875rem;
+    color: var(--color-text-on-field);
+    font-size: 0.6875rem;
+    line-height: var(--line-height);
+
+    @media not (pointer: coarse) {
+      overflow: visible;
+    }
+
+    @media (pointer: coarse) {
+      --size-control: 2.75rem;
+      --size-touch: 2.75rem;
+      --text-line: 1.0625rem;
+
+      font-size: 0.875rem;
+    }
+
+    & button {
+      font-size: var(--button-text);
+      font-weight: var(--button-weight);
+
+      @media (pointer: coarse) {
+        font-size: 0.875rem;
+      }
+    }
+
+    & input[type="text"],
+    & input[type="number"],
+    & input[type="datetime-local"],
+    & textarea {
+      min-block-size: max(var(--field-height), var(--size-touch));
+      padding-block: 0.125rem;
+      padding-inline: var(--field-inset);
+      color: var(--typed, inherit);
+      font-size: inherit;
+    }
+
+    & select {
+      font-size: inherit;
+    }
+  }
+
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: calc(var(--section-gap) + var(--ruler-size)) var(--section-inset) 0;
+    border-image: linear-gradient(var(--ruler) 50%, var(--ruler-light) 0) 2 0 0 / var(--ruler-size) 0 0;
+  }
+}

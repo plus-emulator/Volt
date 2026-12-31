@@ -4,6 +4,7 @@ import { CheckField } from '../check-field/check-field.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
+import { findWiredStyle, USUAL_STYLE } from '../wired-styles.ts';
 import { listWiredStyles } from './list-wired-styles.ts';
 import styles from './room-settings-page.module.css';
 import parts from './wired-parts.module.css';
@@ -41,7 +42,7 @@ export const AccountPreferences = (props: { readonly controls: PreferenceControl
         <WiredSelect
           title={text('wiredmenu.settings.preferences.wired_style')}
           options={listWiredStyles(text)}
-          value={wired().wiredStyle}
+          value={findWiredStyle(wired().wiredStyle) ? wired().wiredStyle : USUAL_STYLE}
           onChange={(wiredStyle) => props.controls.changeWired({ wiredStyle })}
         />
       </div>

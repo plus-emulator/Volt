@@ -29,6 +29,6 @@ The frame is drawn behind the panel, not on it, so its shadow follows the rounde
 
 On touch the close button keeps its official picture and gets an area of 44 px.
 
-The official client takes the Wired frame from the player's preference. Our Wired window always uses the light `wired` frame, because its content has only light colours. The other Wired frames are packed and named, but no window uses them until the content can change colour too.
+The Wired box editor takes its frame from the player's Wired style. The other Wired windows always use the light `wired` frame, as in the official client.
 
 The title bar shows the usual arrow and not the move cursor, because the official title bar sets no cursor.

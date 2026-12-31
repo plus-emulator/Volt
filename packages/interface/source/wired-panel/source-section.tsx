@@ -64,6 +64,7 @@ const PickButtons = (props: { readonly form: WiredForm; readonly row: SourceRow 
         {({ icon, list }) => (
           <button
             class={styles['pick']}
+            data-list={icon}
             type="button"
             title={props.form.text('wiredfurni.params.furni_picking.tooltip')}
             aria-label={props.form.text('wiredfurni.params.furni_picking.tooltip')}

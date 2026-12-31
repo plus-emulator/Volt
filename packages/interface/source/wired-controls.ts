@@ -1,8 +1,9 @@
-import type { Groups, Wired, WiredBox, WiredSettings } from '@volt/world';
+import type { Groups, Preferences, Wired, WiredBox, WiredSettings } from '@volt/world';
 
 export interface WiredControls {
   readonly wired: Wired;
   readonly groups: Groups;
+  readonly preferences: Preferences;
   readonly pictureArtUrl: string;
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openMenu: (place: string) => void;

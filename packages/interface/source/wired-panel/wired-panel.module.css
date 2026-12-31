@@ -5,21 +5,38 @@
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    isolation: isolate;
     margin-inline: -0.1875rem;
     padding: 0.5rem 0.5rem 0.625rem;
-    overflow: hidden;
+  }
 
-    &::before {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        var(--icon-banner-left) left bottom no-repeat,
-        var(--icon-banner-right) right bottom no-repeat,
-        #111d2c;
-      image-rendering: pixelated;
-      content: "";
+  .banner {
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--section-gap));
+    z-index: -1;
+    overflow: hidden;
+    background:
+      var(--icon-banner-right) right 0 top -1.1875rem no-repeat,
+      linear-gradient(var(--banner-shade, transparent) 0 0),
+      var(--icon-banner-left) left top no-repeat,
+      linear-gradient(var(--banner-edge, transparent) 0.1875rem, var(--banner, transparent) 0);
+    image-rendering: pixelated;
+
+    @media not (pointer: coarse) {
+      inset-block-start: -1.8125rem;
+      clip-path: polygon(
+        0.1875rem 0,
+        calc(100% - 0.1875rem) 0,
+        calc(100% - 0.1875rem) 0.0625rem,
+        calc(100% - 0.0625rem) 0.0625rem,
+        calc(100% - 0.0625rem) 0.1875rem,
+        100% 0.1875rem,
+        100% 100%,
+        0 100%,
+        0 0.1875rem,
+        0.0625rem 0.1875rem,
+        0.0625rem 0.0625rem,
+        0.1875rem 0.0625rem
+      );
     }
   }
 
@@ -37,9 +54,19 @@
 
   .name {
     margin: 0;
-    color: #a4acb7;
+    color: var(--box-name);
     font-size: 0.75rem;
     line-height: 1rem;
+  }
+
+  .heading[data-holiday] {
+    & .kind {
+      color: #ffdb91;
+    }
+
+    & .name {
+      color: #c3e7fb;
+    }
   }
 
   .tools {
@@ -116,18 +143,28 @@
     cursor: pointer;
 
     &:hover {
-      border-image: var(--art-button-hovered);
+      border-image: var(--hovered, var(--art-button-hovered));
     }
 
     &[aria-pressed="true"] {
-      border-image: var(--art-button-pressed);
+      border-image: var(--chosen, var(--art-button-pressed));
+    }
+
+    &[data-list="picks-1"] {
+      --hovered: var(--art-pick-1-hovered);
+      --chosen: var(--art-pick-1-chosen);
+    }
+
+    &[data-list="picks-2"] {
+      --hovered: var(--art-pick-2-hovered);
+      --chosen: var(--art-pick-2-chosen);
     }
   }
 
   .refusal {
     margin: 0;
     padding-inline: 0.3125rem;
-    color: #ff888b;
+    color: var(--color-refused);
     font-weight: bold;
     white-space: pre-line;
   }

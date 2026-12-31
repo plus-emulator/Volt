@@ -15,7 +15,7 @@
     padding: 0.0625rem;
     border: 0.0625rem solid var(--ruler);
     outline: 0.0625rem solid var(--ruler-light);
-    background: var(--color-input);
+    background: var(--menu);
     color: inherit;
     position-area: block-end span-inline-start;
   }

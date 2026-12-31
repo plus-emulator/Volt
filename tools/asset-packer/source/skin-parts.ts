@@ -20,6 +20,7 @@ export interface SkinIcon {
   readonly sheet: string;
   readonly region?: Region;
   readonly tint?: SkinTint;
+  readonly opacity?: number;
   readonly shine?: Region;
 }
 

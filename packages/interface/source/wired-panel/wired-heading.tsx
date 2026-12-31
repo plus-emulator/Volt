@@ -3,6 +3,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import type { BoxLink, WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import { HolderChoice } from '../wired-fields/holder-choice.tsx';
+import { HolidayBanner } from './holiday-banner.tsx';
 import type { WiredForm } from './wired-form.ts';
 import styles from './wired-panel.module.css';
 
@@ -11,6 +12,7 @@ interface WiredHeadingProps {
   readonly name: string;
   readonly description: WiredDescription;
   readonly menu: SolidElement;
+  readonly isHoliday: boolean;
 }
 
 const LINK_TITLES: Readonly<Record<BoxLink, WiredTextKey>> = {
@@ -35,7 +37,12 @@ const findLink = (form: WiredForm, link: BoxLink): (() => void) | undefined => {
 export const WiredHeading = (props: WiredHeadingProps) => {
   const names = () => splitName(props.name);
   return (
-    <header class={styles['heading']}>
+    <header class={styles['heading']} data-holiday={props.isHoliday ? '' : undefined}>
+      <div class={styles['banner']} aria-hidden="true">
+        <Show when={props.isHoliday}>
+          <HolidayBanner />
+        </Show>
+      </div>
       <div class={styles['names']}>
         <span class={styles['kind']}>{names()[0]}</span>
         <h3 class={styles['name']}>{names()[1]}</h3>

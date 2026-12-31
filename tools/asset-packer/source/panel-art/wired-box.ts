@@ -1,107 +1,127 @@
+import { BRIGHT_BOX_STYLES, type BoxStyle, DIM_BOX_STYLES } from './wired-box-styles.ts';
 import { CHOOSER_TABS } from './wired.ts';
 import type { SkinIcon, SkinPart, SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const STYLE = 'midnight';
-const ARROW: SkinTint['color'] = [0xdf, 0xe6, 0xf1];
 const EVERY_ROW = Number.POSITIVE_INFINITY;
 const ARROW_SHEET = 'habbo_icons_png';
 const MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
 const TURNS = ['cw', 'ccw'];
-const HOLDERS = [
-  { name: 'furni', color: [0xed, 0xd1, 0x63], hoveredColor: [0xeb, 0xcd, 0x57] },
-  { name: 'users', color: [0x52, 0xd0, 0x55], hoveredColor: [0x48, 0xce, 0x4b] },
-  { name: 'global', color: [0x3b, 0xca, 0xd7], hoveredColor: [0x31, 0xc7, 0xd5] },
-  { name: 'context', color: [0xe5, 0x9f, 0x67], hoveredColor: [0xe3, 0x98, 0x5b] },
-] as const;
 const DELAYS = ['standard', 'precise'];
-const PICK_LISTS = ['1', '2'];
+interface ButtonState {
+  readonly name: string;
+  readonly top?: number;
+  readonly tint?: SkinTint['color'];
+}
 
-const SKIN = `illumina_${STYLE}_wired`;
-const OWN = `wired_styles_${STYLE}_illumina`;
-const SHARED = 'wired_styles_dark_illumina';
-const BUTTON = `${SKIN}_button_unetched_png`;
-const SELECT = `${SKIN}_dropmenu_png`;
-const PIECE_SHEET = `${SKIN}_button_multi_png`;
 const PIECE_ENDS = [
   { name: 'piece-start', left: 3, slices: [4, 0, 4, 4] },
   { name: 'piece-end', left: 18, slices: [4, 4, 4, 0] },
 ] as const;
 const PIECE_MIDDLE_LEFT = 10;
 const PRESSED_SHIFT = 24;
-const PIECE_STATES = [
+const HOVERED_BUTTON = 86;
+const PRESSED_BUTTON = 50;
+
+const tintEveryRow = (color: SkinTint['color']): SkinTint => ({ color, rows: EVERY_ROW });
+
+const fade = (opacity: number | undefined) => opacity && { opacity };
+
+const listPieceStates = ({ holders }: BoxStyle) => [
   { suffix: '', top: 5, shift: 0 },
-  ...HOLDERS.flatMap(({ color, hoveredColor, name }) => [
-    { suffix: `-${name}`, top: 25, shift: PRESSED_SHIFT, tint: { color, rows: EVERY_ROW } },
-    { suffix: `-${name}-hovered`, top: 25, shift: 0, tint: { color: hoveredColor, rows: EVERY_ROW } },
+  ...holders.flatMap(({ chosen, hovered, name }) => [
+    { suffix: `-${name}`, top: 25, shift: PRESSED_SHIFT, tint: tintEveryRow(chosen) },
+    { suffix: `-${name}-hovered`, top: 25, shift: 0, tint: tintEveryRow(hovered) },
   ]),
 ];
-const CHOOSER_TINT: SkinTint = { color: [0xca, 0xd2, 0xdc], rows: EVERY_ROW };
-const TINT = { color: ARROW, rows: EVERY_ROW };
 
-const PARTS: readonly SkinPart[] = [
-  { name: 'button', sheet: BUTTON, region: [0, 0, 11, 28], slices: [8, 4, 8, 6] },
-  { name: 'button-hovered', sheet: BUTTON, region: [0, 86, 11, 28], slices: [8, 4, 8, 6] },
-  { name: 'button-pressed', sheet: BUTTON, region: [0, 50, 11, 28], slices: [8, 4, 8, 6] },
-  { name: 'field', sheet: `${SKIN}_input_chat_png`, region: [0, 0, 29, 29], slices: [4, 4, 5, 4] },
-  { name: 'wired-select', sheet: SELECT, region: [0, 0, 10, 22], slices: [6, 0, 6, 6] },
-  { name: 'wired-select-end', sheet: SELECT, region: [146, 0, 6, 22], slices: [6, 0] },
-  ...PIECE_ENDS.flatMap(({ left, name, slices }) =>
-    PIECE_STATES.map(
-      ({ shift, suffix, top, ...state }): SkinPart => ({
-        name: `${name}${suffix}`,
-        sheet: PIECE_SHEET,
-        region: [left + shift, top, 4, 18],
-        slices,
+const describeButton = (sheet: string, { name, tint, top = 0 }: ButtonState): SkinPart => ({
+  name,
+  sheet,
+  region: [0, top, 11, 28],
+  slices: [8, 4, 8, 6],
+  ...(tint && { tint: tintEveryRow(tint) }),
+});
+
+const listButtonStates = ({ picks }: BoxStyle): readonly ButtonState[] => [
+  { name: 'button' },
+  { name: 'button-hovered', top: HOVERED_BUTTON },
+  { name: 'button-pressed', top: PRESSED_BUTTON },
+  ...picks.flatMap(({ chosen, hovered, name }) => [
+    { name: `pick-${name}-chosen`, top: PRESSED_BUTTON, tint: chosen },
+    { name: `pick-${name}-hovered`, top: HOVERED_BUTTON, tint: hovered },
+  ]),
+];
+
+const listParts = (style: BoxStyle): readonly SkinPart[] => {
+  const { select, skin } = style;
+  return [
+    ...listButtonStates(style).map((state) => describeButton(`${skin}_button_unetched_png`, state)),
+    { name: 'field', sheet: `${skin}_input_chat_png`, region: [0, 0, 29, 29], slices: [4, 4, 5, 4] },
+    { name: 'wired-select', sheet: select.sheet, region: [select.left, select.top, 10, 22], slices: [6, 0, 6, 6] },
+    { name: 'wired-select-end', sheet: select.sheet, region: [select.left + 146, select.top, 6, 22], slices: [6, 0] },
+    ...PIECE_ENDS.flatMap(({ left, name, slices }) =>
+      listPieceStates(style).map(
+        ({ shift, suffix, top, ...state }): SkinPart => ({
+          name: `${name}${suffix}`,
+          sheet: `${skin}_button_multi_png`,
+          region: [left + shift, top, 4, 18],
+          slices,
+          ...state,
+        }),
+      ),
+    ),
+  ];
+};
+
+const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
+  const { art, chooserArrow, holders, picks, select, sharedArt, skin, stepArrow } = style;
+  const tint = art.tint && tintEveryRow(art.tint);
+  const chooserTint = tintEveryRow(chooserArrow);
+  const stepTint = tintEveryRow(stepArrow);
+  return [
+    { name: 'unchecked', sheet: `${skin}_checkbox_basic_png`, region: [0, 23, 19, 20] },
+    { name: 'checked', sheet: `${skin}_checkbox_basic_png`, region: [0, 0, 19, 20] },
+    { name: 'unchosen', sheet: `${skin}_radio_button_png`, region: [0, 0, 11, 12] },
+    { name: 'chosen', sheet: `${skin}_radio_button_png`, region: [0, 12, 11, 12] },
+    { name: 'slider-track', sheet: art.sliderTrack, ...(tint && { tint }) },
+    { name: 'slider-thumb', sheet: art.sliderThumb },
+    { name: 'wired-select-arrow', sheet: select.sheet, region: [select.left + 16, select.top + 3, 17, 16] },
+    { name: 'arrow-left', sheet: ARROW_SHEET, region: [20, 0, 10, 9], tint: stepTint },
+    { name: 'arrow-right', sheet: ARROW_SHEET, region: [31, 0, 10, 9], tint: stepTint },
+    { name: 'section-open', sheet: `${art.fold}_uparrow`, ...(tint && { tint }) },
+    { name: 'section-folded', sheet: `${art.fold}_downarrow`, ...(tint && { tint }) },
+    { name: 'box-menu', sheet: `${skin}_button_frame_menu_png`, region: [0, 0, 20, 20] },
+    { name: 'banner-left', sheet: `${art.banner}_bg_left`, ...fade(art.leftOpacity) },
+    { name: 'banner-right', sheet: `${art.banner}_bg_right`, ...fade(art.rightOpacity) },
+    ...DELAYS.map((delay) => ({ name: `delay-${delay}`, sheet: `${art.pictures}_delay_${delay}` })),
+    ...picks.map(({ name }) => ({ name: `picks-${name}`, sheet: `${sharedArt}_furni_picks_${name}` })),
+    ...holders.map(({ name }) => ({ name: `source-${name}`, sheet: `${sharedArt}_icon_source_${name}` })),
+    ...MOVES.map((move) => ({ name: `move-${move}`, sheet: `${sharedArt}_move_${move}` })),
+    ...TURNS.map((turn) => ({ name: `turn-${turn}`, sheet: `${sharedArt}_rotate_${turn}` })),
+    ...listPieceStates(style).map(
+      ({ shift, suffix, top, ...state }): SkinIcon => ({
+        name: `piece-middle${suffix}`,
+        sheet: `${skin}_button_multi_png`,
+        region: [PIECE_MIDDLE_LEFT + shift, top, 1, 18],
         ...state,
       }),
     ),
-  ),
-];
-
-const ICONS: readonly SkinIcon[] = [
-  { name: 'unchecked', sheet: `${SKIN}_checkbox_basic_png`, region: [0, 23, 19, 20] },
-  { name: 'checked', sheet: `${SKIN}_checkbox_basic_png`, region: [0, 0, 19, 20] },
-  { name: 'unchosen', sheet: `${SKIN}_radio_button_png`, region: [0, 0, 11, 12] },
-  { name: 'chosen', sheet: `${SKIN}_radio_button_png`, region: [0, 12, 11, 12] },
-  { name: 'slider-track', sheet: `${OWN}_slider_bg` },
-  { name: 'slider-thumb', sheet: `${OWN}_slider_obj` },
-  { name: 'wired-select-arrow', sheet: `${SKIN}_dropmenu_png`, region: [16, 3, 17, 16] },
-  { name: 'arrow-left', sheet: ARROW_SHEET, region: [20, 0, 10, 9], tint: TINT },
-  { name: 'arrow-right', sheet: ARROW_SHEET, region: [31, 0, 10, 9], tint: TINT },
-  { name: 'section-open', sheet: `${OWN}_uparrow` },
-  { name: 'section-folded', sheet: `${OWN}_downarrow` },
-  { name: 'box-menu', sheet: `${SKIN}_button_frame_menu_png`, region: [0, 0, 20, 20] },
-  { name: 'banner-left', sheet: `${OWN}_bg_left` },
-  { name: 'banner-right', sheet: `${OWN}_bg_right` },
-  ...DELAYS.map((delay) => ({ name: `delay-${delay}`, sheet: `${OWN}_delay_${delay}` })),
-  ...PICK_LISTS.map((list) => ({ name: `picks-${list}`, sheet: `${SHARED}_furni_picks_${list}` })),
-  ...HOLDERS.map(({ name }) => ({ name: `source-${name}`, sheet: `${SHARED}_icon_source_${name}` })),
-  ...MOVES.map((move) => ({ name: `move-${move}`, sheet: `${SHARED}_move_${move}` })),
-  ...TURNS.map((turn) => ({ name: `turn-${turn}`, sheet: `${SHARED}_rotate_${turn}` })),
-  ...PIECE_STATES.map(
-    ({ shift, suffix, top, ...state }): SkinIcon => ({
-      name: `piece-middle${suffix}`,
-      sheet: PIECE_SHEET,
-      region: [PIECE_MIDDLE_LEFT + shift, top, 1, 18],
-      ...state,
-    }),
-  ),
-  { name: 'pick-variable', bundle: 'habbo-user-defined-room-events-com.hab', sheet: 'icon_variable_reference_png' },
-  { name: 'randomize', sheet: 'wired_variablefx_randomize' },
-  { name: 'chooser-down', sheet: ARROW_SHEET, region: [54, 6, 10, 5], tint: CHOOSER_TINT },
-  { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: CHOOSER_TINT },
-  { name: 'chooser-clear', sheet: `${OWN}_var_picker_cancel_search` },
-  ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `${OWN}_var_picker_${tab}` })),
-  { name: 'more-tiles', sheet: `${OWN}_enlarge_image` },
-  { name: 'fewer-tiles', sheet: `${OWN}_reduce_image` },
-];
-
-const nameForStyle = <Art extends SkinIcon | SkinPart>(art: Art): Art => ({ ...art, name: `${STYLE}-${art.name}` });
-
-export const WIRED_BOX: PanelArt = {
-  fileName: `wired-box-${STYLE}.css`,
-  bundle: 'habbo-window-manager-com.hab',
-  parts: PARTS.map(nameForStyle),
-  icons: ICONS.map(nameForStyle),
+    { name: 'pick-variable', bundle: 'habbo-user-defined-room-events-com.hab', sheet: 'icon_variable_reference_png' },
+    { name: 'randomize', sheet: 'wired_variablefx_randomize' },
+    { name: 'chooser-down', sheet: ARROW_SHEET, region: [54, 6, 10, 5], tint: chooserTint },
+    { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: chooserTint },
+    { name: 'chooser-clear', sheet: `${art.chooser}_cancel_search` },
+    ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `${art.chooser}_${tab}` })),
+    { name: 'more-tiles', sheet: `${art.pictures}_enlarge_image` },
+    { name: 'fewer-tiles', sheet: `${art.pictures}_reduce_image` },
+  ];
 };
+
+export const WIRED_BOX_ART: readonly PanelArt[] = [...DIM_BOX_STYLES, ...BRIGHT_BOX_STYLES].map((style) => ({
+  fileName: `wired-box-${style.name}.css`,
+  bundle: 'habbo-window-manager-com.hab',
+  scope: `[data-wired-style="${style.name}"]`,
+  parts: listParts(style),
+  icons: listIcons(style),
+}));

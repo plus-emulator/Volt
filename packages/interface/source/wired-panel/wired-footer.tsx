@@ -2,7 +2,7 @@ import { createSignal, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findDanger } from './find-danger.ts';
-import look from './midnight-look.module.css';
+import look from './box-look.module.css';
 import type { WiredForm } from './wired-form.ts';
 
 interface WiredFooterProps {

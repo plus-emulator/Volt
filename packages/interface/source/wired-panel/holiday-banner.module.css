@@ -1,0 +1,181 @@
+@layer components {
+  .scene {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    background: var(--icon-holiday-scene) right bottom no-repeat;
+  }
+
+  .sparks {
+    position: absolute;
+
+    [data-scene="sky"] > & {
+      inset-block-start: 0.125rem;
+      inset-inline-end: 1.8125rem;
+      inline-size: 3rem;
+      block-size: 3rem;
+      background: var(--icon-holiday-sparks);
+      animation:
+        burst 6s infinite,
+        burst-row 18s step-end infinite,
+        burst-place 12s step-end infinite;
+    }
+
+    [data-scene="city"] > & {
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inline-size: 6rem;
+      block-size: 4rem;
+      background: var(--icon-holiday-sparks);
+      animation:
+        celebrate 1s steps(16) infinite,
+        celebrate-row 60s infinite,
+        celebrate-pause 15s step-end infinite;
+    }
+  }
+
+  .snow,
+  .foreground {
+    position: absolute;
+    inset: 0;
+  }
+
+  .snow::before,
+  [data-scene="sky"] > .foreground::before {
+    position: absolute;
+    inset: -4rem -1rem 0 0;
+    background: var(--icon-holiday-snow) left bottom -14rem no-repeat;
+    animation:
+      fall 4s steps(64) infinite,
+      sway 5.3s ease-in-out infinite alternate;
+    content: "";
+  }
+
+  [data-scene="sky"] > .foreground {
+    &::before {
+      background-position: left bottom;
+      animation-duration: 2s, 5.3s;
+      animation-delay: 0s, -1.7s;
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: var(--icon-holiday-shade) right bottom no-repeat;
+      content: "";
+
+      @container (inline-size >= 22.5rem) {
+        background: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sparks,
+    .snow::before,
+    .foreground::before {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes burst {
+  0% {
+    background-position-x: 0;
+    opacity: 1;
+    animation-timing-function: steps(24);
+  }
+
+  25% {
+    background-position-x: -72rem;
+    opacity: 1;
+    animation-timing-function: step-start;
+  }
+
+  100% {
+    background-position-x: -72rem;
+    opacity: 0;
+  }
+}
+
+@keyframes burst-row {
+  0% {
+    background-position-y: 0;
+  }
+
+  33.333% {
+    background-position-y: -3rem;
+  }
+
+  66.667% {
+    background-position-y: -6rem;
+  }
+}
+
+@keyframes burst-place {
+  50% {
+    translate: 0.625rem;
+  }
+}
+
+@keyframes celebrate {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -96rem;
+  }
+}
+
+@keyframes celebrate-row {
+  0% {
+    background-position-y: 0;
+    animation-timing-function: steps(4);
+  }
+
+  6.667%,
+  25% {
+    background-position-y: -16rem;
+    animation-timing-function: steps(4);
+  }
+
+  31.667%,
+  50% {
+    background-position-y: -32rem;
+    animation-timing-function: steps(4);
+  }
+
+  56.667%,
+  75% {
+    background-position-y: -48rem;
+    animation-timing-function: steps(4);
+  }
+
+  81.667%,
+  100% {
+    background-position-y: -64rem;
+  }
+}
+
+@keyframes celebrate-pause {
+  26.667% {
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(4rem);
+  }
+}
+
+@keyframes sway {
+  from {
+    translate: -0.0625rem;
+  }
+
+  to {
+    translate: -0.9375rem;
+  }
+}
