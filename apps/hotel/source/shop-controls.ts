@@ -30,6 +30,7 @@ const createMarketControls = (
   commands: session.panelCommands.market,
   purse,
   loadDescriber,
+  loadDescriptions: stage.building.loadDescriptions,
   loadFurniturePainter: stage.building.loadFurniturePainter,
   locateImage,
 });

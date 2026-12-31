@@ -1,4 +1,3 @@
-import type { MarketSearch } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FurnitureDescriber } from '../building-controls.ts';
@@ -7,25 +6,19 @@ import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import type { LinkControls } from '../link-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
-import { FIRST_SEARCH, MarketFilters } from './market-filters.tsx';
+import { MarketFilters } from './market-filters.tsx';
+import { createMarketSearch } from './create-market-search.ts';
 import { MarketOffers } from './market-offers.tsx';
 import { createMarketPurchase, type MarketPurchase } from './create-market-purchase.ts';
 import { MarketConfirmation } from './market-confirmation.tsx';
 import { MarketDetails } from './market-details.tsx';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './marketplace.module.css';
 
 interface MarketPageProps {
   readonly controls: MarketplaceControls;
   readonly links: LinkControls;
 }
-
-const describeStatus = (readText: TextReader, offerCount: number | undefined): string => {
-  if (offerCount === undefined) return '';
-  return offerCount > 0
-    ? readText('catalog.marketplace.items_found', { count: offerCount })
-    : readText('catalog.marketplace.no_items');
-};
 
 const REFUSAL_TEXTS = {
   gone: { title: 'catalog.marketplace.not_available_title', text: 'catalog.marketplace.not_available_header' },
@@ -69,27 +62,22 @@ const PurchaseCards = (props: PurchaseCardsProps) => {
 };
 
 const MarketBrowser = (props: MarketPageProps) => {
-  const readText = useWindowTexts();
-  const { commands, loadDescriber, marketplace } = props.controls;
-  const [search, setSearch] = createSignal(FIRST_SEARCH);
+  const { loadDescriber, loadDescriptions, marketplace } = props.controls;
   const [inspectedId, setInspectedId] = createSignal<number>();
   const describer = createMemo(() => loadDescriber());
+  const descriptions = createMemo(() => loadDescriptions());
   const offers = followSource(marketplace, (source) => source.offers);
   const inspected = createMemo(() => offers()?.find(({ id }) => id === inspectedId()));
-  const searchFor = (wanted: MarketSearch): void => {
-    setSearch(wanted);
-    commands.search(wanted);
-  };
+  const search = createMarketSearch(props.controls);
   const purchase = createMarketPurchase(props.controls, () => {
     setInspectedId(undefined);
-    commands.search(search());
+    search.repeat();
   });
-  onSettled(() => commands.search(search()));
   return (
     <>
       <div class={styles['market']} data-covered={inspected() ? '' : undefined}>
-        <MarketFilters onSearch={searchFor} />
-        <output class={styles['status']}>{describeStatus(readText, offers() && marketplace.offerCount)}</output>
+        <MarketFilters onSearch={search.start} />
+        <output class={styles['status']}>{search.status()}</output>
         <MarketOffers
           offers={offers() ?? []}
           describe={describer()}
@@ -101,7 +89,10 @@ const MarketBrowser = (props: MarketPageProps) => {
         {(offer) => (
           <MarketDetails
             offer={offer()}
-            description={describer()(offer().furniture)}
+            description={{
+              ...describer()(offer().furniture),
+              text: descriptions()(offer().furniture),
+            }}
             controls={props.controls}
             onBuy={() => purchase.start(offer())}
             onReturn={() => setInspectedId(undefined)}

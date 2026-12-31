@@ -2,7 +2,7 @@ import type { OwnMarketOffer } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
-import { TextField } from '../text-field/text-field.tsx';
+import { SearchField } from '../search-row/search-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './own-offers.module.css';
 
@@ -34,12 +34,16 @@ export const OwnOfferFilters = (props: OwnOfferFiltersProps) => {
         value={props.status}
         onChange={props.onStatus}
       />
-      <TextField
-        type="search"
+      <SearchField
         label={readText('catalog.search')}
+        text={query()}
         longestText={LONGEST_QUERY}
         onInput={setQuery}
         onEnter={search}
+        onClear={() => {
+          setQuery('');
+          props.onSearch('');
+        }}
       />
       <PushButton onPress={search}>{readText('generic.search')}</PushButton>
     </div>

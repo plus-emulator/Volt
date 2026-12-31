@@ -62,21 +62,20 @@ const RecallAll = (props: RecallAllProps) => {
 };
 
 export const OwnOffersPage = (props: OwnOffersPageProps) => {
-  const { commands, loadDescriber, marketplace } = props.controls;
+  const { commands, loadDescriber, loadDescriptions, marketplace } = props.controls;
   const readText = useWindowTexts();
   const describer = createMemo(() => loadDescriber());
+  const descriptions = createMemo(() => loadDescriptions());
   const offers = followSource(marketplace, ({ ownOffers }) => ownOffers);
   const [status, setStatus] = createSignal<OwnMarketOffer['status']>('open');
   const [query, setQuery] = createSignal('');
   const takingBack = createTakingBack(props.controls);
-  const shown = createMemo(() =>
-    (offers() ?? []).filter(
-      (offer) => offer.status === status() && describer()(offer.furniture).title.toLowerCase().includes(query()),
-    ),
-  );
+  const hasQuery = ({ furniture }: OwnMarketOffer): boolean =>
+    `${describer()(furniture).title} ${descriptions()(furniture)}`.toLowerCase().includes(query());
+  const shown = createMemo(() => (offers() ?? []).filter((offer) => offer.status === status() && hasQuery(offer)));
   const openIds = createMemo(() => (offers() ?? []).filter((offer) => offer.status === 'open').map(({ id }) => id));
   const count = () => {
-    if (!offers()) return '';
+    if (!offers()) return readText('catalog.marketplace.searching');
     const found = shown().length;
     return found > 0
       ? readText('catalog.marketplace.items_found', { count: found })
@@ -93,6 +92,7 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
             <OwnOfferRow
               offer={offer()}
               describe={describer()}
+              findText={descriptions()}
               isPending={takingBack.isPending(offer().id)}
               onTakeBack={(offerId) => takingBack.takeBack([offerId])}
             />

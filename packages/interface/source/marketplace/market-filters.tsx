@@ -7,8 +7,8 @@ import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-filters.module.css';
 
-const LONGEST_QUERY = 56;
-const LONGEST_PRICE = 9;
+const LONGEST_QUERY = 40;
+const LONGEST_PRICE = 10;
 const WHOLE_NUMBER = /^\d+$/;
 
 const SEARCH_MODES = [
@@ -32,7 +32,7 @@ export const FIRST_SEARCH: MarketSearch = {
   lowestPrice: undefined,
   highestPrice: undefined,
   order: SEARCH_MODES[0].orders[0],
-  isCombined: false,
+  isCombined: true,
   offerType: 0,
 };
 
@@ -153,7 +153,7 @@ export const MarketFilters = (props: MarketFiltersProps) => {
   const change = (part: Partial<MarketSearch>): void => {
     const next = { ...draft(), ...part };
     setDraft(next);
-    if (!isAdvanced()) props.onSearch(next);
+    if (!isAdvanced() || part.isCombined !== undefined) props.onSearch(next);
   };
   const choose = (chosen: SearchMode): void => {
     setMode(chosen);

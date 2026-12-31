@@ -1,5 +1,5 @@
 import type { MarketFurniture, Marketplace, MarketSearch, NewMarketOffer, Purse } from '@volt/world';
-import type { FurnitureDescriber } from './building-controls.ts';
+import type { FurnitureDescriber, FurnitureDescriptionFinder } from './building-controls.ts';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 
 interface MarketplaceCommands {
@@ -18,6 +18,7 @@ export interface MarketplaceControls {
   readonly commands: MarketplaceCommands;
   readonly purse: Purse;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadDescriptions: () => Promise<FurnitureDescriptionFinder>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly locateImage: (path: string) => string;
 }

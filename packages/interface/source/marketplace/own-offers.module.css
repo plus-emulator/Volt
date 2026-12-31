@@ -29,12 +29,20 @@
     & > :nth-child(1) {
       inline-size: 5.625rem;
       min-block-size: max(1.5625rem, var(--size-control));
+
+      & > select {
+        min-block-size: inherit;
+      }
     }
 
     & > :nth-child(2) {
       box-sizing: border-box;
       inline-size: 10rem;
       min-block-size: max(1.625rem, var(--size-control));
+
+      & > input {
+        block-size: 100%;
+      }
     }
 
     & > :nth-child(3) {
@@ -85,7 +93,7 @@
   .count {
     position: absolute;
     font-size: var(--font-size-small);
-    inset: auto auto 0.3125rem 0;
+    inset: auto auto 0.4375rem 0.125rem;
   }
 
   .recall {

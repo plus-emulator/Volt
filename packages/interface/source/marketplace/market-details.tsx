@@ -1,4 +1,4 @@
-import type { MarketOffer } from '@volt/world';
+import type { MarketHistory, MarketOffer } from '@volt/world';
 import { createEffect, createSignal, For, Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -21,7 +21,11 @@ interface MarketDetailsProps {
   readonly onReturn: () => void;
 }
 
-const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'>) => {
+interface OfferHistoryProps {
+  readonly history: MarketHistory | undefined;
+}
+
+const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistoryProps) => {
   const readText = useWindowTexts();
   const averageDays = followSource(props.controls.marketplace, ({ rules }) => rules?.averageDays ?? 0);
   return (
@@ -33,9 +37,14 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'>) => {
         </Show>
       </span>
       <strong class={styles['name']}>{props.description.title}</strong>
+      <span class={styles['text']}>{props.description.text}</span>
       <span class={styles['facts']}>
         <span>{readText('catalog.marketplace.offer_details.price', { price: props.offer.price })}</span>
-        <span>{readText('catalog.marketplace.offer_details.offer_count', { count: props.offer.offerCount })}</span>
+        <span>
+          {readText('catalog.marketplace.offer_details.offer_count', {
+            count: props.history?.offerCount ?? props.offer.offerCount,
+          })}
+        </span>
         <span>
           {readText('catalog.marketplace.offer_details.average_price', {
             days: averageDays(),
@@ -50,25 +59,14 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'>) => {
   );
 };
 
-const OfferCharts = (props: Pick<MarketDetailsProps, 'offer' | 'controls'>) => {
+const OfferCharts = (props: OfferHistoryProps) => {
   const readText = useWindowTexts();
-  const { commands, marketplace } = props.controls;
   const [chart, setChart] = createSignal<(typeof CHARTS)[number]>('price_development');
-  const latest = followSource(marketplace, ({ history }) => history);
-  const history = () => {
-    const shown = latest();
-    const { kind, typeId } = props.offer.furniture;
-    return shown?.kind === kind && shown.typeId === typeId ? shown : undefined;
-  };
-  const hasChart = () => (history()?.days.length ?? 0) >= FEWEST_DAYS;
+  const hasChart = () => (props.history?.days.length ?? 0) >= FEWEST_DAYS;
   const describeChart = (): string =>
     hasChart()
-      ? readText(`catalog.marketplace.offer_details.chart_title.${chart()}`, { days: history()?.dayCount ?? 0 })
+      ? readText(`catalog.marketplace.offer_details.chart_title.${chart()}`, { days: props.history?.dayCount ?? 0 })
       : readText('catalog.marketplace.offer_details.chart_title.not_available');
-  createEffect(
-    () => props.offer.furniture,
-    (furniture) => commands.requestHistory(furniture),
-  );
   return (
     <>
       <div class={styles['charts']}>
@@ -80,9 +78,9 @@ const OfferCharts = (props: Pick<MarketDetailsProps, 'offer' | 'controls'>) => {
           )}
         </For>
       </div>
-      <p class={styles['chartTitle']}>{history() ? describeChart() : readText('generic.loading')}</p>
+      <p class={styles['chartTitle']}>{props.history ? describeChart() : readText('generic.loading')}</p>
       <div class={styles['plot']}>
-        <Show when={hasChart() && history()}>
+        <Show when={hasChart() && props.history}>
           {(shown) => (
             <PriceChart
               title={describeChart()}
@@ -101,11 +99,22 @@ const OfferCharts = (props: Pick<MarketDetailsProps, 'offer' | 'controls'>) => {
 
 export const MarketDetails = (props: MarketDetailsProps) => {
   const readText = useWindowTexts();
+  const { commands, marketplace } = props.controls;
+  const latest = followSource(marketplace, ({ history }) => history);
+  const history = () => {
+    const shown = latest();
+    const { kind, typeId } = props.offer.furniture;
+    return shown?.kind === kind && shown.typeId === typeId ? shown : undefined;
+  };
+  createEffect(
+    () => props.offer.furniture,
+    (furniture) => commands.requestHistory(furniture),
+  );
   return (
     <section class={styles['details']} aria-label={props.description.title}>
       <PushButton onPress={props.onReturn}>{readText('catalog.marketplace.offer_details.back')}</PushButton>
-      <OfferSummary {...props} />
-      <OfferCharts offer={props.offer} controls={props.controls} />
+      <OfferSummary {...props} history={history()} />
+      <OfferCharts history={history()} />
     </section>
   );
 };

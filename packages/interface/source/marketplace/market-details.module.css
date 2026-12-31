@@ -21,7 +21,7 @@
     position: relative;
     display: grid;
     flex: none;
-    grid-template: 2.3125rem auto / 4.125rem minmax(0, 1fr);
+    grid-template: 1rem 1.375rem auto / 4.125rem minmax(0, 1fr);
     column-gap: 0.5625rem;
     margin-block-start: 0.625rem;
   }
@@ -40,7 +40,15 @@
   }
 
   .name {
-    padding: 0.0625rem 5rem 0 0;
+    padding: 0.1875rem 5rem 0 0;
+    min-inline-size: 0;
+    overflow: clip visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .text {
+    padding-inline-end: 5rem;
     min-inline-size: 0;
     overflow: clip visible;
     text-overflow: ellipsis;
@@ -59,6 +67,7 @@
 
     & > button {
       min-inline-size: 2.5625rem;
+      padding-inline: 0.5625rem;
       min-block-size: max(1.375rem, var(--size-control));
     }
   }
@@ -67,13 +76,14 @@
     display: grid;
     flex: none;
     grid-template-columns: 10rem 10rem;
-    margin-block-start: 0.5625rem;
+    margin-block-start: 0.4375rem;
 
     & > button {
       min-block-size: max(1.375rem, var(--size-control));
       padding-block-end: 0;
       border-radius: 0;
       font-size: var(--font-size-small);
+      font-weight: bold;
     }
 
     & > :first-child {
@@ -89,7 +99,7 @@
 
   .chartTitle {
     flex: none;
-    margin: 0.5rem 0 0.3125rem 0.125rem;
+    margin: 0.5625rem 0 0.3125rem 0.125rem;
   }
 
   .plot {

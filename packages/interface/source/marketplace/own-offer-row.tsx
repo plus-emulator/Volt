@@ -1,6 +1,6 @@
 import type { OwnMarketOffer } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import type { FurnitureDescriber } from '../building-controls.ts';
+import type { FurnitureDescriber, FurnitureDescriptionFinder } from '../building-controls.ts';
 import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -28,6 +28,7 @@ const describeEnd = (readText: TextReader, { endedAt, status }: OwnMarketOffer):
 interface OwnOfferRowProps {
   readonly offer: OwnMarketOffer;
   readonly describe: FurnitureDescriber;
+  readonly findText: FurnitureDescriptionFinder;
   readonly isPending: boolean;
   readonly onTakeBack: (offerId: number) => void;
 }
@@ -44,6 +45,7 @@ export const OwnOfferRow = (props: OwnOfferRowProps) => {
         </Show>
       </span>
       <strong class={[rowStyles['name'], styles['line']]}>{description().title}</strong>
+      <span class={[rowStyles['text'], styles['line']]}>{props.findText(props.offer.furniture)}</span>
       <Show when={props.offer.status !== 'expired'}>
         <span class={[rowStyles['price'], styles['line']]}>
           {readText('catalog.marketplace.offer.price_own_item', { price: props.offer.price })}
