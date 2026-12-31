@@ -14,9 +14,12 @@ export interface TurnedFigure {
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
+export type BotView = 'head' | 'whole' | 'waving';
+
 export interface Painters {
   readonly loadPortrait: (speaker: Likeness) => Promise<Portrait | undefined>;
   readonly loadCompanionHead: (companion: Likeness) => Promise<ImageData | undefined>;
+  readonly loadBotImage: (figure: string, view: BotView) => Promise<ImageData | undefined>;
   readonly loadFigureImage: (avatar: Likeness, direction?: number) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;

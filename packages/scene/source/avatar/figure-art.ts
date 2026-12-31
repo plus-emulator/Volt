@@ -2,7 +2,7 @@ import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
-import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
+import { type ActionName, type BodyPose, poseActions, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { drawSilhouette, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
@@ -29,6 +29,10 @@ export interface FigurePose {
   readonly body: BodyPose;
   readonly effect: AvatarEffect | undefined;
   readonly isSilhouette: boolean;
+}
+
+interface FigureStance extends Pick<FigurePose, 'bodyDirection' | 'headDirection'> {
+  readonly actions: ReadonlySet<ActionName>;
 }
 
 export interface PosedFigure {
@@ -153,8 +157,12 @@ export class FigureArt {
   }
 
   drawFullFigure(direction = FULL_FIGURE_DIRECTION): SpriteImage | undefined {
-    const { images } = this.pose(faceToward(direction));
-    return images.length > 0 ? mergeImages(images) : undefined;
+    return this.#merge(faceToward(direction));
+  }
+
+  drawPosed({ actions, bodyDirection, headDirection }: FigureStance): SpriteImage | undefined {
+    const body = poseActions({ actions, frameNumber: 0, effectRegions: new Map() });
+    return this.#merge({ ...faceToward(bodyDirection), headDirection, body });
   }
 
   drawGarment(): SpriteImage | undefined {
@@ -163,6 +171,11 @@ export class FigureArt {
       if (image) return image;
     }
     return undefined;
+  }
+
+  #merge(pose: FigurePose): SpriteImage | undefined {
+    const { images } = this.pose(pose);
+    return images.length > 0 ? mergeImages(images) : undefined;
   }
 
   #compose(pose: FigurePose): PosedFigure {

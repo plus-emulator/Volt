@@ -13,9 +13,13 @@
     }
   }
 
+  .preview[data-unstaged] {
+    background: none;
+    color: var(--color-text-on-field);
+  }
+
   .preview[data-bundle] {
     background: var(--icon-bundle-stage) 0 0 no-repeat;
-    color: var(--color-text-on-field);
   }
 
   .preview[data-bundle] > ul {

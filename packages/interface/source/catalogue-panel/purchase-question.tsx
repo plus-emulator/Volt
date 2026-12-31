@@ -13,7 +13,6 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './purchase-question.module.css';
 
 const FRONT_ROTATION = 2;
-const BOT_DIRECTION = 3;
 
 export type OfferPainting = () => Promise<ImageData | undefined>;
 
@@ -32,12 +31,12 @@ const paintFurniture = (
 export const useOfferPainter = (
   loadFurniturePainter: FurniturePainterLoader,
 ): ((offer: CatalogueOffer) => OfferPainting | undefined) => {
-  const { loadFigureImage } = useContext(PainterProvider);
+  const { loadBotImage } = useContext(PainterProvider);
   return (offer) => {
     const product = findSingleProduct(offer);
     if (!product) return undefined;
     return product.kind === 'bot'
-      ? () => loadFigureImage({ kind: 'bot', figure: product.variant }, BOT_DIRECTION)
+      ? () => loadBotImage(product.variant, 'waving')
       : paintFurniture(loadFurniturePainter, product);
   };
 };

@@ -24,17 +24,10 @@
     inset: 0.125rem auto auto 0.5rem;
   }
 
-  .bot {
-    display: grid;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    overflow: hidden;
-
-    & > span {
-      place-items: center;
-      inline-size: 100%;
-      block-size: 100%;
-    }
+  .bot > canvas {
+    display: block;
+    image-rendering: auto;
+    zoom: 0.5;
   }
 
   .count {

@@ -6,6 +6,7 @@ import { PriceTag } from '../price-tag/price-tag.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import { SongFacts } from '../song-preview/song-facts.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
+import { BotPicture } from './bot-picture.tsx';
 import { findLimitedEdition, LimitedSupply } from './limited-supply.tsx';
 import styles from './offer-preview.module.css';
 
@@ -26,17 +27,25 @@ const findCurrency = ({ credits, pointsType }: Price): string => {
   return pointsType === DUCKETS ? 'duckets' : 'points';
 };
 
-const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'pet', 'effect']);
+const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'pet', 'effect']);
+
+const findStagedProduct = (offer: CatalogueOffer): CatalogueProduct | undefined => {
+  const product = findSingleProduct(offer);
+  return product && STAGED_KINDS.has(product.kind) ? product : undefined;
+};
+
+const OfferPicture = (props: Pick<OfferPreviewProps, 'offer' | 'description'>) => (
+  <span class={styles['picture']}>
+    <BotPicture offer={props.offer} view="whole" fallback={<img src={props.description.iconUrl} alt="" />} />
+  </span>
+);
 
 const OfferStage = (props: OfferPreviewProps) => {
-  const stagedProduct = createMemo(() => {
-    const product = findSingleProduct(props.offer);
-    return product && STAGED_KINDS.has(product.kind) ? product : undefined;
-  });
+  const stagedProduct = createMemo(() => findStagedProduct(props.offer));
   return (
     <Show
       when={stagedProduct()}
-      fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
+      fallback={props.contents || <OfferPicture offer={props.offer} description={props.description} />}
     >
       {(product) => (
         <ProductStage
@@ -56,6 +65,7 @@ export const OfferPreview = (props: OfferPreviewProps) => {
     <section
       class={styles['preview']}
       data-bundle={props.contents ? '' : undefined}
+      data-unstaged={findStagedProduct(props.offer) ? undefined : ''}
       data-limited={findLimitedEdition(props.offer) ? '' : undefined}
       aria-label={props.description.title}
     >

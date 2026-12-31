@@ -69,6 +69,7 @@ const createHotelFileControls = ({
   painters: {
     loadPortrait: art.loadPortrait,
     loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
+    loadBotImage: async (figure, view) => (await import('./bot-image.ts')).loadBotImage(art, figure, view),
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
