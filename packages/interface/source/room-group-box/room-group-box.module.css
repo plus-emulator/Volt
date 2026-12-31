@@ -1,0 +1,88 @@
+@layer components {
+  .box {
+    position: relative;
+    inline-size: 12.1875rem;
+    block-size: 1.5625rem;
+    background-repeat: no-repeat;
+    color: var(--color-text-on-dark);
+    font-size: 0.8125rem;
+    font-weight: bold;
+    image-rendering: pixelated;
+    pointer-events: auto;
+
+    &[data-unfolded] {
+      block-size: 7.4375rem;
+    }
+
+    @media (width < 48rem) {
+      display: none;
+    }
+  }
+
+  .title {
+    position: absolute;
+    inset: 0;
+    block-size: 1.5625rem;
+    padding: 0.1875rem 1.5rem 0.3125rem 0.9375rem;
+    letter-spacing: -0.025rem;
+    line-height: 1.0625rem;
+    text-align: center;
+
+    & > img {
+      position: absolute;
+      inset: 0.1875rem auto auto 0.3125rem;
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: calc((100% - var(--size-control)) / 2) 0;
+        content: "";
+      }
+    }
+  }
+
+  .group {
+    position: absolute;
+    inset: 1.75rem 0 auto;
+    block-size: 2.9375rem;
+    text-align: start;
+
+    & > :first-child {
+      position: absolute;
+      inset: 0.25rem auto auto 0.75rem;
+      inline-size: 2.4375rem;
+      block-size: 2.4375rem;
+    }
+  }
+
+  .name {
+    position: absolute;
+    inset: 0.0625rem auto auto 3.8125rem;
+    inline-size: 7.5625rem;
+    max-block-size: 2.875rem;
+    line-height: 0.9375rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .action {
+    position: absolute;
+    inset: 4.9375rem auto auto 0.625rem;
+    display: grid;
+    inline-size: 10.9375rem;
+    font-size: 0.75rem;
+
+    & button {
+      block-size: 1.8125rem;
+    }
+
+    @media (pointer: coarse) {
+      inset-block-start: 4.375rem;
+
+      & button {
+        block-size: var(--size-control);
+      }
+    }
+  }
+}

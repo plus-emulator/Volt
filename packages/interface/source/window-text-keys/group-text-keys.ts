@@ -24,6 +24,7 @@ export const GROUP_TEXT_KEYS = [
   'group.hcrequired.join',
   'group.hcrequired.moreinfo',
   'group.hcrequired.title',
+  'group.homeroominfo.title',
   'group.join',
   'group.kickconfirm.desc',
   'group.kickconfirm.title',

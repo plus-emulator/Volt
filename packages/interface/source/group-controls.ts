@@ -18,6 +18,7 @@ interface GroupCommands {
   readonly openManagement: (groupId: number) => void;
   readonly openInvitation: (groupId: number) => void;
   readonly describe: (groupId: number) => void;
+  readonly followRoomGroup: (groupId: number | undefined) => void;
   readonly search: (search: GroupSearch) => void;
   readonly requestOwn: () => void;
   readonly requestRoomBadges: () => void;

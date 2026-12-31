@@ -20,6 +20,8 @@ export class Groups extends Subscribable {
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
   #described: GroupDetails | undefined;
+  #roomGroupId: number | undefined;
+  #roomGroup: GroupDetails | undefined;
 
   get own(): readonly OwnGroup[] | undefined {
     return this.#own;
@@ -49,8 +51,23 @@ export class Groups extends Subscribable {
     return this.#described;
   }
 
+  get roomGroupId(): number | undefined {
+    return this.#roomGroupId;
+  }
+
+  get roomGroup(): GroupDetails | undefined {
+    return this.#roomGroup;
+  }
+
   describe(details: GroupDetails): void {
     this.#described = details;
+    if (details.id === this.#roomGroupId) this.#roomGroup = details;
+    this.announce();
+  }
+
+  followRoomGroup(groupId: number | undefined): void {
+    this.#roomGroupId = groupId;
+    this.#roomGroup = undefined;
     this.announce();
   }
 

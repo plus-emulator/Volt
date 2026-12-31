@@ -90,6 +90,11 @@ export class GroupCommands {
     this.#send(encodeRequestGroup({ groupId, isOpening: false }));
   };
 
+  readonly followRoomGroup = (groupId: number | undefined): void => {
+    this.#groups.followRoomGroup(groupId);
+    if (groupId !== undefined) this.describe(groupId);
+  };
+
   readonly search = (search: GroupSearch): void => {
     const { list, order, pageNumber, query } = search;
     this.#lastSearch = search;
@@ -169,7 +174,9 @@ export class GroupCommands {
   }
 
   #refreshGroup(): void {
-    const groupId = this.#openGroup.details?.id ?? this.#groups.described?.id;
-    if (groupId !== undefined) this.describe(groupId);
+    const shownId = this.#openGroup.details?.id ?? this.#groups.described?.id;
+    for (const groupId of new Set([shownId, this.#groups.roomGroupId])) {
+      if (groupId !== undefined) this.describe(groupId);
+    }
   }
 }
