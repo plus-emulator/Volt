@@ -22,7 +22,7 @@
     & > :last-child {
       --plain-button-height: 1.625rem;
 
-      margin-inline-start: 0.5625rem;
+      margin-inline-start: 0.5rem;
     }
   }
 
