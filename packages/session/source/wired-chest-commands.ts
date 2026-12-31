@@ -18,9 +18,12 @@ import {
 import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, TransactionPage, WiredChests } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
+const TRANSACTIONS_PAUSE_MILLISECONDS = 280;
+
 export class WiredChestCommands {
   readonly #chests: WiredChests;
   readonly #send: PacketSender;
+  #nextTransactionsRequestAt = Number.NEGATIVE_INFINITY;
 
   constructor(chests: WiredChests, send: PacketSender) {
     this.#chests = chests;
@@ -67,11 +70,15 @@ export class WiredChestCommands {
     chestId: number | undefined,
     page: Pick<TransactionPage, 'pageNumber' | 'pageSize'>,
   ): void => {
-    this.#send(
+    const request =
       chestId === undefined
         ? encodeRequestRoomTransactions(page)
-        : encodeRequestChestTransactions({ ...page, furnitureId: chestId }),
-    );
+        : encodeRequestChestTransactions({ ...page, furnitureId: chestId });
+    const now = performance.now();
+    const sendsAt = Math.max(now, this.#nextTransactionsRequestAt);
+    this.#nextTransactionsRequestAt = sendsAt + TRANSACTIONS_PAUSE_MILLISECONDS;
+    if (sendsAt === now) this.#send(request);
+    else setTimeout(() => this.#send(request), sendsAt - now);
   };
 
   readonly requestSandboxFurniture = ({ kind, ...type }: FurnitureType, amount: number): void =>
