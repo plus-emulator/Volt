@@ -1,5 +1,5 @@
 import type { GiftOrder, WrappingOptions } from '@volt/world';
-import { createMemo, Loading, onSettled, Show } from 'solid-js';
+import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -7,18 +7,17 @@ import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
+import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { PurchaseQuestion, useOfferPainter } from '../catalogue-panel/purchase-question.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import { createGift, type Gift } from './create-gift.ts';
 import { GiftCard } from './gift-card.tsx';
 import styles from './gift-order-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
+import { RecipientField } from './recipient-field.tsx';
 import { WrappingFields } from './wrapping-fields.tsx';
 import { WrappingPicture } from './wrapping-picture.tsx';
-
-const LONGEST_NAME = 125;
 
 interface GiftOrderPanelProps {
   readonly order: GiftOrder;
@@ -31,12 +30,13 @@ interface GiftFormProps extends GiftOrderPanelProps {
 
 const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
   const readText = useWindowTexts();
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
-  const paint = createMemo(() => paintOffer(props.order.offer));
   return (
     <>
-      <PurchaseAlert notice={props.gift.confirmation.notice()} onClose={props.gift.confirmation.cancel} />
+      <PurchaseAlert
+        title={props.gift.isRecipientUnknown() ? readText('catalog.gift_wrapping.receiver_not_found.title') : undefined}
+        notice={props.gift.confirmation.notice()}
+        onClose={props.gift.confirmation.cancel}
+      />
       <ShortageCard purchase={props.gift} links={props.controls.links} />
       <span class={styles['cancel']}>
         <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>
@@ -44,44 +44,43 @@ const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
         </LinkButton>
       </span>
       <span class={styles['give']}>
-        <PushButton isMainAction isDisabled={props.gift.recipientName().trim() === ''} onPress={props.gift.ask}>
+        <PushButton
+          isDisabled={props.gift.recipientName().trim() === '' || props.gift.confirmation.stage() === 'waiting'}
+          onPress={props.gift.give}
+        >
           {readText('catalog.gift_wrapping.give_gift')}
         </PushButton>
       </span>
-      <Show when={props.gift.confirmation.stage() !== 'choosing'}>
-        <PurchaseQuestion
-          purchase={props.gift.confirmation}
-          summary={{
-            ...describer()(props.order.offer),
-            price: props.gift.price(),
-            paint: paint(),
-          }}
-          locateImage={props.controls.locateImage}
-          onConfirm={props.gift.give}
-        />
-      </Show>
     </>
   );
 };
 
 const GiftForm = (props: GiftFormProps) => {
-  const readText = useWindowTexts();
   const gift = createGift(props);
+  let messageField: HTMLTextAreaElement | undefined;
   const { confirmation, recipientName, wrapping } = gift;
   return (
     <div class={styles['form']}>
       <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
         <div class={styles['name']}>
-          <TextField
-            type="text"
-            label={readText('catalog.gift_wrapping_new.name_hint')}
-            longestText={LONGEST_NAME}
-            text={recipientName()}
+          <RecipientField
+            friends={props.controls.friends}
+            name={recipientName()}
             onInput={gift.setRecipientName}
+            onChoose={(name) => {
+              gift.setRecipientName(name);
+              messageField?.focus();
+            }}
           />
           <ArtIcon name="pen" title="" />
         </div>
-        <GiftCard gift={gift} player={props.controls.player} />
+        <GiftCard
+          gift={gift}
+          player={props.controls.player}
+          setMessageField={(field) => {
+            messageField = field;
+          }}
+        />
         <div class={styles['picture']}>
           <Loading>
             <WrappingPicture wrapping={wrapping()} loadFurniturePainter={props.controls.loadFurniturePainter} />
@@ -100,11 +99,32 @@ const GiftForm = (props: GiftFormProps) => {
   );
 };
 
-export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
+const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => void }) => {
+  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const paint = createMemo(() => paintOffer(props.order.offer));
+  const shortage = createShortage(props.controls.purse);
+  return (
+    <>
+      <PurchaseQuestion
+        isGift
+        purchase={{ stage: () => 'confirming', cancel: () => props.controls.catalogue.orderGift(undefined) }}
+        summary={{ ...describer()(props.order.offer), price: props.order.offer, paint: paint() }}
+        locateImage={props.controls.locateImage}
+        onConfirm={() => {
+          if (shortage.canPay(props.order.offer)) props.onConfirm();
+        }}
+      />
+      <ShortageCard purchase={shortage} links={props.controls.links} />
+    </>
+  );
+};
+
+const GiftWindow = (props: GiftOrderPanelProps) => {
   const { catalogue, requestWrappings } = props.controls;
   const readText = useWindowTexts();
   const options = followSource(catalogue, ({ wrappingOptions }) => wrappingOptions);
-  loadPanelArt('furniture');
+  loadPanelArt('alert', 'furniture', 'furniture-warnings', 'recolor');
   onSettled(() => {
     if (!catalogue.wrappingOptions) requestWrappings();
   });
@@ -118,5 +138,14 @@ export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
         {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}
       </Show>
     </Panel>
+  );
+};
+
+export const GiftOrderPanel = (props: GiftOrderPanelProps) => {
+  const [isConfirmed, setConfirmed] = createSignal(false);
+  return (
+    <Show when={isConfirmed()} fallback={<GiftQuestion {...props} onConfirm={() => setConfirmed(true)} />}>
+      <GiftWindow {...props} />
+    </Show>
   );
 };

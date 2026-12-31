@@ -2,6 +2,7 @@ import type {
   Catalogue,
   CatalogueOffer,
   CatalogueProduct,
+  Friends,
   Player,
   Purse,
   Room,
@@ -74,6 +75,7 @@ export interface CatalogueControls {
   readonly catalogue: Catalogue;
   readonly club: ClubControls;
   readonly dragonAdoption: DragonAdoptionControls;
+  readonly friends: Friends;
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly market: MarketplaceControls;

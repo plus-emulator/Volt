@@ -16,6 +16,7 @@ import type {
   Catalogue,
   Club,
   DragonAdoption,
+  Friends,
   Player,
   Purse,
   Room,
@@ -35,6 +36,7 @@ interface CatalogueSources {
   readonly club: Club;
   readonly warehouse: Warehouse;
   readonly dragonAdoption: DragonAdoption;
+  readonly friends: Friends;
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly openClubHelp: (() => void) | undefined;
@@ -118,6 +120,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       commands: session.club,
     },
     dragonAdoption: createDragonControls(sources),
+    friends: sources.friends,
     groups: sources.groups,
     links: sources.links,
     market: sources.market,

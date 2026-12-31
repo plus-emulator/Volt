@@ -10,6 +10,7 @@ interface TextFieldProps {
   readonly step?: number;
   readonly isDisabled?: boolean;
   readonly onInput: (text: string) => void;
+  readonly keyActions?: Readonly<Record<string, () => void>>;
   readonly onEnter?: () => void;
   readonly onLeave?: () => void;
 }
@@ -28,9 +29,10 @@ export const TextField = (props: TextFieldProps) => (
     onInput={(event) => props.onInput(event.currentTarget.value)}
     onBlur={() => props.onLeave?.()}
     onKeyDown={(event) => {
-      if (event.key !== 'Enter' || isComposing(event) || !props.onEnter) return;
+      const act = event.key === 'Enter' && props.onEnter ? props.onEnter : props.keyActions?.[event.key];
+      if (!act || isComposing(event)) return;
       event.preventDefault();
-      props.onEnter();
+      act();
     }}
   />
 );

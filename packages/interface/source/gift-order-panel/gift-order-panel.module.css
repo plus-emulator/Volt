@@ -37,10 +37,15 @@
     inline-size: 19.875rem;
 
     & > :first-child {
-      box-sizing: border-box;
       inline-size: 17.75rem;
+    }
+
+    & input {
       block-size: 1.6875rem;
-      font-style: italic;
+
+      &::placeholder {
+        font-style: italic;
+      }
     }
 
     & > :last-child {
@@ -60,11 +65,8 @@
     inset: 3.1875rem auto auto 0.9375rem;
     inline-size: 3.75rem;
     block-size: 9.3125rem;
-
-    & > span {
-      inline-size: 100%;
-      block-size: 100%;
-    }
+    display: grid;
+    place-items: center;
   }
 
   .from {
@@ -103,6 +105,7 @@
     inline-size: 5.125rem;
     block-size: 5.125rem;
     border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-field);
     background: var(--color-field);
     overflow: hidden;
   }
@@ -120,6 +123,10 @@
       min-inline-size: 0;
       block-size: max(1.5625rem, var(--size-control));
       padding: 0;
+
+      & > span {
+        filter: brightness(0);
+      }
     }
   }
 
@@ -162,7 +169,9 @@
   .colors {
     inset: 22.5rem auto auto 1.25rem;
 
-    --choice-size: 1.5rem;
+    --swatch-tint: var(--icon-recolor-swatch);
+    --swatch-frame: var(--icon-recolor-swatch-border);
+    --swatch-chosen: var(--icon-recolor-swatch-chosen), var(--icon-recolor-swatch-border);
 
     box-sizing: border-box;
     inline-size: 19.25rem;
@@ -180,11 +189,17 @@
   }
 
   .give {
+    --art-button: var(--art-thick-button);
+    --art-button-hovered: var(--art-thick-button-hovered);
+    --art-button-pressed: var(--art-thick-button-pressed);
+    --art-button-off: var(--art-thick-button-off);
+
     inset: 25.25rem auto auto 10.6875rem;
 
     & > button {
       inline-size: 9.375rem;
       min-block-size: max(1.5625rem, var(--size-control));
+      font-weight: bold;
     }
   }
 

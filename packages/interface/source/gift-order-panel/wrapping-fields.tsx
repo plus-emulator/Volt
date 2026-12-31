@@ -56,6 +56,7 @@ const PaperChoice = (props: Omit<WrappingFieldsProps, 'locateImage'> & { readonl
       <div class={styles['colors']}>
         <Loading>
           <ColorChoice
+            look="swatch"
             options={papers()}
             chosenCode={papers().find(({ boxTypeId }) => boxTypeId === props.wrapping.boxTypeId)?.hexCode ?? ''}
             onChoose={(hexCode) => {

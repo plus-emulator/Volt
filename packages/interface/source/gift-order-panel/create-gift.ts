@@ -20,7 +20,7 @@ interface GiftSources {
 
 export interface Gift extends Shortage {
   readonly confirmation: Confirmation;
-  readonly price: Accessor<Price>;
+  readonly isRecipientUnknown: Accessor<boolean>;
   readonly recipientName: Accessor<string>;
   readonly setRecipientName: (name: string) => void;
   readonly message: Accessor<string>;
@@ -29,7 +29,6 @@ export interface Gift extends Shortage {
   readonly showSender: (isShown: boolean) => void;
   readonly wrapping: Accessor<Wrapping>;
   readonly setWrapping: (wrapping: Wrapping) => void;
-  readonly ask: () => void;
   readonly give: () => void;
 }
 
@@ -48,6 +47,7 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
   const [message, setMessage] = createSignal('');
   const [isSenderShown, showSender] = createSignal(true);
   const [wrapping, setWrapping] = createSignal(findFirstWrapping(options));
+  const [isRecipientUnknown, setRecipientUnknown] = createSignal(false);
   const price = (): Price => {
     const { credits, points, pointsType } = order.offer;
     return { credits: credits + priceWrapping(options, wrapping()), points, pointsType };
@@ -58,10 +58,11 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
       catalogue.chooseRecipient('');
       catalogue.orderGift(undefined);
     },
+    onRefused: (refusal) => setRecipientUnknown(refusal === 'recipient'),
   });
   return {
     confirmation,
-    price,
+    isRecipientUnknown,
     recipientName,
     setRecipientName,
     message,
@@ -72,10 +73,9 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
     setWrapping,
     shortCurrency,
     dismissShortage,
-    ask: () => {
-      if (canPay(price())) confirmation.ask();
-    },
-    give: () =>
+    give: () => {
+      if (!canPay(price())) return;
+      setRecipientUnknown(false);
       confirmation.send(() =>
         controls.give({
           ...order,
@@ -84,6 +84,7 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
           wrapping: wrapping(),
           isSenderShown: isSenderShown(),
         }),
-      ),
+      );
+    },
   };
 };
