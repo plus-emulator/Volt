@@ -1,11 +1,12 @@
 import type { CompanionControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Companions } from '@volt/world';
+import type { Breeding, Companions } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 import { keepText } from './keep-loaded.ts';
 import type { RoomStage } from './room-stage.ts';
 
 interface CompanionSources {
+  readonly breeding: Breeding;
   readonly companions: Companions;
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'assetUrl' | 'botHelpUrl' | 'habboPagesUrl'>;
@@ -16,11 +17,13 @@ const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
 const TRAINING_HELP_LINK = 'habbopages/help/pets/training';
 
 export const createCompanionControls = ({
+  breeding,
   companions,
   session,
   settings,
   stage,
 }: CompanionSources): CompanionControls => ({
+  breeding,
   companions,
   commands: session.panelCommands.companions,
   care: session.panelCommands.petCare,

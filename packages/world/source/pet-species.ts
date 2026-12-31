@@ -10,3 +10,8 @@ export const findPetSpecies = ({ figure }: Pick<Avatar, 'figure'>): PetSpecies =
   if (typeId === HORSE_TYPE) return 'horse';
   return typeId === PLANT_TYPE ? 'plant' : 'other';
 };
+
+export const findPlant = (avatars: ReadonlyMap<number, Avatar>, petId: number): Avatar | undefined =>
+  avatars
+    .values()
+    .find((avatar) => avatar.kind === 'pet' && avatar.accountId === petId && findPetSpecies(avatar) === 'plant');

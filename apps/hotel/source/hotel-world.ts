@@ -2,6 +2,7 @@ import type { HotelWorld } from '@volt/session';
 import {
   Announcements,
   Badges,
+  Breeding,
   Camera,
   Catalogue,
   ChatHistory,
@@ -86,6 +87,7 @@ export const createHotelWorld = (): HotelWorld => {
     announcements: new Announcements(),
     badges: new Badges(player),
     blockList: room.blockList,
+    breeding: new Breeding(room, player),
     camera: new Camera(room),
     chatHistory: new ChatHistory(room),
     club: new Club(),

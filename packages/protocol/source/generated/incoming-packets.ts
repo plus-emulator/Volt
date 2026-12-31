@@ -3352,6 +3352,13 @@ export interface PetsBredPacket {
   readonly secondSeed: BredSeed;
 }
 
+export interface BreedingAnsweredPacket {
+  readonly kind: 'breedingAnswered';
+  readonly state: number;
+  readonly petId: number;
+  readonly partnerId: number;
+}
+
 export interface NestRefusedPacket {
   readonly kind: 'nestRefused';
   readonly reason: number;
@@ -4262,6 +4269,7 @@ export type IncomingPacket =
   | PlantChangedPacket
   | PetTreatedPacket
   | PetsBredPacket
+  | BreedingAnsweredPacket
   | NestRefusedPacket
   | NewThingsArrivedPacket
   | EffectsListedPacket
@@ -4387,6 +4395,7 @@ export type PanelPacket =
   | PetRemovedPacket
   | BotsListedPacket
   | PetsBredPacket
+  | BreedingAnsweredPacket
   | PetDescribedPacket
   | PetTricksListedPacket
   | BotSettingDescribedPacket

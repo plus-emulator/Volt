@@ -1,7 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { PetFigure } from '../pet-figure/pet-figure.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './plant-breeding.module.css';
+import styles from './breeding-question.module.css';
 
 interface BreedingPlantProps {
   readonly plant: Avatar;

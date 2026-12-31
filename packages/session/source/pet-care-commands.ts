@@ -9,14 +9,16 @@ import {
   encodeToggleRidingPolicy,
   encodeTreatPet,
 } from '@volt/protocol/panel-packets.ts';
+import type { Breeding, PlantPair } from '@volt/world';
+import { BREEDING_STATES } from './breeding-states.ts';
 import type { PacketSender } from './packet-sender.ts';
 
-const START_BREEDING = 0;
-
 export class PetCareCommands {
+  readonly #breeding: Breeding;
   readonly #send: PacketSender;
 
-  constructor(send: PacketSender) {
+  constructor(breeding: Breeding, send: PacketSender) {
+    this.#breeding = breeding;
     this.#send = send;
   }
 
@@ -53,7 +55,16 @@ export class PetCareCommands {
     this.#send(encodeToggleBreedingPermission({ petId }));
   };
 
-  readonly breed = (petId: number, partnerId: number): void => {
-    this.#send(encodeBreedPlants({ state: START_BREEDING, petId, partnerId }));
+  readonly breed = (pair: PlantPair): void => {
+    this.#send(encodeBreedPlants({ state: BREEDING_STATES.asked, ...pair }));
+    this.#breeding.awaitAnswer(pair);
+  };
+
+  readonly cancelBreeding = (pair: PlantPair): void => {
+    if (this.#breeding.close(pair)) this.#send(encodeBreedPlants({ state: BREEDING_STATES.cancelled, ...pair }));
+  };
+
+  readonly acceptBreeding = (pair: PlantPair): void => {
+    if (this.#breeding.close(pair)) this.#send(encodeBreedPlants({ state: BREEDING_STATES.accepted, ...pair }));
   };
 }

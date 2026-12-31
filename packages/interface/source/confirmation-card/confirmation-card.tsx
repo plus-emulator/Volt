@@ -10,6 +10,7 @@ interface ConfirmationCardProps {
   readonly frame?: Frame;
   readonly consequence: string;
   readonly confirmTitle: string;
+  readonly canPlayOn?: boolean;
   readonly onConfirm: () => void;
   readonly onClose: () => void;
 }
@@ -18,7 +19,13 @@ export const ConfirmationCard = (props: ConfirmationCardProps) => {
   const readText = useWindowTexts();
   return (
     <Portal>
-      <ModalCard title={props.question} frame={props.frame} text={props.consequence} onClose={props.onClose}>
+      <ModalCard
+        title={props.question}
+        frame={props.frame}
+        text={props.consequence}
+        canPlayOn={props.canPlayOn}
+        onClose={props.onClose}
+      >
         {(close) => (
           <>
             <LinkButton onPress={close}>{readText('generic.cancel')}</LinkButton>

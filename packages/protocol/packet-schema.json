@@ -3514,6 +3514,14 @@
         "secondSeed": "BredSeed"
       }
     },
+    "breedingAnswered": {
+      "header": 1690,
+      "fields": {
+        "state": "integer",
+        "petId": "integer",
+        "partnerId": "integer"
+      }
+    },
     "nestRefused": {
       "header": 473,
       "fields": {
@@ -4217,6 +4225,7 @@
     "petRemoved",
     "botsListed",
     "petsBred",
+    "breedingAnswered",
     "petDescribed",
     "petTricksListed",
     "botSettingDescribed",

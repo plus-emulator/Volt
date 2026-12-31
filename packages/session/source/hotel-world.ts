@@ -1,5 +1,6 @@
 import type {
   Badges,
+  Breeding,
   Camera,
   Catalogue,
   ChatHistory,
@@ -55,6 +56,7 @@ export interface HotelWorld
     SafetyWorld,
     SoundCuesWorld {
   readonly badges: Badges;
+  readonly breeding: Breeding;
   readonly camera: Camera;
   readonly catalogue: Catalogue;
   readonly chatHistory: ChatHistory;

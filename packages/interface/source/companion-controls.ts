@@ -1,4 +1,12 @@
-import type { Avatar, BotSpeech, CompanionReference, Companions, OwnedCompanion } from '@volt/world';
+import type {
+  Avatar,
+  BotSpeech,
+  Breeding,
+  CompanionReference,
+  Companions,
+  OwnedCompanion,
+  PlantPair,
+} from '@volt/world';
 
 export interface PetNames {
   readonly nameType: (typeId: number) => string;
@@ -16,7 +24,9 @@ export interface PetCare {
   readonly giveCarriedItem: (petId: number) => void;
   readonly water: (petId: number) => void;
   readonly toggleBreedingPermission: (petId: number) => void;
-  readonly breed: (petId: number, partnerId: number) => void;
+  readonly breed: (pair: PlantPair) => void;
+  readonly cancelBreeding: (pair: PlantPair) => void;
+  readonly acceptBreeding: (pair: PlantPair) => void;
 }
 
 interface CompanionCommands {
@@ -34,6 +44,7 @@ interface CompanionCommands {
 }
 
 export interface CompanionControls {
+  readonly breeding: Breeding;
   readonly companions: Companions;
   readonly commands: CompanionCommands;
   readonly care: PetCare;

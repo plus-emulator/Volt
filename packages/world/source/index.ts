@@ -17,6 +17,7 @@ export {
   type Posture,
 } from './avatar.ts';
 export { type Backdrop, type BackdropTone, findTone, mixTone, readBackdrop } from './backdrop.ts';
+export { type BredSeed, Breeding, type PlantPair } from './breeding.ts';
 export { readBadgeDisplay } from './badge-display.ts';
 export type { BadgeRanking, RankedPlayer, RankingScope } from './badge-ranking.ts';
 export { type Billboard, readBillboard } from './billboard.ts';
@@ -55,7 +56,6 @@ export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
   type BotSpeech,
-  type BredSeed,
   type CompanionReference,
   Companions,
   type OwnedCompanion,

@@ -56,7 +56,7 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   habbicons: new HabbiconCommands(send),
   inventory: new InventoryCommands(world.inventory, send),
   newThings: new NewThingsCommands(world.newThings, send),
-  petCare: new PetCareCommands(send),
+  petCare: new PetCareCommands(world.breeding, send),
   preferences: new PreferenceCommands(world.preferences, send),
   progress: new ProgressCommands(world.progress, send),
   trade: new TradeCommands(send),

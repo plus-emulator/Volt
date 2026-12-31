@@ -1,10 +1,10 @@
-import { type Avatar, findPetSpecies } from '@volt/world';
+import type { Avatar } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { BreedingQuestion } from '../breeding-question/breeding-question.tsx';
 import { followSource } from '../follow-source.ts';
 import { PetPicker } from '../pet-picker/pet-picker.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { BreedingQuestion } from './breeding-question.tsx';
 
 interface PlantBreedingProps {
   readonly plant: Avatar;
@@ -15,20 +15,15 @@ interface PlantBreedingProps {
 export const PlantBreeding = (props: PlantBreedingProps) => {
   const { companions, room } = props.controls;
   const readText = useWindowTexts();
-  const isPartner = (avatar: Avatar): boolean =>
-    avatar.canBreed &&
-    avatar.roomIndex !== props.plant.roomIndex &&
-    avatar.owner?.id === props.plant.owner?.id &&
-    findPetSpecies(avatar) === 'plant';
-  const partners = followSource(room, ({ avatars }) => [...avatars.values()].filter(isPartner));
+  const partners = followSource(room, () => companions.breeding.listPartners(props.plant));
   const [pickedId, setPickedId] = createSignal<number>();
   const breed = (partnerId: number): void => {
-    companions.care.breed(props.plant.accountId, partnerId);
+    companions.care.breed({ petId: props.plant.accountId, partnerId });
     props.onClose();
   };
   return (
     <Show
-      when={partners().find(({ accountId }) => accountId === pickedId())}
+      when={pickedId()}
       fallback={
         <PetPicker
           pets={partners()}
@@ -39,12 +34,12 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
         />
       }
     >
-      {(partner) => (
+      {(partnerId) => (
         <BreedingQuestion
-          plant={props.plant}
-          partner={partner()}
+          pair={{ petId: props.plant.accountId, partnerId: partnerId() }}
+          room={room}
           onRefuse={props.onClose}
-          onConsent={() => breed(partner().accountId)}
+          onConsent={() => breed(partnerId())}
         />
       )}
     </Show>

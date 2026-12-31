@@ -1468,6 +1468,16 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
 
   [1127, (reader) => ({ kind: 'petsBred', seed: readBredSeed(reader), secondSeed: readBredSeed(reader) })],
 
+  [
+    1690,
+    (reader) => ({
+      kind: 'breedingAnswered',
+      state: reader.readInteger(),
+      petId: reader.readInteger(),
+      partnerId: reader.readInteger(),
+    }),
+  ],
+
   [1122, (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger() })],
 
   [

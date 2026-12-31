@@ -1,4 +1,5 @@
 import type { IncomingPacket } from '@volt/protocol';
+import { applyBreedingPacket } from './apply-breeding-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
 import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
 import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
@@ -6,7 +7,13 @@ import { applyWiredPacket } from './apply-wired-packet.ts';
 
 export type RoomLoss = { readonly kind: 'room' } | { readonly kind: 'furniture'; readonly id: number };
 
-const ROOM_APPLIERS = [applyContentsPacket, applyWiredPacket, applyWiredChestsPacket, applyWiredMenuPacket];
+const ROOM_APPLIERS = [
+  applyBreedingPacket,
+  applyContentsPacket,
+  applyWiredPacket,
+  applyWiredChestsPacket,
+  applyWiredMenuPacket,
+];
 const ROOM_OFFERS: ReadonlySet<IncomingPacket['kind']> = new Set(['chestOffered', 'contractOffered']);
 
 const isAboutRoom = ({ kind }: IncomingPacket): boolean =>

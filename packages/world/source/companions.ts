@@ -55,15 +55,6 @@ export interface BotSpeech {
   readonly secondsBetweenLines: number;
 }
 
-export interface BredSeed {
-  readonly furnitureId: number;
-  readonly typeId: number;
-  readonly ownerId: number;
-  readonly ownerName: string;
-  readonly rarity: number;
-  readonly hasMutation: boolean;
-}
-
 type CompanionsById = ReadonlyMap<number, OwnedCompanion>;
 
 export class Companions extends Subscribable {
@@ -72,7 +63,6 @@ export class Companions extends Subscribable {
   #petCondition: PetCondition | undefined;
   #petTricks: PetTricks | undefined;
   #botSpeech: BotSpeech | undefined;
-  #bredSeeds: readonly BredSeed[] = [];
 
   get watchedPetId(): number {
     return this.#watchedPetId;
@@ -88,10 +78,6 @@ export class Companions extends Subscribable {
 
   get botSpeech(): BotSpeech | undefined {
     return this.#botSpeech;
-  }
-
-  get bredSeeds(): readonly BredSeed[] {
-    return this.#bredSeeds;
   }
 
   findOwned(kind: CompanionReference['kind']): CompanionsById | undefined {
@@ -133,14 +119,5 @@ export class Companions extends Subscribable {
   describeSpeech(botSpeech: BotSpeech): void {
     this.#botSpeech = botSpeech;
     this.announce();
-  }
-
-  showBredSeeds(seeds: readonly BredSeed[]): void {
-    this.#bredSeeds = seeds;
-    this.announce();
-  }
-
-  forgetBredSeeds(): void {
-    this.showBredSeeds([]);
   }
 }
