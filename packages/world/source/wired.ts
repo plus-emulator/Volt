@@ -94,6 +94,8 @@ interface VariableChanges {
   readonly changed: readonly { readonly hash: number; readonly variable: WiredVariable }[];
 }
 
+type BoxCatcher = (box: WiredBox) => boolean;
+
 export class Wired extends Subscribable {
   #opened: WiredBox | undefined;
   #reply: WiredReply | undefined;
@@ -102,6 +104,7 @@ export class Wired extends Subscribable {
   #variablesHash = 0;
   #variables: ReadonlyMap<string, WiredVariable> = new Map();
   #variableHashes = new Map<string, number>();
+  #catchBox: BoxCatcher | undefined;
 
   constructor(room: Room) {
     super();
@@ -146,7 +149,15 @@ export class Wired extends Subscribable {
     this.announce();
   }
 
+  catchBoxes(catchBox: BoxCatcher): () => void {
+    this.#catchBox = catchBox;
+    return () => {
+      if (this.#catchBox === catchBox) this.#catchBox = undefined;
+    };
+  }
+
   open(box: WiredBox): void {
+    if (this.#catchBox?.(box)) return;
     this.#opened = box;
     this.#reply = undefined;
     this.announce();

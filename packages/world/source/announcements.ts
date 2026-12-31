@@ -30,6 +30,8 @@ export type RefusedAction =
   | 'trading'
   | 'wiredTrading';
 
+export type WiredEdit = 'copied' | 'saved' | 'pastedInto' | 'pasteRefused';
+
 export type Announcement =
   | HotelMessage
   | {
@@ -39,6 +41,7 @@ export type Announcement =
       readonly onPress: (() => void) | undefined;
     }
   | { readonly kind: 'chestNews'; readonly news: ChestNews; readonly onPress: (() => void) | undefined }
+  | { readonly kind: 'wiredEdited'; readonly result: WiredEdit }
   | { readonly kind: 'dailyMessages'; readonly texts: readonly string[] }
   | { readonly kind: 'closing'; readonly minutes: number; readonly closedMinutes?: number }
   | { readonly kind: 'respected'; readonly respectCount?: number }

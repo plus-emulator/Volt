@@ -1,9 +1,10 @@
-import { createMemo, Show } from 'solid-js';
+import { createMemo, Match, Switch } from 'solid-js';
 import { useWording } from '../window-texts.tsx';
 import { describeNotice, type NoticeContent, type NoticeSources } from './describe-notice.ts';
 import { FriendNotice } from './friend-notice.tsx';
 import { NoticeBox } from './notice-box.tsx';
 import type { NoticePlaceProps } from './notice-place.tsx';
+import { WiredNotice } from './wired-notice.tsx';
 
 interface DescribedNoticeProps extends NoticeSources, NoticePlaceProps {
   readonly content: NoticeContent;
@@ -14,8 +15,7 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
   const notice = createMemo(() => describeNotice(props.content.kind, props.content, props));
   const message = () => write(notice().message);
   return (
-    <Show
-      when={notice().figure}
+    <Switch
       fallback={
         <NoticeBox
           message={message()}
@@ -26,9 +26,14 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
         />
       }
     >
-      {(figure) => (
-        <FriendNotice message={message()} figure={figure()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
-      )}
-    </Show>
+      <Match when={notice().figure}>
+        {(figure) => (
+          <FriendNotice message={message()} figure={figure()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
+        )}
+      </Match>
+      <Match when={notice().isFromWired}>
+        <WiredNotice message={message()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
+      </Match>
+    </Switch>
   );
 };

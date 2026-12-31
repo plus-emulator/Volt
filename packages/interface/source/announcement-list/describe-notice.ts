@@ -1,4 +1,4 @@
-import type { Notice } from '@volt/world';
+import type { Notice, WiredEdit } from '@volt/world';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { describeChestNews } from './describe-chest-news.ts';
@@ -7,6 +7,7 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 
 export type NoticeContent = Exclude<Notice, { readonly kind: 'notice' }>;
@@ -15,6 +16,7 @@ interface NoticeDescription {
   readonly message: Wording;
   readonly imageUrl?: string;
   readonly figure?: string;
+  readonly isFromWired?: boolean;
   readonly onPress?: () => void;
 }
 
@@ -33,6 +35,13 @@ type NoticeDescribers = {
 };
 
 const INVITATIONS_LINK = 'event:groups/invites';
+
+const WIRED_EDIT_KEYS: Readonly<Record<WiredEdit, WindowTextKey>> = {
+  copied: 'notification.wired.copied',
+  saved: 'notification.wired.saved',
+  pastedInto: 'notification.wired.pasted_into',
+  pasteRefused: 'notification.wired.pasted_into_fail',
+};
 
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   respected: ({ respectCount }) => ({
@@ -68,6 +77,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     }),
   }),
   tradeCompleted: () => ({ message: { key: 'tradingdialog.done_messsage' } }),
+  wiredEdited: ({ result }) => ({ message: { key: WIRED_EDIT_KEYS[result] }, isFromWired: true }),
   progress: ({ news }, { controls }) => {
     const { link, message } = describeProgressNews(news.kind, news);
     return { message, ...(link && { onPress: () => controls.links.follow(link) }) };

@@ -19,6 +19,7 @@ const SUBJECT_READERS: SubjectReaders = {
   report: ({ news }) => news,
   respected: ({ respectCount = '' }) => respectCount,
   tradeCompleted: ({ kind }) => kind,
+  wiredEdited: ({ result }) => result,
 };
 
 const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: NoticeByKind[Kind]): string | number =>

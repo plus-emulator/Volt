@@ -5,6 +5,7 @@ export {
   Announcements,
   type HotelMessage,
   type RefusedAction,
+  type WiredEdit,
 } from './announcements.ts';
 export {
   type ArenaPose,

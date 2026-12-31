@@ -1,14 +1,16 @@
 import type { WiredBox, WiredSettings } from '@volt/world';
+import { createSignal } from 'solid-js';
 
-interface CopiedSettings extends Pick<WiredBox, 'category' | 'code'> {
-  readonly settings: WiredSettings;
-}
+type BoxType = Pick<WiredBox, 'category' | 'code'>;
 
-let copied: CopiedSettings | undefined;
+const nameType = ({ category, code }: BoxType): string => `${category}-${code}`;
 
-export const copySettings = ({ category, code }: WiredBox, settings: WiredSettings): void => {
-  copied = { category, code, settings };
+const [copied, setCopied] = createSignal<ReadonlyMap<string, WiredSettings>>(new Map());
+
+export const isSameType = (first: BoxType, second: BoxType): boolean => nameType(first) === nameType(second);
+
+export const copySettings = (box: BoxType, settings: WiredSettings): void => {
+  setCopied((known) => new Map(known).set(nameType(box), settings));
 };
 
-export const findCopiedSettings = ({ category, code }: WiredBox): WiredSettings | undefined =>
-  copied?.category === category && copied.code === code ? copied.settings : undefined;
+export const findCopiedSettings = (box: BoxType): WiredSettings | undefined => copied().get(nameType(box));
