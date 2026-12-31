@@ -11,11 +11,6 @@ const describeWellbeing = (seconds: number): string => {
   return `${hours}:${writeClockPart(minutes)}:${writeClockPart(rest)}`;
 };
 
-const describeGrown = ({ canBreed, secondsToLive }: PlantCondition): string => {
-  if (secondsToLive <= 0) return 'This plant has died. A potion can bring it back.';
-  return canBreed ? 'Fully grown and ready to breed' : 'Fully grown. It has already bred.';
-};
-
 const CLOCK_UNITS = ['h', 'min', 's'];
 
 const GrowthClock = (props: { readonly seconds: number }) => (
@@ -42,10 +37,7 @@ export const PlantFacts = (props: { readonly plant: PlantCondition }) => {
         text={describeWellbeing(props.plant.secondsToLive)}
         look="wellbeing"
       />
-      <Show
-        when={props.plant.secondsToGrow > 0 && props.plant.secondsToLive > 0}
-        fallback={<p class={styles['line']}>{describeGrown(props.plant)}</p>}
-      >
+      <Show when={props.plant.secondsToGrow > 0}>
         <p class={styles['line']}>{readText('infostand.pet.text.growth')}</p>
         <GrowthClock seconds={props.plant.secondsToGrow} />
       </Show>

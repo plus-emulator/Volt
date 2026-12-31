@@ -62,14 +62,8 @@ export const CompanionCard = (props: CompanionCardProps) => {
         <TargetButtons buttons={contributions.buttons.companion} target={props.target} />
       </SelectionCard>
       <CompanionTasks target={props.target} task={task()} controls={props.controls} onClose={closeTask} />
-      <Show when={(isPet() || permissions().canChange) && (isPet() || !task())}>
-        <CompanionMenu
-          target={props.target}
-          kind={kind()}
-          permissions={permissions()}
-          controls={props.controls}
-          onStart={setTask}
-        />
+      <Show when={selection.isMenuOpen() && (isPet() || permissions().canChange)}>
+        <CompanionMenu target={props.target} permissions={permissions()} controls={props.controls} onStart={setTask} />
       </Show>
     </>
   );

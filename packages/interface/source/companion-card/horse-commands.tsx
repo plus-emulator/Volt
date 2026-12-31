@@ -1,9 +1,10 @@
 import type { Avatar, PetCondition } from '@volt/world';
 import { Show } from 'solid-js';
-import { followRiddenPet } from '../follow-ridden-pet.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuChoice } from '../avatar-menu/menu-choice.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { ShopCommand } from './shop-command.tsx';
 
 interface HorseCommandsProps {
   readonly horse: Avatar;
@@ -12,40 +13,33 @@ interface HorseCommandsProps {
   readonly isOwn: boolean;
 }
 
+const SADDLE_CLASS = 'horse_saddle1';
+
 export const HorseCommands = (props: HorseCommandsProps) => {
   const { care } = props.controls.companions;
   const readText = useWindowTexts();
-  const riddenPet = followRiddenPet(props.controls);
-  const horseId = () => props.horse.accountId;
   const canRide = () => (props.isOwn || props.condition.canEveryoneRide) && !props.horse.isRidden;
   return (
-    <>
-      <Show when={props.condition.hasSaddle}>
-        <Show
-          when={riddenPet()?.accountId === horseId()}
-          fallback={
-            <PushButton isDisabled={!canRide()} onPress={() => care.mount(horseId())}>
-              {readText('infostand.button.mount')}
-            </PushButton>
-          }
-        >
-          <PushButton onPress={() => care.dismount(horseId())}>{readText('infostand.button.dismount')}</PushButton>
+    <Show
+      when={props.condition.hasSaddle}
+      fallback={
+        <Show when={props.isOwn}>
+          <ShopCommand className={SADDLE_CLASS} controls={props.controls}>
+            {readText('infostand.button.buy_saddle')}
+          </ShopCommand>
         </Show>
-      </Show>
+      }
+    >
+      <MenuCommand isDisabled={!canRide()} onPress={() => care.mount(props.horse.accountId)}>
+        {readText('infostand.button.mount')}
+      </MenuCommand>
       <Show when={props.isOwn}>
-        <PushButton onPress={() => care.toggleRidingPolicy(horseId())}>
-          {readText(
-            props.condition.canEveryoneRide
-              ? 'infostand.button.remove_riding_permission'
-              : 'infostand.button.add_riding_permission',
-          )}
-        </PushButton>
-        <Show when={props.condition.hasSaddle}>
-          <PushButton isDisabled={props.horse.isRidden} onPress={() => care.takeOffSaddle(horseId())}>
-            {readText('infostand.button.saddleoff')}
-          </PushButton>
-        </Show>
+        <MenuChoice
+          title={readText('infostand.button.toggle_riding_permission')}
+          isChecked={props.condition.canEveryoneRide}
+          onToggle={() => care.toggleRidingPolicy(props.horse.accountId)}
+        />
       </Show>
-    </>
+    </Show>
   );
 };

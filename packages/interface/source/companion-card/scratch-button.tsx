@@ -1,6 +1,7 @@
 import type { Player } from '@volt/world';
+import { Show } from 'solid-js';
+import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface ScratchButtonProps {
@@ -13,8 +14,10 @@ export const ScratchButton = (props: ScratchButtonProps) => {
   const readText = useWindowTexts();
   const scratchesLeft = followSource(props.player, ({ details }) => details?.scratchesLeft ?? 0);
   return (
-    <PushButton isDisabled={scratchesLeft() === 0} onPress={() => props.onScratch(props.petId)}>
-      {readText('infostand.button.petrespect', { count: scratchesLeft() })}
-    </PushButton>
+    <Show when={scratchesLeft() > 0}>
+      <MenuCommand onPress={() => props.onScratch(props.petId)}>
+        {readText('infostand.button.petrespect', { count: scratchesLeft() })}
+      </MenuCommand>
+    </Show>
   );
 };

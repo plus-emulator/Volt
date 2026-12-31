@@ -1,0 +1,25 @@
+import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
+import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import type { RoomControls } from '../room-controls.ts';
+
+interface ShopCommandProps {
+  readonly className: string;
+  readonly controls: Pick<RoomControls, 'building' | 'contents'>;
+  readonly children: SolidElement;
+}
+
+export const ShopCommand = (props: ShopCommandProps) => {
+  const { building, contents } = props.controls;
+  const finder = createMemo(() => contents.loadFurnitureFinder());
+  const offerId = createMemo(() => {
+    const furniture = finder()(props.className);
+    return furniture && building.loadShopOffer({ kind: 'floor', typeId: furniture.typeId });
+  });
+  return (
+    <Loading>
+      <Show when={offerId()}>
+        {(id) => <MenuCommand onPress={() => building.openShopOffer(id())}>{props.children}</MenuCommand>}
+      </Show>
+    </Loading>
+  );
+};
