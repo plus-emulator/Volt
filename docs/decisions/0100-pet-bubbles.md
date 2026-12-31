@@ -8,4 +8,4 @@ The inventory offers "Use" for saddles, dyes, hairstyles and the revival potion,
 
 A rebreeding potion works for one band of plant rarity. PlusEMU refuses the others without an answer, so the client shows no bubble there. The official client does show one.
 
-Breeding shows a bubble above the plants of the same owner only. The official client also shows one above plants whose owner allows breeding, but PlusEMU breeds only two plants of one owner.
+Breeding shows a bubble above the own plants that can breed. It also shows one above a plant of another owner who allows breeding and is in the room, as the official client does.

@@ -346,6 +346,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | plant rarity    | How special a plant or seed is, from 0 to 11       | level              |
 | potion          | A treatment for a plant                            | supplement         |
 | partner         | The second plant when two plants breed             | mate               |
+| plant request   | A question to the owner of the partner to breed    | invitation         |
 | nest            | Furniture in which two pets breed                  | breeding box       |
 | effect          | A look around an avatar that lasts for some time   | enable, FX         |
 | effect stage    | One effect in a short row, such as a splash        | phase              |
