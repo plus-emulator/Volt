@@ -139,6 +139,12 @@ const createConnectionControls = ({
   waitingLines,
 });
 
+const createOwnershipControls = ({ session, settings, stage, world }: ControlSources): HotelControls['ownership'] => ({
+  ownership: world.ownership,
+  commands: session.panelCommands.ownership,
+  openFloorHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/builders-club/info') : undefined,
+});
+
 const createFloorPreviewOpener =
   ({ artSources, world }: ControlSources): HotelControls['openFloorPreview'] =>
   async (container) => {
@@ -177,7 +183,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: createFloorPreviewOpener(sources),
-    ownership: { ownership: world.ownership, commands: session.panelCommands.ownership },
+    ownership: createOwnershipControls(sources),
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,

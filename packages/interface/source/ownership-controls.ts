@@ -23,4 +23,5 @@ interface OwnershipCommands {
 export interface OwnershipControls {
   readonly ownership: Ownership;
   readonly commands: OwnershipCommands;
+  readonly openFloorHelp: (() => void) | undefined;
 }
