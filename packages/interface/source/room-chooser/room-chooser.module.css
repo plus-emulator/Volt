@@ -16,8 +16,12 @@
     padding: 1.125rem 0.375rem 0.4375rem;
 
     &[data-kind="furniture"] {
-      --chooser-groups: 9.5rem;
+      --chooser-groups: 9.4375rem;
       --chooser-gap: 0.5625rem;
+
+      & > label {
+        margin-inline-end: -0.0625rem;
+      }
     }
 
     & > input {
