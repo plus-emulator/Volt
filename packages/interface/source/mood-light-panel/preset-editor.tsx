@@ -29,7 +29,7 @@ const LIGHT_COLORS: readonly ColorOption[] = [
   { name: 'Red', hexCode: 'ea4532' },
   { name: 'Yellow', hexCode: 'f2f851' },
   { name: 'Green', hexCode: '82f349' },
-  { name: 'Grey', hexCode: '000000' },
+  { name: 'Black', hexCode: '000000' },
 ];
 
 export const PresetEditor = (props: PresetEditorProps) => {

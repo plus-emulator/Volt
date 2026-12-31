@@ -3,8 +3,8 @@ import { createEffect, createMemo, createSignal, onCleanup, Show } from 'solid-j
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './mood-light-panel.module.css';
 import { PresetEditor } from './preset-editor.tsx';
@@ -47,12 +47,12 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
           {(preset) => <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />}
         </Show>
         <div class={styles['buttons']}>
-          <PushButton isDisabled={!isOn()} onPress={applyDraft}>
+          <LookButton look="plain" isDisabled={!isOn()} onPress={applyDraft}>
             {text('widget.dimmer.button.apply')}
-          </PushButton>
-          <PushButton onPress={switchMoodLight}>
+          </LookButton>
+          <LookButton look="plain" onPress={switchMoodLight}>
             {text(isOn() ? 'widget.dimmer.button.off' : 'widget.dimmer.button.on')}
-          </PushButton>
+          </LookButton>
         </div>
       </div>
     </Panel>
