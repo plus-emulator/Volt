@@ -43,8 +43,8 @@ export const TalentProgress = (props: TalentProgressProps) => {
       </span>
       <span class={styles['needle']}>
         <Show when={figure()}>{(ownFigure) => <SpeakerFace speaker={{ figure: ownFigure(), kind: 'player' }} />}</Show>
+        <span class={styles['here']}>{text('talent.track.common.progress.position')}</span>
       </span>
-      <span class={styles['here']}>{text('talent.track.common.progress.position')}</span>
     </div>
   );
 };
