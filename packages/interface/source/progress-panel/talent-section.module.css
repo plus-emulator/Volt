@@ -26,8 +26,10 @@
       overflow: visible;
     }
 
-    :has(> * > .talents) {
+    [data-frame="modal"]:has(> * > .talents) {
       --title-inset: -0.25rem 1.25rem auto;
+
+      inline-size: calc(100vw - 12.5rem);
     }
   }
 
