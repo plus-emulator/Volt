@@ -14,10 +14,10 @@ const HEIGHTS = [
   { offset: 1, height: 0, easing: FALL },
 ];
 
-export const bounce = (element: Element, pixels: number, duration: number): void => {
+export const bounce = (element: Element, pixels: number, timing: number | KeyframeAnimationOptions): void => {
   if (isPageStill()) return;
   element.animate(
     HEIGHTS.map(({ easing, height, offset }) => ({ offset, easing, translate: `0 ${-height * pixels}px` })),
-    duration,
+    timing,
   );
 };

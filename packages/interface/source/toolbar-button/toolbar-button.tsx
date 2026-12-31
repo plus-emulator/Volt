@@ -1,13 +1,14 @@
 import { createUniqueId, type Element as SolidElement } from 'solid-js';
+import type { FlightGoal } from '../toolbar-flight/fly-to-toolbar.ts';
 import styles from './toolbar-button.module.css';
 
 export type IconPlace = readonly [start: number, top: number];
 
 interface ToolbarButtonProps {
+  readonly flightGoal?: FlightGoal | undefined;
   readonly icon: SolidElement;
   readonly iconAt?: IconPlace;
   readonly title: string;
-  readonly panel?: string;
   readonly isPressed?: boolean;
   readonly children?: SolidElement;
   readonly onApproach?: () => void;
@@ -32,7 +33,7 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
         '--icon-top': iconPlace()[1],
       }}
       data-label={props.title}
-      data-panel={props.panel}
+      data-flight-goal={props.flightGoal}
       aria-label={props.title}
       aria-labelledby={`${buttonId} ${countId}`}
       aria-pressed={props.isPressed ? 'true' : undefined}

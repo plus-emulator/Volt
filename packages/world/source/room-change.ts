@@ -80,6 +80,7 @@ export type RoomChange =
   | { readonly kind: 'visitors' }
   | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
+  | { readonly kind: 'pickedUp'; readonly furniture: FurnitureReference; readonly playerId: number }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
 

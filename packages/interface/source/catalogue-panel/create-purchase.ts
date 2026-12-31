@@ -1,8 +1,9 @@
-import { type Catalogue, type CatalogueOffer, priceOffer, type PurchaseRefusal } from '@volt/world';
+import { type Catalogue, type CatalogueOffer, findSingleProduct, priceOffer, type PurchaseRefusal } from '@volt/world';
 import { onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { flyShownPicture } from '../toolbar-flight/fly-shown-picture.ts';
 import { createShortage, type Shortage } from './create-shortage.ts';
 
 interface PurchaseTarget {
@@ -22,9 +23,12 @@ interface PurchaseDetails {
 }
 
 export interface OngoingPurchase extends Pick<Confirmation, 'stage' | 'notice' | 'cancel'>, Shortage {
+  readonly holdPicture: (picture: Element) => void;
   readonly start: (quantity: number) => void;
   readonly confirm: (details: PurchaseDetails) => void;
 }
+
+const isEffect = (offer: CatalogueOffer): boolean => findSingleProduct(offer)?.kind === 'effect';
 
 const REFUSAL_TEXTS = {
   unavailable: 'catalog.alert.purchaseerror.description',
@@ -61,13 +65,17 @@ export const createPurchaseConfirmation = (
 };
 
 export const createPurchase = (controls: CatalogueControls, readTarget: () => PurchaseTarget): OngoingPurchase => {
+  let picture: Element | undefined;
   const { catalogue, purse } = controls;
-  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue);
+  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, {
+    onBought: () => flyShownPicture(picture, isEffect(readTarget().offer) ? 'me' : 'inventory'),
+  });
   const { canPay, dismissShortage, shortCurrency } = createShortage(purse);
   return {
     stage,
     notice,
     cancel,
+    holdPicture: (element) => (picture = element),
     shortCurrency,
     dismissShortage,
     start: (quantity) => {

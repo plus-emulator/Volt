@@ -129,6 +129,7 @@ export type FurnitureContent =
 export class FurnitureContents extends Subscribable {
   lastSenderName = '';
   lastSenderFigure = '';
+  lastGiftId: number | undefined;
   lastRecyclerBoxTypeId: number | undefined;
   lastUsedFurnitureId = 0;
   #shown: FurnitureContent | undefined;

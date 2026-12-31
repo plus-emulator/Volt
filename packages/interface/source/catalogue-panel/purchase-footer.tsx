@@ -1,15 +1,14 @@
 import type { Price } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
-import type { Confirmation } from '../create-confirmation.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PurchaseAlert } from './purchase-alert.tsx';
 import styles from './purchase-footer.module.css';
-import { PurchaseQuestion, type PurchaseSummary } from './purchase-question.tsx';
+import { PurchaseQuestion, type PurchaseQuestionProps, type PurchaseSummary } from './purchase-question.tsx';
 
 interface PurchaseFooterProps {
-  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
+  readonly purchase: PurchaseQuestionProps['purchase'];
   readonly title?: string;
   readonly notice: string;
   readonly price?: Price | undefined;

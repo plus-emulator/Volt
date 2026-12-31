@@ -1,4 +1,4 @@
-import { onCleanup, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { followSource } from '../follow-source.ts';
@@ -10,7 +10,6 @@ import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { createPhotoOrder } from './create-photo-order.ts';
 import styles from './photo-checkout.module.css';
 import { PhotoOffers } from './photo-offers.tsx';
-import { throwPoster } from './throw-poster.ts';
 
 interface PhotoCheckoutProps {
   readonly controls: CameraControls;
@@ -23,27 +22,13 @@ export const PhotoCheckout = (props: PhotoCheckoutProps) => {
   const readText = useWindowTexts();
   const { camera } = props.controls;
   const order = createPhotoOrder(props.controls, readText);
-  let picture: HTMLImageElement | undefined;
-  onCleanup(
-    camera.subscribe(({ kind }) => {
-      if (kind === 'posterBought' && picture) throwPoster(picture);
-    }),
-  );
   const prices = followSource(camera, (source) => source.prices);
   return (
     <Panel title={readText('camera.confirm_phase.title')} frame="gray" rules={CHECKOUT_RULES} onClose={props.onClose}>
       <div class={styles['checkout']}>
-        <div class={styles['picture']} data-failed={order.hasFailed() ? '' : undefined}>
+        <div ref={order.holdPicture} class={styles['picture']} data-failed={order.hasFailed() ? '' : undefined}>
           <Show when={order.print()} fallback={!order.hasFailed() && readText('camera.loading')}>
-            {(print) => (
-              <img
-                ref={(element) => {
-                  picture = element;
-                }}
-                src={print().path}
-                alt={readText('camera.confirm_phase.info')}
-              />
-            )}
+            {(print) => <img src={print().path} alt={readText('camera.confirm_phase.info')} />}
           </Show>
         </div>
         <output class={styles['state']}>{order.describeState()}</output>

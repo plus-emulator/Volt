@@ -132,7 +132,7 @@ export class ArenaRoom {
     for (const id of this.room.avatars.keys()) if (!contestantIds.has(id)) this.room.removeAvatar(id);
     const snowballIds = new Set(objects.filter(({ kind }) => kind === 'snowball').map(({ id }) => id));
     for (const id of this.#snowballIds.difference(snowballIds)) {
-      for (const furnitureId of listSnowballIds(id)) this.room.removeFloorFurniture(furnitureId);
+      for (const furnitureId of listSnowballIds(id)) this.room.removeFurniture({ kind: 'floor', id: furnitureId });
     }
     this.#snowballIds = snowballIds;
   }
@@ -147,7 +147,10 @@ export class ArenaRoom {
       rotation: 0,
       state: SNOWBALL_STATES.splashing,
     });
-    this.#endings.set(id, { subturnsLeft: SPLASH_SUBTURNS, finish: () => this.room.removeFloorFurniture(id) });
+    this.#endings.set(id, {
+      subturnsLeft: SPLASH_SUBTURNS,
+      finish: () => this.room.removeFurniture({ kind: 'floor', id }),
+    });
   }
 
   #flash(rayGunId: number): void {

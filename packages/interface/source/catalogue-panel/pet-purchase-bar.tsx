@@ -72,7 +72,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
         />
       </div>
       <PurchaseFooter
-        purchase={{ stage: purchase.stage, cancel }}
+        purchase={{ ...purchase, cancel }}
         notice={notice()}
         summary={{ title: `${name()} (${props.typeName})`, price: props.offer, paint: props.paint }}
         canStart

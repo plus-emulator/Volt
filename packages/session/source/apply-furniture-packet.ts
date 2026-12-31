@@ -106,12 +106,13 @@ export const applyFurniturePacket = createApplier<Room>({
     for (const move of moves) applyWiredMove(room, move, now);
   },
   gateMoved: (room, { furnitureId, isOpen }) => room.changeFloorFurniture(furnitureId, { state: String(isOpen) }),
-  floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
+  floorFurnitureRemoved: (room, { furnitureId, playerId }) =>
+    room.removeFurniture({ kind: 'floor', id: furnitureId }, playerId),
   floorFurnitureConcealed: (room, { furnitureIds }) => {
-    for (const id of furnitureIds) room.removeFloorFurniture(id);
+    for (const id of furnitureIds) room.removeFurniture({ kind: 'floor', id });
   },
   wallFurnitureConcealed: (room, { furnitureIds }) => {
-    for (const id of furnitureIds) room.removeWallFurniture(id);
+    for (const id of furnitureIds) room.removeFurniture({ kind: 'wall', id });
   },
   furnitureRecolored: (room, { recolorings }) => {
     for (const recoloring of recolorings) recolorFurniture(room, recoloring);
@@ -126,5 +127,6 @@ export const applyFurniturePacket = createApplier<Room>({
     room.placeWallFurniture(readWallFurniture(furniture));
   },
   wallFurnitureUpdated: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
-  wallFurnitureRemoved: (room, { furnitureId }) => room.removeWallFurniture(furnitureId),
+  wallFurnitureRemoved: (room, { furnitureId, playerId }) =>
+    room.removeFurniture({ kind: 'wall', id: furnitureId }, playerId),
 });

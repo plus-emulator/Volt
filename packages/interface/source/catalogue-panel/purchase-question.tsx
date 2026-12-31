@@ -11,6 +11,7 @@ import { PainterProvider } from '../painters.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import type { OngoingPurchase } from './create-purchase.ts';
 import styles from './purchase-question.module.css';
 
 export type OfferPainting = () => Promise<ImageData | undefined>;
@@ -38,8 +39,8 @@ export interface PurchaseSummary extends Partial<OfferDescription> {
   readonly layout?: 'targeted';
 }
 
-interface PurchaseQuestionProps {
-  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
+export interface PurchaseQuestionProps {
+  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'> & Partial<Pick<OngoingPurchase, 'holdPicture'>>;
   readonly summary: PurchaseSummary;
   readonly isGift?: boolean;
   readonly locateImage: (path: string) => string;
@@ -64,12 +65,12 @@ const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   </Show>
 );
 
-const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'isGift' | 'onConfirm'>) => {
+const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfirm'>) => {
   const readText = useWindowTexts();
   const freeItems = () => (props.summary.layout ? 0 : countFreeItems(props.summary.quantity ?? 1));
   return (
     <div class={styles['details']} data-layout={props.summary.layout}>
-      <div class={styles['picture']}>
+      <div ref={props.purchase.holdPicture} class={styles['picture']}>
         <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
           {(paint) => <OfferPicture paint={paint()} />}
         </Show>
@@ -105,7 +106,7 @@ export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
       )}
       look="purchase"
       isLocked={isWaiting()}
-      field={() => <PurchaseDetails summary={props.summary} locateImage={props.locateImage} />}
+      field={() => <PurchaseDetails {...props} />}
       onClose={() => {
         if (!isWaiting()) props.purchase.cancel();
       }}

@@ -4,6 +4,7 @@ import type { CameraControls } from '../camera-controls.ts';
 import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
+import { flyShownPicture } from '../toolbar-flight/fly-shown-picture.ts';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { TextReader } from '../window-texts.tsx';
 
@@ -12,7 +13,9 @@ const PRINT_REFUSED =
   'The hotel did not finish this photo. Wait a few seconds before you try again. There is also a limit for each day.';
 const PUBLISHING_REFUSED = 'The hotel did not publish this photo.';
 
-const followAnswers = (camera: Camera, readText: TextReader) => {
+const FLYING_POSTER_WIDTH = 120;
+
+const followAnswers = (camera: Camera, readText: TextReader, onPosterBought: () => void) => {
   const confirmation = createConfirmation(SILENCE_NOTICE);
   const [alert, setAlert] = createSignal('');
   const [hasFailed, setHasFailed] = createSignal(false);
@@ -30,6 +33,7 @@ const followAnswers = (camera: Camera, readText: TextReader) => {
         setAlert(PRINT_REFUSED);
       }
       if (change.kind === 'posterBought') {
+        onPosterBought();
         setPosterCount((count) => count + 1);
         confirmation.settle(readText('camera.purchase.successful'));
       }
@@ -45,8 +49,11 @@ const followAnswers = (camera: Camera, readText: TextReader) => {
 };
 
 export const createPhotoOrder = ({ camera, commands, purse }: CameraControls, readText: TextReader) => {
+  let picture: Element | undefined;
   const print = followSource(camera, (source) => source.print);
-  const { confirmation, ...answers } = followAnswers(camera, readText);
+  const { confirmation, ...answers } = followAnswers(camera, readText, () =>
+    flyShownPicture(picture, 'inventory', FLYING_POSTER_WIDTH),
+  );
   const [hasOrdered, setHasOrdered] = createSignal(false);
   const { canPay, ...shortage } = createShortage(purse);
   const isWaiting = () => confirmation.stage() === 'waiting';
@@ -65,6 +72,7 @@ export const createPhotoOrder = ({ camera, commands, purse }: CameraControls, re
     ...answers,
     canOrder: () => print() !== undefined && !isWaiting(),
     describeState,
+    holdPicture: (element: Element) => (picture = element),
     hasOrdered,
     print,
     shortage,

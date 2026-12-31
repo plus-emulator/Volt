@@ -200,17 +200,16 @@ export class Room extends Subscribable<[RoomChange]> {
     if (furniture) this.placeFloorFurniture({ ...furniture, ...change });
   }
 
-  removeFloorFurniture(id: number): void {
-    if (this.#floorFurniture.delete(id)) this.announce({ kind: 'furniture', furniture: { kind: 'floor', id } });
-  }
-
   placeWallFurniture(furniture: WallFurniture): void {
     this.#wallFurniture.set(furniture.id, furniture);
     this.announce({ kind: 'furniture', furniture: { kind: 'wall', id: furniture.id } });
   }
 
-  removeWallFurniture(id: number): void {
-    if (this.#wallFurniture.delete(id)) this.announce({ kind: 'furniture', furniture: { kind: 'wall', id } });
+  removeFurniture(furniture: FurnitureReference, pickerId?: number): void {
+    if (!this.findFurniture(furniture)) return;
+    if (pickerId !== undefined) this.announce({ kind: 'pickedUp', furniture, playerId: pickerId });
+    (furniture.kind === 'floor' ? this.#floorFurniture : this.#wallFurniture).delete(furniture.id);
+    this.announce({ kind: 'furniture', furniture });
   }
 
   recognizePlayer(accountId: number): void {
