@@ -17,6 +17,11 @@
     position: relative;
     block-size: calc(462 * var(--unit));
     background: var(--icon-camera-body) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+
+    & > * {
+      pointer-events: auto;
+    }
 
     &[data-aiming]::after {
       position: absolute;
