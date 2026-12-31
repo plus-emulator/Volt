@@ -1,4 +1,8 @@
 @layer components {
+  header:has(+ .viewer) {
+    translate: -0.125rem 0.125rem;
+  }
+
   .viewer {
     display: grid;
     grid-template:

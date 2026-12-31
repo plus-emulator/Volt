@@ -5,7 +5,7 @@
     --art-button-pressed: var(--art-photo-button-pressed);
 
     position: absolute;
-    inset: 0.1875rem 1.875rem auto auto;
+    inset: 0.3125rem 2rem auto auto;
     z-index: 2;
 
     & > button {
@@ -27,7 +27,7 @@
     }
 
     @media (pointer: coarse) {
-      inset-inline-end: 3rem;
+      inset-inline-end: 3.125rem;
     }
   }
 }
