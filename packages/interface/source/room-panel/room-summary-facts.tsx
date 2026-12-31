@@ -15,7 +15,6 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
   const text = useWindowTexts();
   const rating = followSource(props.reputation.reputation, (source) => source.rating);
   const canRate = followSource(props.reputation.reputation, (source) => source.canRate);
-  const isStaffPick = followSource(props.reputation.reputation, (source) => source.isStaffPick);
   return (
     <div class={styles['facts']}>
       <strong class={styles['name']}>{props.listing.name}</strong>
@@ -36,14 +35,11 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
           <ArtButton
             icon="room-praise"
             title="👍"
-            label="I like this room"
+            label={text('navigator.rateroom')}
             onPress={props.reputation.commands.praise}
           />
         </Show>
       </span>
-      <Show when={isStaffPick()}>
-        <span>Picked by the staff</span>
-      </Show>
       <div class={styles['tags']}>
         <For each={props.listing.tags}>
           {(tag) => (

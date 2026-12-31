@@ -31,7 +31,7 @@ export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
       <ArtButton
         icon={isHome() ? 'room-home-chosen' : 'room-home'}
         title={isHome() ? '⌂✓' : '⌂'}
-        label={isHome() ? 'Your Home Room' : text('navigator.roominfo.makehome.tooltip')}
+        label={text(isHome() ? 'navigator.homeroom' : 'navigator.roominfo.makehome.tooltip')}
         onPress={() => {
           if (!isHome()) chooseHomeRoom(props.listing.id);
         }}
@@ -46,9 +46,9 @@ export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
       </Show>
       <Show when={isGivingUp()}>
         <ConfirmationCard
-          question="Give up your rights in this room?"
-          consequence="Only the owner can give them back."
-          confirmTitle="Give up my rights"
+          question={text('navigator.roomsettings.remove_my_rights.title')}
+          consequence={text('navigator.roomsettings.remove_my_rights.description', { roomname: props.listing.name })}
+          confirmTitle={text('generic.ok')}
           onConfirm={props.ownership.commands.giveUpRights}
           onClose={() => setIsGivingUp(false)}
         />

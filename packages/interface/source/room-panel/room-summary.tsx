@@ -27,7 +27,7 @@ export const RoomSummary = (props: RoomSummaryProps) => {
     describedRoom?.id === roomId() ? describedRoom : undefined,
   );
   return (
-    <Show when={described()} fallback={<p class={styles['waiting']}>Loading…</p>}>
+    <Show when={described()} fallback={<div class={styles['waiting']} aria-busy="true" />}>
       {(listing) => (
         <div class={styles['summary']}>
           <RoomSummaryMarks {...props} listing={listing()} />
