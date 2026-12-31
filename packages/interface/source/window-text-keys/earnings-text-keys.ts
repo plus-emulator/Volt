@@ -1,5 +1,6 @@
 export const EARNINGS_TEXT_KEYS = [
   'earning.claim_all',
+  'earning.exceeding_limit',
   'earnings.achievements.label',
   'earnings.agency.label',
   'earnings.bonusbag.label',

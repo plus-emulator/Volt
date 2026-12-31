@@ -15,6 +15,7 @@ export interface HotelSettings {
   readonly habboPagesUrl?: string;
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
+  readonly ducketLimit?: number;
   readonly hotelNews?: unknown;
 }
 
@@ -49,6 +50,7 @@ const hasTextsAndSwitches = (settings: ReadonlyMap<string, unknown>): boolean =>
   SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
   OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name))) &&
   OPTIONAL_SWITCH_NAMES.every((name) => ['boolean', 'undefined'].includes(typeof settings.get(name))) &&
+  ['number', 'undefined'].includes(typeof settings.get('ducketLimit')) &&
   (settings.get('logoutUrl') === undefined || isWebPath(settings.get('logoutUrl')));
 
 const isHotelSettings = (value: unknown): value is HotelSettings => {

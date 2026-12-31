@@ -39,6 +39,7 @@ export interface ProgressControls {
   readonly newThings: NewThingsControls;
   readonly hasQuests: boolean;
   readonly hasDailyTasks: boolean;
+  readonly ducketLimit: number;
   readonly commands: ProgressCommands;
   readonly loadDescriber: () => Promise<ProgressDescriber>;
   readonly loadQuestDescriber: () => Promise<ProgressDescriber>;

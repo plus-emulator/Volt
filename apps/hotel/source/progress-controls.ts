@@ -12,7 +12,7 @@ export const createProgressControls = (
   { loadDescriber, session, settings, stage, world }: ControlSources,
   { badges, shop }: ProgressSurroundings,
 ): ProgressControls => {
-  const { assetUrl, hasDailyTasks = true, hasQuests = true } = settings;
+  const { assetUrl, ducketLimit = Number.POSITIVE_INFINITY, hasDailyTasks = true, hasQuests = true } = settings;
   const packedUrl = `${assetUrl}/packed`;
   const { locateImage } = shop;
   return {
@@ -23,6 +23,7 @@ export const createProgressControls = (
     newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
     hasQuests,
     hasDailyTasks,
+    ducketLimit,
     commands: session.panelCommands.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),
     loadQuestDescriber: keepText(`${packedUrl}/quest-texts.txt`, createProgressDescriber),

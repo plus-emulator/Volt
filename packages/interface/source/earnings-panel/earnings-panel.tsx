@@ -1,5 +1,5 @@
-import type { EarnedKind, EarningSource } from '@volt/world';
-import { createMemo, For, onSettled } from 'solid-js';
+import type { EarnedKind, Earning, EarningSource } from '@volt/world';
+import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
@@ -9,6 +9,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { DucketLimitQuestion } from './ducket-limit-question.tsx';
 import styles from './earnings-panel.module.css';
 
 interface EarningsPanelProps {
@@ -37,17 +38,30 @@ const EARNING_ROWS: readonly EarningChoice[] = [
   { source: 'agencies', titleKey: 'earnings.agency.label', kinds: ['credits'] },
 ];
 
+const DUCKETS = 0;
 const EARNINGS_RULES: WindowRules = { size: [422, 536], place: 'center', margins: [35, 6, 6] };
+
+const countDuckets = (earnings: readonly Earning[], source: EarningSource | undefined): number =>
+  earnings
+    .filter((earning) => source === undefined || earning.source === source)
+    .reduce((sum, { amounts }) => sum + amounts.duckets, 0);
 
 export const EarningsPanel = (props: EarningsPanelProps) => {
   loadPanelArt('earnings');
   const readText = useWindowTexts();
-  const { commands, progress } = props.controls;
+  const { commands, ducketLimit, progress, purse } = props.controls;
+  const [question, setQuestion] = createSignal<{ readonly source: EarningSource | undefined }>();
   const earnings = followSource(progress, (source) => source.earnings ?? []);
   const findAmounts = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.amounts;
   const rows = createMemo(() =>
     EARNING_ROWS.filter(({ source }) => source !== 'wiredChests' || findAmounts(source) !== undefined),
   );
+  const claim = (source?: EarningSource): void => {
+    const duckets = countDuckets(earnings(), source);
+    const isAboveLimit = duckets > 0 && duckets + (purse.points.get(DUCKETS) ?? 0) > ducketLimit;
+    if (isAboveLimit) setQuestion({ source });
+    else commands.claimEarnings(source);
+  };
   onSettled(commands.requestEarnings);
   return (
     <Panel title={readText('earnings.title')} rules={EARNINGS_RULES} onClose={props.onClose}>
@@ -60,15 +74,23 @@ export const EarningsPanel = (props: EarningsPanelProps) => {
                 title={readText(titleKey)}
                 kinds={kinds}
                 amounts={findAmounts(source)}
-                onClaim={() => commands.claimEarnings(source)}
+                onClaim={() => claim(source)}
               />
             )}
           </For>
         </div>
-        <LookButton look="thick" isDisabled={earnings().length === 0} onPress={() => commands.claimEarnings()}>
+        <LookButton look="thick" isDisabled={earnings().length === 0} onPress={() => claim()}>
           {readText('earning.claim_all')}
         </LookButton>
       </div>
+      <Show when={question()}>
+        {(asked) => (
+          <DucketLimitQuestion
+            onConfirm={() => commands.claimEarnings(asked().source)}
+            onClose={() => setQuestion(undefined)}
+          />
+        )}
+      </Show>
     </Panel>
   );
 };
