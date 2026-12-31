@@ -37,6 +37,11 @@
     line-height: 0.8125rem;
     text-align: center;
     overflow-wrap: anywhere;
+
+    @media (width >= 48rem) {
+      overflow: clip visible;
+      white-space: nowrap;
+    }
   }
 
   .slots {
