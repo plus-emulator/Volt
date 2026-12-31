@@ -16,9 +16,9 @@ export const followStaffAnswer = (desk: StaffDesk, kind: string, id: number) => 
       const shown = answer();
       return shown?.kind === 'visits' ? shown.visits : undefined;
     },
-    lines: () => {
+    chats: () => {
       const shown = answer();
-      return shown && 'lines' in shown ? shown.lines : undefined;
+      return shown && 'chats' in shown ? shown.chats : undefined;
     },
   };
 };

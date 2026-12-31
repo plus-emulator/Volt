@@ -1,13 +1,12 @@
-import type { ChatRecord } from '@volt/protocol';
-import type { ChatRecordLine, StaffDesk } from '@volt/world';
+import type { ChatRecord, StaffDesk } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 
 const NO_TRADE_LOCK = '0';
 
-const readChat = (chats: readonly ChatRecord[], reportedId?: number): readonly ChatRecordLine[] =>
-  chats.flatMap(({ lines, roomId, roomName }) =>
-    lines.map((line) => ({ ...line, accountId: reportedId ?? line.accountId, roomId, roomName })),
-  );
+const readReportChat = (chat: ChatRecord, reportedId: number): ChatRecord => ({
+  ...chat,
+  lines: chat.lines.map((line) => ({ ...line, accountId: reportedId })),
+});
 
 export const applyStaffPacket = createPanelApplier<StaffDesk>({
   playerInspected: (desk, { accountId, tradeLockEnd, ...record }) =>
@@ -19,9 +18,8 @@ export const applyStaffPacket = createPanelApplier<StaffDesk>({
   roomInspected: (desk, { ownerId, ownerName, roomId, ...record }) =>
     desk.answer({ kind: 'room', id: roomId, record: { ...record, owner: { id: ownerId, name: ownerName } } }),
   pastVisitsListed: (desk, { accountId, visits }) => desk.answer({ kind: 'visits', id: accountId, visits }),
-  playerChatListed: (desk, { accountId, chats }) =>
-    desk.answer({ kind: 'playerChat', id: accountId, lines: readChat(chats) }),
-  roomChatListed: (desk, { chat }) => desk.answer({ kind: 'roomChat', id: chat.roomId, lines: readChat([chat]) }),
+  playerChatListed: (desk, { accountId, chats }) => desk.answer({ kind: 'playerChat', id: accountId, chats }),
+  roomChatListed: (desk, { chat }) => desk.answer({ kind: 'roomChat', id: chat.roomId, chats: [chat] }),
   reportChatListed: (desk, { chat, reportId, reportedId }) =>
-    desk.answer({ kind: 'reportChat', id: reportId, lines: readChat([chat], reportedId) }),
+    desk.answer({ kind: 'reportChat', id: reportId, chats: [readReportChat(chat, reportedId)] }),
 });

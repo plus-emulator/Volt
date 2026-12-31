@@ -40,7 +40,7 @@ const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow 
         <RoomToolWindow id={id()} record={answer.roomRecord()} {...props} />
       </Match>
       <Match when={findChatKind(props.window)}>
-        {(kind) => <ChatLogWindow kind={kind()} id={id()} lines={answer.lines()} {...props} />}
+        {(kind) => <ChatLogWindow kind={kind()} id={id()} chats={answer.chats()} {...props} />}
       </Match>
       <Match when={props.window.kind === 'message'}>
         <MessageWindow id={id()} {...props} />

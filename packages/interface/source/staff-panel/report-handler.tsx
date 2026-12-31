@@ -105,10 +105,10 @@ const ReportButtons = (props: ReportDetailsProps) => {
 
 const ReportChat = (props: ReportHandlerProps) => {
   props.controls.staff.commands.openReportChat(props.id);
-  const lines = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).lines;
+  const chats = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).chats;
   return (
     <span class={styles['chat']}>
-      <ChatLog {...props} lines={lines()} />
+      <ChatLog {...props} chats={chats()} />
     </span>
   );
 };

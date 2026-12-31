@@ -50,13 +50,17 @@ export interface PastVisit {
 }
 
 export interface ChatRecordLine {
-  readonly roomId: number;
-  readonly roomName: string;
   readonly time: string;
   readonly accountId: number;
   readonly playerName: string;
   readonly text: string;
   readonly isHighlighted: boolean;
+}
+
+export interface ChatRecord {
+  readonly roomId: number;
+  readonly roomName: string;
+  readonly lines: readonly ChatRecordLine[];
 }
 
 export type Sanction =
@@ -91,7 +95,7 @@ export type StaffAnswer =
   | {
       readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
       readonly id: number;
-      readonly lines: readonly ChatRecordLine[];
+      readonly chats: readonly ChatRecord[];
     };
 
 const MOST_ANSWERS = 24;

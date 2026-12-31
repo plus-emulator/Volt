@@ -216,6 +216,7 @@ export * from './snowstorm-ranking.ts';
 export { type SoundCue, SoundCues } from './sound-cues.ts';
 export { SoundOwner } from './sound-owner.ts';
 export {
+  type ChatRecord,
   type ChatRecordLine,
   type PastVisit,
   type PlayerRecord,

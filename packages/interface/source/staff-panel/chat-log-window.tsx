@@ -1,4 +1,4 @@
-import type { ChatRecordLine } from '@volt/world';
+import type { ChatRecord, ChatRecordLine } from '@volt/world';
 import { createMemo, Match, Show, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -11,12 +11,12 @@ import { openStaffWindow } from './open-staff-window.ts';
 interface ChatLogWindowProps extends StaffPageProps {
   readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
   readonly id: number;
-  readonly lines: readonly ChatRecordLine[] | undefined;
+  readonly chats: readonly ChatRecord[] | undefined;
 }
 
 interface ChatRow {
-  readonly kind: 'room' | 'gap' | 'line';
-  readonly line: ChatRecordLine;
+  readonly chat?: ChatRecord;
+  readonly line?: ChatRecordLine;
   readonly isStriped: boolean;
 }
 
@@ -28,35 +28,30 @@ const CHAT_LOG_RULES: WindowRules = {
 };
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 17;
 
-const listRows = (lines: readonly ChatRecordLine[]): readonly ChatRow[] => {
-  let contextStart = 0;
-  return lines.flatMap((line, index): ChatRow[] => {
-    const row: ChatRow = { kind: 'line', line, isStriped: (index - contextStart) % 2 === 0 };
-    if (index === 0 || lines[index - 1]?.roomId === line.roomId) return [row];
-    contextStart = index;
-    return [
-      { kind: 'room', line, isStriped: false },
-      { kind: 'gap', line, isStriped: false },
-      { ...row, isStriped: true },
-    ];
+const listRows = (chats: readonly ChatRecord[]): readonly ChatRow[] =>
+  chats.flatMap((chat, index): readonly ChatRow[] => {
+    const lines = chat.lines.map((line, position) => ({ line, isStriped: position % 2 === 0 }));
+    return index === 0 ? lines : [{ chat, isStriped: false }, { isStriped: false }, ...lines];
   });
-};
 
-interface ChatPartProps extends StaffPageProps {
-  readonly chatLine: ChatRecordLine;
-}
-
-const RoomHeader = (props: ChatPartProps) => (
+const RoomHeader = (props: StaffPageProps & { readonly chat: ChatRecord }) => (
   <div class={styles['room']}>
-    <strong>Room: {props.chatLine.roomName}</strong>
-    <PushButton onPress={() => props.onEnterRoom(props.chatLine.roomId)}>View room</PushButton>
-    <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', props.chatLine.roomId)}>
-      Room tool
-    </PushButton>
+    <strong>Room: {props.chat.roomName}</strong>
+    <Show when={props.chat.roomId > 0}>
+      <PushButton onPress={() => props.onEnterRoom(props.chat.roomId)}>View room</PushButton>
+      <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', props.chat.roomId)}>
+        Room tool
+      </PushButton>
+    </Show>
   </div>
 );
 
-const ChatLine = (props: ChatPartProps & { readonly isStriped: boolean }) => (
+interface ChatLineProps extends StaffPageProps {
+  readonly chatLine: ChatRecordLine;
+  readonly isStriped: boolean;
+}
+
+const ChatLine = (props: ChatLineProps) => (
   <p
     class={styles['line']}
     data-highlighted={props.chatLine.isHighlighted ? '' : undefined}
@@ -74,20 +69,18 @@ const ChatLine = (props: ChatPartProps & { readonly isStriped: boolean }) => (
   </p>
 );
 
-export const ChatLog = (props: StaffPageProps & { readonly lines: readonly ChatRecordLine[] | undefined }) => {
-  const rows = createMemo(() => listRows(props.lines ?? []));
+export const ChatLog = (props: StaffPageProps & { readonly chats: readonly ChatRecord[] | undefined }) => {
+  const rows = createMemo(() => listRows(props.chats ?? []));
   return (
     <div class={styles['log']}>
-      <Show when={props.lines} fallback={<p class={styles['line']}>Loading...</p>}>
-        <Show when={props.lines?.[0]}>{(line) => <RoomHeader {...props} chatLine={line()} />}</Show>
+      <Show when={props.chats} fallback={<p class={styles['line']}>Loading...</p>}>
+        <Show when={props.chats?.[0]}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Show>
         <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
           {(row) => (
-            <Switch>
-              <Match when={row().kind === 'room'}>
-                <RoomHeader {...props} chatLine={row().line} />
-              </Match>
-              <Match when={row().kind === 'line'}>
-                <ChatLine {...props} chatLine={row().line} isStriped={row().isStriped} />
+            <Switch fallback={<span />}>
+              <Match when={row().chat}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Match>
+              <Match when={row().line}>
+                {(line) => <ChatLine {...props} chatLine={line()} isStriped={row().isStriped} />}
               </Match>
             </Switch>
           )}
