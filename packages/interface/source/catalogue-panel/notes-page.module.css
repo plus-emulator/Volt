@@ -27,28 +27,26 @@
   }
 
   .title {
-    inset: 2.25rem auto auto 5.9375rem;
-    inline-size: 14.625rem;
+    inset: 2.375rem auto auto 6.0625rem;
+    inline-size: 14.375rem;
     font-size: var(--font-size-title);
   }
 
   .text,
   .closing {
-    inset-inline-start: 1.875rem;
+    inset-inline-start: 2rem;
+    line-height: 0.8375rem;
     white-space: pre-line;
-    overflow-y: auto;
   }
 
   .text {
-    inset-block-start: 5.125rem;
-    inline-size: 18.5625rem;
-    max-block-size: 8.625rem;
+    inset-block-start: 5.25rem;
+    inline-size: 18.3125rem;
   }
 
   .closing {
-    inset-block-start: 19.375rem;
-    inline-size: 19.125rem;
-    max-block-size: 7.75rem;
+    inset-block-start: 19.5rem;
+    inline-size: 18.875rem;
   }
 
   .notes[data-layout="recycler_info"] {
@@ -57,31 +55,27 @@
     }
 
     & > .title {
-      inset: 2.375rem auto auto 5.9375rem;
+      inset-inline-start: 5.9375rem;
       inline-size: 14.875rem;
     }
 
     & > .text {
-      inset: 5.25rem auto auto 1.6875rem;
+      inset-inline-start: 1.6875rem;
       inline-size: 18.9375rem;
-      max-block-size: 20rem;
-      line-height: 0.8375rem;
     }
   }
 
   .notes[data-layout="pets3"] {
     & > .title {
-      inline-size: 15.125rem;
+      inline-size: 14.875rem;
     }
 
     & > .text {
-      inline-size: 19.1875rem;
-      max-block-size: 7.75rem;
+      inline-size: 18.9375rem;
     }
 
     & > .closing {
-      inset-block-start: 17.5rem;
-      max-block-size: 8.625rem;
+      inset-block-start: 17.625rem;
       font-weight: bold;
     }
   }
