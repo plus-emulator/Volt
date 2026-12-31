@@ -1,0 +1,76 @@
+@layer components {
+  .reward {
+    display: grid;
+    gap: 0.3125rem;
+    max-inline-size: 100%;
+
+    & > p {
+      margin: 0;
+      padding-inline: 0.125rem;
+      line-height: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+
+    & > button {
+      min-block-size: max(1.5rem, var(--size-control));
+    }
+  }
+
+  @media not (pointer: coarse) {
+    .reward > p > button {
+      min-block-size: 0;
+    }
+  }
+
+  .rule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.3125rem 0.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.3125rem;
+    background: #dadada;
+  }
+
+  .heading {
+    inline-size: 100%;
+    margin: 0 0 -0.3125rem 0.125rem;
+    font-size: inherit;
+    font-weight: normal;
+    line-height: 1.0625rem;
+  }
+
+  .part {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: max(2.625rem, var(--size-control));
+    block-size: max(2.625rem, var(--size-control));
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.375rem;
+    background: #eee;
+
+    & > img {
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      image-rendering: pixelated;
+    }
+  }
+
+  .amount {
+    position: absolute;
+    inset: auto 0.125rem 0.0625rem auto;
+    box-sizing: border-box;
+    min-inline-size: 1rem;
+    block-size: 0.8125rem;
+    padding-inline: 0.1875rem;
+    border: 0.0625rem solid #333;
+    border-radius: 0.4375rem;
+    background: #ccc;
+    color: #202020;
+    font-size: 0.5625rem;
+    line-height: 0.6875rem;
+    text-align: center;
+  }
+}

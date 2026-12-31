@@ -5,10 +5,10 @@ import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export: 'ChestPanel' });
 const ContractPanel = lazy(() => import('../contract-panel/contract-panel.tsx'), { export: 'ContractPanel' });
-const RewardCard = lazy(() => import('../reward-card/reward-card.tsx'), { export: 'RewardCard' });
+const RewardPanel = lazy(() => import('../reward-panel/reward-panel.tsx'), { export: 'RewardPanel' });
 
 export const OpenChests = (props: { readonly controls: WiredChestControls }) => {
-  const { building, chests, trading } = props.controls;
+  const { chests, trading } = props.controls;
   const content = followSource(chests, (source) => source.content);
   return (
     <>
@@ -21,11 +21,7 @@ export const OpenChests = (props: { readonly controls: WiredChestControls }) => 
       </Show>
       <LoadedPanel when={content().shownReward} isKeyed>
         {(shown) => (
-          <RewardCard
-            reward={shown()}
-            loadDescriber={building.loadDescriber}
-            onClose={() => trading.showReward(undefined)}
-          />
+          <RewardPanel reward={shown()} controls={props.controls} onClose={() => trading.showReward(undefined)} />
         )}
       </LoadedPanel>
       <LoadedPanel when={content().contract} isKeyed>
