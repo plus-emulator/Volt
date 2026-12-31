@@ -3,7 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import { createPause } from './create-pause.ts';
+import { createPause } from '../create-pause.ts';
 import { FaultTable } from './fault-table.tsx';
 import { hasTrouble } from './load-lines.ts';
 import { LoadStatistics } from './load-statistics.tsx';

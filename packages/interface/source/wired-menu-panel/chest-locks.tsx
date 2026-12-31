@@ -6,7 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
 import styles from './chests-page.module.css';
-import { createPause } from './create-pause.ts';
+import { createPause } from '../create-pause.ts';
 import parts from './wired-parts.module.css';
 
 const LOCKING_PAUSE = 500;
