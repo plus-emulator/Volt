@@ -3,7 +3,7 @@
     display: block;
     inline-size: 0.9375rem;
     block-size: 0.9375rem;
-    background: var(--icon-wired-searching) no-repeat;
+    background: var(--icon-searching) no-repeat;
     background-size: auto 100%;
     image-rendering: pixelated;
     animation: turn-searching 640ms steps(4) infinite;

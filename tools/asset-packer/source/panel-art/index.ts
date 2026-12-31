@@ -57,6 +57,7 @@ export {
   CLEAR_SEARCH_ART,
   CREDIT_COIN_ART,
   MAGNIFIER_ART,
+  SEARCHING_ART,
   TURN_BUTTON_ART,
   USE_LIMITS_ART,
 } from './shared-pictures.ts';

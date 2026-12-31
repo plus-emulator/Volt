@@ -47,7 +47,9 @@ export class MemberCommands {
     this.#send = send;
   }
 
-  readonly search = ({ filter, groupId, pageNumber, query }: MemberSearch): void => {
+  readonly search = (search: MemberSearch): void => {
+    const { filter, groupId, pageNumber, query } = search;
+    this.#openGroup.searchMembers({ filter, groupId, pageNumber, query });
     this.#send(encodeRequestGroupMembers({ groupId, pageNumber, query, filter: MEMBER_FILTERS.indexOf(filter) }));
   };
 

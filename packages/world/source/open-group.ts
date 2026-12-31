@@ -4,6 +4,7 @@ import type {
   InvitationProgress,
   MemberPage,
   MemberRemoval,
+  MemberSearch,
   WantedMembers,
 } from './group.ts';
 import { Subscribable } from './subscribable.ts';
@@ -12,6 +13,7 @@ export class OpenGroup extends Subscribable {
   #details: GroupDetails | undefined;
   #management: GroupManagement | undefined;
   #memberPage: MemberPage | undefined;
+  #memberSearch: MemberSearch | undefined;
   #removal: MemberRemoval | undefined;
   #wantedMembers: WantedMembers | undefined;
   #foundedId: number | undefined;
@@ -28,6 +30,10 @@ export class OpenGroup extends Subscribable {
 
   get memberPage(): MemberPage | undefined {
     return this.#memberPage?.groupId === this.#details?.id ? this.#memberPage : undefined;
+  }
+
+  get memberSearch(): MemberSearch | undefined {
+    return this.#memberSearch;
   }
 
   get wantedMembers(): WantedMembers | undefined {
@@ -84,6 +90,11 @@ export class OpenGroup extends Subscribable {
     this.announce();
   }
 
+  searchMembers(search: MemberSearch): void {
+    this.#memberSearch = search;
+    this.announce();
+  }
+
   listMembers(memberPage: MemberPage): void {
     this.#memberPage = memberPage;
     this.announce();
@@ -114,6 +125,7 @@ export class OpenGroup extends Subscribable {
     this.#details = undefined;
     this.#management = undefined;
     this.#memberPage = undefined;
+    this.#memberSearch = undefined;
     this.#wantedMembers = undefined;
     this.#foundedId = undefined;
     this.forgetRemoval();

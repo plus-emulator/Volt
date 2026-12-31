@@ -36,3 +36,9 @@ export const CREDIT_COIN_ART: PanelArt = {
   bundle: WINDOW_BUNDLE,
   icons: [{ name: 'credit-coin', sheet: 'pursearea_credits_icon2' }],
 };
+
+export const SEARCHING_ART: PanelArt = {
+  fileName: 'searching.css',
+  bundle: WINDOW_BUNDLE,
+  icons: [{ name: 'searching', sheet: 'habbo_icons_png', region: [181, 0, 63, 15] }],
+};

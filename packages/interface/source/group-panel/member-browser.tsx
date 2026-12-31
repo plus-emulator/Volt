@@ -32,16 +32,16 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
           word={props.word}
           filters={search.filters()}
           filter={search.filter()}
-          isSearching={!search.shownPage()}
+          isSearching={search.isSearching()}
           onFilter={search.setFilter}
           onType={search.setQuery}
         />
         <ul class={styles['rows']}>
-          <For each={search.shownPage()?.members ?? []} keyed={({ accountId }) => accountId}>
+          <For each={search.memberPage()?.members ?? []} keyed={({ accountId }) => accountId}>
             {(member) => <MemberRow member={member()} {...props} />}
           </For>
         </ul>
-        <Show when={search.shownPage()}>
+        <Show when={search.memberPage()}>
           {(page) => <MemberPager page={page()} word={props.word} onTurn={search.turn} />}
         </Show>
       </div>

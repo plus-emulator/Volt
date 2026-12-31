@@ -1,8 +1,7 @@
 import type { MemberFilter } from '@volt/world';
-import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { TextReader } from '../window-texts.tsx';
+import { SearchingIcon } from '../searching-icon/searching-icon.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
@@ -29,9 +28,7 @@ export const MemberFinder = (props: MemberFinderProps) => (
       onInput={props.onType}
     />
     <span class={styles['searching']}>
-      <Show when={props.isSearching}>
-        <ArtIcon name="group-searching" title="" />
-      </Show>
+      <SearchingIcon isSearching={props.isSearching} />
     </span>
     <SelectField
       look="boxed"

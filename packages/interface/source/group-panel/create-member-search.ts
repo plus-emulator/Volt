@@ -1,7 +1,8 @@
 import type { MemberFilter } from '@volt/world';
-import { createMemo, createSignal, untrack } from 'solid-js';
+import { createEffect, createMemo, createSignal, untrack } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
+import { createSearching } from '../searching-icon/create-searching.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import { listMemberFilters } from './member-filters.ts';
 import type { TextReader } from '../window-texts.tsx';
@@ -21,7 +22,8 @@ export const createMemberSearch = (props: GroupPanelProps, word: TextReader) => 
   });
   const [query, setQuery] = createSignal('');
   const memberPage = followSource(props.controls.openGroup, (openGroup) => openGroup.memberPage);
-  const shownPage = () => (memberPage()?.filter === filter() ? memberPage() : undefined);
+  const memberSearch = followSource(props.controls.openGroup, (openGroup) => openGroup.memberSearch);
+  const { isSearching, start } = createSearching(memberPage);
   const describeSearch = (pageNumber: number) => ({
     groupId: groupId(),
     filter: filter(),
@@ -30,6 +32,7 @@ export const createMemberSearch = (props: GroupPanelProps, word: TextReader) => 
   });
   const turn = (pageNumber: number): void => props.controls.members.search(describeSearch(pageNumber));
 
+  createEffect(() => ({ wanted: describeSearch(0), sent: memberSearch() }), start);
   followSearch(() => describeSearch(0), props.controls.members.search);
-  return { filters, filter, setFilter, setQuery, shownPage, turn };
+  return { filters, filter, setFilter, setQuery, memberPage, isSearching, turn };
 };

@@ -63,7 +63,6 @@ export const GROUPS_ART: PanelArt = {
     { name: 'group-settings', sheet: 'group_groups_settings_icon' },
     { name: 'group-list-pattern', sheet: 'group_groups_header_pattern' },
     { name: 'group-search', sheet: 'group_groups_search_icon' },
-    { ...ICON_SHEET, name: 'group-searching', region: [181, 0, 15, 15] },
     { ...ICON_SHEET, name: 'group-page-previous', region: [42, 0, 5, 10], tint: ARROW_BLACK },
     { ...ICON_SHEET, name: 'group-page-next', region: [48, 0, 5, 10], tint: ARROW_BLACK },
     { ...ICON_SHEET, name: 'group-club', region: [17, 16, 16, 16] },
