@@ -24,7 +24,7 @@ export const OneTimeUsePanel = (props: LivePanelProps) => {
       <Show
         when={traits()({ kind: 'floor', typeId: typeId() }, 'clothes')}
         fallback={
-          <Panel title={text('effectbox.name.title')} frame="light" onClose={props.onClose}>
+          <Panel title={text('effectbox.name.title')} frame="light" rules={{ place: 'center' }} onClose={props.onClose}>
             <div class={styles['effect']}>
               <BannerHeader
                 picture={<ArtIcon name="alert-frank" title="" />}

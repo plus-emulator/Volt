@@ -1,7 +1,7 @@
 @layer components {
   .effect {
     --choice-gap: 2.625rem;
-    --choice-end: 1.625rem;
+    --choice-end: 1.5rem;
 
     display: grid;
     box-sizing: border-box;

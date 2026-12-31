@@ -6,7 +6,7 @@
     position: relative;
     box-sizing: border-box;
     min-block-size: 6.25rem;
-    padding: 0.5625rem 1rem 0.75rem 5.8125rem;
+    padding: 0.5625rem 1rem 0.3125rem 5.8125rem;
     border: 0.125rem solid var(--banner-edge);
     background: var(--banner);
     color: var(--color-text-on-backdrop);
@@ -24,7 +24,7 @@
 
   .picture {
     position: absolute;
-    inset: 0.3125rem auto auto 0.1875rem;
+    inset: 0.1875rem auto auto -0.0625rem;
     display: grid;
     place-items: center;
     inline-size: 5.3125rem;
