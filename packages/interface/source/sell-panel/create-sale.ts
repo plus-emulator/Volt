@@ -29,7 +29,6 @@ export interface Sale {
 }
 
 const SILENCE_NOTICE = 'The marketplace did not answer.';
-const REFUSAL_NOTICE = 'The marketplace did not accept this.';
 const SELLING_KEYS = {
   locked: 'inventory.marketplace.trading_lock.info',
   forbidden: 'inventory.marketplace.no_trading_privilege.info',
@@ -51,7 +50,7 @@ export const createSale = ({ controls, readText, rules, stack }: SaleOptions): S
     marketplace.subscribe((change) => {
       if (change.kind !== 'offerPlaced' || confirmation.stage() !== 'waiting') return;
       setIsAccepted(change.isAccepted);
-      confirmation.settle(change.isAccepted ? '' : REFUSAL_NOTICE);
+      confirmation.settle(change.isAccepted ? '' : readText('inventory.marketplace.result.2'));
     }),
   );
   return {

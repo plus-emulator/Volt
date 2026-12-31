@@ -3,6 +3,7 @@ import type { MarketplaceRules, OwnedFurniture } from '@volt/world';
 import { createMemo, Loading, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
@@ -16,7 +17,7 @@ import { SaleFields } from './sale-fields.tsx';
 import { SaleTerms } from './sale-terms.tsx';
 import styles from './sell-panel.module.css';
 
-const SELL_RULES: WindowRules = { size: [300, 485], place: 'center', margins: [30, 6, 6] };
+const SELL_RULES: WindowRules = { size: [300, 'auto'], place: 'center', margins: [30, 6, 6] };
 const HOURS_PER_DAY = 24;
 const FRONT_ROTATION = 2;
 
@@ -53,6 +54,13 @@ const SaleForm = (props: SaleProps) => {
   return (
     <div class={styles['form']}>
       <FurniturePicture furniture={props.stack.top} controls={props.controls} />
+      <Show when={props.stack.top.limitedEdition}>
+        {(edition) => (
+          <span class={styles['plaque']}>
+            <LimitedPlaque edition={edition()} />
+          </span>
+        )}
+      </Show>
       <h3 class={styles['title']}>{props.title}</h3>
       <p class={styles['expiration']}>
         {readText('inventory.marketplace.make_offer.expiration_info_days', {

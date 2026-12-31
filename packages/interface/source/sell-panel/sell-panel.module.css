@@ -1,5 +1,6 @@
 @layer components {
   .form {
+    position: relative;
     display: grid;
     grid-template-columns: 4.375rem 1fr;
     align-content: start;
@@ -24,6 +25,11 @@
       inset: 50% auto auto 50%;
       translate: -50% -50%;
     }
+  }
+
+  .plaque {
+    position: absolute;
+    inset: 0.125rem auto auto 0.4375rem;
   }
 
   .title {
@@ -66,7 +72,7 @@
     flex-direction: column;
     grid-column: 1 / -1;
     gap: 0.4375rem;
-    margin-block-start: 3.875rem;
+    margin-block-start: 0.75rem;
 
     & > p {
       min-block-size: 1.125rem;
@@ -106,12 +112,6 @@
 
     & > button {
       min-block-size: max(1.75rem, var(--size-control));
-    }
-  }
-
-  @media (pointer: coarse) {
-    .terms {
-      margin-block-start: 0.75rem;
     }
   }
 }

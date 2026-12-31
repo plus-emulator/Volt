@@ -1,6 +1,6 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
-import { PlateNumber } from '../furniture-card/limited-plate.tsx';
+import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
@@ -58,12 +58,8 @@ export const FurnitureDetails = (props: FurnitureDetailsProps) => (
         </Show>
         <Show when={props.stack.top.limitedEdition}>
           {(edition) => (
-            <span
-              class={styles['plate']}
-              title={`Limited edition: ${edition().serialNumber} of ${edition().seriesSize}`}
-            >
-              <PlateNumber value={edition().serialNumber} />
-              <PlateNumber value={edition().seriesSize} />
+            <span class={styles['plaque']}>
+              <LimitedPlaque edition={edition()} />
             </span>
           )}
         </Show>
