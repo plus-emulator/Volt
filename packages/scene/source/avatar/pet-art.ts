@@ -17,7 +17,13 @@ import { readNumber, readObject, readObjects, readText } from '../json-object.ts
 import type { Frame, SpriteImage } from '../sprite.ts';
 import type { ArtBundle, SpriteAsset } from '../sprite-asset.ts';
 import { chooseCustomPart, type PetFigure, readPetFigure } from './pet-figure.ts';
-import { type ColorPalette, readColorPalettes, recolorPalette } from './recolor-palette.ts';
+import {
+  type BreedColors,
+  type ColorPalette,
+  readBreedColors,
+  readColorPalettes,
+  recolorPalette,
+} from './recolor-palette.ts';
 
 const HEAD_TAGS = new Set(['head', 'hair']);
 const SADDLE_TAG = 'saddle';
@@ -48,6 +54,7 @@ interface PetArtOptions {
   readonly postures: AnimationNumbers;
   readonly gestures: AnimationNumbers;
   readonly palettes: ReadonlyMap<number, ColorPalette>;
+  readonly breedColors: ReadonlyMap<number, BreedColors>;
 }
 
 export interface PosedPet {
@@ -74,6 +81,10 @@ export class PetArt {
 
   constructor(options: PetArtOptions) {
     this.#options = options;
+  }
+
+  get breedColors(): ReadonlyMap<number, BreedColors> {
+    return this.#options.breedColors;
   }
 
   findShadow({ bodyRotation }: Avatar): SpriteImage | undefined {
@@ -213,13 +224,15 @@ export class PetArt {
 export const readPetArt = (name: string, bundle: ArtBundle): PetArt | undefined => {
   const art = readFurnitureArt(name, bundle);
   const { gestures, postures } = readObject(findRoomVisualization(bundle.description));
+  const { palettes } = readObject(bundle.description);
   return (
     art &&
     new PetArt({
       art,
       postures: readAnimationNumbers(readObject(postures)['postures']),
       gestures: readAnimationNumbers(gestures),
-      palettes: readColorPalettes(readObject(bundle.description)['palettes']),
+      palettes: readColorPalettes(palettes),
+      breedColors: readBreedColors(palettes),
     })
   );
 };

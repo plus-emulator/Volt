@@ -1,13 +1,16 @@
 import type { Breed, CatalogueOffer, CataloguePage } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { ColorChoice, type ColorChoiceProps } from '../color-choice/color-choice.tsx';
-import { FigureGrid } from '../figure-grid/figure-grid.tsx';
+import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { followSource } from '../follow-source.ts';
 import { PainterProvider } from '../painters.ts';
-import { OfferPreview } from './offer-preview.tsx';
-import { listPetColors } from './pet-colors.ts';
+import { loadPanelArt } from '../panel-art.ts';
+import { type BreedChoiceProps, BreedField, BreedSwatches } from './breed-choice.tsx';
+import offerStyles from './offer-browser.module.css';
+import { PageText } from './page-text.tsx';
+import { hasDyes, listPetColors, WHITE } from './pet-colors.ts';
 import styles from './pet-order.module.css';
+import { paintOfferedPet, PetStage } from './pet-stage.tsx';
 import { PetPurchaseBar } from './pet-purchase-bar.tsx';
 
 interface PetOrderProps {
@@ -21,12 +24,42 @@ interface BreedOrderProps extends PetOrderProps {
   readonly firstBreed: Breed;
 }
 
-const PetColors = (props: ColorChoiceProps) => (
-  <Show when={props.options.length > 1}>
-    <div class={styles['colors']}>
-      <ColorChoice {...props} />
+interface PetChoiceProps extends Omit<PetOrderProps, 'offer'>, BreedChoiceProps {
+  readonly isDyed: boolean;
+  readonly breedName: string;
+  readonly color: string;
+  readonly onChooseColor: (hexCode: string) => void;
+}
+
+interface PetTextProps extends Pick<PetOrderProps, 'controls'> {
+  readonly place: 'label' | 'hint';
+  readonly text: string | undefined;
+}
+
+const PetText = (props: PetTextProps) => (
+  <p class={styles[props.place]}>
+    <PageText markup={props.text} links={props.controls.links} />
+  </p>
+);
+
+const PetChoice = (props: PetChoiceProps) => (
+  <>
+    <PetText place="label" text={props.isDyed ? props.page.texts[2] : props.breedName} controls={props.controls} />
+    <div class={[offerStyles['colors'], styles['colors']]}>
+      <Show when={props.isDyed} fallback={<BreedSwatches {...props} />}>
+        <ColorChoice
+          look="swatch"
+          options={listPetColors(props.breed.typeId)}
+          chosenCode={props.color}
+          onChoose={props.onChooseColor}
+        />
+      </Show>
     </div>
-  </Show>
+    <PetText place="hint" text={props.page.texts[3]} controls={props.controls} />
+    <Show when={props.isDyed}>
+      <BreedField {...props} title={props.page.texts[3] ?? ''} />
+    </Show>
+  </>
 );
 
 const BreedOrder = (props: BreedOrderProps) => {
@@ -34,46 +67,40 @@ const BreedOrder = (props: BreedOrderProps) => {
   const { loadFigureImage } = useContext(PainterProvider);
   const petNames = createMemo(() => loadPetNames());
   const [breed, setBreed] = createSignal(() => props.firstBreed);
-  const colors = createMemo(() => listPetColors(breed().typeId));
-  const [color, setColor] = createSignal(() => colors()[0]?.hexCode ?? '');
-  const figures = createMemo(() =>
-    props.breeds.map(({ breedNumber, paletteNumber, typeId }) => ({
-      kind: 'pet' as const,
-      id: paletteNumber,
-      name: petNames().nameBreed(typeId, breedNumber),
-      figure: `${typeId} ${paletteNumber} ${color()}`,
-    })),
-  );
-  const chosenFigure = () => figures().find(({ id }) => id === breed().paletteNumber);
-  const previewOffer = createMemo(() => ({
-    ...props.offer,
-    products: props.offer.products.map((product) => ({ ...product, variant: chosenFigure()?.figure ?? '' })),
-  }));
+  const typeId = createMemo(() => breed().typeId);
+  const [color, setColor] = createSignal(() => listPetColors(typeId())[0]?.hexCode ?? WHITE);
+  const isDyed = () => hasDyes(typeId());
+  const breedName = () => petNames().nameBreed(typeId(), breed().breedNumber);
+  const figure = () => `${typeId()} ${breed().paletteNumber} ${color()}`;
   const chooseBreed = (paletteNumber: number): void => {
     setBreed((current) => props.breeds.find((entry) => entry.paletteNumber === paletteNumber) ?? current);
   };
-
+  loadPanelArt('shop');
   return (
-    <>
-      <OfferPreview
-        offer={previewOffer()}
-        description={{ title: chosenFigure()?.name ?? '', iconUrl: '' }}
-        price={props.offer}
+    <div class={styles['order']} data-dyed={isDyed() ? '' : undefined}>
+      <PetStage figure={figure()} breedName={breedName()} offer={props.offer} controls={props.controls} />
+      <PetChoice
+        page={props.page}
         controls={props.controls}
+        isDyed={isDyed()}
+        breeds={props.breeds}
+        breed={breed()}
+        breedName={breedName()}
+        petNames={petNames()}
+        color={color()}
+        onChoose={chooseBreed}
+        onChooseColor={setColor}
       />
-      <div class={styles['breeds']}>
-        <FigureGrid figures={figures()} selectedId={breed().paletteNumber} onSelect={chooseBreed} />
-      </div>
-      <PetColors options={colors()} chosenCode={color()} onChoose={setColor} />
       <PetPurchaseBar
         page={props.page}
         offer={props.offer}
         controls={props.controls}
-        typeName={petNames().nameType(breed().typeId)}
-        paint={() => loadFigureImage({ kind: 'pet', figure: chosenFigure()?.figure ?? '' })}
+        nameTitle={props.page.texts[isDyed() ? 1 : 2]}
+        typeName={petNames().nameType(typeId())}
+        paint={() => paintOfferedPet(loadFigureImage, figure())}
         appearance={`${breed().paletteNumber}\n${color()}`}
       />
-    </>
+    </div>
   );
 };
 
@@ -87,18 +114,16 @@ export const PetOrder = (props: PetOrderProps) => {
     },
   );
   return (
-    <div class={styles['order']}>
-      <Show when={breeds()?.[0]} keyed>
-        {(firstBreed) => (
-          <BreedOrder
-            page={props.page}
-            offer={props.offer}
-            controls={props.controls}
-            breeds={breeds() ?? []}
-            firstBreed={firstBreed}
-          />
-        )}
-      </Show>
-    </div>
+    <Show when={breeds()?.[0]} keyed>
+      {(firstBreed) => (
+        <BreedOrder
+          page={props.page}
+          offer={props.offer}
+          controls={props.controls}
+          breeds={breeds() ?? []}
+          firstBreed={firstBreed}
+        />
+      )}
+    </Show>
   );
 };

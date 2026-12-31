@@ -12,6 +12,11 @@ export interface TurnedFigure {
   readonly y: number;
 }
 
+interface BreedColors {
+  readonly first: string;
+  readonly second: string;
+}
+
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
 export type BotView = 'head' | 'whole' | 'waving';
@@ -22,6 +27,7 @@ export interface Painters {
   readonly loadBotImage: (figure: string, view: BotView) => Promise<ImageData | undefined>;
   readonly loadFigureImage: (avatar: Likeness, direction?: number) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
+  readonly loadBreedColors: (typeId: number) => Promise<ReadonlyMap<number, BreedColors>>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
   readonly loadHabbiconImage: (habbiconId: number, isPlain?: boolean) => Promise<ImageData | undefined>;
   readonly loadHabbiconSetImage: (setId: number) => Promise<ImageData | undefined>;

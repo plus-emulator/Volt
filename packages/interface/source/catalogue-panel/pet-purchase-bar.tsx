@@ -6,6 +6,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createPurchase, type OngoingPurchase } from './create-purchase.ts';
 import styles from './pet-order.module.css';
+import { PageText } from './page-text.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
 import type { OfferPainting } from './purchase-question.tsx';
 import { ShortageCard } from './shortage-card.tsx';
@@ -13,6 +14,7 @@ import { ShortageCard } from './shortage-card.tsx';
 const LONGEST_NAME = 15;
 
 interface PetPurchaseBarProps {
+  readonly nameTitle: string | undefined;
   readonly typeName: string;
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
@@ -56,16 +58,19 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
   const { cancel, check, name, notice, rename } = createNaming(props, purchase);
   return (
     <>
-      <label class={styles['name']}>
-        {readText('catalog.pets.give_name')}
+      <div class={styles['name']}>
+        <span>
+          <PageText markup={props.nameTitle} links={props.controls.links} />
+        </span>
         <TextField
           type="text"
           label={readText('catalog.pets.give_name')}
+          hint=""
           longestText={LONGEST_NAME}
           text={name()}
           onInput={rename}
         />
-      </label>
+      </div>
       <PurchaseFooter
         purchase={{ stage: purchase.stage, cancel }}
         notice={notice()}

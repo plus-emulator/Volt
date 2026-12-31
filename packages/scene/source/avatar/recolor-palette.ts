@@ -15,5 +15,22 @@ const packColor = (channels: unknown): number => {
 export const readColorPalettes = (palettes: unknown): ReadonlyMap<number, ColorPalette> =>
   mapNumberedEntries(palettes, ({ rgb }) => (Array.isArray(rgb) ? rgb.map(packColor) : []));
 
+export interface BreedColors {
+  readonly first: string;
+  readonly second: string;
+}
+
+const COLOR = /^[\da-f]{6}$/i;
+const WHITE = 'ffffff';
+
+const readColor = (color: unknown, fallback: string): string =>
+  typeof color === 'string' && COLOR.test(color) ? color : fallback;
+
+export const readBreedColors = (palettes: unknown): ReadonlyMap<number, BreedColors> =>
+  mapNumberedEntries(palettes, ({ color1, color2 }) => {
+    const first = readColor(color1, WHITE);
+    return { first, second: readColor(color2, first) };
+  });
+
 export const recolorPalette = (palette: ArrayLike<number>, colors: ColorPalette): Uint32Array =>
   Uint32Array.from(palette, (color) => (color & ALPHA_MASK) | (colors[(color >>> GREEN_SHIFT) & CHANNEL_MASK] ?? 0));

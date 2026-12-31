@@ -72,6 +72,7 @@ const createHotelFileControls = ({
     loadBotImage: async (figure, view) => (await import('./bot-image.ts')).loadBotImage(art, figure, view),
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
+    loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     loadHabbiconImage: async (habbiconId, isPlain = false) => {
       const picture = await artSources.habbicons.loadPicture(habbiconId, isPlain);

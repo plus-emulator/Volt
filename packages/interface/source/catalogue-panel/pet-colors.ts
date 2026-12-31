@@ -3,7 +3,7 @@ import type { ColorOption } from '../color-choice/color-choice.tsx';
 const nameColors = (hexCodes: string): readonly ColorOption[] =>
   hexCodes.split(' ').map((hexCode, position) => ({ name: `Colour ${position + 1}`, hexCode }));
 
-const WHITE = nameColors('FFFFFF');
+export const WHITE = 'FFFFFF';
 const DOG_AND_CAT_COLORS =
   'FF7B3A FF9763 FFCDB3 F59500 FBBD5C FEE4B2 EDD400 F5E759 FBF8B1 84A95F B0C993 DBEFC7 65B197 91C7B5 C5EDDE 7F89B2 98A1C5 CAD2EC A47FB8 C09ED5 DBC7E9 BD7E9D DA9DBD ECC6DB DD7B7D F08B90 F9BABF ABABAB D4D4D4 FFFFFF D98961 DFA281 F1D2C2 D5B35F DAC480 F2E5CC E6AF26 ECFF99 94FFF9 ABC8E5';
 const COLORS_BY_TYPE = [
@@ -17,4 +17,6 @@ const COLORS_BY_TYPE = [
   'CCCCCC AEAEAE FF9AE3 9ADCFF FFC99A FF7D6A',
 ].map(nameColors);
 
-export const listPetColors = (typeId: number): readonly ColorOption[] => COLORS_BY_TYPE[typeId] ?? WHITE;
+export const hasDyes = (typeId: number): boolean => typeId < COLORS_BY_TYPE.length;
+
+export const listPetColors = (typeId: number): readonly ColorOption[] => COLORS_BY_TYPE[typeId] ?? [];

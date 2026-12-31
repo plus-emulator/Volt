@@ -1,31 +1,130 @@
 @layer components {
   .order {
-    display: flex;
+    position: relative;
     flex: 1;
-    flex-direction: column;
-    gap: 0.5rem;
     min-inline-size: 0;
-    min-block-size: 0;
-    overflow-y: auto;
+    min-block-size: 28.75rem;
+
+    & > * {
+      position: absolute;
+      margin: 0;
+    }
+
+    & > footer {
+      inset: auto 0 0;
+    }
   }
 
-  .breeds {
-    flex: 1;
-    min-block-size: 6.5rem;
-    border-radius: var(--radius-inner);
-    background: var(--color-bubble);
-  }
-
-  .name {
+  .stage {
+    inset: 0 0 auto;
     display: grid;
-    gap: 0.25rem;
-    font-size: 0.6875rem;
+    place-items: center;
+    block-size: 15rem;
+    overflow: hidden;
+
+    & > canvas {
+      image-rendering: pixelated;
+      scale: 2;
+    }
+
+    &[data-plain] > canvas {
+      scale: none;
+    }
+  }
+
+  .price {
+    position: absolute;
+    inset: auto 0.375rem 0.375rem auto;
+  }
+
+  .label {
+    inset: 1.125rem auto auto 0.75rem;
+    font-weight: bold;
   }
 
   .colors {
-    flex: none;
-    max-block-size: 4rem;
-    padding: 0.1875rem;
-    overflow-y: auto;
+    inset: 15.3125rem 0 auto;
+    block-size: 5rem;
+
+    & > fieldset {
+      align-content: start;
+      padding: 0.125rem;
+    }
+  }
+
+  .hint {
+    inset: 20.5rem auto auto 0.875rem;
+    font-size: var(--font-size-small);
+  }
+
+  .breed {
+    inset: 21.5rem 0.625rem auto;
+    block-size: 1.5625rem;
+  }
+
+  .name {
+    inset: 22.6875rem 0.625rem auto;
+    display: grid;
+    grid-template-rows: 1.375rem auto;
+    font-size: var(--font-size-small);
+
+    & > span {
+      padding: 0.125rem 0 0 0.25rem;
+    }
+
+    & > input {
+      min-block-size: max(1.5625rem, var(--size-control));
+    }
+  }
+
+  .order[data-dyed] {
+    & > .label {
+      inset-block-start: 14.1875rem;
+      font-size: var(--font-size-small);
+      font-weight: normal;
+    }
+
+    & > .hint {
+      inset-inline-start: 0.75rem;
+    }
+
+    & > .name {
+      inset-block-start: 23.75rem;
+      grid-template-rows: 1.125rem auto;
+    }
+
+    & .name > span {
+      padding-inline-start: 0.125rem;
+    }
+  }
+
+  @media (width < 40rem) or (pointer: coarse) {
+    .order {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      min-block-size: 0;
+      overflow-y: auto;
+
+      & > * {
+        position: static;
+      }
+    }
+
+    .stage {
+      position: relative;
+      flex: 1 0 9rem;
+      block-size: auto;
+    }
+
+    .colors,
+    .breed {
+      flex: none;
+      block-size: auto;
+    }
+
+    .colors {
+      max-block-size: 9rem;
+    }
   }
 }
