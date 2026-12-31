@@ -1,4 +1,5 @@
 import { For, onCleanup, Show } from 'solid-js';
+import { copyText } from '../copy-text.ts';
 import { type FieldText, ownWords } from './field-text.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import textStyles from '../text-field/text-field.module.css';
@@ -111,10 +112,7 @@ export const webKey = (title: FieldText, isReadKey: boolean): WiredField => {
     </PushButton>
   );
   const copy: WiredField = (props) => (
-    <PushButton
-      isDisabled={!hasKey(props.form)}
-      onPress={() => void navigator.clipboard.writeText(props.form.readPart(part))}
-    >
+    <PushButton isDisabled={!hasKey(props.form)} onPress={() => copyText(props.form.readPart(part))}>
       {props.form.text('wiredfurni.params.web_api.copy')}
     </PushButton>
   );
