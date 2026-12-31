@@ -48,7 +48,14 @@
     }
 
     & span > button {
+      display: grid;
+      place-items: center;
       inline-size: max(1.5625rem, var(--size-control));
+      padding: 0 0 0.1875rem 0.1875rem;
+
+      &::after {
+        display: none;
+      }
     }
   }
 }
