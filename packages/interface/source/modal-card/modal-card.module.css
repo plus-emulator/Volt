@@ -71,6 +71,10 @@
       inline-size: min(22rem, 100% - 2rem);
       padding-block-end: 0.125rem;
 
+      &:has(> .commands > :only-child) {
+        padding-block-end: 0.6875rem;
+      }
+
       &:has(> .body > div:first-child) {
         inline-size: min(19.375rem, 100% - 2rem);
       }
