@@ -100,6 +100,7 @@
       min-block-size: max(1.5rem, var(--size-control));
       padding-inline: 0;
       border-image-source: none;
+      font-size: 0.6875rem;
       background: var(--color-recall);
       color: var(--color-text-on-backdrop);
       -webkit-text-fill-color: currentcolor;
