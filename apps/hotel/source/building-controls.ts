@@ -23,10 +23,10 @@ interface ControlSources {
 
 const createPainterLoader =
   (art: RoomArt): FurniturePainterLoader =>
-  async ({ kind, state, typeId, wrapping = 0 }) => {
+  async ({ kind, state, typeId, ...details }) => {
     const look = await art.loadFurnitureLook(kind, { typeId, state });
     const { createFurniturePainter } = await import('./furniture-painter.ts');
-    return look && createFurniturePainter(look, wrapping);
+    return look && createFurniturePainter(look, details);
   };
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {

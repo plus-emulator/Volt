@@ -7,5 +7,6 @@ export interface FurniturePainter {
 }
 
 export type FurniturePainterLoader = (
-  furniture: Pick<OwnedFurniture, 'kind' | 'typeId' | 'state'> & Partial<Pick<OwnedFurniture, 'wrapping'>>,
+  furniture: Pick<OwnedFurniture, 'kind' | 'typeId' | 'state'> &
+    Partial<Pick<OwnedFurniture, 'groupLook' | 'wrapping'>>,
 ) => Promise<FurniturePainter | undefined>;

@@ -21,8 +21,10 @@ export const drawFurniture = (
     rotation,
     state,
     wrapping,
+    groupLook,
     properties = PLAIN_FURNITURE.properties,
   }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'> & {
+    readonly groupLook?: FloorFurniture['groupLook'];
     readonly properties?: FloorFurniture['properties'] | undefined;
   },
 ): readonly SpriteImage[] =>
@@ -37,6 +39,7 @@ export const drawFurniture = (
       rotation,
       state,
       wrapping,
+      groupLook,
       properties,
       position: { x: 0, y: 0, z: 0 },
     },

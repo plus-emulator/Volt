@@ -54,7 +54,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
           onSave={(billboard) => building.saveBillboard(props.furniture.id, billboard)}
         />
       </Show>
-      <Show when={props.furniture.groupId}>
+      <Show when={props.furniture.groupLook?.id}>
         {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}
       </Show>
       <FurniturePurchase furniture={props.furniture} building={building} />

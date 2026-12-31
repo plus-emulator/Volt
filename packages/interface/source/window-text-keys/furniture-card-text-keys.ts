@@ -13,5 +13,4 @@ export const FURNITURE_CARD_TEXT_KEYS = [
   'infostand.jukebox.text.now.playing',
   'infostand.profile.link.tooltip',
   'temp.catalog.title',
-  'tooltip.groupinfo',
 ] as const;

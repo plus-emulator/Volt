@@ -54,13 +54,12 @@ export type FurnitureSearch = (words: string) => readonly FoundFurniture[];
 
 export interface SelectedFurniture
   extends FurnitureReference,
-    Pick<FloorFurniture, 'damage' | 'limitedEdition' | 'usableBy'> {
+    Pick<FloorFurniture, 'damage' | 'groupLook' | 'limitedEdition' | 'usableBy'> {
   readonly typeId: number;
   readonly rotation: number | undefined;
   readonly state: string;
   readonly ownerId: number;
   readonly ownerName: string;
-  readonly groupId: number | undefined;
   readonly billboard: Billboard;
   readonly seedRarity: number | undefined;
   readonly chest: Pick<ChestSettings, 'amount' | 'isLocked' | 'isWired' | 'name'> | undefined;
