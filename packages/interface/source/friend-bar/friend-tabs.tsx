@@ -14,7 +14,6 @@ interface FriendTabsProps {
   readonly pagedCapacity: number;
   readonly controls: FriendsControls;
   readonly progress: ProgressControls;
-  readonly onFindFriends: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -60,7 +59,7 @@ export const FriendTabs = (props: FriendTabsProps) => {
         )}
       </For>
       <For each={finderSlots()} keyed={false}>
-        {() => <FindFriendsTab onPress={props.onFindFriends} />}
+        {() => <FindFriendsTab onMeetPlayers={props.controls.meetPlayers} />}
       </For>
       <Show when={lastPosition() > 0}>
         <TurnArrow

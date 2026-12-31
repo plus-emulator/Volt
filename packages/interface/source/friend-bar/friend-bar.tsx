@@ -56,7 +56,6 @@ export const FriendBar = (props: FriendBarProps) => {
           pagedCapacity={pagedCapacity()}
           controls={props.controls}
           progress={props.progress}
-          onFindFriends={props.onFindFriends}
           onOpenProfile={props.onOpenProfile}
         />
       </LoadedPanel>

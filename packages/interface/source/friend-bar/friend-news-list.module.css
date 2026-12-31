@@ -1,12 +1,19 @@
 @layer components {
   .news {
     display: grid;
-    flex: 1 0 100%;
-    gap: 0.25rem;
-    margin: 0 0 0.25rem;
-    color: var(--color-text-on-backdrop);
-    font-size: var(--font-size-dense);
-    text-shadow: 0 0.0625rem 0 var(--color-shadow);
+    margin: 0 0.1875rem;
+    background: #4c5832;
+    font-size: var(--font-size-news);
+    line-height: 0.9375rem;
+
+    & > div {
+      min-block-size: 2.3125rem;
+      padding-inline: 0.25rem 0.125rem;
+    }
+
+    & dt {
+      font-style: italic;
+    }
   }
 
   .name {

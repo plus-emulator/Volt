@@ -1,4 +1,12 @@
 export const FRIEND_TEXT_KEYS = [
+  'friend.bar.find.button',
+  'friend.bar.find.text',
+  'friend.bar.message',
+  'friend.bar.visit',
+  'friendbar.notify.achievement',
+  'friendbar.notify.event',
+  'friendbar.notify.quest',
+  'friendbar.request.profile',
   'friendlist.friends',
   'friendlist.friends.offlinecaption',
   'friendlist.invite.emptyalert.text',

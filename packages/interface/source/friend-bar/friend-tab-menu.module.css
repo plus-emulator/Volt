@@ -1,0 +1,24 @@
+@layer components {
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(3, max(1.8125rem, var(--size-control)));
+    block-size: max(1.8438rem, var(--size-control));
+
+    @media not (pointer: coarse) {
+      margin-block-start: -0.0938rem;
+      padding-inline-start: 1.9688rem;
+    }
+
+    & > :last-child {
+      grid-column: 3;
+    }
+
+    & > :is(:first-child, :last-child):not(:hover) > * {
+      filter: drop-shadow(0.0625rem 0.0625rem 0 var(--color-etching));
+    }
+
+    & > button {
+      place-self: start;
+    }
+  }
+}
