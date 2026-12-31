@@ -1,111 +1,171 @@
+import { PLAYER_HOLDER } from '@volt/world';
+import { ownWords } from '../wired-fields/field-text.ts';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { bits, check, choice, listOptions, note, number, when } from '../wired-fields/plain-fields.tsx';
-import { MOST_ROWS, rows, rowText } from '../wired-fields/row-fields.tsx';
-import { furniture, players, STACK_HOLDER } from '../wired-fields/source-fields.tsx';
+import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
+import { note, usage } from '../wired-fields/note.tsx';
+import { slider } from '../wired-fields/number-fields.tsx';
+import { bitRows, check, checks, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
+import { rows, rowText } from '../wired-fields/row-fields.tsx';
+import { section, when } from '../wired-fields/section.tsx';
 import { inputNames } from '../wired-fields/special-fields.tsx';
-import { text, textChoice } from '../wired-fields/text-fields.tsx';
-import { variable } from '../wired-fields/variable-fields.tsx';
-import { clockTime, LONGEST_NAME, TEAMS } from './shared-choices.ts';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import { text, textMenu } from '../wired-fields/text-fields.tsx';
+import { variable, variableSelect } from '../wired-fields/variable-fields.tsx';
+import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { groupChoice } from './player-fields.ts';
+import { ANY_TEAM, clockTime, ELAPSED, LONGEST_NAME, TARGET_HOLDERS } from './shared-choices.ts';
+import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_KEYWORD = 100;
 const LONGEST_PLACEHOLDER = 40;
 const PICKED_BOXES = 1;
+const NOT_CHOSEN = { value: '', title: 'wiredfurni.context_menu.unconfigured' } as const;
+const DESTINATIONS = [
+  { value: 0, title: 'wiredfurni.params.link.destination.placeholder' },
+  { value: 1, title: 'wiredfurni.params.link.destination.variable' },
+] as const;
 
-const botName = text('Name of the bot', { longest: LONGEST_NAME });
-const chests = 'Which contracts';
+const botName = text('wiredfurni.params.bot.name', { longest: LONGEST_NAME, hint: 'wiredfurni.tooltip.botname' });
+const bot = playerRow(0, 'wiredfurni.params.sources.users.title.bots');
+const windows = {
+  sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title.wired_ui')],
+  hasOpenSources: true,
+  hasPicksInSources: true,
+};
+const links = {
+  sources: [furnitureRow(0, 'wiredfurni.params.link.endpoints')],
+  hasOpenSources: true,
+  hasPicksInSources: true,
+};
 
 export const TRIGGER_BOXES: WiredDescriptions = {
   0: describe(
-    'Someone says something',
-    text('Keyword', { longest: LONGEST_KEYWORD }),
-    choice(1, 'The text must', listOptions(['Contain the keyword', 'Be exactly the keyword', 'Be anything'])),
-    check(2, 'Hide the message'),
-    check(0, 'Only the owner of the room can start it'),
-  ),
-  1: describe('Someone walks onto furniture', furniture()),
-  2: describe('Someone walks off furniture', furniture()),
-  3: describe('At a set time', number(0, 'Seconds after the timers start', { least: 1, most: 1200, scale: 0.5 })),
-  4: describe('Furniture changes its state', furniture()),
-  6: describe('Again and again', number(0, 'Seconds between runs', { least: 1, most: 120, scale: 0.5 })),
-  7: describe('Someone enters the room', text('Name of the player, empty for anyone', { longest: LONGEST_NAME })),
-  8: describe('A game starts'),
-  9: describe('A game ends'),
-  10: describe(
-    'A team reaches a score',
-    number(0, 'Score', { least: 1, most: 1000 }),
-    choice(1, 'Team', [{ value: 0, title: 'Any team' }, ...TEAMS]),
-  ),
-  11: describe('Furniture bumps into an avatar'),
-  12: describe('Again and again, slowly', number(0, 'Seconds between runs', { least: 1, most: 120, scale: 5 })),
-  13: describe('A bot reaches furniture', botName, furniture(), players(0, 'Which bot')),
-  14: describe('A bot reaches an avatar', botName, players(0, 'Which bot')),
-  15: describe('A counter shows a time', ...clockTime(0), furniture(0, 'Which counters')),
-  16: describe('Someone does something', avatarAction),
-  17: describe('A signal arrives', furniture(0, 'Which antennas')),
-  18: describe('Someone clicks furniture', furniture()),
-  19: describe('Again and again, fast', number(0, 'Milliseconds between runs', { least: 1, most: 10, scale: 50 })),
-  20: describe(
-    'Furniture gets a state',
-    choice(0, 'Run for', listOptions(['Every state', 'The state it has when you save'])),
-    furniture(),
-  ),
-  21: describe('Someone clicks a click tile', furniture(0, 'Which click tiles')),
-  22: {
-    ...describe(
-      'A variable changes',
-      choice(5, 'Watch', listOptions(['One variable', 'The variable boxes you choose'])),
-      when(5, [0], [variable('Variable', { slot: 0 })]),
-      check(0, 'It is created'),
-      check(1, 'Its value changes'),
-      when(1, [1], [bits(3, 'The value', listOptions(['Goes up', 'Goes down', 'Is set to what it was']))]),
-      check(2, 'It is deleted'),
-      bits(4, 'The change comes from', [
-        { value: 0, title: 'This room' },
-        { value: 1, title: 'Another room' },
-        { value: 2, title: 'The inspection' },
-        { value: 3, title: 'Outside the room' },
-      ]),
-    ),
-    hasPicks: (numbers) => numbers[5] === PICKED_BOXES,
-  },
-  23: describe('Someone leaves the room'),
-  24: describe(
-    'Someone clicks an avatar',
-    check(0, 'Do not open the card of the avatar'),
-    check(1, 'Do not turn towards the avatar'),
-  ),
-  25: describe('A transaction completes', furniture(0, chests)),
-  26: describe('A transaction fails', furniture(0, chests)),
-  28: describe('The room wakes up'),
-  29: describe('A message arrives', note('The text arrives as $(trigger_text).'), furniture(0, 'Which links')),
-  30: describe(
-    'Named values arrive',
-    furniture(0, 'Which links'),
-    rows((row) => [
-      choice(1 + row, 'Keep it as', listOptions(['A placeholder', 'A variable'])),
-      when(1 + row, [0], [rowText(row, 'Placeholder', LONGEST_PLACEHOLDER)]),
-      when(1 + row, [1], [variable('Variable', { slot: row, holder: STACK_HOLDER, need: 'canBeWritten' })]),
+    text('wiredfurni.params.whatissaid', { longest: LONGEST_KEYWORD, hint: 'wiredfurni.tooltip.chatinput' }),
+    radios('wiredfurni.params.chattriggertype', 1, [
+      { value: 0, title: 'wiredfurni.params.chatcontains' },
+      { value: 1, title: 'wiredfurni.params.exactmatch' },
+      { value: 2, title: 'wiredfurni.params.allmatch' },
     ]),
-    note(`At most ${MOST_ROWS} rows.`),
+    checks('wiredfurni.params.select_options', [
+      check(2, 'wiredfurni.params.chat.hide'),
+      check(0, 'wiredfurni.params.chat.onlyowner'),
+    ]),
+  ),
+  1: describe(),
+  2: describe(),
+  3: describe(slider('wiredfurni.params.settime2', 0, { least: 1, most: 1200, scale: 0.5 })),
+  4: describe(),
+  6: describe(slider('wiredfurni.params.settime3', 0, { least: 1, most: 120, scale: 0.5 })),
+  7: describe(
+    text('wiredfurni.params.enteravatarname', { longest: LONGEST_NAME, hint: 'wiredfurni.tooltip.avatarname' }),
+  ),
+  8: describe(),
+  9: describe(),
+  10: describe(
+    section('wiredfurni.params.team', [radioRows(1, ANY_TEAM, 2)]),
+    slider('wiredfurni.params.setscore2', 0, { least: 1, most: 1000 }),
+  ),
+  11: describe(),
+  12: describe(slider('wiredfurni.params.settime3', 0, { least: 1, most: 120, scale: 5 })),
+  13: describeWith({ sources: [bot] }, botName),
+  14: describeWith({ sources: [bot] }, botName),
+  15: describe(...clockTime(0, ELAPSED)),
+  16: describe(...avatarAction),
+  17: describe(),
+  18: describe(),
+  19: describe(slider('wiredfurni.params.setshorttime', 0, { least: 1, most: 10, scale: 50, name: 'ms' })),
+  20: describe(
+    radios(
+      'wiredfurni.params.select_options',
+      0,
+      titled([1, 0], (value) => `wiredfurni.params.state_trigger.${value}`),
+    ),
+  ),
+  21: describe(),
+  22: describeWith(
+    { hasPicks: (numbers) => numbers[5] === PICKED_BOXES },
+    radios('wiredfurni.params.variables.trigger_mode', 5, [
+      { value: 0, title: 'wiredfurni.params.variables.trigger_mode.0' },
+      { value: PICKED_BOXES, title: 'wiredfurni.params.variables.trigger_mode.1' },
+    ]),
+    when(5, [0], [variable({ slot: 0 })]),
+    checks(
+      'wiredfurni.params.variables.trigger_options',
+      [
+        check(0, 'wiredfurni.params.variables.trigger_options.0'),
+        check(1, 'wiredfurni.params.variables.trigger_options.1', {
+          below: [
+            bitRows(
+              3,
+              titled([0, 1, 2], (value) => `wiredfurni.params.variables.trigger_options.1.${value}`),
+            ),
+          ],
+        }),
+        check(2, 'wiredfurni.params.variables.trigger_options.2'),
+      ],
+      'folded',
+    ),
+    section(
+      'wiredfurni.params.variables.trigger_origin',
+      [
+        bitRows(4, [
+          { value: 0, title: 'wiredfurni.params.variables.trigger_origin.0' },
+          { value: 1, title: 'wiredfurni.params.variables.trigger_origin.1' },
+          {
+            value: 2,
+            title: 'wiredfurni.params.variables.trigger_origin.2',
+            below: [note('wiredfurni.params.variables.trigger_origin.2.info')],
+          },
+          {
+            value: 3,
+            title: 'wiredfurni.params.variables.trigger_origin.3',
+            below: [note('wiredfurni.params.variables.trigger_origin.3.info')],
+          },
+        ]),
+      ],
+      'folded',
+    ),
+  ),
+  23: describe(),
+  24: describe(
+    checks('wiredfurni.params.click_user.settings', [
+      check(0, 'wiredfurni.params.click_user.block_menu_open'),
+      check(1, 'wiredfurni.params.click_user.do_not_rotate'),
+    ]),
+  ),
+  25: describe(usage('wiredfurni.params.transaction_complete.usage_info')),
+  26: describe(usage('wiredfurni.params.transaction_failed.usage_info')),
+  28: describeWith({ width: 1.5 }, usage('wiredfurni.params.room_initialized.usage_info')),
+  29: describeWith(links, usage('wiredfurni.params.link.receive_message_info')),
+  30: describeWith(
+    { ...links, width: 1.4 },
+    ...rows((row) => ({
+      beside: select(1 + row, 'wiredfurni.params.link.destination', DESTINATIONS),
+      below: [
+        when(1 + row, [0], [rowText(row, 'wiredfurni.params.link.placeholder', LONGEST_PLACEHOLDER)]),
+        when(1 + row, [1], [variableSelect({ slot: row, holder: STACK_HOLDER, need: 'canBeWritten' })]),
+      ],
+    })),
   ),
   31: describe(
-    'Someone joins or leaves a group',
-    choice(0, 'Run when someone', listOptions(['Joins', 'Leaves'])),
-    text('Number of the group, empty for the group of this room', { longest: 10 }),
+    groupChoice,
+    radios('wiredfurni.params.group_membership_change', 0, [
+      { value: 0, title: 'wiredfurni.params.group_membership_change.join' },
+      { value: 1, title: 'wiredfurni.params.group_membership_change.leave' },
+    ]),
   ),
-  32: describe('A window is closed', furniture(0, 'Which windows')),
-  33: describe('A window gets input', inputNames, furniture(0, 'Which windows')),
-  34: describe('Someone skips the camera'),
-  35: describe(
-    'Someone chooses a menu item',
-    choice(0, 'Menu of', listOptions(['Furniture', 'An avatar'])),
-    textChoice('Button', (form) => {
-      const isForPlayers = form.readNumber(0) === 1;
-      const items = form.box.suggestions.menuItems;
-      return items
-        .filter((item) => item.isForPlayers === isForPlayers)
-        .map(({ buttonId }) => ({ value: buttonId, title: buttonId }));
+  32: describeWith(windows),
+  33: describeWith({ ...windows, width: 1.2 }, inputNames),
+  34: describe(),
+  35: describeWith(
+    { hasPicksInSources: true, holder: { holderAt: 0, holders: TARGET_HOLDERS } },
+    textMenu('wiredfurni.context_menu.id', (form) => {
+      const isForPlayers = form.readNumber(0) === PLAYER_HOLDER;
+      return [
+        NOT_CHOSEN,
+        ...form.box.suggestions.menuItems
+          .filter((item) => item.isForPlayers === isForPlayers)
+          .map(({ buttonId }) => ({ value: buttonId, title: ownWords(buttonId) })),
+      ];
     }),
   ),
 };

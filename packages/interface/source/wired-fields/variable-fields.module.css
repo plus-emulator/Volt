@@ -1,0 +1,24 @@
+@layer components {
+  .amount {
+    display: flex;
+    align-items: center;
+    gap: 0.1875rem;
+
+    & > :first-child {
+      flex: 1;
+    }
+  }
+
+  .toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: max(1.1875rem, var(--size-touch));
+    block-size: max(1.3125rem, var(--size-touch));
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      filter: brightness(1.4);
+    }
+  }
+}

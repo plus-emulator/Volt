@@ -1,61 +1,110 @@
 import type { WiredBox } from '@volt/world';
-import { createEffect, For, Show } from 'solid-js';
+import { createEffect, createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import { findDescription } from '../wired-boxes/find-description.ts';
+import type { RoomControls } from '../room-controls.ts';
 import { describeServerBox } from '../wired-boxes/describe-server-box.ts';
-import type { RoomPicking } from '../room-picking.ts';
+import { findDescription } from '../wired-boxes/find-description.ts';
+import type { WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredControls } from '../wired-controls.ts';
-import { CategoryFields } from './category-fields.tsx';
-import { PickFields } from './pick-fields.tsx';
+import { Fields } from '../wired-fields/section.tsx';
+import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
+import { BoxMenu } from './box-menu.tsx';
+import { DelaySection } from './delay-section.tsx';
+import { listBoxCommands } from './list-box-commands.ts';
+import look from './midnight-look.module.css';
+import { PickSection } from './pick-section.tsx';
+import { SelectorOptions } from './selector-options.tsx';
+import { listSourceRows } from './source-rows.ts';
+import { SourceSection } from './source-section.tsx';
+import { WiredFooter } from './wired-footer.tsx';
 import { WiredForm } from './wired-form.ts';
 import { WiredHeading } from './wired-heading.tsx';
 import styles from './wired-panel.module.css';
 import { WiredRefusalText } from './wired-refusal-text.tsx';
 
 interface WiredPanelProps {
-  readonly picking: RoomPicking;
   readonly box: WiredBox;
-  readonly controls: WiredControls;
+  readonly controls: RoomControls;
 }
 
-export const WiredPanel = (props: WiredPanelProps) => {
-  loadPanelArt('wired');
-  const { wired } = props.controls;
-  const { box, description } = describeServerBox(props.box, props.controls.readServerForms()) ?? {
-    box: props.box,
-    description: findDescription(props.box),
-  };
-  const form = new WiredForm({ box, controls: props.controls, picking: props.picking });
+const USUAL_WIDTH = 240;
+
+const nameBox = async (furnitureId: number, { building, room }: RoomControls): Promise<string> => {
+  const describe = await building.loadDescriber();
+  const box = room.floorFurniture.get(furnitureId);
+  return box ? describe({ kind: 'floor', typeId: box.typeId }).title : '';
+};
+
+const describeBox = (box: WiredBox, controls: WiredControls) =>
+  describeServerBox(box, controls.readServerForms()) ?? { box, description: findDescription(box) };
+
+interface BoxFieldsProps {
+  readonly form: WiredForm;
+  readonly description: WiredDescription;
+  readonly canChange: boolean;
+}
+
+const BoxFields = (props: BoxFieldsProps) => (
+  <fieldset class={styles['fields']} disabled={!props.canChange}>
+    <Fields form={props.form} fields={props.description.fields} />
+    <Show when={props.form.box.category === 'selector'}>
+      <SelectorOptions form={props.form} />
+    </Show>
+    <PickSection form={props.form} description={props.description} canChange={props.canChange} />
+    <Show when={props.form.box.category === 'action' && !props.description.isImmediate}>
+      <DelaySection form={props.form} />
+    </Show>
+    <SourceSection form={props.form} isOpenAtFirst={props.description.hasOpenSources ?? false} />
+  </fieldset>
+);
+
+const WiredEditor = (props: WiredPanelProps) => {
+  loadPanelArt('wired-box-midnight');
+  const controls = props.controls.wired;
+  const { wired } = controls;
+  const { box, description } = describeBox(props.box, controls);
+  const rows = listSourceRows(box, description.sources);
+  const form = new WiredForm({ box, controls, picking: props.controls.picking, rows, text: useWiredTexts() });
   const canChange = followSource(wired, (source) => source.canChange);
-  if (box.suggestions.variablesHash !== undefined) props.controls.refreshVariables(box.suggestions.variablesHash);
+  const name = createMemo(() => nameBox(box.furnitureId, props.controls));
+  if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
   const reply = followSource(wired, (source) => source.reply);
+  let isKeptOpen = false;
   createEffect(reply, (received) => {
-    if (received?.kind === 'saved') wired.close();
+    if (received?.kind === 'saved' && !isKeptOpen) wired.close();
+    isKeptOpen = false;
   });
+  const save = (): void => controls.save(box, form.settings());
+  const saveOnly = (): void => {
+    isKeptOpen = true;
+    save();
+  };
   return (
-    <Panel title="Wired" frame="wired" onClose={wired.close}>
-      <div class={styles['box']}>
-        <WiredHeading category={box.category} title={description.title} />
-        <div class={styles['scroll']}>
-          <fieldset class={styles['fields']} disabled={!canChange()}>
-            <For each={description.fields}>{(Field) => <Field form={form} />}</For>
-            <PickFields form={form} description={description} canChange={canChange()} />
-            <CategoryFields form={form} description={description} />
-          </fieldset>
-        </div>
+    <Panel
+      title="Wired"
+      frame="wired-midnight"
+      rules={{ size: [Math.trunc(USUAL_WIDTH * (description.width ?? 1)), 'auto'] }}
+      onClose={wired.close}
+    >
+      <div class={look['box']}>
+        <WiredHeading
+          form={form}
+          name={name()}
+          description={description}
+          menu={<BoxMenu commands={listBoxCommands(form, { canChange: canChange(), onSave: saveOnly })} />}
+        />
+        <BoxFields form={form} description={description} canChange={canChange()} />
         <WiredRefusalText reply={reply()} />
-        <Show when={canChange()} fallback={<p class={styles['hint']}>You can look at this box but not change it.</p>}>
-          <LinkButton onPress={() => form.change(box.usualSettings)}>Usual settings</LinkButton>
-          <div class={styles['buttons']}>
-            <PushButton onPress={() => props.controls.save(box, form.settings())}>Ready</PushButton>
-            <PushButton onPress={wired.close}>Cancel</PushButton>
-          </div>
-        </Show>
+        <WiredFooter form={form} canChange={canChange()} onSave={save} onClose={wired.close} />
       </div>
     </Panel>
   );
 };
+
+export const WiredPanel = (props: WiredPanelProps) => (
+  <WiredTextProvider load={props.controls.wired.loadTexts}>
+    <WiredEditor {...props} />
+  </WiredTextProvider>
+);

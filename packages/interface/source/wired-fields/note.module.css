@@ -1,0 +1,10 @@
+@layer components {
+  .note {
+    margin: 0;
+    padding: 0.125rem var(--text-gutter);
+    color: var(--color-soft);
+    line-height: var(--text-line);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+}

@@ -40,7 +40,11 @@ export const createWiredToolControls = (
   const wiredChests = createWiredChestControls(sources);
   askBeforeRemovingVariables(sources);
   return {
-    wired: createWiredControls(session.panelCommands.wired, world),
+    wired: createWiredControls(session.panelCommands.wired, {
+      ...world,
+      loadTexts,
+      followLink: stage.links.follow,
+    }),
     wiredChests,
     wiredRoom: createWiredRoomControls(world.wiredRoom, session, settings.assetUrl),
     wiredMenu: {

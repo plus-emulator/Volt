@@ -1,0 +1,13 @@
+@layer components {
+  .limit {
+    inline-size: 2.5rem;
+
+    & input {
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+@layer components {
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    column-gap: 0.3125rem;
+    min-inline-size: 0;
+  }
+
+  .cell {
+    min-inline-size: 0;
+    min-block-size: max(var(--row-height), var(--size-touch));
+    padding-block-end: 0.25rem;
+
+    &:last-child {
+      min-block-size: var(--size-touch);
+      padding-block-end: 0;
+    }
+
+    &[data-whole-row] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+  }
+
+  .option {
+    display: flex;
+    align-items: start;
+    gap: 0.1875rem;
+    min-inline-size: var(--size-touch);
+    min-block-size: var(--size-touch);
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      align-items: center;
+    }
+  }
+
+  .colors {
+    --choice-size: 1.125rem;
+    --choice-gap: 0.1875rem;
+    --size-control: var(--size-touch);
+    --color-panel-header: var(--color-text-on-field);
+  }
+
+  .named {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3125rem;
+  }
+
+  .mark {
+    flex: none;
+    margin: var(--check-drop) var(--check-room) 0 0;
+    content: var(--icon-unchecked);
+    image-rendering: pixelated;
+
+    &:checked {
+      content: var(--icon-checked);
+    }
+
+    &[type="radio"] {
+      margin-block: var(--radio-drop);
+      margin-inline-end: var(--radio-room);
+      content: var(--icon-unchosen);
+
+      &:checked {
+        content: var(--icon-chosen);
+      }
+    }
+  }
+
+  .title {
+    padding: 0.125rem 0 0.125rem var(--text-gutter);
+    line-height: var(--text-line);
+
+    .mark[type="checkbox"] + & {
+      padding-block-start: calc(0.125rem + var(--check-title-drop));
+    }
+  }
+
+  .beside,
+  .below {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  .beside {
+    flex: 1;
+  }
+
+  .below {
+    display: grid;
+    align-items: stretch;
+    margin-block-start: 0.1875rem;
+    padding-inline-start: 1.5625rem;
+  }
+}

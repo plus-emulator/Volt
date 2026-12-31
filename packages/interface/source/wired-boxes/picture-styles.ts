@@ -1,13 +1,6 @@
-import type { LinkedChoice, Options } from '../wired-fields/plain-fields.tsx';
-
-interface PictureStyle {
-  readonly title: string;
-  readonly colors: readonly number[];
-  readonly sizes: readonly number[];
-  readonly shapes: readonly number[];
-  readonly usualColor: number;
-  readonly usualSize: number;
-}
+import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
+import type { FieldOption } from '../wired-fields/option-rows.tsx';
+import { type LinkedChoice, titled } from '../wired-fields/plain-fields.tsx';
 
 const ONLY_ONE = -1;
 const RED_TO_GREEN = 1000;
@@ -18,59 +11,30 @@ const RED = 5;
 const MEDIUM = 2;
 const EXTRA_LARGE = 4;
 
-const COLOR_TITLES = [
-  'Green',
-  'Lime',
-  'Yellow',
-  'Orange',
-  'Red',
-  'Cyan',
-  'Blue',
-  'Purple',
-  'Pink',
-  'Brown',
-  'Beige',
-  'Teal',
-  'Indigo',
-  'Magenta',
-  'Light blue',
-  'Fire orange',
-  'Dark green',
-  'Dark blue',
-  'White',
-];
-const METAL_TITLES = ['Bronze', 'Silver', 'Gold', 'Diamond', 'Emerald'];
+const PLAIN_COLORS = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 100, 101, 102, 103, 104,
+] as const;
+const TEAM_COLORS = [...PLAIN_COLORS, TEAM_COLOR] as const;
+const ALL_SIZES = [0, 1, 2, 3, 4] as const;
+const BOSS_SIZES = [3, 4, 100] as const;
 
-const TITLES_OF_COLORS: ReadonlyMap<number, string> = new Map([
-  ...COLOR_TITLES.map((title, position): [number, string] => [position + 1, title]),
-  ...METAL_TITLES.map((title, position): [number, string] => [position + 100, title]),
-  [RED_TO_GREEN, 'From red to green'],
-  [LEVEL_COLOR, 'Changes with the level'],
-  [TEAM_COLOR, 'Colour of the team'],
-]);
+type PictureColor = (typeof TEAM_COLORS)[number] | typeof ONLY_ONE | typeof RED_TO_GREEN | typeof LEVEL_COLOR;
+type PictureSize = (typeof ALL_SIZES)[number] | typeof ONLY_ONE | 100;
+type PictureShape = 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12 | 13 | 20 | 21 | 100 | 200 | 201;
 
-const TITLES_OF_SIZES: ReadonlyMap<number, string> = new Map([
-  [0, 'Extra small'],
-  [1, 'Small'],
-  [2, 'Medium'],
-  [3, 'Large'],
-  [4, 'Extra large'],
-  [100, 'Huge'],
-]);
+interface PictureLook {
+  readonly colors: readonly PictureColor[];
+  readonly sizes: readonly PictureSize[];
+  readonly shapes: readonly PictureShape[];
+  readonly usualColor: PictureColor;
+  readonly usualSize: PictureSize;
+}
 
-const TITLES_OF_SHAPES: ReadonlyMap<number, string> = new Map([
-  [2, 'Blocks'],
-  [3, 'Stripes'],
-  [4, 'Arrows'],
-]);
+export interface PictureStyle extends PictureLook {
+  readonly title: FieldText;
+}
 
-const PLAIN_COLORS = [...TITLES_OF_COLORS.keys()].filter((color) => color < RED_TO_GREEN);
-const TEAM_COLORS = [...PLAIN_COLORS, TEAM_COLOR];
-const ALL_SIZES = [0, 1, 2, 3, 4];
-const BOSS_SIZES = [3, 4, 100];
-
-const bar = (title: string, shape: number): PictureStyle => ({
-  title,
+const bar = (shape: PictureShape): PictureLook => ({
   colors: TEAM_COLORS,
   sizes: ALL_SIZES,
   shapes: [shape],
@@ -82,85 +46,75 @@ const LEVEL_STYLE = {
   colors: [...PLAIN_COLORS, LEVEL_COLOR, TEAM_COLOR],
   usualColor: LEVEL_COLOR,
   usualSize: MEDIUM,
-};
+} as const;
 
-const BOSS_STYLE = { sizes: BOSS_SIZES, shapes: [100], usualColor: RED, usualSize: EXTRA_LARGE };
+const BOSS_STYLE = { sizes: BOSS_SIZES, shapes: [100], usualColor: RED, usualSize: EXTRA_LARGE } as const;
 
-const NUMBER_STYLE = { sizes: [ONLY_ONE], usualColor: GREEN, usualSize: ONLY_ONE };
+const NUMBER_STYLE = { sizes: [ONLY_ONE], usualColor: GREEN, usualSize: ONLY_ONE } as const;
 
-const STATUS_TITLES = [
-  'Energy',
-  'Shield',
-  'Magic',
-  'Food',
-  'Stamina',
-  'Poison',
-  'Mana',
-  'Health',
-  'Gold',
-  'Gems',
-  'Honour',
-  'Reputation',
-  'Cooldown',
-  'Time left',
-  'Burning',
-  'Freezing',
-  'Battery',
-  'Repairing',
-  'Stealth',
-  'Upgrading',
-  'Star power',
-  'Water',
-  'Christmas tree',
-  'Snowball',
-];
+const STATUS_STYLES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] as const;
+type StatusStyle = (typeof STATUS_STYLES)[number];
+const BATTERY = 16;
+const PROGRESS_SHAPES = [0, 2, 3, 4, 1] as const;
 
-export const PICTURE_STYLES: Readonly<Record<string, readonly PictureStyle[]>> = {
-  health: [
-    { title: 'Bar', colors: [RED_TO_GREEN], sizes: [1, 2, 3], shapes: [10], usualColor: RED_TO_GREEN, usualSize: 2 },
-    { title: 'Several hearts', colors: TEAM_COLORS, sizes: [2, 3], shapes: [12], usualColor: RED, usualSize: 2 },
-    {
-      title: 'Thermometer',
-      colors: [ONLY_ONE],
-      sizes: ALL_SIZES,
-      shapes: [13],
-      usualColor: ONLY_ONE,
-      usualSize: MEDIUM,
-    },
-    {
-      title: 'One heart',
-      colors: TEAM_COLORS,
-      sizes: [ONLY_ONE],
-      shapes: [11],
-      usualColor: RED,
-      usualSize: ONLY_ONE,
-    },
-  ],
-  progress: [bar('Plain', 0), bar('Blocks', 2), bar('Stripes', 3), bar('Arrows', 4), bar('Thin', 1)],
-  level: [
-    { ...LEVEL_STYLE, title: 'Level and bar', sizes: [1, 2, 3], shapes: [20] },
-    { ...LEVEL_STYLE, title: 'Level, bar and numbers', sizes: [1, 2, 3, 4], shapes: [21] },
-  ],
-  status: STATUS_TITLES.map((title) => {
-    const color = title === 'Battery' ? RED_TO_GREEN : ONLY_ONE;
-    return { title, colors: [color], sizes: ALL_SIZES, shapes: [2, 3, 4], usualColor: color, usualSize: MEDIUM };
-  }),
-  boss: [
-    { ...BOSS_STYLE, title: 'Bar with skulls', colors: [RED] },
-    { ...BOSS_STYLE, title: 'Bar', colors: [...PLAIN_COLORS, RED_TO_GREEN, TEAM_COLOR] },
-    { ...BOSS_STYLE, title: 'Snowman', colors: [ONLY_ONE], usualColor: ONLY_ONE },
-  ],
-  number: [
-    { ...NUMBER_STYLE, title: 'Freeze', colors: [5, 1, 7, 3, 19, TEAM_COLOR], shapes: [201] },
-    { ...NUMBER_STYLE, title: 'Shalimar', colors: TEAM_COLORS, shapes: [200] },
-    { ...NUMBER_STYLE, title: 'Blocks', colors: TEAM_COLORS, shapes: [200] },
-  ],
+const nameStyles = (styles: readonly PictureLook[], names: readonly FieldOption[]): readonly PictureStyle[] =>
+  styles.map((style, position) => ({ ...style, title: names[position]?.title ?? ownWords('') }));
+
+const statusStyle = (style: StatusStyle, color: PictureColor = ONLY_ONE): PictureStyle => ({
+  title: `wiredfurni.params.variablefx.style.status_bar.${style}`,
+  colors: [color],
+  sizes: ALL_SIZES,
+  shapes: [2, 3, 4],
+  usualColor: color,
+  usualSize: MEDIUM,
+});
+
+export type PictureKind = 'health' | 'progress' | 'level' | 'status' | 'boss' | 'number';
+
+export const PICTURE_STYLES: Readonly<Record<PictureKind, readonly PictureStyle[]>> = {
+  health: nameStyles(
+    [
+      { colors: [RED_TO_GREEN], sizes: [1, 2, 3], shapes: [10], usualColor: RED_TO_GREEN, usualSize: 2 },
+      { colors: TEAM_COLORS, sizes: [2, 3], shapes: [12], usualColor: RED, usualSize: 2 },
+      { colors: [ONLY_ONE], sizes: ALL_SIZES, shapes: [13], usualColor: ONLY_ONE, usualSize: MEDIUM },
+      { colors: TEAM_COLORS, sizes: [ONLY_ONE], shapes: [11], usualColor: RED, usualSize: ONLY_ONE },
+    ],
+    titled([0, 1, 2, 3], (style) => `wiredfurni.params.variablefx.style.health_points.${style}`),
+  ),
+  progress: nameStyles(
+    PROGRESS_SHAPES.map(bar),
+    titled([0, 1, 2, 3, 4], (style) => `wiredfurni.params.variablefx.style.progress_bar.${style}`),
+  ),
+  level: nameStyles(
+    [
+      { ...LEVEL_STYLE, sizes: [1, 2, 3], shapes: [20] },
+      { ...LEVEL_STYLE, sizes: [1, 2, 3, 4], shapes: [21] },
+    ],
+    titled([0, 1], (style) => `wiredfurni.params.variablefx.style.levelling_progress.${style}`),
+  ),
+  status: STATUS_STYLES.map((style) => statusStyle(style, style === BATTERY ? RED_TO_GREEN : ONLY_ONE)),
+  boss: nameStyles(
+    [
+      { ...BOSS_STYLE, colors: [RED] },
+      { ...BOSS_STYLE, colors: [...PLAIN_COLORS, RED_TO_GREEN, TEAM_COLOR] },
+      { ...BOSS_STYLE, colors: [ONLY_ONE], usualColor: ONLY_ONE },
+    ],
+    titled([0, 1, 2], (style) => `wiredfurni.params.variablefx.style.boss_bar.${style}`),
+  ),
+  number: nameStyles(
+    [
+      { ...NUMBER_STYLE, colors: [5, 1, 7, 3, 19, TEAM_COLOR], shapes: [201] },
+      { ...NUMBER_STYLE, colors: TEAM_COLORS, shapes: [200] },
+      { ...NUMBER_STYLE, colors: TEAM_COLORS, shapes: [200] },
+    ],
+    titled([0, 1, 2], (style) => `wiredfurni.params.variablefx.style.number_display.${style}`),
+  ),
 };
 
 export const STYLE = 6;
-export const COLOR = 7;
-export const SIZE = 8;
-export const SHAPE = 9;
+const COLOR = 7;
+const SIZE = 8;
+const SHAPE = 9;
 
 export const listStyles = (styles: readonly PictureStyle[]): readonly LinkedChoice[] =>
   styles.map(({ shapes, title, usualColor, usualSize }, value) => ({
@@ -173,12 +127,37 @@ export const listStyles = (styles: readonly PictureStyle[]): readonly LinkedChoi
         .with(SHAPE, shapes[0] ?? ONLY_ONE),
   }));
 
-const name = (values: readonly number[], titles: ReadonlyMap<number, string>): Options<number> =>
-  values.map((value) => ({ value, title: titles.get(value) ?? 'The only one' }));
+const nameColors = (style: PictureStyle | undefined): readonly FieldOption[] =>
+  titled(style?.colors ?? [], (color) => `wiredfurni.params.variablefx.color.${color}`);
+const nameSizes = (style: PictureStyle | undefined): readonly FieldOption[] =>
+  titled(style?.sizes ?? [], (size) => `wiredfurni.params.variablefx.width.${size}`);
+const nameShapes = (style: PictureStyle | undefined): readonly FieldOption[] =>
+  titled(style?.shapes ?? [], (shape) => `wiredfurni.params.variablefx.renderer.${shape}`);
 
-export const nameColors = (style: PictureStyle | undefined): Options<number> =>
-  name(style?.colors ?? [], TITLES_OF_COLORS);
-export const nameSizes = (style: PictureStyle | undefined): Options<number> =>
-  name(style?.sizes ?? [], TITLES_OF_SIZES);
-export const nameShapes = (style: PictureStyle | undefined): Options<number> =>
-  name(style?.shapes ?? [], TITLES_OF_SHAPES);
+export interface PicturePart {
+  readonly title: FieldText;
+  readonly at: number;
+  readonly list: typeof nameColors;
+  readonly findUsual: (style: PictureStyle | undefined) => number | undefined;
+}
+
+export const PICTURE_PARTS: readonly PicturePart[] = [
+  {
+    title: 'wiredfurni.params.variablefx.visualization.color',
+    at: COLOR,
+    list: nameColors,
+    findUsual: (style) => style?.usualColor,
+  },
+  {
+    title: 'wiredfurni.params.variablefx.visualization.width',
+    at: SIZE,
+    list: nameSizes,
+    findUsual: (style) => style?.usualSize,
+  },
+  {
+    title: 'wiredfurni.params.variablefx.visualization.renderer',
+    at: SHAPE,
+    list: nameShapes,
+    findUsual: (style) => style?.shapes[0],
+  },
+];

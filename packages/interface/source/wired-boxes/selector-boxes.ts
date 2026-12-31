@@ -1,62 +1,77 @@
+import { ownWords } from '../wired-fields/field-text.ts';
 import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import { area } from '../wired-fields/area-field.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { check, choice, listOptions, number } from '../wired-fields/plain-fields.tsx';
-import { furniture, holder } from '../wired-fields/source-fields.tsx';
-import { names, text } from '../wired-fields/text-fields.tsx';
+import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
+import { check, checks, menu, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { randomAmount } from '../wired-fields/random-amount.tsx';
+import { row, section } from '../wired-fields/section.tsx';
+import { names } from '../wired-fields/text-fields.tsx';
 import { nearbyTiles } from '../wired-fields/tile-field.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
-import { matchVariable } from './selector-fields.ts';
-import { ALL_COMPARISONS, AVATAR_KINDS, CARRIED_ITEMS, TEAMS } from './shared-choices.ts';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import { MATCHED_VALUE, matchedValue } from './matched-value.ts';
+import { groupChoice } from './player-fields.ts';
+import { ANY_TEAM, AVATAR_KINDS, CARRIED_ITEMS, compare, TARGET_HOLDERS } from './shared-choices.ts';
+import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const neighbourhood = [
-  holder('Around', { at: 0, furniture: 0, player: 0, holders: [FURNITURE_HOLDER, PLAYER_HOLDER] }),
-  nearbyTiles(3),
-  number(1, 'Shift towards ↘', { least: -64, most: 64 }),
-  number(2, 'Shift towards ↙', { least: -64, most: 64 }),
-];
+const SHIFT = { least: -64, most: 64 };
+const LONGEST_NAMES = 1000;
+
+const neighbourhood = describeWith(
+  {
+    sources: [
+      {
+        title: 'wiredfurni.params.sources.merged.title.neighborhood',
+        holderAt: 0,
+        furniture: 0,
+        player: 0,
+        holders: TARGET_HOLDERS,
+      },
+    ],
+    hasOpenSources: true,
+    hasPicksInSources: true,
+  },
+  section('wiredfurni.params.neighborhood_selection', [
+    nearbyTiles(3),
+    row(namedNumber(1, ownWords('x:'), SHIFT), namedNumber(2, ownWords('y:'), SHIFT)),
+  ]),
+);
+
+const matching = (holder: number) =>
+  describeWith({ sources: [MATCHED_VALUE], hasPicksInSources: true }, variable({ slot: 0, holder }), ...matchedValue);
 
 export const SELECTOR_BOXES: WiredDescriptions = {
-  0: describe('Furniture of a kind', furniture(0, 'Like which furniture'), check(0, 'Its state must be the same too')),
-  1: { ...describe('Furniture you choose'), hasPicks: () => true },
-  2: describe('Avatars of a kind', choice(0, 'Kind', AVATAR_KINDS)),
-  3: describe('Avatars in a team', choice(0, 'Team', [{ value: 0, title: 'Any team' }, ...TEAMS])),
+  0: describe(checks('wiredfurni.params.select_options', [check(0, 'wiredfurni.params.state_match')])),
+  1: describeWith({ hasPicks: () => true }),
+  2: describe(radios('wiredfurni.params.usertype', 0, AVATAR_KINDS)),
+  3: describe(section('wiredfurni.params.team', [radioRows(0, ANY_TEAM, 2)])),
   4: describe(
-    'Furniture on furniture',
-    choice(0, 'Select', listOptions(['What stands on it', 'What it stands on', 'What is as high', 'Everything there'])),
-    furniture(),
+    radios(
+      'wiredfurni.params.selection_type',
+      0,
+      titled([0, 1, 2, 3], (value) => `wiredfurni.params.onfurni.${value}`),
+    ),
   ),
-  5: describe('Furniture from the signal'),
-  6: describe('Furniture nearby', ...neighbourhood),
-  7: describe('Furniture in an area', area),
-  8: describe('Avatars on furniture', furniture()),
-  9: describe('Avatars that do something', avatarAction),
-  10: describe('Avatars from the signal'),
-  11: describe('Avatars by name', names('Names, one on each line', 1000)),
-  12: describe('Avatars nearby', ...neighbourhood),
-  13: describe('Avatars in an area', area),
-  14: describe('Avatars that carry an item', choice(0, 'Item', CARRIED_ITEMS)),
-  15: describe('Avatars in a group', text('Number of the group, empty for the group of this room', { longest: 10 })),
-  16: describe(
-    'Furniture at a height',
-    choice(1, 'The height is', ALL_COMPARISONS),
-    number(0, 'Height', { least: 0, most: 8000, scale: 0.01 }),
-  ),
-  17: describe(
-    'Furniture with a variable',
-    variable('Variable', { slot: 0, holder: FURNITURE_HOLDER }),
-    ...matchVariable(FURNITURE_HOLDER),
-  ),
-  18: describe(
-    'Avatars with a variable',
-    variable('Variable', { slot: 0, holder: PLAYER_HOLDER }),
-    ...matchVariable(PLAYER_HOLDER),
-  ),
+  5: describe(),
+  6: neighbourhood,
+  7: describe(area),
+  8: describe(),
+  9: describe(...avatarAction),
+  10: describe(),
+  11: describe(names('wiredfurni.params.enter_names', LONGEST_NAMES)),
+  12: neighbourhood,
+  13: describe(area),
+  14: describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS)),
+  15: describe(groupChoice),
+  16: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, { least: 0, most: 8000, scale: 0.01 })),
+  17: matching(FURNITURE_HOLDER),
+  18: matching(PLAYER_HOLDER),
   19: describe(
-    'What other stacks select',
-    furniture(0, 'Which stacks'),
-    choice(0, 'Keep', listOptions(['What any stack selects', 'What every stack selects'])),
-    number(1, 'Number of random stacks, 0 for all', { least: 0, most: 20 }),
+    radios(
+      'wiredfurni.params.remote_selection.type',
+      0,
+      titled([0, 1], (value) => `wiredfurni.params.remote_selection.type.${value}`),
+    ),
+    randomAmount(1),
   ),
 };

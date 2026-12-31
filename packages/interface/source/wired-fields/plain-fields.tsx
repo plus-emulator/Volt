@@ -1,127 +1,235 @@
-import { For, Show } from 'solid-js';
-import { CheckField } from '../check-field/check-field.tsx';
-import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
+import { For } from 'solid-js';
+import { type FieldText, ownWords } from './field-text.ts';
+import { ColorChoice, type ColorChoiceProps, type ColorOption } from '../color-choice/color-choice.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
-import { SliderField } from '../slider-field/slider-field.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { WiredSelect } from '../wired-select/wired-select.tsx';
 import { writeColorCode } from '../write-color.ts';
-import { ChoiceField } from './choice-field.tsx';
-import styles from './wired-fields.module.css';
+import { type FieldOption, OptionRow, RadioRows } from './option-rows.tsx';
+import optionStyles from './option-rows.module.css';
+import { type Fold, section } from './section.tsx';
 
-export type Options<Value> = readonly SelectOption<Value>[];
+export type FormOptions<Value> = readonly FieldOption<Value>[] | ((form: WiredForm) => readonly FieldOption<Value>[]);
 
-export type FormOptions<Value> = Options<Value> | ((form: WiredForm) => Options<Value>);
+export const titled = <const Value extends number>(
+  values: readonly Value[],
+  name: (value: Value) => FieldText,
+): readonly FieldOption[] => values.map((value) => ({ value, title: name(value) }));
 
-interface NumberRange {
-  readonly least: number;
-  readonly most: number;
-  readonly scale?: number;
-}
+export const listOptions = (titles: readonly string[], first = 0): readonly FieldOption[] =>
+  titles.map((title, position) => ({ value: first + position, title: ownWords(title) }));
 
-const MOST_SLIDER_STEPS = 120;
-
-export const listOptions = (titles: readonly string[], first = 0): Options<number> =>
-  titles.map((title, position) => ({ value: first + position, title }));
-
-export const readOptions = <Value,>(options: FormOptions<Value>, form: WiredForm): Options<Value> =>
+const readOptions = <Value,>(options: FormOptions<Value>, form: WiredForm): readonly FieldOption<Value>[] =>
   typeof options === 'function' ? options(form) : options;
 
-export const check =
-  (at: number, title: string): WiredField =>
-  (props) => (
-    <CheckField
-      title={title}
-      isChecked={props.form.readNumber(at) === 1}
-      onChange={(isChecked) => props.form.writeNumber(at, isChecked ? 1 : 0)}
-    />
+export const nameOptions = <Value,>(form: WiredForm, options: FormOptions<Value>): readonly SelectOption<Value>[] =>
+  readOptions(options, form).map(({ title, value }) => ({ value, title: form.text(title) }));
+
+interface CheckParts extends Pick<FieldOption, 'beside' | 'below'> {
+  readonly isChosen?: (value: number) => boolean;
+}
+
+const isOne = (value: number): boolean => value === 1;
+
+export const check = (at: number, title: FieldText, { isChosen = isOne, ...parts }: CheckParts = {}): WiredField => {
+  const option = { ...parts, title };
+  return (props) => (
+    <div class={optionStyles['cell']}>
+      <OptionRow
+        form={props.form}
+        type="checkbox"
+        option={option}
+        isChosen={isChosen(props.form.readNumber(at))}
+        onChange={(isChecked) => props.form.writeNumber(at, isChecked ? 1 : 0)}
+      />
+    </div>
+  );
+};
+
+export const checks = (title: FieldText, fields: readonly WiredField[], fold?: Fold): WiredField =>
+  section(
+    title,
+    [
+      (props) => (
+        <div>
+          {fields.map((Field) => (
+            <Field form={props.form} />
+          ))}
+        </div>
+      ),
+    ],
+    fold,
   );
 
-export const choice =
-  (at: number, title: string, options: FormOptions<number>): WiredField =>
+const EVERY_BIT = -1;
+
+export const bitRows = (at: number, options: readonly FieldOption[], columns = 1): WiredField => {
+  const offered = options.reduce((mask, { value }) => mask | (1 << value), 0);
+  const readBits = (form: WiredForm): number => {
+    const bits = form.readNumber(at);
+    return bits === EVERY_BIT ? offered : bits;
+  };
+  return (props) => (
+    <div class={optionStyles['rows']} style={{ '--columns': columns }}>
+      <For each={options}>
+        {(option) => (
+          <div class={optionStyles['cell']}>
+            <OptionRow
+              form={props.form}
+              type="checkbox"
+              option={option}
+              isChosen={((readBits(props.form) >> option.value) & 1) === 1}
+              onChange={() => props.form.writeNumber(at, readBits(props.form) ^ (1 << option.value))}
+            />
+          </div>
+        )}
+      </For>
+    </div>
+  );
+};
+
+export const radioRows =
+  (at: number, options: FormOptions<number>, columns?: number): WiredField =>
   (props) => (
-    <ChoiceField
-      title={title}
+    <RadioRows
+      form={props.form}
       options={readOptions(options, props.form)}
+      columns={columns}
       value={props.form.readNumber(at)}
       onChange={(value) => props.form.writeNumber(at, value)}
     />
   );
 
-export const number = (at: number, title: string, { least, most, scale = 1 }: NumberRange): WiredField => {
-  const Field = most - least > MOST_SLIDER_STEPS ? NumberField : SliderField;
-  return (props) => (
-    <Field
-      title={title}
-      least={least * scale}
-      most={most * scale}
-      step={scale}
-      exactStep={scale}
-      value={Number((props.form.readNumber(at) * scale).toFixed(2))}
-      onChange={(value) => props.form.writeNumber(at, Math.round(value / scale))}
-    />
-  );
-};
+interface BoundChoice {
+  readonly read: (form: WiredForm) => number;
+  readonly write: (form: WiredForm, value: number) => void;
+}
 
-export interface LinkedChoice extends SelectOption<number> {
+export const radiosOf = (title: FieldText, options: readonly FieldOption[], { read, write }: BoundChoice): WiredField =>
+  section(title, [
+    (props) => (
+      <RadioRows
+        form={props.form}
+        options={options}
+        value={read(props.form)}
+        onChange={(value) => write(props.form, value)}
+      />
+    ),
+  ]);
+
+export const radios = (title: FieldText, at: number, options: FormOptions<number>): WiredField =>
+  section(title, [radioRows(at, options)]);
+
+export interface LinkedChoice extends FieldOption {
   readonly follow: (numbers: readonly number[]) => readonly number[];
 }
 
-export const linkedChoice =
-  (at: number, title: string, choices: readonly LinkedChoice[]): WiredField =>
-  (props) => {
-    const choose = (value: number): void => {
-      const numbers = props.form.settings().numbers.with(at, value);
-      props.form.change({ numbers: choices.find((option) => option.value === value)?.follow(numbers) ?? numbers });
-    };
-    return <ChoiceField title={title} options={choices} value={props.form.readNumber(at)} onChange={choose} />;
+const followChoice =
+  (form: WiredForm, at: number, choices: readonly LinkedChoice[]) =>
+  (value: number): void => {
+    const numbers = form.settings().numbers.with(at, value);
+    form.change({ numbers: choices.find((option) => option.value === value)?.follow(numbers) ?? numbers });
   };
 
-export const bits = (at: number, title: string, options: Options<number>): WiredField => {
-  const offered = options.reduce((mask, { value }) => mask | (1 << value), 0);
-  return (props) => (
-    <fieldset class={styles['checks']}>
-      <legend class={styles['title']}>{title}</legend>
-      <For each={options}>
-        {(option) => (
-          <CheckField
-            title={option.title}
-            isChecked={((props.form.readNumber(at) >> option.value) & 1) === 1}
-            onChange={() => props.form.writeNumber(at, (props.form.readNumber(at) & offered) ^ (1 << option.value))}
-          />
-        )}
-      </For>
-    </fieldset>
+export const linkedSelect =
+  (at: number, title: FieldText, choices: readonly LinkedChoice[]): WiredField =>
+  (props) => (
+    <WiredSelect
+      title={props.form.text(title)}
+      options={nameOptions(props.form, choices)}
+      value={props.form.readNumber(at)}
+      onChange={followChoice(props.form, at, choices)}
+    />
   );
-};
+
+export const named =
+  (title: FieldText, Field: WiredField): WiredField =>
+  (props) => (
+    <div class={optionStyles['named']}>
+      <span>{props.form.text(title)}</span>
+      <Field form={props.form} />
+    </div>
+  );
+
+export const selectOf =
+  (title: FieldText, options: FormOptions<number>, { read, write }: BoundChoice): WiredField =>
+  (props) => (
+    <WiredSelect
+      title={props.form.text(title)}
+      options={nameOptions(props.form, options)}
+      value={read(props.form)}
+      onChange={(value) => write(props.form, value)}
+    />
+  );
+
+export const select = (at: number, title: FieldText, options: FormOptions<number>): WiredField =>
+  selectOf(title, options, {
+    read: (form) => form.readNumber(at),
+    write: (form, value) => form.writeNumber(at, value),
+  });
+
+export const fixedSelect =
+  (title: FieldText, options: FormOptions<number>): WiredField =>
+  (props) => (
+    <WiredSelect
+      isDisabled
+      title={props.form.text(title)}
+      options={nameOptions(props.form, options)}
+      value={0}
+      onChange={() => undefined}
+    />
+  );
+
+export const menuOf = (title: FieldText, options: FormOptions<number>, choice: BoundChoice): WiredField =>
+  section(title, [selectOf(title, options, choice)]);
+
+export const menu = (title: FieldText, at: number, options: FormOptions<number>): WiredField =>
+  section(title, [select(at, title, options)]);
+
+export const linkedRows =
+  (at: number, choices: readonly LinkedChoice[]): WiredField =>
+  (props) => (
+    <RadioRows
+      form={props.form}
+      options={choices}
+      value={props.form.readNumber(at)}
+      onChange={followChoice(props.form, at, choices)}
+    />
+  );
+
+export const linkedRadios = (title: FieldText, at: number, choices: readonly LinkedChoice[]): WiredField =>
+  section(title, [linkedRows(at, choices)]);
+
+export const linkedMenu = (title: FieldText, at: number, choices: readonly LinkedChoice[]): WiredField =>
+  section(title, [linkedSelect(at, title, choices)]);
+
+const Swatches = (props: ColorChoiceProps) => (
+  <div class={optionStyles['colors']}>
+    <ColorChoice {...props} />
+  </div>
+);
 
 export const color =
   (at: number, options: readonly ColorOption[]): WiredField =>
   (props) => (
-    <ColorChoice
+    <Swatches
       options={options}
       chosenCode={writeColorCode(props.form.readNumber(at))}
       onChoose={(hexCode) => props.form.writeNumber(at, Number.parseInt(hexCode, 16))}
     />
   );
 
-export const note =
-  (text: string): WiredField =>
-  () => <p class={styles['note']}>{text}</p>;
-
-export const group =
-  (title: string, fields: readonly WiredField[]): WiredField =>
+export const indexedColor =
+  (at: number, options: readonly ColorOption[]): WiredField =>
   (props) => (
-    <section class={styles['group']}>
-      <h3 class={styles['title']}>{title}</h3>
-      <For each={fields}>{(Field) => <Field form={props.form} />}</For>
-    </section>
-  );
-
-export const when =
-  (at: number, values: readonly number[], fields: readonly WiredField[]): WiredField =>
-  (props) => (
-    <Show when={values.includes(props.form.readNumber(at))}>
-      <For each={fields}>{(Field) => <Field form={props.form} />}</For>
-    </Show>
+    <Swatches
+      options={options}
+      chosenCode={options[props.form.readNumber(at)]?.hexCode ?? ''}
+      onChoose={(chosen) =>
+        props.form.writeNumber(
+          at,
+          options.findIndex(({ hexCode }) => hexCode === chosen),
+        )
+      }
+    />
   );

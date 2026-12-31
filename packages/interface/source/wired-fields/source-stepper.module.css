@@ -1,0 +1,15 @@
+@layer components {
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 1.625rem;
+  }
+
+  .source {
+    flex: 1;
+    min-inline-size: 0;
+    line-height: 1rem;
+    text-align: center;
+  }
+}

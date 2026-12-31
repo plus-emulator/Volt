@@ -1,12 +1,20 @@
 import { createEffect, createSignal } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
-import { group, number } from './plain-fields.tsx';
+import { note } from './note.tsx';
+import { row, section } from './section.tsx';
 
-const AREA_EDGE = 64;
+const NO_AREA = [0, 0, 0, 0];
 
 const chooseArea: WiredField = (props) => {
   const [isChoosing, setIsChoosing] = createSignal(false);
+  createEffect(
+    () => props.form.settings().numbers,
+    ([x = 0, y = 0, width = 0, length = 0]) => {
+      props.form.picking.showArea(width > 0 && length > 0 ? { x, y, width, length } : undefined);
+      return () => props.form.picking.showArea(undefined);
+    },
+  );
   createEffect(isChoosing, (isActive) => {
     if (!isActive) return undefined;
     return props.form.picking.pickArea(({ length, width, x, y }) => {
@@ -16,15 +24,18 @@ const chooseArea: WiredField = (props) => {
   });
   return (
     <PushButton isPressed={isChoosing()} onPress={() => setIsChoosing(!isChoosing())}>
-      {isChoosing() ? 'Drag over the floor' : 'Choose in the room'}
+      {props.form.text('wiredfurni.params.area_selection.select')}
     </PushButton>
   );
 };
 
-export const area: WiredField = group('Area', [
-  chooseArea,
-  number(0, 'First tile towards ↘', { least: 0, most: AREA_EDGE }),
-  number(1, 'First tile towards ↙', { least: 0, most: AREA_EDGE }),
-  number(2, 'Tiles towards ↘', { least: 0, most: AREA_EDGE }),
-  number(3, 'Tiles towards ↙', { least: 0, most: AREA_EDGE }),
+const clearArea: WiredField = (props) => (
+  <PushButton onPress={() => props.form.change({ numbers: NO_AREA })}>
+    {props.form.text('wiredfurni.params.area_selection.clear')}
+  </PushButton>
+);
+
+export const area: WiredField = section('wiredfurni.params.area_selection', [
+  note('wiredfurni.params.area_selection.info'),
+  row(chooseArea, clearArea),
 ]);

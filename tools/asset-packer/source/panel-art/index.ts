@@ -59,3 +59,4 @@ export { STAFF_ART } from './staff.ts';
 export { WIRED_CHEST_ART } from './wired-chests.ts';
 export { WIRED_TRADE_ART } from './wired-trade.ts';
 export { WIRED_ART } from './wired.ts';
+export { WIRED_BOX } from './wired-box.ts';

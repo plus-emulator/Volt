@@ -1,47 +1,47 @@
-import { check, choice, note, type Options } from '../wired-fields/plain-fields.tsx';
-import { STACK_HOLDER } from '../wired-fields/source-fields.tsx';
-import { text } from '../wired-fields/text-fields.tsx';
+import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
+import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
+import { usage } from '../wired-fields/note.tsx';
+import { check, checks, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { text, variableName } from '../wired-fields/text-fields.tsx';
 import { sharedVariable, variable } from '../wired-fields/variable-fields.tsx';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import type { WiredField } from '../wired-panel/wired-form.ts';
+import { EVERY_HOLDER, LONGEST_VARIABLE_NAME } from './shared-choices.ts';
+import { describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const WHILE_AWAKE = { value: 1, title: 'While the room is awake' };
-const ALWAYS = { value: 10, title: 'Always' };
-const SHARED = { value: 11, title: 'Always, for all your rooms' };
-const HOLDERS: Options<number> = [
-  { value: 0, title: 'Furniture' },
-  { value: 1, title: 'Avatars' },
-  { value: -10, title: 'The room' },
-  { value: STACK_HOLDER, title: 'One run of a stack' },
-];
+const LONGEST_QUEST = 500;
+const TASK_LIMITS = { longest: 100, part: 1, placeholder: ownWords('1234..') };
 
-const name = text('Name of the variable', { longest: 40 });
-const code = (title: string, longest: number) => text(title, { longest, part: 1 });
+const name = variableName('wiredfurni.params.variables.variable_name', { longest: LONGEST_VARIABLE_NAME });
+const code = (title: FieldText, longest: number) => text(title, { longest, part: 1 });
+const value = (at: number) =>
+  checks('wiredfurni.params.variables.settings', [check(at, 'wiredfurni.params.variables.settings.has_value')]);
+const kept = (at: number, choices: readonly (0 | 1 | 10 | 11)[]) =>
+  radios(
+    'wiredfurni.params.variables.availability',
+    at,
+    titled(choices, (choice) => `wiredfurni.params.variables.availability.${choice}`),
+  );
+
+const variableBox = (...fields: readonly WiredField[]) => describeWith({ link: 'variable' }, ...fields);
 
 export const VARIABLE_BOXES: WiredDescriptions = {
-  0: describe('Variable of furniture', name, choice(1, 'Kept', [WHILE_AWAKE, ALWAYS]), check(0, 'It has a value')),
-  1: describe(
-    'Variable of avatars',
+  0: variableBox(name, value(0), kept(1, [1, 10])),
+  1: variableBox(name, value(1), kept(0, [0, 10, 11])),
+  2: variableBox(name, kept(0, [1, 10, 11])),
+  3: variableBox(name, value(0)),
+  4: variableBox(
     name,
-    choice(0, 'Kept', [{ value: 0, title: 'While the avatar is in the room' }, ALWAYS, SHARED]),
-    check(1, 'It has a value'),
+    sharedVariable(0),
+    checks('wiredfurni.params.variables.settings', [check(0, 'wiredfurni.params.variables.settings.read_only')]),
   ),
-  2: describe('Variable of the room', name, choice(0, 'Kept', [WHILE_AWAKE, ALWAYS, SHARED])),
-  3: describe('Variable of one run', name, check(0, 'It has a value')),
-  4: describe(
-    'Variable from another room',
+  5: variableBox(name, code('wiredfurni.params.variables.quest_name', LONGEST_QUEST)),
+  6: variableBox(name, code('wiredfurni.params.variables.quest_chain_name', LONGEST_QUEST)),
+  7: variableBox(name, variable({ slot: 0 })),
+  8: variableBox(name, text('wiredfurni.params.variables.daily_task_name', TASK_LIMITS)),
+  9: describeWith(
+    { link: 'variable', holder: { holderAt: 0, holders: EVERY_HOLDER } },
+    usage('wiredfurni.params.variables.pointer.usage_info'),
     name,
-    sharedVariable(0, 'Shared variable'),
-    check(0, 'It can only be read here'),
-  ),
-  5: describe('Progress of a quest', name, code('Quest', 559)),
-  6: describe('Progress of a quest chain', name, code('Quest chain', 559)),
-  7: describe('Other name for a variable', name, variable('Variable', { slot: 0 })),
-  8: describe('Progress of a daily task', name, text('Task', { longest: 100, part: 1, readHint: () => '1234..' })),
-  9: describe(
-    'Pointer to a variable',
-    name,
-    choice(0, 'Points to a variable of', HOLDERS),
-    variable('Variable that holds the pointer', { slot: 0, holder: STACK_HOLDER }),
-    note('The pointer stands for the variable whose number the other variable holds.'),
+    variable({ slot: 0, holder: STACK_HOLDER }, 'wiredfurni.params.variables.pointer.accessor'),
   ),
 };

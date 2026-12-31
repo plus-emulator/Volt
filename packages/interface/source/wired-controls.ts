@@ -2,6 +2,8 @@ import type { Wired, WiredBox, WiredSettings } from '@volt/world';
 
 export interface WiredControls {
   readonly wired: Wired;
+  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly openMenu: (place: string) => void;
   readonly save: (box: WiredBox, settings: WiredSettings) => void;
   readonly refreshVariables: (hash: number) => void;
   readonly applySnapshot: (furnitureId: number) => void;

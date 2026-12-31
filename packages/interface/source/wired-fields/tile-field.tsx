@@ -1,6 +1,7 @@
-import { For, onSettled } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
-import styles from './wired-fields.module.css';
+import styles from './tile-field.module.css';
 
 interface NearbyTile {
   readonly x: number;
@@ -9,6 +10,7 @@ interface NearbyTile {
 }
 
 const RADIUS = 10;
+const SMALL_RADIUS = 5;
 const TILE_COUNT = (2 * RADIUS + 1) ** 2;
 const BITS_PER_WORD = 32;
 
@@ -29,6 +31,9 @@ const listSpiral = (): readonly NearbyTile[] => {
 
 const TILES = listSpiral().toSorted((first, second) => first.y - second.y || first.x - second.x);
 
+const listTiles = (radius: number): readonly NearbyTile[] =>
+  TILES.filter(({ x, y }) => Math.max(Math.abs(x), Math.abs(y)) <= radius);
+
 const locateBit = (at: number, { number }: NearbyTile) => ({
   word: at + Math.floor(number / BITS_PER_WORD),
   bit: 1 << (number % BITS_PER_WORD),
@@ -42,6 +47,8 @@ export const nearbyTiles =
   (at: number): WiredField =>
   (props) => {
     let grid: HTMLElement | undefined;
+    const [isLarge, setIsLarge] = createSignal(false);
+    const radius = () => (isLarge() ? RADIUS : SMALL_RADIUS);
     const isChosen = (tile: NearbyTile): boolean => {
       const { bit, word } = locateBit(at, tile);
       return (props.form.readNumber(word) & bit) !== 0;
@@ -52,26 +59,38 @@ export const nearbyTiles =
     };
     onSettled(() => scrollToMiddle(grid));
     return (
-      <fieldset
-        ref={(element) => {
-          grid = element;
-        }}
-        class={styles['tiles']}
-        aria-label="Tiles around the middle"
-        data-wide
-      >
-        <For each={TILES}>
-          {(tile) => (
-            <button
-              class={styles['tile']}
-              type="button"
-              aria-label={`${tile.x}, ${tile.y}`}
-              aria-pressed={isChosen(tile) ? 'true' : 'false'}
-              data-is-middle={tile.number === 0 ? '' : undefined}
-              onClick={() => toggle(tile)}
-            />
-          )}
-        </For>
-      </fieldset>
+      <div class={styles['tiles']} data-large={isLarge() ? '' : undefined}>
+        <button
+          class={styles['size']}
+          type="button"
+          aria-pressed={isLarge() ? 'true' : 'false'}
+          aria-label="More tiles"
+          onClick={() => setIsLarge(!isLarge())}
+        >
+          <ArtIcon name={isLarge() ? 'fewer-tiles' : 'more-tiles'} title={isLarge() ? '−' : '+'} />
+        </button>
+        <fieldset
+          ref={(element) => {
+            grid = element;
+          }}
+          class={styles['floor']}
+          style={{ '--edge': 2 * radius() + 1 }}
+          aria-label={props.form.text('wiredfurni.params.neighborhood_selection')}
+        >
+          <For each={listTiles(radius())} keyed={({ number }) => number}>
+            {(tile) => (
+              <button
+                class={styles['tile']}
+                type="button"
+                style={{ '--x': tile().x + radius(), '--y': tile().y + radius() }}
+                aria-label={`${tile().x}, ${tile().y}`}
+                aria-pressed={isChosen(tile()) ? 'true' : 'false'}
+                data-is-middle={tile().number === 0 ? '' : undefined}
+                onClick={() => toggle(tile())}
+              />
+            )}
+          </For>
+        </fieldset>
+      </div>
     );
   };

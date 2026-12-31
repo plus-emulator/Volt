@@ -1,29 +1,18 @@
 import { For, onCleanup, Show } from 'solid-js';
-import { CheckField } from '../check-field/check-field.tsx';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
+import { type FieldText, ownWords } from './field-text.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import textStyles from '../text-field/text-field.module.css';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
-import styles from './wired-fields.module.css';
+import { note } from './note.tsx';
+import { OptionRow } from './option-rows.tsx';
+import { check } from './plain-fields.tsx';
+import { row, section } from './section.tsx';
 
 const MILLISECONDS = 1000;
 const MINUTE_TEXT_LENGTH = 16;
-const NAME_SEPARATOR = '\t';
+const PART_SEPARATOR = '\t';
 const READ_KEY = 0;
 const WRITE_KEY = 1;
-
-export const longNumber =
-  (highAt: number, lowAt: number, title: string): WiredField =>
-  (props) => (
-    <NumberField
-      title={title}
-      least={-Number.MAX_SAFE_INTEGER}
-      most={Number.MAX_SAFE_INTEGER}
-      value={props.form.readLong(highAt, lowAt)}
-      onChange={(value) => props.form.writeLong(highAt, lowAt, value)}
-    />
-  );
 
 const formatMoment = (seconds: number): string => {
   if (seconds === 0) return '';
@@ -32,89 +21,117 @@ const formatMoment = (seconds: number): string => {
   return localClock.toISOString().slice(0, MINUTE_TEXT_LENGTH);
 };
 
-export const moment =
-  (at: number, title: string): WiredField =>
-  (props) => (
-    <LabelledField title={title}>
+export const moment = (title: FieldText, at: number): WiredField =>
+  section(title, [
+    (props) => (
       <input
         class={textStyles['field']}
         type="datetime-local"
+        aria-label={props.form.text(title)}
         value={formatMoment(props.form.readNumber(at))}
         onChange={(event) => {
           const chosen = new Date(event.currentTarget.value).getTime();
           props.form.writeNumber(at, Number.isNaN(chosen) ? 0 : Math.floor(chosen / MILLISECONDS));
         }}
       />
-    </LabelledField>
-  );
+    ),
+  ]);
 
-export const inputNames: WiredField = (props) => {
-  const chosen = (): readonly string[] => props.form.settings().text.split(NAME_SEPARATOR).filter(Boolean);
-  const offered = (): readonly string[] => [
-    ...new Set([...props.form.box.suggestions.inputNames, ...props.form.box.settings.text.split(NAME_SEPARATOR)]),
-  ];
-  const toggle = (name: string): void => {
-    const names = new Set(chosen()).symmetricDifference(new Set([name]));
-    props.form.change({ text: [...names].join(NAME_SEPARATOR) });
-  };
-  return (
-    <fieldset class={styles['checks']}>
-      <legend class={styles['title']}>Inputs to listen to</legend>
-      <For each={offered().filter(Boolean)} fallback={<p class={styles['note']}>No window in this room has inputs.</p>}>
-        {(name) => <CheckField title={name} isChecked={chosen().includes(name)} onChange={() => toggle(name)} />}
+export const inputNames: WiredField = section('wired.ui.input.title', [
+  (props) => {
+    const chosen = (): readonly string[] => props.form.settings().text.split(PART_SEPARATOR).filter(Boolean);
+    const offered = [
+      ...new Set([...props.form.box.suggestions.inputNames, ...props.form.box.settings.text.split(PART_SEPARATOR)]),
+    ].filter(Boolean);
+    const toggle = (name: string): void => {
+      const names = new Set(chosen()).symmetricDifference(new Set([name]));
+      props.form.change({ text: [...names].join(PART_SEPARATOR) });
+    };
+    const Empty = note(ownWords('No window in this room has inputs.'));
+    return (
+      <For each={offered} fallback={<Empty form={props.form} />}>
+        {(name) => (
+          <OptionRow
+            form={props.form}
+            type="checkbox"
+            option={{ title: ownWords(name) }}
+            isChosen={chosen().includes(name)}
+            onChange={() => toggle(name)}
+          />
+        )}
       </For>
-    </fieldset>
-  );
-};
+    );
+  },
+]);
 
-export const snapshotButton: WiredField = (props) => (
-  <PushButton onPress={() => props.form.controls.applySnapshot(props.form.box.furnitureId)}>
-    Put the furniture back as saved
+export const shareButton: WiredField = (props) => (
+  <PushButton onPress={() => props.form.controls.shareAddons(props.form.box.furnitureId)}>
+    {props.form.text('wiredfurni.params.variables.addon_share.synchronize')}
   </PushButton>
 );
 
-export const shareButton: WiredField = (props) => (
-  <PushButton onPress={() => props.form.controls.shareAddons(props.form.box.furnitureId)}>Share again now</PushButton>
-);
-
 export const ownFigureButton: WiredField = (props) => (
-  <PushButton onPress={() => props.form.writePart(1, props.form.controls.readOwnFigure())}>Copy my clothes</PushButton>
+  <PushButton onPress={() => props.form.writePart(1, props.form.controls.readOwnFigure())}>
+    {props.form.text('wiredfurni.params.capture.figure')}
+  </PushButton>
 );
 
 const storeKey = (form: WiredForm, part: number, key: string): void => {
   const keys = [READ_KEY, WRITE_KEY].map((position) => (position === part ? key : form.readPart(position)));
   const numbers = keys[WRITE_KEY] === '' ? [0] : form.settings().numbers;
-  form.change({ text: keys.join(NAME_SEPARATOR), numbers });
+  form.change({ text: keys.join(PART_SEPARATOR), numbers });
 };
 
-export const manyDeletions: WiredField = (props) => (
-  <Show when={props.form.readPart(WRITE_KEY) !== ''}>
-    <CheckField
-      title="Allow deleting many variables at once"
-      isChecked={props.form.readNumber(0) === 1}
-      onChange={(isChecked) => props.form.writeNumber(0, isChecked ? 1 : 0)}
-    />
-  </Show>
-);
+const manyDeletions = check(0, 'wiredfurni.params.web_api.permissions.bulk_delete', {
+  below: [note('wiredfurni.params.web_api.permissions.bulk_delete.info')],
+});
 
-export const webKey = (title: string, isReadKey: boolean): WiredField => {
+export const webPermissions: WiredField = (props) => {
+  const Permissions = section('wiredfurni.params.web_api.permissions', [manyDeletions]);
+  return (
+    <Show when={props.form.readPart(WRITE_KEY) !== ''}>
+      <Permissions form={props.form} />
+    </Show>
+  );
+};
+
+export const webKey = (title: FieldText, isReadKey: boolean): WiredField => {
   const part = isReadKey ? READ_KEY : WRITE_KEY;
-  return (props) => {
+  const hasKey = (form: WiredForm): boolean => form.readPart(part) !== '';
+  const create: WiredField = (props) => (
+    <PushButton onPress={() => props.form.controls.createKey(props.form.box.furnitureId, isReadKey)}>
+      {props.form.text(
+        hasKey(props.form) ? 'wiredfurni.params.web_api.regenerate' : 'wiredfurni.params.web_api.generate',
+      )}
+    </PushButton>
+  );
+  const clear: WiredField = (props) => (
+    <PushButton isDisabled={!hasKey(props.form)} onPress={() => storeKey(props.form, part, '')}>
+      {props.form.text('wiredfurni.params.web_api.clear')}
+    </PushButton>
+  );
+  const copy: WiredField = (props) => (
+    <PushButton
+      isDisabled={!hasKey(props.form)}
+      onPress={() => void navigator.clipboard.writeText(props.form.readPart(part))}
+    >
+      {props.form.text('wiredfurni.params.web_api.copy')}
+    </PushButton>
+  );
+  const shownKey: WiredField = (props) => {
     const receiveKey = (): void => {
       const { reply } = props.form.controls.wired;
       if (reply?.kind === 'keyCreated' && reply.isReadKey === isReadKey) storeKey(props.form, part, reply.key);
     };
     onCleanup(props.form.controls.wired.subscribe(receiveKey));
     return (
-      <LabelledField title={title}>
-        <input class={textStyles['field']} readonly value={props.form.readPart(part)} />
-        <PushButton onPress={() => props.form.controls.createKey(props.form.box.furnitureId, isReadKey)}>
-          Make a new key
-        </PushButton>
-        <Show when={props.form.readPart(part) !== ''}>
-          <PushButton onPress={() => storeKey(props.form, part, '')}>Remove this key</PushButton>
-        </Show>
-      </LabelledField>
+      <input
+        class={textStyles['field']}
+        readonly
+        aria-label={props.form.text(title)}
+        value={props.form.readPart(part)}
+      />
     );
   };
+  return section(title, [row(create, clear, copy), shownKey]);
 };

@@ -1,0 +1,45 @@
+@layer components {
+  .steps {
+    --size-control: max(1.25rem, var(--size-touch));
+    --thumb-height: 1.4167;
+    --color-field: transparent;
+    --color-field-hovered: transparent;
+
+    padding: 0.25rem 0.5625rem;
+
+    & button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: var(--size-control);
+      padding: 0;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  .number {
+    flex: none;
+    inline-size: 3rem;
+
+    &[data-long] {
+      inline-size: 5.5rem;
+    }
+
+    & input {
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+  }
+
+  .named {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+  }
+}

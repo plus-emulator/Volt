@@ -1,25 +1,60 @@
-import type { WiredCategory } from '@volt/world';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { type Element as SolidElement, Show } from 'solid-js';
+import { LinkButton } from '../link-button/link-button.tsx';
+import type { BoxLink, WiredDescription } from '../wired-boxes/wired-description.ts';
+import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
+import { HolderChoice } from '../wired-fields/holder-choice.tsx';
+import type { WiredForm } from './wired-form.ts';
 import styles from './wired-panel.module.css';
 
 interface WiredHeadingProps {
-  readonly category: WiredCategory;
-  readonly title: string;
+  readonly form: WiredForm;
+  readonly name: string;
+  readonly description: WiredDescription;
+  readonly menu: SolidElement;
 }
 
-const CATEGORY_TITLES: Readonly<Record<WiredCategory, string>> = {
-  trigger: 'Wired trigger',
-  action: 'Wired action',
-  condition: 'Wired condition',
-  selector: 'Wired selector',
-  addon: 'Wired add-on',
-  variable: 'Wired variable',
+const LINK_TITLES: Readonly<Record<BoxLink, WiredTextKey>> = {
+  snapshot: 'wiredfurni.applysnapshot',
+  log: 'wiredfurni.params.write_to_logs.view',
+  variable: 'wiredfurni.view_in_menu',
 };
 
-export const WiredHeading = (props: WiredHeadingProps) => (
-  <header class={styles['heading']}>
-    <ArtIcon name={`wired-${props.category}`} title="" />
-    <span class={styles['category']}>{CATEGORY_TITLES[props.category]}</span>
-    <h3 class={styles['name']}>{props.title}</h3>
-  </header>
-);
+const splitName = (name: string): readonly [kind: string, title: string] => {
+  const end = name.indexOf(':');
+  return end < 0 ? [name, ''] : [name.slice(0, end), name.slice(end + 1).trimStart()];
+};
+
+const findLink = (form: WiredForm, link: BoxLink): (() => void) | undefined => {
+  const { box, controls } = form;
+  if (link === 'snapshot') return () => controls.applySnapshot(box.furnitureId);
+  if (link === 'log') return () => controls.openMenu('logs');
+  const canOpenMenu = controls.wired.canRead && box.settings.text.split('\t')[0] !== '';
+  return canOpenMenu ? () => controls.openMenu(`open/variable_overview/${form.readPart(0)}`) : undefined;
+};
+
+export const WiredHeading = (props: WiredHeadingProps) => {
+  const names = () => splitName(props.name);
+  return (
+    <header class={styles['heading']}>
+      <div class={styles['names']}>
+        <span class={styles['kind']}>{names()[0]}</span>
+        <h3 class={styles['name']}>{names()[1]}</h3>
+      </div>
+      <div class={styles['tools']}>
+        {props.menu}
+        <Show when={props.description.holder}>{(row) => <HolderChoice form={props.form} row={row()} />}</Show>
+      </div>
+      <Show when={props.description.link}>
+        {(link) => (
+          <Show when={findLink(props.form, link())}>
+            {(follow) => (
+              <div class={styles['link']}>
+                <LinkButton onPress={() => follow()()}>{props.form.text(LINK_TITLES[link()])}</LinkButton>
+              </div>
+            )}
+          </Show>
+        )}
+      </Show>
+    </header>
+  );
+};

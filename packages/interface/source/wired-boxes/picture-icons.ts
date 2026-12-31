@@ -1,4 +1,4 @@
-import type { Options } from '../wired-fields/plain-fields.tsx';
+import type { FieldOption } from '../wired-fields/option-rows.tsx';
 
 const PLAIN = [
   'battery',
@@ -27,8 +27,19 @@ const PLAIN = [
   'timeleft',
   'upgrading',
   'wooden_logs',
-];
-const RANCH = ['aubergine', 'carrot', 'corn', 'egg', 'grape', 'potato', 'pumpkin', 'sapling', 'tomato', 'wheat'];
+] as const;
+const RANCH = [
+  'aubergine',
+  'carrot',
+  'corn',
+  'egg',
+  'grape',
+  'potato',
+  'pumpkin',
+  'sapling',
+  'tomato',
+  'wheat',
+] as const;
 const CHRISTMAS = [
   'bauble_red',
   'bauble_blue',
@@ -57,16 +68,17 @@ const CHRISTMAS = [
   'ticket_orange',
   'ticket_green',
   'tree',
-];
+] as const;
 
-const writeTitle = (icon: string): string => {
-  const words = icon.replaceAll('_', ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
-
-export const ICONS: Options<string> = [
-  { value: '', title: 'No icon' },
-  ...PLAIN.map((icon) => ({ value: icon, title: writeTitle(icon) })),
-  ...RANCH.map((icon) => ({ value: `ranch.${icon}`, title: writeTitle(icon) })),
-  ...CHRISTMAS.map((icon) => ({ value: `xmas26.${icon}`, title: `Christmas: ${writeTitle(icon)}` })),
+export const ICONS: readonly FieldOption<string>[] = [
+  { value: '', title: 'wiredfurni.params.variablefx.icon.none' },
+  ...PLAIN.map((icon) => ({ value: icon, title: `wiredfurni.params.variablefx.icon.${icon}` as const })),
+  ...RANCH.map((icon) => ({
+    value: `ranch.${icon}`,
+    title: `wiredfurni.params.variablefx.icon.ranch.${icon}` as const,
+  })),
+  ...CHRISTMAS.map((icon) => ({
+    value: `xmas26.${icon}`,
+    title: `wiredfurni.params.variablefx.icon.xmas26.${icon}` as const,
+  })),
 ];

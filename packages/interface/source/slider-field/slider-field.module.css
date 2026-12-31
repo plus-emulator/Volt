@@ -1,14 +1,8 @@
 @layer components {
   .field {
-    --size-thumb: 0.75rem;
-
     display: grid;
     gap: 0.25rem;
     min-inline-size: 0;
-
-    @media (pointer: coarse) {
-      --size-thumb: 1.5rem;
-    }
 
     &[data-look="dimmer"] {
       --icon-slider-track: var(--icon-dimmer-slider-track);
@@ -35,9 +29,15 @@
   }
 
   .steps {
+    --size-thumb: 0.75rem;
+
     display: flex;
     align-items: center;
     gap: 0.375rem;
+
+    @media (pointer: coarse) {
+      --size-thumb: 1.5rem;
+    }
   }
 
   .slider {
@@ -54,7 +54,7 @@
 
     &::-webkit-slider-thumb {
       inline-size: var(--size-thumb);
-      block-size: calc(var(--size-thumb) * 1.25);
+      block-size: calc(var(--size-thumb) * var(--thumb-height, 1.25));
       border: 0;
       background: var(--icon-slider-thumb, var(--color-panel-header)) center / 100% 100% no-repeat;
       appearance: none;
@@ -62,7 +62,7 @@
 
     &::-moz-range-thumb {
       inline-size: var(--size-thumb);
-      block-size: calc(var(--size-thumb) * 1.25);
+      block-size: calc(var(--size-thumb) * var(--thumb-height, 1.25));
       border: 0;
       border-radius: 0;
       background: var(--icon-slider-thumb, var(--color-panel-header)) center / 100% 100% no-repeat;

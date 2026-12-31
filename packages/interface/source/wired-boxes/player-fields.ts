@@ -1,49 +1,52 @@
-import { choice, type FormOptions, when } from '../wired-fields/plain-fields.tsx';
-import { furniture } from '../wired-fields/source-fields.tsx';
-import type { WiredField } from '../wired-panel/wired-form.ts';
+import { ownWords } from '../wired-fields/field-text.ts';
+import type { FieldOption } from '../wired-fields/option-rows.tsx';
+import { type FormOptions, menu, menuOf } from '../wired-fields/plain-fields.tsx';
+import { textModes } from '../wired-fields/text-modes.tsx';
+import { textBox } from '../wired-fields/text-fields.tsx';
+import type { WiredForm } from '../wired-panel/wired-form.ts';
 
-const EFFECT_TITLES: ReadonlyMap<number, string> = new Map([
-  [0, 'No effect'],
-  [1, 'Spotlight'],
-  [2, 'Hover board'],
-  [3, 'Flying saucer'],
-  [4, 'Twinkle'],
-  [5, 'Torch'],
-  [6, 'Jet pack'],
-  [7, 'Butterflies'],
-  [8, 'Fireflies'],
-  [9, 'Love birds'],
-  [10, 'Flies'],
-  [11, 'X-ray'],
-  [12, 'Frozen'],
-  [13, 'Ghost'],
-  [14, 'Pink hover board'],
-  [15, 'Yellow hover board'],
-  [16, 'Microphone'],
-  [17, 'Pink flying saucer'],
-  [18, 'Yellow flying saucer'],
-  [53, 'Easter chick'],
-  [64, 'Candle'],
-  [65, 'Phone'],
-  [89, 'Stabbed in the back'],
-  [92, 'White ghost'],
-  [162, 'Pirate sword'],
-  [186, 'Magic wand'],
-]);
+const NAMED_EFFECTS = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 53, 64, 65, 89, 92, 162, 186,
+] as const;
+const NO_EFFECT = 0;
+const OF_FURNITURE = -1;
+const LONGEST_GROUP_NUMBER = 10;
+
+const nameEffect = (id: number): FieldOption => {
+  if (id === NO_EFFECT) return { value: id, title: 'wiredfurni.params.user_effect.none' };
+  const known = NAMED_EFFECTS.find((effect) => effect === id);
+  return { value: id, title: known === undefined ? ownWords(`${id}`) : `fx_${known}` };
+};
 
 const listEffects: FormOptions<number> = ({ box }) =>
-  box.suggestions.effectIds.map((id) => ({ value: id, title: EFFECT_TITLES.get(id) ?? `Effect ${id}` }));
+  box.suggestions.effectIds.flatMap((id) =>
+    id === NO_EFFECT
+      ? [nameEffect(id), { value: OF_FURNITURE, title: 'wiredfurni.params.user_effect.from_fx_furniture' }]
+      : [nameEffect(id)],
+  );
 
-const listGroups: FormOptions<number> = ({ box }) =>
-  box.suggestions.groups.map(({ id, name }) => ({ value: id, title: name }));
+const listGroups: FormOptions<number> = ({ box, settings }) => {
+  const groups = box.suggestions.groups.map(({ id, name }) => ({ value: id, title: ownWords(name) }));
+  if (groups.length === 0) return [{ value: 0, title: 'wiredfurni.params.group.none' }];
+  const [chosen] = settings().numbers;
+  return groups.some(({ value }) => value === chosen)
+    ? groups
+    : [{ value: 0, title: 'wiredfurni.params.group.select' }, ...groups];
+};
 
-export const effectFields: readonly WiredField[] = [
-  choice(1, 'Take the effect from', [
-    { value: 0, title: 'This list' },
-    { value: 1, title: 'Effect furniture' },
-  ]),
-  when(1, [0], [choice(0, 'Effect', listEffects)]),
-  when(1, [1], [furniture(0, 'Which effect furniture')]),
-];
+export const hasEffectFurniture = (form: WiredForm): boolean => form.readNumber(1) === 1;
 
-export const groupNumber = choice(0, 'Group you own', listGroups);
+export const effectChoice = menuOf('wiredfurni.params.user_effect.selection', listEffects, {
+  read: (form) => (hasEffectFurniture(form) ? OF_FURNITURE : form.readNumber(0)),
+  write: (form, chosen) => form.change({ numbers: chosen === OF_FURNITURE ? [NO_EFFECT, 1] : [chosen, 0] }),
+});
+
+export const groupNumber = menu('wiredfurni.params.group.owned', 0, listGroups);
+
+export const groupChoice = textModes('wiredfurni.params.groupselection', [
+  { title: 'wiredfurni.params.grouptype.0' },
+  {
+    title: ownWords('Group with this number'),
+    field: textBox('wiredfurni.tooltip.group', { longest: LONGEST_GROUP_NUMBER }),
+  },
+]);

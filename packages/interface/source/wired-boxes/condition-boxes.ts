@@ -1,225 +1,242 @@
-import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
+import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
+import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { bits, check, choice, listOptions, number, when } from '../wired-fields/plain-fields.tsx';
-import { furniture, players } from '../wired-fields/source-fields.tsx';
-import { moment, snapshotButton } from '../wired-fields/special-fields.tsx';
-import { text, textChoice } from '../wired-fields/text-fields.tsx';
-import { amount, variable } from '../wired-fields/variable-fields.tsx';
-import { effectFields } from './player-fields.ts';
+import { number, slider, sliderOf } from '../wired-fields/number-fields.tsx';
+import { bitRows, check, checks, menu, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { section } from '../wired-fields/section.tsx';
+import { moment } from '../wired-fields/special-fields.tsx';
+import { text, textBox, textMenu } from '../wired-fields/text-fields.tsx';
+import { textModes } from '../wired-fields/text-modes.tsx';
+import { timeFilter } from '../wired-fields/time-filter.tsx';
+import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { effectChoice, groupChoice, hasEffectFurniture } from './player-fields.ts';
 import {
-  ALL_COMPARISONS,
+  ANY_TEAM,
   AVATAR_KINDS,
   CARRIED_ITEMS,
   clockTime,
-  COMPARISONS,
+  compare,
   DIRECTIONS,
+  ELAPSED,
   LONGEST_NAME,
-  TEAMS,
+  OWN_TEAM,
+  TARGET_HOLDERS,
 } from './shared-choices.ts';
-import { describe, type WiredDescription, type WiredDescriptions } from './wired-description.ts';
+import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const ONE_OR_ALL = listOptions(['One of the furniture', 'All of the furniture']);
-const DURATIONS = listOptions(['Milliseconds', 'Seconds', 'Minutes', 'Hours', 'Days', 'Weeks', 'Months', 'Years']);
-const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-const TEAMS_WITH_OWN = [{ value: 0, title: 'The team of the avatar' }, ...TEAMS];
+const LONGEST_BADGE = 100;
+const MOST_USERS = 125;
+const MOST_EFFECT = 10_000;
 
-const timeZone = textChoice('Time zone', [
-  { value: '', title: 'The time of the hotel' },
-  ...Intl.supportedValuesOf('timeZone').map((zone) => ({ value: zone, title: zone })),
-]);
+const everyOrOne = (choices: readonly FieldOption[]) => describe(radios('wiredfurni.params.requireall', 0, choices));
+const nameRequired = (value: 0 | 1) => `wiredfurni.params.requireall.${value}` as const;
 
-const range = (at: number, least: number, most: number) => [
-  number(at, 'From', { least, most }),
-  number(at + 1, 'To', { least, most }),
-];
+const snapshot = describeWith(
+  { link: 'snapshot' },
+  checks('wiredfurni.params.conditions', [
+    check(0, 'wiredfurni.params.condition.state'),
+    check(1, 'wiredfurni.params.condition.direction'),
+    check(2, 'wiredfurni.params.condition.position'),
+    check(3, 'wiredfurni.params.condition.altitude'),
+  ]),
+);
 
-const listFields = {
-  snapshot: [
-    check(0, 'State'),
-    check(1, 'Direction'),
-    check(2, 'Position'),
-    check(3, 'Height'),
-    furniture(),
-    snapshotButton,
-  ],
-  count: [number(0, 'At least', { least: 0, most: 125 }), number(1, 'At most', { least: 0, most: 125 })],
-  crowd: [choice(0, 'Check', ONE_OR_ALL), furniture()],
-  group: [text('Number of the group, empty for the group of this room', { longest: 10 }), players()],
-  badge: [text('Badge code', { longest: 100 }), players()],
-  effect: [number(0, 'Effect', { least: 0, most: 10_000 }), players()],
-  item: [choice(0, 'Item', CARRIED_ITEMS), players()],
-  avatar: [
-    choice(0, 'Kind', AVATAR_KINDS),
-    text('Name, empty for anyone', { longest: LONGEST_NAME }),
-    players(0, 'Which avatars'),
-    players(1, 'Compare with'),
-  ],
-  variable: [variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0 })],
-  window: [check(0, 'Any window of the same group counts'), furniture(0, 'Which windows'), players()],
-};
+const userCount = describe(
+  slider('wiredfurni.params.usercountmin', 0, { least: 0, most: MOST_USERS, name: 'value' }),
+  slider('wiredfurni.params.usercountmax', 1, { least: 0, most: MOST_USERS, name: 'value' }),
+);
 
-const timer = number(0, 'Seconds', { least: 1, most: 1200, scale: 0.5 });
-
-const chest = (title: string, ...sources: readonly ReturnType<typeof furniture>[]): WiredDescription =>
+const timer = (title: FieldText) =>
   describe(
-    title,
-    ...sources,
-    choice(3, 'The amount is', COMPARISONS),
-    amount('Amount', {
-      optionAt: 1,
-      numberAt: 0,
-      at: 2,
-      slot: 0,
-      furniture: sources.length,
-      player: 0,
-      least: 0,
-    }),
+    sliderOf(
+      title,
+      { least: 1, most: 1200, scale: 0.5 },
+      { read: (form) => form.readNumber(0) - 1, write: (form, halves) => form.writeNumber(0, halves + 1) },
+    ),
   );
 
+const team = describe(section('wiredfurni.params.team', [radioRows(0, ANY_TEAM, 2)]));
+
+const group = describe(groupChoice);
+
+const badge = describe(
+  text('wiredfurni.params.badgecode', { longest: LONGEST_BADGE, hint: 'wiredfurni.tooltip.badgecode' }),
+);
+
+const effectNumber = describe(
+  section('wiredfurni.params.effectid', [number(0, 'wiredfurni.params.effectid', { least: 0, most: MOST_EFFECT })]),
+);
+
+const item = describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS));
+
+const action = describe(...avatarAction);
+
+const effect = describeWith(
+  {
+    sources: [furnitureRow(0, 'wiredfurni.params.user_effect.fx_furniture', hasEffectFurniture)],
+    hasPicksInSources: true,
+  },
+  effectChoice,
+);
+
+const sameKind = describeWith({
+  sources: [
+    furnitureRow(0, 'wiredfurni.params.sources.furni.title.match.0'),
+    furnitureRow(1, 'wiredfurni.params.sources.furni.title.match.1'),
+  ],
+  hasOpenSources: true,
+});
+
+const avatar = describeWith(
+  {
+    sources: [
+      playerRow(0, 'wiredfurni.params.sources.users.title.match.0'),
+      playerRow(1, 'wiredfurni.params.sources.users.title.match.1'),
+    ],
+  },
+  radios('wiredfurni.params.usertype', 0, AVATAR_KINDS),
+  textModes('wiredfurni.params.picktriggerer', [
+    { title: 'wiredfurni.params.anyavatar' },
+    {
+      title: 'wiredfurni.params.certainavatar',
+      field: textBox('wiredfurni.params.certainavatar', {
+        longest: LONGEST_NAME,
+        hint: 'wiredfurni.tooltip.avatarname',
+      }),
+    },
+  ]),
+);
+
+const timeZone = textMenu('wiredfurni.params.time.timezone_selection', [
+  { value: '', title: ownWords('The time of the hotel') },
+  ...Intl.supportedValuesOf('timeZone').map((zone) => ({ value: zone, title: ownWords(zone) })),
+]);
+
+const openWindow = describeWith(
+  {
+    sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title.wired_ui')],
+    hasOpenSources: true,
+    hasPicksInSources: true,
+  },
+  checks('wired.ui.window_id', [check(0, 'wiredfurni.params.ui_is_open.option')], 'folded'),
+);
+
+const camera = describeWith({ hasOpenSources: true });
+
 export const CONDITION_BOXES: WiredDescriptions = {
-  0: describe('Furniture is as saved', ...listFields.snapshot),
-  1: describe('Avatars stand on furniture', ...listFields.crowd),
-  2: describe('The avatar stands on furniture', furniture(), players()),
-  3: describe('More time has passed', timer),
-  4: describe('Less time has passed', timer),
-  5: describe('So many players are in the room', ...listFields.count),
-  6: describe('The avatar is in a team', choice(0, 'Team', [{ value: 0, title: 'Any team' }, ...TEAMS]), players()),
-  7: describe('Furniture stands on furniture', ...listFields.crowd),
-  8: describe('Furniture is of a kind', furniture(), furniture(1, 'Compare with')),
-  10: describe('The avatar is in a group', ...listFields.group),
-  11: describe('The avatar wears a badge', ...listFields.badge),
-  12: describe('The avatar has an effect by number', ...listFields.effect),
-  13: describe('Furniture is not as saved', ...listFields.snapshot),
-  14: describe('No avatars stand on furniture', ...listFields.crowd),
-  15: describe('The avatar does not stand on furniture', furniture(), players()),
-  16: describe('Another number of players is in the room', ...listFields.count),
-  17: describe(
-    'The avatar is not in a team',
-    choice(0, 'Team', [{ value: 0, title: 'Any team' }, ...TEAMS]),
-    players(),
+  0: snapshot,
+  1: everyOrOne([
+    { value: 0, title: 'wiredfurni.params.requireall.2' },
+    { value: 1, title: 'wiredfurni.params.requireall.3' },
+  ]),
+  2: describe(),
+  3: timer('wiredfurni.params.allowafter2'),
+  4: timer('wiredfurni.params.allowbefore2'),
+  5: userCount,
+  6: team,
+  7: everyOrOne(titled([0, 1], nameRequired)),
+  8: sameKind,
+  10: group,
+  11: badge,
+  12: effectNumber,
+  13: snapshot,
+  14: describe(
+    radios('wiredfurni.params.requireall', 0, [
+      { value: 1, title: 'wiredfurni.params.not_requireall.2' },
+      { value: 0, title: 'wiredfurni.params.not_requireall.3' },
+    ]),
   ),
-  18: describe('No furniture stands on furniture', ...listFields.crowd),
-  19: describe('Furniture is of another kind', furniture(), furniture(1, 'Compare with')),
-  21: describe('The avatar is not in a group', ...listFields.group),
-  22: describe('The avatar does not wear a badge', ...listFields.badge),
-  23: describe('The avatar lacks an effect by number', ...listFields.effect),
-  24: describe('It is between two dates', moment(0, 'From'), moment(1, 'Until')),
-  25: describe('The avatar carries an item', ...listFields.item),
-  26: describe('The avatar is of a kind', ...listFields.avatar),
-  27: describe('The avatar is not of a kind', ...listFields.avatar),
+  15: describe(),
+  16: userCount,
+  17: team,
+  18: everyOrOne(titled([0, 1], (value) => `wiredfurni.params.not_requireall.${value}`)),
+  19: sameKind,
+  21: group,
+  22: badge,
+  23: effectNumber,
+  24: describe(moment('wiredfurni.params.startdate', 0), moment('wiredfurni.params.enddate', 1)),
+  25: item,
+  26: avatar,
+  27: avatar,
   28: describe(
-    'It is a certain time',
-    check(2, 'Check the hours'),
-    when(2, [1], range(7, 0, 23)),
-    check(1, 'Check the minutes'),
-    when(1, [1], range(5, 0, 59)),
-    check(0, 'Check the seconds'),
-    when(0, [1], range(3, 0, 59)),
+    timeFilter('wiredfurni.params.time.hour_selection', { usedAt: 2, firstAt: 7, least: 0, most: 23 }),
+    timeFilter('wiredfurni.params.time.minute_selection', { usedAt: 1, firstAt: 5, least: 0, most: 59 }),
+    timeFilter('wiredfurni.params.time.second_selection', { usedAt: 0, firstAt: 3, least: 0, most: 59 }),
     timeZone,
   ),
   29: describe(
-    'It is a certain date',
-    bits(2, 'Days of the week', listOptions(WEEKDAYS)),
-    bits(5, 'Months', listOptions(MONTHS)),
-    check(0, 'Check the day of the month'),
-    when(0, [1], range(3, 1, 31)),
-    check(1, 'Check the year'),
-    when(1, [1], range(6, 1970, 9999)),
+    section('wiredfurni.params.time.weekday_selection', [
+      bitRows(
+        2,
+        titled([1, 2, 3, 4, 5, 6, 7], (value) => `wiredfurni.params.time.weekday.${value}`).map(({ title, value }) => ({
+          title,
+          value: value - 1,
+        })),
+        2,
+      ),
+    ]),
+    timeFilter('wiredfurni.params.time.day_selection', { usedAt: 0, firstAt: 3, least: 1, most: 31 }),
+    section('wiredfurni.params.time.month_selection', [
+      bitRows(
+        5,
+        titled([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], (value) => `wiredfurni.params.time.month.${value}`).map(
+          ({ title, value }) => ({
+            title,
+            value: value - 1,
+          }),
+        ),
+        3,
+      ),
+    ]),
+    timeFilter('wiredfurni.params.time.year_selection', { usedAt: 1, firstAt: 6, least: 0, most: 9999 }),
     timeZone,
   ),
-  30: describe('The avatar does not carry an item', ...listFields.item),
+  30: item,
   31: describe(
-    'A team has a place',
-    choice(0, 'Team', TEAMS_WITH_OWN),
-    choice(1, 'Place', listOptions(['First', 'Second', 'Third', 'Fourth'], 1)),
-    players(),
+    section('wiredfurni.params.team', [radioRows(0, OWN_TEAM, 2)]),
+    section('wiredfurni.params.placement_selection', [
+      radioRows(
+        1,
+        titled([1, 2, 3, 4], (place) => `wiredfurni.params.placement.${place}`).map(({ title }, value) => ({
+          title,
+          value,
+        })),
+        4,
+      ),
+    ]),
   ),
-  32: describe('The avatar does something', avatarAction, players()),
-  33: describe('The avatar does not do something', avatarAction, players()),
+  32: action,
+  33: action,
   34: describe(
-    'A team has a score',
-    choice(0, 'Team', TEAMS_WITH_OWN),
-    choice(2, 'The score is', COMPARISONS),
-    number(1, 'Score', { least: 0, most: 1000 }),
-    players(),
+    section('wiredfurni.params.team', [radioRows(0, OWN_TEAM, 2)]),
+    compare(2),
+    slider('wiredfurni.params.setscore2', 1, { least: 0, most: 1000 }),
   ),
-  35: describe(
-    'A counter shows a time',
-    choice(3, 'The time is', COMPARISONS),
-    ...clockTime(0),
-    furniture(0, 'Which counters'),
+  35: describe(compare(3), ...clockTime(0, ELAPSED)),
+  36: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, { least: 0, most: 8000, scale: 0.01 })),
+  37: describe(section('wiredfurni.params.direction_selection', [bitRows(0, DIRECTIONS, 4)])),
+  38: describeWith(
+    {
+      sources: [
+        {
+          title: 'wiredfurni.params.sources.merged.title',
+          holderAt: 0,
+          furniture: 0,
+          player: 0,
+          holders: TARGET_HOLDERS,
+        },
+      ],
+      hasOpenSources: true,
+    },
+    compare(2),
+    slider('wiredfurni.params.setamount2', 1, { least: 0, most: 100 }),
   ),
-  36: describe(
-    'Furniture has a height',
-    choice(1, 'The height is', ALL_COMPARISONS.slice(0, 4)),
-    number(0, 'Height', { least: 0, most: 8000, scale: 0.01 }),
-    furniture(),
-  ),
-  37: describe('The avatar faces a direction', bits(0, 'Direction', DIRECTIONS), players()),
-  38: describe(
-    'So many things were selected',
-    choice(0, 'Count', listOptions(['Furniture', 'Avatars'])),
-    choice(2, 'The number is', COMPARISONS),
-    number(1, 'Number', { least: 0, most: 100 }),
-    when(0, [FURNITURE_HOLDER], [furniture()]),
-    when(0, [PLAYER_HOLDER], [players()]),
-  ),
-  39: describe('Every move is possible'),
-  40: describe('Something has a variable', ...listFields.variable),
-  41: describe('Something lacks a variable', ...listFields.variable),
-  42: describe(
-    'A variable has a value',
-    variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0, need: 'hasValue' }),
-    choice(1, 'The value is', ALL_COMPARISONS),
-    amount('Compare with', {
-      optionAt: 2,
-      highAt: 3,
-      numberAt: 4,
-      at: 5,
-      slot: 1,
-      furniture: 1,
-      player: 1,
-      sameHolderAt: 6,
-    }),
-  ),
-  43: describe(
-    'A variable has an age',
-    variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0 }),
-    choice(2, 'Count from', listOptions(['Its creation', 'Its last change'])),
-    choice(1, 'The age is', ALL_COMPARISONS),
-    amount('Age', { optionAt: 6, highAt: 3, numberAt: 4, at: 7, slot: 1, furniture: 1, player: 1, least: 0 }),
-    choice(5, 'Unit', DURATIONS),
-  ),
-  44: describe(
-    'The avatar has a level',
-    choice(1, 'The level is', COMPARISONS),
-    number(0, 'Level', { least: 1, most: 30 }),
-    players(),
-  ),
-  45: chest('A chest holds so many things', furniture(0, 'Which chests')),
-  46: chest(
-    'A chest holds a kind of furniture',
-    furniture(0, 'Which kinds of furniture'),
-    furniture(1, 'Which chests'),
-  ),
-  47: describe('A window is open', ...listFields.window),
-  48: describe('Wired controls the camera', players(0, 'Whose camera')),
-  49: describe('The avatar has an effect', ...effectFields, players()),
-  50: describe('A window is not open', ...listFields.window),
-  51: describe('Wired does not control the camera', players(0, 'Whose camera')),
-  52: describe('The avatar lacks an effect', ...effectFields, players()),
+  39: describe(),
+  44: describe(slider('wiredfurni.params.level_selection', 0, { least: 1, most: 30 }), compare(1)),
+  47: openWindow,
+  48: camera,
+  49: effect,
+  50: openWindow,
+  51: camera,
+  52: effect,
 };

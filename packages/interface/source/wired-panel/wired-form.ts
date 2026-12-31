@@ -11,15 +11,18 @@ import { type Accessor, createSignal, type Element as SolidElement, type Setter 
 import { followSource } from '../follow-source.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { WiredControls } from '../wired-controls.ts';
+import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
+import type { WiredTextReader } from '../wired-texts.tsx';
+import { type HolderRow, locateSource, type SourceKind, type SourceRow } from './source-rows.ts';
 
 export type WiredField = (props: { readonly form: WiredForm }) => SolidElement;
-
-export type SourceKind = 'furnitureSources' | 'playerSources';
 
 interface FormSources {
   readonly box: WiredBox;
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
+  readonly rows: readonly SourceRow[];
+  readonly text: WiredTextReader;
 }
 
 const PART_SEPARATOR = '\t';
@@ -33,23 +36,30 @@ export class WiredForm {
   readonly box: WiredBox;
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
+  readonly rows: readonly SourceRow[];
+  readonly text: (text: FieldText, values?: TextValues) => string;
   readonly settings: Accessor<WiredSettings>;
+  readonly pickList: Accessor<PickList>;
+  readonly choosePickList: Setter<PickList>;
   readonly variables: Accessor<ReadonlyMap<string, WiredVariable>>;
   readonly #setSettings: Setter<WiredSettings>;
-  readonly #furnitureSlots: Accessor<readonly number[]>;
-  readonly #setFurnitureSlots: Setter<readonly number[]>;
 
-  constructor({ box, controls, picking }: FormSources) {
+  constructor({ box, controls, picking, rows, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
-    const [furnitureSlots, setFurnitureSlots] = createSignal<readonly number[]>([], { ownedWrite: true });
+    const [pickList, choosePickList] = createSignal<PickList>('picks');
     this.box = box;
+    this.pickList = pickList;
+    this.choosePickList = choosePickList;
     this.controls = controls;
     this.picking = picking;
+    this.rows = rows;
+    this.text = (title, values) => {
+      if (typeof title === 'string') return text(title, values);
+      return 'words' in title ? title.words : text(title.key, title.values);
+    };
     this.settings = settings;
     this.variables = followSource(controls.wired, ({ variables }) => variables);
     this.#setSettings = setSettings;
-    this.#furnitureSlots = furnitureSlots;
-    this.#setFurnitureSlots = setFurnitureSlots;
   }
 
   readonly change = (change: Partial<WiredSettings>): void => this.#update(() => change);
@@ -75,10 +85,10 @@ export class WiredForm {
     return this.settings().text.split(PART_SEPARATOR)[position] ?? '';
   }
 
-  writePart(position: number, part: string): void {
+  writePart(position: number, part: string, partCount = position + 1): void {
     this.#update(({ text }) => {
       const parts = text.split(PART_SEPARATOR);
-      while (parts.length <= position) parts.push('');
+      while (parts.length < partCount) parts.push('');
       return { text: replaceAt(parts, position, part).join(PART_SEPARATOR) };
     });
   }
@@ -99,13 +109,22 @@ export class WiredForm {
     this.#update((settings) => ({ [kind]: replaceAt(settings[kind], slot, source) }));
   }
 
-  readonly showFurnitureSlot = (slot: number): (() => void) => {
-    this.#setFurnitureSlots((slots) => [...slots, slot]);
-    return () => this.#setFurnitureSlots((slots) => slots.toSpliced(slots.indexOf(slot), 1));
-  };
+  chooseHolder({ holderAt, sameHolderAt, slot }: HolderRow, holder: number): void {
+    if (holderAt === undefined) return;
+    this.writeNumber(holderAt, holder);
+    if (slot !== undefined) this.writeVariable(slot, NO_VARIABLE);
+    if (sameHolderAt !== undefined) this.writeNumber(sameHolderAt, 0);
+  }
 
-  showsFurnitureSource(source: number): boolean {
-    return this.#furnitureSlots().some((slot) => this.readSource('furnitureSources', slot) === source);
+  isRowUsed(row: SourceRow): boolean {
+    return row.isUsed?.(this) ?? true;
+  }
+
+  usesFurnitureSource(source: number): boolean {
+    return this.rows.some((row) => {
+      const place = this.isRowUsed(row) ? locateSource(this, row) : undefined;
+      return place?.kind === 'furnitureSources' && this.readSource(place.kind, place.slot) === source;
+    });
   }
 
   togglePick(list: PickList, furniture: FurnitureReference): void {

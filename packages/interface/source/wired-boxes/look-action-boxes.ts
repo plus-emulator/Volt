@@ -1,38 +1,43 @@
-import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
+import { type FieldText, filled } from '../wired-fields/field-text.ts';
 import type { ColorOption } from '../color-choice/color-choice.tsx';
+import { note } from '../wired-fields/note.tsx';
 import {
   check,
-  choice,
+  checks,
   color,
   type LinkedChoice,
-  linkedChoice,
-  listOptions,
-  note,
-  when,
+  linkedMenu,
+  menu,
+  radios,
+  titled,
 } from '../wired-fields/plain-fields.tsx';
-import { holder, players } from '../wired-fields/source-fields.tsx';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import { enabledWhen, section, when } from '../wired-fields/section.tsx';
+import { playerRow } from '../wired-panel/source-rows.ts';
+import { TARGET_HOLDERS } from './shared-choices.ts';
+import { type BoxLook, describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const TARGETS = [FURNITURE_HOLDER, PLAYER_HOLDER];
+const DARKEN = 2;
 const TINT = 3;
 const BRIGHTEN = 4;
 const YELLOW = 0xffea00;
+const PULSE = 1;
+const CHOSEN_USERS = 0;
 
-const HIGHLIGHTS: readonly { readonly title: string; readonly strengths: readonly number[] }[] = [
-  { title: 'Outline', strengths: [0, 100] },
-  { title: 'Soft glow', strengths: [0, 100] },
-  { title: 'Darken', strengths: [0] },
-  { title: 'Colour', strengths: [0, 25, 50, 75, 100] },
-  { title: 'Brighten', strengths: [0, 38] },
-  { title: 'Neon', strengths: [0, 100] },
-];
+const HIGHLIGHTS = [
+  { value: 0, strengths: [0, 100] },
+  { value: 1, strengths: [0, 100] },
+  { value: DARKEN, strengths: [0] },
+  { value: TINT, strengths: [0, 25, 50, 75, 100] },
+  { value: BRIGHTEN, strengths: [0, 38] },
+  { value: 5, strengths: [0, 100] },
+] as const;
 
-const HIGHLIGHT_CHOICES: readonly LinkedChoice[] = HIGHLIGHTS.map(({ strengths, title }, value) => ({
+const HIGHLIGHT_CHOICES: readonly LinkedChoice[] = HIGHLIGHTS.map(({ strengths, value }) => ({
   value,
-  title,
+  title: `wiredfurni.params.set_furni_highlight.type.${value}`,
   follow: (numbers) => {
     const fitted = numbers.with(2, strengths.at(-1) ?? 0).with(3, YELLOW);
-    return value === BRIGHTEN ? fitted.with(4, 1) : fitted;
+    return value === BRIGHTEN ? fitted.with(4, PULSE) : fitted;
   },
 }));
 
@@ -60,39 +65,82 @@ const TINT_COLORS: readonly ColorOption[] = [
   { name: 'Brown', hexCode: 'bb8d59' },
 ];
 
-const EASINGS = listOptions(['At once', 'Evenly', 'Slow at the start', 'Slow at the end', 'Slow at both ends']);
-const audience = choice(0, 'Seen by', listOptions(['The avatars you choose', 'Everyone, also who comes later']));
-const viewers = when(0, [0], [players(0, 'Who sees it')]);
-const target = (at: number) => holder('Of', { at, furniture: 0, player: 1, holders: TARGETS });
+const VISIBILITY_EASINGS = titled(
+  [0, 1, 2, 3, 4],
+  (easing) => `wiredfurni.params.set_furni_transparency.easing.${easing}`,
+);
+const HIGHLIGHT_EASINGS = titled([0, 1, 2, 3, 4], (easing) => `wiredfurni.params.set_furni_highlight.easing.${easing}`);
+
+const audience = menu('wiredfurni.params.furni_visualization.audience', 0, [
+  { value: CHOSEN_USERS, title: 'wiredfurni.params.furni_visualization.audience.selected_users' },
+  { value: 1, title: 'wiredfurni.params.furni_visualization.audience.everyone' },
+]);
+
+const nameStrength = (strength: number, position: number, isGraded: boolean): FieldText => {
+  if (strength === 0) return 'wiredfurni.params.set_furni_highlight.off';
+  return isGraded
+    ? filled('wiredfurni.params.set_furni_highlight.level', { level: position })
+    : 'wiredfurni.params.set_furni_highlight.on';
+};
+
+const look = (holderAt: number): BoxLook => ({
+  sources: [
+    {
+      title: 'wiredfurni.params.sources.merged.title.target',
+      holderAt,
+      furniture: 0,
+      player: 1,
+      holders: TARGET_HOLDERS,
+    },
+    playerRow(0, 'wiredfurni.params.furni_visualization.audience', (form) => form.readNumber(0) === CHOSEN_USERS),
+  ],
+  hasOpenSources: true,
+  hasPicksInSources: true,
+});
 
 export const LOOK_ACTION_BOXES: WiredDescriptions = {
-  61: describe(
-    'Show or hide things',
-    target(4),
-    choice(1, 'Make them', [
-      { value: 0, title: 'Visible' },
-      { value: 100, title: 'Invisible' },
+  61: describeWith(
+    look(4),
+    audience,
+    radios('wiredfurni.params.set_furni_transparency.visibility', 1, [
+      { value: 0, title: 'wiredfurni.params.set_furni_transparency.visible' },
+      { value: 100, title: 'wiredfurni.params.set_furni_transparency.invisible' },
     ]),
-    check(2, 'Clicks pass through'),
-    choice(3, 'Change', EASINGS),
-    audience,
-    viewers,
+    checks('wiredfurni.params.set_furni_transparency.click_handling', [
+      check(2, 'wiredfurni.params.set_furni_transparency.allow_click_through'),
+    ]),
+    menu('wiredfurni.params.set_furni_transparency.easing', 3, VISIBILITY_EASINGS),
   ),
-  62: describe(
-    'Highlight things',
-    target(6),
-    linkedChoice(1, 'Highlight', HIGHLIGHT_CHOICES),
-    choice(2, 'Strength', (form) =>
-      (HIGHLIGHTS[form.readNumber(1)]?.strengths ?? []).map((strength) => ({
-        value: strength,
-        title: strength === 0 ? 'Off' : `${strength} %`,
-      })),
-    ),
-    when(1, [0, 1, 5], [color(3, [{ name: 'White', hexCode: 'ffffff' }, ...TINT_COLORS])]),
-    when(1, [TINT], [color(3, TINT_COLORS), note('A steady colour only works on Builders Club furniture.')]),
-    check(4, 'Pulse'),
-    choice(5, 'Change', EASINGS),
+  62: describeWith(
+    look(6),
     audience,
-    viewers,
+    linkedMenu('wiredfurni.params.set_furni_highlight.type', 1, HIGHLIGHT_CHOICES),
+    when(1, [TINT], [note('wiredfurni.params.set_furni_highlight.normal_furni_warning')]),
+    menu('wiredfurni.params.set_furni_highlight.strength', 2, (form) => {
+      const strengths = HIGHLIGHTS[form.readNumber(1)]?.strengths ?? [];
+      return strengths.map((strength, position) => ({
+        value: strength,
+        title: nameStrength(strength, position, strengths.length > 2),
+      }));
+    }),
+    enabledWhen(
+      (form) => ![DARKEN, BRIGHTEN].includes(form.readNumber(1)),
+      [
+        section('wiredfurni.params.set_furni_highlight.color', [
+          when(1, [0, 1, 2, BRIGHTEN, 5], [color(3, [{ name: 'White', hexCode: 'ffffff' }, ...TINT_COLORS])]),
+          when(1, [TINT], [color(3, TINT_COLORS)]),
+        ]),
+      ],
+    ),
+    menu('wiredfurni.params.set_furni_highlight.animation', 4, (form) => [
+      ...(form.readNumber(1) === BRIGHTEN
+        ? []
+        : [{ value: 0, title: 'wiredfurni.params.set_furni_highlight.animation.0' } as const]),
+      { value: PULSE, title: 'wiredfurni.params.set_furni_highlight.animation.1' } as const,
+    ]),
+    enabledWhen(
+      (form) => form.readNumber(4) !== PULSE,
+      [menu('wiredfurni.params.set_furni_highlight.easing', 5, HIGHLIGHT_EASINGS)],
+    ),
   ),
 };

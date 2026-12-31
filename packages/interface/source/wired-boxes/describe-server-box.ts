@@ -1,3 +1,4 @@
+import { ownWords } from '../wired-fields/field-text.ts';
 import {
   type Guard,
   isListOf,
@@ -9,9 +10,11 @@ import {
   type WiredBox,
   type WiredCategory,
 } from '@volt/world';
-import { check, choice, listOptions, number } from '../wired-fields/plain-fields.tsx';
-import { furniture, players } from '../wired-fields/source-fields.tsx';
+import { number } from '../wired-fields/number-fields.tsx';
+import { check, listOptions, menu, radioRows } from '../wired-fields/plain-fields.tsx';
+import { section } from '../wired-fields/section.tsx';
 import { longText, text } from '../wired-fields/text-fields.tsx';
+import { furnitureRow, playerRow, type SourceRow } from '../wired-panel/source-rows.ts';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { TEAMS } from './shared-choices.ts';
 import type { WiredDescription } from './wired-description.ts';
@@ -82,14 +85,19 @@ const isAnything: Guard<unknown> = (value): value is unknown => value !== undefi
 const isFormList = isRecordOf<{ readonly editors: readonly unknown[] }>({ editors: isListOf(isAnything) });
 
 const FIELD_MAKERS: Readonly<Partial<Record<FieldType, (field: Required<ServerField>) => WiredField>>> = {
-  check: ({ label, slot = 0 }) => check(slot, label),
-  choice: ({ label, options = [], slot = 0 }) => choice(slot, label, listOptions(options)),
-  furniSource: ({ label }) => furniture(0, label),
-  number: ({ label, max = 0, min = 0, slot = 0 }) => number(slot, label, { least: min, most: max }),
-  team: ({ label, slot = 0 }) => choice(slot, label, TEAMS),
-  text: ({ label, max = 0 }) => (max > LONGEST_LINE ? longText : text)(label, { longest: max }),
-  userSource: ({ label }) => players(0, label),
+  check: ({ label, slot = 0 }) => check(slot, ownWords(label)),
+  choice: ({ label, options = [], slot = 0 }) => menu(ownWords(label), slot, listOptions(options)),
+  number: ({ label, max = 0, min = 0, slot = 0 }) =>
+    section(ownWords(label), [number(slot, ownWords(label), { least: min, most: max })]),
+  team: ({ label, slot = 0 }) => section(ownWords(label), [radioRows(slot, TEAMS, 2)]),
+  text: ({ label, max = 0 }) => (max > LONGEST_LINE ? longText : text)(ownWords(label), { longest: max }),
 };
+
+const listSources = (fields: readonly ServerField[]): readonly SourceRow[] =>
+  fields.flatMap(({ label, type }) => {
+    if (type === 'furniSource') return [furnitureRow(0, ownWords(label))];
+    return type === 'userSource' ? [playerRow(0, ownWords(label))] : [];
+  });
 
 const findForm = (forms: string, { category, code }: WiredBox): ServerForm | undefined => {
   if (forms === '') return undefined;
@@ -111,7 +119,7 @@ const readNumbers = ({ fields }: ServerForm, numbers: readonly number[]): readon
 export const describeServerBox = (box: WiredBox, forms: string): DescribedBox | undefined => {
   const form = findForm(forms, box);
   if (!form) return undefined;
-  const { fields, plugin } = form;
+  const { fields } = form;
   const pickField = fields.find(({ type }) => type === 'furni');
   return {
     box: {
@@ -121,8 +129,8 @@ export const describeServerBox = (box: WiredBox, forms: string): DescribedBox | 
       usualSettings: { ...box.usualSettings, numbers: readNumbers(form, []) },
     },
     description: {
-      title: `Box of ${plugin}`,
       fields: fields.flatMap((field) => FIELD_MAKERS[field.type]?.(field) ?? []),
+      sources: listSources(fields),
       isImmediate: !fields.some(({ type }) => type === 'delay'),
       hasPicks: () => pickField !== undefined,
     },

@@ -1,166 +1,245 @@
-import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
-import { check, choice, group, listOptions, number, when } from '../wired-fields/plain-fields.tsx';
-import { furniture, holder, players } from '../wired-fields/source-fields.tsx';
-import { snapshotButton } from '../wired-fields/special-fields.tsx';
-import { amount, variable } from '../wired-fields/variable-fields.tsx';
-import { CHANGES, clockTime, DIRECTIONS } from './shared-choices.ts';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import { ownWords } from '../wired-fields/field-text.ts';
+import { FURNITURE_HOLDER } from '@volt/world';
+import { usage } from '../wired-fields/note.tsx';
+import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
+import type { FieldOption } from '../wired-fields/option-rows.tsx';
+import { check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { enabledWhen, section } from '../wired-fields/section.tsx';
+import { amount, usesVariable, variableSelect } from '../wired-fields/variable-fields.tsx';
+import { directedTiles } from '../wired-fields/directed-tiles.tsx';
+import { furnitureRow, playerRow, type SourceRow } from '../wired-panel/source-rows.ts';
+import { clockTime, EXACT, DIRECTIONS, referTo, TARGET_HOLDERS } from './shared-choices.ts';
+import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const TARGETS = [FURNITURE_HOLDER, PLAYER_HOLDER];
-const FAR = 64;
+const SHIFT = { least: -64, most: 64 };
 const HIGHEST = 8000;
 const HUNDREDTH = 0.01;
+const HEIGHT = { least: 0, most: HIGHEST, scale: HUNDREDTH };
 
-const MOVES = [
-  { value: 0, title: 'Not at all' },
-  { value: 4, title: '↗ Up right', icon: 'move-0' },
-  { value: 8, title: '→ Right', icon: 'move-1' },
-  { value: 5, title: '↘ Down right', icon: 'move-2' },
-  { value: 9, title: '↓ Down', icon: 'move-3' },
-  { value: 6, title: '↙ Down left', icon: 'move-4' },
-  { value: 10, title: '← Left', icon: 'move-5' },
-  { value: 7, title: '↖ Up left', icon: 'move-6' },
-  { value: 11, title: '↑ Up', icon: 'move-7' },
-  { value: 2, title: '↘ or ↖', icon: 'move-diag' },
-  { value: 3, title: '↗ or ↙', icon: 'move-vrt' },
-  { value: 1, title: 'In a random direction', icon: 'move-rnd' },
+const MOVES: readonly FieldOption[] = [
+  { value: 0, title: 'wiredfurni.params.movefurni.0', isWholeRow: true },
+  { value: 4, title: ownWords('↗ Up right'), icon: 'move-0' },
+  { value: 8, title: ownWords('→ Right'), icon: 'move-1' },
+  { value: 5, title: ownWords('↘ Down right'), icon: 'move-2' },
+  { value: 9, title: ownWords('↓ Down'), icon: 'move-3' },
+  { value: 6, title: ownWords('↙ Down left'), icon: 'move-4' },
+  { value: 10, title: ownWords('← Left'), icon: 'move-5' },
+  { value: 7, title: ownWords('↖ Up left'), icon: 'move-6' },
+  { value: 11, title: ownWords('↑ Up'), icon: 'move-7' },
+  { value: 2, title: ownWords('↘ or ↖'), icon: 'move-diag' },
+  { value: 3, title: ownWords('↗ or ↙'), icon: 'move-vrt' },
+  { value: 1, title: ownWords('In a random direction'), icon: 'move-rnd' },
 ];
 
-const TURNS = [
-  { value: 0, title: 'Not at all' },
-  { value: 1, title: 'Clockwise', icon: 'turn-cw' },
-  { value: 2, title: 'Counterclockwise', icon: 'turn-ccw' },
-  { value: 3, title: 'In a random direction' },
+const TURNS: readonly FieldOption[] = [
+  { value: 0, title: 'wiredfurni.params.rotatefurni.0' },
+  { value: 1, title: 'wiredfurni.params.rotatefurni.1', icon: 'turn-cw' },
+  { value: 2, title: 'wiredfurni.params.rotatefurni.2', icon: 'turn-ccw' },
+  { value: 3, title: 'wiredfurni.params.rotatefurni.3' },
 ];
 
-const signalFields = [
-  check(0, 'Send a signal for each piece of furniture'),
-  check(1, 'Send a signal for each avatar'),
-  furniture(0, 'To which antennas'),
-  furniture(1, 'Furniture to send along'),
-  players(0, 'Avatars to send along'),
-];
+const NEIGHBOURS: readonly FieldOption[] = [0, 2, 4, 6].map((value) => ({
+  value,
+  title: DIRECTIONS[value]?.title ?? ownWords(''),
+  icon: `move-${value}`,
+}));
 
-const moving = 'Furniture to move';
+const signal = describeWith(
+  {
+    sources: [
+      furnitureRow(0, 'wiredfurni.params.sources.furni.title.signal_antenna'),
+      furnitureRow(1, 'wiredfurni.params.sources.furni.title.signal_forward'),
+      playerRow(0, 'wiredfurni.params.sources.users.title.signal_forward'),
+    ],
+  },
+  checks('wiredfurni.params.signal.send_options', [
+    check(0, 'wiredfurni.params.signal.split_furni'),
+    check(1, 'wiredfurni.params.signal.split_users'),
+  ]),
+);
+
+const operator = (at: number) =>
+  radios(
+    'wiredfurni.params.choose_type',
+    at,
+    titled([0, 1, 2], (value) => `wiredfurni.params.operator.${value}`),
+  );
+
+const destination = (isUsed?: SourceRow['isUsed']): SourceRow => ({
+  title: 'wiredfurni.params.sources.merged.title.target_location',
+  holderAt: 0,
+  furniture: 1,
+  player: 0,
+  holders: TARGET_HOLDERS,
+  ...(isUsed && { isUsed }),
+});
+
+const spawnedValue = {
+  optionAt: 7,
+  numberAt: 8,
+  holderAt: 9,
+  slot: 1,
+  furniture: 2,
+  player: 1,
+  need: 'hasValue',
+} as const;
+
+const spawnedAmount = referTo({
+  ...spawnedValue,
+  isUsed: (form) => form.readNumber(6) === 1 && usesVariable(spawnedValue)(form),
+});
+
+const movedFurniture = furnitureRow(0, 'wiredfurni.params.sources.furni.title.mv.0');
 
 export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
   0: describe(
-    'Switch furniture',
-    choice(0, 'Switch to', listOptions(['The next state', 'The previous state'])),
-    furniture(),
-  ),
-  1: describe('Restart the timers'),
-  3: describe(
-    'Put furniture back',
-    check(0, 'State'),
-    check(1, 'Direction'),
-    check(2, 'Position'),
-    check(3, 'Height'),
-    furniture(),
-    snapshotButton,
-  ),
-  4: describe('Move and turn furniture', choice(0, 'Move', MOVES), choice(1, 'Turn', TURNS), furniture()),
-  11: describe('Furniture chases avatars', furniture()),
-  12: describe('Furniture flees from avatars', furniture()),
-  13: describe(
-    'Furniture moves in a direction',
-    choice(0, 'Start towards', DIRECTIONS),
-    choice(
-      1,
-      'When something is in the way',
-      listOptions([
-        'Wait',
-        'Turn right a little',
-        'Turn right',
-        'Turn left a little',
-        'Turn left',
-        'Turn back',
-        'Turn in a random direction',
-      ]),
-    ),
-    check(2, 'Avatars block the furniture'),
-    furniture(),
-  ),
-  15: describe('Switch furniture to a random state', furniture()),
-  16: describe(
-    'Move furniture beside furniture',
-    choice(
+    radios(
+      'wiredfurni.params.toggletype_selection',
       0,
-      'Direction',
-      DIRECTIONS.filter(({ value }) => value % 2 === 0),
+      titled([0, 1], (value) => `wiredfurni.params.toggletype.${value}`),
     ),
-    number(1, 'Tiles between them', { least: 1, most: 5 }),
-    furniture(0, moving),
-    furniture(1, 'Beside which furniture'),
   ),
-  18: describe('Run other stacks', furniture(0, 'Which stacks')),
-  28: describe(
-    'Control a counter',
-    choice(0, 'Do this', listOptions(['Start', 'Stop', 'Reset', 'Pause', 'Resume'])),
-    furniture(0, 'Which counters'),
-  ),
-  29: describe(
-    'Change the height of furniture',
-    choice(1, 'Change', CHANGES),
-    number(0, 'Height', { least: 0, most: HIGHEST, scale: HUNDREDTH }),
-    furniture(),
-  ),
-  30: describe('Send a signal', ...signalFields),
-  33: describe(
-    'Move furniture by tiles',
-    number(0, 'Tiles towards ↘', { least: -20, most: 20 }),
-    number(1, 'Tiles towards ↙', { least: -20, most: 20 }),
-    furniture(),
-  ),
-  34: describe('Move furniture to furniture', furniture(0, moving), furniture(1, 'To which furniture')),
-  35: describe('Move furniture to an avatar', furniture(0, moving), players(0, 'To which avatar')),
-  36: describe('Run other stacks if the conditions fail', furniture(0, 'Which stacks')),
-  37: describe('Send a signal if the conditions fail', ...signalFields),
-  38: describe(
-    'Change the time of a counter',
-    choice(3, 'Change', CHANGES),
-    ...clockTime(0),
-    furniture(0, 'Which counters'),
-  ),
-  53: describe(
-    'Pretend furniture has another height',
-    choice(1, 'Do this', listOptions(['Set the height', 'Give back its own height'])),
-    when(1, [0], [number(0, 'Height', { least: 0, most: HIGHEST, scale: HUNDREDTH })]),
-    furniture(),
-  ),
-  55: describe(
-    'Place a copy of furniture',
-    furniture(0, 'Furniture to copy'),
-    choice(1, 'Place it', listOptions(['Where the original stands', 'Somewhere else'])),
-    when(1, [1], [holder('At', { at: 0, furniture: 1, player: 0, holders: TARGETS })]),
-    choice(2, 'Height', listOptions(['On top of what is there', 'The height of the original', 'Your own height'])),
-    group('Shift', [
-      number(3, 'Tiles towards ↘', { least: -FAR, most: FAR }),
-      number(4, 'Tiles towards ↙', { least: -FAR, most: FAR }),
-      number(5, 'Height', { least: -HIGHEST, most: HIGHEST, scale: HUNDREDTH }),
+  1: describeWith({ width: 1.06 }),
+  3: describeWith(
+    { link: 'snapshot' },
+    checks('wiredfurni.params.conditions', [
+      check(0, 'wiredfurni.params.condition.state'),
+      check(1, 'wiredfurni.params.condition.direction'),
+      check(2, 'wiredfurni.params.condition.position'),
+      check(3, 'wiredfurni.params.condition.altitude'),
     ]),
-    check(6, 'Give the copy a variable'),
-    when(
-      6,
-      [1],
-      [
-        variable('Variable', { slot: 0, holder: FURNITURE_HOLDER, need: 'canBeGiven' }),
-        amount('Value', { optionAt: 7, numberAt: 8, at: 9, slot: 1, furniture: 2, player: 1 }),
-      ],
+  ),
+  4: describe(
+    section('wiredfurni.params.movefurni', [radioRows(0, MOVES, 4)]),
+    radios('wiredfurni.params.rotatefurni', 1, TURNS),
+  ),
+  11: describe(),
+  12: describe(),
+  13: describe(
+    section('wiredfurni.params.startdir', [radioRows(0, DIRECTIONS, 4)]),
+    radios(
+      'wiredfurni.params.turn',
+      1,
+      titled([0, 1, 2, 3, 4, 5, 6], (value) => `wiredfurni.params.turn.${value}`),
+    ),
+    checks('wiredfurni.params.user_collide', [check(2, 'wiredfurni.params.user_collide.0')]),
+  ),
+  15: describe(),
+  16: describeWith(
+    { sources: [movedFurniture, furnitureRow(1, 'wiredfurni.params.sources.furni.title.mv.1')] },
+    radios('wiredfurni.params.movefurni', 0, NEIGHBOURS),
+    slider('wiredfurni.params.emptytiles', 1, { least: 1, most: 5, name: 'tiles' }),
+  ),
+  18: describe(),
+  28: describe(
+    radios(
+      'wiredfurni.params.clock_control',
+      0,
+      titled([0, 1, 2, 3, 4], (value) => `wiredfurni.params.clock_control.${value}`),
     ),
   ),
-  56: describe('Remove copies of furniture', furniture()),
-  57: describe(
-    'Move furniture as a group',
-    furniture(0, moving),
-    holder('To', { at: 0, furniture: 1, player: 0, holders: TARGETS }),
-    number(1, 'Tiles towards ↘', { least: -FAR, most: FAR }),
-    number(2, 'Tiles towards ↙', { least: -FAR, most: FAR }),
+  29: describe(operator(1), slider('wiredfurni.params.setaltitude', 0, HEIGHT)),
+  30: signal,
+  33: describe(
+    directedTiles('horizontal', 0, { forward: 'move-2', backward: 'move-6' }),
+    directedTiles('vertical', 1, { forward: 'move-4', backward: 'move-0' }),
   ),
-  81: describe(
-    'Move furniture towards something',
-    furniture(0, moving),
-    holder('Towards', { at: 0, furniture: 1, player: 0, holders: TARGETS }),
-    number(1, 'Tiles', { least: 1, most: 100 }),
+  34: describeWith({
+    sources: [movedFurniture, furnitureRow(1, 'wiredfurni.params.sources.furni.title.mv.1')],
+    hasOpenSources: true,
+    hasPicksInSources: true,
+  }),
+  35: describeWith({
+    sources: [movedFurniture, playerRow(0, 'wiredfurni.params.sources.furni.title.mv_user')],
+    hasOpenSources: true,
+  }),
+  36: describe(),
+  37: signal,
+  38: describe(operator(3), ...clockTime(0, EXACT)),
+  53: describe(
+    radios(
+      'wiredfurni.params.override_height.type',
+      1,
+      titled([0, 1], (value) => `wiredfurni.params.override_height.type.${value}`),
+    ),
+    enabledWhen((form) => form.readNumber(1) === 0, [slider('wiredfurni.params.override_height.height', 0, HEIGHT)]),
+  ),
+  55: describeWith(
+    {
+      sources: [
+        furnitureRow(0, 'wiredfurni.params.sources.furni.title.place_furni'),
+        {
+          ...destination((form) => form.readNumber(1) === 1),
+          title: 'wiredfurni.params.sources.merged.title.custom_target',
+        },
+        spawnedAmount,
+      ],
+      hasPicksInSources: true,
+      width: 1.2,
+    },
+    usage('wiredfurni.params.place_furni.usage_info'),
+    section(
+      'wiredfurni.params.place_furni.target_location',
+      [
+        radioRows(
+          1,
+          titled([0, 1], (value) => `wiredfurni.params.place_furni.target_location.${value}`),
+        ),
+      ],
+      'expanded',
+    ),
+    section(
+      'wiredfurni.params.place_furni.target_altitude',
+      [
+        radioRows(
+          2,
+          titled([0, 1, 2], (value) => `wiredfurni.params.place_furni.target_altitude.${value}`),
+        ),
+      ],
+      'expanded',
+    ),
+    section(
+      'wiredfurni.params.place_furni.offsets',
+      [
+        namedNumber(3, 'wiredfurni.params.place_furni.offsets.x', SHIFT),
+        namedNumber(4, 'wiredfurni.params.place_furni.offsets.y', SHIFT),
+        namedNumber(5, 'wiredfurni.params.place_furni.offsets.altitude', {
+          least: -HIGHEST,
+          most: HIGHEST,
+          scale: HUNDREDTH,
+        }),
+      ],
+      'folded',
+    ),
+    checks(
+      'wiredfurni.params.place_furni.spawn_with_variable',
+      [
+        check(6, 'wiredfurni.params.place_furni.spawn_with_variable', {
+          below: [
+            variableSelect({ slot: 0, holder: FURNITURE_HOLDER, need: 'canBeGiven' }),
+            amount(spawnedAmount, 'wiredfurni.params.place_furni.spawn_with_value'),
+          ],
+        }),
+      ],
+      'folded',
+    ),
+  ),
+  56: describeWith({ hasOpenSources: true }),
+  57: describeWith(
+    { sources: [movedFurniture, destination()], hasOpenSources: true, hasPicksInSources: true },
+    usage('wiredfurni.params.move_as_group.usage_info'),
+    section('wiredfurni.params.place_furni.offsets', [
+      namedNumber(1, 'wiredfurni.params.place_furni.offsets.x', SHIFT),
+      namedNumber(2, 'wiredfurni.params.place_furni.offsets.y', SHIFT),
+    ]),
+  ),
+  81: describeWith(
+    { sources: [movedFurniture, destination()], hasOpenSources: true, hasPicksInSources: true },
+    usage('wiredfurni.params.move_towards.usage_info'),
+    section(
+      'wiredfurni.params.move_towards.distance',
+      [namedNumber(1, 'wiredfurni.params.move_towards.tiles', { least: 1, most: 100 })],
+      'folded',
+    ),
   ),
 };

@@ -1,98 +1,157 @@
-import { LARGEST_INTEGER } from '../integer-limits.ts';
-import { check, choice, listOptions, number, type Options, when } from '../wired-fields/plain-fields.tsx';
-import { furniture, players } from '../wired-fields/source-fields.tsx';
-import { longText } from '../wired-fields/text-fields.tsx';
-import { amount, variable } from '../wired-fields/variable-fields.tsx';
-import { OPERATIONS, OPERATIONS_WITH_AMOUNT } from './operations.ts';
-import { describe, type WiredDescriptions } from './wired-description.ts';
+import { usage } from '../wired-fields/note.tsx';
+import { namedNumber } from '../wired-fields/number-fields.tsx';
+import { check, checks, menu, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
+import { enabledWhen, section } from '../wired-fields/section.tsx';
+import { longTextBox } from '../wired-fields/text-fields.tsx';
+import { amount, type AmountRow, variableOf } from '../wired-fields/variable-fields.tsx';
+import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { hasAmount, OPERATIONS } from './operations.ts';
+import { EVERY_HOLDER, referTo, RUN_HOLDERS } from './shared-choices.ts';
+import { describeWith, type WiredDescription, type WiredDescriptions } from './wired-description.ts';
+import type { WiredField } from '../wired-panel/wired-form.ts';
 
-const CURRENCIES: Options<number> = [
-  { value: 11, title: 'Games' },
-  { value: 13, title: 'Agencies' },
-];
+const LONGEST_REWARD_TEXT = 200;
+const MOST_REPEATS = 500;
+const TIMEOUT = { least: 30, most: 3600 };
+const CURRENCIES = titled([11, 13], (choice) => `wiredfurni.params.earnings_category.${choice}`);
 
-const TAKING_ORDERS = listOptions(['Random furniture first', 'Oldest furniture first', 'Newest furniture first']);
+const target = {
+  title: 'wiredfurni.params.sources.merged.title.variables_destination',
+  holderAt: 0,
+  furniture: 0,
+  player: 0,
+  slot: 0,
+} as const;
 
-const giveFromChest = (title: string, at5: string, options: Options<number>) =>
-  describe(
-    title,
-    furniture(0, 'From which chests'),
-    choice(0, 'Give', listOptions(['An amount', 'Everything'])),
-    when(0, [0], [amount('Amount', { optionAt: 2, numberAt: 1, at: 3, slot: 0, furniture: 1, player: 1, least: 1 })]),
-    choice(5, at5, options),
-    check(4, 'Show a window to the player'),
-    longText('Text in the window', { longest: 200 }),
-    players(),
+const value = (row: Pick<AmountRow, 'highAt' | 'numberAt' | 'optionAt' | 'isUsed'>): AmountRow =>
+  referTo({ holderAt: 5, furniture: 1, player: 1, slot: 1, need: 'hasValue', sameHolderAt: 6, ...row });
+
+const given = { ...target, holders: RUN_HOLDERS, need: 'canBeGiven' } as const;
+const changed = { ...target, holders: EVERY_HOLDER, need: 'canBeWritten' } as const;
+const startValue = value({ optionAt: 4, highAt: 1, numberAt: 2 });
+const operand = value({ optionAt: 2, highAt: 3, numberAt: 4 });
+
+const givenAmount = referTo({
+  optionAt: 2,
+  numberAt: 1,
+  holderAt: 3,
+  slot: 0,
+  furniture: 1,
+  player: 1,
+  need: 'hasValue',
+  least: 1,
+});
+
+const giveFromChest = (choice: WiredField): WiredDescription =>
+  describeWith(
+    {
+      sources: [
+        furnitureRow(0, 'wiredfurni.params.sources.furni.title.chests'),
+        playerRow(0, 'wiredfurni.params.sources.users.title.reward_user'),
+        givenAmount,
+      ],
+      hasOpenSources: true,
+      hasPicksInSources: true,
+    },
+    radios(
+      'wiredfurni.params.rewarding_mode',
+      0,
+      titled([0, 1], (mode) => `wiredfurni.params.rewarding_mode.${mode}`),
+    ),
+    enabledWhen((form) => form.readNumber(0) === 0, [amount(givenAmount, 'wiredfurni.params.amount_to_give')]),
+    choice,
+    section('wiredfurni.reward_contract.reward_popup', [
+      longTextBox('wiredfurni.reward_contract.reward_popup.text', {
+        longest: LONGEST_REWARD_TEXT,
+        rows: 3,
+        hint: 'wiredfurni.reward_contract.reward_popup.text.tooltip',
+      }),
+      check(4, 'wiredfurni.reward_contract.reward_popup.show_by_default'),
+    ]),
   );
 
+const repeats = referTo({
+  optionAt: 2,
+  numberAt: 1,
+  holderAt: 3,
+  slot: 0,
+  furniture: 2,
+  player: 1,
+  need: 'hasValue',
+  least: 1,
+  most: MOST_REPEATS,
+});
+
+const isRepeated = (form: { readonly readNumber: (at: number) => number }): boolean => form.readNumber(0) > 0;
+
 export const VARIABLE_ACTION_BOXES: WiredDescriptions = {
-  39: describe(
-    'Give a variable',
-    variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0, need: 'canBeGiven' }),
-    amount('Starting value', {
-      optionAt: 4,
-      highAt: 1,
-      numberAt: 2,
-      at: 5,
-      slot: 1,
-      furniture: 1,
-      player: 1,
-      sameHolderAt: 6,
-    }),
-    check(3, 'Replace the value it already has'),
+  39: describeWith(
+    { sources: [given, startValue], hasOpenSources: true, hasPicksInSources: true },
+    variableOf(given, [check(3, 'wiredfurni.params.variables.value_settings.override_existing')]),
+    amount(startValue, 'wiredfurni.params.variables.value_settings.initial_value'),
   ),
-  40: describe(
-    'Take a variable away',
-    variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0, need: 'canBeGiven' }),
+  40: describeWith(
+    {
+      sources: [{ ...given, title: 'wiredfurni.params.sources.merged.title.variables' }],
+      hasOpenSources: true,
+      hasPicksInSources: true,
+    },
+    variableOf(given),
   ),
-  41: describe(
-    'Change the value of a variable',
-    variable('Variable', { slot: 0, at: 0, furniture: 0, player: 0, need: 'canBeWritten' }),
-    choice(1, 'Operation', OPERATIONS),
-    when(1, OPERATIONS_WITH_AMOUNT, [
-      amount('With', {
-        optionAt: 2,
-        highAt: 3,
-        numberAt: 4,
-        at: 5,
-        slot: 1,
-        furniture: 1,
-        player: 1,
-        sameHolderAt: 6,
+  41: describeWith(
+    { sources: [changed, operand], hasOpenSources: true, hasPicksInSources: true },
+    variableOf(changed),
+    menu('wiredfurni.params.variables.operation', 1, OPERATIONS),
+    enabledWhen((form) => hasAmount(form.readNumber(1)), [amount(operand)]),
+  ),
+  45: giveFromChest(
+    section(
+      'wiredfurni.params.earnings_category',
+      [select(5, 'wiredfurni.params.earnings_category', CURRENCIES)],
+      'folded',
+    ),
+  ),
+  46: giveFromChest(
+    section(
+      'wiredfurni.params.chest_iteration_type',
+      [
+        radioRows(
+          5,
+          titled([0, 1, 2], (choice) => `wiredfurni.params.chest_iteration_type.${choice}`),
+        ),
+      ],
+      'folded',
+    ),
+  ),
+  47: describeWith(
+    {
+      sources: [
+        furnitureRow(0, 'wiredfurni.params.sources.furni.title.chests'),
+        furnitureRow(1, 'wiredfurni.params.sources.furni.title.contracts'),
+        repeats,
+      ],
+      hasOpenSources: true,
+      hasPicksInSources: true,
+    },
+    radios(
+      'wiredfurni.params.contract.mode',
+      0,
+      titled([0, 1, 2], (choice) => `wiredfurni.params.contract.mode.${choice}`),
+    ),
+    enabledWhen(isRepeated, [amount(repeats, 'wiredfurni.params.contract.multiplier_selection')]),
+    checks('wiredfurni.params.contract.timeout', [
+      check(4, 'wiredfurni.params.contract.timeout.desc', {
+        below: [namedNumber(5, 'wiredfurni.params.contract.timeout.selection', TIMEOUT)],
       }),
     ]),
   ),
-  45: giveFromChest('Give currency from a chest', 'Currency', CURRENCIES),
-  46: giveFromChest('Give furniture from a chest', 'Order', TAKING_ORDERS),
-  47: describe(
-    'Start a transaction',
-    furniture(0, 'Which chests'),
-    furniture(1, 'Which contracts'),
-    choice(0, 'Repeat the contract', listOptions(['Once', 'So many times', 'As often as the player can'])),
-    when(
+  48: describeWith(
+    { sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title', (form) => form.readNumber(0) === 0)] },
+    usage('wiredfurni.params.cancel_transaction.usage_info'),
+    radios(
+      'wiredfurni.params.cancel_transaction.match_criteria',
       0,
-      [1, 2],
-      [
-        amount('Times at most', {
-          optionAt: 2,
-          numberAt: 1,
-          at: 3,
-          slot: 0,
-          furniture: 2,
-          player: 1,
-          least: 1,
-          most: LARGEST_INTEGER,
-        }),
-      ],
+      titled([0, 1], (choice) => `wiredfurni.params.cancel_transaction.match_criteria.${choice}`),
     ),
-    check(4, 'Cancel it after some time'),
-    when(4, [1], [number(5, 'Seconds', { least: 30, most: 3600 })]),
-    players(),
-  ),
-  48: describe(
-    'Cancel a transaction',
-    choice(0, 'Cancel', listOptions(['A transaction of these contracts', 'Any transaction'])),
-    when(0, [0], [furniture(0, 'Which contracts')]),
-    players(),
   ),
 };

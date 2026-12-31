@@ -1,87 +1,113 @@
 import { For } from 'solid-js';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
-import { TextField } from '../text-field/text-field.tsx';
+import textStyles from '../text-field/text-field.module.css';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
-import styles from './wired-fields.module.css';
+import { WiredSelect } from '../wired-select/wired-select.tsx';
+import type { FieldText } from './field-text.ts';
+import styles from './row-fields.module.css';
+import { Fields, Section, section } from './section.tsx';
 
 type Row = readonly [key: string, text: string];
 
-export const MOST_ROWS = 12;
+interface RowFields {
+  readonly beside: WiredField;
+  readonly below: readonly WiredField[];
+}
+
+const MOST_ROWS = 12;
 const LONGEST_KEY = 40;
+const ROW_COUNTS = Array.from({ length: MOST_ROWS + 1 }, (_unused, value) => ({ value, title: `${value}` }));
 
 const isRow = (row: unknown): row is Row =>
   Array.isArray(row) && row.length === 2 && row.every((entry) => typeof entry === 'string');
 
-const readRows = (form: WiredForm): readonly Row[] => {
+const EMPTY_ROW: Row = ['', ''];
+
+const readRows = (form: WiredForm): readonly unknown[] => {
   try {
     const rows: unknown = JSON.parse(form.settings().text);
-    return Array.isArray(rows) ? rows.filter(isRow) : [];
+    return Array.isArray(rows) ? rows : [];
   } catch {
     return [];
   }
 };
 
-const resize = (form: WiredForm, count: number): void => {
+const writeRows = (form: WiredForm, count: number, change?: { readonly position: number; readonly row: Row }): void => {
   const rows = readRows(form);
-  const text = JSON.stringify(Array.from({ length: count }, (_unused, position) => rows[position] ?? ['', '']));
+  const written = Array.from({ length: count }, (_unused, position) =>
+    position === change?.position ? change.row : (rows[position] ?? EMPTY_ROW),
+  );
+  form.change({ text: JSON.stringify(written) });
+};
+
+const resize = (form: WiredForm, count: number): void => {
+  writeRows(form, count);
   form.writeNumber(0, count);
-  form.change({ text });
 };
 
 const writeRow = (form: WiredForm, position: number, row: Row): void =>
-  form.change({ text: JSON.stringify(readRows(form).with(position, row)) });
+  writeRows(form, form.readNumber(0), { position, row });
+
+const readRow = (form: WiredForm, position: number): Row => {
+  const row = readRows(form)[position];
+  return isRow(row) ? row : EMPTY_ROW;
+};
 
 export const rowText =
-  (position: number, title: string, longest: number): WiredField =>
-  (props) => {
-    const row = (): Row => readRows(props.form)[position] ?? ['', ''];
-    return (
-      <LabelledField title={title}>
-        <TextField
-          type="text"
-          label={title}
-          hint=""
-          longestText={longest}
-          text={row()[1]}
-          onInput={(written) => writeRow(props.form, position, [row()[0], written])}
-        />
-      </LabelledField>
-    );
-  };
+  (position: number, title: FieldText, longest: number): WiredField =>
+  (props) => (
+    <input
+      class={textStyles['field']}
+      type="text"
+      aria-label={props.form.text(title)}
+      maxlength={longest}
+      value={readRow(props.form, position)[1]}
+      onInput={(event) => writeRow(props.form, position, [readRow(props.form, position)[0], event.currentTarget.value])}
+    />
+  );
 
-export const rows = (listFields: (position: number) => readonly WiredField[]): WiredField => {
-  const fieldsOfRows = Array.from({ length: MOST_ROWS }, (_unused, position) => listFields(position));
-  return (props) => {
-    const count = (): number => props.form.readNumber(0);
-    const row = (position: number): Row => readRows(props.form)[position] ?? ['', ''];
-    return (
-      <>
-        <NumberField
-          title="Number of rows"
-          least={0}
-          most={MOST_ROWS}
-          value={count()}
-          onChange={(value) => resize(props.form, value)}
-        />
-        <For each={fieldsOfRows.slice(0, count())}>
-          {(fields, position) => (
-            <section class={styles['group']}>
-              <LabelledField title={`Key ${position() + 1}`}>
-                <TextField
-                  type="text"
-                  label={`Key ${position() + 1}`}
-                  hint=""
-                  longestText={LONGEST_KEY}
-                  text={row(position())[0]}
-                  onInput={(key) => writeRow(props.form, position(), [key, row(position())[1]])}
-                />
-              </LabelledField>
-              <For each={fields}>{(Field) => <Field form={props.form} />}</For>
-            </section>
-          )}
-        </For>
-      </>
-    );
-  };
+const rowKey =
+  (position: number): WiredField =>
+  (props) => (
+    <input
+      class={textStyles['field']}
+      type="text"
+      aria-label={props.form.text('wiredfurni.params.link.key')}
+      maxlength={LONGEST_KEY}
+      value={readRow(props.form, position)[0]}
+      onInput={(event) => writeRow(props.form, position, [event.currentTarget.value, readRow(props.form, position)[1]])}
+    />
+  );
+
+const rowCount = section('wiredfurni.params.link.row_count', [
+  (props) => (
+    <WiredSelect
+      title={props.form.text('wiredfurni.params.link.row_count')}
+      options={ROW_COUNTS}
+      value={props.form.readNumber(0)}
+      onChange={(count) => resize(props.form, count)}
+    />
+  ),
+]);
+
+export const rows = (listFields: (position: number) => RowFields): readonly WiredField[] => {
+  const listed = Array.from({ length: MOST_ROWS }, (_unused, position) => ({
+    key: rowKey(position),
+    ...listFields(position),
+  }));
+  return [
+    rowCount,
+    (props) => (
+      <For each={listed.slice(0, props.form.readNumber(0))}>
+        {({ below, beside, key }, position) => (
+          <Section title={props.form.text('wiredfurni.params.link.row', { number: position() + 1 })}>
+            <div class={styles['key']}>
+              <span>{props.form.text('wiredfurni.params.link.key')}</span>
+              <Fields form={props.form} fields={[key, beside]} />
+            </div>
+            <Fields form={props.form} fields={below} />
+          </Section>
+        )}
+      </For>
+    ),
+  ];
 };
