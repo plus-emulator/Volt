@@ -20,6 +20,7 @@ export const SHOP_ART: PanelArt = {
     { name: 'ninja-stage', sheet: 'catalogue_effects_ninja' },
     { name: 'bundle', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_pic_deal_icon_narrow' },
     { name: 'bundle-stage', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_dyndeal_background' },
+    { name: 'bundle-star', sheet: 'catalogue_bundle_star' },
     { name: 'offer-swatch', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_clr_27x22_2' },
     { name: 'offer-swatch-frame', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_clr_27x22_1' },
     { name: 'offer-swatch-chosen', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_clr_27x22_3' },

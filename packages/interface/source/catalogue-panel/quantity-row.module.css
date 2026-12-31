@@ -1,5 +1,9 @@
 @layer components {
   .row {
+    --bonus: #92d27c;
+    --saving: #f00;
+
+    position: relative;
     display: grid;
     grid-template-columns: 4.0625rem 7.1875rem 5.25rem minmax(0, 1fr);
     align-items: center;
@@ -7,24 +11,60 @@
     margin-block-end: calc(-1 * var(--browser-gap));
 
     & > input {
+      position: relative;
       inline-size: 1.875rem;
       min-block-size: max(1.5625rem, var(--size-control));
       padding-inline: 0.1875rem;
+      appearance: textfield;
     }
+  }
 
-    & > :nth-child(3) {
-      padding-inline-start: 1.25rem;
+  .free {
+    position: absolute;
+    inset: 0 auto auto 4.0625rem;
+    box-sizing: border-box;
+    inline-size: 8.4375rem;
+    block-size: 1.5625rem;
+    padding: 0.4375rem 0 0 1.875rem;
+    border-radius: var(--radius-inner);
+    background: var(--bonus);
+    color: var(--color-text-on-field);
+    font-size: var(--font-size-small);
+    font-style: italic;
+    white-space: nowrap;
+
+    &::after {
+      position: absolute;
+      inset: -0.125rem auto auto 6.75rem;
+      content: var(--icon-bundle-star, none);
     }
   }
 
   .label {
     color: var(--color-placeholder);
+
+    &:not(:first-child) {
+      grid-column: 3;
+      padding-inline-start: 1.25rem;
+    }
   }
 
   .price {
     justify-self: end;
     padding-inline-end: 0.1875rem;
-    font-size: 1rem;
+
+    & > span {
+      flex-wrap: nowrap;
+      column-gap: 0;
+    }
+
+    & > span > span + span::before {
+      content: "+";
+    }
+
+    & s {
+      text-decoration: 0.125rem line-through var(--saving);
+    }
   }
 
   @media (pointer: coarse) {

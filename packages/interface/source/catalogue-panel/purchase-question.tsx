@@ -1,4 +1,4 @@
-import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type Price } from '@volt/world';
+import { type CatalogueOffer, type CatalogueProduct, countFreeItems, findSingleProduct, type Price } from '@volt/world';
 import { createMemo, Loading, Show, useContext } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
@@ -52,6 +52,7 @@ export interface PurchaseSummary extends Partial<OfferDescription> {
 interface PurchaseQuestionProps {
   readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
   readonly summary: PurchaseSummary;
+  readonly isGift?: boolean;
   readonly locateImage: (path: string) => string;
   readonly onConfirm: () => void;
 }
@@ -74,8 +75,9 @@ const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   </Show>
 );
 
-const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConfirm'>) => {
+const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'isGift' | 'onConfirm'>) => {
   const readText = useWindowTexts();
+  const freeItems = () => (props.summary.layout ? 0 : countFreeItems(props.summary.quantity ?? 1));
   return (
     <div class={styles['details']} data-layout={props.summary.layout}>
       <div class={styles['picture']}>
@@ -87,6 +89,9 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'purchase' | 'onConf
         <strong class={styles['name']}>{props.summary.title}</strong>
         <Show when={(props.summary.quantity ?? 1) > 1}>
           <strong>X {props.summary.quantity}</strong>
+        </Show>
+        <Show when={freeItems() > 0}>
+          <strong>{readText('shop.bonus.items.count', { amount: String(freeItems()) })}</strong>
         </Show>
         <Show when={props.summary.price}>
           {(price) => (
@@ -106,7 +111,9 @@ export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
   const isWaiting = () => props.purchase.stage() === 'waiting';
   return (
     <ModalCard
-      title={readText('catalog.purchase_confirmation.title')}
+      title={readText(
+        props.isGift ? 'catalog.purchase_confirmation.gift.title' : 'catalog.purchase_confirmation.title',
+      )}
       look="purchase"
       isLocked={isWaiting()}
       field={() => <PurchaseDetails summary={props.summary} locateImage={props.locateImage} />}
@@ -120,7 +127,7 @@ export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
             {readText('catalog.purchase_confirmation.cancel')}
           </PushButton>
           <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            {readText('catalog.purchase_confirmation.buy')}
+            {readText(props.isGift ? 'catalog.purchase_confirmation.gift' : 'catalog.purchase_confirmation.buy')}
           </PushButton>
         </>
       )}

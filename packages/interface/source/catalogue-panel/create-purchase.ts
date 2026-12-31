@@ -13,6 +13,7 @@ interface PurchaseTarget {
 interface PurchaseOutcome {
   readonly successNotice?: string | undefined;
   readonly onBought?: () => void;
+  readonly onRefused?: (refusal: PurchaseRefusal) => void;
 }
 
 interface PurchaseDetails {
@@ -32,7 +33,7 @@ const REFUSAL_TEXTS = {
   points: 'catalog.alert.purchaseerror.description',
   owned: 'catalog.alert.purchaseerror.badgeexists.description',
   undelivered: 'catalog.alert.purchaseerror.description',
-  recipient: 'catalog.alert.purchaseerror.description.14',
+  recipient: 'catalog.gift_wrapping.receiver_not_found.info',
   blocked: 'catalog.alert.purchaseerror.description.13',
 } as const satisfies Record<PurchaseRefusal, string>;
 
@@ -41,13 +42,16 @@ export const describePurchaseRefusal = (readText: TextReader, refusal: PurchaseR
 
 export const createPurchaseConfirmation = (
   catalogue: Catalogue,
-  { onBought, successNotice = '' }: PurchaseOutcome = {},
+  { onBought, onRefused, successNotice = '' }: PurchaseOutcome = {},
 ): Confirmation => {
   const readText = useWindowTexts();
   const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   onCleanup(
     catalogue.subscribe((change) => {
-      if (change.kind === 'purchaseRefused') confirmation.settle(describePurchaseRefusal(readText, change.reason));
+      if (change.kind === 'purchaseRefused') {
+        confirmation.settle(describePurchaseRefusal(readText, change.reason));
+        onRefused?.(change.reason);
+      }
       if (change.kind !== 'purchaseCompleted' || confirmation.stage() !== 'waiting') return;
       confirmation.settle(successNotice);
       onBought?.();

@@ -79,8 +79,10 @@ const QUANTITY_WITH_FREE_ITEM = 6;
 
 export const MOST_PER_PURCHASE = 100;
 
+export const countFreeItems = (quantity: number): number => Math.floor(quantity / QUANTITY_WITH_FREE_ITEM);
+
 export const priceOffer = ({ credits, points, pointsType }: Price, quantity: number): Price => {
-  const paidQuantity = quantity - Math.floor(quantity / QUANTITY_WITH_FREE_ITEM);
+  const paidQuantity = quantity - countFreeItems(quantity);
   return { credits: credits * paidQuantity, points: points * paidQuantity, pointsType };
 };
 

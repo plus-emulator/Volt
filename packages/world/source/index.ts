@@ -43,6 +43,7 @@ export {
   type CataloguePromotion,
   MOST_PER_PURCHASE,
   type PetNameRefusal,
+  countFreeItems,
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
