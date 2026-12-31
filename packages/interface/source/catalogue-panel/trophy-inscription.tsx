@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { PageText } from './page-text.tsx';
@@ -14,8 +14,12 @@ const LONGEST_INSCRIPTION = 300;
 
 export const TrophyInscription = (props: TrophyInscriptionProps) => {
   const [text, setText] = createSignal('');
+  const [box, setBox] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  onSettled(() => {
+    if (!matchMedia('(pointer: coarse)').matches) box()?.querySelector('textarea')?.focus({ preventScroll: true });
+  });
   return (
-    <div class={styles['inscription']}>
+    <div ref={setBox} class={styles['inscription']}>
       <span>
         <PageText markup={props.label} links={props.links} />
       </span>

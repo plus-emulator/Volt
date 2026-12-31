@@ -4,7 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PriceBox } from '../price-box/price-box.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findMetalColor, findTrophy, groupByMetal, type Metal, METALS } from './group-by-metal.ts';
 import offerStyles from './offer-browser.module.css';
@@ -37,9 +37,9 @@ const TrophyStage = (props: TrophyStageProps) => {
       <Loading>
         <PaintedImage image={image()} />
       </Loading>
-      <strong class={styles['price']}>
-        <PriceTag price={offer()} locateImage={props.controls.locateImage} />
-      </strong>
+      <div class={styles['price']}>
+        <PriceBox price={offer()} locateImage={props.controls.locateImage} />
+      </div>
       <Show when={props.canTurn}>
         <div class={styles['models']}>
           <PushButton label="Previous trophy" onPress={() => props.onTurn(-1)}>
@@ -65,7 +65,7 @@ export const TrophiesPage = (props: TrophiesPageProps) => {
   };
   const metals = () =>
     METALS.flatMap((known) => {
-      const cast = models()[position()]?.[known];
+      const cast = findTrophy(models()[position()], known);
       return cast ? [{ hexCode: findMetalColor(known), name: describer()(cast).title }] : [];
     });
   const chooseMetal = (hexCode: string): void => {
@@ -81,7 +81,12 @@ export const TrophiesPage = (props: TrophiesPageProps) => {
           <>
             <TrophyStage offer={shown()} controls={props.controls} canTurn={models().length > 1} onTurn={turn} />
             <div class={[offerStyles['colors'], styles['metals']]}>
-              <ColorChoice options={metals()} chosenCode={findMetalColor(metal())} onChoose={chooseMetal} />
+              <ColorChoice
+                look="swatch"
+                options={metals()}
+                chosenCode={findMetalColor(metal())}
+                onChoose={chooseMetal}
+              />
             </div>
             <PurchaseBar page={props.page} offer={shown()} controls={props.controls} />
           </>
