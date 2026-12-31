@@ -58,6 +58,7 @@
       inset-inline-start: 10.75rem;
       inline-size: 4.5rem;
       block-size: 1.8125rem;
+      padding-inline: 0;
       font-weight: bold;
     }
   }

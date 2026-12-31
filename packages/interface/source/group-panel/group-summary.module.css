@@ -45,6 +45,10 @@
     grid-auto-rows: minmax(2rem, auto);
     gap: 0.8125rem;
 
+    &:not(:has(> *)) {
+      display: none;
+    }
+
     & img[data-group-type] {
       margin-inline-end: 0.375rem;
       vertical-align: -0.1875rem;
