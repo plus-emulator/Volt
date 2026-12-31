@@ -5,6 +5,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { OfferImage } from './offer-image.tsx';
 import styles from './market-confirmation.module.css';
 
 const NO_AVERAGE = ' - ';
@@ -25,7 +26,7 @@ export const MarketConfirmation = (props: MarketConfirmationProps) => {
       <Panel title={readText('catalog.marketplace.confirm_title')} rules={CONFIRMATION_RULES} onClose={props.onClose}>
         <div class={styles['offer']}>
           <span class={styles['picture']}>
-            <img src={props.description.iconUrl} alt="" />
+            <OfferImage furniture={props.offer.furniture} iconUrl={props.description.iconUrl} />
           </span>
           <strong class={styles['name']}>{props.description.title}</strong>
           <em class={styles['question']}>{readText('catalog.marketplace.confirm_header')}</em>

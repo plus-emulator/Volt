@@ -16,6 +16,8 @@
   .picture {
     display: grid;
     place-items: center;
+    position: relative;
+    isolation: isolate;
     box-sizing: border-box;
     border: 0.0625rem solid var(--color-well-edge);
     border-radius: var(--radius-inner);

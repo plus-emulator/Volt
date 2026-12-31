@@ -1,9 +1,9 @@
 import type { OwnMarketOffer } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber, FurnitureDescriptionFinder } from '../building-controls.ts';
-import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { OfferImage } from './offer-image.tsx';
 import rowStyles from './offer-row.module.css';
 import styles from './own-offers.module.css';
 
@@ -39,10 +39,7 @@ export const OwnOfferRow = (props: OwnOfferRowProps) => {
   return (
     <article class={[rowStyles['row'], styles['row']]} data-status={props.offer.status}>
       <span class={rowStyles['image']}>
-        <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
-        <Show when={props.offer.furniture.editionNumber > 0}>
-          <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
-        </Show>
+        <OfferImage furniture={props.offer.furniture} iconUrl={description().iconUrl} />
       </span>
       <strong class={[rowStyles['name'], styles['line']]}>{description().title}</strong>
       <span class={[rowStyles['text'], styles['line']]}>{props.findText(props.offer.furniture)}</span>

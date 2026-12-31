@@ -8,13 +8,13 @@ interface ChartDay {
 
 interface PriceChartProps {
   readonly title: string;
-  readonly dayCount: number;
   readonly days: readonly ChartDay[];
 }
 
 const CHART_WIDTH = 320;
 const PLOT_TOP = 6;
 const PLOT_HEIGHT = 187;
+const SHOWN_DAYS = 30;
 const DIGIT_WIDTH = 6;
 const GRID_LINES = [0, 1, 2, 3, 4, 5];
 
@@ -28,7 +28,7 @@ export const PriceChart = (props: PriceChartProps) => {
   const plotStart = () => String(highest()).length * DIGIT_WIDTH + 4;
   const plotWidth = () => CHART_WIDTH - plotStart();
   const locate = ({ amount, dayOffset }: ChartDay): string => {
-    const x = CHART_WIDTH + (plotWidth() * dayOffset) / Math.max(1, props.dayCount);
+    const x = CHART_WIDTH + (plotWidth() * dayOffset) / SHOWN_DAYS;
     return `${x},${PLOT_TOP + PLOT_HEIGHT * (1 - amount / highest())}`;
   };
   const locateLine = (line: number): number => PLOT_TOP + ((PLOT_HEIGHT - 1) / 5) * line + 0.5;

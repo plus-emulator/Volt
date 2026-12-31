@@ -39,6 +39,11 @@
     background: var(--color-field);
   }
 
+  .plaque {
+    position: absolute;
+    inset: -0.1875rem auto auto 2.375rem;
+  }
+
   .name {
     padding: 0.1875rem 5rem 0 0;
     min-inline-size: 0;

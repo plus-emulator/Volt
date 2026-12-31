@@ -1,11 +1,11 @@
 import type { MarketOffer } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
+import { createMemo } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-offers.module.css';
+import { OfferImage } from './offer-image.tsx';
 import rowStyles from './offer-row.module.css';
 
 export const OFFER_ROW_HEIGHT = 59;
@@ -31,10 +31,7 @@ const OfferRow = (props: OfferRowProps) => {
   return (
     <article class={rowStyles['row']}>
       <span class={rowStyles['image']}>
-        <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
-        <Show when={props.offer.furniture.editionNumber > 0}>
-          <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
-        </Show>
+        <OfferImage furniture={props.offer.furniture} iconUrl={description().iconUrl} />
       </span>
       <strong class={rowStyles['name']}>{description().title}</strong>
       <span class={[rowStyles['price'], styles['price']]}>

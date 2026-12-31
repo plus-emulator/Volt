@@ -1,4 +1,4 @@
-import type { FurnitureReference } from './furniture.ts';
+import type { FloorFurniture, FurnitureReference } from './furniture.ts';
 import { Subscribable } from './subscribable.ts';
 
 export interface MarketplaceRules {
@@ -11,10 +11,9 @@ export interface MarketplaceRules {
   readonly halfFeePrice: number;
 }
 
-export interface MarketFurniture extends Pick<FurnitureReference, 'kind'> {
+export interface MarketFurniture extends Pick<FurnitureReference, 'kind'>, Pick<FloorFurniture, 'limitedEdition'> {
   readonly typeId: number;
   readonly state: string;
-  readonly editionNumber: number;
 }
 
 export interface MarketOffer {

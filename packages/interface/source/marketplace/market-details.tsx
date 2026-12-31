@@ -2,7 +2,7 @@ import type { MarketHistory, MarketOffer } from '@volt/world';
 import { createEffect, createSignal, For, Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { LimitedMark } from '../limited-mark/limited-mark.tsx';
+import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -32,8 +32,12 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistory
     <div class={styles['summary']}>
       <span class={styles['picture']}>
         <img src={props.description.iconUrl} alt="" />
-        <Show when={props.offer.furniture.editionNumber > 0}>
-          <LimitedMark isAnimated serialNumber={props.offer.furniture.editionNumber} />
+        <Show when={props.offer.furniture.limitedEdition}>
+          {(edition) => (
+            <span class={styles['plaque']}>
+              <LimitedPlaque edition={edition()} />
+            </span>
+          )}
         </Show>
       </span>
       <strong class={styles['name']}>{props.description.title}</strong>
@@ -84,7 +88,6 @@ const OfferCharts = (props: OfferHistoryProps) => {
           {(shown) => (
             <PriceChart
               title={describeChart()}
-              dayCount={shown().dayCount}
               days={shown().days.map(({ averagePrice, dayOffset, soldCount }) => ({
                 dayOffset,
                 amount: chart() === 'price_development' ? averagePrice : soldCount,
