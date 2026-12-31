@@ -30,7 +30,7 @@ const TaskLevels = (props: TaskLevelsProps) => {
             data-is-current={index() === findTaskLevel(props.task) ? '' : undefined}
           >
             <span class={styles['levelName']}>{text('reward_track.levels.level', { level: index() + 1 })}</span>
-            <TrackBar progress={props.task.progress} goal={level.goal} />
+            <TrackBar level={index()} progress={props.task.progress} goal={level.goal} />
             <span class={styles['progress']}>
               {props.task.progress} / {level.goal}
             </span>

@@ -17,10 +17,26 @@
     border: 0.0625rem solid #000;
     border-radius: 0.25rem;
     background: linear-gradient(#ffec52, #ffcd33 50%, #f3ae14);
-    transition: inline-size 0.3s ease-out;
 
-    &[data-is-full] {
+    &::before {
+      display: block;
+      block-size: 100%;
+      border-radius: 0.1875rem;
       background: linear-gradient(#b7f56a, #98d64b 50%, #79b72c);
+      opacity: 0;
+      content: "";
+    }
+
+    &[data-is-full]::before {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: inline-size var(--motion) cubic-bezier(0.45, 0, 0.55, 1);
+
+      &[data-is-full]::before {
+        transition: opacity 0.3s var(--motion);
+      }
     }
 
     &[data-is-empty] {

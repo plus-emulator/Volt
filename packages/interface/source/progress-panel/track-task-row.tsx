@@ -34,7 +34,7 @@ export const TrackTaskRow = (props: TrackTaskRowProps) => {
           {props.description.text}
         </span>
         <span class={styles['bar']}>
-          <TrackBar progress={props.task.progress} goal={goal()} />
+          <TrackBar level={findTaskLevel(props.task)} progress={props.task.progress} goal={goal()} />
         </span>
         <span class={styles['numbers']}>
           {props.task.progress} / {goal()}

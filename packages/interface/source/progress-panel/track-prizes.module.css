@@ -132,8 +132,8 @@
       border: inherit;
       border-radius: inherit;
       background: linear-gradient(#a2e055, #74b227);
-      clip-path: inset(0 calc(100% - var(--reached) * 0.0625rem) 0 0);
-      transition: clip-path 0.3s ease-out;
+      clip-path: inset(0 calc(100% - var(--reached) * 37.625rem) 0 0);
+      transition: clip-path var(--motion) cubic-bezier(0.45, 0, 0.55, 1);
       content: "";
     }
   }

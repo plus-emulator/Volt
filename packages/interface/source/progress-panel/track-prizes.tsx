@@ -1,6 +1,7 @@
 import { findRewardStatus, type RewardTrack, type TrackReward } from '@volt/world';
 import { createMemo, createSignal, For } from 'solid-js';
 import type { ProgressControls } from '../progress-controls.ts';
+import { createBarMotion } from './create-bar-motion.ts';
 import { findPage, layOutPrizes, placePoints } from './prize-layout.ts';
 import { PrizePages } from './prize-pages.tsx';
 import { PrizePoints, PrizeTiers } from './prize-tiers.tsx';
@@ -27,6 +28,7 @@ export const TrackPrizes = (props: TrackPrizesProps) => {
   const place = (points: number): number => Math.round(placePoints(layout(), points, page()));
   const reachedWidth = () =>
     Math.min(BAR_WIDTH, Math.max(0, Math.trunc(placePoints(layout(), props.track.points, page()))));
+  const motion = createBarMotion(() => ({ stage: page(), share: reachedWidth() / BAR_WIDTH }));
   const waiting = () =>
     props.track.rewards.filter(
       (reward) => findRewardStatus(props.track, reward) === 'ready' && findRewardPage(reward) !== page(),
@@ -39,7 +41,7 @@ export const TrackPrizes = (props: TrackPrizesProps) => {
       <span class={[boxStyles['box'], styles['ground']]} />
       <span class={[boxStyles['box'], styles['band']]} />
       <PrizeTiers hasPremium={hasPremiumTier()} />
-      <span class={styles['bar']} style={{ '--reached': reachedWidth() }} />
+      <span class={styles['bar']} style={{ '--reached': motion().share, '--motion': `${motion().milliseconds}ms` }} />
       <PrizePoints points={shownPoints()} reachedPoints={props.track.points} place={place} />
       <ul class={styles['content']}>
         <For each={shownRewards()} keyed={({ id }) => id}>
