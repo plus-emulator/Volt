@@ -68,6 +68,18 @@ const ILLUMINA_PALETTES: Readonly<Record<string, string>> = {
   'wired-frost': 'frost_wired',
 };
 
+const RANKING_SHEETS: Readonly<Record<string, string>> = {
+  all: 'all',
+  achievement: 'ach',
+  uncommon: 'rarity_uncommon',
+  rare: 'rarity_1',
+  epic: 'rarity_2',
+  mythical: 'rarity_3',
+  legendary: 'rarity_4',
+  unique: 'rarity_5',
+};
+const RANKING_BUTTONS = [0, 18, 37];
+
 const describeClassic = ({ name, color, closeRows }: ClassicFrame): PanelArt => {
   const tint = { color, rows: Number.POSITIVE_INFINITY };
   return {
@@ -161,6 +173,24 @@ const describeIllumina = ([name, palette]: readonly [string, string]): PanelArt 
   icons: describeIlluminaClose(name, palette),
 });
 
+const describeRanking = ([name, sheet]: readonly [string, string]): PanelArt => ({
+  fileName: `frame-ranking-${name}.css`,
+  bundle: WINDOW_BUNDLE,
+  parts: [
+    {
+      name: `frame-ranking-${name}`,
+      sheet: `ubuntu_frame_leaderboard_${sheet}_png`,
+      region: [0, 0, 193, 130],
+      slices: [87, 96, 42],
+    },
+  ],
+  icons: BUTTON_STATES.map((state, index) => ({
+    name: `frame-ranking-${name}-close${state}`,
+    sheet: 'leaderboard_button_close_png',
+    region: [RANKING_BUTTONS[index] ?? 0, 0, 15, 16],
+  })),
+});
+
 const CORNER_ART: PanelArt = {
   fileName: 'corner.css',
   bundle: WINDOW_BUNDLE,
@@ -173,4 +203,5 @@ export const FRAME_ART: readonly PanelArt[] = [
   ...Object.entries(DEFAULT_COLORS).map(describeDefault),
   ...DIALOGS.map(describeDialog),
   ...Object.entries(ILLUMINA_PALETTES).map(describeIllumina),
+  ...Object.entries(RANKING_SHEETS).map(describeRanking),
 ];

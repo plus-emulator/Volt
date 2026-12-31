@@ -16,6 +16,7 @@ export const PROGRESS_ART: PanelArt = {
     })),
     { name: 'ranking-achievement', sheet: 'badges_emblem_achievement' },
     { name: 'ranking-achievement-extended', sheet: 'badges_emblem_achievement_extended' },
+    { name: 'ranking-opener', sheet: 'badge_leaderboard_dropdown_opener' },
     { name: 'ranking-header', sheet: 'badge_leaderboard_header' },
     { name: 'ranking-row-even', sheet: 'badge_leaderboard_entry_even' },
     { name: 'ranking-row-odd', sheet: 'badge_leaderboard_entry_uneven' },
