@@ -51,6 +51,7 @@ export class Navigator extends Subscribable {
   #homeRoomId = 0;
   #savedSearches: readonly SavedSearch[] = [];
   #foldedSections: ReadonlySet<string> = new Set();
+  #openedSection = '';
 
   get search(): RoomSearch {
     return this.#search;
@@ -110,10 +111,6 @@ export class Navigator extends Subscribable {
 
   get savedSearches(): readonly SavedSearch[] {
     return this.#savedSearches;
-  }
-
-  get foldedSections(): ReadonlySet<string> {
-    return this.#foldedSections;
   }
 
   readonly changeSearch = (search: RoomSearch): void => {
@@ -180,6 +177,8 @@ export class Navigator extends Subscribable {
   readonly leaveSection = (): void => this.changeSearch(this.#widerSearch);
 
   receive(foundRooms: FoundRooms): void {
+    const [first, second] = foundRooms.sections;
+    this.#openedSection = first && !second ? first.code : '';
     this.#foundRooms = foundRooms;
     this.announce();
   }
@@ -221,6 +220,10 @@ export class Navigator extends Subscribable {
     this.announce();
   }
 
+  isFolded(code: string): boolean {
+    return code !== this.#openedSection && this.#foldedSections.has(code);
+  }
+
   listFoldedSections(codes: Iterable<string>): void {
     this.#foldedSections = new Set(codes);
     this.announce();
@@ -228,6 +231,7 @@ export class Navigator extends Subscribable {
 
   foldSection(code: string, isFolded: boolean): void {
     const section = new Set([code]);
+    if (code === this.#openedSection) this.#openedSection = '';
     this.listFoldedSections(isFolded ? this.#foldedSections.union(section) : this.#foldedSections.difference(section));
   }
 

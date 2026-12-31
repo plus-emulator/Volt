@@ -26,6 +26,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const search = followSource(navigator, (source) => source.search);
+  const chosenTab = createMemo<string | undefined>((kept) => TABS.find((tab) => tab === search().category) ?? kept);
   const hasSavedSearches = followSource(navigator, ({ window }) => window?.isPaneOpen ?? false);
   const toggleSavedSearches = (): void => {
     const { window } = navigator;
@@ -49,7 +50,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
         </button>
         <TabBar
           tabs={tabs()}
-          chosen={search().category}
+          chosen={chosenTab()}
           onChoose={(category) => navigator.changeSearch({ category, query: '' })}
         />
       </nav>

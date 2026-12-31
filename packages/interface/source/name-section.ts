@@ -1,5 +1,5 @@
-import { SECTION_TITLE_TEXT_KEYS } from '../window-text-keys/section-title-text-keys.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { SECTION_TITLE_TEXT_KEYS } from './window-text-keys/section-title-text-keys.ts';
+import type { TextReader } from './window-texts.tsx';
 
 const CATEGORY_PREFIX = 'category__';
 
