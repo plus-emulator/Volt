@@ -25,9 +25,6 @@
   }
 
   .height {
-    --thumb-edge: 0.0625rem solid #919191;
-    --thumb: linear-gradient(var(--color-field-hovered) 0.1875rem, #e2e2e2 0.1875rem 50%, var(--color-row-tools) 50%);
-
     display: grid;
     grid-template-columns: 1.1875rem 1fr 3.625rem;
     align-items: center;
@@ -53,6 +50,7 @@
     padding: 0;
     border: 0 solid;
     border-image: var(--art-field);
+    background: none;
     image-rendering: pixelated;
     cursor: pointer;
     appearance: none;
@@ -61,9 +59,9 @@
       box-sizing: border-box;
       inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
-      border: var(--thumb-edge);
-      border-radius: 0.25rem;
-      background: var(--thumb);
+      border: 0 solid;
+      border-image: var(--art-etched-button);
+      background: none;
       appearance: none;
 
       @media (pointer: coarse) {
@@ -71,17 +69,33 @@
       }
     }
 
+    &::-webkit-slider-thumb:hover {
+      border-image: var(--art-etched-button-hovered);
+    }
+
+    &::-webkit-slider-thumb:active {
+      border-image: var(--art-etched-button-pressed);
+    }
+
     &::-moz-range-thumb {
       box-sizing: border-box;
       inline-size: 1.25rem;
       block-size: max(1.875rem, var(--size-control));
-      border: var(--thumb-edge);
-      border-radius: 0.25rem;
-      background: var(--thumb);
+      border: 0 solid;
+      border-image: var(--art-etched-button);
+      background: none;
 
       @media (pointer: coarse) {
         inline-size: var(--size-control);
       }
+    }
+
+    &::-moz-range-thumb:hover {
+      border-image: var(--art-etched-button-hovered);
+    }
+
+    &::-moz-range-thumb:active {
+      border-image: var(--art-etched-button-pressed);
     }
   }
 
