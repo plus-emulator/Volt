@@ -27,11 +27,7 @@ export const HabbiconSetPage = (props: HabbiconSetPageProps) => {
   return (
     <div class={styles['page']}>
       <h3 class={styles['title']}>{props.title}</h3>
-      <ProgressBar
-        text={`${countCollected(props.set)} / ${props.set.habbicons.length}`}
-        progress={countCollected(props.set)}
-        goal={props.set.habbicons.length}
-      />
+      <ProgressBar label="Collected habbicons" progress={countCollected(props.set)} goal={props.set.habbicons.length} />
       <Show when={canBuySet(props.set)}>
         <SetPurchase set={props.set} controls={props.controls} />
       </Show>

@@ -39,9 +39,10 @@ export const AchievementDetails = (props: AchievementDetailsProps) => {
       <Show when={!props.achievement.isFinished}>
         <span class={styles['bar']}>
           <ProgressBar
-            text={text('achievements.details.progress', values())}
+            label={text('achievements.details.progress', values())}
             progress={props.achievement.progress - props.achievement.levelStart}
             goal={props.achievement.goal - props.achievement.levelStart}
+            isLabelShown
           />
         </span>
       </Show>

@@ -28,9 +28,10 @@ export const QuestTracker = (props: QuestTrackerProps) => {
       <p class={styles['words']}>{props.describe.text}</p>
       <span class={styles['bar']}>
         <ProgressBar
-          text={text('quests.tracker.progress', { progress: countPercent(props.quest) })}
+          label={text('quests.tracker.progress', { progress: countPercent(props.quest) })}
           progress={props.quest.progress}
           goal={props.quest.goal}
+          isLabelShown
         />
       </span>
       <Show when={props.onDetails}>

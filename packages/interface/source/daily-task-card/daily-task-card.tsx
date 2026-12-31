@@ -81,9 +81,10 @@ export const DailyTaskCard = (props: DailyTaskCardProps) => {
           }
         >
           <ProgressBar
-            text={text('quests.tracker.progress', { progress: countPercent(props.task) })}
+            label={text('quests.tracker.progress', { progress: countPercent(props.task) })}
             progress={props.task.progress}
             goal={props.task.goal}
+            isLabelShown
           />
         </Show>
       </div>
