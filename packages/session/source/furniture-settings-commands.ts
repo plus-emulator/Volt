@@ -65,8 +65,8 @@ export class FurnitureSettingsCommands {
     this.#send(encodeChangeStackHeight({ furnitureId, height: measureHeight(height) }));
   };
 
-  readonly changeWalkHeight = ({ furnitureId, height }: StackHeightChange, canWalkUnder: boolean): void => {
-    this.#send(encodeChangeWalkHeight({ furnitureId, height: measureHeight(height), canWalkUnder }));
+  readonly changeWalkHeight = ({ furnitureId, height }: StackHeightChange, canShareTile: boolean): void => {
+    this.#send(encodeChangeWalkHeight({ furnitureId, height: measureHeight(height), canShareTile }));
   };
 
   readonly liftAboveStack = (furnitureId: number): void => {

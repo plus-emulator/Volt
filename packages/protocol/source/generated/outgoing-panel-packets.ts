@@ -537,12 +537,12 @@ export const encodeChangeStackHeight = (packet: {
 export const encodeChangeWalkHeight = (packet: {
   readonly furnitureId: number;
   readonly height: number;
-  readonly canWalkUnder: boolean;
+  readonly canShareTile: boolean;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2673)
     .writeInteger(packet.furnitureId)
     .writeInteger(packet.height)
-    .writeBoolean(packet.canWalkUnder)
+    .writeBoolean(packet.canShareTile)
     .finish();
 
 export const encodeNudgeStackHeight = (packet: {

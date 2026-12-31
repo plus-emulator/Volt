@@ -4,7 +4,7 @@ export interface FurnitureSettings {
   readonly changeStackHeight: (change: { readonly furnitureId: number; readonly height: number }) => void;
   readonly changeWalkHeight: (
     change: { readonly furnitureId: number; readonly height: number },
-    canWalkUnder: boolean,
+    canShareTile: boolean,
   ) => void;
   readonly liftAboveStack: (furnitureId: number) => void;
   readonly nudgeStackHeight: (furnitureId: number, isDown: boolean) => void;
