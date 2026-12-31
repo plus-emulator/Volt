@@ -1,0 +1,117 @@
+@layer components {
+  .frame,
+  .stage {
+    position: relative;
+    flex: none;
+    block-size: 19.75rem;
+    overflow: hidden;
+  }
+
+  .field {
+    --steady-ground: var(--board-ground);
+
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: scroll;
+
+    @media not (pointer: coarse) {
+      inline-size: calc(100% + 0.25rem);
+      block-size: calc(100% + 0.25rem);
+
+      .stage > & {
+        inline-size: calc(100% + 0.125rem);
+        block-size: calc(100% + 0.1875rem);
+      }
+    }
+
+    .stage > & {
+      border: solid #fff;
+      border-width: 0.125rem 0 0 0.0625rem;
+    }
+  }
+
+  .frame:has(> input:focus-visible)::after {
+    position: absolute;
+    inset: 0;
+    outline: 0.125rem solid var(--color-focus);
+    outline-offset: -0.125rem;
+    pointer-events: none;
+    content: "";
+  }
+
+  .ground,
+  .paper {
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    min-block-size: 100%;
+
+    & > canvas {
+      display: block;
+    }
+  }
+
+  .ground {
+    position: relative;
+    padding-block: var(--map-margin);
+    background: #000;
+    touch-action: none;
+
+    & > * {
+      pointer-events: none;
+    }
+  }
+
+  .paper {
+    background: #fff;
+  }
+
+  .mark {
+    position: absolute;
+    inset: var(--map-margin) auto auto 0;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: visible;
+
+    & > polygon {
+      fill: rgb(255 255 255 / 35%);
+      stroke: #000;
+      stroke-width: 4;
+    }
+
+    & > :last-child {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+    }
+  }
+
+  .cursor {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .zoom {
+    position: absolute;
+    inset-block-end: 1.3125rem;
+    inset-inline-start: 0.4375rem;
+    display: grid;
+    place-items: center;
+    inline-size: max(1.875rem, var(--size-control));
+    block-size: max(1.875rem, var(--size-control));
+  }
+
+  @media (width >= 60rem) and (height >= 30rem) and (not (pointer: coarse)) {
+    .frame,
+    .stage {
+      flex: 1;
+      min-block-size: 0;
+      block-size: auto;
+    }
+  }
+}

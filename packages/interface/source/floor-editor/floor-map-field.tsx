@@ -1,57 +1,47 @@
-import { type FloorPlanDraft, LONGEST_FLOOR, type TileArea } from '@volt/world';
-import { createMemo, createSignal, createUniqueId } from 'solid-js';
+import { createSignal, createUniqueId, Show, untrack } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { HiddenText } from '../hidden-text/hidden-text.tsx';
+import type { Layer } from '../variable-pictures/layers.ts';
+import type { FloorDraft } from './create-floor-draft.ts';
 import { createTileCursor } from './create-tile-cursor.ts';
 import { describeTile } from './describe-tile.ts';
-import styles from './floor-editor.module.css';
 import { FloorMap } from './floor-map.tsx';
-import { MapFrame } from './map-frame.tsx';
-import type { PaintedFloorMap } from './paint-floor-map.ts';
+import styles from './floor-map.module.css';
+import type { Zoom } from './map-geometry.ts';
+import type { ShownFloor } from './map-painter.ts';
+import { MarkedArea } from './marked-area.tsx';
 
 interface FloorMapFieldProps {
-  readonly draft: FloorPlanDraft;
-  readonly occupiedKeys: ReadonlySet<string>;
-  readonly onPaint: (area: TileArea) => void;
+  readonly floor: FloorDraft;
+  readonly sheet: Layer | undefined;
 }
-
-const GROWTH_STEP = 8;
 
 export const FloorMapField = (props: FloorMapFieldProps) => {
   const hintId = createUniqueId();
   const [hasCursor, setHasCursor] = createSignal(false);
-  const tilesPerSide = createMemo(() => {
-    const { length, width } = props.draft.plan;
-    const { x, y } = props.draft.entryTile;
-    const longestSide = Math.max(length, width, x + 1, y + 1) + 1;
-    return Math.min(LONGEST_FLOOR, Math.ceil(longestSide / GROWTH_STEP) * GROWTH_STEP);
-  });
-  const cursor = createTileCursor({
-    firstTile: () => props.draft.entryTile,
-    tilesPerSide,
-    onPaint: (area) => props.onPaint(area),
-  });
-  const cursorTile = () => (hasCursor() ? cursor.tile() : undefined);
-  const map = (): PaintedFloorMap => ({
-    plan: props.draft.plan,
-    entryTile: props.draft.entryTile,
-    occupiedKeys: props.occupiedKeys,
-    tilesPerSide: tilesPerSide(),
-    markedArea: hasCursor() ? cursor.area() : undefined,
-    cursorTile: cursorTile(),
-  });
+  const [zoom, setZoom] = createSignal<Zoom>(1);
+  const cursor = createTileCursor(untrack(() => props.floor));
+  const shown = (): ShownFloor => {
+    const { entryTile, plan } = props.floor.draft();
+    return { plan, entryTile, occupiedKeys: props.floor.occupiedKeys(), zoom: zoom() };
+  };
 
   return (
-    <MapFrame cursorTile={cursorTile()} tilesPerSide={tilesPerSide()}>
-      <FloorMap map={map()} onPaint={props.onPaint} />
+    <div class={styles['frame']}>
+      <FloorMap floor={props.floor} shown={shown()} sheet={props.sheet} zoom={zoom()}>
+        <Show when={hasCursor()}>
+          <MarkedArea area={cursor.area()} floorLength={shown().plan.length} zoom={zoom()} />
+        </Show>
+      </FloorMap>
       <input
         class={styles['cursor']}
         type="range"
         aria-label="Tile of the floor"
         aria-describedby={hintId}
-        aria-valuetext={describeTile(map(), cursor.tile(), cursor.area())}
+        aria-valuetext={describeTile(shown(), cursor.tile(), cursor.area())}
         min={0}
-        max={tilesPerSide() ** 2 - 1}
-        value={cursor.tile().y * tilesPerSide() + cursor.tile().x}
+        max={cursor.tileCount() - 1}
+        value={cursor.tileNumber()}
         onInput={({ currentTarget: { valueAsNumber } }) => cursor.place(valueAsNumber)}
         onFocus={() => setHasCursor(true)}
         onBlur={() => setHasCursor(false)}
@@ -59,10 +49,20 @@ export const FloorMapField = (props: FloorMapFieldProps) => {
       />
       <span id={hintId}>
         <HiddenText>
-          Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area and
-          press Space. A dull tile holds furniture and keeps its height.
+          Press a tile or drag to use the brush. Hold Shift to drag over an area, or to take the height of the tile you
+          press. With a keyboard, move with the arrow keys, hold Shift to mark an area and press Space. The keys plus
+          and minus change the height of the brush. A dull tile holds furniture and keeps its height.
         </HiddenText>
       </span>
-    </MapFrame>
+      <button
+        class={styles['zoom']}
+        type="button"
+        title={zoom() === 1 ? 'Enlarge the floor' : 'Shrink the floor'}
+        aria-pressed={zoom() === 2 ? 'true' : 'false'}
+        onClick={() => setZoom((shownZoom) => (shownZoom === 1 ? 2 : 1))}
+      >
+        <ArtIcon name="magnifier" title="" />
+      </button>
+    </div>
   );
 };

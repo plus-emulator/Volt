@@ -3,7 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { BrushKind, FloorBrush } from './floor-brush.ts';
-import { colorFloorHeight, HEIGHT_STEPS } from './floor-colors.ts';
+import { HEIGHT_COLORS, HEIGHT_STEPS } from './floor-colors.ts';
 import styles from './floor-editor.module.css';
 
 interface BrushBarProps {
@@ -18,11 +18,11 @@ const BRUSHES: readonly { readonly kind: BrushKind; readonly title: string }[] =
   { kind: 'lower', title: 'Sink tiles' },
   { kind: 'door', title: 'Set the door' },
 ];
-const HEIGHT_COLORS = Array.from({ length: HEIGHT_STEPS }, (_height, height) => colorFloorHeight(height));
+const MAP_PIXELS = 315;
+const findColorStart = (height: number): string => `${Math.ceil((height * MAP_PIXELS) / HEIGHT_STEPS) / 16}rem`;
 const COLOR_MAP = `linear-gradient(to right, ${HEIGHT_COLORS.map(
-  (color, height) =>
-    `${color} ${(100 * height) / HEIGHT_COLORS.length}% ${(100 * (height + 1)) / HEIGHT_COLORS.length}%`,
-).join(', ')})`;
+  (color, height) => `${color} ${findColorStart(height)} ${findColorStart(height + 1)}`,
+).join(', ')}) 0.0625rem 0 / ${MAP_PIXELS / 16}rem 100% no-repeat`;
 
 export const BrushBar = (props: BrushBarProps) => {
   const text = useWindowTexts();

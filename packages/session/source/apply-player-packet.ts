@@ -2,6 +2,7 @@ import type { NameVerdict, Player } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 
 const CAMERA_PERK = 'CAMERA';
+const LARGE_FLOORS_PERK = 'BUILDER_AT_WORK';
 const IGNORED = 1;
 const NAME_VERDICTS: Readonly<Record<number, NameVerdict>> = { 0: 'free', 2: 'short', 3: 'long', 5: 'taken' };
 
@@ -11,8 +12,10 @@ export const applyPlayerPacket = createApplier<Player>({
     player.changeClubLevel(clubLevel);
     player.permit(permissions.map(({ key }) => key));
   },
-  perksListed: (player, { perks }) =>
-    player.permitCamera(perks.some(({ code, isAllowed }) => code === CAMERA_PERK && isAllowed)),
+  perksListed: (player, { perks }) => {
+    const hasPerk = (wanted: string): boolean => perks.some(({ code, isAllowed }) => code === wanted && isAllowed);
+    player.grantPerks({ canUseCamera: hasPerk(CAMERA_PERK), canBuildLargeFloors: hasPerk(LARGE_FLOORS_PERK) });
+  },
   playerChangedFigure: (player, { figure, gender }) => player.changeFigure(figure, gender),
   nameChecked: (player, { name, outcome, suggestions }) =>
     player.checkName({ name, verdict: NAME_VERDICTS[outcome] ?? 'invalid', suggestions }),

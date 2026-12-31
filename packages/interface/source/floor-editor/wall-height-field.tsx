@@ -1,4 +1,4 @@
-import { changeWallHeight, type FloorPlan } from '@volt/world';
+import type { FloorPlan } from '@volt/world';
 import { createMemo } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,7 +16,7 @@ export const WallHeightField = (props: WallHeightFieldProps) => {
   const text = useWindowTexts();
   const isFixed = () => props.plan.fixedWallHeight !== NO_FIXED_WALL_HEIGHT;
   const lastHeight = createMemo<number>((previous = 0) => (isFixed() ? props.plan.fixedWallHeight : previous));
-  const changeWall = (height: number): void => props.onChange(changeWallHeight(props.plan, height));
+  const changeWall = (height: number): void => props.onChange(props.plan.withWallHeight(height));
   return (
     <div class={styles['wall']} data-fixed={isFixed() ? '' : undefined}>
       <CheckField

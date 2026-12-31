@@ -147,15 +147,9 @@ const createConnectionControls = ({
 const createOwnershipControls = ({ session, settings, stage, world }: ControlSources): HotelControls['ownership'] => ({
   ownership: world.ownership,
   commands: session.panelCommands.ownership,
+  floorTilesUrl: `${settings.assetUrl}/packed/floor-tiles.png`,
   openFloorHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/builders-club/info') : undefined,
 });
-
-const createFloorPreviewOpener =
-  ({ artSources, world }: ControlSources): HotelControls['openFloorPreview'] =>
-  async (container) => {
-    const { openFloorPreview } = await import('./floor-preview.ts');
-    return openFloorPreview(container, { artSources, room: world.room });
-  };
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, figure, session, settings, stage, world } = sources;
@@ -187,7 +181,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
     newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
-    openFloorPreview: createFloorPreviewOpener(sources),
     ownership: createOwnershipControls(sources),
     panelRequest: stage.panelRequest,
     picking: stage.picking,

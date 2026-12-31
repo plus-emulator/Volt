@@ -16,4 +16,13 @@ A report counts as free when nobody handles it. The state that the hotel sends i
 
 The staff desk is one panel with a stack of pages, because staff walk from a report to a player, to a room and back. It is a chunk of its own, so other players do not download it.
 
-The floor editor draws its map from above on one canvas, because 4096 buttons are slow. Dragging marks an area and changes it once on release, so raising never counts a tile twice. The preview is a second small room drawn by our own renderer, so it cannot differ from the result.
+The floor editor draws the map and the preview of the official client from its own pictures of tiles. One canvas holds each, because 4096 elements are slow, and a stroke paints only the tiles it changed and their neighbours.
+
+It differs from the official client in these points:
+
+- PlusEMU lets every owner save a plan, so Save does not ask for Builders Club time.
+- PlusEMU accepts heights up to 32, so raising stops there and not at 29.
+- PlusEMU refuses to move tiles under furniture, so they keep their height. The map shows them dull.
+- Empty rows and columns at the far edges are not sent.
+- The minus key lowers the brush. The official script raises it with both keys, which is a fault.
+- The map has a cursor for the keyboard and describes its tile for screen readers.

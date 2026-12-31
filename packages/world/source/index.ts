@@ -74,11 +74,9 @@ export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
 export { type Easing, isFading, readFade } from './fade.ts';
 export {
   changeTiles,
-  changeWallHeight,
   type FloorPlanDraft,
   HIGHEST_FLOOR,
   LONGEST_FLOOR,
-  trimPlan,
   writeHeightmap,
   writeTileKey,
 } from './floor-plan-draft.ts';

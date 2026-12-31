@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { scrollToMiddle } from '../scroll-to-middle.ts';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import styles from './tile-field.module.css';
 
@@ -38,10 +39,6 @@ const locateBit = (at: number, { number }: NearbyTile) => ({
   word: at + Math.floor(number / BITS_PER_WORD),
   bit: 1 << (number % BITS_PER_WORD),
 });
-
-const scrollToMiddle = (grid: HTMLElement | undefined): void => {
-  grid?.scrollTo((grid.scrollWidth - grid.clientWidth) / 2, (grid.scrollHeight - grid.clientHeight) / 2);
-};
 
 export const nearbyTiles =
   (at: number): WiredField =>

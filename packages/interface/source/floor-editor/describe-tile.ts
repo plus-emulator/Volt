@@ -1,7 +1,7 @@
 import { type Tile, type TileArea, writeTileKey } from '@volt/world';
-import type { PaintedFloorMap } from './paint-floor-map.ts';
+import type { ShownFloor } from './map-painter.ts';
 
-type DescribedMap = Pick<PaintedFloorMap, 'entryTile' | 'occupiedKeys' | 'plan'>;
+type DescribedMap = Omit<ShownFloor, 'zoom'>;
 
 export const describeTile = ({ entryTile, occupiedKeys, plan }: DescribedMap, tile: Tile, area: TileArea): string => {
   const height = plan.heightAt(tile);

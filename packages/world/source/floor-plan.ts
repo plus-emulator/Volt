@@ -1,5 +1,5 @@
 const VOID_TILE = 'x';
-const VOID_HEIGHT = -1;
+export const VOID_HEIGHT = -1;
 const HIGHEST_WALL_BASE = 26;
 const NO_FIXED_WALL_HEIGHT = -1;
 const HEIGHT_RADIX = 36;
@@ -13,22 +13,37 @@ export interface EntryTile extends Tile {
   readonly rotation: number;
 }
 
+interface HeightGrid {
+  readonly width: number;
+  readonly length: number;
+  readonly heights: Int8Array;
+}
+
+const readHeightmap = (heightmap: string): HeightGrid => {
+  const rows = heightmap.split(/\r\n?|\n/).filter((row) => row !== '');
+  const width = Math.max(0, ...rows.map((row) => row.length));
+  const heights = new Int8Array(width * rows.length).fill(VOID_HEIGHT);
+  for (const [y, row] of rows.entries()) {
+    for (const [x, symbol] of row.split('').entries()) {
+      if (symbol.toLowerCase() !== VOID_TILE) heights[y * width + x] = Number.parseInt(symbol, HEIGHT_RADIX);
+    }
+  }
+  return { width, length: rows.length, heights };
+};
+
 export class FloorPlan {
   readonly width: number;
   readonly length: number;
-  readonly #heightmap: string;
   readonly #fixedWallHeight: number;
   readonly #heights: Int8Array;
   #levels: readonly number[] | undefined;
 
-  constructor(heightmap: string, fixedWallHeight = NO_FIXED_WALL_HEIGHT) {
+  constructor(source: string | HeightGrid, fixedWallHeight = NO_FIXED_WALL_HEIGHT) {
+    const { heights, length, width } = typeof source === 'string' ? readHeightmap(source) : source;
     this.#fixedWallHeight = fixedWallHeight;
-    this.#heightmap = heightmap;
-    const rows = heightmap.split(/\r\n?|\n/).filter((row) => row !== '');
-    this.width = Math.max(0, ...rows.map((row) => row.length));
-    this.length = rows.length;
-    this.#heights = new Int8Array(this.width * this.length).fill(VOID_HEIGHT);
-    for (const [y, row] of rows.entries()) this.#readRow(y, row);
+    this.width = width;
+    this.length = length;
+    this.#heights = heights;
   }
 
   get fixedWallHeight(): number {
@@ -60,24 +75,37 @@ export class FloorPlan {
   }
 
   withoutTiles(isRemoved: (tile: Tile) => boolean): FloorPlan {
-    const reducedPlan = new FloorPlan(this.#heightmap, this.#fixedWallHeight);
-    reducedPlan.#heights.set(
-      this.#heights.map((height, position) => {
-        const tile = { x: position % this.width, y: Math.floor(position / this.width) };
-        return isRemoved(tile) ? VOID_HEIGHT : height;
-      }),
-    );
-    return reducedPlan;
+    const heights = this.#heights.map((height, position) => {
+      const tile = { x: position % this.width, y: Math.floor(position / this.width) };
+      return isRemoved(tile) ? VOID_HEIGHT : height;
+    });
+    return new FloorPlan({ width: this.width, length: this.length, heights }, this.#fixedWallHeight);
+  }
+
+  withWallHeight(fixedWallHeight: number): FloorPlan {
+    return new FloorPlan({ width: this.width, length: this.length, heights: this.#heights }, fixedWallHeight);
+  }
+
+  copyHeights(width: number, length: number): Int8Array {
+    const heights = new Int8Array(width * length).fill(VOID_HEIGHT);
+    for (let y = 0; y < this.length; y += 1) {
+      heights.set(this.#heights.subarray(y * this.width, (y + 1) * this.width), y * width);
+    }
+    return heights;
+  }
+
+  listChangedTiles(previous: FloorPlan): readonly Tile[] {
+    const changed: Tile[] = [];
+    for (const [position, height] of this.#heights.entries()) {
+      if (height !== previous.#heights[position]) {
+        changed.push({ x: position % this.width, y: Math.floor(position / this.width) });
+      }
+    }
+    return changed;
   }
 
   #findLevels(): readonly number[] {
     const highestTile = this.#heights.reduce((highest, height) => Math.max(highest, height), 0);
     return Array.from({ length: highestTile + 1 }, (_level, depth) => highestTile - depth);
-  }
-
-  #readRow(y: number, row: string): void {
-    for (const [x, symbol] of row.split('').entries()) {
-      if (symbol.toLowerCase() !== VOID_TILE) this.#heights[y * this.width + x] = Number.parseInt(symbol, HEIGHT_RADIX);
-    }
   }
 }

@@ -1,38 +1,57 @@
-import type { TileArea } from '@volt/world';
-import { createEffect } from 'solid-js';
-import { createTileDrag } from './create-tile-drag.ts';
-import styles from './floor-editor.module.css';
-import { type PaintedFloorMap, paintFloorMap } from './paint-floor-map.ts';
+import { createEffect, createMemo, type Element as SolidElement, untrack } from 'solid-js';
+import { scrollToMiddle } from '../scroll-to-middle.ts';
+import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
+import type { Layer } from '../variable-pictures/layers.ts';
+import { createBrushStroke } from './create-brush-stroke.ts';
+import type { FloorDraft } from './create-floor-draft.ts';
+import styles from './floor-map.module.css';
+import { locateTile, MAP_MARGIN, type Zoom } from './map-geometry.ts';
+import { MapPainter, type ShownFloor } from './map-painter.ts';
 
 interface FloorMapProps {
-  readonly map: PaintedFloorMap;
-  readonly onPaint: (area: TileArea) => void;
+  readonly floor: FloorDraft;
+  readonly shown: ShownFloor;
+  readonly sheet: Layer | undefined;
+  readonly zoom: Zoom;
+  readonly children: SolidElement;
 }
 
 export const FloorMap = (props: FloorMapProps) => {
-  let canvas: HTMLCanvasElement | undefined;
-  const { cancel, extend, finish, markedArea, start } = createTileDrag(
-    () => props.map.tilesPerSide,
-    (area) => props.onPaint(area),
+  let field: HTMLElement | undefined;
+  let hasPainted = false;
+  const canvas = document.createElement('canvas');
+  const painter = createMemo(() => props.sheet && new MapPainter(canvas, props.sheet));
+  const stroke = createBrushStroke(
+    untrack(() => props.floor),
+    ({ offsetX, offsetY }) =>
+      locateTile({ left: offsetX, top: offsetY - MAP_MARGIN }, props.shown.plan.length, props.zoom),
   );
-
   createEffect(
-    () => ({ ...props.map, markedArea: markedArea() ?? props.map.markedArea }),
-    (map) => {
-      if (canvas) paintFloorMap(canvas, map);
+    () => ({ mapPainter: painter(), shown: props.shown }),
+    ({ mapPainter, shown }) => {
+      mapPainter?.paint(shown);
+      if (!hasPainted) scrollToMiddle(field);
+      hasPainted = true;
     },
   );
-
   return (
-    <canvas
-      ref={(field) => {
-        canvas = field;
+    <div
+      ref={(element) => {
+        field = element;
       }}
-      class={styles['map']}
-      onPointerDown={start}
-      onPointerMove={extend}
-      onPointerUp={finish}
-      onPointerCancel={cancel}
-    />
+      class={[scrollStyles['steady'], styles['field']]}
+    >
+      <div
+        class={styles['ground']}
+        style={{ '--map-margin': `${MAP_MARGIN}px` }}
+        onPointerDown={stroke.start}
+        onPointerMove={stroke.extend}
+        onPointerUp={stroke.finish}
+        onPointerCancel={stroke.cancel}
+      >
+        {canvas}
+        {props.children}
+      </div>
+    </div>
   );
 };

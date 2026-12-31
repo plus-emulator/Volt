@@ -71,7 +71,7 @@
     }
 
     & > [data-look] > button {
-      padding: 0;
+      padding: 0.125rem 0 0;
     }
 
     & > [data-look] > button::after {
@@ -100,13 +100,13 @@
   }
 
   .slider {
-    --slider-thumb-start: 0.375rem;
+    --slider-thumb-start: 0.5625rem;
 
     box-sizing: border-box;
-    inline-size: 19.6875rem;
+    inline-size: 19.7813rem;
     max-inline-size: 100%;
     block-size: 1.1875rem;
-    margin: 0 0 0 -0.125rem;
+    margin: 0 0 0 -0.1875rem;
     background: var(--slider-line);
     cursor: pointer;
     appearance: none;
@@ -128,61 +128,6 @@
       background: var(--icon-plan-slider-thumb) center / 100% 100% no-repeat;
       rotate: 180deg;
     }
-  }
-
-  .frame {
-    position: relative;
-    flex: none;
-    block-size: 19rem;
-    background: var(--color-hotel-backdrop);
-  }
-
-  .field {
-    position: relative;
-    block-size: 100%;
-    overflow: hidden;
-    container-type: size;
-
-    &[data-enlarged] {
-      overflow: auto;
-    }
-
-    &:has(:focus-visible) {
-      outline: 0.125rem solid var(--color-focus);
-      outline-offset: -0.125rem;
-    }
-  }
-
-  .cursor {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .map {
-    display: block;
-    inline-size: min(100cqi, 100cqb);
-    margin-inline: auto;
-    cursor: crosshair;
-    touch-action: none;
-
-    [data-enlarged] > & {
-      inline-size: auto;
-      min-inline-size: 200cqi;
-    }
-  }
-
-  .zoom {
-    position: absolute;
-    inset-block-end: 0.75rem;
-    inset-inline-start: 0.5rem;
-    display: grid;
-    place-items: center;
-    inline-size: max(1.875rem, var(--size-control));
-    block-size: max(1.875rem, var(--size-control));
   }
 
   .options {
@@ -210,13 +155,16 @@
   }
 
   .ghost {
-    --floor: 3.4375rem;
-    --middle: 1.1875rem;
+    --floor: 3rem;
+    --middle: 1.3438rem;
     --zoom: 0.5px;
 
     position: relative;
     place-self: stretch;
-    filter: grayscale(1) brightness(0.68);
+
+    & > canvas {
+      image-rendering: auto;
+    }
   }
 
   .turn {
@@ -240,6 +188,11 @@
 
     & > span {
       filter: brightness(0);
+      translate: -0.0625rem -0.0625rem;
+    }
+
+    output + & > span {
+      translate: 0.0625rem -0.0625rem;
     }
   }
 
@@ -260,8 +213,6 @@
   }
 
   .wall {
-    --slider-thumb-start: 0;
-
     display: flex;
     grid-column: 1 / -1;
     align-items: center;
@@ -276,37 +227,27 @@
 
     & > b {
       inline-size: 1rem;
+      color: #5f5f5f;
     }
 
     & > input {
+      --slider-thumb-start: 0;
       --slider-line:
         linear-gradient(#35322e 0.0625rem, #9b9894 0.0625rem) 0.125rem 0.4375rem / 6.9375rem 0.125rem no-repeat;
 
-      inline-size: 7.0625rem;
+      inline-size: 7.2539rem;
       block-size: 1rem;
       margin: 0;
+    }
+
+    &:not([data-fixed]) > label {
+      color: color-mix(in srgb, currentcolor 60%, transparent);
     }
 
     &:not([data-fixed]) > :not(label) {
       opacity: 0.6;
       cursor: default;
     }
-  }
-
-  .stage {
-    block-size: 19.75rem;
-    margin: 0;
-    background: var(--color-hotel-backdrop);
-    cursor: move;
-    overflow: hidden;
-    touch-action: none;
-  }
-
-  .view {
-    inline-size: 200%;
-    block-size: 200%;
-    transform-origin: 0 0;
-    scale: 0.5;
   }
 
   .footer {
@@ -383,13 +324,6 @@
     .fields {
       grid-template: 1fr / minmax(21.5rem, 1fr) 18.0625rem;
       overflow: hidden;
-    }
-
-    .frame,
-    .stage {
-      flex: 1;
-      min-block-size: 0;
-      block-size: auto;
     }
   }
 }

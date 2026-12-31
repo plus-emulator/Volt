@@ -11,7 +11,6 @@ import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { EffectControls } from '../effect-controls.ts';
-import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
@@ -69,7 +68,6 @@ interface HotelPanelsProps {
   readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
-  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly picking: RoomPicking;

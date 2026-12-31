@@ -1,5 +1,6 @@
 export const FLOOR_EDITOR_TEXT_KEYS = [
   'floor.editor.wall.height',
+  'floor.plan.editor.alert',
   'floor.plan.editor.cancel',
   'floor.plan.editor.draw.mode',
   'floor.plan.editor.enter.direction',
@@ -8,6 +9,7 @@ export const FLOOR_EDITOR_TEXT_KEYS = [
   'floor.plan.editor.revert.to.last.received.map',
   'floor.plan.editor.room.options',
   'floor.plan.editor.save',
+  'floor.plan.editor.size.limit.exceeded',
   'floor.plan.editor.subtitle',
   'floor.plan.editor.tile.height',
   'floor.plan.editor.title',

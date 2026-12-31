@@ -11,7 +11,6 @@ import { FirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import type { PanelRequest } from '../hotel-panels/panel-names.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
@@ -55,7 +54,6 @@ export interface HotelControls extends RoomControls {
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
   readonly news: HotelNewsControls;
-  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly painters: Painters;
   readonly panelRequest: Accessor<PanelRequest | undefined>;

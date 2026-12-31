@@ -5,7 +5,6 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
-import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -32,7 +31,6 @@ interface RoomPanelsProps extends ChooserSources {
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
-  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly player: Player;
   readonly reputation: RoomReputationControls;
@@ -107,7 +105,6 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       <OpenPanel opening={props.openPanels.get('floor')}>
         <FloorEditor
           controls={props.ownership}
-          openFloorPreview={props.openFloorPreview}
           player={props.player}
           room={props.room}
           onClose={() => props.onToggle('floor')}

@@ -23,6 +23,7 @@ export class Player extends Subscribable {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
   #canUseCamera = false;
+  #canBuildLargeFloors = false;
   #ignoredIds: ReadonlySet<number> = new Set();
   #nameCheck: NameCheck | undefined;
   #permissions: ReadonlySet<string> = new Set();
@@ -37,6 +38,10 @@ export class Player extends Subscribable {
 
   get canUseCamera(): boolean {
     return this.#canUseCamera;
+  }
+
+  get canBuildLargeFloors(): boolean {
+    return this.#canBuildLargeFloors;
   }
 
   get ignoredIds(): ReadonlySet<number> {
@@ -88,8 +93,9 @@ export class Player extends Subscribable {
     this.announce();
   }
 
-  permitCamera(canUseCamera: boolean): void {
+  grantPerks({ canBuildLargeFloors, canUseCamera }: Pick<Player, 'canBuildLargeFloors' | 'canUseCamera'>): void {
     this.#canUseCamera = canUseCamera;
+    this.#canBuildLargeFloors = canBuildLargeFloors;
     this.announce();
   }
 

@@ -10,7 +10,7 @@ interface EntryDirectionProps extends Pick<FloorPlanDraft, 'entryTile'> {
   readonly onChange: (entryTile: FloorPlanDraft['entryTile']) => void;
 }
 
-const GHOST_FIGURE = 'hr-893-45.hd-180-2.ch-210-66.lg-270-82.sh-300-91.wa-2007';
+const GHOST_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-81';
 const ROTATIONS = 8;
 const ROTATION_TITLES = [
   'Up and right',

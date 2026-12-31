@@ -51,7 +51,6 @@ export {
 } from './contributions.ts';
 export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';
-export type { FloorPreview } from './floor-preview.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export type { GroupControls } from './group-controls.ts';
