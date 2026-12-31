@@ -9,6 +9,7 @@
 
     & > h3 {
       margin: 0 0 0.3125rem;
+      color: #c30000;
       font-size: var(--font-size-large);
     }
 
