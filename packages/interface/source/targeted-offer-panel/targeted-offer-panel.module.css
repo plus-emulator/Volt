@@ -84,7 +84,7 @@
     display: grid;
     grid-area: 2 / 1;
     place-self: end;
-    place-content: center;
+    place-content: center stretch;
     justify-items: center;
     box-sizing: border-box;
     inline-size: 8.5rem;
@@ -101,16 +101,38 @@
 
     & > span {
       flex-direction: column;
-      align-items: flex-end;
+      justify-self: stretch;
       color: var(--color-text-on-backdrop);
       font-size: 2.1875rem;
       line-height: 2rem;
     }
 
+    & > span > span {
+      position: relative;
+      justify-content: center;
+    }
+
     & > span > span + span::before {
-      content: "+ ";
+      position: absolute;
+      inset-inline-start: 1.1875rem;
+      content: "+";
       font-size: 1.5625rem;
       font-weight: bold;
+    }
+
+    & img {
+      position: absolute;
+      inset-block-start: 0.5625rem;
+      inset-inline-start: 6.1875rem;
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+      object-fit: none;
+    }
+
+    & img[alt="credits"] {
+      content: var(--icon-offer-credits);
+      inset-block-start: 0.625rem;
+      inset-inline-start: 6.125rem;
     }
   }
 

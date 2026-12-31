@@ -12,6 +12,7 @@ export const SHOP_ART: PanelArt = {
     ...cutThickButtons('offer-button', [0x4f, 0xaf, 0x4f]),
   ],
   icons: [
+    { name: 'offer-credits', sheet: 'pursearea_credits_icon2' },
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
     { name: 'badge-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_badge_included' },
