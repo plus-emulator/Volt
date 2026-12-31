@@ -14,7 +14,8 @@
   }
 
   .head,
-  .row {
+  .row,
+  .end {
     display: flex;
     align-items: center;
     gap: 0.3125rem;
@@ -24,6 +25,10 @@
   .row > * {
     flex: 1;
     min-inline-size: 0;
+  }
+
+  .end {
+    justify-content: end;
   }
 
   .group {

@@ -5,7 +5,7 @@ import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
 import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
 import { check, checks, menu, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { randomAmount } from '../wired-fields/random-amount.tsx';
-import { row, section } from '../wired-fields/section.tsx';
+import { rowAtEnd, section } from '../wired-fields/section.tsx';
 import { names } from '../wired-fields/text-fields.tsx';
 import { nearbyTiles } from '../wired-fields/tile-field.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
@@ -14,7 +14,7 @@ import { groupChoice } from './player-fields.ts';
 import { ANY_TEAM, AVATAR_KINDS, CARRIED_ITEMS, compare, TARGET_HOLDERS } from './shared-choices.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const SHIFT = { least: -64, most: 64 };
+const SHIFT = { least: -64, most: 64, width: 28 };
 const LONGEST_NAMES = 1000;
 
 const neighbourhood = describeWith(
@@ -32,8 +32,8 @@ const neighbourhood = describeWith(
     hasPicksInSources: true,
   },
   section('wiredfurni.params.neighborhood_selection', [
-    nearbyTiles(3),
-    row(namedNumber(1, ownWords('x:'), SHIFT), namedNumber(2, ownWords('y:'), SHIFT)),
+    nearbyTiles({ at: 3, referenceAt: [1, 2] }),
+    rowAtEnd(namedNumber(1, ownWords('x:'), SHIFT), namedNumber(2, ownWords('y:'), SHIFT)),
   ]),
 );
 

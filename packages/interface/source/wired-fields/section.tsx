@@ -54,13 +54,18 @@ export const section =
     </Section>
   );
 
-export const row =
+const lineUp =
+  (line: string | undefined) =>
   (...fields: readonly WiredField[]): WiredField =>
   (props) => (
-    <div class={styles['row']}>
+    <div class={line}>
       <Fields form={props.form} fields={fields} />
     </div>
   );
+
+export const row = lineUp(styles['row']);
+
+export const rowAtEnd = lineUp(styles['end']);
 
 export const shownWhen =
   (isShown: (form: WiredForm) => boolean, fields: readonly WiredField[]): WiredField =>

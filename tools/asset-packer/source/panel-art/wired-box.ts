@@ -8,6 +8,19 @@ const ARROW_SHEET = 'habbo_icons_png';
 const MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
 const TURNS = ['cw', 'ccw'];
 const DELAYS = ['standard', 'precise'];
+const EVENTS_BUNDLE = 'habbo-user-defined-room-events-com.hab';
+const TILE_TOOLS = ['add', 'remove', 'reference'];
+const TILE_SIDES = {
+  north: 'N',
+  'north-east': 'NE',
+  east: 'E',
+  'south-east': 'SE',
+  south: 'S',
+  'south-west': 'SW',
+  west: 'W',
+  'north-west': 'NW',
+};
+
 interface ButtonState {
   readonly name: string;
   readonly top?: number;
@@ -52,6 +65,16 @@ const listButtonStates = ({ picks }: BoxStyle): readonly ButtonState[] => [
     { name: `pick-${name}-hovered`, top: HOVERED_BUTTON, tint: hovered },
   ]),
 ];
+
+const TILE_ICONS: readonly SkinIcon[] = [
+  { name: 'tile', sheet: 'floor_editor_tile_base_png', tint: tintEveryRow([0x33, 0x33, 0x33]) },
+  { name: 'tile-chosen', sheet: 'floor_editor_tile_base_png', tint: tintEveryRow([0x00, 0x66, 0xcc]) },
+  { name: 'tile-reference', sheet: 'floor_editor_tile_entry_png' },
+  ...Object.entries(TILE_SIDES).map(([side, letters]) => ({
+    name: `tiles-${side}`,
+    sheet: `fp_border_${letters}_png`,
+  })),
+].map((icon) => ({ ...icon, bundle: EVENTS_BUNDLE }));
 
 const listParts = (style: BoxStyle): readonly SkinPart[] => {
   const { select, skin } = style;
@@ -107,7 +130,7 @@ const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
         ...state,
       }),
     ),
-    { name: 'pick-variable', bundle: 'habbo-user-defined-room-events-com.hab', sheet: 'icon_variable_reference_png' },
+    { name: 'pick-variable', bundle: EVENTS_BUNDLE, sheet: 'icon_variable_reference_png' },
     { name: 'randomize', sheet: 'wired_variablefx_randomize' },
     { name: 'chooser-down', sheet: ARROW_SHEET, region: [54, 6, 10, 5], tint: chooserTint },
     { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: chooserTint },
@@ -115,6 +138,8 @@ const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
     ...CHOOSER_TABS.map((tab) => ({ name: `chooser-${tab}`, sheet: `${art.chooser}_${tab}` })),
     { name: 'more-tiles', sheet: `${art.pictures}_enlarge_image` },
     { name: 'fewer-tiles', sheet: `${art.pictures}_reduce_image` },
+    ...TILE_TOOLS.map((tool) => ({ name: `${tool}-tiles`, sheet: `wired_${tool}` })),
+    ...TILE_ICONS,
   ];
 };
 

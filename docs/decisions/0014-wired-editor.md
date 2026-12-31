@@ -4,7 +4,7 @@ Accepted on 29 December 2026.
 
 PlusEMU knows 235 kinds of Wired box, and all of them send the same record: numbers, one text, variables, chosen furniture and sources. Volt writes a view per box, about 460 files. We write one form and a description per box.
 
-A description is a title and a list of fields. A field knows its position in the record and draws itself, so a new box needs a few lines and no component. The delay, the quantifier of a condition and the two options of a selector belong to the category, so no description repeats them. The one action that cannot wait says so. The grid of nearby tiles is the only field with a drawing of its own.
+A description is a title and a list of fields. A field knows its position in the record and draws itself, so a new box needs a few lines and no component. The delay, the quantifier of a condition and the two options of a selector belong to the category, so no description repeats them. The one action that cannot wait says so. The floor of nearby tiles has a drawing of its own. It is made of the official tile pictures, as in the floor plan editor. A mouse draws, removes and drags on it. A finger scrolls a flat grid with larger tiles, because a slanted tile is too small for it.
 
 Descriptions load with the editor. The first room does not wait for them.
 

@@ -80,7 +80,7 @@ const WiredEditor = (props: WiredPanelProps) => {
     <Panel
       title="Wired"
       frame={style === 'light' ? 'wired' : `wired-${style}`}
-      rules={{ size: [Math.trunc(USUAL_WIDTH * (description.width ?? 1)), 'auto'], isKeptInside: true }}
+      rules={{ size: [Math.trunc(USUAL_WIDTH * (form.width() ?? description.width ?? 1)), 'auto'], isKeptInside: true }}
       onClose={wired.close}
     >
       <div class={[look['box'], palettes['palettes']]} data-wired-style={style}>

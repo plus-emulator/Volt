@@ -43,6 +43,8 @@ export class WiredForm {
   readonly pickList: Accessor<PickList>;
   readonly choosePickList: Setter<PickList>;
   readonly variables: Accessor<ReadonlyMap<string, WiredVariable>>;
+  readonly width: Accessor<number | undefined>;
+  readonly setWidth: Setter<number | undefined>;
   readonly #setSettings: Setter<WiredSettings>;
   readonly #setRevision: Setter<number>;
 
@@ -50,7 +52,10 @@ export class WiredForm {
     const [settings, setSettings] = createSignal(box.settings);
     const [revision, setRevision] = createSignal(1);
     const [pickList, choosePickList] = createSignal<PickList>('picks');
+    const [width, setWidth] = createSignal<number | undefined>(undefined, { ownedWrite: true });
     this.box = box;
+    this.width = width;
+    this.setWidth = setWidth;
     this.pickList = pickList;
     this.choosePickList = choosePickList;
     this.controls = controls;
