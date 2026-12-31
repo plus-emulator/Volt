@@ -33,10 +33,6 @@
       &::after {
         display: none;
       }
-
-      &:active {
-        font-weight: normal;
-      }
     }
 
     & input {

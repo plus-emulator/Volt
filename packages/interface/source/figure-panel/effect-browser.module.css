@@ -68,10 +68,6 @@
     @media (pointer: coarse) {
       --size-control: 2.75rem;
     }
-
-    & > span[data-look] > button {
-      padding-block-end: 0;
-    }
   }
 
   .details {

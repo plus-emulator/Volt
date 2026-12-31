@@ -2,14 +2,6 @@
   .wear {
     display: grid;
     gap: 0.25rem;
-
-    & > span[data-look] > button {
-      padding-block-end: 0;
-
-      &:not(:active) {
-        font-weight: inherit;
-      }
-    }
   }
 
   .refusal {

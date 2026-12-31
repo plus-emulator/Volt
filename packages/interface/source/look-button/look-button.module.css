@@ -16,10 +16,6 @@
       --art-main-button-hovered: var(--art-thick-main-button-hovered);
       --art-main-button-pressed: var(--art-thick-main-button-pressed);
       --art-main-button-off: var(--art-thick-main-button-off);
-
-      & > button {
-        padding-block-end: 0.125rem;
-      }
     }
 
     &[data-look="night"] {
@@ -42,8 +38,9 @@
 
       & > button {
         min-block-size: max(1.625rem, var(--size-control));
-        padding: 0.125rem 0.875rem 0;
+        padding: 0 0.8125rem 0 0.9375rem;
         font-size: var(--font-size-small);
+        line-height: normal;
       }
     }
 
@@ -64,12 +61,8 @@
 
       & > button {
         min-block-size: max(var(--plain-button-height, 1.5rem), var(--least-touch));
-        padding: 0.125rem 0.5625rem 0;
+        padding: 0.11rem 0.4375rem 0 0.625rem;
         font: var(--font-card);
-      }
-
-      & > button:not([data-main-action]):active {
-        font-weight: var(--plain-button-pressed-weight, normal);
       }
 
       & > [data-main-action] {

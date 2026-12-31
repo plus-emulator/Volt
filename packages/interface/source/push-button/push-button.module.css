@@ -1,7 +1,7 @@
 @layer components {
   .button {
     min-block-size: var(--size-control);
-    padding-inline: 0.625rem;
+    padding: var(--button-padding, 0 0.625rem 0.125rem);
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-button);
     border-radius: var(--radius-field);
@@ -26,7 +26,6 @@
     &[aria-pressed="true"] {
       border-image: var(--art-button-pressed);
       background: var(--color-focus);
-      font-weight: bold;
     }
 
     &:disabled {

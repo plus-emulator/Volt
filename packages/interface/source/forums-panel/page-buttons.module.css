@@ -10,7 +10,7 @@
 
     & button {
       block-size: 1.875rem;
-      padding: 0.125rem 0 0;
+      padding: 0.125rem 0;
 
       &:disabled {
         -webkit-text-fill-color: currentcolor;

@@ -1,5 +1,6 @@
 @layer components {
   .stand {
+    --button-padding: 0.11rem 0.625rem 0;
     --art-button: var(--art-night-button);
     --art-button-hovered: var(--art-night-button-hovered);
     --art-button-pressed: var(--art-night-button-pressed);

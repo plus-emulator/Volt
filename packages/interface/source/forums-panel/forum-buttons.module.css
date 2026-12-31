@@ -10,7 +10,7 @@
   }
 
   .looks button {
-    padding-block: 0.125rem 0;
+    padding-block: 0.125rem;
 
     &:disabled {
       color: var(--color-window-title);

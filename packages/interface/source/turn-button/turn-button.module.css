@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     block-size: var(--turn-height, 1.625rem);
-    margin-inline: -0.875rem;
+    margin: 0.125rem -0.8125rem 0 -0.9375rem;
     padding-inline-start: 0.6875rem;
 
     &[data-is-back] {

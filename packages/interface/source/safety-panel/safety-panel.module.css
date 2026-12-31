@@ -47,6 +47,8 @@
   }
 
   .choices {
+    --button-padding: 0 0.625rem 0.25rem;
+
     display: grid;
     font-size: var(--font-size-title);
     gap: 0.3125rem;
