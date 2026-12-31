@@ -5,8 +5,9 @@ export type StagedProduct = Pick<CatalogueProduct, 'kind' | 'typeId' | 'variant'
 export type TurnStep = 1 | -1;
 
 export interface ProductPreview {
-  readonly show: (product: StagedProduct, groupLook: GroupLook | undefined) => void;
+  readonly show: (product: StagedProduct, groupLook: GroupLook | undefined) => Promise<boolean>;
   readonly turn: (step: TurnStep) => void;
+  readonly changePose: () => void;
   readonly close: () => void;
 }
 

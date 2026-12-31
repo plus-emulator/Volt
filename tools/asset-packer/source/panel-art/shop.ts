@@ -15,6 +15,8 @@ export const SHOP_ART: PanelArt = {
     { name: 'clear-search', sheet: 'icons_close' },
     { name: 'offer-credits', sheet: 'pursearea_credits_icon2' },
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },
+    { name: 'preview-zoom', sheet: 'roomtools_magnifier' },
+    { name: 'preview-pose', sheet: 'avatar_editor_tabs_ae_tabs_generic', region: [10, 0, 22, 22] },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
     { name: 'badge-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_badge_included' },
     { name: 'bundle', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_pic_deal_icon_narrow' },

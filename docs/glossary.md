@@ -53,6 +53,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | hotel packet    | A packet from the hotel that is not a panel packet | first-room packet  |
 | sprite          | Images drawn together at one depth                 | quad, layer        |
 | draw list       | Everything one frame draws, in drawing order       | batch, instances   |
+| pose            | How a player stands in a shop preview, such as sit | stance, magic      |
 | expression      | A short act an avatar plays once, such as a wave   | emote              |
 | sign            | A numbered card an avatar holds up                 | placard            |
 | dance           | A looping movement chosen by number                | animation          |

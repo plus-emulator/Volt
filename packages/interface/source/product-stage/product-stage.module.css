@@ -10,6 +10,44 @@
     min-inline-size: 0;
     min-block-size: 0;
     overflow: hidden;
+
+    [data-view="arrived"] > &,
+    [data-view="close"] > & {
+      & > canvas {
+        image-rendering: pixelated;
+        translate: 0 -2.5625rem;
+        scale: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-view="wide"] > & > canvas,
+      [data-view="close"] > & > canvas {
+        transition:
+          scale 0.3s ease-in-out,
+          translate 0.3s ease-in-out;
+      }
+    }
+  }
+
+  .looks {
+    position: absolute;
+    inset-block-start: calc(var(--turn-top, 0.5rem) + max(1.8125rem, var(--size-control) + 0.3125rem));
+    inset-inline-end: 0.4375rem;
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+
+    & button {
+      display: grid;
+      place-items: center;
+      min-inline-size: 1.375rem;
+      min-block-size: 1.375rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
   }
 
   .turn {
@@ -31,6 +69,11 @@
   @media (pointer: coarse) {
     .turn button {
       inline-size: var(--size-control);
+    }
+
+    .looks button {
+      min-inline-size: var(--size-control);
+      min-block-size: var(--size-control);
     }
   }
 }

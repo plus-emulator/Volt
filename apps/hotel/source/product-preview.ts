@@ -15,6 +15,7 @@ import { ProductFraming } from './product-framing.ts';
 import { poseAvatar } from './pose-avatar.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
+import { StagedPlayer } from './staged-player.ts';
 import { turnProduct } from './turn-product.ts';
 
 const SHOWN_ID = 1;
@@ -54,6 +55,18 @@ const hangOnWall = (typeId: number, state: string): WallFurniture => ({
 const findWindow = ({ wall }: FurnitureNames): number | undefined =>
   wall.entries().find(([, { className }]) => className === WINDOW_CLASS)?.[0];
 
+const placePet = ({ variant }: StagedProduct): Avatar => ({
+  ...poseAvatar({ kind: 'pet', figure: variant }),
+  roomIndex: SHOWN_ID,
+  position: CENTER,
+});
+
+const clearStage = (room: Room): void => {
+  room.clear();
+  room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
+  room.decorate(NEUTRAL_APPEARANCE);
+};
+
 interface WallStage {
   readonly room: Room;
   readonly framing: ProductFraming;
@@ -90,34 +103,39 @@ export const openProductPreview = (
   const framing = new ProductFraming(room, roomCanvas, SHOWN_ID);
   let shownProduct: StagedProduct | undefined;
 
+  const player = new StagedPlayer({ room, position: CENTER, roomIndex: SHOWN_ID });
+
   const showWallProduct = async (product: StagedProduct): Promise<void> => {
     const names = await artSources.names;
     if (shownProduct === product) hangProduct({ room, framing, names }, product);
   };
-  const showAvatar = (kind: Avatar['kind'], figure: string, effectNumber = 0): void =>
-    room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
   const showFloorProduct = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<void> => {
     const dressedFigure = await loadDressedFigure(product.typeId).catch(() => undefined);
     if (shownProduct !== product) return;
-    if (dressedFigure) showAvatar('player', dressedFigure);
-    else room.placeFloorFurniture(placeOnFloor(product, groupLook));
+    if (dressedFigure) {
+      player.wear(dressedFigure, 0);
+      return;
+    }
+    player.leave();
+    room.placeFloorFurniture(placeOnFloor(product, groupLook));
   };
-  const show = (product: StagedProduct, groupLook: GroupLook | undefined): void => {
+  const show = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<boolean> => {
     shownProduct = product;
     framing.reset();
-    room.clear();
-    room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
-    room.decorate(NEUTRAL_APPEARANCE);
-    if (product.kind === 'floor') void showFloorProduct(product, groupLook);
-    else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
-    else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);
-    else void showWallProduct(product);
+    clearStage(room);
+    if (product.kind !== 'floor' && product.kind !== 'effect') player.leave();
+    if (product.kind === 'floor') await showFloorProduct(product, groupLook);
+    else if (product.kind === 'effect') player.wear(findFigure(), product.typeId);
+    else if (product.kind === 'pet') room.addAvatar(placePet(product));
+    else await showWallProduct(product);
+    return player.isShown;
   };
   const turn = (step: TurnStep): void => {
     framing.reset();
-    turnProduct({ room, scene: roomCanvas.scene, shownId: SHOWN_ID }, step);
+    if (player.isShown) player.turn(step);
+    else turnProduct({ room, scene: roomCanvas.scene, shownId: SHOWN_ID }, step);
   };
 
   roomCanvas.attachTo(container);
-  return { show, turn, close: () => roomCanvas.close() };
+  return { show, turn, changePose: () => player.changePose(), close: () => roomCanvas.close() };
 };
