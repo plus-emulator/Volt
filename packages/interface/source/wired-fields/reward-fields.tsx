@@ -107,7 +107,7 @@ const createRewardList = (form: WiredForm) => {
   const [rowCount, setRowCount] = createSignal(USUAL_ROWS);
   const rewards = createMemo(() => {
     const { text } = form.settings();
-    return writeRewards(draft()) === text ? draft() : readRewards(text);
+    return writeRewards(draft()) === text ? draft() : readRewards(text).slice(0, MOST_ROWS);
   });
   const shownCount = () => Math.max(rowCount(), rewards().length);
   const rows = createMemo(() =>
