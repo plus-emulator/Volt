@@ -5,7 +5,7 @@ import { createPanelApplier } from './packet-appliers.ts';
 import { RANKED_PLAYERS_PER_PAGE } from './progress-commands.ts';
 import { readRankingScope } from './ranking-scope.ts';
 import { readCalendar } from './read-calendar.ts';
-import { readQuestCategory, readTalentLevel } from './read-progress.ts';
+import { readAchievement, readQuestCategory, readTalentLevel } from './read-progress.ts';
 
 const SUCCEEDED = 0;
 const REWARD_REFUSALS: ReadonlyMap<number, number> = new Map([
@@ -33,7 +33,7 @@ const findPremiumRefusal = ({ progress, purse }: PremiumWorld, trackId: string, 
 };
 
 export const applyProgressPanelPacket = createPanelApplier<PremiumWorld>({
-  achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements),
+  achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements.map(readAchievement)),
   questsListed: ({ progress }, { quests }) => progress.listQuests(quests.map(readQuestCategory)),
   trackRewardClaimed: (world, { result, rewardId, trackId }) => {
     if (result === SUCCEEDED) {

@@ -1,65 +1,52 @@
-import { type Achievement, countReachedLevels } from '@volt/world';
+import { type Achievement, findReachedBadge, type NewThingId } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import type { MissingPictures } from '../achievement-category/category-picture.tsx';
+import type { ProgressControls } from '../progress-controls.ts';
 import { AchievementDetails } from './achievement-details.tsx';
-import styles from './category-achievements.module.css';
-import type { SectionProps } from './section-props.ts';
-import { useWindowTexts } from '../window-texts.tsx';
-
-const CELL_WIDTH = 62;
-const CELL_HEIGHT = 60;
+import { AchievementGrid } from './achievement-grid.tsx';
+import { CategoryHeader } from './category-header.tsx';
+import type { CategoryGroup } from './group-by-category.ts';
 
 interface CategoryAchievementsProps {
   readonly title: string;
-  readonly achievements: readonly Achievement[];
-  readonly reachedCount: number;
-  readonly levelCount: number;
-  readonly controls: SectionProps['controls'];
+  readonly group: CategoryGroup;
+  readonly newIds: ReadonlySet<NewThingId>;
+  readonly missingPictures: MissingPictures;
+  readonly controls: ProgressControls;
   readonly onBack: () => void;
 }
 
 export const CategoryAchievements = (props: CategoryAchievementsProps) => {
   const [chosenId, setChosenId] = createSignal<number>();
-  const text = useWindowTexts();
   const describeBadge = createMemo(() => props.controls.badges.loadAchievementDescriber());
-  const chosen = () => props.achievements.find(({ id }) => id === chosenId()) ?? props.achievements[0];
+  const listed = () => props.group.achievements;
+  const chosen = () => listed().find(({ id }) => id === chosenId()) ?? listed()[0];
+  const describe = (achievement: Achievement) => describeBadge()(findReachedBadge(achievement));
   return (
     <>
-      <header class={styles['header']}>
-        <button class={styles['back']} type="button" aria-label="Back to the categories" onClick={() => props.onBack()}>
-          «
-        </button>
-        <strong class={styles['name']}>{props.title}</strong>
-        <span class={styles['count']}>
-          {text('achievements.details.categoryprogress', {
-            progress: props.reachedCount,
-            limit: props.levelCount,
-          })}
-        </span>
-        <img
-          class={styles['picture']}
-          src={props.controls.badges.locateBadge(props.achievements[0]?.badgeCode ?? '')}
-          alt=""
-        />
-      </header>
-      <div class={styles['badges']}>
-        <VirtualGrid entries={props.achievements} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
-          {(achievement) => (
-            <span class={styles['cell']} data-reached={countReachedLevels(achievement()) > 0 ? '' : undefined}>
-              <IconCell
-                title={describeBadge()(achievement().badgeCode).title}
-                label={describeBadge()(achievement().badgeCode).title}
-                iconUrl={props.controls.badges.locateBadge(achievement().badgeCode)}
-                isSelected={achievement() === chosen()}
-                onSelect={() => setChosenId(achievement().id)}
-              />
-            </span>
-          )}
-        </VirtualGrid>
-      </div>
+      <CategoryHeader
+        title={props.title}
+        group={props.group}
+        missingPictures={props.missingPictures}
+        controls={props.controls}
+        onBack={props.onBack}
+      />
+      <AchievementGrid
+        achievements={listed()}
+        chosen={chosen()}
+        newIds={props.newIds}
+        badges={props.controls.badges}
+        describe={describe}
+        onChoose={setChosenId}
+      />
       <Show when={chosen()}>
-        {(achievement) => <AchievementDetails achievement={achievement()} controls={props.controls} />}
+        {(achievement) => (
+          <AchievementDetails
+            achievement={achievement()}
+            description={describe(achievement())}
+            controls={props.controls}
+          />
+        )}
       </Show>
     </>
   );

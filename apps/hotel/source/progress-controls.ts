@@ -20,6 +20,7 @@ export const createProgressControls = (
     progress: world.progress,
     purse: world.purse,
     badges,
+    newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
     hasQuests,
     hasDailyTasks,
     commands: session.panelCommands.progress,

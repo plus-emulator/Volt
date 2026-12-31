@@ -1,6 +1,6 @@
 import { Subscribable } from './subscribable.ts';
 
-export type NewThingKind = 'furniture' | 'pet' | 'bot' | 'badge' | 'habbicon';
+export type NewThingKind = 'furniture' | 'pet' | 'bot' | 'badge' | 'habbicon' | 'achievement';
 
 export type NewThingId = number | string;
 

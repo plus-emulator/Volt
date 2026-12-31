@@ -1,5 +1,5 @@
 import type { Quest } from '@volt/world';
-import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
+import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import type { ProgressText } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './quest-card.module.css';
@@ -21,7 +21,7 @@ export const QuestTracker = (props: QuestTrackerProps) => {
       <img class={styles['picture']} src={props.pictureUrl} alt="" />
       <p class={styles['hint']}>{props.describe.hint || props.describe.text}</p>
       <span class={styles['bar']}>
-        <AchievementBar
+        <ProgressBar
           text={text('quests.tracker.progress', { progress: countPercent(props.quest) })}
           progress={props.quest.progress}
           goal={props.quest.goal}

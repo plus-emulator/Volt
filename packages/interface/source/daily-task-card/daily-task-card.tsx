@@ -1,6 +1,6 @@
 import type { DailyTask, Reward } from '@volt/world';
 import { createMemo, For, Match, Show, Switch } from 'solid-js';
-import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
+import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import type { RewardDescriber } from '../load-reward-describer.ts';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -81,7 +81,7 @@ export const DailyTaskCard = (props: DailyTaskCardProps) => {
             </PushButton>
           </Match>
           <Match when={props.task.rewardStatus === 'ahead'}>
-            <AchievementBar
+            <ProgressBar
               text={`${props.task.progress}/${props.task.goal}`}
               progress={props.task.progress}
               goal={props.task.goal}

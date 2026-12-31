@@ -1,10 +1,11 @@
-import type { Badges, NewThingKind, NewThings } from '@volt/world';
+import type { Badges, NewThingKind, NewThings, Progress } from '@volt/world';
 import { NEW_THING_CATEGORIES } from './new-thing-categories.ts';
 import { createApplier } from './packet-appliers.ts';
 
 interface NewThingsWorld {
   readonly badges: Badges;
   readonly newThings: NewThings;
+  readonly progress: Progress;
 }
 
 const KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge', 'habbicon'];
@@ -18,6 +19,9 @@ export const applyNewThingsPacket = createApplier<NewThingsWorld>({
       const kind = findKind(category);
       if (kind && kind !== 'badge') newThings.add(kind, ids);
     }
+  },
+  achievementChanged: ({ newThings, progress }, { achievement }) => {
+    if (progress.achievements) newThings.add('achievement', [achievement.id]);
   },
   badgesListed: ({ badges, newThings }, packet) => {
     if (!badges.owned) return;

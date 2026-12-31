@@ -1,123 +1,60 @@
-import { type Achievement, countReachedLevels } from '@volt/world';
-import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
-import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
-import type { ProgressDescriber } from '../progress-controls.ts';
+import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { AchievementBar } from '../achievement-bar/achievement-bar.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import { viewNewThings } from '../view-new-things.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import { CategoryAchievements } from './category-achievements.tsx';
-import styles from './progress-panel.module.css';
+import { CategoryGrid } from './category-grid.tsx';
+import { type CategoryGroup, groupByCategory } from './group-by-category.ts';
 import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';
-import type { WindowRules } from '../panel/window-rules.ts';
-import { useWindowTexts } from '../window-texts.tsx';
-
-const ARCHIVED = 2;
-const CONTROLLED_BY_WIRED = 4;
-const WIRED_GAMES = 'wired_games';
-
-const findShownCategory = ({ category, state }: Achievement): string | undefined => {
-  if (state === ARCHIVED) return 'archive';
-  return state === CONTROLLED_BY_WIRED && category !== WIRED_GAMES ? undefined : category;
-};
-
-const countReached = (achievements: readonly Achievement[]): number =>
-  achievements.reduce((count, achievement) => count + countReachedLevels(achievement), 0);
-
-const countLevels = (achievements: readonly Achievement[]): number =>
-  achievements.reduce((count, achievement) => count + achievement.levelCount, 0);
 
 const ACHIEVEMENT_RULES: WindowRules = { size: [389, 'auto'], place: ['center', 20], margins: [33, 0, 3] };
 
-const LAST_CATEGORIES = ['misc', 'archive'];
-
-const groupByCategory = (achievements: readonly Achievement[]): [string, Achievement[]][] => {
-  const groups = Map.groupBy(achievements, (achievement) => findShownCategory(achievement) ?? '');
-  const ordered = [...groups.keys()].filter((category) => category && !LAST_CATEGORIES.includes(category));
-  return [...ordered, ...LAST_CATEGORIES.filter((category) => groups.has(category))].map((category) => [
-    category,
-    groups.get(category) ?? [],
-  ]);
-};
-
-interface CategoryGridProps {
-  readonly grouped: readonly [string, Achievement[]][];
-  readonly score: number;
-  readonly describe: ProgressDescriber;
-  readonly controls: SectionProps['controls'];
-  readonly onChoose: (category: string) => void;
-}
-
-const CategoryGrid = (props: CategoryGridProps) => {
-  const listed = createMemo(() => props.grouped.flatMap(([, entries]) => entries));
-  const text = useWindowTexts();
-  return (
-    <>
-      <div class={styles['categories']}>
-        <For each={props.grouped.filter(([category]) => category !== WIRED_GAMES)}>
-          {([category, entries]) => (
-            <AchievementCategory
-              title={props.describe(`quests.${category}`).title}
-              pictureUrl={props.controls.badges.locateBadge(entries[0]?.badgeCode ?? '')}
-              reachedCount={countReached(entries)}
-              levelCount={countLevels(entries)}
-              onPress={() => props.onChoose(category)}
-            />
-          )}
-        </For>
-      </div>
-      <span class={styles['total']}>
-        <AchievementBar
-          text={text('achievements.categories.totalprogress', {
-            progress: countReached(listed()),
-            limit: countLevels(listed()),
-          })}
-          progress={countReached(listed())}
-          goal={countLevels(listed())}
-        />
-      </span>
-      <p class={styles['score']}>{text('achievements.categories.score', { score: props.score.toLocaleString() })}</p>
-    </>
-  );
-};
-
 export const AchievementSection = (props: SectionProps) => {
-  const { commands, loadDescriber, progress } = props.controls;
+  const { commands, loadDescriber, newThings, progress } = props.controls;
   const achievements = followSource(progress, (source) => source.achievements);
   const score = followSource(progress, (source) => source.achievementScore);
+  const { markSeen, newIds } = viewNewThings(newThings, 'achievement');
   const [chosenCategory, setChosenCategory] = createSignal(() => props.section);
+  const missingPictures = createSignal<ReadonlySet<string>>(new Set());
   const describer = createMemo(() => loadDescriber());
-  const grouped = createMemo(() => groupByCategory([...(achievements()?.values() ?? [])]));
+  const categories = createMemo(() => groupByCategory([...(achievements()?.values() ?? [])]));
   const text = useWindowTexts();
-  const chosen = createMemo(() => grouped().find(([category]) => category === chosenCategory()));
+  const chosen = createMemo(() => categories().find(({ category }) => category === chosenCategory()));
+  const leave = (group: CategoryGroup): void => {
+    markSeen(group.achievements.map(({ id }) => id));
+    setChosenCategory(undefined);
+  };
   onSettled(commands.requestAchievements);
   return (
     <SectionWindow title={text('inventory.achievements')} rules={ACHIEVEMENT_RULES} onClose={props.onClose}>
       <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
-        <div class={styles['achievements']}>
-          <Show
-            when={chosen()}
-            fallback={
-              <CategoryGrid
-                grouped={grouped()}
-                score={score()}
-                describe={describer()}
-                controls={props.controls}
-                onChoose={setChosenCategory}
-              />
-            }
-          >
-            {(group) => (
-              <CategoryAchievements
-                title={describer()(`quests.${group()[0]}`).title}
-                achievements={group()[1]}
-                reachedCount={countReached(group()[1])}
-                levelCount={countLevels(group()[1])}
-                controls={props.controls}
-                onBack={() => setChosenCategory()}
-              />
-            )}
-          </Show>
-        </div>
+        <Show
+          when={chosen()}
+          fallback={
+            <CategoryGrid
+              categories={categories()}
+              score={score()}
+              newIds={newIds()}
+              describe={describer()}
+              missingPictures={missingPictures}
+              controls={props.controls}
+              onChoose={setChosenCategory}
+            />
+          }
+        >
+          {(group) => (
+            <CategoryAchievements
+              title={describer()(`quests.${group().category}`).title}
+              group={group()}
+              newIds={newIds()}
+              missingPictures={missingPictures}
+              controls={props.controls}
+              onBack={() => leave(group())}
+            />
+          )}
+        </Show>
       </Show>
     </SectionWindow>
   );

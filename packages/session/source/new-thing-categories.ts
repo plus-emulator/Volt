@@ -6,4 +6,5 @@ export const NEW_THING_CATEGORIES: Readonly<Record<NewThingKind, readonly number
   badge: [4],
   bot: [5],
   habbicon: [8],
+  achievement: [],
 };

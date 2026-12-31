@@ -1,13 +1,15 @@
 @layer components {
   .header {
+    --color-achievement-header: #8899a2;
+
     position: relative;
     flex: none;
     box-sizing: border-box;
     block-size: 4.6875rem;
     margin-inline: 0.0625rem;
     border-block-end: 0.0625rem solid var(--color-field-border);
-    background: var(--color-group-header);
-    color: var(--color-text-on-backdrop);
+    background: var(--color-achievement-header);
+    color: var(--color-text-on-dark);
   }
 
   .back {
@@ -15,26 +17,20 @@
     inset: 1.3125rem auto auto 0.8125rem;
     inline-size: 2.0625rem;
     block-size: 2.125rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-size: 2rem;
-    font-weight: bold;
-    line-height: 1;
-    cursor: pointer;
+    background: var(--icon-achievement-back) no-repeat;
+    font-size: 0;
   }
 
   .name,
   .count {
     position: absolute;
-    inset-inline-start: 4.8125rem;
+    inset-inline-start: 4.9375rem;
     font-weight: bold;
     white-space: nowrap;
   }
 
   .name {
-    inset-block-start: 0.8125rem;
+    inset-block-start: 0.9375rem;
     font-size: 1.25rem;
     line-height: 1.5rem;
   }
@@ -42,40 +38,96 @@
   .count {
     inset-block-start: 2.5rem;
     font-size: 0.8125rem;
-    line-height: 1.5rem;
+    line-height: 1.125rem;
   }
 
   .picture {
     position: absolute;
-    inset: 0.1875rem 0 auto auto;
+    inset: 0.1875rem 0.4375rem auto auto;
+    display: grid;
+    place-items: center;
     inline-size: 5.25rem;
     block-size: 4.5rem;
-    object-fit: none;
+    image-rendering: pixelated;
   }
 
   .badges {
-    flex: 1 1 15rem;
-    min-block-size: 0;
-    max-block-size: 15rem;
+    --grid-gutter: auto;
+    --grid-align: start;
+
+    position: relative;
+    flex: none;
+    inline-size: 23.25rem;
+    block-size: calc(var(--row-count) * 3.75rem + 0.25rem);
+    margin: 0.25rem 0 0 0.625rem;
+
+    &[data-scrolls] {
+      inline-size: 22.9375rem;
+      block-size: 15.3125rem;
+    }
+  }
+
+  .places {
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(6, 3.875rem);
   }
 
   .cell {
+    --cell-edge: #83827e;
+    --cell-top: #c5c3c0;
+    --cell-bottom: #b0aea9;
+
+    position: relative;
+    inset-block-start: 0.1875rem;
     display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 3.875rem;
+    block-size: 3.75rem;
+    border: 0.0625rem solid transparent;
+    border-radius: var(--radius-field);
+    image-rendering: pixelated;
 
-    & > * {
-      inline-size: 3.875rem;
-      block-size: 3.75rem;
-      margin: 0;
+    &::before {
+      position: absolute;
+      inset: 0.25rem;
+      box-sizing: border-box;
+      border: 0.125rem solid var(--cell-edge);
+      border-radius: 0.1875rem;
+      background: linear-gradient(var(--cell-top) 1.3125rem, var(--cell-bottom) 1.3125rem);
+      content: "";
     }
 
-    & img {
+    &[data-new] {
+      --cell-edge: #65823f;
+      --cell-top: #97c360;
+      --cell-bottom: #87ae54;
+    }
+
+    &[aria-pressed="true"] {
+      --cell-edge: #c19d3c;
+      --cell-top: #ffd788;
+      --cell-bottom: #ffc758;
+
+      border-color: #c5c3c0;
+      background: var(--color-field-hovered);
+
+      &::before {
+        outline: 0.0625rem solid #c5c3c0;
+      }
+    }
+
+    & > img {
+      position: relative;
+    }
+
+    &:not([data-reached]) > img {
       filter: grayscale(1);
-      opacity: 0.6;
     }
 
-    &[data-reached] img {
-      filter: none;
-      opacity: 1;
+    &:focus-visible {
+      outline-offset: -0.125rem;
     }
   }
 

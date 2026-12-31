@@ -7,7 +7,6 @@
     position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    margin: -0.5rem;
     text-shadow: 0 0.0625rem 0 var(--color-talent-etching);
   }
 

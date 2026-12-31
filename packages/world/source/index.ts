@@ -1,4 +1,4 @@
-export { type Achievement, countReachedLevels } from './achievement.ts';
+export { type Achievement, countReachedLevels, findFirstBadge, findReachedBadge } from './achievement.ts';
 export { type Alert, isBlockingAlert, isNotice, type Notice } from './announcement-kinds.ts';
 export {
   type Announcement,

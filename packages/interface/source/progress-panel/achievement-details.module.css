@@ -4,13 +4,17 @@
     flex: none;
     box-sizing: border-box;
     inline-size: 22.5rem;
-    max-inline-size: calc(100% - 1.875rem);
+    max-inline-size: calc(100% - 0.9375rem);
     block-size: 8.0625rem;
-    margin-inline-start: 0.9375rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-inner);
-    background: var(--color-well-rim);
-    font-size: 0.75rem;
+    margin: 0.25rem 0 0.5625rem 0.9375rem;
+    border: 0.0625rem solid rgb(0 0 0 / 60%);
+    border-radius: var(--radius-field);
+    background: #ccc padding-box;
+    line-height: 1.0625rem;
+  }
+
+  .reward > img {
+    margin-block: -0.25rem;
   }
 
   .badge {
@@ -24,13 +28,10 @@
     & > img {
       image-rendering: pixelated;
       scale: 2;
-      filter: grayscale(1);
-      opacity: 0.6;
     }
 
-    &[data-reached] > img {
-      filter: none;
-      opacity: 1;
+    &:not([data-reached]) > img {
+      filter: grayscale(1);
     }
   }
 
@@ -38,7 +39,7 @@
   .text,
   .reward {
     position: absolute;
-    inset-inline: 7.0625rem 0.4375rem;
+    inset-inline: 7.125rem 0.4375rem;
     margin: 0;
     font-size: inherit;
   }
@@ -46,18 +47,20 @@
   .name {
     inset-block-start: 1.0625rem;
     font-weight: bold;
+    white-space: nowrap;
   }
 
   .text {
     inset-block-start: 2.0625rem;
-    block-size: 2.9375rem;
+    block-size: 2.625rem;
     overflow: hidden;
+    line-height: 0.875rem;
   }
 
   .reward {
-    inset: 4.5625rem auto auto 7rem;
+    inset-block-start: 4.5625rem;
     display: flex;
-    gap: 0.25rem;
+    gap: 0.1875rem;
     align-items: center;
   }
 
@@ -71,9 +74,9 @@
   .bar {
     position: absolute;
     inset: 5.75rem auto auto 7.125rem;
-    inline-size: 11.25rem;
+    inline-size: 11.75rem;
 
-    & > span {
+    & > * {
       inline-size: 100%;
     }
   }

@@ -2,6 +2,7 @@ import type { Calendar, EarningSource, Player, Progress, Purse, RankingScope, Re
 import type { BadgeControls } from './badge-controls.ts';
 import type { ContentsControls } from './contents-controls.ts';
 import type { RewardDescriber } from './load-reward-describer.ts';
+import type { NewThingsControls } from './new-things-controls.ts';
 
 export interface ProgressText {
   readonly title: string;
@@ -34,6 +35,7 @@ export interface ProgressControls {
   readonly progress: Progress;
   readonly purse: Purse;
   readonly badges: BadgeControls;
+  readonly newThings: NewThingsControls;
   readonly hasQuests: boolean;
   readonly hasDailyTasks: boolean;
   readonly commands: ProgressCommands;

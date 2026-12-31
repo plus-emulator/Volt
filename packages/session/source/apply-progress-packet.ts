@@ -1,6 +1,13 @@
 import { advanceTask, type Announcements, type Progress, type ProgressNews } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-import { readDailyTask, readEarnings, readQuest, readRewardStatus, readRewardTrack } from './read-progress.ts';
+import {
+  readAchievement,
+  readDailyTask,
+  readEarnings,
+  readQuest,
+  readRewardStatus,
+  readRewardTrack,
+} from './read-progress.ts';
 
 export interface ProgressWorld {
   readonly announcements: Announcements;
@@ -11,7 +18,7 @@ export const announceProgress = ({ announcements }: ProgressWorld, news: Progres
   announcements.add({ kind: 'progress', news });
 
 export const applyProgressPacket = createApplier<ProgressWorld>({
-  achievementChanged: ({ progress }, { achievement }) => progress.changeAchievement(achievement),
+  achievementChanged: ({ progress }, { achievement }) => progress.changeAchievement(readAchievement(achievement)),
   achievementScoreChanged: ({ progress }, { score }) => progress.changeAchievementScore(score),
   questStarted: ({ progress }, { quest }) => progress.startQuest(readQuest(quest)),
   questCancelled: ({ announcements, progress }, { isExpired }) => {

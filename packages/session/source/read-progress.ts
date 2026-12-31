@@ -1,4 +1,5 @@
 import type {
+  Achievement as SentAchievement,
   DailyTask as SentTask,
   Earning as SentEarning,
   Quest as SentQuest,
@@ -6,6 +7,7 @@ import type {
   TalentLevel as SentTalentLevel,
 } from '@volt/protocol';
 import {
+  type Achievement,
   CREDITS_TYPE,
   type DailyTask,
   type Earning,
@@ -35,6 +37,11 @@ export const readRewardStatus = (status: number): RewardStatus => REWARD_STATUSE
 const QUEST_WORD = /^\w*$/;
 
 const readQuestWord = (word: string): string => (QUEST_WORD.test(word) ? word : '');
+
+export const readAchievement = (sent: SentAchievement): Achievement => ({
+  ...sent,
+  category: readQuestWord(sent.category),
+});
 
 export const readQuest = ({
   category,

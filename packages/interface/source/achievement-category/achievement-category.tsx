@@ -1,24 +1,34 @@
+import type { Achievement } from '@volt/world';
+import { CountBadge } from '../count-badge/count-badge.tsx';
+import type { ProgressControls } from '../progress-controls.ts';
 import styles from './achievement-category.module.css';
+import { CategoryPicture, type MissingPictures } from './category-picture.tsx';
 
 interface AchievementCategoryProps {
+  readonly category: string;
   readonly title: string;
-  readonly pictureUrl: string;
+  readonly achievements: readonly Achievement[];
   readonly reachedCount: number;
   readonly levelCount: number;
+  readonly newCount: number;
+  readonly missingPictures: MissingPictures;
+  readonly controls: ProgressControls;
   readonly onPress: () => void;
 }
 
 export const AchievementCategory = (props: AchievementCategoryProps) => (
-  <button
-    class={styles['category']}
-    type="button"
-    data-reached={props.reachedCount > 0 ? '' : undefined}
-    onClick={() => props.onPress()}
-  >
+  <button class={styles['category']} type="button" onClick={() => props.onPress()}>
+    <CategoryPicture
+      class={styles['picture']}
+      path={`Quests/ach_category_${props.category}.png`}
+      achievements={props.achievements}
+      missingPictures={props.missingPictures}
+      controls={props.controls}
+    />
     <strong class={styles['title']}>{props.title}</strong>
-    <img class={styles['picture']} src={props.pictureUrl} alt="" loading="lazy" decoding="async" />
-    <span class={styles['count']}>
-      {props.reachedCount}/{props.levelCount}
+    <span class={styles['count']}>{`${props.reachedCount}/${props.levelCount}`}</span>
+    <span class={styles['new']}>
+      <CountBadge count={props.newCount} label="new" />
     </span>
   </button>
 );
