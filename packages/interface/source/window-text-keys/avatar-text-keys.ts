@@ -27,6 +27,7 @@ export const AVATAR_TEXT_KEYS = [
   'infostand.button.trade',
   'infostand.button.unignore',
   'infostand.button.whisper',
+  'infostand.button.wired_inspect',
   'infostand.link.actions',
   'infostand.link.ambassador',
   'infostand.link.expressions',

@@ -36,7 +36,7 @@ export interface AvatarPart extends PlacedPart<object> {
 }
 
 export interface TargetButton<Target> extends Contribution {
-  readonly title: string;
+  readonly title: Wording;
   readonly isVisible?: (target: Target) => boolean;
   readonly onPress: (target: Target) => void;
 }

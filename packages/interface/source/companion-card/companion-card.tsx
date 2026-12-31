@@ -5,7 +5,6 @@ import { loadPanelArt } from '../panel-art.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
-import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotFacts } from './bot-facts.tsx';
 import { CompanionButtons } from './companion-buttons.tsx';
 import { CompanionMenu } from './companion-menu.tsx';
@@ -41,6 +40,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
   const kind = () => (props.target.kind === 'pet' ? 'pet' : 'bot');
   const isPet = () => kind() === 'pet';
   const permissions = followSource(room, () => findCompanionPermissions(room, player, props.target));
+  const hasMoreButtons = followSource(contributions.buttons.companion, ({ entries }) => entries.length > 0);
   loadPanelArt('companions');
   return (
     <>
@@ -60,10 +60,9 @@ export const CompanionCard = (props: CompanionCardProps) => {
       >
         <CompanionFacts target={props.target} controls={props.controls} />
         <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
-        <TargetButtons buttons={contributions.buttons.companion} target={props.target} />
       </SelectionCard>
       <CompanionTasks target={props.target} task={task()} controls={props.controls} onClose={closeTask} />
-      <Show when={selection.isMenuOpen() && (isPet() || permissions().canChange)}>
+      <Show when={selection.isMenuOpen() && (isPet() || permissions().canChange || hasMoreButtons())}>
         <CompanionMenu target={props.target} permissions={permissions()} controls={props.controls} onStart={setTask} />
       </Show>
     </>

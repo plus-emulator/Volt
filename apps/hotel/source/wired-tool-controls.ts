@@ -2,6 +2,7 @@ import type { HotelControls, WiredMenuControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { loadMessageTexts } from './message-texts.ts';
+import { offerInspection } from './offer-inspection.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 import { createWiredRoomControls } from './wired-room-controls.ts';
@@ -40,6 +41,7 @@ export const createWiredToolControls = (
   const art = { loadTexts, pictureArtUrl: `${settings.assetUrl}/packed/pictures` };
   const wiredChests = createWiredChestControls(sources, { loadTexts, locateImage });
   askBeforeRemovingVariables(sources);
+  offerInspection(sources);
   return {
     wired: createWiredControls(session.panelCommands.wired, {
       ...world,

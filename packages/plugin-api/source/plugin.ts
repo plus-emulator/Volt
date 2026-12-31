@@ -32,7 +32,8 @@ import type {
 import type { Accessor, Component } from 'solid-js';
 import type { PluginMessenger } from './messages.ts';
 
-export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress'> {
+export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress' | 'title'> {
+  readonly title: string;
   readonly onPress: (target: Target) => void | Promise<void>;
 }
 
