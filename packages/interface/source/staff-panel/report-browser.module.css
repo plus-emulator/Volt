@@ -72,7 +72,8 @@
     block-size: 1rem;
 
     & > span {
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -90,8 +91,8 @@
 
   .releaseAll {
     position: absolute;
-    inset-block-start: 10.0625rem;
-    inset-inline-start: 29.1875rem;
+    inset-block-start: 9.75rem;
+    inset-inline-start: 28.9375rem;
 
     & > button {
       inline-size: 4.375rem;
@@ -121,7 +122,7 @@
 
   .content[data-tab="mine"] .header,
   .content[data-tab="mine"] .texts {
-    grid-template-columns: 2.5rem 6.9375rem 4.375rem 5.625rem 3.75rem;
+    grid-template-columns: 2.5rem 6.9375rem 4.375rem 5.625rem 3.75rem 1.5625rem;
   }
 
   @media (pointer: coarse) {

@@ -3,6 +3,9 @@ import type { PanelArt } from './panel-art.ts';
 export const STAFF_ART: PanelArt = {
   fileName: 'staff.css',
   bundle: 'habbo-window-manager-com.hab',
+  parts: [
+    { name: 'light-select', sheet: 'habbo_skin_illumina_light_png', region: [5, 184, 37, 22], slices: [6, 22, 6, 6] },
+  ],
   icons: [
     { name: 'staff-reports', sheet: 'tools_file_icon' },
     { name: 'staff-room', sheet: 'roomtools_history_open_icon' },

@@ -68,6 +68,9 @@ const ReportRow = (props: ReportRowProps) => {
           <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />
           {describeAge(props.report)}
         </span>
+        <Show when={props.tab === 'mine'}>
+          <span>{props.report.text === '' ? 0 : 1}</span>
+        </Show>
         <Show when={props.tab === 'picked'}>
           <span>{props.report.handler?.name}</span>
         </Show>
@@ -90,6 +93,9 @@ const ReportHeader = (props: { readonly tab: ReportTab }) => (
     <span>Type</span>
     <span>Player</span>
     <span>Open</span>
+    <Show when={props.tab === 'mine'}>
+      <span>Msgs</span>
+    </Show>
     <Show when={props.tab === 'picked'}>
       <span>Picker</span>
     </Show>
@@ -101,8 +107,8 @@ const findTab = ({ handler }: StaffReport, ownId: number | undefined): ReportTab
   return handler.id === ownId ? 'mine' : 'picked';
 };
 
-const listOldestFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
-  [...reports].toSorted((one, other) => one.sentAt - other.sentAt);
+export const listMostUrgentFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
+  [...reports].toSorted((one, other) => one.priority - other.priority || one.sentAt - other.sentAt);
 
 interface ReportListProps extends StaffPageProps {
   readonly reports: readonly StaffReport[];
@@ -126,12 +132,12 @@ export const ReportBrowser = (props: StaffPageProps) => {
   const [tab, setTab] = createSignal<ReportTab>('open');
   const reportsById = followSource(staff.desk, (desk) => desk.reportsById);
   const reports = createMemo(() =>
-    listOldestFirst(reportsById().values()).filter(
+    listMostUrgentFirst(reportsById().values()).filter(
       (report) => findTab(report, props.controls.player.details?.id) === tab(),
     ),
   );
   const takeNext = (): void => {
-    const next = listOldestFirst(reportsById().values()).find(({ handler }) => !handler);
+    const next = listMostUrgentFirst(reportsById().values()).find(({ handler }) => !handler);
     if (next) staff.commands.takeReport(next.id);
   };
   const releaseAll = (): void => {

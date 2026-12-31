@@ -61,7 +61,8 @@
       align-self: start;
       inline-size: 5.9375rem;
       padding: 0;
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       font: inherit;
       font-weight: bold;
       text-align: start;

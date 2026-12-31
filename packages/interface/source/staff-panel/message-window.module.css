@@ -17,10 +17,6 @@
       background: transparent;
     }
 
-    & select {
-      padding-inline-end: 1.5rem;
-    }
-
     & > button {
       grid-row: 4;
       min-block-size: 0;

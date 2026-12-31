@@ -18,7 +18,6 @@ export const StaffTextField = (props: StaffTextFieldProps) => (
       <SelectField
         title={TEMPLATES_TITLE}
         isTitleHidden
-        look="boxed"
         options={[
           { value: '', title: TEMPLATES_TITLE },
           ...props.readyTexts.map((text) => ({ value: text, title: text })),

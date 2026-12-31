@@ -22,8 +22,9 @@
     block-size: 0.8125rem;
 
     & > span {
-      padding-inline-end: 0.125rem;
-      overflow: hidden;
+      padding-inline: 0.125rem;
+      min-inline-size: 0;
+      overflow: clip visible;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -45,6 +46,11 @@
     display: grid;
     align-content: start;
     background: var(--color-field-hovered);
+  }
+
+  .header > span,
+  .caption {
+    translate: 0 0.0625rem;
   }
 
   .caption {
@@ -101,11 +107,11 @@
   }
 
   .release {
-    inset-inline-end: 0;
+    inset-inline-start: 19.75rem;
   }
 
   .next {
-    inset-block-start: 3.3125rem;
+    inset-block-start: 3.125rem;
     inset-inline-start: 7.5rem;
   }
 

@@ -10,7 +10,9 @@
     box-sizing: border-box;
     inline-size: 17.5rem;
     block-size: 12.625rem;
-    padding: 0.3125rem 0.3125rem 0.125rem;
+    padding: 0.25rem 0.25rem 0.0625rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-field);
     border-radius: var(--radius-inner);
     background: var(--color-field-hovered);
     line-height: var(--player-record-row);
@@ -41,7 +43,8 @@
     & > dt,
     & > dd {
       margin: 0;
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       white-space: nowrap;
     }
 
@@ -55,7 +58,8 @@
   .classification {
     grid-row: 12;
     margin: 0;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     white-space: nowrap;
   }
 

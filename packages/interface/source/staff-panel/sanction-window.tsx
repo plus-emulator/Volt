@@ -60,7 +60,6 @@ const TopicField = (props: TopicFieldProps) => {
       <SelectField
         title="CFH topic:"
         isTitleHidden
-        look="boxed"
         options={topics()}
         value={props.topicId}
         onChange={props.onChange}
@@ -98,7 +97,6 @@ export const SanctionWindow = (props: SanctionWindowProps) => {
           <SelectField
             title="Sanction type:"
             isTitleHidden
-            look="boxed"
             options={choices()}
             value={sanction()}
             onChange={setSanction}

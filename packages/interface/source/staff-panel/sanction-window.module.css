@@ -16,6 +16,13 @@
     inline-size: 20rem;
   }
 
+  .topic,
+  .type {
+    --art-select: var(--art-light-select);
+
+    font: var(--font-size-body) var(--font-interface);
+  }
+
   .topic {
     inset-block-start: 0.9375rem;
   }

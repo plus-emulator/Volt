@@ -11,23 +11,17 @@
     display: grid;
     grid-template-columns: 11.5rem 2.125rem 2.4375rem;
     block-size: 0.875rem;
-    padding-inline-start: 0.3125rem;
+    padding-inline-start: 0.4375rem;
 
     & > button {
       padding: 0;
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       font: inherit;
-      text-align: start;
-      white-space: nowrap;
-    }
-
-    & > button:first-child {
       font-weight: bold;
+      text-align: start;
       text-decoration: underline;
-    }
-
-    & > button:last-child {
-      text-decoration: underline;
+      white-space: nowrap;
     }
   }
 

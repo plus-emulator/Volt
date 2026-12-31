@@ -12,6 +12,11 @@
       --size-control: 1.3125rem;
 
       font: var(--font-card);
+
+      & select {
+        min-block-size: 1.25rem;
+        padding-inline-start: 0.6875rem;
+      }
     }
 
     & textarea::placeholder {
