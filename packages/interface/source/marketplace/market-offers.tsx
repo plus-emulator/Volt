@@ -37,7 +37,7 @@ const OfferRow = (props: OfferRowProps) => {
         </Show>
       </span>
       <strong class={rowStyles['name']}>{description().title}</strong>
-      <span class={rowStyles['price']}>
+      <span class={[rowStyles['price'], styles['price']]}>
         {readText('catalog.marketplace.offer.price_public_item.currency', {
           price: props.offer.price,
           average: props.offer.averagePrice || NO_AVERAGE,
