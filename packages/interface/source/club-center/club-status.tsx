@@ -1,5 +1,5 @@
 import type { Membership, Payday } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { Match, Show, Switch } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -12,7 +12,7 @@ const MINUTES_PER_DAY = 1440;
 interface ClubStatusProps {
   readonly membership: Membership | undefined;
   readonly payday: Payday | undefined;
-  readonly badgeUrl: string;
+  readonly badgeUrl: string | undefined;
   readonly links: LinkControls;
 }
 
@@ -27,7 +27,9 @@ export const ClubStatus = (props: ClubStatusProps) => {
   const status = () => findStatus(props.membership);
   return (
     <section class={styles['status']}>
-      <img class={styles['badge']} src={props.badgeUrl} alt="" />
+      <span class={styles['badge']}>
+        <Show when={props.badgeUrl}>{(badgeUrl) => <img src={badgeUrl()} alt="" />}</Show>
+      </span>
       <div>
         <h3>{readText(`hccenter.status.${status()}`)}</h3>
         <p>

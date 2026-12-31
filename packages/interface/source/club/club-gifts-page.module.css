@@ -34,10 +34,12 @@
     border: 0.0625rem solid var(--gift-row-edge);
     border-radius: var(--radius-inner);
     background: var(--gift-row);
+  }
 
-    &[aria-current] {
-      background: var(--color-chosen);
-    }
+  .emblem {
+    position: absolute;
+    inset-block-start: 0.3125rem;
+    inset-inline-start: 0.4375rem;
   }
 
   .picture {
@@ -51,6 +53,7 @@
   }
 
   .name,
+  .description,
   .rule {
     position: absolute;
     inset-inline: 3.5625rem 0.375rem;
@@ -68,6 +71,12 @@
   .name {
     inset-block-start: 0.4375rem;
     line-height: 1.0625rem;
+  }
+
+  .description {
+    inset-block-start: 1.3125rem;
+    font-size: var(--font-size-small);
+    line-height: 0.9375rem;
   }
 
   .rule {

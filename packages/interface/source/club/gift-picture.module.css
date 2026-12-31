@@ -1,0 +1,21 @@
+@layer components {
+  .picture {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .count {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.625rem;
+    padding-inline: 0.1875rem;
+    border-radius: 0.5rem;
+    background: #f30;
+    color: #cc6;
+    font-size: 0.6875rem;
+    line-height: 1.0625rem;
+  }
+}

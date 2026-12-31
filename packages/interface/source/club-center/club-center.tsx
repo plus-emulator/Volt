@@ -112,6 +112,10 @@ export const ClubCenter = (props: ClubCenterProps) => {
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
   const badge = followSource(props.badges.badges, ({ owned }) => findClubBadge(owned));
+  const badgeUrl = (): string | undefined => {
+    const code = badge();
+    return code && props.badges.locateBadge(code);
+  };
   const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
   const follow = (link: string): void => props.controls.links.follow(link);
   onSettled(() => commands.requestOffers());
@@ -123,12 +127,7 @@ export const ClubCenter = (props: ClubCenterProps) => {
     <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onHelp={openHelp} onClose={props.onClose}>
       <div class={styles['center']}>
         <ClubCover isMember={isMember()} figure={figure()} onBuy={() => follow(`catalog/open/${CLUB_PAGE_LINK}`)} />
-        <ClubStatus
-          membership={membership()}
-          payday={payday()}
-          badgeUrl={props.badges.locateBadge(badge())}
-          links={props.controls.links}
-        />
+        <ClubStatus membership={membership()} payday={payday()} badgeUrl={badgeUrl()} links={props.controls.links} />
         <section class={styles['special']}>
           <div>
             <h3>{readText('hccenter.special.title')}</h3>
@@ -137,13 +136,11 @@ export const ClubCenter = (props: ClubCenterProps) => {
               <LinkButton onPress={() => follow(PAYDAY_PAGE_LINK)}>{readText('hccenter.special.infolink')}</LinkButton>
             </span>
           </div>
-          <Show when={payday()}>
-            {(shown) => (
-              <PaydayNote payday={shown()} isMember={isMember()} onOpenPage={() => follow(PAYDAY_PAGE_LINK)} />
-            )}
-          </Show>
+          <PaydayNote payday={payday()} onOpenPage={() => follow(PAYDAY_PAGE_LINK)} />
         </section>
-        <ClubGifts giftCount={isMember() ? giftCount() : 0} onOpen={() => follow(CLUB_GIFTS_LINK)} />
+        <Show when={payday()}>
+          <ClubGifts giftCount={isMember() ? giftCount() : 0} onOpen={() => follow(CLUB_GIFTS_LINK)} />
+        </Show>
         <ClubBenefits onOpenPage={() => follow(BENEFITS_PAGE_LINK)} />
       </div>
     </Panel>

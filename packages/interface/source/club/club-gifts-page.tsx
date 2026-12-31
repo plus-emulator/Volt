@@ -5,6 +5,7 @@ import { describePurchaseRefusal } from '../catalogue-panel/create-purchase.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubGiftList } from './club-gift-list.tsx';
 import styles from './club-gifts-page.module.css';
@@ -58,6 +59,7 @@ const createGiftChoice = ({ catalogue, club }: CatalogueControls) => {
 };
 
 export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
+  loadPanelArt('club-page');
   const readText = useWindowTexts();
   const { club, commands } = props.controls.club;
   const describer = createMemo(() => props.controls.loadOfferDescriber());
@@ -81,14 +83,21 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
               gifts={gifts().gifts}
               elapsedDays={elapsedDays()}
               describe={describer()}
-              selectedId={chosen()?.offer.id}
+              availableCount={gifts().availableCount}
               canTake={canTake}
               onTake={ask}
             />
           </div>
           <p class={styles['past']}>{describeClubDays(readText, 'past', elapsedDays())}</p>
           <Show when={confirmation.stage() !== 'choosing' && chosen()}>
-            {(gift) => <GiftQuestion gift={describer()(gift().offer)} confirmation={confirmation} onConfirm={take} />}
+            {(gift) => (
+              <GiftQuestion
+                offer={gift().offer}
+                gift={describer()(gift().offer)}
+                confirmation={confirmation}
+                onConfirm={take}
+              />
+            )}
           </Show>
           <PurchaseAlert notice={confirmation.notice()} onClose={confirmation.cancel} />
         </div>

@@ -63,6 +63,7 @@ const MembershipCard = (props: MembershipCardProps) => {
           isExtension={props.isMember}
           purchase={purchase}
           locateImage={props.controls.locateImage}
+          onHelp={props.controls.club.openHelp}
           onConfirm={onConfirm}
         />
       )}

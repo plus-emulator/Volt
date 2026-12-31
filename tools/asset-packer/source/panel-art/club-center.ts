@@ -25,6 +25,7 @@ export const CLUB_PAGE_ART: PanelArt = {
   bundle: 'habbo-catalog-com.hab',
   icons: [
     { name: 'club-mark', sheet: 'vip_icon_medium' },
+    { name: 'club-gift', bundle: WINDOW_BUNDLE, sheet: 'habbo_icons_png', region: [96, 0, 15, 10] },
     { name: 'club-emblem', bundle: WINDOW_BUNDLE, sheet: 'habbo_icons_png', region: [177, 49, 85, 41] },
   ],
 };

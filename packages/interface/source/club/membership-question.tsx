@@ -15,6 +15,7 @@ interface MembershipQuestionProps {
   readonly isExtension: boolean;
   readonly purchase: OngoingPurchase;
   readonly locateImage: CatalogueControls['locateImage'];
+  readonly onHelp: (() => void) | undefined;
   readonly onConfirm: () => void;
 }
 
@@ -63,7 +64,12 @@ export const MembershipQuestion = (props: MembershipQuestionProps) => {
   };
   return (
     <Portal>
-      <Panel title={readText('catalog.club.buy.confirm')} rules={MEMBERSHIP_RULES} onClose={close}>
+      <Panel
+        title={readText('catalog.club.buy.confirm')}
+        rules={MEMBERSHIP_RULES}
+        onHelp={props.onHelp}
+        onClose={close}
+      >
         <div class={styles['membership']}>
           <MembershipTerms offer={props.offer} isExtension={props.isExtension} locateImage={props.locateImage} />
           <div class={styles['commands']}>

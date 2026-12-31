@@ -3,29 +3,34 @@ import { createSignal, createUniqueId, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { useWindowTexts } from '../window-texts.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
 import { describeClubTime } from './describe-club-time.ts';
 
 const MINUTES_PER_HOUR = 60;
 
-interface PaydayNoteProps {
+interface PaydayBreakdownProps {
   readonly payday: Payday;
-  readonly isMember: boolean;
   readonly onOpenPage: () => void;
+}
+
+interface PaydayNoteProps extends Pick<PaydayBreakdownProps, 'onOpenPage'> {
+  readonly payday: Payday | undefined;
 }
 
 const BREAKDOWN_WIDTH = 382;
 
 const truncateToCents = (credits: number): number => Math.trunc(credits * 100) / 100;
 
-const PaydayBreakdown = (props: Pick<PaydayNoteProps, 'payday' | 'onOpenPage'>) => {
+const PaydayBreakdown = (props: PaydayBreakdownProps) => {
   loadPanelArt('help-bubble');
   const readText = useWindowTexts();
   const breakdownId = createUniqueId();
   const [isTurned, setIsTurned] = createSignal(false);
-  const turnToFreeSide = (link: HTMLElement): void => {
-    setIsTurned(link.getBoundingClientRect().right + BREAKDOWN_WIDTH > document.documentElement.clientWidth);
+  const turnToFreeSide = (note: Element | null): void => {
+    const { left = 0, right = 0 } = note?.getBoundingClientRect() ?? {};
+    const isTooWide = right + BREAKDOWN_WIDTH > document.documentElement.clientWidth;
+    setIsTurned(isTooWide && left > BREAKDOWN_WIDTH);
   };
   const actualCredits = () =>
     truncateToCents(props.payday.rewardShare * props.payday.spentCredits + props.payday.streakBonus);
@@ -35,7 +40,7 @@ const PaydayBreakdown = (props: Pick<PaydayNoteProps, 'payday' | 'onOpenPage'>) 
         class={styles['breakdownLink']}
         type="button"
         popovertarget={breakdownId}
-        onPointerDown={({ currentTarget }) => turnToFreeSide(currentTarget)}
+        onPointerDown={({ currentTarget }) => turnToFreeSide(currentTarget.parentElement)}
       >
         {readText('hccenter.breakdown.infolink')}
       </button>
@@ -61,25 +66,33 @@ const PaydayBreakdown = (props: Pick<PaydayNoteProps, 'payday' | 'onOpenPage'>) 
   );
 };
 
+const describeTimeLeft = (readText: TextReader, { minutesUntilPayday }: Payday): string =>
+  minutesUntilPayday < MINUTES_PER_HOUR
+    ? readText('hccenter.special.time.soon')
+    : describeClubTime(readText, minutesUntilPayday);
+
 export const PaydayNote = (props: PaydayNoteProps) => {
   const readText = useWindowTexts();
-  const expectedCredits = () => props.payday.spendingBonus + props.payday.streakBonus;
+  const paydayWithCredits = () =>
+    props.payday && props.payday.spendingBonus + props.payday.streakBonus > 0 ? props.payday : undefined;
   return (
     <div class={styles['note']}>
       <h4>{readText('hccenter.special.time.title')}</h4>
       <p>
         <ArtIcon name="club-timer" title="" />
-        {props.payday.minutesUntilPayday < MINUTES_PER_HOUR
-          ? readText('hccenter.special.time.soon')
-          : describeClubTime(readText, props.payday.minutesUntilPayday)}
+        {props.payday && describeTimeLeft(readText, props.payday)}
       </p>
-      <Show when={props.isMember && expectedCredits() > 0}>
-        <h4>{readText('hccenter.special.amount.title')}</h4>
-        <p>
-          <ArtIcon name="club-credits" title="" />
-          {readText('hccenter.special.sum', { credits: expectedCredits() })}
-        </p>
-        <PaydayBreakdown payday={props.payday} onOpenPage={props.onOpenPage} />
+      <Show when={paydayWithCredits()}>
+        {(payday) => (
+          <>
+            <h4>{readText('hccenter.special.amount.title')}</h4>
+            <p>
+              <ArtIcon name="club-credits" title="" />
+              {readText('hccenter.special.sum', { credits: payday().spendingBonus + payday().streakBonus })}
+            </p>
+            <PaydayBreakdown payday={payday()} onOpenPage={props.onOpenPage} />
+          </>
+        )}
       </Show>
     </div>
   );

@@ -1,5 +1,5 @@
 import { Portal } from '@solidjs/web';
-import { Show } from 'solid-js';
+import type { CatalogueOffer } from '@volt/world';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -7,8 +7,10 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-question.module.css';
+import { GiftPicture } from './gift-picture.tsx';
 
 interface GiftQuestionProps {
+  readonly offer: CatalogueOffer;
   readonly gift: OfferDescription;
   readonly confirmation: Confirmation;
   readonly onConfirm: () => void;
@@ -27,7 +29,7 @@ export const GiftQuestion = (props: GiftQuestionProps) => {
       <Panel title={readText('catalog.club_gift.confirm')} rules={GIFT_RULES} onClose={close}>
         <div class={styles['gift']}>
           <span class={styles['picture']}>
-            <Show when={props.gift.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>
+            <GiftPicture offer={props.offer} iconUrl={props.gift.iconUrl} />
           </span>
           <span>{props.gift.title}</span>
           <div class={styles['choices']}>
