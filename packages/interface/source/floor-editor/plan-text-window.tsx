@@ -4,6 +4,7 @@ import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './plan-text-window.module.css';
@@ -31,7 +32,7 @@ export const PlanTextWindow = (props: PlanTextWindowProps) => {
   return (
     <Panel title={readText('floor.plan.editor.import.export')} rules={PLAN_TEXT_RULES} onClose={props.onClose}>
       <div class={styles['exchange']}>
-        <div class={styles['plan']}>
+        <div class={[scrollStyles['steadyField'], styles['plan']]}>
           <LongTextField
             label={readText('floor.plan.editor.import.export')}
             text={planText()}

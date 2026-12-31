@@ -1,20 +1,35 @@
 @layer components {
-  .steady {
-    --faded-button: linear-gradient(rgb(233 233 225 / 60%), rgb(233 233 225 / 60%));
+  :where(.steady, .steadyField > textarea) {
+    --button-cover: color-mix(in srgb, var(--steady-ground, #e9e9e1) 60%, transparent);
+    --track-cover: color-mix(in srgb, var(--steady-ground, #e9e9e1) 70%, transparent);
+    --faded-button: linear-gradient(var(--button-cover), var(--button-cover));
     --faded-arrow: linear-gradient(#d9d9d9, #d9d9d9) 0.25rem 0.3125rem / 0.5625rem 0.375rem no-repeat;
+    --faded-side-arrow: linear-gradient(#d9d9d9, #d9d9d9) 0.3125rem 0.1875rem / 0.375rem 0.6875rem no-repeat;
 
     overflow-y: scroll;
 
-    &::-webkit-scrollbar-button:single-button:disabled:decrement {
+    &::-webkit-scrollbar-button:vertical:disabled:decrement {
       background: var(--faded-button), var(--faded-arrow), var(--icon-scroll-up);
     }
 
-    &::-webkit-scrollbar-button:single-button:disabled:increment {
+    &::-webkit-scrollbar-button:vertical:disabled:increment {
       background: var(--faded-button), var(--faded-arrow), var(--icon-scroll-down);
     }
 
+    &::-webkit-scrollbar-button:horizontal:disabled:decrement {
+      background: var(--faded-button), var(--faded-side-arrow), var(--icon-scroll-left);
+    }
+
+    &::-webkit-scrollbar-button:horizontal:disabled:increment {
+      background: var(--faded-button), var(--faded-side-arrow), var(--icon-scroll-right);
+    }
+
+    &::-webkit-scrollbar-track:horizontal:disabled {
+      background: linear-gradient(var(--track-cover), var(--track-cover)), var(--icon-scroll-track-horizontal);
+    }
+
     &::-webkit-scrollbar-track:vertical:disabled {
-      background: linear-gradient(rgb(233 233 225 / 70%), rgb(233 233 225 / 70%)), var(--icon-scroll-track);
+      background: linear-gradient(var(--track-cover), var(--track-cover)), var(--icon-scroll-track);
     }
   }
 }
