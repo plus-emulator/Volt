@@ -26,6 +26,10 @@
       max-inline-size: 100%;
       overflow: clip;
       white-space: nowrap;
+
+      @media not (pointer: coarse) {
+        translate: 0.0625rem;
+      }
     }
   }
 
