@@ -339,6 +339,19 @@
     color: var(--color-text-on-bubble);
   }
 
+  .subtitle {
+    position: absolute;
+    inset: -0.5rem 0.125rem auto;
+    margin: 0;
+    color: var(--color-window-title);
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .header:has(> .subtitle) {
+    --title-inset: 0.5rem 0.125rem auto;
+  }
+
   .panel[data-frame="modal"] {
     --frame-top: 2.5rem;
     --bar-end: 70px;
@@ -348,7 +361,7 @@
 
     & .title {
       position: absolute;
-      inset: 0.125rem 0.625rem auto;
+      inset: var(--title-inset, 0.125rem 0.625rem auto);
       margin: 0;
       color: var(--color-window-title);
       font-size: 1.5rem;

@@ -12,6 +12,7 @@ import { describeReach, type WindowRules } from './window-rules.ts';
 
 interface PanelProps {
   readonly title: string;
+  readonly subtitle?: string;
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
   readonly art?: string;
@@ -56,6 +57,7 @@ export const Panel = (props: PanelProps) => {
     >
       <PanelHeader
         title={props.title}
+        subtitle={props.subtitle}
         grip={props.phoneForm === 'sheet' ? sheetGrip : titleGrip()}
         onHelp={props.onHelp}
         onClose={props.onClose}
