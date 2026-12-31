@@ -54,12 +54,14 @@ export const SectionButtons = (props: SectionButtonsProps) => {
       </Show>
       <Switch>
         <Match when={props.section.extent === 'shortened'}>
-          <SectionButton
-            icon="more-rooms"
-            sign="»"
-            textKey="navigator.tooltip.category.show.more"
-            onPress={() => navigator.expandSection(props.section.code)}
-          />
+          <span class={styles['more']}>
+            <SectionButton
+              icon="more-rooms"
+              sign="»"
+              textKey="navigator.tooltip.category.show.more"
+              onPress={() => navigator.expandSection(props.section.code)}
+            />
+          </span>
         </Match>
         <Match when={props.section.extent === 'expanded'}>
           <SectionButton icon="fewer-rooms" sign="‹" textKey="navigator.back" onPress={navigator.leaveSection} />

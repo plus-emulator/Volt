@@ -72,11 +72,11 @@ export const omitOffState = (parts: readonly SkinPart[]): readonly SkinPart[] =>
   parts.filter(({ name }) => !name.endsWith('-off'));
 
 const SCROLLBAR_ICONS: readonly SkinIcon[] = [
-  { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 57, 16] },
-  { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 57, 16] },
+  { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 77, 16] },
+  { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 77, 16] },
   { name: 'scroll-left', sheet: UBUNTU_SHEET, region: [260, 70, 16, 57] },
   { name: 'scroll-right', sheet: UBUNTU_SHEET, region: [330, 70, 16, 57] },
-  { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
+  { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 77, 2] },
   { name: 'scroll-track-horizontal', sheet: UBUNTU_SHEET, region: [320, 70, 2, 17] },
   { name: 'thumb-top', sheet: UBUNTU_SHEET, region: [160, 90, 57, 5] },
   { name: 'thumb-grip', sheet: UBUNTU_SHEET, region: [160, 100, 57, 16] },

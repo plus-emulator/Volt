@@ -22,8 +22,6 @@ export const RoomSections = (props: RoomSectionsProps) => {
   const { choices, navigator } = props.controls;
   const readText = useWindowTexts();
   const cardSpot = createCardSpot();
-  const isEmpty = () => props.found.sections.every(({ rooms }) => rooms.length === 0);
-  const hasNoMatch = () => isEmpty() && (props.found.query !== '' || props.found.sections.length === 0);
   return (
     <>
       <For each={props.found.sections} keyed={({ code }) => code}>
@@ -53,7 +51,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
         }}
       </For>
       <OpenRoomCard spot={cardSpot} found={props.found} controls={props.controls} />
-      <Show when={hasNoMatch()}>
+      <Show when={props.found.sections.length === 0}>
         <p class={styles['notice']}>{readText('navigator.search.returned.no.results')}</p>
       </Show>
     </>

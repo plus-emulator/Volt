@@ -56,6 +56,10 @@
 
       block-size: 1.625rem;
       padding-block-start: 0.25rem;
+
+      &::before {
+        translate: -0.0938rem;
+      }
     }
   }
 
