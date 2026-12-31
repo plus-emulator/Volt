@@ -25,7 +25,9 @@ export class PetActor {
   #art: PetArt | undefined;
   #newGesture: string | undefined;
   #gesture: Gesture | undefined;
-  #postureStartFrame: number | undefined;
+  #postureQueue: readonly number[] = [];
+  #postureStartFrame = 0;
+  #postureRotation: number | undefined;
   #sprites: readonly Sprite[] = [];
   #position: Position;
   #nextChangeAt = 0;
@@ -60,8 +62,6 @@ export class PetActor {
   }
 
   follow(pet: Avatar): void {
-    const isSamePose = pet.petPosture === this.#pet.petPosture && pet.bodyRotation === this.#pet.bodyRotation;
-    if (!isSamePose) this.#postureStartFrame = undefined;
     this.#pet = pet;
     this.#nextChangeAt = 0;
   }
@@ -80,16 +80,17 @@ export class PetActor {
     const clockFrame = readClockFrame(now);
     this.#position = locate(this.#pet, now);
     this.#updateGesture(now, clockFrame);
-    this.#postureStartFrame ??= alignToPose(clockFrame);
     this.#nextChangeAt = this.#art ? this.#draw(this.#art, now, clockFrame) : Number.POSITIVE_INFINITY;
   }
 
   #draw(art: PetArt, now: number, clockFrame: number): number {
+    this.#updatePosture(art, clockFrame);
     const pose = {
       figure: readPetFigure(this.#pet.figure),
       pet: this.#pet,
       gesture: this.#gesture?.name,
-      postureFrame: clockFrame - (this.#postureStartFrame ?? clockFrame),
+      postureQueue: this.#postureQueue,
+      postureFrame: clockFrame - this.#postureStartFrame,
       gestureFrame: clockFrame - (this.#gesture?.startFrame ?? clockFrame),
     };
     this.#sprites = this.#place(art, art.pose(pose));
@@ -98,6 +99,16 @@ export class PetActor {
       this.#gesture?.endsAt ?? Number.POSITIVE_INFINITY,
       findFrameStart(clockFrame + art.countFramesToChange(pose)),
     );
+  }
+
+  #updatePosture(art: PetArt, clockFrame: number): void {
+    const { bodyRotation, petPosture } = this.#pet;
+    const queue = art.planPosture(this.#postureQueue, petPosture);
+    if (queue === this.#postureQueue && bodyRotation === this.#postureRotation) return;
+    const elapsedFrames = clockFrame - this.#postureStartFrame;
+    this.#postureQueue = queue === this.#postureQueue ? art.listUnplayed(queue, elapsedFrames) : queue;
+    this.#postureStartFrame = alignToPose(clockFrame);
+    this.#postureRotation = bodyRotation;
   }
 
   #updateGesture(now: number, clockFrame: number): void {

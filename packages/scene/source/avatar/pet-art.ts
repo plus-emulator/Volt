@@ -1,5 +1,11 @@
 import type { Avatar } from '@volt/world';
-import { findAnimationFrame, findNextChange, type LayerAnimation } from '../furniture/furniture-animation.ts';
+import { findPlayingAnimation, type PlayingAnimation } from '../furniture/animation-queue.ts';
+import {
+  findAnimationFrame,
+  findNextChange,
+  findTransitions,
+  type LayerAnimation,
+} from '../furniture/furniture-animation.ts';
 import {
   chooseDirection,
   findRoomVisualization,
@@ -20,14 +26,20 @@ const RIDER_LAYER = 10;
 const STILL_POSTURE = 'std';
 const DEAD_POSTURE = 'ded';
 const PORTRAIT_ROTATION = 2;
+const FIRST_ANIMATION = 0;
 const SHADOW = { tint: 0xffffff, alpha: 48 / 255, blend: 'normal' } as const;
 
 export interface PetPose {
   readonly figure: PetFigure;
   readonly pet: Pick<Avatar, 'bodyRotation' | 'headRotation' | 'isRidden' | 'petPosture'>;
   readonly gesture: string | undefined;
+  readonly postureQueue: readonly number[];
   readonly postureFrame: number;
   readonly gestureFrame: number;
+}
+
+interface PlayedPose extends PetPose {
+  readonly playingPosture: PlayingAnimation;
 }
 
 type AnimationNumbers = ReadonlyMap<string, number>;
@@ -84,6 +96,19 @@ export class PetArt {
     return mergeLayers(this.#poseStill(figure, direction));
   }
 
+  planPosture(queue: readonly number[], posture: string): readonly number[] {
+    const next = this.#findPosture(posture);
+    const previous = queue.at(-1);
+    if (previous === next) return queue;
+    const { animations } = this.#options.art;
+    const transitions = findTransitions(previous ?? FIRST_ANIMATION, next);
+    return [...transitions.filter((animationNumber) => animations.has(animationNumber)), next];
+  }
+
+  listUnplayed(queue: readonly number[], elapsedFrames: number): readonly number[] {
+    return queue.slice(findPlayingAnimation(this.#options.art, queue, elapsedFrames).position);
+  }
+
   pose(pose: PetPose): PosedPet {
     const layers = this.#poseLayers(pose);
     const isBeforeRider = ({ depth }: PosedLayer): boolean => pose.pet.isRidden && depth > RIDER_LAYER;
@@ -94,11 +119,11 @@ export class PetArt {
   }
 
   countFramesToChange(pose: PetPose): number {
-    const { animations } = this.#options.art;
-    const { gestureFrame, postureFrame } = pose;
+    const { art } = this.#options;
+    const { gestureFrame, postureFrame, postureQueue } = pose;
     return Math.min(
-      findNextChange(animations.get(this.#findPosture(pose)), postureFrame) - postureFrame,
-      findNextChange(animations.get(this.#findGesture(pose)), gestureFrame) - gestureFrame,
+      findPlayingAnimation(art, postureQueue, postureFrame).nextChange - postureFrame,
+      findNextChange(art.animations.get(this.#findGesture(pose)), gestureFrame) - gestureFrame,
     );
   }
 
@@ -112,6 +137,7 @@ export class PetArt {
         petPosture: STILL_POSTURE,
       },
       gesture: undefined,
+      postureQueue: this.planPosture([], STILL_POSTURE),
       postureFrame: 0,
       gestureFrame: 0,
     });
@@ -120,16 +146,17 @@ export class PetArt {
   #poseLayers(pose: PetPose): readonly PosedLayer[] {
     const { art } = this.#options;
     const layers = art.directions.get(chooseDirection(art, pose.pet.bodyRotation)) ?? [];
+    const played = { ...pose, playingPosture: findPlayingAnimation(art, pose.postureQueue, pose.postureFrame) };
     return layers
       .map(({ tag }, layerIndex) => {
         const isHidden = tag === SADDLE_TAG && (pose.pet.isRidden || pose.pet.petPosture === 'lay');
-        return isHidden ? undefined : this.#poseLayer(pose, layerIndex, HEAD_TAGS.has(tag));
+        return isHidden ? undefined : this.#poseLayer(played, layerIndex, HEAD_TAGS.has(tag));
       })
       .filter((layer) => layer !== undefined)
       .toSorted((first, second) => first.depth - second.depth);
   }
 
-  #poseLayer(pose: PetPose, layerIndex: number, isHead: boolean): PosedLayer | undefined {
+  #poseLayer(pose: PlayedPose, layerIndex: number, isHead: boolean): PosedLayer | undefined {
     const { art } = this.#options;
     const direction = chooseDirection(art, isHead ? pose.pet.headRotation : pose.pet.bodyRotation);
     const layer = art.directions.get(direction)?.[layerIndex];
@@ -155,19 +182,20 @@ export class PetArt {
     };
   }
 
-  #findFrames(pose: PetPose, layerIndex: number, direction: number) {
+  #findFrames(pose: PlayedPose, layerIndex: number, direction: number) {
     const { animations } = this.#options.art;
-    const posture = animations.get(this.#findPosture(pose))?.get(layerIndex);
+    const { animation, elapsedFrames } = pose.playingPosture;
+    const posture = animation?.get(layerIndex);
     const gesture = animations.get(this.#findGesture(pose))?.get(layerIndex);
     return [
-      ...(hasFrames(posture) ? [findAnimationFrame(posture, pose.postureFrame, direction)] : []),
+      ...(hasFrames(posture) ? [findAnimationFrame(posture, elapsedFrames, direction)] : []),
       ...(hasFrames(gesture) ? [findAnimationFrame(gesture, pose.gestureFrame, direction)] : []),
     ];
   }
 
-  #findPosture({ pet }: PetPose): number {
+  #findPosture(posture: string): number {
     const { postures } = this.#options;
-    return postures.get(pet.petPosture) ?? postures.values().next().value ?? 0;
+    return postures.get(posture) ?? postures.values().next().value ?? 0;
   }
 
   #findGesture({ gesture = '', pet }: PetPose): number {

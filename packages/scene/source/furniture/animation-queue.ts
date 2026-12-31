@@ -15,7 +15,8 @@ interface Spin {
   readonly rest: (result: number) => number;
 }
 
-interface PlayingAnimation {
+export interface PlayingAnimation {
+  readonly position: number;
   readonly animation: Animation | undefined;
   readonly elapsedFrames: number;
   readonly nextChange: number;
@@ -99,11 +100,16 @@ export const findPlayingAnimation = (
     const end = isLast ? Number.POSITIVE_INFINITY : start + measureAnimation(animation);
     if (elapsedFrames < end) {
       const frames = elapsedFrames - start;
-      return { animation, elapsedFrames: frames, nextChange: Math.min(end, start + findNextChange(animation, frames)) };
+      return {
+        position,
+        animation,
+        elapsedFrames: frames,
+        nextChange: Math.min(end, start + findNextChange(animation, frames)),
+      };
     }
     start = end;
   }
-  return { animation: undefined, elapsedFrames, nextChange: Number.POSITIVE_INFINITY };
+  return { position: queue.length, animation: undefined, elapsedFrames, nextChange: Number.POSITIVE_INFINITY };
 };
 
 export const listCurrentAnimations = (
