@@ -31,21 +31,19 @@ const readRows = (form: WiredForm): readonly unknown[] => {
   }
 };
 
+const readCount = (form: WiredForm): number => Math.min(MOST_ROWS, Math.max(0, form.readNumber(0)));
+
 const writeRows = (form: WiredForm, count: number, change?: { readonly position: number; readonly row: Row }): void => {
   const rows = readRows(form);
   const written = Array.from({ length: count }, (_unused, position) =>
     position === change?.position ? change.row : (rows[position] ?? EMPTY_ROW),
   );
   form.change({ text: JSON.stringify(written) });
-};
-
-const resize = (form: WiredForm, count: number): void => {
-  writeRows(form, count);
   form.writeNumber(0, count);
 };
 
 const writeRow = (form: WiredForm, position: number, row: Row): void =>
-  writeRows(form, form.readNumber(0), { position, row });
+  writeRows(form, readCount(form), { position, row });
 
 const readRow = (form: WiredForm, position: number): Row => {
   const row = readRows(form)[position];
@@ -83,8 +81,8 @@ const rowCount = section('wiredfurni.params.link.row_count', [
     <WiredSelect
       title={props.form.text('wiredfurni.params.link.row_count')}
       options={ROW_COUNTS}
-      value={props.form.readNumber(0)}
-      onChange={(count) => resize(props.form, count)}
+      value={readCount(props.form)}
+      onChange={(count) => writeRows(props.form, count)}
     />
   ),
 ]);
@@ -97,7 +95,7 @@ export const rows = (listFields: (position: number) => RowFields): readonly Wire
   return [
     rowCount,
     (props) => (
-      <For each={listed.slice(0, props.form.readNumber(0))}>
+      <For each={listed.slice(0, readCount(props.form))}>
         {({ below, beside, key }, position) => (
           <Section title={props.form.text('wiredfurni.params.link.row', { number: position() + 1 })}>
             <div class={styles['key']}>
