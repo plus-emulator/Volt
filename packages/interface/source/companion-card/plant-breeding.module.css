@@ -2,7 +2,7 @@
   .breeding {
     display: grid;
     gap: 0.8125rem;
-    padding: 1rem 0.25rem 1.8125rem 0.625rem;
+    padding: 1rem 0.25rem 0.6875rem 0.625rem;
 
     & p {
       margin: 0;
