@@ -66,6 +66,11 @@
     font-weight: bold;
   }
 
+  .keep,
+  .wear {
+    padding-inline-end: 0.0625rem;
+  }
+
   .keep {
     inset-block-start: 0.1875rem;
     inset-inline-start: 0.1875rem;
@@ -78,7 +83,7 @@
 
   .wear {
     inset-block-start: 1.75rem;
-    inset-inline-start: 0.1875rem;
+    inset-inline-start: 0.125rem;
     inline-size: 1.375rem;
     block-size: 1.625rem;
     grid-template-rows: 0.9375rem;
