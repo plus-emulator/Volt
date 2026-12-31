@@ -24,8 +24,8 @@
 
     &::before {
       position: absolute;
-      inset: 1.75rem 1.3125rem 0.6875rem 0.9375rem;
-      padding: 0.3125rem 0.5rem;
+      inset: 2rem 1.5625rem 0.9375rem 1.1875rem;
+      padding: 0.0625rem 0.25rem;
       background: var(--paper);
       text-align: end;
       content: "×";
@@ -62,9 +62,13 @@
     gap: 0.0625rem;
 
     & > span {
-      place-items: center;
+      place-items: start;
       inline-size: 4.375rem;
       block-size: 7.1875rem;
+    }
+
+    & canvas {
+      translate: round(down, 2.1875rem - 50%, 1px) round(down, 3.5938rem - 50%, 1px);
     }
   }
 
