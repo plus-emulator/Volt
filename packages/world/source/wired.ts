@@ -33,9 +33,11 @@ export interface WiredVariable {
   readonly availability: number;
   readonly canBeIntercepted: boolean;
   readonly isAlwaysAvailable: boolean;
+  readonly isLimitedToStack: boolean;
   readonly hasCreationTime: boolean;
   readonly hasUpdateTime: boolean;
   readonly valueNames: ReadonlyMap<number, string>;
+  readonly fallbackName: string | undefined;
 }
 
 export interface WiredSuggestions {

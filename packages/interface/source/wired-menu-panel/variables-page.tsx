@@ -1,5 +1,5 @@
 import { FURNITURE_HOLDER, type WiredVariable } from '@volt/world';
-import { createMemo, createSignal, untrack } from 'solid-js';
+import { createMemo, createSignal, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import type { RowId } from '../wired-table/wired-table-row.tsx';
@@ -13,6 +13,35 @@ import { VariableProperties } from './variable-properties.tsx';
 import styles from './variables-page.module.css';
 import type { WiredPageProps } from './wired-page-props.ts';
 import parts from './wired-parts.module.css';
+
+interface VariablePickerProps {
+  readonly holder: number;
+  readonly variables: readonly WiredVariable[];
+  readonly chosen: WiredVariable | undefined;
+  readonly onSelect: (id: RowId) => void;
+}
+
+const VariablePicker = (props: VariablePickerProps) => {
+  const text = useWiredTexts();
+  const title = text('wiredmenu.variable_overview.picker');
+  return (
+    <section class={styles['picker']}>
+      <h4 class={parts['heading']}>{title}</h4>
+      <Show when={HOLDER_KINDS.find((kind) => kind.holder === props.holder)} keyed>
+        {(kind) => (
+          <WiredTable
+            label={`${title} ${text(kind.textKey)}`}
+            columns={[{ title: '', share: 1, alignment: 'start', read: ({ name }: WiredVariable) => ({ text: name }) }]}
+            rows={props.variables}
+            selectedId={props.chosen?.id}
+            hasTitles={false}
+            onSelect={props.onSelect}
+          />
+        )}
+      </Show>
+    </section>
+  );
+};
 
 const findVariable = (
   variables: ReadonlyMap<string, WiredVariable>,
@@ -47,19 +76,13 @@ export const VariablesPage = (props: WiredPageProps) => {
           title={text('wiredmenu.variable_overview.type')}
           kinds={HOLDER_KINDS}
           chosen={holder()}
-          onChoose={setHolder}
+          onChoose={(kind) => {
+            if (kind === holder()) return;
+            setChosenId(undefined);
+            setHolder(kind);
+          }}
         />
-        <section class={styles['picker']}>
-          <h4 class={parts['heading']}>{text('wiredmenu.variable_overview.picker')}</h4>
-          <WiredTable
-            label={text('wiredmenu.variable_overview.picker')}
-            columns={[{ title: '', share: 1, alignment: 'start', read: ({ name }: WiredVariable) => ({ text: name }) }]}
-            rows={shown()}
-            selectedId={chosen()?.id}
-            hasTitles={false}
-            onSelect={setChosenId}
-          />
-        </section>
+        <VariablePicker holder={holder()} variables={shown()} chosen={chosen()} onSelect={setChosenId} />
         <VariableCommands
           controls={props.controls}
           variable={chosen()}

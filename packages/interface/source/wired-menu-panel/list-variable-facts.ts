@@ -62,13 +62,17 @@ export const listProperties = (variable: WiredVariable, text: WiredTextReader): 
     { id: 'is_always_available', value: answer(variable.isAlwaysAvailable) },
     { id: 'can_read_creation_time', value: answer(variable.hasCreationTime) },
     { id: 'can_read_last_update_time', value: answer(variable.hasUpdateTime) },
-    { id: 'is_text_connected', value: answer(variable.valueNames.size > 0) },
+    { id: 'is_text_connected', value: answer(variable.valueNames.size > 0 || variable.fallbackName !== undefined) },
   ];
 };
 
-export const listValueNames = ({ valueNames }: WiredVariable): readonly ValueName[] =>
-  valueNames.size > MOST_VALUE_NAMES
-    ? []
-    : [...valueNames]
-        .toSorted(([first], [second]) => first - second)
-        .map(([value, name]) => ({ id: String(value), value: name }));
+export const listValueNames = ({ valueNames, fallbackName }: WiredVariable): readonly ValueName[] => {
+  const rows =
+    valueNames.size > MOST_VALUE_NAMES
+      ? []
+      : [...valueNames]
+          .toSorted(([first], [second]) => first - second)
+          .map(([value, name]) => ({ id: String(value), value: name }));
+  if (fallbackName !== undefined) rows.push({ id: '_', value: fallbackName });
+  return rows;
+};

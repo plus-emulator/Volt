@@ -17,9 +17,11 @@ interface VariableCommandsProps {
 
 const isHeld = ({ holder }: WiredVariable): boolean => holder === FURNITURE_HOLDER || holder === PLAYER_HOLDER;
 
-const canMark = (variable: WiredVariable): boolean => isHeld(variable) && variable.type !== MADE_BY_HOTEL;
+const canMark = (variable: WiredVariable): boolean =>
+  !variable.isLimitedToStack && isHeld(variable) && variable.type !== MADE_BY_HOTEL;
 
-const canManage = (variable: WiredVariable): boolean => variable.holder === PLAYER_HOLDER && isKept(variable);
+const canManage = (variable: WiredVariable): boolean =>
+  !variable.isLimitedToStack && variable.holder === PLAYER_HOLDER && isKept(variable);
 
 const canClear = (variable: WiredVariable): boolean =>
   isHeld(variable) && variable.canBeGiven && isKept(variable) && variable.type === MADE_BY_PLAYER;

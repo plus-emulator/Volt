@@ -31,7 +31,7 @@ export const compareVariables = (first: WiredVariable, second: WiredVariable): n
 };
 
 export const describeValue = (variable: WiredVariable, value: number): string => {
-  const valueName = unpackValue(variable, value) ?? variable.valueNames.get(value);
+  const valueName = unpackValue(variable, value) ?? variable.valueNames.get(value) ?? variable.fallbackName;
   return valueName === undefined ? String(value) : `${value} (${valueName})`;
 };
 
