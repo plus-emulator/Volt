@@ -69,9 +69,14 @@
     font-weight: bold;
     text-align: end;
 
+    & > span {
+      padding: 0 0.125rem 0.125rem 0;
+    }
+
     & > input {
       box-sizing: border-box;
       min-block-size: max(1.625rem, var(--size-control));
+      padding: 0.0625rem 0.5rem 0.1875rem 0.5625rem;
       font-size: var(--font-size-body);
       font-weight: normal;
     }
@@ -122,6 +127,10 @@
 
     & > button {
       min-block-size: max(1.75rem, var(--size-control));
+    }
+
+    & > :last-child {
+      padding-inline: 0.5625rem;
     }
   }
 }
