@@ -1,0 +1,9 @@
+@layer components {
+  .picture {
+    display: grid;
+    place-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    image-rendering: pixelated;
+  }
+}

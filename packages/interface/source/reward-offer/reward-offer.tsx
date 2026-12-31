@@ -29,7 +29,7 @@ export const RewardOffer = (props: RewardOfferProps) => {
           {(reward) => (
             <span class={styles['reward']}>
               <Show when={countReward(reward) > 1}>{countReward(reward).toLocaleString()}</Show>
-              <RewardImage reward={reward} describe={describe()} isSmall />
+              <RewardImage reward={reward} describe={describe()} />
             </span>
           )}
         </For>

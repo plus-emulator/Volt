@@ -5,7 +5,7 @@ import { createConfirmation } from '../create-confirmation.ts';
 import type { RewardDescriber } from '../load-reward-describer.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { RewardImage } from '../reward-image/reward-image.tsx';
+import { RewardPicture } from '../reward-picture/reward-picture.tsx';
 import styles from './daily-task-card.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -37,7 +37,7 @@ const TaskPrizes = (props: TaskPrizesProps) => (
     <For each={props.rewards}>
       {(reward) => (
         <span class={styles['prize']}>
-          <RewardImage reward={reward} describe={props.describe} />
+          <RewardPicture reward={reward} describe={props.describe} />
           <b class={styles['amount']}>x{countReward(reward)}</b>
         </span>
       )}
