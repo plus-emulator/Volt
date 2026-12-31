@@ -13,7 +13,7 @@ interface ReportLinesProps {
   readonly lines: readonly PastSpeech[];
   readonly roomNames: ReadonlyMap<number, string>;
   readonly chosenIds: ReadonlySet<number>;
-  readonly onToggle: (id: number) => void;
+  readonly onToggle: (speech: PastSpeech) => void;
 }
 
 const LIKELY_ROW_HEIGHT = 20;
@@ -42,7 +42,7 @@ export const ReportLines = (props: ReportLinesProps) => {
                   type="button"
                   class={styles['line']}
                   aria-pressed={props.chosenIds.has(line().id) ? 'true' : 'false'}
-                  onClick={() => props.onToggle(line().id)}
+                  onClick={() => props.onToggle(line())}
                 >
                   {line().speaker.name}: {line().text}
                 </button>
