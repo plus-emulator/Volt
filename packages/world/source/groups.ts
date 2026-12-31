@@ -65,6 +65,11 @@ export class Groups extends Subscribable {
     this.announce();
   }
 
+  refuseJoining(): void {
+    if (this.#described) this.#described = { ...this.#described };
+    this.announce();
+  }
+
   followRoomGroup(groupId: number | undefined): void {
     this.#roomGroupId = groupId;
     this.#roomGroup = undefined;
