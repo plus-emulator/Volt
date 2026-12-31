@@ -5,6 +5,7 @@ interface VirtualGridProps<Entry> {
   readonly entries: readonly Entry[];
   readonly cellWidth?: number;
   readonly cellHeight: number;
+  readonly cellGap?: number;
   readonly children: (entry: () => Entry, position: number) => SolidElement;
 }
 
@@ -12,7 +13,8 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
   const [size, setSize] = createSignal({ width: 0, height: 0 });
   const [scrollTop, setScrollTop] = createSignal(0);
   const entries = createMemo(() => props.entries);
-  const columnCount = () => (props.cellWidth ? Math.max(1, Math.floor(size().width / props.cellWidth)) : 1);
+  const columnCount = () =>
+    props.cellWidth ? Math.max(1, Math.floor((size().width + (props.cellGap ?? 0)) / props.cellWidth)) : 1;
   const rowCount = () => Math.ceil(entries().length / columnCount());
   const shownRowCount = () => Math.ceil(size().height / props.cellHeight) + 2;
   const firstRow = () =>

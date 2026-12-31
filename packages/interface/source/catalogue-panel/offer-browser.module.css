@@ -64,16 +64,22 @@
   }
 
   .offers {
+    --grid-align: start;
+
     flex: 1;
     display: grid;
     min-block-size: 9.6875rem;
 
     &:not([data-bare]) button {
-      grid-template: 2.25rem minmax(0, 1fr) / minmax(0, 1fr);
+      grid-template: 2.25rem auto / minmax(0, 1fr);
+      align-self: start;
+      align-content: start;
+      block-size: auto;
+      min-block-size: 3.875rem;
       overflow: visible;
       isolation: isolate;
       margin: 0 0.1875rem 0.1875rem 0;
-      padding-block-start: 0.125rem;
+      padding-block: 0.125rem 0.0625rem;
     }
 
     &:not([data-bare]) [aria-pressed="false"]:not(:hover) {

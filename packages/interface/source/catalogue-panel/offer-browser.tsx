@@ -21,8 +21,8 @@ import { ShapeColors } from './shape-colors.tsx';
 const SONG_LAYOUT = 'soundmachine';
 const BARE_CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 39;
 const CELL_WIDTH = 56;
-const CELL_HEIGHT = 65;
-const DOUBLE_PRICE_CELL_HEIGHT = 77;
+const CELL_HEIGHT = 77;
+const CELL_GAP = 3;
 
 interface OfferBrowserProps {
   readonly page: CataloguePage;
@@ -53,47 +53,39 @@ const carryFrom = ({ isChoosing, room, take, warehouse }: WarehouseControls, off
   if (!isChoosing() && !isFull(warehouse) && !findRoomRefusal(room)) take(offer, true);
 };
 
-const OfferGrid = (props: OfferGridProps) => {
-  const hasDoublePrice = createMemo(() =>
-    props.shapes.cells().some(({ credits, points }) => credits > 0 && points > 0),
-  );
-  const cellHeight = () => {
-    if (props.controls.warehouse) return BARE_CELL_SIZE;
-    return hasDoublePrice() ? DOUBLE_PRICE_CELL_HEIGHT : CELL_HEIGHT;
-  };
-  return (
-    <div class={styles['offers']} data-bare={props.controls.warehouse ? '' : undefined}>
-      <Well>
-        <VirtualGrid
-          entries={props.shapes.cells()}
-          cellWidth={props.controls.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
-          cellHeight={cellHeight()}
-        >
-          {(entry) => {
-            const offer = () => props.shapes.showChosen(entry());
-            return (
-              <OfferCell
-                offer={offer()}
-                description={props.describe(offer())}
-                isSelected={offer() === props.offer}
-                locateImage={props.controls.locateImage}
-                hasPrice={!props.controls.warehouse}
-                onSelect={() => props.onChoose(offer())}
-                onPull={
-                  props.controls.warehouse &&
-                  (() => {
-                    props.onChoose(offer());
-                    if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
-                  })
-                }
-              />
-            );
-          }}
-        </VirtualGrid>
-      </Well>
-    </div>
-  );
-};
+const OfferGrid = (props: OfferGridProps) => (
+  <div class={styles['offers']} data-bare={props.controls.warehouse ? '' : undefined}>
+    <Well>
+      <VirtualGrid
+        entries={props.shapes.cells()}
+        cellWidth={props.controls.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
+        cellHeight={props.controls.warehouse ? BARE_CELL_SIZE : CELL_HEIGHT}
+        cellGap={props.controls.warehouse ? 0 : CELL_GAP}
+      >
+        {(entry) => {
+          const offer = () => props.shapes.showChosen(entry());
+          return (
+            <OfferCell
+              offer={offer()}
+              description={props.describe(offer())}
+              isSelected={offer() === props.offer}
+              locateImage={props.controls.locateImage}
+              hasPrice={!props.controls.warehouse}
+              onSelect={() => props.onChoose(offer())}
+              onPull={
+                props.controls.warehouse &&
+                (() => {
+                  props.onChoose(offer());
+                  if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
+                })
+              }
+            />
+          );
+        }}
+      </VirtualGrid>
+    </Well>
+  </div>
+);
 
 export const OfferBrowser = (props: OfferBrowserProps) => {
   const [offer, setOffer] = createSignal<CatalogueOffer | undefined>(() =>
