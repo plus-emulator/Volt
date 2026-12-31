@@ -1,4 +1,14 @@
 @layer components {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(var(--tabs), auto) minmax(0, 1fr);
+    column-gap: var(--column-gap, 0.6667em);
+  }
+
+  .cell {
+    min-block-size: 1lh;
+  }
+
   .hidden {
     visibility: hidden;
   }

@@ -98,6 +98,8 @@
   }
 
   .text {
+    --column-gap: 0.4em;
+
     max-block-size: 40vb;
     margin: 0;
     padding: 0.0625rem 0.125rem 0.3125rem;
@@ -106,7 +108,6 @@
     line-height: 1.625rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    tab-size: 8;
   }
 
   .next {

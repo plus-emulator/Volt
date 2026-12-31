@@ -4,7 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeInView } from '../following-frame/place-frame.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
-import { MarkedText } from '../marked-text/marked-text.tsx';
+import { MarkedColumns } from '../marked-text/marked-columns.tsx';
 import { readMarkedText } from '../marked-text/read-marked-text.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { followSpeechTime } from './follow-speech-time.ts';
@@ -49,7 +49,7 @@ export const SpeechCard = (props: SpeechCardProps) => {
       <article class={[styles['card'], props.card.isOnRight && styles['mirrored']]}>
         <SpeakerSign speaker={props.card.speaker} controls={props.controls} />
         <p class={styles['text']}>
-          <MarkedText runs={runs} shownLength={typedLength()} />
+          <MarkedColumns runs={runs} shownLength={typedLength()} />
         </p>
         <Show when={props.card.canContinueAfter !== undefined}>
           <div class={[styles['next'], !canContinue() && styles['untyped']]}>

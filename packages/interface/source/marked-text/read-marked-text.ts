@@ -4,8 +4,8 @@ export interface MarkedRun {
   readonly marks: readonly string[];
 }
 
+const CARRIAGE_RETURN = /\r\n?/g;
 const TAG = /(\[\/?[a-z]+\])/i;
-const TABLE_TAG = '[a]';
 const STYLES = new Set(['b', 'i', 'u']);
 const COLORS = new Set(['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink']);
 const WHOLE_COLOR = /^@([a-z]+)@ ?/;
@@ -41,7 +41,7 @@ export const splitWholeColor = (written: string): { readonly body: string; reado
 
 export const readMarkedText = (written: string): readonly MarkedRun[] => {
   const { body, marks } = splitWholeColor(written);
-  const parts = body.replaceAll(TABLE_TAG, '\t').split(TAG);
+  const parts = body.replace(CARRIAGE_RETURN, '\n').split(TAG);
   const closers = findClosers(parts);
   const closing = new Set(closers.values());
   const runs: MarkedRun[] = [];
