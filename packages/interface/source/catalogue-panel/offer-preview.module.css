@@ -56,6 +56,12 @@
     inline-size: min(17.5rem, calc(100% - 5rem));
     font-weight: bold;
     pointer-events: none;
+
+    &[data-song] {
+      inset-block-start: 1rem;
+      inset-inline-start: 0.75rem;
+      line-height: 1.0625rem;
+    }
   }
 
   .price {

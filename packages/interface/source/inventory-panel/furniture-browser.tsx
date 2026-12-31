@@ -1,6 +1,7 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { SearchRow } from '../search-row/search-row.tsx';
+import type { DiscSongFinder } from '../song-preview/follow-disc-songs.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { createFurnitureChoice, type FurnitureSources } from './create-furniture-choice.ts';
 import { FurnitureDetails } from './furniture-details.tsx';
@@ -11,6 +12,7 @@ import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps extends FurnitureSources {
   readonly openPreview?: ProductPreviewOpener | undefined;
+  readonly findSong?: DiscSongFinder;
   readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;
@@ -40,6 +42,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
               describe={describer()}
               loadDescriptions={props.building.loadDescriptions}
               openPreview={props.openPreview}
+              song={props.findSong?.(stack().top)}
             >
               {props.children(stack)}
             </FurnitureDetails>

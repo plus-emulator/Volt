@@ -1,3 +1,4 @@
+import type { Song } from '@volt/world';
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
@@ -14,6 +15,7 @@ interface FurnitureDetailsProps {
   readonly describe: FurnitureDescriber;
   readonly loadDescriptions: BuildingControls['loadDescriptions'];
   readonly openPreview: ProductPreviewOpener | undefined;
+  readonly song: Song | undefined;
   readonly children: SolidElement;
 }
 
@@ -35,10 +37,15 @@ const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' |
 
 export const FurnitureDetails = (props: FurnitureDetailsProps) => (
   <StackDetails
-    title={props.describe(props.stack.top).title}
+    title={props.song?.title ?? props.describe(props.stack.top).title}
     text={
       <Loading>
-        <DescriptionText loadDescriptions={props.loadDescriptions} stack={props.stack} />
+        <Show
+          when={props.song}
+          fallback={<DescriptionText loadDescriptions={props.loadDescriptions} stack={props.stack} />}
+        >
+          {(song) => song().creator}
+        </Show>
       </Loading>
     }
     picture={

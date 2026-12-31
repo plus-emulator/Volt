@@ -60,7 +60,7 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       aria-label={props.description.title}
     >
       <OfferStage {...props} />
-      <div class={styles['description']}>
+      <div class={styles['description']} data-song={props.songKey ? '' : undefined}>
         <strong>{props.description.title}</strong>
         <Show when={props.songKey}>
           {(songKey) => <SongFacts songKey={songKey()} music={props.controls.music.music} />}

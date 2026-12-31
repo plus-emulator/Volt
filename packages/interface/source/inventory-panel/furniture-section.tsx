@@ -1,4 +1,3 @@
-import { DISC_CATEGORY } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
@@ -7,7 +6,7 @@ import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { DiscPreview } from '../song-preview/disc-preview.tsx';
+import { followDiscSongs } from '../song-preview/follow-disc-songs.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -33,6 +32,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
   const place = ({ top }: FurnitureStack): void => {
     if (props.canBuild) props.building.carryFromInventory(top);
   };
+  const findSong = followDiscSongs(props.building.inventory, props.music);
   const newThings = viewNewThings(props.newThings, 'furniture');
   return (
     <Loading>
@@ -42,14 +42,12 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
         loadClassifier={props.building.loadClassifier}
         newThings={newThings}
         openPreview={props.openPreview}
+        findSong={findSong}
         onOpenShop={props.onOpenShop}
         onChoose={place}
       >
         {(stack) => (
           <>
-            <Show when={stack().top.category === DISC_CATEGORY}>
-              <DiscPreview disc={stack().top} controls={props.music} />
-            </Show>
             <PushButton isMainAction={IS_COARSE} isDisabled={!props.canBuild} onPress={() => place(stack())}>
               {readText('inventory.furni.placetoroom')}
             </PushButton>
