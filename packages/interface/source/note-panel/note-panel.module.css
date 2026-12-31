@@ -15,9 +15,16 @@
     inline-size: 11.5625rem;
     block-size: 11.125rem;
     padding: 1.5rem 0.3125rem 1.1875rem;
-    background: var(--panel-art) no-repeat var(--color-note, var(--color-field-hovered));
-    background-blend-mode: multiply;
-    mask: var(--panel-art) no-repeat;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--panel-art) no-repeat var(--color-note, var(--color-field-hovered));
+      background-blend-mode: multiply;
+      content: "";
+      mask: var(--panel-art) no-repeat;
+    }
 
     @media (pointer: coarse) {
       zoom: 1.75;
