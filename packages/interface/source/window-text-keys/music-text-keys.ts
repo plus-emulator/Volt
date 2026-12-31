@@ -5,6 +5,7 @@ export const MUSIC_TEXT_KEYS = [
   'play_preview_button',
   'playlist.editor.add.songs.to.your.playlist',
   'playlist.editor.button.play.now',
+  'playlist.editor.button.preview.stop',
   'playlist.editor.my.music',
   'playlist.editor.playlist',
   'playlist.editor.text.click.song.to.choose.click.again.to.move',

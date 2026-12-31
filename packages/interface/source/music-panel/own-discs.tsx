@@ -55,11 +55,12 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
           </VirtualGrid>
         </div>
         <ChosenDisc
+          discId={chosenDisc()?.discId}
           song={props.songs.get(chosenDisc()?.songId ?? 0)}
-          isChosen={chosenDisc() !== undefined}
+          music={props.controls.music}
           hasDiscs={discs().length > 0}
           isFull={isFull()}
-          onAdd={() => add(chosenDiscId() ?? 0)}
+          onAdd={add}
         />
       </section>
     </Well>
