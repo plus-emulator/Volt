@@ -3,7 +3,7 @@ import { createMemo, Match, Show, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './chat-log-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 import { openStaffWindow } from './open-staff-window.ts';
@@ -26,7 +26,7 @@ const CHAT_LOG_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 17;
+const LIKELY_ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
 
 const listRows = (chats: readonly ChatRecord[]): readonly ChatRow[] =>
   chats.flatMap((chat, index): readonly ChatRow[] => {
@@ -46,6 +46,11 @@ const RoomHeader = (props: StaffPageProps & { readonly chat: ChatRecord }) => (
   </div>
 );
 
+const nameSpeaker = ({ accountId, playerName }: ChatRecordLine): string => {
+  if (accountId > 0) return playerName;
+  return accountId === 0 ? 'Bot / pet' : '-';
+};
+
 interface ChatLineProps extends StaffPageProps {
   readonly chatLine: ChatRecordLine;
   readonly isStriped: boolean;
@@ -63,9 +68,9 @@ const ChatLine = (props: ChatLineProps) => (
       disabled={props.chatLine.accountId <= 0}
       onClick={() => openStaffWindow(props.controls.staff, 'player', props.chatLine.accountId)}
     >
-      {props.chatLine.playerName}
+      {nameSpeaker(props.chatLine)}
     </button>
-    <span title={props.chatLine.text}>{props.chatLine.text}</span>
+    <span>{props.chatLine.text}</span>
   </p>
 );
 
@@ -75,16 +80,16 @@ export const ChatLog = (props: StaffPageProps & { readonly chats: readonly ChatR
     <div class={styles['log']}>
       <Show when={props.chats} fallback={<p class={styles['line']}>Loading...</p>}>
         <Show when={props.chats?.[0]}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Show>
-        <VirtualGrid entries={rows()} cellHeight={ROW_HEIGHT}>
-          {(row) => (
-            <Switch fallback={<span />}>
-              <Match when={row().chat}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Match>
-              <Match when={row().line}>
-                {(line) => <ChatLine {...props} chatLine={line()} isStriped={row().isStriped} />}
+        <VirtualList count={rows().length} firstPosition={0} likelyRowHeight={LIKELY_ROW_HEIGHT} isLastRowOwn={false}>
+          {(position) => (
+            <Switch fallback={<div class={styles['gap']} />}>
+              <Match when={rows()[position]?.chat}>{(chat) => <RoomHeader {...props} chat={chat()} />}</Match>
+              <Match when={rows()[position]?.line}>
+                {(line) => <ChatLine {...props} chatLine={line()} isStriped={rows()[position]?.isStriped ?? false} />}
               </Match>
             </Switch>
           )}
-        </VirtualGrid>
+        </VirtualList>
       </Show>
     </div>
   );
