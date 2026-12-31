@@ -1,5 +1,6 @@
 export const SHOP_TEXT_KEYS = [
   'builder.catalog.title',
+  'builder.header.status.grace',
   'builder.header.status.limit',
   'builder.header.status.member',
   'builder.header.status.membership',

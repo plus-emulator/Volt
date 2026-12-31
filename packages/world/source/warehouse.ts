@@ -24,6 +24,7 @@ export class Warehouse extends Subscribable {
   readonly stock = new Catalogue();
   #limit = 0;
   #membershipEndsAt = 0;
+  #graceEndsAt = 0;
   #placedCount = 0;
   #hidingPlacement: WarehousePlacement | undefined;
 
@@ -39,6 +40,10 @@ export class Warehouse extends Subscribable {
     return this.#membershipEndsAt;
   }
 
+  get graceEndsAt(): number {
+    return this.#graceEndsAt;
+  }
+
   get placedCount(): number {
     return this.#placedCount;
   }
@@ -47,9 +52,10 @@ export class Warehouse extends Subscribable {
     return this.#hidingPlacement;
   }
 
-  changeLimit(limit: number, membershipEndsAt: number): void {
+  changeLimit(limit: number, membershipEndsAt: number, graceEndsAt: number): void {
     this.#limit = limit;
     this.#membershipEndsAt = membershipEndsAt;
+    this.#graceEndsAt = graceEndsAt;
     this.announce();
   }
 

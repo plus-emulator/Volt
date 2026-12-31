@@ -1,3 +1,4 @@
+import { For, Show } from 'solid-js';
 import type { WarehouseControls } from '../catalogue-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
@@ -16,12 +17,25 @@ const describeTimeLeft = (readText: TextReader, seconds: number): string => {
   return readText(`friendlytime.${unit}`, { amount: Math.ceil(seconds / duration) });
 };
 
-const StatusLine = (props: { readonly name: WindowTextKey; readonly value: string }) => {
+interface StatusLineProps {
+  readonly name: WindowTextKey;
+  readonly values: Readonly<Record<string, string | number>>;
+}
+
+const StatusLine = (props: StatusLineProps) => {
   const readText = useWindowTexts();
   return (
     <span>
-      {readText(props.name).split('%')[0]}
-      <strong>{props.value}</strong>
+      <For each={readText(props.name).split('%')}>
+        {(piece) => {
+          const value = () => props.values[piece.toLowerCase()];
+          return (
+            <Show when={value() !== undefined} fallback={piece}>
+              <strong>{value()}</strong>
+            </Show>
+          );
+        }}
+      </For>
     </span>
   );
 };
@@ -31,17 +45,22 @@ export const WarehouseStatus = (props: { readonly controls: WarehouseControls })
   const { warehouse } = props.controls;
   const limit = followSource(warehouse, (source) => source.limit);
   const placedCount = followSource(warehouse, (source) => source.placedCount);
-  const secondsLeft = createCountdown(followSource(warehouse, ({ membershipEndsAt }) => membershipEndsAt));
-  const status = () => readText(secondsLeft() > 0 ? 'builder.header.status.member' : 'builder.header.status.trial');
+  const memberSeconds = createCountdown(followSource(warehouse, ({ membershipEndsAt }) => membershipEndsAt));
+  const graceSeconds = createCountdown(followSource(warehouse, ({ graceEndsAt }) => graceEndsAt));
+  const secondsLeft = () => memberSeconds() || graceSeconds();
+  const status = () => {
+    if (memberSeconds() > 0) return readText('builder.header.status.member');
+    return readText(graceSeconds() > 0 ? 'builder.header.status.grace' : 'builder.header.status.trial');
+  };
   return (
     <>
       <h3 class={styles['title']}>{readText('builder.header.title', { bcstatus: status() })}</h3>
       <div class={[styles['text'], styles['status']]}>
         <StatusLine
           name="builder.header.status.membership"
-          value={secondsLeft() > 0 ? describeTimeLeft(readText, secondsLeft()) : status()}
+          values={{ duration: secondsLeft() > 0 ? describeTimeLeft(readText, secondsLeft()) : status() }}
         />
-        <StatusLine name="builder.header.status.limit" value={`${placedCount()}/${limit()}`} />
+        <StatusLine name="builder.header.status.limit" values={{ count: placedCount(), limit: limit() }} />
       </div>
     </>
   );
