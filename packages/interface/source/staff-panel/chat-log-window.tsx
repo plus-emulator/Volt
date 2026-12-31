@@ -63,7 +63,11 @@ const ChatLine = (props: ChatPartProps & { readonly isStriped: boolean }) => (
     data-striped={props.isStriped ? '' : undefined}
   >
     <b>{props.chatLine.time}</b>
-    <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'player', props.chatLine.accountId)}>
+    <button
+      type="button"
+      disabled={props.chatLine.accountId <= 0}
+      onClick={() => openStaffWindow(props.controls.staff, 'player', props.chatLine.accountId)}
+    >
       {props.chatLine.playerName}
     </button>
     <span title={props.chatLine.text}>{props.chatLine.text}</span>

@@ -4,8 +4,10 @@ import { createPanelApplier } from './packet-appliers.ts';
 
 const NO_TRADE_LOCK = '0';
 
-const readChat = (chats: readonly ChatRecord[]): readonly ChatRecordLine[] =>
-  chats.flatMap(({ lines, roomId, roomName }) => lines.map((line) => ({ ...line, roomId, roomName })));
+const readChat = (chats: readonly ChatRecord[], reportedId?: number): readonly ChatRecordLine[] =>
+  chats.flatMap(({ lines, roomId, roomName }) =>
+    lines.map((line) => ({ ...line, accountId: reportedId ?? line.accountId, roomId, roomName })),
+  );
 
 export const applyStaffPacket = createPanelApplier<StaffDesk>({
   playerInspected: (desk, { accountId, tradeLockEnd, ...record }) =>
@@ -20,6 +22,6 @@ export const applyStaffPacket = createPanelApplier<StaffDesk>({
   playerChatListed: (desk, { accountId, chats }) =>
     desk.answer({ kind: 'playerChat', id: accountId, lines: readChat(chats) }),
   roomChatListed: (desk, { chat }) => desk.answer({ kind: 'roomChat', id: chat.roomId, lines: readChat([chat]) }),
-  reportChatListed: (desk, { chat, reportId }) =>
-    desk.answer({ kind: 'reportChat', id: reportId, lines: readChat([chat]) }),
+  reportChatListed: (desk, { chat, reportId, reportedId }) =>
+    desk.answer({ kind: 'reportChat', id: reportId, lines: readChat([chat], reportedId) }),
 });
