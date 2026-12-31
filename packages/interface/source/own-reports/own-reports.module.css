@@ -1,0 +1,52 @@
+@layer components {
+  .reports {
+    --bubble-gap: 0.0625rem;
+
+    box-sizing: border-box;
+    inline-size: 33.625rem;
+    max-inline-size: 100%;
+    block-size: 11.5rem;
+    padding: 0.1875rem 0.1875rem 0.25rem 0.25rem;
+
+    & button[aria-expanded="true"] {
+      anchor-name: --help-bubble;
+    }
+  }
+
+  .status {
+    display: grid;
+    inline-size: 16.25rem;
+    margin: 0 -0.3125rem -0.3125rem -0.1875rem;
+    line-height: 1.0625rem;
+
+    & > h4 {
+      margin: 0 0 0.4375rem;
+      font-size: 0.875rem;
+      line-height: 1.1875rem;
+    }
+
+    & > button {
+      justify-self: center;
+      margin-block-start: 1rem;
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+
+  .date {
+    margin: 0;
+
+    & > b {
+      margin-inline-end: 0.125rem;
+    }
+  }
+
+  .outcome {
+    margin-block-start: 0.5rem;
+  }
+
+  .explanation {
+    max-inline-size: 15.75rem;
+    margin: 0.125rem 0 -0.0625rem;
+    line-height: 0.8125rem;
+  }
+}

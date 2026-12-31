@@ -9,7 +9,7 @@ import { MisbehaviorChoice } from './misbehavior-choice.tsx';
 import styles from './safety-panel.module.css';
 import type { SafetyTab } from './safety-tab.ts';
 
-export type HelpWindow = 'habbo-way' | 'licenses' | 'safety-booklet';
+export type HelpWindow = 'habbo-way' | 'licenses' | 'own-reports' | 'safety-booklet';
 
 export interface HelpStartProps {
   readonly chatHistory: ChatHistory;

@@ -27,7 +27,7 @@ export const HelpLinks = (props: HelpStartProps) => {
         )}
       </Show>
       <HelpLink>
-        <LinkButton onPress={() => props.onChoose('report')}>{readText('help.main.my.reports.status')}</LinkButton>
+        <LinkButton onPress={() => props.onOpen('own-reports')}>{readText('help.main.my.reports.status')}</LinkButton>
       </HelpLink>
       <HelpLink>
         <LinkButton onPress={() => props.onChoose('blocked')}>Blocked players</LinkButton>

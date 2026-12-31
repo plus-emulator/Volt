@@ -19,15 +19,15 @@ export const applySafetyPacket = createApplier<SafetyWorld>({
   ownReportsListed: ({ announcements, reports }, packet) => {
     const [waiting] = packet.reports;
     if (!waiting) return;
-    reports.awaitAnswer(waiting.text);
-    reports.receiveAnswer('waiting');
+    reports.refuse(waiting.text);
     for (const shown of announcements.shown) {
       if (shown.kind === 'reportSent') announcements.dismiss(shown);
     }
   },
-  reportAnswered: ({ announcements, reports }, { text, verdict }) => {
-    reports.finish();
-    announcements.add({ kind: 'reportAnswered', verdict: VERDICTS_BY_NUMBER.get(verdict) ?? 'resolved', text });
+  reportAnswered: ({ announcements, reports }, packet) => {
+    const verdict = VERDICTS_BY_NUMBER.get(packet.verdict) ?? 'resolved';
+    reports.decide(verdict);
+    announcements.add({ kind: 'reportAnswered', verdict, text: packet.text });
   },
   quizStarted: ({ quizzes }, quiz) => quizzes.start(quiz),
   quizGraded: ({ quizzes }, { wrongIds }) => quizzes.grade(wrongIds),

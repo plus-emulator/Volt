@@ -31,6 +31,7 @@ export type PanelName =
   | 'habbo-page'
   | 'habbo-way'
   | 'licenses'
+  | 'own-reports'
   | 'progress'
   | 'past-chat'
   | 'earnings'

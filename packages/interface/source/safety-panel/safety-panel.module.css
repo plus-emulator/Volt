@@ -132,11 +132,6 @@
     background: var(--color-field);
   }
 
-  .waiting {
-    justify-content: space-between;
-    padding-block: 0.5rem;
-  }
-
   .entered {
     background: var(--color-field-hovered);
     font-style: italic;

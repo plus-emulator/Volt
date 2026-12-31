@@ -8,6 +8,7 @@ import type { PanelToggles } from './panel-names.ts';
 
 const LicensesPanel = lazy(() => import('../licenses-panel/licenses-panel.tsx'), { export: 'LicensesPanel' });
 const HabboWay = lazy(() => import('../help-booklet/habbo-way.tsx'), { export: 'HabboWay' });
+const OwnReportsWindow = lazy(() => import('../own-reports/own-reports-window.tsx'), { export: 'OwnReportsWindow' });
 const QuizPanel = lazy(() => import('../quiz-panel/quiz-panel.tsx'), { export: 'QuizPanel' });
 const SafetyBooklet = lazy(() => import('../help-booklet/safety-booklet.tsx'), { export: 'SafetyBooklet' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
@@ -37,6 +38,9 @@ export const OpenHelp = (props: OpenHelpProps) => {
       </OpenPanel>
       <OpenPanel opening={props.openPanels.get('habbo-way')}>
         <HabboWay controls={props.safety} onClose={() => props.onToggle('habbo-way')} />
+      </OpenPanel>
+      <OpenPanel opening={props.openPanels.get('own-reports')}>
+        <OwnReportsWindow controls={props.safety} onClose={() => props.onToggle('own-reports')} />
       </OpenPanel>
       <LoadedPanel when={quiz()} isKeyed>
         {(started) => <QuizPanel quiz={started()} controls={props.safety} />}

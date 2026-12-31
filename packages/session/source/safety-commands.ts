@@ -64,13 +64,13 @@ export class SafetyCommands {
     this.#send(encodeReport(report));
     this.#lastReportAt = performance.now();
     this.#reports.close();
-    this.#reports.awaitAnswer(report.text);
+    this.#reports.send(report);
     this.#announcements.add({ kind: 'reportSent' });
   };
 
   readonly withdrawReport = (): void => {
     this.#send(encodeWithdrawReport());
-    this.#reports.finish();
+    this.#reports.withdraw();
     this.#announcements.add({ kind: 'report', news: 'withdrawn' });
   };
 

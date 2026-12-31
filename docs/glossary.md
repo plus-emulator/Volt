@@ -285,6 +285,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | topic           | What a report is about, chosen from a list         | category, reason   |
 | evidence        | The spoken lines a player adds to a report         | proof, log         |
 | report source   | Where a report was sent from, such as a room or IM | type, channel      |
+| own report      | A report that this player sent                     | my ticket          |
 | verdict         | How staff close a report                           | resolution         |
 | bully report    | A report that names an unkind player, nothing else | guardian case      |
 | suspect         | A player who spoke near you and may be reported    | reported user      |

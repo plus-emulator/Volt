@@ -175,6 +175,7 @@ export {
   type ReportSubject,
   type ReportTopicGroup,
   type ReportVerdict,
+  type SentReport,
 } from './reports.ts';
 export * from './quizzes.ts';
 export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } from './recycler.ts';
