@@ -96,6 +96,12 @@
     margin-block-start: calc(-1 * var(--browser-gap));
   }
 
+  .palette {
+    flex: none;
+    block-size: 1rem;
+    padding-inline-start: 0.125rem;
+  }
+
   .colors[data-all] {
     flex: 0 0 9.5rem;
     grid-template-rows: minmax(0, 1fr);
@@ -154,6 +160,15 @@
   }
 
   @media (width < 40rem) {
+    .browser[data-layout="recolorable_furniture"] > .offers {
+      min-block-size: 3.25rem;
+    }
+
+    .colors[data-all] {
+      flex-shrink: 1;
+      min-block-size: 5.5rem;
+    }
+
     .teaser {
       flex-basis: 9rem;
       min-block-size: 5.5rem;

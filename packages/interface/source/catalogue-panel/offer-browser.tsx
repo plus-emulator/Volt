@@ -8,6 +8,8 @@ import { Well } from '../well/well.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
 import { GroupField } from './group-field.tsx';
+import { ColorRequest } from './color-request.tsx';
+import { createRecoloring } from './create-recoloring.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
 import { OfferContents } from './offer-contents.tsx';
@@ -43,6 +45,7 @@ interface OfferGridProps extends Pick<OfferBrowserProps, 'controls'> {
   readonly shapes: ReturnType<typeof followShapes>;
   readonly offer: CatalogueOffer | undefined;
   readonly describe: OfferDescriber;
+  readonly paint: (offer: CatalogueOffer) => CatalogueOffer;
   readonly onChoose: (offer: CatalogueOffer) => void;
 }
 
@@ -80,7 +83,7 @@ const OfferGrid = (props: OfferGridProps) => {
                   props.controls.warehouse &&
                   (() => {
                     props.onChoose(offer());
-                    if (props.controls.warehouse) carryFrom(props.controls.warehouse, offer());
+                    if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
                   })
                 }
               />
@@ -98,10 +101,11 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   );
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   const shapes = followShapes(props, offer);
+  const recoloring = createRecoloring(props, offer);
   loadPanelArt('shop');
   return (
     <div class={styles['browser']} data-layout={props.page.layout} data-grouped={shapes.isGrouped() ? '' : undefined}>
-      <Show when={offer()} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
+      <Show when={recoloring.paintedOffer()} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
         {(shownOffer) => (
           <OfferPreview
             offer={shownOffer()}
@@ -114,13 +118,28 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
           />
         )}
       </Show>
-      <OfferGrid shapes={shapes} offer={offer()} describe={describer()} controls={props.controls} onChoose={setOffer} />
+      <OfferGrid
+        shapes={shapes}
+        offer={offer()}
+        describe={describer()}
+        controls={props.controls}
+        paint={recoloring.paint}
+        onChoose={setOffer}
+      />
+      <Show when={recoloring.product()}>
+        {(product) => <ColorRequest product={product()} controls={props.controls} onChange={recoloring.chooseColor} />}
+      </Show>
       <Show when={shapes.isGrouped()}>
         <ShapeColors colors={shapes.shownColors()} offer={offer()} describe={describer()} onChoose={setOffer} />
       </Show>
       <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} links={props.controls.links} />}</Show>
       <Show when={!props.groupChoice || props.groupChoice.group()}>
-        <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
+        <OfferFooter
+          page={props.page}
+          offer={recoloring.paintedOffer()}
+          controls={props.controls}
+          groupChoice={props.groupChoice}
+        />
       </Show>
     </div>
   );

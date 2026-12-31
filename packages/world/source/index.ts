@@ -160,6 +160,7 @@ export {
   readChosenColor,
   RECOLOR_SCOPES,
   type RecolorScope,
+  readColorVariant,
   splitColor,
   writeColorProperties,
 } from './recolorable.ts';

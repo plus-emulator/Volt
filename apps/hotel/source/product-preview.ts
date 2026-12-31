@@ -6,6 +6,7 @@ import {
   type GroupLook,
   PLAIN_FURNITURE,
   type Position,
+  readColorVariant,
   Room,
   type WallFurniture,
 } from '@volt/world';
@@ -35,6 +36,7 @@ const placeOnFloor = ({ typeId, variant }: StagedProduct, groupLook: GroupLook |
   id: SHOWN_ID,
   typeId,
   state: variant,
+  properties: readColorVariant(variant),
   rotation: FRONT_ROTATION,
   position: CENTER,
   groupLook,

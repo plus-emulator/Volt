@@ -11,6 +11,7 @@ import {
   type OwnedFurniture,
   PLAIN_FURNITURE,
   type Player,
+  readColorVariant,
   type Room,
   type Tile,
   type WallFurniture,
@@ -100,8 +101,12 @@ export class RoomBuilder {
     this.#isPlacedOnce = isPlacedOnce;
     this.#setHeldFurniture(() => furniture);
     this.#setCarrying({ kind, isPlaced: false });
-    if (kind === 'wall') void wallCarrier.carry({ id: WAREHOUSE_PREVIEW_ID, typeId, state: variant });
-    else void floorCarrier.carry(createCargo({ id: WAREHOUSE_PREVIEW_ID, typeId, rotation, state }), height);
+    if (kind === 'wall') {
+      void wallCarrier.carry({ id: WAREHOUSE_PREVIEW_ID, typeId, state: variant });
+    } else {
+      const properties = readColorVariant(variant);
+      void floorCarrier.carry(createCargo({ id: WAREHOUSE_PREVIEW_ID, typeId, rotation, state, properties }), height);
+    }
     return () => {
       if (this.#warehouseFurniture === furniture) this.stopCarrying();
     };

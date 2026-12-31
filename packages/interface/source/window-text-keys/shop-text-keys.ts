@@ -68,6 +68,7 @@ export const SHOP_TEXT_KEYS = [
   'catalog.pets.give_name',
   'catalog.purchase.confirmation.dialog.cost',
   'catalog.purchase.select.info',
+  'catalog.recolorable.palette',
   'catalog.purchase_confirmation.buy',
   'catalog.purchase_confirmation.cancel',
   'catalog.purchase_confirmation.title',

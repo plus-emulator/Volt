@@ -31,5 +31,11 @@ export const writeColorProperties = (color: number): ReadonlyMap<string, string>
   ]);
 };
 
+export const readColorVariant = (variant: string): ReadonlyMap<string, string> => {
+  const channels = variant.split(',');
+  const isColor = channels.length === CHANNEL_NAMES.length && channels.every((channel) => CHANNEL.test(channel));
+  return new Map(isColor ? CHANNEL_NAMES.map((name, index) => [name, channels[index] ?? '']) : []);
+};
+
 export const hasChosenColor = ({ properties }: Pick<FloorFurniture, 'properties'>): boolean =>
   CHANNEL_NAMES.every((name) => properties.has(name));
