@@ -8,8 +8,9 @@ import type {
 } from '@volt/protocol';
 import {
   type Achievement,
-  CREDITS_TYPE,
   type DailyTask,
+  type EarnedAmounts,
+  type EarnedKind,
   type Earning,
   EARNING_SOURCES,
   type Quest,
@@ -26,7 +27,7 @@ import { keepImageName } from './image-names.ts';
 
 const REWARD_STATUSES: readonly RewardStatus[] = ['ahead', 'ready', 'claimed'];
 const TALENT_STATUSES: readonly TalentStatus[] = ['locked', 'open', 'finished'];
-const EARNED_POINTS_TYPES: readonly number[] = [0, CREDITS_TYPE];
+const EARNED_KINDS: readonly EarnedKind[] = ['duckets', 'credits'];
 const NO_QUEST_ID = 0;
 
 const readEnd = (secondsLeft: number): number => addSeconds(Date.now(), secondsLeft);
@@ -92,11 +93,19 @@ export const readTalentLevel = ({ level, perks, rewards, status, tasks }: SentTa
   rewards,
 });
 
+const countEarned = (earned: readonly SentEarning[]): EarnedAmounts => {
+  const add = (wanted: EarnedKind): number =>
+    earned.reduce((sum, { amount, currency }) => (EARNED_KINDS[currency] === wanted ? sum + amount : sum), 0);
+  return {
+    duckets: add('duckets'),
+    credits: add('credits'),
+    products: earned.filter(({ productCode }) => productCode !== '').length,
+  };
+};
+
 export const readEarnings = (earnings: readonly SentEarning[]): readonly Earning[] =>
   [...Map.groupBy(earnings, ({ category }) => category)].flatMap(([category, earned]) => {
     const source = EARNING_SOURCES[category];
-    const rewards = earned.map(
-      ({ amount, currency }) => ({ kind: 'currency', pointsType: EARNED_POINTS_TYPES[currency] ?? 0, amount }) as const,
-    );
-    return source ? [{ source, rewards }] : [];
+    const amounts = countEarned(earned);
+    return source && Object.values(amounts).some((amount) => amount > 0) ? [{ source, amounts }] : [];
   });

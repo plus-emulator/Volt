@@ -19,7 +19,7 @@ export const QuestCommands = (props: QuestCommandsProps) => {
       <span class={styles['reward']}>
         {text('quests.list.rewardcaption')}
         <strong>
-          <RewardOffer rewards={[props.quest.reward]} status="ahead" controls={props.controls} />
+          <RewardOffer reward={props.quest.reward} controls={props.controls} />
         </strong>
       </span>
       <Show

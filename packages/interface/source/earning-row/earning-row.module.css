@@ -1,46 +1,64 @@
 @layer components {
   .row {
+    --color-earned: #bec3c1;
+    --color-earning-source: #fff;
+
     display: grid;
-    grid-template-columns: 11.5rem minmax(0, 1fr) 3.75rem;
-    gap: 0.25rem;
+    grid-template-columns: 11.5625rem minmax(0, 1fr) 3.75rem;
     align-items: center;
     box-sizing: border-box;
     min-block-size: 2.125rem;
     margin-block-end: 0.1875rem;
-    padding-inline-end: 0.25rem;
-    border: 0.0625rem solid var(--color-well-edge);
+    padding-inline-end: 0.1875rem;
     border-radius: var(--radius-inner);
-    background: var(--color-well);
+    background: var(--color-earned);
     color: var(--color-text-on-field);
 
     &:last-child {
       margin-block-end: 0;
     }
+
+    & > button {
+      min-block-size: max(1.75rem, var(--size-control));
+    }
   }
 
   .source {
     display: flex;
-    gap: 0.125rem;
+    gap: 0.1875rem;
     align-items: center;
     align-self: stretch;
     box-sizing: border-box;
-    margin: -0.0625rem 0 -0.0625rem -0.0625rem;
-    padding: 0.0625rem;
-    border-inline-end: 0.0625rem solid var(--color-well-edge);
+    border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-inner);
-    background: var(--color-field);
-    font-size: 0.8125rem;
+    background: var(--color-earning-source);
+    font-size: 0.75rem;
+  }
 
-    & > span {
-      flex: none;
-      inline-size: 2rem;
-      block-size: 2rem;
-      object-fit: contain;
-    }
+  .picture {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
   }
 
   .amounts {
-    padding-inline-start: 0.75rem;
-    font-weight: bold;
+    display: flex;
+    min-inline-size: 0;
+    overflow: hidden;
+    padding-inline-start: 0.5625rem;
+    font-size: 0.875rem;
+
+    & b {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      flex: 0 1 4.375rem;
+    }
+
+    & b > span {
+      flex: none;
+    }
   }
 }

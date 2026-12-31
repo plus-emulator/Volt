@@ -1,5 +1,4 @@
 export const EARNINGS_TEXT_KEYS = [
-  'dailytasks.claimed',
   'earning.claim_all',
   'earnings.achievements.label',
   'earnings.agency.label',

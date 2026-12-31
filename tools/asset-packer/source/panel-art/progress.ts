@@ -147,8 +147,13 @@ export const CALENDAR_ART: PanelArt = {
 export const EARNINGS_ART: PanelArt = {
   fileName: 'earnings.css',
   bundle: 'habbo-window-manager-com.hab',
-  icons: Object.entries(EARNING_SHEETS).map(([source, sheet]) => ({
-    name: `earning-${source}`,
-    sheet: `vault_earnings_icon_${sheet}`,
-  })),
+  icons: [
+    ...Object.entries(EARNING_SHEETS).map(([source, sheet]) => ({
+      name: `earning-${source}`,
+      sheet: `vault_earnings_icon_${sheet}`,
+    })),
+    { name: 'earned-products', sheet: 'vault_icon_present' },
+    { name: 'earned-duckets', sheet: 'habbo_icons_png', region: [160, 16, 22, 22] },
+    { name: 'earned-credits', sheet: 'habbo_icons_png', region: [138, 16, 22, 22] },
+  ],
 };

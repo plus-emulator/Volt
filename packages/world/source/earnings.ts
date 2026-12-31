@@ -1,5 +1,3 @@
-import type { Reward } from './reward.ts';
-
 export const EARNING_SOURCES = [
   'tutorial',
   'dailyGift',
@@ -19,7 +17,11 @@ export const EARNING_SOURCES = [
 
 export type EarningSource = (typeof EARNING_SOURCES)[number];
 
+export type EarnedKind = 'duckets' | 'credits' | 'products';
+
+export type EarnedAmounts = Readonly<Record<EarnedKind, number>>;
+
 export interface Earning {
   readonly source: EarningSource;
-  readonly rewards: readonly Reward[];
+  readonly amounts: EarnedAmounts;
 }

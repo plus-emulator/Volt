@@ -63,7 +63,6 @@ const SHARED_TEXT_KEYS = [
   'generic.back',
   'generic.buy',
   'generic.cancel',
-  'generic.claim',
   'generic.close',
   'generic.hccenter',
   'generic.level',
