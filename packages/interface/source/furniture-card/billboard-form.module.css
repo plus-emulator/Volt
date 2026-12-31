@@ -1,0 +1,44 @@
+@layer components {
+  div:has(> .form) {
+    overflow: hidden auto;
+    scrollbar-color: var(--color-field-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  .form {
+    display: grid;
+    gap: 0.3125rem;
+    padding-block-start: 0.125rem;
+    border: 0;
+  }
+
+  .element {
+    display: grid;
+    grid-template-rows: 0.8125rem auto;
+    justify-items: start;
+    padding-block-end: 0.75rem;
+  }
+
+  .key {
+    padding-inline-start: 0.1875rem;
+    font-weight: bold;
+    line-height: 0.75rem;
+  }
+
+  .value {
+    box-sizing: border-box;
+    inline-size: 10rem;
+    block-size: max(2.5rem, var(--size-control));
+    padding: 0 0.0625rem 0 0.125rem;
+    border: 0.0625rem solid var(--color-text-on-field);
+    background: none;
+    color: inherit;
+    font: inherit;
+    overflow: hidden;
+    resize: none;
+
+    @media (pointer: coarse) {
+      font-size: 1rem;
+    }
+  }
+}

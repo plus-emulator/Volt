@@ -1,4 +1,4 @@
-import { type Billboard, findFurniturePermissions, findFurnitureSource } from '@volt/world';
+import { findFurniturePermissions, findFurnitureSource } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -7,6 +7,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { ChestContents } from './chest-facts.tsx';
 import { BillboardForm } from './billboard-form.tsx';
+import { type BillboardKey, readBillboardTexts, writeBillboardTexts } from './billboard-texts.ts';
 import styles from './furniture-card.module.css';
 import { DiscSong } from './disc-song.tsx';
 import { FurnitureCommands } from './furniture-commands.tsx';
@@ -35,12 +36,16 @@ const followPermissions = (props: FurnitureCardProps) => {
 const createBillboardDraft = (props: FurnitureCardProps, isAllowed: () => boolean) => {
   const { building } = props.controls;
   const canChange = () => isAllowed() && building.isBillboard(props.furniture);
-  const [draft, setDraft] = createSignal(() => props.furniture.billboard);
-  const change = (part: Partial<Billboard>): void => {
-    setDraft((current) => ({ ...current, ...part }));
+  const [texts, setTexts] = createSignal(() => writeBillboardTexts(props.furniture.billboard));
+  const change = (key: BillboardKey, text: string): void => {
+    setTexts((current) => ({ ...current, [key]: text }));
   };
-  const save = (): void => building.saveBillboard(props.furniture.id, draft());
-  return { canChange, draft, change, save };
+  const save = (): void => {
+    const billboard = readBillboardTexts(texts(), props.furniture.billboard);
+    setTexts(writeBillboardTexts(billboard));
+    building.saveBillboard(props.furniture.id, billboard);
+  };
+  return { canChange, texts, change, save };
 };
 
 export const FurnitureCard = (props: FurnitureCardProps) => {
@@ -76,9 +81,6 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <Show when={building.findDiscSongId(props.furniture)}>
         {(songId) => <DiscSong songId={songId()} controls={music} />}
       </Show>
-      <Show when={billboard.canChange()}>
-        <BillboardForm billboard={billboard.draft()} onChange={billboard.change} />
-      </Show>
       <Show when={props.furniture.groupLook?.id}>
         {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}
       </Show>
@@ -88,6 +90,9 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       </Show>
       <Show when={permissions().canSeeId}>
         <p class={styles['fact']}>id: {props.furniture.id}</p>
+      </Show>
+      <Show when={billboard.canChange()}>
+        <BillboardForm texts={billboard.texts()} onChange={billboard.change} />
       </Show>
       <PlacedParts parts={contributions.parts.furnitureCard} place={{ furniture: props.furniture }} />
     </SelectionCard>
