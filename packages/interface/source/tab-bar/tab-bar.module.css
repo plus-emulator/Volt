@@ -10,7 +10,7 @@
     flex: var(--tab-growth, 0) 0 auto;
     min-inline-size: max(var(--tab-least-size, 0rem), var(--size-control));
     block-size: max(2rem, var(--size-control));
-    padding-inline: 0.75rem;
+    padding: 0.125rem 0.75rem 0;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-tab);
     border-radius: var(--radius-field) var(--radius-field) 0 0;
