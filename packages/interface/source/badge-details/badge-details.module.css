@@ -54,10 +54,14 @@
 
       & > strong {
         grid-column: 1 / -1;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
       }
 
       & > .text {
         grid-column: 1 / -1;
+        max-inline-size: 16.6875rem;
         max-block-size: 1.625rem;
         margin-block: 0.1875rem 0.125rem;
         font-size: var(--font-size-news);

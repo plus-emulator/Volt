@@ -23,7 +23,7 @@
   @container (width >= 28rem) {
     .footer {
       position: relative;
-      grid-template-columns: 3.125rem 16.6875rem;
+      grid-template-columns: 3.125rem minmax(0, 1fr);
       column-gap: 0.1875rem;
       align-items: start;
       padding-inline: 0.5625rem 0.4375rem;

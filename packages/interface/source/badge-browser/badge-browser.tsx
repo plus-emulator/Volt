@@ -19,7 +19,7 @@ interface BadgeBrowserProps {
 
 export const BadgeBrowser = (props: BadgeBrowserProps) => {
   const readText = useWindowTexts();
-  const { chosenBadge, chosenCode, describer, owned, query, setChosenCode, setQuery, shownBadges, slots } =
+  const { chosenBadge, chosenCode, describer, query, setChosenCode, setQuery, shownBadges, slots, writeNotice } =
     createBadgeChoice(props);
 
   return (
@@ -56,7 +56,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               newThings={props.newThings}
               describe={describer()}
               locateBadge={props.controls.locateBadge}
-              notice={owned() ? readText('inventory.search.notfound') : 'Loading your badges…'}
+              notice={writeNotice()}
               onSelect={setChosenCode}
               onChoose={(badge) => props.controls.wear(wearBadge(slots(), badge))}
             />

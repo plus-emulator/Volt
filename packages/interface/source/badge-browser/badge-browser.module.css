@@ -44,6 +44,7 @@
     }
 
     .chosen {
+      block-size: 4.875rem;
       padding: 0;
       border: 0 solid;
       border-image: var(--art-description);

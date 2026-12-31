@@ -52,8 +52,12 @@
 
   @container (width >= 28rem) {
     .details {
-      grid-template: "picture" var(--picture-height, 8.125rem) "description" 1fr "buttons" auto / minmax(0, 1fr);
+      grid-template:
+        "picture" minmax(3.125rem, var(--picture-height, 8.125rem)) "description" 1fr "buttons" auto
+        / minmax(0, 1fr);
       gap: 0;
+      block-size: var(--browser-height, 14.6875rem);
+      overflow-y: auto;
     }
 
     .picture {
