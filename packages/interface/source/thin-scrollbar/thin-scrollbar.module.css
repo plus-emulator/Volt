@@ -1,0 +1,26 @@
+@layer components {
+  @media not (pointer: coarse) {
+    :where(.thin, .thin > :first-child) {
+      &::-webkit-scrollbar {
+        inline-size: 0.5625rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        border: 0.0625rem solid #c9c5d2;
+        border-radius: 0.25rem;
+        background: #fff;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        min-block-size: 0.5625rem;
+        border: 0.125rem solid transparent;
+        border-radius: 0.25rem;
+        background: #453b3b padding-box;
+      }
+
+      &::-webkit-scrollbar-button:single-button {
+        display: none;
+      }
+    }
+  }
+}

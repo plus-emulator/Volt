@@ -2,6 +2,7 @@ import type { ConversationLine, Friend, Player } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ConversationBubble } from './conversation-bubble.tsx';
@@ -56,7 +57,7 @@ export const ConversationLines = (props: ConversationLinesProps) => {
     friend: { name: props.friend.name, figure: props.friend.figure },
   }));
   return (
-    <div class={styles['viewport']}>
+    <div class={[styles['viewport'], scrollStyles['thin']]}>
       <VirtualList
         count={lines().length + 1}
         firstPosition={lines().length}

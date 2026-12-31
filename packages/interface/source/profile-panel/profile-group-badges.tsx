@@ -3,6 +3,7 @@ import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-badges.module.css';
 
@@ -23,7 +24,7 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
     props.onFavouriteChanged();
   };
   return (
-    <ul class={styles['badges']}>
+    <ul class={[styles['badges'], scrollStyles['thin']]}>
       <For each={props.groups} keyed={({ id }) => id}>
         {(group) => (
           <li class={styles['entry']}>
