@@ -50,6 +50,7 @@ const ColorWell = (props: ColorWellProps) => (
 
 interface ScopeChoiceProps {
   readonly scope: RecolorScope;
+  readonly canApply: boolean;
   readonly onChange: (scope: RecolorScope) => void;
   readonly onApply: () => void;
 }
@@ -67,7 +68,7 @@ const ScopeChoice = (props: ScopeChoiceProps) => {
         value={props.scope}
         onChange={props.onChange}
       />
-      <LookButton look="thick" isMainAction onPress={props.onApply}>
+      <LookButton look="thick" isMainAction isDisabled={!props.canApply} onPress={props.onApply}>
         {text('furniture.recolor.apply')}
       </LookButton>
     </div>
@@ -114,7 +115,7 @@ export const RecolorPanel = (props: LivePanelProps) => {
           chosenCode={colorCode()}
           onChoose={setColorCode}
         />
-        <ScopeChoice scope={scope()} onChange={setScope} onApply={recolor} />
+        <ScopeChoice scope={scope()} canApply={palette().includes(colorCode())} onChange={setScope} onApply={recolor} />
       </div>
     </Panel>
   );
