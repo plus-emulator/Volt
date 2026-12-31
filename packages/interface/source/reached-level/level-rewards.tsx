@@ -12,14 +12,27 @@ interface LevelRewardsProps {
   readonly locateImage: ProgressControls['locateImage'];
 }
 
+type RowEvent<Kind extends Event> = Kind & { readonly currentTarget: HTMLElement };
+
+const PIXELS_PER_WHEEL_PIXEL = 25 / 40;
+
 export const LevelRewards = (props: LevelRewardsProps) => {
   const text = useWindowTexts();
+  let goal = 0;
+  const scrollSideways = ({ currentTarget: row, deltaX, deltaY }: RowEvent<WheelEvent>): void => {
+    if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+    goal = Math.max(0, Math.min(goal + deltaY * PIXELS_PER_WHEEL_PIXEL, row.scrollWidth - row.clientWidth));
+    row.scrollTo({ left: goal, behavior: 'smooth' });
+  };
+  const rest = ({ currentTarget: row }: RowEvent<Event>): void => {
+    goal = row.scrollLeft;
+  };
   const hasRewards = () => props.reached.perks.length + props.reached.rewards.length > 0;
   return (
     <Show when={hasRewards()}>
       <div class={styles['rewards']}>
         <strong>{text('talent.track.common.levelup.rewards')}</strong>
-        <ul>
+        <ul onWheel={scrollSideways} onScrollEnd={rest}>
           <For each={props.reached.perks}>
             {(perk) => (
               <li>
