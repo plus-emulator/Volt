@@ -15,8 +15,8 @@ interface NavigatorAlertProps {
   readonly onClose: () => void;
 }
 
-const ALERT_RULES: WindowRules = { size: [193, 157] };
-const CLUB_RULES: WindowRules = { size: [224, 182] };
+const ALERT_RULES: WindowRules = { size: ['auto', 157], place: 'center' };
+const CLUB_RULES: WindowRules = { size: ['auto', 182], place: 'center' };
 
 export const NavigatorAlert = (props: NavigatorAlertProps) => {
   loadPanelArt('navigator');
