@@ -1,6 +1,7 @@
 import type { Room } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
@@ -17,10 +18,8 @@ interface ChatBarProps extends ChatControls {
 const LONGEST_MESSAGE = 200;
 const NO_PLACE = {};
 
-const writePause = (seconds: number): string =>
-  `Too fast. Chat again in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`;
-
 export const ChatBar = (props: ChatBarProps) => {
+  const readText = useFirstRoomTexts();
   const secondsPaused = createCountdown(followSource(props.room, (room) => room.policies.chatResumesAt));
   showTypingSign(props.field, props.avatar.showTyping);
   focusOnTyping(props.field);
@@ -33,7 +32,9 @@ export const ChatBar = (props: ChatBarProps) => {
       <div class={styles['frame']}>
         {props.bubblePicker}
         <Show when={secondsPaused() > 0}>
-          <output class={styles['pause']}>{writePause(secondsPaused())}</output>
+          <output class={styles['pause']}>
+            {readText('chat.input.alert.flood').replace('%time%', String(secondsPaused()))}
+          </output>
         </Show>
         <input
           ref={props.field.attach}
@@ -47,7 +48,7 @@ export const ChatBar = (props: ChatBarProps) => {
           enterkeyhint="send"
           autocomplete="off"
           maxlength={LONGEST_MESSAGE}
-          placeholder="Click here to chat…"
+          placeholder={readText('widgets.chatinput.default')}
           aria-label="Chat message"
           value={props.field.text()}
           onInput={(event) => props.field.changeText(event.currentTarget.value)}
