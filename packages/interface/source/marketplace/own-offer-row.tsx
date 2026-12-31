@@ -38,7 +38,7 @@ export const OwnOfferRow = (props: OwnOfferRowProps) => {
   const description = createMemo(() => props.describe(props.offer.furniture));
   return (
     <article class={[rowStyles['row'], styles['row']]} data-status={props.offer.status}>
-      <span class={[rowStyles['image'], styles['image']]}>
+      <span class={rowStyles['image']}>
         <Show when={description().iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
         <Show when={props.offer.furniture.editionNumber > 0}>
           <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
