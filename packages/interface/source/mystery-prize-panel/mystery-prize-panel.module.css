@@ -5,14 +5,19 @@
     gap: 0.25rem;
     inline-size: 26.75rem;
     max-inline-size: 100%;
-    padding: 0.625rem 0 0.75rem;
+    padding: 0.625rem 0 0.6875rem;
 
     & > p {
-      margin: 0;
+      margin: 0 0 0.0625rem;
+      font-size: var(--font-size-news);
     }
 
     & > :last-child {
-      margin-block: 0.75rem;
+      margin-block: 0.6875rem;
+
+      & > button {
+        min-block-size: max(1.8125rem, var(--size-control));
+      }
     }
   }
 
