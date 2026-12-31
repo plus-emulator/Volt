@@ -35,16 +35,16 @@ export interface WiredLink extends LinkChoice {
   readonly answer: LinkAnswer | undefined;
 }
 
-export interface OpenNetwork {
-  readonly id: string;
-  readonly connections: readonly LinkConnection[] | undefined;
+export interface NetworkConnections {
+  readonly networkId: string;
+  readonly connections: readonly LinkConnection[];
 }
 
 type LinkChange = Partial<Omit<WiredLink, 'furnitureId'>>;
 
 export class WiredLinks extends Subscribable {
   #open: WiredLink | undefined;
-  #openNetwork: OpenNetwork | undefined;
+  #listed: NetworkConnections | undefined;
 
   constructor(room: Room) {
     super();
@@ -57,13 +57,13 @@ export class WiredLinks extends Subscribable {
     return this.#open;
   }
 
-  get openNetwork(): OpenNetwork | undefined {
-    return this.#openNetwork;
+  get listed(): NetworkConnections | undefined {
+    return this.#listed;
   }
 
   offer(furnitureId: number): void {
     if (this.#open?.furnitureId === furnitureId) return;
-    this.#openNetwork = undefined;
+    this.#listed = undefined;
     this.#open = { furnitureId, networkId: NO_NETWORK, isHearingOwnRoom: false, networks: [], answer: undefined };
     this.announce();
   }
@@ -75,28 +75,28 @@ export class WiredLinks extends Subscribable {
   }
 
   forgetNetwork(removedId: string): void {
-    if (this.#openNetwork?.id === removedId) this.#openNetwork = undefined;
-    this.announce();
+    if (!this.#open) return;
+    const { furnitureId, networkId, networks } = this.#open;
+    this.change(furnitureId, {
+      networkId: networkId === removedId ? NO_NETWORK : networkId,
+      networks: networks.filter(({ id }) => id !== removedId),
+    });
   }
 
-  showNetwork(id: string): void {
-    this.#openNetwork = { id, connections: undefined };
-    this.announce();
+  awaitConnections(): void {
+    this.#listed = undefined;
+    if (this.#open) this.change(this.#open.furnitureId, { answer: undefined });
   }
 
-  listConnections(id: string, connections: readonly LinkConnection[]): void {
-    if (this.#openNetwork?.id !== id) return;
-    this.#openNetwork = { id, connections };
+  listConnections(networkId: string, connections: readonly LinkConnection[]): void {
+    if (!this.#open) return;
+    this.#listed = { networkId, connections };
     this.announce();
   }
-
-  readonly closeNetwork = (): void => {
-    this.#openNetwork = undefined;
-    this.announce();
-  };
 
   readonly close = (): void => {
     this.#open = undefined;
-    this.closeNetwork();
+    this.#listed = undefined;
+    this.announce();
   };
 }

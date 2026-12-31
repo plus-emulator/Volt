@@ -5,9 +5,10 @@ import type { WiredRoom } from '@volt/world';
 export const createWiredRoomControls = (
   snapshot: WiredRoom,
   { clicks, panelCommands, rankings }: HotelSession,
-  assetUrl: string,
+  { assetUrl, loadTexts }: Pick<WiredRoomControls, 'loadTexts'> & { readonly assetUrl: string },
 ): WiredRoomControls => ({
   snapshot,
+  loadTexts,
   cinematic: panelCommands.cinematic,
   labels: panelCommands.labels,
   links: panelCommands.links,

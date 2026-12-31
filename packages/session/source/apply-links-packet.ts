@@ -10,10 +10,9 @@ const OPERATIONS: ReadonlyMap<number, LinkOperation> = new Map([
 ]);
 
 const applyAnswer = (links: WiredLinks, packet: PacketByKind['linkAnswered']): void => {
-  const { choice, furnitureId, networks, problem, removedNetworkId } = packet;
+  const { choice, furnitureId, networks, problem } = packet;
   const operation = OPERATIONS.get(packet.operation) ?? 'choose';
   links.change(furnitureId, { ...choice, ...(choice && { networks }), answer: { operation, problem } });
-  if (removedNetworkId !== '') links.forgetNetwork(removedNetworkId);
 };
 
 export const applyLinksPacket = createApplier<WiredLinks>({

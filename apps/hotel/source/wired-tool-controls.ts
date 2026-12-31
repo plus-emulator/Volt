@@ -46,7 +46,7 @@ export const createWiredToolControls = (
       followLink: stage.links.follow,
     }),
     wiredChests,
-    wiredRoom: createWiredRoomControls(world.wiredRoom, session, settings.assetUrl),
+    wiredRoom: createWiredRoomControls(world.wiredRoom, session, { assetUrl: settings.assetUrl, loadTexts }),
     wiredMenu: {
       menu: world.wiredMenu,
       wired: world.wired,
