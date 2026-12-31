@@ -1,26 +1,36 @@
 @layer components {
-  .loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding-block-start: 6.5rem;
-    background: var(--icon-snowstorm-sky) top center no-repeat var(--color-snow);
+  .waiting {
+    display: grid;
+    grid-row: middle / commands;
+    grid-column: middle;
+    grid-template-rows: 2.1875rem 6.5625rem 2.5rem 3.625rem;
+    justify-items: center;
+    align-content: start;
+    margin-block-start: 0.875rem;
   }
 
-  .title,
+  .status {
+    color: var(--color-text-on-dark);
+    font-size: 1.0625rem;
+    line-height: 1.4375rem;
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    block-size: 6.25rem;
+  }
+
   .name {
-    margin: 0;
     color: var(--color-blue-team);
+    font-size: var(--font-size-large);
   }
 
-  .players {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    max-inline-size: 20rem;
+  .wheel {
+    display: grid;
+    place-items: center;
+    block-size: 3.125rem;
   }
 }

@@ -1,8 +1,8 @@
 @layer components {
   .card {
     position: absolute;
-    inset-block-end: calc(env(safe-area-inset-bottom) + 0.5rem);
-    inset-inline-start: 0.5rem;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 0.625rem);
+    inset-inline-start: 0.625rem;
     inline-size: 10.6875rem;
     block-size: 4.5625rem;
     background: var(--icon-own-score) no-repeat;
@@ -43,27 +43,31 @@
     place-items: center;
     inline-size: 3.5625rem;
     block-size: 3.5625rem;
-    border-radius: 50%;
     color: var(--color-text-on-dark);
     font-size: 1.5rem;
-    text-shadow: 0 0 0.1875rem var(--color-blue-team);
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
 
     &[data-turn="gained"] {
-      --flash: #b7ff4b;
+      --flash: var(--icon-own-score-gained);
 
-      animation: flash 0.4s ease-out;
+      animation: flash 0.2s steps(4);
     }
 
     &[data-turn="hurt"] {
-      --flash: #ff6b5b;
+      --flash: var(--icon-own-score-hurt);
 
-      animation: flash 0.4s ease-out;
+      animation: flash 0.2s steps(4);
     }
   }
 
   @keyframes flash {
     from {
-      background: var(--flash);
+      background: var(--flash) 0 0 no-repeat;
+    }
+
+    to {
+      background: var(--flash) 0 -14.25rem no-repeat;
     }
   }
 }

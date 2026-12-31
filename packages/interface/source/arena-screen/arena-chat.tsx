@@ -1,5 +1,6 @@
 import type { Snowstorm } from '@volt/world';
 import { createSignal, For } from 'solid-js';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -13,6 +14,7 @@ interface ArenaChatProps {
 const LONGEST_SPEECH = 100;
 
 export const ArenaChat = (props: ArenaChatProps) => {
+  const readText = useFirstRoomTexts();
   const speeches = followSource(props.snowstorm, (source) => source.speeches);
   const [text, setText] = createSignal('');
   const say = (): void => {
@@ -38,7 +40,7 @@ export const ArenaChat = (props: ArenaChatProps) => {
       </ul>
       <TextField
         type="text"
-        label="Click here to chat…"
+        label={readText('widgets.chatinput.default')}
         text={text()}
         longestText={LONGEST_SPEECH}
         onInput={setText}

@@ -1,6 +1,7 @@
 import type { MatchRankingRequest, Player, Snowstorm } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { CatalogueControls } from './catalogue-controls.ts';
+import type { FriendsControls } from './friends-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
 import type { RoomView } from './room-view.ts';
@@ -51,8 +52,10 @@ export interface SnowstormControls {
   readonly snowstorm: Snowstorm;
   readonly player: Player;
   readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
+  readonly friends: Pick<FriendsControls, 'friends' | 'requestFriendship'>;
   readonly groups: GroupControls;
   readonly profile: ProfileControls;
+  readonly dressForTeam: (figure: string, team: number) => string;
   readonly commands: SnowstormCommands;
   readonly say: (text: string) => void;
   readonly openArena: (container: Element) => Promise<Arena>;

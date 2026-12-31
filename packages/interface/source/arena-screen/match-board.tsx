@@ -3,7 +3,7 @@ import { createCountdown } from '../create-countdown.ts';
 import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
 import { ContestantTag } from './contestant-tag.tsx';
 import { LobChoice } from './lob-choice.tsx';
-import styles from './match-board.module.css';
+import { MatchCountdown } from './match-countdown.tsx';
 import { OwnScore } from './own-score.tsx';
 import { Scoreboard } from './scoreboard.tsx';
 import { SnowballRack } from './snowball-rack.tsx';
@@ -32,9 +32,7 @@ export const MatchBoard = (props: MatchBoardProps) => {
       <Show when={props.arena.pointed()} keyed>
         {(contestant) => <ContestantTag contestant={contestant} followContestant={props.arena.followContestant} />}
       </Show>
-      <Show when={secondsToStart()} keyed>
-        {(seconds) => <output class={styles['countdown']}>{seconds}</output>}
-      </Show>
+      <MatchCountdown secondsLeft={secondsToStart} />
     </>
   );
 };

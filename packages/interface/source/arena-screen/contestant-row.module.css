@@ -1,0 +1,78 @@
+@layer components {
+  .row {
+    --outline: #369;
+    --ball-outline: var(--color-blue-team);
+    --result-box: var(--icon-result-blue);
+    --result-score: var(--icon-result-score-blue);
+    --square: var(--icon-place-blue);
+
+    display: grid;
+    grid-template: "figure facts score" 3.875rem / 4rem 10.125rem 3.8125rem;
+    inline-size: 18.0625rem;
+    color: var(--color-text-on-dark);
+
+    &[data-team="2"] {
+      --outline: #933;
+      --ball-outline: var(--color-red-team);
+      --result-box: var(--icon-result-red);
+      --result-score: var(--icon-result-score-red);
+      --square: var(--icon-place-red);
+
+      grid-template: "score facts figure" 3.875rem / 3.8125rem 10.125rem 4rem;
+    }
+  }
+
+  .place {
+    position: relative;
+    display: grid;
+    grid-area: figure;
+    background: var(--square) no-repeat;
+
+    &[data-marked] {
+      --square: var(--icon-place-ready);
+    }
+  }
+
+  .figure {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+
+    & canvas {
+      zoom: 0.5;
+    }
+  }
+
+  .facts {
+    grid-area: facts;
+    padding-block-start: 0.1875rem;
+    background: var(--result-box) no-repeat;
+  }
+
+  .name {
+    display: block;
+    min-inline-size: 0;
+    padding-inline: 0.375rem;
+    overflow: clip visible;
+    font-size: var(--font-size-large);
+    line-height: 1.1875rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.1875rem var(--outline);
+    paint-order: stroke fill;
+  }
+
+  .score {
+    display: grid;
+    grid-area: score;
+    place-items: center;
+    inline-size: 3.75rem;
+    block-size: 3.6875rem;
+    background: var(--result-score) no-repeat;
+    font-size: 1.125rem;
+    font-weight: bold;
+    -webkit-text-stroke: 0.25rem var(--ball-outline);
+    paint-order: stroke fill;
+  }
+}

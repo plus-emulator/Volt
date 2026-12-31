@@ -1,9 +1,9 @@
 @layer components {
   .board {
     position: absolute;
-    inset-block-start: 0.5rem;
-    inset-inline-end: 0.5rem;
-    inline-size: 11.75rem;
+    inset-block-start: 0.625rem;
+    inset-inline-end: 0.625rem;
+    inline-size: 11.8125rem;
     block-size: 9.1875rem;
     background: var(--icon-scoreboard) no-repeat;
     color: var(--color-text-on-dark);
@@ -21,29 +21,34 @@
 
   .blue {
     inset-inline-start: 1.8125rem;
-    text-shadow:
-      0 0 0.1875rem var(--color-blue-team),
-      0 0 0.1875rem var(--color-blue-team);
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
   }
 
   .red {
     inset-inline-start: 6.5rem;
-    text-shadow:
-      0 0 0.1875rem var(--color-red-team),
-      0 0 0.1875rem var(--color-red-team);
+    -webkit-text-stroke: 0.25rem var(--color-red-team);
+    paint-order: stroke fill;
   }
 
   .time {
     position: absolute;
-    inset-block-end: 0.875rem;
-    inset-inline: 0;
-    color: var(--color-blue-team);
-    font-size: 1.625rem;
-    font-variant-numeric: tabular-nums;
+    inset-block-start: 6.3125rem;
+    inset-inline-start: 4.0625rem;
+    font-size: 1.5625rem;
     font-weight: bold;
+    line-height: 1.9375rem;
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
 
     &[data-hurry] {
-      color: var(--color-red-team);
+      animation: blink-time 1s steps(1) infinite;
+    }
+  }
+
+  @keyframes blink-time {
+    50% {
+      visibility: hidden;
     }
   }
 }

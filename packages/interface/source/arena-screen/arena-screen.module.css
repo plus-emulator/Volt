@@ -1,7 +1,6 @@
 @layer components {
   .screen {
-    --color-red-team: #c93c2e;
-    --color-snow: #dcf3f8;
+    --color-red-team: #fd6859;
 
     position: fixed;
     inset: 0;

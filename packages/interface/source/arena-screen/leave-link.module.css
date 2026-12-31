@@ -1,0 +1,23 @@
+@layer components {
+  .leave {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+
+    &::before {
+      inline-size: 0.3125rem;
+      block-size: 0.5625rem;
+      background: currentcolor;
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      content: "";
+    }
+
+    & > button {
+      min-block-size: min(1.0625rem, var(--size-control));
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+}

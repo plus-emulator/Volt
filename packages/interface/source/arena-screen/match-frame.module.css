@@ -1,0 +1,133 @@
+@layer components {
+  .shade {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: start safe center;
+    padding-block-start: 0.625rem;
+    overflow: auto;
+
+    @media (height > 685px) and (width >= 56rem) {
+      padding-block-start: 7.1875rem;
+    }
+  }
+
+  .frame {
+    position: relative;
+    display: grid;
+    grid-template:
+      "top top top" 7.1875rem
+      "blue title red" 2.375rem
+      "blue middle red" 10.5rem
+      "blue commands red" 1fr / 18.0625rem minmax(0, 1fr) 18.0625rem;
+    inline-size: 55.125rem;
+    block-size: 31.875rem;
+    color: var(--color-text-on-bright);
+
+    @media (width < 56rem) {
+      grid-template:
+        "top top" auto
+        "title title" auto
+        "blue red" auto
+        "middle middle" auto
+        "commands commands" auto / auto auto;
+      gap: 0.5rem;
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    @media (width < 37rem) {
+      grid-template:
+        "top" auto
+        "title" auto
+        "blue" auto
+        "red" auto
+        "middle" auto
+        "commands" auto / minmax(0, 1fr);
+      inline-size: min(100%, 24rem);
+    }
+  }
+
+  .title,
+  .teamScore {
+    --outline: #7d8a9a;
+
+    color: var(--color-text-on-dark);
+    font-weight: bold;
+    -webkit-text-stroke: 0.25rem var(--outline);
+    paint-order: stroke fill;
+
+    &[data-team="1"] {
+      --outline: var(--color-blue-team);
+    }
+
+    &[data-team="2"] {
+      --outline: var(--color-red-team);
+    }
+  }
+
+  .top {
+    display: grid;
+    grid-area: top;
+    grid-template-columns: 5rem minmax(0, 19.25rem) 5rem;
+    align-items: start;
+    justify-content: center;
+    column-gap: 0.25rem;
+    margin-inline-end: 0.0625rem;
+  }
+
+  .logo {
+    grid-area: 1 / 2;
+    block-size: 5.1875rem;
+    background: var(--icon-snowstorm-logo) center top / contain no-repeat;
+  }
+
+  .teamScore {
+    grid-row: 1;
+    box-sizing: border-box;
+    inline-size: 5rem;
+    block-size: 6.3125rem;
+    margin-block-start: 0.625rem;
+    padding: 2.625rem 1.125rem 0 0.8125rem;
+    background: var(--icon-team-score-blue) no-repeat;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    text-align: center;
+
+    &[data-team="1"] {
+      grid-column: 1;
+    }
+
+    &[data-team="2"] {
+      grid-column: 3;
+      padding-inline: 1.25rem 0.6875rem;
+      background-image: var(--icon-team-score-red);
+    }
+  }
+
+  .title {
+    grid-area: title;
+    margin: 0.1875rem -4.6875rem 0;
+    font-size: 1.75rem;
+    line-height: 2.1875rem;
+    text-align: center;
+
+    @media (width < 56rem) {
+      margin-inline: 0;
+    }
+  }
+
+  .team {
+    display: grid;
+    grid-area: blue;
+    align-content: start;
+
+    &[data-team="2"] {
+      grid-area: red;
+    }
+
+    @media (width < 56rem) {
+      justify-content: center;
+    }
+  }
+}

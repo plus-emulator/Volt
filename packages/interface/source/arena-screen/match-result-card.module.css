@@ -1,115 +1,7 @@
 @layer components {
-  .shade {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: safe center;
-    padding: 0.5rem;
-    overflow: auto;
-  }
-
-  .ending {
-    --stroke: var(--color-blue-team);
-
-    display: grid;
-    grid-template:
-      "top top top" 7.1875rem
-      "blue title red" auto
-      "blue awards red" auto
-      "blue commands red" 1fr / 18.0625rem minmax(0, 1fr) 18.0625rem;
-    inline-size: 55.125rem;
-    block-size: 31.875rem;
-    color: var(--color-text-on-bright);
-
-    @media (width < 56rem) {
-      grid-template:
-        "top top" auto
-        "title title" auto
-        "blue red" auto
-        "awards awards" auto
-        "commands commands" auto / auto auto;
-      gap: 0.5rem;
-      inline-size: auto;
-      block-size: auto;
-    }
-
-    @media (width < 37rem) {
-      grid-template:
-        "top" auto
-        "title" auto
-        "blue" auto
-        "red" auto
-        "awards" auto
-        "commands" auto / minmax(0, 1fr);
-      inline-size: min(100%, 24rem);
-    }
-  }
-
-  .title,
-  .teamScore,
-  .awardTitle,
-  .awardName,
-  .matchesCount {
-    color: var(--color-text-on-dark);
-    font-weight: bold;
-    text-shadow:
-      0.0625rem 0 var(--stroke),
-      -0.0625rem 0 var(--stroke),
-      0 0.0625rem var(--stroke),
-      0 -0.0625rem var(--stroke);
-  }
-
-  .top {
-    display: grid;
-    grid-area: top;
-    grid-template-columns: 5rem minmax(0, 19.25rem) 5rem;
-    align-items: start;
-    justify-content: center;
-    gap: 0.25rem;
-  }
-
-  .logo {
-    grid-area: 1 / 2;
-    block-size: 5.1875rem;
-    background: var(--icon-snowstorm-logo) center top / contain no-repeat;
-  }
-
-  .teamScore {
-    grid-row: 1;
-    box-sizing: border-box;
-    inline-size: 5rem;
-    block-size: 6.3125rem;
-    margin-block-start: 0.625rem;
-    padding: 2.5625rem 1.125rem 0 0.8125rem;
-    background: var(--icon-team-score-blue) no-repeat;
-    font-size: 1.5rem;
-    line-height: 1.875rem;
-    text-align: center;
-
-    &[data-team="1"] {
-      grid-column: 1;
-    }
-
-    &[data-team="2"] {
-      --stroke: #fd6859;
-
-      grid-column: 3;
-      padding-inline: 1.25rem 0.6875rem;
-      background-image: var(--icon-team-score-red);
-    }
-  }
-
-  .title {
-    grid-area: title;
-    margin: 0.1875rem 0 0;
-    font-size: 1.75rem;
-    line-height: 2.1875rem;
-    text-align: center;
-  }
-
   .awards {
     display: flex;
-    grid-area: awards;
+    grid-area: middle;
     justify-content: center;
     gap: 1.25rem;
     min-block-size: 7.3125rem;
@@ -122,47 +14,46 @@
   }
 
   .award {
+    --outline: var(--color-blue-team);
+    --square: var(--icon-place-blue);
+
     display: grid;
-    grid-template-rows: 1.5rem 4.375rem auto;
+    grid-template-rows: 1.625rem 4.125rem auto;
     justify-items: center;
-    gap: 0.125rem 0;
     inline-size: 8.125rem;
     margin: 0;
+    color: var(--color-text-on-dark);
+
+    &[data-team="2"] {
+      --outline: var(--color-red-team);
+      --square: var(--icon-place-red);
+    }
   }
 
   .awardTitle {
     font-size: 1.0625rem;
-    line-height: 1.4375rem;
+    font-weight: bold;
+    line-height: 1.625rem;
     white-space: nowrap;
+    -webkit-text-stroke: 0.25rem var(--outline);
+    paint-order: stroke fill;
   }
 
-  .awardFace {
-    --face-width: 4.375rem;
-
-    position: relative;
+  .awardPlace {
+    display: grid;
     inline-size: 4.375rem;
     block-size: 4.375rem;
-    background: var(--icon-place-blue) center no-repeat;
-
-    &[data-team="2"] {
-      background-image: var(--icon-place-red);
-    }
-
-    & [data-face] {
-      align-items: center;
-      background: none;
-    }
-
-    & canvas {
-      zoom: 1;
-    }
+    background: var(--square) center no-repeat;
   }
 
   .awardName {
     max-inline-size: 100%;
-    font-size: 0.875rem;
     min-inline-size: 0;
+    padding-inline: 0.1875rem;
     overflow: clip visible;
+    font-size: var(--font-size-large);
+    -webkit-text-stroke: 0.1875rem var(--outline);
+    paint-order: stroke fill;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -172,7 +63,6 @@
     flex-direction: column;
     grid-area: commands;
     align-items: center;
-    margin-block-start: 1.5rem;
 
     @media (width < 56rem) {
       position: sticky;
@@ -183,7 +73,7 @@
       margin-block-start: 0;
       padding: 0.375rem 0.5rem;
       border-radius: var(--radius-window);
-      background: var(--color-snow);
+      background: #eefafc;
     }
   }
 
@@ -191,11 +81,13 @@
     display: grid;
     align-content: start;
     justify-items: center;
-    min-block-size: 3.8125rem;
-    margin: 0 0 1.4375rem;
+    min-block-size: 5.25rem;
+    margin: 0;
+    font-size: 0.8125rem;
 
     & p {
-      margin: 0;
+      margin: 0 0 0.3125rem;
+      line-height: 1.375rem;
     }
 
     @media (width < 56rem) {
@@ -215,7 +107,10 @@
   }
 
   .matchesCount {
+    color: var(--color-text-on-dark);
     font-size: 1.25rem;
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
   }
 
   .main {
@@ -223,6 +118,7 @@
 
     display: grid;
     inline-size: 11.25rem;
+    margin-block-start: 0.5rem;
     font-size: 1rem;
   }
 }

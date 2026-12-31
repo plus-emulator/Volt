@@ -1,0 +1,32 @@
+@layer components {
+  .ask {
+    position: absolute;
+    inset-block-start: 0.1875rem;
+    inset-inline-start: 0.1875rem;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: var(--icon-ask-friend-1) center no-repeat;
+
+    &[data-team="2"] {
+      inset-inline: auto 0.1875rem;
+      background-image: var(--icon-ask-friend-2);
+    }
+
+    &:hover {
+      background-image: var(--icon-ask-friend-hovered);
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: -0.1875rem -0.1875rem -1.3125rem;
+        inline-size: var(--size-control);
+        content: "";
+      }
+
+      &[data-team="2"]::after {
+        inset-inline-start: auto;
+      }
+    }
+  }
+}

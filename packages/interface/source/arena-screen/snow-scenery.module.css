@@ -1,0 +1,13 @@
+@layer components {
+  .scenery {
+    position: absolute;
+    inset: 0;
+    background:
+      var(--icon-snow-field) 0 10.1875rem repeat-x,
+      var(--icon-snow-hills) 0 7.8125rem repeat-x,
+      var(--icon-snow-mountains) 0 5.625rem repeat-x,
+      var(--icon-snow-sunshine) center top no-repeat,
+      var(--icon-snow-sky) 0 0 repeat-x,
+      #eefafc;
+  }
+}

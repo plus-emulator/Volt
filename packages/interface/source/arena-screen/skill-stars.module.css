@@ -1,0 +1,29 @@
+@layer components {
+  .stars {
+    display: flex;
+    inline-size: 9.375rem;
+    margin: 0.6875rem 0 0 0.4375rem;
+
+    &[data-team="2"] {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .star {
+    inline-size: 0.9375rem;
+    block-size: 0.8125rem;
+    background: var(--icon-star-empty) no-repeat;
+
+    &[data-metal="bronze"] {
+      background-image: var(--icon-star-bronze);
+    }
+
+    &[data-metal="silver"] {
+      background-image: var(--icon-star-silver);
+    }
+
+    &[data-metal="gold"] {
+      background-image: var(--icon-star-gold);
+    }
+  }
+}

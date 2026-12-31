@@ -1,114 +1,39 @@
 @layer components {
-  .team {
+  .counts {
+    --outline: #69c;
+
     display: grid;
-    grid-area: blue;
-    align-content: start;
-    gap: 0.125rem;
-    color: var(--color-text-on-dark);
+    grid-template-columns: 1fr auto;
+    margin: 0.25rem 1.25rem 0;
+    font-size: 0.6875rem;
     font-weight: bold;
+    line-height: 0.875rem;
 
     &[data-team="2"] {
-      grid-area: red;
+      --outline: #c66;
     }
-
-    @media (width < 56rem) {
-      justify-content: center;
-    }
-  }
-
-  .member {
-    --stroke: #369;
-    --result-box: var(--icon-result-blue);
-    --result-score: var(--icon-result-score-blue);
-    --square: var(--icon-place-blue);
-
-    display: grid;
-    grid-template: "face facts score" 3.875rem / 4rem 10.125rem 3.8125rem;
-    inline-size: 18.0625rem;
-
-    .team[data-team="2"] & {
-      --result-box: var(--icon-result-red);
-      --result-score: var(--icon-result-score-red);
-      --square: var(--icon-place-red);
-
-      grid-template: "score facts face" 3.875rem / 3.8125rem 10.125rem 4rem;
-    }
-  }
-
-  .face {
-    --face-width: 4rem;
-
-    position: relative;
-    grid-area: face;
-    background: var(--square) center no-repeat;
-
-    &[data-ready] {
-      --square: var(--icon-place-ready);
-    }
-
-    & [data-face] {
-      align-items: center;
-      background: none;
-    }
-
-    & canvas {
-      zoom: 1;
-    }
-  }
-
-  .facts {
-    display: grid;
-    grid-area: facts;
-    align-content: start;
-    padding-block-start: 0.1875rem;
-    background: var(--result-box) no-repeat;
-  }
-
-  .name {
-    min-inline-size: 0;
-    overflow: clip visible;
-    font-size: 0.875rem;
-    line-height: 1.1875rem;
-    text-align: center;
-    text-overflow: ellipsis;
-    text-shadow:
-      0.0625rem 0 var(--stroke),
-      -0.0625rem 0 var(--stroke),
-      0 0.0625rem var(--stroke),
-      0 -0.0625rem var(--stroke);
-    white-space: nowrap;
-  }
-
-  .counts {
-    display: grid;
-    grid-template-columns: 4.125rem auto;
-    margin: 0.25rem 0 0 1.25rem;
-    font-size: 0.6875rem;
-    line-height: 0.875rem;
 
     & dd {
       margin: 0;
       font-size: var(--font-size-dense);
-      text-shadow:
-        0.0625rem 0 #69c,
-        -0.0625rem 0 #69c,
-        0 0.0625rem #69c,
-        0 -0.0625rem #69c;
+      text-align: end;
+      font-weight: normal;
+      -webkit-text-stroke: 0.1875rem var(--outline);
+      paint-order: stroke fill;
     }
   }
 
-  .score {
-    grid-area: score;
-    box-sizing: border-box;
-    padding-block-start: 1.0625rem;
-    background: var(--result-score) no-repeat;
-    font-size: 1.125rem;
-    line-height: 1.5rem;
-    text-align: center;
-    text-shadow:
-      0.0625rem 0 var(--color-blue-team),
-      -0.0625rem 0 var(--color-blue-team),
-      0 0.0625rem var(--color-blue-team),
-      0 -0.0625rem var(--color-blue-team);
+  .glow {
+    position: absolute;
+    inline-size: 3.8125rem;
+    block-size: 3.8125rem;
+    background: var(--icon-rematch-glow) no-repeat;
+    animation: pulse-glow 0.6s steps(6, jump-none) infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    to {
+      background-position: 0 -19.0625rem;
+    }
   }
 }

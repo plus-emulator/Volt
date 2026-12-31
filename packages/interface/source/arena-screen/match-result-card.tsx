@@ -1,7 +1,10 @@
 import type { ContestantResult, MatchResult } from '@volt/world';
-import { For } from 'solid-js';
+import { Show } from 'solid-js';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
-import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { MatchAward } from './match-award.tsx';
+import { MatchFrame } from './match-frame.tsx';
 import styles from './match-result-card.module.css';
 import { ResultButtons } from './result-buttons.tsx';
 import { TeamResult } from './team-result.tsx';
@@ -11,44 +14,30 @@ interface MatchResultCardProps {
   readonly controls: SnowstormControls;
 }
 
-const TEAMS = [1, 2];
-const TITLES = ['The game was a tie!', 'Blue team wins!', 'Red team wins!'];
+const WINNER_KEYS: Readonly<Record<number, WindowTextKey>> = { 1: 'snowwar.team_1_wins', 2: 'snowwar.team_2_wins' };
 
-const listAwards = ({ contestants, mostHitsId, mostKnockoutsId }: MatchResult) =>
-  [
-    { title: 'Most knockouts', winner: contestants.find(({ playerId }) => playerId === mostKnockoutsId) },
-    { title: 'Most hits', winner: contestants.find(({ playerId }) => playerId === mostHitsId) },
-  ].filter((award): award is { title: string; winner: ContestantResult } => award.winner !== undefined);
-
-export const MatchResultCard = (props: MatchResultCardProps) => (
-  <div class={styles['shade']}>
-    <section class={styles['ending']} aria-label="Results">
-      <div class={styles['top']}>
-        <For each={TEAMS}>
-          {(team) => (
-            <span class={styles['teamScore']} data-team={team} aria-label={team === 1 ? 'Blue score' : 'Red score'}>
-              {props.result.teamScores[team - 1]}
-            </span>
-          )}
-        </For>
-        <span class={styles['logo']} />
-      </div>
-      <h2 class={styles['title']}>{TITLES[props.result.winningTeam ?? 0]}</h2>
-      <For each={TEAMS}>{(team) => <TeamResult team={team} result={props.result} />}</For>
+export const MatchResultCard = (props: MatchResultCardProps) => {
+  const readText = useWindowTexts();
+  const findWinner = (winnerId: number, count: 'hits' | 'knockouts'): ContestantResult | undefined =>
+    props.result.contestants.find((contestant) => contestant.playerId === winnerId && contestant[count] > 0);
+  return (
+    <MatchFrame
+      title={readText(WINNER_KEYS[props.result.winningTeam ?? 0] ?? 'snowwar.result.tie')}
+      titleTeam={props.result.winningTeam}
+      teamScores={props.result.teamScores}
+      listTeam={(team) => <TeamResult team={team} {...props} />}
+    >
       <div class={styles['awards']}>
-        <For each={listAwards(props.result)}>
-          {({ title, winner }) => (
-            <figure class={styles['award']}>
-              <figcaption class={styles['awardTitle']}>{title}</figcaption>
-              <span class={styles['awardFace']} data-team={winner.team}>
-                <SpeakerFace speaker={{ figure: winner.figure, kind: 'player' }} />
-              </span>
-              <b class={styles['awardName']}>{winner.name}</b>
-            </figure>
+        <Show when={findWinner(props.result.mostKnockoutsId, 'knockouts')}>
+          {(winner) => (
+            <MatchAward title={readText('snowwar.most_kills')} winner={winner()} controls={props.controls} />
           )}
-        </For>
+        </Show>
+        <Show when={findWinner(props.result.mostHitsId, 'hits')}>
+          {(winner) => <MatchAward title={readText('snowwar.most_hits')} winner={winner()} controls={props.controls} />}
+        </Show>
       </div>
       <ResultButtons {...props} />
-    </section>
-  </div>
-);
+    </MatchFrame>
+  );
+};

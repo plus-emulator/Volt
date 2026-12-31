@@ -1,7 +1,7 @@
 import type { TeamMember } from '@volt/world';
 import type { RoomArt } from '../room-art.ts';
 import type { ArenaTypes } from './arena-art.ts';
-import { dressForTeam } from './contestant-avatar.ts';
+import { dressForTeam } from './dress-for-team.ts';
 
 const LONGEST_WAIT_MILLISECONDS = 8000;
 

@@ -1,4 +1,5 @@
-import { Repeat } from 'solid-js';
+import { Repeat, Show } from 'solid-js';
+import { SnowWheel } from '../snow-wheel/snow-wheel.tsx';
 import styles from './snowball-rack.module.css';
 
 interface SnowballRackProps {
@@ -10,16 +11,22 @@ interface SnowballRackProps {
 const PLACE_COUNT = 5;
 
 export const SnowballRack = (props: SnowballRackProps) => {
-  const describePlace = (position: number): string => {
-    const place = PLACE_COUNT - 1 - position;
-    if (place < props.count) return 'filled';
-    return place === props.count && props.isMaking ? 'growing' : 'empty';
-  };
+  const countBelow = (position: number): number => PLACE_COUNT - 1 - position;
   return (
     <div class={styles['rack']}>
-      <div class={styles['places']} title={`${props.count} snowballs`} data-empty={props.count === 0 ? '' : undefined}>
+      <div
+        class={styles['places']}
+        title={`${props.count} snowballs`}
+        data-empty={props.count === 0 && !props.isMaking ? '' : undefined}
+      >
         <Repeat count={PLACE_COUNT}>
-          {(position) => <span class={styles['place']} data-content={describePlace(position)} />}
+          {(position) => (
+            <span class={styles['place']} data-content={countBelow(position) < props.count ? 'filled' : undefined}>
+              <Show when={props.isMaking && countBelow(position) === props.count}>
+                <SnowWheel />
+              </Show>
+            </span>
+          )}
         </Repeat>
       </div>
       <button

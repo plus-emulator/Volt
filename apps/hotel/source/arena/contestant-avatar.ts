@@ -3,11 +3,9 @@ import { UNITS_PER_TILE } from '@volt/snowstorm';
 import type { ArenaPose, Avatar, Position } from '@volt/world';
 import { poseAvatar } from '../pose-avatar.ts';
 import { SUBTURN_MILLISECONDS } from './arena-playback.ts';
+import { dressForTeam } from './dress-for-team.ts';
 
 const BLUE_TEAM = 1;
-const BLUE_UNIFORM = 'ch-20000-1';
-const RED_UNIFORM = 'ch-20001-1';
-const REPLACED_GARMENT = /^c[hc]-/;
 const EFFECTS = { ownBlue: 96, ownRed: 95, crosshair: 98, none: 0 };
 
 export interface ContestantLook {
@@ -15,12 +13,6 @@ export interface ContestantLook {
   readonly isOwn: boolean;
   readonly isAimedAt: boolean;
 }
-
-export const dressForTeam = (figure: string, team: number): string =>
-  [
-    ...figure.split('.').filter((garment) => !REPLACED_GARMENT.test(garment)),
-    team === BLUE_TEAM ? BLUE_UNIFORM : RED_UNIFORM,
-  ].join('.');
 
 const chooseActivity = ({ activity, isRunning, subturnsToNextThrow }: Contestant): ArenaPose['activity'] => {
   if (subturnsToNextThrow > 0) return 'throwing';

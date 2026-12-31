@@ -1,8 +1,10 @@
 @layer components {
   .rack {
     position: absolute;
-    inset-block-start: 5.25rem;
-    inset-inline-start: 0.5rem;
+    inset-block: 0;
+    inset-inline-start: 0.625rem;
+    block-size: fit-content;
+    margin-block: auto;
     inline-size: 3.5625rem;
   }
 
@@ -20,19 +22,17 @@
     inline-size: 1.8125rem;
     block-size: 1.8125rem;
 
-    &[data-content="filled"],
-    &[data-content="growing"] {
+    &[data-content="filled"] {
       background: var(--icon-snowball) no-repeat;
-    }
-
-    &[data-content="growing"] {
-      animation: grow-snowball 1s linear both;
     }
   }
 
-  .places[data-empty] .place {
-    border-radius: 50%;
-    animation: warn-empty 0.4s ease-out;
+  .places[data-empty]::after {
+    position: absolute;
+    inset: 0.875rem;
+    background: var(--icon-empty-rack) no-repeat;
+    animation: warn-empty 0.3s steps(4, jump-none) infinite alternate;
+    content: "";
   }
 
   .make {
@@ -47,15 +47,9 @@
     }
   }
 
-  @keyframes grow-snowball {
-    from {
-      scale: 0.1;
-    }
-  }
-
   @keyframes warn-empty {
-    from {
-      background: #ff4b4b;
+    to {
+      background-position: 0 -32.4375rem;
     }
   }
 }

@@ -1,7 +1,7 @@
 @layer components {
   .leave {
     position: absolute;
-    inset-block-start: 0.75rem;
+    inset-block-start: 0.625rem;
     inset-inline-start: 0;
     inline-size: 4.25rem;
     block-size: 3.125rem;
@@ -9,6 +9,29 @@
 
     &:active {
       background-image: var(--icon-leave-match-pressed);
+    }
+  }
+
+  .question {
+    --size-control: 2.1875rem;
+
+    display: grid;
+    grid-template-columns: 6.875rem 6.875rem;
+    justify-content: space-between;
+    row-gap: 1.3125rem;
+    padding: 0.875rem 0.625rem 0.5rem 0.5rem;
+    font-size: 0.8125rem;
+
+    & > p {
+      grid-column: 1 / -1;
+      min-block-size: 2.9375rem;
+      margin: 0 0.25rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    @media (pointer: coarse) {
+      --size-control: 2.75rem;
     }
   }
 }
