@@ -5,6 +5,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { ClearButton } from '../search-row/clear-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import searchStyles from '../shop-search/shop-search.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Well } from '../well/well.tsx';
 import type { CataloguePath } from './catalogue-path.ts';
@@ -33,7 +34,7 @@ export const PageBrowser = (props: PageBrowserProps) => {
   loadPanelArt('shop');
   return (
     <Show when={nodes().length > 0}>
-      <nav class={styles['browser']} aria-label="Pages">
+      <nav class={[styles['browser'], searchStyles['around']]} aria-label="Pages">
         <div class={styles['search']} ref={setSearchBox}>
           <TextField
             type="text"

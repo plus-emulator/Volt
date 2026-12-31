@@ -1,0 +1,23 @@
+@layer components {
+  .around :has(> input) {
+    --color-placeholder: #b2b2b2;
+
+    position: relative;
+
+    & > input {
+      padding-block: 0.125rem 0.25rem;
+      border-image: var(--art-shop-search-fill);
+      background-clip: padding-box;
+    }
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      border: 0 solid;
+      border-image: var(--art-shop-search-edge);
+      image-rendering: pixelated;
+      pointer-events: none;
+      content: "";
+    }
+  }
+}

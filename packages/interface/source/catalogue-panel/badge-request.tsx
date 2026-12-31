@@ -3,6 +3,7 @@ import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { SearchRow } from '../search-row/search-row.tsx';
+import searchStyles from '../shop-search/shop-search.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './request-field.module.css';
@@ -38,7 +39,7 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
     if (!badges.owned) requestOwned();
   });
   return (
-    <div class={styles['badges']}>
+    <div class={[styles['badges'], searchStyles['around']]}>
       <SearchRow label={readText('generic.search')} onSearch={(text) => setNeedle(text.trim().toLowerCase())} />
       <Loading>
         <VirtualGrid entries={shownBadges()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE} cellGap={CELL_GAP}>

@@ -36,15 +36,12 @@
     }
 
     & > :nth-child(2) {
-      --color-placeholder: #b2b2b2;
-
       box-sizing: border-box;
       inline-size: 10rem;
       min-block-size: max(1.625rem, var(--size-control));
 
       & > input {
         block-size: 100%;
-        padding-block: 0.125rem 0.25rem;
       }
     }
 
