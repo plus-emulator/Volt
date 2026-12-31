@@ -21,6 +21,7 @@
       position: absolute;
       inset-block-start: calc(50% - 0.6563rem);
       inset-inline-end: 0.125rem;
+      line-height: 0;
       image-rendering: pixelated;
       pointer-events: none;
       content: var(--icon-wired-select-arrow);
