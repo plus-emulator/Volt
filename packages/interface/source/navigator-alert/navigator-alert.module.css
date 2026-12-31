@@ -30,6 +30,7 @@
     inline-size: calc(var(--alert-text-width) + 2 * var(--alert-text-start));
     padding: var(--alert-text-top) var(--alert-text-start) 0;
     font: var(--font-card);
+    line-height: 0.625rem;
   }
 
   .text {
@@ -43,14 +44,14 @@
     inset-block-start: 4.1875rem;
     inset-inline-start: calc(var(--alert-text-start) - 0.125rem);
     display: grid;
-    grid-template-columns: 3rem 8.75rem;
+    grid-template-columns: 3rem 8.6875rem;
     align-items: start;
     min-block-size: 2.6875rem;
     text-align: start;
   }
 
   .clubText {
-    padding-block-start: 0.25rem;
+    padding-block-start: 0.3125rem;
   }
 
   .answer {
