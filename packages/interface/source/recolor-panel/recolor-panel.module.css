@@ -61,6 +61,11 @@
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-bubble);
     background: var(--color-field-hovered);
+
+    & > canvas {
+      max-inline-size: 6.625rem;
+      max-block-size: 7.625rem;
+    }
   }
 
   .arrow {
