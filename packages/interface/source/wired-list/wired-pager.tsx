@@ -1,6 +1,7 @@
 import { For } from 'solid-js';
 import { countPages } from '../count-pages.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { FIRST_PAGE, PageField } from './page-field.tsx';
 import styles from './wired-pager.module.css';
@@ -31,6 +32,7 @@ const Turner = (props: TurnerProps) => (
 );
 
 export const WiredPager = (props: WiredPagerProps) => {
+  loadPanelArt('wired');
   const text = useWiredTexts();
   const pageNumber = () => props.page?.pageNumber ?? FIRST_PAGE;
   const lastPage = () => Math.max(FIRST_PAGE, props.page ? countPages(props.page) : FIRST_PAGE);
