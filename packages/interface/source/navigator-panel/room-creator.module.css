@@ -60,6 +60,7 @@
 
       & textarea {
         block-size: 3.75rem;
+        padding-block-start: 0.0625rem;
       }
 
       & select {
