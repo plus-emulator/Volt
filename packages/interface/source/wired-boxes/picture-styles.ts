@@ -112,9 +112,9 @@ export const PICTURE_STYLES: Readonly<Record<PictureKind, readonly PictureStyle[
 };
 
 export const STYLE = 6;
-const COLOR = 7;
-const SIZE = 8;
-const SHAPE = 9;
+export const COLOR = 7;
+export const SIZE = 8;
+export const SHAPE = 9;
 
 export const listStyles = (styles: readonly PictureStyle[]): readonly LinkedChoice[] =>
   styles.map(({ shapes, title, usualColor, usualSize }, value) => ({

@@ -88,6 +88,7 @@ const ICONS: readonly SkinIcon[] = [
     }),
   ),
   { name: 'pick-variable', bundle: 'habbo-user-defined-room-events-com.hab', sheet: 'icon_variable_reference_png' },
+  { name: 'randomize', sheet: 'wired_variablefx_randomize' },
   { name: 'chooser-down', sheet: ARROW_SHEET, region: [54, 6, 10, 5], tint: CHOOSER_TINT },
   { name: 'chooser-branch', sheet: ARROW_SHEET, region: [48, 0, 5, 10], tint: CHOOSER_TINT },
   { name: 'chooser-clear', sheet: `${OWN}_var_picker_cancel_search` },

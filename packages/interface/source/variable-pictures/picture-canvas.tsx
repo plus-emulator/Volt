@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, Show, untrack } from 'solid-js'
 import { type MovingAmount, moveAmount } from './ease-amount.ts';
 import type { PictureArt } from './layers.ts';
 import { loadArt } from './load-art.ts';
-import { paintPicture, type PictureCanvases } from './paint-picture.ts';
+import { type PaintedSize, paintPicture, type PictureCanvases } from './paint-picture.ts';
 import type { FillArea } from './picture-content.ts';
 import { findPictureKind, hasWholeArt, listPictureArt } from './picture-kinds.ts';
 import { readFilledPart } from './picture-range.ts';
@@ -12,6 +12,7 @@ import styles from './variable-pictures.module.css';
 interface PictureCanvasProps {
   readonly shown: ShownPicture;
   readonly locateArt: (name: string) => string;
+  readonly onPaint?: (size: PaintedSize) => void;
 }
 
 const hasSameLook = (previous: ShownPicture, next: ShownPicture): boolean =>
@@ -56,6 +57,7 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
         moving = state;
         drawnAt = now;
         setStripedArea(paintPicture(canvases, { art: loaded, shown: drawn, value: state.value }));
+        props.onPaint?.(canvases.picture);
         if (state.value !== target) frame = requestAnimationFrame(draw);
       };
       draw(drawnAt);

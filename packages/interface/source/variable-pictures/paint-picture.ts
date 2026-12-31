@@ -19,6 +19,11 @@ export interface PictureCanvases {
   readonly stripes: HTMLCanvasElement;
 }
 
+export interface PaintedSize {
+  readonly width: number;
+  readonly height: number;
+}
+
 const paintStripes = (canvas: HTMLCanvasElement, art: PictureArt, area: FillArea & { readonly color: string }) => {
   const stripe = art.get(STRIPE);
   if (!stripe) return;

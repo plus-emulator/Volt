@@ -7,15 +7,17 @@ interface WiredSources {
   readonly pluginMessages: PluginMessages;
   readonly wired: Wired;
   readonly loadTexts: WiredControls['loadTexts'];
+  readonly pictureArtUrl: string;
   readonly followLink: (link: string) => void;
 }
 
 export const createWiredControls = (
   commands: HotelSession['panelCommands']['wired'],
-  { followLink, loadTexts, player, pluginMessages, wired }: WiredSources,
+  { followLink, loadTexts, pictureArtUrl, player, pluginMessages, wired }: WiredSources,
 ): WiredControls => ({
   wired,
   loadTexts,
+  pictureArtUrl,
   openMenu: (place) => followLink(`wiredmenu/${place}`),
   save: commands.save,
   refreshVariables: commands.refreshVariables,

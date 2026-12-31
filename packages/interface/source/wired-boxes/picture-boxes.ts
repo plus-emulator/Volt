@@ -16,11 +16,12 @@ import {
   selectOf,
   titled,
 } from '../wired-fields/plain-fields.tsx';
-import { row, section, when } from '../wired-fields/section.tsx';
+import { enabledWhen, row, section, when } from '../wired-fields/section.tsx';
 import { textSelect } from '../wired-fields/text-fields.tsx';
 import { variableOf, variableSelect } from '../wired-fields/variable-fields.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { ICONS } from './picture-icons.ts';
+import { pictureLook } from './picture-look.tsx';
 import {
   listStyles,
   PICTURE_PARTS,
@@ -28,6 +29,8 @@ import {
   type PictureKind,
   type PicturePart,
   type PictureStyle,
+  SHAPE,
+  SIZE,
   STYLE,
 } from './picture-styles.ts';
 import { TARGET_HOLDERS } from './shared-choices.ts';
@@ -37,6 +40,10 @@ const WITH_VARIABLE = 3;
 const WITH_VALUE = 4;
 const LEVEL_WITH_BAR = 0;
 const MOST_SEGMENTS = 100;
+const SEGMENTS = 20;
+const SUB_SHAPE = 21;
+const LEVEL_SHAPE = 20;
+const SEGMENTED_SHAPES = new Set([2, 4, 13]);
 
 const override = (title: FieldText, at: number, slot: number): WiredField =>
   check(at, title, {
@@ -59,7 +66,7 @@ const PLAYER_AUDIENCES: readonly FieldOption[] = [
 const listAudiences: FormOptions<number> = (form) => [
   ...(form.readNumber(0) === PLAYER_HOLDER ? PLAYER_AUDIENCES : []),
   { value: WITH_VARIABLE, title: 'wiredfurni.params.variablefx.visibility.has_variable' },
-  { value: WITH_VALUE, title: ownWords('Users who have a variable with this value') },
+  { value: WITH_VALUE, title: ownWords('Users with this variable value') },
   { value: 2, title: 'wiredfurni.params.variablefx.visibility.everyone' },
 ];
 
@@ -120,6 +127,11 @@ interface PictureParts {
   readonly hasRange?: boolean;
 }
 
+const canHaveSegments = (form: WiredForm): boolean => {
+  const shape = form.readNumber(SHAPE);
+  return SEGMENTED_SHAPES.has(shape === LEVEL_SHAPE ? form.readNumber(SUB_SHAPE) : shape);
+};
+
 const choosePart = (styles: readonly PictureStyle[], { at, findUsual, list, title }: PicturePart): WiredField => {
   const listOffered = (form: WiredForm): readonly FieldOption[] => list(styles[form.readNumber(STYLE)]);
   const read = (form: WiredForm): number => {
@@ -127,18 +139,21 @@ const choosePart = (styles: readonly PictureStyle[], { at, findUsual, list, titl
     const isOffered = listOffered(form).some(({ value }) => value === kept);
     return isOffered ? kept : (findUsual(styles[form.readNumber(STYLE)]) ?? kept);
   };
-  return named(title, selectOf(title, listOffered, { read, write: (form, value) => form.writeNumber(at, value) }));
+  const canChoose = (form: WiredForm): boolean =>
+    listOffered(form).length > 1 && !(at === SIZE && canHaveSegments(form) && form.readNumber(SEGMENTS) > 0);
+  const choice = selectOf(title, listOffered, { read, write: (form, value) => form.writeNumber(at, value) });
+  return named(title, enabledWhen(canChoose, [choice]));
 };
 
 const picture = (kind: PictureKind, { extras, hasRange = false }: PictureParts): WiredDescription => {
   const styles = PICTURE_STYLES[kind];
   return describeWith(
     { width: 1.45, holder: { holderAt: 0, holders: TARGET_HOLDERS } },
-    section('wiredfurni.params.variablefx.visualization.style', [
-      linkedSelect(STYLE, 'wiredfurni.params.variablefx.visualization.style', listStyles(styles)),
-      ...PICTURE_PARTS.map((part) => choosePart(styles, part)),
-      ...extras,
-    ]),
+    pictureLook({
+      kind,
+      style: linkedSelect(STYLE, 'wiredfurni.params.variablefx.visualization.style', listStyles(styles)),
+      fields: [...PICTURE_PARTS.map((part) => choosePart(styles, part)), ...extras],
+    }),
     ...(hasRange ? [valueRange] : []),
     visibility,
     section('wiredfurni.params.variablefx.visibility.audience', audience, 'folded'),
@@ -156,12 +171,14 @@ const picture = (kind: PictureKind, { extras, hasRange = false }: PictureParts):
 
 const segments = named(
   'wiredfurni.params.variablefx.visualization.segments',
-  select(20, 'wiredfurni.params.variablefx.visualization.segments', [
-    { value: 0, title: 'wiredfurni.params.variablefx.visualization.segments.not_specified' },
-    ...Array.from({ length: MOST_SEGMENTS }, (_unused, position) => ({
-      value: position + 1,
-      title: ownWords(`${position + 1}`),
-    })),
+  enabledWhen(canHaveSegments, [
+    select(SEGMENTS, 'wiredfurni.params.variablefx.visualization.segments', [
+      { value: 0, title: 'wiredfurni.params.variablefx.visualization.segments.not_specified' },
+      ...Array.from({ length: MOST_SEGMENTS }, (_unused, position) => ({
+        value: position + 1,
+        title: ownWords(`${position + 1}`),
+      })),
+    ]),
   ]),
 );
 const measured = { hasRange: true, extras: [segments] };
@@ -178,7 +195,7 @@ export const PICTURE_BOXES: WiredDescriptions = {
           named(
             'wiredfurni.params.variablefx.visualization.sub_renderer',
             select(
-              21,
+              SUB_SHAPE,
               'wiredfurni.params.variablefx.visualization.sub_renderer',
               titled([2, 3, 4], (value) => `wiredfurni.params.variablefx.renderer.${value}`),
             ),

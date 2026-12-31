@@ -1,0 +1,66 @@
+@layer components {
+  .style {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .look,
+  .settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3125rem;
+    border: 0.25rem solid;
+    border-image: var(--art-field);
+  }
+
+  .look {
+    padding: 0.0625rem;
+  }
+
+  .settings {
+    padding: 0.0625rem 0.125rem;
+  }
+
+  .preview {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    position: relative;
+    box-sizing: border-box;
+    block-size: 7rem;
+    padding: 0.375rem;
+    color: var(--color-soft);
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    image-rendering: pixelated;
+    pointer-events: none;
+
+    --art-pixel: 0.0625rem;
+  }
+
+  .randomize {
+    display: grid;
+    grid-column: 2;
+    place-items: center;
+    justify-self: end;
+    box-sizing: border-box;
+    inline-size: max(1.5625rem, var(--size-touch));
+    block-size: max(1.5rem, var(--size-touch));
+    border: 0.0625rem solid;
+    border-image: var(--art-button);
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-button-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-button-pressed);
+    }
+  }
+}
