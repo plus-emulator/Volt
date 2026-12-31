@@ -92,8 +92,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | private message | A text only one friend can read                    | whisper, console   |
 | conversation    | The private messages shared with one friend        | chat, dialog       |
 | advice          | A boxed text in a conversation, not from a friend  | notice, warning    |
-| group invitation| A question to a player to join a group             | invitation         |
-| invitation      | A text that asks friends to come to a room         | friend request     |
+| invitation      | A question to come to a room or to join a group    | friend request     |
 | habbicon        | A picture for a conversation or above an avatar    | emoji, sticker     |
 | habbicon set    | Habbicons that give a reward once a player has all | collection         |
 | Habbo page      | A page of text that the hotel serves for a link    | info page          |
