@@ -57,11 +57,12 @@ const HabbiconHub = (props: HabbiconHubProps) => {
       <div class={styles['body']}>
         <Show
           when={tab()}
+          keyed
           fallback={
             <HabbiconAlbum book={props.book} choice={choice} controls={props.controls} onOrder={props.onOrder} />
           }
         >
-          {(shown) => <HabbiconTray shown={shown()} book={props.book} choice={choice} />}
+          {(shown) => <HabbiconTray shown={shown} book={props.book} choice={choice} />}
         </Show>
       </div>
       <Show when={choice.chosen()} keyed>

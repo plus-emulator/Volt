@@ -1,9 +1,9 @@
-import { createMemo, For } from 'solid-js';
-import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import { createMemo } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
 import { groupFavourites, groupOwned, type HabbiconBook } from './create-habbicon-book.ts';
-import { type HabbiconChoice, HabbiconGrid } from './habbicon-grid.tsx';
+import type { HabbiconChoice } from './habbicon-grid.tsx';
 import styles from './habbicon-tray.module.css';
+import { TrayRows } from './tray-rows.tsx';
 
 export type TrayName = 'owned' | 'favourites';
 
@@ -39,16 +39,7 @@ export const HabbiconTray = (props: HabbiconTrayProps) => {
     <article class={styles['tray']}>
       <h3>{readText(keys().title)}</h3>
       <p>{count() > 0 ? readText(keys().summary, { count: count() }) : readText(keys().empty)}</p>
-      <div class={[styles['groups'], scrollStyles['thin']]}>
-        <For each={groups()} keyed={({ id }) => id}>
-          {(group) => (
-            <section class={styles['group']}>
-              <b>{group().title}</b>
-              <HabbiconGrid habbicons={group().habbicons} choice={props.choice} />
-            </section>
-          )}
-        </For>
-      </div>
+      <TrayRows shownGroups={groups()} choice={props.choice} />
     </article>
   );
 };

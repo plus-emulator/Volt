@@ -7,7 +7,7 @@ import styles from './virtual-list.module.css';
 export interface VirtualListProps {
   readonly count: number;
   readonly firstPosition: number;
-  readonly likelyRowHeight: number;
+  readonly likelyRowHeight: number | ((position: number) => number);
   readonly isLastRowOwn: boolean;
   readonly keyOf?: (position: number) => unknown;
   readonly children: (position: number) => SolidElement;
@@ -18,10 +18,11 @@ const stackRows = (
   rowHeights: ReadonlyMap<unknown, number>,
   keyOf: (position: number) => unknown,
 ): readonly number[] => {
+  const findLikelyHeight = typeof likelyRowHeight === 'function' ? likelyRowHeight : () => likelyRowHeight;
   let bottom = 0;
   return Array.from({ length: count + 1 }, (_top, position) => {
     const top = bottom;
-    bottom += rowHeights.get(keyOf(position)) ?? likelyRowHeight;
+    bottom += rowHeights.get(keyOf(position)) ?? findLikelyHeight(position);
     return top;
   });
 };
