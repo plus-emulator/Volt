@@ -23,13 +23,18 @@
     inline-size: 24.125rem;
     min-block-size: 11.25rem;
     max-inline-size: 100%;
-    padding: 0.625rem 0.875rem 0.6875rem 1.25rem;
+    padding: 0.625rem 0.75rem 0.6875rem 1.25rem;
 
     & > span:last-child {
       grid-column: 2;
-      justify-self: end;
-      min-inline-size: 9.0625rem;
+      justify-self: start;
+      min-inline-size: 8.125rem;
       min-block-size: max(1.75rem, var(--size-control));
+      margin-inline-start: 6.3125rem;
+
+      & > button {
+        padding-inline: 1.6875rem;
+      }
     }
 
     &[data-styling] {
@@ -59,7 +64,7 @@
 
       & + span:last-child {
         min-inline-size: 4.6875rem;
-        margin-inline-end: 0.5rem;
+        margin-inline-start: 10.1875rem;
       }
     }
   }
@@ -95,7 +100,7 @@
 
   .story[data-club] + span:last-child {
     min-inline-size: 10.25rem;
-    margin-inline-end: 0.125rem;
+    margin-inline-start: 5rem;
   }
 
   .naming {
