@@ -106,8 +106,9 @@
 
     & > p {
       min-block-size: 1.125rem;
+      box-sizing: border-box;
       margin: 0;
-      padding-inline-start: 0.125rem;
+      padding: 0.125rem 0 0 0.125rem;
     }
   }
 
