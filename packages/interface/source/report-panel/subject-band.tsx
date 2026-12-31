@@ -20,7 +20,7 @@ export const SubjectBand = (props: SubjectBandProps) => {
         <Show when={props.figure}>{(figure) => <PlayerFace figure={figure()} />}</Show>
       </span>
       <b class={styles['title']}>{isPerson() ? readText('help.cfh.selected_user.title') : ''}</b>
-      <strong class={styles['name']}>{props.subject.name}</strong>
+      <strong class={styles['name']}>{props.subject.kind === 'forum' ? '' : props.subject.name}</strong>
       <Show when={props.onChange}>
         {(change) => (
           <span class={styles['change']}>

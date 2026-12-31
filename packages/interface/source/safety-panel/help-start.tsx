@@ -27,7 +27,9 @@ export const HelpStart = (props: HelpStartProps) => {
       <strong class={styles['heading']}>{readText('help.main.frame.title')}</strong>
       <div class={styles['welcome']}>
         <ArtIcon name="help-duck" title="" />
-        <p class={styles['text']}>{readText('help.main.frame.description')}</p>
+        <p class={styles['text']}>
+          {readText(isInstructing() ? 'help.main.self.description' : 'help.main.frame.description')}
+        </p>
       </div>
       <div class={styles['choices']}>
         <Show

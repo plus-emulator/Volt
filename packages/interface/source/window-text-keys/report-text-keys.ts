@@ -1,5 +1,4 @@
 export const REPORT_TEXT_KEYS = [
-  'guide.help.request.emergency.submit.button',
   'help.button.cfh',
   'help.cfh.button.send',
   'help.cfh.error.chatmissing',
@@ -11,6 +10,7 @@ export const REPORT_TEXT_KEYS = [
   'help.cfh.selected_user.change',
   'help.cfh.selected_user.title',
   'help.emergency.chat_report.description',
+  'help.emergency.chat_report.submit.button',
   'help.emergency.chat_report.subtitle',
   'help.emergency.main.step.one.description',
   'help.emergency.main.step.one.entry.instruction',
@@ -29,6 +29,7 @@ export const REPORT_TEXT_KEYS = [
   'help.main.frame.description',
   'help.main.frame.title',
   'help.main.my.reports.status',
+  'help.main.self.description',
   'help.main.summary',
   'report.status.button.appeal',
   'report.status.col.appeal_status',

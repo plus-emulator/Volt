@@ -15,14 +15,13 @@ export const createDraftReport = (chatHistory: ChatHistory, subject: Accessor<Re
     setPage('message');
   };
   const finish = (): Report => {
-    const chosen = evidence.listChosen();
     const reported = subject();
-    const roomId = chosen[0]?.roomId;
+    const roomId = evidence.findRoomId();
     return {
       subject: reported.kind === 'player' && roomId !== undefined ? { ...reported, roomId } : reported,
       topicId: topicId(),
       text: text().trim(),
-      evidence: chosen.map((line) => line.text),
+      evidence: evidence.listChosen().map((line) => line.text),
     };
   };
   return { evidence, firstPage, page, setPage, topicId, chooseTopic, text, setText, finish };

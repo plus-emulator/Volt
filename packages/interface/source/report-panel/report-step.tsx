@@ -26,7 +26,7 @@ export const ReportStep = (props: ReportStepProps) => {
           {readText('generic.back')}
         </LargeButton>
         <LargeButton color={isLast() ? 'red' : 'green'} onPress={props.onContinue}>
-          {readText(isLast() ? 'guide.help.request.emergency.submit.button' : 'help.emergency.main.submit.button')}
+          {readText(isLast() ? 'help.emergency.chat_report.submit.button' : 'help.emergency.main.submit.button')}
         </LargeButton>
       </div>
     </div>

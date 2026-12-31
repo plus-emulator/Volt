@@ -15,9 +15,12 @@ export const chooseEvidence = (chatHistory: ChatHistory, subject: Accessor<Repor
     return new Set(speechId === undefined ? [] : [speechId]);
   });
   const listChosen = (): readonly PastSpeech[] => speeches().filter(({ id }) => chosenIds().has(id));
-  const toggle = ({ id, roomId }: PastSpeech): void => {
-    const chosenInRoom = listChosen().filter((speech) => speech.roomId === roomId);
-    setChosenIds(new Set(chosenInRoom.map((speech) => speech.id)).symmetricDifference(new Set([id])));
+  const findRoomId = (): number | undefined => {
+    const lastChosenId = [...chosenIds()].at(-1);
+    return speeches().find(({ id }) => id === lastChosenId)?.roomId;
   };
-  return { speeches, chosenIds, listChosen, toggle };
+  const toggle = ({ id }: PastSpeech): void => {
+    setChosenIds((chosen) => chosen.symmetricDifference(new Set([id])));
+  };
+  return { speeches, chosenIds, findRoomId, listChosen, toggle };
 };
