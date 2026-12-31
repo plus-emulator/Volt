@@ -1,11 +1,14 @@
 import type { ScreenKeyboard } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
+import type { ChatField } from '../chat-field.ts';
 import { isTyping } from '../is-typing.ts';
-import { findScreenKey, SCREEN_KEYS } from './key-names.ts';
+import { CHAT_KEY, findScreenKey, SCREEN_KEYS } from './key-names.ts';
+import { visitChat } from './visit-chat.ts';
 
-const MILLISECONDS_BEFORE_REPEAT = 400;
+const MILLISECONDS_BEFORE_REPEAT = 500;
 const MILLISECONDS_BETWEEN_REPEATS = 100;
 
+const CHAT_LETTER = String.fromCharCode(CHAT_KEY);
 const PRESS_KEY_TAKERS = 'a, button:focus-visible';
 const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
 
@@ -20,43 +23,70 @@ const swallow = (event: Event): void => {
   event.stopImmediatePropagation();
 };
 
-export const holdKeys = (keyboard: () => ScreenKeyboard, onAnswer: (input: string) => void) => {
+interface HeldKeyboard {
+  readonly chat: ChatField;
+  readonly keyboard: () => ScreenKeyboard;
+  readonly onAnswer: (input: string) => void;
+}
+
+const createHeldKeys = (keyboard: () => ScreenKeyboard, onAnswer: (input: string) => void) => {
   const [heldKeys, setHeldKeys] = createSignal<readonly number[]>([]);
-  const controller = new AbortController();
+  let held: readonly number[] = [];
   let timer = 0;
 
-  const repeat = (input: string, delay: number): void => {
+  const send = (key: number): void => {
+    const { input } = SCREEN_KEYS.get(key) ?? {};
+    if (input) onAnswer(input);
+  };
+  const repeatLast = (delay: number): void => {
+    clearTimeout(timer);
+    const last = held.at(-1);
+    if (last === undefined || !keyboard().isRepeating) return;
     timer = window.setTimeout(() => {
-      onAnswer(input);
-      repeat(input, MILLISECONDS_BETWEEN_REPEATS);
+      send(last);
+      repeatLast(MILLISECONDS_BETWEEN_REPEATS);
     }, delay);
   };
-  const release = (): void => {
-    clearTimeout(timer);
-    setHeldKeys([]);
+  const hold = (keys: readonly number[], delay: number): void => {
+    held = keys;
+    setHeldKeys(keys);
+    repeatLast(delay);
   };
   const press = (key: number): void => {
-    const { input } = SCREEN_KEYS.get(key) ?? {};
-    if (!input) return;
-    release();
-    setHeldKeys([key]);
-    onAnswer(input);
-    if (keyboard().isRepeating) repeat(input, MILLISECONDS_BEFORE_REPEAT);
+    if (held.includes(key)) return;
+    hold([...held, key], MILLISECONDS_BEFORE_REPEAT);
+    send(key);
   };
+  const release = (key: number): void => {
+    if (!held.includes(key)) return;
+    const others = held.filter((other) => other !== key);
+    hold(others, MILLISECONDS_BETWEEN_REPEATS);
+  };
+  onCleanup(() => clearTimeout(timer));
+  return { heldKeys, press, release, releaseAll: (): void => hold([], 0) };
+};
+
+export const holdKeys = ({ chat, keyboard, onAnswer }: HeldKeyboard) => {
+  const { heldKeys, press, release, releaseAll } = createHeldKeys(keyboard, onAnswer);
+  const openChat = visitChat(chat);
+  const controller = new AbortController();
+  const { signal } = controller;
+
   const takeKey = (event: KeyboardEvent): void => {
-    const key = isMeantForPage(event) ? undefined : findScreenKey(keyboard(), event);
-    if (key === undefined) return;
-    swallow(event);
-    if (!event.repeat) press(key);
+    if (isMeantForPage(event)) return;
+    const key = findScreenKey(keyboard(), event);
+    if (key !== undefined || event.key.length === 1) swallow(event);
+    if (key !== undefined && !event.repeat) press(key);
+  };
+  const leaveKey = (event: KeyboardEvent): void => {
+    const key = findScreenKey(keyboard(), event);
+    if (key !== undefined) release(key);
+    else if (event.key.toUpperCase() === CHAT_LETTER && !isMeantForPage(event)) openChat();
   };
 
-  window.addEventListener('keydown', takeKey, { capture: true, signal: controller.signal });
-  for (const type of ['keyup', 'pointerup', 'blur']) {
-    window.addEventListener(type, release, { signal: controller.signal });
-  }
-  onCleanup(() => {
-    controller.abort();
-    release();
-  });
-  return { heldKeys, press };
+  window.addEventListener('keydown', takeKey, { capture: true, signal });
+  window.addEventListener('keyup', leaveKey, { signal });
+  window.addEventListener('blur', releaseAll, { signal });
+  onCleanup(() => controller.abort());
+  return { heldKeys, press, release };
 };

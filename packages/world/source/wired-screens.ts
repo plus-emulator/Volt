@@ -107,6 +107,11 @@ export class WiredScreens extends Subscribable {
     this.#changeSetup(problem === NO_PROBLEM ? undefined : { ...this.#setup, problem });
   }
 
+  readonly forgetProblem = (): void => {
+    if (this.#setup?.screen) this.#changeSetup({ ...this.#setup, problem: NO_PROBLEM });
+    else this.closeSetup();
+  };
+
   readonly closeSetup = (): void => this.#changeSetup(undefined);
 
   #requestWarning(): void {

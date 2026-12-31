@@ -1,4 +1,5 @@
 import { lazy } from 'solid-js';
+import type { ChatField } from '../chat-field.ts';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -11,19 +12,26 @@ const ScreenWarning = lazy(() => import('../screen-warning/screen-warning.tsx'),
 const WiredScreens = lazy(() => import('../wired-screens/wired-screens.tsx'), { export: 'WiredScreens' });
 
 export interface OpenScreensProps {
+  readonly chatField: ChatField;
   readonly preferences: PreferenceControls;
   readonly wiredRoom: WiredRoomControls;
 }
 
 export const OpenScreens = (props: OpenScreensProps) => {
   const hasScreens = followSource(props.wiredRoom.snapshot.screens, ({ shown }) => shown.length > 0);
+  const hasCameraBars = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules !== undefined);
   const isWarning = followSource(props.preferences.preferences, (preferences) => preferences.isWarningAboutScreens);
   const isWarningNeeded = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.isWarningNeeded);
   const setup = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.setup);
   return (
     <>
       <LoadedPanel when={hasScreens()}>
-        <WiredScreens snapshot={props.wiredRoom.snapshot.screens} controls={props.wiredRoom.screens} />
+        <WiredScreens
+          chat={props.chatField}
+          snapshot={props.wiredRoom.snapshot.screens}
+          hasCameraBars={hasCameraBars()}
+          controls={props.wiredRoom.screens}
+        />
       </LoadedPanel>
       <LoadedPanel when={isWarning() && isWarningNeeded()}>
         <ScreenWarning onUnderstand={props.wiredRoom.snapshot.screens.understandWarning} />
@@ -33,6 +41,7 @@ export const OpenScreens = (props: OpenScreensProps) => {
           <ScreenSetupPanel
             setup={opened()}
             controls={props.wiredRoom.screens}
+            onForgetProblem={props.wiredRoom.snapshot.screens.forgetProblem}
             onClose={props.wiredRoom.snapshot.screens.closeSetup}
           />
         )}

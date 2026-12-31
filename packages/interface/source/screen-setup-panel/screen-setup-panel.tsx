@@ -1,44 +1,39 @@
 import type { ScreenSetup } from '@volt/world';
 import { createEffect, createMemo, Show } from 'solid-js';
-import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { ScreenControls } from '../wired-room-controls.ts';
-import { useWindowTexts } from '../window-texts.tsx';
-import { describeProblem } from './describe-problem.ts';
+import { WIRED_SCREEN_TEXT_KEYS } from '../window-text-keys/wired-screen-text-keys.ts';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { ScreenSetupForm } from './screen-setup-form.tsx';
-
-const TITLE_KEYS = {
-  notification: 'wired.ui.configuration.title.0',
-  warning: 'wired.ui.configuration.title.1',
-  confirmation: 'wired.ui.configuration.title.2',
-  keyboard: 'wired.ui.configuration.title.3',
-  choices: 'wired.ui.configuration.title.5',
-} as const;
 
 interface ScreenSetupPanelProps {
   readonly setup: ScreenSetup;
   readonly controls: ScreenControls;
+  readonly onForgetProblem: () => void;
   readonly onClose: () => void;
 }
+
+const describeProblem = (readText: TextReader, problem: number): string => {
+  const problemKey = WIRED_SCREEN_TEXT_KEYS.find((key) => key === `wired.ui.error.${problem}`);
+  return problemKey ? readText(problemKey) : 'The hotel refused these settings.';
+};
 
 export const ScreenSetupPanel = (props: ScreenSetupPanelProps) => {
   const readText = useWindowTexts();
   const furnitureId = createMemo(() => props.setup.furnitureId);
-  const title = (): string => {
-    const { screen } = props.setup;
-    return screen ? readText(TITLE_KEYS[screen.content.kind]) : readText('generic.loading');
-  };
   createEffect(furnitureId, (id) => props.controls.requestSetup(id));
   return (
-    <Panel title={title()} onClose={props.onClose}>
-      <PanelBody>
-        <Show when={props.setup.screen} fallback={<p>{readText('generic.loading')}</p>}>
-          {(screen) => <ScreenSetupForm screen={screen()} onSave={props.controls.save} onClose={props.onClose} />}
-        </Show>
-        <Show when={props.setup.problem !== 0}>
-          <p role="alert">{describeProblem(readText, props.setup.problem)}</p>
-        </Show>
-      </PanelBody>
-    </Panel>
+    <>
+      <Show when={props.setup.screen}>
+        {(screen) => <ScreenSetupForm screen={screen()} onSave={props.controls.save} onClose={props.onClose} />}
+      </Show>
+      <Show when={props.setup.problem !== 0}>
+        <PlainAlert
+          title={readText('wiredfurni.error.title')}
+          text={describeProblem(readText, props.setup.problem)}
+          onClose={props.onForgetProblem}
+        />
+      </Show>
+    </>
   );
 };

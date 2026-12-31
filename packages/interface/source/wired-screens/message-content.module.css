@@ -1,0 +1,76 @@
+@layer components {
+  .message {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: 22.125rem;
+    max-inline-size: 100%;
+    line-height: 0.9375rem;
+
+    &[data-kind="confirmation"] {
+      --art-main-button: var(--art-confirmation-button);
+      --art-main-button-hovered: var(--art-confirmation-button-hovered);
+      --art-main-button-pressed: var(--art-confirmation-button-pressed);
+      --color-accepted: #4da7d1;
+    }
+
+    &[data-kind="warning"] {
+      --art-main-button: var(--art-warning-button);
+      --art-main-button-hovered: var(--art-warning-button-hovered);
+      --art-main-button-pressed: var(--art-warning-button-pressed);
+      --color-accepted: #ffcc48;
+      --color-text-on-backdrop: #000;
+    }
+  }
+
+  .title {
+    flex: none;
+    box-sizing: border-box;
+    min-block-size: 1.375rem;
+    margin: 0.5625rem 1rem 0.1875rem;
+    padding: 0.125rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  .body {
+    flex: 1 1 6.875rem;
+    box-sizing: border-box;
+    min-block-size: 3rem;
+    max-block-size: 40vb;
+    margin-inline: 1rem;
+    padding: 0.125rem;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 8;
+  }
+
+  .buttons {
+    --size-button: max(1.625rem, var(--size-control));
+
+    flex: none;
+    display: flex;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-block-start: 0.4375rem;
+    padding: 0.6875rem 1rem 0.75rem;
+    border-block-start: 0.0625rem solid #b6b6af;
+
+    & button {
+      min-inline-size: 10rem;
+      min-block-size: var(--size-button);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    &[data-pair] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      & button {
+        min-inline-size: 0;
+      }
+    }
+  }
+}

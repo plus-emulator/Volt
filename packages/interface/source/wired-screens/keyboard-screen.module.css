@@ -1,0 +1,57 @@
+@layer components {
+  .board {
+    display: grid;
+    background: var(--icon-keyboard-pattern);
+    image-rendering: pixelated;
+  }
+
+  .title {
+    inline-size: 0;
+    min-inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.625rem 0.625rem 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .fade {
+    position: absolute;
+    inset-block-start: 1.375rem;
+    inset-inline-end: 2rem;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 1.1875rem;
+    block-size: 1.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-confirmation-button);
+    background: none;
+    image-rendering: pixelated;
+
+    &:hover {
+      border-image: var(--art-confirmation-button-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-confirmation-button-pressed);
+    }
+
+    @media (pointer: coarse) {
+      inset-inline-end: 3rem;
+
+      &::after {
+        position: absolute;
+        inset: -0.75rem;
+        content: "";
+      }
+    }
+  }
+
+  [data-frame]:has(> .fade) > header > h2 {
+    margin-inline-end: 1.4375rem;
+  }
+
+  :has(> .fade[aria-pressed="true"]) {
+    opacity: 0.3;
+  }
+}

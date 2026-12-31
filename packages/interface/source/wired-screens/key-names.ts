@@ -3,44 +3,38 @@ import type { ScreenKeyboard } from '@volt/world';
 interface NamedKey {
   readonly input: string;
   readonly title: string;
+  readonly art?: string;
 }
 
 const ARROW_KEYS = { left: 37, up: 38, right: 39, down: 40 };
-export const ARROW_PLACES: ReadonlyMap<number, string> = new Map([
-  [ARROW_KEYS.left, '2 / 1'],
-  [ARROW_KEYS.up, '1 / 2'],
-  [ARROW_KEYS.right, '2 / 3'],
-  [ARROW_KEYS.down, '2 / 2'],
-]);
-const ENTER_KEY = 13;
-const SPACE_KEY = 32;
+export const ENTER_KEY = 13;
+export const SPACE_KEY = 32;
+export const CHAT_KEY = 84;
 
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSUVWXYZ'.split('');
-const DIGITS = '0123456789'.split('');
-const nameKey = (character: string): [number, NamedKey] => [
-  character.charCodeAt(0),
-  { input: `key_${character.toLowerCase()}`, title: character },
-];
+const listCodes = (characters: string): readonly number[] =>
+  Array.from(characters, (character) => character.charCodeAt(0));
 
-const DIGIT_KEYS = DIGITS.map((digit) => digit.charCodeAt(0));
-const LETTER_KEYS = LETTERS.map((letter) => letter.charCodeAt(0));
+export const DIGIT_KEYS = listCodes('1234567890');
+export const LETTER_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map(listCodes);
+export const ARROW_CROSS = [ARROW_KEYS.up, ARROW_KEYS.left, ARROW_KEYS.down, ARROW_KEYS.right];
+export const LETTER_CROSS = listCodes('WASD');
 
-export const KEY_GROUPS: readonly (readonly number[])[] = [
-  DIGIT_KEYS,
-  LETTER_KEYS,
-  [...ARROW_PLACES.keys()],
-  [SPACE_KEY, ENTER_KEY],
-];
+const nameKey = (code: number): [number, NamedKey] => {
+  const title = String.fromCharCode(code);
+  return [code, { input: `key_${title.toLowerCase()}`, title }];
+};
 
 export const SCREEN_KEYS: ReadonlyMap<number, NamedKey> = new Map([
-  ...DIGITS.map(nameKey),
-  ...LETTERS.map(nameKey),
+  ...DIGIT_KEYS.map(nameKey),
+  ...LETTER_ROWS.flat()
+    .filter((code) => code !== CHAT_KEY)
+    .map(nameKey),
   [ENTER_KEY, { input: 'key_enter', title: 'Enter' }],
   [SPACE_KEY, { input: 'key_space', title: 'Space' }],
-  [ARROW_KEYS.left, { input: 'key_left', title: '←' }],
-  [ARROW_KEYS.up, { input: 'key_up', title: '↑' }],
-  [ARROW_KEYS.right, { input: 'key_right', title: '→' }],
-  [ARROW_KEYS.down, { input: 'key_down', title: '↓' }],
+  [ARROW_KEYS.left, { input: 'key_left', title: '←', art: 'arrow-left' }],
+  [ARROW_KEYS.up, { input: 'key_up', title: '↑', art: 'arrow-up' }],
+  [ARROW_KEYS.right, { input: 'key_right', title: '→', art: 'arrow-right' }],
+  [ARROW_KEYS.down, { input: 'key_down', title: '↓', art: 'arrow-down' }],
 ]);
 
 const KEYS_BY_NAME: ReadonlyMap<string, number> = new Map([
@@ -58,6 +52,9 @@ const ARROWS_BY_PLACE: ReadonlyMap<string, number> = new Map([
   ['KeyD', ARROW_KEYS.right],
   ['KeyS', ARROW_KEYS.down],
 ]);
+
+export const findMeantKey = (code: number, hasLetterArrows: boolean): number =>
+  (hasLetterArrows ? ARROW_CROSS[LETTER_CROSS.indexOf(code)] : undefined) ?? code;
 
 export const findScreenKey = (
   { hasLetterArrows, keys }: ScreenKeyboard,

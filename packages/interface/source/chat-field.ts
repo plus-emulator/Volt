@@ -36,6 +36,10 @@ export class ChatField {
     this.#element?.focus();
   }
 
+  leave(): void {
+    this.#element?.blur();
+  }
+
   write(text: string): void {
     if (!this.#element) return;
     this.changeText(text);

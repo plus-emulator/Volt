@@ -1,31 +1,98 @@
 @layer components {
   .keys {
+    --key-width: max(2.125rem, var(--size-control));
+    --key-height: max(1.875rem, var(--size-control));
+
+    display: grid;
+    justify-items: center;
+    gap: 0.5625rem;
+    box-sizing: border-box;
+    min-inline-size: 15rem;
+    padding: 0.625rem;
+  }
+
+  .row,
+  .wide,
+  .crosses {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .row,
+  .wide,
+  .cross {
     gap: 0.25rem;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    max-inline-size: calc(6 * var(--key-width) + 1.25rem);
+  }
+
+  .wide {
+    inline-size: 0;
+    min-inline-size: 100%;
+  }
+
+  .crosses {
+    gap: 1rem;
+
+    @media (pointer: coarse) {
+      gap: 0.5rem;
+    }
   }
 
   .cross {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
+    grid-template-columns: repeat(3, var(--key-width));
+
+    & > :first-child {
+      grid-column: 2;
+    }
+
+    & > :nth-child(2) {
+      grid-column-start: 1;
+    }
   }
 
   .key {
-    min-inline-size: max(2.125rem, var(--size-control));
-    min-block-size: max(1.875rem, var(--size-control));
-    padding-inline: 0.5rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--key-width);
+    block-size: var(--key-height);
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-button);
-    border-radius: var(--radius-field);
-    background: var(--color-field);
+    background: none;
     color: var(--color-text-on-field);
+    image-rendering: pixelated;
     touch-action: none;
 
-    &[aria-pressed="true"] {
-      border-image: var(--art-button-pressed);
-      background: var(--color-chosen);
-      font-weight: bold;
+    &:hover {
+      border-image: var(--art-button-hovered);
     }
+
+    &[data-held] {
+      border-image: var(--art-held-key-pressed);
+    }
+
+    &:disabled {
+      border-image: var(--art-button-off);
+      opacity: 0.5;
+    }
+
+    .wide > & {
+      inline-size: calc(2 * var(--key-width));
+
+      &[data-key="32"] {
+        flex: 0 1 10rem;
+      }
+    }
+  }
+
+  .arrow {
+    display: grid;
+    filter: brightness(0);
   }
 }
