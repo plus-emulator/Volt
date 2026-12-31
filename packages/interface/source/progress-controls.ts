@@ -9,6 +9,7 @@ export interface ProgressText {
   readonly text: string;
   readonly hint: string;
   readonly completion: string;
+  readonly searchTag: string;
 }
 
 export type ProgressDescriber = (key: string) => ProgressText;

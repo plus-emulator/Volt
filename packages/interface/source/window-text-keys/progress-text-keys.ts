@@ -53,6 +53,7 @@ export const PROGRESS_TEXT_KEYS = [
   'quests.list.completed',
   'quests.list.no_quests',
   'quests.list.opencatalog',
+  'quests.list.opennavigator',
   'quests.list.reject',
   'quests.list.rewardcaption',
   'quests.tracker.moreinfo',

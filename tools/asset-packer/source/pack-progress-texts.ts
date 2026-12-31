@@ -18,6 +18,7 @@ const packSubjects = (texts: JsonObject, pattern: RegExp): string => {
         findText(subject, ['desc', 'description']),
         findText(subject, ['hint', 'hint.desc', 'info']),
         findText(subject, ['completed']),
+        findText(subject, ['searchtag']),
       ].join('\t'),
     )
     .join('\n');

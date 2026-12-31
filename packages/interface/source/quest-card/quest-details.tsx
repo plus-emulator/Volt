@@ -1,12 +1,13 @@
 import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
-import { Show } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './quest-details.module.css';
 
@@ -28,8 +29,21 @@ const SHOP_ACTIONS: ReadonlySet<string> = new Set([
   'PET_EAT',
 ]);
 
+interface QuestLink {
+  readonly titleKey: WindowTextKey;
+  readonly address: string;
+}
+
+const findQuestLink = ({ actionName, category, name }: Quest, describe: ProgressDescriber): QuestLink | undefined => {
+  if (SHOP_ACTIONS.has(actionName)) return { titleKey: 'quests.list.opencatalog', address: SHOP_LINK };
+  const categoryTag = describe(`quests.${category}`).searchTag;
+  const searchTag = describe(`quests.${category}.${name}`).searchTag || categoryTag;
+  return categoryTag ? { titleKey: 'quests.list.opennavigator', address: `navigator/tag/${searchTag}` } : undefined;
+};
+
 export const QuestDetails = (props: QuestDetailsProps) => {
   const text = useWindowTexts();
+  const link = createMemo(() => findQuestLink(props.quest, props.describe));
   return (
     <Portal>
       <Panel title={text('quests.details.caption')} rules={DETAILS_RULES} onClose={props.onClose}>
@@ -41,12 +55,14 @@ export const QuestDetails = (props: QuestDetailsProps) => {
           details={
             <>
               <p class={styles['hint']}>{props.describe(`quests.${props.quest.category}.${props.quest.name}`).hint}</p>
-              <Show when={SHOP_ACTIONS.has(props.quest.actionName)}>
-                <span class={styles['link']}>
-                  <LinkButton onPress={() => props.links.follow(SHOP_LINK)}>
-                    {text('quests.list.opencatalog')}
-                  </LinkButton>
-                </span>
+              <Show when={link()}>
+                {(shown) => (
+                  <span class={styles['link']}>
+                    <LinkButton onPress={() => props.links.follow(shown().address)}>
+                      {text(shown().titleKey)}
+                    </LinkButton>
+                  </span>
+                )}
               </Show>
             </>
           }

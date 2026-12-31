@@ -4,7 +4,7 @@ import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
-import { findQuestImagePath } from './find-quest-image-path.ts';
+import { findLaterImagePaths, findQuestImagePath } from './find-quest-image-path.ts';
 import { QuestTracker } from './quest-tracker.tsx';
 
 const QuestDetails = lazy(() => import('./quest-details.tsx'), { export: 'QuestDetails' });
@@ -33,6 +33,7 @@ export const QuestCard = (props: QuestCardProps) => {
             quest={quest()}
             describe={describeQuest(quest())}
             pictureUrl={locateImage(findQuestImagePath(quest()))}
+            laterPictureUrls={findLaterImagePaths(quest()).map(locateImage)}
             onDetails={() => setDetailedId((shownId) => (shownId === quest().id ? undefined : quest().id))}
           />
           <LoadedPanel when={detailedId() === quest().id}>
