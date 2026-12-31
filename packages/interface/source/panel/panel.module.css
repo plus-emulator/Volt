@@ -48,6 +48,12 @@
     }
   }
 
+  .ground {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 75%);
+  }
+
   :where(.panel) > :where(:not(.header)) {
     min-block-size: 0;
     overflow-y: auto;

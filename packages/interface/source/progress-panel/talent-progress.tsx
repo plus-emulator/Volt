@@ -17,6 +17,19 @@ interface TalentProgressProps {
 const measureLevel = ({ tasks }: TalentLevel): number =>
   tasks.length === 0 ? 0 : tasks.filter(({ status }) => status === 'finished').length / tasks.length;
 
+const END_WIDTH = 40;
+
+const findPressedLevel = (
+  { clientX, currentTarget, detail }: MouseEvent & { readonly currentTarget: HTMLElement },
+  index: number,
+  levelCount: number,
+): number => {
+  const bar = currentTarget.parentElement?.getBoundingClientRect();
+  if (!bar || detail === 0) return index;
+  if (clientX - bar.left < END_WIDTH) return 0;
+  return bar.right - clientX < END_WIDTH ? levelCount : index;
+};
+
 export const TalentProgress = (props: TalentProgressProps) => {
   const text = useWindowTexts();
   const figure = followSource(props.controls.player, ({ details }) => details?.figure);
@@ -34,7 +47,7 @@ export const TalentProgress = (props: TalentProgressProps) => {
             <button
               type="button"
               data-is-reached={index() / props.levels.length < progress() ? '' : undefined}
-              onClick={() => props.onShowLevel(index())}
+              onClick={(event) => props.onShowLevel(findPressedLevel(event, index(), props.levels.length))}
             >
               {describer()(`talent.track.${props.trackName}.level.${level().level}`).title}
             </button>

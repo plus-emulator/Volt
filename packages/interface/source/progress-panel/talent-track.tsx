@@ -21,6 +21,13 @@ const findOpenIndex = (levels: readonly TalentLevel[]): number =>
     levels.findLastIndex(({ status }) => status === 'open'),
   );
 
+const scrollToLevel = (track: HTMLElement | undefined, index: number): void => {
+  if (!track) return;
+  const shown = track.children[index === 0 ? 0 : index + 1];
+  if (shown) shown.scrollIntoView({ block: 'nearest', inline: 'start' });
+  else track.scrollLeft = track.scrollWidth;
+};
+
 export const TalentTrack = (props: TalentTrackProps) => {
   const [panorama, setPanorama] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [goalCode, setGoalCode] = createSignal<string>();
@@ -28,10 +35,7 @@ export const TalentTrack = (props: TalentTrackProps) => {
     props.levels.flatMap(({ tasks }) => tasks).find(({ badgeCode }) => badgeCode === goalCode()),
   );
   const openIndex = createMemo(() => findOpenIndex(props.levels));
-  const showLevel = (index: number): void => {
-    const shown = panorama()?.children[index === 0 ? 0 : index + 1];
-    shown?.scrollIntoView({ block: 'nearest', inline: 'start' });
-  };
+  const showLevel = (index: number): void => scrollToLevel(panorama(), index);
   createEffect(
     () => [panorama(), props.trackName, openIndex()] as const,
     ([, , index]) => showLevel(index),

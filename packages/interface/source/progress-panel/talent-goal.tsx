@@ -42,6 +42,7 @@ export const TalentGoal = (props: TalentGoalProps) => {
       <Panel
         title={text('talent.track.task.progress.dialog.title')}
         frame="illumina"
+        isModal
         rules={GOAL_RULES}
         onClose={props.onClose}
       >

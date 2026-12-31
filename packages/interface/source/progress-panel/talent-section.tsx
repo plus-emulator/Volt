@@ -26,6 +26,7 @@ export const TalentSection = (props: SectionProps) => {
     <SectionWindow
       title={text(`talent.track.${trackName()}.frame.title`)}
       frame="modal"
+      isModal
       rules={rules}
       onClose={props.onClose}
     >

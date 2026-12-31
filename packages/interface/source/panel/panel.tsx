@@ -5,6 +5,7 @@ import { createSheetGrip } from './create-sheet-grip.ts';
 import frameStyles from './frame.module.css';
 import { followFrame, type Frame } from './frames.ts';
 import { holdFocus } from './hold-focus.ts';
+import { PanelGround } from './panel-ground.tsx';
 import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
@@ -19,6 +20,7 @@ interface PanelProps {
   readonly frame?: Frame | undefined;
   readonly rules?: WindowRules | undefined;
   readonly phoneForm?: 'screen' | 'sheet' | undefined;
+  readonly isModal?: boolean | undefined;
   readonly onHelp?: (() => void) | undefined;
   readonly onClose: () => void;
 }
@@ -36,36 +38,41 @@ export const Panel = (props: PanelProps) => {
   holdFocus(panel, () => props.onClose());
 
   return (
-    <section
-      ref={setPanel}
-      class={[frameStyles['frame'], styles['panel'], props.phoneForm && phoneStyles['form']]}
-      tabindex={-1}
-      aria-label={props.title}
-      data-see-through={props.isSeeThrough ? '' : undefined}
-      data-art={props.art}
-      data-phone={props.phoneForm}
-      data-frame={look()?.shape}
-      data-sized={describeReach(props.rules)}
-      data-drag-area={dragArea()}
-      style={{ ...style(), 'z-index': layer(), ...look()?.style, ...describeArt(props.art) }}
-      {...body}
-      onPointerDown={(event) => {
-        raise();
-        body.onPointerDown(event);
-      }}
-      onFocusIn={raise}
-    >
-      <PanelHeader
-        title={props.title}
-        subtitle={props.subtitle}
-        grip={props.phoneForm === 'sheet' ? sheetGrip : titleGrip()}
-        onHelp={props.onHelp}
-        onClose={props.onClose}
-      />
-      {props.children}
-      <Show when={canResize()}>
-        <span class={styles['corner']} aria-hidden="true" {...corner} />
+    <>
+      <Show when={props.isModal}>
+        <PanelGround layer={layer()} onClose={props.onClose} />
       </Show>
-    </section>
+      <section
+        ref={setPanel}
+        class={[frameStyles['frame'], styles['panel'], props.phoneForm && phoneStyles['form']]}
+        tabindex={-1}
+        aria-label={props.title}
+        data-see-through={props.isSeeThrough ? '' : undefined}
+        data-art={props.art}
+        data-phone={props.phoneForm}
+        data-frame={look()?.shape}
+        data-sized={describeReach(props.rules)}
+        data-drag-area={dragArea()}
+        style={{ ...style(), 'z-index': layer(), ...look()?.style, ...describeArt(props.art) }}
+        {...body}
+        onPointerDown={(event) => {
+          raise();
+          body.onPointerDown(event);
+        }}
+        onFocusIn={raise}
+      >
+        <PanelHeader
+          title={props.title}
+          subtitle={props.subtitle}
+          grip={props.phoneForm === 'sheet' ? sheetGrip : titleGrip()}
+          onHelp={props.onHelp}
+          onClose={props.onClose}
+        />
+        {props.children}
+        <Show when={canResize()}>
+          <span class={styles['corner']} aria-hidden="true" {...corner} />
+        </Show>
+      </section>
+    </>
   );
 };
