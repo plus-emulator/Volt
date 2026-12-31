@@ -55,6 +55,9 @@ export interface WiredChestControls {
   readonly purse: Purse;
   readonly building: BuildingControls;
   readonly links: LinkControls;
+  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly locateImage: (path: string) => string;
+  readonly openProfile: (accountId: number) => void;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadCreditTypeIds: () => Promise<ReadonlySet<number>>;
 }

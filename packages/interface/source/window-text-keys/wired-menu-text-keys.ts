@@ -1,5 +1,4 @@
 export const WIRED_MENU_TEXT_KEYS = [
-  'wiredchests.logs.title',
   'wiredfurni.params.sourcetype.context',
   'wiredfurni.params.sourcetype.furni',
   'wiredfurni.params.sourcetype.global',

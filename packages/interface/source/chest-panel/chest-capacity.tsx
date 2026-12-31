@@ -11,7 +11,7 @@ interface ChestCapacityProps extends ChestPageProps {
 
 export const ChestCapacity = (props: ChestCapacityProps) => {
   const readText = useWindowTexts();
-  const { most, upgradesLeft } = followCapacity(props);
+  const { most } = followCapacity(props);
   const change = (capacity: number): void => {
     const { isLocked, isLockedOnLeaving } = props.settings;
     props.controls.commands.changeSafety(props.chest.furnitureId, { isLocked, isLockedOnLeaving, capacity });
@@ -40,7 +40,7 @@ export const ChestCapacity = (props: ChestCapacityProps) => {
         <button
           type="button"
           aria-label={readText('wiredchests.upgrade.title')}
-          disabled={!props.rights.canManage || upgradesLeft() === 0}
+          disabled={!props.rights.canManage}
           onClick={() => props.onUpgrade()}
         />
       </span>

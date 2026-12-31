@@ -7,23 +7,72 @@
     padding-block-end: 0.0625rem;
   }
 
-  .window {
-    box-sizing: border-box;
-    inline-size: 21.875rem;
-    max-inline-size: 100%;
-    padding: 0.5rem;
-  }
-
-  .fields {
+  .checks {
     display: grid;
-    grid-auto-rows: max-content;
-    align-content: start;
-    gap: 0.5rem;
-    min-block-size: 0;
+    gap: 0.1875rem;
+
+    & > label {
+      min-block-size: max(1.0625rem, var(--size-touch));
+    }
   }
 
-  .text {
+  .group {
+    min-inline-size: 0;
     margin: 0;
-    overflow-wrap: anywhere;
+    padding: 0;
+    border: 0;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+
+    &:disabled label:has(:disabled) {
+      opacity: 1;
+    }
+  }
+
+  .preview {
+    display: grid;
+    gap: 0.3125rem;
+  }
+
+  .note {
+    margin: 0;
+    padding-inline: 0.125rem;
+    color: #666;
+    line-height: 0.875rem;
+  }
+
+  .wired {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+
+    & > button {
+      display: flex;
+      align-items: center;
+      gap: 0.3125rem;
+      padding: 0.3125rem 0.625rem;
+      font-size: inherit;
+    }
+  }
+
+  .amount {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+
+    & > div {
+      inline-size: 3.625rem;
+    }
+  }
+
+  .warning {
+    color: #c42f3d;
+    white-space: pre-line;
+
+    @media not (pointer: coarse) {
+      --size-control: 0;
+    }
   }
 }

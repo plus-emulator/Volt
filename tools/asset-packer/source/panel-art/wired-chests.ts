@@ -13,6 +13,7 @@ export const WIRED_CHEST_ART: PanelArt = {
     { name: 'chest-notices', sheet: 'wired_chests_bell_icon' },
     { name: 'chest-credits', sheet: 'habbo_icons_png', region: [258, 0, 14, 14] },
     { name: 'chest-settings', sheet: 'wired_chests_gear_icon' },
+    { name: 'chest-done', sheet: 'icon_checkmark_small' },
     { name: 'chest-empty', sheet: 'wired_chests_images_classic_furni_chest_empty' },
     ...Object.entries(EXTEND_COLUMNS).map(([state, left]) => ({
       name: `chest-extend${state}`,

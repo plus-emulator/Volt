@@ -1,3 +1,4 @@
+import type { WiredTransaction } from '@volt/world';
 import { createMemo } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -5,7 +6,7 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { ChestLocks } from './chest-locks.tsx';
 import styles from './chests-page.module.css';
-import { listTransactionColumns } from '../transactions-window/read-transaction.ts';
+import { listTransactionColumns } from '../transactions-window/list-transaction-columns.ts';
 import { repeatRequest } from './repeat-request.ts';
 import type { WiredPageProps } from './wired-page-props.ts';
 import parts from './wired-parts.module.css';
@@ -16,11 +17,12 @@ const NEWEST = { pageNumber: 1, pageSize: 10 };
 export const ChestsPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
   const { chests, commands } = props.controls.chests;
-  const page = followSource(chests, ({ content: { transactions } }) =>
-    transactions?.chestId === undefined ? transactions : undefined,
-  );
-  const rows = createMemo(() => page()?.transactions.slice(0, NEWEST.pageSize) ?? []);
-  const columns = listTransactionColumns(text, props.controls.openProfile);
+  const received = followSource(chests, ({ content }) => content.transactions);
+  const rows = createMemo((previous: readonly WiredTransaction[] = []) => {
+    const page = received();
+    return page && page.chestId === undefined && page.pageSize === NEWEST.pageSize ? page.transactions : previous;
+  });
+  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.openProfile });
   repeatRequest(
     () => undefined,
     () => commands.requestTransactions(undefined, NEWEST),

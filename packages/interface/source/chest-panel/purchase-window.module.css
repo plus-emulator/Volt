@@ -1,0 +1,88 @@
+@layer components {
+  .purchase {
+    position: relative;
+    display: grid;
+    grid-template: 9.5rem 1.875rem 1.6875rem / 7.875rem 1fr;
+    align-content: start;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    block-size: 15.875rem;
+    padding: 0.75rem 0.875rem 0.75rem 0.6875rem;
+    font-size: var(--font-size-dense);
+
+    @media (width < 48rem) {
+      block-size: auto;
+    }
+  }
+
+  .picture {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 0.0625rem solid #7c7c7c;
+    border-radius: 0.375rem;
+    background: #f1f1f1;
+    overflow: hidden;
+
+    & > img {
+      position: absolute;
+      inset-block-start: 0.3125rem;
+      inset-inline-end: 0.3125rem;
+    }
+  }
+
+  .facts {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding-block-start: 0.25rem;
+    line-height: 0.8125rem;
+
+    & > h4 {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1rem;
+    }
+
+    & > p {
+      margin: 0;
+      padding-block: 0.125rem;
+    }
+  }
+
+  .price {
+    position: absolute;
+    inset-block-start: 8.75rem;
+    inset-inline-start: 9.0625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .problem {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-inline: 0.25rem;
+    color: #c42f3d;
+    font-weight: bold;
+    line-height: 0.8125rem;
+  }
+
+  .buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    padding-inline-start: 0.1875rem;
+
+    @media not (pointer: coarse) {
+      --size-control: 1.6875rem;
+    }
+
+    & button {
+      inline-size: 6.875rem;
+      min-block-size: var(--size-control);
+    }
+  }
+}

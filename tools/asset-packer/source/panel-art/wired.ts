@@ -12,6 +12,7 @@ const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
 const EVERY_ROW = Number.POSITIVE_INFINITY;
 const SLOT_GRAY: SkinTint = { color: [0xda, 0xda, 0xda], rows: EVERY_ROW };
 const VALUE_BLUE: SkinTint = { color: [0xad, 0xe6, 0xff], rows: EVERY_ROW };
+const FOLD_GRAY: SkinTint = { color: [0x99, 0x99, 0x99], rows: EVERY_ROW };
 const DANGER_RED: SkinTint = { color: [0xe3, 0x39, 0x34], rows: EVERY_ROW };
 
 const BUTTON_STATES = [
@@ -67,6 +68,8 @@ export const WIRED_ART: PanelArt = {
     { name: 'wired-bubble-pointer', sheet: UBUNTU_SHEET, region: [342, 44, 16, 11] },
     { name: 'wired-value-pointer', sheet: UBUNTU_SHEET, region: [10, 230, 13, 9], tint: VALUE_BLUE },
     { name: 'wired-select-arrow', sheet: UBUNTU_SHEET, region: [20, 72, 22, 20] },
+    { name: 'section-open', sheet: 'wired_volter_uparrow', tint: FOLD_GRAY },
+    { name: 'section-folded', sheet: 'wired_volter_downarrow', tint: FOLD_GRAY },
     { name: 'wired-box-lines', sheet: 'wired_box_lines_png' },
   ],
 };

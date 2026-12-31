@@ -5,7 +5,8 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import { FIRST_PAGE, PageField } from './page-field.tsx';
 import styles from './wired-pager.module.css';
 
-type PagerTextKey = 'wiredmenu.logs_overview.bottom_text' | 'wiredmenu.variable_management.bottom_text';
+type PagerTextKey =
+  'wiredchests.logs.bottom_text' | 'wiredmenu.logs_overview.bottom_text' | 'wiredmenu.variable_management.bottom_text';
 
 interface WiredPagerProps {
   readonly textKey: PagerTextKey;

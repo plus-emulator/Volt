@@ -7,7 +7,9 @@ const FaultWindow = lazy(() => import('./fault-window.tsx'), { export: 'FaultWin
 const HoldingsWindow = lazy(() => import('./holdings-window.tsx'), { export: 'HoldingsWindow' });
 const PlayerHoldingsWindow = lazy(() => import('./player-holdings-window.tsx'), { export: 'PlayerHoldingsWindow' });
 const RoomLogWindow = lazy(() => import('./room-log-window.tsx'), { export: 'RoomLogWindow' });
-const RoomTransactions = lazy(() => import('./room-transactions.tsx'), { export: 'RoomTransactions' });
+const TransactionsWindow = lazy(() => import('../transactions-window/transactions-window.tsx'), {
+  export: 'TransactionsWindow',
+});
 
 export interface OpenWiredWindows {
   readonly fault?: WiredFault | undefined;
@@ -51,7 +53,7 @@ export const WiredWindows = (props: WiredWindowsProps) => (
       )}
     </LoadedPanel>
     <LoadedPanel when={props.opened.hasTransactions}>
-      <RoomTransactions controls={props.controls.chests} onClose={() => props.onChange({ hasTransactions: false })} />
+      <TransactionsWindow controls={props.controls.chests} onClose={() => props.onChange({ hasTransactions: false })} />
     </LoadedPanel>
   </>
 );

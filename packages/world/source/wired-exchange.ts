@@ -60,7 +60,8 @@ export interface WiredTransaction {
   readonly origin: number;
   readonly accountId: number;
   readonly playerName: string;
-  readonly happenedAt: number;
+  readonly time: string;
+  readonly chestCount: number;
   readonly takenFurniture: number;
   readonly storedFurniture: number;
   readonly takenCredits: number;

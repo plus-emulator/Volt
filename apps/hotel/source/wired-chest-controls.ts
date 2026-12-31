@@ -3,13 +3,14 @@ import type { ControlSources } from './hotel-controls.ts';
 
 const CREDIT_FURNITURE_PREFIX = 'CF_';
 
-export const createWiredChestControls = ({
-  artSources,
-  session,
-  stage,
-  world,
-}: ControlSources): WiredChestControls => ({
+export const createWiredChestControls = (
+  { artSources, session, stage, world }: ControlSources,
+  { loadTexts, locateImage }: Pick<WiredChestControls, 'loadTexts' | 'locateImage'>,
+): WiredChestControls => ({
   ...world,
+  loadTexts,
+  locateImage,
+  openProfile: session.profile.open,
   chests: world.wiredChests,
   commands: session.panelCommands.wiredChests,
   trading: session.panelCommands.wiredTrade,

@@ -37,7 +37,7 @@ export const createWiredToolControls = (
 ): Pick<HotelControls, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => {
   const { session, settings, stage, world } = sources;
   const loadTexts = keepLoaded(() => loadMessageTexts(`${settings.assetUrl}/packed/wired-texts.txt`));
-  const wiredChests = createWiredChestControls(sources);
+  const wiredChests = createWiredChestControls(sources, { loadTexts, locateImage });
   askBeforeRemovingVariables(sources);
   return {
     wired: createWiredControls(session.panelCommands.wired, {

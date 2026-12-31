@@ -1,0 +1,72 @@
+import type { TransactionPage } from '@volt/world';
+import { createMemo, onSettled } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
+import type { WiredChestControls } from '../wired-chest-controls.ts';
+import { WiredPager } from '../wired-list/wired-pager.tsx';
+import { WiredTable } from '../wired-table/wired-table.tsx';
+import { useWiredTexts } from '../wired-texts.tsx';
+import { listTransactionColumns } from './list-transaction-columns.ts';
+import { TransactionsTop } from './transactions-top.tsx';
+import styles from './transactions-window.module.css';
+
+interface TransactionsWindowProps {
+  readonly controls: WiredChestControls;
+  readonly chestId?: number;
+  readonly onClose: () => void;
+}
+
+const FIRST_PAGE = 1;
+const PAGE_SIZE = 25;
+const TRANSACTIONS_RULES: WindowRules = {
+  size: [880, 391],
+  place: 'center',
+  margins: [33, 1, 1],
+  resize: { height: [391, 700] },
+};
+
+export const TransactionsWindow = (props: TransactionsWindowProps) => {
+  const text = useWiredTexts();
+  const { chests, commands, openProfile, room } = props.controls;
+  const received = followSource(chests, ({ content }) => content.transactions);
+  const page = createMemo((previous: TransactionPage | undefined) => {
+    const newest = received();
+    return newest?.chestId === props.chestId && newest?.pageSize === PAGE_SIZE ? newest : previous;
+  });
+  const request = (pageNumber: number): void =>
+    commands.requestTransactions(props.chestId, { pageNumber, pageSize: PAGE_SIZE });
+  const columns = listTransactionColumns({ text, place: 'window', openProfile });
+  onSettled(() => request(FIRST_PAGE));
+  return (
+    <Panel title={text('wiredchests.logs.title')} rules={TRANSACTIONS_RULES} onClose={props.onClose}>
+      <div class={styles['window']}>
+        <TransactionsTop
+          chestId={props.chestId}
+          roomId={room.visit.roomId}
+          onRefresh={() => request(page()?.pageNumber ?? FIRST_PAGE)}
+        />
+        <div class={styles['list']}>
+          <WiredTable
+            label={text('wiredchests.logs.title')}
+            columns={[
+              columns.type,
+              columns.timestamp,
+              columns.username,
+              columns.withdraws,
+              columns.deposits,
+              columns.chests,
+            ]}
+            rows={page()?.transactions ?? []}
+          />
+        </div>
+        <WiredPager
+          textKey="wiredchests.logs.bottom_text"
+          countName="transaction_count"
+          page={page()}
+          onTurn={request}
+        />
+      </div>
+    </Panel>
+  );
+};
