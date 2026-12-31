@@ -28,8 +28,8 @@ export const PetGauges = (props: { readonly condition: PetCondition }) => {
         </For>
       </div>
       <p class={styles['scratches']}>
-        <ArtIcon name="scratch" title="" />
         {readText('infostand.text.petrespect', { count: props.condition.scratches })}
+        <ArtIcon name="scratch" title="" />
       </p>
     </>
   );

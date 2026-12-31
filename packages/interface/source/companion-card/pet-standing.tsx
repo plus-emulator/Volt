@@ -17,9 +17,7 @@ export const PetStanding = (props: PetStandingProps) => {
   return (
     <Show when={!props.condition.plant}>
       <div class={styles['standing']}>
-        <b class={styles['level']}>
-          {readText('pet.level', { level: props.condition.level, maxlevel: props.condition.highestLevel })}
-        </b>
+        <span>{readText('pet.level', { level: props.condition.level, maxlevel: props.condition.highestLevel })}</span>
         <Show when={findPetSpecies(props.pet) === 'horse'}>
           <span class={styles['skill']}>{readText('infostand.pet.text.skill.15')}</span>
           <ArtIcon

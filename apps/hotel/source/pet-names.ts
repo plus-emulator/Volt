@@ -1,7 +1,7 @@
 import type { PetNames } from '@volt/interface';
 
 const SECTION_SEPARATOR = '\f';
-const INDIVIDUAL_TYPES = new Set([15, 16]);
+const HORSE_TYPE = 15;
 
 export const readPetNames = (text: string): PetNames => {
   const [petSection = '', trickSection = ''] = text.split(SECTION_SEPARATOR);
@@ -15,7 +15,7 @@ export const readPetNames = (text: string): PetNames => {
     nameBreed,
     nameFigure: (figure) => {
       const [typeId = 0, paletteNumber = 0] = figure.split(' ').map(Number);
-      return INDIVIDUAL_TYPES.has(typeId) ? nameType(typeId) : nameBreed(typeId, paletteNumber);
+      return typeId === HORSE_TYPE ? nameType(typeId) : nameBreed(typeId, paletteNumber);
     },
     nameTrick: (trick) => trickNames[trick] ?? '',
   };

@@ -28,9 +28,7 @@ export const PetFacts = (props: PetFactsProps) => {
   createEffect(() => props.pet.accountId, commands.requestCondition);
   return (
     <div class={styles['facts']}>
-      <Show when={!condition()?.plant}>
-        <p class={styles['breed']}>{props.breed}</p>
-      </Show>
+      <p class={styles['breed']}>{props.breed}</p>
       <div class={styles['looks']}>
         <PetFigure pet={props.pet} />
         <Show when={condition()}>{(shown) => <PetStanding pet={props.pet} condition={shown()} />}</Show>
