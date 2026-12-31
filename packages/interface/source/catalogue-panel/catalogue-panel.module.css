@@ -4,10 +4,10 @@
     --color-child-page: #52819a;
     --color-fold-arrow: #999;
     --color-notes-panel: #8899a2;
-    --color-offer-count: #f30;
     --color-price-credits: #e4c57d;
     --color-price-duckets: #abc6d7;
     --color-price-points: #89d3c8;
+    --color-price-mixed: #bab8b4;
 
     display: flex;
     flex-direction: column;

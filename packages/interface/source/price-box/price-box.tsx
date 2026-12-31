@@ -9,8 +9,8 @@ interface PriceBoxProps {
 
 const DUCKETS = 0;
 
-const findCurrency = ({ credits, pointsType }: Price): string => {
-  if (credits > 0) return 'credits';
+const findCurrency = ({ credits, points, pointsType }: Price): string => {
+  if (credits > 0) return points > 0 ? 'mixed' : 'credits';
   return pointsType === DUCKETS ? 'duckets' : 'points';
 };
 

@@ -1,4 +1,4 @@
-import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard, readChosenColor } from '@volt/world';
+import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
 import { composeChestContents } from './chest-contents.ts';
@@ -12,7 +12,7 @@ import {
   LAYER_LETTERS,
   type Layer,
 } from './furniture-art.ts';
-import { findGroupTint } from './group-tint.ts';
+import { findOwnTint } from './own-tint.ts';
 import {
   BACKGROUND_VISUALIZATION,
   BOARD_VISUALIZATION,
@@ -30,7 +30,6 @@ const WHITE = 0xffffff;
 const RIBBON_LAYER = 2;
 const RIBBONS_PER_BOX = 1000;
 const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
-const RECOLORABLE_LAYER = 'recolorable';
 const WIRED_EMBLEM_LAYER = 'wired_emblem';
 
 export type PositionedFurniture = FloorFurniture;
@@ -109,9 +108,7 @@ const findBillboardDepth = ({ art, furniture }: FurniturePose, { tag }: Layer): 
 };
 
 const findTint = ({ art, colorNumber, furniture }: FurniturePose, { layer, layerIndex }: PosedLayer): number =>
-  layer.tag === RECOLORABLE_LAYER
-    ? readChosenColor(furniture)
-    : (findGroupTint(layer.tag, furniture.groupLook) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE);
+  findOwnTint(layer.tag, furniture) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE;
 
 const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): SpriteOwner | undefined =>
   layer.isClickThrough || art.visualization === BACKGROUND_VISUALIZATION

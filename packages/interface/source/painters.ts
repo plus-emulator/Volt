@@ -1,4 +1,4 @@
-import type { Avatar } from '@volt/world';
+import type { Avatar, OwnedFurniture } from '@volt/world';
 import { createContext } from 'solid-js';
 
 export interface Portrait {
@@ -19,12 +19,15 @@ interface BreedColors {
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
+export type TintedFurniture = Pick<OwnedFurniture, 'groupLook' | 'kind' | 'state' | 'typeId'>;
+
 export type BotView = 'head' | 'whole' | 'waving';
 
 export interface Painters {
   readonly loadPortrait: (speaker: Likeness) => Promise<Portrait | undefined>;
   readonly loadCompanionHead: (companion: Likeness) => Promise<ImageData | undefined>;
   readonly loadBotImage: (figure: string, view: BotView) => Promise<ImageData | undefined>;
+  readonly loadTintedIcon: (furniture: TintedFurniture) => Promise<ImageData | undefined>;
   readonly loadFigureImage: (avatar: Likeness, direction?: number) => Promise<ImageData | undefined>;
   readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
   readonly loadBreedColors: (typeId: number) => Promise<ReadonlyMap<number, BreedColors>>;

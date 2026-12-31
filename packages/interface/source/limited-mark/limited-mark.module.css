@@ -9,9 +9,10 @@
     block-size: 2.25rem;
     margin: auto;
     padding-block-end: 0.125rem;
-    background:
-      var(--icon-limited-label-edge) 0 1.6875rem no-repeat,
-      var(--icon-limited-label-metal) 0.0625rem 1.75rem no-repeat;
+
+    & > :last-child {
+      position: relative;
+    }
 
     &::before,
     &::after {
@@ -28,7 +29,31 @@
     &::after {
       background:
         var(--icon-limited-label-shine),
-        var(--icon-limited-label-studs) 0 1.6875rem no-repeat;
+        var(--icon-limited-label-studs) 0 1.6875rem no-repeat,
+        var(--icon-limited-label-edge) 0 1.6875rem no-repeat;
+    }
+  }
+
+  .metal {
+    position: absolute;
+    inset: 1.75rem 0.0625rem 0.0625rem;
+    background: var(--icon-limited-label-metal) no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-animated] {
+        animation: shine 10.25s linear infinite;
+      }
+    }
+  }
+
+  @keyframes shine {
+    0%,
+    97.56% {
+      background-position-y: 0;
+    }
+
+    100% {
+      background-position-y: -1.8125rem;
     }
   }
 }

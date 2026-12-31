@@ -16,6 +16,8 @@ export const SHOP_ART: PanelArt = {
     { name: 'preview-pose', sheet: 'avatar_editor_tabs_ae_tabs_generic', region: [10, 0, 22, 22] },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
     { name: 'badge-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_badge_included' },
+    { name: 'ninja-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_ninja_effect_included' },
+    { name: 'ninja-stage', sheet: 'catalogue_effects_ninja' },
     { name: 'bundle', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_pic_deal_icon_narrow' },
     { name: 'bundle-stage', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_dyndeal_background' },
     { name: 'offer-swatch', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_clr_27x22_2' },

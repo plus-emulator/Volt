@@ -1,5 +1,13 @@
-import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type GroupLook, type Price } from '@volt/world';
+import {
+  type CatalogueOffer,
+  type CatalogueProduct,
+  findSingleProduct,
+  type GroupLook,
+  hasNinjaEffect,
+  type Price,
+} from '@volt/world';
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
@@ -54,6 +62,24 @@ const OfferStage = (props: OfferPreviewProps) => {
   );
 };
 
+const OfferMarks = (props: Pick<OfferPreviewProps, 'offer' | 'description'>) => (
+  <>
+    <Show when={findLimitedEdition(props.offer)}>{(edition) => <LimitedSupply edition={edition()} />}</Show>
+    <Show when={props.description.badgeUrl}>
+      {(badgeUrl) => (
+        <span class={styles['badge']}>
+          <img src={badgeUrl()} alt="" />
+        </span>
+      )}
+    </Show>
+    <Show when={hasNinjaEffect(props.offer)}>
+      <span class={styles['ninja']}>
+        <ArtIcon name="ninja-stage" title="" />
+      </span>
+    </Show>
+  </>
+);
+
 export const OfferPreview = (props: OfferPreviewProps) => {
   loadPanelArt('shop');
   return (
@@ -83,14 +109,7 @@ export const OfferPreview = (props: OfferPreviewProps) => {
           {(songKey) => <SongFacts songKey={songKey()} music={props.controls.music.music} />}
         </Show>
       </div>
-      <Show when={findLimitedEdition(props.offer)}>{(edition) => <LimitedSupply edition={edition()} />}</Show>
-      <Show when={props.description.badgeUrl}>
-        {(badgeUrl) => (
-          <span class={styles['badge']}>
-            <img src={badgeUrl()} alt="" />
-          </span>
-        )}
-      </Show>
+      <OfferMarks offer={props.offer} description={props.description} />
       <Show when={props.songKey}>
         {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
       </Show>

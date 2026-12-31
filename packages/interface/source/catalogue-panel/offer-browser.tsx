@@ -1,4 +1,4 @@
-import { type CatalogueOffer, type CataloguePage, findSingleProduct, isBundle } from '@volt/world';
+import { type CatalogueOffer, type CataloguePage, findSingleProduct, type GroupLook, isBundle } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescriber, WarehouseControls } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -43,7 +43,8 @@ const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueCont
   </div>
 );
 
-interface OfferGridProps extends Pick<OfferBrowserProps, 'controls'> {
+interface OfferGridProps extends Pick<OfferBrowserProps, 'controls' | 'page'> {
+  readonly groupLook: GroupLook | undefined;
   readonly shapes: ReturnType<typeof followShapes>;
   readonly offer: CatalogueOffer | undefined;
   readonly describe: OfferDescriber;
@@ -55,39 +56,47 @@ const carryFrom = ({ isChoosing, room, take, warehouse }: WarehouseControls, off
   if (!isChoosing() && !isFull(warehouse) && !findRoomRefusal(room)) take(offer, true);
 };
 
-const OfferGrid = (props: OfferGridProps) => (
-  <div class={styles['offers']} data-bare={props.controls.warehouse ? '' : undefined}>
-    <Well>
-      <VirtualGrid
-        entries={props.shapes.cells()}
-        cellWidth={props.controls.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
-        cellHeight={props.controls.warehouse ? BARE_CELL_SIZE : CELL_HEIGHT}
-        cellGap={props.controls.warehouse ? 0 : CELL_GAP}
-      >
-        {(entry) => {
-          const offer = () => props.shapes.showChosen(entry());
-          return (
-            <OfferCell
-              offer={offer()}
-              description={props.describe(offer())}
-              isSelected={offer() === props.offer}
-              locateImage={props.controls.locateImage}
-              hasPrice={!props.controls.warehouse}
-              onSelect={() => props.onChoose(offer())}
-              onPull={
-                props.controls.warehouse &&
-                (() => {
-                  props.onChoose(offer());
-                  if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
-                })
-              }
-            />
-          );
-        }}
-      </VirtualGrid>
-    </Well>
-  </div>
-);
+const numberBundles = ({ offers }: CataloguePage): ReadonlyMap<number, number> =>
+  new Map(offers.filter(isBundle).map(({ id }, position) => [id, position + 1]));
+
+const OfferGrid = (props: OfferGridProps) => {
+  const bundleNumbers = createMemo(() => numberBundles(props.page));
+  return (
+    <div class={styles['offers']} data-bare={props.controls.warehouse ? '' : undefined}>
+      <Well>
+        <VirtualGrid
+          entries={props.shapes.cells()}
+          cellWidth={props.controls.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
+          cellHeight={props.controls.warehouse ? BARE_CELL_SIZE : CELL_HEIGHT}
+          cellGap={props.controls.warehouse ? 0 : CELL_GAP}
+        >
+          {(entry) => {
+            const offer = () => props.shapes.showChosen(entry());
+            return (
+              <OfferCell
+                offer={offer()}
+                description={props.describe(offer())}
+                bundleNumber={bundleNumbers().get(offer().id)}
+                groupLook={props.groupLook}
+                isSelected={offer() === props.offer}
+                locateImage={props.controls.locateImage}
+                hasPrice={!props.controls.warehouse}
+                onSelect={() => props.onChoose(offer())}
+                onPull={
+                  props.controls.warehouse &&
+                  (() => {
+                    props.onChoose(offer());
+                    if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
+                  })
+                }
+              />
+            );
+          }}
+        </VirtualGrid>
+      </Well>
+    </div>
+  );
+};
 
 interface StagedOfferProps extends OfferBrowserProps {
   readonly offer: CatalogueOffer | undefined;
@@ -129,6 +138,8 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
     <div class={styles['browser']} data-layout={props.page.layout} data-grouped={shapes.isGrouped() ? '' : undefined}>
       <StagedOffer {...props} offer={stagedOffer()} describe={describer()} />
       <OfferGrid
+        page={props.page}
+        groupLook={props.groupChoice?.group()}
         shapes={shapes}
         offer={offer()}
         describe={describer()}

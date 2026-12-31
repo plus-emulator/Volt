@@ -48,6 +48,11 @@
     background: var(--icon-badge-stage) no-repeat;
   }
 
+  .ninja {
+    position: absolute;
+    inset: 2.75rem 0.375rem auto auto;
+  }
+
   .picture {
     place-self: center;
   }

@@ -40,6 +40,8 @@
   }
 
   .offers {
+    --count-end: 0.625rem;
+    --count-top: 1.4375rem;
     --grid-align: start;
 
     flex: 1;

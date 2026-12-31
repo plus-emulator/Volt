@@ -67,6 +67,7 @@ const createHotelFileControls = (
     loadPortrait: art.loadPortrait,
     loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
     loadBotImage: async (figure, view) => (await import('./bot-image.ts')).loadBotImage(art, figure, view),
+    loadTintedIcon: async (furniture) => (await import('./tinted-icon.ts')).loadTintedIcon(art, furniture),
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),

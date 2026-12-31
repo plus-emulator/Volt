@@ -1,5 +1,5 @@
 import type { StoredFurniture } from '@volt/protocol';
-import type { OwnedFurniture } from '@volt/world';
+import { findColorVariant, type OwnedFurniture } from '@volt/world';
 import { readGroupLook } from './read-group-look.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
 
@@ -17,7 +17,7 @@ export const readTradedFurniture = ({
   kind,
   typeId,
   category,
-  state: state.value,
+  state: findColorVariant(state.properties) ?? state.value,
   limitedEdition: state.limitedEdition,
   wrapping: 0,
   groupLook: readGroupLook(state),

@@ -19,5 +19,9 @@
     &[data-currency="points"] {
       background: var(--color-price-points);
     }
+
+    &[data-currency="mixed"] {
+      background: var(--color-price-mixed);
+    }
   }
 }

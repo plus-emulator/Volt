@@ -33,7 +33,7 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistory
       <span class={styles['picture']}>
         <img src={props.description.iconUrl} alt="" />
         <Show when={props.offer.furniture.editionNumber > 0}>
-          <LimitedMark serialNumber={props.offer.furniture.editionNumber} />
+          <LimitedMark isAnimated serialNumber={props.offer.furniture.editionNumber} />
         </Show>
       </span>
       <strong class={styles['name']}>{props.description.title}</strong>

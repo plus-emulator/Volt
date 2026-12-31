@@ -1,6 +1,7 @@
 import { type CatalogueOffer, listMainProducts } from '@volt/world';
 import { For } from 'solid-js';
 import type { OfferDescriber } from '../catalogue-controls.ts';
+import { CountLabel } from '../count-label/count-label.tsx';
 import styles from './offer-contents.module.css';
 
 interface OfferContentsProps {
@@ -20,7 +21,7 @@ export const OfferContents = (props: OfferContentsProps) => {
         {({ iconUrl, quantity, title }) => (
           <li class={styles['product']} title={title}>
             <img src={iconUrl} alt={title} />
-            <span class={styles['quantity']}>{quantity > 1 ? `×${quantity}` : ''}</span>
+            <CountLabel count={quantity} />
           </li>
         )}
       </For>

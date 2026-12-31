@@ -16,11 +16,4 @@
     place-items: center;
     overflow: hidden;
   }
-
-  .quantity {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0.125rem;
-    font-weight: bold;
-  }
 }

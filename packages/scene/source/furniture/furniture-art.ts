@@ -6,6 +6,7 @@ import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-as
 
 export const LAYER_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const ROOM_SPRITE_SIZE = 64;
+const ICON_SIZE = 1;
 const FULL_TURN = 360;
 const ROTATION_ANGLE = 45;
 const OPAQUE = 255;
@@ -48,6 +49,7 @@ export interface FurnitureArt {
   readonly colors: ReadonlyMap<number, ReadonlyMap<number, number>>;
   readonly animations: ReadonlyMap<number, Animation>;
   readonly assets: ReadonlyMap<string, SpriteAsset>;
+  readonly iconLayers: readonly Layer[];
 }
 
 const GROUP_VISUALIZATION = 'furniture_guild_customized';
@@ -103,16 +105,24 @@ const readRotations = (logic: unknown): readonly number[] => {
   return Array.isArray(directions) ? directions.map((angle) => readNumber(angle, 0) / ROTATION_ANGLE) : [];
 };
 
+const findVisualization = (description: unknown, wantedSize: number): JsonObject | undefined =>
+  readObjects(readObject(description)['visualizations']).find(({ size }) => size === wantedSize);
+
 export const findRoomVisualization = (description: unknown): JsonObject | undefined =>
-  readObjects(readObject(description)['visualizations']).find(({ size }) => size === ROOM_SPRITE_SIZE);
+  findVisualization(description, ROOM_SPRITE_SIZE);
+
+const readCommonLayers = ({ layerCount, layers }: JsonObject): readonly Layer[] =>
+  readLayers(
+    layers,
+    Array.from({ length: readNumber(layerCount, 0) }, () => PLAIN_LAYER),
+  );
 
 export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt | undefined => {
   const { logic, logicType, name: ownName, visualizationType } = readObject(bundle.description);
   const visualization = findRoomVisualization(bundle.description);
   if (!visualization) return undefined;
-  const { angle, animations, colors, directions, layerCount, layers } = visualization;
-  const plainLayers = Array.from({ length: readNumber(layerCount, 0) }, () => PLAIN_LAYER);
-  const commonLayers = readLayers(layers, plainLayers);
+  const { angle, animations, colors, directions } = visualization;
+  const commonLayers = readCommonLayers(visualization);
   return {
     name: readText(ownName, name),
     sound: readSound(logic),
@@ -130,6 +140,7 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),
     assets: readSpriteAssets(bundle),
+    iconLayers: readCommonLayers(findVisualization(bundle.description, ICON_SIZE) ?? {}),
   };
 };
 

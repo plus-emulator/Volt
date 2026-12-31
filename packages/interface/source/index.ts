@@ -75,7 +75,7 @@ export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts'
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
-export type { BotView, Painters, Portrait, TurnedFigure } from './painters.ts';
+export type { BotView, Painters, Portrait, TintedFurniture, TurnedFigure } from './painters.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export type { License, SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';

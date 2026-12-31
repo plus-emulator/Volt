@@ -1,0 +1,17 @@
+@layer components {
+  .count {
+    --color-count: #f30;
+    --color-count-text: #cc6;
+
+    position: absolute;
+    inset-block-start: var(--count-top, 1.3125rem);
+    inset-inline-end: var(--count-end, 0.0625rem);
+    block-size: 0.8125rem;
+    padding-inline: 0.3125rem 0.0625rem;
+    border-radius: var(--radius-field);
+    background: var(--color-count);
+    color: var(--color-count-text);
+    font: var(--font-card-on-dark);
+    line-height: 0.8125rem;
+  }
+}

@@ -30,20 +30,19 @@
     zoom: 0.5;
   }
 
-  .count {
-    position: absolute;
-    inset-block-start: 1.4375rem;
-    inset-inline-start: 1.625rem;
-    min-inline-size: 1.0625rem;
-    block-size: 0.8125rem;
-    padding-inline: 0.1875rem;
-    box-sizing: border-box;
-    border-radius: var(--radius-field);
-    background: var(--color-offer-count);
-    color: var(--color-text-on-backdrop);
-    font-size: 0.625rem;
-    line-height: 0.8125rem;
-    text-align: center;
+  .bundle {
+    position: relative;
+
+    & > :last-child {
+      --color-bundle-number: #cc6;
+
+      position: absolute;
+      inset: 0.9375rem auto auto 1.0625rem;
+      color: var(--color-bundle-number);
+      font:
+        bold var(--font-size-label) / 0.8125rem volter-soft,
+        var(--font-interface);
+    }
   }
 
   .price {
