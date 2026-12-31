@@ -1,12 +1,13 @@
 import type { SpeechCard as Card, SpeechEnding } from '@volt/world';
-import { createEffect, For, Show } from 'solid-js';
+import { createEffect, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeInView } from '../following-frame/place-frame.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { MarkedText } from '../marked-text/marked-text.tsx';
+import { readMarkedText } from '../marked-text/read-marked-text.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { followSpeechTime } from './follow-speech-time.ts';
-import { readSpeechText } from './read-speech-text.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './speech-card.module.css';
 import { SpeakerSign } from './speaker-sign.tsx';
@@ -24,7 +25,7 @@ const finishSpeech = ({ card, controls }: SpeechCardProps, ending: SpeechEnding)
 
 export const SpeechCard = (props: SpeechCardProps) => {
   const readText = useWindowTexts();
-  const runs = readSpeechText(props.card.text);
+  const runs = readMarkedText(props.card.text);
   const length = runs.reduce((sum, { text }) => sum + text.length, 0);
   const isSpeakerHere = followSource(props.controls.room, (room) => {
     const { id, kind } = props.card.speaker;
@@ -48,14 +49,7 @@ export const SpeechCard = (props: SpeechCardProps) => {
       <article class={[styles['card'], props.card.isOnRight && styles['mirrored']]}>
         <SpeakerSign speaker={props.card.speaker} controls={props.controls} />
         <p class={styles['text']}>
-          <For each={runs}>
-            {({ marks, start, text }) => (
-              <span class={marks.map((mark) => styles[mark])}>
-                {text.slice(0, Math.max(0, typedLength() - start))}
-                <span class={styles['untyped']}>{text.slice(Math.max(0, typedLength() - start))}</span>
-              </span>
-            )}
-          </For>
+          <MarkedText runs={runs} shownLength={typedLength()} />
         </p>
         <Show when={props.card.canContinueAfter !== undefined}>
           <div class={[styles['next'], !canContinue() && styles['untyped']]}>

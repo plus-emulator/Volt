@@ -1,4 +1,4 @@
-export interface SpeechRun {
+export interface MarkedRun {
   readonly text: string;
   readonly start: number;
   readonly marks: readonly string[];
@@ -39,12 +39,12 @@ const splitWholeColor = (written: string): { readonly body: string; readonly mar
   return COLORS.has(color) ? { body: written.slice(prefix.length), marks: [color] } : { body: written, marks: [] };
 };
 
-export const readSpeechText = (written: string): readonly SpeechRun[] => {
+export const readMarkedText = (written: string): readonly MarkedRun[] => {
   const { body, marks } = splitWholeColor(written);
   const parts = body.replaceAll(TABLE_TAG, '\t').split(TAG);
   const closers = findClosers(parts);
   const closing = new Set(closers.values());
-  const runs: SpeechRun[] = [];
+  const runs: MarkedRun[] = [];
   let start = 0;
   for (const [index, text] of parts.entries()) {
     if (closing.has(index)) marks.pop();

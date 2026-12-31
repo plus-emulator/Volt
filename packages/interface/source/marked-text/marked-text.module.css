@@ -1,0 +1,49 @@
+@layer components {
+  .hidden {
+    visibility: hidden;
+  }
+
+  .b {
+    font-weight: bold;
+  }
+
+  .i {
+    font-style: italic;
+  }
+
+  .u {
+    text-decoration: underline;
+  }
+
+  .red {
+    color: #8b1919;
+  }
+
+  .orange {
+    color: #9c3b00;
+  }
+
+  .yellow {
+    color: #6f5b00;
+  }
+
+  .green {
+    color: #008000;
+  }
+
+  .cyan {
+    color: #007f7f;
+  }
+
+  .blue {
+    color: #004c99;
+  }
+
+  .purple {
+    color: #4c004c;
+  }
+
+  .pink {
+    color: #9c145b;
+  }
+}
