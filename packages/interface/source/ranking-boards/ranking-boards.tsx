@@ -3,6 +3,7 @@ import { createEffect, createMemo, createSignal, For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { pinAbove } from '../pin-above.ts';
 import type { RoomControls } from '../room-controls.ts';
+import { WiredTextProvider } from '../wired-texts.tsx';
 import { RankingBoard } from './ranking-board.tsx';
 import styles from './ranking-boards.module.css';
 
@@ -52,10 +53,12 @@ const PlacedRanking = (props: PlacedRankingProps) => {
 export const RankingBoards = (props: RoomControls) => {
   const shown = followSource(props.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
   return (
-    <div class={styles['boards']}>
-      <For each={shown()} keyed={({ id }) => id}>
-        {(ranking) => <PlacedRanking ranking={ranking()} controls={props} />}
-      </For>
-    </div>
+    <WiredTextProvider load={props.wiredRoom.loadTexts}>
+      <div class={styles['boards']}>
+        <For each={shown()} keyed={({ id }) => id}>
+          {(ranking) => <PlacedRanking ranking={ranking()} controls={props} />}
+        </For>
+      </div>
+    </WiredTextProvider>
   );
 };

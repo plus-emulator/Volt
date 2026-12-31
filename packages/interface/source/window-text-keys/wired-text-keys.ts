@@ -5,6 +5,7 @@ import { WIRED_EDITOR_TEXT_KEYS } from './wired-editor-text-keys.ts';
 import { WIRED_LINK_TEXT_KEYS } from './wired-link-text-keys.ts';
 import { WIRED_MENU_TEXT_KEYS } from './wired-menu-text-keys.ts';
 import { WIRED_PICTURE_TEXT_KEYS } from './wired-picture-text-keys.ts';
+import { WIRED_RANKING_TEXT_KEYS } from './wired-ranking-text-keys.ts';
 import { WIRED_REFUSAL_TEXT_KEYS } from './wired-refusal-text-keys.ts';
 import { WIRED_RULE_TEXT_KEYS } from './wired-rule-text-keys.ts';
 import { WIRED_SCENE_TEXT_KEYS } from './wired-scene-text-keys.ts';
@@ -19,6 +20,7 @@ export const WIRED_TEXT_KEYS = [
   ...WIRED_LINK_TEXT_KEYS,
   ...WIRED_MENU_TEXT_KEYS,
   ...WIRED_PICTURE_TEXT_KEYS,
+  ...WIRED_RANKING_TEXT_KEYS,
   ...WIRED_REFUSAL_TEXT_KEYS,
   ...WIRED_RULE_TEXT_KEYS,
   ...WIRED_SCENE_TEXT_KEYS,
