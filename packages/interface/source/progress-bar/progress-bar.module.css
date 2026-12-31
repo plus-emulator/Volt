@@ -26,15 +26,18 @@
     inline-size: calc(100% - 0.25rem);
     block-size: calc(100% - 0.25rem);
     border: 0;
-    background: none;
+    background: linear-gradient(var(--bar-fill), var(--bar-fill)) 0 0 / 0.0625rem 100% no-repeat;
 
     &::-webkit-progress-bar {
+      box-sizing: border-box;
+      padding-inline: 0.0625rem;
       background: none;
     }
 
     &::-webkit-progress-value {
+      box-sizing: content-box;
+      border-inline-end: 0.0625rem solid var(--bar-shine);
       background:
-        linear-gradient(var(--bar-shine), var(--bar-shine)) right / 0.0625rem 100% no-repeat,
         linear-gradient(var(--bar-shine), var(--bar-shine)) 0 0.125rem / 100% 0.375rem no-repeat,
         var(--bar-fill);
       transition: inline-size 0.3s ease-out;
@@ -55,5 +58,6 @@
     font-weight: bold;
     line-height: 1.0625rem;
     white-space: nowrap;
+    translate: 0.1875rem;
   }
 }
