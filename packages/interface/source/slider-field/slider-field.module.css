@@ -12,18 +12,7 @@
     }
   }
 
-  .heading {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-
-    & input {
-      inline-size: 5rem;
-    }
-  }
-
   .title {
-    flex: none;
     max-inline-size: 70%;
     font-weight: bold;
   }

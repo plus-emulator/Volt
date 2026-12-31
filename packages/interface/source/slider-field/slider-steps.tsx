@@ -8,24 +8,17 @@ interface SliderStepsProps {
   readonly value: number;
   readonly least: number;
   readonly most: number;
-  readonly exactMost?: number | undefined;
-  readonly step?: number | undefined;
   readonly look?: 'dimmer' | undefined;
   readonly onChange: (value: number) => void;
-  readonly onSettle?: ((value: number) => void) | undefined;
 }
 
 export const SliderSteps = (props: SliderStepsProps) => {
-  const step = () => props.step ?? 1;
-  const move = (distance: number): void => {
-    const value = Math.min(props.exactMost ?? props.most, Math.max(props.least, props.value + distance));
-    props.onChange(value);
-    props.onSettle?.(value);
-  };
+  const move = (distance: number): void =>
+    props.onChange(Math.min(props.most, Math.max(props.least, props.value + distance)));
   return (
     <div class={styles['steps']}>
       <Show when={props.look !== 'dimmer'}>
-        <PushButton label={`Lower ${props.title}`} onPress={() => move(-step())}>
+        <PushButton label={`Lower ${props.title}`} onPress={() => move(-1)}>
           <ArtIcon name="arrow-left" title="←" />
         </PushButton>
       </Show>
@@ -35,13 +28,11 @@ export const SliderSteps = (props: SliderStepsProps) => {
         aria-label={props.title}
         min={props.least}
         max={props.most}
-        step={step()}
         value={props.value}
         onInput={(event) => props.onChange(event.currentTarget.valueAsNumber)}
-        onChange={(event) => props.onSettle?.(event.currentTarget.valueAsNumber)}
       />
       <Show when={props.look !== 'dimmer'}>
-        <PushButton label={`Raise ${props.title}`} onPress={() => move(step())}>
+        <PushButton label={`Raise ${props.title}`} onPress={() => move(1)}>
           <ArtIcon name="arrow-right" title="→" />
         </PushButton>
       </Show>
