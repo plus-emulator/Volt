@@ -45,7 +45,7 @@
     box-sizing: border-box;
     inline-size: calc(var(--column-share) * 100%);
     padding-block: 0;
-    padding-inline: 0.375rem;
+    padding-inline: 0.125rem;
     text-align: center;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -53,6 +53,7 @@
     overflow: clip visible;
 
     &[data-alignment="start"] {
+      padding-inline: 0.375rem;
       text-align: start;
     }
   }

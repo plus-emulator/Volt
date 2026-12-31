@@ -37,7 +37,7 @@
     inline-size: 36.25rem;
     min-block-size: 2.375rem;
     margin: 0;
-    padding: 0.1875rem 0.125rem;
+    padding: 0.25rem 0.125rem 0.125rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-wired-note);
     background: var(--color-field-hovered) padding-box;
@@ -115,7 +115,6 @@
     grid-column: 1 / -1;
     align-items: baseline;
     gap: 0.25rem;
-    margin-block-start: -0.125rem;
   }
 
   .list {
@@ -150,6 +149,7 @@
   }
 
   .refresh button {
+    margin-block-start: 0.125rem;
     margin-inline-start: 0.125rem;
     inline-size: 3.875rem;
     block-size: max(1.875rem, var(--size-control));
