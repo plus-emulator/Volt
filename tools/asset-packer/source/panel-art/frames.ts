@@ -24,6 +24,7 @@ const CLASSIC_FRAMES: readonly ClassicFrame[] = [
   { name: 'yellow', color: [0xfa, 0xc2, 0x00], closeRows: WHITE_CLOSE },
   { name: 'music-blue', color: [0x41, 0x8c, 0xaf], closeRows: CLEAR_CLOSE },
   { name: 'black', color: [0x4c, 0x4c, 0x4c], closeRows: BLACK_CLOSE },
+  { name: 'charcoal', color: [0x3d, 0x3d, 0x3d], closeRows: CLEAR_CLOSE },
 ];
 
 const DEFAULT_COLORS: Readonly<Record<string, Color>> = {

@@ -6,6 +6,7 @@ const FRAME_SHAPES = {
   yellow: 'classic',
   'music-blue': 'classic',
   black: 'classic',
+  charcoal: 'classic',
   light: 'default',
   gray: 'default',
   teal: 'default',

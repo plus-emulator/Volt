@@ -17,7 +17,7 @@ export const GenderQuestion = (props: GenderQuestionProps) => {
   return (
     <Panel
       title={readText('widget.furni.clothingchange.gender.title')}
-      frame="black"
+      frame="charcoal"
       rules={QUESTION_RULES}
       onClose={props.onClose}
     >
