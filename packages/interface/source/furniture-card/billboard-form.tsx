@@ -1,13 +1,11 @@
 import type { Billboard } from '@volt/world';
-import { createSignal, For } from 'solid-js';
+import { For } from 'solid-js';
 import { NumberField } from '../number-field/number-field.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { useWindowTexts } from '../window-texts.tsx';
 
 interface BillboardFormProps {
   readonly billboard: Billboard;
-  readonly onSave: (billboard: Billboard) => void;
+  readonly onChange: (change: Partial<Billboard>) => void;
 }
 
 const LONGEST_ADDRESS = 500;
@@ -26,39 +24,29 @@ const MEASURES = [
   { name: 'opacity', title: 'Opacity in %', least: 0, most: PERCENT, unit: PERCENT },
 ] as const;
 
-export const BillboardForm = (props: BillboardFormProps) => {
-  const readText = useWindowTexts();
-  const [draft, setDraft] = createSignal(() => props.billboard);
-  const change = (name: keyof Billboard, value: string | number): void => {
-    setDraft((current) => ({ ...current, [name]: value }));
-  };
-  return (
-    <>
-      <For each={ADDRESSES}>
-        {({ name, title }) => (
-          <TextField
-            type="text"
-            label={title}
-            text={draft()[name]}
-            longestText={LONGEST_ADDRESS}
-            onInput={(address) => change(name, address)}
-          />
-        )}
-      </For>
-      <For each={MEASURES}>
-        {({ least, most, name, title, unit }) => (
-          <NumberField
-            title={title}
-            value={Math.round(draft()[name] * unit)}
-            least={least}
-            most={most}
-            onChange={(value) => change(name, value / unit)}
-          />
-        )}
-      </For>
-      <PushButton isMainAction onPress={() => props.onSave(draft())}>
-        {readText('infostand.button.savebranding')}
-      </PushButton>
-    </>
-  );
-};
+export const BillboardForm = (props: BillboardFormProps) => (
+  <>
+    <For each={ADDRESSES}>
+      {({ name, title }) => (
+        <TextField
+          type="text"
+          label={title}
+          text={props.billboard[name]}
+          longestText={LONGEST_ADDRESS}
+          onInput={(address) => props.onChange({ [name]: address })}
+        />
+      )}
+    </For>
+    <For each={MEASURES}>
+      {({ least, most, name, title, unit }) => (
+        <NumberField
+          title={title}
+          value={Math.round(props.billboard[name] * unit)}
+          least={least}
+          most={most}
+          onChange={(value) => props.onChange({ [name]: value / unit })}
+        />
+      )}
+    </For>
+  </>
+);

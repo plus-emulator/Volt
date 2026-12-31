@@ -1,5 +1,5 @@
-import { findFurniturePermissions, findFurnitureSource } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
+import { type Billboard, findFurniturePermissions, findFurnitureSource } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
@@ -23,18 +23,42 @@ interface FurnitureCardProps {
   readonly controls: RoomControls;
 }
 
-export const FurnitureCard = (props: FurnitureCardProps) => {
-  const { building, contents, contributions, groups, music, player, profile, room, selection } = props.controls;
+const followPermissions = (props: FurnitureCardProps) => {
+  const { player, room } = props.controls;
   const rightsLevel = followSource(room, (followedRoom) => followedRoom.rightsLevel);
-  const permissions = createMemo(() => {
+  return createMemo(() => {
     rightsLevel();
     return findFurniturePermissions(room, player, props.furniture);
   });
+};
+
+const createBillboardDraft = (props: FurnitureCardProps, isAllowed: () => boolean) => {
+  const { building } = props.controls;
+  const canChange = () => isAllowed() && building.isBillboard(props.furniture);
+  const [draft, setDraft] = createSignal(() => props.furniture.billboard);
+  const change = (part: Partial<Billboard>): void => {
+    setDraft((current) => ({ ...current, ...part }));
+  };
+  const save = (): void => building.saveBillboard(props.furniture.id, draft());
+  return { canChange, draft, change, save };
+};
+
+export const FurnitureCard = (props: FurnitureCardProps) => {
+  const { building, contents, contributions, groups, music, profile, selection } = props.controls;
+  const permissions = followPermissions(props);
+  const billboard = createBillboardDraft(props, () => permissions().canChangeBillboard);
   return (
     <SelectionCard
       label="Selected furniture"
       title={<FurnitureTitle furniture={props.furniture} loadDescriber={building.loadDescriber} />}
-      commands={<FurnitureCommands furniture={props.furniture} permissions={permissions()} controls={props.controls} />}
+      commands={
+        <FurnitureCommands
+          furniture={props.furniture}
+          permissions={permissions()}
+          controls={props.controls}
+          onSaveBillboard={billboard.canChange() ? billboard.save : undefined}
+        />
+      }
       source={findFurnitureSource(props.furniture.id)}
       onClose={selection.deselect}
     >
@@ -52,11 +76,8 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <Show when={building.findDiscSongId(props.furniture)}>
         {(songId) => <DiscSong songId={songId()} controls={music} />}
       </Show>
-      <Show when={permissions().canChangeBillboard && building.isBillboard(props.furniture)}>
-        <BillboardForm
-          billboard={props.furniture.billboard}
-          onSave={(billboard) => building.saveBillboard(props.furniture.id, billboard)}
-        />
+      <Show when={billboard.canChange()}>
+        <BillboardForm billboard={billboard.draft()} onChange={billboard.change} />
       </Show>
       <Show when={props.furniture.groupLook?.id}>
         {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}

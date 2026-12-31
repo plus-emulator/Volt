@@ -12,6 +12,7 @@ interface FurnitureCommandsProps {
   readonly furniture: SelectedFurniture;
   readonly permissions: FurniturePermissions;
   readonly controls: RoomControls;
+  readonly onSaveBillboard: (() => void) | undefined;
 }
 
 export const FurnitureCommands = (props: FurnitureCommandsProps) => {
@@ -33,6 +34,9 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
         <PushButton onPress={() => building.pickUp(props.furniture)}>
           {readText(props.permissions.canCollect ? 'infostand.button.pickup' : 'infostand.button.eject')}
         </PushButton>
+      </Show>
+      <Show when={props.onSaveBillboard}>
+        {(save) => <PushButton onPress={() => save()()}>{readText('infostand.button.savebranding')}</PushButton>}
       </Show>
       <Show when={canUse()}>
         <PushButton onPress={() => building.use(props.furniture)}>
