@@ -133,7 +133,7 @@ export class RoomCanvas {
     };
   }
 
-  locatePointer({ offsetX, offsetY }: MouseEvent): Point {
+  locatePointer({ offsetX, offsetY }: Pick<MouseEvent, 'offsetX' | 'offsetY'>): Point {
     const { x, y } = this.#findShift();
     return { x: offsetX / this.pixelSize() - x, y: offsetY / this.pixelSize() - y };
   }

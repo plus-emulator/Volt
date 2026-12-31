@@ -76,6 +76,19 @@ const createPreviewOpener =
     });
   };
 
+const createDragonControls = ({
+  artSources,
+  dragonAdoption,
+  session,
+}: CatalogueSources): CatalogueControls['dragonAdoption'] => ({
+  adoption: dragonAdoption,
+  commands: session.panelCommands.dragonAdoption,
+  openPreview: async (stage, packages) => {
+    const { openDragonPreview } = await import('./dragon-preview.ts');
+    return openDragonPreview(stage, packages, artSources);
+  },
+});
+
 const loadDescriberOfOffers = async ({
   artSources,
   loadDescriber,
@@ -101,7 +114,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       openHelp: sources.openClubHelp,
       commands: session.club,
     },
-    dragonAdoption: { adoption: sources.dragonAdoption, commands: session.panelCommands.dragonAdoption },
+    dragonAdoption: createDragonControls(sources),
     groups: sources.groups,
     links: sources.links,
     market: sources.market,

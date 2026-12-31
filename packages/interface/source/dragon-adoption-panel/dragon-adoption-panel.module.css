@@ -67,6 +67,7 @@
   }
 
   .choices {
+    position: relative;
     display: grid;
     grid-template-columns: 388fr 390fr;
     align-items: end;
@@ -102,19 +103,16 @@
   }
 
   .package {
-    position: relative;
     inline-size: 8.5rem;
     block-size: 9.375rem;
     background: var(--package) 0 0 / 100% 100%;
   }
 
-  .dragon {
+  .stage {
     position: absolute;
-    inset: auto 0 6.5rem;
-    display: grid;
-    justify-items: center;
-    scale: 2;
-    transform-origin: bottom;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .offer {

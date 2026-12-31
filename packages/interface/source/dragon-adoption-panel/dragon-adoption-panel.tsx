@@ -1,5 +1,5 @@
-import { DRAGON_COLORS, type DragonColor } from '@volt/world';
-import { createSignal, For, onSettled, Show } from 'solid-js';
+import type { DragonColor } from '@volt/world';
+import { createSignal, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { DragonAdoptionControls } from '../dragon-adoption-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -9,7 +9,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { readPlainText } from '../read-plain-text.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './dragon-adoption-panel.module.css';
-import { DragonChoice } from './dragon-choice.tsx';
+import { DragonChoices } from './dragon-choices.tsx';
 
 interface DragonAdoptionPanelProps {
   readonly controls: DragonAdoptionControls;
@@ -23,7 +23,6 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
   const readText = useWindowTexts();
   const [askedColor, setAskedColor] = createSignal<DragonColor>();
   const status = followSource(adoption, (source) => source.status);
-  const canAdopt = () => status() === 'open' || status() === 'failed';
   loadPanelArt('dragon-adoption');
   onSettled(commands.check);
   return (
@@ -35,18 +34,7 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
           <p>{readPlainText(readText('cursed_dragon_adoption.intro.body'))}</p>
         </header>
         <strong class={styles['hint']}>{readText('cursed_dragon_adoption.choose')}</strong>
-        <div class={styles['choices']}>
-          <For each={DRAGON_COLORS}>
-            {(color) => (
-              <DragonChoice
-                color={color}
-                isAdopted={status() === 'adopted'}
-                canAdopt={canAdopt()}
-                onAdopt={() => setAskedColor(color)}
-              />
-            )}
-          </For>
-        </div>
+        <DragonChoices status={status()} openPreview={props.controls.openPreview} onChoose={setAskedColor} />
       </div>
       <Show when={askedColor()}>
         {(color) => (
