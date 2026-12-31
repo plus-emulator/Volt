@@ -112,7 +112,7 @@ export const CAMERA_ACTION_BOXES: WiredDescriptions = {
       }),
       check(0, 'wiredfurni.params.cinematic.allow_walking'),
       check(7, 'wiredfurni.params.cinematic.keep_room_speech_visible', {
-        beside: [check(1, 'wiredfurni.params.cinematic.allow_chat')],
+        below: [check(1, 'wiredfurni.params.cinematic.allow_chat')],
       }),
       check(2, 'wiredfurni.params.cinematic.allow_zoom'),
       check(8, 'wiredfurni.params.cinematic.allow_clicking_users'),
