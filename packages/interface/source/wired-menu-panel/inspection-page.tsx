@@ -22,16 +22,18 @@ const isChosen = ({ holder, objectId }: WiredSubject): boolean =>
 const isSameSubject = (first: WiredSubject | undefined, second: WiredSubject): boolean =>
   first?.holder === second.holder && first.objectId === second.objectId;
 
-const followSelection = (selection: RoomSelection, inspect: (holder: number, objectId: number) => void): void => {
-  createEffect(selection.furniture, (furniture) => {
-    if (furniture) inspect(FURNITURE_HOLDER, writePick(furniture));
+const readSelected = ({ avatar, furniture }: RoomSelection, holder: number): number | undefined => {
+  const selected = furniture();
+  if (holder === FURNITURE_HOLDER) return selected && writePick(selected);
+  return holder === PLAYER_HOLDER ? avatar()?.roomIndex : undefined;
+};
+
+const followSelected = (selection: RoomSelection, readHolder: () => number) => {
+  const holder = createMemo(readHolder);
+  return createMemo((): WiredSubject | undefined => {
+    const objectId = readSelected(selection, holder());
+    return objectId === undefined ? undefined : { holder: holder(), objectId };
   });
-  createEffect(
-    () => selection.avatar()?.roomIndex,
-    (roomIndex) => {
-      if (roomIndex !== undefined) inspect(PLAYER_HOLDER, roomIndex);
-    },
-  );
 };
 
 export const InspectionPage = (props: WiredPageProps) => {
@@ -41,12 +43,11 @@ export const InspectionPage = (props: WiredPageProps) => {
   const inspected = followSource(menu, ({ content }) => content.inspected);
   const shown = createMemo(() => (isSameSubject(inspected(), props.subject) ? inspected() : undefined));
   const isPickable = () => props.subject.holder === FURNITURE_HOLDER || props.subject.holder === PLAYER_HOLDER;
-  const inspect = (holder: number, objectId: number): void => {
-    if (props.subject.holder !== holder || props.subject.objectId === objectId || (isPinned() && shown())) return;
-    props.onInspect({ holder, objectId });
-  };
+  const selected = followSelected(selection, () => props.subject.holder);
   checkVariables();
-  followSelection(selection, inspect);
+  createEffect(selected, (subject) => {
+    if (subject && !isSameSubject(props.subject, subject) && !(isPinned() && shown())) props.onInspect(subject);
+  });
   repeatRequest(
     () => (isChosen(props.subject) ? props.subject : undefined),
     (subject) => {
