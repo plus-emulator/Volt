@@ -68,6 +68,10 @@
         font: var(--font-card);
       }
 
+      & > button:not([data-main-action]):active {
+        font-weight: var(--plain-button-pressed-weight, normal);
+      }
+
       & > [data-main-action] {
         background: var(--color-field-hovered);
         color: inherit;

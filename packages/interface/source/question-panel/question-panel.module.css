@@ -101,6 +101,7 @@
 
     [data-look="exchange"] > & {
       --plain-button-height: 1.375rem;
+      --plain-button-pressed-weight: bold;
 
       font: var(--font-card);
 

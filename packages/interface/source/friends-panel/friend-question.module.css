@@ -27,6 +27,7 @@
 
   .answers {
     --plain-button-height: 1.3125rem;
+    --plain-button-pressed-weight: bold;
 
     flex: none;
     display: flex;

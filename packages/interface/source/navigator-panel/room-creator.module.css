@@ -71,6 +71,7 @@
 
   .buttons {
     --plain-button-height: 1.3125rem;
+    --plain-button-pressed-weight: bold;
 
     display: grid;
     grid-template-columns: 1fr 1fr;

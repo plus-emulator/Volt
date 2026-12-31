@@ -145,7 +145,10 @@
     & > span[data-look] > button {
       min-block-size: 4.125rem;
       padding-block-end: 0;
-      font-weight: inherit;
+
+      &:not(:active) {
+        font-weight: inherit;
+      }
     }
   }
 }

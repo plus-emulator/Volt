@@ -171,6 +171,10 @@
       padding-block-end: 0;
     }
 
+    & .request > span[data-look] {
+      display: inline-grid;
+    }
+
     & .request > span[data-look] > button {
       inline-size: 16.25rem;
     }
