@@ -17,7 +17,7 @@
       display: inline-block;
       inline-size: 0.875rem;
       block-size: 0.875rem;
-      margin-inline-end: 0.125rem;
+      margin-inline-end: 0.25rem;
       vertical-align: top;
       content: var(--icon-music-song);
       image-rendering: pixelated;
@@ -30,6 +30,7 @@
 
   .creator {
     font-size: 0.625rem;
+    line-height: 1rem;
 
     &::before {
       content: var(--icon-music-composer);

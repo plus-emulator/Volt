@@ -21,6 +21,10 @@
     background: #f1f1f1 padding-box;
     text-align: start;
 
+    & > :last-child {
+      padding-block-start: 0.25rem;
+    }
+
     &:hover {
       background-color: #f8f8f8;
     }
