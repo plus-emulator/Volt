@@ -50,8 +50,10 @@ const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 
   };
   return (
     <PanelCall value={() => props.openPanels.get('warehouse')}>
-      <LoadedPanel when={(isChoosing() || props.openPanels.has('warehouse')) && !props.building.isCarrying()}>
-        <CataloguePanel controls={props.warehouse} onClose={close} />
+      <LoadedPanel when={isChoosing() || props.openPanels.has('warehouse')}>
+        <div hidden={props.building.isCarrying()}>
+          <CataloguePanel controls={props.warehouse} onClose={close} />
+        </div>
       </LoadedPanel>
     </PanelCall>
   );
