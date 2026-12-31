@@ -39,7 +39,8 @@
     font-size: 1.0625rem;
     line-height: 1.25rem;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
 
     [data-folded] > &,
@@ -78,7 +79,7 @@
     font-size: var(--font-size-news);
     line-height: 1rem;
     white-space: nowrap;
-    overflow: hidden;
+    overflow: clip visible;
     text-overflow: ellipsis;
   }
 
@@ -121,7 +122,8 @@
     color: #202020;
     text-align: start;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
 
     @media (pointer: coarse) {

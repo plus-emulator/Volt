@@ -56,7 +56,8 @@
     white-space: nowrap;
 
     & > span {
-      overflow: hidden;
+      min-inline-size: 0;
+      overflow: clip visible;
       text-overflow: ellipsis;
     }
   }
