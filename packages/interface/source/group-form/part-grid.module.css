@@ -25,7 +25,7 @@
 
     &[aria-pressed="true"]::after {
       position: absolute;
-      inset: 0;
+      inset: 0.0625rem;
       background: var(--icon-group-part-picked) center no-repeat;
       content: "";
     }

@@ -33,18 +33,10 @@ export const GroupForm = (props: GroupFormProps) => {
           <BadgeEditor
             badgeKit={badgeKit()}
             pieces={props.draft.badgePieces}
+            savedPieces={props.saved?.badgePieces}
             word={props.word}
             onChange={(badgePieces) => props.onChange({ badgePieces })}
           />
-          <Show when={props.saved}>
-            {(saved) => (
-              <span class={styles['resetBadge']}>
-                <PushButton onPress={() => props.onChange({ badgePieces: saved().badgePieces })}>
-                  {props.word('group.edit.reset.badge')}
-                </PushButton>
-              </span>
-            )}
-          </Show>
         </Match>
         <Match when={props.page === 'colors'}>
           <GroupColorStep badgeKit={badgeKit()} draft={props.draft} word={props.word} onChange={props.onChange} />

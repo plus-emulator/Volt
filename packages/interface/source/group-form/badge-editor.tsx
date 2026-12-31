@@ -1,86 +1,65 @@
 import { type BadgeKit, type BadgePiece, writeBadgeCode } from '@volt/world';
-import { createMemo, createSignal, For, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { TextReader } from '../window-texts.tsx';
 import styles from './badge-editor.module.css';
-import { BadgePieceRow } from './badge-piece-row.tsx';
-import { EMPTY_PIECE, fillPieces } from './badge-pieces.ts';
+import { BASE_INDEX, findPiece } from './badge-pieces.ts';
+import { createPartPicking } from './create-part-picking.ts';
+import { BadgePieces } from './badge-piece-list.tsx';
 import { BadgeBox } from './group-look-boxes.tsx';
 import windowStyles from './group-window.module.css';
-import { PartGrid } from './part-grid.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import { PartPicker } from './part-picker.tsx';
 
 interface BadgeEditorProps {
   readonly badgeKit: BadgeKit;
   readonly pieces: readonly BadgePiece[];
+  readonly savedPieces: readonly BadgePiece[] | undefined;
   readonly word: TextReader;
   readonly onChange: (pieces: readonly BadgePiece[]) => void;
 }
 
-const BASE_INDEX = 0;
-const SYMBOL_INDEXES = [4, 3, 2, 1];
-
-interface PartPickerProps {
-  readonly badgeKit: BadgeKit;
-  readonly piece: BadgePiece;
-  readonly isBase: boolean;
-  readonly word: TextReader;
-  readonly onChoose: (partId: number) => void;
-}
-
-const PartPicker = (props: PartPickerProps) => (
-  <div class={styles['edit']}>
-    <b class={styles['symbolTitle']}>{props.word('group.edit.badge.pick.symbol')}</b>
-    <div class={[windowStyles['slot'], styles['parts']]}>
-      <PartGrid badgeKit={props.badgeKit} piece={props.piece} isBase={props.isBase} onChoose={props.onChoose} />
-    </div>
-  </div>
+const ResetButton = (props: Pick<BadgeEditorProps, 'word'> & { readonly onReset: () => void }) => (
+  <span class={windowStyles['resetBadge']}>
+    <PushButton onPress={() => props.onReset()}>{props.word('group.edit.reset.badge')}</PushButton>
+  </span>
 );
 
 export const BadgeEditor = (props: BadgeEditorProps) => {
-  const [pickedIndex, setPickedIndex] = createSignal<number | undefined>();
-  const pieces = createMemo(() => fillPieces(props.pieces));
-  const findPiece = (index: number): BadgePiece => pieces()[index] ?? EMPTY_PIECE;
-  const change = (changedIndex: number, part: Partial<BadgePiece>): void =>
-    props.onChange(pieces().map((piece, index) => (index === changedIndex ? { ...piece, ...part } : piece)));
-  const row = (index: number) => (
-    <BadgePieceRow
-      badgeKit={props.badgeKit}
-      piece={findPiece(index)}
-      isBase={index === BASE_INDEX}
-      onPickPart={() => setPickedIndex(index)}
-      onChange={(part) => change(index, part)}
-    />
-  );
+  const { close, change, pick, pickedIndex, pieces, preview, shownPieces } = createPartPicking(props);
   return (
     <>
       <b class={styles['badgeTitle']}>{props.word('group.edit.badge.badge')}</b>
       <span class={styles['preview']}>
-        <BadgeBox code={writeBadgeCode(props.badgeKit, pieces())} />
+        <BadgeBox code={writeBadgeCode(props.badgeKit, shownPieces())} />
       </span>
       <Show
         when={pickedIndex() !== undefined}
         fallback={
-          <div class={styles['edit']}>
-            <b class={styles['symbolTitle']}>{props.word('group.edit.badge.symbol')}</b>
-            <b class={styles['positionTitle']}>{props.word('group.edit.badge.position')}</b>
-            <b class={styles['colorTitle']}>{props.word('group.edit.badge.colors')}</b>
-            <ul class={styles['rows']}>
-              <For each={SYMBOL_INDEXES}>{(index) => row(index)}</For>
-              <li class={styles['baseTitle']}>{props.word('group.edit.badge.base')}</li>
-              {row(BASE_INDEX)}
-            </ul>
-          </div>
+          <BadgePieces badgeKit={props.badgeKit} pieces={pieces()} word={props.word} onPick={pick} onChange={change} />
         }
       >
         <PartPicker
           badgeKit={props.badgeKit}
-          piece={findPiece(pickedIndex() ?? BASE_INDEX)}
+          piece={findPiece(pieces(), pickedIndex() ?? BASE_INDEX)}
           isBase={pickedIndex() === BASE_INDEX}
           word={props.word}
+          onPreview={preview}
           onChoose={(partId) => {
             change(pickedIndex() ?? BASE_INDEX, { partId });
-            setPickedIndex(undefined);
+            close();
           }}
         />
+      </Show>
+      <Show when={props.savedPieces}>
+        {(savedPieces) => (
+          <ResetButton
+            word={props.word}
+            onReset={() => {
+              close();
+              props.onChange(savedPieces());
+            }}
+          />
+        )}
       </Show>
     </>
   );

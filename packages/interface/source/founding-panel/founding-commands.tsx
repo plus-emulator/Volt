@@ -60,7 +60,7 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
             text={props.word(shown().textKey)}
             onClose={() => setProblem(undefined)}
           >
-            {(close) => <PushButton onPress={close}>OK</PushButton>}
+            {(close) => <PushButton onPress={close}>{props.word('generic.ok')}</PushButton>}
           </ModalCard>
         )}
       </Show>
