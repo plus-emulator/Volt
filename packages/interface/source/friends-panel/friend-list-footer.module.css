@@ -102,12 +102,17 @@
     & > button {
       display: grid;
       place-items: center;
-      padding: 0;
+      padding: 0 0 0.0625rem;
+    }
+
+    & > button:first-child {
+      padding-inline-end: 0.0625rem;
     }
 
     & > button:nth-child(3) {
       justify-self: end;
       inline-size: var(--control);
+      padding: 0 0.0625rem 0.125rem 0;
     }
   }
 
