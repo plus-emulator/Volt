@@ -13,10 +13,12 @@ const PHOTO_RULES: WindowRules = { place: 'center', dragArea: 'window' };
 
 const writeDate = (date: Date): string => [date.getDate(), date.getMonth() + 1, date.getFullYear()].join('-');
 
-const listPhotoIds = ({ wallFurniture }: Room, furnitureId: number): readonly number[] => {
+const findPhotoIds = ({ wallFurniture }: Room, furnitureId: number): IteratorObject<number> => {
   const typeId = wallFurniture.get(furnitureId)?.typeId;
-  const photos = wallFurniture.values().filter((furniture) => furniture.typeId === typeId);
-  return [...photos].map(({ id }) => id);
+  return wallFurniture
+    .values()
+    .filter((furniture) => furniture.typeId === typeId)
+    .map(({ id }) => id);
 };
 
 const PhotoPicture = (props: { readonly photo: Photo }) => {
@@ -41,9 +43,9 @@ export const PhotoPanel = (props: LivePanelProps) => {
   const [shownId, setShownId] = createSignal(() => props.furnitureId);
   const state = followSource(room, ({ wallFurniture }) => wallFurniture.get(shownId())?.state ?? '');
   const photo = createMemo(() => readPhoto(state()));
-  const hasOthers = followSource(room, (source) => listPhotoIds(source, shownId()).length > 1);
+  const hasOthers = followSource(room, (source) => findPhotoIds(source, shownId()).some((id) => id !== shownId()));
   const turn = (step: number): void => {
-    const ids = listPhotoIds(room, shownId());
+    const ids = [...findPhotoIds(room, shownId())];
     const nextId = ids.at((ids.indexOf(shownId()) + step) % ids.length);
     if (nextId !== undefined) setShownId(nextId);
   };
