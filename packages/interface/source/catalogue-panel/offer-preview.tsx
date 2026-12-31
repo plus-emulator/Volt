@@ -4,6 +4,7 @@ import type { CatalogueControls, OfferDescription } from '../catalogue-controls.
 import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
+import { SongFacts } from '../song-preview/song-facts.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
 import { findLimitedEdition, LimitedSupply } from './limited-supply.tsx';
 import styles from './offer-preview.module.css';
@@ -27,12 +28,30 @@ const findCurrency = ({ credits, pointsType }: Price): string => {
 
 const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'pet', 'effect']);
 
-export const OfferPreview = (props: OfferPreviewProps) => {
-  loadPanelArt('shop');
+const OfferStage = (props: OfferPreviewProps) => {
   const stagedProduct = createMemo(() => {
     const product = findSingleProduct(props.offer);
     return product && STAGED_KINDS.has(product.kind) ? product : undefined;
   });
+  return (
+    <Show
+      when={stagedProduct()}
+      fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
+    >
+      {(product) => (
+        <ProductStage
+          canTurn
+          product={product()}
+          groupLook={props.groupLook}
+          openPreview={props.controls.openPreview}
+        />
+      )}
+    </Show>
+  );
+};
+
+export const OfferPreview = (props: OfferPreviewProps) => {
+  loadPanelArt('shop');
   return (
     <section
       class={styles['preview']}
@@ -40,23 +59,11 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       data-limited={findLimitedEdition(props.offer) ? '' : undefined}
       aria-label={props.description.title}
     >
-      <Show
-        when={stagedProduct()}
-        fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
-      >
-        {(product) => (
-          <ProductStage
-            canTurn
-            product={product()}
-            groupLook={props.groupLook}
-            openPreview={props.controls.openPreview}
-          />
-        )}
-      </Show>
+      <OfferStage {...props} />
       <div class={styles['description']}>
         <strong>{props.description.title}</strong>
         <Show when={props.songKey}>
-          {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
+          {(songKey) => <SongFacts songKey={songKey()} music={props.controls.music.music} />}
         </Show>
       </div>
       <Show when={findLimitedEdition(props.offer)}>{(edition) => <LimitedSupply edition={edition()} />}</Show>
@@ -66,6 +73,9 @@ export const OfferPreview = (props: OfferPreviewProps) => {
             <img src={badgeUrl()} alt="" />
           </span>
         )}
+      </Show>
+      <Show when={props.songKey}>
+        {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
       </Show>
       <Show when={props.price}>
         {(price) => (

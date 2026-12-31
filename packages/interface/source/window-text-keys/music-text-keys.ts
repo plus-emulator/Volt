@@ -15,4 +15,5 @@ export const MUSIC_TEXT_KEYS = [
   'playlist.editor.text.you.can.buy.some.from.the.catalogue',
   'playlist.editor.text.you.have.no.songdisks.available',
   'playlist.editor.title',
+  'songdisc.info',
 ] as const;

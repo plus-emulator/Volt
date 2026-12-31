@@ -1,4 +1,4 @@
-import { type CatalogueOffer, type CataloguePage, isBundle } from '@volt/world';
+import { type CatalogueOffer, type CataloguePage, findSingleProduct, isBundle } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescriber, WarehouseControls } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -108,7 +108,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
             contents={isBundle(shownOffer()) && <OfferContents offer={shownOffer()} describe={describer()} />}
             controls={props.controls}
             groupLook={props.groupChoice?.group()}
-            songKey={props.page.layout === SONG_LAYOUT ? shownOffer().products[0]?.variant : undefined}
+            songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
             price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
           />
         )}
