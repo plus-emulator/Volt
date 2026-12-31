@@ -25,12 +25,11 @@ export const applyMarketplacePacket = createPanelApplier<Marketplace>({
     marketplace.showHistory({ ...history, kind: readMarketKind(furnitureKind) }),
   sellingChecked: (marketplace, { answer }) =>
     marketplace.checkSelling(answer === ACCEPTED ? undefined : (SELLING_REFUSALS[answer] ?? 'forbidden')),
-  purchaseCompleted: (marketplace) => marketplace.deliver(),
-  marketPurchaseAnswered: (marketplace, { answer }) => {
-    const refusal = PURCHASE_REFUSALS[answer];
-    if (refusal) marketplace.refusePurchase(refusal);
-    else marketplace.settlePurchase();
+  purchaseCompleted: (marketplace, { offerId }) => {
+    if (offerId === 0) marketplace.deliver();
   },
+  marketPurchaseAnswered: (marketplace, { answer, offerId }) =>
+    marketplace.settlePurchase(offerId, answer === ACCEPTED ? undefined : (PURCHASE_REFUSALS[answer] ?? 'refused')),
   marketOfferAnswered: (marketplace, { answer }) => marketplace.answerPlacement(answer === ACCEPTED),
   marketOfferCancelled: (marketplace, { isCancelled, offerId }) => marketplace.answerCancellation(offerId, isCancelled),
 });

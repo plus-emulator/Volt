@@ -31,7 +31,13 @@ export const MarketPurchase = (props: MarketPurchaseProps) => {
   const price = () => priceInCredits(props.offer.price);
   onCleanup(
     marketplace.subscribe((change) => {
-      if (change.kind !== 'purchaseAnswered') return;
+      if (
+        change.kind !== 'purchaseAnswered' ||
+        change.offerId !== props.offer.id ||
+        confirmation.stage() !== 'waiting'
+      ) {
+        return;
+      }
       confirmation.settle('');
       props.onSettle(change.refusal ? REFUSAL_NOTICES[change.refusal] : BOUGHT_NOTICE);
     }),

@@ -69,7 +69,7 @@ export type SellingRefusal = 'locked' | 'forbidden';
 
 export type MarketChange =
   | { readonly kind: 'described' | 'offersFound' | 'ownListed' | 'historyShown' | 'sellingChecked' }
-  | { readonly kind: 'purchaseAnswered'; readonly refusal: MarketPurchaseRefusal | undefined }
+  | { readonly kind: 'purchaseAnswered'; readonly offerId: number; readonly refusal: MarketPurchaseRefusal | undefined }
   | { readonly kind: 'offerPlaced'; readonly isAccepted: boolean }
   | { readonly kind: 'offerCancelled'; readonly offerId: number; readonly isAccepted: boolean };
 
@@ -150,12 +150,10 @@ export class Marketplace extends Subscribable<[MarketChange]> {
     this.#hasDelivered = true;
   }
 
-  settlePurchase(): void {
-    this.refusePurchase(this.#hasDelivered ? undefined : 'refused');
-  }
-
-  refusePurchase(refusal: MarketPurchaseRefusal | undefined): void {
-    this.announce({ kind: 'purchaseAnswered', refusal });
+  settlePurchase(offerId: number, refusal: MarketPurchaseRefusal | undefined): void {
+    const hasDelivered = this.#hasDelivered;
+    this.#hasDelivered = false;
+    this.announce({ kind: 'purchaseAnswered', offerId, refusal: refusal ?? (hasDelivered ? undefined : 'refused') });
   }
 
   answerPlacement(isAccepted: boolean): void {
