@@ -16,7 +16,11 @@ export const CapacityWindow = (props: ChestWindowProps) => {
   const readText = useWindowTexts();
   const { isStarter, most, step, upgradesLeft } = followCapacity(props);
   const [wantedUpgrades, setWantedUpgrades] = createSignal(1);
-  const closeAfter = closeOnNews(props.controls, 'upgraded', () => props.onClose());
+  const closeAfter = closeOnNews(
+    props.controls,
+    ({ kind }) => kind === 'upgraded',
+    () => props.onClose(),
+  );
   const upgrades = () => Math.max(1, Math.min(wantedUpgrades(), upgradesLeft()));
   const extra = () => upgrades() * step();
   const cost = () => upgrades() * PRICE_PER_UPGRADE;

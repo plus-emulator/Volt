@@ -7,7 +7,7 @@ import { WiredFormWindow } from '../wired-form-window/wired-form-window.tsx';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
 import styles from './chest-panel.module.css';
 import type { ChestWindowProps } from './chest-window-props.ts';
-import { closeOnNews } from './close-on-news.ts';
+import { closeOnNews, isSaved } from './close-on-news.ts';
 import { NoticeChecks } from './notice-checks.tsx';
 
 const WIDTH = 350;
@@ -17,7 +17,11 @@ export const NoticesWindow = (props: ChestWindowProps) => {
   const readText = useWindowTexts();
   const [changes, setChanges] = createSignal<Partial<ChestNotices>>({});
   const draft = (): ChestNotices => ({ ...props.settings, ...changes() });
-  const closeAfter = closeOnNews(props.controls, 'settingsSaved', () => props.onClose());
+  const closeAfter = closeOnNews(
+    props.controls,
+    (news) => isSaved(news, props.chest, 'notices'),
+    () => props.onClose(),
+  );
   const change = (wanted: Partial<ChestNotices>): void => {
     setChanges((previous) => ({ ...previous, ...wanted }));
   };

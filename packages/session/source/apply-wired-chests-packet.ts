@@ -52,7 +52,8 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
     stored?.remove(removedIds);
     stored?.add(added.map(readTradedFurniture));
   },
-  chestSettingsSaved: (chests) => chests.show({ news: { kind: 'settingsSaved' } }),
+  chestSettingsSaved: (chests, { furnitureId, isNoticeForm }) =>
+    chests.show({ news: { kind: 'settingsSaved', furnitureId, isNoticeForm } }),
   chestUpgraded: (chests, { result }) => chests.show({ news: { kind: 'upgraded', code: result } }),
   transactionFailed: (chests, { reason }) => chests.show({ news: { kind: 'transactionFailed', code: reason } }),
   transactionCompleted: (chests, { transaction: { reward, type } }) => {

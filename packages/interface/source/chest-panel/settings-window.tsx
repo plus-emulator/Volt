@@ -5,7 +5,7 @@ import { WiredFormWindow } from '../wired-form-window/wired-form-window.tsx';
 import { AccessFields } from './access-fields.tsx';
 import { AppearanceFields } from './appearance-fields.tsx';
 import type { ChestWindowProps } from './chest-window-props.ts';
-import { closeOnNews } from './close-on-news.ts';
+import { closeOnNews, isSaved } from './close-on-news.ts';
 import { NameFields } from './name-fields.tsx';
 import { WiredUpgrade } from './wired-upgrade.tsx';
 import { WiredUpgradeWindow } from './wired-upgrade-window.tsx';
@@ -17,7 +17,11 @@ export const SettingsWindow = (props: ChestWindowProps) => {
   const [changes, setChanges] = createSignal<Partial<ChestDisplay>>({});
   const [isUpgrading, setIsUpgrading] = createSignal(false);
   const draft = (): ChestDisplay => ({ ...props.settings, ...changes() });
-  const closeAfter = closeOnNews(props.controls, 'settingsSaved', () => props.onClose());
+  const closeAfter = closeOnNews(
+    props.controls,
+    (news) => isSaved(news, props.chest, 'settings'),
+    () => props.onClose(),
+  );
   const change = (wanted: Partial<ChestDisplay>): void => {
     setChanges((previous) => ({ ...previous, ...wanted }));
   };
