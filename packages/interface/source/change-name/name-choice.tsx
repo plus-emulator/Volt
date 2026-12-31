@@ -1,4 +1,5 @@
 import { createSignal } from 'solid-js';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,6 +17,7 @@ const LONGEST_NAME = 15;
 
 export const NameChoice = (props: NameChoiceProps) => {
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   const [draft, setDraft] = createSignal('');
   const check = (): void => props.question.check(draft());
   const canPick = (): boolean => {
@@ -30,7 +32,7 @@ export const NameChoice = (props: NameChoiceProps) => {
   return (
     <div class={styles['choice']}>
       <p>{readText('tutorial.name_change.info.select')}</p>
-      <div class={styles['search']}>
+      <div class={[styles['search'], etchedField]}>
         <TextField
           type="text"
           label={readText('help.tutorial.name.input')}

@@ -1,4 +1,5 @@
 import type { PromotableRoom, RoomCategory } from '@volt/world';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { nameSection } from '../name-section.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -30,8 +31,9 @@ const listRooms = (rooms: readonly PromotableRoom[], readText: TextReader) =>
 
 export const RoomEventFields = (props: RoomEventFieldsProps) => {
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   return (
-    <fieldset class={styles['fields']} disabled={props.form.confirmation.stage() !== 'choosing'}>
+    <fieldset class={[styles['fields'], etchedField]} disabled={props.form.confirmation.stage() !== 'choosing'}>
       <SelectField
         look="boxed"
         title={readText('navigator.category')}

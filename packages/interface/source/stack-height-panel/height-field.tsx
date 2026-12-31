@@ -1,4 +1,5 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -23,8 +24,9 @@ export const HeightField = (props: HeightFieldProps) => {
     (height) => props.onChange(height),
   );
   const text = useWindowTexts();
+  const etchedField = useEtchedField();
   return (
-    <div class={styles['height']}>
+    <div class={[styles['height'], etchedField]}>
       <div class={styles['nudges']}>
         <LookButton look="etched" label={text('widget.custom.height.move_up')} onPress={() => props.onNudge(false)}>
           <ArtIcon name="arrow-up" title="↑" />

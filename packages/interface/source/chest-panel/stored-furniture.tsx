@@ -1,6 +1,7 @@
 import type { FurnitureType, Inventory } from '@volt/world';
 import { Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { createFurnitureChoice } from '../inventory-panel/create-furniture-choice.ts';
 import { StackCell } from '../inventory-panel/stack-grid.tsx';
 import { SearchRow } from '../search-row/search-row.tsx';
@@ -23,6 +24,7 @@ const requestNothing = (): void => undefined;
 
 export const StoredFurniture = (props: StoredFurnitureProps) => {
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   const { describer, foundStacks, select, selectedStack, setSearchText, stackCount } = createFurnitureChoice({
     building: {
       inventory: props.stored,
@@ -33,7 +35,7 @@ export const StoredFurniture = (props: StoredFurnitureProps) => {
   });
   return (
     <div class={styles['contents']}>
-      <div class={styles['stored']}>
+      <div class={[styles['stored'], etchedField]}>
         <Show when={stackCount() >= FEWEST_SEARCHED}>
           <SearchRow label={readText('catalog.search')} onSearch={setSearchText} />
         </Show>

@@ -1,5 +1,6 @@
 import type { HolderReference } from '@volt/world';
 import { createMemo, createSignal } from 'solid-js';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { Panel } from '../panel/panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -63,6 +64,7 @@ const createHolderSearch = (props: RoomChooserProps) => {
 export const RoomChooser = (props: RoomChooserProps) => {
   loadPanelArt('clear-search');
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   const { words, setWords, group, setGroup, found } = createHolderSearch(props);
   const groups = createMemo(() => [
     { value: EVERY_GROUP, title: props.everyGroupTitle },
@@ -74,7 +76,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
   };
   return (
     <Panel title={props.title} rules={props.rules} onClose={props.onClose}>
-      <div class={styles['chooser']} data-kind={props.kind}>
+      <div class={[styles['chooser'], etchedField]} data-kind={props.kind}>
         <TextField type="search" label={readText('new_chooser.search')} text={words()} onInput={setWords} />
         <SelectField
           look="boxed"

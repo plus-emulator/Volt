@@ -53,15 +53,14 @@
       min-block-size: max(1.5rem, var(--size-control));
     }
 
-    & input {
-      box-sizing: border-box;
+    & > label input {
       min-block-size: max(2.0625rem, var(--size-control));
+      padding: 0 0.4375rem 0.375rem;
     }
 
-    & textarea {
-      box-sizing: border-box;
+    & > label textarea {
       block-size: 9rem;
-      resize: none;
+      padding: 0.3125rem 0.4375rem;
     }
   }
 }

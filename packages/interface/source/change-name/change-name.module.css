@@ -38,6 +38,10 @@
     & > :is(p, output) {
       padding: 0.125rem 0.6875rem 0 0.125rem;
     }
+
+    & > .search > input {
+      padding-block: 0.1875rem;
+    }
   }
 
   .search {
