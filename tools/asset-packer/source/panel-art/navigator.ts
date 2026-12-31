@@ -1,5 +1,6 @@
 import { listButtonParts, type SkinPart, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
+import { PANEL_HELP_ICONS } from './panel-help.ts';
 
 const WINDOW_SHEET = 'habbo_skin_ubuntu_png';
 const PLAIN_SHEET = 'habbo_blue_skin_png';
@@ -41,9 +42,7 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'fewer-rooms', sheet: 'newnavigator_nav_view_mini' },
     { name: 'save-search', sheet: 'newnavigator_button_quicklink_add' },
     { name: 'forget-search', sheet: 'newnavigator_button_quicklink_remove' },
-    { name: 'panel-help', sheet: WINDOW_SHEET, region: [140, 39, 19, 20] },
-    { name: 'panel-help-hovered', sheet: WINDOW_SHEET, region: [200, 39, 19, 20] },
-    { name: 'panel-help-pressed', sheet: WINDOW_SHEET, region: [170, 39, 19, 20] },
+    ...PANEL_HELP_ICONS,
     { name: 'room-settings', sheet: 'newnavigator_room_settings_icon' },
     { name: 'room-event', sheet: 'newnavigator_event_icon' },
     { name: 'clear-search', sheet: 'icons_close' },

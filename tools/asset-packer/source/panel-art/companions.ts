@@ -1,4 +1,5 @@
 import type { PanelArt } from './panel-art.ts';
+import { PANEL_HELP_ICONS } from './panel-help.ts';
 
 const PET_GAUGES = ['happiness', 'experience', 'energy', 'wellbeing'];
 const SKILL_LEVELS = [0, 1, 2, 3, 4];
@@ -8,6 +9,7 @@ export const COMPANIONS_ART: PanelArt = {
   fileName: 'companions.css',
   bundle: 'habbo-room-ui-com.hab',
   icons: [
+    ...PANEL_HELP_ICONS,
     ...PET_GAUGES.map((gauge) => ({ name: `pet-${gauge}`, sheet: `icon_pet_${gauge}` })),
     ...SKILL_LEVELS.map((level) => ({ name: `skill-level-${level}`, sheet: `pet_skill_level_${level}` })),
     { name: 'scratch', sheet: 'icon_petrespect' },
