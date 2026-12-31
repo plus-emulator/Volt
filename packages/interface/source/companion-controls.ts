@@ -41,6 +41,7 @@ export interface CompanionControls {
   readonly move: (companion: Avatar) => void;
   readonly turn: (companion: Avatar) => void;
   readonly openFoodShop: () => void;
+  readonly botHelpUrl: string | undefined;
   readonly openTrainingHelp: (() => void) | undefined;
   readonly loadPetNames: () => Promise<PetNames>;
 }

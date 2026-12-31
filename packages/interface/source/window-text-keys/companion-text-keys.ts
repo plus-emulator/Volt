@@ -7,6 +7,7 @@ export const COMPANION_TEXT_KEYS = [
   'bot.skill.chatter.configuration.automatic.chat',
   'bot.skill.chatter.configuration.chat.delay',
   'bot.skill.chatter.configuration.chat.text',
+  'bot.skill.chatter.configuration.help.link',
   'bot.skill.chatter.configuration.markov',
   'bot.skill.chatter.configuration.text.placeholder',
   'bot.skill.chatter.configuration.title',

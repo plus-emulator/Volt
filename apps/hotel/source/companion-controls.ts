@@ -8,7 +8,7 @@ import type { RoomStage } from './room-stage.ts';
 interface CompanionSources {
   readonly companions: Companions;
   readonly session: HotelSession;
-  readonly settings: Pick<HotelSettings, 'assetUrl' | 'habboPagesUrl'>;
+  readonly settings: Pick<HotelSettings, 'assetUrl' | 'botHelpUrl' | 'habboPagesUrl'>;
   readonly stage: Pick<RoomStage, 'companionMover' | 'links'>;
 }
 
@@ -26,6 +26,7 @@ export const createCompanionControls = ({
   care: session.panelCommands.petCare,
   ...stage.companionMover,
   openFoodShop: () => stage.links.follow(FOOD_SHOP_LINK),
+  botHelpUrl: settings.botHelpUrl,
   openTrainingHelp: settings.habboPagesUrl ? () => stage.links.follow(TRAINING_HELP_LINK) : undefined,
   loadPetNames: keepText(`${settings.assetUrl}/packed/pet-titles.txt`, async (text) => {
     const { readPetNames } = await import('./pet-names.ts');

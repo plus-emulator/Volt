@@ -6,14 +6,16 @@ import { NumberInput } from '../number-field/number-input.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bot-bubble.module.css';
+import { BotHelpLink } from './bot-help-link.tsx';
 import { BubbleButtons } from './bubble-buttons.tsx';
 
 const FEWEST_SECONDS = 7;
 const MOST_SECONDS = 86_400;
-const LONGEST_SPEECH = 10_000;
+const LONGEST_SPEECH = 1000;
 
 interface BotSpeechFormProps {
   readonly speech: BotSpeech;
+  readonly helpUrl: string | undefined;
   readonly onSave: (speech: BotSpeech) => void;
   readonly onClose: () => void;
 }
@@ -59,6 +61,7 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
           onChange={(secondsBetweenLines) => change({ secondsBetweenLines })}
         />
       </div>
+      <BotHelpLink address={props.helpUrl} />
       <BubbleButtons onCancel={props.onClose} onSave={save} />
     </div>
   );

@@ -16,7 +16,14 @@ export const BotSpeechSettings = (props: BotSpeechSettingsProps) => {
   createEffect(() => props.botId, commands.requestSpeech);
   return (
     <Show when={speech()}>
-      {(shown) => <BotSpeechForm speech={shown()} onSave={commands.changeSpeech} onClose={props.onClose} />}
+      {(shown) => (
+        <BotSpeechForm
+          speech={shown()}
+          helpUrl={props.controls.botHelpUrl}
+          onSave={commands.changeSpeech}
+          onClose={props.onClose}
+        />
+      )}
     </Show>
   );
 };

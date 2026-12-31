@@ -49,10 +49,6 @@
       padding: 0.0625rem;
       border-radius: 0;
     }
-
-    & label > :is(input, textarea) {
-      font-size: var(--font-size-body);
-    }
   }
 
   .name {
@@ -62,6 +58,7 @@
 
     & input {
       inline-size: 11.25rem;
+      font-size: var(--font-size-body);
     }
   }
 
@@ -89,13 +86,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0.125rem 0.0625rem 0.0625rem 0;
+    margin: 0.1875rem 0.0625rem 0.0625rem 0;
     padding-inline-start: 0.125rem;
     font-size: var(--font-size-small);
 
     & > input {
       inline-size: 1.9375rem;
-      min-block-size: 0.9375rem;
+      block-size: 0.9375rem;
+      min-block-size: 0;
       font-size: inherit;
       appearance: textfield;
 
@@ -107,6 +105,22 @@
       &::-webkit-inner-spin-button {
         appearance: none;
       }
+    }
+  }
+
+  .help {
+    justify-self: start;
+    margin-block: 0.1875rem -0.125rem;
+    padding-inline-start: 0.125rem;
+    color: #bfbfff;
+    font-size: var(--font-size-body);
+    font-weight: bold;
+    line-height: 0.8125rem;
+    text-decoration: underline;
+
+    @media (pointer: coarse) {
+      align-content: center;
+      min-block-size: var(--size-control);
     }
   }
 

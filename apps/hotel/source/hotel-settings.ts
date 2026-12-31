@@ -12,6 +12,7 @@ export interface HotelSettings {
   readonly recycler: RecyclerSettings;
   readonly logoutUrl?: string;
   readonly faqUrl?: string;
+  readonly botHelpUrl?: string;
   readonly habboPagesUrl?: string;
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
@@ -21,7 +22,7 @@ export interface HotelSettings {
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
-const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'faqUrl', 'habboPagesUrl'];
+const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'faqUrl', 'botHelpUrl', 'habboPagesUrl'];
 const OPTIONAL_SWITCH_NAMES = ['hasQuests', 'hasDailyTasks'];
 const WEB_PROTOCOLS = new Set(['http:', 'https:']);
 
