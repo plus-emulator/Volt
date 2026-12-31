@@ -1,6 +1,7 @@
 import type { FoundRooms } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { RoomCard } from '../room-card/room-card.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { CardSpot } from './create-card-spot.ts';
@@ -14,11 +15,26 @@ interface OpenRoomCardProps {
 
 export const ROOM_CARD_ID = 'room-card';
 
+const SHOWN_SECONDS = 4;
+const IN_USE = ':hover, :has(:focus-visible)';
+
 export const OpenRoomCard = (props: OpenRoomCardProps) => {
   const readText = useWindowTexts();
   let card: HTMLElement | undefined;
   const close = (): void => card?.hidePopover();
   createEffect(() => props.found, close);
+  createEffect(
+    () => props.spot.isOpen() && props.spot.listing(),
+    (listing) => {
+      if (!listing) return undefined;
+      let secondsLeft = SHOWN_SECONDS;
+      const timer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0 && !card?.matches(IN_USE)) close();
+      }, MILLISECONDS_PER_SECOND);
+      return () => clearInterval(timer);
+    },
+  );
   return (
     <dialog
       ref={(element) => {

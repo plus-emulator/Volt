@@ -1,0 +1,23 @@
+@layer components {
+  .marks {
+    display: grid;
+    grid-template-columns: 1.25rem 1.1875rem 1.125rem;
+    place-items: start;
+    block-size: 1rem;
+    margin-inline-start: auto;
+    padding-inline-end: 0.5625rem;
+
+    & > * {
+      inline-size: 1.125rem;
+      block-size: 1rem;
+    }
+  }
+
+  .access {
+    grid-column: 2;
+  }
+
+  .decorate {
+    grid-column: 3;
+  }
+}

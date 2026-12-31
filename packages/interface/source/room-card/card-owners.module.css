@@ -7,7 +7,8 @@
     padding-inline-start: 0.3125rem;
   }
 
-  .owner {
+  .owner,
+  .group {
     display: grid;
     grid-template-columns: 1.375rem minmax(0, max-content);
     align-items: center;
@@ -29,6 +30,10 @@
     }
   }
 
+  .group {
+    grid-column: 2;
+  }
+
   .name {
     grid-column: 2;
     min-inline-size: 0;
@@ -37,8 +42,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    .owner:last-child:not(:first-child) > & {
-      margin-block-start: 0.125rem;
+    .group > & {
+      margin-block-start: 0.25rem;
     }
   }
 }

@@ -3,6 +3,7 @@ import type { PacketReader } from './packet-reader.ts';
 const PICTURE_BIT = 1;
 const GROUP_BIT = 2;
 const PROMOTION_BIT = 4;
+const OWNER_BIT = 8;
 
 interface RoomGroup {
   readonly id: number;
@@ -33,6 +34,7 @@ export interface RoomListing {
   readonly pictureName: string | undefined;
   readonly group: RoomGroup | undefined;
   readonly promotion: RoomPromotion | undefined;
+  readonly hasKnownOwner: boolean;
 }
 
 const readGroup = (reader: PacketReader): RoomGroup => ({
@@ -69,5 +71,6 @@ export const readRoomListing = (reader: PacketReader): RoomListing => {
     pictureName: extras & PICTURE_BIT ? reader.readString() : undefined,
     group: extras & GROUP_BIT ? readGroup(reader) : undefined,
     promotion: extras & PROMOTION_BIT ? readPromotion(reader) : undefined,
+    hasKnownOwner: (extras & OWNER_BIT) !== 0,
   };
 };

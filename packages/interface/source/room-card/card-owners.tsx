@@ -15,22 +15,24 @@ export const CardOwners = (props: CardOwnersProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['owners']}>
-      <button
-        class={styles['owner']}
-        type="button"
-        title={readText('navigator.tooltip.roominfo.owner')}
-        onClick={() => {
-          props.onClose();
-          props.controls.openProfile(props.listing.ownerId);
-        }}
-      >
-        <ArtIcon name="friend-profile" title="" />
-        <span class={styles['name']}>{props.listing.ownerName}</span>
-      </button>
+      <Show when={props.listing.hasKnownOwner}>
+        <button
+          class={styles['owner']}
+          type="button"
+          title={readText('navigator.tooltip.roominfo.owner')}
+          onClick={() => {
+            props.onClose();
+            props.controls.openProfile(props.listing.ownerId);
+          }}
+        >
+          <ArtIcon name="friend-profile" title="" />
+          <span class={styles['name']}>{props.listing.ownerName}</span>
+        </button>
+      </Show>
       <Show when={props.listing.group}>
         {(group) => (
           <button
-            class={styles['owner']}
+            class={styles['group']}
             type="button"
             title={readText('navigator.tooltip.groupinfo.owner')}
             onClick={() => {

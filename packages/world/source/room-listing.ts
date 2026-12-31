@@ -20,6 +20,7 @@ export interface RoomListing {
   readonly name: string;
   readonly ownerId: number;
   readonly ownerName: string;
+  readonly hasKnownOwner: boolean;
   readonly description: string;
   readonly access: 'open' | 'doorbell' | 'password' | 'hidden';
   readonly playerCount: number;

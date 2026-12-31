@@ -4,6 +4,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { CardCommands } from './card-commands.tsx';
 import { CardEvent } from './card-event.tsx';
+import { CardGroupMarks } from './card-group-marks.tsx';
 import { CardHeading } from './card-heading.tsx';
 import { CardOwners } from './card-owners.tsx';
 import styles from './room-card.module.css';
@@ -27,7 +28,9 @@ export const RoomCard = (props: RoomCardProps) => {
   return (
     <div class={styles['card']}>
       <CardHeading {...props} />
-      <CardOwners {...props} />
+      <Show when={props.listing.hasKnownOwner || props.listing.group}>
+        <CardOwners {...props} />
+      </Show>
       <div class={styles['details']}>
         <dl class={styles['facts']}>
           <dt>{readText('navigator.roompopup.property.trading')}</dt>
@@ -52,6 +55,9 @@ export const RoomCard = (props: RoomCardProps) => {
             </button>
           )}
         </For>
+        <Show when={props.listing.group}>
+          {(group) => <CardGroupMarks groupId={group().id} controls={props.controls.groups} />}
+        </Show>
       </div>
       <Show when={props.listing.event}>{(event) => <CardEvent event={event()} />}</Show>
     </div>
