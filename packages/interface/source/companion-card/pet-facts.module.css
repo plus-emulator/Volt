@@ -27,7 +27,10 @@
     overflow: hidden;
 
     & > * {
+      place-content: center;
       place-items: center;
+      inline-size: 5rem;
+      block-size: 100%;
     }
   }
 
