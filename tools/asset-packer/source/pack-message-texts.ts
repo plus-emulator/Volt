@@ -49,6 +49,9 @@ export const packCarriedItemTitles = (texts: JsonObject): string => packTexts(te
 export const packQuizTexts = (texts: JsonObject): string =>
   packTexts(texts, /^quiz\.\w+\.(?:answer|explanation|question)\.[\d.]+$/);
 
+export const packTargetedOfferTexts = (texts: JsonObject): string =>
+  packTexts(texts, /^targeted\.offer\.[\w.]+\.(?:title|desc)$/);
+
 export const packFurnitureClassTitles = (texts: JsonObject): string =>
   packTexts(texts, /^product\.(?:design|environment|type\.plural)\./);
 
