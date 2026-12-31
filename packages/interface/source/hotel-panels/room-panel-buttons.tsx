@@ -51,7 +51,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         <PraiseTool controls={props.reputation} />
         <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
         <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
-        <TrailRow navigation={props.navigation} roomId={props.visit.roomId} />
+        <TrailRow navigation={props.navigation} />
       </RoomTools>
     </>
   );

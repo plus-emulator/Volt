@@ -4,6 +4,7 @@
     inset-block-end: 0;
     inset-inline-start: calc(100% + 0.75rem);
     box-sizing: border-box;
+    inline-size: max-content;
     min-inline-size: 4.9375rem;
     max-inline-size: 20rem;
     block-size: 4.8125rem;
@@ -20,6 +21,10 @@
       visibility 0s 100ms;
     cursor: default;
 
+    @media (width >= 40rem) {
+      inset-block-end: 3.3125rem;
+    }
+
     &[data-open] {
       visibility: visible;
       clip-path: inset(0);
@@ -32,13 +37,16 @@
 
   .summary {
     display: grid;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
+    max-inline-size: 100%;
     text-align: start;
     cursor: default;
+
+    & > * {
+      min-inline-size: 0;
+      overflow: clip visible;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
 
   .name {
@@ -48,7 +56,6 @@
     font-size: calc(var(--squeeze) * 1.125rem);
     font-weight: normal;
     line-height: calc(var(--squeeze) * 1.5rem);
-    white-space: nowrap;
     scale: 1 calc(1 / var(--squeeze));
     translate: 0 0.0625rem;
     transform-origin: top;
@@ -61,10 +68,6 @@
     font-size: 1rem;
     font-weight: bold;
     line-height: 1.3125rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-inline-size: 0;
-    overflow: clip visible;
   }
 
   .tags {
@@ -80,14 +83,11 @@
     display: block;
     block-size: 0.8125rem;
     padding: 0 0.125rem 0 0.1875rem;
-    border: 0;
     border-radius: var(--radius-row);
     background: #1c2935;
     color: #1b79ab;
-    font: inherit;
     font-size: 0.625rem;
     line-height: 0.8125rem;
-    cursor: pointer;
 
     &::after {
       position: absolute;

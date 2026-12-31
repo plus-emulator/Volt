@@ -10,7 +10,6 @@ const VisitedRooms = lazy(() => import('./visited-rooms.tsx'), { export: 'Visite
 
 interface TrailRowProps {
   readonly navigation: Pick<NavigatorControls, 'enterRoom' | 'trail'>;
-  readonly roomId: number;
 }
 
 const MOST_SHOWN = 8;
@@ -22,15 +21,12 @@ export const TrailRow = (props: TrailRowProps) => {
   const previousId = followSource(trail, (source) => source.previousId);
   const nextId = followSource(trail, (source) => source.nextId);
   const visitedRooms = followSource(trail, (source) => source.visitedRooms);
-  const otherRooms = () =>
-    visitedRooms()
-      .filter(({ id }) => id !== props.roomId)
-      .slice(0, MOST_SHOWN);
-  const listsRooms = () => isListOpen() && otherRooms().length > 0;
+  const hasOtherRooms = () => visitedRooms().length > 1;
+  const listsRooms = () => isListOpen() && hasOtherRooms();
   return (
     <div class={styles['trail']}>
       <LoadedPanel when={listsRooms()}>
-        <VisitedRooms rooms={otherRooms()} onEnter={enterRoom} />
+        <VisitedRooms rooms={visitedRooms().slice(0, MOST_SHOWN).toReversed()} onEnter={enterRoom} />
       </LoadedPanel>
       <button
         class={styles['end']}
@@ -46,7 +42,7 @@ export const TrailRow = (props: TrailRowProps) => {
         type="button"
         title={readText('room.history.button.tooltip')}
         aria-expanded={listsRooms() ? 'true' : 'false'}
-        disabled={otherRooms().length === 0}
+        disabled={!hasOtherRooms()}
         onClick={() => setListOpen(!isListOpen())}
       >
         <ArtIcon name="visited-rooms" title="…" />
