@@ -72,11 +72,13 @@ const frameProduct = (canvas: RoomCanvas, roomCenter: Point, bounds: ProductBoun
   );
 };
 
+const measureCanvas = ({ element, zoom }: RoomCanvas): string => `${element.width * zoom}x${element.height * zoom}`;
+
 export class ProductFraming {
   readonly #room: Room;
   readonly #shownId: number;
   readonly #canvas: RoomCanvas;
-  #isFramed = false;
+  #framed: { readonly bounds: ProductBounds; readonly size: string } | undefined;
 
   constructor(room: Room, canvas: RoomCanvas, shownId: number) {
     this.#room = room;
@@ -85,22 +87,22 @@ export class ProductFraming {
   }
 
   reset(): void {
-    this.#isFramed = false;
+    this.#framed = undefined;
   }
 
   frameShown(): void {
-    if (!this.#isFramed) this.#frame(this.#findBounds());
+    if (this.#framed?.size !== measureCanvas(this.#canvas)) this.#frame(this.#framed?.bounds ?? this.#findBounds());
   }
 
   frameTile(position: Position): void {
-    this.#frame(boundTile(position));
+    if (!this.#framed) this.#frame(boundTile(position));
   }
 
   #frame(bounds: ProductBounds | undefined): void {
-    if (this.#isFramed || !bounds) return;
-    this.#isFramed = true;
+    if (!bounds) return;
     const { length, width } = this.#room.floorPlan;
     frameProduct(this.#canvas, projectPosition({ x: width / 2, y: length / 2, z: 0 }), bounds);
+    this.#framed = { bounds, size: measureCanvas(this.#canvas) };
   }
 
   #findBounds(): ProductBounds | undefined {
