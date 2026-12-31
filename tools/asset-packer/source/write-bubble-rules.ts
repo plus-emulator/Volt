@@ -154,6 +154,7 @@ export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
     writeRule(`${listSelectors(facedStyles)} [data-face]`, SHARED_FACE),
     writeRule(`${listSelectors(styles.filter((style) => !hasFace(style)))} [data-face]`, HIDDEN),
     writeRule(`${listSelectors(styles.filter(({ isAnonymous }) => isAnonymous))} [data-name]`, HIDDEN),
+    writeRule(`${listSelectors(styles.filter(({ isNotice }) => isNotice))} [data-ignore]`, HIDDEN),
     writeRule(`${listSelectors(symbolStyles)}::before`, SHARED_SYMBOL),
     ...styles.map((style) => writeRule(`[data-bubble-preview="${style.id}"]`, describePreview(style))),
     ...styles.map((style) => writeRule(select(style), { ...describeArt(style), ...describeText(style) })),

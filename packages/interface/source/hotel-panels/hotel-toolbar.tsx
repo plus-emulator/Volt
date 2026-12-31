@@ -5,6 +5,7 @@ import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { IS_PHONE } from '../is-phone.ts';
+import type { ModerationControls } from '../moderation-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -37,6 +38,7 @@ export interface HotelToolbarProps extends ToolbarToggles {
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly loadPanelCommands: () => void;
+  readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
   readonly player: Player;

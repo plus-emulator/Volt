@@ -1,0 +1,62 @@
+import type { Player } from '@volt/world';
+import { createEffect, Show, untrack } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import type { ModerationControls } from '../moderation-controls.ts';
+import { asSpeech, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
+import type { SafetyControls } from '../safety-controls.ts';
+import { VirtualList } from '../virtual-list/virtual-list.tsx';
+import { createIgnoring } from './create-ignoring.ts';
+import { IgnoreButton } from './ignore-button.tsx';
+import { IgnoreQuestion } from './ignore-question.tsx';
+import { PastChatLine } from './past-chat-line.tsx';
+
+export interface PastChatLinesProps {
+  readonly moderation: ModerationControls;
+  readonly player: Player;
+  readonly safety: SafetyControls;
+}
+
+const LIKELY_LINE_HEIGHT = 22;
+
+export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boolean }) => {
+  const lines = followSource(props.safety.chatHistory, (history) =>
+    listPastLines(history.speeches, history.roomEntries),
+  );
+  const isOwn = (line: PastLine | undefined): boolean =>
+    line !== undefined && asSpeech(line)?.speaker.accountId === props.player.details?.id;
+
+  const { chosen, choose, isAsking, ask, forget } = createIgnoring(untrack(() => props.player));
+  createEffect(
+    () => props.isOpen,
+    (isOpen) => {
+      if (!isOpen) forget();
+    },
+  );
+
+  return (
+    <>
+      <VirtualList
+        count={lines().length}
+        firstPosition={lines().length - 1}
+        likelyRowHeight={LIKELY_LINE_HEIGHT}
+        isLastRowOwn={isOwn(lines().at(-1))}
+        keyOf={(position) => lines()[position]}
+      >
+        {(position) => (
+          <Show when={lines()[position]}>
+            {(entry) => (
+              <PastChatLine entry={entry()} onChoose={() => choose(entry())}>
+                <Show when={chosen() === entry()}>
+                  <IgnoreButton onPress={ask} />
+                </Show>
+              </PastChatLine>
+            )}
+          </Show>
+        )}
+      </VirtualList>
+      <Show when={isAsking() && chosen()}>
+        {(speech) => <IgnoreQuestion speaker={speech().speaker} onIgnore={props.moderation.ignore} onClose={forget} />}
+      </Show>
+    </>
+  );
+};

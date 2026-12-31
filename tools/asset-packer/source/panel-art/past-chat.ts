@@ -7,5 +7,6 @@ export const PAST_CHAT_ART: PanelArt = {
     { name: 'tray-bar', sheet: 'tray_bar' },
     { name: 'tray-handle', sheet: 'tray_handle_close' },
     { name: 'room-change', sheet: 'room_change' },
+    { name: 'ignore-speaker', sheet: 'close_x' },
   ],
 };

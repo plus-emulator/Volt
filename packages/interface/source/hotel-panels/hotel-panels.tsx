@@ -16,6 +16,7 @@ import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { ModerationControls } from '../moderation-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -64,6 +65,7 @@ interface HotelPanelsProps {
   readonly loadPanelCommands: () => void;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
+  readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
   readonly openFloorPreview: FloorPreviewOpener;

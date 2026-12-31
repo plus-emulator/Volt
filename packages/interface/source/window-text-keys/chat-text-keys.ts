@@ -1,4 +1,6 @@
 export const CHAT_TEXT_KEYS = [
+  'chat.ignore_user.confirm.info',
+  'chat.ignore_user.confirm.title',
   'habbicon.recently.used',
   'habbicon.search.results',
   'habbicons.favourites.title',
