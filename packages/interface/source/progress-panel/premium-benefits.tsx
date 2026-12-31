@@ -46,7 +46,9 @@ export const PremiumBenefits = (props: PremiumBenefitsProps) => {
             {props.offer.credits}
             <ArtIcon name="reward-credits" title="credits" />
           </Show>
-          <Show when={props.offer.credits > 0 && props.offer.diamonds > 0}>+</Show>
+          <Show when={props.offer.credits > 0 && props.offer.diamonds > 0}>
+            <span class={styles['plus']}>+</span>
+          </Show>
           <Show when={props.offer.diamonds > 0}>
             {props.offer.diamonds}
             <ArtIcon name="reward-diamonds" title="diamonds" />
