@@ -5,7 +5,7 @@ import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { SpokenText } from './spoken-text.tsx';
 import styles from './chat-bubble.module.css';
 
-interface SpokenWords extends Pick<Speech, 'bubbleStyle' | 'isNameHidden' | 'text' | 'volume'> {
+export interface SpokenWords extends Pick<Speech, 'bubbleStyle' | 'isNameHidden' | 'text' | 'volume'> {
   readonly speaker: Pick<Avatar, 'figure' | 'kind' | 'name'>;
 }
 

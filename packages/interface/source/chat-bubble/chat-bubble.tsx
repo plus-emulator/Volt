@@ -4,15 +4,17 @@ import type { BubbleSize } from '../chat-log/bubble-flow.ts';
 import { WIDEST_BUBBLES } from '../chat-log/describe-chat-display.ts';
 import type { BubbleBox } from '../chat-log/stack-bubbles.ts';
 import { AUDIENCE_COLORS } from './audience-colors.ts';
-import { BubbleWords } from './bubble-words.tsx';
+import { BubbleWords, type SpokenWords } from './bubble-words.tsx';
 import { PLAIN_STACKING, readStacking, type Stacking } from './read-stacking.ts';
 import styles from './chat-bubble.module.css';
 
+export interface FloatingWords extends SpokenWords, Pick<Speech, 'audienceNumber' | 'bubbleWidth'> {}
+
 interface ChatBubbleProps {
-  readonly speech: Speech;
+  readonly speech: FloatingWords;
   readonly box: BubbleBox | undefined;
   readonly speakerCenter: number;
-  readonly followSpeaker: (onMove: (center: number | undefined) => void) => () => void;
+  readonly followSpeaker: (onMove: (center: number | undefined) => void) => (() => void) | undefined;
   readonly onMeasure: (size: BubbleSize) => void;
   readonly onPress: () => void;
 }
@@ -50,7 +52,7 @@ export const ChatBubble = (props: ChatBubbleProps) => {
     });
     return () => {
       observer.disconnect();
-      stopFollowing();
+      stopFollowing?.();
     };
   });
 
