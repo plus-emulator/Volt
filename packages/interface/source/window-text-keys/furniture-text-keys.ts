@@ -44,6 +44,7 @@ export const FURNITURE_TEXT_KEYS = [
   'furniture.recolor.title',
   'gift.trusted.banner.text',
   'gift.untrusted.banner.text',
+  'habboween.engraving.caption',
   'high.score.display.caption',
   'high.score.display.cleartype.alltime',
   'high.score.display.cleartype.daily',
@@ -123,4 +124,5 @@ export const FURNITURE_TEXT_KEYS = [
   'widgets.petpackage.name.pick',
   'widgets.petpackage.name.select',
   'widgets.petpackage.name.title',
+  'wildwest.engraving.caption',
 ] as const;

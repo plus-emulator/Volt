@@ -4,7 +4,7 @@ import { dynamic } from '@solidjs/web';
 import { AreaHiderPanel } from '../area-hider-panel/area-hider-panel.tsx';
 import { BackdropPanel } from '../backdrop-panel/backdrop-panel.tsx';
 import { BadgeDisplayPanel } from '../badge-display-panel/badge-display-panel.tsx';
-import { EngravingPanel } from '../engraving-panel/engraving-panel.tsx';
+import { createEngravingPanel } from '../engraving-panel/engraving-panel.tsx';
 import { FigureGatePanel } from '../figure-gate-panel/figure-gate-panel.tsx';
 import { MannequinPanel } from '../mannequin-panel/mannequin-panel.tsx';
 import { MusicPanel } from '../music-panel/music-panel.tsx';
@@ -22,7 +22,6 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   areaHider: AreaHiderPanel,
   backdrop: BackdropPanel,
   badgeDisplay: BadgeDisplayPanel,
-  engraving: EngravingPanel,
   figureGate: FigureGatePanel,
   mannequin: MannequinPanel,
   musicPlayer: MusicPanel,
@@ -33,6 +32,9 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   seed: SeedPanel,
   stackHeight: StackHeightPanel,
   walkHeight: WalkHeightPanel,
+  engraving: createEngravingPanel('love'),
+  skullEngraving: createEngravingPanel('skull'),
+  wantedEngraving: createEngravingPanel('wanted'),
   coat: createTreatmentPanel('coat'),
   hairstyle: createTreatmentPanel('hairstyle'),
   hairDye: createTreatmentPanel('hairDye'),

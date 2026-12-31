@@ -30,7 +30,7 @@ export class FurnitureUses {
       dice: (dice) => this.#playDice(dice),
       figureGate: this.#show('figureGate'),
       forum: ({ id }) => this.#openForum(id),
-      friendLock: (lock) => this.#useFriendLock(lock),
+      friendLock: this.#useFriendLock('engraving'),
       gate: ({ id }) => furniture.enterGate(id),
       gift: ({ id }) => this.#lookAtGift(id),
       groupFurniture: (item) => this.#useGroupFurniture(item),
@@ -51,10 +51,12 @@ export class FurnitureUses {
         if (!(scoreboard.layerTag in SCORE_STEPS)) furniture.use(scoreboard, RESET_SCORE);
       },
       seed: this.#show('seed'),
+      skullLock: this.#useFriendLock('skullEngraving'),
       stackHeight: (tile, { name }) =>
         this.#show(name.startsWith(WALK_HEIGHT_CLASS) ? 'walkHeight' : 'stackHeight')(tile),
       trophy: ({ id }) => this.#readTrophy(id),
       video: ({ id }) => contents.openVideos(id),
+      wantedPoster: this.#useFriendLock('wantedEngraving'),
       wheel: ({ id }) => furniture.spinWheel(id),
       workbench: ({ id }) => workbench.open(id),
     };
@@ -102,11 +104,13 @@ export class FurnitureUses {
     if (groupId) session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
   }
 
-  #useFriendLock(lock: TouchedFurniture): void {
+  #useFriendLock(engraving: LiveTopic): (lock: TouchedFurniture) => void {
     const { room, session } = this.#options;
-    const furniture = room.floorFurniture.get(lock.id);
-    if (furniture && readEngraving(furniture)) this.#show('engraving')(lock);
-    else session.furniture.use(lock);
+    return (lock) => {
+      const furniture = room.floorFurniture.get(lock.id);
+      if (furniture && readEngraving(furniture)) this.#show(engraving)(lock);
+      else session.furniture.use(lock);
+    };
   }
 
   #readTrophy(id: number): void {

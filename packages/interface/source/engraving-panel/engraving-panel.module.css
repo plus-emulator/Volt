@@ -1,29 +1,115 @@
 @layer components {
-  .engraving {
-    display: grid;
-    grid-template-rows: 1fr auto auto;
-    justify-items: center;
-    gap: 0.5rem;
+  header:has(+ .card) {
+    display: none;
+  }
+
+  .card {
+    --paper: #e4cee3;
+    --ink: #59224a;
+    --name-ink: var(--ink);
+    --etching: #fff;
+    --caption-top: 8rem;
+    --date-top: 9.5625rem;
+    --names-start: 1.1875rem;
+    --names-gap: 2.125rem;
+
+    position: relative;
     box-sizing: border-box;
-    inline-size: 23.0625rem;
-    min-block-size: 10.75rem;
+    inline-size: 23.4375rem;
     max-inline-size: 100%;
-    padding: 0.4375rem 1.1875rem 0.75rem;
+    block-size: 13.125rem;
+    color: var(--ink);
+    font-weight: bold;
+    text-shadow: 0 0.0625rem 0 var(--etching);
+
+    &::before {
+      position: absolute;
+      inset: 1.75rem 1.3125rem 0.6875rem 0.9375rem;
+      padding: 0.3125rem 0.5rem;
+      background: var(--paper);
+      text-align: end;
+      content: "×";
+    }
+
+    &[data-design="skull"] {
+      --paper: #716970;
+      --ink: #2a2420;
+      --name-ink: #6b115c;
+      --etching: #958d95;
+      --caption-top: 8.25rem;
+      --date-top: 9.75rem;
+      --names-start: 1.25rem;
+      --names-gap: 1.5rem;
+    }
+
+    &[data-design="wanted"] {
+      --paper: #dcbe86;
+    }
+
+    & > * {
+      position: absolute;
+      margin: 0;
+    }
+  }
+
+  .picture {
+    inset: 0;
   }
 
   .friends {
+    inset: 0.4375rem auto auto 7.1875rem;
     display: flex;
-    align-items: end;
     gap: 0.0625rem;
+
+    & > span {
+      place-items: center;
+      inline-size: 4.375rem;
+      block-size: 7.1875rem;
+    }
+  }
+
+  .caption {
+    inset: var(--caption-top) 4.75rem auto 5.125rem;
+    font-size: var(--font-size-body);
+    text-align: center;
+  }
+
+  .date {
+    inset: var(--date-top) 4.6875rem auto 5.1875rem;
+    text-align: center;
   }
 
   .names {
+    inset: 11.0625rem 1.5rem auto var(--names-start);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-self: stretch;
+    grid-template-columns: 9.25rem 1fr;
+    column-gap: var(--names-gap);
+    color: var(--name-ink);
 
-    & > :last-child {
+    & > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & > :first-child {
       text-align: end;
+    }
+  }
+
+  .close {
+    inset: 2.0625rem 1.5rem auto auto;
+    inline-size: 1.3125rem;
+    block-size: 1.0625rem;
+
+    &::after {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: max(100%, var(--size-control));
+      block-size: max(100%, var(--size-control));
+      translate: -50% -50%;
+      content: "";
     }
   }
 }

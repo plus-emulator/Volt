@@ -189,6 +189,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | high scores     | The best results of a game, shown in the room      | leaderboard        |
 | friend lock     | Furniture that two friends close together          | love lock          |
 | engraving       | The names and date on a closed friend lock         | inscription        |
+| skull lock      | A friend lock of the Day of the Dead               |                    |
+| wanted poster   | A friend lock for two outlaws                      | wild west lock     |
 | mystery box     | A box its owner opens with a player with a key     | surprise box       |
 | mystery key     | The key that opens mystery boxes of its colour     | lock key           |
 | recycler box    | A box with furniture that the recycler made        | ecotron            |

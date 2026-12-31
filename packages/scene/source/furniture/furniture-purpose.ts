@@ -24,9 +24,11 @@ export type FurniturePurpose =
   | 'recyclerBox'
   | 'scoreboard'
   | 'seed'
+  | 'skullLock'
   | 'stackHeight'
   | 'trophy'
   | 'video'
+  | 'wantedPoster'
   | 'wheel'
   | 'workbench';
 
@@ -51,7 +53,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_guild_customized: 'groupFurniture',
   furniture_habbowheel: 'wheel',
   furniture_hockey_score: 'scoreboard',
-  furniture_hween_lovelock: 'friendLock',
+  furniture_hween_lovelock: 'skullLock',
   furniture_internal_link: 'link',
   furniture_jukebox: 'musicPlayer',
   furniture_lovelock: 'friendLock',
@@ -66,5 +68,6 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_sound_machine: 'musicPlayer',
   furniture_stickie: 'note',
   furniture_trophy: 'trophy',
+  furniture_wildwest_wanted: 'wantedPoster',
   furniture_youtube: 'video',
 };

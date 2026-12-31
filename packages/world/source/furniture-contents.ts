@@ -102,8 +102,10 @@ export type LiveTopic =
   | 'recolorable'
   | 'recyclerBox'
   | 'seed'
+  | 'skullEngraving'
   | 'stackHeight'
   | 'walkHeight'
+  | 'wantedEngraving'
   | Treatment;
 
 export interface LiveContent {
