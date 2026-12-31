@@ -34,6 +34,8 @@ const TRAITS: Readonly<Record<string, (type: JsonObject) => boolean>> = {
   moodLight: ({ category, classname, furniline }) =>
     hasPrefix(classname, 'dimmer_') || furniline === 'dimmers' || category === 'dimmer',
   note: ({ specialtype }) => specialtype === NOTE_TYPE,
+  cannotTrade: ({ tradeable }) => tradeable === false,
+  cannotRecycle: ({ recyclable }) => recyclable === false,
   painting: ({ classname }) => hasPrefix(classname, 'diamond_painting'),
 };
 

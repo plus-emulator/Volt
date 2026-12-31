@@ -1,5 +1,5 @@
 import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type GroupLook, type Price } from '@volt/world';
-import { createMemo, type Element as SolidElement, Show } from 'solid-js';
+import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -8,6 +8,7 @@ import { SongFacts } from '../song-preview/song-facts.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
 import { BotPicture } from './bot-picture.tsx';
 import { findLimitedEdition, LimitedSupply } from './limited-supply.tsx';
+import { OfferFacts } from './offer-facts.tsx';
 import styles from './offer-preview.module.css';
 
 interface OfferPreviewProps {
@@ -72,7 +73,19 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       <OfferStage {...props} />
       <div class={styles['description']} data-song={props.songKey ? '' : undefined}>
         <strong>{props.description.title}</strong>
-        <Show when={props.songKey}>
+        <Show
+          when={props.songKey}
+          fallback={
+            <Loading>
+              <OfferFacts
+                offer={props.offer}
+                text={props.description.text}
+                hasLimits={!props.controls.warehouse}
+                building={props.controls.recycling.building}
+              />
+            </Loading>
+          }
+        >
           {(songKey) => <SongFacts songKey={songKey()} music={props.controls.music.music} />}
         </Show>
       </div>

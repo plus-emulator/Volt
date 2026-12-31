@@ -17,6 +17,8 @@ export const SHOP_ART: PanelArt = {
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },
     { name: 'preview-zoom', sheet: 'roomtools_magnifier' },
     { name: 'preview-pose', sheet: 'avatar_editor_tabs_ae_tabs_generic', region: [10, 0, 22, 22] },
+    { name: 'cannot-trade', sheet: 'inventory_furni_no_trade_icon' },
+    { name: 'cannot-recycle', sheet: 'inventory_furni_no_recycle_icon' },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
     { name: 'badge-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_badge_included' },
     { name: 'bundle', bundle: CATALOGUE_BUNDLE, sheet: 'ctlg_pic_deal_icon_narrow' },

@@ -32,6 +32,8 @@ export type FurnitureTrait =
   | 'moodLight'
   | 'note'
   | 'painting'
+  | 'cannotTrade'
+  | 'cannotRecycle'
   | 'collectible';
 
 export type FurnitureClass = 'furnitureType' | 'clothingType' | 'design' | 'environment';

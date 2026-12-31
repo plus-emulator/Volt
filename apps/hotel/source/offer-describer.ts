@@ -1,5 +1,5 @@
 import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
-import { type CatalogueProduct, findAddedBadge, findSingleProduct, isBundle } from '@volt/world';
+import { type CatalogueOffer, type CatalogueProduct, findAddedBadge, findSingleProduct, isBundle } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 import { loadText } from './load-text.ts';
 import { loadMessageTexts, readMessageTexts } from './message-texts.ts';
@@ -59,13 +59,17 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
     if (furniture) return describeFurniture(furniture).title;
     return product?.kind === 'effect' ? effectTitles.get(`fx_${product.typeId}`) : undefined;
   };
+  const nameOffer = (offer: CatalogueOffer): string =>
+    isBundle(offer) ? 'Bundle' : (nameProduct(findSingleProduct(offer)) ?? offer.productCode);
   return (offer) => {
     const { imagePath, productCode } = offer;
     const product = findSingleProduct(offer);
     const badge = findAddedBadge(offer);
+    const [title, text] = titles.get(productCode)?.split('|') ?? [];
     const icon = product ? locateIcon(product) : '';
     return {
-      title: titles.get(productCode) ?? (isBundle(offer) ? 'Bundle' : (nameProduct(product) ?? productCode)),
+      text,
+      title: title ?? nameOffer(offer),
       iconUrl: imagePath ? locateImage(imagePath) : icon,
       badgeUrl: badge && locateImage(`album1584/${badge}.gif`),
     };

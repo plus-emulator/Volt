@@ -26,6 +26,7 @@ import type { TargetedOfferControls } from './targeted-offer-controls.ts';
 
 export interface OfferDescription {
   readonly title: string;
+  readonly text?: string | undefined;
   readonly iconUrl: string;
   readonly badgeUrl?: string | undefined;
 }

@@ -9,6 +9,6 @@ export const packProductTitles = (
   );
   return readObjects(readObject(productdata)['product'])
     .filter(({ code, name }) => typeof name === 'string' && !classNames.has(code))
-    .map(({ code, name }) => `${String(code)}|${String(name)}`)
+    .map(({ code, description, name }) => [code, name, description ?? ''].join('|'))
     .join('\n');
 };

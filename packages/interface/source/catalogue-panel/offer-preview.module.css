@@ -61,6 +61,12 @@
     font-weight: bold;
     pointer-events: none;
 
+    & > small {
+      min-block-size: 1lh;
+      font-size: var(--font-size-small);
+      font-weight: normal;
+    }
+
     &[data-song] {
       inset-block-start: 1rem;
       inset-inline-start: 0.75rem;
