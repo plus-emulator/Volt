@@ -66,7 +66,13 @@
 
   .button {
     position: absolute;
-    inset: 14.1875rem 0.4375rem auto auto;
+    inset: 14.875rem 0.4375rem auto auto;
+
+    @media not (pointer: coarse) {
+      & > [data-look] > button {
+        min-block-size: 1.3125rem;
+      }
+    }
   }
 
   @media (width < 52rem) {

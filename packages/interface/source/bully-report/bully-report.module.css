@@ -106,6 +106,12 @@
     display: grid;
     place-content: center;
     block-size: 2.6875rem;
+
+    @media not (pointer: coarse) {
+      & > [data-look] > button {
+        min-block-size: 1.3125rem;
+      }
+    }
   }
 
   .answer {

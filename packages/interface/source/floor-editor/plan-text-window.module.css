@@ -4,7 +4,7 @@
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 0.375rem;
     box-sizing: border-box;
-    padding: 0.75rem 0.25rem 0.75rem 0.5rem;
+    padding: 0.75rem 0.25rem 0.6875rem 0.5rem;
 
     @media (width < 60rem) or (height < 30rem) {
       inline-size: min(23rem, 100dvi - 1rem);
@@ -57,6 +57,10 @@
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
-    padding-inline-end: 0.5rem;
+    padding-inline-end: 0.625rem;
+
+    & [data-look] > button {
+      min-block-size: max(1.6875rem, var(--size-control));
+    }
   }
 }

@@ -60,6 +60,14 @@
       justify-content: space-between;
     }
 
+    & [data-look] > button {
+      min-block-size: max(1.9375rem, var(--size-control));
+    }
+
+    & [data-look] > button > span {
+      margin-block: 0.0625rem 0.125rem;
+    }
+
     & :disabled {
       color: inherit;
       opacity: 0.4;

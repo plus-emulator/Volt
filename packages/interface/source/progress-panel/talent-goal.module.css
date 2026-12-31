@@ -77,14 +77,14 @@
 
   @media not (pointer: coarse) {
     .commands {
-      --size-control: 2rem;
+      --size-control: 2.0625rem;
     }
   }
 
   .commands {
     display: grid;
     justify-content: center;
-    padding: 0.6875rem 0.125rem 0.6875rem 0;
+    padding: 0.6875rem 0.125rem 0.625rem 0;
     border-block-start: 0.0625rem solid var(--color-goal-line);
     box-shadow: inset 0 0.0625rem #fff;
 
