@@ -6,6 +6,7 @@
     --track-chosen: #bdd6ef;
     --track-rule: hwb(from var(--track-light) h calc((95 - b) * (w / (100 - b) - 0.1)) calc(b + 5));
     --track-mark: hwb(from var(--track-medium) h calc((82 - b) * (w / (100 - b) - 0.36)) calc(b + 18));
+    --track-connector: hwb(from var(--track-medium) h calc((90 - b) * (w / (100 - b) - 0.2)) calc(b + 10) / 50%);
 
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
