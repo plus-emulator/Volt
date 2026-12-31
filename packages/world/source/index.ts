@@ -171,17 +171,7 @@ export {
   writeColorProperties,
 } from './recolorable.ts';
 export { CREDITS_TYPE, type Reward, type RewardStatus } from './reward.ts';
-export {
-  advanceTask,
-  claimReward,
-  countReadyRewards,
-  findRewardStatus,
-  type PremiumOffer,
-  type RewardTrack,
-  TRACK_THEMES,
-  type TrackReward,
-  type TrackTask,
-} from './reward-track.ts';
+export * from './reward-track.ts';
 export {
   chooseVisitedRoom,
   type BullyReportOutcome,
