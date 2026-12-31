@@ -19,12 +19,12 @@
     grid-template-columns: 6.875rem 6.875rem;
     justify-content: space-between;
     row-gap: 1.3125rem;
-    padding: 0.875rem 0.625rem 0.5rem 0.5rem;
+    padding: 1.0625rem 0.625rem 0.4375rem 0.5rem;
     font-size: 0.8125rem;
 
     & > p {
       grid-column: 1 / -1;
-      min-block-size: 2.9375rem;
+      min-block-size: 2.8125rem;
       margin: 0 0.25rem;
       font-weight: bold;
       text-align: center;

@@ -121,6 +121,7 @@
     display: grid;
     grid-area: blue;
     align-content: start;
+    row-gap: 0.125rem;
 
     &[data-team="2"] {
       grid-area: red;

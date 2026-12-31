@@ -4,7 +4,7 @@
 
     display: grid;
     grid-template-columns: 1fr auto;
-    margin: 0.25rem 1.25rem 0;
+    margin: 0.25rem 1.375rem 0;
     font-size: 0.6875rem;
     font-weight: bold;
     line-height: 0.875rem;
@@ -14,7 +14,7 @@
     }
 
     & dd {
-      margin: 0;
+      margin: 0.0625rem 0 -0.0625rem;
       font-size: var(--font-size-dense);
       text-align: end;
       font-weight: normal;
@@ -25,6 +25,7 @@
 
   .glow {
     position: absolute;
+    place-self: start;
     inline-size: 3.8125rem;
     block-size: 3.8125rem;
     background: var(--icon-rematch-glow) no-repeat;

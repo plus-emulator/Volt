@@ -11,6 +11,7 @@
   .places {
     position: relative;
     display: grid;
+    align-content: start;
     gap: 0.4375rem;
     box-sizing: border-box;
     block-size: 12.625rem;

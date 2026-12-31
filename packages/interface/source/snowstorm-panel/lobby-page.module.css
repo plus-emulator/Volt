@@ -8,7 +8,7 @@
 
   .status {
     position: absolute;
-    inset-block-start: 7.375rem;
+    inset-block-start: 9.125rem;
     inset-inline-start: 2.5rem;
     inline-size: 20.9375rem;
     color: var(--color-text-on-dark);
@@ -22,7 +22,7 @@
 
   .players {
     position: absolute;
-    inset-block-start: 11.125rem;
+    inset-block-start: 12.875rem;
     inset-inline-start: 2.5rem;
     display: flex;
     flex-wrap: wrap;
@@ -51,7 +51,7 @@
 
   .leave {
     position: absolute;
-    inset-block-start: 23.875rem;
+    inset-block-start: 25.5625rem;
     inset-inline-start: 11.125rem;
     display: flex;
     inline-size: 3.9375rem;
