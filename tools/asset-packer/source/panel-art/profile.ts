@@ -8,14 +8,10 @@ const COMMAND_REGIONS = {
   '-pressed': [57, 50, 11, 24],
   '-off': [69, 50, 11, 24],
 } as const;
-const BROWSE_REGIONS = { '': [89, 0, 9, 22], '-hovered': [89, 46, 9, 22], '-pressed': [109, 0, 9, 22] } as const;
 
 const PROFILE_PARTS: readonly SkinPart[] = [
   ...Object.entries(COMMAND_REGIONS).map(
     ([state, region]): SkinPart => ({ name: `profile-command${state}`, sheet: PLAIN_SHEET, region, slices: [5] }),
-  ),
-  ...Object.entries(BROWSE_REGIONS).map(
-    ([state, region]): SkinPart => ({ name: `profile-browse${state}`, sheet: PLAIN_SHEET, region, slices: [3] }),
   ),
   {
     name: 'profile-group',

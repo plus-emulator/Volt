@@ -44,10 +44,7 @@ const NOTE_PICTURES = ['dreams', 'juninas', 'shakesp', 'vd', 'xmas'];
 export const NOTES_ART: PanelArt = {
   fileName: 'notes.css',
   bundle: 'habbo-room-ui-com.hab',
-  icons: NOTE_PICTURES.flatMap((picture): readonly SkinIcon[] => [
-    { name: `note-${picture}`, sheet: `stickie_${picture}` },
-    { name: `note-${picture}-close`, sheet: 'stickie_close' },
-  ]),
+  icons: NOTE_PICTURES.map((picture) => ({ name: `note-${picture}`, sheet: `stickie_${picture}` })),
 };
 
 export const MANNEQUIN_ART: PanelArt = {

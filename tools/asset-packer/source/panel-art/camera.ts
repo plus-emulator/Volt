@@ -28,8 +28,6 @@ export const CAMERA_ART: PanelArt = {
     { name: 'effect-locked', sheet: 'camera_locked' },
     { name: 'strength', sheet: 'camera_fx_slider_bottom_active' },
     { name: 'strength-thumb', sheet: 'camera_fx_slider_button' },
-    { name: 'price-credits', sheet: 'habbo_icons_png', region: [138, 16, 22, 22] },
-    { name: 'price-duckets', sheet: 'habbo_icons_png', region: [160, 16, 22, 22] },
     { name: 'photo-save', sheet: 'tools_tools_download_icon' },
     { name: 'photo-zoom', sheet: 'roomtools_magnifier' },
   ],

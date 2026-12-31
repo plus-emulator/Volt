@@ -36,7 +36,7 @@
 
     &[data-look="etched"] {
       --art-button: var(--art-etched-button);
-      --art-button-hovered: var(--art-etched-button-hovered);
+      --art-button-hovered: var(--art-etched-button);
       --art-button-pressed: var(--art-etched-button-pressed);
       --art-button-off: var(--art-etched-button);
 

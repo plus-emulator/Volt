@@ -47,7 +47,7 @@ const countDuckets = (earnings: readonly Earning[], source: EarningSource | unde
     .reduce((sum, { amounts }) => sum + amounts.duckets, 0);
 
 export const EarningsPanel = (props: EarningsPanelProps) => {
-  loadPanelArt('earnings');
+  loadPanelArt('earnings', 'reward-pictures');
   const readText = useWindowTexts();
   const { commands, ducketLimit, progress, purse } = props.controls;
   const [question, setQuestion] = createSignal<{ readonly source: EarningSource | undefined }>();

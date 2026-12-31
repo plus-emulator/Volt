@@ -2,6 +2,7 @@ import { type Friend, type Relationship, RELATIONSHIPS } from '@volt/world';
 import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
 import { RELATIONSHIP_SIGNS } from '../relationship-signs.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './relationship-menu.module.css';
@@ -33,7 +34,7 @@ export const RelationshipMenu = (props: RelationshipMenuProps) => {
         onClick={({ currentTarget }) => setCorner(currentTarget.getBoundingClientRect())}
       >
         <Show when={props.friend.relationship !== 'none'}>
-          <ArtIcon name={props.friend.relationship} title={RELATIONSHIP_SIGNS[props.friend.relationship]} />
+          <RelationshipIcon relationship={props.friend.relationship} />
         </Show>
         <ArtIcon name="friend-drop" title="" />
       </button>
@@ -46,7 +47,7 @@ export const RelationshipMenu = (props: RelationshipMenuProps) => {
         <For each={RELATIONSHIPS}>
           {(relationship) => (
             <ArtButton
-              icon={relationship}
+              icon={`relationship-${relationship}`}
               title={RELATIONSHIP_SIGNS[relationship]}
               label={CHOICE_LABELS[relationship]}
               tip=""

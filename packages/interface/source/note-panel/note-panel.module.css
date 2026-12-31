@@ -1,5 +1,7 @@
 @layer components {
   header:has(+ .note) {
+    --panel-art-close: var(--icon-note-paper-close);
+
     grid-template-rows: 100%;
   }
 

@@ -35,18 +35,18 @@
     min-block-size: max(1.875rem, var(--size-control));
     padding: 0 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-profile-browse);
+    border-image: var(--art-plain-button);
     background: none;
     color: inherit;
     font: inherit;
     cursor: pointer;
 
     &:hover {
-      border-image: var(--art-profile-browse-hovered);
+      border-image: var(--art-plain-button-hovered);
     }
 
     &:active {
-      border-image: var(--art-profile-browse-pressed);
+      border-image: var(--art-plain-button-pressed);
     }
 
     &:focus-visible {

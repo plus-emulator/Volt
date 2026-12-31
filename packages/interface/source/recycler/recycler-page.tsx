@@ -17,7 +17,7 @@ interface RecyclerPageProps {
 }
 
 const RecyclerMachine = () => {
-  loadPanelArt('recycler');
+  loadPanelArt('recycler', 'reward-pictures');
   return (
     <span class={styles['machine']}>
       <ArtIcon name="recycler-title" title="" />

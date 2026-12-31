@@ -1,4 +1,4 @@
-import type { SkinPart, SkinTint } from '../skin-parts.ts';
+import { listButtonParts, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const WIRED_MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
@@ -16,23 +16,6 @@ const FOLD_GRAY: SkinTint = { color: [0x99, 0x99, 0x99], rows: EVERY_ROW };
 const CHOOSER_GRAY: SkinTint = { color: [0x77, 0x77, 0x77], rows: EVERY_ROW };
 const DANGER_RED: SkinTint = { color: [0xe3, 0x39, 0x34], rows: EVERY_ROW };
 
-const BUTTON_STATES = [
-  { suffix: '', left: 32, width: 11 },
-  { suffix: '-hovered', left: 44, width: 12 },
-  { suffix: '-pressed', left: 57, width: 11 },
-  { suffix: '-off', left: 69, width: 11 },
-];
-
-const DANGER_BUTTONS = BUTTON_STATES.map(
-  ({ left, suffix, width }): SkinPart => ({
-    name: `danger-button${suffix}`,
-    sheet: PLAIN_SHEET,
-    region: [left, 75, width, 22],
-    slices: [5],
-    tint: DANGER_RED,
-  }),
-);
-
 export const WIRED_ART: PanelArt = {
   fileName: 'wired.css',
   bundle: 'habbo-window-manager-com.hab',
@@ -44,7 +27,7 @@ export const WIRED_ART: PanelArt = {
     { name: 'wired-bubble', sheet: UBUNTU_SHEET, region: [300, 15, 34, 34], slices: [7, 7, 8, 7] },
     { name: 'wired-value', sheet: UBUNTU_SHEET, region: [10, 190, 25, 22], slices: [5, 5, 6, 5], tint: VALUE_BLUE },
     { name: 'wired-paper', sheet: PLAIN_SHEET, region: [20, 229, 18, 20], slices: [6, 6, 8, 6] },
-    ...DANGER_BUTTONS,
+    ...listButtonParts('danger-button', 75, DANGER_RED),
   ],
   icons: [
     ...WIRED_MOVES.map((move) => ({ name: `move-${move}`, sheet: `wired_styles_volter_move_${move}` })),

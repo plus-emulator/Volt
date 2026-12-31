@@ -6,7 +6,7 @@
     inset-block-start: 5.25rem;
     inline-size: 2.0625rem;
     block-size: 2.125rem;
-    background: var(--icon-track-back) no-repeat;
+    background: var(--icon-achievement-back) no-repeat;
     filter: var(--etching);
 
     &:hover {

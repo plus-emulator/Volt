@@ -14,6 +14,11 @@ interface EarningRowProps {
 }
 
 const EARNED_KINDS: readonly EarnedKind[] = ['duckets', 'credits', 'products'];
+const KIND_ICONS: Readonly<Record<EarnedKind, string>> = {
+  duckets: 'reward-duckets',
+  credits: 'reward-credits',
+  products: 'earned-products',
+};
 
 export const EarningRow = (props: EarningRowProps) => {
   const readText = useWindowTexts();
@@ -31,7 +36,7 @@ export const EarningRow = (props: EarningRowProps) => {
         <For each={shownKinds()}>
           {(kind) => (
             <b>
-              <ArtIcon name={`earned-${kind}`} title="" />
+              <ArtIcon name={KIND_ICONS[kind]} title="" />
               {String(countEarned(kind))}
             </b>
           )}

@@ -1,24 +1,10 @@
-import type { SkinPart, SkinTint } from '../skin-parts.ts';
+import { listButtonParts, type SkinPart, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const ICON_SHEET = { bundle: 'habbo-window-manager-com.hab', sheet: 'habbo_icons_png' };
 const ARROW_BLACK: SkinTint = { color: [0x00, 0x00, 0x00], rows: 10 };
 const REJECT_RED: SkinTint = { color: [0xd9, 0x40, 0x36], rows: Number.POSITIVE_INFINITY };
 const VISIT_GREEN: SkinTint = { color: [0x47, 0x8c, 0x27], rows: Number.POSITIVE_INFINITY };
-const BUTTON_STATES = [
-  { suffix: '', x: 32, width: 11 },
-  { suffix: '-hovered', x: 44, width: 12 },
-  { suffix: '-pressed', x: 57, width: 11 },
-  { suffix: '-off', x: 69, width: 11 },
-] as const;
-const listButtonParts = (name: string, tint?: SkinTint): readonly SkinPart[] =>
-  BUTTON_STATES.map(({ suffix, width, x }) => ({
-    name: `${name}${suffix}`,
-    sheet: 'habbo_blue_skin_png',
-    region: [x, 75, width, 22],
-    slices: [5],
-    ...(tint && { tint }),
-  }));
 const TAB_REGIONS = {
   'group-tab': [457, 0, 11, 20],
   'group-tab-hovered': [444, 23, 11, 20],
@@ -62,8 +48,8 @@ export const GROUPS_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   parts: [
     ETCHED_BOX,
-    ...listButtonParts('group-reject-button', REJECT_RED),
-    ...listButtonParts('group-visit-button', VISIT_GREEN),
+    ...listButtonParts('group-reject-button', 75, REJECT_RED),
+    ...listButtonParts('group-visit-button', 75, VISIT_GREEN),
     ...TABS,
     ...FORM_PARTS,
   ],

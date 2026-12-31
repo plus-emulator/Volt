@@ -7,7 +7,7 @@ interface ButtonCuts {
   readonly name: string;
   readonly sheet: string;
   readonly slices: SkinPart['slices'];
-  readonly regions: Readonly<Record<'' | '-hovered' | '-pressed', Region> & Partial<Record<'-off', Region>>>;
+  readonly regions: Readonly<Record<'' | '-pressed', Region> & Partial<Record<'-hovered' | '-off', Region>>>;
 }
 
 const listStates = ({ name, regions, sheet, slices }: ButtonCuts): readonly SkinPart[] =>
@@ -45,7 +45,7 @@ export const ETCHED_BUTTONS_ART: PanelArt = {
     name: 'etched-button',
     sheet: 'illumina_light_button_default_png',
     slices: [8, 4, 8, 6],
-    regions: { '': [0, 0, 11, 28], '-hovered': [0, 0, 11, 28], '-pressed': [0, 50, 11, 28] },
+    regions: { '': [0, 0, 11, 28], '-pressed': [0, 50, 11, 28] },
   }),
   icons: [],
 };

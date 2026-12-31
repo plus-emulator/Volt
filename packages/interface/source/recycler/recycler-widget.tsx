@@ -119,7 +119,7 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
       <Show when={props.recycling.price.points > 0}>
         <strong class={styles['cost']}>
           {props.recycling.price.points}
-          <ArtIcon name="recycler-duckets" title="duckets" />
+          <ArtIcon name="reward-duckets" title="duckets" />
         </strong>
       </Show>
       <span class={styles['recycle']}>

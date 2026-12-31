@@ -121,7 +121,6 @@ export const REWARD_TRACK_ART: PanelArt = {
   bundle: 'habbo-window-manager-com.hab',
   icons: [
     ...TRACK_SHEETS.map((sheet) => ({ name: `track-${sheet.replaceAll('_', '-')}`, sheet: `reward_track_${sheet}` })),
-    { name: 'track-back', sheet: 'icons_back' },
     { name: 'track-forward', sheet: 'icons_forward' },
     ...TASK_PICTURES.map((picture) => ({ name: `track-task-${picture}`, sheet: `reward_track_tasks_${picture}` })),
   ],
@@ -150,7 +149,5 @@ export const EARNINGS_ART: PanelArt = {
       sheet: `vault_earnings_icon_${sheet}`,
     })),
     { name: 'earned-products', sheet: 'vault_icon_present' },
-    { name: 'earned-duckets', sheet: 'habbo_icons_png', region: [160, 16, 22, 22] },
-    { name: 'earned-credits', sheet: 'habbo_icons_png', region: [138, 16, 22, 22] },
   ],
 };
