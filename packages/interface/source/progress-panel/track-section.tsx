@@ -13,7 +13,7 @@ import { TrackPrizes } from './track-prizes.tsx';
 import { TrackProfile } from './track-profile.tsx';
 import { TrackTasks } from './track-tasks.tsx';
 
-const TRACK_RULES: WindowRules = { size: [1103, 722], place: ['center', 20], margins: [44, 12, 11] };
+const TRACK_RULES: WindowRules = { size: [1103, 722], place: 'center', margins: [44, 12, 11] };
 
 const THEME_FRAMES: Readonly<Record<RewardTrack['theme'], Frame>> = {
   blue: 'track-blue',

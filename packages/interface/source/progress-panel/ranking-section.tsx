@@ -13,7 +13,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 type RankingPart = 'explanation' | 'option' | 'title';
 
-const RANKING_RULES: WindowRules = { size: [412, 650], place: ['center', 20], margins: [56, 18, 17] };
+const RANKING_RULES: WindowRules = { size: [412, 650], place: 'center', margins: [56, 18, 17] };
 
 export const RankingSection = (props: SectionProps) => {
   const { commands, progress } = props.controls;

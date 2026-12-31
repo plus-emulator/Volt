@@ -15,7 +15,7 @@ import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';
 import { UnclaimedTasks } from './unclaimed-tasks.tsx';
 
-const NARROW_RULES: WindowRules = { size: [428, 'auto'], place: ['center', 20], margins: [38, 13, 5] };
+const NARROW_RULES: WindowRules = { size: [428, 'auto'], place: [43, 37], margins: [38, 13, 5] };
 const WIDE_RULES: WindowRules = { ...NARROW_RULES, size: [452, 'auto'] };
 const MOST_VISIBLE_TASKS = 4;
 const FEWEST_UNITS = 3;

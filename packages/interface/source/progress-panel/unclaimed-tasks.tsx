@@ -13,7 +13,7 @@ interface UnclaimedTasksProps {
   readonly onClose: () => void;
 }
 
-const UNCLAIMED_RULES: WindowRules = { size: [452, 426], place: 'center', margins: [43, 13, 10] };
+const UNCLAIMED_RULES: WindowRules = { size: [452, 426], place: [43, 37], margins: [43, 13, 10] };
 
 export const UnclaimedTasks = (props: UnclaimedTasksProps) => {
   const text = useWindowTexts();
