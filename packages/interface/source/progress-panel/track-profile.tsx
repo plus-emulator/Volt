@@ -48,6 +48,7 @@ export const TrackProfile = (props: TrackProfileProps) => {
         <span>{text('reward_track.profile.points_collected')}</span>
       </div>
       <span class={styles['collected']}>
+        <span class={styles['check']} />
         {text('reward_track.profile.rewards_collected', {
           progress: claimedCount(),
           total: props.track.rewards.length,

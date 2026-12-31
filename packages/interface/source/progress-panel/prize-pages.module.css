@@ -16,7 +16,7 @@
     }
 
     &:disabled {
-      opacity: 0.5;
+      opacity: 0.25;
       filter: none;
       translate: none;
     }

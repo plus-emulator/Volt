@@ -11,7 +11,7 @@
   .fill {
     display: block;
     box-sizing: border-box;
-    inline-size: calc(var(--done) * (100% + 0.125rem));
+    inline-size: round(var(--done) * (100% + 0.125rem), 0.0625rem);
     block-size: 0.4375rem;
     margin: -0.0625rem;
     border: 0.0625rem solid #000;

@@ -3,7 +3,7 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    background: var(--picture) no-repeat center;
+    background: var(--picture) no-repeat calc(50% - 0.02rem) calc(50% - 0.02rem);
     image-rendering: pixelated;
   }
 
