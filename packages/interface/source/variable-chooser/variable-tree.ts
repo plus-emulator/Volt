@@ -11,6 +11,14 @@ interface Entry {
   readonly parts: readonly string[];
 }
 
+const MOST_PARTS = 20;
+
+const splitName = (name: string): readonly string[] => {
+  const parts = name.split('.');
+  const last = MOST_PARTS - 1;
+  return parts.length > MOST_PARTS ? [...parts.slice(0, last), parts.slice(last).join('.')] : parts;
+};
+
 const growBranch = (entries: readonly Entry[], depth: number): readonly VariableNode[] =>
   [...Map.groupBy(entries, ({ parts }) => parts[depth] ?? '')].map(([name, members]) => ({
     name,
@@ -29,7 +37,7 @@ const findOnlyVariable = ({ children, variable }: VariableNode): WiredVariable |
 
 export const growTree = (variables: readonly WiredVariable[]): readonly VariableNode[] =>
   growBranch(
-    variables.map((variable) => ({ variable, parts: variable.name.split('.') })),
+    variables.map((variable) => ({ variable, parts: splitName(variable.name) })),
     0,
   );
 
