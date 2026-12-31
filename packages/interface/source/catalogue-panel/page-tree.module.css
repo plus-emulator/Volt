@@ -21,7 +21,6 @@
     line-height: 1.2;
     text-align: start;
     white-space: nowrap;
-    overflow: hidden;
 
     &:hover {
       background: var(--color-field-hovered);
@@ -60,7 +59,8 @@
   }
 
   .title {
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
   }
 

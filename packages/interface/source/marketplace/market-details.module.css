@@ -37,7 +37,8 @@
 
   .name {
     padding: 0.0625rem 3.75rem 0 0;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
