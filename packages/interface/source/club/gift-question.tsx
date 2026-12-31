@@ -1,3 +1,4 @@
+import { Portal } from '@solidjs/web';
 import { Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
@@ -18,22 +19,27 @@ const GIFT_RULES: WindowRules = { size: [280, 'auto'], place: 'center' };
 export const GiftQuestion = (props: GiftQuestionProps) => {
   const readText = useWindowTexts();
   const isWaiting = () => props.confirmation.stage() === 'waiting';
+  const close = (): void => {
+    if (!isWaiting()) props.confirmation.cancel();
+  };
   return (
-    <Panel title={readText('catalog.club_gift.confirm')} rules={GIFT_RULES} onClose={props.confirmation.cancel}>
-      <div class={styles['gift']}>
-        <span class={styles['picture']}>
-          <Show when={props.gift.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>
-        </span>
-        <span>{props.gift.title}</span>
-        <div class={styles['choices']}>
-          <PushButton isDisabled={isWaiting()} onPress={props.onConfirm}>
-            {readText('catalog.club_gift.select')}
-          </PushButton>
-          <PushButton isDisabled={isWaiting()} onPress={props.confirmation.cancel}>
-            {readText('generic.cancel')}
-          </PushButton>
+    <Portal>
+      <Panel title={readText('catalog.club_gift.confirm')} rules={GIFT_RULES} onClose={close}>
+        <div class={styles['gift']}>
+          <span class={styles['picture']}>
+            <Show when={props.gift.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" />}</Show>
+          </span>
+          <span>{props.gift.title}</span>
+          <div class={styles['choices']}>
+            <PushButton isDisabled={isWaiting()} onPress={props.onConfirm}>
+              {readText('catalog.club_gift.select')}
+            </PushButton>
+            <PushButton isDisabled={isWaiting()} onPress={close}>
+              {readText('generic.cancel')}
+            </PushButton>
+          </div>
         </div>
-      </div>
-    </Panel>
+      </Panel>
+    </Portal>
   );
 };

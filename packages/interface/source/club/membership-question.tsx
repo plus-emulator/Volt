@@ -1,3 +1,4 @@
+import { Portal } from '@solidjs/web';
 import type { ClubOffer } from '@volt/world';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
@@ -19,9 +20,8 @@ interface MembershipQuestionProps {
 
 const MEMBERSHIP_RULES: WindowRules = { size: [369, 'auto'], place: 'center' };
 
-export const MembershipQuestion = (props: MembershipQuestionProps) => {
+const MembershipTerms = (props: Pick<MembershipQuestionProps, 'offer' | 'isExtension' | 'locateImage'>) => {
   const readText = useWindowTexts();
-  const isWaiting = () => props.purchase.stage() === 'waiting';
   const describeOffer = (): string => {
     const { extraDays, months } = props.offer;
     if (months > 0) {
@@ -44,25 +44,38 @@ export const MembershipQuestion = (props: MembershipQuestionProps) => {
     });
   };
   return (
-    <Panel title={readText('catalog.club.buy.confirm')} rules={MEMBERSHIP_RULES} onClose={props.purchase.cancel}>
-      <div class={styles['membership']}>
-        <div class={styles['terms']}>
-          <strong>{describeOffer()}</strong>
-          <span>{describeEnd()}</span>
-          <span class={styles['cost']}>
-            {readText('catalog.purchase.confirmation.dialog.cost')}
-            <PriceTag price={props.offer} locateImage={props.locateImage} />
-          </span>
+    <div class={styles['terms']}>
+      <strong>{describeOffer()}</strong>
+      <span>{describeEnd()}</span>
+      <span class={styles['cost']}>
+        {readText('catalog.purchase.confirmation.dialog.cost')}
+        <PriceTag price={props.offer} locateImage={props.locateImage} />
+      </span>
+    </div>
+  );
+};
+
+export const MembershipQuestion = (props: MembershipQuestionProps) => {
+  const readText = useWindowTexts();
+  const isWaiting = () => props.purchase.stage() === 'waiting';
+  const close = (): void => {
+    if (!isWaiting()) props.purchase.cancel();
+  };
+  return (
+    <Portal>
+      <Panel title={readText('catalog.club.buy.confirm')} rules={MEMBERSHIP_RULES} onClose={close}>
+        <div class={styles['membership']}>
+          <MembershipTerms offer={props.offer} isExtension={props.isExtension} locateImage={props.locateImage} />
+          <div class={styles['commands']}>
+            <PushButton isDisabled={isWaiting()} onPress={close}>
+              {readText('generic.cancel')}
+            </PushButton>
+            <LookButton look="thick" isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
+              {readText('catalog.club.buy.subscribe')}
+            </LookButton>
+          </div>
         </div>
-        <div class={styles['commands']}>
-          <PushButton isDisabled={isWaiting()} onPress={props.purchase.cancel}>
-            {readText('generic.cancel')}
-          </PushButton>
-          <LookButton look="thick" isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            {readText('catalog.club.buy.subscribe')}
-          </LookButton>
-        </div>
-      </div>
-    </Panel>
+      </Panel>
+    </Portal>
   );
 };
