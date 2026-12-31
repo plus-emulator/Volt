@@ -48,11 +48,17 @@
   }
 
   .name {
-    font-size: 1.125rem;
-    font-stretch: condensed;
+    --squeeze: 0.815;
+
+    block-size: 1.5rem;
+    font-size: calc(var(--squeeze) * 1.125rem);
     font-weight: normal;
-    line-height: 1.5rem;
+    line-height: calc(var(--squeeze) * 1.5rem);
     white-space: nowrap;
+    scale: 1 calc(1 / var(--squeeze));
+    translate: 0 0.0625rem;
+    transform-origin: top;
+    -webkit-text-stroke: 0.0156rem;
   }
 
   .owner {
