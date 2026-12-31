@@ -20,8 +20,8 @@ export const applyBreedingPacket = createPanelApplier<Breeding>({
     if (state === BREEDING_STATES.accepted) breeding.closeRequest(pair);
     if (state === BREEDING_STATES.requested) breeding.receiveRequest(pair);
   },
-  petsBred: (breeding, { secondSeed, seed }) =>
-    breeding.show({
-      bredSeeds: [seed, secondSeed].filter(({ furnitureId }) => furnitureId !== MISSING_SEED).map(readSeed),
-    }),
+  petsBred: (breeding, { secondSeed, seed }) => {
+    const bredSeeds = [seed, secondSeed].filter(({ furnitureId }) => furnitureId !== MISSING_SEED).map(readSeed);
+    if (bredSeeds.length > 0) breeding.show({ bredSeeds });
+  },
 });
