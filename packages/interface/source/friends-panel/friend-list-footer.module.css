@@ -146,7 +146,7 @@
     padding: 0.5rem;
     border: 0;
     border-block-start: 0.0625rem solid var(--color-well-edge);
-    border-image: none;
+    border-image-source: none;
     border-radius: 0;
     background: var(--color-panel);
 

@@ -134,7 +134,7 @@
       block-size: 1.5625rem;
       padding: 0 0.125rem;
       border-color: var(--member-field);
-      border-image: none;
+      border-image-source: none;
       border-radius: 0;
       background: none;
       font-size: 0.75rem;
@@ -243,7 +243,7 @@
       margin-inline: 0.3125rem;
       padding: 0 0.125rem;
       border-color: var(--member-field);
-      border-image: none;
+      border-image-source: none;
       border-radius: 0;
       background: none;
       font-size: inherit;

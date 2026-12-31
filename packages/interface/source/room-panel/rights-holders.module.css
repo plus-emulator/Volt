@@ -63,7 +63,7 @@
         margin-block-end: 0.125rem;
         min-block-size: 0;
         border: 0.0625rem solid #000;
-        border-image: none;
+        border-image-source: none;
         border-radius: 0;
         background: none;
       }

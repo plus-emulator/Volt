@@ -12,7 +12,7 @@
       inline-size: 12.4375rem;
       padding: 0 0.0625rem;
       border: 0.0625rem solid var(--color-text-on-field);
-      border-image: none;
+      border-image-source: none;
       border-radius: 0;
       background: transparent;
     }

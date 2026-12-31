@@ -84,7 +84,7 @@
 
     &:has(> input:focus)::before {
       border-color: var(--color-text-on-field);
-      border-image: none;
+      border-image-source: none;
       border-radius: 0.25rem;
     }
 
@@ -166,7 +166,7 @@
   [data-phone] .entry {
     gap: 0.375rem;
     border: 0;
-    border-image: none;
+    border-image-source: none;
     background: none;
 
     &::before {

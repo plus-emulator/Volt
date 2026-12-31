@@ -40,7 +40,7 @@
     & textarea {
       padding: 0.0625rem;
       border-color: var(--group-form-text);
-      border-image: none;
+      border-image-source: none;
       border-radius: 0;
     }
 

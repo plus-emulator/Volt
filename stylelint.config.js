@@ -3,6 +3,7 @@ export default {
   rules: {
     'color-named': 'never',
     'declaration-no-important': true,
+    'declaration-property-value-disallowed-list': { 'border-image': ['none'] },
     'declaration-property-value-no-unknown': true,
     'max-nesting-depth': 2,
     'no-unknown-animations': true,
