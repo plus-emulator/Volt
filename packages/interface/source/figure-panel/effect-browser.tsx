@@ -4,7 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { EffectControls } from '../effect-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { type EffectChoice, NO_EFFECT } from './create-effect-choice.ts';
@@ -91,9 +91,9 @@ export const EffectBrowser = (props: EffectBrowserProps) => {
       <Show when={props.links}>
         {(links) => (
           <div class={styles['shop']}>
-            <PushButton isMainAction={true} onPress={() => links().follow(EFFECT_SHOP_LINK)}>
+            <LookButton look="thick" isMainAction onPress={() => links().follow(EFFECT_SHOP_LINK)}>
               {readText('avatareditor.effects.shop')}
-            </PushButton>
+            </LookButton>
           </div>
         )}
       </Show>

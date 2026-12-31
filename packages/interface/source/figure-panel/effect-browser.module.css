@@ -58,10 +58,6 @@
 
   .shop {
     --size-control: 1.75rem;
-    --art-main-button: var(--art-thick-main-button);
-    --art-main-button-hovered: var(--art-thick-main-button-hovered);
-    --art-main-button-pressed: var(--art-thick-main-button-pressed);
-    --art-main-button-off: var(--art-thick-main-button-off);
 
     position: relative;
     z-index: 1;
@@ -71,6 +67,10 @@
 
     @media (pointer: coarse) {
       --size-control: 2.75rem;
+    }
+
+    & > span[data-look] > button {
+      padding-block-end: 0;
     }
   }
 

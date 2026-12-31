@@ -103,23 +103,18 @@
   }
 
   .accept {
-    --art-button: var(--art-request-button);
-    --art-button-hovered: var(--art-request-button-hovered);
-    --art-button-pressed: var(--art-request-button-pressed);
-    --art-button-off: var(--art-request-button-off);
-
     display: grid;
     grid-area: 2 / 2 / 3 / 4;
     justify-items: end;
     margin: 0.3125rem 0.0625rem 0.1875rem 0;
 
-    & > button {
+    & > span[data-look] > button {
       display: flex;
       gap: 0.1875rem;
       align-items: start;
       inline-size: 5.625rem;
+      min-block-size: var(--size-control);
       padding: calc(var(--size-control) / 2 - 0.5rem) 0 0 0.3125rem;
-      font-weight: bold;
       line-height: 0.75rem;
 
       &::after {

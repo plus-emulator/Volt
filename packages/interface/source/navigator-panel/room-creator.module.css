@@ -70,10 +70,7 @@
   }
 
   .buttons {
-    --art-button: var(--art-plain-button);
-    --art-button-hovered: var(--art-plain-button-hovered);
-    --art-button-pressed: var(--art-plain-button-pressed);
-    --art-button-off: var(--art-plain-button-off);
+    --plain-button-height: 1.3125rem;
 
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -84,14 +81,12 @@
       justify-content: space-between;
     }
 
-    & > :first-child {
-      --art-button: var(--art-plain-thick-button);
-      --art-button-hovered: var(--art-plain-thick-button-hovered);
-      --art-button-pressed: var(--art-plain-thick-button-pressed);
-      --art-button-off: var(--art-plain-thick-button-off);
+    & > span[data-look] > button {
+      padding: 0 0.625rem;
+    }
 
+    & > span[data-look]:first-child > button {
       padding-inline-end: 0.5625rem;
-      font-weight: bold;
     }
   }
 }

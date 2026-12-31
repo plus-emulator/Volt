@@ -1,9 +1,8 @@
 import { Portal } from '@solidjs/web';
 import { type Element as SolidElement } from 'solid-js';
+import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { Size } from '../panel/window-rules.ts';
-import { loadPanelArt } from '../panel-art.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './friend-question.module.css';
 
@@ -24,7 +23,6 @@ interface FriendQuestionProps {
 }
 
 export const FriendQuestion = (props: FriendQuestionProps) => {
-  loadPanelArt('plain-buttons');
   const readText = useWindowTexts();
   return (
     <Portal>
@@ -41,10 +39,12 @@ export const FriendQuestion = (props: FriendQuestionProps) => {
         <div class={styles['question']}>
           <div class={styles['sheet']}>{props.children}</div>
           <footer class={styles['answers']}>
-            <PushButton isDisabled={props.isConfirmable === false} onPress={props.onConfirm}>
+            <LookButton look="plain" isMainAction isDisabled={props.isConfirmable === false} onPress={props.onConfirm}>
               {props.confirmTitle}
-            </PushButton>
-            <PushButton onPress={props.onClose}>{readText('generic.cancel')}</PushButton>
+            </LookButton>
+            <LookButton look="plain" onPress={props.onClose}>
+              {readText('generic.cancel')}
+            </LookButton>
           </footer>
         </div>
       </Panel>

@@ -165,18 +165,13 @@
     gap: 0.5rem;
     image-rendering: pixelated;
 
-    & button {
-      --art-button: var(--art-profile-command);
-      --art-button-hovered: var(--art-profile-command-hovered);
-      --art-button-pressed: var(--art-profile-command-pressed);
-      --art-button-off: var(--art-profile-command-off);
-
+    & span[data-look] > button {
       inline-size: 10rem;
       min-block-size: max(1.8125rem, var(--size-control));
-      font-weight: bold;
+      padding-block-end: 0;
     }
 
-    & .request > button {
+    & .request > span[data-look] > button {
       inline-size: 16.25rem;
     }
 
@@ -189,7 +184,7 @@
         inset: 0.25rem auto auto 2.5rem;
       }
 
-      & button {
+      & span[data-look] > button {
         block-size: 1.8125rem;
         margin-inline-start: 0.9375rem;
         padding: 0 0 0.0625rem;

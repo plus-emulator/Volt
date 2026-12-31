@@ -1,7 +1,6 @@
 import { Portal } from '@solidjs/web';
+import { LookButton } from '../look-button/look-button.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
-import { loadPanelArt } from '../panel-art.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './stop-poll-card.module.css';
 
@@ -11,7 +10,6 @@ interface StopPollCardProps {
 }
 
 export const StopPollCard = (props: StopPollCardProps) => {
-  loadPanelArt('plain-buttons');
   const readText = useWindowTexts();
   return (
     <Portal>
@@ -24,15 +22,19 @@ export const StopPollCard = (props: StopPollCardProps) => {
             <strong>{readText('poll_cancel_confirm_short')}</strong>
             <p>{readText('poll_cancel_confirm_long')}</p>
             <div>
-              <PushButton onPress={close}>{readText('generic.cancel')}</PushButton>
-              <PushButton
+              <LookButton look="plain" onPress={close}>
+                {readText('generic.cancel')}
+              </LookButton>
+              <LookButton
+                look="plain"
+                isMainAction
                 onPress={() => {
                   close();
                   props.onStop();
                 }}
               >
                 {readText('generic.ok')}
-              </PushButton>
+              </LookButton>
             </div>
           </div>
         )}

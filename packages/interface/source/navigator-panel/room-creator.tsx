@@ -1,6 +1,5 @@
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { loadPanelArt } from '../panel-art.ts';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createRoomDraft } from './create-room-draft.ts';
@@ -17,7 +16,6 @@ const LONGEST_NAME = 25;
 const LONGEST_DESCRIPTION = 128;
 
 export const RoomCreator = (props: RoomCreatorProps) => {
-  loadPanelArt('plain-buttons');
   const text = useWindowTexts();
   const { locateModelImage, navigator, openClub, player } = props.controls;
   const { change, create, hasNameError, models, room } = createRoomDraft(props.controls);

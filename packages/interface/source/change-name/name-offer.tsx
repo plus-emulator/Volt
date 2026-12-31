@@ -1,4 +1,4 @@
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './change-name.module.css';
 
@@ -15,8 +15,12 @@ export const NameOffer = (props: NameOfferProps) => {
       <p>{readText('tutorial.name_change.info.main')}</p>
       <strong>{readText('tutorial.name_change.current', { name: props.name })}</strong>
       <footer class={styles['offers']}>
-        <PushButton onPress={props.onChange}>{readText('tutorial.name_change.change')}</PushButton>
-        <PushButton onPress={props.onKeep}>{readText('tutorial.name_change.keep')}</PushButton>
+        <LookButton look="thick" onPress={props.onChange}>
+          {readText('tutorial.name_change.change')}
+        </LookButton>
+        <LookButton look="thick" onPress={props.onKeep}>
+          {readText('tutorial.name_change.keep')}
+        </LookButton>
       </footer>
     </div>
   );

@@ -1,4 +1,4 @@
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-creator.module.css';
 
@@ -11,8 +11,12 @@ export const CreatorFooter = (props: CreatorFooterProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['buttons']}>
-      <PushButton onPress={props.onCreate}>{readText('navigator.createroom.create')}</PushButton>
-      <PushButton onPress={props.onCancel}>{readText('generic.cancel')}</PushButton>
+      <LookButton look="plain" isMainAction onPress={props.onCreate}>
+        {readText('navigator.createroom.create')}
+      </LookButton>
+      <LookButton look="plain" onPress={props.onCancel}>
+        {readText('generic.cancel')}
+      </LookButton>
     </div>
   );
 };

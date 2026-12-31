@@ -1,6 +1,6 @@
 import type { SavedFigure } from '@volt/world';
 import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { isSameFigure } from './chosen-figure.ts';
 import styles from './wear-button.module.css';
@@ -51,9 +51,9 @@ export const WearButton = (props: WearButtonProps) => {
 
   return (
     <div class={styles['wear']}>
-      <PushButton isDisabled={isPausing() || (isWorn() && !props.canWearAgain)} onPress={wear}>
+      <LookButton look="thick" isDisabled={isPausing() || (isWorn() && !props.canWearAgain)} onPress={wear}>
         {isPausing() && isWorn() ? 'Saved' : readText('avatareditor.save')}
-      </PushButton>
+      </LookButton>
       <Show when={isRefused()}>
         <p class={styles['refusal']} role="alert">
           The hotel did not accept this figure.

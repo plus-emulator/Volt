@@ -100,29 +100,17 @@
     gap: 0.5rem;
 
     [data-look="exchange"] > & {
-      --art-button: var(--art-plain-button);
-      --art-button-hovered: var(--art-plain-button-hovered);
-      --art-button-pressed: var(--art-plain-button-pressed);
-      --art-button-off: var(--art-plain-button-off);
+      --plain-button-height: 1.375rem;
 
       font: var(--font-card);
 
-      @media not (pointer: coarse) {
-        --size-control: 1.375rem;
-      }
-
-      & > :first-child {
+      & > span[data-look] > button {
         min-inline-size: 5rem;
+        padding: 0 0.625rem;
       }
 
-      & > :last-child {
-        --art-button: var(--art-plain-thick-button);
-        --art-button-hovered: var(--art-plain-thick-button-hovered);
-        --art-button-pressed: var(--art-plain-thick-button-pressed);
-        --art-button-off: var(--art-plain-thick-button-off);
-
+      & > span:last-child > button {
         min-inline-size: 6.25rem;
-        font-weight: bold;
       }
     }
 

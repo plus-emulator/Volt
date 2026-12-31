@@ -13,7 +13,7 @@ interface QuestionLook {
 }
 
 const LOOKS = {
-  exchange: { frame: 'blue', rules: { size: [315, 165] } },
+  exchange: { button: 'plain', frame: 'blue', rules: { size: [315, 165] } },
   friendLock: { button: 'etched', frame: 'illumina', rules: { size: [309, 'auto'], place: 'center' } },
   product: { button: 'thick', rules: { size: [388, 220], place: 'center', margins: [36, 3, 3] } },
 } as const satisfies Record<string, QuestionLook>;
@@ -54,7 +54,7 @@ export const QuestionPanel = (props: QuestionPanelProps) => {
           >
             <LinkButton onPress={props.onRefuse}>{props.refusal}</LinkButton>
           </Show>
-          <LookButton look={look().button} onPress={props.onConsent}>
+          <LookButton look={look().button} isMainAction={props.look === 'exchange'} onPress={props.onConsent}>
             {props.consent}
           </LookButton>
         </div>

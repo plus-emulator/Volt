@@ -2,7 +2,6 @@ import type { CreditsContent } from '@volt/world';
 import { Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
 import { isWebAddress } from '../is-web-address.ts';
-import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './credits-panel.module.css';
@@ -13,7 +12,6 @@ interface CreditsPanelProps {
 }
 
 export const CreditsPanel = (props: CreditsPanelProps) => {
-  loadPanelArt('plain-buttons');
   const readText = useWindowTexts();
   const { close } = props.controls.contents;
   const redeem = (): void => {

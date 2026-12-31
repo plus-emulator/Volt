@@ -2,7 +2,7 @@ import type { GroupDetails, GroupRole, Player } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupDeparture } from '../group-panel/group-departure.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-details.module.css';
 
@@ -33,16 +33,24 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
       <Switch>
         <Match when={canLeave()}>
           <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
-            {(depart) => <PushButton onPress={depart}>{readText('group.leave')}</PushButton>}
+            {(depart) => (
+              <LookButton look="thick" onPress={depart}>
+                {readText('group.leave')}
+              </LookButton>
+            )}
           </GroupDeparture>
         </Match>
         <Match when={props.details.role === 'requested'}>{readText('group.membershippending')}</Match>
         <Match when={isStranger() && props.details.access === 'open'}>
-          <PushButton onPress={join}>{readText('group.join')}</PushButton>
+          <LookButton look="thick" onPress={join}>
+            {readText('group.join')}
+          </LookButton>
         </Match>
         <Match when={isStranger() && props.details.access === 'request'}>
           <span class={styles['request']}>
-            <PushButton onPress={join}>{readText('group.requestmembership')}</PushButton>
+            <LookButton look="thick" onPress={join}>
+              {readText('group.requestmembership')}
+            </LookButton>
           </span>
         </Match>
       </Switch>

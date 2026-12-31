@@ -4,7 +4,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import type { FramePlacer } from '../following-frame/place-frame.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './friend-request-card.module.css';
@@ -42,10 +42,10 @@ export const FriendRequestCard = (props: FriendRequestCardProps) => {
           </LinkButton>
         </span>
         <span class={styles['accept']}>
-          <PushButton onPress={() => props.friends.acceptRequest(props.request.playerId)}>
+          <LookButton look="thick" onPress={() => props.friends.acceptRequest(props.request.playerId)}>
             <ArtIcon name="request-accept" title="" />
             {readText('widget.friendrequest.accept')}
-          </PushButton>
+          </LookButton>
         </span>
       </section>
     </FollowingFrame>
