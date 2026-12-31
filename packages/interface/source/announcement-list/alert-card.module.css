@@ -1,5 +1,6 @@
 @layer components {
   .summarised {
+    padding: 0.125rem 0 0 0.125rem;
     overflow-y: auto;
     overflow-wrap: anywhere;
 
@@ -8,7 +9,7 @@
     }
 
     & > h3 {
-      margin: 0 0 0.3125rem;
+      margin: 0 0 0.1875rem;
       color: #c30000;
       font-size: var(--font-size-large);
     }
