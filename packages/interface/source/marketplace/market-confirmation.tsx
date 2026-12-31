@@ -1,11 +1,14 @@
+import { Portal } from '@solidjs/web';
 import type { MarketOffer } from '@volt/world';
 import type { OfferDescription } from '../catalogue-controls.ts';
-import { ModalCard } from '../modal-card/modal-card.tsx';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-confirmation.module.css';
 
 const NO_AVERAGE = ' - ';
+const CONFIRMATION_RULES: WindowRules = { size: [279, 'auto'], place: 'center' };
 
 interface MarketConfirmationProps {
   readonly offer: MarketOffer;
@@ -18,10 +21,8 @@ interface MarketConfirmationProps {
 export const MarketConfirmation = (props: MarketConfirmationProps) => {
   const readText = useWindowTexts();
   return (
-    <ModalCard
-      title={readText('catalog.marketplace.confirm_title')}
-      look="choice"
-      field={() => (
+    <Portal>
+      <Panel title={readText('catalog.marketplace.confirm_title')} rules={CONFIRMATION_RULES} onClose={props.onClose}>
         <div class={styles['offer']}>
           <span class={styles['picture']}>
             <img src={props.description.iconUrl} alt="" />
@@ -36,16 +37,12 @@ export const MarketConfirmation = (props: MarketConfirmationProps) => {
             })}
           </span>
           <span>{readText('catalog.marketplace.offer_details.offer_count', { count: props.offer.offerCount })}</span>
+          <div class={styles['commands']}>
+            <PushButton onPress={props.onConfirm}>{readText('buy')}</PushButton>
+            <PushButton onPress={props.onClose}>{readText('generic.cancel')}</PushButton>
+          </div>
         </div>
-      )}
-      onClose={props.onClose}
-    >
-      {(close) => (
-        <>
-          <PushButton onPress={props.onConfirm}>{readText('buy')}</PushButton>
-          <PushButton onPress={close}>{readText('generic.cancel')}</PushButton>
-        </>
-      )}
-    </ModalCard>
+      </Panel>
+    </Portal>
   );
 };
