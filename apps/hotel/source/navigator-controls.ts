@@ -76,8 +76,8 @@ export const createNavigatorControls = ({
   enterRoom: (roomId, password) => {
     const listing = password === undefined ? navigator.findListing(roomId) : undefined;
     const lockedRoom = listing && isLockedFor(listing, player) ? listing : undefined;
-    navigator.stopAtDoor(lockedRoom);
-    if (!lockedRoom) session.enterRoom(roomId, password);
+    if (lockedRoom) navigator.stopAtDoor(lockedRoom);
+    else session.enterRoom(roomId, password);
   },
   enterRandomRoom: session.navigator.enterRandomRoom,
   answerDoorbell: session.panelCommands.moderation.answerDoorbell,

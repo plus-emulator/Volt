@@ -119,6 +119,7 @@ export class HotelSession {
   readonly requestBadgeKit = (): void => this.#socket.send(encodeRequestBadgeParts());
 
   enterRoom(roomId: number, password = ''): void {
+    this.#options.world.navigator.stopAtDoor(undefined);
     this.#options.world.room.startEntry(roomId, password !== '');
     this.#socket.send(encodeEnterRoom({ roomId, password }));
   }
