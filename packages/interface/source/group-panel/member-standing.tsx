@@ -34,7 +34,7 @@ export const MemberStanding = (props: MemberStandingProps) => {
     return props.word(task === 'promote' ? 'group.members.giverights' : 'group.members.removerights');
   };
   return (
-    <span class={styles['standing']}>
+    <span class={styles['standing']} data-role={props.member.role}>
       <Show when={pictures().length > 0}>
         <GuildPicture
           paths={pictures()}

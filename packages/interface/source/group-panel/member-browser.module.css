@@ -45,8 +45,14 @@
   }
 
   .standing {
+    --picture-start: 2rem;
+
     display: contents;
     color: var(--member-link);
+
+    &[data-role="owner"] {
+      --picture-start: 2.0625rem;
+    }
 
     &:has(> button:hover) {
       --first-picture: hidden;
@@ -61,7 +67,7 @@
 
     & > .picture {
       inset-block-start: 0.875rem;
-      inset-inline-start: 2rem;
+      inset-inline-start: var(--picture-start);
       pointer-events: none;
     }
 
@@ -85,6 +91,8 @@
     }
 
     & > .since {
+      inset-block-start: 0.875rem;
+      inset-inline-start: 3.1875rem;
       color: var(--member-since);
       font-size: 0.625rem;
       font-style: italic;
@@ -112,7 +120,7 @@
       grid-column: 3;
 
       & > button {
-        padding-inline-start: 1.375rem;
+        padding-inline-start: 1.4375rem;
       }
     }
   }
@@ -135,12 +143,16 @@
       box-sizing: border-box;
       inline-size: 13.375rem;
       block-size: 1.5625rem;
-      padding: 0 0.125rem;
+      padding: 0 0.0625rem 0.5rem;
       border-color: var(--member-field);
       border-image-source: none;
       border-radius: 0;
       background: var(--member-card);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
+
+      &::placeholder {
+        color: inherit;
+      }
     }
 
     & > :last-child {
@@ -256,7 +268,7 @@
       border-color: var(--member-field);
       border-image-source: none;
       border-radius: 0;
-      background: var(--member-card);
+      background: none;
       font-size: inherit;
     }
   }
