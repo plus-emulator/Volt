@@ -6,6 +6,10 @@
     min-inline-size: 0;
     overflow-y: auto;
 
+    @media not (pointer: coarse) {
+      --size-control: 1.375rem;
+    }
+
     & > button {
       align-self: start;
       min-inline-size: 6.875rem;
@@ -36,7 +40,7 @@
   }
 
   .name {
-    padding: 0.0625rem 3.75rem 0 0;
+    padding: 0.0625rem 5rem 0 0;
     min-inline-size: 0;
     overflow: clip visible;
     text-overflow: ellipsis;
@@ -51,7 +55,7 @@
 
   .buy {
     position: absolute;
-    inset: 0.1875rem 0.625rem auto auto;
+    inset: 0.1875rem 1.875rem auto auto;
 
     & > button {
       min-inline-size: 2.5625rem;
@@ -63,7 +67,7 @@
     display: grid;
     flex: none;
     grid-template-columns: 10rem 10rem;
-    margin-block-start: 0.5rem;
+    margin-block-start: 0.5625rem;
 
     & > button {
       min-block-size: max(1.375rem, var(--size-control));
@@ -84,7 +88,7 @@
 
   .chartTitle {
     flex: none;
-    margin: 0.4375rem 0 0.1875rem 0.125rem;
+    margin: 0.5rem 0 0.3125rem 0.125rem;
   }
 
   .plot {
