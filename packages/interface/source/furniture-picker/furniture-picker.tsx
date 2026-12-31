@@ -3,6 +3,7 @@ import type { FoundFurniture, FurnitureSearch } from '../building-controls.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-picker.module.css';
 
 interface FurniturePickerProps {
@@ -14,19 +15,22 @@ interface FurniturePickerProps {
 const SHORTEST_SEARCH = 2;
 
 export const FurniturePicker = (props: FurniturePickerProps) => {
+  const readText = useWindowTexts();
   const search = createMemo(() => props.loadSearch());
   const [words, setWords] = createSignal('');
   const found = () => (words().trim().length < SHORTEST_SEARCH ? [] : search()(words()));
   const isPicked = ({ kind, typeId }: FoundFurniture) => props.picked?.kind === kind && props.picked.typeId === typeId;
   return (
     <div class={styles['picker']}>
-      <TextField type="search" label="Search all furniture" text={words()} onInput={setWords} />
-      <Loading fallback="Loading the furniture…">
+      <TextField
+        type="search"
+        label={readText('wiredcontracts.element.itemtype.selection')}
+        text={words()}
+        onInput={setWords}
+      />
+      <Loading fallback="…">
         <div class={styles['found']}>
-          <For
-            each={found()}
-            fallback={words().trim().length < SHORTEST_SEARCH ? 'Type a part of its name.' : 'No furniture found.'}
-          >
+          <For each={found()}>
             {(furniture) => (
               <SelectableRow
                 label={furniture.title}
@@ -38,8 +42,15 @@ export const FurniturePicker = (props: FurniturePickerProps) => {
             )}
           </For>
         </div>
+        <p class={styles['count']}>{readText('wiredcontracts.element.show_count', { amount: found().length })}</p>
       </Loading>
-      <Show when={props.picked}>{(picked) => <p class={styles['picked']}>Chosen: {picked().title}</p>}</Show>
+      <Show when={props.picked}>
+        {(picked) => (
+          <p class={styles['picked']}>
+            {readText('wiredcontracts.element.itemtype.furni_code')} {picked().className}
+          </p>
+        )}
+      </Show>
     </div>
   );
 };

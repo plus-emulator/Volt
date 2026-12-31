@@ -12,6 +12,10 @@
     overflow-y: auto;
   }
 
+  .count {
+    margin: 0;
+  }
+
   .picked {
     margin: 0;
     font-weight: bold;
