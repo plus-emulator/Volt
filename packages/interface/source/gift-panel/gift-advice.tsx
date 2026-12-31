@@ -1,4 +1,3 @@
-import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './gift-panel.module.css';
@@ -12,10 +11,12 @@ export const GiftAdvice = (props: GiftAdviceProps) => {
   const text = useWindowTexts();
   return (
     <p class={styles['advice']} data-from-staff={props.isFromStaff ? '' : undefined}>
-      <Show when={!props.isFromStaff}>
-        <ArtIcon name="gift-warning" title="" />
-      </Show>
-      {text(props.isFromStaff ? 'gift.trusted.banner.text' : 'gift.untrusted.banner.text', { name: props.senderName })}
+      <ArtIcon name={props.isFromStaff ? 'gift-trusted' : 'gift-warning'} title="" />
+      <span>
+        {text(props.isFromStaff ? 'gift.trusted.banner.text' : 'gift.untrusted.banner.text', {
+          name: props.senderName,
+        })}
+      </span>
     </p>
   );
 };

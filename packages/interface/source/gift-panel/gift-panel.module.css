@@ -6,30 +6,88 @@
     justify-items: center;
     inline-size: 20.5rem;
     max-inline-size: 100%;
-    padding: 0.625rem 0.6875rem 0.75rem;
+    padding: 0.625rem 0.75rem 0.9375rem 0.625rem;
 
-    & > span {
+    & > :is(span, button) {
       inline-size: 12.875rem;
       min-block-size: max(1.75rem, var(--size-control));
     }
   }
 
+  .advice {
+    --advice: #b1004c;
+
+    display: grid;
+    grid-template-columns: 4.1875rem 14.6875rem;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 19.125rem;
+    min-block-size: 3.5rem;
+    margin: 0;
+    padding-block: 0.1875rem;
+    border: 0.1875rem solid var(--color-field-hovered);
+    border-radius: var(--radius-inner);
+    background: var(--advice);
+    color: var(--color-window-title);
+    font-size: var(--font-size-news);
+    font-weight: bold;
+
+    &[data-from-staff] {
+      --advice: #186e09;
+    }
+
+    & > :first-child {
+      justify-self: center;
+      margin-inline-start: 0.1875rem;
+    }
+  }
+
   .card {
     display: grid;
-    grid-template: 1fr auto / 3.75rem 1fr;
-    column-gap: 1.3125rem;
+    grid-template: 1fr auto / 3.75rem 11.875rem;
+    column-gap: 1.8125rem;
     box-sizing: border-box;
     inline-size: 19.125rem;
     block-size: 9.3125rem;
-    padding: 0.75rem 1.125rem 1.25rem 0.375rem;
-    border-radius: var(--radius-inner);
-    background: var(--icon-gift-card, var(--color-bubble-shine)) no-repeat;
+    padding: 0.125rem 0 0.875rem 0.375rem;
+    background: var(--icon-gift-card) no-repeat;
     color: var(--color-text-on-bright);
 
-    & > :first-child:not(p) {
-      grid-row: 1 / -1;
-      place-self: center;
-      inline-size: 3.75rem;
+    &[data-from-staff] {
+      background-image: var(--icon-gift-staff-card);
+    }
+  }
+
+  .giver {
+    position: relative;
+    display: grid;
+    grid-row: 1 / -1;
+    place-items: center;
+    block-size: 8.75rem;
+    margin-block-end: -0.4375rem;
+
+    [data-from-staff] > & > :nth-child(2) {
+      translate: 0 1.4375rem;
+    }
+
+    & > :last-child {
+      place-items: center;
+      max-inline-size: 100%;
+      max-block-size: 4.5rem;
+    }
+  }
+
+  .staff {
+    position: absolute;
+    inset-block-start: 1.25rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.375rem;
+    block-size: 3.375rem;
+    background: var(--icon-gift-staff-star);
+
+    &:only-child {
+      inset-block-start: 2.6875rem;
     }
   }
 
@@ -37,38 +95,19 @@
   .sender {
     grid-column: 2;
     margin: 0;
-    padding-inline: 0.5rem;
+    padding-inline: 0.125rem;
     overflow-wrap: anywhere;
   }
 
   .message {
-    padding-block-start: 0.375rem;
+    max-block-size: 5.3125rem;
+    margin-block-start: 1.9375rem;
+    line-height: 1.0625rem;
     overflow-y: auto;
     white-space: pre-line;
   }
 
   .sender {
     text-align: end;
-  }
-
-  .advice {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    box-sizing: border-box;
-    inline-size: 19.125rem;
-    min-block-size: 3.5rem;
-    margin: 0;
-    padding: 0.1875rem 0.75rem 0.1875rem 1.25rem;
-    border: 0.1875rem solid var(--color-panel);
-    background: var(--color-alert);
-    box-shadow: 0 0 0 0.0625rem var(--color-alert);
-    color: var(--color-text-on-backdrop);
-    font-weight: 700;
-
-    &[data-from-staff] {
-      background: var(--color-accepted);
-      box-shadow: 0 0 0 0.0625rem var(--color-accepted);
-    }
   }
 }
