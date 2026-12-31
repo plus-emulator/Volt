@@ -1,9 +1,16 @@
 @layer components {
   .picture {
+    position: relative;
     display: grid;
     place-content: center;
     inline-size: 2.5rem;
     block-size: 2.5rem;
     image-rendering: pixelated;
+
+    & > img {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      translate: round(down, -50%, 0.0625rem) round(down, -50%, 0.0625rem);
+    }
   }
 }

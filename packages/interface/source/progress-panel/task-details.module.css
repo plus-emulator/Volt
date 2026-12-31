@@ -5,14 +5,14 @@
 
   .picture {
     position: absolute;
-    inset: 1.375rem auto auto 1.375rem;
+    inset: 1.4375rem auto auto 1.4375rem;
     inline-size: 6.5rem;
     block-size: 6.25rem;
   }
 
   .name {
     position: absolute;
-    inset: 2.125rem auto auto 8.625rem;
+    inset: 2.1875rem auto auto 8.625rem;
     font-size: 1.0625rem;
     line-height: 1.375rem;
   }
@@ -128,7 +128,7 @@
 
     & p {
       max-inline-size: 20.8125rem;
-      margin: 0.0625rem 0 0;
+      margin: 0.125rem 0 0;
     }
   }
 }
