@@ -5,7 +5,7 @@ import textStyles from '../text-field/text-field.module.css';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
-import { type FormOptions, nameOptions } from './plain-fields.tsx';
+import { type FormOptions, named, nameOptions } from './plain-fields.tsx';
 import { section } from './section.tsx';
 import styles from './text-fields.module.css';
 
@@ -44,15 +44,8 @@ export const nameTag =
   (name: string): WiredField =>
   () => <input class={[textStyles['field'], styles['tag']]} type="text" readonly aria-label={name} value={name} />;
 
-export const namedText = (title: FieldText, limits: TextLimits): WiredField => {
-  const Box = textBox(title, limits);
-  return (props) => (
-    <div class={styles['named']}>
-      <span>{props.form.text(title)}</span>
-      <Box form={props.form} />
-    </div>
-  );
-};
+export const namedText = (title: FieldText, limits: TextLimits): WiredField =>
+  named(title, textBox(title, limits), 'fitted');
 
 export const longTextBox =
   (title: FieldText, { hint, longest, part = 0, rows = 5 }: TextLimits): WiredField =>

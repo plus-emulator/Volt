@@ -1,14 +1,4 @@
 @layer components {
-  .named {
-    display: flex;
-    align-items: center;
-    gap: 0.3125rem;
-
-    & > span {
-      flex: none;
-    }
-  }
-
   .tag {
     inline-size: 5.3125rem;
     margin-inline-start: auto;

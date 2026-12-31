@@ -1,9 +1,10 @@
-import { Show } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import type { FieldText } from './field-text.ts';
 import { NumberInput } from '../number-field/number-input.tsx';
 import { SliderSteps } from '../slider-field/slider-steps.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './number-fields.module.css';
+import { named } from './plain-fields.tsx';
 import { type Fold, Section } from './section.tsx';
 
 export interface NumberRange {
@@ -51,6 +52,35 @@ const ScaledInput = (props: ScaledInputProps) => {
   );
 };
 
+interface SliderSectionProps extends ScaledInputProps {
+  readonly fold?: Fold | undefined;
+  readonly hasInput?: boolean;
+  readonly aside?: SolidElement;
+}
+
+export const SliderSection = (props: SliderSectionProps) => (
+  <Section
+    title={props.label}
+    fold={props.fold}
+    aside={props.aside}
+    beside={
+      <Show when={props.hasInput !== false}>
+        <ScaledInput label={props.label} range={props.range} value={props.value} onChange={props.onChange} />
+      </Show>
+    }
+  >
+    <div class={styles['steps']}>
+      <SliderSteps
+        title={props.label}
+        least={props.range.least}
+        most={props.range.most}
+        value={props.value}
+        onChange={props.onChange}
+      />
+    </div>
+  </Section>
+);
+
 export const sliderOf =
   (
     title: FieldText,
@@ -59,32 +89,15 @@ export const sliderOf =
   ): WiredField =>
   (props) => {
     const value = (): number => read(props.form);
-    const heading = (): string => props.form.text(title, name ? { [name]: nameValue(value()) } : {});
     return (
-      <Section
-        title={heading()}
+      <SliderSection
+        label={props.form.text(title, name ? { [name]: nameValue(value()) } : {})}
+        range={{ ...range, scale }}
+        value={value()}
         fold={fold}
-        beside={
-          <Show when={name === undefined}>
-            <ScaledInput
-              label={heading()}
-              range={{ ...range, scale }}
-              value={value()}
-              onChange={(changed) => write(props.form, changed)}
-            />
-          </Show>
-        }
-      >
-        <div class={styles['steps']}>
-          <SliderSteps
-            title={heading()}
-            least={range.least}
-            most={range.most}
-            value={value()}
-            onChange={(changed) => write(props.form, changed)}
-          />
-        </div>
-      </Section>
+        hasInput={name === undefined}
+        onChange={(changed) => write(props.form, changed)}
+      />
     );
   };
 
@@ -107,25 +120,16 @@ export const number =
 
 export const longNumber = (highAt: number, lowAt: number, title: FieldText): WiredField => {
   const range = { least: -Number.MAX_SAFE_INTEGER, most: Number.MAX_SAFE_INTEGER };
-  return (props) => (
-    <div class={styles['named']}>
-      <span>{props.form.text(title)}</span>
-      <ScaledInput
-        label={props.form.text(title)}
-        range={range}
-        value={props.form.readLong(highAt, lowAt)}
-        onChange={(value) => props.form.writeLong(highAt, lowAt, value)}
-      />
-    </div>
+  const input: WiredField = (props) => (
+    <ScaledInput
+      label={props.form.text(title)}
+      range={range}
+      value={props.form.readLong(highAt, lowAt)}
+      onChange={(value) => props.form.writeLong(highAt, lowAt, value)}
+    />
   );
+  return named(title, input, 'fitted');
 };
 
-export const namedNumber = (at: number, title: FieldText, range: NumberRange): WiredField => {
-  const Input = number(at, title, range);
-  return (props) => (
-    <div class={styles['named']}>
-      <span>{props.form.text(title)}</span>
-      <Input form={props.form} />
-    </div>
-  );
-};
+export const namedNumber = (at: number, title: FieldText, range: NumberRange): WiredField =>
+  named(title, number(at, title, range), 'fitted');

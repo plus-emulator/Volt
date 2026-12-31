@@ -143,9 +143,9 @@ export const linkedSelect =
   );
 
 export const named =
-  (title: FieldText, Field: WiredField): WiredField =>
+  (title: FieldText, Field: WiredField, look?: 'fitted'): WiredField =>
   (props) => (
-    <div class={optionStyles['named']}>
+    <div class={optionStyles['named']} data-look={look}>
       <span>{props.form.text(title)}</span>
       <Field form={props.form} />
     </div>

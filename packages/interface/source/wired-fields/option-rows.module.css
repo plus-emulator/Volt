@@ -52,6 +52,14 @@
     grid-template-columns: 5.5rem minmax(0, 1fr);
     align-items: center;
     gap: 0.3125rem;
+
+    &[data-look="fitted"] {
+      display: flex;
+
+      & > input {
+        flex: 1;
+      }
+    }
   }
 
   .mark {
