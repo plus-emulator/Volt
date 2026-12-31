@@ -1,5 +1,6 @@
 import type { Progress } from '@volt/world';
 import { type Element as SolidElement, Loading, lazy, Show } from 'solid-js';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
@@ -27,6 +28,7 @@ const NO_PLACE = {};
 const MysteryKeys = lazy(() => import('../mystery-keys/mystery-keys.tsx'), { export: 'MysteryKeys' });
 
 export const PurseCard = (props: PurseCardProps) => {
+  const readText = useFirstRoomTexts();
   const hasMysteryKeys = followSource(
     props.controls.purse,
     ({ mysteryKeys }) => mysteryKeys.boxColor !== '' || mysteryKeys.keyColor !== '',
@@ -41,7 +43,7 @@ export const PurseCard = (props: PurseCardProps) => {
         </div>
         <div class={styles['commands']}>
           <button class={styles['help']} type="button" onClick={() => props.onTogglePanel('safety')}>
-            Help
+            {readText('toolbar.help')}
           </button>
           <Show when={props.logoutUrl}>
             {(logoutUrl) => (
