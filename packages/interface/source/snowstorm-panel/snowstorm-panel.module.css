@@ -23,9 +23,8 @@
   }
 
   .ranking {
-    --ranking-reset-edge: #1077ac;
-
     position: relative;
+    isolation: isolate;
     inline-size: 26.9375rem;
     max-inline-size: 100%;
     block-size: 29.5rem;
@@ -60,15 +59,8 @@
     font-size: 1.25rem;
     line-height: 1.625rem;
     text-align: center;
-    text-shadow:
-      0.125rem 0 var(--color-blue-team),
-      -0.125rem 0 var(--color-blue-team),
-      0 0.125rem var(--color-blue-team),
-      0 -0.125rem var(--color-blue-team),
-      0.0625rem 0.0625rem var(--color-blue-team),
-      -0.0625rem 0.0625rem var(--color-blue-team),
-      0.0625rem -0.0625rem var(--color-blue-team),
-      -0.0625rem -0.0625rem var(--color-blue-team);
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
   }
 
   .pitch {
@@ -152,8 +144,8 @@
 
     & > button {
       display: grid;
-      grid-template-columns: 1.5rem 9.875rem;
-      column-gap: 0.4375rem;
+      grid-template-columns: 1.5rem 9.25rem;
+      column-gap: 0.5625rem;
       align-items: start;
       text-align: start;
     }

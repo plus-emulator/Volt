@@ -1,0 +1,15 @@
+@layer components {
+  .wheel {
+    display: block;
+    inline-size: 1.8125rem;
+    block-size: 1.8125rem;
+    background: var(--icon-snow-wheel) no-repeat;
+    animation: turn-wheel 0.8s steps(8) infinite;
+  }
+
+  @keyframes turn-wheel {
+    to {
+      background-position: 0 -14.5rem;
+    }
+  }
+}

@@ -32,6 +32,7 @@ const MatchRankingWindow = (props: SnowstormPanelProps) => {
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
+  const readText = useWindowTexts();
   loadPanelArt('snowstorm');
   const [pageName, setPageName] = createSignal<SnowstormPageName>('start');
   const [isRankingOpen, setIsRankingOpen] = createSignal(false);
@@ -50,7 +51,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
   onSettled(() => commands.request());
   return (
     <>
-      <Panel title="SnowStorm" rules={SNOWSTORM_RULES} onClose={close}>
+      <Panel title={readText('games.main.title')} rules={SNOWSTORM_RULES} onClose={close}>
         <div class={styles['snowstorm']}>
           <Show
             when={lobby()}

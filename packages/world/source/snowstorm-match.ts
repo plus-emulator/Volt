@@ -11,6 +11,8 @@ export interface TeamMember {
 
 export interface LobbyPlayer extends TeamMember {
   readonly level: number;
+  readonly totalScore: number;
+  readonly scoreToNextLevel: number;
 }
 
 export interface SnowstormLobby {

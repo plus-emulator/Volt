@@ -3,9 +3,15 @@ import { join } from 'node:path';
 import { writeArt, writeImage } from './cut-art.ts';
 import { encodeBundle } from './encode-bundle.ts';
 import { type Images, openImages } from './open-images.ts';
-import { readPng } from './read-png.ts';
+import { type Picture, readPng } from './read-png.ts';
 import {
+  ARENA_FILMS,
   ARENA_ICONS,
+  COUNTDOWN_CELL_SIZE,
+  COUNTDOWN_PLACES,
+  PREVIEWED_ARENAS,
+  SCENERY_ICONS,
+  SNOW_WHEEL_FRAMES,
   SNOWBALL_BUNDLE,
   SNOWBALL_FRAMES,
   SNOWBALL_NAME,
@@ -27,11 +33,40 @@ const stackFrames = (images: Images, names: readonly string[]) =>
 const describeIcons = (images: Images, icons: Readonly<Record<string, string>>): readonly string[] =>
   Object.entries(icons).map(([name, image]) => describeIcon(name, stripPng(images(image))));
 
+const describeFilm = (images: Images, name: string, frames: readonly string[]): string =>
+  describeIcon(name, writePng(stackFrames(images, frames).picture));
+
+const placeInCell = (picture: Picture, [left, top]: readonly [number, number]): Picture => {
+  const size = COUNTDOWN_CELL_SIZE;
+  const pixels = new Uint32Array(size * size);
+  for (let row = 0; row < picture.height; row += 1) {
+    const start = row * picture.width;
+    pixels.set(picture.pixels.subarray(start, start + picture.width), (top + row) * size + left);
+  }
+  return { width: size, height: size, pixels };
+};
+
+const describeCountdown = (images: Images): string => {
+  const cells = COUNTDOWN_PLACES.map((place, position) => {
+    const name = `explosion${String(position + 1).padStart(4, '0')}`;
+    return [name, placeInCell(readPng(images(name)), place)] as const;
+  });
+  return describeIcon('arena-countdown', writePng(stackPictures(new Map(cells)).picture));
+};
+
+const describePreviews = (images: Images): Readonly<Record<string, readonly string[]>> =>
+  Object.fromEntries(
+    PREVIEWED_ARENAS.map((arenaNumber) => [
+      `arena-preview-${arenaNumber}.css`,
+      [describeIcon(`arena-preview-${arenaNumber}`, stripPng(images(`arena_${arenaNumber}_preview`)))],
+    ]),
+  );
+
 const describeLessons = (images: Images): Readonly<Record<string, readonly string[]>> =>
   Object.fromEntries(
     Object.entries(SNOWSTORM_LESSONS).map(([name, frames]) => [
       `snowstorm-${name}.css`,
-      [describeIcon(`lesson-${name}`, writePng(stackFrames(images, frames).picture))],
+      [describeFilm(images, `lesson-${name}`, frames)],
     ]),
   );
 
@@ -52,8 +87,17 @@ const [gameImages, arenaImages] = await Promise.all([
 await Promise.all(['packed', 'furniture'].map((folder) => mkdir(join(assetFolder, folder), { recursive: true })));
 const snowball = await packSnowball(arenaImages);
 const artByFile = {
-  'snowstorm.css': describeIcons(gameImages, SNOWSTORM_ICONS),
-  'snowstorm-arena.css': describeIcons(gameImages, ARENA_ICONS),
+  'snowstorm.css': [
+    ...describeIcons(gameImages, SNOWSTORM_ICONS),
+    describeFilm(gameImages, 'snow-wheel', SNOW_WHEEL_FRAMES),
+  ],
+  'snowstorm-arena.css': [
+    ...describeIcons(gameImages, ARENA_ICONS),
+    ...Object.entries(ARENA_FILMS).map(([name, frames]) => describeFilm(gameImages, name, frames)),
+    describeCountdown(gameImages),
+  ],
+  'snowstorm-scenery.css': describeIcons(gameImages, SCENERY_ICONS),
+  ...describePreviews(gameImages),
   ...describeLessons(gameImages),
 };
 await Promise.all([

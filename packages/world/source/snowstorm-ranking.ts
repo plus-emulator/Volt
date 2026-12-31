@@ -1,4 +1,4 @@
-export const RANKING_PAGE_SIZE = 50;
+export const RANKING_PAGE_SIZE = 48;
 
 export type MatchRankingScope = 'everyone' | 'friends' | 'groups';
 
@@ -20,10 +20,13 @@ export interface MatchRanking {
   readonly scope: MatchRankingScope;
   readonly entries: readonly RankedContestant[];
   readonly entryCount: number;
+  readonly ownGroupId?: number | undefined;
   readonly week: RankedWeek | undefined;
 }
 
 export interface RankedWeek {
+  readonly year: number;
+  readonly week: number;
   readonly weeksAgo: number;
   readonly oldestWeek: number;
   readonly minutesToReset: number;

@@ -7,6 +7,7 @@ export const SNOWSTORM_ICONS: SnowstormIcons = {
   'snowstorm-teaser': 'quick_play_teaser',
   'snowstorm-club': 'hc_icon',
   'snowstorm-ranking': 'leaderboard_bg',
+  'ranking-own': 'leaderboard_highlighter',
   'snowstorm-previous': 'scroll_left',
   'snowstorm-next': 'scroll_right',
   'snowstorm-scroll-up': 'scroll_up_normal',
@@ -26,7 +27,6 @@ export const SNOWSTORM_ICONS: SnowstormIcons = {
   'place-blue': 'blue_square',
   'place-red': 'red_square',
   'place-ready': 'green_square',
-  'place-empty': 'gray_square',
 };
 
 export const ARENA_ICONS: SnowstormIcons = {
@@ -58,6 +58,48 @@ export const SNOWSTORM_LESSONS: Readonly<Record<string, readonly string[]>> = {
   lobbing: listFrames('throw_3', 5),
   making: listFrames('balls', 5),
 };
+
+export const SNOW_WHEEL_FRAMES = listFrames('load', 8);
+
+export const ARENA_FILMS: Readonly<Record<string, readonly string[]>> = {
+  'own-score-gained': listFrames('ui_me_plus', 4),
+  'own-score-hurt': listFrames('ui_me_minus', 4),
+  'empty-rack': listFrames('ui_no_balls', 4),
+  'rematch-glow': listFrames('rematch', 6),
+};
+
+export const COUNTDOWN_CELL_SIZE = 164;
+export const COUNTDOWN_PLACES: readonly (readonly [left: number, top: number])[] = [
+  [64, 64],
+  [59, 58],
+  [55, 53],
+  [51, 46],
+  [60, 39],
+  [35, 31],
+  [28, 23],
+  [28, 23],
+  [25, 25],
+  [52, 39],
+  [66, 43],
+  [66, 45],
+];
+
+export const SCENERY_ICONS: SnowstormIcons = {
+  'snow-sky': 'bg_sky',
+  'snow-sunshine': 'bg_sunshine',
+  'snow-mountains': 'bg_vista_1',
+  'snow-hills': 'bg_vista_2',
+  'snow-field': 'bg_vista_3',
+  'star-empty': 'star_empty',
+  'star-bronze': 'star_filled_bronze',
+  'star-silver': 'star_filled_silver',
+  'star-gold': 'star_filled_gold',
+  'ask-friend-1': 'add_friend_icon_blue',
+  'ask-friend-2': 'add_friend_icon_red',
+  'ask-friend-hovered': 'add_friend_icon_green',
+};
+
+export const PREVIEWED_ARENAS = [8, 9, 10, 11, 12];
 
 export const SNOWBALL_NAME = 'snst_snowball';
 export const SNOWBALL_FRAMES = [

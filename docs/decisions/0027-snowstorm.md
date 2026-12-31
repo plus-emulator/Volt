@@ -36,4 +36,4 @@ PlusEMU keeps a player in the room during a match. The client leaves the room it
 
 ## The art is several lazy stylesheets
 
-`pnpm pack:snowstorm` writes the art of the panels, and the snowball as furniture. `snowstorm.css` holds the art of the start page. `snowstorm-arena.css` holds what only the arena shows, and each lesson has a stylesheet, such as `snowstorm-walking.css`. Each loads with its page. The first room loads only the toolbar icon.
+`pnpm pack:snowstorm` writes the art of the panels, and the snowball as furniture. `snowstorm.css` holds the art of the start page. `snowstorm-arena.css` holds what only the arena shows, `snowstorm-scenery.css` the background of the loading and result screens, `arena-preview-8.css` to `arena-preview-12.css` one arena picture each, and each lesson has a stylesheet, such as `snowstorm-walking.css`. Each loads with its page. The first room loads only the toolbar icon.

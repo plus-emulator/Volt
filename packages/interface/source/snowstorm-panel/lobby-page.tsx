@@ -3,6 +3,7 @@ import { For, Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { SnowWheel } from '../snow-wheel/snow-wheel.tsx';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './lobby-page.module.css';
@@ -30,7 +31,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
         <For each={listPlaces()} keyed={false}>
           {(player) => (
             <li class={styles['player']} title={player()?.name}>
-              <Show when={player()}>
+              <Show when={player()} fallback={<SnowWheel />}>
                 {(member) => <SpeakerFace speaker={{ figure: member().figure, kind: 'player' }} />}
               </Show>
             </li>

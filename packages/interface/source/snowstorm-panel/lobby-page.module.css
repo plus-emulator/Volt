@@ -1,7 +1,5 @@
 @layer components {
   .lobby {
-    --lobby-text-edge: #1077ac;
-
     position: relative;
     flex: 1;
     min-block-size: 27.25rem;
@@ -18,11 +16,8 @@
     font-weight: bold;
     line-height: 1.5rem;
     text-align: center;
-    text-shadow:
-      0.0625rem 0 var(--lobby-text-edge),
-      -0.0625rem 0 var(--lobby-text-edge),
-      0 0.0625rem var(--lobby-text-edge),
-      0 -0.0625rem var(--lobby-text-edge);
+    -webkit-text-stroke: 0.25rem var(--color-blue-team);
+    paint-order: stroke fill;
   }
 
   .players {
@@ -44,6 +39,7 @@
 
     position: relative;
     display: grid;
+    place-items: center;
     inline-size: 3.875rem;
     block-size: 3.9375rem;
 

@@ -1,9 +1,10 @@
 import type { MatchOffer } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
-import { ConfirmationButtons } from '../confirmation-buttons/confirmation-buttons.tsx';
-import { describeShortage } from '../describe-shortage.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { createShortage } from '../catalogue-panel/create-shortage.ts';
+import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
+import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-offers.module.css';
@@ -50,39 +51,37 @@ export const MatchOffers = (props: MatchOffersProps) => {
   const readText = useWindowTexts();
   const { commands, shop } = props.controls;
   const [chosen, setChosen] = createSignal<MatchOffer>();
-  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(shop.catalogue, {
-    successNotice: 'Bought. Have fun!',
-  });
+  const { canPay, ...shortage } = createShortage(shop.purse);
+  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(shop.catalogue);
   const choose = (offer: MatchOffer): void => {
-    if (stage() === 'waiting') return;
-    cancel();
+    if (!canPay(offer)) return;
     setChosen(offer);
-    ask(describeShortage(readText, shop.purse, offer));
+    ask();
   };
   return (
     <section class={styles['offers']} aria-label="Games">
       <p class={styles['label']}>
         <span>
-          {readText('snowwar.games_left')} <b class={styles['number']}>{props.matchesLeft}</b>
+          {readText('snowwar.games_left')}{' '}
+          <b class={styles['number']} data-empty={props.matchesLeft === 0 ? '' : undefined}>
+            {props.matchesLeft}
+          </b>
         </span>
-        <output>{notice() || readText('snowwar.buy_more_games')}</output>
+        <span>{readText('snowwar.buy_more_games')}</span>
       </p>
-      <Show
-        when={stage() !== 'choosing' && chosen()}
-        fallback={<OfferChoices offers={props.offers} onChoose={choose} />}
-      >
+      <OfferChoices offers={props.offers} onChoose={choose} />
+      <Show when={stage() !== 'choosing' && chosen()}>
         {(offer) => (
-          <div class={styles['choices']}>
-            {describeOffer(offer())} for <PriceTag price={offer()} locateImage={shop.locateImage} />
-            <ConfirmationButtons
-              title="Buy"
-              confirmation={{ stage, cancel }}
-              onStart={() => ask()}
-              onConfirm={() => send(() => commands.buyMatches(offer().id))}
-            />
-          </div>
+          <PurchaseQuestion
+            purchase={{ stage, cancel }}
+            summary={{ title: describeOffer(offer()), price: offer(), artName: `matches-${offer().matchCount ?? 0}` }}
+            locateImage={shop.locateImage}
+            onConfirm={() => send(() => commands.buyMatches(offer().id))}
+          />
         )}
       </Show>
+      <ShortageCard purchase={shortage} />
+      <Show when={notice()}>{(refusal) => <PlainAlert text={refusal()} onClose={cancel} />}</Show>
     </section>
   );
 };

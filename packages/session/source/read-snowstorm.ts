@@ -19,14 +19,7 @@ const REFUSALS_BY_NUMBER: Readonly<Record<number, SnowstormRefusal>> = { 6: 'alr
 
 export const readRefusal = (reason: number): SnowstormRefusal => REFUSALS_BY_NUMBER[reason] ?? 'failed';
 
-export const readLobbyPlayer = ({ figure, gender, level, name, playerId, team }: LobbyPlayerPacket): LobbyPlayer => ({
-  figure,
-  gender,
-  level,
-  name,
-  playerId,
-  team,
-});
+export const readLobbyPlayer = (player: LobbyPlayerPacket): LobbyPlayer => ({ ...player });
 
 export const readLobby = ({
   arenaName,

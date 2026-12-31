@@ -1,34 +1,34 @@
-import type { MatchRankingScope, RankedContestant } from '@volt/world';
+import type { MatchRanking, RankedContestant } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import { RankedButton } from '../ranked-button/ranked-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import styles from './ranked-row.module.css';
 
 interface RankedRowProps {
   readonly entry: RankedContestant;
-  readonly scope: MatchRankingScope;
+  readonly ranking: MatchRanking;
   readonly controls: SnowstormControls;
 }
 
 export const RankedRow = (props: RankedRowProps) => {
   const { groups, player, profile } = props.controls;
-  const isGroup = () => props.scope === 'groups';
-  const isOwn = () => !isGroup() && props.entry.id === player.details?.id;
+  const isGroup = () => props.ranking.scope === 'groups';
+  const isOwn = () => props.entry.id === (isGroup() ? props.ranking.ownGroupId : player.details?.id);
   const open = (): void => {
     if (isGroup()) groups.commands.open(props.entry.id);
     else profile.open(props.entry.id);
   };
   return (
-    <RankedButton rank={props.entry.rank} isOwn={isOwn()} onPress={open}>
+    <button class={styles['row']} type="button" aria-current={isOwn() ? 'true' : undefined} onClick={open}>
+      <b class={styles['rank']}>{props.entry.rank}</b>
       <span class={styles['picture']}>
         <Show when={isGroup()} fallback={<SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} />}>
           <GroupBadgeImage code={props.entry.figure} />
         </Show>
       </span>
       <span class={styles['name']}>{props.entry.name}</span>
-      <b>{props.entry.score.toLocaleString()}</b>
-    </RankedButton>
+      <b>{props.entry.score}</b>
+    </button>
   );
 };

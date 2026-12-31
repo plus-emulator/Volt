@@ -1,24 +1,47 @@
 @layer components {
+  .row {
+    display: grid;
+    grid-template-columns: 3.125rem 2.75rem minmax(0, 1fr) 4.5rem;
+    align-items: center;
+    column-gap: 0.25rem;
+    inline-size: 100%;
+    block-size: max(2.625rem, var(--size-control));
+    color: var(--color-blue-team);
+    font-size: var(--font-size-large);
+    text-align: start;
+
+    &[aria-current] {
+      background: var(--icon-ranking-own) no-repeat;
+    }
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .rank {
+    padding-inline-start: 0.25rem;
+    text-align: center;
+  }
+
   .picture {
-    --face-width: 2.25rem;
+    --face-width: 2.75rem;
+    --face-scale: 1;
 
     position: relative;
     display: grid;
-    flex: none;
     place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
+    block-size: 2.5rem;
 
     & [data-face] {
+      background: none;
       align-items: center;
     }
   }
 
   .name {
-    flex: 1;
     min-inline-size: 0;
     overflow: clip visible;
-    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
