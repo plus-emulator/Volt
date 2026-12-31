@@ -2,7 +2,7 @@ import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from './page-text.tsx';
-import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PriceBox } from '../price-box/price-box.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './room-bundle-page.module.css';
 import { OfferContents } from './offer-contents.tsx';
@@ -28,9 +28,12 @@ export const RoomBundlePage = (props: RoomBundlePageProps) => {
           <img class={styles['teaser']} src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />
         )}
       </Show>
-      <strong class={styles['price']}>
-        <PriceTag price={props.offer} locateImage={props.controls.locateImage} />
-      </strong>
+      <Show when={describer()(props.offer).badgeUrl}>
+        {(badgeUrl) => <img class={styles['badge']} src={badgeUrl()} alt="" />}
+      </Show>
+      <div class={styles['price']}>
+        <PriceBox price={props.offer} locateImage={props.controls.locateImage} />
+      </div>
       <strong class={styles['heading']}>
         <PageText markup={props.page.texts[2]} links={props.controls.links} />
       </strong>
@@ -40,6 +43,9 @@ export const RoomBundlePage = (props: RoomBundlePageProps) => {
         </Well>
       </div>
       <p class={styles['note']}>
+        <Show when={props.page.images[2]}>
+          {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
+        </Show>
         <PageText markup={props.page.texts[3]} links={props.controls.links} />
       </p>
       <OfferFooter page={props.page} offer={props.offer} controls={props.controls} groupChoice={undefined} />
