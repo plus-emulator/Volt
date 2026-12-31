@@ -20,7 +20,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
     <>
       <CheckField
         title={readText('memenu.settings.other.ignore.wired.ui.warning')}
-        isChecked={!isWarning() || isAsking()}
+        isChecked={!isWarning()}
         onChange={(isSkipping) => (isSkipping ? setIsAsking(true) : warnAboutScreens(true))}
       />
       <Show when={isAsking()}>
