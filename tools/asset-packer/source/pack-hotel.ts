@@ -36,6 +36,7 @@ if (habbicons) run('pack-habbicons', habbicons, hotelTexts, packed);
 if (official) {
   run('pack-skin', join(official, 'habbo-window-manager-com.hab'), packed);
   run('pack-panel-art', official, packed);
+  run('pack-floor-tiles', join(official, 'habbo-window-manager-com.hab'), packed);
   run('pack-bubbles', join(official, 'habbo-free-flow-chat-com.hab'), join(packed, 'bubbles'));
   run('pack-pictures', join(official, 'habbo-room-object-visualization-lib.hab'), join(packed, 'pictures'));
   run('pack-snowstorm', official, assets);

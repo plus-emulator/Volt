@@ -19,6 +19,7 @@
     "pack:skin": "node tools/asset-packer/source/pack-skin.ts",
     "pack:room-art": "node tools/asset-packer/source/pack-room-art.ts",
     "pack:panel-art": "node tools/asset-packer/source/pack-panel-art.ts",
+    "pack:floor-tiles": "node tools/asset-packer/source/pack-floor-tiles.ts",
     "pack:photo-effects": "node tools/asset-packer/source/pack-photo-effects.ts",
     "pack:pictures": "node tools/asset-packer/source/pack-pictures.ts",
     "pack:habbicons": "node tools/asset-packer/source/pack-habbicons.ts",
