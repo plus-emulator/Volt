@@ -66,6 +66,30 @@ const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 
   );
 };
 
+const OpenRoomPanel = (props: RoomPanelsProps) => {
+  const close = (): void => props.onToggle('room');
+  const closeAfter = (run: () => void) => (): void => {
+    run();
+    close();
+  };
+  return (
+    <OpenPanel opening={props.openPanels.get('room')}>
+      <RoomPanel
+        {...props}
+        wantedPage={props.openPanels.get('room')?.section}
+        onOpenCamera={closeAfter(() => {
+          if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
+        })}
+        onReport={closeAfter(() => props.safety.reports.start(chooseVisitedRoom(props.visit)))}
+        onEditFloor={closeAfter(() => {
+          if (!props.openPanels.has('floor')) props.onToggle('floor');
+        })}
+        onClose={close}
+      />
+    </OpenPanel>
+  );
+};
+
 export const RoomPanels = (props: RoomPanelsProps) => (
   <>
     <OpenWarehouse {...props} />
@@ -79,19 +103,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       <OpenPanel opening={props.openPanels.get('room-picture')}>
         <RoomPictureCamera controls={props.camera} onClose={() => props.onToggle('room-picture')} />
       </OpenPanel>
-      <OpenPanel opening={props.openPanels.get('room')}>
-        <RoomPanel
-          {...props}
-          wantedPage={props.openPanels.get('room')?.section}
-          onOpenCamera={() => {
-            if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
-            props.onToggle('room');
-          }}
-          onReport={() => props.safety.reports.start(chooseVisitedRoom(props.visit))}
-          onEditFloor={() => props.onToggle('floor')}
-          onClose={() => props.onToggle('room')}
-        />
-      </OpenPanel>
+      <OpenRoomPanel {...props} />
       <OpenPanel opening={props.openPanels.get('floor')}>
         <FloorEditor
           controls={props.ownership}
