@@ -12,7 +12,14 @@ export const RoomPicture = (props: RoomPictureProps) => {
   const path = () => props.url ?? findRoomPicturePath(props.roomId);
   return (
     <Show when={path() !== missingPath()}>
-      <img class={styles['picture']} src={path()} alt="" loading="lazy" onError={() => setMissingPath(path())} />
+      <img
+        class={styles['picture']}
+        src={path()}
+        alt=""
+        loading="lazy"
+        data-chosen={props.url ? '' : undefined}
+        onError={() => setMissingPath(path())}
+      />
     </Show>
   );
 };

@@ -1,7 +1,7 @@
 @layer components {
   .row {
     display: flex;
-    border-radius: var(--radius-row);
+    clip-path: var(--shape-stepped-box);
     background: var(--color-row);
   }
 
@@ -25,10 +25,21 @@
 
   .name {
     min-inline-size: 0;
-    overflow: clip visible;
     padding: 0.0625rem 0 0 0.375rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+
+    @media (pointer: coarse) {
+      overflow: clip visible;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media not (pointer: coarse) {
+      block-size: 1.125rem;
+      margin-inline-end: -0.1875rem;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      line-height: 1.0625rem;
+    }
   }
 
   .owner {

@@ -3,5 +3,10 @@
     inline-size: var(--picture-size, 3.4375rem);
     block-size: var(--picture-size, 3.4375rem);
     border-radius: var(--radius-inner);
+    object-fit: none;
+
+    &[data-chosen] {
+      background: #000;
+    }
   }
 }
