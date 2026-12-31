@@ -1,4 +1,5 @@
 import { Match, Show, Switch } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { isComposing } from '../is-composing.ts';
 import styles from './wired-table.module.css';
 
@@ -7,6 +8,7 @@ export interface WiredCell {
   readonly color?: string;
   readonly hint?: string;
   readonly copiedText?: string;
+  readonly question?: { readonly title: string; readonly isAsked: boolean; readonly onAsk: () => void };
   readonly onOpen?: () => void;
   readonly onChange?: ((text: string) => void) | undefined;
 }
@@ -62,5 +64,18 @@ export const WiredTableCell = (props: WiredTableCellProps) => (
         )}
       </Match>
     </Switch>
+    <Show when={props.cell.question}>
+      {(question) => (
+        <button
+          class={styles['question']}
+          type="button"
+          aria-label={question().title}
+          aria-expanded={question().isAsked ? 'true' : 'false'}
+          onClick={() => question().onAsk()}
+        >
+          <ArtIcon name="help-mark" title="" />
+        </button>
+      )}
+    </Show>
   </td>
 );

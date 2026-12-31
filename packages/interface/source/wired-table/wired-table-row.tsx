@@ -23,6 +23,7 @@ interface WiredTableRowProps<Row> {
   readonly isSelected: boolean;
   readonly edited: EditedCell | undefined;
   readonly onSelect: () => void;
+  readonly onPoint: () => void;
   readonly onEdit: (cell: EditedCell | undefined) => void;
 }
 
@@ -38,6 +39,7 @@ export const WiredTableRow = <Row extends { readonly id: RowId }>(props: WiredTa
       aria-selected={props.isSelected ? 'true' : 'false'}
       data-striped={props.isStriped ? '' : undefined}
       onFocusIn={() => props.onSelect()}
+      onPointerEnter={() => props.onPoint()}
       onKeyDown={(event) => {
         if (event.key === 'Enter' && event.target === event.currentTarget) editLastCell();
       }}

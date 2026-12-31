@@ -100,12 +100,25 @@
   }
 
   .cell {
+    position: relative;
     color: var(--cell-color);
 
     @media (width < 48rem) {
       &:has(> .link) {
         padding-inline: 0;
       }
+    }
+  }
+
+  .question {
+    position: absolute;
+    inset: 0 0.1875rem 0 auto;
+    display: grid;
+    place-items: center;
+    inline-size: 1.25rem;
+
+    @media (pointer: coarse) {
+      inline-size: 2.75rem;
     }
   }
 

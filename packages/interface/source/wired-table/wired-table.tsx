@@ -14,24 +14,32 @@ interface WiredTableProps<Row> {
   readonly isDisabled?: boolean;
   readonly emptyText?: string;
   readonly onSelect?: (id: RowId) => void;
+  readonly onPoint?: (id: RowId) => void;
 }
 
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
 const SCROLLBAR_WIDTH = 21;
 
-export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTableProps<Row>) => {
-  const text = useWiredTexts();
+const createRowArea = (countRows: () => number) => {
   const [size, setSize] = createSignal({ width: 0, height: 0 });
-  const [ownSelectedId, setOwnSelectedId] = createSignal<RowId>();
-  const [edited, setEdited] = createSignal<EditedCell>();
-  const selectedId = () => props.selectedId ?? ownSelectedId();
-  const isScrolling = () => props.rows.length * ROW_HEIGHT > size().height;
-  const rowWidth = () => size().width - (isScrolling() ? SCROLLBAR_WIDTH : 0);
-  const columns = createMemo(() => props.columns);
   const observer = new ResizeObserver(([measured]) => {
     if (measured) setSize({ width: measured.contentRect.width, height: measured.contentRect.height });
   });
   onCleanup(() => observer.disconnect());
+  const isScrolling = () => countRows() * ROW_HEIGHT > size().height;
+  return {
+    follow: (rows: HTMLElement) => observer.observe(rows),
+    rowWidth: () => size().width - (isScrolling() ? SCROLLBAR_WIDTH : 0),
+  };
+};
+
+export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTableProps<Row>) => {
+  const text = useWiredTexts();
+  const { follow, rowWidth } = createRowArea(() => props.rows.length);
+  const [ownSelectedId, setOwnSelectedId] = createSignal<RowId>();
+  const [edited, setEdited] = createSignal<EditedCell>();
+  const selectedId = () => props.selectedId ?? ownSelectedId();
+  const columns = createMemo(() => props.columns);
   const select = (id: RowId): void => {
     setOwnSelectedId(id);
     props.onSelect?.(id);
@@ -46,7 +54,7 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
       <Show when={props.hasTitles !== false}>
         <WiredTableTitles columns={columns()} />
       </Show>
-      <tbody ref={(rows) => observer.observe(rows)} class={styles['rows']}>
+      <tbody ref={follow} class={styles['rows']}>
         <Show
           when={props.rows.length > 0}
           fallback={<p class={styles['emptiness']}>{props.emptyText ?? text('wiredmenu.table.empty')}</p>}
@@ -60,6 +68,7 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
                 isSelected={row().id === selectedId()}
                 edited={edited()}
                 onSelect={() => select(row().id)}
+                onPoint={() => props.onPoint?.(row().id)}
                 onEdit={setEdited}
               />
             )}
