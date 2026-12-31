@@ -57,7 +57,7 @@
         / minmax(0, 1fr);
       gap: 0;
       block-size: var(--browser-height, 14.6875rem);
-      overflow-y: auto;
+      overflow: hidden auto;
     }
 
     .picture {
