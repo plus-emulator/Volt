@@ -1,10 +1,12 @@
 import type { Payday } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { describeDuration } from '../describe-duration.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
+import { describeClubTime } from './describe-club-time.ts';
+
+const MINUTES_PER_HOUR = 60;
 
 interface PaydayNoteProps {
   readonly payday: Payday;
@@ -38,20 +40,21 @@ const PaydayBreakdown = (props: { readonly payday: Payday }) => {
 export const PaydayNote = (props: PaydayNoteProps) => {
   const readText = useWindowTexts();
   const [isBreakdownOpen, setIsBreakdownOpen] = createSignal(false);
+  const expectedCredits = () => props.payday.spendingBonus + props.payday.streakBonus;
   return (
     <div class={styles['note']}>
       <h4>{readText('hccenter.special.time.title')}</h4>
       <p>
         <ArtIcon name="club-timer" title="" />
-        {props.payday.minutesUntilPayday > 0
-          ? describeDuration(props.payday.minutesUntilPayday)
-          : readText('hccenter.special.time.soon')}
+        {props.payday.minutesUntilPayday < MINUTES_PER_HOUR
+          ? readText('hccenter.special.time.soon')
+          : describeClubTime(readText, props.payday.minutesUntilPayday)}
       </p>
-      <Show when={props.isMember}>
+      <Show when={props.isMember && expectedCredits() > 0}>
         <h4>{readText('hccenter.special.amount.title')}</h4>
         <p>
           <ArtIcon name="club-credits" title="" />
-          {readText('hccenter.special.sum', { credits: props.payday.spendingBonus + props.payday.streakBonus })}
+          {readText('hccenter.special.sum', { credits: expectedCredits() })}
         </p>
         <span class={styles['breakdownLink']}>
           <LinkButton onPress={() => setIsBreakdownOpen((isOpen) => !isOpen)}>

@@ -1,11 +1,11 @@
 import type { Membership, Payday } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import { describeDuration } from '../describe-duration.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
+import { describeClubTime } from './describe-club-time.ts';
 
 const MINUTES_PER_DAY = 1440;
 
@@ -40,9 +40,9 @@ export const ClubStatus = (props: ClubStatusProps) => {
                 <StyledText
                   name={`hccenter.status.${status()}.info`}
                   values={{
-                    timeleft: describeDuration(props.membership?.minutesLeft ?? 0),
+                    timeleft: describeClubTime(readText, props.membership?.minutesLeft ?? 0),
                     joindate: payday().joinedOn,
-                    streakduration: describeDuration(payday().streakDays * MINUTES_PER_DAY),
+                    streakduration: describeClubTime(readText, payday().streakDays * MINUTES_PER_DAY),
                   }}
                 />
               )}
