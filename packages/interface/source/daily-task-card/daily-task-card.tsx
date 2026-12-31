@@ -39,7 +39,9 @@ const TaskPrizes = (props: TaskPrizesProps) => (
       {(reward) => (
         <span class={styles['prize']}>
           <RewardPicture reward={reward} describe={props.describe} />
-          <b class={styles['amount']}>x{countReward(reward)}</b>
+          <Show when={countReward(reward) > 1}>
+            <b class={styles['amount']}>x{countReward(reward)}</b>
+          </Show>
         </span>
       )}
     </For>
