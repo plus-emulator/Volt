@@ -17,6 +17,7 @@ export const StopPollCard = (props: StopPollCardProps) => {
     <Portal>
       <ModalCard
         look="stop"
+        canPlayOn
         title={readText('poll_cancel_confirm_title')}
         field={(close) => (
           <div class={styles['stop']}>
