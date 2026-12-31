@@ -1,16 +1,11 @@
 import { cutThickButtons } from '../sheet-names.ts';
 import { omitOffState } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
-import { INPUT_EDGE, INPUT_FILL } from './people.ts';
 
 export const FLOOR_EDITOR_ART: PanelArt = {
   fileName: 'floor-editor.css',
   bundle: 'habbo-window-manager-com.hab',
-  parts: [
-    { ...INPUT_EDGE, name: 'plan-text-edge' },
-    { ...INPUT_FILL, name: 'plan-text-fill' },
-    ...omitOffState(cutThickButtons('plan-button', [0x0b, 0xb3, 0xe3])),
-  ],
+  parts: omitOffState(cutThickButtons('plan-button', [0x0b, 0xb3, 0xe3])),
   icons: [
     { name: 'brush-draw', sheet: 'floor_plan_editor_add_tile', region: [5, 13, 30, 16] },
     { name: 'brush-erase', sheet: 'floor_plan_editor_remove_tile', region: [4, 12, 33, 16] },

@@ -1,6 +1,7 @@
 import { type FloorPlan, LONGEST_FLOOR, writeHeightmap } from '@volt/world';
 import { createSignal, untrack } from 'solid-js';
 import { LookButton } from '../look-button/look-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
@@ -24,6 +25,7 @@ const PLAN_TEXT_RULES: WindowRules = {
 };
 
 export const PlanTextWindow = (props: PlanTextWindowProps) => {
+  loadPanelArt('etched-field');
   const readText = useWindowTexts();
   const [planText, setPlanText] = createSignal(untrack(() => writeHeightmap(props.draftPlan)));
   return (

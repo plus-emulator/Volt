@@ -53,9 +53,12 @@ const shinePicture = (picture: Picture, shine: Picture): Picture => ({
   pixels: picture.pixels.map((pixel, position) => shinePixel(pixel, shine.pixels[position] ?? 0)),
 });
 
-const layPicture = (picture: Picture, under: Picture): Picture => ({
+const coverPicture = (picture: Picture, cover: Picture, top: number): Picture => ({
   ...picture,
-  pixels: picture.pixels.map((pixel, position) => (pixel >>> 24 ? pixel : (under.pixels[position] ?? 0))),
+  pixels: picture.pixels.map((pixel, position) => {
+    const covering = cover.pixels[position - top * picture.width] ?? 0;
+    return covering >>> 24 ? covering : pixel;
+  }),
 });
 
 const fadePicture = (picture: Picture, opacity: number): Picture => ({
@@ -63,13 +66,13 @@ const fadePicture = (picture: Picture, opacity: number): Picture => ({
   pixels: picture.pixels.map((pixel) => (Math.round((pixel >>> 24) * opacity) << 24) | (pixel & 0xff_ff_ff)),
 });
 
-type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine' | 'opacity'> & Pick<SkinPart, 'under'>;
+type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine' | 'opacity'> & Pick<SkinPart, 'cover'>;
 
-const dressPicture = (whole: Picture, { region, shine, tint, under }: Cut): Picture => {
+const dressPicture = (whole: Picture, { cover, region, shine, tint }: Cut): Picture => {
   const picture = region ? cutRegion(whole, region) : whole;
   const tinted = tint ? tintPicture(picture, tint) : picture;
   const shining = shine ? shinePicture(tinted, cutRegion(whole, shine)) : tinted;
-  return under ? layPicture(shining, cutRegion(whole, under)) : shining;
+  return cover ? coverPicture(shining, cutRegion(whole, cover.region), cover.top) : shining;
 };
 
 export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;

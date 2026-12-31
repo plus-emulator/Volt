@@ -10,7 +10,7 @@ interface SearchBoxProps {
 }
 
 export const SearchBox = (props: SearchBoxProps) => {
-  loadPanelArt('groups', 'people');
+  loadPanelArt('groups', 'etched-field');
   return (
     <div class={styles['box']}>
       <ArtIcon name="group-search" title="" />

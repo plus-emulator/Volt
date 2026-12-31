@@ -1,8 +1,7 @@
 @layer components {
   .advice {
-    --advice-fill: var(--art-conversation-field);
+    --advice-fill: var(--art-etched-field);
 
-    position: relative;
     display: grid;
     grid-template-columns: 3.125rem 1fr;
     align-items: center;
@@ -15,18 +14,6 @@
     background: var(--color-field-hovered) padding-box;
     color: var(--color-text-on-bubble);
     image-rendering: pixelated;
-
-    &::before {
-      position: absolute;
-      inset: -0.0625rem;
-      border: 0.0625rem solid transparent;
-      border-image: var(--art-conversation-edge);
-      content: "";
-    }
-
-    & > * {
-      position: relative;
-    }
 
     & > :first-child {
       inline-size: 3.0625rem;

@@ -35,7 +35,7 @@ interface SaleProps extends SellPanelProps {
 
 const SaleForm = (props: SaleProps) => {
   const readText = useWindowTexts();
-  loadPanelArt('people');
+  loadPanelArt('etched-field');
   return (
     <div class={styles['form']}>
       <span class={[styles['box'], styles['picture']]}>

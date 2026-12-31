@@ -2,7 +2,6 @@
   .box {
     --search-hint: #77776f;
 
-    position: relative;
     display: flex;
     align-items: start;
     gap: 0.4375rem;
@@ -10,19 +9,10 @@
     block-size: 1.8125rem;
     padding: 0.4375rem 0 0 0.5rem;
     border: 0 solid;
-    border-image: var(--art-conversation-field);
+    border-image: var(--art-etched-field);
     border-radius: 0.1875rem;
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
-
-    &::before {
-      position: absolute;
-      inset: 0;
-      border: 0 solid;
-      border-image: var(--art-conversation-edge);
-      pointer-events: none;
-      content: "";
-    }
 
     & > input {
       flex: 1;

@@ -20,12 +20,11 @@
       min-block-size: clamp(8rem, 45dvb, 20rem);
     }
 
-    &::before,
-    &::after {
+    &::before {
       position: absolute;
       inset: 0 1.0625rem 1.125rem 0;
       border: 0.0625rem solid var(--color-field-border);
-      border-image: var(--art-plan-text-fill);
+      border-image: var(--art-etched-field);
       background: var(--color-field-hovered) padding-box;
       image-rendering: pixelated;
       content: "";
@@ -33,12 +32,6 @@
       @media (pointer: coarse) {
         inset: 0;
       }
-    }
-
-    &::after {
-      border-image: var(--art-plan-text-edge);
-      background: none;
-      pointer-events: none;
     }
 
     & > textarea {

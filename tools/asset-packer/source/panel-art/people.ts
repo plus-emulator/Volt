@@ -10,8 +10,12 @@ export const BUTTON_GLOW = {
   slices: [19],
   tint: { color: [0xbb, 0xbb, 0xbb], rows: 50 },
 } as const;
-export const INPUT_EDGE = { sheet: INPUT_SHEET, region: [0, 0, 29, 29], slices: [4, 4, 5, 4] } as const;
-export const INPUT_FILL = { sheet: INPUT_SHEET, region: [30, 0, 29, 29], slices: [8, 5, 5, 5] } as const;
+export const ETCHED_FIELD = {
+  sheet: INPUT_SHEET,
+  region: [30, 0, 29, 29],
+  slices: [8, 5, 5, 5],
+  cover: { region: [0, 0, 29, 29], top: 0 },
+} as const;
 
 const CONVERSATION_PARTS: readonly SkinPart[] = [
   ...Object.entries(BUTTON_ROWS).map(
@@ -35,9 +39,7 @@ const CONVERSATION_PARTS: readonly SkinPart[] = [
     region: [0, 0, 29, 29],
     slices: [5, 4, 7, 4],
   },
-  { ...INPUT_EDGE, name: 'conversation-edge' },
-  { ...INPUT_FILL, name: 'conversation-field' },
-  { ...INPUT_FILL, name: 'conversation-invitation', tint: { color: [0xd1, 0xef, 0xde], rows: 29 } },
+  { ...ETCHED_FIELD, name: 'conversation-invitation', tint: { color: [0xd1, 0xef, 0xde], rows: 29 } },
 ];
 
 const CONVERSATION_ICONS: readonly SkinIcon[] = [

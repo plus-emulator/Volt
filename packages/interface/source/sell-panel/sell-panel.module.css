@@ -22,19 +22,10 @@
     position: relative;
     box-sizing: border-box;
     border: 0.0625rem solid var(--color-field-border);
-    border-image: var(--art-conversation-field);
+    border-image: var(--art-etched-field);
     border-radius: var(--radius-inner);
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
-
-    &::before {
-      position: absolute;
-      inset: -0.0625rem;
-      border: 0.0625rem solid transparent;
-      border-image: var(--art-conversation-edge);
-      pointer-events: none;
-      content: "";
-    }
   }
 
   .picture {

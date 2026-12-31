@@ -5,6 +5,11 @@ export interface SkinTint {
   readonly rows: number;
 }
 
+interface SkinCover {
+  readonly region: Region;
+  readonly top: number;
+}
+
 export interface SkinPart {
   readonly name: string;
   readonly sheet: string;
@@ -12,7 +17,7 @@ export interface SkinPart {
   readonly slices: readonly number[];
   readonly tint?: SkinTint;
   readonly shine?: Region;
-  readonly under?: Region;
+  readonly cover?: SkinCover;
 }
 
 export interface SkinIcon {
