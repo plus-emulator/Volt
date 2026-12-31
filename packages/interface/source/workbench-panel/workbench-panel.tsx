@@ -7,8 +7,8 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { createPreparation } from './create-preparation.ts';
-import { createWorkshop } from './create-workshop.ts';
-import { MaterialGrid } from './material-grid.tsx';
+import { createWorkshop, type Workshop } from './create-workshop.ts';
+import { MaterialCells } from './material-cells.tsx';
 import { Mixture } from './mixture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RecipeDetails } from './recipe-details.tsx';
@@ -20,17 +20,19 @@ interface WorkbenchPanelProps {
   readonly controls: RoomControls;
 }
 
-const Shelves = (props: { readonly workshop: ReturnType<typeof createWorkshop> }) => {
+const Shelves = (props: { readonly workshop: Workshop }) => {
   const text = useWindowTexts();
   return (
     <div class={styles['column']}>
-      <MaterialGrid
-        title={text('crafting.title.products')}
+      <strong>{text('crafting.title.products')}</strong>
+      <MaterialCells
+        label={text('crafting.title.products')}
         materials={props.workshop.recipes()}
         onSelect={props.workshop.openRecipe}
       />
-      <MaterialGrid
-        title={text('crafting.title.mixer')}
+      <strong>{text('crafting.title.mixer')}</strong>
+      <MaterialCells
+        label={text('crafting.title.mixer')}
         materials={props.workshop.stock()}
         onSelect={props.workshop.addIngredient}
       />
@@ -40,10 +42,11 @@ const Shelves = (props: { readonly workshop: ReturnType<typeof createWorkshop> }
 
 const Workbench = (props: WorkbenchPanelProps) => {
   const { contents, player, room } = props.controls;
+  const text = useWindowTexts();
   const preparation = createPreparation();
   const canChange = () => !preparation.isPreparing() && !props.workbench.isCrafting;
   const workshop = createWorkshop(props.controls, () => props.workbench, canChange);
-  const { findMaterial, mixture, recipeCode } = workshop;
+  const { findMaterial, recipeCode } = workshop;
   const isOwn = followSource(
     room,
     ({ floorFurniture }) => floorFurniture.get(props.workbench.furnitureId)?.ownerId === player.details?.id,
@@ -52,8 +55,15 @@ const Workbench = (props: WorkbenchPanelProps) => {
     <div class={styles['workbench']}>
       <Shelves workshop={workshop} />
       <div class={styles['mixer']}>
-        <WorkbenchStatus workbench={props.workbench} findMaterial={findMaterial()} />
-        <Switch>
+        <Switch
+          fallback={
+            <WorkbenchStatus
+              workbench={props.workbench}
+              findMaterial={findMaterial()}
+              advice={text('crafting.info.start')}
+            />
+          }
+        >
           <Match when={recipeCode()}>
             {(code) => (
               <RecipeDetails
@@ -66,15 +76,13 @@ const Workbench = (props: WorkbenchPanelProps) => {
               />
             )}
           </Match>
-          <Match when={mixture().length > 0}>
+          <Match when={workshop.isMixing()}>
             <Mixture
               workbench={props.workbench}
-              mixture={mixture()}
-              hasLostIngredient={workshop.hasLostIngredient()}
+              workshop={workshop}
               isOwn={isOwn()}
               controls={contents.workbench}
               preparation={preparation}
-              onRemove={workshop.removeIngredient}
             />
           </Match>
         </Switch>

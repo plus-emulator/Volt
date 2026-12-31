@@ -5,12 +5,14 @@ import { followStock, type Material, type MaterialFinder } from './follow-stock.
 
 export interface ShownMaterial extends Material {
   readonly isSelected?: boolean;
-  readonly note?: string;
+  readonly count?: number;
+  readonly isMissing?: boolean;
 }
 
-interface Workshop {
+export interface Workshop {
   readonly findMaterial: Accessor<MaterialFinder>;
   readonly recipeCode: Accessor<string>;
+  readonly isMixing: Accessor<boolean>;
   readonly recipes: Accessor<readonly ShownMaterial[]>;
   readonly stock: Accessor<readonly ShownMaterial[]>;
   readonly mixture: Accessor<readonly { readonly id: number; readonly material: Material }[]>;
@@ -34,7 +36,7 @@ const createMixture = (materials: Accessor<readonly Material[]>) => {
     const mixedIds = new Set(mixture().map(({ id }) => id));
     return materials().map((material) => {
       const ownedIds = material.ownedIds.filter((id) => !mixedIds.has(id));
-      return { ...material, ownedIds, note: String(ownedIds.length) };
+      return { ...material, ownedIds, count: ownedIds.length, isMissing: ownedIds.length === 0 };
     });
   });
   const hasLostIngredient = () => mixture().length < chosenIds().length;
@@ -49,11 +51,13 @@ export const createWorkshop = (
   const { workbench: commands } = controls.contents;
   const findMaterial = followStock(controls);
   const [recipeCode, setRecipeCode] = createSignal('');
+  const [isMixing, setIsMixing] = createSignal(false);
   const materials = createMemo(() => workbench().ingredients.map(findMaterial()));
   const { hasLostIngredient, mixture, setChosenIds, stock } = createMixture(materials);
   const mix = (furnitureIds: readonly number[]): void => {
     if (!canChange()) return;
     setRecipeCode('');
+    setIsMixing(true);
     setChosenIds(furnitureIds);
     commands.mix(workbench(), furnitureIds);
   };
@@ -61,6 +65,7 @@ export const createWorkshop = (
   return {
     findMaterial,
     recipeCode,
+    isMixing,
     recipes: () =>
       (workbench().craftables ?? []).map((craftable) => ({
         ...findMaterial()(craftable.className),
@@ -73,6 +78,7 @@ export const createWorkshop = (
       const code = workbench().craftables?.[position]?.recipeCode;
       if (!code || !canChange()) return;
       setRecipeCode(code);
+      setIsMixing(false);
       setChosenIds([]);
       commands.openRecipe(workbench(), code);
     },

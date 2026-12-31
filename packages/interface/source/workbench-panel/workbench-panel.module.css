@@ -1,6 +1,9 @@
 @layer components {
   .workbench {
-    --sign-text: #c8bfaf;
+    --sign-text: #cec7b6;
+    --title-text: #9ca1a2;
+    --advice-text: #93999a;
+    --product-text: #697577;
 
     display: grid;
     grid-template-columns: 15.375rem 13.5rem;
@@ -19,6 +22,7 @@
     @media (width < 34rem) {
       grid-template-columns: 1fr;
       row-gap: 1.4375rem;
+      inline-size: auto;
       block-size: auto;
       padding: 0.75rem;
       background-image: none;
@@ -31,35 +35,20 @@
 
   .column {
     display: grid;
+    grid-template-rows: 2.3125rem 6.75rem 3.8125rem 6.75rem;
     align-content: start;
-    gap: 1.4375rem;
     min-inline-size: 0;
-  }
-
-  .section {
-    display: grid;
-    grid-template-rows: 2.3125rem auto;
 
     & > strong {
       inline-size: 13.6875rem;
-      padding-block-start: 0.3125rem;
+      padding-block-start: 0.125rem;
       color: var(--sign-text);
-      font-weight: normal;
+      font-size: var(--font-size-large);
       text-align: center;
-    }
-  }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 2.5rem);
-    grid-auto-rows: 2.5rem;
-    gap: 0.25rem;
-    block-size: 6.75rem;
-    overflow-y: auto;
-
-    @media (pointer: coarse) {
-      grid-template-columns: repeat(auto-fill, calc(var(--size-control) + 0.125rem));
-      grid-auto-rows: calc(var(--size-control) + 0.125rem);
+      &:not(:first-child) {
+        padding-block-start: 1.625rem;
+      }
     }
   }
 
@@ -88,39 +77,72 @@
 
   .mixer {
     display: grid;
-    grid-template-rows: 7.5625rem auto 1fr auto;
+    grid-template: 2.4375rem 5.25rem 1fr auto / minmax(0, 1fr);
+    grid-template-areas: "title" "cells" "status" "craft";
     min-inline-size: 0;
 
-    & .section {
-      grid-row: 1;
+    & > strong {
+      grid-area: title;
+      max-block-size: 1.75rem;
+      padding: 0.1875rem 0.1875rem 0;
+      overflow: hidden;
+      color: var(--title-text);
+      font-size: var(--font-size-news);
     }
 
-    & .grid {
-      block-size: 5.25rem;
-    }
-
-    & p {
-      max-inline-size: 12.25rem;
-      padding: 0 0.625rem 0.25rem;
-    }
-
-    & > p:first-child {
-      grid-row: 2;
-      margin-block-start: 1.6875rem;
+    & > fieldset {
+      grid-area: cells;
     }
 
     & > .craft {
-      grid-row: 4;
+      grid-area: craft;
     }
 
     @media (width < 34rem) {
       grid-template-rows: none;
       gap: 0.5rem;
+    }
+  }
 
-      & > p:first-child {
-        grid-row: auto;
-        margin-block-start: 0;
-      }
+  .status {
+    position: relative;
+    grid-area: status;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    max-inline-size: 8.375rem;
+    padding: 1.6875rem 0 0 0.75rem;
+    color: var(--advice-text);
+    font-size: var(--font-size-news);
+    font-weight: bold;
+
+    @media (width < 34rem) {
+      max-inline-size: none;
+      padding-block-start: 0;
+    }
+  }
+
+  .product {
+    color: var(--product-text);
+    font-weight: normal;
+  }
+
+  .picture {
+    position: absolute;
+    inset-block-start: 2.6875rem;
+    inset-inline-start: 6.5rem;
+    display: grid;
+    place-items: center;
+    inline-size: 8.1875rem;
+    block-size: 6.3125rem;
+    pointer-events: none;
+
+    @media (width < 34rem) {
+      position: static;
+    }
+
+    & > img {
+      zoom: 2;
     }
   }
 
@@ -132,13 +154,5 @@
     to {
       inline-size: 100%;
     }
-  }
-
-  .note {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0.125rem;
-    font-size: var(--font-size-dense);
-    font-weight: bold;
   }
 }

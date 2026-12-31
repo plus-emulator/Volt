@@ -3,20 +3,19 @@ import type { WorkbenchControls } from '../contents-controls.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { CraftButton } from './craft-button.tsx';
 import type { Preparation } from './create-preparation.ts';
-import type { Material } from './follow-stock.ts';
-import { MaterialGrid } from './material-grid.tsx';
+import type { Workshop } from './create-workshop.ts';
+import { MaterialCells } from './material-cells.tsx';
+import { WorkbenchStatus } from './workbench-status.tsx';
 
 interface MixtureProps {
   readonly workbench: WorkbenchContent;
-  readonly mixture: readonly { readonly id: number; readonly material: Material }[];
-  readonly hasLostIngredient: boolean;
+  readonly workshop: Workshop;
   readonly isOwn: boolean;
   readonly controls: WorkbenchControls;
   readonly preparation: Preparation;
-  readonly onRemove: (position: number) => void;
 }
 
-const describeMixture = (readText: TextReader, mixture: WorkbenchContent['mixture']): string => {
+const describeCount = (readText: TextReader, mixture: WorkbenchContent['mixture']): string => {
   if (!mixture) return readText('crafting.info.working');
   const number = mixture.otherRecipeCount;
   if (mixture.isComplete) {
@@ -27,6 +26,12 @@ const describeMixture = (readText: TextReader, mixture: WorkbenchContent['mixtur
   return number > 0 ? readText('crafting.info.mixer.others', { number }) : readText('crafting.info.mixer.nohit');
 };
 
+const describeMixture = (readText: TextReader, { workbench, workshop }: MixtureProps): string => {
+  if (workshop.hasLostIngredient()) return readText('crafting.status.recipe.incomplete');
+  if (workshop.mixture().length === 0) return readText('crafting.info.mixer.empty');
+  return describeCount(readText, workbench.mixture);
+};
+
 const captionCraft = (readText: TextReader, isOwn: boolean, isComplete: boolean): string => {
   if (!isOwn) return readText('crafting.btn.notowner');
   return readText(isComplete ? 'crafting.btn.craft' : 'crafting.status.mixer.notavailable');
@@ -34,24 +39,24 @@ const captionCraft = (readText: TextReader, isOwn: boolean, isComplete: boolean)
 
 export const Mixture = (props: MixtureProps) => {
   const readText = useWindowTexts();
-  const isComplete = () => !props.hasLostIngredient && (props.workbench.mixture?.isComplete ?? false);
+  const isComplete = () => !props.workshop.hasLostIngredient() && (props.workbench.mixture?.isComplete ?? false);
   const start = (): void => {
     const { furnitureId } = props.workbench;
-    const ingredientIds = props.mixture.map(({ id }) => id);
+    const ingredientIds = props.workshop.mixture().map(({ id }) => id);
     props.preparation.start(() => props.controls.craftMixture(furnitureId, ingredientIds));
   };
   return (
     <>
-      <MaterialGrid
-        title="Your mixture"
-        materials={props.mixture.map(({ material }) => material)}
-        onSelect={props.onRemove}
+      <MaterialCells
+        label={readText('crafting.title.mixer')}
+        materials={props.workshop.mixture().map(({ material }) => material)}
+        onSelect={props.workshop.removeIngredient}
       />
-      <p>
-        {props.hasLostIngredient
-          ? readText('crafting.status.recipe.incomplete')
-          : describeMixture(readText, props.workbench.mixture)}
-      </p>
+      <WorkbenchStatus
+        workbench={props.workbench}
+        findMaterial={props.workshop.findMaterial()}
+        advice={describeMixture(readText, props)}
+      />
       <CraftButton
         title={captionCraft(readText, props.isOwn, isComplete())}
         workbench={props.workbench}

@@ -1,11 +1,14 @@
-import type { Craftable, Ingredient, WorkbenchContent } from '@volt/world';
-import { Show } from 'solid-js';
+import type { Craftable, WorkbenchContent } from '@volt/world';
+import { createSignal, Show } from 'solid-js';
 import type { WorkbenchControls } from '../contents-controls.ts';
-import { useWindowTexts } from '../window-texts.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { CraftButton } from './craft-button.tsx';
 import type { Preparation } from './create-preparation.ts';
 import type { MaterialFinder } from './follow-stock.ts';
-import { MaterialGrid } from './material-grid.tsx';
+import type { ShownMaterial } from './create-workshop.ts';
+import { listUnits } from './list-units.ts';
+import { MaterialCells } from './material-cells.tsx';
+import { WorkbenchStatus } from './workbench-status.tsx';
 
 interface RecipeDetailsProps {
   readonly workbench: WorkbenchContent;
@@ -16,36 +19,66 @@ interface RecipeDetailsProps {
   readonly preparation: Preparation;
 }
 
+interface MissedUnit {
+  readonly recipeCode: string;
+  readonly title: string;
+}
+
+type Units = readonly ShownMaterial[] | undefined;
+
+const isComplete = (units: Units): boolean => units?.every(({ isMissing }) => !isMissing) ?? false;
+
+const adviseCrafting = (readText: TextReader, units: Units, missedTitle: string | undefined): string => {
+  if (!units) return readText('crafting.info.working');
+  if (missedTitle) return readText('crafting.info.mixer.notininventory', { product: missedTitle });
+  return readText(isComplete(units) ? 'crafting.info.product.complete' : 'crafting.info.product.incomplete');
+};
+
 export const RecipeDetails = (props: RecipeDetailsProps) => {
   const readText = useWindowTexts();
-  const countOwned = ({ className }: Ingredient): number => props.findMaterial(className).ownedIds.length;
-  const hasEverything = () => props.workbench.recipe?.every((needed) => countOwned(needed) >= needed.amount) ?? false;
-  const listNeeded = () =>
-    (props.workbench.recipe ?? []).map((needed) => ({
-      ...props.findMaterial(needed.className),
-      note: `${countOwned(needed)}/${needed.amount}`,
-    }));
+  const [missed, setMissed] = createSignal<MissedUnit>();
+  const missedTitle = () => (missed()?.recipeCode === props.recipeCode ? missed()?.title : undefined);
+  const units = (): Units => props.workbench.recipe && listUnits(props.workbench.recipe, props.findMaterial);
+  const hasEverything = () => isComplete(units());
+  const product = () => {
+    const craftable = props.workbench.craftables?.find(({ recipeCode }) => recipeCode === props.recipeCode);
+    return craftable && props.findMaterial(craftable.className);
+  };
+  const captionCraft = (): string => {
+    if (!props.isOwn) return readText('crafting.btn.notowner');
+    return readText(hasEverything() ? 'crafting.btn.craft' : 'crafting.status.recipe.incomplete');
+  };
   const start = (): void => {
     const { furnitureId } = props.workbench;
     const code = props.recipeCode;
     props.preparation.start(() => props.controls.craft(furnitureId, code));
   };
   return (
-    <Show when={props.workbench.recipe} fallback={<p>{readText('crafting.info.working')}</p>}>
-      <MaterialGrid title="This recipe needs" materials={listNeeded()} />
-      <CraftButton
-        title={readText(
-          props.isOwn
-            ? hasEverything()
-              ? 'crafting.btn.craft'
-              : 'crafting.status.recipe.incomplete'
-            : 'crafting.btn.notowner',
-        )}
-        workbench={props.workbench}
-        preparation={props.preparation}
-        canCraft={props.isOwn && hasEverything()}
-        onStart={start}
+    <>
+      <strong>{product()?.title}</strong>
+      <MaterialCells
+        label={readText('crafting.title.mixer')}
+        materials={units() ?? []}
+        onSelect={(position) => {
+          const unit = units()?.[position];
+          if (unit?.isMissing) setMissed({ recipeCode: props.recipeCode, title: unit.title });
+        }}
       />
-    </Show>
+      <WorkbenchStatus
+        workbench={props.workbench}
+        findMaterial={props.findMaterial}
+        advice={adviseCrafting(readText, units(), missedTitle())}
+        product={props.workbench.recipe && !missedTitle() ? product() : undefined}
+      />
+      <Show when={props.workbench.recipe}>
+        <CraftButton
+          title={captionCraft()}
+          workbench={props.workbench}
+          preparation={props.preparation}
+          canCraft={props.isOwn && hasEverything()}
+          onStart={start}
+        />
+      </Show>
+    </>
   );
 };
