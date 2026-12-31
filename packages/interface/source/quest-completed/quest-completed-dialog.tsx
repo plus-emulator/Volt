@@ -1,6 +1,6 @@
 import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
-import { createMemo, createSignal, onCleanup, Show } from 'solid-js';
+import { type Accessor, createMemo, createSignal, onCleanup, Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -17,22 +17,33 @@ interface QuestCompletedDialogProps {
   readonly links: LinkControls;
 }
 
-const SHOW_DELAY = 2000;
+const TRACKER_MILLISECONDS = 1560;
+const DIALOG_MILLISECONDS = 2000;
 const DIALOG_RULES: WindowRules = { size: [426, 'auto'], place: 'center', margins: [33, 0, 3], dragArea: 'title' };
+
+const createDelay = (milliseconds: number): Accessor<boolean> => {
+  const [isOver, setIsOver] = createSignal(false);
+  const timer = setTimeout(() => setIsOver(true), milliseconds);
+  onCleanup(() => clearTimeout(timer));
+  return isOver;
+};
 
 export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const text = useWindowTexts();
   const describer = createMemo(() => props.controls.loadQuestDescriber());
-  const [isShown, setIsShown] = createSignal(false);
-  const timer = setTimeout(() => setIsShown(true), SHOW_DELAY);
-  onCleanup(() => clearTimeout(timer));
+  const isTrackerGone = createDelay(TRACKER_MILLISECONDS);
+  const isShown = createDelay(DIALOG_MILLISECONDS);
   const isCampaignFinished = () => props.quest.finishedCount >= props.quest.questCount;
   const describeQuest = () => describer()(`quests.${props.quest.category}.${props.quest.name}`);
   const kind = () => (isCampaignFinished() ? 'campaign' : 'quest');
   return (
     <Show
       when={isShown()}
-      fallback={<FinishedQuestTracker quest={props.quest} describe={describeQuest()} controls={props.controls} />}
+      fallback={
+        <Show when={!isTrackerGone()}>
+          <FinishedQuestTracker quest={props.quest} describe={describeQuest()} controls={props.controls} />
+        </Show>
+      }
     >
       <Portal>
         <Panel

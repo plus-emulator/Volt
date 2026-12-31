@@ -4,6 +4,12 @@
   }
 }
 
+@keyframes slide-out {
+  to {
+    translate: 12.625rem;
+  }
+}
+
 @keyframes nudge {
   0%,
   16.6% {
@@ -124,8 +130,12 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .tracker:has(> .details):not([data-prompt="pictures"], [data-is-nudging]) {
+    .tracker:has(> .details):not([data-prompt="pictures"], [data-is-nudging], [data-is-leaving]) {
       animation: slide-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tracker[data-is-leaving] {
+      animation: slide-out 0.184s cubic-bezier(0.667, 0.333, 1, 0.667) forwards;
     }
 
     .tracker[data-is-nudging] {

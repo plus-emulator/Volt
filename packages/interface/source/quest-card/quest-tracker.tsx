@@ -12,6 +12,7 @@ interface QuestTrackerProps {
   readonly describe: ProgressText;
   readonly pictureUrl: string;
   readonly laterPictureUrls?: readonly string[];
+  readonly isLeaving?: boolean;
   readonly mark?: SolidElement;
   readonly onDetails?: () => void;
 }
@@ -28,6 +29,7 @@ export const QuestTracker = (props: QuestTrackerProps) => {
       aria-label="Your quest"
       data-prompt={hasPrompts() && prompt() !== 'nudge' ? prompt() : undefined}
       data-is-nudging={hasPrompts() && prompt() === 'nudge' ? '' : undefined}
+      data-is-leaving={props.isLeaving ? '' : undefined}
       onAnimationEnd={({ currentTarget, target }) => {
         if (target === currentTarget && prompt() === 'nudge') showPrompt('pictures');
       }}
@@ -46,10 +48,11 @@ export const QuestTracker = (props: QuestTrackerProps) => {
       <p class={styles['words']}>{props.describe.text}</p>
       <span class={styles['bar']}>
         <ProgressBar
-          label={text('quests.tracker.progress', { progress: countPercent(props.quest) })}
-          progress={props.quest.progress}
-          goal={props.quest.goal}
-          isLabelShown
+          subject={props.quest.id}
+          progress={countPercent(props.quest)}
+          goal={100}
+          length={162}
+          describe={(progress) => text('quests.tracker.progress', { progress })}
         />
       </span>
       <Show when={props.onDetails}>

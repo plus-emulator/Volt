@@ -1,4 +1,4 @@
-import { lazy } from 'solid-js';
+import { createMemo, lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
@@ -16,8 +16,9 @@ export const OpenQuest = (props: OpenQuestProps) => {
     props.controls.progress,
     ({ activeQuest, finishedQuest }) => (activeQuest ?? finishedQuest) !== undefined,
   );
+  const hasHadQuest = createMemo<boolean>((hadQuest) => (hadQuest ?? false) || hasQuest());
   return (
-    <LoadedPanel when={hasQuest()}>
+    <LoadedPanel when={hasHadQuest()}>
       <QuestParts controls={props.controls} links={props.links} />
     </LoadedPanel>
   );

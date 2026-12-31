@@ -6,6 +6,7 @@ import { StyledText } from '../styled-text/styled-text.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { findPaidReward } from './find-paid-reward.ts';
+import { Twinkles } from './twinkles.tsx';
 import styles from './quest-completed-dialog.module.css';
 
 interface QuestCompletedBandProps {
@@ -24,6 +25,7 @@ export const QuestCompletedBand = (props: QuestCompletedBandProps) => {
         <Show when={props.isCampaignFinished} fallback={picture('Quests/quest_doneicon.png')}>
           {picture('Quests/ach_receive_star.png')}
           {picture(`Quests/${props.quest.category}.png`)}
+          <Twinkles locateImage={props.locateImage} />
         </Show>
       </div>
       <div class={styles['words']}>

@@ -1,17 +1,25 @@
 import styles from './progress-bar.module.css';
+import { createRunningBar } from './create-running-bar.ts';
 
 interface ProgressBarProps {
-  readonly label: string;
+  readonly subject: string | number;
   readonly progress: number;
   readonly goal: number;
-  readonly isLabelShown?: boolean;
+  readonly length: number;
+  readonly describe: (shownProgress: number) => string;
+  readonly onArrive?: () => void;
 }
 
-export const ProgressBar = (props: ProgressBarProps) => (
-  <span class={styles['progress']}>
-    <progress class={styles['bar']} aria-label={props.label} value={props.progress} max={Math.max(1, props.goal)} />
-    <span class={styles['text']}>
-      {props.isLabelShown ? props.label : `${props.progress.toLocaleString()} / ${props.goal.toLocaleString()}`}
+export const ProgressBar = (props: ProgressBarProps) => {
+  const { filledShare, ripeness, shownProgress } = createRunningBar(
+    () => ({ subject: props.subject, progress: props.progress, goal: props.goal }),
+    () => props.length,
+    () => props.onArrive?.(),
+  );
+  return (
+    <span class={styles['progress']} style={{ '--ripe': ripeness() }}>
+      <progress class={styles['bar']} aria-label={props.describe(props.progress)} value={filledShare()} max={1} />
+      <span class={styles['text']}>{props.describe(shownProgress())}</span>
     </span>
-  </span>
-);
+  );
+};

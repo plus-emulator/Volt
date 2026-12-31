@@ -1,0 +1,54 @@
+@keyframes twinkle {
+  0.0%,
+  90.91% {
+    background-image: var(--twinkle-1);
+  }
+
+  9.09%,
+  81.82% {
+    background-image: var(--twinkle-2);
+  }
+
+  18.18%,
+  72.73% {
+    background-image: var(--twinkle-3);
+  }
+
+  27.27%,
+  63.64% {
+    background-image: var(--twinkle-4);
+  }
+
+  36.36%,
+  54.55% {
+    background-image: var(--twinkle-5);
+  }
+
+  45.45% {
+    background-image: var(--twinkle-6);
+  }
+}
+
+@layer components {
+  .twinkles {
+    position: absolute;
+    inset: 1.875rem auto auto 2.1875rem;
+    inline-size: 4.375rem;
+    block-size: 4.375rem;
+    overflow: hidden;
+    pointer-events: none;
+
+    & > i {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      & > i {
+        animation: twinkle 1.1s step-end;
+      }
+    }
+  }
+}

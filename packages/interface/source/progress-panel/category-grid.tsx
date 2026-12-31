@@ -57,10 +57,11 @@ export const CategoryGrid = (props: CategoryGridProps) => {
       </div>
       <span class={styles['total']}>
         <ProgressBar
-          label={text('achievements.categories.totalprogress', { progress: reachedCount(), limit: levelCount() })}
+          subject="total"
           progress={reachedCount()}
           goal={levelCount()}
-          isLabelShown
+          length={246}
+          describe={(progress) => text('achievements.categories.totalprogress', { progress, limit: levelCount() })}
         />
       </span>
       <p class={styles['score']}>{text('achievements.categories.score', { score: props.score })}</p>

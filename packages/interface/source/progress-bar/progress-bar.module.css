@@ -4,6 +4,7 @@
     --bar-rim: #e1e1e1;
     --bar-fill: #00a3ae;
     --bar-shine: #00b4c1;
+    --bar-fresh: #ff0;
 
     position: relative;
     display: grid;
@@ -20,6 +21,10 @@
   }
 
   .bar {
+    --share: calc(var(--ripe) * 100%);
+    --fill: color-mix(in srgb, var(--bar-fill) var(--share), var(--bar-fresh));
+    --shine: color-mix(in srgb, var(--bar-shine) var(--share), var(--bar-fresh));
+
     position: absolute;
     inset: 0.125rem;
     appearance: none;
@@ -38,16 +43,15 @@
       box-sizing: content-box;
       border-inline-end: 0.0625rem solid var(--bar-shine);
       background:
-        linear-gradient(var(--bar-shine), var(--bar-shine)) 0 0.125rem / 100% 0.375rem no-repeat,
-        var(--bar-fill);
-      transition: inline-size 0.3s ease-out;
+        linear-gradient(var(--shine), var(--shine)) 0 0.125rem / 100% 0.375rem no-repeat,
+        var(--fill);
     }
 
     &::-moz-progress-bar {
       background:
         linear-gradient(var(--bar-shine), var(--bar-shine)) right / 0.0625rem 100% no-repeat,
-        linear-gradient(var(--bar-shine), var(--bar-shine)) 0 0.125rem / 100% 0.375rem no-repeat,
-        var(--bar-fill);
+        linear-gradient(var(--shine), var(--shine)) 0 0.125rem / 100% 0.375rem no-repeat,
+        var(--fill);
     }
   }
 

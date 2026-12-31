@@ -15,8 +15,8 @@ interface AchievementDetailsProps {
 
 export const AchievementDetails = (props: AchievementDetailsProps) => {
   const text = useWindowTexts();
-  const isRewarded = () => !props.achievement.isFinished && props.achievement.rewardAmount > 0;
-  const values = () => ({ progress: props.achievement.progress, limit: props.achievement.goal });
+  const isRewarded = () =>
+    !props.achievement.isFinished && props.achievement.rewardAmount > 0 && props.achievement.rewardPointsType >= 0;
   return (
     <article class={styles['details']}>
       <span class={styles['badge']} data-reached={countReachedLevels(props.achievement) > 0 ? '' : undefined}>
@@ -39,10 +39,16 @@ export const AchievementDetails = (props: AchievementDetailsProps) => {
       <Show when={!props.achievement.isFinished}>
         <span class={styles['bar']}>
           <ProgressBar
-            label={text('achievements.details.progress', values())}
+            subject={`${props.achievement.id} ${props.achievement.level}`}
             progress={props.achievement.progress - props.achievement.levelStart}
             goal={props.achievement.goal - props.achievement.levelStart}
-            isLabelShown
+            length={180}
+            describe={(progress) =>
+              text('achievements.details.progress', {
+                progress: progress + props.achievement.levelStart,
+                limit: props.achievement.goal,
+              })
+            }
           />
         </span>
       </Show>

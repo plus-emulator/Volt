@@ -9,6 +9,7 @@
   }
 
   .band {
+    position: relative;
     display: grid;
     grid-template-columns: 8.625rem 1fr;
     min-block-size: 7.5rem;
