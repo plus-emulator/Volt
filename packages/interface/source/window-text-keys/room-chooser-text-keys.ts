@@ -1,9 +1,12 @@
 export const ROOM_CHOOSER_TEXT_KEYS = [
   'new_chooser.search',
   'new_furni_chooser.amount_indicator',
+  'new_furni_chooser.col.id',
+  'new_furni_chooser.col.name',
   'new_furni_chooser.col.owner',
   'new_furni_chooser.owner_selector.default',
   'new_user_chooser.amount_indicator',
+  'new_user_chooser.col.name',
   'new_user_chooser.col.type',
   'new_user_chooser.usertype.1',
   'new_user_chooser.usertype.2',
@@ -11,4 +14,5 @@ export const ROOM_CHOOSER_TEXT_KEYS = [
   'new_user_chooser.usertype.all',
   'widget.chooser.furni.title',
   'widget.chooser.user.title',
+  'wiredmenu.table.empty',
 ] as const;
