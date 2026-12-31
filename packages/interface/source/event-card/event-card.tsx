@@ -1,0 +1,60 @@
+import { isRoomOwner } from '@volt/world';
+import { createSignal, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import type { RoomEventControls } from '../room-event-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import styles from './event-card.module.css';
+import { EventEditing } from './event-editing.tsx';
+import { EventIcon } from './event-icon.tsx';
+
+export interface EventCardProps {
+  readonly controls: RoomEventControls;
+  readonly locateImage: (path: string) => string;
+  readonly onPromote: () => void;
+}
+
+const EventOffer = (props: EventCardProps) => {
+  const readText = useWindowTexts();
+  return (
+    <aside class={styles['card']} data-folded="">
+      <button class={styles['cover']} type="button" onClick={() => props.onPromote()}>
+        <EventIcon locateImage={props.locateImage} />
+        <u class={styles['offer']}>{readText('roomad.get.event')}</u>
+      </button>
+    </aside>
+  );
+};
+
+export const EventCard = (props: EventCardProps) => {
+  const readText = useWindowTexts();
+  const { room, roomEvents } = props.controls;
+  const running = followSource(roomEvents, (source) => source.running);
+  const isOwner = followSource(room, isRoomOwner);
+  const [isUnfolded, setIsUnfolded] = createSignal(true);
+  return (
+    <Show when={running()} fallback={<EventOffer {...props} />}>
+      {(event) => (
+        <aside class={styles['card']} data-folded={isUnfolded() ? undefined : ''}>
+          <button
+            class={styles['cover']}
+            type="button"
+            aria-expanded={isUnfolded() ? 'true' : 'false'}
+            onClick={() => setIsUnfolded((wasUnfolded) => !wasUnfolded)}
+          >
+            <EventIcon locateImage={props.locateImage} />
+            <strong class={styles['name']}>{event().name}</strong>
+          </button>
+          <Show when={isUnfolded()}>
+            <p class={styles['text']}>{event().text}</p>
+            <Show
+              when={isOwner()}
+              fallback={<strong class={styles['progress']}>{readText('navigator.eventinprogress')}</strong>}
+            >
+              <EventEditing texts={event()} controls={props.controls} />
+            </Show>
+          </Show>
+        </aside>
+      )}
+    </Show>
+  );
+};

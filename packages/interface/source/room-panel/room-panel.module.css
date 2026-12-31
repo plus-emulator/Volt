@@ -12,13 +12,4 @@
       }
     }
   }
-
-  .event {
-    padding: 0.125rem;
-    overflow-wrap: anywhere;
-
-    & + button {
-      min-block-size: max(1.8125rem, var(--size-control));
-    }
-  }
 }

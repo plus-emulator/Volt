@@ -1,4 +1,4 @@
-import { isRightsHolder, isRoomOwner, type Player, type Room } from '@volt/world';
+import { isRoomOwner, type Player, type Room } from '@volt/world';
 import { createSignal, Match, onSettled, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -6,7 +6,6 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomEventControls } from '../room-event-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
 import { ROOM_SETTINGS_RULES, RoomSettings } from './room-settings.tsx';
@@ -17,7 +16,6 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
-  readonly events: RoomEventControls;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
@@ -53,8 +51,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
   );
   const page = (): RoomPage => {
     const room = { rightsLevel: rightsLevel() };
-    const canOpen = wantedPage() === 'settings' ? isRoomOwner(room) : isRightsHolder(room);
-    return canOpen ? wantedPage() : 'summary';
+    return isRoomOwner(room) ? wantedPage() : 'summary';
   };
   onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (

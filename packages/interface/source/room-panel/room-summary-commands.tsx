@@ -1,4 +1,4 @@
-import { isRightsHolder, isRoomOwner } from '@volt/world';
+import { isRoomOwner } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -16,11 +16,7 @@ export const RoomSummaryCommands = (props: RoomSummaryProps) => {
     <div class={styles['commands']}>
       <Show when={isRoomOwner(props)}>
         <PushButton onPress={() => props.onChoosePage('settings')}>{text('navigator.roomsettings')}</PushButton>
-      </Show>
-      <Show when={isRightsHolder(props)}>
         <PushButton onPress={() => props.onChoosePage('words')}>{text('navigator.roomsettings.roomfilter')}</PushButton>
-      </Show>
-      <Show when={isRoomOwner(props)}>
         <PushButton onPress={props.onEditFloor}>{text('open.floor.plan.editor')}</PushButton>
       </Show>
       <Show when={canPick()}>

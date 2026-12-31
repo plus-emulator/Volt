@@ -6,6 +6,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import { TargetedOfferBar } from '../targeted-offer-bar/targeted-offer-bar.tsx';
 import type { OpenPanels } from './create-open-panels.ts';
+import { OpenEvent } from './open-event.tsx';
 import { OpenQuest } from './open-quest.tsx';
 import { OpenReachedLevel } from './open-reached-level.tsx';
 import { OpenRoomGroup } from './open-room-group.tsx';
@@ -29,6 +30,11 @@ export const HotelPurse = (props: HotelPurseProps) => (
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >
+    <OpenEvent
+      controls={props.shop.events}
+      locateImage={props.shop.locateImage}
+      onPromote={() => props.shop.links.follow('catalog/open/room_ad')}
+    />
     <OpenQuest controls={props.progress} links={props.shop.links} />
     <OpenReachedLevel controls={props.progress} links={props.shop.links} />
     <OpenRoomGroup groups={props.groups} room={props.room} />

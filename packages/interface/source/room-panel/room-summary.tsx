@@ -10,7 +10,6 @@ import { RoomSummaryFacts } from './room-summary-facts.tsx';
 import { RoomSummaryMarks } from './room-summary-marks.tsx';
 import styles from './room-summary.module.css';
 import type { RoomPage, RoomPanelProps } from './room-panel.tsx';
-import { RunningEvent } from './running-event.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 export interface RoomSummaryProps extends RoomPanelProps {
@@ -48,7 +47,6 @@ export const RoomSummary = (props: RoomSummaryProps) => {
           <Show when={listing().group}>
             {(group) => <HomeGroup group={group()} onOpen={() => groups.commands.open(group().id)} />}
           </Show>
-          <RunningEvent controls={props.events} room={props.room} />
           <RoomSummaryCommands {...props} />
         </div>
       )}

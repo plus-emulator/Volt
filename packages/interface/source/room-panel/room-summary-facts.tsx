@@ -18,19 +18,21 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
   return (
     <div class={styles['facts']}>
       <strong class={styles['name']}>{props.listing.name}</strong>
-      <button
-        class={styles['owner']}
-        type="button"
-        title={text('infostand.profile.link.tooltip')}
-        onClick={() => props.navigation.openProfile(props.listing.ownerId)}
-      >
-        <b class={styles['caption']}>{text('navigator.roomownercaption')}</b>
-        <ArtIcon name="friend-profile" title="" />
-        {props.listing.ownerName}
-      </button>
+      <Show when={props.listing.hasKnownOwner}>
+        <button
+          class={styles['owner']}
+          type="button"
+          title={text('infostand.profile.link.tooltip')}
+          onClick={() => props.navigation.openProfile(props.listing.ownerId)}
+        >
+          <b class={styles['caption']}>{text('navigator.roomownercaption')}</b>
+          <ArtIcon name="friend-profile" title="" />
+          {props.listing.ownerName}
+        </button>
+      </Show>
       <span class={styles['rating']}>
         <b class={styles['caption']}>{text('navigator.roomrating')}</b>
-        {rating().toLocaleString()}
+        {rating()}
         <Show when={canRate()}>
           <ArtButton
             icon="room-praise"

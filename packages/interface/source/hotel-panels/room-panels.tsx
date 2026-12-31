@@ -82,7 +82,6 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       <OpenPanel opening={props.openPanels.get('room')}>
         <RoomPanel
           {...props}
-          events={props.shop.events}
           wantedPage={props.openPanels.get('room')?.section}
           onOpenCamera={() => {
             if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
