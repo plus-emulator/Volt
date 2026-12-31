@@ -17,8 +17,8 @@ const describeCode = (code: string): string => {
 
 const listTitles = (habbicons: readonly SourceHabbicon[], texts: JsonObject): readonly string[] => {
   const setTitles = Object.entries(texts).flatMap(([key, title]) => {
-    const code = /^habbicon_collection_(.+)_name$/.exec(key)?.[1];
-    return code ? [`${code}\t${String(title)}`] : [];
+    const [, code = '', kind] = /^habbicon_collection_(.+)_(name|description)$/.exec(key) ?? [];
+    return kind ? [`${kind === 'name' ? code : `about ${code}`}\t${String(title)}`] : [];
   });
   const habbiconTitles = habbicons.map(({ code, id }) => {
     const title = texts[`habbicon_${code}_name`];

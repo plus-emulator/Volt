@@ -26,6 +26,7 @@ export {
   RECOLOR_ART,
 } from './furniture.ts';
 export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
+export { HABBICONS_ART } from './habbicons.ts';
 export { HELP_ART } from './help.ts';
 export { HELP_BUBBLE_ART } from './help-bubble.ts';
 export { HOTEL_VIEW_ART } from './hotel-view.ts';

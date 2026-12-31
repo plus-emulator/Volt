@@ -25,6 +25,14 @@ const layOver = (color: number, outlineAlpha: number): number => {
   return ((0xff << ALPHA_SHIFT) | blend(16) | blend(8) | blend(0)) >>> 0;
 };
 
+export const cutPicture = (sheet: Picture, cutout: Cutout): Picture => {
+  const { height, width } = cutout;
+  const pixels = Uint32Array.from({ length: width * height }, (_pixel, position) =>
+    readPixel(sheet, cutout, [position % width, Math.floor(position / width)]),
+  );
+  return { width, height, pixels };
+};
+
 export const outlinePicture = (sheet: Picture, cutout: Cutout): Picture => {
   const width = cutout.width + 2 * OUTLINE_WIDTH;
   const height = cutout.height + 2 * OUTLINE_WIDTH;

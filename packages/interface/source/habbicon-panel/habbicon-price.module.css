@@ -1,0 +1,14 @@
+@layer components {
+  .price {
+    display: grid;
+    grid-template-columns: max-content var(--size-coin, 1rem);
+    grid-auto-rows: var(--size-price-row, 1.125rem);
+    gap: 0.125rem var(--gap-coin, 0.25rem);
+    place-items: center end;
+
+    & > img {
+      justify-self: center;
+      max-inline-size: 100%;
+    }
+  }
+}

@@ -71,7 +71,6 @@ const SHARED_TEXT_KEYS = [
   'generic.level',
   'generic.loading',
   'generic.ok',
-  'generic.owned',
   'generic.search',
   'save',
 ] as const;

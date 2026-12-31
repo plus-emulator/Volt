@@ -1,60 +1,87 @@
-import { type HabbiconSet, listHabbicons, type NewThingId } from '@volt/world';
-import { createSignal, For, Show } from 'solid-js';
+import type { HabbiconSet } from '@volt/world';
+import { Show } from 'solid-js';
 import type { HabbiconControls } from '../habbicon-controls.ts';
-import { ProgressBar } from '../progress-bar/progress-bar.tsx';
-import { countCollected } from './count-collected.ts';
-import { HabbiconCell } from './habbicon-cell.tsx';
-import { HabbiconDetails } from './habbicon-details.tsx';
-import { Well } from '../well/well.tsx';
-import styles from './habbicon-panel.module.css';
-import { SetPurchase } from './set-purchase.tsx';
+import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
+import { PriceTag } from '../price-tag/price-tag.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
+import { FillBar } from './fill-bar.tsx';
+import { type HabbiconChoice, HabbiconGrid } from './habbicon-grid.tsx';
+import styles from './habbicon-set-page.module.css';
+import { canBuySet, countCollected } from './measure-collection.ts';
 
 interface HabbiconSetPageProps {
   readonly set: HabbiconSet;
   readonly title: string;
-  readonly titles: ReadonlyMap<string, string>;
-  readonly newIds: ReadonlySet<NewThingId>;
+  readonly description: string;
+  readonly choice: HabbiconChoice;
   readonly controls: HabbiconControls;
+  readonly onBuy: () => void;
 }
 
-const canBuySet = (set: HabbiconSet): boolean =>
-  set.price.credits + set.price.points > 0 && countCollected(set) < set.habbicons.length;
+const LEAST_PLACES = 20;
+
+const SetReward = (props: Pick<HabbiconSetPageProps, 'controls'> & { reward: NonNullable<HabbiconSet['reward']> }) => {
+  const readText = useWindowTexts();
+  const isClaimable = () => props.reward.state === 'claimable';
+  const isClaimed = () => props.reward.state === 'owned' || props.reward.state === 'favourite';
+  const stateKey = () => {
+    if (isClaimable()) return 'habbicon_book.reward.claimable';
+    return isClaimed() ? 'habbicon_book.reward.claimed' : 'habbicon_book.reward.locked';
+  };
+  return (
+    <section class={styles['reward']}>
+      <b>{readText('habbicon_book.reward.title')}</b>
+      <span class={styles['picture']}>
+        <HabbiconImage habbiconId={props.reward.id} isPlain />
+      </span>
+      <small>{readText(stateKey())}</small>
+      <PushButton
+        isMainAction
+        isDisabled={!isClaimable()}
+        onPress={() => props.controls.commands.claim(props.reward.id)}
+      >
+        {readText(isClaimed() ? 'habbicon_reward.claimed' : 'habbicon_reward.claim')}
+      </PushButton>
+    </section>
+  );
+};
 
 export const HabbiconSetPage = (props: HabbiconSetPageProps) => {
-  const [selectedId, setSelectedId] = createSignal<number>();
-  const shown = () => listHabbicons(props.set);
-  const findTitle = (habbiconId: number): string => props.titles.get(String(habbiconId)) ?? '';
+  const readText = useWindowTexts();
+  const collected = () => countCollected(props.set);
+  const total = () => props.set.habbicons.length;
   return (
-    <div class={styles['page']}>
-      <h3 class={styles['title']}>{props.title}</h3>
-      <ProgressBar label="Collected habbicons" progress={countCollected(props.set)} goal={props.set.habbicons.length} />
-      <Show when={canBuySet(props.set)}>
-        <SetPurchase set={props.set} controls={props.controls} />
-      </Show>
-      <Well>
-        <div class={styles['cells']}>
-          <For each={shown()} keyed={({ id }) => id}>
-            {(habbicon) => (
-              <HabbiconCell
-                habbicon={habbicon()}
-                title={findTitle(habbicon().id)}
-                isNew={props.newIds.has(habbicon().id)}
-                isSelected={selectedId() === habbicon().id}
-                onSelect={() => setSelectedId(habbicon().id)}
-              />
-            )}
-          </For>
+    <article class={styles['page']}>
+      <header class={styles['about']}>
+        <h3>{props.title}</h3>
+        <p>{props.description}</p>
+        <div class={styles['progress']}>
+          <span>
+            <FillBar label={props.title} progress={collected()} goal={total()} />
+          </span>
+          <b>{readText('habbicon_book.set_progress.count', { collected: collected(), total: total() })}</b>
         </div>
-      </Well>
-      <Show when={selectedId()} keyed fallback={<p>Choose a habbicon to see what you can do with it.</p>}>
-        {(habbiconId) => (
-          <Show when={shown().find(({ id }) => id === habbiconId)}>
-            {(habbicon) => (
-              <HabbiconDetails habbicon={habbicon()} title={findTitle(habbiconId)} controls={props.controls} />
-            )}
+      </header>
+      <div class={styles['content']}>
+        <div class={styles['habbicons']}>
+          <HabbiconGrid habbicons={props.set.habbicons} choice={props.choice} leastPlaces={LEAST_PLACES} />
+        </div>
+        <div class={styles['side']}>
+          <Show when={props.set.reward}>{(reward) => <SetReward reward={reward()} controls={props.controls} />}</Show>
+          <Show when={canBuySet(props.set)}>
+            <section class={styles['offer']}>
+              <b>{readText('habbicon_book.buy_set')}</b>
+              <strong>
+                <PriceTag price={props.set.price} locateImage={props.controls.locateImage} />
+              </strong>
+              <PushButton isMainAction onPress={props.onBuy}>
+                {readText('generic.buy')}
+              </PushButton>
+            </section>
           </Show>
-        )}
-      </Show>
-    </div>
+        </div>
+      </div>
+    </article>
   );
 };

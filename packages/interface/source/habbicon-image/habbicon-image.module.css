@@ -5,5 +5,11 @@
     block-size: 2.75rem;
     vertical-align: middle;
     image-rendering: pixelated;
+
+    &[data-plain] {
+      display: grid;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+    }
   }
 }

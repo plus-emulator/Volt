@@ -1,0 +1,136 @@
+@layer components {
+  .page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.3125rem;
+    min-block-size: 0;
+    padding-block-start: 0.125rem;
+    color: #2b2b2b;
+  }
+
+  .about {
+    box-sizing: border-box;
+    min-block-size: 5.6875rem;
+    padding: 0.625rem 0.5rem 0 0.875rem;
+    border-radius: 0.375rem;
+    background: #e0cba6;
+    box-shadow: inset 0 -0.125rem 0 rgb(0 0 0 / 20%);
+
+    & h3 {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.25rem;
+    }
+
+    & p {
+      min-block-size: 1.5rem;
+      margin: 0.1875rem 0 0 0.0625rem;
+      color: #3b3b3b;
+      font-size: var(--font-size-tools);
+      line-height: 0.75rem;
+    }
+  }
+
+  .progress {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0.5rem 0;
+
+    & > span {
+      inline-size: 9.625rem;
+      block-size: 1rem;
+    }
+  }
+
+  .content {
+    display: flex;
+    justify-content: space-between;
+    min-block-size: 0;
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+    border-radius: 0.375rem;
+    background: #f6ebd7;
+    box-shadow: inset 0 -0.125rem 0 rgb(0 0 0 / 20%);
+  }
+
+  .habbicons {
+    flex: 1;
+    max-inline-size: 14.625rem;
+    overflow: hidden auto;
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 0.5625rem;
+    inline-size: 7.25rem;
+  }
+
+  .reward,
+  .offer {
+    display: grid;
+    justify-items: center;
+    box-sizing: border-box;
+    padding: 0.5625rem 0.5rem 0.5rem;
+    border-radius: 0.1875rem;
+    background: #e7d5b2;
+    text-align: center;
+
+    & > b {
+      line-height: 1.0625rem;
+    }
+
+    & > button[data-main-action] {
+      inline-size: 100%;
+      block-size: max(1.75rem, var(--size-control));
+      font-weight: normal;
+    }
+  }
+
+  .reward > small {
+    display: grid;
+    align-content: start;
+    min-block-size: 1.625rem;
+    margin-block: 0.5rem 0.25rem;
+    color: #3b3b3b;
+    font-size: var(--font-size-small);
+    line-height: 0.6875rem;
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    inline-size: 2.875rem;
+    block-size: 2.875rem;
+    margin-block-start: 0.375rem;
+    border-radius: 0.1875rem;
+    background: #f8ebd6;
+  }
+
+  .offer {
+    padding-block: 0.375rem;
+
+    & > strong {
+      display: grid;
+      place-items: center;
+      min-block-size: 1.125rem;
+      margin-block: 0.375rem;
+    }
+  }
+
+  @media (width < 36rem) {
+    .content {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .habbicons {
+      max-inline-size: none;
+    }
+
+    .side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: auto;
+    }
+  }
+}

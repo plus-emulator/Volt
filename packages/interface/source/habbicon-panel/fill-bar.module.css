@@ -1,0 +1,32 @@
+@layer components {
+  .bar {
+    --color-fill: #54a8e8;
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0.0625rem solid #000;
+    border-radius: 0.3125rem;
+    background: var(--color-track, #4d5d66);
+    overflow: hidden;
+    appearance: none;
+
+    &[data-full] {
+      --color-fill: #78c95c;
+    }
+
+    &::-webkit-progress-bar {
+      background: none;
+    }
+
+    &::-webkit-progress-value {
+      background: linear-gradient(rgb(255 255 255 / 10%), transparent 40%) var(--color-fill);
+      transition: inline-size 300ms;
+    }
+
+    &::-moz-progress-bar {
+      background: linear-gradient(rgb(255 255 255 / 10%), transparent 40%) var(--color-fill);
+    }
+  }
+}

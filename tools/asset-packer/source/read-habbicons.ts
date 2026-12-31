@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { type Cutout, outlinePicture } from './outline-picture.ts';
+import { type Cutout, cutPicture, outlinePicture } from './outline-picture.ts';
 import { type JsonObject, loadJson, readObject, readObjects } from './read-json.ts';
 import { type Picture, readPng } from './read-png.ts';
 
@@ -45,7 +45,11 @@ export const readHabbicons = async (folder: string): Promise<readonly SourceHabb
 
   const readHabbicon = async (entry: JsonObject): Promise<SourceHabbicon> => {
     const id = Number(entry['id']);
-    const pictures = new Map([[String(id), outlinePicture(previewSheet, readCutout(entry, previewSheet))]]);
+    const preview = readCutout(entry, previewSheet);
+    const pictures = new Map([
+      [String(id), outlinePicture(previewSheet, preview)],
+      [`plain-${id}`, cutPicture(previewSheet, preview)],
+    ]);
     const steps = readObjects(readObject(entry['animation'])['steps']).map(({ durationMs, sourceFrame }) => ({
       frame: `${id}_${String(sourceFrame)}`,
       milliseconds: Number(durationMs),

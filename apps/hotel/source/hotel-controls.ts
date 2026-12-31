@@ -70,9 +70,9 @@ const createHotelFileControls = ({
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
-    loadHabbiconImage: async (habbiconId) => {
-      const habbicon = await artSources.habbicons.load(habbiconId);
-      return habbicon && paintImage(habbicon.still);
+    loadHabbiconImage: async (habbiconId, isPlain = false) => {
+      const picture = await artSources.habbicons.loadPicture(habbiconId, isPlain);
+      return picture && paintImage(picture);
     },
     loadHabbiconSetImage: async (setId) => {
       const icon = await artSources.habbicons.loadSetIcon(setId);
