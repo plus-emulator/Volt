@@ -35,9 +35,10 @@
     }
 
     .fold + button {
-      position: absolute;
-      inset: 0.25rem auto auto calc(100% - 3.25rem);
+      flex: none;
+      align-self: start;
       min-block-size: 0;
+      margin: 0.25rem 0.25rem 0 0.1875rem;
       font: var(--font-card);
       white-space: nowrap;
     }
