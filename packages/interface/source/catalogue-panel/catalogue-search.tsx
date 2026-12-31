@@ -4,8 +4,10 @@ import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './offer-browser.module.css';
 import type { CatalogueSearch } from './create-catalogue-search.ts';
 import { OfferFooter } from './offer-footer.tsx';
@@ -24,18 +26,25 @@ interface SearchHeaderProps {
   readonly locateImage: (path: string) => string;
 }
 
-const SearchHeader = (props: SearchHeaderProps) => (
-  <header class={headerStyles['header']}>
-    <img class={headerStyles['backdrop']} src={props.locateImage('catalogue/catalog_header_roombuilder.gif')} alt="" />
-    <span class={headerStyles['icon']}>
-      <ArtIcon name="pen" title="" />
-    </span>
-    <h3 class={headerStyles['title']}>Your Search</h3>
-    <p class={headerStyles['text']}>
-      <strong>{props.count} items</strong> were found with your search <strong>"{props.needle}"</strong>!
-    </p>
-  </header>
-);
+const SearchHeader = (props: SearchHeaderProps) => {
+  const readText = useWindowTexts();
+  return (
+    <header class={headerStyles['header']}>
+      <img
+        class={headerStyles['backdrop']}
+        src={props.locateImage('catalogue/catalog_header_roombuilder.gif')}
+        alt=""
+      />
+      <span class={headerStyles['icon']}>
+        <ArtIcon name="pen" title="" />
+      </span>
+      <h3 class={headerStyles['title']}>{readText('catalog.search.header')}</h3>
+      <p class={headerStyles['text']}>
+        <StyledText name="catalog.search.results" values={{ count: props.count, needle: props.needle }} />
+      </p>
+    </header>
+  );
+};
 
 interface SearchResultsProps {
   readonly offers: readonly SearchedOffer[];
@@ -62,7 +71,7 @@ const SearchedPreview = (props: {
       when={props.offer}
       fallback={
         <div class={styles['teaser']}>
-          <img src={props.controls.locateImage('catalogue/credits_v3_teaser.gif')} alt="" />
+          <img class={styles['poster']} src={props.controls.locateImage('catalogue/credits_v3_teaser.gif')} alt="" />
         </div>
       }
     >
@@ -79,7 +88,9 @@ const SearchedPreview = (props: {
 };
 
 const SearchResults = (props: SearchResultsProps) => {
-  const [chosen, setChosen] = createSignal<SearchedOffer>();
+  const [chosen, setChosen] = createSignal<SearchedOffer | undefined>((previous) =>
+    props.offers.find(({ offerId }) => offerId === previous?.offerId),
+  );
   const foundOffer = followSource(props.controls.catalogue, (catalogue) => catalogue.foundOffer);
   const shownOffer = () => {
     const offer = foundOffer();
@@ -93,7 +104,7 @@ const SearchResults = (props: SearchResultsProps) => {
   return (
     <div class={styles['browser']}>
       <SearchedPreview offer={shownOffer()} controls={props.controls} />
-      <div class={styles['offers']}>
+      <div class={styles['offers']} data-bare>
         <Well>
           <VirtualGrid entries={props.offers} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
             {(offer) => (
@@ -120,7 +131,12 @@ interface SearchOrPageProps {
 }
 
 export const ShownHeader = (props: SearchOrPageProps & { readonly node: CatalogueNode | undefined }) => (
-  <Show when={props.search.isShown()} fallback={<PageHeader {...props.controls} page={props.page} node={props.node} />}>
+  <Show
+    when={props.search.isShown()}
+    fallback={
+      <PageHeader {...props.controls} warehouse={props.controls.warehouse} page={props.page} node={props.node} />
+    }
+  >
     <Loading>
       <SearchHeader
         needle={props.search.needle()}

@@ -45,7 +45,9 @@ export const PageTree = (props: PageTreeProps) => {
                 alt=""
                 loading="lazy"
               />
-              {node.title}
+              <span class={styles['title']} title={node.title}>
+                {node.title}
+              </span>
             </button>
             <Show when={isExpanded(node) && node.children.length > 0}>
               <PageTree {...props} nodes={node.children} depth={props.depth + 1} />

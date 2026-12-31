@@ -1,4 +1,5 @@
 import { MOST_PER_PURCHASE } from '@volt/world';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './quantity-field.module.css';
 
 interface QuantityFieldProps {
@@ -11,6 +12,7 @@ interface QuantityFieldProps {
 const readQuantity = (text: string, most: number): number => Math.min(most, Math.max(1, Math.trunc(Number(text)) || 1));
 
 export const QuantityField = (props: QuantityFieldProps) => {
+  const readText = useWindowTexts();
   const most = () => props.most ?? MOST_PER_PURCHASE;
   return (
     <input
@@ -20,7 +22,7 @@ export const QuantityField = (props: QuantityFieldProps) => {
       max={most()}
       value={props.quantity}
       disabled={props.isDisabled}
-      aria-label="Quantity"
+      aria-label={readText('catalog.bundlewidget.quantity')}
       onInput={(event) => props.onChange(readQuantity(event.currentTarget.value, most()))}
     />
   );

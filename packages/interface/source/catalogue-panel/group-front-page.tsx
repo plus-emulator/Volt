@@ -1,7 +1,7 @@
 import type { CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { LinkedText } from '../linked-text/linked-text.tsx';
+import { PageText } from './page-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './group-front-page.module.css';
@@ -16,10 +16,10 @@ export const GroupFrontPage = (props: GroupFrontPageProps) => {
   return (
     <article class={styles['page']}>
       <h4 class={styles['headline']}>
-        <LinkedText markup={props.page.texts[2] ?? ''} links={props.controls.links} />
+        <PageText markup={props.page.texts[2]} links={props.controls.links} />
       </h4>
       <p class={styles['description']}>
-        <LinkedText markup={props.page.texts[1] ?? ''} links={props.controls.links} />
+        <PageText markup={props.page.texts[1]} links={props.controls.links} />
       </p>
       <span class={styles['found']}>
         <PushButton onPress={props.controls.groups.commands.prepareFounding}>

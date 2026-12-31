@@ -38,6 +38,7 @@ export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export { SIGNS_ART } from './signs.ts';
 export { SNOWSTORM_PLAY_ART } from './snowstorm.ts';
+export { SHOP_ART } from './shop.ts';
 export { SOUND_SETTINGS_ART } from './sound-settings.ts';
 export { STAFF_ART } from './staff.ts';
 export { WIRED_CHEST_ART } from './wired-chests.ts';

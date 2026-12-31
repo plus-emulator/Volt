@@ -6,7 +6,9 @@ import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { paintOffer, PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
+import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
+import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { PurchaseQuestion, useOfferPainter } from '../catalogue-panel/purchase-question.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { createGift, type Gift } from './create-gift.ts';
@@ -30,10 +32,12 @@ interface GiftFormProps extends GiftOrderPanelProps {
 const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
   const readText = useWindowTexts();
   const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paint = createMemo(() => paintOffer(props.controls.loadFurniturePainter, props.order.offer));
+  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const paint = createMemo(() => paintOffer(props.order.offer));
   return (
     <>
-      <output class={styles['notice']}>{props.gift.confirmation.notice()}</output>
+      <PurchaseAlert notice={props.gift.confirmation.notice()} onClose={props.gift.confirmation.cancel} />
+      <ShortageCard purchase={props.gift} links={props.controls.links} />
       <span class={styles['cancel']}>
         <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>
           {readText('catalog.gift_wrapping.cancel')}

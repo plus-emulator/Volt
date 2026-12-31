@@ -1,9 +1,11 @@
-import type { CatalogueOffer, CatalogueProduct, GroupLook, Price } from '@volt/world';
-import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
+import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type GroupLook, type Price } from '@volt/world';
+import { createMemo, type Element as SolidElement, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import { SongPreview } from '../song-preview/song-preview.tsx';
+import { findLimitedEdition, LimitedSupply } from './limited-supply.tsx';
 import styles from './offer-preview.module.css';
 
 interface OfferPreviewProps {
@@ -26,12 +28,18 @@ const findCurrency = ({ credits, pointsType }: Price): string => {
 const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'pet', 'effect']);
 
 export const OfferPreview = (props: OfferPreviewProps) => {
+  loadPanelArt('shop');
   const stagedProduct = createMemo(() => {
-    const [product, ...otherProducts] = props.offer.products;
-    return product && otherProducts.length === 0 && STAGED_KINDS.has(product.kind) ? product : undefined;
+    const product = findSingleProduct(props.offer);
+    return product && STAGED_KINDS.has(product.kind) ? product : undefined;
   });
   return (
-    <section class={styles['preview']} aria-label={props.description.title}>
+    <section
+      class={styles['preview']}
+      data-bundle={props.contents ? '' : undefined}
+      data-limited={findLimitedEdition(props.offer) ? '' : undefined}
+      aria-label={props.description.title}
+    >
       <Show
         when={stagedProduct()}
         fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
@@ -50,18 +58,15 @@ export const OfferPreview = (props: OfferPreviewProps) => {
         <Show when={props.songKey}>
           {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
         </Show>
-        <For each={props.offer.products}>
-          {({ limitedEdition }) => (
-            <Show when={limitedEdition}>
-              {(edition) => (
-                <span>
-                  {edition().remaining} of {edition().size} left
-                </span>
-              )}
-            </Show>
-          )}
-        </For>
       </div>
+      <Show when={findLimitedEdition(props.offer)}>{(edition) => <LimitedSupply edition={edition()} />}</Show>
+      <Show when={props.description.badgeUrl}>
+        {(badgeUrl) => (
+          <span class={styles['badge']}>
+            <img src={badgeUrl()} alt="" />
+          </span>
+        )}
+      </Show>
       <Show when={props.price}>
         {(price) => (
           <strong class={styles['price']} data-currency={findCurrency(price())}>

@@ -64,7 +64,7 @@ export const HabbiconDetails = (props: HabbiconDetailsProps) => {
             <ConfirmationButtons
               title={readText('generic.buy')}
               confirmation={purchase}
-              onStart={() => purchase.ask(describeShortage(purse, props.habbicon.price))}
+              onStart={() => purchase.ask(describeShortage(readText, purse, props.habbicon.price))}
               onConfirm={() => purchase.send(() => commands.buy(props.habbicon.id))}
             />
           </Match>

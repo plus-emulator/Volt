@@ -50,6 +50,23 @@
     max-block-size: 7.75rem;
   }
 
+  .notes[data-layout="recycler_info"] {
+    & > .paper {
+      background: #fbc362;
+    }
+
+    & > .title {
+      inset-inline-start: 5.8125rem;
+      inline-size: 15.125rem;
+    }
+
+    & > .text {
+      inset-inline-start: 1.5625rem;
+      inline-size: 19.1875rem;
+      max-block-size: 20rem;
+    }
+  }
+
   .notes[data-layout="pets3"] {
     & > .title {
       inline-size: 15.125rem;

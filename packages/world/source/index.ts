@@ -44,6 +44,7 @@ export {
   type PurchaseRefusal,
 } from './catalogue.ts';
 export * from './avatar-permissions.ts';
+export { findAddedBadge, findSingleProduct, isBundle, listMainProducts } from './offered-products.ts';
 export { BlockList } from './block-list.ts';
 export { ChatHistory, type PastSpeech, type RoomEntry } from './chat-history.ts';
 export { Camera, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';

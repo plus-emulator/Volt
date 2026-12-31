@@ -1,8 +1,8 @@
 import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
-import type { CatalogueProduct } from '@volt/world';
+import { type CatalogueProduct, findAddedBadge, findSingleProduct, isBundle } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 import { loadText } from './load-text.ts';
-import { readMessageTexts } from './message-texts.ts';
+import { loadMessageTexts, readMessageTexts } from './message-texts.ts';
 
 interface OfferSources {
   readonly packedUrl: string;
@@ -38,28 +38,36 @@ const createIconLocator = (
   };
   return (product: CatalogueProduct): string => {
     const { kind } = product;
-    return kind === 'floor' || kind === 'wall'
-      ? locateFurnitureIcon(kind, product)
-      : locateImage(PRODUCT_IMAGES[kind]?.(product) ?? '');
+    if (kind === 'floor' || kind === 'wall') return locateFurnitureIcon(kind, product);
+    const image = PRODUCT_IMAGES[kind]?.(product);
+    return image ? locateImage(image) : '';
   };
 };
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
   const { locateImage, packedUrl } = sources;
-  const [names, describeFurniture, productTitles] = await Promise.all([
+  const [names, describeFurniture, productTitles, effectTitles] = await Promise.all([
     sources.names,
     sources.loadDescriber(),
     loadText(`${packedUrl}/product-titles.txt`),
+    loadMessageTexts(`${packedUrl}/effect-titles.txt`),
   ]);
   const titles = readMessageTexts(productTitles, '|');
   const locateIcon = createIconLocator(names, describeFurniture, locateImage);
-  return ({ imagePath, productCode, products }) => {
-    const [product] = products;
+  const nameProduct = (product: CatalogueProduct | undefined): string | undefined => {
     const furniture = findFurniture(product);
-    const productTitle = furniture ? describeFurniture(furniture).title : productCode;
+    if (furniture) return describeFurniture(furniture).title;
+    return product?.kind === 'effect' ? effectTitles.get(`fx_${product.typeId}`) : undefined;
+  };
+  return (offer) => {
+    const { imagePath, productCode } = offer;
+    const product = findSingleProduct(offer);
+    const badge = findAddedBadge(offer);
+    const icon = product ? locateIcon(product) : '';
     return {
-      title: titles.get(productCode) ?? (products.length > 1 ? 'Bundle' : productTitle),
-      iconUrl: imagePath || !product ? locateImage(imagePath) : locateIcon(product),
+      title: titles.get(productCode) ?? (isBundle(offer) ? 'Bundle' : (nameProduct(product) ?? productCode)),
+      iconUrl: imagePath ? locateImage(imagePath) : icon,
+      badgeUrl: badge && locateImage(`album1584/${badge}.gif`),
     };
   };
 };

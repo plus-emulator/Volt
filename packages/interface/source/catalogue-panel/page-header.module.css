@@ -6,7 +6,7 @@
     grid-template: auto 1fr / 4.5625rem 1fr;
     box-sizing: border-box;
     block-size: 5.625rem;
-    padding: 0.5625rem 0.875rem 0.375rem 0.5rem;
+    padding: 0.625rem 0.875rem 0.1875rem 0.5rem;
     border-block: 0.125rem solid #376275;
     background: var(--color-shop-header);
     color: var(--color-text-on-backdrop);
@@ -28,7 +28,7 @@
     position: relative;
     grid-row: 1 / -1;
     place-self: center;
-    scale: 1.5;
+    scale: 2;
     image-rendering: pixelated;
   }
 
@@ -43,10 +43,21 @@
     position: relative;
     grid-column: 2;
     align-self: start;
+    padding-block-start: 0.0938rem;
     max-block-size: 4lh;
     margin: 0;
     overflow-y: auto;
     scrollbar-width: none;
+  }
+
+  .status {
+    display: grid;
+    margin-block-start: 0.375rem;
+    line-height: 0.9375rem;
+
+    & strong {
+      color: #ff8d00;
+    }
   }
 
   @media (height < 45rem) and (pointer: coarse) {

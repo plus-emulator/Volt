@@ -1,4 +1,4 @@
-import type { CatalogueOffer } from '@volt/world';
+import { type CatalogueOffer, listMainProducts } from '@volt/world';
 import { For } from 'solid-js';
 import type { OfferDescriber } from '../catalogue-controls.ts';
 import styles from './offer-contents.module.css';
@@ -10,7 +10,7 @@ interface OfferContentsProps {
 
 export const OfferContents = (props: OfferContentsProps) => {
   const contents = () =>
-    props.offer.products.map((product) => ({
+    listMainProducts(props.offer).map((product) => ({
       ...props.describe({ ...props.offer, imagePath: '', productCode: product.variant, products: [product] }),
       quantity: product.quantity,
     }));

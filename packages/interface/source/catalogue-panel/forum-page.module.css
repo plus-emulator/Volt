@@ -1,0 +1,36 @@
+@layer components {
+  .forum {
+    display: grid;
+    flex: 1;
+    grid-template: minmax(0, 1fr) auto auto auto / minmax(0, 1fr) 6.625rem;
+    gap: 0.5rem 0.625rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .description {
+    grid-area: 1 / 1;
+    margin: 0;
+    overflow-y: auto;
+    white-space: pre-line;
+  }
+
+  .picture {
+    display: grid;
+    grid-area: 1 / 2;
+    place-content: start center;
+    padding-block-start: 2.1875rem;
+  }
+
+  .price {
+    font-size: 1rem;
+  }
+
+  .warning {
+    margin: 0;
+  }
+}

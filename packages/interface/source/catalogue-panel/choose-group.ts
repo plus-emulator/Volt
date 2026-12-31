@@ -3,11 +3,12 @@ import { type Accessor, createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 
+export const FORUM_LAYOUT = 'guild_forum';
+
 export interface GroupChoice {
   readonly groups: Accessor<readonly OwnGroup[]>;
   readonly group: Accessor<OwnGroup | undefined>;
   readonly choose: (groupId: number) => void;
-  readonly found: () => void;
 }
 
 export const chooseGroup = (
@@ -21,6 +22,5 @@ export const chooseGroup = (
     groups,
     group: () => groups().find(({ id }) => id === chosenId()) ?? groups()[0],
     choose,
-    found: commands.prepareFounding,
   };
 };

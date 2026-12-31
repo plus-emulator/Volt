@@ -1,26 +1,27 @@
-import type { CatalogueOffer, Price } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
+import { type CatalogueOffer, type CatalogueProduct, findSingleProduct, type Price } from '@volt/world';
+import { createMemo, Loading, Show, useContext } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import type { FurniturePainterLoader } from '../furniture-painter.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
+import { PainterProvider } from '../painters.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './purchase-question.module.css';
 
 const FRONT_ROTATION = 2;
+const BOT_DIRECTION = 3;
 
 export type OfferPainting = () => Promise<ImageData | undefined>;
 
-export const paintOffer = (
+const paintFurniture = (
   loadFurniturePainter: FurniturePainterLoader,
-  { products: [product, ...others] }: CatalogueOffer,
+  { kind, typeId, variant }: CatalogueProduct,
 ): OfferPainting | undefined => {
-  if (others.length > 0 || (product?.kind !== 'floor' && product?.kind !== 'wall')) return undefined;
-  const { kind, typeId, variant } = product;
+  if (kind !== 'floor' && kind !== 'wall') return undefined;
   return async () => {
     const painter = await loadFurniturePainter({ kind, typeId, state: variant });
     const rotation = painter?.rotations.includes(FRONT_ROTATION) ? FRONT_ROTATION : painter?.rotations[0];
@@ -28,11 +29,24 @@ export const paintOffer = (
   };
 };
 
+export const useOfferPainter = (
+  loadFurniturePainter: FurniturePainterLoader,
+): ((offer: CatalogueOffer) => OfferPainting | undefined) => {
+  const { loadFigureImage } = useContext(PainterProvider);
+  return (offer) => {
+    const product = findSingleProduct(offer);
+    if (!product) return undefined;
+    return product.kind === 'bot'
+      ? () => loadFigureImage({ kind: 'bot', figure: product.variant }, BOT_DIRECTION)
+      : paintFurniture(loadFurniturePainter, product);
+  };
+};
+
 export interface PurchaseSummary extends Partial<OfferDescription> {
   readonly quantity?: number;
   readonly price?: Price | undefined;
   readonly paint?: OfferPainting | undefined;
-  readonly artName?: string;
+  readonly artName?: string | undefined;
   readonly layout?: 'targeted';
 }
 

@@ -27,6 +27,7 @@ import type { TargetedOfferControls } from './targeted-offer-controls.ts';
 export interface OfferDescription {
   readonly title: string;
   readonly iconUrl: string;
+  readonly badgeUrl?: string | undefined;
 }
 
 export type OfferDescriber = (offer: CatalogueOffer) => OfferDescription;
@@ -63,11 +64,11 @@ export interface WarehouseControls {
   readonly hold: (furniture: WarehouseFurniture) => () => void;
   readonly choose: (onChoose: (furniture: WarehouseFurniture) => void) => () => void;
   readonly stopChoosing: () => void;
-  readonly take: (offer: CatalogueOffer) => void;
+  readonly take: (offer: CatalogueOffer, isPlacedOnce?: boolean) => void;
 }
 
 export interface CatalogueControls {
-  readonly title: string;
+  readonly title: 'catalog.title' | 'builder.catalog.title';
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
   readonly club: ClubControls;

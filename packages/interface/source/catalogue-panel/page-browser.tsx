@@ -3,6 +3,7 @@ import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { Well } from '../well/well.tsx';
 import type { CataloguePath } from './catalogue-path.ts';
 import type { CatalogueSearch } from './create-catalogue-search.ts';
@@ -19,6 +20,7 @@ interface PageBrowserProps {
 }
 
 export const PageBrowser = (props: PageBrowserProps) => {
+  const readText = useWindowTexts();
   const nodes = () => props.path[0]?.children ?? [];
   const isSearching = () => props.search.needle() !== '';
   return (
@@ -27,7 +29,7 @@ export const PageBrowser = (props: PageBrowserProps) => {
         <div class={styles['search']}>
           <TextField
             type="text"
-            label="Search here"
+            label={readText('catalog.search')}
             text={props.search.typed()}
             onInput={props.search.type}
             onEnter={props.search.submit}
@@ -45,7 +47,7 @@ export const PageBrowser = (props: PageBrowserProps) => {
         </div>
         <Well>
           <div class={styles['pages']}>
-            <Loading fallback={<p>Searching…</p>}>
+            <Loading fallback={<p>{readText('generic.loading')}</p>}>
               <PageTree
                 nodes={isSearching() ? props.tabs : nodes()}
                 depth={isSearching() ? 0 : 1}

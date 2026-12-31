@@ -2,6 +2,7 @@
   .catalogue {
     --color-chosen-edge: #82d1ed;
     --color-child-page: #52819a;
+    --color-fold-arrow: #999;
     --color-notes-panel: #8899a2;
     --color-offer-count: #f30;
     --color-price-credits: #e4c57d;
@@ -16,6 +17,11 @@
     box-sizing: border-box;
     max-inline-size: 100%;
     padding: 0.3125rem 0.0625rem 0;
+
+    &[data-warehouse] {
+      --color-chosen: #ff8d00;
+      --color-chosen-edge: #ffb53c;
+    }
   }
 
   .page {

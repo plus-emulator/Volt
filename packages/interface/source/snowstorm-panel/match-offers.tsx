@@ -57,7 +57,7 @@ export const MatchOffers = (props: MatchOffersProps) => {
     if (stage() === 'waiting') return;
     cancel();
     setChosen(offer);
-    ask(describeShortage(shop.purse, offer));
+    ask(describeShortage(readText, shop.purse, offer));
   };
   return (
     <section class={styles['offers']} aria-label="Games">

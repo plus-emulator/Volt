@@ -1,9 +1,10 @@
 import type { Breed, CatalogueOffer, CataloguePage } from '@volt/world';
-import { createEffect, createMemo, createSignal, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorChoice, type ColorChoiceProps } from '../color-choice/color-choice.tsx';
 import { FigureGrid } from '../figure-grid/figure-grid.tsx';
 import { followSource } from '../follow-source.ts';
+import { PainterProvider } from '../painters.ts';
 import { OfferPreview } from './offer-preview.tsx';
 import { listPetColors } from './pet-colors.ts';
 import styles from './pet-order.module.css';
@@ -30,6 +31,7 @@ const PetColors = (props: ColorChoiceProps) => (
 
 const BreedOrder = (props: BreedOrderProps) => {
   const { loadPetNames } = props.controls;
+  const { loadFigureImage } = useContext(PainterProvider);
   const petNames = createMemo(() => loadPetNames());
   const [breed, setBreed] = createSignal(() => props.firstBreed);
   const colors = createMemo(() => listPetColors(breed().typeId));
@@ -68,6 +70,7 @@ const BreedOrder = (props: BreedOrderProps) => {
         offer={props.offer}
         controls={props.controls}
         typeName={petNames().nameType(breed().typeId)}
+        paint={() => loadFigureImage({ kind: 'pet', figure: chosenFigure()?.figure ?? '' })}
         appearance={`${breed().paletteNumber}\n${color()}`}
       />
     </>

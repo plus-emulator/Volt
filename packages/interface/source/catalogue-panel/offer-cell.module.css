@@ -5,10 +5,42 @@
     inset-inline-start: 0;
   }
 
+  .limited {
+    position: absolute;
+    inset: 0.125rem 0 auto;
+    block-size: 2.25rem;
+
+    &[data-sold-out]::after {
+      position: absolute;
+      inset: 0.4375rem 0 auto;
+      block-size: 1.8125rem;
+      background: var(--icon-limited-gone) center / auto no-repeat;
+      content: "";
+    }
+  }
+
+  .badge {
+    position: absolute;
+    inset: 0.125rem auto auto 0.5rem;
+  }
+
+  .bot {
+    display: grid;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    overflow: hidden;
+
+    & > span {
+      place-items: center;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
   .count {
     position: absolute;
     inset-block-start: 1.4375rem;
-    inset-inline-start: 1.5rem;
+    inset-inline-start: 1.625rem;
     min-inline-size: 1.0625rem;
     block-size: 0.8125rem;
     padding-inline: 0.1875rem;
@@ -22,7 +54,8 @@
   }
 
   .price {
-    align-self: start;
+    place-self: start end;
+    padding-inline-end: 0.125rem;
     font-size: var(--font-size-dense);
     font-weight: bold;
 

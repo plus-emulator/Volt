@@ -1,52 +1,22 @@
-import { type CatalogueOffer, type CataloguePage, type GiftOrder, priceOffer } from '@volt/world';
+import { type CatalogueOffer, type CataloguePage, isBundle, priceOffer } from '@volt/world';
 import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { GroupChoice } from './choose-group.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
 import { createPurchase } from './create-purchase.ts';
 import { GroupField } from './group-field.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
-import { paintOffer, type PurchaseSummary } from './purchase-question.tsx';
+import { type PurchaseSummary, useOfferPainter } from './purchase-question.tsx';
 import { QuantityRow } from './quantity-row.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
 import { ShortageCard } from './shortage-card.tsx';
-
-interface GiftButtonProps {
-  readonly catalogue: CatalogueControls['catalogue'];
-  readonly order: GiftOrder;
-  readonly groupChoice: GroupChoice | undefined;
-  readonly canStart: boolean;
-  readonly isChoosing: boolean;
-}
-
-const GiftButton = (props: GiftButtonProps) => {
-  const recipientName = followSource(props.catalogue, (source) => source.recipientName);
-  return (
-    <Show
-      when={props.groupChoice}
-      fallback={
-        <Show when={props.isChoosing}>
-          <PushButton
-            isDisabled={!props.order.offer.canGift || !props.canStart}
-            onPress={() => props.catalogue.orderGift(props.order)}
-          >
-            {recipientName() ? `Give to ${recipientName()}` : 'Buy as gift'}
-          </PushButton>
-        </Show>
-      }
-    >
-      {(choice) => <GroupField choice={choice()} />}
-    </Show>
-  );
-};
 
 interface PurchaseBarProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly controls: CatalogueControls;
   readonly groupChoice?: GroupChoice | undefined;
-  readonly successNotice?: string;
 }
 
 const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice'>) => {
@@ -58,9 +28,12 @@ const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice'>) =>
 
 const followSummary = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>, quantity: Accessor<number>) => {
   const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paint = createMemo(() => paintOffer(props.controls.loadFurniturePainter, props.offer));
+  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const paint = createMemo(() => paintOffer(props.offer));
+  const description = () => describer()(props.offer);
   return (): PurchaseSummary => ({
-    ...describer()(props.offer),
+    ...description(),
+    artName: isBundle(props.offer) && !description().iconUrl ? 'bundle' : undefined,
     quantity: quantity(),
     price: priceOffer(props.offer, quantity()),
     paint: paint(),
@@ -68,11 +41,11 @@ const followSummary = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>, quan
 };
 
 export const PurchaseBar = (props: PurchaseBarProps) => {
-  const purchase = createPurchase(props.controls, {
+  const readText = useWindowTexts();
+  const purchase = createPurchase(props.controls, () => ({
     pageId: props.page.id,
     offer: props.offer,
-    successNotice: props.successNotice,
-  });
+  }));
   const [quantity, setQuantity] = createSignal(1);
   const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);
@@ -80,12 +53,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
 
   return (
     <>
-      <RequestField
-        layout={props.page.layout}
-        offer={props.offer}
-        controls={props.controls}
-        onChange={setTypedRequest}
-      />
+      <RequestField page={props.page} offer={props.offer} controls={props.controls} onChange={setTypedRequest} />
       <QuantityRow
         offer={props.offer}
         quantity={quantity()}
@@ -93,25 +61,31 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         locateImage={props.controls.locateImage}
         onChange={setQuantity}
       />
-      <PurchaseFooter
-        purchase={purchase}
-        notice={purchase.notice()}
-        summary={summary()}
-        canStart={canStart()}
-        isStretched
-        locateImage={props.controls.locateImage}
-        onStart={() => purchase.start(quantity())}
-        onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
-      >
-        <GiftButton
-          catalogue={props.controls.catalogue}
-          order={{ pageId: props.page.id, offer: props.offer, request: request() }}
-          groupChoice={props.groupChoice}
+      <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} links={props.controls.links} />}</Show>
+      <Show when={!props.groupChoice || props.groupChoice.group()}>
+        <PurchaseFooter
+          purchase={purchase}
+          notice={purchase.notice()}
+          summary={summary()}
           canStart={canStart()}
-          isChoosing={isChoosing()}
-        />
-      </PurchaseFooter>
-      <ShortageCard purchase={purchase} />
+          isStretched
+          locateImage={props.controls.locateImage}
+          onStart={() => purchase.start(quantity())}
+          onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
+        >
+          <Show when={props.page.layout !== FORUM_LAYOUT}>
+            <PushButton
+              isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
+              onPress={() =>
+                props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() })
+              }
+            >
+              {readText('catalog.purchase_confirmation.gift')}
+            </PushButton>
+          </Show>
+        </PurchaseFooter>
+      </Show>
+      <ShortageCard purchase={purchase} links={props.controls.links} />
     </>
   );
 };

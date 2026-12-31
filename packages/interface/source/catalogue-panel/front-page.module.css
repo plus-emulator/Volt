@@ -63,17 +63,9 @@
     background: #50b9ec;
   }
 
-  .voucherLabel,
-  .notice {
-    grid-column: 1 / -1;
-  }
-
   .voucherLabel {
+    grid-column: 1 / -1;
     block-size: 1.0625rem;
-  }
-
-  .notice {
-    font-weight: bold;
   }
 
   @media (width < 40rem) {

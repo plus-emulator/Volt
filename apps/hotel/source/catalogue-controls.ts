@@ -7,7 +7,6 @@ import type {
   LinkControls,
   OfferDescriber,
   PetNames,
-  ProductPreview,
   MarketplaceControls,
   RecyclerControls,
   RoomView,
@@ -24,7 +23,8 @@ import type {
   Warehouse,
 } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
-import { keepLoaded } from './keep-loaded.ts';
+import { keepLoaded, keepText } from './keep-loaded.ts';
+import { readMessageTexts } from './message-texts.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
@@ -53,12 +53,25 @@ interface CatalogueSources {
 
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
 
-const openLazyPreview = async (
-  container: Element,
-  { artSources, player }: Pick<CatalogueSources, 'artSources' | 'player'>,
-): Promise<ProductPreview> => {
-  const { openProductPreview } = await import('./product-preview.ts');
-  return openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE });
+const createPreviewOpener = ({
+  artSources,
+  player,
+}: Pick<CatalogueSources, 'artSources' | 'player'>): CatalogueControls['openPreview'] => {
+  const loadDresser = keepLoaded(async () => {
+    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
+    return loadFigureDresser(artSources);
+  });
+  return async (container) => {
+    const { openProductPreview } = await import('./product-preview.ts');
+    return openProductPreview(container, {
+      artSources,
+      findFigure: () => player.details?.figure ?? PLAIN_FIGURE,
+      loadDressedFigure: async (typeId) => {
+        const dress = await loadDresser();
+        return player.details && dress(player.details, typeId);
+      },
+    });
+  };
 };
 
 const loadDescriberOfOffers = async ({
@@ -78,7 +91,7 @@ const loadDescriberOfOffers = async ({
 export const createCatalogueControls = (sources: CatalogueSources): CatalogueControls => {
   const { artSources, catalogue, locateImage, purse, session } = sources;
   return {
-    title: 'Shop',
+    title: 'catalog.title',
     catalogue,
     club: { club: sources.club, warehouse: sources.warehouse, commands: session.club },
     dragonAdoption: { adoption: sources.dragonAdoption, commands: session.panelCommands.dragonAdoption },
@@ -90,7 +103,11 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     player: sources.player,
     recycling: sources.recycling,
     events: { roomEvents: sources.roomEvents, commands: session.panelCommands.roomEvents },
-    targeted: { targetedOffers: sources.targetedOffers, commands: session.targetedOffers },
+    targeted: {
+      targetedOffers: sources.targetedOffers,
+      commands: session.targetedOffers,
+      loadTexts: keepText(`${artSources.assetUrl}/packed/targeted-offer-texts.txt`, readMessageTexts),
+    },
     locateImage,
     requestCatalogue: () => session.panelCommands.catalogue.request(),
     openPage: (pageId, chosenOfferId) => session.panelCommands.catalogue.openPage(pageId, chosenOfferId),
@@ -111,6 +128,6 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       return loadShapeFinder(`${artSources.assetUrl}/packed/furniture-colors.txt`, await artSources.names);
     }),
     loadOfferTitles: sources.loadOfferTitles,
-    openPreview: (container) => openLazyPreview(container, sources),
+    openPreview: createPreviewOpener(sources),
   };
 };

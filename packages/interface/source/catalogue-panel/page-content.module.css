@@ -3,6 +3,11 @@
     flex: 1;
     min-inline-size: 0;
     overflow-y: auto;
+
+    &:has(> .text:empty) {
+      display: grid;
+      place-content: center;
+    }
   }
 
   .text {

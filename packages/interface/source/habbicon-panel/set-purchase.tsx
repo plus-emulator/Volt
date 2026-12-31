@@ -23,7 +23,7 @@ export const SetPurchase = (props: SetPurchaseProps) => {
         <ConfirmationButtons
           title={readText('habbicon_book.buy_set')}
           confirmation={purchase}
-          onStart={() => purchase.ask(describeShortage(purse, props.set.price))}
+          onStart={() => purchase.ask(describeShortage(readText, purse, props.set.price))}
           onConfirm={() => purchase.send(() => commands.buySet(props.set.id))}
         />
       </ButtonRow>

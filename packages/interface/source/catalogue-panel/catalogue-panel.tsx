@@ -3,6 +3,7 @@ import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './catalogue-panel.module.css';
 import { type CataloguePath, findPath } from './catalogue-path.ts';
 import { ShownContent, ShownHeader } from './catalogue-search.tsx';
@@ -16,7 +17,10 @@ interface CataloguePanelProps {
   readonly onClose: () => void;
 }
 
-const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
+const ShopNotice = () => {
+  const readText = useWindowTexts();
+  return <p class={styles['notice']}>{readText('generic.loading')}</p>;
+};
 
 const CATALOGUE_RULES: WindowRules = {
   size: [570, 635],
@@ -27,6 +31,7 @@ const CATALOGUE_RULES: WindowRules = {
 };
 
 export const CataloguePanel = (props: CataloguePanelProps) => {
+  const readText = useWindowTexts();
   const { collapse, follow, open, page, path, tabs } = followCatalogue(props.controls);
   const search = createCatalogueSearch(props.controls, tabs);
   const shownNode = () => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1);
@@ -39,8 +44,8 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
     follow(wanted);
   };
   return (
-    <Panel title={props.controls.title} rules={CATALOGUE_RULES} onClose={props.onClose}>
-      <div class={styles['catalogue']}>
+    <Panel title={readText(props.controls.title)} rules={CATALOGUE_RULES} onClose={props.onClose}>
+      <div class={styles['catalogue']} data-warehouse={props.controls.warehouse ? '' : undefined}>
         <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={openTab} />
         <Show when={page()} fallback={<ShopNotice />}>
           {(shownPage) => (

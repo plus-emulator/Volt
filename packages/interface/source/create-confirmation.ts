@@ -13,7 +13,7 @@ export interface Confirmation {
 
 const ANSWER_TIMEOUT_MILLISECONDS = 10_000;
 
-export const createConfirmation = (silenceNotice: string): Confirmation => {
+export const createConfirmation = (silenceNotice: string | (() => string)): Confirmation => {
   const [stage, setStage] = createSignal<ConfirmationStage>('choosing');
   const [notice, setNotice] = createSignal('');
   let answerTimer: ReturnType<typeof setTimeout> | undefined;
@@ -25,13 +25,14 @@ export const createConfirmation = (silenceNotice: string): Confirmation => {
     setStage('choosing');
     setNotice(message);
   };
+  const giveUp = (): void => settle(typeof silenceNotice === 'string' ? silenceNotice : silenceNotice());
   const ask = (refusal = ''): void => {
     setNotice(refusal);
     if (refusal === '') setStage('confirming');
   };
   const send = (sendCommand: () => void): void => {
     setStage('waiting');
-    answerTimer = setTimeout(() => settle(silenceNotice), ANSWER_TIMEOUT_MILLISECONDS);
+    answerTimer = setTimeout(giveUp, ANSWER_TIMEOUT_MILLISECONDS);
     sendCommand();
   };
   const cancel = (): void => {

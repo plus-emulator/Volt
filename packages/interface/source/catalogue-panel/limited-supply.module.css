@@ -1,0 +1,28 @@
+@layer components {
+  .supply {
+    position: absolute;
+    inset: 1.25rem 0.625rem auto auto;
+    display: grid;
+    grid-template: 0.9375rem 0.875rem / auto auto;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 10.625rem;
+    block-size: 1.8125rem;
+    margin: 0;
+    padding-inline: 2.625rem 1.75rem;
+    background: var(--icon-limited-supply, var(--color-bubble)) no-repeat;
+    color: var(--color-text-on-bright);
+    font-size: 0.625rem;
+    line-height: 1;
+
+    & > dd {
+      margin: 0;
+    }
+
+    & > .left {
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+  }
+}

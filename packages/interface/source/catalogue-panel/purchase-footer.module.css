@@ -1,12 +1,4 @@
 @layer components {
-  .notice {
-    display: block;
-  }
-
-  .notice:not(:empty) {
-    margin-block-end: 0.5rem;
-  }
-
   .purchase {
     display: flex;
     align-items: center;

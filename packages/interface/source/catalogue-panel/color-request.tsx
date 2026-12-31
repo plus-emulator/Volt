@@ -2,8 +2,9 @@ import type { CatalogueProduct } from '@volt/world';
 import { splitColor } from '@volt/world';
 import { createMemo, createSignal, Loading } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { Well } from '../well/well.tsx';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
-import styles from './request-field.module.css';
+import styles from './offer-browser.module.css';
 
 interface ColorRequestProps {
   readonly product: CatalogueProduct;
@@ -20,14 +21,16 @@ export const ColorRequest = (props: ColorRequestProps) => {
     props.onChange([red, green, blue].join());
   };
   return (
-    <div class={styles['colors']}>
-      <Loading>
-        <ColorChoice
-          options={palette().map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
-          chosenCode={chosenCode()}
-          onChoose={choose}
-        />
-      </Loading>
+    <div class={styles['colors']} data-all>
+      <Well>
+        <Loading>
+          <ColorChoice
+            options={palette().map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
+            chosenCode={chosenCode()}
+            onChoose={choose}
+          />
+        </Loading>
+      </Well>
     </div>
   );
 };

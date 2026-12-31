@@ -10,7 +10,7 @@ import { type Accessor, createSignal } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import type { Confirmation } from '../create-confirmation.ts';
-import { describeShortage } from '../describe-shortage.ts';
+import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 
 interface GiftSources {
   readonly order: GiftOrder;
@@ -18,7 +18,7 @@ interface GiftSources {
   readonly controls: CatalogueControls;
 }
 
-export interface Gift {
+export interface Gift extends Shortage {
   readonly confirmation: Confirmation;
   readonly price: Accessor<Price>;
   readonly recipientName: Accessor<string>;
@@ -33,8 +33,6 @@ export interface Gift {
   readonly give: () => void;
 }
 
-const GIVEN_NOTICE = 'Your gift is on its way.';
-
 const findFirstWrapping = (options: WrappingOptions): Wrapping => {
   const [boxTypeId] = options.paidBoxTypeIds;
   const [boxNumber] = options.boxNumbers;
@@ -45,6 +43,7 @@ const findFirstWrapping = (options: WrappingOptions): Wrapping => {
 
 export const createGift = ({ controls, options, order }: GiftSources): Gift => {
   const { catalogue, purse } = controls;
+  const { canPay, dismissShortage, shortCurrency } = createShortage(purse);
   const [recipientName, setRecipientName] = createSignal(catalogue.recipientName);
   const [message, setMessage] = createSignal('');
   const [isSenderShown, showSender] = createSignal(true);
@@ -55,10 +54,9 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
   };
 
   const confirmation = createPurchaseConfirmation(catalogue, {
-    successNotice: GIVEN_NOTICE,
     onBought: () => {
-      setRecipientName('');
       catalogue.chooseRecipient('');
+      catalogue.orderGift(undefined);
     },
   });
   return {
@@ -72,7 +70,11 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
     showSender,
     wrapping,
     setWrapping,
-    ask: () => confirmation.ask(describeShortage(purse, price())),
+    shortCurrency,
+    dismissShortage,
+    ask: () => {
+      if (canPay(price())) confirmation.ask();
+    },
     give: () =>
       confirmation.send(() =>
         controls.give({

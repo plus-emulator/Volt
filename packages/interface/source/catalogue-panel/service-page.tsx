@@ -44,7 +44,7 @@ export const ServicePage = (props: ServicePageProps) => (
       <ClubGiftsPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace'}>
-      <MarketPage controls={props.controls.market} />
+      <MarketPage controls={props.controls.market} links={props.controls.links} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace_own_items'}>
       <OwnOffersPage controls={props.controls.market} />
@@ -53,7 +53,7 @@ export const ServicePage = (props: ServicePageProps) => (
       <RecyclerPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'recycler_prizes'}>
-      <RecyclerPrizesPage controls={props.controls.recycling} />
+      <RecyclerPrizesPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'roomads' && props.page.offers[0]} isKeyed>
       {(offer) => <RoomEventPage page={props.page} offer={offer()} controls={props.controls} />}

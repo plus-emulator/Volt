@@ -1,17 +1,17 @@
 import { type Catalogue, type CatalogueOffer, priceOffer, type PurchaseRefusal } from '@volt/world';
-import { type Accessor, createSignal, onCleanup } from 'solid-js';
+import { onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
-import { findPointsName } from '../currency.ts';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { createShortage, type Shortage } from './create-shortage.ts';
 
 interface PurchaseTarget {
   readonly pageId: number;
   readonly offer: CatalogueOffer;
-  readonly successNotice?: string | undefined;
 }
 
 interface PurchaseOutcome {
-  readonly successNotice: string;
+  readonly successNotice?: string | undefined;
   readonly onBought?: () => void;
 }
 
@@ -20,34 +20,34 @@ interface PurchaseDetails {
   readonly request: string;
 }
 
-export interface OngoingPurchase extends Pick<Confirmation, 'stage' | 'notice' | 'cancel'> {
-  readonly shortCurrency: Accessor<string>;
-  readonly dismissShortage: () => void;
+export interface OngoingPurchase extends Pick<Confirmation, 'stage' | 'notice' | 'cancel'>, Shortage {
   readonly start: (quantity: number) => void;
   readonly confirm: (details: PurchaseDetails) => void;
 }
 
-export const SUCCESS_MESSAGE = 'Bought. You find it in your inventory.';
-const SILENCE_MESSAGE = 'The hotel did not sell this to you.';
-export const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal, string>> = {
-  unavailable: 'This offer is not available right now.',
-  rejected: 'The hotel refused this purchase.',
-  credits: 'You do not have enough credits.',
-  points: 'You do not have enough points.',
-  owned: 'You already own this.',
-  undelivered: 'The hotel could not deliver this.',
-  recipient: 'A gift only reaches a player who is online.',
-  blocked: 'This player does not accept gifts from you.',
-};
+const REFUSAL_TEXTS = {
+  unavailable: 'catalog.alert.purchaseerror.description',
+  rejected: 'catalog.alert.purchaseerror.description',
+  credits: 'catalog.alert.notenough.title',
+  points: 'catalog.alert.purchaseerror.description',
+  owned: 'catalog.alert.purchaseerror.badgeexists.description',
+  undelivered: 'catalog.alert.purchaseerror.description',
+  recipient: 'catalog.alert.purchaseerror.description.14',
+  blocked: 'catalog.alert.purchaseerror.description.13',
+} as const satisfies Record<PurchaseRefusal, string>;
+
+export const describePurchaseRefusal = (readText: TextReader, refusal: PurchaseRefusal): string =>
+  readText(REFUSAL_TEXTS[refusal]);
 
 export const createPurchaseConfirmation = (
   catalogue: Catalogue,
-  { onBought, successNotice }: PurchaseOutcome,
+  { onBought, successNotice = '' }: PurchaseOutcome = {},
 ): Confirmation => {
-  const confirmation = createConfirmation(SILENCE_MESSAGE);
+  const readText = useWindowTexts();
+  const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   onCleanup(
     catalogue.subscribe((change) => {
-      if (change.kind === 'purchaseRefused') confirmation.settle(REFUSAL_MESSAGES[change.reason]);
+      if (change.kind === 'purchaseRefused') confirmation.settle(describePurchaseRefusal(readText, change.reason));
       if (change.kind !== 'purchaseCompleted' || confirmation.stage() !== 'waiting') return;
       confirmation.settle(successNotice);
       onBought?.();
@@ -56,26 +56,23 @@ export const createPurchaseConfirmation = (
   return confirmation;
 };
 
-export const createPurchase = (
-  controls: CatalogueControls,
-  { offer, pageId, successNotice = SUCCESS_MESSAGE }: PurchaseTarget,
-): OngoingPurchase => {
+export const createPurchase = (controls: CatalogueControls, readTarget: () => PurchaseTarget): OngoingPurchase => {
   const { catalogue, purse } = controls;
-  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { successNotice });
-  const [shortCurrency, setShortCurrency] = createSignal('');
-  const start = (quantity: number): void => {
-    const price = priceOffer(offer, quantity);
-    const shortage = purse.findShortage(price);
-    if (shortage) setShortCurrency(shortage === 'credits' ? 'credits' : findPointsName(price.pointsType));
-    else ask();
-  };
+  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue);
+  const { canPay, dismissShortage, shortCurrency } = createShortage(purse);
   return {
     stage,
     notice,
     cancel,
     shortCurrency,
-    dismissShortage: () => setShortCurrency(''),
-    start,
-    confirm: ({ quantity, request }) => send(() => controls.buy({ pageId, offerId: offer.id, request, quantity })),
+    dismissShortage,
+    start: (quantity) => {
+      if (canPay(priceOffer(readTarget().offer, quantity))) ask();
+    },
+    confirm: ({ quantity, request }) =>
+      send(() => {
+        const { offer, pageId } = readTarget();
+        controls.buy({ pageId, offerId: offer.id, request, quantity });
+      }),
   };
 };
