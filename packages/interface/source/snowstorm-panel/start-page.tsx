@@ -1,4 +1,3 @@
-import { Portal } from '@solidjs/web';
 import { type SnowstormRefusal, UNLIMITED_MATCHES } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
@@ -68,11 +67,7 @@ export const StartPage = (props: StartPageProps) => {
         </span>
       </div>
       <Show when={facts().refusal}>
-        {(refusal) => (
-          <Portal>
-            <PlainAlert text={readText(REFUSAL_KEYS[refusal()])} onClose={snowstorm.forgetRefusal} />
-          </Portal>
-        )}
+        {(refusal) => <PlainAlert text={readText(REFUSAL_KEYS[refusal()])} onClose={snowstorm.forgetRefusal} />}
       </Show>
     </div>
   );
