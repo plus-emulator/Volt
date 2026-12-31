@@ -70,7 +70,10 @@ export const VariableNodes = (props: VariableNodesProps) => {
   const height = () => props.nodes.length * ROW_HEIGHT;
   return (
     <>
-      <div class={[styles['nodes'], scrollStyles['flat']]} style={{ 'block-size': `${Math.min(height(), LONGEST_LIST)}px` }}>
+      <div
+        class={[styles['nodes'], scrollStyles['flat']]}
+        style={{ 'block-size': `${Math.min(height(), LONGEST_LIST)}px` }}
+      >
         <VirtualGrid entries={props.nodes} cellHeight={ROW_HEIGHT}>
           {(node, position) => (
             <NodeRow

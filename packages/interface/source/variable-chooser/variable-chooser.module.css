@@ -35,7 +35,7 @@
     text-align: start;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
+    overflow: clip visible;
   }
 
   .list,

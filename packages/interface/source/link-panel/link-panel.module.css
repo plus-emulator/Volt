@@ -48,7 +48,7 @@
       font-size: 0.8125rem;
       text-overflow: ellipsis;
       white-space: nowrap;
-      overflow: hidden;
+      overflow: clip visible;
     }
 
     & > button {

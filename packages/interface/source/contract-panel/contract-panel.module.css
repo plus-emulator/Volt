@@ -71,7 +71,8 @@
     background: var(--color-field-hovered);
     text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    min-inline-size: 0;
+    overflow: clip visible;
     image-rendering: pixelated;
 
     &[data-empty] {
