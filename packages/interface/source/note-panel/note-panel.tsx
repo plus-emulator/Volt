@@ -28,7 +28,11 @@ export const NotePanel = (props: NotePanelProps) => {
   const isPlain = () => paper() === PLAIN_PAPER;
   return (
     <Panel title="Note" art={`note-${paper()}`} onClose={props.controls.contents.close}>
-      <div class={styles['note']} style={{ '--color-note': isPlain() ? `#${props.note.color}` : undefined }}>
+      <div
+        class={styles['note']}
+        data-paper={paper()}
+        style={{ '--color-note': isPlain() ? `#${props.note.color}` : undefined }}
+      >
         <Show when={props.canWrite}>
           <NoteTools note={{ ...props.note, text: text() }} hasColors={isPlain()} controls={props.controls} />
         </Show>

@@ -1,4 +1,12 @@
 @layer components {
+  header:has(+ .note) {
+    grid-template-rows: 100%;
+  }
+
+  header:has(+ .note:is([data-paper="dreams"], [data-paper="juninas"])) {
+    translate: -0.0625rem -0.0625rem;
+  }
+
   .note {
     display: grid;
     box-sizing: border-box;
