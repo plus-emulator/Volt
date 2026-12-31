@@ -24,7 +24,9 @@ export const ClearVariable = (props: ClearVariableProps) => {
     commands.requestHolders(props.variableId);
   };
   createEffect(holders, (shown) => {
-    if (shown) confirmation.settle(shown.values.size === 0 ? CLEARED : describeRefusal('failed'));
+    if (shown?.variableId === props.variableId) {
+      confirmation.settle(shown.values.size === 0 ? CLEARED : describeRefusal('failed'));
+    }
   });
   createEffect(refusal, (reason) => {
     if (reason) confirmation.settle(describeRefusal(reason));

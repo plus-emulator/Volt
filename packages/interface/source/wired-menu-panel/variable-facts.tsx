@@ -46,8 +46,8 @@ export const VariableFacts = (props: VariablePageProps) => {
         <h4 class={styles['heading']}>Names of values</h4>
         <FactList facts={listValueNames(props.variable)} />
       </Show>
-      <Show when={isOwner() && isKept(props.variable)}>
-        <ClearVariable controls={props.controls} variableId={props.variable.id} />
+      <Show when={isOwner() && isKept(props.variable) && props.variable.id} keyed>
+        {(variableId) => <ClearVariable controls={props.controls} variableId={variableId} />}
       </Show>
     </div>
   );
