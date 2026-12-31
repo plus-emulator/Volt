@@ -62,7 +62,9 @@ const group = describe(groupChoice);
 const badge = describe(text('wiredfurni.tooltip.badgecode', { longest: LONGEST_BADGE }));
 
 const effectNumber = describe(
-  section('wiredfurni.tooltip.effectid', [number(0, 'wiredfurni.tooltip.effectid', { least: 0, most: MOST_EFFECT })]),
+  section('wiredfurni.tooltip.effectid', [
+    number(0, 'wiredfurni.tooltip.effectid', { least: 0, most: MOST_EFFECT, width: 208 }),
+  ]),
 );
 
 const item = describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS));

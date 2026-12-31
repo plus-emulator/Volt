@@ -127,11 +127,17 @@ export const SCENE_ACTION_BOXES: WiredDescriptions = {
     messageBox({ longest: LONGEST_SPEECH }),
     checks('wiredfurni.params.cinematic.speech.lifetime', [
       check(4, 'wiredfurni.params.cinematic.speech.show_next', {
-        beside: [number(5, 'wiredfurni.params.cinematic.speech.show_next', { least: 0, most: LONGEST_EFFECT })],
+        beside: [
+          number(5, 'wiredfurni.params.cinematic.speech.show_next', { least: 0, most: LONGEST_EFFECT, width: 73 }),
+        ],
       }),
       check(1, 'wiredfurni.params.cinematic.speech.timeout', {
         beside: [
-          number(2, 'wiredfurni.params.cinematic.speech.timeout', { least: SHORTEST_EFFECT, most: LONGEST_EFFECT }),
+          number(2, 'wiredfurni.params.cinematic.speech.timeout', {
+            least: SHORTEST_EFFECT,
+            most: LONGEST_EFFECT,
+            width: 73,
+          }),
         ],
       }),
     ]),

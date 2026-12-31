@@ -13,7 +13,7 @@ export const randomAmount = (at: number): WiredField => {
     {
       value: 1,
       title: 'wiredfurni.params.remote_selection.filter.1',
-      beside: [number(at, 'wiredfurni.params.remote_selection.filter.1', { least: 0, most: MOST_STACKS })],
+      beside: [number(at, 'wiredfurni.params.remote_selection.filter.1', { least: 0, most: MOST_STACKS, width: 48 })],
     },
   ] as const;
   return section(TITLE, [

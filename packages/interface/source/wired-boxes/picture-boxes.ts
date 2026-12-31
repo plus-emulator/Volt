@@ -162,7 +162,11 @@ const picture = (kind: PictureKind, { extras, hasRange = false }: PictureParts):
       'wiredfurni.params.variablefx.stack_order',
       [
         note('wiredfurni.params.variablefx.stack_order.info'),
-        number(22, 'wiredfurni.params.variablefx.stack_order', { least: -LARGEST_INTEGER, most: LARGEST_INTEGER }),
+        number(22, 'wiredfurni.params.variablefx.stack_order', {
+          least: -LARGEST_INTEGER,
+          most: LARGEST_INTEGER,
+          width: 'full',
+        }),
       ],
       'folded',
     ),

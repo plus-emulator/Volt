@@ -21,7 +21,7 @@ const SORTINGS = titled([0, 1, 2, 3, 4, 5], (value) => `wiredfurni.params.variab
 
 const placeholder = variableName('wiredfurni.params.texts.placeholder_name', { longest: LONGEST_NAME, mark: '$' });
 
-const conditionCount = [number(2, 'wiredfurni.params.eval_mode', { least: 0, most: MOST_CONDITIONS })];
+const conditionCount = [number(2, 'wiredfurni.params.eval_mode', { least: 0, most: MOST_CONDITIONS, width: 43 })];
 
 const EVALUATIONS: readonly FieldOption[] = [
   ...titled([0, 1, 2, 3], (value) => `wiredfurni.params.eval_mode.${value}`),

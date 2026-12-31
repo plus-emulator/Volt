@@ -22,10 +22,15 @@
 
   .number {
     flex: none;
-    inline-size: 3rem;
+    inline-size: calc(var(--number-width) * 0.0625rem);
 
-    &[data-long] {
-      inline-size: 5.5rem;
+    @media (pointer: coarse) {
+      inline-size: calc(var(--number-width) * 0.1rem);
+    }
+
+    &[data-full] {
+      flex: 1;
+      inline-size: auto;
     }
 
     & input {

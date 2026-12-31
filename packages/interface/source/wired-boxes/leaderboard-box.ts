@@ -44,7 +44,8 @@ const comparison = linkedRadios('wiredfurni.params.variable_leaderboard.filter.o
   },
 ]);
 
-const place = (at: number, name: string, range: NumberRange): WiredField => number(at, ownWords(name), range);
+const place = (at: number, name: string, range: NumberRange): WiredField =>
+  number(at, ownWords(name), { ...range, width: 40 });
 
 const TILE = { least: 0, most: 1000 };
 

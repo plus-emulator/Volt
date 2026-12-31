@@ -8,6 +8,7 @@ import { Fields } from './section.tsx';
 interface OptionParts {
   readonly title: FieldText;
   readonly icon?: string;
+  readonly hasCaption?: boolean;
   readonly beside?: readonly WiredField[];
   readonly below?: readonly WiredField[];
 }
@@ -22,12 +23,13 @@ interface OptionLineProps {
   readonly group?: string | undefined;
   readonly title: string;
   readonly icon?: string | undefined;
+  readonly hasCaption?: boolean | undefined;
   readonly isChosen: boolean;
   readonly onChange: (isChosen: boolean) => void;
 }
 
 const OptionLine = (props: OptionLineProps) => (
-  <label class={styles['option']} title={props.icon && props.title}>
+  <label class={styles['option']} title={props.icon && !props.hasCaption ? props.title : undefined}>
     <input
       class={styles['mark']}
       type={props.type}
@@ -36,13 +38,14 @@ const OptionLine = (props: OptionLineProps) => (
       checked={props.isChosen}
       onChange={(event) => props.onChange(event.currentTarget.checked)}
     />
-    <Show when={props.icon} fallback={<span class={styles['title']}>{props.title}</span>}>
-      {(icon) => <ArtIcon name={icon()} title={props.title} />}
+    <Show when={props.icon}>{(icon) => <ArtIcon name={icon()} title={props.title} />}</Show>
+    <Show when={!props.icon || props.hasCaption}>
+      <span class={styles['title']}>{props.title}</span>
     </Show>
   </label>
 );
 
-interface OptionRowProps extends Omit<OptionLineProps, 'icon' | 'title'> {
+interface OptionRowProps extends Omit<OptionLineProps, 'icon' | 'title' | 'hasCaption'> {
   readonly form: WiredForm;
   readonly option: OptionParts;
 }
@@ -50,7 +53,12 @@ interface OptionRowProps extends Omit<OptionLineProps, 'icon' | 'title'> {
 export const OptionRow = (props: OptionRowProps) => (
   <>
     <div class={styles['line']}>
-      <OptionLine {...props} title={props.form.text(props.option.title)} icon={props.option.icon} />
+      <OptionLine
+        {...props}
+        title={props.form.text(props.option.title)}
+        icon={props.option.icon}
+        hasCaption={props.option.hasCaption}
+      />
       <Show when={props.option.beside}>
         <fieldset class={styles['beside']} disabled={!props.isChosen}>
           <Fields form={props.form} fields={props.option.beside} />

@@ -11,6 +11,7 @@ export interface NumberRange {
   readonly least: number;
   readonly most: number;
   readonly scale?: number;
+  readonly width?: number | 'full';
 }
 
 interface SliderLook extends NumberRange {
@@ -25,7 +26,8 @@ interface BoundNumber {
 }
 
 const DECIMALS = 2;
-const LONGEST_SHORT_NUMBER = 99_999;
+const USUAL_WIDTH = 53;
+const SLIDER_NUMBER_WIDTH = 48;
 
 const scaleNumber = (value: number, scale: number): number => Number((value * scale).toFixed(DECIMALS));
 
@@ -39,7 +41,11 @@ interface ScaledInputProps {
 const ScaledInput = (props: ScaledInputProps) => {
   const scale = () => props.range.scale ?? 1;
   return (
-    <span class={styles['number']} data-long={props.range.most * scale() > LONGEST_SHORT_NUMBER ? '' : undefined}>
+    <span
+      class={styles['number']}
+      data-full={props.range.width === 'full' ? '' : undefined}
+      style={{ '--number-width': props.range.width ?? USUAL_WIDTH }}
+    >
       <NumberInput
         label={props.label}
         least={props.range.least * scale()}
@@ -65,7 +71,12 @@ export const SliderSection = (props: SliderSectionProps) => (
     aside={props.aside}
     beside={
       <Show when={props.hasInput !== false}>
-        <ScaledInput label={props.label} range={props.range} value={props.value} onChange={props.onChange} />
+        <ScaledInput
+          label={props.label}
+          range={{ width: SLIDER_NUMBER_WIDTH, ...props.range }}
+          value={props.value}
+          onChange={props.onChange}
+        />
       </Show>
     }
   >
@@ -119,7 +130,7 @@ export const number =
   );
 
 export const longNumber = (highAt: number, lowAt: number, title: FieldText): WiredField => {
-  const range = { least: -Number.MAX_SAFE_INTEGER, most: Number.MAX_SAFE_INTEGER };
+  const range = { least: -Number.MAX_SAFE_INTEGER, most: Number.MAX_SAFE_INTEGER, width: 'full' } as const;
   const input: WiredField = (props) => (
     <ScaledInput
       label={props.form.text(title)}

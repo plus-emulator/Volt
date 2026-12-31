@@ -33,8 +33,8 @@ const MOVES: readonly FieldOption[] = [
 
 const TURNS: readonly FieldOption[] = [
   { value: 0, title: 'wiredfurni.params.rotatefurni.0' },
-  { value: 1, title: 'wiredfurni.params.rotatefurni.1', icon: 'turn-cw' },
-  { value: 2, title: 'wiredfurni.params.rotatefurni.2', icon: 'turn-ccw' },
+  { value: 1, title: 'wiredfurni.params.rotatefurni.1', icon: 'turn-cw', hasCaption: true },
+  { value: 2, title: 'wiredfurni.params.rotatefurni.2', icon: 'turn-ccw', hasCaption: true },
   { value: 3, title: 'wiredfurni.params.rotatefurni.3' },
 ];
 

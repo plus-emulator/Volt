@@ -12,7 +12,7 @@ import { describe, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_TEXTS = 1000;
 const HIGHEST_LEVEL = 10_000;
-const POINTS = { least: 1, most: 100_000 };
+const POINTS = { least: 1, most: 100_000, width: 43 };
 
 const tagged = (parts: readonly FieldOption[], names: readonly string[]): readonly FieldOption[] =>
   parts.map((part, position) => ({ ...part, beside: [nameTag(names[position] ?? '')] }));
@@ -53,7 +53,7 @@ const LONG_TIME_PARTS = tagged(
 );
 
 const maxLevel = (at: number) =>
-  namedNumber(at, 'wiredfurni.params.levelup.max_level', { least: 2, most: HIGHEST_LEVEL });
+  namedNumber(at, 'wiredfurni.params.levelup.max_level', { least: 2, most: HIGHEST_LEVEL, width: 28 });
 
 const progression = section(
   'wiredfurni.params.levelup.mode',
