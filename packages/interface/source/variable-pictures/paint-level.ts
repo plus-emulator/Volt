@@ -1,7 +1,7 @@
 import type { ShownPicture } from '@volt/world';
 import { drawBlended, drawStrip, type Layer } from './layers.ts';
 import { findBarDesign, listBarArt, paintBar, placeStripes } from './paint-bar.ts';
-import { findPictureColor, isMetallic, type ShownAmount } from './picture-color.ts';
+import { isMetallic, type ShownAmount } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 import { paintPoints } from './paint-points.ts';
 import { MINI } from './smooth-bars.ts';
@@ -80,7 +80,7 @@ const paintBadge = (context: CanvasRenderingContext2D, toPaint: PictureToPaint):
   const frame = find('frame');
   if (!hasPoints(shown.picture.shape)) drawStrip(context, find('background'), strip);
   drawStrip(context, frame, strip);
-  drawStrip(context, frame && shelf.tint('frame', frame, findPictureColor(shown, amount)), strip);
+  drawStrip(context, frame && shelf.tint('frame', frame, amount.color), strip);
   paintDigits(context, art.get(NUMBERS), String(amount.level));
   drawBlended(context, 'multiply', () => drawStrip(context, find('darkening'), strip));
   drawBlended(context, 'lighter', () => drawStrip(context, find('lighting'), strip));

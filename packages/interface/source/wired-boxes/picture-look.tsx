@@ -1,3 +1,4 @@
+import type { VariablePicture } from '@volt/world';
 import { createMemo, createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PictureCanvas } from '../variable-pictures/picture-canvas.tsx';
@@ -6,7 +7,7 @@ import { Fields, Section } from '../wired-fields/section.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './picture-look.module.css';
 import type { PictureKind } from './picture-styles.ts';
-import { chooseValue, FIRST_VALUE, previewPicture } from './preview-picture.ts';
+import { chooseValue, FIRST_VALUE, previewPicture, readPreviewed } from './preview-picture.ts';
 
 interface PictureLookParts {
   readonly kind: PictureKind;
@@ -24,7 +25,15 @@ const findZoom = ({ height, width }: PaintedSize): number =>
 const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }) => {
   const [value, setValue] = createSignal(FIRST_VALUE);
   const [zoom, setZoom] = createSignal(1);
-  const shown = createMemo(() => previewPicture(props.form, props.kind, value()));
+  const previewed = createMemo(() => readPreviewed(props.form, props.kind));
+  const shown = createMemo(() => previewPicture(previewed(), value()));
+  let zoomedPicture: VariablePicture | undefined;
+  const fitZoom = (size: PaintedSize): void => {
+    const { picture } = previewed();
+    if (zoomedPicture === picture) return;
+    zoomedPicture = picture;
+    setZoom(findZoom(size));
+  };
   const randomize = () => props.form.text('wiredfurni.params.variablefx.preview.randomize');
   return (
     <div class={styles['preview']}>
@@ -33,8 +42,9 @@ const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }
       <div class={styles['picture']} style={{ zoom: zoom() }}>
         <PictureCanvas
           shown={shown()}
+          isSeen={true}
           locateArt={(name) => `${props.form.controls.pictureArtUrl}/${name}.png`}
-          onPaint={(size) => setZoom(findZoom(size))}
+          onPaint={fitZoom}
         />
       </div>
       <button
@@ -42,7 +52,7 @@ const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }
         type="button"
         title={randomize()}
         aria-label={randomize()}
-        onClick={() => setValue(chooseValue)}
+        onClick={() => setValue((previous) => chooseValue(previewed(), previous))}
       >
         <ArtIcon name="randomize" title="" />
       </button>

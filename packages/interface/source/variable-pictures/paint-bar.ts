@@ -2,7 +2,7 @@ import type { VariablePicture } from '@volt/world';
 import type { BarDesign, BarPaint } from './bar-design.ts';
 import { drawStrip, type Layer } from './layers.ts';
 import { ARROWS, BLOCKS, THERMOMETER } from './piece-bars.ts';
-import { findPictureColor, isMetallic } from './picture-color.ts';
+import { isMetallic } from './picture-color.ts';
 import type { FillArea, PictureToPaint } from './picture-content.ts';
 import { BOSS, CLASSIC, HEALTH, MINI, STRIPES } from './smooth-bars.ts';
 
@@ -60,14 +60,13 @@ const paintFilled = (bar: BarPaint, design: BarDesign, filledWidth: number): Lay
 
 export const paintBar = (design: BarDesign, { amount, art, shelf, shown }: PictureToPaint): Layer => {
   const { picture } = shown;
-  const color = findPictureColor(shown, amount);
   const { backgroundEnd, inset, paintMarks } = design;
   const find = (layer: string) => art.get(`${design.art}_${layer}`);
   const background = find('background');
   const width = measureBar(design, picture);
   const height = background?.height ?? 0;
   const inner = { width: width - 2 * inset, height: height - 2 * inset };
-  const bar = { ...inner, color, find, isMetallic: isMetallic(picture), shelf };
+  const bar = { ...inner, color: amount.color, find, isMetallic: isMetallic(picture), shelf };
   const filledWidth = measureFill(design, picture, amount.filled);
   return shelf.repaint('bar', { width, height }, (context) => {
     drawStrip(context, background, { x: 0, y: 0, width, start: backgroundEnd, end: backgroundEnd });

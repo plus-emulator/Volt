@@ -1,5 +1,7 @@
 import type { ShownPicture, VariablePicture } from '@volt/world';
 
+export type Rgb = readonly [red: number, green: number, blue: number];
+
 const PLAIN_COLORS = [
   '#36b24a',
   '#8ddc35',
@@ -28,17 +30,38 @@ const COLORS: ReadonlyMap<number, string> = new Map([
   ...METAL_COLORS.map((color, position): [number, string] => [position + 100, color]),
 ]);
 const NO_COLOR = '#ffffff';
+const WHITE: Rgb = [255, 255, 255];
 export const TEAM_COLOR = 1002;
 const NO_TEAM = '#d8d8d8';
 const RED_TO_GREEN = 1000;
 const LEVEL_COLOR = 1001;
-const RED_TO_GREEN_COLORS = ['#ef2318', '#fc9910', '#0dcd1e'];
+const RED_TO_GREEN_STOPS: readonly Rgb[] = [
+  [239, 35, 24],
+  [252, 153, 16],
+  [13, 205, 30],
+];
 const FIRST_LEVEL_HUE = 115;
 const LEVEL_HUES = 245;
 
-export interface ShownAmount {
+export interface PartOfLevel {
   readonly level: number;
   readonly filled: number;
+}
+
+export interface ShownPoints {
+  readonly current: number;
+  readonly highest: string;
+}
+
+interface ShownHearts {
+  readonly strengths: readonly number[];
+  readonly most: number;
+}
+
+export interface ShownAmount extends PartOfLevel {
+  readonly color: string;
+  readonly points?: ShownPoints;
+  readonly hearts?: ShownHearts;
 }
 
 export const isMetallic = ({ color, options }: VariablePicture): boolean => {
@@ -53,12 +76,18 @@ const findLevelColor = ({ options }: ShownPicture, level: number): string => {
   return `hsl(${FIRST_LEVEL_HUE + LEVEL_HUES * part} 74% 46%)`;
 };
 
-const findRedToGreen = (filled: number): string | undefined =>
-  RED_TO_GREEN_COLORS[Math.min(2, Math.floor(filled * RED_TO_GREEN_COLORS.length))];
+export const hasRedToGreen = ({ picture }: ShownPicture): boolean => picture.color === RED_TO_GREEN;
 
-export const findPictureColor = (shown: ShownPicture, { filled, level }: ShownAmount): string => {
+export const findStop = (filled: number): number =>
+  Math.min(RED_TO_GREEN_STOPS.length - 1, Math.floor(filled * RED_TO_GREEN_STOPS.length));
+
+export const readStop = (stop: number): Rgb => RED_TO_GREEN_STOPS[stop] ?? WHITE;
+
+export const writeColor = (color: Rgb): string => `rgb(${color.join(' ')})`;
+
+export const findPictureColor = (shown: ShownPicture, { filled, level }: PartOfLevel): string => {
   const { color, options } = shown.picture;
-  if (color === RED_TO_GREEN) return findRedToGreen(filled) ?? NO_COLOR;
+  if (color === RED_TO_GREEN) return writeColor(readStop(findStop(filled)));
   if (color === LEVEL_COLOR) return findLevelColor(shown, level);
   if (color === TEAM_COLOR) return shown.options.get('delegated_color') ?? NO_TEAM;
   return options.get('color') ?? COLORS.get(color) ?? NO_COLOR;

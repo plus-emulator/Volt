@@ -2,7 +2,7 @@ import type { ShownPicture } from '@volt/world';
 import { LARGE } from './bar-design.ts';
 import type { LayerShelf } from './layer-shelf.ts';
 import { drawBlended, type Layer } from './layers.ts';
-import { findPictureColor, isMetallic } from './picture-color.ts';
+import { isMetallic } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 import { readRange } from './picture-range.ts';
 
@@ -41,8 +41,10 @@ const shadeHeart = (context: CanvasRenderingContext2D, { art, shown }: PictureTo
 };
 
 const paintSmallHeart = (background: Layer, toPaint: PictureToPaint): Layer => {
-  const { amount, shelf, shown } = toPaint;
-  const color = findPictureColor(shown, amount);
+  const {
+    amount: { color },
+    shelf,
+  } = toPaint;
   return shelf.keep('small heart', color, {
     size: background,
     paint: (context) => {
@@ -57,18 +59,18 @@ export const paintHearts = (toPaint: PictureToPaint): PaintedContent => {
   const background = art.get('stacked_health_points_background');
   if (!background) return { layer: shelf.repaint('hearts', NOTHING, () => undefined) };
   const heart = paintSmallHeart(background, toPaint);
-  const count = Math.ceil(amount.level);
+  const { most = 0, strengths = [] } = amount.hearts ?? {};
   const inRow = countInRow(shown);
-  const columns = Math.max(1, Math.min(inRow, count));
-  const rows = Math.max(1, Math.ceil(count / inRow));
+  const columns = Math.max(1, Math.min(inRow, strengths.length));
+  const rows = Math.max(1, Math.ceil(most / inRow));
   const size = {
     width: columns * (heart.width + COLUMN_GAP) - COLUMN_GAP,
     height: rows * (heart.height + ROW_GAP) - ROW_GAP,
   };
   const layer = shelf.repaint('hearts', size, (context) => {
-    for (let position = 0; position < count; position += 1) {
+    for (const [position, strength] of strengths.entries()) {
       const row = rows - 1 - Math.floor(position / inRow);
-      context.globalAlpha = Math.min(1, amount.level - position);
+      context.globalAlpha = strength;
       context.drawImage(heart, (position % inRow) * (heart.width + COLUMN_GAP), row * (heart.height + ROW_GAP));
     }
   });
@@ -93,7 +95,7 @@ const paintEdge = (mask: Layer, shelf: LayerShelf): Layer =>
   });
 
 export const paintHeart = (toPaint: PictureToPaint): PaintedContent => {
-  const { amount, art, shelf, shown } = toPaint;
+  const { amount, art, shelf } = toPaint;
   const background = art.get('masked_heart_fill_background');
   const bar = art.get('masked_heart_fill_bar');
   const mask = art.get('masked_heart_fill_mask');
@@ -101,7 +103,7 @@ export const paintHeart = (toPaint: PictureToPaint): PaintedContent => {
   const filledWidth = Math.trunc((background.width - 2 * HEART_INSET) * amount.filled);
   const end = HEART_INSET + filledWidth;
   const fill = shelf.repaint('fill', { width: end, height: background.height }, (context) => {
-    context.drawImage(shelf.tint('bar', bar, findPictureColor(shown, amount)), 0, 0);
+    context.drawImage(shelf.tint('bar', bar, amount.color), 0, 0);
     const height = background.height - 2 * HEART_INSET;
     drawBlended(context, 'multiply', () =>
       context.drawImage(paintEdge(mask, shelf), end - 1, HEART_INSET, 1, height, end - 1, HEART_INSET, 1, height),

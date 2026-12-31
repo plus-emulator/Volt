@@ -1,7 +1,6 @@
-import type { ShownPicture } from '@volt/world';
 import type { Layer } from './layers.ts';
 import type { PictureToPaint } from './picture-content.ts';
-import { readRange } from './picture-range.ts';
+import type { ShownPoints } from './picture-color.ts';
 
 type Glyph = readonly [start: number, width: number];
 
@@ -30,9 +29,8 @@ const listGlyphs = (text: string): readonly Glyph[] =>
 const measureGlyphs = (glyphs: readonly Glyph[]): number =>
   glyphs.reduce((sum, [, width]) => sum + width - GLYPH_OVERLAP, GLYPH_OVERLAP);
 
-const listTexts = (shown: ShownPicture): readonly string[] => {
-  const [, highest] = readRange(shown);
-  const value = String(shown.value < highest ? shown.value : highest);
+const listTexts = ({ current, highest }: ShownPoints): readonly string[] => {
+  const value = String(current);
   const shortened = value
     .split('')
     .map((digit, position) => `${value.slice(0, position)}${digit}…`)
@@ -42,14 +40,14 @@ const listTexts = (shown: ShownPicture): readonly string[] => {
 
 export const paintPoints = (
   numbers: Layer | undefined,
-  { shelf, shown }: PictureToPaint,
+  { amount: { points }, shelf }: PictureToPaint,
   widest: number,
 ): Layer | undefined => {
-  const glyphs = listTexts(shown)
-    .map(listGlyphs)
-    .find((offered) => measureGlyphs(offered) <= widest);
-  if (!(numbers && glyphs)) return undefined;
-  return shelf.keep('points', String(widest), {
+  if (!(numbers && points)) return undefined;
+  const text = listTexts(points).find((offered) => measureGlyphs(listGlyphs(offered)) <= widest);
+  if (text === undefined) return undefined;
+  const glyphs = listGlyphs(text);
+  return shelf.keep('points', text, {
     size: { width: measureGlyphs(glyphs), height: numbers.height },
     paint: (context) => {
       let x = 0;

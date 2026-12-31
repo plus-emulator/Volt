@@ -1,6 +1,6 @@
 import type { ShownPicture } from '@volt/world';
 import { type Blending, drawBlended, type Layer } from './layers.ts';
-import { findPictureColor, TEAM_COLOR } from './picture-color.ts';
+import { TEAM_COLOR } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
 
 interface NumberDesign {
@@ -46,14 +46,14 @@ export const listNumberArt = (shown: ShownPicture): readonly string[] =>
   ['numbers', ...findDesign(shown).layers.map(([name]) => name)].map((name) => `number_${nameDesign(shown)}_${name}`);
 
 const findFreezeRow = ({ amount, shown }: PictureToPaint): number => {
-  const row = FREEZE_COLORS.indexOf(findPictureColor(shown, amount).toLowerCase());
+  const row = FREEZE_COLORS.indexOf(amount.color.toLowerCase());
   if (row >= 0) return row * FREEZE_ROW_HEIGHT;
   return (shown.picture.color === TEAM_COLOR ? FREEZE_WHITE : FREEZE_GREEN) * FREEZE_ROW_HEIGHT;
 };
 
 const paintSheet = (numbers: Layer, { amount, art, shelf, shown }: PictureToPaint): Layer =>
   shelf.repaint('sheet', numbers, (context) => {
-    context.drawImage(shelf.tint('numbers', numbers, findPictureColor(shown, amount)), 0, 0);
+    context.drawImage(shelf.tint('numbers', numbers, amount.color), 0, 0);
     for (const [name, blending] of findDesign(shown).layers) {
       const layer = art.get(`number_${nameDesign(shown)}_${name}`);
       if (layer) drawBlended(context, blending, () => context.drawImage(layer, 0, 0));

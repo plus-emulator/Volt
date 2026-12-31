@@ -1,17 +1,18 @@
 import type { ShownPicture } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, untrack } from 'solid-js';
-import { approachTarget, type MovingAmount, moveAmount } from './ease-amount.ts';
 import { LayerShelf } from './layer-shelf.ts';
 import type { PictureArt } from './layers.ts';
 import { loadArt } from './load-art.ts';
 import { type PaintedSize, paintPicture, type PictureCanvases } from './paint-picture.ts';
 import type { FillArea } from './picture-content.ts';
 import { findPictureKind, hasWholeArt, listPictureArt } from './picture-kinds.ts';
+import type { PictureMotion } from './picture-motion.ts';
 import { readFilledPart } from './picture-range.ts';
 import styles from './variable-pictures.module.css';
 
 interface PictureCanvasProps {
   readonly shown: ShownPicture;
+  readonly isSeen: boolean;
   readonly locateArt: (name: string) => string;
   readonly onPaint?: (size: PaintedSize) => void;
 }
@@ -39,31 +40,39 @@ const followArt = (props: PictureCanvasProps) => {
   return art;
 };
 
+const followMotion = () => {
+  let motion: PictureMotion | undefined;
+  let last: ShownPicture | undefined;
+  return (drawn: ShownPicture, now: number, isSeen: boolean): PictureMotion => {
+    if (!motion || last?.picture !== drawn.picture || (last !== drawn && (drawn.isFirst || !isSeen))) {
+      motion = findPictureKind(drawn.picture.shape).startMotion(drawn, now);
+    } else if (last !== drawn) motion.moveTo(drawn, now);
+    last = drawn;
+    return motion;
+  };
+};
+
 const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) => {
   const [stripedArea, setStripedArea] = createSignal<FillArea>();
   const art = followArt(props);
   const shown = createMemo(() => props.shown, { equals: hasSameLook });
-  let moving: MovingAmount | undefined;
+  const follow = followMotion();
   createEffect(
-    () => ({ loaded: art(), drawn: shown() }),
-    ({ drawn, loaded }) => {
+    () => ({ loaded: art(), drawn: shown(), isSeen: props.isSeen }),
+    ({ drawn, isSeen, loaded }) => {
+      const startedAt = performance.now();
+      const motion = follow(drawn, startedAt, isSeen);
       if (!(loaded && hasWholeArt(drawn, loaded))) return undefined;
-      const { motion, readTarget } = findPictureKind(drawn.picture.shape);
-      const target = readTarget(drawn);
-      let state = drawn.isFirst || !moving ? { value: target, speed: 0 } : approachTarget(moving, target, motion);
       const shelf = new LayerShelf();
-      let drawnAt = performance.now();
       let frame = 0;
-      const draw = (now: number): void => {
-        state = moveAmount(state, { milliseconds: Math.max(0, now - drawnAt), target }, motion);
-        moving = state;
-        drawnAt = now;
-        setStripedArea(paintPicture(canvases, { art: loaded, shelf, shown: drawn, value: state.value }));
+      const draw = (frameTime: number): void => {
+        const now = Math.max(startedAt, frameTime);
+        setStripedArea(paintPicture(canvases, { art: loaded, shelf, shown: drawn, amount: motion.update(now) }));
         props.onPaint?.(canvases.picture);
-        if (state.value === target) shelf.clear();
-        else frame = requestAnimationFrame(draw);
+        if (isSeen && motion.isMoving(now)) frame = requestAnimationFrame(draw);
+        else shelf.clear();
       };
-      draw(drawnAt);
+      draw(startedAt);
       return () => cancelAnimationFrame(frame);
     },
   );
