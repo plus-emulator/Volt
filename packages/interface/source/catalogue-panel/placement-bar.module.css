@@ -30,7 +30,7 @@
     justify-content: space-between;
     padding-inline: 1.875rem 1.8125rem;
 
-    & button {
+    & > [data-look] > button {
       inline-size: 8.125rem;
       min-block-size: max(1.875rem, var(--size-control));
       color: var(--color-text-on-backdrop);
