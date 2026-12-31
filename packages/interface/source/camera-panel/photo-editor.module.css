@@ -93,13 +93,17 @@
     &:is([data-active], [data-chosen])::after {
       position: absolute;
       inset: 0;
-      background: var(--icon-effect-active);
+      background: var(--effect-chosen, none), var(--effect-active, none);
       pointer-events: none;
       content: "";
     }
 
-    &[data-chosen]::after {
-      background: var(--icon-effect-chosen), var(--icon-effect-active);
+    &[data-active] {
+      --effect-active: var(--icon-effect-active);
+    }
+
+    &[data-chosen] {
+      --effect-chosen: var(--icon-effect-chosen);
     }
   }
 

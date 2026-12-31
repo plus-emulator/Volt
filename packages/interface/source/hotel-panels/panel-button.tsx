@@ -19,6 +19,7 @@ export const PanelButton = (props: PanelButtonProps) => {
     <ToolbarButton
       icon={<ArtIcon name={props.name} title="" />}
       iconAt={props.iconAt}
+      panel={props.name}
       title={readText(props.titleKey)}
       isPressed={props.toggles.openPanels.has(props.name)}
       onApproach={() => props.toggles.onApproach(props.name)}

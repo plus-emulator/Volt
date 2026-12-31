@@ -1,5 +1,5 @@
 import type { CameraPhoto } from '@volt/world';
-import { Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -26,9 +26,14 @@ export const AimWindow = (props: AimWindowProps) => {
   let frame: HTMLElement | undefined;
   const isBusy = followSource(camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
   const choice = createShotChoice(camera, commands.discardShot);
+  const [flashCount, setFlashCount] = createSignal(0);
   const pressShutter = (): void => {
-    if (choice.viewed()) choice.stopViewing();
-    else if (frame) viewfinder.takeShot(frame, choice.position());
+    if (choice.viewed()) {
+      choice.stopViewing();
+    } else if (frame) {
+      viewfinder.takeShot(frame, choice.position());
+      setFlashCount((count) => count + 1);
+    }
   };
   const holdFrame = (element: HTMLElement): void => {
     frame = element;
@@ -43,14 +48,14 @@ export const AimWindow = (props: AimWindowProps) => {
       onClose={props.onClose}
     >
       <div class={styles['aim']} style={{ '--pixel-size': viewfinder.pixelSize() }}>
-        <Show when={choice.shots().some(Boolean)}>
+        <Show when={choice.hasRoll()}>
           <ShotRoll choice={choice} />
         </Show>
         <div class={styles['body']} data-aiming={choice.viewed() ? undefined : ''}>
           <AimView
             controls={props.controls}
             shot={choice.viewed()}
-            isBusy={isBusy()}
+            flashCount={flashCount()}
             onFrame={holdFrame}
             onEdit={props.onEdit}
           />

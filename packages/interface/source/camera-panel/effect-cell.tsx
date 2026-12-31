@@ -50,7 +50,7 @@ export const EffectCell = (props: EffectCellProps) => {
   return (
     <li
       class={styles['effect']}
-      data-active={props.isActive ? '' : undefined}
+      data-active={props.isActive && props.effect.kind !== 'frame' ? '' : undefined}
       data-chosen={props.isChosen ? '' : undefined}
       data-locked={isLocked() ? '' : undefined}
     >

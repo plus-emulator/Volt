@@ -21,6 +21,7 @@ const sortLayers = (layers: readonly PhotoLayer[]): readonly PhotoLayer[] =>
   layers.toSorted((one, other) => one.effect.position - other.effect.position);
 
 export const createPhotoEdit = (): PhotoEdit => {
+  const strengths = new Map<string, number>();
   const [layers, setLayers] = createSignal<readonly PhotoLayer[]>([]);
   const [chosenName, setChosenName] = createSignal('');
   const [isZoomed, setIsZoomed] = createSignal(false);
@@ -29,6 +30,8 @@ export const createPhotoEdit = (): PhotoEdit => {
   const isUsed = ({ effect }: PhotoLayer) => layers().some((layer) => layer.effect.name === effect.name);
   const findKept = ({ effect }: PhotoLayer) =>
     isFrame(effect) ? layers().filter((layer) => !isFrame(layer.effect)) : layers();
+  const findStrength = ({ effect }: PhotoLayer) =>
+    isFrame(effect) ? 1 : (strengths.get(effect.name) ?? FIRST_STRENGTH);
   const choose = (layer: PhotoLayer): void => {
     if (!isUsed(layer)) {
       const kept = findKept(layer);
@@ -36,7 +39,7 @@ export const createPhotoEdit = (): PhotoEdit => {
         setIsCrowded(true);
         return;
       }
-      setLayers(sortLayers([...kept, { ...layer, strength: isFrame(layer.effect) ? 1 : FIRST_STRENGTH }]));
+      setLayers(sortLayers([...kept, { ...layer, strength: findStrength(layer) }]));
     }
     setChosenName(layer.effect.name);
   };
@@ -49,6 +52,7 @@ export const createPhotoEdit = (): PhotoEdit => {
     choose,
     stopChoosing: () => void setChosenName(''),
     changeStrength: (strength) => {
+      strengths.set(chosenName(), strength);
       setLayers((current) =>
         current.map((layer) => (layer.effect.name === chosenName() ? { ...layer, strength } : layer)),
       );

@@ -13,7 +13,7 @@ interface ViewedShotProps {
 interface AimViewProps {
   readonly controls: CameraControls;
   readonly shot: CameraPhoto | undefined;
-  readonly isBusy: boolean;
+  readonly flashCount: number;
   readonly onFrame: (frame: HTMLElement) => void;
   readonly onEdit: (shot: CameraPhoto) => void;
 }
@@ -45,8 +45,8 @@ export const AimView = (props: AimViewProps) => {
       }}
       class={styles['view']}
     >
-      <Show when={props.isBusy}>
-        <span class={styles['flash']} />
+      <Show when={props.flashCount} keyed>
+        {(_flash) => <span class={styles['flash']} />}
       </Show>
       <Show when={props.shot}>{(shot) => <ViewedShot shot={shot()} onEdit={props.onEdit} />}</Show>
     </div>

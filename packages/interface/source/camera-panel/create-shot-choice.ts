@@ -1,17 +1,18 @@
 import type { Camera, ShotRoll } from '@volt/world';
-import { createSignal, onCleanup } from 'solid-js';
+import { createMemo, createSignal, onCleanup } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 
 export type AimNotice = 'full' | 'refused';
 
 const findFreePosition = (shots: ShotRoll): number => shots.indexOf(undefined);
 
+let hasWarned = false;
+
 export const createShotChoice = (camera: Camera, discardShot: (shotId: string) => void) => {
   const shots = followSource(camera, (source) => source.shots);
   const [position, setPosition] = createSignal(Math.max(0, findFreePosition(camera.shots)));
   const [isViewing, setIsViewing] = createSignal(false);
   const [notice, setNotice] = createSignal<AimNotice>();
-  let hasWarned = false;
   const moveOn = (): void => {
     const free = findFreePosition(camera.shots);
     if (free >= 0) setPosition(free);
@@ -20,6 +21,7 @@ export const createShotChoice = (camera: Camera, discardShot: (shotId: string) =
       setNotice('full');
     }
   };
+  const hasRoll = createMemo<boolean>((had) => had || shots().some(Boolean));
   const viewed = () => (isViewing() ? shots()[position()] : undefined);
   onCleanup(
     camera.subscribe(({ kind }) => {
@@ -29,6 +31,7 @@ export const createShotChoice = (camera: Camera, discardShot: (shotId: string) =
   );
   return {
     shots,
+    hasRoll,
     position,
     notice,
     viewed,

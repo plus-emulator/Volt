@@ -21,17 +21,6 @@ export const isFrame = ({ kind }: PhotoEffect): boolean => kind === 'frame';
 const weaken = (matrix: readonly number[], strength: number): readonly number[] =>
   UNCHANGED.map((still, position) => still + ((matrix[position] ?? still) - still) * strength);
 
-const combine = (first: readonly number[], second: readonly number[]): readonly number[] =>
-  second.map((_weight, position) => {
-    const column = position % COLUMNS;
-    const row = position - column;
-    const shift = column === CHANNELS ? (second[position] ?? 0) : 0;
-    return [0, 1, 2, 3].reduce(
-      (sum, channel) => sum + (second[row + channel] ?? 0) * (first[channel * COLUMNS + column] ?? 0),
-      shift,
-    );
-  });
-
 const addShifts = (matrix: readonly number[]): Float32Array =>
   Float32Array.from({ length: CHANNELS * CHANNELS }, (_weight, position) => {
     const column = position % CHANNELS;
@@ -70,6 +59,7 @@ const drawPhoto = (context: CanvasRenderingContext2D, { isZoomed, photo }: Photo
   const shownShare = isZoomed ? 0.5 : 1;
   const [shownWidth, shownHeight] = [photo.naturalWidth * shownShare, photo.naturalHeight * shownShare];
   const [left, top] = [(photo.naturalWidth - shownWidth) / 2, (photo.naturalHeight - shownHeight) / 2];
+  context.imageSmoothingEnabled = !isZoomed;
   context.drawImage(photo, left, top, shownWidth, shownHeight, 0, 0, width, height);
 };
 
@@ -77,23 +67,16 @@ export const developPhoto = (canvas: HTMLCanvasElement, look: PhotoLook): void =
   const context = canvas.getContext('2d', { willReadFrequently: true });
   if (!context) return;
   drawPhoto(context, look);
-  let matrix: readonly number[] | undefined;
-  const applyColors = (): void => {
-    if (matrix) recolor(context, matrix);
-    matrix = undefined;
-  };
+  context.imageSmoothingEnabled = true;
   for (const layer of look.layers) {
     if ('picture' in layer) {
-      applyColors();
       context.save();
       context.globalAlpha = layer.strength;
       context.globalCompositeOperation = layer.effect.blend;
       context.drawImage(layer.picture, 0, 0, canvas.width, canvas.height);
       context.restore();
     } else {
-      const colors = weaken(layer.effect.matrix, layer.strength);
-      matrix = matrix ? combine(matrix, colors) : colors;
+      recolor(context, weaken(layer.effect.matrix, layer.strength));
     }
   }
-  applyColors();
 };
