@@ -5,7 +5,6 @@ export const WIRED_RULE_TEXT_KEYS = [
   'wiredfurni.params.allowafter2',
   'wiredfurni.params.allowbefore2',
   'wiredfurni.params.anyavatar',
-  'wiredfurni.params.badgecode',
   'wiredfurni.params.certainavatar',
   'wiredfurni.params.chat.hide',
   'wiredfurni.params.chat.onlyowner',
@@ -16,7 +15,6 @@ export const WIRED_RULE_TEXT_KEYS = [
   'wiredfurni.params.click_user.do_not_rotate',
   'wiredfurni.params.click_user.settings',
   'wiredfurni.params.direction_selection',
-  'wiredfurni.params.effectid',
   'wiredfurni.params.enddate',
   'wiredfurni.params.enter_names',
   'wiredfurni.params.enteravatarname',
@@ -139,4 +137,5 @@ export const WIRED_RULE_TEXT_KEYS = [
   'wiredfurni.tooltip.badgecode',
   'wiredfurni.tooltip.botname',
   'wiredfurni.tooltip.chatinput',
+  'wiredfurni.tooltip.effectid',
 ] as const;

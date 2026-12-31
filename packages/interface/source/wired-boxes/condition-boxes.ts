@@ -59,12 +59,10 @@ const team = describe(section('wiredfurni.params.team', [radioRows(0, ANY_TEAM, 
 
 const group = describe(groupChoice);
 
-const badge = describe(
-  text('wiredfurni.params.badgecode', { longest: LONGEST_BADGE, hint: 'wiredfurni.tooltip.badgecode' }),
-);
+const badge = describe(text('wiredfurni.tooltip.badgecode', { longest: LONGEST_BADGE }));
 
 const effectNumber = describe(
-  section('wiredfurni.params.effectid', [number(0, 'wiredfurni.params.effectid', { least: 0, most: MOST_EFFECT })]),
+  section('wiredfurni.tooltip.effectid', [number(0, 'wiredfurni.tooltip.effectid', { least: 0, most: MOST_EFFECT })]),
 );
 
 const item = describe(menu('wiredfurni.params.handitem', 0, CARRIED_ITEMS));
