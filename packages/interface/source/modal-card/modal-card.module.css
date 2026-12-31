@@ -271,6 +271,15 @@
     }
 
     .card[data-look="purchase"] > & {
+      --art-button: inherit;
+      --art-button-hovered: inherit;
+      --art-button-pressed: inherit;
+      --art-button-off: inherit;
+      --art-main-button: var(--art-thick-main-button);
+      --art-main-button-hovered: var(--art-thick-main-button-hovered);
+      --art-main-button-pressed: var(--art-thick-main-button-pressed);
+      --art-main-button-off: var(--art-thick-main-button-off);
+
       margin-inline: 0.8125rem 0.875rem;
 
       & > * {
