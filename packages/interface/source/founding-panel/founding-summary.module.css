@@ -70,9 +70,8 @@
     inline-size: 15.5rem;
     block-size: 2.4375rem;
     padding: 0.25rem 0 0 2.5rem;
-    border: 0;
-    border-radius: var(--radius-field);
-    background: var(--group-vip);
+    border: 0 solid;
+    border-image: var(--art-group-club-box);
     color: var(--club-text);
     font: inherit;
     font-size: 0.75rem;

@@ -25,7 +25,11 @@ const ETCHED_BOX: SkinPart = {
 
 const FORM_SHEET = { bundle: 'habbo-groups-com.hab' };
 const EVERY_ROW = Number.POSITIVE_INFINITY;
+const NOTICE_BOX = { sheet: 'habbo_blue_skin_png', region: [0, 29, 18, 18], slices: [6] } as const;
 const FORM_PARTS: readonly SkinPart[] = [
+  { ...NOTICE_BOX, name: 'group-club-box', tint: { color: [0xcc, 0x00, 0x00], rows: EVERY_ROW } },
+  { ...NOTICE_BOX, name: 'group-buy-box', tint: { color: [0xff, 0xc3, 0x00], rows: EVERY_ROW } },
+  { ...NOTICE_BOX, name: 'group-buy-box-off', tint: { color: [0xaa, 0xaa, 0xaa], rows: EVERY_ROW } },
   {
     name: 'group-slot',
     sheet: 'habbo_blue_skin_png',

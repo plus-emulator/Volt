@@ -39,11 +39,11 @@
     box-sizing: border-box;
     inline-size: 15.5rem;
     block-size: 2.4375rem;
-    border-radius: var(--radius-field);
-    background: var(--group-buy);
+    border: 0 solid;
+    border-image: var(--art-group-buy-box);
 
     &[data-locked] {
-      background: var(--group-buy-off);
+      border-image: var(--art-group-buy-box-off);
     }
 
     & > img {
@@ -65,9 +65,9 @@
 
   .price {
     position: absolute;
-    inset-block-start: 0.1875rem;
-    inset-inline-start: 2.3125rem;
-    inline-size: 8.1875rem;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 2.4375rem;
+    inline-size: 7.9375rem;
     font-size: 0.8125rem;
     line-height: 1rem;
   }
