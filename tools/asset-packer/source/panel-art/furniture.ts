@@ -26,6 +26,17 @@ export const FURNITURE_ART: PanelArt = {
   ],
 };
 
+const NOTE_PICTURES = ['dreams', 'juninas', 'shakesp', 'vd', 'xmas'];
+
+export const NOTES_ART: PanelArt = {
+  fileName: 'notes.css',
+  bundle: 'habbo-room-ui-com.hab',
+  icons: NOTE_PICTURES.flatMap((picture): readonly SkinIcon[] => [
+    { name: `note-${picture}`, sheet: `stickie_${picture}` },
+    { name: `note-${picture}-close`, sheet: 'stickie_close' },
+  ]),
+};
+
 export const MANNEQUIN_ART: PanelArt = {
   fileName: 'mannequin.css',
   bundle: 'habbo-room-ui-com.hab',

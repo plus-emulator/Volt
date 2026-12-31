@@ -5,9 +5,9 @@
     inline-size: 11.5625rem;
     block-size: 11.125rem;
     padding: 1.5rem 0.3125rem 1.1875rem;
-    background: var(--panel-art) var(--color-note);
+    background: var(--panel-art) no-repeat var(--color-note, var(--color-field-hovered));
     background-blend-mode: multiply;
-    mask: var(--panel-art);
+    mask: var(--panel-art) no-repeat;
 
     @media (pointer: coarse) {
       zoom: 1.75;
@@ -33,7 +33,10 @@
       border: 0;
       border-radius: 0;
 
-      &[aria-pressed="true"],
+      &[aria-pressed="true"]:not(:focus-visible) {
+        outline: 0;
+      }
+
       &:focus-visible {
         outline-width: 0.0625rem;
       }
@@ -49,13 +52,16 @@
   }
 
   .text {
-    padding: 0.125rem 0.25rem;
+    padding: 0.125rem;
     border: 0;
     background: none;
     color: inherit;
-    font: inherit;
-    font-size: var(--font-size-small);
+    font: var(--font-card);
     resize: none;
+
+    @media not (pointer: coarse) {
+      line-height: 0.625rem;
+    }
 
     &:focus-visible {
       outline: none;

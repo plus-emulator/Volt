@@ -1,50 +1,36 @@
-import type { NoteContent } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
+import type { NoteContent, Room } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import styles from './note-panel.module.css';
+import { NoteTools } from './note-tools.tsx';
 
 interface NotePanelProps {
   readonly note: NoteContent;
   readonly canWrite: boolean;
+  readonly room: Room;
   readonly controls: ContentsControls;
 }
 
 const LONGEST_TEXT = 500;
-const NOTE_COLORS: readonly ColorOption[] = [
-  { name: 'Blue', hexCode: '9CCEFF' },
-  { name: 'Pink', hexCode: 'FF9CFF' },
-  { name: 'Green', hexCode: '9CFF9C' },
-  { name: 'Yellow', hexCode: 'FFFF33' },
-  { name: 'White', hexCode: 'FFFFFF' },
-  { name: 'Red', hexCode: 'FF9C9C' },
-  { name: 'Orange', hexCode: 'FFCC66' },
-  { name: 'Cyan', hexCode: '9CFFFF' },
-];
+const PLAIN_PAPER = 'paper';
+const PRINTED_PAPERS = ['dreams', 'juninas', 'shakesp', 'vd', 'xmas'];
 
 export const NotePanel = (props: NotePanelProps) => {
+  loadPanelArt('notes');
   const [text, setText] = createSignal(() => props.note.text);
+  const finder = createMemo(() => props.controls.loadFurnitureFinder());
+  const paper = createMemo(() => {
+    const typeId = props.room.wallFurniture.get(props.note.furnitureId)?.typeId;
+    return PRINTED_PAPERS.find((name) => finder()(`post_it_${name}`)?.typeId === typeId) ?? PLAIN_PAPER;
+  });
+  const isPlain = () => paper() === PLAIN_PAPER;
   return (
-    <Panel title="Note" art="note-paper" onClose={props.controls.contents.close}>
-      <div class={styles['note']} style={{ '--color-note': `#${props.note.color}` }}>
+    <Panel title="Note" art={`note-${paper()}`} onClose={props.controls.contents.close}>
+      <div class={styles['note']} style={{ '--color-note': isPlain() ? `#${props.note.color}` : undefined }}>
         <Show when={props.canWrite}>
-          <div class={styles['tools']}>
-            <button
-              class={styles['bin']}
-              type="button"
-              title="Throw away"
-              onClick={() => props.controls.removeNote(props.note.furnitureId)}
-            >
-              <ArtIcon name="note-paper-bin" title="🗑" />
-            </button>
-            <ColorChoice
-              options={NOTE_COLORS}
-              chosenCode={props.note.color}
-              onChoose={(color) => props.controls.writeNote({ ...props.note, text: text(), color })}
-            />
-          </div>
+          <NoteTools note={{ ...props.note, text: text() }} hasColors={isPlain()} controls={props.controls} />
         </Show>
         <textarea
           class={styles['text']}

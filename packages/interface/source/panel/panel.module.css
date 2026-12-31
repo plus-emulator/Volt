@@ -382,6 +382,11 @@
       color: inherit;
     }
 
+    &[data-art|="note"] > .header {
+      block-size: 1.125rem;
+      padding-inline: 0.4375rem;
+    }
+
     & .title {
       grid-column: 1;
       opacity: 0;

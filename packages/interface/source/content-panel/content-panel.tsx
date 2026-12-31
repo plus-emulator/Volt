@@ -18,7 +18,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
     <>
       <Switch fallback={<BoxPanels content={props.content} controls={props.controls} />}>
         <Match when={find('note')}>
-          {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={contents} />}
+          {(note) => <NotePanel note={note()} canWrite={props.canBuild} room={room} controls={contents} />}
         </Match>
         <Match when={find('trophy')}>
           {(trophy) => <TrophyPanel trophy={trophy()} building={building} controls={contents} />}
