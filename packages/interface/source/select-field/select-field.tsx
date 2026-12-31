@@ -24,14 +24,18 @@ export const SelectField = <Value extends string | number>(props: SelectFieldPro
     const option = props.options[position];
     if (option) props.onChange(option.value);
   };
-  const hasUnlistedValue = () => !props.options.some(({ value }) => value === props.value);
+  const findChosen = (): number => props.options.findIndex(({ value }) => value === props.value);
+  const hasUnlistedValue = () => findChosen() < 0;
   return (
     <LabelledField title={props.title} isTitleHidden={props.isTitleHidden}>
       <select
         class={styles['select']}
         data-look={props.look}
         disabled={props.isDisabled}
-        onChange={(event) => choose(event.currentTarget.selectedIndex - (hasUnlistedValue() ? 1 : 0))}
+        onChange={({ currentTarget }) => {
+          choose(currentTarget.selectedIndex - (hasUnlistedValue() ? 1 : 0));
+          currentTarget.selectedIndex = hasUnlistedValue() ? 0 : findChosen();
+        }}
       >
         <Show when={hasUnlistedValue()}>
           <option selected disabled>
