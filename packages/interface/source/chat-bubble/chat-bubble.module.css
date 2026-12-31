@@ -22,8 +22,8 @@
   .floating {
     position: absolute;
     inset-block-start: calc(100% + 0.125rem);
-    inset-inline-start: 0;
     visibility: hidden;
+    pointer-events: auto;
   }
 
   .placed {

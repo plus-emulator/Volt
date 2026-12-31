@@ -1,15 +1,15 @@
-import type { Preferences, Room } from '@volt/world';
+import type { Preferences } from '@volt/world';
 import { createSignal, For, onCleanup } from 'solid-js';
 import { ChatBubble } from '../chat-bubble/chat-bubble.tsx';
+import { clickSpeaker, type SpeakerClicks } from '../click-speaker.ts';
 import { followSource } from '../follow-source.ts';
 import type { RoomView } from '../room-view.ts';
 import { BubbleFlow } from './bubble-flow.ts';
 import { describeChatDisplay } from './describe-chat-display.ts';
 import styles from './chat-log.module.css';
 
-interface ChatLogProps {
+interface ChatLogProps extends SpeakerClicks {
   readonly isHidden: boolean;
-  readonly room: Room;
   readonly preferences: Preferences;
   readonly view: RoomView;
 }
@@ -38,7 +38,8 @@ export const ChatLog = (props: ChatLogProps) => {
   return (
     <div
       ref={setLog}
-      class={[styles['log'], props.isHidden && styles['hidden']]}
+      class={styles['log']}
+      hidden={props.isHidden}
       role="log"
       aria-label="Chat"
       style={{ ...describeChatDisplay(display()), translate: `${props.view.roomShift().x}px` }}
@@ -50,6 +51,7 @@ export const ChatLog = (props: ChatLogProps) => {
             box={flow.findBox(speech)}
             hasPointer={flow.isLatestOfSpeaker(speech)}
             onMeasure={(size) => flow.resize(speech, size)}
+            onPress={() => clickSpeaker(props, speech.speaker)}
           />
         )}
       </For>

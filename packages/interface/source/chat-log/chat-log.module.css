@@ -6,9 +6,6 @@
     z-index: -1;
     block-size: 25%;
     pointer-events: none;
-  }
-
-  .hidden {
-    display: none;
+    user-select: none;
   }
 }

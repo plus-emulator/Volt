@@ -5,7 +5,7 @@ import type { ModerationControls } from '../moderation-controls.ts';
 import { asSpeech, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
-import { clickSpeaker, type SpeakerClicks } from './click-speaker.ts';
+import { clickSpeaker, type SpeakerClicks } from '../click-speaker.ts';
 import { createIgnoring } from './create-ignoring.ts';
 import { IgnoreButton } from './ignore-button.tsx';
 import { IgnoreQuestion } from './ignore-question.tsx';

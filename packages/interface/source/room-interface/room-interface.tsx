@@ -28,6 +28,7 @@ import { SelectionCards } from './selection-cards.tsx';
 interface RoomInterfaceProps extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly canBuild: boolean;
+  readonly clickAvatar: (roomIndex: number) => void;
   readonly navigation: NavigatorControls;
   readonly preferences: PreferenceControls;
 }
@@ -48,6 +49,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
     <>
       <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
       <ChatLog
+        clickAvatar={props.clickAvatar}
         isHidden={cinematicRules()?.hasRoomChat === false || hasHiddenBubbles()}
         room={props.room}
         preferences={props.preferences.preferences}

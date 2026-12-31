@@ -11,6 +11,7 @@ interface ChatBubbleProps {
   readonly box: BubbleBox | undefined;
   readonly hasPointer: boolean;
   readonly onMeasure: (size: BubbleSize) => void;
+  readonly onPress: () => void;
 }
 
 const describePlace = ({ bubbleWidth }: Speech, box: BubbleBox | undefined): Record<string, string> => ({
@@ -19,6 +20,9 @@ const describePlace = ({ bubbleWidth }: Speech, box: BubbleBox | undefined): Rec
   '--rise': `${box?.rise ?? 0}px`,
   ...(bubbleWidth && { '--widest-bubble': WIDEST_BUBBLES[bubbleWidth] }),
 });
+
+const hasHiddenName = (bubble: HTMLElement): boolean =>
+  bubble.querySelector('[data-name]')?.checkVisibility() === false;
 
 export const ChatBubble = (props: ChatBubbleProps) => {
   const [bubble, setBubble] = createSignal<HTMLElement>();
@@ -31,6 +35,9 @@ export const ChatBubble = (props: ChatBubbleProps) => {
       if (size) props.onMeasure({ width: size.inlineSize, height: size.blockSize });
     });
     observer.observe(element);
+    element.addEventListener('click', () => {
+      if (!hasHiddenName(element)) props.onPress();
+    });
     return () => observer.disconnect();
   });
 
