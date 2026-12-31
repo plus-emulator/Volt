@@ -1,5 +1,4 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { loadPanelArt } from '../panel-art.ts';
 import styles from './product-stage.module.css';
 
 interface PlayerButtonsProps {
@@ -7,16 +6,13 @@ interface PlayerButtonsProps {
   readonly onPose: () => void;
 }
 
-export const PlayerButtons = (props: PlayerButtonsProps) => {
-  loadPanelArt('shop');
-  return (
-    <div class={styles['looks']}>
-      <button type="button" aria-label="Zoom" onClick={() => props.onZoom()}>
-        <ArtIcon name="preview-zoom" title="" />
-      </button>
-      <button type="button" aria-label="Change pose" onClick={() => props.onPose()}>
-        <ArtIcon name="preview-pose" title="" />
-      </button>
-    </div>
-  );
-};
+export const PlayerButtons = (props: PlayerButtonsProps) => (
+  <div class={styles['looks']}>
+    <button type="button" aria-label="Zoom" onClick={() => props.onZoom()}>
+      <ArtIcon name="preview-zoom" title="" />
+    </button>
+    <button type="button" aria-label="Change pose" onClick={() => props.onPose()}>
+      <ArtIcon name="preview-pose" title="" />
+    </button>
+  </div>
+);
