@@ -39,9 +39,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
       <LoadedPanel when={hasLabels()}>
         <FurnitureLabels {...props} />
       </LoadedPanel>
-      <LoadedPanel when={menu()}>
-        {(shown) => <HolderMenu menu={shown()} controls={props.wiredRoom} view={props.view} />}
-      </LoadedPanel>
+      <LoadedPanel when={menu()}>{(shown) => <HolderMenu menu={shown()} controls={props} />}</LoadedPanel>
       <OpenScreens {...props} />
       <LoadedPanel when={link()}>
         {(open) => (

@@ -1,34 +1,57 @@
 import type { HolderMenu as Menu } from '@volt/world';
-import { For } from 'solid-js';
-import { FollowingFrame } from '../following-frame/following-frame.tsx';
-import { placeInView } from '../following-frame/place-frame.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
-import type { WiredRoomControls } from '../wired-room-controls.ts';
-import styles from './holder-menu.module.css';
+import { createMemo, For, Loading, Show } from 'solid-js';
+import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
+import type { RoomControls } from '../room-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface HolderMenuProps {
   readonly menu: Menu;
-  readonly controls: WiredRoomControls;
-  readonly view: RoomView;
+  readonly controls: Pick<RoomControls, 'building' | 'room' | 'selection' | 'view' | 'wiredRoom'>;
 }
 
+const HolderName = (props: HolderMenuProps) => {
+  const { building, room } = props.controls;
+  const describer = createMemo(() => building.loadDescriber());
+  const name = (): string | undefined => {
+    const { id, kind } = props.menu.holder;
+    if (kind === 'avatar') return room.avatars.get(id)?.name;
+    const furniture = room.findFurniture({ id, kind });
+    return furniture && describer()({ kind, typeId: furniture.typeId, state: furniture.state }).title;
+  };
+  return <Loading>{name()}</Loading>;
+};
+
 export const HolderMenu = (props: HolderMenuProps) => {
+  const readText = useWindowTexts();
+  const { selection, view, wiredRoom } = props.controls;
+  const { closeMenu } = wiredRoom.snapshot.clicks;
   const choose = (entryId: number): void => {
-    props.controls.chooseMenuEntry(props.menu.holder, entryId);
-    props.controls.snapshot.clicks.closeMenu();
+    wiredRoom.chooseMenuEntry(props.menu.holder, entryId);
+    closeMenu();
+  };
+  const select = (): void => {
+    selection.selectHolder(props.menu.holder);
+    closeMenu();
   };
   return (
-    <FollowingFrame place={placeInView} follow={(onMove) => props.view.followHolder(props.menu.holder, onMove)}>
-      <div class={styles['menu']}>
-        <For each={props.menu.entries}>
-          {({ id, isEnabled, text }) => (
-            <PushButton isDisabled={!isEnabled} onPress={() => choose(id)}>
-              {text}
-            </PushButton>
-          )}
-        </For>
-      </div>
-    </FollowingFrame>
+    <MenuFrame
+      look="wired"
+      label="Wired menu"
+      name={<HolderName {...props} />}
+      follow={(onMove) => view.followHolder(props.menu.holder, onMove)}
+      onOpenName={undefined}
+    >
+      <For each={props.menu.entries}>
+        {({ id, isEnabled, text }) => (
+          <MenuCommand isDisabled={!isEnabled} onPress={() => choose(id)}>
+            {text}
+          </MenuCommand>
+        )}
+      </For>
+      <Show when={props.menu.canSelectHolder}>
+        <MenuCommand onPress={select}>{readText('wired.context_menu.normal')}</MenuCommand>
+      </Show>
+    </MenuFrame>
   );
 };

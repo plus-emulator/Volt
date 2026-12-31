@@ -117,9 +117,9 @@ export class RoomClicks {
 
   #readAnswer(): void {
     const { wiredRoom } = this.#sources;
-    const { answer } = wiredRoom.clicks;
+    const { answer, menu } = wiredRoom.clicks;
     if (!answer || answer.roomIndex !== this.#awaited?.roomIndex) return;
-    if (answer.canSelect) this.#select(this.#awaited);
+    if (answer.canSelect && !menu) this.#select(this.#awaited);
     this.#awaited = undefined;
   }
 }

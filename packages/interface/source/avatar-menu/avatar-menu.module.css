@@ -52,6 +52,20 @@
       inline-size: 6.4375rem;
     }
 
+    &[data-wired] {
+      --art-avatar-menu: var(--art-holder-menu);
+      --icon-avatar-menu-pointer: var(--icon-holder-menu-pointer);
+      --color-command: #2d3e4a;
+      --color-command-shade: #283742;
+      --color-command-off: #2c3c49;
+      --color-text-on-command-off: #8ba0b0;
+
+      inline-size: fit-content;
+      min-inline-size: 6.4375rem;
+      max-inline-size: 12.125rem;
+      padding-block-end: 1.375rem;
+    }
+
     @media (pointer: coarse) {
       &,
       &[data-own] {
@@ -93,6 +107,15 @@
 
     :where([data-group]) > & {
       padding-inline: 0.25rem;
+    }
+
+    :where([data-wired]) > & {
+      block-size: auto;
+      min-block-size: 1.5625rem;
+      padding: 0.3125rem 0.4375rem 0.25rem;
+      line-height: 1rem;
+      text-align: start;
+      white-space: normal;
     }
 
     :where([data-pet]) > & {
@@ -183,8 +206,13 @@
     margin-inline: 0;
   }
 
-  :is([data-pet], [data-group]) > .commands {
+  :is([data-pet], [data-group], [data-wired]) > .commands {
     margin-inline: 0.0625rem;
+  }
+
+  [data-wired] > .commands {
+    border-block-end: 0.0625rem solid #000;
+    background: #000;
   }
 
   .arrow {
@@ -271,6 +299,12 @@
         font-weight: bold;
       }
     }
+  }
+
+  [data-wired] > .commands button {
+    padding: 0.25rem 0.5rem;
+    text-align: start;
+    overflow-wrap: anywhere;
   }
 
   @media not (pointer: coarse) {

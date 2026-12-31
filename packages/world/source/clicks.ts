@@ -16,6 +16,7 @@ export interface MenuEntry {
 export interface HolderMenu {
   readonly holder: HolderReference;
   readonly entries: readonly MenuEntry[];
+  readonly canSelectHolder: boolean;
 }
 
 interface AvatarClickAnswer {
@@ -78,7 +79,11 @@ export class Clicks extends Subscribable {
 
   answerAvatar(answer: AvatarClickAnswer, entries: readonly MenuEntry[]): void {
     this.#answer = answer;
-    this.openMenu({ holder: { kind: 'avatar', id: answer.roomIndex }, entries });
+    this.openMenu({
+      holder: { kind: 'avatar', id: answer.roomIndex },
+      entries,
+      canSelectHolder: answer.canSelect,
+    });
   }
 
   openMenu(menu: HolderMenu): void {

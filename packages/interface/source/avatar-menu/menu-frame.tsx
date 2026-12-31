@@ -12,12 +12,19 @@ interface MenuFrameProps {
   readonly name: SolidElement;
   readonly follow: (onMove: (point: ScreenPoint | undefined) => void) => () => void;
   readonly children: SolidElement;
-  readonly look: 'group' | 'other' | 'own' | 'pet';
+  readonly look: 'group' | 'other' | 'own' | 'pet' | 'wired';
   readonly mark?: SolidElement;
   readonly onOpenName: (() => void) | undefined;
 }
 
 const [isFolded, setFolded] = createSignal(false);
+
+const describeLook = (look: MenuFrameProps['look']) => ({
+  'data-own': look === 'other' ? undefined : '',
+  'data-pet': look === 'pet' ? '' : undefined,
+  'data-group': look === 'group' ? '' : undefined,
+  'data-wired': look === 'wired' ? '' : undefined,
+});
 
 const MenuName = (props: Pick<MenuFrameProps, 'name' | 'onOpenName'>) => {
   const readText = useWindowTexts();
@@ -36,6 +43,8 @@ const MenuName = (props: Pick<MenuFrameProps, 'name' | 'onOpenName'>) => {
 };
 
 export const MenuFrame = (props: MenuFrameProps) => {
+  const canFold = () => props.look !== 'wired';
+  const isShownFolded = () => canFold() && isFolded();
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   let hasAppeared = false;
   const appear = (): void => {
@@ -53,25 +62,25 @@ export const MenuFrame = (props: MenuFrameProps) => {
       <nav
         ref={setMenu}
         class={styles['menu']}
-        data-own={props.look === 'other' ? undefined : ''}
-        data-pet={props.look === 'pet' ? '' : undefined}
-        data-group={props.look === 'group' ? '' : undefined}
-        data-folded={isFolded() ? '' : undefined}
+        {...describeLook(props.look)}
+        data-folded={isShownFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={props.label}
       >
-        <Show when={!isFolded()}>
+        <Show when={!isShownFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
           <MenuName name={props.name} onOpenName={props.onOpenName} />
           <div class={styles['commands']}>{props.children}</div>
         </Show>
-        <button
-          class={styles['fold']}
-          type="button"
-          aria-label={isFolded() ? 'Unfold the menu' : 'Fold the menu'}
-          aria-expanded={isFolded() ? 'false' : 'true'}
-          onClick={() => setFolded(!isFolded())}
-        />
+        <Show when={canFold()}>
+          <button
+            class={styles['fold']}
+            type="button"
+            aria-label={isFolded() ? 'Unfold the menu' : 'Fold the menu'}
+            aria-expanded={isFolded() ? 'false' : 'true'}
+            onClick={() => setFolded(!isFolded())}
+          />
+        </Show>
       </nav>
     </FollowingFrame>
   );

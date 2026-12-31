@@ -1,4 +1,5 @@
 export const FURNITURE_LABEL_TEXT_KEYS = [
+  'wired.context_menu.normal',
   'widget.furniture_label.placeholder',
   'widget.furniture_label.settings.always_open',
   'widget.furniture_label.settings.color.blue',
