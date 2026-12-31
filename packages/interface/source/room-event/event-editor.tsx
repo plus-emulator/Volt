@@ -22,8 +22,8 @@ export const EventEditor = (props: EventEditorProps) => {
   const [hasNameError, setHasNameError] = createSignal(false);
   const save = (): void => {
     const { name, text } = draft();
-    if (name === props.texts.name && text === props.texts.text) return;
     setHasNameError(!canNameEvent(name));
+    if (name === props.texts.name && text === props.texts.text) return;
     if (canNameEvent(name)) props.onSave({ name, text });
   };
   return (
