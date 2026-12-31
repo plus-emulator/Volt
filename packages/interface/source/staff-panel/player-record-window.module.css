@@ -18,9 +18,8 @@
   }
 
   .loading {
-    position: absolute;
-    inset-block-start: 2.8125rem;
-    inset-inline-start: 7.5rem;
+    justify-self: center;
+    margin-block-start: 2.375rem;
   }
 
   .fields {

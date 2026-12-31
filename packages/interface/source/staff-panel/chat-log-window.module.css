@@ -5,6 +5,7 @@
     --chat-log-row: #fff;
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     box-sizing: border-box;
     block-size: 100%;
@@ -29,6 +30,9 @@
     & > strong {
       font-size: var(--font-size-large);
       line-height: 1.1875rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     & > button {
