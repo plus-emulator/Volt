@@ -47,10 +47,6 @@
     & > * {
       font-size: 1rem;
     }
-
-    & > :disabled {
-      opacity: 1;
-    }
   }
 
   .text {
@@ -61,6 +57,11 @@
     & > * {
       font-size: 0.75rem;
     }
+  }
+
+  .title > :disabled,
+  .text > :disabled {
+    opacity: 1;
   }
 
   .buttons {

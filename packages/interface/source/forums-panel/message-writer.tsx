@@ -42,6 +42,7 @@ export const MessageWriter = (props: MessageWriterProps) => {
         title={props.thread ? props.thread.title : writing.title()}
         text={props.text}
         isTitleFixed={props.thread !== undefined || writing.isSending()}
+        isTextFixed={writing.isSending()}
         help={<LinkedText markup={readText('groupforum.compose.formatting_help')} links={props.links} />}
         onTitleChange={writing.setTitle}
         onTextChange={props.onTextChange}

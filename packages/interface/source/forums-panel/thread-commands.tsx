@@ -22,7 +22,7 @@ export const ThreadCommands = (props: ThreadRowProps) => {
     <span class={styles['commands']}>
       <Show when={canChangeVisibility(props.forum, props.thread)}>
         <IconCommand
-          look="hide"
+          look={isVisible() ? 'hide' : 'restore'}
           icon={isVisible() ? 'message-hide' : 'message-restore'}
           title={isVisible() ? 'Hide' : 'Restore'}
           onPress={() => props.groups.forums.commands.moderateThread(props.thread)}

@@ -14,7 +14,13 @@
       background: #de4537;
     }
 
+    &[data-look="restore"] {
+      padding: var(--restore-icon-place);
+      background: #de4537;
+    }
+
     &[data-look="report"] {
+      padding: var(--report-icon-place);
       background: #ff9c65;
     }
 

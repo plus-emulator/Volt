@@ -4,7 +4,7 @@ import styles from './icon-command.module.css';
 interface IconCommandProps {
   readonly icon: string;
   readonly title: string;
-  readonly look?: 'hide' | 'report' | 'quote';
+  readonly look?: 'hide' | 'restore' | 'report' | 'quote';
   readonly onPress: () => void;
 }
 

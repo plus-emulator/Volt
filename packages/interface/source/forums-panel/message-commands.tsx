@@ -23,7 +23,7 @@ export const MessageCommands = (props: MessageRowProps) => {
       <span class={styles['number']}>#{props.message.position + 1}</span>
       <Show when={canChangeVisibility(props.forum, props.message)}>
         <IconCommand
-          look="hide"
+          look={isVisible() ? 'hide' : 'restore'}
           icon={isVisible() ? 'message-hide' : 'message-restore'}
           title={isVisible() ? 'Hide' : 'Restore'}
           onPress={() => commands.moderateMessage(props.open.thread.id, props.message)}

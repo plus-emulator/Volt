@@ -9,6 +9,7 @@ interface MessageFieldsProps {
   readonly title: string;
   readonly text: string;
   readonly isTitleFixed: boolean;
+  readonly isTextFixed: boolean;
   readonly help: SolidElement;
   readonly onTitleChange: (title: string) => void;
   readonly onTextChange: (text: string) => void;
@@ -42,6 +43,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
           label={readText('groupforum.compose.message')}
           text={props.text}
           longestText={LONGEST_TEXT}
+          isDisabled={props.isTextFixed}
           onInput={props.onTextChange}
         />
       </div>
