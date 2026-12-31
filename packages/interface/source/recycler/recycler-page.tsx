@@ -52,15 +52,13 @@ export const RecyclerPage = (props: RecyclerPageProps) => {
             )}
           </FurnitureBrowser>
         </Show>
-        <Show when={rest.status() === 'closed'}>
-          <output class={styles['closed']}>{readText('recycler.info.closed')}</output>
-        </Show>
       </div>
       <RecyclerWidget
         controls={props.controls}
         recycling={recycling}
         secondsToWait={rest.secondsLeft()}
         onAdd={() => setIsAdding((isShown) => !isShown)}
+        isClosed={rest.status() === 'closed'}
         canRecycle={isFull() && rest.status() === 'open' && confirmation.stage() === 'choosing'}
       />
       <Show when={confirmation.notice()}>

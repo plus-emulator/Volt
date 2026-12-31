@@ -4,6 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { ClosedNotice } from './closed-notice.tsx';
 import type { Recycling } from './create-recycling.ts';
 import styles from './recycler-widget.module.css';
 
@@ -11,6 +12,7 @@ interface RecyclerWidgetProps {
   readonly controls: CatalogueControls;
   readonly recycling: Recycling;
   readonly secondsToWait: number;
+  readonly isClosed: boolean;
   readonly canRecycle: boolean;
   readonly onAdd: () => void;
 }
@@ -133,6 +135,9 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
       </span>
       <Slots controls={props.controls.recycling} recycling={props.recycling} onAdd={props.onAdd} />
       <Indicator recycling={props.recycling} />
+      <Show when={props.isClosed}>
+        <ClosedNotice />
+      </Show>
     </div>
   );
 };

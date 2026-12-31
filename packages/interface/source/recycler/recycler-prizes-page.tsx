@@ -7,6 +7,7 @@ import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './recycler-prizes-page.module.css';
 
@@ -65,7 +66,8 @@ const PrizeLevelBox = (props: PrizeListProps & { readonly level: PrizeLevel }) =
         <ArtIcon name={`prize-star-${STAR_COLORS[props.level.level - 1] ?? 'bronze'}`} title="" />
         {name()}
         <Show when={props.level.level > 1}>
-          <em>- {readText('recycler.prizes.odds', { odds: `1:${props.level.odds}` })}</em>
+          <span>-</span>
+          <em>{readText('recycler.prizes.odds', { odds: `1:${props.level.odds}` })}</em>
         </Show>
       </h4>
       <div class={styles['prizes']}>
@@ -105,7 +107,7 @@ export const RecyclerPrizesPage = (props: RecyclerPrizesPageProps) => {
       <Show when={chosen()} fallback={<p class={styles['notice']}>{levels() ? '' : readText('generic.loading')}</p>}>
         {(prize) => <PrizePreview prize={prize()} describe={describe} controls={props.controls} />}
       </Show>
-      <div class={styles['levels']}>
+      <div class={[styles['levels'], scrollStyles['thin']]}>
         <For each={levels() ?? []} keyed={({ level }) => level}>
           {(level) => <PrizeLevelBox level={level()} describe={describe} chosen={chosen()} onChoose={setPicked} />}
         </For>

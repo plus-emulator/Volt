@@ -10,19 +10,8 @@
   }
 
   .stage {
-    position: relative;
     flex: none;
     min-block-size: 16.125rem;
-  }
-
-  .closed {
-    position: absolute;
-    inset: 7.5rem 3rem auto;
-    padding: 0.5rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-field);
-    text-align: center;
   }
 
   .machine {

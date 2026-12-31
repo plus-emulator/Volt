@@ -3,7 +3,7 @@
     position: relative;
     flex: 1;
     min-block-size: 28.75rem;
-    color: var(--color-text-on-backdrop);
+    color: var(--color-text-on-dark);
 
     & > * {
       position: absolute;
@@ -22,6 +22,7 @@
     inline-size: 3.5625rem;
     block-size: 3.5625rem;
     object-fit: none;
+    object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
     image-rendering: pixelated;
   }
 
@@ -64,6 +65,7 @@
       inset: 5.25rem auto auto 1.6875rem;
       inline-size: 18.9375rem;
       max-block-size: 20rem;
+      line-height: 0.8375rem;
     }
   }
 
