@@ -1,4 +1,4 @@
-const LINE_BREAK = /\r\n?|<br\s*\/?>|<\/li>/gi;
+const LINE_BREAK = /\r\n?|<br\b[^>]*>|<\/li>/gi;
 const DOUBLED_BRACKET = /<(?=<\/?[a-z])/gi;
 
 export interface TextPiece {
