@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from 'solid-js';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { ProfileControls } from '../profile-controls.ts';
 import { followRelationships } from '../relationship-list/follow-relationships.ts';
 import { SHOWN_RELATIONSHIPS } from '../relationship-list/relationship-text-names.ts';
@@ -42,10 +42,9 @@ export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
         </For>
       </ul>
       <Show when={isAskingToLeave()}>
-        <ConfirmationCard
-          question={readText('extendedprofile.add.friends.alert.title')}
-          consequence={readText('extendedprofile.add.friends.alert.body')}
-          confirmTitle={readText('generic.ok')}
+        <PlainAlert
+          title={readText('extendedprofile.add.friends.alert.title')}
+          text={readText('extendedprofile.add.friends.alert.body')}
           onConfirm={meetPlayers}
           onClose={() => setIsAskingToLeave(false)}
         />
