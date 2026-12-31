@@ -17,7 +17,6 @@ export const FRIEND_TEXT_KEYS = [
   'friendlist.invite.send',
   'friendlist.invite.summary',
   'friendlist.invite.title',
-  'friendlist.no.friends.yet',
   'friendlist.removefriendconfirm.title',
   'friendlist.removefriendconfirm.userlist',
   'friendlist.request.accepted',

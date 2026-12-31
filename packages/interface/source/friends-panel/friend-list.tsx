@@ -1,5 +1,5 @@
 import type { Friend } from '@volt/world';
-import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
+import { type Accessor, createMemo, createSignal, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -29,12 +29,15 @@ interface FriendListProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
+const chooseFoldedIds = (friendsById: ReadonlyMap<number, Friend>): ReadonlySet<number> =>
+  new Set([...friendsById.values()].some(({ isOnline }) => isOnline) ? [OFFLINE_CATEGORY_ID] : []);
+
 const createArrangement = (
   props: FriendListProps,
   searchText: Accessor<string>,
   onHide: (friendIds: ReadonlySet<number>) => void,
 ) => {
-  const [foldedIds, setFoldedIds] = createSignal<ReadonlySet<number>>(new Set([OFFLINE_CATEGORY_ID]));
+  const [foldedIds, setFoldedIds] = createSignal(untrack(() => chooseFoldedIds(props.friendsById)));
   const readText = useWindowTexts();
   const ownCategories = followSource(props.controls.friends, (friends) => friends.categories);
   const categories = createMemo(() => [
@@ -60,7 +63,6 @@ const createArrangement = (
 
 export const FriendList = (props: FriendListProps) => {
   const { conversations } = props.controls;
-  const readText = useWindowTexts();
   const [searchText, setSearchText] = createSignal('');
   const choice = createFriendChoice(() => props.friendsById);
   const countUnread = followUnreadCounts(conversations);
@@ -72,25 +74,20 @@ export const FriendList = (props: FriendListProps) => {
         <FriendFilterBar text={searchText()} onSearch={setSearchText} />
       </Show>
       <div class={styles['list']}>
-        <Show
-          when={props.friendsById.size > 0}
-          fallback={<p class={styles['note']}>{readText('friendlist.no.friends.yet')}</p>}
-        >
-          <VirtualGrid entries={entries()} cellHeight={isPhone() ? PHONE_ROW_HEIGHT : ROW_HEIGHT}>
-            {(entry, position) => (
-              <FriendListEntry
-                {...props}
-                entry={entry()}
-                isStriped={position % 2 === 0}
-                chosenIds={choice.chosenIds()}
-                onChooseCategory={choice.toggleAll}
-                countUnread={countUnread}
-                onChoose={choice.toggle}
-                onFold={fold}
-              />
-            )}
-          </VirtualGrid>
-        </Show>
+        <VirtualGrid entries={entries()} cellHeight={isPhone() ? PHONE_ROW_HEIGHT : ROW_HEIGHT}>
+          {(entry, position) => (
+            <FriendListEntry
+              {...props}
+              entry={entry()}
+              isStriped={position % 2 === 0}
+              chosenIds={choice.chosenIds()}
+              onChooseCategory={choice.toggleAll}
+              countUnread={countUnread}
+              onChoose={choice.toggle}
+              onFold={fold}
+            />
+          )}
+        </VirtualGrid>
       </div>
       <Show when={!isPhone() || choice.chosenFriends().length > 0}>
         <FriendListFooter
