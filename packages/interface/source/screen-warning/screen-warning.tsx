@@ -1,4 +1,4 @@
-import { waitForReading } from '../countdown-button/countdown-button.tsx';
+import { waitForReading } from '../wait-for-reading.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { readPlainText } from '../read-plain-text.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +14,7 @@ export const ScreenWarning = (props: ScreenWarningProps) => {
   return (
     <ModalCard
       title={readText('wired.ui.safety.title')}
-      look="news"
+      look="warning"
       frame="red"
       rules={{ isKeptInside: true }}
       text={`${readPlainText(readText('wired.ui.safety.message'))}\n\n${readText('wired.ui.safety.session')}`}
@@ -22,7 +22,7 @@ export const ScreenWarning = (props: ScreenWarningProps) => {
       onClose={props.onUnderstand}
     >
       {(close) => (
-        <PushButton isMainAction isDisabled={secondsLeft() > 0} onPress={close}>
+        <PushButton isDisabled={secondsLeft() > 0} onPress={close}>
           {secondsLeft() > 0
             ? readText('wired.ui.safety.countdown', { seconds: secondsLeft() })
             : readText('wired.ui.safety.acknowledge')}

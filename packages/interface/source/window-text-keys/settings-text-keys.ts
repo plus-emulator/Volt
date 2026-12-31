@@ -37,6 +37,7 @@ export const SETTINGS_TEXT_KEYS = [
   'widget.memenu.settings.volume.wired',
   'wired.ui.safety.ignore.cancel',
   'wired.ui.safety.ignore.confirm',
+  'wired.ui.safety.ignore.countdown',
   'wired.ui.safety.ignore.message',
   'wired.ui.safety.ignore.note',
   'wired.ui.safety.ignore.title',
