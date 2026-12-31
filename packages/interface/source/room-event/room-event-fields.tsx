@@ -21,7 +21,7 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => {
     <fieldset class={styles['fields']} disabled={props.isDisabled}>
       <SelectField
         look="boxed"
-        title="Kind of event"
+        title={readText('navigator.category')}
         isTitleHidden
         options={nameOptions(props.categories)}
         value={props.draft.categoryId}
@@ -31,7 +31,11 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => {
       <SelectField
         look="boxed"
         title={readText('roomad.catalog_roomname')}
-        options={nameOptions(props.rooms)}
+        options={
+          props.rooms.length > 0
+            ? nameOptions(props.rooms)
+            : [{ value: 0, title: readText('roomad.no.available.room') }]
+        }
         value={props.draft.roomId}
         onChange={(roomId) => props.onChange({ roomId })}
       />

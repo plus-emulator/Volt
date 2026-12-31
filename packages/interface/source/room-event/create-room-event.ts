@@ -2,8 +2,7 @@ import { type CatalogueOffer, type CataloguePage, canNameEvent, type NewRoomEven
 import { type Accessor, createSignal } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
-import type { Confirmation } from '../create-confirmation.ts';
-import { describeShortage } from '../describe-shortage.ts';
+import { createShortage } from '../catalogue-panel/create-shortage.ts';
 
 export interface RoomEventPageProps {
   readonly page: CataloguePage;
@@ -14,37 +13,49 @@ export interface RoomEventPageProps {
 type EventDraft = Omit<NewRoomEvent, 'pageId' | 'offerId'>;
 
 export interface RoomEventForm {
-  readonly confirmation: Confirmation;
   readonly draft: Accessor<EventDraft>;
   readonly change: (changes: Partial<EventDraft>) => void;
-  readonly canStart: Accessor<boolean>;
-  readonly ask: () => void;
-  readonly buy: () => void;
 }
 
-const SUCCESS_NOTICE = 'Your event has started.';
-const EMPTY_DRAFT: EventDraft = { roomId: 0, categoryId: 0, name: '', text: '' };
+const DRAFT_REFUSALS = {
+  room: 'roomad.alert.no.available.room',
+  name: 'roomad.alert.name.empty',
+} as const;
 
-export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): RoomEventForm => {
+export const createRoomEvent = (
+  { controls, offer, page }: RoomEventPageProps,
+  readFirst: () => Partial<EventDraft>,
+) => {
   const { catalogue, events, purse } = controls;
-  const [draft, setDraft] = createSignal(EMPTY_DRAFT);
+  const { canPay, ...shortage } = createShortage(purse);
+  const [changes, setChanges] = createSignal<Partial<EventDraft>>({});
+  const [refusal, setRefusal] = createSignal<(typeof DRAFT_REFUSALS)[keyof typeof DRAFT_REFUSALS]>();
+  const draft = (): EventDraft => ({ roomId: 0, categoryId: 0, name: '', text: '', ...readFirst(), ...changes() });
+  const findRefusal = (): keyof typeof DRAFT_REFUSALS | undefined => {
+    if (draft().roomId === 0) return 'room';
+    return canNameEvent(draft().name) ? undefined : 'name';
+  };
   const confirmation = createPurchaseConfirmation(catalogue, {
-    successNotice: SUCCESS_NOTICE,
     onBought: () => {
-      setDraft(EMPTY_DRAFT);
+      setChanges({});
       events.commands.requestRooms();
     },
   });
   return {
     confirmation,
     draft,
-    change: (changes) => setDraft((current) => ({ ...current, ...changes })),
-    canStart: () => {
-      const { categoryId, name, roomId } = draft();
-      return roomId > 0 && categoryId > 0 && canNameEvent(name);
+    change: (changed: Partial<EventDraft>): void => {
+      setChanges((current) => ({ ...current, ...changed }));
     },
-    ask: () => confirmation.ask(describeShortage(purse, offer)),
-    buy: () =>
+    refusal,
+    forgetRefusal: () => setRefusal(undefined),
+    shortage,
+    ask: (): void => {
+      const found = findRefusal();
+      if (found) setRefusal(DRAFT_REFUSALS[found]);
+      else if (canPay(offer)) confirmation.ask();
+    },
+    buy: (): void =>
       confirmation.send(() =>
         events.commands.buy({ ...draft(), name: draft().name.trim(), pageId: page.id, offerId: offer.id }),
       ),
