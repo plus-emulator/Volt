@@ -2,7 +2,7 @@
   .visited {
     position: absolute;
     inset-block-end: 100%;
-    inset-inline: 0.8125rem 0;
+    inset-inline: 0.5rem 0;
     display: grid;
     gap: 0.125rem;
     padding: 0.3125rem 0.3125rem 0.625rem;
