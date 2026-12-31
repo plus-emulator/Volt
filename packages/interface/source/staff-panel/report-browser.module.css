@@ -7,7 +7,11 @@
     inline-size: 35.4375rem;
     block-size: 15.0625rem;
     padding: 0.3125rem 0 0 0.1875rem;
-    font-size: var(--font-size-tools);
+  }
+
+  .browser > :first-child {
+    box-sizing: border-box;
+    inline-size: 35.375rem;
   }
 
   .content {
@@ -17,8 +21,10 @@
     box-sizing: border-box;
     inline-size: 35.375rem;
     block-size: 11.5rem;
-    padding: 1rem 0 0 1.0625rem;
+    padding: 1rem 0 0 1rem;
     border-radius: var(--radius-inner);
+    border: 0.0625rem solid var(--color-field-border);
+    border-block-start: 0;
     background: var(--color-field-hovered);
   }
 
@@ -67,6 +73,7 @@
 
     & > span {
       overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
@@ -106,6 +113,10 @@
   .content[data-tab="picked"] .header,
   .content[data-tab="picked"] .texts {
     grid-template-columns: 2.5rem 7.5rem 4.375rem 7.5rem 3.75rem 6.6875rem;
+  }
+
+  .content[data-tab="mine"] .texts {
+    inline-size: 24.75rem;
   }
 
   .content[data-tab="mine"] .header,

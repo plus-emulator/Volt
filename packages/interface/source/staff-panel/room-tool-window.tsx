@@ -21,8 +21,12 @@ const NOTHING_CHOSEN: RoomClosing = { isLocking: false, isRenaming: false, isKic
 const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord }) => (
   <>
     <div class={[styles['box'], styles['room']]}>
-      <b class={styles['name']}>{props.record.name}</b>
-      <span class={styles['description']}>{props.record.description}</span>
+      <b class={styles['name']} title={props.record.name}>
+        {props.record.name}
+      </b>
+      <span class={styles['description']} title={props.record.description}>
+        {props.record.description}
+      </span>
       <span class={styles['tags']}>
         Tags: <span>{props.record.tags.join(', ')}</span>
       </span>
@@ -30,7 +34,11 @@ const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord })
     <dl class={[styles['box'], styles['facts']]}>
       <dt>Room owner:</dt>
       <dd>
-        <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}>
+        <button
+          type="button"
+          title={props.record.owner.name}
+          onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}
+        >
           {props.record.owner.name}
         </button>
       </dd>

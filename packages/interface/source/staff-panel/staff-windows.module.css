@@ -1,0 +1,22 @@
+@layer components {
+  .desk {
+    display: contents;
+    font: var(--font-size-tools) var(--font-interface);
+
+    @media not (pointer: coarse) {
+      --art-button: var(--art-plain-button);
+      --art-button-hovered: var(--art-plain-button-hovered);
+      --art-button-pressed: var(--art-plain-button-pressed);
+      --art-button-off: var(--art-plain-button-off);
+      --font-desk-on-dark: var(--font-card-on-dark);
+      --size-control: 1.3125rem;
+
+      font: var(--font-card);
+    }
+
+    & textarea::placeholder {
+      color: inherit;
+      opacity: 1;
+    }
+  }
+}

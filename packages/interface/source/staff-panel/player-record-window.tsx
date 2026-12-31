@@ -14,7 +14,7 @@ interface PlayerRecordWindowProps extends StaffPageProps {
   readonly record: PlayerRecord | undefined;
 }
 
-const PLAYER_RECORD_RULES: WindowRules = { size: [292, 225], place: [200, 4], margins: [25, 6, 7] };
+const PLAYER_RECORD_RULES: WindowRules = { size: [292, 234], place: [200, 4], margins: [25, 6, 7] };
 
 const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title: string, value: string])[] => [
   [1, 'Name', record.name],
@@ -55,9 +55,9 @@ export const PlayerRecordFacts = (props: PlayerRecordWindowProps) => {
       </Show>
       <div class={styles['buttons']}>
         <PushButton onPress={() => openStaffWindow(props.controls.staff, 'playerChat', props.id)}>Room Chat</PushButton>
-        <Show when={canSendMessage()}>
-          <PushButton onPress={() => windows.open({ kind: 'message', id: props.id })}>Send Message</PushButton>
-        </Show>
+        <PushButton isDisabled={!canSendMessage()} onPress={() => windows.open({ kind: 'message', id: props.id })}>
+          Send Message
+        </PushButton>
         <PushButton onPress={() => openStaffWindow(props.controls.staff, 'visits', props.id)}>Room Visits</PushButton>
         <span />
         <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>

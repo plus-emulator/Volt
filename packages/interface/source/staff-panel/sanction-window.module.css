@@ -3,7 +3,6 @@
     position: relative;
     inline-size: 23.1875rem;
     block-size: 16.4375rem;
-    font-size: var(--font-size-tools);
   }
 
   .topic,
@@ -27,7 +26,8 @@
 
   .info {
     inset-block-start: 5rem;
-    line-height: 1.25rem;
+    color: var(--color-text-on-dark);
+    font: var(--font-size-body) / 1.0625rem var(--font-interface);
   }
 
   .text {
@@ -42,7 +42,6 @@
       border-image: none;
       border-radius: 0;
       background: transparent;
-      resize: none;
     }
   }
 
@@ -52,6 +51,8 @@
     grid-template-columns: 6.25rem auto;
     gap: 0.3125rem;
     align-items: center;
+    color: var(--color-text-on-dark);
+    font: var(--font-size-body) var(--font-interface);
   }
 
   .custom {
@@ -63,6 +64,13 @@
   .custom > button {
     inline-size: 6.25rem;
     min-block-size: 1.3125rem;
+    padding-inline: 0;
+  }
+
+  @media not (pointer: coarse) {
+    .default > button {
+      font: var(--font-card);
+    }
   }
 
   @media (pointer: coarse) {

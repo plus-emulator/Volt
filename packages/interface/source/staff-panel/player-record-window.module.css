@@ -10,10 +10,9 @@
     box-sizing: border-box;
     inline-size: 17.5rem;
     block-size: 12.625rem;
-    padding: 0.4375rem 0.3125rem 0.3125rem 0.4375rem;
+    padding: 0.3125rem 0.3125rem 0.125rem;
     border-radius: var(--radius-inner);
     background: var(--color-field-hovered);
-    font-size: var(--font-size-tools);
     line-height: var(--player-record-row);
   }
 
@@ -45,6 +44,11 @@
       overflow: hidden;
       white-space: nowrap;
     }
+
+    & > dd {
+      margin-inline-start: -0.0625rem;
+      padding-inline-start: 0.0625rem;
+    }
   }
 
   .email,
@@ -64,12 +68,10 @@
     grid-template-rows: repeat(5, 1.3125rem);
     align-content: start;
     gap: 0.0625rem;
-    margin-block-start: -0.125rem;
 
     & > button {
       min-block-size: 0;
       padding-inline: 0;
-      font-size: var(--font-size-tools);
     }
   }
 

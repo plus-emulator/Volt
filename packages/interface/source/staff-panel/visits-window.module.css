@@ -4,7 +4,6 @@
     box-sizing: border-box;
     block-size: 100%;
     background: var(--color-field-hovered);
-    font-size: var(--font-size-tools);
     line-height: 0.875rem;
   }
 

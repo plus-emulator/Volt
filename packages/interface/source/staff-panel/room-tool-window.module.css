@@ -4,8 +4,9 @@
 
     position: relative;
     inline-size: 14.375rem;
+    max-inline-size: none;
     block-size: 24.0625rem;
-    font-size: var(--font-size-tools);
+    margin-inline-end: -0.125rem;
     line-height: 0.8125rem;
   }
 
@@ -31,7 +32,12 @@
 
   .name,
   .description {
+    display: -webkit-box;
+    align-self: start;
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .description {
@@ -62,13 +68,19 @@
     }
 
     & > dd:first-of-type {
-      margin-inline-start: -0.9375rem;
+      display: grid;
+      justify-content: start;
+      margin-inline-start: -1rem;
     }
 
     & button {
-      padding: 0;
+      max-inline-size: 4.4375rem;
+      padding: 0 0.0625rem;
+      overflow: hidden;
       font: inherit;
       text-decoration: underline;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 
@@ -109,7 +121,12 @@
     inline-size: 14.1875rem;
 
     & textarea {
-      resize: none;
+      grid-row: 2;
+      padding: 0 0.0625rem;
+      border: 0.0625rem solid var(--color-text-on-field);
+      border-image: none;
+      border-radius: 0;
+      background: transparent;
     }
   }
 

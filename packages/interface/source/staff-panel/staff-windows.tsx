@@ -9,6 +9,7 @@ import { MessageWindow } from './message-window.tsx';
 import { RoomToolWindow } from './room-tool-window.tsx';
 import { SanctionWindow } from './sanction-window.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
+import styles from './staff-windows.module.css';
 import { StartPanel } from './start-panel.tsx';
 import { PlayerRecordWindow } from './player-record-window.tsx';
 import { VisitsWindow } from './visits-window.tsx';
@@ -53,8 +54,12 @@ const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow 
 };
 
 export const StaffWindows = (props: StaffPageProps) => {
-  loadPanelArt('staff');
+  loadPanelArt('staff', 'plain-buttons');
   return (
-    <For each={props.controls.staff.windows.shown()}>{(window) => <StaffWindowView window={window} {...props} />}</For>
+    <div class={styles['desk']}>
+      <For each={props.controls.staff.windows.shown()}>
+        {(window) => <StaffWindowView window={window} {...props} />}
+      </For>
+    </div>
   );
 };

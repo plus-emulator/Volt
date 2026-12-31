@@ -56,13 +56,14 @@ interface ReportRowProps extends StaffPageProps {
 const ReportRow = (props: ReportRowProps) => {
   const { safety, staff } = props.controls;
   const texts = createMemo(() => safety.loadTopicTexts());
+  const topic = () => describeTopic(props.report.topicId, safety.reports.topicGroups, texts());
   return (
     <div class={styles['report']} data-striped={props.isStriped ? '' : undefined}>
       <span class={styles['texts']}>
         <span>{props.report.priority}</span>
-        <span>{describeTopic(props.report.topicId, safety.reports.topicGroups, texts())}</span>
+        <span title={topic()}>{topic()}</span>
         <span>{describeReportSource(props.report.sourceId)}</span>
-        <span>{props.report.reported?.name}</span>
+        <span title={props.report.reported?.name}>{props.report.reported?.name}</span>
         <span class={styles['age']}>
           <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />
           {describeAge(props.report)}

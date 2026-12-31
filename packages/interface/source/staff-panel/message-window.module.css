@@ -6,12 +6,19 @@
     gap: 0.3125rem 0;
     box-sizing: border-box;
     inline-size: 12.5rem;
-    font-size: var(--font-size-tools);
 
     & > textarea {
       grid-row: 2;
       inline-size: 12.4375rem;
-      resize: none;
+      padding: 0 0.0625rem;
+      border: 0.0625rem solid var(--color-text-on-field);
+      border-image: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    & select {
+      padding-inline-end: 1.5rem;
     }
 
     & > button {

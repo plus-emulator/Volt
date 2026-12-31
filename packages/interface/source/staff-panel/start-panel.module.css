@@ -17,8 +17,7 @@
     padding-inline-start: 0.3125rem;
     border: 0.0625rem solid transparent;
     border-radius: var(--radius-inner);
-    font-size: var(--font-size-tools);
-    font-weight: bold;
+    font: bold var(--font-size-tools) var(--font-interface);
     text-align: start;
     white-space: nowrap;
 

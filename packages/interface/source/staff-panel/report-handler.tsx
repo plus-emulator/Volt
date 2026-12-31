@@ -36,6 +36,7 @@ const PartyRecord = (props: StaffPageProps & { readonly id: number }) => {
 
 const ReportParties = (props: ReportDetailsProps) => {
   const texts = createMemo(() => props.controls.safety.loadTopicTexts());
+  const topic = () => describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts());
   return (
     <div class={styles['reports']}>
       <div class={styles['header']}>
@@ -47,7 +48,7 @@ const ReportParties = (props: ReportDetailsProps) => {
       <div class={styles['list']}>
         <div class={styles['header']}>
           <span>{props.report.sender.name}</span>
-          <span>{describeTopic(props.report.topicId, props.controls.safety.reports.topicGroups, texts())}</span>
+          <span title={topic()}>{topic()}</span>
           <span>{describeReportSource(props.report.sourceId)}</span>
           <span>{describeAge(props.report)}</span>
         </div>
@@ -72,7 +73,7 @@ const ReportParties = (props: ReportDetailsProps) => {
 
 const ReportButtons = (props: ReportDetailsProps) => {
   const { staff } = props.controls;
-  const [isOpeningNext, setIsOpeningNext] = createSignal(false);
+  const [isOpeningNext, setIsOpeningNext] = createSignal(true);
   const openNext = (): void => {
     const next = [...staff.desk.reportsById.values()]
       .filter(({ handler, id }) => !handler && id !== props.id)

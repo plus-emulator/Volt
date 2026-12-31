@@ -1,11 +1,11 @@
 @layer components {
   .handler {
     --report-text: #a2d6ea;
+    --report-useless: #ff9090;
 
     position: relative;
     inline-size: 100%;
     block-size: 100%;
-    font-size: var(--font-size-tools);
     line-height: 0.8125rem;
   }
 
@@ -22,12 +22,22 @@
     block-size: 0.8125rem;
 
     & > span {
+      padding-inline-end: 0.125rem;
       overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
 
-  .reports > .header {
+  .reports > .header,
+  .caption,
+  .next {
+    color: var(--color-text-on-dark);
+    font: var(--font-desk-on-dark, inherit);
+  }
+
+  .reports > .header,
+  .caption {
     font-weight: bold;
   }
 
@@ -70,6 +80,19 @@
   .release,
   .next {
     position: absolute;
+  }
+
+  .useless > button {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: 0 -0.0625rem;
+      background: var(--report-useless);
+      mix-blend-mode: multiply;
+      content: "";
+    }
   }
 
   .resolved,
