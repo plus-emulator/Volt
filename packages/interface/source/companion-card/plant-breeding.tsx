@@ -1,5 +1,5 @@
 import type { Avatar } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { createEffect, createSignal, Show } from 'solid-js';
 import { BreedingQuestion } from '../breeding-question/breeding-question.tsx';
 import { followSource } from '../follow-source.ts';
 import { PetPicker } from '../pet-picker/pet-picker.tsx';
@@ -17,13 +17,20 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
   const readText = useWindowTexts();
   const partners = followSource(room, () => companions.breeding.listPartners(props.plant));
   const [pickedId, setPickedId] = createSignal<number>();
+  const partner = () => partners().find(({ accountId }) => accountId === pickedId());
+  createEffect(
+    () => pickedId() !== undefined && partner() === undefined,
+    (hasLostPartner) => {
+      if (hasLostPartner) setPickedId(undefined);
+    },
+  );
   const breed = (partnerId: number): void => {
     companions.care.breed({ petId: props.plant.accountId, partnerId });
     props.onClose();
   };
   return (
     <Show
-      when={pickedId()}
+      when={partner()}
       fallback={
         <PetPicker
           pets={partners()}
@@ -34,12 +41,12 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
         />
       }
     >
-      {(partnerId) => (
+      {(picked) => (
         <BreedingQuestion
-          pair={{ petId: props.plant.accountId, partnerId: partnerId() }}
+          pair={{ petId: props.plant.accountId, partnerId: picked().accountId }}
           room={room}
           onRefuse={props.onClose}
-          onConsent={() => breed(partnerId())}
+          onConsent={() => breed(picked().accountId)}
         />
       )}
     </Show>

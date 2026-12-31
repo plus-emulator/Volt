@@ -1,5 +1,5 @@
 import { findPlant, type PlantPair, type Room } from '@volt/world';
-import { createEffect, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -24,12 +24,6 @@ export const BreedingQuestion = (props: BreedingQuestionProps) => {
   const plant = followSource(props.room, ({ avatars }) => findPlant(avatars, props.pair.petId));
   const partner = followSource(props.room, ({ avatars }) => findPlant(avatars, props.pair.partnerId));
   const partnerOwner = () => partner()?.owner?.name ?? '';
-  createEffect(
-    () => plant() === undefined || partner() === undefined,
-    (hasLostPlant) => {
-      if (hasLostPlant) props.onRefuse();
-    },
-  );
   return (
     <Panel
       title={readText('breedpets.widget.title', { name: plant()?.name ?? '' })}
