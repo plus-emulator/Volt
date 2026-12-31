@@ -7,8 +7,9 @@
     --tray-easing: cubic-bezier(0.33, 1, 0.68, 1);
 
     position: absolute;
-    inset-block: var(--edge-top) calc(var(--edge-bottom) + max(3.125rem, var(--size-control) + 1rem));
+    inset-block: env(safe-area-inset-top) 3.125rem;
     inset-inline-start: 0;
+    z-index: -1;
     inline-size: var(--tray-width);
     container-type: inline-size;
     visibility: hidden;
@@ -18,6 +19,10 @@
       --tray-width: min(25.8125rem, 100% - 4.8125rem);
     }
 
+    @media (pointer: coarse) or (width < 60rem) or (height < 30rem) {
+      inset-block: var(--edge-top) calc(var(--edge-bottom) + max(3.125rem, var(--size-control) + 1rem));
+    }
+
     &[data-open] {
       visibility: visible;
       transition: none;
@@ -25,6 +30,12 @@
   }
 
   .lines {
+    --thin-track-edge: #3b3933;
+    --thin-track: rgb(0 0 0 / 80%);
+    --thin-thumb:
+      linear-gradient(#387697 0 0) center 0.0625rem / calc(100% - 0.125rem) calc(100% - 0.1875rem) no-repeat padding-box,
+      linear-gradient(#1f4153 0 0) bottom / 100% 0.0625rem no-repeat padding-box, #428bb2 padding-box;
+
     block-size: 100%;
     background: var(--tray-backdrop);
     clip-path: inset(0 100% 0 0);
@@ -35,9 +46,19 @@
     }
 
     > :first-child {
+      align-content: safe end;
       overflow-x: hidden;
       scrollbar-gutter: auto;
-      scrollbar-width: none;
+
+      @media (pointer: coarse) {
+        scrollbar-width: none;
+      }
+
+      &::after {
+        display: block;
+        block-size: 6.25rem;
+        content: "";
+      }
     }
   }
 
@@ -81,6 +102,8 @@
     display: grid;
     grid-template-columns: 3.875rem minmax(0, 1fr);
     align-items: start;
+    box-sizing: border-box;
+    inline-size: 100cqi;
     padding-inline-start: 0.1875rem;
   }
 

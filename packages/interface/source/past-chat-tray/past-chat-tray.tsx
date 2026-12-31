@@ -1,11 +1,12 @@
 import type { Player } from '@volt/world';
-import { Show } from 'solid-js';
+import { createEffect, Show } from 'solid-js';
 import { BubbleWords } from '../chat-bubble/bubble-words.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { asSpeech, findMoment, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
 import type { SafetyControls } from '../safety-controls.ts';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './past-chat-tray.module.css';
 
@@ -35,13 +36,21 @@ export const PastChatTray = (props: PastChatTrayProps) => {
   const isOwn = (line: PastLine | undefined): boolean =>
     line !== undefined && asSpeech(line)?.speaker.accountId === props.player.details?.id;
 
+  const isOpen = (): boolean => props.openPanels.has('past-chat');
+  let list: HTMLDivElement | undefined;
+  createEffect(isOpen, (hasOpened) => {
+    const viewport = list?.firstElementChild;
+    if (hasOpened && viewport) viewport.scrollTo(0, viewport.scrollHeight);
+  });
+
   return (
-    <aside
-      class={styles['tray']}
-      aria-label="Chat history"
-      data-open={props.openPanels.has('past-chat') ? '' : undefined}
-    >
-      <div class={styles['lines']}>
+    <aside class={styles['tray']} aria-label="Chat history" data-open={isOpen() ? '' : undefined}>
+      <div
+        ref={(element) => {
+          list = element;
+        }}
+        class={[styles['lines'], scrollStyles['thin']]}
+      >
         <VirtualList
           count={lines().length}
           firstPosition={lines().length - 1}
