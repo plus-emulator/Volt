@@ -14,7 +14,7 @@ The bar measures the space that the other buttons leave and shows that many frie
 
 The tabs keep the order of the official client: the order in which the hotel lists the friends. A friend who comes online, has news or sends an invitation while the chats are closed moves to the front. A message moves nobody and marks no tab. The chats button blinks as long as one message is unread, and its hidden text gives the count.
 
-The arrow at the end folds the tabs. The hotel keeps that choice with the other interface flags, so the bar is the same after the next sign-in. The official bar slides for 140 milliseconds; ours changes at once.
+The arrow at the end folds the tabs. The hotel keeps that choice with the other interface flags, so the bar is the same after the next sign-in. The bar slides for 140 milliseconds, as the official one does, and changes at once for a player who asked for less motion.
 
 ## Conversations have their own panel
 
