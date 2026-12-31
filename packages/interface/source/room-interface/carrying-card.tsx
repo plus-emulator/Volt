@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
 import type { BuildingControls, Carrying } from '../building-controls.ts';
+import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 
@@ -13,7 +14,7 @@ export const CarryingCard = (props: CarryingCardProps) => (
     label="Placing"
     title="Placing"
     commands={
-      <>
+      <FlatButtons>
         <PushButton onPress={props.building.placeCarried}>Place</PushButton>
         <Show when={props.carrying.kind === 'floor'}>
           <PushButton onPress={props.building.turnCarried}>Rotate</PushButton>
@@ -21,7 +22,7 @@ export const CarryingCard = (props: CarryingCardProps) => (
         <Show when={props.carrying.isPlaced}>
           <PushButton onPress={props.building.pickUpCarried}>Pick up</PushButton>
         </Show>
-      </>
+      </FlatButtons>
     }
     onClose={props.building.stopCarrying}
   >

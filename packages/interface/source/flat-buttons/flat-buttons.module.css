@@ -1,0 +1,10 @@
+@layer components {
+  .flat {
+    --art-button: var(--art-flat-night-button);
+    --art-button-hovered: var(--art-flat-night-button-hovered);
+    --art-button-pressed: var(--art-flat-night-button-pressed);
+    --color-text-on-field: #fff;
+
+    display: contents;
+  }
+}

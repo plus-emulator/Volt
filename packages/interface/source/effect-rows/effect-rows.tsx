@@ -1,6 +1,7 @@
 import { findPlayerAvatar, type Player, type Room } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { EffectControls } from '../effect-controls.ts';
+import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -34,17 +35,19 @@ export const EffectRows = (props: EffectRowsProps) => {
         when={entries().length > 0}
         fallback={<p class={styles['notice']}>{readText('widget.memenu.effects.info')}</p>}
       >
-        <VirtualGrid entries={entries()} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
-          {(effect) => (
-            <EffectRow
-              effect={effect()}
-              title={titles().get(`fx_${effect().id}`) ?? `Effect ${effect().id}`}
-              iconUrl={locateIcon(effect().id)}
-              isWorn={effect().id === wornId()}
-              commands={commands}
-            />
-          )}
-        </VirtualGrid>
+        <FlatButtons>
+          <VirtualGrid entries={entries()} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
+            {(effect) => (
+              <EffectRow
+                effect={effect()}
+                title={titles().get(`fx_${effect().id}`) ?? `Effect ${effect().id}`}
+                iconUrl={locateIcon(effect().id)}
+                isWorn={effect().id === wornId()}
+                commands={commands}
+              />
+            )}
+          </VirtualGrid>
+        </FlatButtons>
       </Show>
     </div>
   );

@@ -10,6 +10,7 @@ export { CRAFTING_ART } from './crafting.ts';
 export { DOORBELL_ART } from './doorbell.ts';
 export { DRAGON_ADOPTION_ART } from './dragon-adoption.ts';
 export { EFFECTS_ART } from './effects.ts';
+export { FLAT_BUTTONS_ART } from './flat-buttons.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
 export { FRAME_HELP_ART } from './frame-help.ts';

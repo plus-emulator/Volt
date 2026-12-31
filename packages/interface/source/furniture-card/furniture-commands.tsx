@@ -1,12 +1,12 @@
 import type { FurniturePermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
+import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { LabelStyleButton } from './label-style-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './furniture-card.module.css';
 
 interface FurnitureCommandsProps {
   readonly furniture: SelectedFurniture;
@@ -20,7 +20,7 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
   const canUse = () => props.permissions.canUse || building.hasPurposeForPlayer(props.furniture);
   const canPickUp = () => props.permissions.canCollect || props.permissions.canSendBack;
   return (
-    <div class={styles['commands']}>
+    <FlatButtons>
       <Show when={props.permissions.canMove}>
         <PushButton onPress={() => building.carryFromRoom(props.furniture)}>
           {readText('infostand.button.move')}
@@ -41,6 +41,6 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
       </Show>
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
       <LabelStyleButton furniture={props.furniture} controls={props.controls} />
-    </div>
+    </FlatButtons>
   );
 };

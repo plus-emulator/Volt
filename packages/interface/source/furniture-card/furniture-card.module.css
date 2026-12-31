@@ -102,23 +102,6 @@
     }
   }
 
-  .commands {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: end;
-    gap: 0.625rem;
-    margin-block-start: 0.125rem;
-    font: var(--font-card-on-dark);
-
-    @media not (pointer: coarse) {
-      --size-control: 1.5625rem;
-
-      & > button {
-        padding-inline: 0.5313rem;
-      }
-    }
-  }
-
   .owner {
     display: flex;
     align-items: center;
