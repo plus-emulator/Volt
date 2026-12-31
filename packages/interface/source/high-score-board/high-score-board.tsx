@@ -51,7 +51,9 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
           <For each={props.highScores.scores}>
             {({ playerNames, score }) => (
               <li class={styles['row']}>
-                <span class={styles['names']}>{playerNames.join(', ')}</span>
+                <span class={styles['names']} title={playerNames.join(', ')}>
+                  {playerNames.join(', ')}
+                </span>
                 <span>{writeScore(score, props.highScores.rule)}</span>
               </li>
             )}

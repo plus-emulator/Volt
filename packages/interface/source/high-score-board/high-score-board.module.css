@@ -29,16 +29,27 @@
       inset 0 0 0 0.0625rem var(--color-bubble-border),
       inset 0 0 0 0.125rem var(--color-bubble-shine);
     color: var(--color-text-on-field);
-    font-size: var(--font-size-dense);
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
     pointer-events: auto;
 
+    &::before,
     &::after {
       position: absolute;
-      inset-block-start: 100%;
-      inset-inline-start: calc(50% - 0.375rem);
-      border: 0.375rem solid transparent;
+      inset-block-start: calc(100% - 0.0625rem);
+      inset-inline-start: calc(50% - 0.4375rem);
+      border: 0.4375rem solid transparent;
       border-block-start-color: var(--color-bubble-border);
+      border-block-end: 0;
       content: "";
+    }
+
+    &::after {
+      inset-block-start: calc(100% - 0.125rem);
+      inset-inline-start: calc(50% - 0.375rem);
+      border-width: 0.375rem;
+      border-block-start-color: var(--board-shade);
+      border-block-end: 0;
     }
   }
 
@@ -46,11 +57,11 @@
     box-sizing: border-box;
     block-size: 1.25rem;
     margin: 0 0 0.125rem 0.0625rem;
-    padding: 0.125rem;
+    padding: 0.25rem 0.125rem 0;
     border-radius: 0.1875rem 0.1875rem 0 0;
     background: #3f3f3f;
     color: var(--color-text-on-backdrop);
-    font-size: inherit;
+    font-size: 0.75rem;
     text-align: center;
   }
 
@@ -62,14 +73,20 @@
   }
 
   .row {
-    padding: 0.125rem;
+    box-sizing: border-box;
+    block-size: 1.25rem;
+    padding: 0.25rem 0.8125rem 0 0.25rem;
+
+    & > :last-child {
+      text-align: end;
+    }
   }
 
   .header {
     & span {
       box-sizing: border-box;
       block-size: 1.4375rem;
-      padding: 0.1875rem 0.125rem;
+      padding: 0.25rem 0.125rem 0 0.1875rem;
       border: 0.0625rem solid var(--board-edge);
       border-radius: 0.125rem;
       box-shadow:
@@ -79,7 +96,7 @@
 
     & span + span {
       margin-inline-start: -0.0625rem;
-      padding-inline-end: 0.375rem;
+      padding-inline-end: 0.3125rem;
       text-align: end;
     }
   }
@@ -90,7 +107,8 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    background: #676767;
+    border-radius: 0.25rem;
+    background: #000;
     color: var(--color-text-on-dark);
     list-style: none;
   }
@@ -116,6 +134,7 @@
     margin: 0.0625rem 0 -0.375rem;
     padding: 0.25rem 0 0.5rem;
     color: var(--board-faint-text);
+    font-size: 0.75rem;
     text-align: center;
   }
 }
