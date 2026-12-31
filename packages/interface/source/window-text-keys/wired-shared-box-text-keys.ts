@@ -48,6 +48,7 @@ export const WIRED_SHARED_BOX_TEXT_KEYS = [
   'wiredfurni.params.group.select',
   'wiredfurni.params.groupselection',
   'wiredfurni.params.grouptype.0',
+  'wiredfurni.params.grouptype.1',
   'wiredfurni.params.show_message.bubble_width.-1',
   'wiredfurni.params.show_message.bubble_width.0',
   'wiredfurni.params.show_message.bubble_width.1',

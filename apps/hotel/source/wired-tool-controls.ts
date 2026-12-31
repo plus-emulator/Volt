@@ -45,6 +45,7 @@ export const createWiredToolControls = (
       ...world,
       ...art,
       followLink: stage.links.follow,
+      requestGroups: session.panelCommands.groups.requestOwn,
     }),
     wiredChests,
     wiredRoom: createWiredRoomControls(world.wiredRoom, session, art),

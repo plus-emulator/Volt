@@ -1,7 +1,8 @@
-import type { Wired, WiredBox, WiredSettings } from '@volt/world';
+import type { Groups, Wired, WiredBox, WiredSettings } from '@volt/world';
 
 export interface WiredControls {
   readonly wired: Wired;
+  readonly groups: Groups;
   readonly pictureArtUrl: string;
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openMenu: (place: string) => void;
@@ -9,6 +10,7 @@ export interface WiredControls {
   readonly refreshVariables: (hash: number) => void;
   readonly applySnapshot: (furnitureId: number) => void;
   readonly shareAddons: (furnitureId: number) => void;
+  readonly requestGroups: () => void;
   readonly readOwnFigure: () => string;
   readonly readServerForms: () => string;
   readonly createKey: (furnitureId: number, isReadKey: boolean) => void;

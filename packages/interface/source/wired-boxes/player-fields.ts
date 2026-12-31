@@ -1,8 +1,8 @@
 import { ownWords } from '../wired-fields/field-text.ts';
+import { groupSelect } from '../wired-fields/group-select.tsx';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { type FormOptions, menu, menuOf } from '../wired-fields/plain-fields.tsx';
 import { textModes } from '../wired-fields/text-modes.tsx';
-import { textBox } from '../wired-fields/text-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 
 const NAMED_EFFECTS = [
@@ -10,7 +10,6 @@ const NAMED_EFFECTS = [
 ] as const;
 const NO_EFFECT = 0;
 const OF_FURNITURE = -1;
-const LONGEST_GROUP_NUMBER = 10;
 
 const nameEffect = (id: number): FieldOption => {
   if (id === NO_EFFECT) return { value: id, title: 'wiredfurni.params.user_effect.none' };
@@ -45,8 +44,5 @@ export const groupNumber = menu('wiredfurni.params.group.owned', 0, listGroups);
 
 export const groupChoice = textModes('wiredfurni.params.groupselection', [
   { title: 'wiredfurni.params.grouptype.0' },
-  {
-    title: ownWords('Group with this number'),
-    field: textBox('wiredfurni.tooltip.group', { longest: LONGEST_GROUP_NUMBER }),
-  },
+  { title: 'wiredfurni.params.grouptype.1', field: groupSelect },
 ]);

@@ -1,21 +1,25 @@
 import type { WiredControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Player, PluginMessages, Wired } from '@volt/world';
+import type { Groups, Player, PluginMessages, Wired } from '@volt/world';
 
 interface WiredSources {
+  readonly groups: Groups;
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
   readonly wired: Wired;
   readonly loadTexts: WiredControls['loadTexts'];
   readonly pictureArtUrl: string;
   readonly followLink: (link: string) => void;
+  readonly requestGroups: () => void;
 }
 
 export const createWiredControls = (
   commands: HotelSession['panelCommands']['wired'],
-  { followLink, loadTexts, pictureArtUrl, player, pluginMessages, wired }: WiredSources,
+  { followLink, groups, loadTexts, pictureArtUrl, player, pluginMessages, requestGroups, wired }: WiredSources,
 ): WiredControls => ({
   wired,
+  groups,
+  requestGroups,
   loadTexts,
   pictureArtUrl,
   openMenu: (place) => followLink(`wiredmenu/${place}`),
