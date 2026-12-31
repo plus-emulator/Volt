@@ -1,10 +1,10 @@
-import { createMemo, Show } from 'solid-js';
+import { createEffect, createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { createQueryDraft } from './create-query-draft.ts';
 import type { RunningSearch } from './follow-room-search.ts';
 import { NavigatorFooter } from './navigator-footer.tsx';
 import styles from './navigator-panel.module.css';
@@ -26,6 +26,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const search = followSource(navigator, (source) => source.search);
+  const draft = createQueryDraft(navigator);
   const chosenTab = createMemo<string | undefined>((kept) => TABS.find((tab) => tab === search().category) ?? kept);
   const hasSavedSearches = followSource(navigator, ({ window }) => window?.isPaneOpen ?? false);
   const toggleSavedSearches = (): void => {
@@ -33,7 +34,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
     if (window) choices.rememberWindow({ ...window, isPaneOpen: !window.isPaneOpen });
   };
 
-  followSearch(search, (wanted) => props.running.start(wanted));
+  createEffect(search, (wanted) => props.running.start(wanted));
 
   return (
     <div class={styles['navigator']}>
@@ -48,18 +49,14 @@ export const RoomSearch = (props: RoomSearchProps) => {
         >
           <ArtIcon name="save-search" title="★" />
         </button>
-        <TabBar
-          tabs={tabs()}
-          chosen={chosenTab()}
-          onChoose={(category) => navigator.changeSearch({ category, query: '' })}
-        />
+        <TabBar tabs={tabs()} chosen={chosenTab()} onChoose={draft.chooseCategory} />
       </nav>
       <div class={styles['body']}>
         <Show when={hasSavedSearches()}>
           <SavedSearches controls={props.controls} />
         </Show>
         <div class={styles['search']}>
-          <SearchBar controls={props.controls} onRepeat={props.running.start} />
+          <SearchBar draft={draft} onRepeat={() => props.running.start(search())} />
           <div class={styles['results']} aria-busy={props.running.isBusy() ? 'true' : 'false'}>
             <Show when={props.running.foundRooms()}>
               {(shownRooms) => <RoomSections found={shownRooms()} controls={props.controls} />}

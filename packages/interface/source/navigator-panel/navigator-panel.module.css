@@ -11,6 +11,28 @@
     --color-crowd-quiet: #63b162;
     --color-crowd-busy: #ffb11b;
     --color-crowd-nearly-full: #c2332c;
+    --shape-stepped-box: polygon(
+      0.125rem 0,
+      calc(100% - 0.125rem) 0,
+      calc(100% - 0.125rem) 0.0625rem,
+      calc(100% - 0.0625rem) 0.0625rem,
+      calc(100% - 0.0625rem) 0.125rem,
+      100% 0.125rem,
+      100% calc(100% - 0.125rem),
+      calc(100% - 0.0625rem) calc(100% - 0.125rem),
+      calc(100% - 0.0625rem) calc(100% - 0.0625rem),
+      calc(100% - 0.125rem) calc(100% - 0.0625rem),
+      calc(100% - 0.125rem) 100%,
+      0.125rem 100%,
+      0.125rem calc(100% - 0.0625rem),
+      0.0625rem calc(100% - 0.0625rem),
+      0.0625rem calc(100% - 0.125rem),
+      0 calc(100% - 0.125rem),
+      0 0.125rem,
+      0.0625rem 0.125rem,
+      0.0625rem 0.0625rem,
+      0.125rem 0.0625rem
+    );
 
     display: contents;
 
@@ -158,6 +180,10 @@
         pointer-events: auto;
         appearance: none;
       }
+    }
+
+    &[data-left-over] > input {
+      color: var(--color-search-hint);
     }
 
     &:has(:placeholder-shown)::after {
