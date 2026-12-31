@@ -13,6 +13,8 @@
   }
 
   .description {
+    box-sizing: border-box;
+    block-size: calc-size(auto, round(size, 1px));
     margin: 0;
     padding: 0.125rem 0.125rem 0.0875rem;
     color: var(--group-text);

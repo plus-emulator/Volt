@@ -7,10 +7,6 @@ import { GroupPanel } from './group-panel.tsx';
 export const GroupWindows = (props: HotelControls) => {
   const details = followSource(props.groups.openGroup, (openGroup) => openGroup.details);
   const clubNeed = followSource(props.groups.openGroup, (openGroup) => openGroup.clubNeed);
-  const openProfile = (accountId: number): void => {
-    props.groups.openGroup.close();
-    props.profile.open(accountId);
-  };
   return (
     <>
       <Show when={details()}>
@@ -21,7 +17,7 @@ export const GroupWindows = (props: HotelControls) => {
             player={props.player}
             friends={props.friends.friends}
             onEnterRoom={props.navigation.enterRoom}
-            onOpenProfile={openProfile}
+            onOpenProfile={props.profile.open}
           />
         )}
       </Show>

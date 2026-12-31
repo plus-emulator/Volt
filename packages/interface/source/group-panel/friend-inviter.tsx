@@ -6,6 +6,7 @@ import { PageTurner } from '../page-turner/page-turner.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { SearchBox } from '../search-box/search-box.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
@@ -42,7 +43,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
         <div class={styles['search']}>
           <SearchBox label={props.word('groups.invite_friends.search')} longestText={LONGEST_NAME} onInput={search} />
         </div>
-        <div class={[etchedStyles['box'], styles['list']]}>
+        <div class={[etchedStyles['box'], scrollStyles['thin'], styles['list']]}>
           <Show
             when={friends().length > 0 ? pageNumber() + 1 : 0}
             keyed
@@ -55,6 +56,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
                   groupId={props.details.id}
                   controls={props.controls}
                   word={props.word}
+                  onOpenProfile={props.onOpenProfile}
                 />
               )}
             </VirtualGrid>

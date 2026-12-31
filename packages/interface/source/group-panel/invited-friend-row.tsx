@@ -13,6 +13,7 @@ interface InvitedFriendRowProps {
   readonly groupId: number;
   readonly controls: GroupControls;
   readonly word: TextReader;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const PROGRESS_KEYS: Readonly<Record<InvitationProgress, WindowTextKey>> = {
@@ -30,9 +31,15 @@ export const InvitedFriendRow = (props: InvitedFriendRowProps) => {
   };
   return (
     <div class={[etchedStyles['box'], styles['row']]}>
-      <span class={styles['face']}>
+      <button
+        class={styles['face']}
+        type="button"
+        title={props.word('group.members.showinfo')}
+        aria-label={`Profile of ${props.friend.name}`}
+        onClick={() => props.onOpenProfile(props.friend.id)}
+      >
         <PlayerFace figure={props.friend.figure} />
-      </span>
+      </button>
       <span class={styles['friend']}>{props.friend.name}</span>
       <PushButton
         label={`${title()} ${props.friend.name}`}

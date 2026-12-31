@@ -1,5 +1,5 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { createSignal, Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import type { TextReader } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -22,18 +22,23 @@ const TypeIcon = (props: Pick<JoinButtonProps, 'details' | 'locateImage'>) => (
 );
 
 export const JoinButton = (props: JoinButtonProps) => {
-  const join = (): void => props.onJoin(props.details.id);
+  const [askedDetails, setAskedDetails] = createSignal<GroupDetails>();
+  const isAsked = () => askedDetails() === props.details;
+  const join = (): void => {
+    setAskedDetails(props.details);
+    props.onJoin(props.details.id);
+  };
   return (
     <Switch>
       <Match when={props.details.role !== 'none'}>{undefined}</Match>
       <Match when={props.details.access === 'open'}>
-        <PushButton onPress={join}>
+        <PushButton isDisabled={isAsked()} onPress={join}>
           <TypeIcon {...props} />
           {props.word('group.join')}
         </PushButton>
       </Match>
       <Match when={props.details.access === 'request'}>
-        <PushButton onPress={join}>
+        <PushButton isDisabled={isAsked()} onPress={join}>
           <TypeIcon {...props} />
           {props.word('groups.detail.request')}
         </PushButton>

@@ -11,6 +11,7 @@
     padding: 0.4375rem 0 0 0.5rem;
     border: 0 solid;
     border-image: var(--art-conversation-field);
+    border-radius: 0.1875rem;
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
 

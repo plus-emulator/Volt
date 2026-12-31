@@ -33,6 +33,7 @@
 
   .list {
     --box-fill: var(--inviter-list);
+    --grid-gutter: auto;
 
     position: absolute;
     inset-block-start: 4.8125rem;
@@ -45,7 +46,6 @@
     padding: 0.3125rem;
 
     & > div {
-      scrollbar-gutter: auto;
       overflow-x: hidden;
     }
   }
@@ -54,11 +54,11 @@
     --box-fill: var(--inviter-row);
 
     position: relative;
-    min-inline-size: 20.125rem;
+    inline-size: round(down, 100%, 0.125rem);
     box-sizing: border-box;
     block-size: 3.375rem;
 
-    & > button {
+    & > button:last-child {
       position: absolute;
       inset-block-start: 0.875rem;
       inset-inline-end: 0.5rem;
@@ -75,7 +75,15 @@
     place-items: center;
     inline-size: 3.125rem;
     block-size: 3.125rem;
+    padding: 0;
     overflow: hidden;
+
+    & > canvas {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: none;
+      object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
+    }
   }
 
   .friend {
@@ -93,7 +101,7 @@
   }
 
   .empty {
-    margin: 2.3125rem 0 0;
+    margin: 7.125rem 0 0;
     color: var(--inviter-empty);
     font-size: 0.75rem;
     text-align: center;
@@ -118,7 +126,7 @@
       block-size: 15rem;
     }
 
-    .row > button {
+    .row > button:last-child {
       inset-block-start: 0.3125rem;
       block-size: var(--size-control);
     }
