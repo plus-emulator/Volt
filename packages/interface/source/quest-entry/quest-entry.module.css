@@ -79,6 +79,7 @@
     inline-size: 5.75rem;
     block-size: 4.5rem;
     object-fit: none;
+    object-position: calc(50% - 0.02rem) calc(50% - 0.02rem);
     image-rendering: pixelated;
   }
 
@@ -117,7 +118,7 @@
 
   .cancel {
     position: absolute;
-    inset: auto 0.5625rem 0.8125rem auto;
+    inset: auto 0.5625rem 0.9375rem auto;
 
     & button {
       min-block-size: 1.0625rem;

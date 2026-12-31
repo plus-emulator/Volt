@@ -39,6 +39,7 @@
     inline-size: 5.25rem;
     block-size: 4.5rem;
     object-fit: none;
+    object-position: calc(50% - 0.02rem) calc(50% - 0.02rem);
     image-rendering: pixelated;
   }
 
