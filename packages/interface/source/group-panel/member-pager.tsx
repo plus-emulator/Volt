@@ -1,7 +1,7 @@
 import type { MemberPage } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
 import type { TextReader } from '../window-texts.tsx';
@@ -34,9 +34,9 @@ export const MemberPager = (props: MemberPagerProps) => {
   return (
     <div class={styles['pager']}>
       <Show when={props.page.pageNumber > 0}>
-        <PushButton label="Previous page" onPress={() => props.onTurn(props.page.pageNumber - 1)}>
+        <LookButton look="thick" label="Previous page" onPress={() => props.onTurn(props.page.pageNumber - 1)}>
           <ArtIcon name="group-page-previous" title="‹" />
-        </PushButton>
+        </LookButton>
       </Show>
       <span class={styles['pageWords']}>
         {pageWords().before}
@@ -52,9 +52,9 @@ export const MemberPager = (props: MemberPagerProps) => {
         {pageWords().after}
       </span>
       <Show when={props.page.pageNumber + 1 < props.page.pageCount}>
-        <PushButton label="Next page" onPress={() => props.onTurn(props.page.pageNumber + 1)}>
+        <LookButton look="thick" label="Next page" onPress={() => props.onTurn(props.page.pageNumber + 1)}>
           <ArtIcon name="group-page-next" title="›" />
-        </PushButton>
+        </LookButton>
       </Show>
     </div>
   );
