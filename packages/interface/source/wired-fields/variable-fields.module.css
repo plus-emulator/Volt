@@ -6,7 +6,12 @@
 
     & > :first-child {
       flex: 1;
+      min-inline-size: 0;
     }
+  }
+
+  .amount + :last-child {
+    flex: 0 0 5.625rem;
   }
 
   .toggle {

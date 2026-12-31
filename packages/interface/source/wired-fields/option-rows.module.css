@@ -95,7 +95,11 @@
     border: 0;
 
     &:disabled {
-      opacity: 0.5;
+      opacity: var(--disabled-opacity, 0.5);
+
+      & > * {
+        --disabled-opacity: 1;
+      }
     }
   }
 

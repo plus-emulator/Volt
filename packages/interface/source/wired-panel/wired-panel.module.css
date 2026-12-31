@@ -69,6 +69,7 @@
   .fields,
   .plain {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.3125rem;
     min-inline-size: 0;
     margin: 0;
@@ -92,6 +93,7 @@
 
   .advanced {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.3125rem;
     min-inline-size: 0;
 

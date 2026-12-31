@@ -1,6 +1,7 @@
 @layer components {
   .section {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--section-gap);
     min-inline-size: 0;
     padding: calc(var(--section-gap) + var(--ruler-size)) var(--section-inset) 0;
@@ -9,19 +10,6 @@
     &[data-plain] {
       padding-block-start: 0;
       border-image-source: none;
-    }
-  }
-
-  .group {
-    display: grid;
-    gap: 0.3125rem;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-
-    &:disabled {
-      opacity: 0.5;
     }
   }
 
@@ -35,6 +23,25 @@
 
   .row > * {
     flex: 1;
+    min-inline-size: 0;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &:disabled {
+      opacity: var(--disabled-opacity, 0.5);
+
+      & > * {
+        --disabled-opacity: 1;
+      }
+    }
   }
 
   .title {
