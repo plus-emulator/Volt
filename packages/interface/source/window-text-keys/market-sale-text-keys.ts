@@ -15,6 +15,7 @@ export const MARKET_SALE_TEXT_KEYS = [
   'inventory.marketplace.no_trading_privilege.info',
   'inventory.marketplace.result.1',
   'inventory.marketplace.result.2',
+  'inventory.marketplace.result.3',
   'inventory.marketplace.result.title.failure',
   'inventory.marketplace.result.title.success',
   'inventory.marketplace.trading_lock.info',

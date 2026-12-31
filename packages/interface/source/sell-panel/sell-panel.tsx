@@ -150,32 +150,18 @@ export const SellPanel = (props: SellPanelProps) => {
   const readText = useWindowTexts();
   const { commands, marketplace } = props.controls;
   const rules = followSource(marketplace, (source) => source.rules);
+  const openRules = createMemo(() => (rules()?.isOpen ? rules() : undefined));
   onSettled(commands.requestRules);
   return (
     <Show
-      when={rules()}
+      when={openRules()}
       fallback={
         <Panel title={readText('inventory.marketplace.make_offer.title')} rules={SELL_RULES} onClose={props.onClose}>
-          {readText('generic.loading')}
+          <p class={styles['notice']}>{readText(rules() ? 'inventory.marketplace.result.3' : 'generic.loading')}</p>
         </Panel>
       }
     >
-      {(loadedRules) => (
-        <Show
-          when={loadedRules().isOpen}
-          fallback={
-            <Panel
-              title={readText('inventory.marketplace.make_offer.title')}
-              rules={SELL_RULES}
-              onClose={props.onClose}
-            >
-              The marketplace is closed.
-            </Panel>
-          }
-        >
-          <SaleSteps {...props} rules={loadedRules()} />
-        </Show>
-      )}
+      {(loadedRules) => <SaleSteps {...props} rules={loadedRules()} />}
     </Show>
   );
 };
