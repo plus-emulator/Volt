@@ -39,7 +39,7 @@
       --check-gap: 0.4375rem;
       --check-start: 0;
 
-      grid-template: 1rem 4.0625rem 6.6875rem 9rem 2.9375rem / 17.25rem;
+      grid-template: 1rem 4.0625rem 6.6875rem 9rem 2.9375rem / 19.375rem;
 
       & > label {
         --title-height: 1.4375rem;
@@ -61,6 +61,7 @@
 
       grid-template-columns: 3.125rem 1fr;
       gap: 0.3125rem;
+      margin-block-start: 0.25rem;
     }
   }
 }

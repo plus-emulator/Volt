@@ -7,7 +7,7 @@
       --color-room-field: #f18f9b;
 
       & > input {
-        border-image: none;
+        border-image-source: none;
         background: var(--color-room-field);
       }
     }

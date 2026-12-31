@@ -85,7 +85,7 @@
         min-block-size: 0;
         padding: 0 0.0625rem;
         border: 0.0625rem solid var(--color-settings-field-edge);
-        border-image: none;
+        border-image-source: none;
         border-radius: 0;
         background: var(--color-room-field);
         line-height: 0.8125rem;

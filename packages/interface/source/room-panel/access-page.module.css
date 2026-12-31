@@ -27,6 +27,10 @@
         --check-start: 0.3125rem;
       }
 
+      & [type="radio"] {
+        translate: 0 0.0625rem;
+      }
+
       & > :last-child {
         --title-height: 1.125rem;
       }
