@@ -1,4 +1,4 @@
-import { isRoomOwner, readMannequin, wearClothes } from '@volt/world';
+import { isRoomOwner, readMannequin } from '@volt/world';
 import { createSignal, Loading, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
@@ -25,18 +25,24 @@ export const MannequinPanel = (props: LivePanelProps) => {
   const wearing = createWearing(props, mannequin);
   const [isSaving, setSaving] = createSignal(false);
   const canStyle = () => isOwner() || props.canBuild;
-  const shownFigure = () =>
-    isSaving() ? (wearer()?.figure ?? '') : wearClothes(wearer()?.figure ?? '', mannequin().clothes);
+  const { canWear, isClubWear } = wearing.choice.checks;
+  const isStyling = () => canStyle() && !isSaving() && !wearing.isRefused();
   const save = (): void => {
     contents.settings.dressMannequin(props.furnitureId);
-    setSaving(false);
+    props.onClose();
   };
   return (
     <Panel title={text('mannequin.widget.title')} rules={MANNEQUIN_RULES} onClose={props.onClose}>
-      <div class={styles['outfit']} data-styling={canStyle() && !isSaving() ? '' : undefined}>
-        <OutfitPreview figure={shownFigure()} />
+      <div class={styles['outfit']} data-styling={isStyling() ? '' : undefined}>
+        <OutfitPreview
+          clothes={mannequin().clothes}
+          ownFigure={wearer()?.figure ?? ''}
+          isSaving={isSaving()}
+          isOnModel={isStyling() || !canWear()}
+          isClubWear={isClubWear}
+        />
         <Loading>
-          <Switch>
+          <Switch fallback={<PeerView {...wearing.choice} />}>
             <Match when={wearing.isRefused()}>
               <WearRefusal {...wearing.choice} />
             </Match>
@@ -50,9 +56,6 @@ export const MannequinPanel = (props: LivePanelProps) => {
                 onRestyle={() => setSaving(true)}
                 onWear={wearing.ask}
               />
-            </Match>
-            <Match when={!canStyle()}>
-              <PeerView {...wearing.choice} />
             </Match>
           </Switch>
         </Loading>

@@ -1,5 +1,4 @@
-import type { Avatar } from '@volt/world';
-import { BARE_BODY } from './wardrobe.ts';
+import { type Avatar, BARE_BODY } from '@volt/world';
 
 export const concealAvatar = (avatar: Avatar): Avatar => ({
   ...avatar,

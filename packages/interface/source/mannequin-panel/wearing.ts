@@ -7,6 +7,7 @@ import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { isClubOutfit } from './club-outfit.ts';
 
 export interface WearChecks {
+  readonly isClubWear: (clothes: string) => boolean;
   readonly canWear: () => boolean;
   readonly isClubLocked: () => boolean;
 }
@@ -18,10 +19,12 @@ const followWearChecks = (
 ): WearChecks => {
   const wearerGender = followSource(player, ({ details }) => details?.gender.toUpperCase());
   const isClubMember = followSource(player, (source) => source.isClubMember);
-  const figureRules = createMemo(() => (isClubMember() ? Promise.resolve('') : loadFigureRules()));
+  const figureRules = createMemo(() => loadFigureRules());
+  const isClubWear = (clothes: string): boolean => isClubOutfit(figureRules(), clothes);
   return {
+    isClubWear,
     canWear: () => mannequin().gender.toUpperCase() === wearerGender(),
-    isClubLocked: () => !isClubMember() && isClubOutfit(figureRules(), mannequin().clothes),
+    isClubLocked: () => !isClubMember() && isClubWear(mannequin().clothes),
   };
 };
 

@@ -1,5 +1,4 @@
 import {
-  BARE_BODY,
   chooseDirection,
   type FigureArt,
   findPictureArea,
@@ -9,6 +8,7 @@ import {
   type SpriteImage,
 } from '@volt/scene';
 import {
+  dressMannequin,
   findThumbnailPath,
   type FloorFurniture,
   type FurnitureType,
@@ -105,7 +105,7 @@ export class FurniturePictures {
         return {
           name: [clothes, direction].join(),
           load: async () => {
-            const image = (await loadFigure(`${clothes}.${BARE_BODY}`)).drawFullFigure(direction);
+            const image = (await loadFigure(dressMannequin(clothes))).drawFullFigure(direction);
             return image && readTile(image);
           },
         };

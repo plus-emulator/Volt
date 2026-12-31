@@ -1,20 +1,43 @@
-import { Loading, Show } from 'solid-js';
+import { dressMannequin, listClothes, wearClothes } from '@volt/world';
+import { createSignal, Loading, Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { createDraft } from '../create-draft.ts';
 import { ClothesName } from './clothes-name.tsx';
 import styles from './mannequin-panel.module.css';
 
 const quoteName = (name: string): string => (name === '' ? '' : `'${name}'`);
 
-export const OutfitPreview = (props: { readonly figure: string }) => (
-  <span class={styles['mannequin']}>
-    <Loading>
-      <FigureImage avatar={{ kind: 'player', figure: props.figure }} />
-    </Loading>
-  </span>
-);
+interface OutfitPreviewProps {
+  readonly clothes: string;
+  readonly ownFigure: string;
+  readonly isSaving: boolean;
+  readonly isOnModel: boolean;
+  readonly isClubWear: (clothes: string) => boolean;
+}
+
+export const OutfitPreview = (props: OutfitPreviewProps) => {
+  const figure = (): string => {
+    if (props.isSaving) return dressMannequin(props.ownFigure);
+    return props.isOnModel ? dressMannequin(props.clothes) : wearClothes(props.ownFigure, props.clothes);
+  };
+  return (
+    <>
+      <span class={styles['mannequin']}>
+        <Loading>
+          <FigureImage avatar={{ kind: 'player', figure: figure() }} />
+        </Loading>
+      </span>
+      <Loading>
+        <Show when={props.isClubWear(listClothes(figure()))}>
+          <span class={styles['club']} />
+        </Show>
+      </Loading>
+    </>
+  );
+};
 
 interface SavingViewProps {
   readonly name: string;
@@ -49,10 +72,26 @@ interface StylingViewProps {
 
 export const StylingView = (props: StylingViewProps) => {
   const text = useWindowTexts();
+  const [name, setName] = createDraft(() => props.name);
+  const [isTyping, setIsTyping] = createSignal(false);
+  const rename = (): void => {
+    setIsTyping(false);
+    if (name() !== props.name) props.onRename(name());
+  };
+  const restyle = (): void => {
+    rename();
+    props.onRestyle();
+  };
   return (
     <div class={styles['controls']}>
-      <ClothesName name={props.name} onRename={props.onRename} />
-      <LookButton look="thick" onPress={props.onRestyle}>
+      <ClothesName
+        name={name()}
+        isTyping={isTyping()}
+        onTouch={() => setIsTyping(true)}
+        onType={setName}
+        onRename={rename}
+      />
+      <LookButton look="thick" onPress={restyle}>
         {text('mannequin.widget.style')}
       </LookButton>
       <PushButton onPress={props.onWear}>{text('mannequin.widget.wear')}</PushButton>
@@ -100,7 +139,6 @@ export const ClubView = (props: ClubViewProps) => {
   const text = useWindowTexts();
   return (
     <>
-      <span class={styles['club']} />
       <p class={styles['story']} data-club="">
         {text('mannequin.widget.clubnotification')}
       </p>

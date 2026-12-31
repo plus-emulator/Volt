@@ -57,7 +57,7 @@ export const MANNEQUIN_ART: PanelArt = {
       name: 'mannequin-club',
       bundle: 'habbo-window-manager-com.hab',
       sheet: 'habbo_icons_png',
-      region: [0, 16, 16, 16],
+      region: [17, 16, 16, 16],
     },
   ],
 };

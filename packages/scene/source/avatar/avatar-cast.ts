@@ -1,4 +1,12 @@
-import type { Avatar, Expression, Position, Room, RoomChange, Speech } from '@volt/world';
+import {
+  type Avatar,
+  BARE_BODY,
+  type Expression,
+  type Position,
+  type Room,
+  type RoomChange,
+  type Speech,
+} from '@volt/world';
 import type { Sprite } from '../sprite.ts';
 import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
@@ -11,7 +19,7 @@ import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
 import type { PetArt } from './pet-art.ts';
 import { readPetFigure } from './pet-figure.ts';
-import { BARE_BODY, type EquippedFigure } from './wardrobe.ts';
+import type { EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;

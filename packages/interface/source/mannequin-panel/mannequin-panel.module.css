@@ -136,9 +136,18 @@
       border-radius: 0;
       font-size: 0.8125rem;
 
+      &::placeholder {
+        color: #777;
+        font-style: italic;
+      }
+
       @media (pointer: coarse) {
         min-block-size: var(--size-control);
       }
+    }
+
+    &[data-typing] > input {
+      color: #8a8;
     }
   }
 }
