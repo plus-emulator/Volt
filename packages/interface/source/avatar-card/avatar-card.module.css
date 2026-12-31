@@ -73,6 +73,7 @@
 
   .carried {
     margin: 0;
+    padding: 0.0625rem 0 0.25rem 0.125rem;
   }
 
   .score {
