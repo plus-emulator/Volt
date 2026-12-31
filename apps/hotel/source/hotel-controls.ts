@@ -143,7 +143,7 @@ const createFloorPreviewOpener =
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, figure, session, settings, stage, world } = sources;
-  const companions = createCompanionControls({ ...world, session, assetUrl: settings.assetUrl, stage });
+  const companions = createCompanionControls({ ...world, session, settings, stage });
   const groups = createGroupControls({ ...world, ...settings, session, badgeComposer: artSources.badgeComposer });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });

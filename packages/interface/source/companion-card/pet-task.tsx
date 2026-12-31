@@ -15,7 +15,7 @@ interface PetTaskProps {
   readonly onClose: () => void;
 }
 
-const TRAINING_RULES: WindowRules = { isKeptInside: true };
+const TRAINING_RULES: WindowRules = { size: [195, 'auto'], place: [100, 70], isKeptInside: true };
 
 export const PetTask = (props: PetTaskProps) => {
   const { avatar, companions } = props.controls;
@@ -30,6 +30,7 @@ export const PetTask = (props: PetTaskProps) => {
           title={readText('widgets.pet.commands.title', { name: props.pet.name })}
           frame="light"
           rules={TRAINING_RULES}
+          onHelp={companions.openTrainingHelp}
           onClose={props.onClose}
         >
           <PetTraining
