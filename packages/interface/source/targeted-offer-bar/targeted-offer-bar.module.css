@@ -12,7 +12,7 @@
     border-radius: var(--radius-field);
     background: #44250b;
     color: var(--color-text-on-dark);
-    font-size: var(--font-size-body);
+    font-size: 0.6875rem;
     font-weight: bold;
     text-align: start;
     image-rendering: pixelated;
