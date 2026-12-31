@@ -6,6 +6,9 @@ export interface ChosenFigure {
   readonly colorIds: ReadonlyMap<string, readonly number[]>;
 }
 
+export const isSameFigure = (first: SavedFigure, second: SavedFigure): boolean =>
+  first.figure === second.figure && first.gender === second.gender;
+
 export const readChosenFigure = ({ figure, gender }: SavedFigure): ChosenFigure => {
   const garments = figure
     .split('.')

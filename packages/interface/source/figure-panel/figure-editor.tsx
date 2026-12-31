@@ -1,11 +1,13 @@
+import type { SavedFigure } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { type ChosenFigure, readChosenFigure } from './chosen-figure.ts';
+import type { ChosenFigure } from './chosen-figure.ts';
 import { ClosetBrowser } from './closet-browser.tsx';
 import { ClubPartsDialog } from './club-parts-dialog.tsx';
+import { createFitting } from './create-fitting.ts';
 import { FigurePreview } from './figure-preview.tsx';
 import { readFigureRules } from './figure-rules.ts';
 import styles from './figure-editor.module.css';
@@ -51,6 +53,7 @@ interface FigureModelProps {
   readonly worn: ChosenFigure;
   readonly chosen: ChosenFigure;
   readonly onChoose: (figure: ChosenFigure) => void;
+  readonly onWear: (figure: SavedFigure) => void;
 }
 
 const FigureModel = (props: FigureModelProps) => {
@@ -65,7 +68,7 @@ const FigureModel = (props: FigureModelProps) => {
         worn={props.tailor.describe(props.worn)}
         chosen={chosenFigure()}
         hasClubParts={props.tailor.hasClubParts(props.chosen)}
-        onWear={props.controls.commands.wear}
+        onWear={props.onWear}
         onClubParts={() => setIsClubAsked(true)}
       />
       <Show when={isClubAsked()}>
@@ -90,10 +93,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
     () => new Tailor(rules(), { isClubMember: isClubMember(), ownedGarmentIds: ownedGarmentIds() }),
   );
   const name = followSource(player, ({ details }) => details?.name ?? '');
-  const wornFigure = followSource(player, ({ details }) => details?.figure ?? '');
-  const wornGender = followSource(player, ({ details }) => details?.gender ?? '');
-  const worn = createMemo(() => readChosenFigure({ figure: wornFigure(), gender: wornGender() }));
-  const [chosen, setChosen] = createSignal<ChosenFigure>(() => worn());
+  const { worn, chosen, choose, wear } = createFitting(props.controls, tailor);
   const [isClosetOpen, setIsClosetOpen] = createSignal(true);
   return (
     <div class={styles['editor']}>
@@ -104,7 +104,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
           painter={painter}
           tailor={tailor()}
           chosen={chosen()}
-          onChoose={setChosen}
+          onChoose={choose}
         />
         <FigureModel
           controls={props.controls}
@@ -112,7 +112,8 @@ export const FigureEditor = (props: FigureEditorProps) => {
           tailor={tailor()}
           worn={worn()}
           chosen={chosen()}
-          onChoose={setChosen}
+          onChoose={choose}
+          onWear={wear}
         />
       </div>
       <Show when={isClosetOpen()}>
@@ -122,7 +123,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
           tailor={tailor()}
           chosen={chosen()}
           isClubMember={isClubMember()}
-          onChoose={setChosen}
+          onChoose={choose}
         />
       </Show>
     </div>

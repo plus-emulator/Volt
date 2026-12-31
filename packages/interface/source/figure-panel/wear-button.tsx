@@ -2,6 +2,7 @@ import type { SavedFigure } from '@volt/world';
 import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { isSameFigure } from './chosen-figure.ts';
 import styles from './wear-button.module.css';
 
 const PAUSE_MILLISECONDS = 2250;
@@ -13,9 +14,6 @@ interface WearButtonProps {
   readonly onWear: (figure: SavedFigure) => void;
   readonly onClubParts: () => void;
 }
-
-const isSameFigure = (first: SavedFigure, second: SavedFigure): boolean =>
-  first.figure === second.figure && first.gender === second.gender;
 
 export const WearButton = (props: WearButtonProps) => {
   const readText = useWindowTexts();

@@ -65,6 +65,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | sold garment    | A garment that only its buyers can wear            | sellable           |
 | figure rules    | Which garments and colours exist, and for whom     | figure data        |
 | closet          | The sold garments and saved figures of a player    | wardrobe           |
+| fitting         | The worn and chosen figure, and unanswered saves   | draft              |
 | saved figure    | A figure a player keeps to wear another day        | outfit, look       |
 | equipped figure | A figure with its carried item and sign            | look, outfit       |
 | gesture         | A short mood on a face, such as a smile            | emotion            |
