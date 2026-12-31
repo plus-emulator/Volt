@@ -18,6 +18,7 @@ import type {
   DragonAdoption,
   Player,
   Purse,
+  Room,
   RoomEvents,
   TargetedOffers,
   Warehouse,
@@ -39,6 +40,7 @@ interface CatalogueSources {
   readonly purse: Purse;
   readonly recycling: RecyclerControls;
   readonly player: Player;
+  readonly room: Room;
   readonly roomEvents: RoomEvents;
   readonly targetedOffers: TargetedOffers;
   readonly session: HotelSession;
@@ -102,7 +104,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     purse,
     player: sources.player,
     recycling: sources.recycling,
-    events: { roomEvents: sources.roomEvents, commands: session.panelCommands.roomEvents },
+    events: { room: sources.room, roomEvents: sources.roomEvents, commands: session.panelCommands.roomEvents },
     targeted: {
       targetedOffers: sources.targetedOffers,
       commands: session.targetedOffers,

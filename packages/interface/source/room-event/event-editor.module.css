@@ -1,0 +1,46 @@
+@layer components {
+  .editor {
+    display: grid;
+    gap: 0.3125rem;
+    align-content: start;
+    box-sizing: border-box;
+    inline-size: 14.6875rem;
+    max-inline-size: 100%;
+    padding: 0.25rem 0.5625rem 0.5rem 0.5rem;
+
+    & [role="alert"] {
+      inset-block-end: calc(100% - 0.25rem);
+    }
+
+    & label {
+      gap: 0;
+    }
+
+    & label > :first-child {
+      min-block-size: 1rem;
+      padding: 0.125rem 0.125rem 0;
+      box-sizing: border-box;
+    }
+
+    & input,
+    & textarea {
+      padding: 0 0.125rem;
+      border-image-source: none;
+      border-radius: 0;
+      background: var(--color-field-hovered);
+    }
+
+    & input {
+      min-block-size: max(0.9375rem, var(--size-control));
+
+      @media not (pointer: coarse) {
+        min-block-size: 0;
+        block-size: 0.9375rem;
+      }
+    }
+
+    & textarea {
+      block-size: 5.5rem;
+    }
+  }
+}

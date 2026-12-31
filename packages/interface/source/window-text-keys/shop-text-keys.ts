@@ -93,6 +93,7 @@ export const SHOP_TEXT_KEYS = [
   'roomad.alert.name.empty',
   'roomad.alert.no.available.room',
   'roomad.catalog_description',
+  'roomad.catalog_header',
   'roomad.catalog_name',
   'roomad.catalog_roomname',
   'roomad.catalog_text',

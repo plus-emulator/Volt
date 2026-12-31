@@ -13,16 +13,12 @@
     }
   }
 
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: end;
-    gap: 0.375rem;
-  }
-
-  .question {
-    flex: 1 0 100%;
+  .event {
+    padding: 0.125rem;
     overflow-wrap: anywhere;
+
+    & + button {
+      min-block-size: max(1.8125rem, var(--size-control));
+    }
   }
 }

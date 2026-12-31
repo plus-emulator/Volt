@@ -1,6 +1,7 @@
-import type { EventTexts, NewRoomEvent, RoomEvents } from '@volt/world';
+import type { EventTexts, NewRoomEvent, Room, RoomEvents } from '@volt/world';
 
 export interface RoomEventControls {
+  readonly room: Room;
   readonly roomEvents: RoomEvents;
   readonly commands: {
     readonly requestRooms: () => void;

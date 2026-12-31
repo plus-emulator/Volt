@@ -1,43 +1,57 @@
 import type { PromotableRoom, RoomCategory } from '@volt/world';
+import { nameSection } from '../name-section.ts';
 import { SelectField } from '../select-field/select-field.tsx';
+import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import type { RoomEventForm } from './create-room-event.ts';
 import { EventTextFields } from './event-text-fields.tsx';
-import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-event-page.module.css';
 
 interface RoomEventFieldsProps {
-  readonly rooms: readonly PromotableRoom[];
-  readonly categories: readonly RoomCategory[];
-  readonly draft: ReturnType<RoomEventForm['draft']>;
-  readonly isDisabled: boolean;
-  readonly onChange: RoomEventForm['change'];
+  readonly form: RoomEventForm;
 }
 
-const nameOptions = (entries: readonly RoomCategory[]) => entries.map(({ id, name }) => ({ value: id, title: name }));
+const LONGEST_ROOM_NAME = 25;
+const NO_ROOM = 0;
+
+const listCategories = (categories: readonly RoomCategory[], readText: TextReader) =>
+  categories.map(({ id, name }) => {
+    const code = `eventcategory__${id}`;
+    const title = nameSection(readText, code);
+    return { value: id, title: title === code ? name : title };
+  });
+
+const shorten = (name: string): string =>
+  name.length > LONGEST_ROOM_NAME ? `${name.slice(0, LONGEST_ROOM_NAME)}...` : name;
+
+const listRooms = (rooms: readonly PromotableRoom[], readText: TextReader) =>
+  rooms.length === 0
+    ? [{ value: NO_ROOM, title: readText('roomad.no.available.room') }]
+    : rooms.map(({ id, name }) => ({ value: id, title: shorten(name) }));
 
 export const RoomEventFields = (props: RoomEventFieldsProps) => {
   const readText = useWindowTexts();
   return (
-    <fieldset class={styles['fields']} disabled={props.isDisabled}>
+    <fieldset class={styles['fields']} disabled={props.form.confirmation.stage() !== 'choosing'}>
       <SelectField
         look="boxed"
         title={readText('navigator.category')}
         isTitleHidden
-        options={nameOptions(props.categories)}
-        value={props.draft.categoryId}
-        onChange={(categoryId) => props.onChange({ categoryId })}
+        options={listCategories(props.form.categories(), readText)}
+        value={props.form.draft().categoryId}
+        onChange={(categoryId) => props.form.change({ categoryId })}
       />
-      <EventTextFields texts={props.draft} onChange={props.onChange} />
+      <EventTextFields
+        nameTitle={readText('roomad.catalog_name')}
+        textTitle={readText('roomad.catalog_description')}
+        texts={props.form.draft()}
+        onChange={props.form.change}
+      />
       <SelectField
         look="boxed"
         title={readText('roomad.catalog_roomname')}
-        options={
-          props.rooms.length > 0
-            ? nameOptions(props.rooms)
-            : [{ value: 0, title: readText('roomad.no.available.room') }]
-        }
-        value={props.draft.roomId}
-        onChange={(roomId) => props.onChange({ roomId })}
+        options={listRooms(props.form.rooms(), readText)}
+        value={props.form.draft().roomId}
+        onChange={(roomId) => props.form.change({ roomId })}
       />
     </fieldset>
   );

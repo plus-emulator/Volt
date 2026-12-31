@@ -12,15 +12,15 @@
       padding-inline-end: 0.3125rem;
     }
 
-    & > footer button {
+    & > footer > div > button {
       inline-size: 10.625rem;
     }
   }
 
-  .promise {
-    flex: none;
-    block-size: 1.1875rem;
-    margin: 0.8125rem 0 0 0.625rem;
+  .text {
+    margin: 0.875rem 0 -0.0625rem;
+    padding-inline: 0.625rem;
+    line-height: 1.1875rem;
   }
 
   .fields {
