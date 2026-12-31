@@ -1,0 +1,18 @@
+@layer components {
+  .help {
+    --icon: var(--icon-panel-help);
+
+    &:hover {
+      --icon: var(--icon-panel-help-hovered);
+    }
+
+    &:active {
+      --icon: var(--icon-panel-help-pressed);
+    }
+  }
+
+  .picture {
+    display: block;
+    content: var(--icon);
+  }
+}

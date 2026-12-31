@@ -1,11 +1,6 @@
-import { loadPanelArt } from '../panel-art.ts';
+import { HelpButton } from '../help-button/help-button.tsx';
 import styles from './chat-help.module.css';
 
-export const ChatHelp = (props: { readonly onPress: () => void }) => {
-  loadPanelArt('frame-help');
-  return (
-    <button class={styles['help']} type="button" aria-label="Help" onClick={() => props.onPress()}>
-      <span class={styles['picture']}>?</span>
-    </button>
-  );
-};
+export const ChatHelp = (props: { readonly onPress: () => void }) => (
+  <HelpButton class={styles['help']} onPress={props.onPress} />
+);
