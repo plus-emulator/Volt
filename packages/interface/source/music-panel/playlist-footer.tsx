@@ -4,7 +4,6 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { DiscPicture } from './disc-picture.tsx';
 import styles from './playlist-footer.module.css';
 import { SongLines } from './song-lines.tsx';
 
@@ -22,13 +21,10 @@ export const PlaylistFooter = (props: PlaylistFooterProps) => {
     <Show
       when={props.hasTracks}
       fallback={
-        <>
-          <DiscPicture song={undefined} />
-          <span class={styles['lines']}>
-            <strong>{readText('playlist.editor.add.songs.to.your.playlist')}</strong>
-            {readText('playlist.editor.text.click.song.to.choose.click.again.to.move')}
-          </span>
-        </>
+        <span class={[styles['lines'], styles['invitation']]}>
+          <strong>{readText('playlist.editor.add.songs.to.your.playlist')}</strong>
+          {readText('playlist.editor.text.click.song.to.choose.click.again.to.move')}
+        </span>
       }
     >
       <span class={styles['start']}>

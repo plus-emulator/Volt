@@ -41,16 +41,18 @@ export class SongConductor {
 
   #play(song: Song, playback: Playback | SongPreview): void {
     if (this.#played?.songId === playback.songId && this.#played.startedAt === playback.startedAt) return;
-    const { player } = this.#options;
     this.#clearTimers();
     this.#played = playback;
-    void player.playSong(song, playback);
-    if ('endsAt' in playback) this.#followPreview(playback);
+    const beginning = this.#options.player.playSong(song, playback);
+    if ('endsAt' in playback) void this.#followPreview(playback, beginning);
     else this.#followSong(song, playback);
   }
 
-  #followPreview({ endsAt }: SongPreview): void {
-    this.#endTimer = setTimeout(this.#options.music.endPreview, endsAt - performance.now());
+  async #followPreview(preview: SongPreview, beginning: Promise<void>): Promise<void> {
+    const { music } = this.#options;
+    this.#endTimer = setTimeout(music.endPreview, preview.endsAt - performance.now());
+    await beginning;
+    music.beginPreview(preview);
   }
 
   #followSong(song: Song, playback: Playback): void {

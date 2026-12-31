@@ -9,31 +9,39 @@
   }
 
   .choice {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     gap: 0.5625rem;
     box-sizing: border-box;
     inline-size: 100%;
     block-size: 100%;
-    padding: 0 0.1875rem 0 0.25rem;
-    border: 0.1875rem solid transparent;
+    padding: 0 0.3125rem 0 0.375rem;
+    border: 0.0625rem solid transparent;
     border-radius: 0.375rem;
-    background: #f1f1f1 padding-box;
+    background: none;
     text-align: start;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0.125rem;
+      border-radius: 0.375rem;
+      background: #f1f1f1;
+      content: "";
+    }
 
     & > :last-child {
       padding-block-start: 0.25rem;
     }
 
-    &:hover {
-      background-color: #f8f8f8;
-    }
-
     &[aria-pressed="true"] {
-      padding-inline: 0.375rem 0.3125rem;
-      border: 0.0625rem solid var(--color-disc-edge);
-      background-color: #d9f0fa;
-      box-shadow: inset 0 0 0 0.125rem #fff;
+      border-color: var(--color-disc-edge);
+
+      &::before {
+        background: #d9f0fa;
+      }
     }
 
     &:focus-visible {

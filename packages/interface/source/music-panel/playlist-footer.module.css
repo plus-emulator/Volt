@@ -22,8 +22,13 @@
     }
   }
 
-  :not(.stop) + .lines {
-    margin-inline-start: 0.625rem;
+  .invitation {
+    box-sizing: border-box;
+    margin: -0.1875rem -0.25rem 0 -0.5rem;
+    padding: 0.1875rem 0 0 4.0625rem;
+    block-size: 3.5rem;
+    background: var(--invitation-picture) no-repeat;
+    image-rendering: pixelated;
   }
 
   .stop + .lines {
@@ -41,7 +46,7 @@
   .stop > button {
     inline-size: 2.875rem;
     block-size: 2.875rem;
-    padding: 0;
+    padding: 0.125rem 0 0;
     border: 0.0625rem solid #000;
     border-image-source: none;
     border-radius: 0.1875rem;

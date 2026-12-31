@@ -21,7 +21,8 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
   const readText = useWindowTexts();
   const { music } = props.controls;
   const discs = followSource(music, (source) => source.discs);
-  const previewedId = followSource(music, ({ preview }) => preview?.songId);
+  const preview = followSource(music, (source) => source.preview);
+  const playingPreview = () => (preview()?.hasBegun ? preview() : undefined);
   const choose = (discId: number | undefined): void => {
     if (discId !== props.chosenDiscId) music.endPreview();
     props.onChoose(discId);
@@ -42,7 +43,7 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
               song={props.songs.get(disc().songId)}
               music={music}
               isChosen={disc().discId === props.chosenDiscId}
-              isPreviewed={disc().songId === previewedId()}
+              preview={disc().songId === preview()?.songId ? preview() : undefined}
               onChoose={() => choose(disc().discId)}
               onAdd={() => add(disc().discId)}
             />
@@ -50,14 +51,14 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
         </VirtualGrid>
       </div>
       <Show
-        when={previewedId()}
+        when={playingPreview()}
         fallback={
           <Show when={discs().length <= FEW_DISCS}>
             <ShopInvitation onOpenShop={props.onOpenShop} />
           </Show>
         }
       >
-        {(songId) => <PreviewNotice song={props.songs.get(songId())} onStop={music.endPreview} />}
+        {(playing) => <PreviewNotice song={props.songs.get(playing().songId)} onStop={music.endPreview} />}
       </Show>
     </section>
   );

@@ -14,6 +14,8 @@ export const MusicPanel = (props: LivePanelProps) => {
   const { music, requestTracks } = props.controls.music;
   const songs = followSource(music, (source) => source.songs);
   const [chosenDiscId, setChosenDiscId] = createSignal<number | undefined>(undefined);
+  const locatePicture = (name: string): string =>
+    `url("${props.controls.contents.locateImage(`playlist/${name}.gif`)}")`;
   onCleanup(music.endPreview);
   onSettled(requestTracks);
   return (
@@ -23,7 +25,16 @@ export const MusicPanel = (props: LivePanelProps) => {
       rules={{ place: [80, 0], dragArea: 'window' }}
       onClose={props.onClose}
     >
-      <div class={styles['editor']}>
+      <div
+        class={styles['editor']}
+        style={{
+          '--discs-picture': locatePicture('title_mymusic'),
+          '--playlist-picture': locatePicture('title_playlist'),
+          '--preview-picture': locatePicture('background_preview_playing'),
+          '--shop-picture': locatePicture('background_get_more_music'),
+          '--invitation-picture': locatePicture('background_add_songs'),
+        }}
+      >
         <OwnDiscs
           controls={props.controls.music}
           songs={songs()}

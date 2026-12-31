@@ -85,7 +85,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `socketUrl`        | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                                  |
 | `assetUrl`         | The folder given as `--assets`                                                                                                                                                                                              |
 | `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                                                                                                                                                                                    |
-| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `furniextras`, `Giftcards`, `newroom`, `reception` and `wallet`                                                                                                     |
+| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `furniextras`, `Giftcards`, `newroom`, `playlist`, `reception` and `wallet`                                                                                                     |
 | `soundUrl`         | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                         |
 | `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                             |
 | `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                               |
@@ -158,6 +158,8 @@ Plain grey shapes in a room stand for furniture and avatars without art. If some
 ## 7. Fill the hotel view
 
 The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
+
+The playlist editor shows five pictures from the folder `playlist` in `imageUrl`: `title_mymusic.gif`, `title_playlist.gif`, `background_get_more_music.gif`, `background_preview_playing.gif` and `background_add_songs.gif`. They are the official files of the same names. Without the pictures the editor shows its plain colours.
 
 The news comes from the table `server_landing`, with pictures in `imageUrl`.
 

@@ -19,6 +19,7 @@ export const MUSIC_ART: PanelArt = {
     { name: 'music-composer', bundle: ROOM_BUNDLE, sheet: 'jb_icon_composer' },
     { name: 'music-play', bundle: ROOM_BUNDLE, sheet: 'icon_play' },
     { name: 'music-pause', bundle: ROOM_BUNDLE, sheet: 'icon_pause' },
+    { name: 'music-load', bundle: ROOM_BUNDLE, sheet: 'icon_download' },
     { name: 'music-stop', bundle: ROOM_BUNDLE, sheet: 'icon_pause_large' },
     { name: 'music-add', bundle: ROOM_BUNDLE, sheet: 'icon_arrow' },
     { name: 'music-take-out', bundle: ROOM_BUNDLE, sheet: 'icon_arrow_left' },

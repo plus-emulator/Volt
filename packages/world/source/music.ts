@@ -32,6 +32,7 @@ export interface SongPreview {
   readonly songId: number;
   readonly startedAt: number;
   readonly endsAt: number;
+  readonly hasBegun: boolean;
 }
 
 const PREVIEW_MILLISECONDS = 40_000;
@@ -117,7 +118,14 @@ export class Music extends Subscribable {
   startPreview({ id, milliseconds }: Song, now: number): void {
     const skippedIntro = Math.min(LONGEST_SKIPPED_INTRO, Math.max(0, milliseconds - PREVIEW_MILLISECONDS));
     const startedAt = now - skippedIntro;
-    this.#preview = { songId: id, startedAt, endsAt: Math.min(now + PREVIEW_MILLISECONDS, startedAt + milliseconds) };
+    const endsAt = Math.min(now + PREVIEW_MILLISECONDS, startedAt + milliseconds);
+    this.#preview = { songId: id, startedAt, endsAt, hasBegun: false };
+    this.announce();
+  }
+
+  beginPreview(preview: SongPreview): void {
+    if (this.#preview !== preview) return;
+    this.#preview = { ...preview, hasBegun: true };
     this.announce();
   }
 
