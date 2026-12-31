@@ -23,9 +23,7 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
   onSettled(() => {
     if (!isTyping()) field()?.querySelector('input')?.focus({ preventScroll: true });
   });
-  const tryPassword = (): void => {
-    if (password() !== '') props.onTry(password());
-  };
+  const tryPassword = (): void => props.onTry(password());
   return (
     <div class={styles['place']} data-kind="password">
       <Panel
@@ -51,9 +49,7 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
           </div>
           <div class={styles['commands']}>
             <LinkButton onPress={props.onClose}>{readText('generic.cancel')}</LinkButton>
-            <PushButton isDisabled={password() === ''} onPress={tryPassword}>
-              {readText('navigator.password.button.try')}
-            </PushButton>
+            <PushButton onPress={tryPassword}>{readText('navigator.password.button.try')}</PushButton>
           </div>
         </div>
       </Panel>

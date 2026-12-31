@@ -21,6 +21,12 @@ const STAGE_TEXTS: Readonly<Record<RingStage, WindowTextKey>> = {
   unanswered: 'navigator.doorbell.no.answer',
 };
 
+const CLOSE_TEXTS: Readonly<Record<RingStage, WindowTextKey>> = {
+  locked: 'generic.cancel',
+  waiting: 'navigator.doorbell.button.cancel.entering',
+  unanswered: 'navigator.doorbell.button.cancel.entering',
+};
+
 export const RingPanel = (props: RingPanelProps) => {
   const readText = useWindowTexts();
   return (
@@ -30,7 +36,7 @@ export const RingPanel = (props: RingPanelProps) => {
           <strong class={styles['name']}>{props.roomName}</strong>
           <output class={styles['text']}>{readText(STAGE_TEXTS[props.stage])}</output>
           <div class={styles['commands']}>
-            <LinkButton onPress={props.onClose}>{readText('generic.cancel')}</LinkButton>
+            <LinkButton onPress={props.onClose}>{readText(CLOSE_TEXTS[props.stage])}</LinkButton>
             <Show when={props.onRing}>
               {(ring) => <PushButton onPress={ring()}>{readText('navigator.doorbell.button.ring')}</PushButton>}
             </Show>

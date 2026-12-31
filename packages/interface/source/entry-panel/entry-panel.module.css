@@ -6,7 +6,9 @@
     --entry-text-height: 4.125rem;
     --entry-gap: 0.4375rem;
     --entry-commands-height: 2.25rem;
-    --entry-commands: 0.1875rem minmax(2.625rem, max-content) 1fr 0.4375rem;
+    --entry-commands: 0.1875rem 1fr max-content 0.3125rem;
+    --entry-link-lift: 0.1875rem;
+    --entry-button-width: 5.9375rem;
     --panel-start: calc(50% - var(--entry-width) / 2);
     --panel-top: calc(50% - 5.6875rem);
 
@@ -19,7 +21,9 @@
       --entry-text-height: 4.25rem;
       --entry-gap: 0.25rem;
       --entry-commands-height: 2.125rem;
-      --entry-commands: 0 6.875rem 1fr 0.3125rem;
+      --entry-commands: 0 1fr max-content 0.3125rem;
+      --entry-link-lift: 0.0625rem;
+      --entry-button-width: 5.75rem;
       --panel-top: calc(50% - 6.7813rem);
     }
   }
@@ -60,7 +64,7 @@
       block-size: 1.1875rem;
       min-block-size: 0;
       padding: 0 0.125rem;
-      border-image: none;
+      border-image-source: none;
       border-radius: 0;
       background: none;
     }
@@ -77,6 +81,7 @@
       grid-column: 2;
       justify-self: start;
       padding-inline-start: 0.125rem;
+      padding-block-end: var(--entry-link-lift);
 
       @media (pointer: coarse) {
         min-inline-size: var(--size-control);
@@ -84,8 +89,8 @@
     }
 
     & > :nth-child(2) {
-      justify-self: stretch;
-      padding-inline: 0;
+      min-inline-size: var(--entry-button-width);
+      padding-inline: 0.5625rem;
       min-block-size: max(1.75rem, var(--size-control));
     }
   }

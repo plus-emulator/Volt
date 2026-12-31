@@ -6,6 +6,7 @@ export const ENTRY_TEXT_KEYS = [
   'navigator.createroom.error',
   'navigator.createroom.limitreached',
   'navigator.createroom.vippromo',
+  'navigator.doorbell.button.cancel.entering',
   'navigator.doorbell.button.ring',
   'navigator.doorbell.info',
   'navigator.doorbell.no.answer',
