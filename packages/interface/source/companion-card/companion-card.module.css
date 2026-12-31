@@ -4,6 +4,13 @@
     translate: 0.125rem 0.0625rem;
   }
 
+  .buttons {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    gap: 0.3125rem;
+    max-inline-size: 15.625rem;
+  }
+
   .looks {
     display: flex;
     gap: 2.0625rem;
