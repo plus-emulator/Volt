@@ -29,6 +29,5 @@ export const CAMERA_ART: PanelArt = {
     { name: 'strength', sheet: 'camera_fx_slider_bottom_active' },
     { name: 'strength-thumb', sheet: 'camera_fx_slider_button' },
     { name: 'photo-save', sheet: 'tools_tools_download_icon' },
-    { name: 'photo-zoom', sheet: 'roomtools_magnifier' },
   ],
 };

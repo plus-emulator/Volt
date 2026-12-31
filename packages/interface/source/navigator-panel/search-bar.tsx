@@ -3,6 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -24,6 +25,15 @@ const FILTERS: readonly (SelectOption<RoomFilter> & { readonly title: WindowText
   { value: 'tag', title: 'navigator.filter.tag' },
   { value: 'group', title: 'navigator.filter.group' },
 ];
+
+const RepeatButton = (props: { readonly onPress: () => void }) => {
+  loadPanelArt('clear-search');
+  return (
+    <PushButton isMainAction label="Search again" onPress={props.onPress}>
+      <ArtIcon name="search-again" title="↻" />
+    </PushButton>
+  );
+};
 
 export const SearchBar = (props: SearchBarProps) => {
   const { navigator } = props.controls;
@@ -52,9 +62,7 @@ export const SearchBar = (props: SearchBarProps) => {
         />
       </span>
       <Show when={wanted().text !== ''}>
-        <PushButton isMainAction label="Search again" onPress={() => props.onRepeat(search())}>
-          <ArtIcon name="search-again" title="↻" />
-        </PushButton>
+        <RepeatButton onPress={() => props.onRepeat(search())} />
       </Show>
     </div>
   );

@@ -1,5 +1,6 @@
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './stack-marks.module.css';
@@ -24,6 +25,7 @@ const USES = [
 ] as const;
 
 export const StackMarks = (props: StackMarksProps) => {
+  loadPanelArt('use-limits');
   const readText = useWindowTexts();
   return (
     <For each={USES.filter(({ permission }) => props.stack.top[permission] !== undefined)}>

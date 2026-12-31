@@ -4,7 +4,6 @@ export const WIRED_TRADE_ART: PanelArt = {
   fileName: 'wired-trade.css',
   bundle: 'habbo-window-manager-com.hab',
   icons: [
-    { name: 'terms-credits', sheet: 'pursearea_credits_icon2' },
     { name: 'terms-met', sheet: 'common_check_mark' },
     { name: 'terms-not-met', sheet: 'common_cross_mark' },
     { name: 'trade-arrow', sheet: 'inventory_trading_trading_arrow_icon' },

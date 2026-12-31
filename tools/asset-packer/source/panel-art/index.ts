@@ -53,6 +53,13 @@ export { ROOM_EVENT_ART } from './room-event.ts';
 export { ROOM_SETTINGS_ART } from './room-settings.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
+export {
+  CLEAR_SEARCH_ART,
+  CREDIT_COIN_ART,
+  MAGNIFIER_ART,
+  TURN_BUTTON_ART,
+  USE_LIMITS_ART,
+} from './shared-pictures.ts';
 export { SIGNS_ART } from './signs.ts';
 export { SNOWSTORM_PLAY_ART } from './snowstorm.ts';
 export { SHOP_ART } from './shop.ts';

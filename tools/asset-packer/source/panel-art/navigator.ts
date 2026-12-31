@@ -43,7 +43,6 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'forget-search', sheet: 'newnavigator_button_quicklink_remove' },
     { name: 'room-settings', sheet: 'newnavigator_room_settings_icon' },
     { name: 'room-event', sheet: 'newnavigator_event_icon' },
-    { name: 'clear-search', sheet: 'icons_close' },
     { name: 'room-limit-club', sheet: ICON_SHEET, region: [70, 49, 37, 37] },
     { name: 'name-error', bundle: NAVIGATOR_BUNDLE, sheet: 'popup_arrow_down_png' },
     { name: 'model-size', bundle: NAVIGATOR_BUNDLE, sheet: 'tile_icon_black_png' },

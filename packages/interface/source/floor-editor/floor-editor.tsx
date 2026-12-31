@@ -29,7 +29,7 @@ const EDITOR_RULES: WindowRules = {
 };
 
 export const FloorEditor = (props: FloorEditorProps) => {
-  loadPanelArt('floor-editor', 'alert');
+  loadPanelArt('floor-editor', 'alert', 'magnifier', 'turn-button');
   const floor = untrack(() => createFloorDraft(props.room, props.controls.ownership));
   const { draft, startOver } = floor;
   const [isPlanTextOpen, setIsPlanTextOpen] = createSignal(false);

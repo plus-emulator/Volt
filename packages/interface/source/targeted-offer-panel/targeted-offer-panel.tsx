@@ -98,7 +98,7 @@ export const TargetedOfferPanel = (props: TargetedOfferPanelProps) => {
   const confirmation = createPurchaseConfirmation(catalogue, { onBought: targeted.commands.request });
   const readOfferText = createOfferReader(targeted, () => props.offer);
   const title = () => readPlainText(readOfferText(props.offer.title));
-  loadPanelArt('shop');
+  loadPanelArt('shop', 'credit-coin');
   return (
     <Panel title={title()} rules={OFFER_RULES} onClose={() => targeted.commands.minimize(true)}>
       <div class={styles['offer']}>

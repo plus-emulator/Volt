@@ -8,6 +8,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { createPhotoEdit, type PhotoEdit } from './create-photo-edit.ts';
 import { DevelopedPhoto } from './developed-photo.tsx';
 import { EffectBrowser } from './effect-browser.tsx';
@@ -33,6 +34,7 @@ interface PhotoTableProps {
 const EDITOR_RULES: WindowRules = { size: [586, 517], place: 'center' };
 
 const PhotoTable = (props: PhotoTableProps) => {
+  loadPanelArt('magnifier');
   const readText = useWindowTexts();
   const adjustable = () => {
     const layer = props.edit.chosen();
@@ -59,7 +61,7 @@ const PhotoTable = (props: PhotoTableProps) => {
           <span>{readText('floor.plan.editor.save')}</span>
         </button>
         <button type="button" aria-pressed={props.edit.isZoomed() ? 'true' : 'false'} onClick={props.edit.toggleZoom}>
-          <ArtIcon name="photo-zoom" title="" />
+          <ArtIcon name="magnifier" title="" />
           <span>{readText('room.zoom.button.text')}</span>
         </button>
       </div>

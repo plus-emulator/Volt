@@ -42,7 +42,7 @@ export const MapFrame = (props: MapFrameProps) => {
         aria-pressed={isEnlarged() ? 'true' : 'false'}
         onClick={() => setIsEnlarged((isLarge) => !isLarge)}
       >
-        <ArtIcon name="plan-zoom" title="" />
+        <ArtIcon name="magnifier" title="" />
       </button>
     </div>
   );

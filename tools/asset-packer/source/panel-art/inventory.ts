@@ -16,9 +16,7 @@ export const INVENTORY_ART: PanelArt = {
   ],
   icons: [
     { name: 'can-trade', sheet: 'inventory_furni_trade_icon' },
-    { name: 'cannot-trade', sheet: 'inventory_furni_no_trade_icon' },
     { name: 'can-recycle', sheet: 'inventory_furni_recycle_icon' },
-    { name: 'cannot-recycle', sheet: 'inventory_furni_no_recycle_icon' },
     { name: 'credit-pile', sheet: 'inventory_furni_icon_credits' },
     { name: 'limited-label', sheet: 'unique_item_label_1' },
     { name: 'limited-label-metal', sheet: 'unique_item_label_plaque_metal' },
@@ -29,7 +27,6 @@ export const INVENTORY_ART: PanelArt = {
     { name: 'offer-open', sheet: 'inventory_trading_trading_unlocked_icon' },
     { name: 'offer-locked', sheet: 'inventory_trading_trading_locked_icon' },
     { name: 'trade-flag', sheet: 'icons_panic' },
-    { name: 'clear-search', sheet: 'icons_close' },
   ],
 };
 

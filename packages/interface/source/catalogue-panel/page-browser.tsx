@@ -1,9 +1,9 @@
 import type { CatalogueNode } from '@volt/world';
 import { createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { ArtButton } from '../art-button/art-button.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
+import { ClearButton } from '../search-row/clear-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Well } from '../well/well.tsx';
@@ -43,7 +43,7 @@ export const PageBrowser = (props: PageBrowserProps) => {
             onEnter={props.search.submit}
           />
           <Show when={props.search.typed()} fallback={<ArtIcon name="pen" title="" />}>
-            <ArtButton icon="clear-search" title="×" label="Clear the search" onPress={clearSearch} />
+            <ClearButton onPress={clearSearch} />
           </Show>
         </div>
         <Well>

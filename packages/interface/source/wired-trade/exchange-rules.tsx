@@ -2,6 +2,7 @@ import type { ExchangePart, ExchangeRule } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './trade-terms.module.css';
 
@@ -16,30 +17,30 @@ interface PartProps {
   readonly describe: FurnitureDescriber;
 }
 
-const Part = (props: PartProps) => {
+const CreditCoin = () => {
   const readText = useWindowTexts();
-  return (
-    <li class={styles['part']}>
-      <Show when={!props.isFirst}>
-        <span>&amp;</span>
-      </Show>
-      <Show when={props.part.amount > 1}>
-        <span>{props.part.amount}x</span>
-      </Show>
-      <span class={styles['picture']}>
-        <Show
-          when={props.part.furniture}
-          fallback={<ArtIcon name="terms-credits" title={readText('wiredcontracts.element.type.0')} />}
-        >
-          {(furniture) => {
-            const description = () => props.describe({ ...furniture(), state: furniture().posterId });
-            return <img src={description().iconUrl} alt={description().title} title={description().title} />;
-          }}
-        </Show>
-      </span>
-    </li>
-  );
+  loadPanelArt('credit-coin');
+  return <ArtIcon name="credit-coin" title={readText('wiredcontracts.element.type.0')} />;
 };
+
+const Part = (props: PartProps) => (
+  <li class={styles['part']}>
+    <Show when={!props.isFirst}>
+      <span>&amp;</span>
+    </Show>
+    <Show when={props.part.amount > 1}>
+      <span>{props.part.amount}x</span>
+    </Show>
+    <span class={styles['picture']}>
+      <Show when={props.part.furniture} fallback={<CreditCoin />}>
+        {(furniture) => {
+          const description = () => props.describe({ ...furniture(), state: furniture().posterId });
+          return <img src={description().iconUrl} alt={description().title} title={description().title} />;
+        }}
+      </Show>
+    </span>
+  </li>
+);
 
 export const ExchangeRules = (props: ExchangeRulesProps) => {
   const readText = useWindowTexts();

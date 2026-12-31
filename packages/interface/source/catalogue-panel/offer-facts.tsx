@@ -2,6 +2,7 @@ import { type CatalogueOffer, type CatalogueProduct, findSingleProduct } from '@
 import { createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls, FurnitureTrait } from '../building-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 
 interface OfferFactsProps {
   readonly offer: CatalogueOffer;
@@ -14,6 +15,7 @@ const findFurniture = (product: CatalogueProduct | undefined) =>
   product?.kind === 'floor' || product?.kind === 'wall' ? { kind: product.kind, typeId: product.typeId } : undefined;
 
 export const OfferFacts = (props: OfferFactsProps) => {
+  loadPanelArt('use-limits');
   const findDescription = createMemo(() => props.building.loadDescriptions());
   const findTrait = createMemo(() => props.building.loadTraits());
   const furniture = () => findFurniture(findSingleProduct(props.offer));

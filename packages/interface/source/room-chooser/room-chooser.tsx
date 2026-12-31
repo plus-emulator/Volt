@@ -61,7 +61,7 @@ const createHolderSearch = (props: RoomChooserProps) => {
 };
 
 export const RoomChooser = (props: RoomChooserProps) => {
-  loadPanelArt('navigator');
+  loadPanelArt('clear-search');
   const readText = useWindowTexts();
   const { words, setWords, group, setGroup, found } = createHolderSearch(props);
   const groups = createMemo(() => [

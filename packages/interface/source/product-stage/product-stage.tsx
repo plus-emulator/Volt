@@ -1,9 +1,8 @@
 import type { GroupLook } from '@volt/world';
 import { createEffect, createMemo, createSignal, onCleanup, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ProductPreview, ProductPreviewOpener, StagedProduct, TurnStep } from '../product-preview.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { PlayerButtons } from './player-buttons.tsx';
+import { StageTurns } from './stage-turns.tsx';
 import styles from './product-stage.module.css';
 
 interface ProductStageProps {
@@ -50,14 +49,7 @@ export const ProductStage = (props: ProductStageProps) => {
         class={styles['stage']}
       />
       <Show when={props.canTurn && props.product.kind !== 'wall'}>
-        <div class={styles['turn']}>
-          <PushButton label="Turn left" onPress={() => turn(1)}>
-            <ArtIcon name="arrow-left" title="←" />
-          </PushButton>
-          <PushButton label="Turn right" onPress={() => turn(-1)}>
-            <ArtIcon name="arrow-right" title="→" />
-          </PushButton>
-        </div>
+        <StageTurns onTurn={turn} />
         <Show when={view()}>
           <PlayerButtons onZoom={zoom} onPose={() => void preview?.then(({ changePose }) => changePose())} />
         </Show>
