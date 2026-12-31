@@ -35,7 +35,7 @@ const FilterField = (props: FriendFilterProps & { readonly onClose: () => void }
           if (props.text === '') props.onClose();
         }}
       />
-      <ArtButton icon="friend-clear" title="×" label="Clear the search" onPress={clear} />
+      <ArtButton icon="friend-clear" title="×" label="Clear the search" tip="" onPress={clear} />
     </form>
   );
 };

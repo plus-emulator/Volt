@@ -49,6 +49,7 @@ export const RelationshipMenu = (props: RelationshipMenuProps) => {
               icon={relationship}
               title={RELATIONSHIP_SIGNS[relationship]}
               label={CHOICE_LABELS[relationship]}
+              tip=""
               closedMenuId={menuId}
               onPress={() => props.onChoose(relationship)}
             />
