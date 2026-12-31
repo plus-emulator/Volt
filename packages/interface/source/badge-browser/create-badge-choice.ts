@@ -24,7 +24,7 @@ export const createBadgeChoice = (props: BadgeSources) => {
   const writeNotice = (): string => {
     const { kind, rarity, text } = query();
     if (!owned()) return 'Loading your badges…';
-    if (owned()?.length === 0) return readText('inventory.effects.defaultdescription');
+    if (owned()?.length === 0) return '';
     return text !== '' || kind !== 'all' || rarity !== 'all' ? readText('inventory.search.notfound') : '';
   };
   const [chosenCode, setChosenCode] = createSignal<string | undefined>(

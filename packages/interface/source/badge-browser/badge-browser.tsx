@@ -1,5 +1,5 @@
 import { wearBadge } from '@volt/world';
-import { Loading, Show } from 'solid-js';
+import { Loading } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { OwnedBrowser } from '../inventory-panel/owned-browser.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
@@ -40,9 +40,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
             </div>
             <div class={styles['chosen']}>
               <Loading>
-                <Show when={chosenBadge()}>
-                  {(badge) => <BadgeCommands badge={badge()} slots={slots()} controls={props.controls} />}
-                </Show>
+                <BadgeCommands badge={chosenBadge()} slots={slots()} controls={props.controls} />
               </Loading>
             </div>
           </>

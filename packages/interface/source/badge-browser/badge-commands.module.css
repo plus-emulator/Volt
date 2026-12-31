@@ -12,6 +12,7 @@
 
   .commands {
     display: flex;
+    grid-column: 3;
     align-self: end;
     gap: 0.375rem;
 
@@ -38,6 +39,7 @@
 
     .commands {
       position: absolute;
+      grid-column: auto;
       inset: 2.5rem 0.4375rem auto auto;
     }
   }

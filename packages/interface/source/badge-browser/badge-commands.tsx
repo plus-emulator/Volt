@@ -7,29 +7,38 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './badge-commands.module.css';
 
 interface BadgeCommandsProps {
-  readonly badge: Badge;
+  readonly badge: Badge | undefined;
   readonly slots: BadgeSlots;
   readonly controls: BadgeControls;
 }
 
 export const BadgeCommands = (props: BadgeCommandsProps) => {
   const readText = useWindowTexts();
-  const isWorn = () => props.slots.some((worn) => worn?.code === props.badge.code);
-  const isFull = () => !props.slots.includes(undefined);
+  const isWorn = () => props.slots.some((worn) => worn && worn.code === props.badge?.code);
+  const canWear = () => props.badge !== undefined && props.slots.includes(undefined);
+  const wear = (change: (slots: BadgeSlots, badge: Badge) => BadgeSlots): void => {
+    if (props.badge) props.controls.wear(change(props.slots, props.badge));
+  };
   return (
     <footer class={styles['footer']}>
-      <img class={styles['picture']} src={props.controls.locateBadge(props.badge.code)} alt="" decoding="async" />
-      <BadgeDetails badge={props.badge} controls={props.controls} isWide />
+      <Show when={props.badge}>
+        {(badge) => (
+          <>
+            <img class={styles['picture']} src={props.controls.locateBadge(badge().code)} alt="" decoding="async" />
+            <BadgeDetails badge={badge()} controls={props.controls} isWide />
+          </>
+        )}
+      </Show>
       <div class={styles['commands']}>
         <Show
           when={isWorn()}
           fallback={
-            <PushButton isDisabled={isFull()} onPress={() => props.controls.wear(wearBadge(props.slots, props.badge))}>
+            <PushButton isDisabled={!canWear()} onPress={() => wear(wearBadge)}>
               {readText('inventory.badges.wearbadge')}
             </PushButton>
           }
         >
-          <PushButton onPress={() => props.controls.wear(removeBadge(props.slots, props.badge.code))}>
+          <PushButton onPress={() => wear((slots, { code }) => removeBadge(slots, code))}>
             {readText('inventory.badges.clearbadge')}
           </PushButton>
         </Show>

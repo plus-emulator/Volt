@@ -10,7 +10,6 @@ export const INVENTORY_TEXT_KEYS = [
   'inventory.badges.wearbadge',
   'inventory.bot.placetoroom',
   'inventory.bots',
-  'inventory.effects.defaultdescription',
   'inventory.empty.desc',
   'inventory.empty.title',
   'inventory.filter.clothingtype',
