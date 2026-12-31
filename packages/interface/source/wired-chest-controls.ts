@@ -7,7 +7,6 @@ import type {
   Purse,
   Room,
   TransactionPage,
-  TransactionReward,
   Wired,
   WiredChests,
   WiredContract,
@@ -49,7 +48,6 @@ interface WiredTradeCommands {
   readonly cancel: () => void;
   readonly saveContract: (contract: WiredContract) => void;
   readonly closeContract: () => void;
-  readonly showReward: (reward: TransactionReward | undefined) => void;
 }
 
 export interface WiredChestControls {

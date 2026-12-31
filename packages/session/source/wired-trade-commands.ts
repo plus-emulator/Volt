@@ -6,7 +6,7 @@ import {
   encodeOpenContract,
   encodeSaveContract,
 } from '@volt/protocol/panel-packets.ts';
-import type { TransactionReward, WiredChests, WiredContract } from '@volt/world';
+import type { WiredChests, WiredContract } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
 export class WiredTradeCommands {
@@ -37,6 +37,4 @@ export class WiredTradeCommands {
   readonly saveContract = (contract: WiredContract): void => this.#send(encodeSaveContract({ contract }));
 
   readonly closeContract = (): void => this.#chests.show({ contract: undefined });
-
-  readonly showReward = (shownReward: TransactionReward | undefined): void => this.#chests.show({ shownReward });
 }

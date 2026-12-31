@@ -1,11 +1,11 @@
-import type { Announcements, PlacementRefusal, Room } from '@volt/world';
+import type { Announcements, PlacementRefusal, Room, TransactionReward, WiredChests } from '@volt/world';
 import { onCleanup } from 'solid-js';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 interface RoomNewsSources {
   readonly announcements: Announcements;
   readonly room: Room;
-  readonly wiredChests: WiredChestControls;
+  readonly chests: WiredChests;
+  readonly openReward: (reward: TransactionReward) => void;
 }
 
 const PLACEMENT_KEYS: Readonly<Record<PlacementRefusal, string>> = {
@@ -17,8 +17,7 @@ const PLACEMENT_KEYS: Readonly<Record<PlacementRefusal, string>> = {
   petsLimited: 'max_pets',
 };
 
-export const announceRoomNews = ({ announcements, room, wiredChests }: RoomNewsSources): void => {
-  const { chests, trading } = wiredChests;
+export const announceRoomNews = ({ announcements, chests, openReward, room }: RoomNewsSources): void => {
   let knownNews = chests.content.news;
   onCleanup(
     room.subscribe((change) => {
@@ -48,8 +47,13 @@ export const announceRoomNews = ({ announcements, room, wiredChests }: RoomNewsS
         announcements.add({ kind: 'refused', action: 'wiredTrading', reason: news.reason });
         return;
       }
-      const onPress = news.kind === 'rewarded' ? () => trading.showReward(news.reward) : undefined;
-      announcements.add({ kind: 'chestNews', news, onPress });
+      if (news.kind !== 'rewarded') {
+        announcements.add({ kind: 'chestNews', news, onPress: undefined });
+        return;
+      }
+      const open = (): void => openReward(news.reward);
+      if (news.reward.isShownAtOnce) open();
+      announcements.add({ kind: 'chestNews', news, onPress: open });
     }),
   );
 };

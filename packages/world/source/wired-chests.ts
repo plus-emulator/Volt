@@ -21,7 +21,6 @@ interface WiredChestsContent {
   readonly chest: OpenChest | undefined;
   readonly trade: WiredTrade | undefined;
   readonly contract: WiredContract | undefined;
-  readonly shownReward: TransactionReward | undefined;
   readonly transactions: TransactionPage;
   readonly news: ChestNews;
 }

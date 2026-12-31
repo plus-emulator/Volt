@@ -17,6 +17,8 @@ import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenFriendRequests } from './open-friend-requests.tsx';
 import { OpenWiredRoom } from '../wired-room/open-wired-room.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
+import { OpenRewards } from './open-rewards.tsx';
+import { createRewardWindows } from '../reward-panel/create-reward-windows.ts';
 import { OpenPolls } from './open-polls.tsx';
 import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
@@ -35,10 +37,12 @@ const NO_PLACE = {};
 export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
+  const rewards = createRewardWindows(props.room);
   announceRoomNews({
     announcements: props.announcements.announcements,
     room: props.room,
-    wiredChests: props.wiredChests,
+    chests: props.wiredChests.chests,
+    openReward: rewards.open,
   });
   return (
     <>
@@ -74,6 +78,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenContent controls={props} canBuild={props.canBuild} onEnterRoom={props.navigation.enterRoom} />
       <OpenWired controls={props} />
       <OpenChests controls={props.wiredChests} />
+      <OpenRewards windows={rewards} controls={props.wiredChests} />
       <OpenHighScores room={props.room} view={props.view} />
     </>
   );

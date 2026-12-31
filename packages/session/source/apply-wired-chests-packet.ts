@@ -21,6 +21,7 @@ const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
 const NOBODY = 0;
 const ONE_CHEST = 0;
 const CANCELLED_BY_PLAYER = 0;
+const MOST_REWARDED_PARTS = 100;
 
 const limitRule = (rule: ExchangeRule): ExchangeRule => rule.slice(0, MOST_PARTS);
 
@@ -58,10 +59,8 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
     const transaction = TRANSACTIONS[type];
     if (transaction) chests.show({ news: { kind: 'transactionCompleted', transaction } });
     if (!reward) return;
-    const limited = { ...reward, parts: limitRule(reward.parts) };
     chests.show({
-      news: { kind: 'rewarded', reward: limited },
-      ...(reward.isShownAtOnce ? { shownReward: limited } : {}),
+      news: { kind: 'rewarded', reward: { ...reward, parts: reward.parts.slice(0, MOST_REWARDED_PARTS) } },
     });
   },
   wiredTradeStarted: (chests, { hasOpenTerms, isReplacement, secondsLeft, terms }, now) =>
