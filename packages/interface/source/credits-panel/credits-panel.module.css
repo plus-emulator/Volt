@@ -1,7 +1,7 @@
 @layer components {
   .explanation {
     position: absolute;
-    inset: 3.875rem auto auto 1.75rem;
+    inset: 3.875rem auto auto 1.6875rem;
     color: inherit;
     font-weight: normal;
 
