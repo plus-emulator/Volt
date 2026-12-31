@@ -1,4 +1,4 @@
-import { countQuestions, findNextQuestion, type Poll, type PollAnswers } from '@volt/world';
+import { countQuestions, findNextQuestion, findQuestionNumber, type Poll, type PollAnswers } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -46,7 +46,7 @@ export const PollPanel = (props: PollPanelProps) => {
                 >
                   <span class={styles['number']}>
                     {readText('poll_question_number', {
-                      number: answers().size + 1,
+                      number: findQuestionNumber(props.poll, asked.id),
                       count: countQuestions(props.poll),
                     })}
                   </span>

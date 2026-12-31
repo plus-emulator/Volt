@@ -28,14 +28,20 @@ export interface Poll {
 
 export type PollAnswers = ReadonlyMap<number, readonly string[]>;
 
-const listFollowUps = ({ choices, followUps }: PollQuestion, answer: readonly string[]): readonly PollQuestion[] => {
-  const chosen = choices.filter(({ value }) => answer.includes(value));
-  const chosenCategories = new Set(chosen.map(({ category }) => category));
-  return followUps.filter(({ category }) => category > 0 && chosenCategories.has(category));
+const listFollowUps = (question: PollQuestion, answer: readonly string[]): readonly PollQuestion[] => {
+  if (question.kind !== 'single') return [];
+  const chosenCategory = question.choices.find(({ value }) => answer.includes(value))?.category ?? 0;
+  const followUp = question.followUps.find(({ category }) => category > 0 && category === chosenCategory);
+  return followUp ? [followUp] : [];
 };
 
 export const countQuestions = ({ questions }: Poll): number =>
   questions.length + questions.filter(({ followUps }) => followUps.length > 0).length;
+
+export const findQuestionNumber = ({ questions }: Poll, questionId: number): number =>
+  questions.findIndex(
+    ({ followUps, id }) => id === questionId || followUps.some((followUp) => followUp.id === questionId),
+  ) + 1;
 
 export const findNextQuestion = ({ questions }: Poll, answers: PollAnswers): PollQuestion | undefined =>
   questions

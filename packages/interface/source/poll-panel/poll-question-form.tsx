@@ -17,7 +17,7 @@ const LONGEST_ANSWER = 500;
 
 export const PollQuestionForm = (props: PollQuestionFormProps) => {
   const [answers, setAnswers] = createSignal<readonly string[]>([]);
-  const hasAnswer = () => answers().some((answer) => answer.trim() !== '');
+  const isSingleChoice = () => props.question.kind === 'single' && props.question.choices.length > 0;
   return (
     <>
       <Switch
@@ -33,7 +33,7 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
           </>
         }
       >
-        <Match when={props.question.kind === 'single' && props.question.choices.length > 0}>
+        <Match when={isSingleChoice()}>
           <RadioField
             title={props.question.text}
             options={props.question.choices}
@@ -52,7 +52,12 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
       </Switch>
       <ButtonRow>
         {props.children}
-        <LookButton look="thick" isMainAction isDisabled={!hasAnswer()} onPress={() => props.onAnswer(answers())}>
+        <LookButton
+          look="thick"
+          isMainAction
+          isDisabled={isSingleChoice() && answers().length === 0}
+          onPress={() => props.onAnswer(answers())}
+        >
           {props.answerTitle}
         </LookButton>
       </ButtonRow>

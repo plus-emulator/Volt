@@ -20,8 +20,15 @@ export const VoteMark = (props: VoteMarkProps) => {
         follow={(onMove) => props.followAvatar({ accountId: props.accountId, kind: 'player' }, onMove)}
         place={placeOnHead}
       >
-        <span class={styles['mark']} data-vote={props.vote} onAnimationEnd={() => setIsShown(false)}>
-          <ArtIcon name={`vote-mark-${props.vote}`} title={props.vote === 'yes' ? 'Yes' : 'No'} />
+        <span
+          class={styles['mark']}
+          onAnimationEnd={({ currentTarget, target }) => {
+            if (target === currentTarget) setIsShown(false);
+          }}
+        >
+          <span class={styles['vote']} data-vote={props.vote}>
+            <ArtIcon name={`vote-mark-${props.vote}`} title={props.vote === 'yes' ? 'Yes' : 'No'} />
+          </span>
         </span>
       </FollowingFrame>
     </Show>

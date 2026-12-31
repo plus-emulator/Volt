@@ -1,23 +1,44 @@
 @layer components {
   .mark {
     display: grid;
-    place-items: center;
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: var(--radius-field);
+    background: #fff;
+    animation: rise-mark 4.5s linear forwards;
+  }
+
+  .vote {
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
     background: var(--color-yes);
     color: var(--color-text-on-backdrop);
     font-weight: bold;
-    animation: stay 3s;
+    animation: show-vote 0.2s linear backwards;
 
     &[data-vote="no"] {
       background: var(--color-no);
     }
   }
 
-  @keyframes stay {
-    to {
+  @keyframes show-vote {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-mark {
+    0%,
+    83.33% {
       opacity: 1;
+      translate: 0 0;
+    }
+
+    88%,
+    100% {
+      opacity: 0;
+      translate: 0 -5.625rem;
     }
   }
 }
