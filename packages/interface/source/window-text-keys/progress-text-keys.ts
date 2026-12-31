@@ -30,6 +30,7 @@ export const PROGRESS_TEXT_KEYS = [
   'hc.get.double_duckets.info',
   'hc.has.double_duckets.info',
   'inventory.achievements',
+  'quests.details.caption',
   'quests.list.accept',
   'quests.list.caption',
   'quests.list.completed',

@@ -151,6 +151,32 @@
     }
   }
 
+  .hint {
+    min-block-size: 0.3125rem;
+    margin: 4.4375rem 0.5rem 2.5625rem 6.0625rem;
+    overflow-wrap: anywhere;
+  }
+
+  .entry[data-detailed] {
+    block-size: auto;
+
+    & .campaign {
+      background: linear-gradient(var(--color-quest-campaign) 50%, var(--color-quest-campaign-bottom) 50%);
+    }
+
+    & .count {
+      inset-block: auto 0.5rem;
+    }
+
+    & .reward {
+      inset-block-start: calc(100% - 1.9375rem);
+    }
+
+    & .action {
+      inset-block-start: calc(100% - 2rem);
+    }
+  }
+
   @media (pointer: coarse) {
     .entry {
       block-size: 10.5rem;
@@ -171,6 +197,22 @@
 
     .action button {
       block-size: auto;
+    }
+
+    .entry[data-detailed] {
+      block-size: auto;
+
+      & .hint {
+        margin-block: 5.9375rem 4.5rem;
+      }
+
+      & .reward {
+        inset-block-start: calc(100% - 4.5rem);
+      }
+
+      & .action {
+        inset-block-start: auto;
+      }
     }
   }
 }

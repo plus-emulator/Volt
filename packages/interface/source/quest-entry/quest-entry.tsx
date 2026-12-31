@@ -14,6 +14,7 @@ interface QuestEntryProps {
   readonly quest: Quest | undefined;
   readonly describe: ProgressDescriber;
   readonly controls: ProgressControls;
+  readonly isDetailed?: boolean;
 }
 
 const describeCount = (quest: Quest | undefined): string =>
@@ -59,7 +60,11 @@ export const QuestEntry = (props: QuestEntryProps) => {
   const text = useWindowTexts();
   const describeQuest = (quest: Quest) => props.describe(`quests.${quest.category}.${quest.name}`);
   return (
-    <article class={styles['entry']} data-stage={findStage(props.quest)}>
+    <article
+      class={styles['entry']}
+      data-stage={findStage(props.quest)}
+      data-detailed={props.isDetailed ? '' : undefined}
+    >
       <div class={styles['campaign']}>
         <strong class={styles['title']}>{props.describe(`quests.${props.categoryName}`).title}</strong>
         <span class={styles['count']}>{describeCount(props.quest)}</span>
@@ -80,10 +85,13 @@ export const QuestEntry = (props: QuestEntryProps) => {
                 decoding="async"
               />
               <p class={styles['text']}>
-                {quest().isActive
+                {quest().isActive && !props.isDetailed
                   ? describeQuest(quest()).hint || describeQuest(quest()).text
                   : describeQuest(quest()).text}
               </p>
+              <Show when={props.isDetailed}>
+                <p class={styles['hint']}>{describeQuest(quest()).hint}</p>
+              </Show>
               <QuestFooter quest={quest()} controls={props.controls} />
             </>
           )}

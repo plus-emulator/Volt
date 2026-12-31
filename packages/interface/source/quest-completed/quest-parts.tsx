@@ -14,7 +14,7 @@ export const QuestParts = (props: QuestPartsProps) => {
   const finished = followSource(props.controls.progress, ({ finishedQuest }) => finishedQuest);
   return (
     <>
-      <QuestCard controls={props.controls} links={props.links} />
+      <QuestCard controls={props.controls} />
       <Show when={finished()} keyed>
         {(quest) => <QuestCompletedDialog quest={quest} controls={props.controls} links={props.links} />}
       </Show>
