@@ -39,6 +39,9 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
     const imageUrl = gift && (await loadRewardDescriber([gift]))(gift).iconUrl;
     return { message: { key: 'notifications.text.club_gift.received' }, ...(imageUrl && { imageUrl }) };
   },
+  song: ({ creator, title }) => ({
+    message: { key: 'soundmachine.notification.playing', values: { songname: title, songauthor: creator } },
+  }),
   dragonClaim: ({ answer }) => ({
     message: {
       key: CLAIM_KEYS.get(answer) ?? CLAIM_FAILED,

@@ -65,6 +65,7 @@ export const NOTICE_TEXT_KEYS = [
   'notification.wired.pasted_into_fail',
   'notification.wired.saved',
   'product.type.wired',
+  'soundmachine.notification.playing',
   'tradingdialog.done_messsage',
   'widget.chatbubble.handitem',
   'widget.chatbubble.mutetime',

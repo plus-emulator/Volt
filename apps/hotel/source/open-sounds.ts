@@ -1,5 +1,6 @@
 import type { RoomScene } from '@volt/scene';
 import type { Announcements, Music, Preferences, Room, SoundCues } from '@volt/world';
+import { announceSongs } from './announce-songs.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 
 interface SoundSources {
@@ -30,6 +31,7 @@ const startAudioInGesture = (): Promise<AudioContext> =>
 export const openSounds = async (sources: SoundSources): Promise<void> => {
   const { announcements, furnitureSounds, music, preferences, room, settings, soundCues } = sources;
   furnitureSounds.subscribe((sound) => soundCues.give({ kind: 'sample', channel: 'furniture', ...sound }));
+  announceSongs(music, announcements);
   const context = await startAudioInGesture();
   const [{ SoundPlayer }, { SongConductor }] = await Promise.all([
     import('@volt/sound'),
