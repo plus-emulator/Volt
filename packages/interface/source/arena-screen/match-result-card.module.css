@@ -98,7 +98,7 @@
     }
   }
 
-  .club {
+  .more {
     font-size: 0.8125rem;
 
     @media (pointer: fine) {
@@ -116,6 +116,10 @@
     font-size: 1.25rem;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
     paint-order: stroke fill;
+
+    &[data-empty] {
+      -webkit-text-stroke-color: #f00;
+    }
   }
 
   .main {

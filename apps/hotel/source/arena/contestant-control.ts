@@ -31,7 +31,7 @@ export class ContestantControl {
     this.#options = options;
   }
 
-  findTarget({ point, reach }: Aim): Contestant | undefined {
+  #findTarget({ point, reach }: Aim): Contestant | undefined {
     const { runner, stage } = this.#options;
     const contestants = runner.match?.state.objects.filter(isContestant) ?? [];
     const owner = stage.roomCanvas.scene.findOwnerAt(point);
@@ -47,7 +47,7 @@ export class ContestantControl {
   }
 
   findOpponent(aim: Aim): Contestant | undefined {
-    const target = this.findTarget(aim);
+    const target = this.#findTarget(aim);
     return target && target.team !== this.#findOwn()?.team ? target : undefined;
   }
 
@@ -56,7 +56,7 @@ export class ContestantControl {
     const own = this.#findOwn();
     if (!own || !runner.match) return;
     const { turn } = runner.match.state;
-    const target = this.findTarget(aim);
+    const target = this.#findTarget(aim);
     if (target?.id === own.id) commands.makeSnowball(turn);
     else if (target && target.team !== own.team) {
       commands.throwAtContestant(target.id, STYLE_NUMBERS[lob ?? 'automatic'], turn);

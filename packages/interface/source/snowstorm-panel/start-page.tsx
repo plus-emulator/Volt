@@ -1,16 +1,15 @@
-import { type SnowstormRefusal, UNLIMITED_MATCHES } from '@volt/world';
+import { UNLIMITED_MATCHES } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { CLUB_PAGE_LINK } from '../club-controls.ts';
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
+import { JoiningRefusal } from './joining-refusal.tsx';
 import { MatchOffers } from './match-offers.tsx';
 import styles from './snowstorm-panel.module.css';
 import { WideButton } from './wide-button.tsx';
@@ -22,25 +21,13 @@ interface StartPageProps {
   readonly onOpenPage: (name: SnowstormPageName) => void;
 }
 
-const REFUSAL_KEYS: Readonly<Record<SnowstormRefusal, WindowTextKey>> = {
-  alreadyPlaying: 'snowwar.error.has_active_instance',
-  noMatchesLeft: 'snowwar.error.no_free_games_left',
-  failed: 'snowwar.error.generic',
-};
-
 export const StartPage = (props: StartPageProps) => {
   loadPanelArt('snowstorm-play');
   const { commands, shop, snowstorm } = props.controls;
   const readText = useWindowTexts();
   const facts = followSource(snowstorm, (source) => source.facts);
   const blockedSeconds = createCountdown(() => facts().blockedUntil);
-  const hasNoMatches = () => facts().matchesLeft === 0;
   const canPress = () => facts().isAvailable && blockedSeconds() === 0;
-  const openClubPage = (): void => shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
-  const describePress = (): string => {
-    if (blockedSeconds() > 0) return writeMinutes(blockedSeconds());
-    return readText(hasNoMatches() ? 'catalog.vip.buy.title' : 'snowwar.play');
-  };
   return (
     <div class={styles['start']}>
       <h3 class={styles['headline']}>{readText('snowwar.descriptionHeader')}</h3>
@@ -56,19 +43,19 @@ export const StartPage = (props: StartPageProps) => {
         <Show when={facts().matchesLeft !== UNLIMITED_MATCHES}>
           <MatchOffers controls={props.controls} matchesLeft={facts().matchesLeft} offers={facts().offers} />
         </Show>
-        <WideButton isDisabled={!canPress()} onPress={() => (hasNoMatches() ? openClubPage() : commands.join())}>
-          {describePress()}
-        </WideButton>
+        <Show when={facts().matchesLeft !== 0}>
+          <WideButton isDisabled={!canPress()} onPress={commands.join}>
+            {blockedSeconds() > 0 ? writeMinutes(blockedSeconds()) : readText('snowwar.play')}
+          </WideButton>
+        </Show>
         <span class={styles['club']}>
-          <LinkButton onPress={openClubPage}>
+          <LinkButton onPress={() => shop.links.follow(CLUB_CENTER_LINK)}>
             <ArtIcon name="snowstorm-club" title="HC" />
             <span>{readText('snowwar.get_more_games')}</span>
           </LinkButton>
         </span>
       </div>
-      <Show when={facts().refusal}>
-        {(refusal) => <PlainAlert text={readText(REFUSAL_KEYS[refusal()])} onClose={snowstorm.forgetRefusal} />}
-      </Show>
+      <JoiningRefusal snowstorm={snowstorm} />
     </div>
   );
 };

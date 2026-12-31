@@ -1,4 +1,4 @@
-import type { LobStyle, PointedContestant } from '@volt/interface';
+import type { LobStyle } from '@volt/interface';
 import { followGesture } from '../pointer-gesture.ts';
 import type { ArenaStage } from './arena-stage.ts';
 import type { Aim, ContestantControl } from './contestant-control.ts';
@@ -9,7 +9,6 @@ interface PointerOptions {
   readonly control: ContestantControl;
   readonly stage: ArenaStage;
   readonly takeChosenLob: () => LobStyle | undefined;
-  readonly onPoint: (pointed: PointedContestant | undefined) => void;
 }
 
 const readLob = ({ altKey, shiftKey }: PointerEvent): LobStyle | undefined => {
@@ -17,7 +16,7 @@ const readLob = ({ altKey, shiftKey }: PointerEvent): LobStyle | undefined => {
   return shiftKey ? 'quick' : undefined;
 };
 
-export const followArenaPointer = ({ control, onPoint, takeChosenLob, stage }: PointerOptions): void => {
+export const followArenaPointer = ({ control, takeChosenLob, stage }: PointerOptions): void => {
   const { arenaRoom, roomCanvas } = stage;
   const { element } = roomCanvas;
 
@@ -27,7 +26,6 @@ export const followArenaPointer = ({ control, onPoint, takeChosenLob, stage }: P
   });
 
   const pointAt = (aim: Aim | undefined): void => {
-    onPoint(aim && control.findTarget(aim));
     arenaRoom.aimAt(aim && control.findOpponent(aim)?.id);
     roomCanvas.scene.pointAt(aim?.point);
   };

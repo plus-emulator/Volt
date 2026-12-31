@@ -20,15 +20,15 @@ export const RankedRow = (props: RankedRowProps) => {
     else profile.open(props.entry.id);
   };
   return (
-    <button class={styles['row']} type="button" aria-current={isOwn() ? 'true' : undefined} onClick={open}>
+    <div class={styles['row']} aria-current={isOwn() ? 'true' : undefined}>
       <b class={styles['rank']}>{props.entry.rank}</b>
-      <span class={styles['picture']}>
+      <button class={styles['picture']} type="button" aria-label={props.entry.name} onClick={open}>
         <Show when={isGroup()} fallback={<SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} />}>
           <GroupBadgeImage code={props.entry.figure} />
         </Show>
-      </span>
+      </button>
       <span class={styles['name']}>{props.entry.name}</span>
       <b>{props.entry.score}</b>
-    </button>
+    </div>
   );
 };

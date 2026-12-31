@@ -19,7 +19,9 @@ export const LobbyPage = (props: LobbyPageProps) => {
   const describeWaiting = (): string => {
     const { queuePosition: position } = props.lobby;
     if (position !== undefined) return readText('snowwar.lobby_arena_queue_position', { position });
-    if (secondsLeft() > 0) return readText('snowwar.lobby_game_start_countdown', { seconds: secondsLeft() });
+    if (props.lobby.startsAt !== undefined) {
+      return readText('snowwar.lobby_game_start_countdown', { seconds: secondsLeft() });
+    }
     return readText('snowwar.lobby_waiting_for_more_players');
   };
   const listPlaces = () =>

@@ -106,6 +106,8 @@
   }
 
   .title {
+    position: relative;
+    z-index: 1;
     grid-area: title;
     margin: 0.1875rem -4.6875rem 0;
     font-size: 1.75rem;

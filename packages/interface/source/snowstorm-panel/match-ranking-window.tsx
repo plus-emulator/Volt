@@ -2,17 +2,25 @@ import { type MatchRanking, type MatchRankingScope, type RankedWeek } from '@vol
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { createRankingRequest, PAGES_PER_REQUEST, ROWS_PER_PAGE } from './create-ranking-request.ts';
-import styles from './match-ranking-page.module.css';
+import { createRankingRequest, type RankingPage } from './create-ranking-request.ts';
+import styles from './match-ranking-window.module.css';
 import { RankedRow } from './ranked-row.tsx';
 import { WeekReset } from './week-reset.tsx';
 
-interface MatchRankingPageProps {
+interface MatchRankingProps {
   readonly controls: SnowstormControls;
 }
+
+interface MatchRankingWindowProps extends MatchRankingProps {
+  readonly onClose: () => void;
+}
+
+const MATCH_RANKING_RULES: WindowRules = { size: [437, 511], place: 'center', margins: [36, 3, 3] };
 
 const SCOPES: readonly { readonly value: MatchRankingScope; readonly textKey: WindowTextKey }[] = [
   { value: 'everyone', textKey: 'snowwar.leaderboard.all' },
@@ -88,91 +96,76 @@ const WeekArrows = (props: WeekArrowsProps) => (
 );
 
 interface PageArrowsProps {
-  readonly pageNumber: number;
-  readonly pageCount: number;
-  readonly onTurn: (pageNumber: number) => void;
+  readonly page: RankingPage;
+  readonly onTurn: (pageCount: number) => void;
 }
 
 const PageArrows = (props: PageArrowsProps) => (
   <>
-    <Show when={props.pageNumber > 0}>
-      <button
-        class={styles['up']}
-        type="button"
-        aria-label="Higher places"
-        onClick={() => props.onTurn(props.pageNumber - 1)}
-      >
-        <ArtIcon name="snowstorm-scroll-up" title="▲" />
+    <Show when={props.page.hasHigherPlaces}>
+      <button class={styles['up']} type="button" aria-label="Higher places" onClick={() => props.onTurn(-1)}>
+        <span class={styles['arrow']} />
       </button>
     </Show>
-    <Show when={props.pageNumber + 1 < props.pageCount}>
-      <button
-        class={styles['down']}
-        type="button"
-        aria-label="Lower places"
-        onClick={() => props.onTurn(props.pageNumber + 1)}
-      >
-        <ArtIcon name="snowstorm-scroll-down" title="▼" />
+    <Show when={props.page.hasLowerPlaces}>
+      <button class={styles['down']} type="button" aria-label="Lower places" onClick={() => props.onTurn(1)}>
+        <span class={styles['arrow']} />
       </button>
     </Show>
   </>
 );
 
-interface RankingListProps extends MatchRankingPageProps {
+interface RankingListProps extends MatchRankingProps {
   readonly ranking: MatchRanking;
-  readonly pageNumber: number;
+  readonly page: RankingPage;
 }
 
-const RankingList = (props: RankingListProps) => {
-  const listRows = () => {
-    const start = (props.pageNumber % PAGES_PER_REQUEST) * ROWS_PER_PAGE;
-    return props.ranking.entries.slice(start, start + ROWS_PER_PAGE);
-  };
-  return (
-    <Show when={props.ranking.entries.length > 0} fallback={<p class={styles['notice']}>Nobody has scored yet.</p>}>
-      <div class={styles['rows']}>
-        <For each={listRows()} keyed={({ id }) => id}>
-          {(entry) => <RankedRow entry={entry()} ranking={props.ranking} controls={props.controls} />}
-        </For>
-      </div>
-    </Show>
-  );
-};
+const RankingList = (props: RankingListProps) => (
+  <Show when={props.page.entries.length > 0}>
+    <div class={styles['rows']}>
+      <For each={props.page.entries} keyed={({ id }) => id}>
+        {(entry) => <RankedRow entry={entry()} ranking={props.ranking} controls={props.controls} />}
+      </For>
+    </div>
+  </Show>
+);
 
-export const MatchRankingPage = (props: MatchRankingPageProps) => {
+export const MatchRankingWindow = (props: MatchRankingWindowProps) => {
   const readText = useWindowTexts();
-  const { choose, pageNumber, request, shown, turnTo } = createRankingRequest(props.controls);
+  const { choose, page, request, shown, turn } = createRankingRequest(props.controls);
   return (
-    <>
-      <PeriodTabs
-        isWeekly={request().weeksAgo !== undefined}
-        week={shown()?.week}
-        onChoose={(isWeekly) => choose({ weeksAgo: isWeekly ? 0 : undefined })}
-      />
-      <Show when={shown()} fallback={<p class={styles['notice']}>{readText('generic.loading')}</p>}>
-        {(listed) => (
-          <>
-            <RankingList ranking={listed()} pageNumber={pageNumber()} controls={props.controls} />
-            <PageArrows
-              pageNumber={pageNumber()}
-              pageCount={Math.ceil(listed().entryCount / ROWS_PER_PAGE)}
-              onTurn={turnTo}
-            />
-            <Show when={listed().week}>
-              {(week) => <WeekArrows week={week()} onTurn={(weeksAgo) => choose({ weeksAgo })} />}
-            </Show>
-          </>
-        )}
-      </Show>
-      <nav class={styles['scopes']} aria-label="Leaderboards">
-        <For each={SCOPES}>
-          {({ textKey, value }) => (
-            <span class={styles['scope']} aria-current={request().scope === value ? 'page' : undefined}>
-              <LinkButton onPress={() => choose({ scope: value })}>{readText(textKey)}</LinkButton>
-            </span>
+    <Panel
+      title={readText(request().scope === 'friends' ? 'snowwar.leaderboard.friends' : 'snowwar.leaderboard.all')}
+      rules={MATCH_RANKING_RULES}
+      onClose={props.onClose}
+    >
+      <div class={styles['ranking']}>
+        <PeriodTabs
+          isWeekly={request().weeksAgo !== undefined}
+          week={shown()?.week}
+          onChoose={(isWeekly) => choose({ weeksAgo: isWeekly ? 0 : undefined })}
+        />
+        <Show when={shown()}>
+          {(listed) => (
+            <>
+              <RankingList ranking={listed()} page={page()} controls={props.controls} />
+              <PageArrows page={page()} onTurn={turn} />
+              <Show when={listed().week}>
+                {(week) => <WeekArrows week={week()} onTurn={(weeksAgo) => choose({ weeksAgo })} />}
+              </Show>
+            </>
           )}
-        </For>
-      </nav>
-    </>
+        </Show>
+        <nav class={styles['scopes']} aria-label="Leaderboards">
+          <For each={SCOPES}>
+            {({ textKey, value }) => (
+              <span class={styles['scope']} aria-current={request().scope === value ? 'page' : undefined}>
+                <LinkButton onPress={() => choose({ scope: value })}>{readText(textKey)}</LinkButton>
+              </span>
+            )}
+          </For>
+        </nav>
+      </div>
+    </Panel>
   );
 };

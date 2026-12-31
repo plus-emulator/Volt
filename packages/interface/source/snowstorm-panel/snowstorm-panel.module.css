@@ -22,23 +22,6 @@
     }
   }
 
-  .ranking {
-    position: relative;
-    isolation: isolate;
-    inline-size: 26.9375rem;
-    max-inline-size: 100%;
-    block-size: 29.5rem;
-    max-block-size: calc(100dvb - 9rem);
-    background: var(--icon-snowstorm-ranking) 0 0 / 26.9375rem 29.5rem no-repeat;
-    image-rendering: pixelated;
-    color: var(--color-text-on-bright);
-    overflow: auto;
-
-    & p {
-      margin: 0;
-    }
-  }
-
   .start {
     display: grid;
     grid-template: 1fr / minmax(0, 1fr);
@@ -130,10 +113,6 @@
     min-block-size: 7.75rem;
     margin-block-start: 22.75rem;
     padding-inline-end: 0.8125rem;
-
-    & > :nth-last-child(2) {
-      margin-block-start: 4rem;
-    }
   }
 
   .club {

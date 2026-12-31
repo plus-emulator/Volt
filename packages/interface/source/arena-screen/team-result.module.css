@@ -29,11 +29,11 @@
     inline-size: 3.8125rem;
     block-size: 3.8125rem;
     background: var(--icon-rematch-glow) no-repeat;
-    animation: pulse-glow 0.6s steps(6, jump-none) infinite alternate;
+    animation: pulse-glow 1s steps(5) infinite;
   }
 
   @keyframes pulse-glow {
-    to {
+    50% {
       background-position: 0 -19.0625rem;
     }
   }

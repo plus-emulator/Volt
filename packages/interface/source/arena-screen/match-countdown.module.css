@@ -2,46 +2,54 @@
   .countdown {
     position: absolute;
     inset: 0;
-    display: none;
     inline-size: 10.25rem;
     block-size: 10.25rem;
     margin: auto;
-    background: var(--icon-arena-countdown) 0 0 no-repeat;
+    background: var(--icon-arena-countdown) no-repeat;
     color: transparent;
     pointer-events: none;
+    visibility: hidden;
+    animation: count-down 4.5s 1s step-end;
+  }
 
-    &[data-stage] {
-      display: block;
+  @keyframes count-down {
+    0% {
+      visibility: visible;
+      background-position-y: 0;
     }
 
-    &[data-stage="4"] {
+    22.22% {
       background-position-y: -10.25rem;
     }
 
-    &[data-stage="3"] {
+    44.44% {
       background-position-y: -20.5rem;
     }
 
-    &[data-stage="2"] {
+    66.67% {
       background-position-y: -30.75rem;
     }
 
-    &[data-stage="1"] {
+    88.89% {
       background-position-y: -41rem;
     }
 
-    &[data-stage="blast"] {
-      animation: blast-number 0.7s steps(7) both;
-    }
-  }
-
-  @keyframes blast-number {
-    from {
+    91.11% {
       background-position-y: -51.25rem;
     }
 
-    to {
-      background-position-y: -123rem;
+    93.33% {
+      background-position-y: -61.5rem;
+    }
+
+    95.56% {
+      background-position-y: -71.75rem;
+    }
+
+    97.78%,
+    100% {
+      visibility: visible;
+      background-position-y: -82rem;
     }
   }
 }

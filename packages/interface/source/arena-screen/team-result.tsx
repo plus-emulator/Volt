@@ -14,10 +14,7 @@ interface TeamResultProps {
 
 export const TeamResult = (props: TeamResultProps) => {
   const readText = useWindowTexts();
-  const members = () =>
-    props.result.contestants
-      .filter(({ team }) => team === props.team)
-      .toSorted((first, second) => second.score - first.score);
+  const members = () => props.result.contestants.filter(({ team }) => team === props.team);
   return (
     <For each={members()} keyed={({ playerId }) => playerId}>
       {(member) => (

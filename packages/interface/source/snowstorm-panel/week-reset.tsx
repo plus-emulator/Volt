@@ -1,5 +1,5 @@
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './match-ranking-page.module.css';
+import styles from './match-ranking-window.module.css';
 
 const MINUTES_PER_HOUR = 60;
 const HOURS_PER_DAY = 24;

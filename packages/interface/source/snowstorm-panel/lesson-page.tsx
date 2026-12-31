@@ -1,4 +1,4 @@
-import { createSignal, For, Show, untrack } from 'solid-js';
+import { For, Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
@@ -12,7 +12,7 @@ interface Lesson {
   readonly frameCount: number;
   readonly width: number;
   readonly height: number;
-  readonly hint?: string;
+  readonly touchHint?: string;
 }
 
 const WALKING: Lesson = {
@@ -21,7 +21,6 @@ const WALKING: Lesson = {
   frameCount: 4,
   width: 106,
   height: 115,
-  hint: 'Click a ray gun to stand behind it and fire it.',
 };
 const LESSONS: readonly Lesson[] = [
   WALKING,
@@ -38,7 +37,7 @@ const LESSONS: readonly Lesson[] = [
     frameCount: 5,
     width: 200,
     height: 130,
-    hint: 'On a touch screen, choose Throw first.',
+    touchHint: 'On a touch screen, choose Throw first.',
   },
   {
     artName: 'lobbing',
@@ -46,7 +45,7 @@ const LESSONS: readonly Lesson[] = [
     frameCount: 5,
     width: 200,
     height: 166,
-    hint: 'Add Shift for a shorter lob. On a touch screen, choose a lob first.',
+    touchHint: 'On a touch screen, choose a lob first.',
   },
   {
     artName: 'making',
@@ -54,7 +53,6 @@ const LESSONS: readonly Lesson[] = [
     frameCount: 5,
     width: 142,
     height: 165,
-    hint: 'You can also take them from a pile or a machine.',
   },
 ];
 
@@ -86,8 +84,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
       class={styles['previous']}
       type="button"
       aria-label="Previous lesson"
-      disabled={props.lessonNumber === 0}
-      onClick={() => props.onTurn(props.lessonNumber - 1)}
+      onClick={() => props.onTurn((props.lessonNumber + LESSONS.length - 1) % LESSONS.length)}
     >
       <ArtIcon name="snowstorm-previous" title="‹" />
     </button>
@@ -95,8 +92,7 @@ const LessonTurner = (props: LessonTurnerProps) => (
       class={styles['next']}
       type="button"
       aria-label="Next lesson"
-      disabled={props.lessonNumber + 1 >= LESSONS.length}
-      onClick={() => props.onTurn(props.lessonNumber + 1)}
+      onClick={() => props.onTurn((props.lessonNumber + 1) % LESSONS.length)}
     >
       <ArtIcon name="snowstorm-next" title="›" />
     </button>
@@ -118,10 +114,13 @@ const LessonTurner = (props: LessonTurnerProps) => (
   </>
 );
 
-export const LessonPage = (props: { readonly onReturn: () => void }) => {
+interface LessonPageProps extends LessonTurnerProps {
+  readonly onReturn: () => void;
+}
+
+export const LessonPage = (props: LessonPageProps) => {
   const readText = useWindowTexts();
-  const [lessonNumber, setLessonNumber] = createSignal(0);
-  const lesson = () => LESSONS[lessonNumber()] ?? WALKING;
+  const lesson = () => LESSONS[props.lessonNumber] ?? WALKING;
   return (
     <div class={styles['lessons']}>
       <div class={styles['stage']}>
@@ -130,9 +129,9 @@ export const LessonPage = (props: { readonly onReturn: () => void }) => {
         </Show>
       </div>
       <p class={styles['text']}>
-        {readText(lesson().textKey)} {lesson().hint}
+        {readText(lesson().textKey)} <span class={styles['touchHint']}>{lesson().touchHint}</span>
       </p>
-      <LessonTurner lessonNumber={lessonNumber()} onTurn={setLessonNumber} />
+      <LessonTurner {...props} />
       <div class={styles['back']}>
         <LinkButton onPress={props.onReturn}>{readText('snowwar.instructions.back')}</LinkButton>
       </div>

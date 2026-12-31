@@ -22,6 +22,7 @@ export const createSnowstormControls = (sources: ControlSources, controls: Neede
     ...controls,
     snowstorm: world.snowstorm,
     player: world.player,
+    preferences: world.preferences,
     commands: snowstorm,
     dressForTeam,
     say: contestant.say,

@@ -1,69 +1,28 @@
 @layer components {
   .chat {
     position: absolute;
-    inset-block-end: calc(env(safe-area-inset-bottom) + 0.5rem);
-    inset-inline: 12rem;
-    display: grid;
-    gap: 0.5rem;
-    max-inline-size: 22rem;
-    margin-inline: auto;
+    inset: 0;
+    isolation: isolate;
     pointer-events: none;
+  }
 
-    & input {
-      pointer-events: auto;
+  .field {
+    position: absolute;
+    inset-block-end: 0.625rem;
+    inset-inline: 0;
+    inline-size: min(16.25rem, 100% - 1.25rem);
+    margin-inline: auto;
+    font-size: 0.8125rem;
+    pointer-events: auto;
+
+    & > input {
+      block-size: 1.75rem;
+      background: #fff;
+      color: #777;
     }
 
     @media (width < 48rem) {
       inset-block-end: calc(env(safe-area-inset-bottom) + 10rem);
-      inset-inline: 1rem;
-    }
-  }
-
-  .speeches {
-    display: grid;
-    justify-items: center;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .speech {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    max-inline-size: 100%;
-    padding-inline-end: 0.625rem;
-    border: 0.0625rem solid var(--color-blue-team);
-    border-radius: var(--radius-bubble);
-    background: #e4f3ff;
-    overflow-wrap: anywhere;
-    animation: fade-speech 0.5s ease-in 7s forwards;
-
-    &[data-team="2"] {
-      border-color: var(--color-red-team);
-      background: #ffe9e7;
-    }
-
-    @media (width < 48rem) {
-      &:nth-last-child(n + 4) {
-        display: none;
-      }
-    }
-  }
-
-  .face {
-    --face-width: 1.75rem;
-
-    position: relative;
-    flex: none;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-  }
-
-  @keyframes fade-speech {
-    to {
-      opacity: 0;
     }
   }
 }

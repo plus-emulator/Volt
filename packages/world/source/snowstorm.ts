@@ -1,6 +1,5 @@
 import type { ArenaPlan } from './snowstorm-arena.ts';
 import {
-  type ArenaSpeech,
   type LobbyPlayer,
   MatchFeed,
   type MatchResult,
@@ -29,7 +28,6 @@ interface SnowstormFacts {
 }
 
 export const UNLIMITED_MATCHES = -1;
-const MOST_SPEECHES = 6;
 
 const UNKNOWN_FACTS: SnowstormFacts = {
   isAvailable: true,
@@ -46,7 +44,6 @@ export class Snowstorm extends Subscribable {
   #lobby: SnowstormLobby | undefined;
   #arena: OpenArena | undefined;
   #result: MatchResult | undefined;
-  #speeches: readonly ArenaSpeech[] = [];
 
   get facts(): SnowstormFacts {
     return this.#facts;
@@ -64,12 +61,8 @@ export class Snowstorm extends Subscribable {
     return this.#result;
   }
 
-  get speeches(): readonly ArenaSpeech[] {
-    return this.#speeches;
-  }
-
   get isPlaying(): boolean {
-    return this.#arena !== undefined || this.#result !== undefined;
+    return this.#arena !== undefined || this.#result !== undefined || this.#lobby?.isRematch === true;
   }
 
   learn(facts: Partial<SnowstormFacts>): void {
@@ -79,8 +72,9 @@ export class Snowstorm extends Subscribable {
 
   readonly forgetRefusal = (): void => this.learn({ refusal: undefined });
 
-  openLobby(lobby: Omit<SnowstormLobby, 'queuePosition' | 'startsAt'>): void {
-    this.#lobby = { ...lobby, queuePosition: undefined, startsAt: undefined };
+  openLobby(lobby: Omit<SnowstormLobby, 'isRematch' | 'queuePosition' | 'startsAt'>): void {
+    const isRematch = this.#result !== undefined || this.#lobby?.isRematch === true;
+    this.#lobby = { ...lobby, isRematch, queuePosition: undefined, startsAt: undefined };
     this.#result = undefined;
     this.learn({ refusal: undefined });
   }
@@ -100,7 +94,6 @@ export class Snowstorm extends Subscribable {
 
   enterArena(plan: ArenaPlan, players: readonly TeamMember[]): void {
     this.#result = undefined;
-    this.#speeches = [];
     this.#arena = { name: this.#lobby?.arenaName ?? '', plan, players, readyPlayerIds: new Set(), isLoading: true };
     this.announce();
   }
@@ -111,10 +104,9 @@ export class Snowstorm extends Subscribable {
   }
 
   hear(playerId: number, text: string): void {
-    const speaker = this.#arena?.players.find((player) => player.playerId === playerId);
-    if (!speaker) return;
-    this.#speeches = [...this.#speeches, { speaker, text }].slice(-MOST_SPEECHES);
-    this.announce();
+    const players = this.#arena?.players ?? this.#result?.contestants;
+    const speaker = players?.find((player) => player.playerId === playerId);
+    if (speaker) this.feed.report({ kind: 'speech', speaker, text });
   }
 
   finishMatch(result: MatchResult): void {

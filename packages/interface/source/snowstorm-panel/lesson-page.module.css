@@ -21,7 +21,7 @@
 
   .film {
     background: var(--film) 0 0 no-repeat;
-    animation: play-film calc(var(--frame-count) * 0.5s) steps(var(--frame-count)) infinite;
+    animation: play-film calc(var(--frame-count) * 1s) steps(var(--frame-count)) infinite;
   }
 
   .text {
@@ -35,6 +35,12 @@
     text-align: center;
   }
 
+  .touchHint {
+    @media (pointer: fine) {
+      display: none;
+    }
+  }
+
   .previous,
   .next {
     display: grid;
@@ -42,10 +48,6 @@
     inline-size: 3.125rem;
     block-size: 3.125rem;
     margin-block-start: 8.75rem;
-
-    &:disabled {
-      visibility: hidden;
-    }
   }
 
   .previous {

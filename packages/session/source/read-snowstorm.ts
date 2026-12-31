@@ -26,7 +26,7 @@ export const readLobby = ({
   arenaNumber,
   capacity,
   players,
-}: SnowstormLobbyPacket): Omit<SnowstormLobby, 'queuePosition' | 'startsAt'> => ({
+}: SnowstormLobbyPacket): Omit<SnowstormLobby, 'isRematch' | 'queuePosition' | 'startsAt'> => ({
   arenaName,
   arenaNumber,
   capacity: Math.min(Math.max(capacity, 0), LOBBY_PLACE_COUNT),

@@ -1,11 +1,11 @@
 import { type MatchResult, UNLIMITED_MATCHES } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
-import { CLUB_PAGE_LINK } from '../club-controls.ts';
+import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { MatchPurchase } from '../snowstorm-panel/match-purchase.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LeaveLink } from './leave-link.tsx';
 import styles from './match-result-card.module.css';
@@ -15,36 +15,53 @@ interface ResultButtonsProps {
   readonly controls: SnowstormControls;
 }
 
-interface PlayAgainProps extends ResultButtonsProps {
-  readonly hasNoMatches: boolean;
-  readonly onJoinClub: () => void;
+interface MainButtonProps extends ResultButtonsProps {
+  readonly hasAskedRematch: boolean;
+  readonly matchesLeft: number;
+  readonly onBuy: () => void;
+  readonly onJoin: () => void;
 }
 
-const PlayAgain = (props: PlayAgainProps) => {
-  const { commands, player } = props.controls;
+const SMALLEST_OFFER = 10;
+
+const MatchesLeft = (props: { readonly matchesLeft: number; readonly onBuy: () => void }) => {
+  const readText = useWindowTexts();
+  return (
+    <>
+      <p>
+        {readText('snowwar.games_left')}{' '}
+        <b class={styles['matchesCount']} data-empty={props.matchesLeft === 0 ? '' : undefined}>
+          {props.matchesLeft}
+        </b>
+      </p>
+      <span class={styles['more']}>
+        <LinkButton onPress={props.onBuy}>{readText('snowwar.buy_x_games')}</LinkButton>
+      </span>
+    </>
+  );
+};
+
+const MainButton = (props: MainButtonProps) => {
   const readText = useWindowTexts();
   const secondsToRematch = createCountdown(() => props.result.rematchEndsAt);
-  const hasAskedRematch = () => props.result.rematchIds.has(player.details?.id ?? 0);
-  const playAgain = (): void => {
-    commands.leave();
-    commands.join();
-  };
   return (
     <Switch
       fallback={
-        <PushButton isMainAction onPress={playAgain}>
+        <PushButton isMainAction onPress={props.onJoin}>
           {readText('snowwar.new_game')}
         </PushButton>
       }
     >
-      <Match when={props.hasNoMatches}>
-        <PushButton isMainAction onPress={props.onJoinClub}>
-          {readText('catalog.vip.buy.title')}
+      <Match when={props.matchesLeft === 0 && !props.hasAskedRematch}>
+        <PushButton isMainAction onPress={props.onBuy}>
+          {readText('snowwar.buy_x_games')}
         </PushButton>
       </Match>
-      <Match when={props.result.canRematch && secondsToRematch() > 0}>
-        <PushButton isMainAction isDisabled={hasAskedRematch()} onPress={commands.requestRematch}>
-          {readText(hasAskedRematch() ? 'snowwar.please_wait' : 'snowwar.rematch', { seconds: secondsToRematch() })}
+      <Match when={props.result.canRematch}>
+        <PushButton isMainAction isDisabled={props.hasAskedRematch} onPress={props.controls.commands.requestRematch}>
+          {readText(props.hasAskedRematch ? 'snowwar.please_wait' : 'snowwar.rematch', {
+            seconds: secondsToRematch(),
+          })}
         </PushButton>
       </Match>
     </Switch>
@@ -52,30 +69,44 @@ const PlayAgain = (props: PlayAgainProps) => {
 };
 
 export const ResultButtons = (props: ResultButtonsProps) => {
-  const { commands, shop, snowstorm } = props.controls;
-  const readText = useWindowTexts();
-  const matchesLeft = followSource(snowstorm, ({ facts }) => facts.matchesLeft);
-  const hasNoMatches = () => matchesLeft() === 0;
-  const openClubPage = (): void => {
-    commands.leave();
-    shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
+  const { commands, player, snowstorm } = props.controls;
+  const [isJoining, setIsJoining] = createSignal(false);
+  const facts = followSource(snowstorm, (source) => source.facts);
+  const hasAskedRematch = () => props.result.rematchIds.has(player.details?.id ?? 0);
+  const join = (): void => {
+    setIsJoining(true);
+    commands.join();
   };
+  onSettled(commands.request);
   return (
-    <div class={styles['commands']}>
-      <div class={styles['matchesLeft']}>
-        <Show when={matchesLeft() !== UNLIMITED_MATCHES}>
-          <p>
-            {readText('snowwar.games_left')} <b class={styles['matchesCount']}>{matchesLeft()}</b>
-          </p>
-          <span class={styles['club']}>
-            <LinkButton onPress={openClubPage}>{readText('snowwar.get_more_games')}</LinkButton>
-          </span>
-        </Show>
-      </div>
-      <LeaveLink onLeave={commands.leave} />
-      <div class={styles['main']}>
-        <PlayAgain {...props} hasNoMatches={hasNoMatches()} onJoinClub={openClubPage} />
-      </div>
-    </div>
+    <MatchPurchase controls={props.controls}>
+      {(choose) => {
+        const buy = (): void => {
+          const offer = facts().offers.find(({ matchCount }) => matchCount === SMALLEST_OFFER);
+          if (offer) choose(offer);
+        };
+        return (
+          <div class={styles['commands']}>
+            <div class={styles['matchesLeft']}>
+              <Show when={facts().matchesLeft !== UNLIMITED_MATCHES && !hasAskedRematch() && !isJoining()}>
+                <MatchesLeft matchesLeft={facts().matchesLeft} onBuy={buy} />
+              </Show>
+            </div>
+            <LeaveLink onLeave={commands.leave} />
+            <div class={styles['main']}>
+              <Show when={!isJoining()}>
+                <MainButton
+                  {...props}
+                  hasAskedRematch={hasAskedRematch()}
+                  matchesLeft={facts().matchesLeft}
+                  onBuy={buy}
+                  onJoin={join}
+                />
+              </Show>
+            </div>
+          </div>
+        );
+      }}
+    </MatchPurchase>
   );
 };

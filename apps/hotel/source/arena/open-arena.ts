@@ -1,4 +1,4 @@
-import type { Arena, LobStyle, PointedContestant } from '@volt/interface';
+import type { Arena, LobStyle } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Player, Snowstorm, SoundCues } from '@volt/world';
 import { createSignal } from 'solid-js';
@@ -55,23 +55,20 @@ export const openArena = async (container: Element, sources: ArenaSources): Prom
   const ownPlayerId = sources.player.details?.id ?? 0;
   const stage = new ArenaStage({ ...sources, arena, ownPlayerId });
   const { control, status, stop } = followMatch(sources, stage, ownPlayerId);
-  const [pointed, setPointed] = createSignal<PointedContestant>();
   const [chosenLob, chooseLob] = createSignal<LobStyle>();
   const takeChosenLob = (): LobStyle | undefined => {
     const lob = chosenLob();
     chooseLob(undefined);
     return lob;
   };
-  followArenaPointer({ control, stage, takeChosenLob, onPoint: setPointed });
+  followArenaPointer({ control, stage, takeChosenLob });
   stage.attachTo(container);
   await stage.load();
   sources.commands.reportLoaded();
   return {
     status,
-    pointed,
     chosenLob,
     chooseLob,
-    followContestant: stage.roomCanvas.followers.followAvatar,
     holdSnowball: control.holdSnowball,
     close: () => {
       stop();

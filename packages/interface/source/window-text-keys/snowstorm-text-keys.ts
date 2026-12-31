@@ -3,6 +3,7 @@ export const SNOWSTORM_TEXT_KEYS = [
   'people.groups.title',
   'snowwar.add_friend.tooltip',
   'snowwar.buy_more_games',
+  'snowwar.buy_x_games',
   'snowwar.descriptionBody',
   'snowwar.descriptionHeader',
   'snowwar.error.generic',
@@ -12,6 +13,7 @@ export const SNOWSTORM_TEXT_KEYS = [
   'snowwar.exit.no',
   'snowwar.exit.title',
   'snowwar.exit.yes',
+  'snowwar.friend_request.sent',
   'snowwar.games_left',
   'snowwar.get_more_games',
   'snowwar.instructions.1',
@@ -44,4 +46,5 @@ export const SNOWSTORM_TEXT_KEYS = [
   'snowwar.results.kills',
   'snowwar.team_1_wins',
   'snowwar.team_2_wins',
+  'snowwar.waiting_players',
 ] as const;

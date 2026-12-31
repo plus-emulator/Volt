@@ -7,7 +7,7 @@ import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LessonPage } from './lesson-page.tsx';
 import { LobbyPage } from './lobby-page.tsx';
-import { MatchRankingPage } from './match-ranking-page.tsx';
+import { MatchRankingWindow } from './match-ranking-window.tsx';
 import styles from './snowstorm-panel.module.css';
 import { type SnowstormPageName, StartPage } from './start-page.tsx';
 
@@ -17,24 +17,13 @@ interface SnowstormPanelProps {
 }
 
 const SNOWSTORM_RULES: WindowRules = { size: [413, 530], place: 'center', margins: [36, 3, 3] };
-const MATCH_RANKING_RULES: WindowRules = { size: [437, 511], place: 'center', margins: [36, 3, 3] };
-
-const MatchRankingWindow = (props: SnowstormPanelProps) => {
-  const readText = useWindowTexts();
-  return (
-    <Panel title={readText('snowwar.leaderboards.link')} rules={MATCH_RANKING_RULES} onClose={props.onClose}>
-      <div class={styles['ranking']}>
-        <MatchRankingPage controls={props.controls} />
-      </div>
-    </Panel>
-  );
-};
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
   const { commands, snowstorm } = props.controls;
   const readText = useWindowTexts();
   loadPanelArt('snowstorm');
   const [pageName, setPageName] = createSignal<SnowstormPageName>('start');
+  const [lessonNumber, setLessonNumber] = createSignal(0);
   const [isRankingOpen, setIsRankingOpen] = createSignal(false);
   const lobby = followSource(snowstorm, (source) => source.lobby);
   const showStart = (): void => {
@@ -60,7 +49,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
                 when={pageName() === 'lessons'}
                 fallback={<StartPage controls={props.controls} onOpenPage={openPage} />}
               >
-                <LessonPage onReturn={showStart} />
+                <LessonPage lessonNumber={lessonNumber()} onTurn={setLessonNumber} onReturn={showStart} />
               </Show>
             }
           >

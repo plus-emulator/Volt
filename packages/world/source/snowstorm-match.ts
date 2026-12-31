@@ -22,6 +22,7 @@ export interface SnowstormLobby {
   readonly players: readonly LobbyPlayer[];
   readonly queuePosition: number | undefined;
   readonly startsAt: number | undefined;
+  readonly isRematch: boolean;
 }
 
 export interface OpenArena {
@@ -49,14 +50,10 @@ export interface MatchResult {
   readonly canRematch: boolean;
 }
 
-export interface ArenaSpeech {
-  readonly speaker: TeamMember;
-  readonly text: string;
-}
-
 export type MatchNews =
   | { readonly kind: 'countdown'; readonly seconds: number; readonly records: readonly ArenaRecord[] }
   | { readonly kind: 'started'; readonly seconds: number }
+  | { readonly kind: 'speech'; readonly speaker: TeamMember; readonly text: string }
   | { readonly kind: 'turn'; readonly report: TurnReport }
   | {
       readonly kind: 'restored';

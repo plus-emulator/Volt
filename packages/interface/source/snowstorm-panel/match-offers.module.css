@@ -33,8 +33,7 @@
     paint-order: stroke fill;
 
     &[data-empty] {
-      color: #f00;
-      -webkit-text-stroke: 0;
+      -webkit-text-stroke-color: #f00;
     }
   }
 

@@ -1,10 +1,9 @@
-import type { MatchRankingRequest, Player, Snowstorm } from '@volt/world';
+import type { MatchRankingRequest, Player, Preferences, Snowstorm } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { CatalogueControls } from './catalogue-controls.ts';
 import type { FriendsControls } from './friends-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
-import type { RoomView } from './room-view.ts';
 
 export type LobStyle = 'quick' | 'shortLob' | 'longLob';
 
@@ -23,18 +22,10 @@ export interface MatchStatus {
   readonly endsAt: number | undefined;
 }
 
-export interface PointedContestant {
-  readonly playerId: number;
-  readonly name: string;
-  readonly team: number;
-}
-
 export interface Arena {
   readonly status: Accessor<MatchStatus>;
-  readonly pointed: Accessor<PointedContestant | undefined>;
   readonly chosenLob: Accessor<LobStyle | undefined>;
   readonly chooseLob: (style: LobStyle | undefined) => void;
-  readonly followContestant: RoomView['followAvatar'];
   readonly holdSnowball: (isHeld: boolean) => void;
   readonly close: () => void;
 }
@@ -51,6 +42,7 @@ interface SnowstormCommands {
 export interface SnowstormControls {
   readonly snowstorm: Snowstorm;
   readonly player: Player;
+  readonly preferences: Preferences;
   readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
   readonly friends: Pick<FriendsControls, 'friends' | 'requestFriendship'>;
   readonly groups: GroupControls;

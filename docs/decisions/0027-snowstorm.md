@@ -37,3 +37,12 @@ PlusEMU keeps a player in the room during a match. The client leaves the room it
 ## The art is several lazy stylesheets
 
 `pnpm pack:snowstorm` writes the art of the panels, and the snowball as furniture. `snowstorm.css` holds the art of the start page. `snowstorm-arena.css` holds what only the arena shows, `snowstorm-scenery.css` the background of the loading and result screens, `arena-preview-8.css` to `arena-preview-12.css` one arena picture each, and each lesson has a stylesheet, such as `snowstorm-walking.css`. Each loads with its page. The first room loads only the toolbar icon.
+
+## What the hotel does not send
+
+The official client also has parts for data that PlusEMU never sends, so we leave them out.
+
+- **Own place under the ranking.** The official ranking of all players keeps the last row of the packet at the bottom as your own row, and marks only that row. PlusEMU sends every contestant at their own place. We list eight places around yours and mark your row where it stands.
+- **Other match types.** The official client can join a match for single players, a match together against the arena, and a match against the hotel. PlusEMU starts only team matches.
+
+The official client has a setting that shows a contestant's name under the pointer, but the function behind it is empty. The arena therefore shows no names.

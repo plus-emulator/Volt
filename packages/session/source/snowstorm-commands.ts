@@ -19,6 +19,8 @@ import type { PacketSender } from './packet-sender.ts';
 
 const SNOWSTORM = 0;
 const DOWNWARDS = 0;
+const AROUND_OWN_PLACE = -1;
+const MAXIMUM_LISTED_CONTESTANTS = 50;
 const MILLISECONDS_BETWEEN_RANKINGS = 1100;
 
 const TOTAL_REQUESTS = {
@@ -95,14 +97,14 @@ export class SnowstormCommands {
     if (roomId > 0) this.#doors.enterRoom(roomId);
   }
 
-  #sendRankingRequest({ pageNumber, scope, weeksAgo }: MatchRankingRequest): void {
+  #sendRankingRequest({ scope, startRank, weeksAgo }: MatchRankingRequest): void {
     this.#rankingAllowedAt = performance.now() + MILLISECONDS_BETWEEN_RANKINGS;
     const request = {
       gameType: SNOWSTORM,
-      startRank: pageNumber * RANKING_PAGE_SIZE + 1,
+      startRank: startRank ?? AROUND_OWN_PLACE,
       direction: DOWNWARDS,
       viewSize: RANKING_PAGE_SIZE,
-      pageSize: RANKING_PAGE_SIZE,
+      pageSize: MAXIMUM_LISTED_CONTESTANTS,
     };
     this.#send(
       weeksAgo === undefined ? TOTAL_REQUESTS[scope](request) : WEEKLY_REQUESTS[scope]({ ...request, weeksAgo }),

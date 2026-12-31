@@ -1,7 +1,6 @@
 import { Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
-import { ContestantTag } from './contestant-tag.tsx';
 import { LobChoice } from './lob-choice.tsx';
 import { MatchCountdown } from './match-countdown.tsx';
 import { OwnScore } from './own-score.tsx';
@@ -29,9 +28,6 @@ export const MatchBoard = (props: MatchBoardProps) => {
       </Show>
       <Scoreboard teamScores={status().teamScores} secondsLeft={secondsToEnd()} />
       <LobChoice arena={props.arena} />
-      <Show when={props.arena.pointed()} keyed>
-        {(contestant) => <ContestantTag contestant={contestant} followContestant={props.arena.followContestant} />}
-      </Show>
       <MatchCountdown secondsLeft={secondsToStart} />
     </>
   );

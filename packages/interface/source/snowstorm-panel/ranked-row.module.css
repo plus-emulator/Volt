@@ -13,10 +13,6 @@
     &[aria-current] {
       background: var(--icon-ranking-own) no-repeat;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .rank {
@@ -31,7 +27,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    block-size: 2.5rem;
+    block-size: max(2.5rem, var(--size-control));
 
     & [data-face] {
       background: none;

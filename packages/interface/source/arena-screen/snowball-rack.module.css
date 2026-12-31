@@ -32,7 +32,7 @@
     position: absolute;
     inset: 0.875rem;
     background: var(--icon-empty-rack) no-repeat;
-    animation: warn-empty 0.3s steps(4, jump-none) infinite alternate;
+    animation: warn-empty 0.45s steps(3) infinite;
     content: "";
   }
 
@@ -49,7 +49,7 @@
   }
 
   @keyframes warn-empty {
-    to {
+    50% {
       background-position: 0 -32.4375rem;
     }
   }
