@@ -1,5 +1,5 @@
 import { type Element as SolidElement, Show } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './banner-window.module.css';
 
@@ -32,9 +32,9 @@ export const BannerChoice = (props: BannerChoiceProps) => {
       <button class={styles['cancel']} type="button" onClick={() => props.onCancel()}>
         {text('generic.cancel')}
       </button>
-      <PushButton isMainAction onPress={props.onConsent}>
+      <LookButton look="thick" isMainAction onPress={props.onConsent}>
         {props.consent}
-      </PushButton>
+      </LookButton>
     </footer>
   );
 };

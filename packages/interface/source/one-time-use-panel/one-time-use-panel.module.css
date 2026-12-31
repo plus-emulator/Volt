@@ -1,5 +1,6 @@
 @layer components {
   .effect {
+    --choice-start: 0.0625rem;
     --choice-gap: 2.625rem;
     --choice-end: 1.5rem;
 
@@ -7,5 +8,6 @@
     box-sizing: border-box;
     inline-size: 29.3125rem;
     max-inline-size: 100%;
+    padding-block-end: 0.1875rem;
   }
 }
