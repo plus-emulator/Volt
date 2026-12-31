@@ -156,8 +156,8 @@
 
   .words {
     position: absolute;
-    inset: 1.75rem auto auto 4.3125rem;
-    inline-size: 7.1875rem;
+    inset: 1.8125rem auto auto 4.4375rem;
+    inline-size: 6.9375rem;
     max-block-size: 3.8125rem;
     margin: 0;
     overflow: hidden;
@@ -179,7 +179,7 @@
 
   .details {
     position: absolute;
-    inset: 6.625rem auto auto 0.8125rem;
+    inset: 6.6875rem auto auto 0.875rem;
     inline-size: 10.125rem;
     block-size: 1.125rem;
     padding: 0.1875rem 0 0;
