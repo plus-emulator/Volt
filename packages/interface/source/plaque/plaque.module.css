@@ -20,12 +20,14 @@
   }
 
   .title {
-    place-self: center;
+    place-self: end center;
+    box-sizing: border-box;
+    min-inline-size: 7.5rem;
     max-inline-size: 16rem;
-    padding-inline: 0.5rem;
-    min-inline-size: 0;
+    padding-block: 0.1875rem 0.125rem;
     overflow: clip visible;
     background: var(--color-metal);
+    text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
