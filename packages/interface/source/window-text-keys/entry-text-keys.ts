@@ -22,6 +22,7 @@ export const ENTRY_TEXT_KEYS = [
   'navigator.password.retryinfo',
   'navigator.password.title',
   'room.error.kicked',
+  'room.loading',
   'widgets.doorbell.info',
   'widgets.doorbell.title',
 ] as const;

@@ -11,4 +11,6 @@ The client asks for these files after one second of connecting. When signing in 
 
 The client picks one photo per start. A start that waits and then fails keeps its photo.
 
-Two parts of Volt's screen are left out. Its percentage starts at 60 and does not say how much is left. Its empty view between two rooms makes a slow room look broken, so Volt 2 keeps its short message there.
+One part of Volt's screen is left out. Its percentage starts at 60 and does not say how much is left.
+
+Between two rooms the view stays empty, as in the official client. After one second the box of `room_loading_bar` appears with the hotel's text `room.loading`, because an empty view makes a slow room look broken. The official script has this box too, but its list of files to wait for is always empty, so it never shows it.

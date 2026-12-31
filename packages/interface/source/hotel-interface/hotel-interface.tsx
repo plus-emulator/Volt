@@ -15,6 +15,7 @@ import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import type { PanelRequest } from '../hotel-panels/panel-names.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
+import { OpenRoomWait } from '../room-wait/open-room-wait.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -79,7 +80,7 @@ const HotelStage = (props: HotelStageProps) => (
         <RoomInterface {...props} canBuild={props.canBuild} />
       </Match>
       <Match when={props.visit.phase === 'entering'}>
-        <LoadingScreen title="Loading room…" />
+        <OpenRoomWait />
       </Match>
     </Switch>
     <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
