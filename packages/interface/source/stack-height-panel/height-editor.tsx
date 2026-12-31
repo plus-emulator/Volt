@@ -28,10 +28,10 @@ export const HeightEditor = (props: HeightEditorProps) => {
           onNudge={(isDown) => nudgeStackHeight(props.furnitureId, isDown)}
         />
         <div class={styles['places']}>
-          <LookButton look="etched" onPress={() => liftAboveStack(props.furnitureId)}>
+          <LookButton look="etched-flat" onPress={() => liftAboveStack(props.furnitureId)}>
             {text('furniture.above.stack')}
           </LookButton>
-          <LookButton look="etched" onPress={() => props.onChange(0)}>
+          <LookButton look="etched-flat" onPress={() => props.onChange(0)}>
             {text('furniture.floor.level')}
           </LookButton>
         </div>

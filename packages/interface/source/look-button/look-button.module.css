@@ -30,19 +30,40 @@
       }
     }
 
-    &[data-look="etched"] {
+    &[data-look^="etched"] {
       --art-button: var(--art-etched-button);
       --art-button-hovered: var(--art-etched-button);
       --art-button-pressed: var(--art-etched-button-pressed);
       --art-button-off: var(--art-etched-button);
 
       & > button {
+        position: relative;
         min-block-size: max(1.625rem, var(--size-control));
         padding: 0 0.8125rem 0 0.9375rem;
         background: none;
         font-size: var(--font-size-small);
         line-height: normal;
       }
+    }
+
+    &[data-look^="etched"] > button:where(:enabled):is(:hover, :active)::before {
+      position: absolute;
+      inset: 0;
+      border: 0 solid;
+      border-image: var(--art-etched-button-glow);
+      border-image-outset: 0.75rem;
+      filter: var(--glow-filter, none);
+      pointer-events: none;
+      content: "";
+    }
+
+    &[data-look="etched-bright"] {
+      --glow-filter: brightness(calc(255 / 187));
+    }
+
+    &[data-look="etched-flat"] {
+      --art-button-hovered: var(--art-etched-button-hovered);
+      --art-etched-button-glow: none;
     }
 
     &[data-look="plain"] {

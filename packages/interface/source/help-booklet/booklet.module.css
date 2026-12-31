@@ -92,18 +92,5 @@
       --turn-gap: 0.5rem;
       --turn-end: 0.125rem;
     }
-
-    & button {
-      position: relative;
-
-      &:is(:hover, :active)::before {
-        position: absolute;
-        inset: -0.75rem;
-        border: 0 solid;
-        border-image: var(--art-etched-button-glow);
-        pointer-events: none;
-        content: "";
-      }
-    }
   }
 }

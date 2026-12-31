@@ -34,7 +34,7 @@ export const MysteryPrizePanel = (props: MysteryPrizePanelProps) => {
           <img src={props.starUrl} alt="" />
           <LoadedImage source={props.product} load={paint} />
         </span>
-        <LookButton look="etched" onPress={props.onClose}>
+        <LookButton look="etched-bright" onPress={props.onClose}>
           {readText('mysterybox.reward.close')}
         </LookButton>
       </div>

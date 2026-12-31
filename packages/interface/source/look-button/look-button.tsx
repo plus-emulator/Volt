@@ -3,7 +3,14 @@ import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './look-button.module.css';
 
-const LOOK_ART = { thick: 'alert', etched: 'etched-buttons', plain: 'plain-buttons', night: undefined };
+const LOOK_ART = {
+  thick: 'alert',
+  etched: 'etched-buttons',
+  'etched-bright': 'etched-buttons',
+  'etched-flat': 'etched-buttons',
+  plain: 'plain-buttons',
+  night: undefined,
+};
 
 export type ButtonLook = keyof typeof LOOK_ART;
 

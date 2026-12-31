@@ -28,10 +28,18 @@ export const HeightField = (props: HeightFieldProps) => {
   return (
     <div class={[styles['height'], etchedField]}>
       <div class={styles['nudges']}>
-        <LookButton look="etched" label={text('widget.custom.height.move_up')} onPress={() => props.onNudge(false)}>
+        <LookButton
+          look="etched-flat"
+          label={text('widget.custom.height.move_up')}
+          onPress={() => props.onNudge(false)}
+        >
           <ArtIcon name="arrow-up" title="↑" />
         </LookButton>
-        <LookButton look="etched" label={text('widget.custom.height.move_down')} onPress={() => props.onNudge(true)}>
+        <LookButton
+          look="etched-flat"
+          label={text('widget.custom.height.move_down')}
+          onPress={() => props.onNudge(true)}
+        >
           <ArtIcon name="arrow-down" title="↓" />
         </LookButton>
       </div>

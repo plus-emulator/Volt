@@ -52,7 +52,7 @@ export const TalentBeginning = (props: TalentBeginningProps) => {
         </span>
         <span class={styles['passport']} />
         <span class={styles['button']}>
-          <LookButton look="etched" onPress={props.onShowCitizenship}>
+          <LookButton look="etched-bright" onPress={props.onShowCitizenship}>
             {text('talent.track.citizenship.button')}
           </LookButton>
         </span>

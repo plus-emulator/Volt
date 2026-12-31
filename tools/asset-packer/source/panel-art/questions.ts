@@ -39,16 +39,20 @@ export const PLAIN_BUTTONS_ART: PanelArt = {
   icons: [],
 };
 
+const ETCHED_BUTTON = { sheet: 'illumina_light_button_default_png', slices: [8, 4, 8, 6] } as const;
+
 export const ETCHED_BUTTONS_ART: PanelArt = {
   fileName: 'etched-buttons.css',
   bundle: WINDOW_BUNDLE,
   parts: [
-    ...listStates({
-      name: 'etched-button',
-      sheet: 'illumina_light_button_default_png',
-      slices: [8, 4, 8, 6],
-      regions: { '': [0, 0, 11, 28], '-pressed': [0, 50, 11, 28] },
-    }),
+    { ...ETCHED_BUTTON, name: 'etched-button', region: [0, 0, 11, 28], cover: { region: [0, 31, 11, 5], top: 11 } },
+    {
+      ...ETCHED_BUTTON,
+      name: 'etched-button-hovered',
+      region: [0, 86, 11, 28],
+      cover: { region: [0, 117, 11, 5], top: 11 },
+    },
+    { ...ETCHED_BUTTON, name: 'etched-button-pressed', region: [0, 50, 11, 28] },
     { ...BUTTON_GLOW, name: 'etched-button-glow' },
   ],
   icons: [],
