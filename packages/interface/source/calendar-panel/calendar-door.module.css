@@ -43,7 +43,7 @@
       inset: 0 auto auto 0;
       inline-size: 2.9375rem;
       block-size: 3.1875rem;
-      background: var(--icon-calendar-lock) center no-repeat;
+      background: var(--icon-calendar-lock) round(down, 50%, 1px) round(down, 50%, 1px) no-repeat;
       content: "";
     }
   }

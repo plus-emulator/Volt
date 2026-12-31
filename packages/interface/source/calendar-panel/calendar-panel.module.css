@@ -23,9 +23,10 @@
     --day-width: 12.625rem;
     --day-step: 12.875rem;
     --row-shift: clamp(
-      min(0rem, var(--row-width) - var(--day-count) * var(--day-step) + 0.25rem),
+      min(0rem, var(--row-width) - var(--day-count) * var(--day-step) + 0.625rem),
       (var(--row-width) - var(--day-width)) /
-      2 -
+      2 +
+      0.25rem -
       var(--chosen-day) *
       var(--day-step),
       0rem
@@ -46,8 +47,8 @@
 
   .heading {
     position: absolute;
-    inset-block-start: 1.75rem;
-    inset-inline: 5.9375rem 1rem;
+    inset-block-start: 1.8125rem;
+    inset-inline: 6.125rem 1rem;
     color: var(--color-text-on-dark);
   }
 
@@ -83,7 +84,7 @@
   .doors::after {
     position: absolute;
     inset-block: 7.5625rem 0;
-    inset-inline: 0 calc(100% - var(--chosen-start));
+    inset-inline: 0 calc(100% - var(--chosen-start) + 0.25rem);
     z-index: 1;
     background: linear-gradient(90deg, rgb(15 16 32 / 60%), rgb(15 16 32 / 20%));
     content: "";
@@ -91,7 +92,7 @@
   }
 
   .doors::after {
-    inset-inline: calc(var(--chosen-start) + var(--day-step)) 0;
+    inset-inline: calc(var(--chosen-start) + var(--day-width)) 0;
     background: linear-gradient(90deg, rgb(15 16 32 / 20%), rgb(15 16 32 / 60%));
   }
 
