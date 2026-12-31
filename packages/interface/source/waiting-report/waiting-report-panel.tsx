@@ -1,6 +1,7 @@
+import { LookButton } from '../look-button/look-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './waiting-report-panel.module.css';
 
@@ -10,10 +11,11 @@ interface WaitingReportPanelProps {
   readonly onWithdraw: () => void;
 }
 
-const WAITING_REPORT_RULES: WindowRules = { size: [369, 'auto'], dragArea: 'title' };
+const WAITING_REPORT_RULES: WindowRules = { size: [369, 'auto'], place: 'center', dragArea: 'title' };
 
 export const WaitingReportPanel = (props: WaitingReportPanelProps) => {
   const text = useWindowTexts();
+  loadPanelArt('help');
   return (
     <Panel
       title={text('help.emergency.pending.title')}
@@ -29,12 +31,13 @@ export const WaitingReportPanel = (props: WaitingReportPanelProps) => {
           <p class={styles['message']}>{props.text}</p>
         </div>
         <div class={styles['buttons']}>
-          <span class={styles['keep']}>
-            <PushButton onPress={props.onKeep}>{text('help.emergency.pending.button.keep')}</PushButton>
-          </span>
-          <span class={styles['withdraw']}>
-            <PushButton onPress={props.onWithdraw}>{text('help.emergency.pending.button.discard')}</PushButton>
-          </span>
+          <LookButton look="etched" onPress={props.onKeep}>
+            {text('help.emergency.pending.button.keep')}
+          </LookButton>
+
+          <LookButton look="etched" onPress={props.onWithdraw}>
+            {text('help.emergency.pending.button.discard')}
+          </LookButton>
         </div>
       </div>
     </Panel>
