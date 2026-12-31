@@ -22,6 +22,18 @@
       }
     }
 
+    &[data-look="night"] {
+      --art-button: var(--art-night-button);
+      --art-button-hovered: var(--art-night-button-hovered);
+      --art-button-pressed: var(--art-night-button-pressed);
+      --art-button-off: var(--art-night-button-off);
+
+      & > button {
+        color: var(--color-text-on-dark);
+        font-weight: normal;
+      }
+    }
+
     &[data-look="etched"] {
       --art-button: var(--art-etched-button);
       --art-button-hovered: var(--art-etched-button-hovered);

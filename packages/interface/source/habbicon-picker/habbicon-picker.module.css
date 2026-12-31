@@ -4,6 +4,8 @@
     --habbicon-cell-hovered: #2a2a2a;
     --habbicon-cell-empty: #343434;
     --habbicon-title: #fff;
+    --habbicon-hint: #777;
+    --habbicon-search: #333;
 
     display: grid;
     gap: 0.4375rem;
@@ -18,6 +20,21 @@
     grid-template-columns: 7.625rem 6.25rem;
     gap: 0.5625rem;
     block-size: max(1.75rem, var(--size-control));
+    color: var(--habbicon-search);
+
+    & ::placeholder {
+      color: var(--habbicon-hint);
+      font-style: italic;
+    }
+
+    & ::-webkit-search-cancel-button {
+      appearance: none;
+      inline-size: 0.6875rem;
+      block-size: 0.6875rem;
+      margin-inline-end: 0.0625rem;
+      background: var(--icon-habbicon-search-end) center no-repeat;
+      cursor: pointer;
+    }
   }
 
   .sections {

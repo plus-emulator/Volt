@@ -3,7 +3,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './look-button.module.css';
 
-const LOOK_ART = { thick: 'alert', etched: 'etched-buttons', plain: 'plain-buttons' };
+const LOOK_ART = { thick: 'alert', etched: 'etched-buttons', plain: 'plain-buttons', night: undefined };
 
 export type ButtonLook = keyof typeof LOOK_ART;
 
@@ -19,7 +19,8 @@ interface LookButtonProps {
 
 export const LookButton = (props: LookButtonProps) => {
   const look = untrack(() => props.look);
-  if (look) loadPanelArt(LOOK_ART[look]);
+  const art = look && LOOK_ART[look];
+  if (art) loadPanelArt(art);
   return (
     <span class={styles['look']} data-look={look}>
       <PushButton {...props} />

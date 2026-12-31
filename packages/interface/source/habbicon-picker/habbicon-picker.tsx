@@ -1,7 +1,8 @@
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './habbicon-picker.module.css';
@@ -15,6 +16,7 @@ interface HabbiconPickerProps {
 }
 
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
+  loadPanelArt('people');
   const { commands, habbicons, loadTitles, openCollection } = props.controls;
   const readText = useWindowTexts();
   const isLoaded = followSource(habbicons, (source) => source.sets !== undefined);
@@ -48,7 +50,9 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
           text={query()}
           onInput={setQuery}
         />
-        <PushButton onPress={browse}>{readText('habbicons.hud.get_more')}</PushButton>
+        <LookButton look="night" onPress={browse}>
+          {readText('habbicons.hud.get_more')}
+        </LookButton>
       </div>
       <Show when={rows().length > 0} fallback={<p class={styles['nothing']}>{emptyText()}</p>}>
         <HabbiconSections rows={rows()} findTitle={findTitle} onChoose={choose} />

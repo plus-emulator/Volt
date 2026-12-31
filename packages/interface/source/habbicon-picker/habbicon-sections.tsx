@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import styles from './habbicon-picker.module.css';
 import { HabbiconSectionRow } from './habbicon-section-row.tsx';
 import { type HabbiconRow, measureRows, ROW_HEIGHT } from './list-habbicon-rows.ts';
@@ -16,7 +17,7 @@ interface HabbiconSectionsProps {
 export const HabbiconSections = (props: HabbiconSectionsProps) => {
   const listHeight = () => Math.min(Math.max(SHORTEST_LIST, measureRows(props.rows) + 2), TALLEST_LIST);
   return (
-    <div class={styles['sections']} style={{ 'block-size': `${listHeight()}px` }}>
+    <div class={[styles['sections'], scrollStyles['thin']]} style={{ 'block-size': `${listHeight()}px` }}>
       <VirtualList
         count={props.rows.length}
         firstPosition={0}
