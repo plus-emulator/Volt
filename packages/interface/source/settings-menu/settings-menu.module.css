@@ -5,10 +5,10 @@
     box-sizing: border-box;
     inline-size: 12rem;
     margin: 0.1875rem 0 0;
-    padding: 0.4375rem;
-    border: 0.125rem solid var(--color-bar-edge);
+    padding: 0.25rem;
+    border: 0.1875rem solid #55534e;
     border-radius: var(--radius-field);
-    background: var(--color-card);
+    background: #25231e;
     color: var(--color-text-on-backdrop);
     position-area: block-end span-inline-start;
 
