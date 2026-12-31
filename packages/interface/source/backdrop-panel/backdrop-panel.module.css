@@ -43,9 +43,30 @@
     background: var(--tone);
   }
 
+  .hexColor {
+    display: grid;
+    grid-template-columns: 1fr 5.5rem;
+    align-items: center;
+    margin-block-start: -0.125rem;
+    margin-inline-end: 3.9375rem;
+    font-size: var(--font-size-news);
+
+    & > input {
+      min-block-size: 1.3125rem;
+      padding: 0 0.3125rem;
+      border-color: var(--color-well-edge);
+      border-image-source: none;
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+
   .buttons {
     display: flex;
     justify-content: space-between;
     gap: 0.25rem;
+    margin-inline: 0.0625rem -0.0625rem;
   }
 }
