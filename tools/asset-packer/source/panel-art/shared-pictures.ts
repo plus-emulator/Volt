@@ -1,5 +1,6 @@
 import { cutLargeButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
+import { INPUT_EDGE, INPUT_FILL } from './people.ts';
 
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
 
@@ -29,6 +30,13 @@ export const CLEAR_SEARCH_ART: PanelArt = {
   fileName: 'clear-search.css',
   bundle: WINDOW_BUNDLE,
   icons: [{ name: 'clear-search', sheet: 'icons_close' }],
+};
+
+export const ETCHED_FIELD_ART: PanelArt = {
+  fileName: 'etched-field.css',
+  bundle: WINDOW_BUNDLE,
+  parts: [{ ...INPUT_FILL, name: 'etched-field', region: INPUT_EDGE.region, under: INPUT_FILL.region }],
+  icons: [],
 };
 
 export const CREDIT_COIN_ART: PanelArt = {

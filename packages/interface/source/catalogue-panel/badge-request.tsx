@@ -3,7 +3,7 @@ import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { SearchRow } from '../search-row/search-row.tsx';
-import searchStyles from '../shop-search/shop-search.module.css';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './request-field.module.css';
@@ -19,6 +19,7 @@ const CELL_GAP = 1;
 
 export const BadgeRequest = (props: BadgeRequestProps) => {
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   const { badges, loadDescriber, locateBadge, requestOwned } = props.controls;
   const owned = followSource(badges, (source) => source.owned);
   const describer = createMemo(() => loadDescriber());
@@ -39,7 +40,7 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
     if (!badges.owned) requestOwned();
   });
   return (
-    <div class={[styles['badges'], searchStyles['around']]}>
+    <div class={[styles['badges'], etchedField]}>
       <SearchRow label={readText('generic.search')} onSearch={(text) => setNeedle(text.trim().toLowerCase())} />
       <Loading>
         <VirtualGrid entries={shownBadges()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE} cellGap={CELL_GAP}>

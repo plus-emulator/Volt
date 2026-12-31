@@ -53,22 +53,31 @@ const shinePicture = (picture: Picture, shine: Picture): Picture => ({
   pixels: picture.pixels.map((pixel, position) => shinePixel(pixel, shine.pixels[position] ?? 0)),
 });
 
+const layPicture = (picture: Picture, under: Picture): Picture => ({
+  ...picture,
+  pixels: picture.pixels.map((pixel, position) => (pixel >>> 24 ? pixel : (under.pixels[position] ?? 0))),
+});
+
 const fadePicture = (picture: Picture, opacity: number): Picture => ({
   ...picture,
   pixels: picture.pixels.map((pixel) => (Math.round((pixel >>> 24) * opacity) << 24) | (pixel & 0xff_ff_ff)),
 });
 
-type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine' | 'opacity'>;
+type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine' | 'opacity'> & Pick<SkinPart, 'under'>;
 
-export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
-
-const cutImage = (sheet: Buffer, { opacity, region, tint, shine }: Cut): string => {
-  if (!region && !tint && !opacity) return writeImage(stripPng(sheet));
-  const whole = readPng(sheet);
+const dressPicture = (whole: Picture, { region, shine, tint, under }: Cut): Picture => {
   const picture = region ? cutRegion(whole, region) : whole;
   const tinted = tint ? tintPicture(picture, tint) : picture;
   const shining = shine ? shinePicture(tinted, cutRegion(whole, shine)) : tinted;
-  return writeImage(writePng(opacity ? fadePicture(shining, opacity) : shining));
+  return under ? layPicture(shining, cutRegion(whole, under)) : shining;
+};
+
+export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
+
+const cutImage = (sheet: Buffer, cut: Cut): string => {
+  if (!cut.region && !cut.tint && !cut.opacity) return writeImage(stripPng(sheet));
+  const picture = dressPicture(readPng(sheet), cut);
+  return writeImage(writePng(cut.opacity ? fadePicture(picture, cut.opacity) : picture));
 };
 
 export const cutArt = async (bundlePath: string, { icons, parts }: ArtList): Promise<readonly string[]> => {

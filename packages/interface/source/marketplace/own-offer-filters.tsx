@@ -2,7 +2,7 @@ import type { OwnMarketOffer } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
-import searchStyles from '../shop-search/shop-search.module.css';
+import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { SearchField } from '../search-row/search-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './own-offers.module.css';
@@ -19,10 +19,11 @@ interface OwnOfferFiltersProps {
 
 export const OwnOfferFilters = (props: OwnOfferFiltersProps) => {
   const readText = useWindowTexts();
+  const etchedField = useEtchedField();
   const [query, setQuery] = createSignal('');
   const search = () => props.onSearch(query().toLowerCase());
   return (
-    <div class={[styles['filters'], searchStyles['around']]}>
+    <div class={[styles['filters'], etchedField]}>
       <SelectField
         look="boxed"
         title="Status"

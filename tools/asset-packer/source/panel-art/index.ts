@@ -56,6 +56,7 @@ export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export {
   CLEAR_SEARCH_ART,
   CREDIT_COIN_ART,
+  ETCHED_FIELD_ART,
   MAGNIFIER_ART,
   SEARCHING_ART,
   TURN_BUTTON_ART,

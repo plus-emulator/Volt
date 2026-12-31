@@ -1,6 +1,5 @@
 import { cutThickButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
-import { INPUT_EDGE, INPUT_FILL } from './people.ts';
 
 const CATALOGUE_BUNDLE = 'habbo-catalog-com.hab';
 
@@ -11,8 +10,6 @@ export const SHOP_ART: PanelArt = {
     ...cutThickButtons('place-one', [0xdd, 0xa1, 0x00]),
     ...cutThickButtons('place-many', [0x0a, 0x9b, 0xc5]),
     ...cutThickButtons('offer-button', [0x4f, 0xaf, 0x4f]),
-    { ...INPUT_EDGE, name: 'shop-search-edge' },
-    { ...INPUT_FILL, name: 'shop-search-fill' },
   ],
   icons: [
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },

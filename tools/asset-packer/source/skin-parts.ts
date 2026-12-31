@@ -12,6 +12,7 @@ export interface SkinPart {
   readonly slices: readonly number[];
   readonly tint?: SkinTint;
   readonly shine?: Region;
+  readonly under?: Region;
 }
 
 export interface SkinIcon {
