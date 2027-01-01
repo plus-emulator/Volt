@@ -21,15 +21,15 @@ export const LevelRewards = (props: LevelRewardsProps) => {
   const text = useWindowTexts();
   const smoothScroll = createSmoothScroll();
   const scrollSideways = ({ currentTarget: row, deltaX, deltaY }: RowWheelEvent): void => {
-    if (Math.abs(deltaX) > Math.abs(deltaY)) return;
-    smoothScroll.scroll(row, { left: deltaY * PIXELS_PER_WHEEL_PIXEL });
+    if (Math.abs(deltaX) > Math.abs(deltaY)) smoothScroll.rest();
+    else smoothScroll.scroll(row, { left: deltaY * PIXELS_PER_WHEEL_PIXEL });
   };
   const hasRewards = () => props.reached.perks.length + props.reached.rewards.length > 0;
   return (
     <Show when={hasRewards()}>
       <div class={styles['rewards']}>
         <strong>{text('talent.track.common.levelup.rewards')}</strong>
-        <ul onWheel={scrollSideways} onScrollEnd={smoothScroll.rest}>
+        <ul onWheel={scrollSideways} onScroll={smoothScroll.followMove}>
           <For each={props.reached.perks}>
             {(perk) => (
               <li>
