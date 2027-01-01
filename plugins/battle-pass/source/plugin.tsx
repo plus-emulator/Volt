@@ -3,6 +3,7 @@ import { createSeasonPass } from './season-pass.ts';
 import { PassPanel } from './pass-panel/pass-panel.tsx';
 import { SeasonBar } from './season-bar/season-bar.tsx';
 import { countReady } from './tier-rules.ts';
+import './pass-colors.css';
 
 export const plugin: Plugin = {
   activate: (hotel) => {

@@ -1,6 +1,6 @@
 import type { PassTrack, RewardView, SeasonMessage, StateMessage, TierView } from './generated/messages.ts';
 
-type RewardState = 'later' | 'ready' | 'claimed' | 'locked';
+export type RewardState = 'empty' | 'later' | 'ready' | 'claimed' | 'locked';
 
 interface TierProgress {
   readonly gained: number;
@@ -14,18 +14,18 @@ export const listRewards = ({ free, gold }: TierView, track: PassTrack): readonl
   track === 'Gold' ? gold : free;
 
 export const findRewardState = (
-  { level, xpNeeded }: TierView,
+  tier: TierView,
   track: PassTrack,
   { freeClaimed, goldClaimed, goldPass, xp }: StateMessage,
 ): RewardState => {
-  if ((track === 'Gold' ? goldClaimed : freeClaimed).includes(level)) return 'claimed';
+  if (listRewards(tier, track).length === 0) return 'empty';
+  if ((track === 'Gold' ? goldClaimed : freeClaimed).includes(tier.level)) return 'claimed';
   if (track === 'Gold' && !goldPass) return 'locked';
-  return xpNeeded <= xp ? 'ready' : 'later';
+  return tier.xpNeeded <= xp ? 'ready' : 'later';
 };
 
 export const countReady = (tier: TierView, progress: StateMessage): number =>
-  TRACKS.filter((track) => listRewards(tier, track).length > 0 && findRewardState(tier, track, progress) === 'ready')
-    .length;
+  TRACKS.filter((track) => findRewardState(tier, track, progress) === 'ready').length;
 
 export const measureProgress = ({ tiers }: SeasonMessage, { level, xp }: StateMessage): TierProgress => {
   const next = tiers.find((tier) => tier.level > level);
@@ -33,15 +33,10 @@ export const measureProgress = ({ tiers }: SeasonMessage, { level, xp }: StateMe
   return next ? { gained: xp - start, needed: next.xpNeeded - start, next } : { gained: 1, needed: 1, next };
 };
 
-export const measureReachedColumns = (season: SeasonMessage, progress: StateMessage): number => {
-  const { gained, needed, next } = measureProgress(season, progress);
-  if (!next) return season.tiers.length - 0.5;
-  const position = season.tiers.indexOf(next);
-  const share = gained / needed;
-  return position === 0 ? share / 2 : position - 0.5 + share;
-};
-
-export const findStartColumn = (season: SeasonMessage, progress: StateMessage): number => {
-  const firstReady = season.tiers.findIndex((tier) => countReady(tier, progress) > 0);
-  return firstReady === -1 ? measureReachedColumns(season, progress) : firstReady + 0.5;
+export const findStartColumn = ({ tiers }: SeasonMessage, progress: StateMessage, shownCount: number): number => {
+  const current = tiers.findIndex(({ level }) => level === progress.level);
+  const centred = current - Math.floor(shownCount / 2);
+  const firstReady = tiers.findIndex((tier) => countReady(tier, progress) > 0);
+  const wanted = firstReady === -1 ? centred : Math.max(Math.min(firstReady, centred), current - shownCount + 1);
+  return Math.max(0, Math.min(wanted, tiers.length - shownCount));
 };

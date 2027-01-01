@@ -1,0 +1,18 @@
+@layer components {
+  .ticket {
+    --base: var(--battlepass-free);
+    --light: var(--battlepass-free-light);
+    --dark: var(--battlepass-free-dark);
+    --ink: var(--battlepass-free-ink);
+
+    flex: none;
+    display: block;
+
+    &[data-track="Gold"] {
+      --base: var(--battlepass-gold);
+      --light: var(--battlepass-gold-light);
+      --dark: var(--battlepass-gold-dark);
+      --ink: var(--battlepass-gold-ink);
+    }
+  }
+}

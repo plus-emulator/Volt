@@ -1,26 +1,30 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
+import { LookButton, type PluginApi } from '@volt/plugin-api';
 import styles from './tier-pages.module.css';
 
 interface TierPagesProps {
-  readonly scroller: Element | undefined;
+  readonly canGoBack: boolean;
+  readonly canGoOn: boolean;
   readonly hotel: PluginApi;
+  readonly onTurn: (direction: number) => void;
 }
 
-const PAGE_SHARE = 0.8;
-
-export const TierPages = (props: TierPagesProps) => {
-  const turnPage = (direction: number): void => {
-    const width = props.scroller?.clientWidth ?? 0;
-    props.scroller?.scrollBy({ left: direction * PAGE_SHARE * width, behavior: 'smooth' });
-  };
-  return (
-    <div class={styles['pages']}>
-      <PushButton label={props.hotel.text('earlier')} onPress={() => turnPage(-1)}>
-        ‹
-      </PushButton>
-      <PushButton label={props.hotel.text('later')} onPress={() => turnPage(1)}>
-        ›
-      </PushButton>
-    </div>
-  );
-};
+export const TierPages = (props: TierPagesProps) => (
+  <div class={styles['pages']}>
+    <LookButton
+      look="plain"
+      label={props.hotel.text('earlier')}
+      isDisabled={!props.canGoBack}
+      onPress={() => props.onTurn(-1)}
+    >
+      {'<'}
+    </LookButton>
+    <LookButton
+      look="plain"
+      label={props.hotel.text('later')}
+      isDisabled={!props.canGoOn}
+      onPress={() => props.onTurn(1)}
+    >
+      {'>'}
+    </LookButton>
+  </div>
+);

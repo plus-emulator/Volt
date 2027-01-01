@@ -1,25 +1,29 @@
 @layer components {
   .column {
-    position: relative;
     display: grid;
     grid-row: 1 / -1;
     grid-template-rows: subgrid;
+    scroll-snap-align: start;
   }
 
   .level {
-    grid-row: 2;
-    place-self: center;
-    min-inline-size: 1rem;
-    padding: 0.125rem 0.25rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: 1rem;
-    background: var(--color-field);
+    display: grid;
+    place-items: center;
+    border-inline-start: 0.0625rem solid var(--battlepass-rule);
+    background: var(--battlepass-tier-header);
+    font-size: var(--font-size-large);
     font-weight: bold;
-    text-align: center;
-  }
 
-  .reached {
-    background: var(--color-accepted);
-    color: var(--color-text-on-backdrop);
+    &[data-current] {
+      border: 0;
+      background: var(--battlepass-current-header);
+      color: var(--color-text-on-dark);
+      text-shadow: 0 0.0625rem #005578;
+    }
+
+    @media (width < 37.5rem) {
+      padding-inline-end: 0.875rem;
+      font-size: var(--font-size-dense);
+    }
   }
 }

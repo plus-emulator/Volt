@@ -1,0 +1,41 @@
+@layer components {
+  .sign {
+    display: block;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .edge {
+    stroke: #14470c;
+    stroke-width: 11;
+  }
+
+  .tick {
+    stroke: #52dc30;
+    stroke-width: 6;
+  }
+
+  .lockEdge {
+    stroke: #1c1c18;
+    stroke-linecap: butt;
+    stroke-width: 4;
+  }
+
+  .shackle {
+    stroke: #dadada;
+    stroke-linecap: butt;
+    stroke-width: 2;
+  }
+
+  .lock {
+    fill: #dadada;
+    stroke: #1c1c18;
+    stroke-linejoin: miter;
+    stroke-width: 2;
+  }
+
+  .hole {
+    fill: #1c1c18;
+  }
+}

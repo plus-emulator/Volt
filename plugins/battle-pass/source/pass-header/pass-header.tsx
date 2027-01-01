@@ -1,8 +1,8 @@
-import { followTimeLeft, type PluginApi, PushButton, type RewardDescriber } from '@volt/plugin-api';
+import type { PluginApi, RewardDescriber } from '@volt/plugin-api';
 import { Show } from 'solid-js';
 import type { SeasonMessage, StateMessage } from '../generated/messages.ts';
-import { GoldOffer } from '../gold-offer/gold-offer.tsx';
-import { PriceImage } from '../price-image/price-image.tsx';
+import { PassOffer } from '../pass-offer/pass-offer.tsx';
+import { PassTicket } from '../pass-ticket/pass-ticket.tsx';
 import type { SeasonPass } from '../season-pass.ts';
 import { measureProgress } from '../tier-rules.ts';
 import styles from './pass-header.module.css';
@@ -15,46 +15,69 @@ interface PassHeaderProps {
   readonly hotel: PluginApi;
 }
 
-export const PassHeader = (props: PassHeaderProps) => {
+const TierStanding = (props: Pick<PassHeaderProps, 'hotel' | 'progress' | 'season'>) => {
   const { text } = props.hotel;
-  const timeLeft = followTimeLeft(() => props.season.endsAt);
   const measured = () => measureProgress(props.season, props.progress);
-  const nextLevel = () => measured().next?.level;
-  const describeEnd = () => {
-    const time = timeLeft();
-    return time === undefined ? text('over') : text('ends', { time });
+  const describeXp = (): string => {
+    const { gained, needed, next } = measured();
+    return next
+      ? text('progress', { xp: gained.toLocaleString(), needed: needed.toLocaleString() })
+      : text('xp', { xp: props.progress.xp.toLocaleString() });
   };
-  const describeXp = () => {
-    const { gained, needed } = measured();
-    return nextLevel() === undefined
-      ? text('xp', { xp: props.progress.xp.toLocaleString() })
-      : text('progress', { xp: gained.toLocaleString(), needed: needed.toLocaleString() });
+  const describeNext = (): string => {
+    const { gained, needed, next } = measured();
+    return next ? text('next', { xp: (needed - gained).toLocaleString(), level: next.level }) : text('last');
   };
   return (
-    <header class={styles['header']}>
-      <div class={styles['season']}>
-        <strong class={styles['name']}>{props.season.name}</strong>
-        <span>{describeEnd()}</span>
-      </div>
-      <div class={styles['progress']}>
-        <strong>{text('tier', { level: props.progress.level })}</strong>
-        <span>{describeXp()}</span>
+    <div class={styles['standing']}>
+      <span class={styles['tier']}>
+        <PassTicket track={props.progress.goldPass ? 'Gold' : 'Free'} width={32} />
+        {text('tier', { level: props.progress.level })}
+      </span>
+      <span class={styles['progress']}>
         <progress class={styles['bar']} aria-label={text('title')} value={measured().gained} max={measured().needed} />
-        <span class={styles['next']}>
-          {nextLevel() === undefined ? text('last') : text('next', { level: nextLevel() ?? 0 })}
-        </span>
-      </div>
-      <div class={styles['offers']}>
-        <Show when={props.season.level.amount > 0 && nextLevel()}>
-          {(level) => (
-            <PushButton isDisabled={props.pass.isBusy()} onPress={props.pass.buyTier}>
-              {text('tier.buy', { level: level() })}
-              <PriceImage price={props.season.level} describe={props.describe} />
-            </PushButton>
-          )}
-        </Show>
-        <GoldOffer {...props} />
-      </div>
-    </header>
+        <span>{describeXp()}</span>
+      </span>
+      <span class={styles['next']}>{describeNext()}</span>
+    </div>
+  );
+};
+
+export const PassHeader = (props: PassHeaderProps) => {
+  const { text } = props.hotel;
+  const isGoldForSale = () => !props.progress.goldPass && props.season.goldPass.amount > 0;
+  const isTierForSale = () =>
+    props.season.level.amount > 0 && measureProgress(props.season, props.progress).next !== undefined;
+  return (
+    <div class={styles['header']}>
+      <TierStanding {...props} />
+      <Show when={isTierForSale()}>
+        <PassOffer
+          title={text('tier.buy')}
+          look={isGoldForSale() ? 'plain' : 'thick'}
+          price={props.season.level}
+          describe={props.describe}
+          isDisabled={props.pass.isBusy()}
+          onPress={props.pass.buyTier}
+        />
+      </Show>
+      <Show
+        when={isGoldForSale()}
+        fallback={
+          <Show when={!props.progress.goldPass}>
+            <span class={styles['next']}>{text('gold.none')}</span>
+          </Show>
+        }
+      >
+        <PassOffer
+          title={text('gold.buy')}
+          look="thick"
+          price={props.season.goldPass}
+          describe={props.describe}
+          isDisabled={props.pass.isBusy()}
+          onPress={props.pass.buyGoldPass}
+        />
+      </Show>
+    </div>
   );
 };

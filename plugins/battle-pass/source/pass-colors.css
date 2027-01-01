@@ -1,0 +1,30 @@
+@layer tokens {
+  :root {
+    --battlepass-text: #161616;
+    --battlepass-text-muted: #363635;
+    --battlepass-rule: #aba99e;
+    --battlepass-focus: #116c99;
+    --battlepass-current: #069ad3;
+    --battlepass-current-header: linear-gradient(#12ade3, #0084bf);
+    --battlepass-tier-header: linear-gradient(#f4f3ef, #dad9d2);
+    --battlepass-gold-row: linear-gradient(#fff4d1, #ffe9ae);
+    --battlepass-free-row: linear-gradient(#dff6ff, #c0e8f8);
+    --battlepass-glow: #fff;
+    --battlepass-gold: #ffce15;
+    --battlepass-gold-light: #fff494;
+    --battlepass-gold-dark: #df8300;
+    --battlepass-gold-ink: #703500;
+    --battlepass-free: #48c4ff;
+    --battlepass-free-light: #b7f4ff;
+    --battlepass-free-dark: #1484ca;
+    --battlepass-free-ink: #003c6a;
+    --battlepass-banner: linear-gradient(#104366, #227c9d);
+    --battlepass-banner-edge: #132534;
+    --battlepass-progress: linear-gradient(#73d637 48%, #58bb27 48%);
+    --battlepass-progress-light: #bffa82;
+    --battlepass-progress-dark: #379000;
+    --battlepass-progress-groove: #39454c;
+    --battlepass-progress-edge: #182623;
+    --battlepass-empty: linear-gradient(#2c617a, #1e4253);
+  }
+}

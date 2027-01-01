@@ -1,9 +1,11 @@
-import { type PluginApi, type RewardDescriber, RewardImage } from '@volt/plugin-api';
+import type { PluginApi, Reward, RewardDescriber } from '@volt/plugin-api';
 import { For, Show } from 'solid-js';
 import type { PassTrack, StateMessage, TierView } from '../generated/messages.ts';
 import { readReward } from '../read-reward.ts';
+import { RewardPicture } from '../reward-picture/reward-picture.tsx';
 import type { SeasonPass } from '../season-pass.ts';
 import { findRewardState, listRewards } from '../tier-rules.ts';
+import { RewardCommand } from './reward-command.tsx';
 import styles from './reward-card.module.css';
 
 interface RewardCardProps {
@@ -15,53 +17,66 @@ interface RewardCardProps {
   readonly hotel: PluginApi;
 }
 
+interface CardRewardsProps extends Pick<RewardCardProps, 'describe' | 'hotel'> {
+  readonly rewards: readonly Reward[];
+}
+
 const MOST_SHOWN_REWARDS = 2;
 
-export const RewardCard = (props: RewardCardProps) => {
-  const rewards = () => listRewards(props.tier, props.track).map(readReward);
-  const shownCount = () => (rewards().length > MOST_SHOWN_REWARDS ? 1 : MOST_SHOWN_REWARDS);
-  const hiddenRewards = () => rewards().slice(shownCount());
-  const state = () => findRewardState(props.tier, props.track, props.progress);
-  const describeState = () =>
-    state() === 'later'
-      ? props.hotel.text('xp', { xp: props.tier.xpNeeded.toLocaleString() })
-      : props.hotel.text(`reward.${state()}`);
-  const press = (): void => {
-    if (state() === 'locked') props.pass.buyGoldPass();
-    else props.pass.claim(props.tier.level, props.track);
-  };
-
+const CardRewards = (props: CardRewardsProps) => {
+  const shownCount = () => (props.rewards.length > MOST_SHOWN_REWARDS ? 1 : MOST_SHOWN_REWARDS);
+  const hiddenRewards = () => props.rewards.slice(shownCount());
+  const describeHidden = () =>
+    hiddenRewards()
+      .map((reward) => props.describe(reward).title)
+      .join('\n');
   return (
-    <Show when={rewards().length > 0}>
-      <button
-        class={[styles['card'], props.track === 'Gold' ? styles['gold'] : styles['free'], styles[state()]]}
-        type="button"
-        disabled={state() === 'later' || state() === 'claimed' || props.pass.isBusy()}
-        onClick={press}
-      >
-        <span class={styles['rewards']}>
-          <For each={rewards().slice(0, shownCount())}>
-            {(reward) => (
-              <span class={styles['reward']}>
-                <span class={styles['picture']}>
-                  <RewardImage reward={reward} describe={props.describe} isSmall={rewards().length > 1} />
-                </span>
-                {props.describe(reward).title}
-              </span>
-            )}
-          </For>
-          <Show when={hiddenRewards().length > 0}>
-            <span
-              title={hiddenRewards()
-                .map((reward) => props.describe(reward).title)
-                .join('\n')}
-            >
-              +{hiddenRewards().length}
+    <div class={styles['rewards']} data-several={props.rewards.length > 1 ? '' : undefined}>
+      <For each={props.rewards.slice(0, shownCount())}>
+        {(reward) => (
+          <span class={styles['reward']} title={props.describe(reward).title}>
+            <span class={styles['picture']}>
+              <RewardPicture
+                reward={reward}
+                describe={props.describe}
+                hotel={props.hotel}
+                isSmall={props.rewards.length > 1}
+              />
             </span>
-          </Show>
+            <span class={styles['title']} data-kind={reward.kind}>
+              {props.describe(reward).title}
+            </span>
+          </span>
+        )}
+      </For>
+      <Show when={hiddenRewards().length > 0}>
+        <span class={styles['more']} title={describeHidden()}>
+          +{hiddenRewards().length}
         </span>
-        <span class={styles['state']}>{describeState()}</span>
-      </button>
-    </Show>
+      </Show>
+    </div>
+  );
+};
+
+export const RewardCard = (props: RewardCardProps) => {
+  const state = () => findRewardState(props.tier, props.track, props.progress);
+  return (
+    <div
+      class={styles['card']}
+      data-track={props.track}
+      data-state={state()}
+      data-current={props.tier.level === props.progress.level ? '' : undefined}
+      data-reached={props.tier.xpNeeded <= props.progress.xp ? '' : undefined}
+      data-waiting={props.pass.isClaiming(props.tier.level, props.track) ? '' : undefined}
+    >
+      <Show when={state() !== 'empty'}>
+        <CardRewards
+          rewards={listRewards(props.tier, props.track).map(readReward)}
+          describe={props.describe}
+          hotel={props.hotel}
+        />
+        <RewardCommand state={state()} tier={props.tier} track={props.track} pass={props.pass} hotel={props.hotel} />
+      </Show>
+    </div>
   );
 };

@@ -1,0 +1,30 @@
+@layer components {
+  .coin {
+    content: var(--coin);
+    image-rendering: pixelated;
+    zoom: 2;
+
+    &[data-small] {
+      zoom: 1;
+    }
+  }
+
+  .furniture {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+
+    & > canvas {
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      min-block-size: 0;
+      object-fit: contain;
+    }
+  }
+}
+
+.furniture > canvas {
+  image-rendering: auto;
+}
