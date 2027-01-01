@@ -1,11 +1,19 @@
 import type { Avatar } from '@volt/world';
+import { Loading, Show } from 'solid-js';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-name.module.css';
-import { describeAvatarName } from './describe-avatar-name.ts';
 
 interface AvatarNameProps {
   readonly avatar: Avatar;
 }
 
-export const AvatarName = (props: AvatarNameProps) => (
-  <span class={[props.avatar.isBlocked && styles['blocked']]}>{describeAvatarName(props.avatar)}</span>
-);
+export const AvatarName = (props: AvatarNameProps) => {
+  const readText = useWindowTexts();
+  return (
+    <Show when={props.avatar.isBlocked} fallback={<span>{props.avatar.name}</span>}>
+      <Loading>
+        <span class={styles['blocked']}>{readText('infostand.blocked_user')}</span>
+      </Loading>
+    </Show>
+  );
+};
