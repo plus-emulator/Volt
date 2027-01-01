@@ -26,6 +26,7 @@ import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
 import { describeCurrency } from './describe-currency.ts';
 import type { PluginLink } from './plugin-link.ts';
+import { createPluginLighting } from './plugin-lighting.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';
 import { createPluginPicking } from './plugin-picking.ts';
@@ -109,10 +110,6 @@ const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSo
   open: followLink,
   handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
 });
-
-const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => {
-  return { showLamps: (settings) => run.keep(lighting.showLamps(settings)) };
-};
 
 const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): PluginWarehouse => ({
   heldFurniture: warehouse.heldFurniture,
