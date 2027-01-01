@@ -1,5 +1,12 @@
 import type { HotelSession } from '@volt/session';
-import type { CatalogueOffer, GroupLook, NewThings, Room, WarehouseFurniture } from '@volt/world';
+import {
+  type CatalogueOffer,
+  type GroupLook,
+  isRoomOwner,
+  type NewThings,
+  type Room,
+  type WarehouseFurniture,
+} from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 import type { NewFurniturePlacer } from './new-furniture.ts';
 import type { RoomStage } from './room-stage.ts';
@@ -77,6 +84,7 @@ export const carryOffer = (sources: CarrySources): ((isBought: boolean) => void)
   };
   const placer = createFurniturePlacer(cargo, choose);
   const decoration = furniture.kind === 'wall' ? findDecoration(names, furniture.typeId) : undefined;
+  if (decoration && !isRoomOwner(sources.room)) return undefined;
   const stopCarrying = stage.builder.carryNew({
     furniture,
     groupLook,

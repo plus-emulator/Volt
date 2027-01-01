@@ -12,6 +12,8 @@ A drag belongs to the offer that the player pulled out of the shop. It ends, and
 
 The hotel does not say which furniture a purchase made. It announces new furniture first and confirms the purchase directly after that. So we place the furniture that was announced last before the confirmation. A reward or a trade that arrives while the shop asks stays in the inventory.
 
+Only the owner of the room can try a decoration. The official client also lets a member of the room's group do it, but PlusEMU applies a decoration only for the owner. A member would pay and see no change. A member can still drag other furniture.
+
 `carry-offer.ts` holds all rules for dropping an offer. It loads with the first drag, and not with the first room.
 
 While the player carries a decoration, its icon stays at the pointer, also over a wall. The official client hides the icon over a wall, because it hangs an object there. Nobody can see that a decoration hangs there, so the icon is more use.
