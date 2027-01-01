@@ -37,7 +37,8 @@ export const RoomEntry = (props: RoomEntryProps) => {
         <span class={styles()['picture']}>
           <RoomPicture
             roomId={props.listing.id}
-            url={props.listing.picturePath && locatePicture(props.listing.picturePath)}
+            picturePath={props.listing.picturePath}
+            locatePicture={locatePicture}
           />
         </span>
       </Show>

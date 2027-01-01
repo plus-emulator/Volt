@@ -19,7 +19,8 @@ export const CardHeading = (props: CardHeadingProps) => {
         <Show when={canSeePicture()}>
           <RoomPicture
             roomId={props.listing.id}
-            url={props.listing.picturePath && props.controls.locatePicture(props.listing.picturePath)}
+            picturePath={props.listing.picturePath}
+            locatePicture={props.controls.locatePicture}
           />
         </Show>
         <Show when={props.listing.group}>

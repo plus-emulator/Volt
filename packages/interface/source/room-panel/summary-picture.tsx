@@ -18,10 +18,7 @@ export const SummaryPicture = (props: SummaryPictureProps) => {
   return (
     <Show when={canUseCamera()}>
       <div class={styles['picture']}>
-        <RoomPicture
-          roomId={props.listing.id}
-          url={props.listing.picturePath && locatePicture(props.listing.picturePath)}
-        />
+        <RoomPicture roomId={props.listing.id} picturePath={props.listing.picturePath} locatePicture={locatePicture} />
         <Show when={isRoomOwner(props)}>
           <span class={styles['camera']}>
             <ArtButton
