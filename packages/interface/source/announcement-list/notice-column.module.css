@@ -26,8 +26,15 @@
     }
 
     @media (width < 48rem) {
-      inset-block: calc(var(--edge-top) + var(--size-bar-above, 0rem) + 0.25rem) calc(var(--edge-bottom) + 4.25rem);
+      inset-block-end: calc(var(--edge-bottom) + 4.25rem);
       align-content: end;
+
+      @supports (inset-block-end: anchor(start)) {
+        inset-block-end: min(
+          calc(anchor(--chat-parts start, calc(var(--edge-bottom) + 4rem)) + 0.25rem),
+          calc(100% - var(--edge-top) - 5rem)
+        );
+      }
 
       & > [data-departure] {
         overflow-y: clip;

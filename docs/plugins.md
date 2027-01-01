@@ -79,7 +79,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 
 - `addPanel` adds a window, whose title may be a function when it changes, and `addToolbarButton` a button for the toolbar or, with `place: 'roomTools'`, for the room tools. With `place: 'meMenu'` the button goes in the Me menu.
 - `addButton` adds a button to an avatar, companion, friend, furniture, owned furniture, chat line or room listing.
-- `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player.
+- `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player. On a phone the notices of the client stand on the parts of the chat bar. A panel that such a part opens over them takes `z-index: 1`.
 - `addSetting` adds a switch to the settings and returns whether it is on.
 - `addChatCommand` answers `:<id>-<command>`, where the command has only lower-case letters and digits; `chatField` reads, changes and suggests what the player types.
 - `state` follows the player, club, permissions, rights, room visit, purse, inventory, badges and selection.
