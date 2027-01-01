@@ -23,6 +23,7 @@ const PLAIN_FOOTER = { delay: 0, quantifier: 0, isFilter: false, isInverted: fal
 const readSuggestions = (contexts: readonly WiredContext[]): WiredSuggestions => {
   const suggestions: WiredSuggestions = {
     variablesHash: undefined,
+    roomValue: undefined,
     sharedVariables: [],
     placeholders: [],
     groups: [],

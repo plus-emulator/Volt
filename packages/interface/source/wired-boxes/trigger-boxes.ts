@@ -2,7 +2,7 @@ import { PLAYER_HOLDER } from '@volt/world';
 import { ownWords } from '../wired-fields/field-text.ts';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
 import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
-import { note, usage } from '../wired-fields/note.tsx';
+import { menuLink, note, usage } from '../wired-fields/note.tsx';
 import { slider } from '../wired-fields/number-fields.tsx';
 import { bitRows, check, checks, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
 import { rows, rowText } from '../wired-fields/row-fields.tsx';
@@ -133,7 +133,10 @@ export const TRIGGER_BOXES: WiredDescriptions = {
     ]),
   ),
   25: describe(usage('wiredfurni.params.transaction_complete.usage_info')),
-  26: describe(usage('wiredfurni.params.transaction_failed.usage_info')),
+  26: describe(
+    usage('wiredfurni.params.transaction_failed.usage_info'),
+    menuLink('open/variable_overview/@event.transaction_failed.reason'),
+  ),
   28: describeWith({ width: 1.5 }, usage('wiredfurni.params.room_initialized.usage_info')),
   29: describeWith(links, usage('wiredfurni.params.link.receive_message_info')),
   30: describeWith(

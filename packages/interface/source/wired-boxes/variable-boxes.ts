@@ -1,8 +1,9 @@
 import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
 import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
-import { usage } from '../wired-fields/note.tsx';
+import { noteWith, usage } from '../wired-fields/note.tsx';
 import { check, checks, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { text, variableName } from '../wired-fields/text-fields.tsx';
+import { section, shownWhen } from '../wired-fields/section.tsx';
 import { sharedVariable, variable } from '../wired-fields/variable-fields.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { EVERY_HOLDER, LONGEST_VARIABLE_NAME } from './shared-choices.ts';
@@ -22,12 +23,23 @@ const kept = (at: number, choices: readonly (0 | 1 | 10 | 11)[]) =>
     titled(choices, (choice) => `wiredfurni.params.variables.availability.${choice}`),
   );
 
+const currentValue = shownWhen(
+  ({ box }) => box.suggestions.roomValue !== undefined,
+  [
+    section('wiredfurni.params.variables.inspection', [
+      noteWith('wiredfurni.params.variables.inspection.current_value', ({ box }) => ({
+        value: `${box.suggestions.roomValue}`,
+      })),
+    ]),
+  ],
+);
+
 const variableBox = (...fields: readonly WiredField[]) => describeWith({ link: 'variable' }, ...fields);
 
 export const VARIABLE_BOXES: WiredDescriptions = {
   0: variableBox(name, value(0), kept(1, [1, 10])),
   1: variableBox(name, value(1), kept(0, [0, 10, 11])),
-  2: variableBox(name, kept(0, [1, 10, 11])),
+  2: variableBox(name, currentValue, kept(0, [1, 10, 11])),
   3: variableBox(name, value(0)),
   4: variableBox(
     name,

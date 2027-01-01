@@ -2,17 +2,17 @@ import { ownWords } from '../wired-fields/field-text.ts';
 import { PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { number, type NumberRange } from '../wired-fields/number-fields.tsx';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
-import { check, checks, type FormOptions, linkedRadios, named, select } from '../wired-fields/plain-fields.tsx';
+import { check, checks, type FormOptions, named, select } from '../wired-fields/plain-fields.tsx';
 import { row, section } from '../wired-fields/section.tsx';
-import { namedText, textBox } from '../wired-fields/text-fields.tsx';
-import { variableSelect } from '../wired-fields/variable-fields.tsx';
+import { namedText } from '../wired-fields/text-fields.tsx';
+import { amount, variableSelect } from '../wired-fields/variable-fields.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
 import { hasLeaderboardValue, leaderboardColumns } from './leaderboard-columns.ts';
 import { leaderboardNames } from './leaderboard-names.tsx';
-import { leaderboardState } from './leaderboard-state.tsx';
+import { LITERAL_PART, leaderboardState } from './leaderboard-state.tsx';
 import { describeWith } from './wired-description.ts';
 
-const LONGEST_LITERAL = 20;
+const OPERAND_TITLE = 'wiredfurni.params.variable_leaderboard.filter.operand';
 const PAGE_LENGTHS = [10, 15, 20].map((length, value) => ({ value, title: ownWords(`${length}`) }));
 const SORTINGS: readonly FieldOption[] = [
   { value: 0, title: 'wiredfurni.params.variable_leaderboard.sort.highest_value' },
@@ -29,20 +29,10 @@ const listSortings: FormOptions<number> = (form) =>
     ({ value }) => hasLeaderboardValue(form) || !VALUE_SORTINGS.has(value) || value === form.readNumber(0),
   );
 
-const comparison = linkedRadios('wiredfurni.params.variable_leaderboard.filter.operand', 8, [
-  {
-    value: 0,
-    title: 'wiredfurni.params.variables.reference_value.set_value',
-    follow: (numbers) => numbers,
-    beside: [textBox('wiredfurni.params.variables.reference_value.set_value', { longest: LONGEST_LITERAL, part: 6 })],
-  },
-  {
-    value: 1,
-    title: 'wiredfurni.params.variables.reference_value.from_variable',
-    follow: (numbers) => numbers,
-    below: [variableSelect({ slot: 1, holder: ROOM_HOLDER, need: 'hasValue' })],
-  },
-]);
+const comparison = amount(
+  { title: OPERAND_TITLE, slot: 1, holder: ROOM_HOLDER, optionAt: 8, numberAt: LITERAL_PART, isTextPart: true },
+  OPERAND_TITLE,
+);
 
 const place = (at: number, name: string, range: NumberRange): WiredField =>
   number(at, ownWords(name), { ...range, width: 40 });

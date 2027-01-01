@@ -12,6 +12,7 @@ export interface VariableNeeds {
 
 export interface VariableRow extends SourceRow {
   readonly slot: number;
+  readonly holder?: number;
   readonly need?: VariableNeeds['need'];
 }
 
@@ -20,6 +21,7 @@ export interface AmountRow extends VariableRow {
   readonly firstOption?: number;
   readonly numberAt: number;
   readonly highAt?: number;
+  readonly isTextPart?: boolean;
   readonly least?: number;
   readonly most?: number;
 }
@@ -45,11 +47,14 @@ export const listVariables = (form: WiredForm, { holder, holderAt, slot }: Varia
   );
 };
 
-export const readAmount = (form: WiredForm, { highAt, numberAt }: AmountRow): number =>
-  highAt === undefined ? form.readNumber(numberAt) : form.readLong(highAt, numberAt);
+export const readAmount = (form: WiredForm, { highAt, isTextPart, numberAt }: AmountRow): number => {
+  if (isTextPart) return Number(form.readPart(numberAt)) || 0;
+  return highAt === undefined ? form.readNumber(numberAt) : form.readLong(highAt, numberAt);
+};
 
-export const writeAmount = (form: WiredForm, { highAt, numberAt }: AmountRow, value: number): void => {
-  if (highAt === undefined) form.writeNumber(numberAt, value);
+export const writeAmount = (form: WiredForm, { highAt, isTextPart, numberAt }: AmountRow, value: number): void => {
+  if (isTextPart) form.writePart(numberAt, `${value}`);
+  else if (highAt === undefined) form.writeNumber(numberAt, value);
   else form.writeLong(highAt, numberAt, value);
 };
 

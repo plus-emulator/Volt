@@ -34,6 +34,7 @@ interface LeaderboardStack {
 
 export interface WiredContext {
   readonly variablesHash?: number;
+  readonly roomValue?: number;
   readonly sharedVariables?: readonly SharedVariable[];
   readonly placeholders?: readonly string[];
   readonly groups?: readonly OwnedGroup[];
@@ -54,8 +55,7 @@ const readHolders = (reader: PacketReader): WiredContext => {
 
 const readRoomValue = (reader: PacketReader): WiredContext => {
   readWiredVariable(reader);
-  reader.readInteger();
-  return {};
+  return { roomValue: reader.readInteger() };
 };
 
 const readSharedVariable = (reader: PacketReader): SharedVariable => ({

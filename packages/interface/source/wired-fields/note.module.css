@@ -15,4 +15,14 @@
       color: var(--color-alarmed);
     }
   }
+
+  .link {
+    display: grid;
+
+    & > button {
+      min-block-size: max(1rem, var(--size-touch));
+      font-size: inherit;
+      font-weight: normal;
+    }
+  }
 }

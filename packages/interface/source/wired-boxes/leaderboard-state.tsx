@@ -5,6 +5,8 @@ import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import styles from './leaderboard.module.css';
 import { startColumns } from './leaderboard-columns.ts';
 
+export const LITERAL_PART = 6;
+const HAS_COMPARISON = 7;
 const TILE_X = 10;
 const TILE_Y = 11;
 
@@ -30,6 +32,12 @@ export const leaderboardState: WiredField = (props) => {
     () => props.form.settings().text === '',
     (isNew) => {
       if (isNew) start(props.form);
+    },
+  );
+  createEffect(
+    () => props.form.readNumber(HAS_COMPARISON) === 1 && props.form.readPart(LITERAL_PART) === '',
+    (isMissing) => {
+      if (isMissing) props.form.writePart(LITERAL_PART, '0');
     },
   );
   return (

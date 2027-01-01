@@ -54,6 +54,7 @@ export interface LeaderboardStack {
 
 export interface WiredSuggestions {
   readonly variablesHash: number | undefined;
+  readonly roomValue: number | undefined;
   readonly sharedVariables: readonly { readonly roomName: string; readonly variable: WiredVariable }[];
   readonly groups: readonly { readonly id: number; readonly name: string }[];
   readonly inputNames: readonly string[];
