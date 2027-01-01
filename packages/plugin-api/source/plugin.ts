@@ -49,7 +49,7 @@ export interface PanelHandle {
 }
 
 export interface PluginToolbarButton extends Contribution {
-  readonly place?: 'toolbar' | 'roomTools';
+  readonly place?: 'toolbar' | 'roomTools' | 'meMenu';
   readonly title: string;
   readonly iconUrl: string;
   readonly count?: Accessor<number>;

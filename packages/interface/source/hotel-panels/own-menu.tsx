@@ -7,13 +7,14 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { MeMenu } from '../me-menu/me-menu.tsx';
+import { ContributedButtons } from './contributed-buttons.tsx';
 import { MenuEntry } from './menu-entry.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 interface OwnMenuProps extends PanelToggles {
   readonly controls: Pick<
     HotelControls,
-    'groups' | 'loadPanelCommands' | 'navigator' | 'player' | 'profile' | 'selection'
+    'contributions' | 'groups' | 'loadPanelCommands' | 'navigator' | 'player' | 'profile' | 'selection'
   >;
   readonly isInRoom: boolean;
   readonly movedCount?: number;
@@ -62,6 +63,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       <Show when={props.isInRoom && IS_TOUCH}>
         <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
       </Show>
+      <ContributedButtons button={IconChoice} buttons={props.controls.contributions.meMenuButtons} />
       {props.children}
     </MeMenu>
   );

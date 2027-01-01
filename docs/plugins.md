@@ -77,7 +77,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 
 `activate` gets one object, [`PluginApi`](../packages/plugin-api/source/plugin.ts), and may be `async`. The `add`, `watch` and `pick` functions return a function that removes the thing again, except `addPanel`, which returns `open` and `close`, and `addSetting`. The [types of avatars, furniture and the rest](../packages/plugin-api/source/hotel-things.ts) name every field that stays the same within one API version. Do not read others.
 
-- `addPanel` adds a window, whose title may be a function when it changes, and `addToolbarButton` a button for the toolbar or, with `place: 'roomTools'`, for the room tools.
+- `addPanel` adds a window, whose title may be a function when it changes, and `addToolbarButton` a button for the toolbar or, with `place: 'roomTools'`, for the room tools. With `place: 'meMenu'` the button goes in the Me menu.
 - `addButton` adds a button to an avatar, companion, friend, furniture, owned furniture, chat line or room listing.
 - `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player.
 - `addSetting` adds a switch to the settings and returns whether it is on.

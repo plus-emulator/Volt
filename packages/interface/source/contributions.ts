@@ -94,6 +94,7 @@ export interface Contributions {
   readonly panels: ContributionList<ContributedPanel>;
   readonly questions: ContributionList<Question>;
   readonly settings: ContributionList<SwitchSetting>;
+  readonly meMenuButtons: ContributionList<ToolbarButton>;
   readonly roomTools: ContributionList<ToolbarButton>;
   readonly toolbarButtons: ContributionList<ToolbarButton>;
   readonly parts: { readonly [Name in keyof PartPlaces]: ContributionList<PlacedPart<PartPlaces[Name]>> };
@@ -107,6 +108,7 @@ export const createContributions = (): Contributions => ({
   panels: new ContributionList(),
   questions: new ContributionList(keepAddedOrder),
   settings: new ContributionList(),
+  meMenuButtons: new ContributionList(),
   roomTools: new ContributionList(),
   toolbarButtons: new ContributionList(),
   parts: {

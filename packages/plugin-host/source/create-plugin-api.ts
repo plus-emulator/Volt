@@ -69,7 +69,7 @@ export interface PluginFiles {
 
 const COMMAND = /^[a-z\d]+$/;
 const NO_COUNT = (): number => 0;
-const BUTTON_LISTS = { toolbar: 'toolbarButtons', roomTools: 'roomTools' } as const;
+const BUTTON_LISTS = { toolbar: 'toolbarButtons', roomTools: 'roomTools', meMenu: 'meMenuButtons' } as const;
 const isAlways = (): boolean => true;
 
 const followHotel = ({ badges, inventory, player, purse, room, selection }: HostSources): HotelState => ({
