@@ -4,7 +4,7 @@ import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { LinkControls } from '../wired-room-controls.ts';
+import type { WiredLinkControls } from '../wired-room-controls.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { ConnectionTable } from './connection-table.tsx';
 import { describeLinkProblem } from './describe-link-problem.ts';
@@ -16,7 +16,7 @@ interface ConnectionsWindowProps {
   readonly network: LinkNetwork;
   readonly connections: readonly LinkConnection[] | undefined;
   readonly shownOperations: ReadonlySet<LinkOperation>;
-  readonly controls: LinkControls;
+  readonly controls: WiredLinkControls;
   readonly onVisit: (roomId: number) => void;
   readonly onClose: () => void;
 }

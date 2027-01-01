@@ -24,7 +24,7 @@ interface CinematicControls {
   readonly finishSpeechCard: (roomId: number, card: SpeechCard, ending: SpeechEnding) => void;
 }
 
-export interface LinkControls {
+export interface WiredLinkControls {
   readonly close: () => void;
   readonly request: (furnitureId: number) => void;
   readonly choose: (choice: Pick<WiredLink, 'furnitureId' | 'isHearingOwnRoom' | 'networkId'>) => void;
@@ -62,7 +62,7 @@ export interface WiredRoomControls {
   readonly cinematic: CinematicControls;
   readonly labels: LabelControls;
   readonly clicks: ClickCommands;
-  readonly links: LinkControls;
+  readonly links: WiredLinkControls;
   readonly rankings: RankingControls;
   readonly screens: ScreenControls;
 }

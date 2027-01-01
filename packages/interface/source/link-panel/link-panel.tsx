@@ -3,14 +3,14 @@ import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { WiredTextProvider } from '../wired-texts.tsx';
-import type { LinkControls } from '../wired-room-controls.ts';
+import type { WiredLinkControls } from '../wired-room-controls.ts';
 import { ConnectionsWindow } from './connections-window.tsx';
 import { NetworksWindow } from './networks-window.tsx';
 
 interface LinkPanelProps {
   readonly link: WiredLink;
   readonly links: WiredLinks;
-  readonly controls: LinkControls;
+  readonly controls: WiredLinkControls;
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly onVisit: (roomId: number) => void;
 }

@@ -2,7 +2,7 @@ import { type LinkNetwork, type LinkOperation, NO_NETWORK, type WiredLink } from
 import { createEffect, createSignal } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { LinkControls } from '../wired-room-controls.ts';
+import type { WiredLinkControls } from '../wired-room-controls.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { describeLinkProblem } from './describe-link-problem.ts';
 import styles from './link-panel.module.css';
@@ -13,7 +13,7 @@ import { OwnRoomField } from './own-room-field.tsx';
 
 interface NetworksWindowProps {
   readonly link: WiredLink;
-  readonly controls: LinkControls;
+  readonly controls: WiredLinkControls;
   readonly shownOperations: ReadonlySet<LinkOperation>;
   readonly onManage: (network: LinkNetwork) => void;
   readonly onClose: () => void;
