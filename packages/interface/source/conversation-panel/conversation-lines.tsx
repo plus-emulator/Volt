@@ -49,7 +49,7 @@ const Advice = (props: AdviceProps) => {
 };
 
 export const ConversationLines = (props: ConversationLinesProps) => {
-  const { conversations, requestPastMessages } = props.controls;
+  const { commands, conversations } = props.controls;
   const lines = followSource(conversations, (source) => source.find(props.friend.id).lines);
   firstFriendId ??= conversations.friendIds[0];
   const player = followSource(props.player, ({ details }) => details);
@@ -80,7 +80,7 @@ export const ConversationLines = (props: ConversationLinesProps) => {
               <Advice
                 isFirstConversation={props.friend.id === firstFriendId}
                 isFriendOnline={props.friend.isOnline}
-                onShown={() => requestPastMessages(props.friend.id)}
+                onShown={() => commands.requestPastMessages(props.friend.id)}
               />
             }
           >

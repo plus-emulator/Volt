@@ -27,7 +27,7 @@ export const AskFriend = (props: AskFriendProps) => {
         title={readText('snowwar.add_friend.tooltip')}
         onClick={() => {
           setIsAsked(true);
-          friends.requestFriendship(props.contestant.name);
+          friends.commands.requestFriendship(props.contestant.name);
           snowstorm.hear(props.contestant.playerId, readText('snowwar.friend_request.sent'));
         }}
       />

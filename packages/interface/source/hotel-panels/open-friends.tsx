@@ -30,8 +30,10 @@ interface OpenFriendsProps {
 
 export const OpenFriends = (props: OpenFriendsProps) => {
   const friendsById = followSource(props.friends.friends, (friends) => friends.friendsById);
-  const openFriendId = followSource(props.friends.conversations, (conversations) => conversations.openFriendId);
-  const openFriend = () => friendsById().get(openFriendId() ?? 0);
+  const openFriend = () => {
+    const { currentFriendId, isOpen } = props.friends.conversationWindow;
+    return isOpen() ? friendsById().get(currentFriendId() ?? 0) : undefined;
+  };
   const report = ({ id, name }: Friend): void => props.safety.reports.start({ kind: 'friend', accountId: id, name });
   return (
     <>

@@ -24,7 +24,7 @@ export const MessageForm = (props: MessageFormProps) => {
   const [text, setText] = createSignal('');
   const send = (): void => {
     const message = text().trim();
-    if (message !== '') props.controls.sendMessage(props.friend.id, message);
+    if (message !== '') props.controls.commands.sendMessage(props.friend.id, message);
     setText('');
   };
   return (
@@ -47,7 +47,7 @@ export const MessageForm = (props: MessageFormProps) => {
         <OpenHabbiconPicker
           look="field"
           controls={props.habbicons}
-          onChoose={(habbiconId) => props.controls.sendHabbicon(props.friend.id, habbiconId)}
+          onChoose={(habbiconId) => props.controls.commands.sendHabbicon(props.friend.id, habbiconId)}
         />
       </div>
     </>

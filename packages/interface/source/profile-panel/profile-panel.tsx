@@ -40,7 +40,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
             accountId={props.shown.accountId}
             friendCount={props.shown.friendCount}
             controls={profile}
-            onMeetPlayers={friends.meetPlayers}
+            onMeetPlayers={friends.commands.meetPlayers}
           />
         </div>
         <ProfileNumbers

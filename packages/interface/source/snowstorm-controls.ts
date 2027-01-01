@@ -44,7 +44,7 @@ export interface SnowstormControls {
   readonly player: Player;
   readonly preferences: Preferences;
   readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
-  readonly friends: Pick<FriendsControls, 'friends' | 'requestFriendship'>;
+  readonly friends: Pick<FriendsControls, 'commands' | 'friends'>;
   readonly groups: GroupControls;
   readonly profile: ProfileControls;
   readonly dressForTeam: (figure: string, team: number) => string;

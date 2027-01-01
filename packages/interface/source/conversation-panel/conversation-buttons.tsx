@@ -21,7 +21,7 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
     <div class={styles['buttons']}>
       <PushButton
         label={readText('messenger.followfriend.tooltip')}
-        onPress={() => props.controls.follow(props.friend.id)}
+        onPress={() => props.controls.commands.follow(props.friend.id)}
       >
         <ArtIcon name="conversation-visit" title="Follow" />
       </PushButton>
@@ -44,7 +44,7 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
         class={styles['end']}
         type="button"
         aria-label="Close this chat"
-        onClick={() => props.controls.leaveConversation(props.friend.id)}
+        onClick={() => props.controls.commands.leaveConversation(props.friend.id)}
       >
         <span class={styles['cross']}>×</span>
       </button>

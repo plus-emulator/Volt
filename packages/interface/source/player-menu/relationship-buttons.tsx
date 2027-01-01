@@ -20,14 +20,14 @@ export const RelationshipButtons = (props: RelationshipButtonsProps) => {
           {(relationship) => (
             <MenuCommand
               label={relationship}
-              onPress={() => props.controls.changeRelationship(props.friendId, relationship)}
+              onPress={() => props.controls.commands.changeRelationship(props.friendId, relationship)}
             >
               <RelationshipIcon relationship={relationship} />
             </MenuCommand>
           )}
         </For>
       </MenuCells>
-      <MenuCommand onPress={() => props.controls.changeRelationship(props.friendId, 'none')}>
+      <MenuCommand onPress={() => props.controls.commands.changeRelationship(props.friendId, 'none')}>
         {readText('avatar.widget.clear_relationship')}
       </MenuCommand>
     </>

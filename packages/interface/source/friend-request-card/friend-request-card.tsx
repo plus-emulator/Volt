@@ -37,12 +37,12 @@ export const FriendRequestCard = (props: FriendRequestCardProps) => {
         </button>
         <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()} />
         <span class={styles['decline']}>
-          <LinkButton onPress={() => props.friends.declineRequest(props.request.playerId)}>
+          <LinkButton onPress={() => props.friends.commands.declineRequest(props.request.playerId)}>
             {readText('widget.friendrequest.decline')}
           </LinkButton>
         </span>
         <span class={styles['accept']}>
-          <LookButton look="thick" onPress={() => props.friends.acceptRequests([props.request.playerId])}>
+          <LookButton look="thick" onPress={() => props.friends.commands.acceptRequests([props.request.playerId])}>
             <ArtIcon name="request-accept" title="" />
             {readText('widget.friendrequest.accept')}
           </LookButton>

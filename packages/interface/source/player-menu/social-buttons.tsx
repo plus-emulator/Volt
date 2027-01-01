@@ -31,7 +31,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
   return (
     <>
       <Show when={!isFriend() && !isAsked()}>
-        <MenuCommand onPress={() => friends.requestFriendship(props.target.name)}>
+        <MenuCommand onPress={() => friends.commands.requestFriendship(props.target.name)}>
           {readText('infostand.button.friend')}
         </MenuCommand>
       </Show>

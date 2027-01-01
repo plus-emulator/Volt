@@ -24,6 +24,10 @@ export interface Conversation {
   readonly history: 'unasked' | 'loading' | 'partial' | 'complete';
 }
 
+type ConversationChange =
+  | { readonly kind: 'started' | 'left'; readonly friendId: number }
+  | { readonly kind: 'received'; readonly friendId: number; readonly lineKind: ConversationLine['kind'] };
+
 const LONGEST_CONVERSATION = 500;
 
 const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
@@ -43,20 +47,10 @@ const createEventLine = (kind: ConversationLine['kind'], text: string): Conversa
 
 const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
 
-export class Conversations extends Subscribable {
+export class Conversations extends Subscribable<[change?: ConversationChange]> {
   #conversationsById: ReadonlyMap<number, Conversation> = new Map();
   #friendIds: readonly number[] = [];
-  #currentFriendId: number | undefined;
-  #isOpen = false;
   #lastConfirmationId = 0;
-
-  get openFriendId(): number | undefined {
-    return this.#isOpen ? this.#currentFriendId : undefined;
-  }
-
-  get currentFriendId(): number | undefined {
-    return this.#currentFriendId;
-  }
 
   get friendIds(): readonly number[] {
     return this.#friendIds;
@@ -70,23 +64,15 @@ export class Conversations extends Subscribable {
     return this.#conversationsById.get(friendId) ?? EMPTY_CONVERSATION;
   }
 
-  open(friendId: number): void {
-    this.#currentFriendId = friendId;
-    this.#isOpen = true;
+  markRead(friendId: number): void {
     this.#change(friendId, { unreadCount: 0 });
-  }
-
-  close(): void {
-    this.#isOpen = false;
-    this.announce();
   }
 
   forget(friendId: number): void {
     const remaining = new Map(this.#conversationsById);
     remaining.delete(friendId);
     this.#keep(remaining);
-    if (this.#currentFriendId !== friendId) this.announce();
-    else this.#showFirst();
+    this.announce({ kind: 'left', friendId });
   }
 
   startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId' | 'isSentOffline'>): number {
@@ -114,9 +100,10 @@ export class Conversations extends Subscribable {
       });
       return;
     }
-    const isUnread = !line.isOwn && friendId !== this.openFriendId;
     this.#append(friendId, line);
-    if (isUnread) this.#change(friendId, { unreadCount: unreadCount + 1 });
+    if (line.isOwn) return;
+    this.#change(friendId, { unreadCount: unreadCount + 1 });
+    this.announce({ kind: 'received', friendId, lineKind: line.kind });
   }
 
   receiveInvitation(friendId: number, text: string): void {
@@ -162,13 +149,6 @@ export class Conversations extends Subscribable {
     return true;
   }
 
-  #showFirst(): void {
-    const [firstFriendId] = this.#conversationsById.keys();
-    this.#currentFriendId = firstFriendId;
-    if (firstFriendId !== undefined && this.#isOpen) this.open(firstFriendId);
-    else this.close();
-  }
-
   #append(friendId: number, line: ConversationLine): void {
     const { history, lines } = this.find(friendId);
     const isFull = lines.length >= LONGEST_CONVERSATION;
@@ -184,8 +164,8 @@ export class Conversations extends Subscribable {
   }
 
   #change(friendId: number, change: Partial<Conversation>): void {
-    if (!this.#isOpen && !this.#conversationsById.has(friendId)) this.#currentFriendId = friendId;
+    const isNew = !this.#conversationsById.has(friendId);
     this.#keep(new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change }));
-    this.announce();
+    this.announce(isNew ? { kind: 'started', friendId } : undefined);
   }
 }

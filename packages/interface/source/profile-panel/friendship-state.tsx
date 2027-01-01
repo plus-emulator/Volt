@@ -14,7 +14,7 @@ interface FriendshipStateProps {
 }
 
 export const FriendshipState = (props: FriendshipStateProps) => {
-  const { friends, requestFriendship } = props.controls;
+  const { commands, friends } = props.controls;
   const readText = useWindowTexts();
   const isFriend = followSource(friends, ({ friendsById }) => friendsById.has(props.shown.accountId));
   const isAsked = followSource(friends, ({ askedNames }) => askedNames.has(props.shown.name));
@@ -24,7 +24,7 @@ export const FriendshipState = (props: FriendshipStateProps) => {
       fallback={
         <Show when={!isFull()}>
           <span class={styles['ask']}>
-            <PushButton onPress={() => requestFriendship(props.shown.name)}>
+            <PushButton onPress={() => commands.requestFriendship(props.shown.name)}>
               {readText('extendedprofile.addasafriend')}
             </PushButton>
           </span>

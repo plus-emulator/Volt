@@ -31,10 +31,10 @@ const createAnswers = (props: FriendRequestsProps) => {
     );
     return [...new Set([...kept, ...props.requests])];
   });
-  const acceptAll = (): void => props.controls.acceptRequests(props.requests.map(({ playerId }) => playerId));
+  const acceptAll = (): void => props.controls.commands.acceptRequests(props.requests.map(({ playerId }) => playerId));
   const declineAll = (): void => {
     noteDeclined(props.requests);
-    props.controls.declineAllRequests();
+    props.controls.commands.declineAllRequests();
   };
   return {
     acceptAll,
@@ -44,7 +44,7 @@ const createAnswers = (props: FriendRequestsProps) => {
     isDeclined: (request: FriendRequest): boolean => declined().has(request),
     decline: (request: FriendRequest): void => {
       noteDeclined([request]);
-      props.controls.declineRequest(request.playerId);
+      props.controls.commands.declineRequest(request.playerId);
     },
   };
 };

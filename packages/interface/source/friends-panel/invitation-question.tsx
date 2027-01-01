@@ -11,7 +11,7 @@ import styles from './invitation-question.module.css';
 interface InvitationQuestionProps {
   readonly friends: readonly Friend[];
   readonly place: QuestionPlace;
-  readonly onInvite: FriendsControls['invite'];
+  readonly onInvite: FriendsControls['commands']['invite'];
   readonly onClose: () => void;
 }
 

@@ -11,7 +11,7 @@ import { FriendTask, type FriendTaskName, type StartedTask } from './friend-task
 import { hasInvitedLately } from './invitation-pause.ts';
 
 interface FriendListFooterProps {
-  readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
+  readonly controls: Pick<FriendsControls, 'commands'>;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly chosenFriends: readonly Friend[];
   readonly searchText: string;

@@ -156,12 +156,12 @@ export class Friends extends Subscribable {
     this.bringForward(friendId);
   }
 
-  readonly forgetNews = (friendId: number): void => {
+  forgetNews(friendId: number): void {
     const remaining = new Map(this.#newsByFriend);
     if (!remaining.delete(friendId)) return;
     this.#newsByFriend = remaining;
     this.announce();
-  };
+  }
 
   ask(playerName: string): void {
     this.#askedNames = new Set([...this.#askedNames, playerName].slice(-MOST_ASKED_NAMES));

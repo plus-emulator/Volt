@@ -45,7 +45,7 @@ export const FriendTab = (props: FriendTabProps) => {
           </LoadedPanel>
         </div>
       )}
-      onClose={() => props.controls.friends.forgetNews(props.friend.id)}
+      onClose={() => props.controls.commands.forgetNews(props.friend.id)}
     >
       {(menuId) => <FriendTabMenu {...props} menuId={menuId} />}
     </TabFrame>

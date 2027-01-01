@@ -14,8 +14,7 @@ interface ConversationsButtonProps {
 
 export const ConversationsButton = (props: ConversationsButtonProps) => {
   const readText = useFirstRoomTexts();
-  const { conversations, openConversation } = props.controls;
-  const isOpen = followSource(conversations, ({ openFriendId }) => openFriendId !== undefined);
+  const { conversations, conversationWindow } = props.controls;
   const unreadCount = followSource(conversations, (source) => source.unreadCount);
   return (
     <ToolbarButton
@@ -26,8 +25,10 @@ export const ConversationsButton = (props: ConversationsButtonProps) => {
       }
       iconAt={[0, 0]}
       title={readText('toolbar.icon.label.messenger')}
-      isPressed={isOpen()}
-      onPress={() => (isOpen() ? conversations.close() : openConversation(props.friendId))}
+      isPressed={conversationWindow.isOpen()}
+      onPress={() =>
+        conversationWindow.isOpen() ? conversationWindow.close() : conversationWindow.open(props.friendId)
+      }
     >
       <Show when={unreadCount() > 0}>
         <HiddenText>{unreadCount()} unread messages</HiddenText>

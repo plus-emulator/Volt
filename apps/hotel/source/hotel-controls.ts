@@ -96,6 +96,13 @@ const createProfileControls = ({ session, stage, world }: ControlSources): Hotel
   requestRelationships: session.profile.requestRelationships,
 });
 
+const createFriendsControls = ({ session, stage, world }: ControlSources): HotelControls['friends'] => ({
+  friends: world.friends,
+  conversations: world.conversations,
+  commands: session.friends,
+  conversationWindow: stage.conversationWindow,
+});
+
 const createRoomControls = ({
   session,
   stage,
@@ -160,6 +167,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
+  const friends = createFriendsControls(sources);
   const progress = createProgressControls(sources, { badges, newThings });
   return {
     ...createHotelFileControls(sources, { ...companions, ...progress }),
@@ -172,7 +180,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     effects: createEffectControls(sources),
     figure,
     firstRoomTexts: sources.firstRoomTexts,
-    friends: session.friends,
+    friends,
     groups,
     habbicons: createHabbiconControls(sources, newThings),
     logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
@@ -190,7 +198,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     safety: createSafetyControls(sources),
     progress,
     ...shopControls,
-    snowstorm: createSnowstormControls(sources, { friends: session.friends, groups, profile, shop: shopControls.shop }),
+    snowstorm: createSnowstormControls(sources, { friends, groups, profile, shop: shopControls.shop }),
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
     waitingLines: sources.waitingLines,

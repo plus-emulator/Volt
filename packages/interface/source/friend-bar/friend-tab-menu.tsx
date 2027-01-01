@@ -10,7 +10,7 @@ import '../window-foundation.css';
 
 interface FriendTabMenuProps {
   readonly menuId: string;
-  readonly controls: Pick<FriendsControls, 'follow' | 'openConversation'>;
+  readonly controls: Pick<FriendsControls, 'commands' | 'conversationWindow'>;
   readonly friend: Friend;
   readonly news: readonly FriendNews[] | undefined;
   readonly progress: ProgressControls;
@@ -28,7 +28,7 @@ export const FriendTabMenu = (props: FriendTabMenuProps) => {
           title="Chat"
           label={readText('friend.bar.message')}
           closedMenuId={props.menuId}
-          onPress={() => props.controls.openConversation(props.friend.id)}
+          onPress={() => props.controls.conversationWindow.open(props.friend.id)}
         />
         <Show when={props.friend.canFollow}>
           <ArtButton
@@ -36,7 +36,7 @@ export const FriendTabMenu = (props: FriendTabMenuProps) => {
             title="Follow"
             label={readText('friend.bar.visit')}
             closedMenuId={props.menuId}
-            onPress={() => props.controls.follow(props.friend.id)}
+            onPress={() => props.controls.commands.follow(props.friend.id)}
           />
         </Show>
         <ArtButton

@@ -93,12 +93,14 @@ const readTrackLink =
     openPanel('reward-tracks', action === 'open' && TRACK_ID_PATTERN.test(id) ? id : undefined);
 
 const readMessengerLink =
-  ({ conversations, friends, openPanel, session }: LinkSources): LinkReader =>
+  ({ conversationWindow, friends, openPanel }: LinkSources): LinkReader =>
   ([id]) =>
   () => {
-    const friendId = [Number(id), conversations.currentFriendId].find((known = 0) => friends.friendsById.has(known));
+    const friendId = [Number(id), conversationWindow.currentFriendId()].find((known = 0) =>
+      friends.friendsById.has(known),
+    );
     if (friendId === undefined) openPanel('friends');
-    else session.friends.openConversation(friendId);
+    else conversationWindow.open(friendId);
   };
 
 export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkReaders => {

@@ -24,7 +24,7 @@ const FollowButton = (props: FriendContactProps) => {
         title="→"
         label={`${readText('friendlist.tip.follow')}: ${props.friend.name}`}
         tip={readText('friendlist.tip.follow')}
-        onPress={() => props.controls.follow(props.friend.id)}
+        onPress={() => props.controls.commands.follow(props.friend.id)}
       />
     </Show>
   );
@@ -38,7 +38,7 @@ export const ChatButton = (props: ChatButtonProps) => {
       title="✉"
       label={`${readText('friendlist.tip.im')}: ${props.friend.name}`}
       tip={readText('friendlist.tip.im')}
-      onPress={() => props.controls.openConversation(props.friend.id)}
+      onPress={() => props.controls.conversationWindow.open(props.friend.id)}
     />
   );
 };

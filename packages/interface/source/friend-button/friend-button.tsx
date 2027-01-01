@@ -18,7 +18,7 @@ export const FriendButton = (props: FriendButtonProps) => {
   const isAsked = () => askedNames().has(props.playerName);
   return (
     <Show when={!isFriend()}>
-      <PushButton isDisabled={isAsked()} onPress={() => props.controls.requestFriendship(props.playerName)}>
+      <PushButton isDisabled={isAsked()} onPress={() => props.controls.commands.requestFriendship(props.playerName)}>
         {isAsked() ? readText('extendedprofile.friendrequestsent') : props.title}
       </PushButton>
     </Show>

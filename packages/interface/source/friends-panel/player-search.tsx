@@ -62,10 +62,10 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
   const name = () => query().trim();
   const canMeetPlayers = () => isPhone() && name() === '';
   const search = (): void => {
-    if (name() !== '') props.controls.searchPlayers(name());
+    if (name() !== '') props.controls.commands.searchPlayers(name());
   };
   const ask = (playerName: string): void => {
-    props.controls.requestFriendship(playerName);
+    props.controls.commands.requestFriendship(playerName);
     if (friends.askedNames.has(playerName)) setAskedName(playerName);
   };
 
@@ -80,7 +80,7 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
             </Show>
           }
         >
-          <MeetingOffer onAccept={props.controls.meetPlayers} />
+          <MeetingOffer onAccept={props.controls.commands.meetPlayers} />
         </Show>
       </div>
       <Show when={askedName()}>

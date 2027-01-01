@@ -36,8 +36,7 @@ const CONVERSATION_RULES: WindowRules = {
 export const ConversationPanel = (props: ConversationPanelProps) => {
   loadPanelArt('people', 'etched-field', 'etched-buttons');
   const now = createConversationClock();
-  const { conversations } = props.controls;
-  const friendIds = followSource(conversations, (source) => source.friendIds);
+  const friendIds = followSource(props.controls.conversations, (source) => source.friendIds);
   const readText = useWindowTexts();
   return (
     <Panel
@@ -45,7 +44,7 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
       frame="illumina-conversations"
       rules={CONVERSATION_RULES}
       phoneForm={isPhone() ? 'screen' : undefined}
-      onClose={() => conversations.close()}
+      onClose={props.controls.conversationWindow.close}
     >
       <div class={styles['conversation']}>
         <ConversationFaces {...props} friendIds={friendIds()} />

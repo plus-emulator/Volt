@@ -16,12 +16,14 @@ import {
 } from '@volt/protocol';
 import {
   type Announcements,
+  type ConversationLine,
   type Conversations,
   findPlayerAvatar,
   type Friends,
   type Relationship,
   RELATIONSHIPS,
   type Room,
+  type SoundCues,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -33,21 +35,24 @@ interface FriendsSurroundings {
   readonly friends: Friends;
   readonly conversations: Conversations;
   readonly room: Room;
+  readonly soundCues: SoundCues;
 }
 
 export class FriendCommands {
-  readonly friends: Friends;
-  readonly conversations: Conversations;
   readonly #announcements: Announcements;
+  readonly #conversations: Conversations;
+  readonly #friends: Friends;
   readonly #room: Room;
   readonly #send: PacketSender;
+  readonly #soundCues: SoundCues;
 
-  constructor({ announcements, conversations, friends, room }: FriendsSurroundings, send: PacketSender) {
-    this.friends = friends;
-    this.conversations = conversations;
+  constructor({ announcements, conversations, friends, room, soundCues }: FriendsSurroundings, send: PacketSender) {
     this.#announcements = announcements;
+    this.#conversations = conversations;
+    this.#friends = friends;
     this.#room = room;
     this.#send = send;
+    this.#soundCues = soundCues;
   }
 
   readonly requestEverything = (): void => {
@@ -64,16 +69,16 @@ export class FriendCommands {
   };
 
   readonly requestFriendship = (playerName: string): void => {
-    if (!this.friends.hasRoomFor(1)) {
+    if (!this.#friends.hasRoomFor(1)) {
       this.#refuseFullList();
       return;
     }
-    this.friends.ask(playerName);
+    this.#friends.ask(playerName);
     this.#send(encodeRequestFriendship({ playerName }));
   };
 
   readonly acceptRequests = (playerIds: readonly number[]): void => {
-    if (!this.friends.hasRoomFor(playerIds.length)) {
+    if (!this.#friends.hasRoomFor(playerIds.length)) {
       this.#refuseFullList();
       return;
     }
@@ -83,12 +88,12 @@ export class FriendCommands {
   };
 
   readonly declineRequest = (playerId: number): void => {
-    this.friends.forgetRequest(playerId);
+    this.#friends.forgetRequest(playerId);
     this.#send(encodeDeclineFriendRequests({ hasAll: false, playerIds: [playerId] }));
   };
 
   readonly declineAllRequests = (): void => {
-    this.friends.listRequests([]);
+    this.#friends.listRequests([]);
     this.#send(encodeDeclineFriendRequests({ hasAll: true, playerIds: [] }));
   };
 
@@ -111,24 +116,27 @@ export class FriendCommands {
     this.#send(encodeInviteFriends({ friendIds, text }));
   };
 
-  readonly openConversation = (friendId: number): void => {
-    this.conversations.open(friendId);
-    if (this.conversations.find(friendId).history === 'unasked') this.requestPastMessages(friendId);
+  readonly forgetNews = (friendId: number): void => this.#friends.forgetNews(friendId);
+
+  readonly readConversation = (friendId: number): void => {
+    this.#conversations.markRead(friendId);
+    if (this.#conversations.find(friendId).history === 'unasked') this.requestPastMessages(friendId);
   };
 
-  readonly leaveConversation = (friendId: number): void => {
-    this.conversations.forget(friendId);
-    const { openFriendId } = this.conversations;
-    if (openFriendId !== undefined) this.openConversation(openFriendId);
+  readonly leaveConversation = (friendId: number): void => this.#conversations.forget(friendId);
+
+  readonly signalUnseenLine = (friendId: number, kind: ConversationLine['kind']): void => {
+    if (kind === 'invitation') this.#friends.bringForward(friendId);
+    this.#soundCues.give({ kind: 'hotelSound', name: 'messenger_message_received' });
   };
 
   readonly requestPastMessages = (friendId: number): void => {
-    const beforeMessageId = this.conversations.startHistory(friendId);
+    const beforeMessageId = this.#conversations.startHistory(friendId);
     if (beforeMessageId !== undefined) this.#send(encodeRequestPastMessages({ friendId, beforeMessageId }));
   };
 
   readonly sendMessage = (friendId: number, text: string): void => {
-    const confirmationId = this.conversations.startMessage(friendId, {
+    const confirmationId = this.#conversations.startMessage(friendId, {
       text,
       habbiconId: 0,
       isSentOffline: this.#isOffline(friendId),
@@ -137,7 +145,7 @@ export class FriendCommands {
   };
 
   readonly sendHabbicon = (friendId: number, habbiconId: number): void => {
-    const confirmationId = this.conversations.startMessage(friendId, {
+    const confirmationId = this.#conversations.startMessage(friendId, {
       text: '',
       habbiconId,
       isSentOffline: this.#isOffline(friendId),
@@ -146,10 +154,10 @@ export class FriendCommands {
   };
 
   #isOffline(friendId: number): boolean {
-    return this.friends.friendsById.get(friendId)?.isOnline === false;
+    return this.#friends.friendsById.get(friendId)?.isOnline === false;
   }
 
   #refuseFullList(): void {
-    this.#announcements.add({ kind: 'friendListFull', ...this.friends.limits });
+    this.#announcements.add({ kind: 'friendListFull', ...this.#friends.limits });
   }
 }

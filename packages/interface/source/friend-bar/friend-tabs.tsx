@@ -50,7 +50,7 @@ export const FriendTabs = (props: FriendTabsProps) => {
         {(friend) => <FriendTab {...props} friend={friend()} news={newsByFriend().get(friend().id)} />}
       </For>
       <For each={finderSlots()} keyed={false}>
-        {() => <FindFriendsTab onMeetPlayers={props.controls.meetPlayers} />}
+        {() => <FindFriendsTab onMeetPlayers={props.controls.commands.meetPlayers} />}
       </For>
       <Show when={lastPosition() > 0}>
         <TurnArrow

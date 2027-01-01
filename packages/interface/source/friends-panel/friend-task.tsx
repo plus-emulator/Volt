@@ -17,7 +17,7 @@ export interface StartedTask {
 
 interface FriendTaskProps {
   readonly task: StartedTask | undefined;
-  readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
+  readonly controls: Pick<FriendsControls, 'commands'>;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly onClose: () => void;
 }
@@ -40,7 +40,7 @@ export const FriendTask = (props: FriendTaskProps) => {
           <InvitationQuestion
             friends={listInvited(task())}
             place={task().place}
-            onInvite={props.controls.invite}
+            onInvite={props.controls.commands.invite}
             onClose={props.onClose}
           />
         )}
@@ -50,7 +50,7 @@ export const FriendTask = (props: FriendTaskProps) => {
           <RemovalQuestion
             friends={listFriends(task())}
             place={task().place}
-            onRemove={props.controls.remove}
+            onRemove={props.controls.commands.remove}
             onClose={props.onClose}
           />
         )}

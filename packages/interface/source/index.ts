@@ -59,7 +59,7 @@ export { fillText } from './fill-text.ts';
 export { followOwnedFurniture } from './follow-owned-furniture.ts';
 export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';
-export type { FriendsControls } from './friends-controls.ts';
+export { type ConversationWindow, createConversationWindow, type FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export { createGroupWindows, type GroupControls } from './group-controls.ts';
 export type { HabbiconControls } from './habbicon-controls.ts';

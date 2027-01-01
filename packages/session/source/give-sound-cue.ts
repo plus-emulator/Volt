@@ -15,10 +15,6 @@ const NORMAL_SPEED = 1;
 const giveHotelSound = ({ soundCues }: SoundCuesWorld, name: string): void =>
   soundCues.give({ kind: 'hotelSound', name });
 
-const giveMessageSound = (world: SoundCuesWorld): void => {
-  if (world.conversations.openFriendId === undefined) giveHotelSound(world, 'messenger_message_received');
-};
-
 export const giveSoundCue = createApplier<SoundCuesWorld>({
   creditsCounted: (world, { credits }) => {
     if (credits !== world.purse.credits) giveHotelSound(world, 'credits');
@@ -27,10 +23,9 @@ export const giveSoundCue = createApplier<SoundCuesWorld>({
     if (pointsType === DUCKETS) giveHotelSound(world, 'duckets');
   },
   privateMessageReceived: (world, { friendId, senderId }) => {
-    if (senderId === friendId) giveMessageSound(world);
-    else if (world.conversations.find(friendId).lines.length <= 1) giveHotelSound(world, 'messenger_new_thread');
+    const isOwn = senderId !== friendId;
+    if (isOwn && world.conversations.find(friendId).lines.length <= 1) giveHotelSound(world, 'messenger_new_thread');
   },
-  invitationReceived: giveMessageSound,
   playerRespected: (world, { accountId }) => {
     if (accountId === world.player.details?.id) giveHotelSound(world, 'sound_respect_received');
   },

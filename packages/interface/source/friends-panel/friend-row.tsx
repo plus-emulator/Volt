@@ -38,7 +38,7 @@ export const FriendRow = (props: FriendRowProps) => (
       type="button"
       aria-pressed={props.isChosen ? 'true' : 'false'}
       onClick={() => props.onChoose()}
-      onDblClick={() => props.controls.openConversation(props.friend.id)}
+      onDblClick={() => props.controls.conversationWindow.open(props.friend.id)}
     >
       <Show when={isPhone()} fallback={<span class={styles['name']}>{props.friend.name}</span>}>
         <PlayerSummary
@@ -55,7 +55,7 @@ export const FriendRow = (props: FriendRowProps) => (
     <Show when={!isPhone()}>
       <RelationshipMenu
         friend={props.friend}
-        onChoose={(relationship) => props.controls.changeRelationship(props.friend.id, relationship)}
+        onChoose={(relationship) => props.controls.commands.changeRelationship(props.friend.id, relationship)}
       />
     </Show>
     <Show when={props.friend.isOnline || props.friend.canReceiveOffline} fallback={<span class={styles['absent']} />}>

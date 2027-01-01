@@ -61,7 +61,7 @@ export const ConversationFaces = (props: ConversationFacesProps) => {
               title={friend().name}
               aria-label={`Chat with ${friend().name}`}
               aria-pressed={friend().id === props.friend.id ? 'true' : 'false'}
-              onClick={() => props.controls.openConversation(friend().id)}
+              onClick={() => props.controls.conversationWindow.open(friend().id)}
             >
               <span class={styles['face']}>
                 <PlayerFace figure={friend().figure} />
