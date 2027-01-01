@@ -3,6 +3,7 @@ export const VOID_HEIGHT = -1;
 const HIGHEST_WALL_BASE = 26;
 const NO_FIXED_WALL_HEIGHT = -1;
 const HEIGHT_RADIX = 36;
+const LONGEST_SIDE = 256;
 
 export interface Tile {
   readonly x: number;
@@ -22,6 +23,7 @@ interface HeightGrid {
 const readHeightmap = (heightmap: string): HeightGrid => {
   const rows = heightmap.split(/\r\n?|\n/).filter((row) => row !== '');
   const width = Math.max(0, ...rows.map((row) => row.length));
+  if (Math.max(width, rows.length) > LONGEST_SIDE) throw new RangeError('A floor plan is too large');
   const heights = new Int8Array(width * rows.length).fill(VOID_HEIGHT);
   for (const [y, row] of rows.entries()) {
     for (const [x, symbol] of row.split('').entries()) {
