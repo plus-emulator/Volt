@@ -46,17 +46,8 @@ export interface SafetyControls {
 
 export const createReportWindow = (reports: Reports): ReportWindow => {
   const [subject, setSubject] = createSignal<ReportSubject>();
-  const close = (): void => {
-    setSubject(undefined);
-  };
   reports.subscribe((change) => {
-    if (change === 'sent') close();
+    if (change === 'sent') setSubject(undefined);
   });
-  return {
-    subject,
-    open: (chosen) => {
-      setSubject(chosen);
-    },
-    close,
-  };
+  return { subject, open: setSubject, close: () => setSubject(undefined) };
 };
