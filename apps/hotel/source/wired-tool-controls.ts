@@ -8,8 +8,6 @@ import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 import { createWiredRoomControls } from './wired-room-controls.ts';
 
-const REMOVAL_TEXT = 'Wired forgets this variable and everything it kept, and the boxes that use it lose it.';
-
 const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSources): void => {
   const { removal } = world.wiredRoom;
   let removeQuestion: (() => void) | undefined;
@@ -20,9 +18,9 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSo
     if (!furniture) return;
     removeQuestion = contributions.questions.add({
       id: 'variable-removal',
-      title: 'Pick up this variable?',
-      text: REMOVAL_TEXT,
-      acceptTitle: 'Pick it up',
+      title: { key: 'wiredfurni.variables.pickup.title' },
+      text: { key: 'wiredfurni.variables.pickup.body' },
+      acceptTitle: { key: 'generic.ok' },
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
       onAnswer: (answer) => {
