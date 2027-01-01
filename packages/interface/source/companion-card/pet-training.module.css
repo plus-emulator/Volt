@@ -25,6 +25,8 @@
 
     @media not (pointer: coarse) {
       --size-control: 1.375rem;
+
+      grid-template-columns: repeat(2, 5.25rem);
     }
 
     & > button {
