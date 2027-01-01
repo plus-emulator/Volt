@@ -12,7 +12,7 @@ import {
   encodeUseFurniture,
   encodeUseWallFurniture,
 } from '@volt/protocol';
-import type { FloorFurniture, FurnitureReference, Room, WallFurniture } from '@volt/world';
+import type { FloorFurniture, FurnitureReference, Room, VariableRemoval, WallFurniture } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { writeWallPosition } from './wall-spot.ts';
 
@@ -20,10 +20,12 @@ const PICKUP_CATEGORIES = { floor: 2, wall: 1 } as const;
 
 export class FurnitureCommands {
   readonly #room: Room;
+  readonly #removal: VariableRemoval;
   readonly #send: PacketSender;
 
-  constructor(room: Room, send: PacketSender) {
+  constructor(room: Room, removal: VariableRemoval, send: PacketSender) {
     this.#room = room;
+    this.#removal = removal;
     this.#send = send;
   }
 
@@ -75,9 +77,11 @@ export class FurnitureCommands {
     this.#send(encodePickUpFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id }));
   }
 
-  pickUpVariable({ id, kind }: FurnitureReference): void {
-    this.#send(
-      encodePickUpQuestionedFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id, isConfirmed: true }),
-    );
+  answerPickUp(isAccepted: boolean): void {
+    const { furniture } = this.#removal;
+    this.#removal.forget();
+    if (!isAccepted || !furniture) return;
+    const category = PICKUP_CATEGORIES[furniture.kind];
+    this.#send(encodePickUpQuestionedFurniture({ category, furnitureId: furniture.id, isConfirmed: true }));
   }
 }

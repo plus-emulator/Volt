@@ -9,8 +9,7 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSourc
   removal.subscribe(() => {
     removeQuestion?.();
     removeQuestion = undefined;
-    const { furniture } = removal;
-    if (!furniture) return;
+    if (!removal.furniture) return;
     removeQuestion = contributions.questions.add({
       id: 'variable-removal',
       title: { key: 'wiredfurni.variables.pickup.title' },
@@ -18,10 +17,7 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSourc
       acceptTitle: { key: 'generic.ok' },
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
-      onAnswer: (answer) => {
-        removal.forget();
-        if (answer !== undefined) session.furniture.pickUpVariable(furniture);
-      },
+      onAnswer: (answer) => session.furniture.answerPickUp(answer !== undefined),
     });
   });
 };
@@ -41,8 +37,7 @@ const askBeforeHiding = ({ contributions, session, world: { warehouse } }: RuleS
       acceptTitle: { key: 'generic.ok' },
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
-      onAnswer: (answer) =>
-        answer === undefined ? warehouse.forgetQuestion() : session.panelCommands.warehouse.hideRoomToPlace(),
+      onAnswer: (answer) => session.panelCommands.warehouse.answerHiding(answer !== undefined),
     });
   });
 };

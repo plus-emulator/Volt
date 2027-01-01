@@ -23,3 +23,7 @@ No packet says which room event the player wants to extend. The button on the ev
 A press on a room with a bell or a password opens a window before anything goes to the hotel. So the hotel does not know about it, and neither does `world`. `createRoomBrowsing` in `navigator-controls.ts` holds that room next to the search. It forgets the room when the client starts to enter any room, also when a link or the hotel started it.
 
 `enterRoom` says whether the player enters or stopped at the door. The row of the room needs that to open the window under the pointer.
+
+## The session takes the answer to a question of the hotel
+
+The hotel asks before it picks up a Wired variable box and before it hides the room for a visitor's furniture. The question is in `world`, because it came in a packet. The app shows it and gives the answer to the session with `answerPickUp` or `answerHiding`. The session removes the question from `world` and sends the packet when the player agreed.

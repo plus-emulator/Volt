@@ -40,10 +40,10 @@ export class WarehouseCommands {
     this.#place({ pageId: ANY_PAGE, offerId, variant, spot: { kind: 'wall', wallPosition } }, false);
   }
 
-  hideRoomToPlace(): void {
+  answerHiding(isAccepted: boolean): void {
     const { hidingPlacement } = this.#warehouse;
     this.#warehouse.forgetQuestion();
-    if (hidingPlacement) this.#place(hidingPlacement, true);
+    if (isAccepted && hidingPlacement) this.#place(hidingPlacement, true);
   }
 
   #place({ spot, ...offer }: WarehousePlacement, canHideRoom: boolean): void {
