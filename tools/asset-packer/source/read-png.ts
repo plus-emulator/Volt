@@ -15,6 +15,10 @@ export interface Picture {
   readonly pixels: Uint32Array;
 }
 
+export const checkSignature = (png: Buffer): void => {
+  if (!png.toString('latin1').startsWith(SIGNATURE)) throw new Error('The image is not a PNG');
+};
+
 const readChunks = (png: Buffer, wantedType: string): Buffer => {
   const chunks: Buffer[] = [];
   let position = SIGNATURE.length;
@@ -92,7 +96,7 @@ const readIndexedPixels = (png: Buffer, width: number, bitDepth: number): Uint32
 };
 
 export const readPng = (png: Buffer): Picture => {
-  if (!png.toString('latin1').startsWith(SIGNATURE)) throw new Error('The image is not a PNG');
+  checkSignature(png);
   const width = png.readUInt32BE(HEADER_START);
   const height = png.readUInt32BE(HEADER_START + 4);
   const colorFormat = png.subarray(HEADER_START + 8, HEADER_START + 13).join();
