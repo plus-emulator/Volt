@@ -96,16 +96,22 @@
     }
 
     .room {
+      align-items: center;
       inline-size: auto;
+      block-size: auto;
+
+      & > button {
+        min-block-size: var(--size-control);
+      }
     }
 
     .line {
-      grid-template-columns: 2.0625rem 5.9375rem minmax(0, 1fr);
       align-items: center;
       min-block-size: var(--size-control);
 
       & > button {
         align-self: stretch;
+        margin-block: -0.125rem -0.1875rem;
       }
     }
   }

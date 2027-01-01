@@ -18,7 +18,7 @@
 
   .header {
     display: grid;
-    grid-template-columns: 4.875rem 6.875rem 3.75rem 2rem;
+    grid-template-columns: 4.875rem 6.875rem 3.75rem minmax(2rem, 1fr);
     block-size: 0.8125rem;
 
     & > span {
@@ -153,6 +153,7 @@
 
     .reports {
       grid-template-rows: none;
+      inline-size: auto;
     }
 
     .chat {
