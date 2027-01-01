@@ -1,11 +1,16 @@
 import type { PluginStorage } from '@volt/plugin-api';
 
-const readStored = (text: string | null): unknown => {
+const attempt = <Outcome>(work: () => Outcome, fallback: Outcome): Outcome => {
   try {
-    return text === null ? undefined : JSON.parse(text);
+    return work();
   } catch {
-    return undefined;
+    return fallback;
   }
+};
+
+const readStored = (name: string): unknown => {
+  const text = localStorage.getItem(name);
+  return text === null ? undefined : JSON.parse(text);
 };
 
 export const createPluginStorage = (pluginId: string): PluginStorage => {
@@ -13,22 +18,19 @@ export const createPluginStorage = (pluginId: string): PluginStorage => {
   const nameEntry = (key: string): string => `${prefix}${key}`;
   return {
     listKeys: () =>
-      Object.keys(localStorage)
+      attempt(() => Object.keys(localStorage), [])
         .filter((name) => name.startsWith(prefix))
         .map((name) => name.slice(prefix.length)),
     read: (key, isValue) => {
-      const value = readStored(localStorage.getItem(nameEntry(key)));
+      const value = attempt(() => readStored(nameEntry(key)), undefined);
       return isValue(value) ? value : undefined;
     },
-    write: (key, value) => {
-      try {
+    write: (key, value) =>
+      attempt(() => {
         if (value === undefined) localStorage.removeItem(nameEntry(key));
         else localStorage.setItem(nameEntry(key), JSON.stringify(value));
         return true;
-      } catch {
-        return false;
-      }
-    },
-    forget: (key) => localStorage.removeItem(nameEntry(key)),
+      }, false),
+    forget: (key) => attempt(() => localStorage.removeItem(nameEntry(key)), undefined),
   };
 };
