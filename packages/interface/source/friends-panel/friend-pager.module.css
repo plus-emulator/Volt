@@ -1,0 +1,19 @@
+@layer components {
+  .pages {
+    align-items: start;
+    padding-inline: 0;
+    overflow: hidden;
+    font-weight: normal;
+  }
+
+  .page {
+    flex: none;
+    padding: 0.125rem 0.1875rem 0 0.125rem;
+    line-height: 0.6875rem;
+    text-decoration: underline;
+
+    &[aria-pressed="true"] {
+      text-decoration: none;
+    }
+  }
+}

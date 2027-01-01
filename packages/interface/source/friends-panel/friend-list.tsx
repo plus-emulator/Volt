@@ -8,9 +8,11 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import {
   arrangeFriends,
   findFriends,
+  FRIENDS_PER_PAGE,
   type FriendHeading,
   OFFLINE_CATEGORY_ID,
   sortFriends,
+  stripeEntries,
   UNSORTED_CATEGORY_ID,
 } from './arrange-friends.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -22,6 +24,7 @@ import styles from './friend-list.module.css';
 
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
 const PHONE_ROW_HEIGHT = 57;
+const PAGE_SIZE = matchMedia('(pointer: coarse)').matches ? Number.POSITIVE_INFINITY : FRIENDS_PER_PAGE;
 
 interface FriendListProps {
   readonly controls: FriendsControls;
@@ -38,6 +41,7 @@ const createArrangement = (
   onHide: (friendIds: ReadonlySet<number>) => void,
 ) => {
   const [foldedIds, setFoldedIds] = createSignal(untrack(() => chooseFoldedIds(props.friendsById)));
+  const [pagesByCategory, setPagesByCategory] = createSignal<ReadonlyMap<number, number>>(new Map());
   const readText = useWindowTexts();
   const ownCategories = followSource(props.controls.friends, (friends) => friends.categories);
   const categories = createMemo(() => [
@@ -51,13 +55,19 @@ const createArrangement = (
     arrangeFriends(foundFriends(), {
       categories: categories(),
       foldedIds: foldedIds(),
+      pagesByCategory: pagesByCategory(),
+      pageSize: PAGE_SIZE,
     }),
   );
+  const stripes = createMemo(() => stripeEntries(entries()));
   const fold = ({ categoryId, friendIds, isFolded }: FriendHeading): void => {
     setFoldedIds((ids) => ids.symmetricDifference(new Set([categoryId])));
     if (!isFolded) onHide(friendIds);
   };
-  return { entries, fold };
+  const turnPage = (categoryId: number, page: number): void => {
+    setPagesByCategory((pages) => new Map(pages).set(categoryId, page));
+  };
+  return { entries, stripes, fold, turnPage };
 };
 
 export const FriendList = (props: FriendListProps) => {
@@ -65,7 +75,7 @@ export const FriendList = (props: FriendListProps) => {
   const [searchText, setSearchText] = createSignal('');
   const choice = createFriendChoice(() => props.friendsById);
   const countUnread = followUnreadCounts(conversations);
-  const { entries, fold } = createArrangement(props, searchText, choice.leaveOut);
+  const { entries, stripes, fold, turnPage } = createArrangement(props, searchText, choice.leaveOut);
 
   return (
     <>
@@ -78,12 +88,13 @@ export const FriendList = (props: FriendListProps) => {
             <FriendListEntry
               {...props}
               entry={entry()}
-              isStriped={position % 2 === 0}
+              isStriped={stripes()[position] === true}
               chosenIds={choice.chosenIds()}
               onChooseCategory={choice.toggleAll}
               countUnread={countUnread}
               onChoose={choice.toggle}
               onFold={fold}
+              onTurnPage={turnPage}
             />
           )}
         </VirtualGrid>
