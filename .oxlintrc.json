@@ -97,6 +97,9 @@
       "files": ["*.config.{js,ts}", "tools/code-rules/source/lint-plugin.ts"],
       "rules": { "import/no-default-export": "off" }
     },
-    { "files": ["tools/**"], "rules": { "no-console": "off" } }
+    {
+      "files": ["tools/{asset-packer,code-rules,plugin-builder,protocol-generator}/**"],
+      "rules": { "no-console": "off" }
+    }
   ]
 }
