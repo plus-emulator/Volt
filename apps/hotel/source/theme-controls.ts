@@ -4,7 +4,7 @@ import { keepChoice, readChoice } from './kept-choice.ts';
 
 const CHOICE_KEY = 'theme';
 
-export const createThemeControls = (themes: readonly Theme[]): ThemeControls => {
+export const startTheme = (themes: readonly Theme[]): ThemeControls => {
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
   const wear = (theme: Theme | undefined): void => {

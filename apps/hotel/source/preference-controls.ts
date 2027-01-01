@@ -1,21 +1,16 @@
 import type { PreferenceControls } from '@volt/interface';
-import { addStylesheet } from './add-stylesheet.ts';
-import { createArrowWalking } from './arrow-walking.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { keepText } from './keep-loaded.ts';
-import { createThemeControls } from './theme-controls.ts';
 
 export const createPreferenceControls = (sources: ControlSources): PreferenceControls => {
-  const { session, settings, stage, world } = sources;
-  const { assetUrl, themes } = settings;
+  const { arrowWalking, session, settings, stage, theme, world } = sources;
   const { preferences } = session.panelCommands;
-  const bubbleUrl = `${assetUrl}/packed/bubbles`;
-  addStylesheet(`${bubbleUrl}/bubbles.css`);
+  const choosableUrl = `${settings.assetUrl}/packed/bubbles/choosable.txt`;
   return {
-    arrowWalking: createArrowWalking(sources),
+    arrowWalking,
     clickThrough: stage.clickThrough,
     preferences: world.preferences,
-    theme: createThemeControls(themes),
+    theme,
     saveVolumes: preferences.saveVolumes,
     chooseOnlineNotice: preferences.chooseOnlineNotice,
     keepCameraStill: preferences.keepCameraStill,
@@ -27,6 +22,6 @@ export const createPreferenceControls = (sources: ControlSources): PreferenceCon
     changeChatDisplay: preferences.changeChatDisplay,
     chooseTextSize: preferences.chooseTextSize,
     chooseBubbleStyle: preferences.chooseBubbleStyle,
-    loadChoosableBubbles: keepText(`${bubbleUrl}/choosable.txt`, (text) => (text ? text.split('\n').map(Number) : [])),
+    loadChoosableBubbles: keepText(choosableUrl, (text) => (text ? text.split('\n').map(Number) : [])),
   };
 };

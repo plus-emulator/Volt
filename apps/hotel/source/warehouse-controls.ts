@@ -1,4 +1,4 @@
-import type { CatalogueControls, Contributions, WarehouseCatalogueControls } from '@volt/interface';
+import type { CatalogueControls, WarehouseCatalogueControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { CatalogueOffer, Room, Warehouse, WarehouseFurniture } from '@volt/world';
 import { createSignal } from 'solid-js';
@@ -12,33 +12,11 @@ interface WarehouseSources {
   readonly room: Room;
   readonly session: HotelSession;
   readonly stage: Pick<RoomStage, 'builder'>;
-  readonly questions: Contributions['questions'];
 }
 
 interface FurnitureChoice {
   readonly onChoose: (furniture: WarehouseFurniture) => void;
 }
-
-const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): void => {
-  let removeQuestion: (() => void) | undefined;
-  warehouse.subscribe(() => {
-    if (!warehouse.hidingPlacement) {
-      removeQuestion?.();
-      removeQuestion = undefined;
-      return;
-    }
-    removeQuestion ??= questions.add({
-      id: 'hide-room',
-      title: { key: 'generic.alert.title' },
-      text: { key: 'room.confirm.hide_room' },
-      acceptTitle: { key: 'generic.ok' },
-      declineTitle: { key: 'generic.cancel' },
-      field: undefined,
-      onAnswer: (answer) =>
-        answer === undefined ? warehouse.forgetQuestion() : session.panelCommands.warehouse.hideRoomToPlace(),
-    });
-  });
-};
 
 export const readFurniture = ({ id, products }: CatalogueOffer): WarehouseFurniture | undefined => {
   const [product] = products;
@@ -57,7 +35,6 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     placeOnFloor: (chosen, placed) => session.panelCommands.warehouse.placeOnFloor(chosen, placed),
     hang: (chosen, placed) => session.panelCommands.warehouse.hang(chosen, placed),
   };
-  askBeforeHiding(sources);
   return {
     ...shop,
     title: 'builder.catalog.title',

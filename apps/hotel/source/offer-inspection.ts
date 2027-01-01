@@ -1,8 +1,12 @@
 import type { SelectedFurniture } from '@volt/interface';
 import { type Avatar, FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
-import type { ControlSources } from './hotel-controls.ts';
+import type { RuleSources } from './room-rules.ts';
 
-export const offerInspection = ({ contributions, stage, world }: ControlSources): void => {
+export const offerInspection = ({
+  contributions,
+  stage,
+  world,
+}: Pick<RuleSources, 'contributions' | 'stage' | 'world'>): void => {
   const { preferences, wired } = world;
   const button = { id: 'wired-inspection', order: 1, title: { key: 'infostand.button.wired_inspect' } } as const;
   const inspect = (holder: number, objectId: number): void =>

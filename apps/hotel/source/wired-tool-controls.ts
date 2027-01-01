@@ -1,33 +1,9 @@
 import type { HotelControls, WiredControls, WiredMenuControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
-import { offerInspection } from './offer-inspection.ts';
 import { createTraxControls } from './trax-controls.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 import { createWiredRoomControls } from './wired-room-controls.ts';
-
-const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSources): void => {
-  const { removal } = world.wiredRoom;
-  let removeQuestion: (() => void) | undefined;
-  removal.subscribe(() => {
-    removeQuestion?.();
-    removeQuestion = undefined;
-    const { furniture } = removal;
-    if (!furniture) return;
-    removeQuestion = contributions.questions.add({
-      id: 'variable-removal',
-      title: { key: 'wiredfurni.variables.pickup.title' },
-      text: { key: 'wiredfurni.variables.pickup.body' },
-      acceptTitle: { key: 'generic.ok' },
-      declineTitle: { key: 'generic.cancel' },
-      field: undefined,
-      onAnswer: (answer) => {
-        removal.forget();
-        if (answer !== undefined) session.furniture.pickUpVariable(furniture);
-      },
-    });
-  });
-};
 
 export const createWiredToolControls = (
   sources: ControlSources,
@@ -38,8 +14,6 @@ export const createWiredToolControls = (
   const art = { loadTexts, pictureArtUrl: `${settings.assetUrl}/packed/pictures` };
   const announce: WiredControls['announce'] = (news) => world.announcements.add({ kind: 'wired', news });
   const wiredChests = createWiredChestControls(sources);
-  askBeforeRemovingVariables(sources);
-  offerInspection(sources);
   return {
     wired: createWiredControls(session.panelCommands.wired, {
       ...world,

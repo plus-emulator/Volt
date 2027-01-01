@@ -2,6 +2,7 @@ import { ChatField, type ConnectionStatus, createContributions, showHotelInterfa
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addStylesheet } from './add-stylesheet.ts';
+import { startArrowWalking } from './arrow-walking.ts';
 import type { Connection } from './connection.ts';
 import { createFigureControls } from './figure-controls.ts';
 import { createHotelArt } from './hotel-art.ts';
@@ -12,7 +13,9 @@ import { loadFirstRoomTexts } from './load-first-room-texts.ts';
 import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
+import { startRoomRules } from './room-rules.ts';
 import { createRoomStage } from './room-stage.ts';
+import { startTheme } from './theme-controls.ts';
 
 const readLinkedRoomId = (): number => {
   const roomId = Number(new URLSearchParams(location.search).get('room'));
@@ -22,6 +25,7 @@ const readLinkedRoomId = (): number => {
 export const startHotel = (container: Element, { earlySocket, loader, settings }: Connection): void => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
+  addStylesheet(`${assetUrl}/packed/bubbles/bubbles.css`);
   const world = createHotelWorld();
   const firstRoomTexts = loadFirstRoomTexts(world, `${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
@@ -50,7 +54,10 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
     firstRoomTexts,
     waitingLines: loadingExtras.waitingLines,
     chatField,
+    arrowWalking: startArrowWalking({ chatField, session, world }),
+    theme: startTheme(settings.themes),
   });
+  startRoomRules({ contributions, session, stage, world });
   showHotelInterface(container, controls);
   stage.attachTo(container);
   void openSounds({ ...world, settings, furnitureSounds: stage.furnitureSounds });

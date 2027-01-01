@@ -1,4 +1,4 @@
-import type { ChatField, Contributions, FigureControls, HotelControls } from '@volt/interface';
+import type { ChatField, Contributions, FigureControls, HotelControls, PreferenceControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from './add-stylesheet.ts';
 import { createBadgeControls } from './badge-controls.ts';
@@ -23,7 +23,7 @@ import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
 import { createWiredToolControls } from './wired-tool-controls.ts';
 
-export interface ControlSources extends HotelArt {
+export interface ControlSources extends HotelArt, Pick<PreferenceControls, 'arrowWalking' | 'theme'> {
   readonly world: HotelWorld;
   readonly session: HotelSession;
   readonly settings: HotelSettings;

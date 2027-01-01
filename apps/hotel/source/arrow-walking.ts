@@ -2,7 +2,7 @@ import type { KeptSwitch } from '@volt/interface';
 import { createKeptSwitch } from './create-kept-switch.ts';
 import type { WalkSources } from './follow-arrow-keys.ts';
 
-export const createArrowWalking = (sources: WalkSources): KeptSwitch => {
+export const startArrowWalking = (sources: WalkSources): KeptSwitch => {
   const { isOn, turn } = createKeptSwitch('arrow-walking');
   let isFollowing = false;
   const follow = async (): Promise<void> => {

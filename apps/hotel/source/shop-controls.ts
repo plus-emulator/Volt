@@ -38,7 +38,7 @@ export const createShopControls = (
   sources: ControlSources,
   { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
-  const { artSources, contributions, loadDescriber, locateImage, session, settings, stage, texts, world } = sources;
+  const { artSources, loadDescriber, locateImage, session, settings, stage, texts, world } = sources;
   const { names } = artSources;
   const createTitleLoader = (idsFile: string) => async () => {
     const { loadOfferTitles } = await import('./furniture-facts.ts');
@@ -72,13 +72,11 @@ export const createShopControls = (
     placement: createOfferPlacement({ ...world, names, session, stage }),
     view: stage.view,
   });
-  const { questions } = contributions;
   const warehouse = createWarehouseControls({
     ...world,
     shop,
     session,
     stage,
-    questions,
     loadOfferTitles: createTitleLoader('warehouse-offer-ids.txt'),
   });
   return { market, shop, warehouse };
