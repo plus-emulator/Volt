@@ -29,6 +29,8 @@
     --color-no: #b32e22;
     --color-alert-text: var(--color-alert);
     --color-own-message: #c4e3f0;
+    --color-sunk-light: rgb(255 255 255 / 60%);
+    --edge-sunk: 0.0625rem solid rgb(0 0 0 / 20%);
     --panel-top: calc(var(--edge-top) + 3rem);
     --panel-bottom: calc(var(--edge-bottom) + 3.5rem);
     --font-size-news: 0.6875rem;

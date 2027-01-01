@@ -11,8 +11,8 @@
       position: absolute;
       inset-block-start: 0;
       inset-inline-start: 13.6875rem;
-      border-inline-start: 0.0625rem solid rgb(0 0 0 / 20%);
-      box-shadow: inset 0.0625rem 0 rgb(255 255 255 / 60%);
+      border-inline-start: var(--edge-sunk);
+      box-shadow: inset 0.0625rem 0 var(--color-sunk-light);
       inline-size: 0.125rem;
       block-size: 17.1875rem;
       content: "";

@@ -67,8 +67,8 @@
     grid-template-rows: 0.75rem 13.125rem 1fr;
     justify-items: center;
     margin: 1.4375rem -1.3125rem 0.9375rem -1.25rem;
-    border-block-end: 0.0625rem solid rgb(0 0 0 / 20%);
-    box-shadow: 0 0.0625rem 0 rgb(255 255 255 / 60%);
+    border-block-end: var(--edge-sunk);
+    box-shadow: 0 0.0625rem 0 var(--color-sunk-light);
 
     & > p {
       inline-size: 18.5rem;
