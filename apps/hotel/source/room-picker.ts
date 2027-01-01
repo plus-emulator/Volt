@@ -23,6 +23,12 @@ class Pickers<Picker> {
   };
 }
 
+const hasTaken = <Target>(pickers: Pickers<Pick<Target>>, target: Target): boolean => {
+  const pick = pickers.newest;
+  pick?.(target);
+  return pick !== undefined;
+};
+
 export interface AreaDrag {
   readonly extend: (point: Point) => void;
   readonly finish: () => void;
@@ -60,21 +66,15 @@ export class RoomPicker implements RoomPicking {
   readonly pickArea: RoomPicking['pickArea'] = (pick, gesture) => this.#areaPickers.add({ pick, gesture });
 
   hasPicked({ id, kind }: FurnitureReference): boolean {
-    const pick = this.#furniturePickers.newest;
-    pick?.({ id, kind });
-    return pick !== undefined;
+    return hasTaken(this.#furniturePickers, { id, kind });
   }
 
   hasPickedAvatar(roomIndex: number): boolean {
-    const pick = this.#avatarPickers.newest;
-    pick?.(roomIndex);
-    return pick !== undefined;
+    return hasTaken(this.#avatarPickers, roomIndex);
   }
 
   hasPickedTile(tile: Tile): boolean {
-    const pick = this.#tilePickers.newest;
-    pick?.(tile);
-    return pick !== undefined;
+    return hasTaken(this.#tilePickers, tile);
   }
 
   startArea(point: Point, hasShift: boolean): AreaDrag | undefined {
