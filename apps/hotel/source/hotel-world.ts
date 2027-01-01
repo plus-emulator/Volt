@@ -126,6 +126,6 @@ export const createHotelWorld = (): HotelWorld => {
     roomPolls: new RoomPolls(room),
     roomReputation: new RoomReputation(),
     trade: new Trade(player),
-    videoScreen: new VideoScreen(room),
+    videoScreen: new VideoScreen(),
   };
 };

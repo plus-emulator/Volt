@@ -44,6 +44,7 @@ export type PanelName =
   | 'settings'
   | 'share-room'
   | 'snowstorm'
+  | 'video-screen'
   | 'warehouse'
   | 'wired';
 

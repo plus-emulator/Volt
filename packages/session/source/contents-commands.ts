@@ -118,8 +118,8 @@ export class ContentsCommands {
     this.#contents.close();
   };
 
-  openVideos(furnitureId: number): void {
-    this.#videoScreen.open(furnitureId);
+  requestVideos(furnitureId: number): void {
+    this.#videoScreen.askAbout(furnitureId);
     this.#send(encodeRequestVideos({ furnitureId }));
   }
 

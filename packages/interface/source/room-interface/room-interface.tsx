@@ -20,7 +20,6 @@ import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenRewards } from './open-rewards.tsx';
 import { createRewardWindows } from '../reward-panel/create-reward-windows.ts';
 import { OpenPolls } from './open-polls.tsx';
-import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
 import { OpenContent } from './open-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
@@ -70,7 +69,6 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       </Show>
       <OpenPolls {...props} />
       <OpenFriendRequests friends={props.friends} profile={props.profile} room={props.room} view={props.view} />
-      <OpenVideoScreen controls={props.contents} player={props.player} room={props.room} />
       <SelectionCards {...props} />
       <OpenContent controls={props} canBuild={props.canBuild} onEnterRoom={props.navigation.enterRoom} />
       <OpenWired controls={props} />

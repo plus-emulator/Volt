@@ -8,6 +8,7 @@ import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
+import type { ContentsControls } from '../contents-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { EffectControls } from '../effect-controls.ts';
@@ -55,6 +56,7 @@ interface HotelPanelsProps {
   readonly figure: FigureControls;
   readonly companions: CompanionControls;
   readonly clickAvatar: (roomIndex: number) => void;
+  readonly contents: ContentsControls;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly effects: EffectControls;

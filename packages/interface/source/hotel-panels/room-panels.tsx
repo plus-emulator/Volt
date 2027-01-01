@@ -2,8 +2,10 @@ import { chooseVisitedRoom, type Player, type RoomVisit } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { ContentsControls } from '../contents-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
@@ -20,10 +22,12 @@ const RoomPictureCamera = lazy(() => import('../camera-panel/room-picture-camera
 const DonationWindow = lazy(() => import('../donation-window/donation-window.tsx'), { export: 'DonationWindow' });
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
+const VideoPanel = lazy(() => import('../video-panel/video-panel.tsx'), { export: 'VideoPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
 
 export interface RoomPanelsProps extends ChooserSources {
   readonly camera: CameraControls;
+  readonly contents: ContentsControls;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
@@ -80,6 +84,19 @@ export const RoomPanels = (props: RoomPanelsProps) => (
         onClose={() => props.onToggle('floor')}
       />
     </OpenPanel>
+    <LoadedPanel when={props.openPanels.get('video-screen')?.section} isKeyed>
+      {(furnitureId) => (
+        <VideoPanel
+          furnitureId={Number(furnitureId())}
+          controls={props.contents}
+          player={props.player}
+          room={props.room}
+          onClose={() => {
+            if (props.openPanels.has('video-screen')) props.onToggle('video-screen');
+          }}
+        />
+      )}
+    </LoadedPanel>
     <OpenPanel opening={props.openPanels.get('wired')}>
       <WiredMenuPanel
         controls={props.wiredMenu}

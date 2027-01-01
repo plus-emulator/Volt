@@ -55,7 +55,10 @@ export class FurnitureUses {
       stackHeight: (tile, { name }) =>
         this.#show(name.startsWith(WALK_HEIGHT_CLASS) ? 'walkHeight' : 'stackHeight')(tile),
       trophy: ({ id }) => this.#readTrophy(id),
-      video: ({ id }) => contents.openVideos(id),
+      video: ({ id }) => {
+        contents.requestVideos(id);
+        options.openPanel('video-screen', String(id));
+      },
       wantedPoster: this.#useFriendLock('wantedEngraving'),
       wheel: ({ id }) => furniture.spinWheel(id),
       workbench: ({ id }) => workbench.open(id),

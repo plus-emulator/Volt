@@ -45,6 +45,7 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
     }
     if (phase() !== 'inside') {
       shown.delete('floor');
+      shown.delete('video-screen');
       shown.delete('wired');
     }
     return shown;

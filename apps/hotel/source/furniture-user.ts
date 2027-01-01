@@ -1,4 +1,4 @@
-import type { Contributions, FurnitureMenuName } from '@volt/interface';
+import type { Contributions, FurnitureMenuName, PanelName } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import { type FurnitureContents, type FurnitureReference, type Player, readEngraving, type Room } from '@volt/world';
@@ -13,6 +13,7 @@ export interface UserOptions {
   readonly scene: RoomScene;
   readonly contributions: Contributions;
   readonly followLink: (link: string) => void;
+  readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
 const OWNER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set(['credits', 'oneTimeUse', 'petTreatment', 'seed']);
