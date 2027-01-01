@@ -1,13 +1,15 @@
 import type { VariablePicture } from '@volt/world';
-import { createMemo, createSignal } from 'solid-js';
+import { createMemo, createSignal, lazy } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { PictureCanvas } from '../variable-pictures/picture-canvas.tsx';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { LayerSize } from '../variable-pictures/layers.ts';
 import { Fields, Section } from '../wired-fields/section.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './picture-look.module.css';
 import type { PictureKind } from './picture-styles.ts';
 import { chooseValue, FIRST_VALUE, previewPicture, readPreviewed } from './preview-picture.ts';
+
+const PictureCanvas = lazy(() => import('../variable-pictures/picture-canvas.tsx'), { export: 'PictureCanvas' });
 
 interface PictureLookParts {
   readonly kind: PictureKind;
@@ -40,12 +42,14 @@ const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }
       <span>{props.form.text('wiredfurni.params.variablefx.preview')}</span>
       <span>{props.form.text('wiredfurni.params.variablefx.preview.zoom', { level: zoom() })}</span>
       <div class={styles['picture']} style={{ zoom: zoom() }}>
-        <PictureCanvas
-          shown={shown()}
-          isSeen={true}
-          locateArt={(name) => `${props.form.controls.pictureArtUrl}/${name}.png`}
-          onPaint={fitZoom}
-        />
+        <LoadedPanel when={true}>
+          <PictureCanvas
+            shown={shown()}
+            isSeen={true}
+            locateArt={(name) => `${props.form.controls.pictureArtUrl}/${name}.png`}
+            onPaint={fitZoom}
+          />
+        </LoadedPanel>
       </div>
       <button
         class={styles['randomize']}
