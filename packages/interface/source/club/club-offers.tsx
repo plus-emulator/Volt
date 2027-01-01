@@ -26,7 +26,7 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
     offer: props.offer,
   }));
   const orderGift = (): void =>
-    props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: '' });
+    props.controls.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: '' });
   return (
     <article class={styles['card']} aria-label={props.title}>
       <h3 class={styles['length']}>

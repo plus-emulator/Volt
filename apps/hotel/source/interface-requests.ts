@@ -8,6 +8,7 @@ import {
   createRoomBrowsing,
   createStaffWindows,
   type ForumWindow,
+  type GiftControls,
   type GroupControls,
   type PanelName,
   type PanelRequest,
@@ -17,6 +18,7 @@ import {
   type StaffControls,
 } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
+import type { GiftOrder } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface RequestSources
@@ -31,6 +33,7 @@ export interface InterfaceRequests {
   readonly browsing: RoomBrowsing;
   readonly conversationWindow: ConversationWindow;
   readonly forumWindow: ForumWindow;
+  readonly gifts: GiftControls;
   readonly groupWindows: GroupControls['windows'];
   readonly hasHiddenBubbles: Accessor<boolean>;
   readonly hideBubbles: (isHidden: boolean) => void;
@@ -46,6 +49,8 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const openPanel: InterfaceRequests['openPanel'] = (name, section) => setPanelRequest({ name, section });
   const [hasHiddenBubbles, hideBubbles] = createSignal(false);
+  const [order, setOrder] = createSignal<GiftOrder>();
+  const [recipientName, setRecipientName] = createSignal('');
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
     if (change === 'opened') windows.open({ kind: 'start' });
@@ -57,6 +62,7 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     browsing: createRoomBrowsing(() => openPanel('navigator')),
     conversationWindow: createConversationWindow(conversations, session.friends),
     forumWindow: createForumWindow(sources, session.panelCommands.forums),
+    gifts: { order, setOrder, recipientName, setRecipientName },
     groupWindows: createGroupWindows(groups),
     hasHiddenBubbles,
     hideBubbles,

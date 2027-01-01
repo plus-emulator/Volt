@@ -1,7 +1,6 @@
 import { Loading, lazy, onSettled } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { followSource } from '../follow-source.ts';
 import { SetAside } from '../set-aside/set-aside.tsx';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelOpening } from './panel-names.ts';
@@ -25,20 +24,17 @@ const ShopWait = (props: Pick<OpenShopProps, 'onWait'>) => {
   return undefined;
 };
 
-export const OpenShop = (props: OpenShopProps) => {
-  const giftOrder = followSource(props.controls.catalogue, (catalogue) => catalogue.giftOrder);
-  return (
-    <>
-      <OpenPanel opening={props.opening}>
-        <SetAside isAside={props.isAside} isUnseen={props.controls.placement.placedOfferId() !== undefined}>
-          <Loading fallback={<ShopWait onWait={props.onWait} />}>
-            <CataloguePanel controls={props.controls} opening={props.opening} onClose={props.onClose} />
-          </Loading>
-        </SetAside>
-      </OpenPanel>
-      <LoadedPanel when={giftOrder()} isKeyed>
-        {(order) => <GiftOrderPanel order={order()} controls={props.controls} />}
-      </LoadedPanel>
-    </>
-  );
-};
+export const OpenShop = (props: OpenShopProps) => (
+  <>
+    <OpenPanel opening={props.opening}>
+      <SetAside isAside={props.isAside} isUnseen={props.controls.placement.placedOfferId() !== undefined}>
+        <Loading fallback={<ShopWait onWait={props.onWait} />}>
+          <CataloguePanel controls={props.controls} opening={props.opening} onClose={props.onClose} />
+        </Loading>
+      </SetAside>
+    </OpenPanel>
+    <LoadedPanel when={props.controls.gifts.order()} isKeyed>
+      {(order) => <GiftOrderPanel order={order()} controls={props.controls} />}
+    </LoadedPanel>
+  </>
+);

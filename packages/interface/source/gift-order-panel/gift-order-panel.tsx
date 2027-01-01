@@ -39,7 +39,7 @@ const GiftOrderCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
       />
       <ShortageCard purchase={props.gift} links={props.controls.links} />
       <span class={styles['cancel']}>
-        <LinkButton onPress={() => props.controls.catalogue.orderGift(undefined)}>
+        <LinkButton onPress={() => props.controls.gifts.setOrder(undefined)}>
           {readText('catalog.gift_wrapping.cancel')}
         </LinkButton>
       </span>
@@ -108,7 +108,7 @@ const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => v
     <>
       <PurchaseQuestion
         isGift
-        purchase={{ stage: () => 'confirming', cancel: () => props.controls.catalogue.orderGift(undefined) }}
+        purchase={{ stage: () => 'confirming', cancel: () => props.controls.gifts.setOrder(undefined) }}
         summary={{ ...describer()(props.order.offer), price: props.order.offer, paint: paint() }}
         locateImage={props.controls.locateImage}
         onConfirm={() => {
@@ -132,7 +132,7 @@ const GiftWindow = (props: GiftOrderPanelProps) => {
     <Panel
       title={readText('catalog.gift_wrapping.title')}
       rules={{ size: [342, 482], place: 'center', margins: [35, 6, 7], dragArea: 'window' }}
-      onClose={() => catalogue.orderGift(undefined)}
+      onClose={() => props.controls.gifts.setOrder(undefined)}
     >
       <Show when={options()} fallback={readText('generic.loading')}>
         {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}

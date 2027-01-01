@@ -1,7 +1,7 @@
-import type { ContentsControls, FigureControls, PanelName } from '@volt/interface';
+import type { ContentsControls, FigureControls, GiftControls, PanelName } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Catalogue, FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
+import type { FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
@@ -11,7 +11,7 @@ import type { ArtSources } from './room-art.ts';
 
 interface ContentsSources {
   readonly artSources: ArtSources;
-  readonly catalogue: Catalogue;
+  readonly gifts: Pick<GiftControls, 'setRecipientName'>;
   readonly contents: FurnitureContents;
   readonly figure: FigureControls;
   readonly loadDresser: () => Promise<FigureDresser>;
@@ -41,7 +41,7 @@ const createFigureDresser =
   };
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
-  const { catalogue, figure, openPanel, purse, room, scene, session, user } = sources;
+  const { figure, gifts, openPanel, purse, room, scene, session, user } = sources;
   const { names } = sources.artSources;
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
@@ -57,7 +57,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     openGift: contents.openGift,
     openRecyclerBox: contents.openRecyclerBox,
     giveBack: (recipientName) => {
-      catalogue.chooseRecipient(recipientName);
+      gifts.setRecipientName(recipientName);
       openPanel('catalogue');
     },
     consumeFurniture: user.consume,

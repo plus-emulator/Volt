@@ -58,6 +58,7 @@ export const createShopControls = (
     },
     badges,
     groups,
+    gifts: stage.gifts,
     links: stage.links,
     openClubHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/habboclub') : undefined,
     session,

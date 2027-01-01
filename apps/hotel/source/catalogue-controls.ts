@@ -3,6 +3,7 @@ import type {
   CatalogueControls,
   FurnitureDescriber,
   FurniturePainterLoader,
+  GiftControls,
   GroupControls,
   LinkControls,
   OfferDescriber,
@@ -36,6 +37,7 @@ interface CatalogueSources {
   readonly warehouse: Warehouse;
   readonly dragonAdoption: DragonAdoption;
   readonly friends: Friends;
+  readonly gifts: GiftControls;
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly openClubHelp: (() => void) | undefined;
@@ -122,6 +124,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     },
     dragonAdoption: createDragonControls(sources),
     friends: sources.friends,
+    gifts: sources.gifts,
     groups: sources.groups,
     links: sources.links,
     market: sources.market,

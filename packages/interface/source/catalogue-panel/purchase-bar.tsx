@@ -90,7 +90,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
             isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
             onPress={() =>
               startAsMember(() =>
-                props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() }),
+                props.controls.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: request() }),
               )
             }
           >

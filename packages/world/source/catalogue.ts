@@ -1,5 +1,5 @@
 import { forgetOldest } from './forget-oldest.ts';
-import type { GiftOrder, WrappingOptions } from './gift-order.ts';
+import type { WrappingOptions } from './gift-order.ts';
 import type { Price } from './purse.ts';
 import { Subscribable } from './subscribable.ts';
 
@@ -66,8 +66,6 @@ export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
   | { readonly kind: 'offerFound' }
-  | { readonly kind: 'recipientChosen' }
-  | { readonly kind: 'giftOrdered' }
   | { readonly kind: 'wrappingsListed' }
   | { readonly kind: 'breedsListed' }
   | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
@@ -91,8 +89,6 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
   #foundOffer: CatalogueOffer | undefined;
-  #recipientName = '';
-  #giftOrder: GiftOrder | undefined;
   #wrappingOptions: WrappingOptions | undefined;
   readonly #breedsByProduct = new Map<string, readonly Breed[]>();
 
@@ -108,27 +104,9 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
     return this.#foundOffer;
   }
 
-  get recipientName(): string {
-    return this.#recipientName;
-  }
-
-  get giftOrder(): GiftOrder | undefined {
-    return this.#giftOrder;
-  }
-
   get wrappingOptions(): WrappingOptions | undefined {
     return this.#wrappingOptions;
   }
-
-  readonly chooseRecipient = (recipientName: string): void => {
-    this.#recipientName = recipientName;
-    this.announce({ kind: 'recipientChosen' });
-  };
-
-  readonly orderGift = (giftOrder: GiftOrder | undefined): void => {
-    this.#giftOrder = giftOrder;
-    this.announce({ kind: 'giftOrdered' });
-  };
 
   findBreeds(productCode: string): readonly Breed[] | undefined {
     return this.#breedsByProduct.get(productCode);

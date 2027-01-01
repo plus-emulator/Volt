@@ -3,6 +3,7 @@ import type {
   CatalogueOffer,
   CatalogueProduct,
   Friends,
+  GiftOrder,
   GroupLook,
   Player,
   Purse,
@@ -74,6 +75,13 @@ interface CatalogueCommands {
   readonly redeemVoucher: (code: string) => void;
 }
 
+export interface GiftControls {
+  readonly order: Accessor<GiftOrder | undefined>;
+  readonly setOrder: (order: GiftOrder | undefined) => void;
+  readonly recipientName: Accessor<string>;
+  readonly setRecipientName: (recipientName: string) => void;
+}
+
 export interface WarehouseControls {
   readonly warehouse: Warehouse;
   readonly room: Room;
@@ -113,6 +121,7 @@ export interface CatalogueControls {
   readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
   readonly pages: PageCommands;
   readonly commands: CatalogueCommands;
+  readonly gifts: GiftControls;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadPetNames: () => Promise<PetNames>;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;

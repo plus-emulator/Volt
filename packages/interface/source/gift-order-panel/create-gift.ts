@@ -6,7 +6,7 @@ import {
   type Wrapping,
   type WrappingOptions,
 } from '@volt/world';
-import { type Accessor, createSignal } from 'solid-js';
+import { type Accessor, createSignal, untrack } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import type { Confirmation } from '../create-confirmation.ts';
@@ -41,9 +41,9 @@ const findFirstWrapping = (options: WrappingOptions): Wrapping => {
 };
 
 export const createGift = ({ controls, options, order }: GiftSources): Gift => {
-  const { catalogue, purse } = controls;
+  const { catalogue, gifts, purse } = controls;
   const { canPay, dismissShortage, shortCurrency } = createShortage(purse);
-  const [recipientName, setRecipientName] = createSignal(catalogue.recipientName);
+  const [recipientName, setRecipientName] = createSignal(untrack(gifts.recipientName));
   const [message, setMessage] = createSignal('');
   const [isSenderShown, showSender] = createSignal(true);
   const [wrapping, setWrapping] = createSignal(findFirstWrapping(options));
@@ -55,8 +55,8 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
 
   const confirmation = createPurchaseConfirmation(catalogue, {
     onBought: () => {
-      catalogue.chooseRecipient('');
-      catalogue.orderGift(undefined);
+      gifts.setRecipientName('');
+      gifts.setOrder(undefined);
     },
     onRefused: (refusal) => setRecipientUnknown(refusal === 'recipient'),
   });

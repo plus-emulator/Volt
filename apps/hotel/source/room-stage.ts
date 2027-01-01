@@ -95,7 +95,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     links,
     ...requests,
     furnitureSounds: scene.furnitureSounds,
-    contents: createContentsControls({ ...sources, scene, user, openPanel }),
+    contents: createContentsControls({ ...sources, ...requests, scene, user }),
     lighting: lightRoom(scene),
     picking: picker,
     selection,
