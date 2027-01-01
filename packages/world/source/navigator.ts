@@ -33,6 +33,8 @@ export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
 const MOST_FAVOURITES = 30;
 
+const ALWAYS_UNFOLDED: ReadonlySet<string> = new Set(['popular']);
+
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
   #window: NavigatorWindow | undefined;
@@ -178,6 +180,9 @@ export class Navigator extends Subscribable {
   receive(foundRooms: FoundRooms): void {
     const [first, second] = foundRooms.sections;
     this.#openedSection = first && !second ? first.code : '';
+    if (foundRooms.category === EVERY_ROOM.category) {
+      this.#foldedSections = this.#foldedSections.difference(ALWAYS_UNFOLDED);
+    }
     this.#foundRooms = foundRooms;
     this.announce();
   }
