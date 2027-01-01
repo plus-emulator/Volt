@@ -13,6 +13,8 @@ import { ForumCommands } from './forum-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
 import { GroupCommands } from './group-commands.ts';
 import { HabbiconCommands } from './habbicon-commands.ts';
+import { ChatReviewCommands } from './chat-review-commands.ts';
+import { HelpCommands } from './help-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { InventoryCommands } from './inventory-commands.ts';
 import { LabelCommands } from './label-commands.ts';
@@ -73,10 +75,12 @@ const createRoomCommands = ({ send, world }: CommandSources) => ({
 
 const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
   catalogue: new CatalogueCommands(send),
+  chatReview: new ChatReviewCommands(world.helpDesk, send),
   contestant: new ContestantCommands(send),
   dragonAdoption: new DragonAdoptionCommands(world.dragonAdoption, send),
   forums: new ForumCommands(world, send),
   groups: new GroupCommands(world, send),
+  help: new HelpCommands(world.helpDesk, doors, send),
   market: new MarketplaceCommands(world.marketplace, send),
   members: new MemberCommands(world, send),
   recycler: new RecyclerCommands(send),
@@ -117,5 +121,6 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);
+  HelpCommands.follow(commands.help, packet.kind, packet);
   SnowstormCommands.follow(commands.snowstorm, packet.kind, packet);
 };

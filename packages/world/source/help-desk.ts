@@ -23,10 +23,16 @@ export interface Duty {
   readonly guardianCount: number;
 }
 
+type GuideNews = 'askerOutside' | 'invitationFailed' | 'invitationSent';
+
 export type HelpLine =
-  | { readonly kind: 'speech'; readonly line: ConversationLine }
-  | { readonly kind: 'invitation'; readonly roomId: number; readonly roomName: string }
-  | { readonly kind: 'invitationSent' | 'invitationFailed' | 'askerOutside' };
+  | { readonly kind: GuideNews | 'speech'; readonly line: ConversationLine }
+  | {
+      readonly kind: 'invitation';
+      readonly line: ConversationLine;
+      readonly roomId: number;
+      readonly roomName: string;
+    };
 
 export interface HelpSession {
   readonly isGuide: boolean;
@@ -90,10 +96,7 @@ const REVIEW_KINDS: ReadonlySet<HelpStage['kind']> = new Set<ReviewStage['kind']
 
 const LASTING_KINDS: ReadonlySet<HelpStage['kind']> = new Set<HelpStage['kind']>(['thanked', 'refused', 'failed']);
 
-const createSpeech = (text: string, isOwn: boolean): HelpLine => ({
-  kind: 'speech',
-  line: { ...createEventLine('message', text), isOwn },
-});
+const createLine = (isOwn: boolean, text = ''): ConversationLine => ({ ...createEventLine('message', text), isOwn });
 
 export class HelpDesk extends Subscribable {
   #duty: Duty | undefined;
@@ -143,27 +146,28 @@ export class HelpDesk extends Subscribable {
         isGuide,
         request,
         partner: isGuide ? asker : guide,
-        lines: isGuide || request.kind === 'question' ? [createSpeech(request.text, !isGuide)] : [],
+        lines:
+          isGuide || request.kind === 'question' ? [{ kind: 'speech', line: createLine(!isGuide, request.text) }] : [],
         isPartnerTyping: false,
       },
     });
   }
 
-  addLine(line: HelpLine): void {
-    this.#changeSession(({ lines }) => ({ lines: [...lines, line].slice(-MOST_HELP_LINES) }));
+  missAsker(): void {
+    this.#addLine({ kind: 'askerOutside', line: createLine(true) });
   }
 
   hear(text: string, senderId: number): void {
     const stage = this.#stage;
     if (stage?.kind !== 'running') return;
-    this.addLine(createSpeech(text, senderId !== stage.session.partner.accountId));
+    this.#addLine({ kind: 'speech', line: createLine(senderId !== stage.session.partner.accountId, text) });
   }
 
   receiveInvitation(roomId: number, roomName: string): void {
     const stage = this.#stage;
     if (stage?.kind !== 'running') return;
-    if (!stage.session.isGuide) this.addLine({ kind: 'invitation', roomId, roomName });
-    else this.addLine({ kind: roomId > 0 ? 'invitationSent' : 'invitationFailed' });
+    if (!stage.session.isGuide) this.#addLine({ kind: 'invitation', line: createLine(false), roomId, roomName });
+    else this.#addLine({ kind: roomId > 0 ? 'invitationSent' : 'invitationFailed', line: createLine(true) });
   }
 
   showTyping(isPartnerTyping: boolean): void {
@@ -188,6 +192,10 @@ export class HelpDesk extends Subscribable {
 
   countVotes(votes: readonly GuardianVote[]): void {
     if (this.#stage?.kind === 'counting') this.enter({ ...this.#stage, votes });
+  }
+
+  #addLine(line: HelpLine): void {
+    this.#changeSession(({ lines }) => ({ lines: [...lines, line].slice(-MOST_HELP_LINES) }));
   }
 
   #changeSession(change: (session: HelpSession) => Partial<HelpSession>): void {

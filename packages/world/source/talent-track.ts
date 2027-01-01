@@ -27,3 +27,8 @@ export interface TalentLevel {
 export interface ReachedLevel extends Pick<TalentLevel, 'level' | 'perks' | 'rewards'> {
   readonly trackName: TalentTrackName;
 }
+
+export interface TrackStanding {
+  readonly level: number;
+  readonly highestLevel: number;
+}

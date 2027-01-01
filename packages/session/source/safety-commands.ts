@@ -75,8 +75,8 @@ export class SafetyCommands {
 
   readonly dismissAnswer = (): void => this.#reports.dismissAnswer();
 
-  readonly sendBullyReport = (accountId: number): void => {
-    this.#send(encodeSendBullyReport({ accountId }));
+  readonly sendBullyReport = (accountId: number, roomId: number): void => {
+    this.#send(encodeSendBullyReport({ accountId, roomId }));
   };
 
   readonly block = (accountId: number): void => {
