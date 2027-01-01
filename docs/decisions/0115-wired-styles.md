@@ -8,6 +8,8 @@ PlusEMU keeps the style as free text, so the hotel stores what the client sends.
 
 The packer writes one file of art for each style. Each file sets the same names inside `[data-wired-style="<name>"]`, so the editor needs no rule for each picture. A player downloads only the style that they use. Styles without a picture of their own share the picture of the dark or the light styles, as the official client does.
 
+A hotel can lack the art of a style, because the official art is optional and an older official build has fewer styles. The colours of the text are in the client, so the client also needs a ground for them. `FRAME_COLORS` in `frames.ts` gives each style its own title and ground. The palette of a style does not borrow the light buttons and fields of the skin: without its own art a style draws plain ones in its own colours. A button that shows only a picture gets the first letter of its name.
+
 The header with the pattern runs behind the title bar.
 
 The winter header moves with CSS animations. The official client redraws it 16 times each second. We use the same pictures, places and rhythm, and no script runs. The official client dims fireworks behind a long box name. We do not, because the name is always drawn in front.

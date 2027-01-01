@@ -56,7 +56,7 @@ export const DelaySection = (props: { readonly form: WiredForm }) => {
           aria-pressed={mode() === PRECISE ? 'true' : 'false'}
           onClick={toggleMode}
         >
-          <ArtIcon name={`delay-${mode().name}`} title="" />
+          <ArtIcon name={`delay-${mode().name}`} title={props.form.text(mode().title).charAt(0)} />
         </button>
       }
       onChange={write}

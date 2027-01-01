@@ -28,13 +28,13 @@
       border: 0.0625rem solid var(--color-field-border);
       border-image: var(--frame);
       border-radius: var(--radius-window);
-      background: var(--color-panel) padding-box;
+      background: var(--frame-ground, var(--color-panel)) padding-box;
       filter: drop-shadow(var(--frame-shadow));
       content: "";
     }
 
     &[data-frame|="dialog"]::before {
-      background: none;
+      background: linear-gradient(#0000 1.25rem, var(--color-title-bar) 0 2.9375rem, var(--color-panel) 0) padding-box;
     }
   }
 }

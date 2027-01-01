@@ -48,14 +48,14 @@ const FRAME_SHAPES = {
 
 export type Frame = keyof typeof FRAME_SHAPES;
 
-const TITLE_COLORS: Partial<Record<Frame, string>> = {
-  'wired-dark': '#eee',
-  'wired-midnight': '#f0f6ff',
-  'wired-twilight': '#fff5ff',
-  'wired-forest': '#f0fff2',
-  'wired-crimson': '#fff2ec',
-  'wired-rose': '#231d20',
-  'wired-frost': '#192127',
+const FRAME_COLORS: Partial<Record<Frame, { readonly title: string; readonly ground: string }>> = {
+  'wired-dark': { title: '#eee', ground: '#1c1c1c' },
+  'wired-midnight': { title: '#f0f6ff', ground: '#122132' },
+  'wired-twilight': { title: '#fff5ff', ground: '#31253f' },
+  'wired-forest': { title: '#f0fff2', ground: '#132d25' },
+  'wired-crimson': { title: '#fff2ec', ground: '#47141b' },
+  'wired-rose': { title: '#231d20', ground: '#fcdeeb' },
+  'wired-frost': { title: '#192127', ground: '#dfedf7' },
 };
 
 const describeFrame = (frame: Frame) => ({
@@ -66,7 +66,8 @@ const describeFrame = (frame: Frame) => ({
     '--frame-emblem': `var(--icon-frame-${frame}-emblem)`,
     '--frame-fill': `var(--icon-frame-${frame}-fill)`,
     '--frame-corner': `var(--icon-frame-${frame}-corner, var(--icon-corner))`,
-    '--frame-title': TITLE_COLORS[frame],
+    '--frame-title': FRAME_COLORS[frame]?.title,
+    '--frame-ground': FRAME_COLORS[frame]?.ground,
     '--frame-close': `var(--icon-frame-${frame}-close, var(--icon-close))`,
     '--frame-close-hovered': `var(--icon-frame-${frame}-close-hovered, var(--icon-close-hovered))`,
     '--frame-close-pressed': `var(--icon-frame-${frame}-close-pressed, var(--icon-close-pressed))`,

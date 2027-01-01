@@ -19,6 +19,12 @@
   }
 
   .palettes:not([data-wired-style="light"]) {
+    --art-button: none;
+    --art-button-hovered: none;
+    --art-button-pressed: none;
+    --art-field: none;
+    --art-wired-select: none;
+    --art-wired-select-end: none;
     --color-warned: #ffbd70;
     --color-alarmed: #ff888b;
     --color-refused: #ff888b;

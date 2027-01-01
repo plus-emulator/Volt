@@ -21,11 +21,13 @@ export const nameHolder = (holder: number): HolderName => HOLDER_NAMES.get(holde
 
 export const titleHolder = (holder: number): FieldText => `wiredfurni.params.sourcetype.${nameHolder(holder)}`;
 
+const PLAIN_CHOICE = 'linear-gradient(var(--color-hovered) 0 0)';
+
 const describePiece = (position: number, count: number, state: string) => {
   const isStart = position === 0;
   const isEnd = position === count - 1;
   return {
-    middle: `var(--icon-piece-middle${state})`,
+    middle: `var(--icon-piece-middle${state}${state && `, ${PLAIN_CHOICE}`})`,
     end: isStart || isEnd ? `var(--art-piece-${isStart ? 'start' : 'end'}${state})` : 'none',
   };
 };
@@ -56,7 +58,7 @@ export const HolderChoice = (props: { readonly form: WiredForm; readonly row: Ho
                 }}
                 onClick={() => props.form.chooseHolder(props.row, holder)}
               >
-                <ArtIcon name={`source-${nameHolder(holder)}`} title="" />
+                <ArtIcon name={`source-${nameHolder(holder)}`} title={title().charAt(0)} />
               </button>
             );
           }}
