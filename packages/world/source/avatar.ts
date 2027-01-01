@@ -1,3 +1,4 @@
+import type { BotMenuChoice } from './bot-menu.ts';
 import type { Movement } from './movement.ts';
 
 export type Posture = 'stand' | 'walk' | 'sit' | 'lay';
@@ -49,6 +50,7 @@ export interface Avatar extends AvatarPlacement {
   readonly petLevel: number;
   readonly plantRarity: number;
   readonly arenaPose: ArenaPose | undefined;
+  readonly botMenu: readonly BotMenuChoice[];
 }
 
 type AvatarIdentity = 'accountId' | 'figure' | 'kind' | 'name' | 'roomIndex';
@@ -79,6 +81,7 @@ export const PLAIN_AVATAR: Omit<Avatar, AvatarIdentity | AvatarStance> = {
   petLevel: 0,
   plantRarity: 0,
   arenaPose: undefined,
+  botMenu: [],
   step: undefined,
   posture: 'stand',
   postureHeight: 0,

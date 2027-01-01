@@ -19,12 +19,14 @@ import {
   GroupInvitations,
   GroupMembers,
   Groups,
+  Guidance,
   Habbicons,
   HotelNews,
   Inventory,
   Music,
   Marketplace,
   Navigator,
+  NewcomerGifts,
   NewThings,
   OpenForum,
   Ownership,
@@ -72,6 +74,16 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
+const createForumWorld = (): Pick<HotelWorld, 'forums' | 'openForum'> => ({
+  forums: new Forums(),
+  openForum: new OpenForum(),
+});
+
+const createNewcomerWorld = (): Pick<HotelWorld, 'guidance' | 'newcomerGifts'> => ({
+  guidance: new Guidance(),
+  newcomerGifts: new NewcomerGifts(),
+});
+
 const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
   const room = new Room();
   const preferences = new Preferences();
@@ -85,6 +97,8 @@ export const createHotelWorld = (): HotelWorld => {
   return {
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createForumWorld(),
+    ...createNewcomerWorld(),
     announcements: new Announcements(),
     badges: new Badges(player),
     blockList: room.blockList,
@@ -97,7 +111,6 @@ export const createHotelWorld = (): HotelWorld => {
     contents: new FurnitureContents(room),
     conversations: new Conversations(),
     effects: new Effects(),
-    forums: new Forums(),
     friends: new Friends(),
     groupInvitations: new GroupInvitations(),
     groupMembers: new GroupMembers(),
@@ -108,7 +121,6 @@ export const createHotelWorld = (): HotelWorld => {
     music: new Music(room),
     navigator: new Navigator(),
     newThings: new NewThings(),
-    openForum: new OpenForum(),
     ownership: new Ownership(),
     player,
     pluginMessages: new PluginMessages(),

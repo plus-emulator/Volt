@@ -22,7 +22,7 @@ export type Alert = Extract<
   }
 >;
 
-type WindowNews = Extract<Announcement, { readonly kind: 'clubGiftsReady' | 'dailyMessages' }>;
+type WindowNews = Extract<Announcement, { readonly kind: 'clubGiftsReady' | 'dailyMessages' | 'requirementMissed' }>;
 
 export type Notice = Exclude<Announcement, Exclude<Alert, HotelMessage> | WindowNews>;
 
@@ -42,7 +42,11 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'tradeCancelled',
   'wiredReward',
 ]);
-const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
+const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set([
+  'clubGiftsReady',
+  'dailyMessages',
+  'requirementMissed',
+]);
 const PLAY_ON_KINDS: ReadonlySet<Announcement['kind']> = new Set(['discRefused', 'wiredReward']);
 const NOTICE_TOPICS = /^(?:wired\.error|content_moderation\.message_blocked|forums\.)/;
 

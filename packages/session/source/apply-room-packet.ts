@@ -41,6 +41,9 @@ const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
       }
     : {};
 
+const readBotMenu = (details: AvatarEntry['details']): Avatar['botMenu'] =>
+  details.kind === 'bot' ? details.skills.map((skill) => ({ skill, value: '' })) : [];
+
 const readThickness = (thickness: number): number => Math.min(Math.max(thickness, THINNEST), THICKEST);
 
 const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
@@ -72,6 +75,7 @@ const readAvatar = ({
   badgeRank: 'badgesRank' in details ? readBadgeRank(details.badgesRank) : undefined,
   isRoomGroupMember: 'roomGroupRole' in details && details.roomGroupRole > 0,
   position: { x, y, z },
+  botMenu: readBotMenu(details),
   ...readPetState(details),
   headRotation: rotation,
   bodyRotation: rotation,
