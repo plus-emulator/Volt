@@ -514,6 +514,10 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [2039, (reader) => ({ kind: 'experienceGiven', level: reader.readInteger() })],
+
+    [240, (reader) => ({ kind: 'firstRoomChosen', outcome: reader.readShort(), roomId: reader.readInteger() })],
+
     [4000, (reader) => ({ kind: 'loginRefused', reason: reader.readInteger() })],
 
     [2881, () => ({ kind: 'ping' })],

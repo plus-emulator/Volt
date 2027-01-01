@@ -368,7 +368,8 @@ export const encodeRateRoom = (packet: { readonly rating: number }): Uint8Array<
 export const encodeToggleStaffPick = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(561).writeInteger(packet.roomId).finish();
 
-export const encodeEnterRandomRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(3579).finish();
+export const encodeEnterSuggestedRoom = (packet: { readonly suggestion: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3579).writeString(packet.suggestion).finish();
 
 export const encodeRequestNavigatorChoices = (): Uint8Array<ArrayBuffer> => new PacketWriter(103).finish();
 

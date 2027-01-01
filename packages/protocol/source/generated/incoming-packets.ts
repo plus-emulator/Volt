@@ -1016,6 +1016,17 @@ export interface LoginAcceptedPacket {
   readonly identityId: number;
 }
 
+export interface ExperienceGivenPacket {
+  readonly kind: 'experienceGiven';
+  readonly level: number;
+}
+
+export interface FirstRoomChosenPacket {
+  readonly kind: 'firstRoomChosen';
+  readonly outcome: number;
+  readonly roomId: number;
+}
+
 export interface LoginRefusedPacket {
   readonly kind: 'loginRefused';
   readonly reason: number;
@@ -3951,6 +3962,8 @@ export interface MatchOffersListedPacket {
 
 export type IncomingPacket =
   | LoginAcceptedPacket
+  | ExperienceGivenPacket
+  | FirstRoomChosenPacket
   | LoginRefusedPacket
   | PingPacket
   | RoomRefusedPacket

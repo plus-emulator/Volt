@@ -52,6 +52,7 @@ export type * from './pet-news.ts';
 export * from './plugin-messages.ts';
 export type { ServerField, ServerForm } from './server-forms.ts';
 export { type Easing, isFading, readFade } from './fade.ts';
+export * from './first-visit.ts';
 export * from './floor-plan-draft.ts';
 export type { Doorway } from './find-doorway.ts';
 export { FloorPlan, type Tile } from './floor-plan.ts';

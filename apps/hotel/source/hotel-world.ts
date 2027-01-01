@@ -13,6 +13,7 @@ import {
   DragonAdoption,
   Effects,
   createWiredRoom,
+  FirstVisit,
   Friends,
   Forums,
   FurnitureContents,
@@ -72,6 +73,17 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
+const createGroupWorld = (): Pick<
+  HotelWorld,
+  'forums' | 'groupInvitations' | 'groupMembers' | 'groups' | 'openForum'
+> => ({
+  forums: new Forums(),
+  groupInvitations: new GroupInvitations(),
+  groupMembers: new GroupMembers(),
+  groups: new Groups(),
+  openForum: new OpenForum(),
+});
+
 const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
   const room = new Room();
   const preferences = new Preferences();
@@ -85,6 +97,7 @@ export const createHotelWorld = (): HotelWorld => {
   return {
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createGroupWorld(),
     announcements: new Announcements(),
     badges: new Badges(player),
     blockList: room.blockList,
@@ -97,18 +110,14 @@ export const createHotelWorld = (): HotelWorld => {
     contents: new FurnitureContents(room),
     conversations: new Conversations(),
     effects: new Effects(),
-    forums: new Forums(),
+    firstVisit: new FirstVisit(),
     friends: new Friends(),
-    groupInvitations: new GroupInvitations(),
-    groupMembers: new GroupMembers(),
-    groups: new Groups(),
     habbicons: new Habbicons(),
     hotelNews: new HotelNews(),
     inventory: new Inventory(),
     music: new Music(room),
     navigator: new Navigator(),
     newThings: new NewThings(),
-    openForum: new OpenForum(),
     ownership: new Ownership(),
     player,
     pluginMessages: new PluginMessages(),

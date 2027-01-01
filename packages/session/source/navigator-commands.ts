@@ -3,7 +3,7 @@ import {
   encodeChangeSectionView,
   encodeChooseHomeRoom,
   encodeCreateRoom,
-  encodeEnterRandomRoom,
+  encodeEnterSuggestedRoom,
   encodeFoldSection,
   encodeForgetSearch,
   encodeRememberNavigatorWindow,
@@ -74,7 +74,7 @@ export class NavigatorCommands {
     this.#send(encodeSearchRooms({ category, query: sentText.trim() && joinRoomQuery({ filter, text: sentText }) }));
   };
 
-  readonly enterRandomRoom = (): void => this.#send(encodeEnterRandomRoom());
+  readonly enterSuggestedRoom = (suggestion: string): void => this.#send(encodeEnterSuggestedRoom({ suggestion }));
 
   readonly requestChoices = (): void => this.#send(encodeRequestNavigatorChoices());
 

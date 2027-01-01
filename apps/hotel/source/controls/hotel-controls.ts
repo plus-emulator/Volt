@@ -152,6 +152,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     effects: createEffectControls(sources),
     figure,
     firstRoomTexts: sources.firstRoomTexts,
+    firstVisit: { firstVisit: world.firstVisit, commands: session.panelCommands.firstVisit },
     friends: createFriendsControls(sources),
     groups: createGroupControls({ ...sources, ...world, ...settings, ...artSources }),
     habbicons: {

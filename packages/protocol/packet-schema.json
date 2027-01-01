@@ -865,6 +865,19 @@
         "identityId": "integer"
       }
     },
+    "experienceGiven": {
+      "header": 2039,
+      "fields": {
+        "level": "integer"
+      }
+    },
+    "firstRoomChosen": {
+      "header": 240,
+      "fields": {
+        "outcome": "short",
+        "roomId": "integer"
+      }
+    },
     "loginRefused": {
       "header": 4000,
       "fields": {
@@ -4452,6 +4465,7 @@
     "redeemCredits",
     "openGift",
     "changeFigure",
+    "chooseFirstRoom",
     "requestSavedFigures",
     "saveFigure",
     "requestPets",
@@ -6904,9 +6918,17 @@
         "answers": "string[]"
       }
     },
-    "enterRandomRoom": {
+    "enterSuggestedRoom": {
       "header": 3579,
-      "fields": {}
+      "fields": {
+        "suggestion": "string"
+      }
+    },
+    "chooseFirstRoom": {
+      "header": 3800,
+      "fields": {
+        "roomType": "string"
+      }
     },
     "requestNavigatorChoices": {
       "header": 103,

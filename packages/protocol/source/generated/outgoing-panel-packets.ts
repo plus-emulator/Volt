@@ -1506,6 +1506,9 @@ export const encodeAnswerPoll = (packet: {
     .writeStringList(packet.answers)
     .finish();
 
+export const encodeChooseFirstRoom = (packet: { readonly roomType: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3800).writeString(packet.roomType).finish();
+
 export const encodeKeepCameraStill = (packet: { readonly isStill: boolean }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1951).writeBoolean(packet.isStill).finish();
 

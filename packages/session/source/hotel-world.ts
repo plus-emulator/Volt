@@ -9,6 +9,7 @@ import type {
   Companions,
   DragonAdoption,
   Effects,
+  FirstVisit,
   FurnitureContents,
   Habbicons,
   HotelNews,
@@ -66,6 +67,7 @@ export interface HotelWorld
   readonly contents: FurnitureContents;
   readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
+  readonly firstVisit: FirstVisit;
   readonly habbicons: Habbicons;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
