@@ -10,6 +10,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { Well } from '../well/well.tsx';
 import type { CataloguePath } from './catalogue-path.ts';
 import type { CatalogueSearch } from './create-catalogue-search.ts';
+import { FoundPages } from './found-pages.tsx';
 import styles from './page-browser.module.css';
 import { PageTree } from './page-tree.tsx';
 
@@ -23,45 +24,64 @@ interface PageBrowserProps {
   readonly onFold: (path: CataloguePath) => void;
 }
 
+const SearchBox = (props: Pick<PageBrowserProps, 'search'>) => {
+  const readText = useWindowTexts();
+  const [box, setBox] = createSignal<HTMLDivElement>();
+  const clearSearch = (): void => {
+    props.search.type('');
+    box()?.querySelector('input')?.focus();
+  };
+  return (
+    <div class={styles['search']} ref={setBox}>
+      <TextField
+        type="text"
+        label={readText('catalog.search')}
+        text={props.search.typed()}
+        onInput={props.search.type}
+        onEnter={props.search.submit}
+      />
+      <Show when={props.search.typed()} fallback={<ArtIcon name="pen" title="" />}>
+        <ClearButton onPress={clearSearch} />
+      </Show>
+    </div>
+  );
+};
+
 export const PageBrowser = (props: PageBrowserProps) => {
   const readText = useWindowTexts();
   const etchedField = useEtchedField();
   const nodes = () => props.path[0]?.children ?? [];
   const isSearching = () => props.search.needle() !== '';
-  const [searchBox, setSearchBox] = createSignal<HTMLDivElement>();
-  const clearSearch = (): void => {
-    props.search.type('');
-    searchBox()?.querySelector('input')?.focus();
-  };
   loadPanelArt('shop');
   return (
     <Show when={nodes().length > 0}>
       <nav class={[styles['browser'], etchedField]} aria-label="Pages">
-        <div class={styles['search']} ref={setSearchBox}>
-          <TextField
-            type="text"
-            label={readText('catalog.search')}
-            text={props.search.typed()}
-            onInput={props.search.type}
-            onEnter={props.search.submit}
-          />
-          <Show when={props.search.typed()} fallback={<ArtIcon name="pen" title="" />}>
-            <ClearButton onPress={clearSearch} />
-          </Show>
-        </div>
+        <SearchBox search={props.search} />
         <Well>
           <div class={styles['pages']}>
             <Loading fallback={<p>{readText('generic.loading')}</p>}>
-              <PageTree
-                nodes={isSearching() ? props.tabs : nodes()}
-                depth={isSearching() ? 0 : 1}
-                path={props.path}
-                shownNodes={isSearching() ? props.search.result().shownNodes : undefined}
-                locateImage={props.controls.locateImage}
-                onOpen={props.onOpen}
-                isFolded={props.isFolded}
-                onFold={props.onFold}
-              />
+              <Show
+                when={isSearching()}
+                fallback={
+                  <PageTree
+                    nodes={nodes()}
+                    depth={1}
+                    path={props.path}
+                    locateImage={props.controls.locateImage}
+                    onOpen={props.onOpen}
+                    isFolded={props.isFolded}
+                    onFold={props.onFold}
+                  />
+                }
+              >
+                <FoundPages
+                  tabs={props.tabs}
+                  shownNodes={props.search.result().shownNodes}
+                  openNode={props.path.at(-1)}
+                  locateImage={props.controls.locateImage}
+                  onOpen={props.onOpen}
+                />
+              </Show>
             </Loading>
           </div>
         </Well>

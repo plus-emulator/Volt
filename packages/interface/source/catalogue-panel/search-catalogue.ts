@@ -70,10 +70,19 @@ export const searchCatalogue = (
   return { offers, shownNodes };
 };
 
-export const listShownNodes = (
+interface FoundPage {
+  readonly node: CatalogueNode;
+  readonly isNested: boolean;
+  readonly isExpanded: boolean;
+}
+
+export const listFoundPages = (
   nodes: readonly CatalogueNode[],
   shownNodes: ReadonlySet<CatalogueNode>,
-): readonly CatalogueNode[] =>
-  listVisibleChildren(nodes).flatMap((node) =>
-    shownNodes.has(node) ? [node] : listShownNodes(node.children, shownNodes),
-  );
+  isNested = false,
+): readonly FoundPage[] =>
+  listVisibleChildren(nodes).flatMap((node) => {
+    if (!shownNodes.has(node)) return listFoundPages(node.children, shownNodes, isNested);
+    const children = listFoundPages(node.children, shownNodes, true);
+    return [{ node, isNested, isExpanded: children.length > 0 }, ...children];
+  });
