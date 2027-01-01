@@ -1,8 +1,8 @@
 import type { CataloguePage } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
-import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
+import { PurchaseQuestion } from '../purchase/purchase-question.tsx';
 import { followSource } from '../follow-source.ts';
-import { PageText } from '../catalogue-panel/page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';

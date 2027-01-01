@@ -7,9 +7,9 @@ import {
   type WrappingOptions,
 } from '@volt/world';
 import { type Accessor, createSignal, untrack } from 'solid-js';
-import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
+import { createPurchaseConfirmation } from '../purchase/create-purchase.ts';
 import type { Confirmation } from '../create-confirmation.ts';
-import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
+import { createShortage, type Shortage } from '../purchase/create-shortage.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface GiftSources {

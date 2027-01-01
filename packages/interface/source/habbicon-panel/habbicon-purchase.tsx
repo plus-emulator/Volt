@@ -1,6 +1,6 @@
 import { type Habbicon, type HabbiconSet, isOwnedHabbicon, type Price } from '@volt/world';
 import { Show, untrack, useContext } from 'solid-js';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';

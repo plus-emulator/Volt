@@ -2,7 +2,7 @@ import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { WarehouseControls } from '../catalogue-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { findHeaderText } from './page-content.tsx';
 import { WarehouseStatus } from './warehouse-status.tsx';
 import styles from './page-header.module.css';

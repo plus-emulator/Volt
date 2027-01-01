@@ -1,7 +1,7 @@
 import type { ClubGift } from '@volt/world';
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
-import { describePurchaseRefusal } from '../catalogue-panel/create-purchase.ts';
-import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
+import { describePurchaseRefusal } from '../purchase/create-purchase.ts';
+import { PurchaseAlert } from '../purchase/purchase-alert.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';

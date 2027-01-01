@@ -1,6 +1,6 @@
 import { onSettled, Show } from 'solid-js';
-import { PurchaseFooter } from '../catalogue-panel/purchase-footer.tsx';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { PurchaseFooter } from '../purchase/purchase-footer.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';

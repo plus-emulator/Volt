@@ -7,12 +7,12 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
 import { followClubNeed } from './follow-club-need.ts';
 import { followOfferPlacement } from './follow-offer-placement.ts';
-import { createPurchase } from './create-purchase.ts';
-import { PurchaseFooter } from './purchase-footer.tsx';
-import { type PurchaseSummary, useOfferPainter } from './purchase-question.tsx';
+import { createPurchase } from '../purchase/create-purchase.ts';
+import { PurchaseFooter } from '../purchase/purchase-footer.tsx';
+import { type PurchaseSummary, useOfferPainter } from '../purchase/purchase-question.tsx';
 import { QuantityRow } from './quantity-row.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
-import { ShortageCard } from './shortage-card.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 
 interface PurchaseBarProps {
   readonly page: CataloguePage;

@@ -1,6 +1,6 @@
 import type { Camera, Price } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
-import { createShortage } from '../catalogue-panel/create-shortage.ts';
+import { createShortage } from '../purchase/create-shortage.ts';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';

@@ -1,8 +1,8 @@
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { PurchaseAlert } from '../purchase/purchase-alert.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { MarketFilters } from './market-filters.tsx';

@@ -1,6 +1,6 @@
 import type { CatalogueOffer } from '@volt/world';
 import { createEffect, onCleanup } from 'solid-js';
-import type { OngoingPurchase } from './create-purchase.ts';
+import type { OngoingPurchase } from '../purchase/create-purchase.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PlacedOffer {

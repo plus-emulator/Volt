@@ -1,6 +1,6 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
 import { Well } from '../well/well.tsx';

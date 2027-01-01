@@ -1,5 +1,5 @@
 import { Show } from 'solid-js';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';

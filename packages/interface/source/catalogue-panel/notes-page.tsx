@@ -1,5 +1,5 @@
 import type { CataloguePage } from '@volt/world';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import styles from './notes-page.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
 

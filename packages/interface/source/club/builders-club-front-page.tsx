@@ -1,6 +1,6 @@
 import type { CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
-import { PageText } from '../catalogue-panel/page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';

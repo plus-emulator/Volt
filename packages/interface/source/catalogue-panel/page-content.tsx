@@ -1,6 +1,6 @@
 import type { CataloguePage } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { ROOM_BUNDLE_LAYOUT, RoomBundlePage } from './room-bundle-page.tsx';
 import { FrontPage } from './front-page.tsx';
 import { GroupFrontPage } from './group-front-page.tsx';

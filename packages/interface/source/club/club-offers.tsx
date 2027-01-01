@@ -1,8 +1,8 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
-import { createPurchase, type OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
-import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { createPurchase, type OngoingPurchase } from '../purchase/create-purchase.ts';
+import { PurchaseAlert } from '../purchase/purchase-alert.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';

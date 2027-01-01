@@ -1,10 +1,10 @@
 import type { Price, TargetedOffer } from '@volt/world';
 import { createSignal, Show, untrack } from 'solid-js';
-import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
-import { PageText } from '../catalogue-panel/page-text.tsx';
-import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
-import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
-import { QuantityField } from '../catalogue-panel/quantity-field.tsx';
+import { createPurchaseConfirmation } from '../purchase/create-purchase.ts';
+import { PageText } from '../page-text/page-text.tsx';
+import { PurchaseAlert } from '../purchase/purchase-alert.tsx';
+import { PurchaseQuestion } from '../purchase/purchase-question.tsx';
+import { QuantityField } from '../quantity-field/quantity-field.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';

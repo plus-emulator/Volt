@@ -1,7 +1,7 @@
 import { createEffect, createSignal, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';

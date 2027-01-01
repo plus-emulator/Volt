@@ -8,9 +8,9 @@ import { PriceBox } from '../price-box/price-box.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findMetalColor, findTrophy, groupByMetal, type Metal, METALS } from './group-by-metal.ts';
 import offerStyles from './offer-browser.module.css';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
-import { useOfferPainter } from './purchase-question.tsx';
+import { useOfferPainter } from '../purchase/purchase-question.tsx';
 import styles from './trophies-page.module.css';
 
 export const TROPHIES_LAYOUT = 'trophies';

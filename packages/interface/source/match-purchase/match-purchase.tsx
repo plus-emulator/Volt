@@ -1,9 +1,9 @@
 import type { MatchOffer } from '@volt/world';
 import { type Element as SolidElement, createSignal, Show } from 'solid-js';
-import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
-import { createShortage } from '../catalogue-panel/create-shortage.ts';
-import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
-import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { createPurchaseConfirmation } from '../purchase/create-purchase.ts';
+import { createShortage } from '../purchase/create-shortage.ts';
+import { PurchaseQuestion } from '../purchase/purchase-question.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 

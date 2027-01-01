@@ -4,7 +4,7 @@ import type { GroupChoice } from './choose-group.ts';
 import { isSoldOut } from './limited-supply.tsx';
 import { PlacementBar } from './placement-bar.tsx';
 import { SoldOutBar } from './sold-out-bar.tsx';
-import styles from './purchase-footer.module.css';
+import styles from '../purchase/purchase-footer.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';

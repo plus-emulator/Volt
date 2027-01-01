@@ -4,7 +4,7 @@ import type { OfferDescriber } from '../catalogue-controls.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { IS_TOUCH } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import { BadgeRequest } from './badge-request.tsx';

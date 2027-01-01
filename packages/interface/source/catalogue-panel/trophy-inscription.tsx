@@ -2,7 +2,7 @@ import { createSignal } from 'solid-js';
 import { IS_TOUCH } from '../is-phone.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import styles from './request-field.module.css';
 
 interface TrophyInscriptionProps {

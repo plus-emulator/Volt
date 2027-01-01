@@ -8,9 +8,9 @@ import { useWindowTexts } from '../window-texts.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import styles from './forum-page.module.css';
 import { GroupField } from './group-field.tsx';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
-import { useOfferPainter } from './purchase-question.tsx';
+import { useOfferPainter } from '../purchase/purchase-question.tsx';
 
 interface ForumPageProps {
   readonly page: CataloguePage;

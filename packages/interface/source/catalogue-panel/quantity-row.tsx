@@ -2,7 +2,7 @@ import { type CatalogueOffer, countFreeItems, priceOffer } from '@volt/world';
 import { Show } from 'solid-js';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { QuantityField } from './quantity-field.tsx';
+import { QuantityField } from '../quantity-field/quantity-field.tsx';
 import styles from './quantity-row.module.css';
 
 interface QuantityRowProps {

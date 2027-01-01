@@ -1,7 +1,7 @@
 import { Portal } from '@solidjs/web';
 import type { ClubOffer } from '@volt/world';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
+import type { OngoingPurchase } from '../purchase/create-purchase.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';

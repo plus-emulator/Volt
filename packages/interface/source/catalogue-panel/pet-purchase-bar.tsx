@@ -5,12 +5,12 @@ import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { createPurchase, describePurchaseRefusal, type OngoingPurchase } from './create-purchase.ts';
+import { createPurchase, describePurchaseRefusal, type OngoingPurchase } from '../purchase/create-purchase.ts';
 import styles from './pet-order.module.css';
-import { PageText } from './page-text.tsx';
-import { PurchaseFooter } from './purchase-footer.tsx';
-import type { OfferPainting } from './purchase-question.tsx';
-import { ShortageCard } from './shortage-card.tsx';
+import { PageText } from '../page-text/page-text.tsx';
+import { PurchaseFooter } from '../purchase/purchase-footer.tsx';
+import type { OfferPainting } from '../purchase/purchase-question.tsx';
+import { ShortageCard } from '../purchase/shortage-card.tsx';
 
 const LONGEST_NAME = 15;
 

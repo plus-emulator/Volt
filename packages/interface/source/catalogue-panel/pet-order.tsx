@@ -7,7 +7,7 @@ import { PainterProvider } from '../painters.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { type BreedChoiceProps, BreedField, BreedSwatches } from './breed-choice.tsx';
 import offerStyles from './offer-browser.module.css';
-import { PageText } from './page-text.tsx';
+import { PageText } from '../page-text/page-text.tsx';
 import { hasDyes, listPetColors, WHITE } from './pet-colors.ts';
 import styles from './pet-order.module.css';
 import { paintOfferedPet, PetStage } from './pet-stage.tsx';
