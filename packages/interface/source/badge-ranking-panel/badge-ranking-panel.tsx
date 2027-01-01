@@ -5,9 +5,9 @@ import { readPlainText } from '../read-plain-text.ts';
 import { BADGE_RANKING_CHOICES, type BadgeRankingChoice } from './badge-ranking-choices.ts';
 import { BadgeRankingHeading } from './badge-ranking-heading.tsx';
 import { BadgeRankingPage } from './badge-ranking-page.tsx';
-import styles from './badge-ranking-section.module.css';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
+import styles from './badge-ranking-panel.module.css';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -15,7 +15,7 @@ type BadgeRankingPart = 'explanation' | 'option' | 'title';
 
 const BADGE_RANKING_RULES: WindowRules = { size: [412, 650], place: 'center', margins: [56, 18, 17] };
 
-export const BadgeRankingSection = (props: SectionProps) => {
+export const BadgeRankingPanel = (props: ProgressPanelProps) => {
   const { commands, progress } = props.controls;
   const text = useWindowTexts();
   const [choice, setChoice] = createSignal(BADGE_RANKING_CHOICES[0]);
@@ -32,7 +32,7 @@ export const BadgeRankingSection = (props: SectionProps) => {
   };
   onSettled(() => commands.requestBadgeRanking(BADGE_RANKING_CHOICES[0].value, 0));
   return (
-    <SectionWindow
+    <ProgressWindow
       title={describe('title', choice())}
       frame={choice().frame}
       rules={BADGE_RANKING_RULES}
@@ -60,6 +60,6 @@ export const BadgeRankingSection = (props: SectionProps) => {
           onOpenProfile={props.onOpenProfile}
         />
       </div>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };

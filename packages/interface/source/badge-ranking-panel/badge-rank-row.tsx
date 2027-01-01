@@ -1,7 +1,7 @@
 import type { RankedPlayer } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
-import styles from './badge-ranking-section.module.css';
+import styles from './badge-ranking-panel.module.css';
 
 interface BadgeRankRowProps {
   readonly player: RankedPlayer;

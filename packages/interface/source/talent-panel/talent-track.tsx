@@ -7,7 +7,7 @@ import { TalentBeginning } from './talent-beginning.tsx';
 import { TalentGoal } from './talent-goal.tsx';
 import { TalentLevelCard } from './talent-level-card.tsx';
 import { TalentProgress } from './talent-progress.tsx';
-import styles from './talent-section.module.css';
+import styles from './talent-panel.module.css';
 
 interface TalentTrackProps {
   readonly trackName: TalentTrackName;

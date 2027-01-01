@@ -1,6 +1,6 @@
 import type { DailyTask } from '@volt/world';
 import { createMemo, For } from 'solid-js';
-import { DailyTaskCard } from '../daily-task-card/daily-task-card.tsx';
+import { DailyTaskCard } from './daily-task-card.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './daily-task-list.module.css';

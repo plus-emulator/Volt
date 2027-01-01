@@ -1,8 +1,8 @@
 import type { NewThingId } from '@volt/world';
 import { createMemo, For, Repeat } from 'solid-js';
-import { AchievementCategory } from '../achievement-category/achievement-category.tsx';
-import categoryStyles from '../achievement-category/achievement-category.module.css';
-import type { MissingPictures } from '../achievement-category/category-picture.tsx';
+import { AchievementCategory } from './achievement-category.tsx';
+import categoryStyles from './achievement-category.module.css';
+import type { MissingPictures } from './category-picture.tsx';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';

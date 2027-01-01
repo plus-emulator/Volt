@@ -7,8 +7,8 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PremiumCard } from './premium-card.tsx';
 import styles from './reward-track.module.css';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
 import { TrackPrizes } from './track-prizes.tsx';
 import { TrackProfile } from './track-profile.tsx';
 import { TrackTasks } from './track-tasks.tsx';
@@ -23,7 +23,7 @@ const THEME_FRAMES: Readonly<Record<RewardTrack['theme'], Frame>> = {
   cyan: 'track-cyan',
 };
 
-export const TrackSection = (props: SectionProps) => {
+export const RewardTrackPanel = (props: ProgressPanelProps) => {
   loadPanelArt('reward-track');
   const { loadDescriber, progress } = props.controls;
   const text = useWindowTexts();
@@ -33,7 +33,7 @@ export const TrackSection = (props: SectionProps) => {
   const shown = (): RewardTrack | undefined => tracks().get(props.section ?? '') ?? tracks().values().next().value;
   const listed = () => [shown()].filter((track) => track !== undefined);
   return (
-    <SectionWindow
+    <ProgressWindow
       title={text('reward_track.title')}
       rules={TRACK_RULES}
       frame={THEME_FRAMES[shown()?.theme ?? 'blue']}
@@ -57,6 +57,6 @@ export const TrackSection = (props: SectionProps) => {
           </div>
         )}
       </For>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };

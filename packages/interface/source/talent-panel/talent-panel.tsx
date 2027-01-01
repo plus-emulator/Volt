@@ -4,15 +4,15 @@ import { followSource } from '../follow-source.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
-import styles from './talent-section.module.css';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
+import styles from './talent-panel.module.css';
 import { TalentTrack } from './talent-track.tsx';
 
 const TRACK_LETTERS: Readonly<Record<TalentTrackName, string>> = { citizenship: 'C', helper: 'H' };
 const DESKTOP_BESIDE = 200;
 
-export const TalentSection = (props: SectionProps) => {
+export const TalentPanel = (props: ProgressPanelProps) => {
   const { commands, progress } = props.controls;
   const text = useWindowTexts();
   const tracks = followSource(progress, ({ talentTracks }) => talentTracks);
@@ -23,7 +23,7 @@ export const TalentSection = (props: SectionProps) => {
   const sentTracks = createMemo(() => TALENT_TRACK_NAMES.filter((name) => (tracks().get(name)?.length ?? 0) > 0));
   onSettled(commands.requestTalentTracks);
   return (
-    <SectionWindow
+    <ProgressWindow
       title={text(`talent.track.${trackName()}.frame.title`)}
       frame="modal"
       isModal
@@ -56,6 +56,6 @@ export const TalentSection = (props: SectionProps) => {
           />
         </div>
       </Show>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };

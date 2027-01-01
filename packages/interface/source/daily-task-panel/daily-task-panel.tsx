@@ -10,9 +10,9 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubNote } from '../club-note/club-note.tsx';
 import { DailyTaskList } from './daily-task-list.tsx';
-import styles from './daily-task-section.module.css';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
+import styles from './daily-task-panel.module.css';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
 import { UnclaimedTasks } from './unclaimed-tasks.tsx';
 
 const NARROW_RULES: WindowRules = { size: [428, 'auto'], place: [43, 37], margins: [38, 13, 5] };
@@ -23,7 +23,7 @@ const FEWEST_UNITS = 3;
 const putBonusLast = (tasks: readonly DailyTask[]): readonly DailyTask[] =>
   tasks.toSorted((left, right) => Number(left.isBonus) - Number(right.isBonus));
 
-export const DailyTaskSection = (props: SectionProps) => {
+export const DailyTaskPanel = (props: ProgressPanelProps) => {
   const { commands, player, progress } = props.controls;
   const tasks = followSource(progress, ({ dailyTasks }) => dailyTasks);
   const text = useWindowTexts();
@@ -44,7 +44,7 @@ export const DailyTaskSection = (props: SectionProps) => {
     if (mustRefresh) commands.requestDailyTasks();
   });
   return (
-    <SectionWindow
+    <ProgressWindow
       title={describeTitle()}
       rules={current().length > MOST_VISIBLE_TASKS ? WIDE_RULES : NARROW_RULES}
       onClose={props.onClose}
@@ -63,6 +63,6 @@ export const DailyTaskSection = (props: SectionProps) => {
       <LoadedPanel when={isShowingUnclaimed()}>
         <UnclaimedTasks tasks={unclaimed()} controls={props.controls} onClose={() => setIsShowingUnclaimed(false)} />
       </LoadedPanel>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };

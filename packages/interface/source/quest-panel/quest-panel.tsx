@@ -5,20 +5,20 @@ import { QuestEntry } from '../quest-entry/quest-entry.tsx';
 import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubNote } from '../club-note/club-note.tsx';
-import styles from './quest-section.module.css';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
+import styles from './quest-panel.module.css';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
 
 const QUEST_RULES: WindowRules = { size: [512, 448], place: 'center', margins: [43, 8, 6] };
 
-export const QuestSection = (props: SectionProps) => {
+export const QuestPanel = (props: ProgressPanelProps) => {
   const { commands, loadQuestDescriber, player, progress } = props.controls;
   const categories = followSource(progress, (source) => source.questCategories);
   const describer = createMemo(() => loadQuestDescriber());
   const text = useWindowTexts();
   onSettled(commands.requestQuests);
   return (
-    <SectionWindow title={text('quests.list.caption')} rules={QUEST_RULES} onClose={props.onClose}>
+    <ProgressWindow title={text('quests.list.caption')} rules={QUEST_RULES} onClose={props.onClose}>
       <div class={[styles['entries'], scrollStyles['steady']]}>
         <Show when={categories()} fallback={<p>Loading the quests…</p>}>
           {(listed) => (
@@ -38,6 +38,6 @@ export const QuestSection = (props: SectionProps) => {
       <div class={styles['note']}>
         <ClubNote player={player} links={props.links} />
       </div>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };

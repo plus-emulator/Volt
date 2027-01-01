@@ -2,7 +2,7 @@ import type { BadgeRanking } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { BadgeRankRow } from './badge-rank-row.tsx';
-import styles from './badge-ranking-section.module.css';
+import styles from './badge-ranking-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface BadgeRankingPageProps {

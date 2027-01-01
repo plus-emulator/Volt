@@ -1,4 +1,4 @@
-import { CategoryPicture, type MissingPictures } from '../achievement-category/category-picture.tsx';
+import { CategoryPicture, type MissingPictures } from './category-picture.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './category-achievements.module.css';

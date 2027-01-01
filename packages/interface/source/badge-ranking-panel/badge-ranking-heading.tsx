@@ -1,6 +1,6 @@
 import type { RankingScope } from '@volt/world';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
-import styles from './badge-ranking-section.module.css';
+import styles from './badge-ranking-panel.module.css';
 
 interface BadgeRankingHeadingProps {
   readonly title: string;

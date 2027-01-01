@@ -1,6 +1,6 @@
 import { type Achievement, findReachedBadge, type NewThingId } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import type { MissingPictures } from '../achievement-category/category-picture.tsx';
+import type { MissingPictures } from './category-picture.tsx';
 import { createTimedHold } from '../create-timed-hold.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { AchievementDetails } from './achievement-details.tsx';

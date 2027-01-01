@@ -6,12 +6,12 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { CategoryAchievements } from './category-achievements.tsx';
 import { CategoryGrid } from './category-grid.tsx';
 import { type CategoryGroup, groupByCategory } from './group-by-category.ts';
-import type { SectionProps } from './section-props.ts';
-import { SectionWindow } from './section-window.tsx';
+import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
+import { ProgressWindow } from '../progress-window/progress-window.tsx';
 
 const ACHIEVEMENT_RULES: WindowRules = { size: [389, 'auto'], place: ['center', 20], margins: [33, 0, 3] };
 
-export const AchievementSection = (props: SectionProps) => {
+export const AchievementPanel = (props: ProgressPanelProps) => {
   const { commands, loadDescriber, newThings, progress } = props.controls;
   const achievements = followSource(progress, (source) => source.achievements);
   const score = followSource(progress, (source) => source.achievementScore);
@@ -28,7 +28,7 @@ export const AchievementSection = (props: SectionProps) => {
   };
   onSettled(commands.requestAchievements);
   return (
-    <SectionWindow title={text('inventory.achievements')} rules={ACHIEVEMENT_RULES} onClose={props.onClose}>
+    <ProgressWindow title={text('inventory.achievements')} rules={ACHIEVEMENT_RULES} onClose={props.onClose}>
       <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
         <Show
           when={chosen()}
@@ -56,6 +56,6 @@ export const AchievementSection = (props: SectionProps) => {
           )}
         </Show>
       </Show>
-    </SectionWindow>
+    </ProgressWindow>
   );
 };
