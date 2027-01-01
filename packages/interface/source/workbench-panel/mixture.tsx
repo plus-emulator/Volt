@@ -50,6 +50,7 @@ export const Mixture = (props: MixtureProps) => {
   };
   return (
     <>
+      <Show when={props.workshop.failedTitle()}>{(title) => <strong>{title()}</strong>}</Show>
       <MaterialCells
         label={readText('crafting.title.mixer')}
         materials={props.workshop.mixture().map(({ material }) => material)}

@@ -12,6 +12,7 @@ export interface ShownMaterial extends Material {
 export interface Workshop {
   readonly findMaterial: Accessor<MaterialFinder>;
   readonly recipeCode: Accessor<string>;
+  readonly failedTitle: Accessor<string>;
   readonly isMixing: Accessor<boolean>;
   readonly recipes: Accessor<readonly ShownMaterial[]>;
   readonly stock: Accessor<readonly ShownMaterial[]>;
@@ -44,6 +45,21 @@ const createMixture = (materials: Accessor<readonly Material[]>, workbench: Acce
   return { hasLostIngredient, mixture, setChosenIds, stock };
 };
 
+const createRecipeChoice = (workbench: Accessor<WorkbenchContent>, findMaterial: Accessor<MaterialFinder>) => {
+  const [chosenCode, setChosenCode] = createSignal<string>();
+  const hasFailed = () => workbench().outcome?.madeClassName === '';
+  const failedTitle = (): string => {
+    const failed = workbench().craftables?.find((craftable) => craftable.recipeCode === chosenCode());
+    return failed && hasFailed() ? findMaterial()(failed.className).title : '';
+  };
+  return {
+    chooseRecipe: setChosenCode,
+    failedTitle,
+    recipeCode: () => (hasFailed() ? '' : (chosenCode() ?? '')),
+    isMixing: () => hasFailed() || chosenCode() === '',
+  };
+};
+
 export const createWorkshop = (
   controls: RoomControls,
   workbench: Accessor<WorkbenchContent>,
@@ -51,17 +67,12 @@ export const createWorkshop = (
 ): Workshop => {
   const { workbench: commands } = controls.contents;
   const findMaterial = followStock(controls);
-  const [pressedCode, setRecipeCode] = createSignal('');
-  const [hasMixed, setIsMixing] = createSignal(false);
-  const hasFailed = () => workbench().outcome?.madeClassName === '';
-  const recipeCode = () => (hasFailed() ? '' : pressedCode());
-  const isMixing = () => hasFailed() || hasMixed();
+  const { chooseRecipe, failedTitle, isMixing, recipeCode } = createRecipeChoice(workbench, findMaterial);
   const materials = createMemo(() => workbench().ingredients.map(findMaterial()));
   const { hasLostIngredient, mixture, setChosenIds, stock } = createMixture(materials, workbench);
   const mix = (furnitureIds: readonly number[]): void => {
     if (!canChange()) return;
-    setRecipeCode('');
-    setIsMixing(true);
+    chooseRecipe('');
     setChosenIds(furnitureIds);
     commands.mix(workbench(), furnitureIds);
   };
@@ -69,6 +80,7 @@ export const createWorkshop = (
   return {
     findMaterial,
     recipeCode,
+    failedTitle,
     isMixing,
     recipes: () =>
       (workbench().craftables ?? []).map((craftable) => ({
@@ -81,8 +93,7 @@ export const createWorkshop = (
     openRecipe: (position) => {
       const code = workbench().craftables?.[position]?.recipeCode;
       if (!code || !canChange()) return;
-      setRecipeCode(code);
-      setIsMixing(false);
+      chooseRecipe(code);
       setChosenIds([]);
       commands.openRecipe(workbench(), code);
     },
