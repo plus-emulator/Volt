@@ -13,13 +13,8 @@
     display: grid;
     flex: 0 1 15rem;
     min-block-size: 6rem;
-    background: var(--color-hotel-backdrop);
-    color: var(--color-text-on-backdrop);
+    place-items: center;
     overflow: hidden;
-
-    & > [data-bubble-preview] {
-      place-self: center;
-    }
   }
 
   .name {

@@ -5,11 +5,11 @@ import { type Confirmation, createConfirmation } from '../create-confirmation.ts
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { createSpin, type Spin } from './create-spin.ts';
 
 const DUCKETS = 0;
-const SPIN_MILLISECONDS = 3_400;
 
-export interface Recycling {
+export interface Recycling extends Pick<Spin, 'swings' | 'abort'> {
   readonly confirmation: Confirmation;
   readonly shortage: Shortage;
   readonly price: Price;
@@ -18,29 +18,7 @@ export interface Recycling {
   readonly putBack: (furnitureId: number) => void;
   readonly isSpinning: Accessor<boolean>;
   readonly spin: () => void;
-  readonly abort: () => void;
 }
-
-const createSpin = (finish: () => void) => {
-  const [isSpinning, setIsSpinning] = createSignal(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const abort = (): void => {
-    clearTimeout(timer);
-    setIsSpinning(false);
-  };
-  onCleanup(() => clearTimeout(timer));
-  return {
-    isSpinning,
-    abort,
-    start: () => {
-      setIsSpinning(true);
-      timer = setTimeout(() => {
-        setIsSpinning(false);
-        finish();
-      }, SPIN_MILLISECONDS);
-    },
-  };
-};
 
 export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
   const { commands, recycler, settings } = recycling;
@@ -50,7 +28,8 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
   const [chosen, setChosen] = createSignal<readonly OwnedFurniture[]>([]);
   const price = { credits: 0, points: settings.ducketPrice, pointsType: DUCKETS };
   const spin = createSpin(() => confirmation.send(() => commands.recycle(chosen().map(({ id }) => id))));
-  const canChange = () => confirmation.stage() === 'choosing' && !spin.isSpinning();
+  const isSpinning = () => spin.swings() !== undefined;
+  const canChange = () => confirmation.stage() === 'choosing' && !isSpinning();
   onCleanup(
     recycler.subscribe((change) => {
       if (change.kind !== 'finished') return;
@@ -72,7 +51,8 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
       if (!canChange()) return;
       setChosen((furniture) => furniture.filter(({ id }) => id !== furnitureId));
     },
-    isSpinning: spin.isSpinning,
+    swings: spin.swings,
+    isSpinning,
     spin: () => {
       if (!canChange()) return;
       if (canPay(price)) spin.start();

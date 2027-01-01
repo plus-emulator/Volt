@@ -4,9 +4,9 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { ProductStage } from '../product-stage/product-stage.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './recycler-prizes-page.module.css';
@@ -36,21 +36,14 @@ interface PrizeListProps {
 const PrizePreview = (
   props: Pick<PrizeListProps, 'describe'> & RecyclerPrizesPageProps & { readonly prize: RecyclerPrize },
 ) => {
-  const product = () => {
+  const furniture = () => {
     const { kind, typeId } = props.prize;
-    return kind === 'chatStyle' ? undefined : { kind, typeId, variant: '' };
+    return kind === 'chatStyle' ? undefined : { kind, typeId, state: '' };
   };
   return (
     <section class={styles['preview']}>
-      <Show when={product()} fallback={<BubblePreview bubbleStyle={props.prize.typeId} />}>
-        {(staged) => (
-          <ProductStage
-            product={staged()}
-            groupLook={undefined}
-            canTurn={false}
-            openPreview={props.controls.openPreview}
-          />
-        )}
+      <Show when={furniture()} fallback={<BubblePreview bubbleStyle={props.prize.typeId} />}>
+        {(shown) => <FurnitureFront furniture={shown()} loadPainter={props.controls.loadFurniturePainter} />}
       </Show>
       <strong class={styles['name']}>{props.describe(props.prize).title}</strong>
     </section>

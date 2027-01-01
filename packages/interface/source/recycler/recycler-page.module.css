@@ -35,17 +35,41 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .recycler:has([data-is-spinning]) .machine {
-      animation: shake 0.1s steps(2) infinite;
+      animation: shake 0.4s step-end infinite;
     }
   }
 
   @keyframes shake {
-    from {
-      translate: -0.1875rem 0;
+    0% {
+      translate: -0.125rem 0.0625rem;
     }
 
-    to {
-      translate: 0.1875rem 0;
+    12.5% {
+      translate: 0.125rem -0.1875rem;
+    }
+
+    25% {
+      translate: 0 0.125rem;
+    }
+
+    37.5% {
+      translate: -0.1875rem -0.0625rem;
+    }
+
+    50% {
+      translate: 0.0625rem 0;
+    }
+
+    62.5% {
+      translate: -0.0625rem -0.125rem;
+    }
+
+    75% {
+      translate: 0.125rem 0.0625rem;
+    }
+
+    87.5% {
+      translate: -0.1875rem 0.125rem;
     }
   }
 

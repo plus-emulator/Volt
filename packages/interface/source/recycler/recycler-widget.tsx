@@ -6,6 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClosedNotice } from './closed-notice.tsx';
 import type { Recycling } from './create-recycling.ts';
+import { SwingingPointer } from './swinging-pointer.tsx';
 import styles from './recycler-widget.module.css';
 
 interface RecyclerWidgetProps {
@@ -84,7 +85,7 @@ const Indicator = (props: { readonly recycling: Recycling }) => {
       <Container name="indicator" />
       <span class={styles['indicator']}>
         <ArtIcon name="recycler-indicator" title="" />
-        <ArtIcon name="recycler-pointer-arrow" title="" />
+        <SwingingPointer swings={props.recycling.swings()} />
         <ArtIcon name="recycler-pointer-base" title="" />
       </span>
       <Show when={props.recycling.isSpinning()}>
