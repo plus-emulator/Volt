@@ -8,6 +8,19 @@ export interface Openings {
   readonly toggle: (name: PanelName, section?: string) => void;
 }
 
+const TAKEN_PLACES: Partial<Record<PanelName, PanelName>> = { catalogue: 'warehouse', warehouse: 'catalogue' };
+
+const addOpening = (
+  openings: ReadonlyMap<PanelName, PanelOpening>,
+  name: PanelName,
+  section: string | undefined,
+): ReadonlyMap<PanelName, PanelOpening> => {
+  const shown = new Map(openings).set(name, { section });
+  const closed = TAKEN_PLACES[name];
+  if (closed) shown.delete(closed);
+  return shown;
+};
+
 const followEach = (openings: Accessor<ReadonlyMap<PanelName, PanelOpening>>): OpenPanelMap => {
   const owner = getOwner();
   const followed = new Map<PanelName, Accessor<PanelOpening | undefined>>();
@@ -40,12 +53,13 @@ export const createOpenings = (props: { readonly visit: RoomVisit }): Openings =
   return {
     openPanels: followEach(openings),
     open: (name, section) => {
-      setOpenings((shown) => new Map(shown).set(name, { section }));
+      setOpenings((shown) => addOpening(shown, name, section));
     },
     toggle: (name, section) => {
       setOpenings((previous) => {
+        if (!previous.has(name) || section) return addOpening(previous, name, section);
         const shown = new Map(previous);
-        if (!shown.delete(name) || section) shown.set(name, { section });
+        shown.delete(name);
         return shown;
       });
     },
