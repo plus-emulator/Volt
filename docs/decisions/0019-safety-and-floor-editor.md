@@ -21,6 +21,7 @@ The floor editor draws the map and the preview of the official client from its o
 It differs from the official client in these points:
 
 - PlusEMU lets every owner save a plan, so Save does not ask for Builders Club time.
+- PlusEMU drops a save without a word when a player without club sends another thickness than normal. The editor shows and sends normal thickness for such a player, so the rest of the plan is saved.
 - PlusEMU accepts heights up to 32, so raising stops there and not at 29.
 - PlusEMU refuses to move tiles under furniture, so they keep their height. The map shows them dull.
 - Empty rows and columns at the far edges are not sent.

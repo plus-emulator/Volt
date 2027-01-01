@@ -26,7 +26,7 @@ export const FloorBoards = (props: FloorBoardsProps) => {
       </div>
       <div class={styles['board']}>
         <PlanFields draft={props.floor.draft()} isClubMember={isClubMember()} onChange={props.floor.change} />
-        <FloorStage draft={props.floor.draft()} sheet={sheet()} />
+        <FloorStage draft={props.floor.draft()} sheet={sheet()} revertCount={props.floor.revertCount()} />
       </div>
     </div>
   );

@@ -1,12 +1,12 @@
 import { createEffect, createMemo, type Element as SolidElement, untrack } from 'solid-js';
 import { scrollToMiddle } from '../scroll-to-middle.ts';
-import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import type { Layer } from '../variable-pictures/layers.ts';
 import { createBrushStroke } from './create-brush-stroke.ts';
 import type { FloorDraft } from './create-floor-draft.ts';
 import styles from './floor-map.module.css';
 import { locateTile, MAP_MARGIN, type Zoom } from './map-geometry.ts';
 import { MapPainter, type ShownFloor } from './map-painter.ts';
+import { ScrollField } from './scroll-field.tsx';
 
 interface FloorMapProps {
   readonly floor: FloorDraft;
@@ -23,8 +23,11 @@ export const FloorMap = (props: FloorMapProps) => {
   const painter = createMemo(() => props.sheet && new MapPainter(canvas, props.sheet));
   const stroke = createBrushStroke(
     untrack(() => props.floor),
-    ({ offsetX, offsetY }) =>
-      locateTile({ left: offsetX, top: offsetY - MAP_MARGIN }, props.shown.plan.length, props.zoom),
+    {
+      findTile: ({ offsetX, offsetY }) =>
+        locateTile({ left: offsetX, top: offsetY - MAP_MARGIN }, props.shown.plan.length, props.zoom),
+      pan: (left, top) => field?.scrollBy(left, top),
+    },
   );
   createEffect(
     () => ({ mapPainter: painter(), shown: props.shown }),
@@ -35,23 +38,22 @@ export const FloorMap = (props: FloorMapProps) => {
     },
   );
   return (
-    <div
-      ref={(element) => {
+    <ScrollField
+      canTurnSideways
+      onReady={(element) => {
         field = element;
       }}
-      class={[scrollStyles['steady'], styles['field']]}
     >
       <div
         class={styles['ground']}
         style={{ '--map-margin': `${MAP_MARGIN}px` }}
         onPointerDown={stroke.start}
         onPointerMove={stroke.extend}
-        onPointerUp={stroke.finish}
         onPointerCancel={stroke.cancel}
       >
         {canvas}
         {props.children}
       </div>
-    </div>
+    </ScrollField>
   );
 };

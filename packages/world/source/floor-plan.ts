@@ -86,10 +86,16 @@ export class FloorPlan {
     return new FloorPlan({ width: this.width, length: this.length, heights: this.#heights }, fixedWallHeight);
   }
 
+  resize({ length, width }: Pick<FloorPlan, 'length' | 'width'>): FloorPlan {
+    if (length === this.length && width === this.width) return this;
+    return new FloorPlan({ width, length, heights: this.copyHeights(width, length) }, this.#fixedWallHeight);
+  }
+
   copyHeights(width: number, length: number): Int8Array {
     const heights = new Int8Array(width * length).fill(VOID_HEIGHT);
-    for (let y = 0; y < this.length; y += 1) {
-      heights.set(this.#heights.subarray(y * this.width, (y + 1) * this.width), y * width);
+    for (let y = 0; y < Math.min(this.length, length); y += 1) {
+      const rowStart = y * this.width;
+      heights.set(this.#heights.subarray(rowStart, rowStart + Math.min(this.width, width)), y * width);
     }
     return heights;
   }

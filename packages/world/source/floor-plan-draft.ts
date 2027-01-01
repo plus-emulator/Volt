@@ -51,12 +51,14 @@ export const changeTiles = (plan: FloorPlan, tiles: readonly Tile[], changeHeigh
     for (let y = 0; y < length; y += 1) if (isOther(0, y)) return false;
     return true;
   };
+  let changedSize: FloorSize = plan;
   for (const tile of tiles) {
     const position = tile.y * width + tile.x;
     const height = heights[position];
     if ((tile.x > 0 && tile.y > 0) || isAloneAtEdge(tile)) {
       heights[position] = changeHeight(height === VOID_HEIGHT ? undefined : height) ?? VOID_HEIGHT;
+      changedSize = growToHold(changedSize, [tile]);
     }
   }
-  return new FloorPlan({ width, length, heights }, plan.fixedWallHeight);
+  return new FloorPlan({ width, length, heights }, plan.fixedWallHeight).resize(changedSize);
 };
