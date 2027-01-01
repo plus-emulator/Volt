@@ -41,12 +41,11 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
       if (point) shiftFrame(element, size, { point, edge: props.place(point, size) });
     };
     const fitter = new ResizeObserver(() => {
-      const area = element.offsetParent;
-      if (area && size.areaWidth === 0) fitter.observe(area);
       size = measureFrame(element, props.isClearOfCards === true);
       move(shownPoint);
     });
     fitter.observe(element);
+    if (element.parentElement) fitter.observe(element.parentElement);
     if (props.isClearOfCards) {
       for (const card of document.querySelectorAll('[data-keep-clear]')) fitter.observe(card);
     }
