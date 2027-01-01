@@ -23,16 +23,16 @@ export const VoteOffer = (props: VoteOfferProps) => {
   const timeLeft = followTimeLeft(() => props.state.nextVoteAt);
   const canVote = () => props.state.canVote || props.isPreview;
   const canCollect = () => !canVote() && props.state.collect;
+  const describeNextVote = () => {
+    const time = timeLeft();
+    return time === undefined ? '' : text('voted.next', { time });
+  };
   const bonus = () => listBonus(props.state, props.state.nextDay);
   const vote = () => void (props.state.openIn === 'Tab' ? props.flow.voteInTab() : props.flow.voteInPanel());
 
   return (
     <div class={styles['offer']}>
-      <Switch
-        fallback={
-          <MessageCard title={text('voted.title')} text={text('voted.next', { time: timeLeft() ?? '0 min' })} />
-        }
-      >
+      <Switch fallback={<MessageCard title={text('voted.title')} text={describeNextVote()} />}>
         <Match when={canVote()}>
           <section class={styles['rewards']}>
             <div>

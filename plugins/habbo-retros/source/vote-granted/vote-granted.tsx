@@ -24,7 +24,7 @@ export const VoteGranted = (props: VoteGrantedProps) => {
       </Show>
       <Show when={!props.answer.test} fallback={text('test.text')}>
         <span>{text('granted.streak', { day: props.answer.streak })}</span>
-        <span>{text('voted.next', { time: timeLeft() ?? '0 min' })}</span>
+        <Show when={timeLeft()}>{(time) => <span>{text('voted.next', { time: time() })}</span>}</Show>
       </Show>
       <PushButton onPress={props.onClose}>{text('granted.done')}</PushButton>
     </section>

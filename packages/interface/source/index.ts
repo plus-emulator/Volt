@@ -53,6 +53,7 @@ export {
   type Question,
   type TargetButton,
 } from './contributions.ts';
+export { createCountdown } from './create-countdown.ts';
 export { fillText } from './fill-text.ts';
 export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';
@@ -90,4 +91,5 @@ export type { ListedFurniture, WiredChestControls } from './wired-chest-controls
 export type { WiredControls } from './wired-controls.ts';
 export type { WiredMenuControls } from './wired-menu-controls.ts';
 export type { LabelControls, WiredRoomControls } from './wired-room-controls.ts';
+export { useWindowTexts } from './window-texts.tsx';
 export type { RankingDraft } from './ranking-draft.ts';
