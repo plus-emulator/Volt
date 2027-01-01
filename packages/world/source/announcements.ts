@@ -94,11 +94,8 @@ export type Announcement =
 
 const MOST_WAITING = 30;
 
-const hasSameContent = (first: Announcement, second: Announcement): boolean => {
-  const content = new Map<string, unknown>(Object.entries(second));
-  const parts = Object.entries(first);
-  return parts.length === content.size && parts.every(([name, value]) => content.get(name) === value);
-};
+const hasSameContent = (first: Announcement, second: Announcement): boolean =>
+  JSON.stringify(first) === JSON.stringify(second);
 
 const dropOldest = (waiting: readonly Announcement[]): readonly Announcement[] => {
   const [, nextAlert] = waiting.filter(isBlockingAlert);
