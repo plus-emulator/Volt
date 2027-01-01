@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
@@ -62,7 +63,7 @@ const MembershipCard = (props: MembershipCardProps) => {
           isExtension={props.isMember}
           purchase={purchase}
           locateImage={props.controls.locateImage}
-          onHelp={props.controls.club.openHelp}
+          onHelp={createHelpOpener(props.controls, 'habboclub')}
           onConfirm={onConfirm}
         />
       )}

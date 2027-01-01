@@ -1,3 +1,4 @@
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,8 +11,7 @@ interface RoomLimitCardProps {
 }
 
 export const RoomLimitCard = (props: RoomLimitCardProps) => {
-  const { player } = props.controls;
-  const { openClub } = props.controls.navigator;
+  const { links, player } = props.controls;
   const readText = useWindowTexts();
   const isClubMember = followSource(player, (source) => source.isClubMember);
   return (
@@ -19,7 +19,7 @@ export const RoomLimitCard = (props: RoomLimitCardProps) => {
       title={readText('navigator.createroom.error')}
       text={readText('navigator.createroom.limitreached', { limit: props.mostRooms })}
       clubLine={isClubMember() ? undefined : readText('navigator.createroom.vippromo')}
-      onOpenClub={openClub}
+      onOpenClub={() => links.follow(CLUB_CENTER_LINK)}
       onClose={props.onClose}
     />
   );

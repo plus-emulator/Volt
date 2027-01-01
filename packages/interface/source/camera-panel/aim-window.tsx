@@ -1,7 +1,8 @@
 import type { CameraPhoto } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CameraControls } from '../camera-controls.ts';
+import { createHelpOpener } from '../help-page-opener.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -13,7 +14,7 @@ import { createShotChoice } from './create-shot-choice.ts';
 import { ShotRoll } from './shot-roll.tsx';
 
 interface AimWindowProps {
-  readonly controls: CameraControls;
+  readonly controls: HotelControls;
   readonly onEdit: (shot: CameraPhoto) => void;
   readonly onClose: () => void;
 }
@@ -22,7 +23,7 @@ const AIM_RULES: WindowRules = { place: 'center' };
 
 export const AimWindow = (props: AimWindowProps) => {
   const readText = useWindowTexts();
-  const { camera, commands, openHelp, viewfinder } = props.controls;
+  const { camera, commands, viewfinder } = props.controls.camera;
   let frame: HTMLElement | undefined;
   const isBusy = followSource(camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
   const choice = createShotChoice(camera, commands.discardShot);
@@ -44,7 +45,7 @@ export const AimWindow = (props: AimWindowProps) => {
       frame="gray"
       isSeeThrough
       rules={AIM_RULES}
-      onHelp={openHelp}
+      onHelp={createHelpOpener(props.controls, 'camera')}
       onClose={props.onClose}
     >
       <div class={styles['aim']} style={{ '--pixel-size': viewfinder.pixelSize() }}>
@@ -53,7 +54,7 @@ export const AimWindow = (props: AimWindowProps) => {
         </Show>
         <div class={styles['body']} data-aiming={choice.viewed() ? undefined : ''}>
           <AimView
-            controls={props.controls}
+            controls={props.controls.camera}
             shot={choice.viewed()}
             flashCount={flashCount()}
             onFrame={holdFrame}

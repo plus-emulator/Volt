@@ -54,7 +54,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
     <>
       <Show when={!isPlaying()}>
         <HotelStage controls={props.controls} canBuild={canBuild()} visit={visit()} />
-        <OpenEntryPanel navigation={props.controls.navigator} visit={visit()} />
+        <OpenEntryPanel controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />

@@ -14,7 +14,7 @@ interface ForumListProps extends ForumsPanelProps {
 
 export const ForumList = (props: ForumListProps) => {
   const readText = useWindowTexts();
-  const { commands, forumWindow } = props.groups.forums;
+  const { commands, forumWindow } = props.controls.groups.forums;
   const markRead = (): void => {
     commands.markListRead();
     forumWindow.close();
@@ -23,7 +23,7 @@ export const ForumList = (props: ForumListProps) => {
     <ForumView
       heading={readText(`groupforum.view.forums_list.${FORUM_LIST_NUMBERS[props.list]}`)}
       leaveTitle={readText('groupforum.view.mark_read')}
-      status={<LinkedText markup={readText('groupforum.view.forums_list.status')} links={props.links} />}
+      status={<LinkedText markup={readText('groupforum.view.forums_list.status')} links={props.controls.links} />}
       pageNumber={props.page?.pageNumber ?? 0}
       pageCount={props.page?.pageCount ?? 0}
       onLeave={markRead}
@@ -35,7 +35,7 @@ export const ForumList = (props: ForumListProps) => {
             <ForumRow
               forum={forum()}
               onOpen={() => forumWindow.open(forum().groupId)}
-              onOpenProfile={props.onOpenProfile}
+              onOpenProfile={props.controls.profile.open}
             />
           )}
         </For>

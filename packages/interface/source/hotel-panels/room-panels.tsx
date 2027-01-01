@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import { chooseVisitedRoom, type RoomVisit } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -62,6 +63,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
         controls={props.controls.ownership}
         player={props.controls.player}
         room={props.controls.room}
+        onHelp={createHelpOpener(props.controls, 'builders-club/info')}
         onClose={() => props.onToggle('floor')}
       />
     </OpenPanel>

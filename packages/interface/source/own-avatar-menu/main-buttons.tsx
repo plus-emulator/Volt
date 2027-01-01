@@ -22,7 +22,7 @@ interface OwnMainButtonsProps {
 }
 
 export const OwnMainButtons = (props: OwnMainButtonsProps) => {
-  const { avatar, links, player, profile, room } = props.people;
+  const { avatar, links, openPanel, player, room } = props.people;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   const isClubMember = followSource(player, (source) => source.isClubMember);
@@ -38,7 +38,7 @@ export const OwnMainButtons = (props: OwnMainButtonsProps) => {
       <Show when={isClubMember() && canBuild()}>
         <RearrangeButton building={props.people.building} selection={props.people.selection} />
       </Show>
-      <MenuCommand onPress={profile.changeFigure}>
+      <MenuCommand onPress={() => openPanel('figure')}>
         <u>{readText('widget.memenu.myclothes')}</u>
       </MenuCommand>
       <SubmenuButton onPress={() => props.onOpenSubmenu('expressions')}>

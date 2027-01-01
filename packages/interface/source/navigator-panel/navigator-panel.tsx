@@ -35,7 +35,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
         <Panel
           title={readText(running.isBusy() ? 'navigator.title.is.busy' : 'navigator.title')}
           rules={rules()}
-          onHelp={createHelpOpener(props.controls.navigator, 'navigator')}
+          onHelp={createHelpOpener(props.controls, 'navigator')}
           onClose={props.onClose}
         >
           <RoomSearch controls={props.controls} running={running} onCreate={props.onCreate} onClose={props.onClose} />

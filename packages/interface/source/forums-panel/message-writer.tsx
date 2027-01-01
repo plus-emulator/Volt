@@ -19,7 +19,7 @@ interface MessageWriterProps extends OpenForumProps {
 
 export const MessageWriter = (props: MessageWriterProps) => {
   const readText = useWindowTexts();
-  const { commands, forums } = props.groups.forums;
+  const { commands, forums } = props.controls.groups.forums;
   const writing = createWriting({
     forums,
     thread: () => props.thread,
@@ -43,7 +43,7 @@ export const MessageWriter = (props: MessageWriterProps) => {
         text={props.text}
         isTitleFixed={props.thread !== undefined || writing.isSending()}
         isTextFixed={writing.isSending()}
-        help={<LinkedText markup={readText('groupforum.compose.formatting_help')} links={props.links} />}
+        help={<LinkedText markup={readText('groupforum.compose.formatting_help')} links={props.controls.links} />}
         onTitleChange={writing.setTitle}
         onTextChange={props.onTextChange}
       />

@@ -82,7 +82,7 @@ export const AccessPage = (props: AccessPageProps) => {
       <h3>{text('navigator.roomsettings.roomaccess.caption')}</h3>
       <p>{text('navigator.roomsettings.roomaccess.info')}</p>
       <Show when={props.draft.isLocked && !isStaff()} fallback={<AccessChoice {...props} />}>
-        <LockedNotice navigation={props.controls.navigator} />
+        <LockedNotice controls={props.controls} />
       </Show>
       <Show when={props.hasGroup}>
         <p>{text('navigator.roomsettings.roomaccess.guild.disclaimer')}</p>

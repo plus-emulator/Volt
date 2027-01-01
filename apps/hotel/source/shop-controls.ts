@@ -37,7 +37,6 @@ export const createShopControls = (
     club: {
       club: world.club,
       warehouse: world.warehouse,
-      openHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/habboclub') : undefined,
       commands: session.club,
     },
     dragonAdoption: createDragonControls(sources),

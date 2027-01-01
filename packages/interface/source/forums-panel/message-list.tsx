@@ -18,7 +18,7 @@ interface MessageListProps extends OpenThreadProps {
 
 export const MessageList = (props: MessageListProps) => {
   const readText = useWindowTexts();
-  const { commands } = props.groups.forums;
+  const { commands } = props.controls.groups.forums;
   const followUnread = followFirstUnread(() => props.open);
   const refusals = () => props.forum.refusals;
   const isLockedOut = () => props.open.thread.isLocked && refusals().moderate !== undefined;

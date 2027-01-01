@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import type { Forum } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
@@ -22,7 +23,7 @@ const FORUMS_RULES: WindowRules = {
 export const ForumsPanel = (props: ForumsPanelProps) => {
   loadPanelArt('forums', 'groups');
   const readText = useWindowTexts();
-  const { forumWindow, openForum, openHelp } = props.groups.forums;
+  const { forumWindow, openForum } = props.controls.groups.forums;
   const draft = createMessageDraft();
   const forum = followSource(openForum, (source) => (source.threadPage ? source.forum : undefined));
   const [corner, setCorner] = createSignal<Corner>({ x: 0, y: 0 });
@@ -41,7 +42,7 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
       <Panel
         title={readText('groupforum.view.window_title')}
         rules={FORUMS_RULES}
-        onHelp={openHelp}
+        onHelp={createHelpOpener(props.controls, 'forums')}
         onClose={forumWindow.close}
       >
         <div

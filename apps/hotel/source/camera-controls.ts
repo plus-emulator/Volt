@@ -21,7 +21,5 @@ export const createCameraControls = ({ session, settings, stage, world }: Contro
       const { readPhotoEffects } = await import('./photo-effects.ts');
       return readPhotoEffects(text);
     }),
-    openHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/camera') : undefined,
-    openInventory: () => stage.openPanel('inventory'),
   };
 };

@@ -13,5 +13,4 @@ export interface HabbiconControls {
   readonly habbicons: Habbicons;
   readonly commands: HabbiconCommands;
   readonly loadTitles: () => Promise<ReadonlyMap<string, string>>;
-  readonly openCollection: () => void;
 }

@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import { onSettled, Show, useContext } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
@@ -102,7 +103,7 @@ const CLUB_RULES: WindowRules = { size: [460, 597], place: 'center', margins: [3
 export const ClubCenter = (props: ClubCenterProps) => {
   loadPanelArt('club-center');
   const readText = useWindowTexts();
-  const { club, commands, openHelp } = props.controls.club;
+  const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const payday = followSource(club, (source) => source.payday);
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
@@ -120,7 +121,12 @@ export const ClubCenter = (props: ClubCenterProps) => {
     if (!props.controls.badges.badges.owned) props.controls.badges.requestOwned();
   });
   return (
-    <Panel title={readText('generic.hccenter')} rules={CLUB_RULES} onHelp={openHelp} onClose={props.onClose}>
+    <Panel
+      title={readText('generic.hccenter')}
+      rules={CLUB_RULES}
+      onHelp={createHelpOpener(props.controls, 'habboclub')}
+      onClose={props.onClose}
+    >
       <div class={styles['center']}>
         <ClubCover isMember={isMember()} figure={figure()} onBuy={() => follow(`catalog/open/${CLUB_PAGE_LINK}`)} />
         <ClubStatus membership={membership()} payday={payday()} badgeUrl={badgeUrl()} links={props.controls.links} />

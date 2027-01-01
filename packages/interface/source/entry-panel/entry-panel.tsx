@@ -1,6 +1,6 @@
 import type { RoomListing, RoomVisit } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { forgetPress } from '../panel/press-point.ts';
 import { PasswordPanel } from './password-panel.tsx';
 import { RefusalCard } from './refusal-card.tsx';
@@ -8,7 +8,7 @@ import { RingPanel } from './ring-panel.tsx';
 
 interface EntryPanelProps {
   readonly lockedRoom: RoomListing | undefined;
-  readonly navigation: NavigatorControls;
+  readonly controls: HotelControls;
   readonly visit: RoomVisit;
 }
 
@@ -18,7 +18,9 @@ const closeWith = (leave: () => void) => (): void => {
 };
 
 export const EntryPanel = (props: EntryPanelProps) => {
-  const { enterRoom, forgetRefusal, leaveDoor, leaveRoom } = props.navigation;
+  const { enterRoom, leaveRoom, navigator } = props.controls.navigator;
+  const { forgetRefusal } = props.controls.room;
+  const leaveDoor = (): void => navigator.stopAtDoor(undefined);
   const visitedName = () => props.visit.details?.name ?? '';
   return (
     <Switch>

@@ -18,7 +18,7 @@ interface HabbiconPickerProps {
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
   loadPanelArt('people');
   const { newThings } = props.controls;
-  const { commands, habbicons, loadTitles, openCollection } = props.controls.habbicons;
+  const { commands, habbicons, loadTitles } = props.controls.habbicons;
   const readText = useWindowTexts();
   const isLoaded = followSource(habbicons, (source) => source.sets !== undefined);
   const emptyText = () => readText(isLoaded() ? 'habbicons.no_habbicons' : 'habbicon_book.loading');
@@ -45,7 +45,7 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
     props.onClose();
   };
   const browse = (): void => {
-    openCollection();
+    props.controls.openPanel('habbicons');
     props.onClose();
   };
   onSettled(() => {

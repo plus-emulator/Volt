@@ -36,6 +36,4 @@ export interface CameraControls {
     readonly publish: (printId: string) => void;
   };
   readonly loadPhotoEffects: () => Promise<readonly PhotoEffect[]>;
-  readonly openHelp: (() => void) | undefined;
-  readonly openInventory: () => void;
 }

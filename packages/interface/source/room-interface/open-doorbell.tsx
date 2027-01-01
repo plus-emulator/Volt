@@ -2,13 +2,13 @@ import type { Room } from '@volt/world';
 import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { ModerationControls } from '../moderation-controls.ts';
 
 const DoorbellPanel = lazy(() => import('../doorbell-panel/doorbell-panel.tsx'), { export: 'DoorbellPanel' });
 
 interface OpenDoorbellProps {
   readonly room: Room;
-  readonly onAnswer: NavigatorControls['answerDoorbell'];
+  readonly onAnswer: ModerationControls['answerDoorbell'];
 }
 
 export const OpenDoorbell = (props: OpenDoorbellProps) => {

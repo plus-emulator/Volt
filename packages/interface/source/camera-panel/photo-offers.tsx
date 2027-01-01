@@ -1,6 +1,6 @@
 import type { CameraPrices } from '@volt/world';
 import { Show } from 'solid-js';
-import type { CameraControls } from '../camera-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -9,7 +9,7 @@ import styles from './photo-checkout.module.css';
 import { PhotoPrice } from './photo-price.tsx';
 
 interface PhotoOffersProps {
-  readonly controls: CameraControls;
+  readonly openPanel: HotelControls['openPanel'];
   readonly order: PhotoOrder;
   readonly prices: CameraPrices;
 }
@@ -24,7 +24,7 @@ const PosterOffer = (props: PhotoOffersProps) => {
         <span class={styles['bought']}>
           <strong>{readText('camera.purchase.count.info')}</strong>
           {props.order.posterCount()}
-          <LinkButton onPress={props.controls.openInventory}>{readText('camera.open.inventory')}</LinkButton>
+          <LinkButton onPress={() => props.openPanel('inventory')}>{readText('camera.open.inventory')}</LinkButton>
         </span>
       </Show>
       <div class={styles['order']}>

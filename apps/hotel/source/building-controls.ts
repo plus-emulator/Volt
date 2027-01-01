@@ -1,10 +1,4 @@
-import type {
-  BuildingControls,
-  FurnitureDescriber,
-  FurniturePainterLoader,
-  FurnitureTaker,
-  PanelName,
-} from '@volt/interface';
+import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, FurnitureTaker } from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory, Room } from '@volt/world';
@@ -26,8 +20,6 @@ interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly art: RoomArt;
   readonly scene: RoomScene;
-  readonly followLink: (link: string) => void;
-  readonly openPanel: (name: PanelName) => void;
 }
 
 const DISC_CLASS = 'song_disk';
@@ -54,7 +46,7 @@ const createFurnitureTaking = (): Pick<BuildingControls, 'furnitureTaker' | 'giv
 };
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
-  const { artSources, builder, inventory, followLink, loadDescriber, session, user } = sources;
+  const { artSources, builder, inventory, loadDescriber, session, user } = sources;
   return {
     inventory,
     isCarrying: builder.isCarrying,
@@ -95,8 +87,5 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     },
     saveBillboard: (furnitureId, billboard) =>
       session.panelCommands.furnitureSettings.changeBillboard(furnitureId, billboard),
-    openDiscShop: () => followLink('catalog/open/trax_songs'),
-    openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),
-    openWarehouse: () => sources.openPanel('warehouse'),
   };
 };

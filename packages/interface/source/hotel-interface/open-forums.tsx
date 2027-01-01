@@ -6,11 +6,6 @@ const ForumsPanel = lazy(() => import('../forums-panel/forums-panel.tsx'), { exp
 
 export const OpenForums = (props: { readonly controls: HotelControls }) => (
   <LoadedPanel when={props.controls.groups.forums.forumWindow.isOpen()}>
-    <ForumsPanel
-      groups={props.controls.groups}
-      links={props.controls.links}
-      onOpenProfile={props.controls.profile.open}
-      onReport={props.controls.safety.reportWindow.open}
-    />
+    <ForumsPanel controls={props.controls} />
   </LoadedPanel>
 );

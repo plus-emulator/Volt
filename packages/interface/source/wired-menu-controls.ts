@@ -39,5 +39,4 @@ interface WiredMenuCommands {
 export interface WiredMenuControls {
   readonly menu: WiredMenu;
   readonly commands: WiredMenuCommands;
-  readonly openHoldingsHelp: (() => void) | undefined;
 }

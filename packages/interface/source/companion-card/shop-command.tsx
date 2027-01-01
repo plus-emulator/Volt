@@ -9,7 +9,7 @@ interface ShopCommandProps {
 }
 
 export const ShopCommand = (props: ShopCommandProps) => {
-  const { building, contents } = props.controls;
+  const { building, contents, links } = props.controls;
   const finder = createMemo(() => contents.loadFurnitureFinder());
   const offerId = createMemo(() => {
     const furniture = finder()(props.className);
@@ -18,7 +18,9 @@ export const ShopCommand = (props: ShopCommandProps) => {
   return (
     <Loading>
       <Show when={offerId()}>
-        {(id) => <MenuCommand onPress={() => building.openShopOffer(id())}>{props.children}</MenuCommand>}
+        {(id) => (
+          <MenuCommand onPress={() => links.follow(`catalog/open/offerId/${id()}`)}>{props.children}</MenuCommand>
+        )}
       </Show>
     </Loading>
   );

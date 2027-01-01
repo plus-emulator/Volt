@@ -14,7 +14,7 @@ export const OwnSheetButtons = (props: OwnSheetButtonsProps) => {
   const readText = useWindowTexts();
   return (
     <>
-      <PushButton onPress={profile.changeFigure}>{readText('widget.memenu.myclothes')}</PushButton>
+      <PushButton onPress={() => props.people.openPanel('figure')}>{readText('widget.memenu.myclothes')}</PushButton>
       <PushButton onPress={() => avatar.express({ name: 'wave', signNumber: undefined })}>
         {readText('widget.memenu.wave')}
       </PushButton>

@@ -1,12 +1,8 @@
-import type { Forum, OpenThread, ReportSubject } from '@volt/world';
-import type { GroupControls } from '../group-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
+import type { Forum, OpenThread } from '@volt/world';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export interface ForumsPanelProps {
-  readonly groups: GroupControls;
-  readonly links: LinkControls;
-  readonly onOpenProfile: (accountId: number) => void;
-  readonly onReport: (subject: ReportSubject) => void;
+  readonly controls: HotelControls;
 }
 
 export interface OpenForumProps extends ForumsPanelProps {

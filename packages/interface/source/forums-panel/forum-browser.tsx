@@ -16,7 +16,7 @@ interface ForumBrowserProps extends ForumsPanelProps {
 }
 
 export const ForumBrowser = (props: ForumBrowserProps) => {
-  const { forums, forumWindow } = props.groups.forums;
+  const { forums, forumWindow } = props.controls.groups.forums;
   const page = followSource(forums, (source) => source.page);
   const list = () => page()?.list ?? 'own';
   return (
@@ -24,7 +24,7 @@ export const ForumBrowser = (props: ForumBrowserProps) => {
       <ForumHeading
         forum={props.forum}
         list={list()}
-        onOpenGroup={props.groups.windows.open}
+        onOpenGroup={props.controls.groups.windows.open}
         onChangeRules={props.onChangeRules}
       />
       <Shortcuts forums={forums} onBrowse={forumWindow.browse} />

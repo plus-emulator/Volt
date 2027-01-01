@@ -5,7 +5,7 @@ import styles from './message-row.module.css';
 import { ModerationCommands } from './moderation-commands.tsx';
 
 export const MessageCommands = (props: MessageRowProps) => {
-  const { commands } = props.groups.forums;
+  const { commands } = props.controls.groups.forums;
   return (
     <span class={styles['commands']}>
       <span class={styles['number']}>#{props.message.position + 1}</span>
@@ -15,7 +15,7 @@ export const MessageCommands = (props: MessageRowProps) => {
         threadId={props.open.thread.id}
         messageId={props.message.id}
         onModerate={() => commands.moderateMessage(props.open.thread.id, props.message)}
-        onReport={props.onReport}
+        onReport={props.controls.safety.reportWindow.open}
       />
       <Show when={!props.forum.refusals.reply}>
         <IconCommand look="quote" icon="message-quote" title="Quote" onPress={() => props.onQuote(props.message)} />

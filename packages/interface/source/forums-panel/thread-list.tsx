@@ -16,7 +16,7 @@ interface ThreadListProps extends OpenForumProps {
 
 export const ThreadList = (props: ThreadListProps) => {
   const readText = useWindowTexts();
-  const { commands, forums, forumWindow } = props.groups.forums;
+  const { commands, forums, forumWindow } = props.controls.groups.forums;
   const markRead = (): void => {
     commands.markForumRead();
     const { page } = forums;

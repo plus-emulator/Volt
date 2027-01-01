@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import { type CameraPhoto, PHOTO_SIZE, type PrintOrder } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
@@ -85,7 +86,7 @@ export const PhotoEditor = (props: PhotoEditorProps) => {
       title={readText('camera.editor.button.text')}
       frame="gray"
       rules={EDITOR_RULES}
-      onHelp={props.controls.camera.openHelp}
+      onHelp={createHelpOpener(props.controls, 'camera')}
       onClose={props.onClose}
     >
       <div class={styles['editor']}>

@@ -31,7 +31,7 @@ export const CameraPanel = (props: CameraPanelProps) => {
     if (!progress.achievements) requestAchievements();
   });
   return (
-    <Switch fallback={<AimWindow controls={props.controls.camera} onEdit={setShot} onClose={props.onClose} />}>
+    <Switch fallback={<AimWindow controls={props.controls} onEdit={setShot} onClose={props.onClose} />}>
       <Match when={isBlocked()}>
         <PlainAlert
           title={readText('camera.interface.title')}

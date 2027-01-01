@@ -1,3 +1,4 @@
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -24,7 +25,7 @@ const LONGEST_DESCRIPTION = 128;
 const RoomCreator = (props: CreatorPanelProps) => {
   const text = useWindowTexts();
   const { player } = props.controls;
-  const { locateModelImage, navigator, openClub } = props.controls.navigator;
+  const { navigator } = props.controls.navigator;
   const { change, create, hasNameError, models, room } = createRoomDraft(props.controls.navigator);
   const isClubMember = followSource(player, (source) => source.isClubMember);
 
@@ -55,9 +56,9 @@ const RoomCreator = (props: CreatorPanelProps) => {
         models={models()}
         selectedName={room().modelName}
         isClubMember={isClubMember()}
-        locateImage={locateModelImage}
+        locateImage={props.controls.locateImage}
         onSelect={(modelName) => change({ modelName })}
-        onOpenClub={openClub}
+        onOpenClub={() => props.controls.links.follow(CLUB_CENTER_LINK)}
       />
     </div>
   );

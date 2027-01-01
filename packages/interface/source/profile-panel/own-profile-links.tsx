@@ -11,13 +11,15 @@ interface OwnProfileLinksProps {
 }
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
-  const { links, player, profile } = props.people;
+  const { links, openPanel, player } = props.people;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   return (
     <div class={styles['links']}>
-      <LinkButton onPress={profile.changeFigure}>{readText('extended.profile.change.looks')}</LinkButton>
-      <LinkButton onPress={profile.changeBadges}>{readText('extended.profile.change.badges')}</LinkButton>
+      <LinkButton onPress={() => openPanel('figure')}>{readText('extended.profile.change.looks')}</LinkButton>
+      <LinkButton onPress={() => openPanel('inventory', 'badge')}>
+        {readText('extended.profile.change.badges')}
+      </LinkButton>
       <Show when={canChangeName()}>
         <LinkButton onPress={() => links.follow(CHANGE_NAME_LINK)}>
           {readText('help.tutorial.button.changename')}

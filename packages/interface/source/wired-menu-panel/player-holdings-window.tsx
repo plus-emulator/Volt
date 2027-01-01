@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import { type HoldingOwner, PLAYER_HOLDER } from '@volt/world';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -30,7 +31,7 @@ export const PlayerHoldingsWindow = (props: PlayerHoldingsWindowProps) => {
     <Panel
       title={text('wiredmenu.variable_management_detail.title')}
       rules={HOLDINGS_RULES}
-      onHelp={props.controls.wiredMenu.openHoldingsHelp}
+      onHelp={createHelpOpener(props.controls, 'wct_uservars')}
       onClose={props.onClose}
     >
       <div class={styles['window']}>

@@ -1,10 +1,11 @@
-import type { ForumMessage } from '@volt/world';
+import type { ForumMessage, ReportSubject } from '@volt/world';
 import { Show } from 'solid-js';
 import { canChangeVisibility } from './describe-moderation.ts';
 import type { OpenForumProps } from './forums-panel-props.ts';
 import { IconCommand } from './icon-command.tsx';
 
-interface ModerationCommandsProps extends Pick<OpenForumProps, 'forum' | 'onReport'> {
+interface ModerationCommandsProps extends Pick<OpenForumProps, 'forum'> {
+  readonly onReport: (subject: ReportSubject) => void;
   readonly post: Pick<ForumMessage, 'authorId' | 'authorName' | 'moderatorName' | 'visibility'>;
   readonly threadId: number;
   readonly messageId: number | undefined;

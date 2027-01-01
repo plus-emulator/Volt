@@ -34,7 +34,6 @@ interface ForumStores {
 export interface ForumControls extends ForumStores {
   readonly commands: ForumCommands;
   readonly forumWindow: ForumWindow;
-  readonly openHelp: (() => void) | undefined;
 }
 
 export const createForumWindow = (

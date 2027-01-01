@@ -1,4 +1,5 @@
 import { OWN_ROOMS } from '@volt/world';
+import type { LinkControls } from '../link-controls.ts';
 import { Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -6,6 +7,7 @@ import styles from './navigator-footer.module.css';
 
 interface NavigatorFooterProps {
   readonly controls: NavigatorControls;
+  readonly links: LinkControls;
   readonly onCreate: () => void;
   readonly onClose: () => void;
 }
@@ -15,6 +17,7 @@ interface FooterButtonProps {
   readonly onPress: () => void;
 }
 
+const EVENT_SHOP_LINK = 'catalog/open/room_ad';
 const EVENT_CATEGORIES = new Set(['roomads_view', OWN_ROOMS]);
 
 const FooterButton = (props: FooterButtonProps) => {
@@ -32,7 +35,7 @@ const FooterButton = (props: FooterButtonProps) => {
 };
 
 export const NavigatorFooter = (props: NavigatorFooterProps) => {
-  const { browsing, commands, openEventShop } = props.controls;
+  const { browsing, commands } = props.controls;
   const enterRandomly = (): void => {
     commands.enterRandomRoom();
     props.onClose();
@@ -42,7 +45,7 @@ export const NavigatorFooter = (props: NavigatorFooterProps) => {
     <div class={styles['footer']}>
       <FooterButton name="create" onPress={props.onCreate} />
       <Show when={hasEvents()} fallback={<FooterButton name="random" onPress={enterRandomly} />}>
-        <FooterButton name="promote" onPress={openEventShop} />
+        <FooterButton name="promote" onPress={() => props.links.follow(EVENT_SHOP_LINK)} />
       </Show>
     </div>
   );

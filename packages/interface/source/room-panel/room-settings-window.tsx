@@ -98,7 +98,7 @@ export const RoomSettingsWindow = (props: RoomSettingsProps) => {
   loadPanelArt('room-settings');
   const text = useWindowTexts();
   const [tab, setTab] = createSignal<Tab>('general');
-  const openHelp = createHelpOpener(props.controls.navigator, FLOOD_HELP_PAGE);
+  const openHelp = createHelpOpener(props.controls, FLOOD_HELP_PAGE);
   const { describePage, draft } = createSettingsDraft({
     controls: props.controls.ownership,
     player: props.controls.player,

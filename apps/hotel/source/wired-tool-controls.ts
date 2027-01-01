@@ -21,10 +21,6 @@ export const createWiredToolControls = (
     }),
     wiredChests: createWiredChestControls(sources),
     wiredRoom: createWiredRoomControls(world.wiredRoom, session),
-    wiredMenu: {
-      menu: world.wiredMenu,
-      commands: session.panelCommands.wiredMenu,
-      openHoldingsHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/wct_uservars') : undefined,
-    },
+    wiredMenu: { menu: world.wiredMenu, commands: session.panelCommands.wiredMenu },
   };
 };

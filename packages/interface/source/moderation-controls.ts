@@ -6,4 +6,5 @@ export interface ModerationControls {
   readonly removeRights: (accountId: number) => void;
   readonly ignore: (accountId: number) => void;
   readonly stopIgnoring: (accountId: number) => void;
+  readonly answerDoorbell: (playerName: string, isWelcome: boolean) => void;
 }

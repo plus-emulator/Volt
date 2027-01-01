@@ -17,6 +17,7 @@ interface FloorEditorProps {
   readonly controls: OwnershipControls;
   readonly player: Player;
   readonly room: Room;
+  readonly onHelp: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
@@ -42,7 +43,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
         title={text('floor.plan.editor.title')}
         frame="orange"
         rules={EDITOR_RULES}
-        onHelp={props.controls.openFloorHelp}
+        onHelp={props.onHelp}
         onClose={props.onClose}
       >
         <div

@@ -33,7 +33,7 @@ export const PhotoCheckout = (props: PhotoCheckoutProps) => {
         </div>
         <output class={styles['state']}>{order.describeState()}</output>
         <Show when={prices()}>
-          {(shown) => <PhotoOffers controls={props.controls.camera} order={order} prices={shown()} />}
+          {(shown) => <PhotoOffers openPanel={props.controls.openPanel} order={order} prices={shown()} />}
         </Show>
         <p class={styles['disclaimer']}>{readText('camera.warning.disclaimer')}</p>
         <div class={styles['cancel']}>

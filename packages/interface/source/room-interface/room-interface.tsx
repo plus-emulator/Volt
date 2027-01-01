@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import { Show } from 'solid-js';
 import { AvatarNames } from '../avatar-names/avatar-names.tsx';
 import { OpenAvatarParts } from '../avatar-parts/open-avatar-parts.tsx';
@@ -34,7 +35,7 @@ const RoomChatBar = (props: { readonly controls: HotelControls }) => (
     field={props.controls.chatField}
     selection={props.controls.selection}
     readCommand={props.controls.readChatCommand}
-    openHelp={props.controls.openChatHelp}
+    openHelp={createHelpOpener(props.controls, 'chat/commands')}
     bubblePicker={<OpenBubblePicker controls={props.controls.preferences} />}
   >
     <OpenHabbiconPicker look="note" controls={props.controls} onChoose={props.controls.habbicons.commands.use} />
@@ -59,7 +60,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         parts={props.controls.contributions.avatarParts}
         followFigure={props.controls.view.followFigure}
       />
-      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.navigator.answerDoorbell} />
+      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.moderation.answerDoorbell} />
       <Show when={cinematicRules()?.canChat !== false}>
         <RoomChatBar controls={props.controls} />
       </Show>

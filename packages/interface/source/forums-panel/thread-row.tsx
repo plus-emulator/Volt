@@ -17,7 +17,7 @@ const THREAD_AUTHOR = /thread_author/i;
 
 export const ThreadRow = (props: ThreadRowProps) => {
   const readText = useWindowTexts();
-  const { commands } = props.groups.forums;
+  const { commands } = props.controls.groups.forums;
   return (
     <li
       class={[styles['row'], styles['thread']]}
@@ -41,7 +41,7 @@ export const ThreadRow = (props: ThreadRowProps) => {
               update_time: describeAge(readText, props.thread.lastMessageAt),
             }}
             onFollow={(link) =>
-              props.onOpenProfile(THREAD_AUTHOR.test(link) ? props.thread.authorId : props.thread.lastAuthorId)
+              props.controls.profile.open(THREAD_AUTHOR.test(link) ? props.thread.authorId : props.thread.lastAuthorId)
             }
           />
         </p>
@@ -54,7 +54,7 @@ export const ThreadRow = (props: ThreadRowProps) => {
           threadId={props.thread.id}
           messageId={undefined}
           onModerate={() => commands.moderateThread(props.thread)}
-          onReport={props.onReport}
+          onReport={props.controls.safety.reportWindow.open}
         />
       </span>
     </li>

@@ -11,7 +11,7 @@ interface ModelGridProps {
   readonly models: readonly RoomModel[];
   readonly selectedName: string;
   readonly isClubMember: boolean;
-  readonly locateImage: (modelName: string) => string;
+  readonly locateImage: (path: string) => string;
   readonly onSelect: (modelName: string) => void;
   readonly onOpenClub: () => void;
 }
@@ -31,7 +31,7 @@ export const ModelGrid = (props: ModelGridProps) => {
               aria-pressed={name === props.selectedName ? 'true' : 'false'}
               onClick={() => props.onSelect(name)}
             >
-              <img src={props.locateImage(name)} alt="" decoding="async" />
+              <img src={props.locateImage(`newroom/${name}.png`)} alt="" decoding="async" />
               <span class={styles['size']}>
                 {tileCount} {readText('navigator.createroom.tilesize')}
               </span>

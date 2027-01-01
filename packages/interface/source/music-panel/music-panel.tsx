@@ -8,6 +8,8 @@ import styles from './music-panel.module.css';
 import { OwnDiscs } from './own-discs.tsx';
 import { PlayerDiscs } from './player-discs.tsx';
 
+const DISC_SHOP_LINK = 'catalog/open/trax_songs';
+
 export const MusicPanel = (props: LivePanelProps) => {
   loadPanelArt('music', 'plain-scrollbar');
   const readText = useWindowTexts();
@@ -39,7 +41,7 @@ export const MusicPanel = (props: LivePanelProps) => {
           songs={songs()}
           chosenDiscId={chosenDiscId()}
           onChoose={setChosenDiscId}
-          onOpenShop={props.controls.building.openDiscShop}
+          onOpenShop={() => props.controls.links.follow(DISC_SHOP_LINK)}
         />
         <PlayerDiscs
           furnitureId={props.furnitureId}

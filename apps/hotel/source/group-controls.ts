@@ -12,8 +12,7 @@ interface GroupSources {
   readonly openForum: OpenForum;
   readonly session: HotelSession;
   readonly badgeComposer: GroupBadgeComposer;
-  readonly habboPagesUrl?: string;
-  readonly stage: Pick<RoomStage, 'forumWindow' | 'groupWindows' | 'links'>;
+  readonly stage: Pick<RoomStage, 'forumWindow' | 'groupWindows'>;
 }
 
 export const createGroupControls = ({
@@ -22,7 +21,6 @@ export const createGroupControls = ({
   groupInvitations,
   groupMembers,
   groups,
-  habboPagesUrl,
   openForum,
   session,
   stage,
@@ -38,7 +36,6 @@ export const createGroupControls = ({
     openForum,
     commands: session.panelCommands.forums,
     forumWindow: stage.forumWindow,
-    openHelp: habboPagesUrl ? () => stage.links.follow('habbopages/forums') : undefined,
   },
   loadBadgeKit: badgeComposer.loadBadgeKit,
 });

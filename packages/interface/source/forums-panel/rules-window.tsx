@@ -21,7 +21,7 @@ export const RulesWindow = (props: RulesWindowProps) => {
     setRules((current) => fitRules({ ...current, ...changed }));
   };
   const save = (): void => {
-    props.groups.forums.commands.changeRules(props.forum.groupId, rules());
+    props.controls.groups.forums.commands.changeRules(props.forum.groupId, rules());
     props.onClose();
   };
   return (

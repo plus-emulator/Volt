@@ -1,3 +1,4 @@
+import { createHelpOpener } from '../help-page-opener.ts';
 import type { Avatar } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
@@ -30,7 +31,7 @@ export const PetTask = (props: PetTaskProps) => {
           title={readText('widgets.pet.commands.title', { name: props.pet.name })}
           frame="light"
           rules={TRAINING_RULES}
-          onHelp={companions.openTrainingHelp}
+          onHelp={createHelpOpener(props.controls, 'help/pets/training')}
           onClose={props.onClose}
         >
           <PetTraining

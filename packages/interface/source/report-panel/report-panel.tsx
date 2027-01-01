@@ -20,7 +20,7 @@ const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: 
 
 export const ReportPanel = (props: ReportPanelProps) => {
   const readText = useWindowTexts();
-  const { chatHistory, openHelp, reportWindow } = props.people.safety;
+  const { chatHistory, reportWindow } = props.people.safety;
   const draft = createDraftReport(chatHistory, () => props.subject);
   const isSilent = untrack(() => props.subject.kind === 'player' && draft.evidence.speeches().length === 0);
   const reportedId = () => (props.subject.kind === 'player' ? props.subject.accountId : undefined);
@@ -30,7 +30,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
   };
   const leave = (): void => {
     reportWindow.close();
-    openHelp();
+    props.people.openPanel('safety');
   };
   if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reportWindow.close} />;
   return (

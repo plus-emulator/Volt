@@ -72,7 +72,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <FurnitureShowcase furniture={props.furniture} controls={props.controls} />
       <FurnitureOrigin
         furniture={props.furniture}
-        building={building}
+        openPanel={props.controls.openPanel}
         locateImage={locateImage}
         onOpenProfile={profile.open}
       />
@@ -86,7 +86,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <Show when={props.furniture.groupLook?.id}>
         {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}
       </Show>
-      <FurniturePurchase furniture={props.furniture} building={building} />
+      <FurniturePurchase furniture={props.furniture} building={building} links={props.controls.links} />
       <Show when={props.furniture.chest}>
         {(chest) => <ChestContents amount={chest().amount} furniture={props.furniture} building={building} />}
       </Show>

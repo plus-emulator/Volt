@@ -12,7 +12,7 @@ interface ForumContentProps extends OpenForumProps {
 }
 
 export const ForumContent = (props: ForumContentProps) => {
-  const { openForum } = props.groups.forums;
+  const { openForum } = props.controls.groups.forums;
   const threadPage = followSource(openForum, (source) => source.threadPage);
   const openThread = followSource(openForum, (source) => source.openThread);
   const shownThread = () => {

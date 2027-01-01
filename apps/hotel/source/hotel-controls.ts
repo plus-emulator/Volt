@@ -71,18 +71,15 @@ const createSafetyControls = ({ session, settings, stage, texts, world }: Contro
   chatHistory: world.chatHistory,
   quizzes: world.quizzes,
   commands: session.panelCommands.safety,
-  openHelp: () => stage.openPanel('safety'),
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: texts.loadQuizTexts,
   loadTopicTexts: texts.loadTopicTexts,
 });
 
-const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
+const createProfileControls = ({ session, world }: ControlSources): HotelControls['profile'] => ({
   profile: world.profile,
   open: session.profile.open,
   close: session.profile.close,
-  changeFigure: () => stage.openPanel('figure'),
-  changeBadges: () => stage.openPanel('inventory', 'badge'),
   requestRelationships: session.profile.requestRelationships,
 });
 
@@ -131,21 +128,22 @@ const createStaffControls = ({
   staff: { desk: world.staffDesk, ...stage.staff },
 });
 
-const createChatControls = (
-  sources: ControlSources,
-): Pick<HotelControls, 'chatField' | 'openChatHelp' | 'readChatCommand'> => ({
-  chatField: sources.chatField,
-  openChatHelp: sources.settings.habboPagesUrl
-    ? () => sources.stage.links.follow('habbopages/chat/commands')
-    : undefined,
-  readChatCommand: createCommandReader(sources),
-});
-
-const createOwnershipControls = ({ session, settings, stage, world }: ControlSources): HotelControls['ownership'] => ({
+const createOwnershipControls = ({ session, settings, world }: ControlSources): HotelControls['ownership'] => ({
   ownership: world.ownership,
   commands: session.panelCommands.ownership,
   floorTilesUrl: `${settings.assetUrl}/packed/floor-tiles.png`,
-  openFloorHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/builders-club/info') : undefined,
+});
+
+const createConnectionControls = ({
+  connection,
+  session,
+  settings,
+  waitingLines,
+}: ControlSources): Pick<HotelControls, 'connection' | 'logOut' | 'logoutUrl' | 'waitingLines'> => ({
+  connection,
+  logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
+  logoutUrl: settings.logoutUrl,
+  waitingLines,
 });
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
@@ -159,11 +157,11 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const friends = createFriendsControls(sources);
   return {
     ...createHotelFileControls(sources, companions),
+    ...createConnectionControls(sources),
     badges,
     camera: createCameraControls(sources),
-    ...createChatControls(sources),
+    chatField: sources.chatField,
     companions,
-    connection: sources.connection,
     contributions: sources.contributions,
     effects: createEffectControls(sources),
     figure,
@@ -173,13 +171,13 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     habbicons: createHabbiconControls(sources),
     links: stage.links,
     locateImage: sources.locateImage,
-    logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
-    logoutUrl: settings.logoutUrl,
     music: sources.music,
     navigator: createNavigatorControls({ ...sources, ...world, ...stage }),
     newThings,
     hotelNews: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
+    openHelpPage: settings.habboPagesUrl ? (page) => stage.links.follow(`habbopages/${page}`) : undefined,
+    openPanel: stage.openPanel,
     panelRequest: stage.panelRequest,
     player: world.player,
     preferences,
@@ -188,11 +186,11 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     safety: createSafetyControls(sources),
     progress: createProgressControls(sources, badges),
     purse: world.purse,
+    readChatCommand: createCommandReader(sources),
     ...createShopControls(sources),
     snowstorm: createSnowstormControls(sources),
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
-    waitingLines: sources.waitingLines,
     ...createWiredToolControls(sources),
   };
 };

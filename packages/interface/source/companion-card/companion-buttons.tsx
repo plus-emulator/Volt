@@ -17,8 +17,10 @@ interface CompanionButtonsProps {
   readonly onStart: (task: CompanionTask) => void;
 }
 
+const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
+
 export const CompanionButtons = (props: CompanionButtonsProps) => {
-  const { companions, player } = props.controls;
+  const { companions, links, player } = props.controls;
   const readText = useWindowTexts();
   const isAnimal = () => props.target.kind === 'pet' && !isPlant();
   const isPlant = () => findPetSpecies(props.target) === 'plant';
@@ -39,7 +41,7 @@ export const CompanionButtons = (props: CompanionButtonsProps) => {
           <PushButton onPress={() => props.onStart('training')}>{readText('infostand.button.train')}</PushButton>
         </Show>
         <Show when={isAnimal()}>
-          <PushButton onPress={companions.openFoodShop}>{readText('infostand.button.buyfood')}</PushButton>
+          <PushButton onPress={() => links.follow(FOOD_SHOP_LINK)}>{readText('infostand.button.buyfood')}</PushButton>
           <ScratchButton petId={props.target.accountId} player={player} onScratch={companions.commands.scratch} />
         </Show>
         <Show when={thirstyPlant()}>

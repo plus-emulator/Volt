@@ -12,12 +12,9 @@ interface CompanionSources {
   readonly breeding: Breeding;
   readonly companions: Companions;
   readonly session: HotelSession;
-  readonly settings: Pick<HotelSettings, 'assetUrl' | 'botHelpUrl' | 'habboPagesUrl'>;
-  readonly stage: Pick<RoomStage, 'builder' | 'links'>;
+  readonly settings: Pick<HotelSettings, 'assetUrl' | 'botHelpUrl'>;
+  readonly stage: Pick<RoomStage, 'builder'>;
 }
-
-const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
-const TRAINING_HELP_LINK = 'habbopages/help/pets/training';
 
 export const createCompanionControls = ({
   art,
@@ -33,9 +30,7 @@ export const createCompanionControls = ({
   commands: session.panelCommands.companions,
   care: session.panelCommands.petCare,
   ...stage.builder.companionMover,
-  openFoodShop: () => stage.links.follow(FOOD_SHOP_LINK),
   botHelpUrl: settings.botHelpUrl,
-  openTrainingHelp: settings.habboPagesUrl ? () => stage.links.follow(TRAINING_HELP_LINK) : undefined,
   loadPetNames: keepText(`${settings.assetUrl}/packed/pet-titles.txt`, async (text) => {
     const { readPetNames } = await import('./pet-names.ts');
     return readPetNames(text);

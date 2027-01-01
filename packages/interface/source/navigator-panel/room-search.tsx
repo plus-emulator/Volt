@@ -59,7 +59,12 @@ export const RoomSearch = (props: RoomSearchProps) => {
         <div class={styles['search']}>
           <SearchBar draft={draft} onRepeat={() => props.running.start(search())} />
           <RoomResults controls={props.controls} running={props.running} />
-          <NavigatorFooter controls={props.controls.navigator} onCreate={props.onCreate} onClose={props.onClose} />
+          <NavigatorFooter
+            controls={props.controls.navigator}
+            links={props.controls.links}
+            onCreate={props.onCreate}
+            onClose={props.onClose}
+          />
         </div>
       </div>
     </div>
