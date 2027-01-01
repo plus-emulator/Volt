@@ -110,7 +110,9 @@ const isHotelSettings = (value: unknown): value is HotelSettings => findFault(va
 export const loadHotelSettings = async (): Promise<HotelSettings> => {
   const response = await fetch('hotel-settings.json', { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
   if (!response.ok) throw new Error(`hotel-settings.json is missing, the server answered ${response.status}`);
-  const settings: unknown = await response.json();
+  const settings: unknown = await response.json().catch((cause: unknown) => {
+    throw new Error(`hotel-settings.json: ${String(cause)}`, { cause });
+  });
   if (!isHotelSettings(settings)) throw new Error(`hotel-settings.json: ${findFault(settings)}`);
   return settings;
 };
