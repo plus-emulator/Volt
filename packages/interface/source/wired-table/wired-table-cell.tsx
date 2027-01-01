@@ -22,22 +22,25 @@ interface WiredTableCellProps {
   readonly onEdit: (isEdited: boolean) => void;
 }
 
-const CellField = (props: WiredTableCellProps) => (
-  <input
-    ref={(field) => queueMicrotask(() => field.select())}
-    class={styles['field']}
-    aria-label={props.title}
-    value={untrack(() => props.cell.copiedText ?? props.cell.text)}
-    readonly={!props.cell.onChange}
-    onBlur={() => props.onEdit(false)}
-    onKeyDown={(event) => {
-      if (isComposing(event) || (event.key !== 'Enter' && event.key !== 'Escape')) return;
-      event.stopPropagation();
-      if (event.key === 'Enter') props.cell.onChange?.(event.currentTarget.value);
-      props.onEdit(false);
-    }}
-  />
-);
+const CellField = (props: WiredTableCellProps) => {
+  const firstText = untrack(() => props.cell.copiedText ?? props.cell.text);
+  return (
+    <input
+      ref={(field) => queueMicrotask(() => field.select())}
+      class={styles['field']}
+      aria-label={props.title}
+      value={firstText}
+      readonly={!props.cell.onChange}
+      onBlur={() => props.onEdit(false)}
+      onKeyDown={(event) => {
+        if (isComposing(event) || (event.key !== 'Enter' && event.key !== 'Escape')) return;
+        event.stopPropagation();
+        if (event.key === 'Enter') props.cell.onChange?.(event.currentTarget.value);
+        props.onEdit(false);
+      }}
+    />
+  );
+};
 
 export const WiredTableCell = (props: WiredTableCellProps) => (
   <td
