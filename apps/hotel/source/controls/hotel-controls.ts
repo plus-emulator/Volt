@@ -3,7 +3,7 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from '../hotel-files/add-stylesheet.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
-import { createCommandReader } from '../chat-commands.ts';
+import { createCommandReader } from '../chat-commands/chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from '../group-controls.ts';

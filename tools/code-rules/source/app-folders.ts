@@ -6,6 +6,7 @@ const FREE_FOLDERS = new Set(['', 'controls']);
 
 const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   arena: ['hotel-files', 'interaction', 'room-view'],
+  'chat-commands': ['controls', 'room-view'],
   'furniture-facts': ['hotel-files', 'room-view'],
   'hotel-files': [],
   interaction: ['hotel-files', 'kept-choices', 'room-view'],

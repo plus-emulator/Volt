@@ -12,5 +12,6 @@ The app held 150 files in one flat folder. The package rules see the app as one 
 - `previews` paints pictures for windows, `interaction` turns the pointer and the keys into commands, `arena` runs a SnowStorm match, and `links` follows the links of the hotel.
 - `sounds` plays the sounds and songs of the hotel. It reads only `hotel-files`.
 - `controls` builds what the interface gets. Only this folder and the files that start the hotel, which lie directly in `source`, may import every folder.
+- `chat-commands` runs the chat commands of the client. `controls` offers them to the interface, and a command uses the controls, so these two folders import each other.
 
 The app stays one package. Whether `room-view` becomes a package is a later decision.

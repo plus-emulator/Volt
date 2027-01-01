@@ -1,4 +1,4 @@
-import type { RoomCanvas } from './room-view/room-canvas.ts';
+import type { RoomCanvas } from '../room-view/room-canvas.ts';
 
 export const saveScreenshot = async (canvas: Pick<RoomCanvas, 'takePicture'>, fileName: string): Promise<void> => {
   const picture = await canvas.takePicture();
