@@ -21,6 +21,7 @@ export const createGateFigureControls =
       hasOnlyClothes: true,
       commands: {
         requestSaved: figure.commands.requestSaved,
+        requestPopular: figure.commands.requestPopular,
         save: figure.commands.save,
         wear: (chosen) => {
           settings.changeGateFigure(furnitureId, { ...chosen, gender });

@@ -26,6 +26,7 @@ export interface FigureControls {
   readonly commands: {
     readonly wear: (figure: SavedFigure) => void;
     readonly requestSaved: () => void;
+    readonly requestPopular: () => void;
     readonly save: (slot: number, figure: SavedFigure) => void;
   };
   readonly loadFigureRules: () => Promise<string>;
