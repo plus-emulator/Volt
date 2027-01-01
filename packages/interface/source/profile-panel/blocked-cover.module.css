@@ -35,7 +35,7 @@
   }
 
   .words {
-    --color-plate: #e9e9e1;
+    --corner-fill: #e9e9e1;
 
     box-sizing: border-box;
     inline-size: 15.625rem;

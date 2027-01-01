@@ -2,6 +2,7 @@ import type { FurnitureSource } from '@volt/world';
 import { createSignal, type Element as SolidElement } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { holdFocus } from '../panel/hold-focus.ts';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import styles from './selection-card.module.css';
 import '../window-foundation.css';
 
@@ -21,7 +22,7 @@ export const SelectionCard = (props: SelectionCardProps) => {
   return (
     <aside ref={setStand} class={styles['stand']} tabindex={-1} aria-label={props.label}>
       <div
-        class={styles['card']}
+        class={[styles['card'], cornerStyles['cut']]}
         data-source={props.source}
         data-centred={props.isCentred ? '' : undefined}
         data-keep-clear

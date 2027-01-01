@@ -14,38 +14,34 @@
   }
 
   .rarity {
-    --layer: linear-gradient(var(--rarity-color, #777) 0 0);
+    --corner-fill: #777;
 
     justify-self: start;
     padding: 0.25rem 0.4375rem 0.1875rem;
-    background-image: var(--layer), var(--layer), var(--layer), var(--layer), var(--layer);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: var(--pixel-corners);
     color: #fff;
 
     &[data-rarity="uncommon"] {
-      --rarity-color: #ffb74d;
+      --corner-fill: #ffb74d;
     }
 
     &[data-rarity="rare"] {
-      --rarity-color: #56a152;
+      --corner-fill: #56a152;
     }
 
     &[data-rarity="epic"] {
-      --rarity-color: #5194cc;
+      --corner-fill: #5194cc;
     }
 
     &[data-rarity="mythical"] {
-      --rarity-color: #a564b5;
+      --corner-fill: #a564b5;
     }
 
     &[data-rarity="legendary"] {
-      --rarity-color: #c02a20;
+      --corner-fill: #c02a20;
     }
 
     &[data-rarity="unique"] {
-      --rarity-color: #cc9200;
+      --corner-fill: #cc9200;
     }
   }
 

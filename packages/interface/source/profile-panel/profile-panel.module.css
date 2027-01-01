@@ -2,6 +2,7 @@
   .profile {
     --color-profile-line: #afafaf;
     --color-text-on-field: #000;
+    --corner-fill: var(--color-profile-line);
 
     position: relative;
     display: grid;
@@ -31,15 +32,6 @@
     .profile {
       overflow: visible;
     }
-  }
-
-  .profile [data-plate] {
-    --layer: linear-gradient(var(--color-plate, var(--color-profile-line)) 0 0);
-
-    background-image: var(--layer), var(--layer), var(--layer), var(--layer), var(--layer);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: var(--pixel-corners);
   }
 
   .person {

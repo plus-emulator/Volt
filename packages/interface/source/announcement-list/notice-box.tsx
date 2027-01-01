@@ -1,6 +1,7 @@
 import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { loadPanelArt } from '../panel-art.ts';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import styles from './notice-box.module.css';
 import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
 
@@ -20,7 +21,7 @@ export const NoticeBox = (props: NoticeBoxProps) => {
     <NoticePlace shownMilliseconds={SHOWN_MILLISECONDS} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade}>
       {(leave) => (
         <button
-          class={styles['notice']}
+          class={[styles['notice'], cornerStyles['cut']]}
           type="button"
           onClick={() => {
             props.onPress?.();

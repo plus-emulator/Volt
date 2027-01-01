@@ -46,7 +46,7 @@
     --color-field-hovered: #666;
     --color-placeholder: #cfcfcf;
     --color-text-on-field: #fff;
-    --layer: linear-gradient(var(--color-selection) 0 0);
+    --corner-fill: var(--color-selection);
 
     display: grid;
     gap: 0.1875rem;
@@ -54,10 +54,6 @@
     inline-size: 11.875rem;
     padding: 0.625rem;
     color: var(--color-text-on-field);
-    background-image: var(--layer), var(--layer), var(--layer), var(--layer), var(--layer);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: var(--pixel-corners);
     font: var(--font-card-on-dark);
 
     @media (width < 40rem) or (height < 36rem) {

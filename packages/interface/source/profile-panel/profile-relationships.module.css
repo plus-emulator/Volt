@@ -56,7 +56,7 @@
   }
 
   .friend {
-    --color-plate: var(--color-tool);
+    --corner-fill: var(--color-tool);
 
     min-inline-size: 0;
     min-block-size: max(1.375rem, var(--size-control));

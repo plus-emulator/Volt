@@ -1,5 +1,6 @@
 import type { RelationshipSummary } from '@volt/world';
 import { Show } from 'solid-js';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
 import { RELATIONSHIP_TEXT_NAMES } from '../relationship-list/relationship-text-names.ts';
@@ -28,7 +29,7 @@ export const ProfileRelationshipRow = (props: ProfileRelationshipRowProps) => {
   return (
     <li class={styles['relationship']}>
       <RelationshipIcon relationship={props.relationship} />
-      <button class={styles['friend']} type="button" data-plate onClick={press}>
+      <button class={[styles['friend'], cornerStyles['cut']]} type="button" onClick={press}>
         {props.summary?.friendName ?? readText('extendedprofile.add.friends')}
       </button>
       <Show when={props.summary?.friendFigure}>

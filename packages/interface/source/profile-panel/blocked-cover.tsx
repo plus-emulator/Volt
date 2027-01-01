@@ -1,6 +1,7 @@
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import type { SafetyControls } from '../safety-controls.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,7 +17,7 @@ export const BlockedCover = (props: BlockedCoverProps) => {
   const [isAsking, setIsAsking] = createSignal(false);
   return (
     <div class={styles['cover']}>
-      <p class={styles['words']} data-plate>
+      <p class={[styles['words'], cornerStyles['cut']]}>
         <StyledText name="extendedprofile.blocked" onFollow={() => setIsAsking(true)} />
       </p>
       <ArtIcon name="profile-blocked" title="" />

@@ -3,6 +3,7 @@ import { type Accessor, createEffect, createMemo, createSignal, Show } from 'sol
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { PeopleControls } from '../people-controls.ts';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { NoGroups } from './no-groups.tsx';
 import { ProfileGroupBadges } from './profile-group-badges.tsx';
@@ -60,7 +61,7 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           onFavouriteChanged={props.onFavouriteChanged}
         />
       </div>
-      <div class={styles['details']} data-plate>
+      <div class={[styles['details'], cornerStyles['cut']]}>
         <Show
           when={props.groups.length > 0}
           fallback={

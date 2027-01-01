@@ -5,6 +5,7 @@ import { describeDay } from '../describe-time.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { measureAge } from '../measure-age.ts';
 import type { PeopleControls } from '../people-controls.ts';
+import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FriendshipState } from './friendship-state.tsx';
@@ -61,7 +62,7 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => {
       <Show when={props.isOwnProfile}>
         <OwnProfileLinks people={props.people} />
       </Show>
-      <div class={styles['badges']} data-plate>
+      <div class={[styles['badges'], cornerStyles['cut']]}>
         <BadgeRow accountId={props.shown.accountId} controls={badges} />
       </div>
     </section>
