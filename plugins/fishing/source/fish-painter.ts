@@ -13,11 +13,11 @@ export interface FishPainter {
 }
 
 const FURNITURE_NAME = /^[\w*]*$/;
-const FULL_ADDRESS = /^(?:[a-z]+:|\/)/i;
 const FRONT_ROTATION = 2;
 
 export const createFishPainter = (hotel: PluginApi): FishPainter => {
   const { loadFurniturePainter, loadFurnitureType, locateFile } = hotel;
+  const pictureFolder = new URL(locateFile('img/'), location.href).href;
   const picturesByName = new Map<string, Promise<ImageData | undefined>>();
   hotel.messages.listen(fishMessage, () => picturesByName.clear());
 
@@ -30,8 +30,9 @@ export const createFishPainter = (hotel: PluginApi): FishPainter => {
 
   return {
     locate: ({ image }) => {
-      if (FURNITURE_NAME.test(image)) return undefined;
-      return FULL_ADDRESS.test(image) ? image : locateFile(`img/${image}`);
+      if (FURNITURE_NAME.test(image) || !URL.canParse(image, pictureFolder)) return undefined;
+      const { href, protocol } = new URL(image, pictureFolder);
+      return protocol === 'https:' || href.startsWith(pictureFolder) ? href : undefined;
     },
     paint: async (look) => {
       const picture = picturesByName.get(look.image) ?? paintFurniture(look.image).catch(() => undefined);
