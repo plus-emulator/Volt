@@ -1,5 +1,4 @@
 import { PLAIN_FURNITURE, type Room, type WallFurniture } from '@volt/world';
-import { findWallTop } from '../surfaces/wall-runs.ts';
 import type { PositionedFurniture } from './compose-furniture.ts';
 
 const LEFT_WALL_ROTATION = 2;
@@ -11,7 +10,7 @@ export const hangFurniture = (
 ): PositionedFurniture => {
   const { stepsAcross, stepsDown, side, x, y } = spot;
   const isDoor = doorway?.x === x && doorway.y === y;
-  const top = (isDoor ? undefined : floorPlan.heightAt(spot)) ?? findWallTop(floorPlan);
+  const top = (isDoor ? undefined : floorPlan.heightAt(spot)) ?? floorPlan.wallTop;
   const isLeft = side === 'left';
   const slope = (isLeft ? wallStepsPerTile - stepsAcross : stepsAcross) / 2;
   const z = top - (stepsDown - slope) / wallStepsPerTile;

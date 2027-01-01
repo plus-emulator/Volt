@@ -1,6 +1,6 @@
 import type { Doorway, FloorPlan, Room, WallSpot } from '@volt/world';
 import { HEIGHT_UNIT, type Point, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
-import { findWallRuns, findWallTop, type WallRun } from '../surfaces/wall-runs.ts';
+import { findWallRuns, type WallRun } from '../surfaces/wall-runs.ts';
 import { findEntrance, splitAtDoor } from '../surfaces/wall-surfaces.ts';
 import type { FurnitureSize } from './furniture-art.ts';
 
@@ -73,12 +73,11 @@ const WALLS_BY_FLOOR = new WeakMap<FloorPlan, RoomWalls>();
 const measureWalls = ({ doorway, floorPlan, wallStepsPerTile }: Room): RoomWalls => {
   const interiorFloor = doorway ? floorPlan.withoutTile(doorway) : floorPlan;
   const entrance = findEntrance(doorway, floorPlan);
-  const runs = [...findWallRuns(interiorFloor, 'west'), ...findWallRuns(interiorFloor, 'north')];
   return {
     doorway,
-    top: findWallTop(floorPlan),
+    top: floorPlan.wallTop,
     wallStepsPerTile,
-    faces: runs.map((run) => ({ run, parts: splitAtDoor(run, entrance) })),
+    faces: findWallRuns(interiorFloor).map((run) => ({ run, parts: splitAtDoor(run, entrance) })),
   };
 };
 
