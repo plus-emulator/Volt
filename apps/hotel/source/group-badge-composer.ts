@@ -1,5 +1,6 @@
 import type { BundleLoader } from '@volt/assets';
-import { type BadgePartAssets, composeGroupBadge, readSpriteAssets, type SpriteImage } from '@volt/scene';
+import { readSpriteAssets, type SpriteImage } from '@volt/scene';
+import type { BadgePartAssets } from '@volt/scene/group-badge';
 import type { BadgeKit, Groups } from '@volt/world';
 import { keepLoaded } from './keep-loaded.ts';
 
@@ -25,7 +26,11 @@ export class GroupBadgeComposer {
   };
 
   readonly compose = async (code: string): Promise<SpriteImage> => {
-    const [badgeKit, assets] = await Promise.all([this.loadBadgeKit(), this.#loadAssets()]);
+    const [{ composeGroupBadge }, badgeKit, assets] = await Promise.all([
+      import('@volt/scene/group-badge'),
+      this.loadBadgeKit(),
+      this.#loadAssets(),
+    ]);
     return composeGroupBadge(code, badgeKit, assets);
   };
 

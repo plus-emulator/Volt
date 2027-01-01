@@ -7,6 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./source/index.ts",
+    "./group-badge": "./source/group-badge/compose-group-badge.ts",
     "./list-sprite-owners.ts": "./source/list-sprite-owners.ts",
     "./lamps": "./source/lamps/index.ts",
     "./marks": "./source/marks/index.ts",
