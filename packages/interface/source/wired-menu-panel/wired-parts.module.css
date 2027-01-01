@@ -31,9 +31,5 @@
     & button {
       color: var(--color-text-on-dark);
     }
-
-    & button:disabled > * {
-      opacity: 50%;
-    }
   }
 }
