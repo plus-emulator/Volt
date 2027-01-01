@@ -1,32 +1,32 @@
 @layer components {
   @keyframes bounce {
     0% {
-      margin-block-start: -0.625rem;
+      transform: translateY(-0.625rem);
     }
 
     10%,
     40%,
     70%,
     100% {
-      margin-block-start: 0;
+      transform: none;
     }
 
     20%,
     50%,
     80% {
-      margin-block-start: -0.125rem;
+      transform: translateY(-0.125rem);
     }
 
     30% {
-      margin-block-start: -0.5357rem;
+      transform: translateY(-0.5357rem);
     }
 
     60% {
-      margin-block-start: -0.3571rem;
+      transform: translateY(-0.3571rem);
     }
 
     90% {
-      margin-block-start: -0.1786rem;
+      transform: translateY(-0.1786rem);
     }
   }
 
