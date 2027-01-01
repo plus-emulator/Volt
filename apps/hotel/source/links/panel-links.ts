@@ -9,6 +9,11 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['badges', 'badge'],
 ]);
 
+const SETTINGS_SECTIONS: ReadonlyMap<string, string> = new Map([
+  ['audio', 'sound'],
+  ['chat', 'chat'],
+]);
+
 const HELP_PANELS: ReadonlyMap<string, PanelName> = new Map([
   ['habboway', 'habbo-way'],
   ['safetybooklet', 'safety-booklet'],
@@ -57,9 +62,9 @@ export const createToolLinks = (sources: LinkSources): LinkReaders => {
     selfdonation: open('donation', player.permissions.has(DONATE_TO_SELF)),
     settings: open('settings'),
     'user-settings':
-      ([, section]) =>
+      ([, section = '']) =>
       () =>
-        openPanel('settings', section),
+        openPanel('settings', SETTINGS_SECTIONS.get(section)),
     'wired-tools':
       ([action, page = '']) =>
       () =>
