@@ -1,4 +1,4 @@
-import { type Avatar, findCompanionPermissions } from '@volt/world';
+import { type Avatar, type CompanionPermissions, findCompanionPermissions } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -17,6 +17,9 @@ interface CompanionCardProps {
   readonly target: Avatar;
   readonly controls: RoomControls;
 }
+
+const hasSamePermissions = (first: CompanionPermissions, second: CompanionPermissions): boolean =>
+  first.canChange === second.canChange && first.canPickUp === second.canPickUp && first.canMove === second.canMove;
 
 const CompanionFacts = (props: CompanionCardProps) => {
   const { announcements, badges, companions } = props.controls;
@@ -39,7 +42,10 @@ export const CompanionCard = (props: CompanionCardProps) => {
   };
   const kind = () => (props.target.kind === 'pet' ? 'pet' : 'bot');
   const isPet = () => kind() === 'pet';
-  const permissions = followSource(room, () => findCompanionPermissions(room, player, props.target));
+  const permissions = createMemo(
+    followSource(room, () => findCompanionPermissions(room, player, props.target)),
+    { equals: hasSamePermissions },
+  );
   const hasCommands = () => isPet() || permissions().canChange || permissions().canPickUp;
   const hasMoreButtons = followSource(contributions.buttons.companion, ({ entries }) => entries.length > 0);
   loadPanelArt('companions');
