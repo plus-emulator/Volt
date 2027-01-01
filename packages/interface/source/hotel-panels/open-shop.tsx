@@ -1,4 +1,4 @@
-import { lazy } from 'solid-js';
+import { Loading, lazy, onSettled } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -14,7 +14,16 @@ interface OpenShopProps {
   readonly opening: PanelOpening | undefined;
   readonly isAside: boolean;
   readonly onClose: () => void;
+  readonly onWait: (isWaiting: boolean) => void;
 }
+
+const ShopWait = (props: Pick<OpenShopProps, 'onWait'>) => {
+  onSettled(() => {
+    props.onWait(true);
+    return () => props.onWait(false);
+  });
+  return undefined;
+};
 
 export const OpenShop = (props: OpenShopProps) => {
   const giftOrder = followSource(props.controls.catalogue, (catalogue) => catalogue.giftOrder);
@@ -22,7 +31,9 @@ export const OpenShop = (props: OpenShopProps) => {
     <>
       <OpenPanel opening={props.opening}>
         <SetAside isAside={props.isAside} isUnseen={props.controls.placement.hasPlaced()}>
-          <CataloguePanel controls={props.controls} onClose={props.onClose} />
+          <Loading fallback={<ShopWait onWait={props.onWait} />}>
+            <CataloguePanel controls={props.controls} onClose={props.onClose} />
+          </Loading>
         </SetAside>
       </OpenPanel>
       <LoadedPanel when={giftOrder()} isKeyed>

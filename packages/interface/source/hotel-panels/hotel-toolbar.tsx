@@ -38,6 +38,7 @@ export interface HotelToolbarProps extends ToolbarToggles {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
+  readonly isShopWaiting: boolean;
   readonly loadPanelCommands: () => void;
   readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;
@@ -67,7 +68,13 @@ const WideToolbar = (props: HotelToolbarProps) => {
       end={<ToolbarFriends {...props} />}
     >
       <PanelButton name="snowstorm" iconAt={[10, 3]} titleKey="toolbar.icon.label.games" toggles={props} />
-      <PanelButton name="catalogue" iconAt={[4, 1]} titleKey="toolbar.icon.label.catalogue" toggles={props} />
+      <PanelButton
+        name="catalogue"
+        iconAt={[4, 1]}
+        titleKey="toolbar.icon.label.catalogue"
+        isWaiting={props.isShopWaiting}
+        toggles={props}
+      />
       <PanelButton name="warehouse" iconAt={[6, 3]} titleKey="toolbar.icon.label.builder" toggles={props} />
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} />

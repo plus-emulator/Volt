@@ -10,6 +10,7 @@ interface ToolbarButtonProps {
   readonly iconAt?: IconPlace;
   readonly title: string;
   readonly isPressed?: boolean;
+  readonly isWaiting?: boolean | undefined;
   readonly children?: SolidElement;
   readonly onApproach?: () => void;
   readonly onPress: () => void;
@@ -36,6 +37,7 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
       data-flight-goal={props.flightGoal}
       aria-label={props.title}
       aria-labelledby={`${buttonId} ${countId}`}
+      aria-disabled={props.isWaiting ? 'true' : undefined}
       aria-pressed={props.isPressed ? 'true' : undefined}
       onPointerEnter={() => props.onApproach?.()}
       onClick={() => props.onPress()}

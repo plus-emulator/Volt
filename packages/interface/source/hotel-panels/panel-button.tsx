@@ -10,6 +10,7 @@ interface PanelButtonProps {
   readonly iconAt: IconPlace;
   readonly titleKey: FirstRoomTextKey;
   readonly toggles: ToolbarToggles;
+  readonly isWaiting?: boolean;
   readonly children?: SolidElement;
 }
 
@@ -22,6 +23,7 @@ export const PanelButton = (props: PanelButtonProps) => {
       title={readText(props.titleKey)}
       flightGoal={props.name === 'inventory' ? 'inventory' : undefined}
       isPressed={props.toggles.openPanels.has(props.name)}
+      isWaiting={props.isWaiting}
       onApproach={() => props.toggles.onApproach(props.name)}
       onPress={() => props.toggles.onToggle(props.name)}
     >

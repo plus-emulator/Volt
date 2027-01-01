@@ -6,6 +6,11 @@
     inline-size: 2.8125rem;
     block-size: 100%;
 
+    &[aria-disabled] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
     & > :first-child {
       position: absolute;
       inset-block-start: calc((var(--icon-top) + 1) * 0.0625rem);

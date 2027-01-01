@@ -1,5 +1,5 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
-import { type Accessor, lazy } from 'solid-js';
+import { type Accessor, createSignal, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
@@ -95,6 +95,7 @@ interface HotelPanelsProps {
 export const HotelPanels = (props: HotelPanelsProps) => {
   const panels = createOpenPanels(props);
   const { open, openPanels, toggle } = panels;
+  const [isShopWaiting, setIsShopWaiting] = createSignal(false);
   const isShopAside = () => props.building.isCarrying() && (IS_COARSE || !props.building.furnitureTaker());
   const findOpening = (name: PanelName) => openPanels().get(name);
   return (
@@ -102,6 +103,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <HotelPurse {...props} panels={panels} />
       <HotelToolbar
         {...props}
+        isShopWaiting={isShopWaiting()}
         openPanels={openPanels()}
         onApproach={panels.approach}
         onToggle={toggle}
@@ -115,6 +117,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         controls={props.shop}
         opening={findOpening('catalogue')}
         isAside={isShopAside()}
+        onWait={setIsShopWaiting}
         onClose={() => toggle('catalogue')}
       />
       <OpenTargetedOffer controls={props.shop} />

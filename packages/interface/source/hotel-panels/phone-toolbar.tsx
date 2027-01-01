@@ -20,7 +20,13 @@ export const PhoneToolbar = (props: HotelToolbarProps) => {
   return (
     <PhoneBar>
       <PanelButton name="navigator" iconAt={[0, 5]} titleKey="toolbar.icon.label.navigator" toggles={props} />
-      <PanelButton name="catalogue" iconAt={[4, 1]} titleKey="toolbar.icon.label.catalogue" toggles={props} />
+      <PanelButton
+        name="catalogue"
+        iconAt={[4, 1]}
+        titleKey="toolbar.icon.label.catalogue"
+        isWaiting={props.isShopWaiting}
+        toggles={props}
+      />
       <InventoryButton {...props} />
       <OwnMenu {...props} isInRoom={isInRoom()} movedCount={movedCount()}>
         <MovedButtons {...props} />
