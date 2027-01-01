@@ -1,4 +1,3 @@
-import { dynamic } from '@solidjs/web';
 import { type Alert, isPlayOnAlert } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
@@ -15,18 +14,21 @@ interface OpenAlertProps {
 const isNews = (alert: Alert): boolean => alert.kind === 'message' && alert.topic !== '';
 
 export const OpenAlert = (props: OpenAlertProps) => {
-  const Card = dynamic(() => (isNews(props.alert) ? NewsCard : AlertCard));
   const description = createMemo(() => describeAlert(props.alert.kind, props.alert, props.controls));
   return (
     <Loading>
       <Show when={description()}>
         {(shown) => (
-          <Card
-            links={props.controls.links}
-            description={shown()}
-            canPlayOn={isPlayOnAlert(props.alert)}
-            onClose={props.onClose}
-          />
+          <Show when={isNews(props.alert) ? NewsCard : AlertCard} keyed>
+            {(Card) => (
+              <Card
+                links={props.controls.links}
+                description={shown()}
+                canPlayOn={isPlayOnAlert(props.alert)}
+                onClose={props.onClose}
+              />
+            )}
+          </Show>
         )}
       </Show>
     </Loading>

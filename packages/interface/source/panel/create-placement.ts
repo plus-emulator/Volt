@@ -29,13 +29,12 @@ export const createPlacement = (panel: Accessor<HTMLElement | undefined>, rules:
     },
   });
   const mover = settleFirst(shift);
-  const sizer = settleFirst(size);
   const body = followPointer(() => (dragArea() === 'window' ? mover : undefined));
   return {
     shift,
     dragArea,
     titleGrip: () => (dragArea() === 'title' ? mover : undefined),
-    corner: followPointer(() => sizer),
+    sizeGrip: settleFirst(size),
     body: {
       ...body,
       onPointerDown: (event: PointerEvent): void => {

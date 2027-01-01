@@ -61,7 +61,9 @@ const PlacedRanking = (props: PlacedRankingProps) => {
         scale: isSmallScreen() ? undefined : view.roomScale(),
         'z-index': layer(),
       }}
-      {...grip}
+      onPointerDown={grip.onPointerDown}
+      onPointerMove={grip.onPointerMove}
+      onLostPointerCapture={grip.onLostPointerCapture}
     >
       <RankingBoard
         ranking={props.ranking}

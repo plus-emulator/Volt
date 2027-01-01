@@ -9,6 +9,7 @@ import { PanelGround } from './panel-ground.tsx';
 import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
+import { ResizeCorner } from './resize-corner.tsx';
 import { describeReach, type WindowRules } from './window-rules.ts';
 import '../window-foundation.css';
 
@@ -33,7 +34,7 @@ export const Panel = (props: PanelProps) => {
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const canResize = () => props.rules?.resize !== undefined;
   const look = followFrame(() => props.frame, canResize);
-  const { body, corner, dragArea, shift, style, titleGrip } = createPlacement(panel, () => props.rules);
+  const { body, dragArea, shift, sizeGrip, style, titleGrip } = createPlacement(panel, () => props.rules);
   const sheetGrip = createSheetGrip(shift, () => props.onClose());
   const { layer, raise } = createLayer(panel);
   holdFocus(panel, () => props.onClose());
@@ -55,11 +56,12 @@ export const Panel = (props: PanelProps) => {
         data-sized={describeReach(props.rules)}
         data-drag-area={dragArea()}
         style={{ ...style(), 'z-index': layer(), ...look()?.style, ...describeArt(props.art) }}
-        {...body}
         onPointerDown={(event) => {
           raise();
           body.onPointerDown(event);
         }}
+        onPointerMove={body.onPointerMove}
+        onLostPointerCapture={body.onLostPointerCapture}
         onFocusIn={raise}
       >
         <PanelHeader
@@ -71,7 +73,7 @@ export const Panel = (props: PanelProps) => {
         />
         {props.children}
         <Show when={canResize()}>
-          <span class={styles['corner']} aria-hidden="true" {...corner} />
+          <ResizeCorner grip={sizeGrip} />
         </Show>
       </section>
     </>

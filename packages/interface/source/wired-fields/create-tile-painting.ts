@@ -1,6 +1,6 @@
 import type { Tile } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import { followPointer } from '../panel/follow-pointer.ts';
+import { followPointer, type Grip } from '../panel/follow-pointer.ts';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { isWithin, listLine, listRectangle, locatePointer, markTiles } from './nearby-tiles.ts';
 
@@ -18,6 +18,8 @@ interface Stroke {
   readonly last: Tile;
   readonly rectangleOver: readonly number[] | undefined;
 }
+
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 
 export const createTilePainting = (form: WiredForm, radius: Accessor<number>, { at, referenceAt }: TileNumbers) => {
   const [tool, setTool] = createSignal<TileTool>('add');
@@ -38,7 +40,7 @@ export const createTilePainting = (form: WiredForm, radius: Accessor<number>, { 
   const locate = ({ clientX, clientY }: PointerEvent, { middle, top }: Pick<Stroke, 'middle' | 'top'>): Tile =>
     locatePointer(radius(), clientX - middle, clientY - top);
 
-  const pointer = followPointer(() => ({
+  const brush: Grip = {
     hold: (event) => {
       if (event.button !== 0 || !(event.currentTarget instanceof HTMLElement)) return;
       const box = event.currentTarget.getBoundingClientRect();
@@ -60,7 +62,9 @@ export const createTilePainting = (form: WiredForm, radius: Accessor<number>, { 
     drop: () => {
       stroke = undefined;
     },
-  }));
+  };
+
+  const pointer = followPointer(() => (IS_TOUCH ? undefined : brush));
 
   return { tool, setTool, paint, pointer };
 };

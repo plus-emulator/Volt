@@ -1,6 +1,5 @@
-import { dynamic } from '@solidjs/web';
 import { FURNITURE_HOLDER, type WiredSubject } from '@volt/world';
-import { type Component, createEffect, createMemo, createSignal, lazy, Loading } from 'solid-js';
+import { type Component, createEffect, createMemo, createSignal, lazy, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -50,7 +49,6 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
     const { page } = place();
     return isPageName(page) ? page : (previous ?? 'monitor');
   });
-  const OpenPage = dynamic(() => PAGES[openPage()]);
   const [subject, setSubject] = createSignal<WiredSubject>((previous) => place().subject ?? previous ?? NOTHING_CHOSEN);
   const [opened, setOpened] = createSignal<OpenWiredWindows>((previous) =>
     isRoomLogWanted(props.opening?.section) ? { ...previous, hasRoomLog: true } : (previous ?? {}),
@@ -74,13 +72,17 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
           <h3 class={styles['band']}>{text(`wiredmenu.${openPage()}.title`)}</h3>
           <div class={styles['page']}>
             <Loading>
-              <OpenPage
-                controls={props.controls}
-                subject={subject()}
-                wantedVariable={place().variableName}
-                onInspect={setSubject}
-                onOpenWindow={change}
-              />
+              <Show when={PAGES[openPage()]} keyed>
+                {(OpenPage) => (
+                  <OpenPage
+                    controls={props.controls}
+                    subject={subject()}
+                    wantedVariable={place().variableName}
+                    onInspect={setSubject}
+                    onOpenWindow={change}
+                  />
+                )}
+              </Show>
             </Loading>
           </div>
         </div>

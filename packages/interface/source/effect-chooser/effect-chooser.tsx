@@ -17,6 +17,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
   const [frame, setFrame] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const { layer, raise } = createLayer(frame);
   const shift = createShift(frame, () => true);
+  const pointer = followPointer(() => shift);
   holdFocus(frame, () => props.onClose());
   return (
     <section
@@ -28,7 +29,12 @@ export const EffectChooser = (props: EffectChooserProps) => {
       onPointerDown={raise}
       onFocusIn={raise}
     >
-      <header class={styles['header']} {...followPointer(() => shift)}>
+      <header
+        class={styles['header']}
+        onPointerDown={pointer.onPointerDown}
+        onPointerMove={pointer.onPointerMove}
+        onLostPointerCapture={pointer.onLostPointerCapture}
+      >
         <h2 class={styles['title']}>{readText('widget.memenu.effects')}</h2>
       </header>
       <button

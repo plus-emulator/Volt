@@ -14,8 +14,6 @@ interface TileFloorProps {
   readonly onPress: (tile: Tile) => void;
 }
 
-const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
-
 export const TileFloor = (props: TileFloorProps) => {
   let grid: HTMLElement | undefined;
   const place = ({ x, y }: Tile) => ({ '--x': x + props.radius, '--y': y + props.radius });
@@ -29,7 +27,9 @@ export const TileFloor = (props: TileFloorProps) => {
         class={styles['floor']}
         style={{ '--edge': 2 * props.radius + 1 }}
         aria-label={props.title}
-        {...(IS_TOUCH ? {} : props.pointer)}
+        onPointerDown={props.pointer.onPointerDown}
+        onPointerMove={props.pointer.onPointerMove}
+        onLostPointerCapture={props.pointer.onLostPointerCapture}
       >
         <For each={listTiles(props.radius)} keyed={({ number }) => number}>
           {(tile) => (

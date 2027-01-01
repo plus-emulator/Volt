@@ -22,14 +22,6 @@ interface MenuFrameProps {
 
 const [isFolded, setFolded] = createSignal(false);
 
-const describeLook = (look: MenuFrameProps['look']) => ({
-  'data-bare': look === 'bare' ? '' : undefined,
-  'data-own': look === 'other' ? undefined : '',
-  'data-pet': look === 'pet' ? '' : undefined,
-  'data-group': look === 'group' ? '' : undefined,
-  'data-wired': look === 'wired' ? '' : undefined,
-});
-
 const MenuName = (props: Pick<MenuFrameProps, 'name' | 'onOpenName'>) => {
   const readText = useWindowTexts();
   return (
@@ -45,6 +37,16 @@ const MenuName = (props: Pick<MenuFrameProps, 'name' | 'onOpenName'>) => {
     </Show>
   );
 };
+
+const FoldButton = () => (
+  <button
+    class={styles['fold']}
+    type="button"
+    aria-label={isFolded() ? 'Unfold the menu' : 'Fold the menu'}
+    aria-expanded={isFolded() ? 'false' : 'true'}
+    onClick={() => setFolded(!isFolded())}
+  />
+);
 
 export const MenuFrame = (props: MenuFrameProps) => {
   const canFold = () => props.look !== 'wired' && props.look !== 'bare';
@@ -70,7 +72,11 @@ export const MenuFrame = (props: MenuFrameProps) => {
       <nav
         ref={setMenu}
         class={[bubbleStyles['bubble'], styles['menu']]}
-        {...describeLook(props.look)}
+        data-bare={props.look === 'bare'}
+        data-own={props.look !== 'other'}
+        data-pet={props.look === 'pet'}
+        data-group={props.look === 'group'}
+        data-wired={props.look === 'wired'}
         data-folded={isShownFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={props.label}
@@ -82,13 +88,7 @@ export const MenuFrame = (props: MenuFrameProps) => {
           <div class={styles['commands']}>{props.children}</div>
         </Show>
         <Show when={canFold()}>
-          <button
-            class={styles['fold']}
-            type="button"
-            aria-label={isFolded() ? 'Unfold the menu' : 'Fold the menu'}
-            aria-expanded={isFolded() ? 'false' : 'true'}
-            onClick={() => setFolded(!isFolded())}
-          />
+          <FoldButton />
         </Show>
       </nav>
     </FollowingFrame>

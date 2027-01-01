@@ -9,6 +9,7 @@
     "code-rules/boolean-name-prefix": "error",
     "code-rules/no-destructured-props": "error",
     "code-rules/lazy-panel-boundary": "error",
+    "code-rules/no-element-spread": "error",
     "code-rules/no-html-injection": "error",
     "array-callback-return": "error",
     "complexity": ["error", 8],
@@ -26,7 +27,16 @@
     "no-param-reassign": "error",
     "no-restricted-imports": [
       "error",
-      { "patterns": ["assert", "node:assert", "node:assert/*", "node:test", "bun:test"] }
+      {
+        "paths": [
+          {
+            "name": "@solidjs/web",
+            "importNames": ["Dynamic", "dynamic"],
+            "message": "It adds 2.5 KB to the first room. Choose the component with a keyed Show."
+          }
+        ],
+        "patterns": ["assert", "node:assert", "node:assert/*", "node:test", "bun:test"]
+      }
     ],
     "no-script-url": "error",
     "no-self-compare": "error",

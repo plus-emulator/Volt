@@ -23,15 +23,23 @@ interface PanelHeaderProps {
   readonly onClose: () => void;
 }
 
-export const PanelHeader = (props: PanelHeaderProps) => (
-  <header class={styles['header']} {...followPointer(() => props.grip)}>
-    <Show when={props.subtitle}>
-      <p class={styles['subtitle']}>{props.subtitle}</p>
-    </Show>
-    <h2 class={styles['title']}>{props.title}</h2>
-    <Show when={props.onHelp}>
-      {(showHelp) => <HelpButton class={[styles['button'], styles['help']]} onPress={() => showHelp()()} />}
-    </Show>
-    <CloseButton onPress={() => props.onClose()} />
-  </header>
-);
+export const PanelHeader = (props: PanelHeaderProps) => {
+  const pointer = followPointer(() => props.grip);
+  return (
+    <header
+      class={styles['header']}
+      onPointerDown={pointer.onPointerDown}
+      onPointerMove={pointer.onPointerMove}
+      onLostPointerCapture={pointer.onLostPointerCapture}
+    >
+      <Show when={props.subtitle}>
+        <p class={styles['subtitle']}>{props.subtitle}</p>
+      </Show>
+      <h2 class={styles['title']}>{props.title}</h2>
+      <Show when={props.onHelp}>
+        {(showHelp) => <HelpButton class={[styles['button'], styles['help']]} onPress={() => showHelp()()} />}
+      </Show>
+      <CloseButton onPress={() => props.onClose()} />
+    </header>
+  );
+};
