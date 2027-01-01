@@ -1,4 +1,9 @@
 @layer components {
+  .offer {
+    display: flex;
+    flex-direction: column;
+  }
+
   .story {
     margin: 0;
     padding: 0.5625rem 0.625rem;

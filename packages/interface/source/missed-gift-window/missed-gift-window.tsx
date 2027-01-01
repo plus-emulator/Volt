@@ -26,15 +26,17 @@ export const MissedGiftWindow = (props: MissedGiftWindowProps) => {
         rules={OFFER_RULES}
         onClose={props.commands.putOffMissedGifts}
       >
-        <WelcomeBanner picture={props.locateImage('nux/nux_cropped_frank.png')}>
-          {readText('nux.offer.old.user.title')}
-        </WelcomeBanner>
-        <p class={styles['story']}>{readText('nux.offer.old.user.summary')}</p>
-        <div class={styles['answers']}>
-          <LinkButton onPress={() => setIsRefusing(true)}>{readText('nux.offer.old.user.button.skip')}</LinkButton>
-          <PushButton isMainAction onPress={() => props.commands.answerMissedGifts('wanted')}>
-            {readText('nux.offer.old.user.button.verify')}
-          </PushButton>
+        <div class={styles['offer']}>
+          <WelcomeBanner picture={props.locateImage('nux/nux_cropped_frank.png')}>
+            {readText('nux.offer.old.user.title')}
+          </WelcomeBanner>
+          <p class={styles['story']}>{readText('nux.offer.old.user.summary')}</p>
+          <div class={styles['answers']}>
+            <LinkButton onPress={() => setIsRefusing(true)}>{readText('nux.offer.old.user.button.skip')}</LinkButton>
+            <PushButton isMainAction onPress={() => props.commands.answerMissedGifts('wanted')}>
+              {readText('nux.offer.old.user.button.verify')}
+            </PushButton>
+          </div>
         </div>
       </Panel>
       <Show when={isRefusing()}>

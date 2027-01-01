@@ -32,26 +32,28 @@ export const NewcomerGiftWindow = (props: NewcomerGiftWindowProps) => {
   };
   return (
     <Panel title={title()} rules={GIFT_RULES} onClose={props.commands.putOffGifts}>
-      <WelcomeBanner picture={props.locateImage('nux/nux_present.png')}>
-        {readText('nux.gift.selection.choose.one')}
-      </WelcomeBanner>
-      <Show when={step()}>
-        {(shown) => (
-          <div class={styles['gifts']}>
-            <For each={shown().gifts}>
-              {(gift, index) => (
-                <NewcomerGiftChoice
-                  title={gift.products
-                    .map(({ code, textKey }) => props.nameProduct(code, textKey))
-                    .join(decodeURIComponent(readText('nux.gift.selection.separator')))}
-                  picture={props.locateImage(gift.picture)}
-                  onTake={() => choose(index())}
-                />
-              )}
-            </For>
-          </div>
-        )}
-      </Show>
+      <div>
+        <WelcomeBanner picture={props.locateImage('nux/nux_present.png')}>
+          {readText('nux.gift.selection.choose.one')}
+        </WelcomeBanner>
+        <Show when={step()}>
+          {(shown) => (
+            <div class={styles['gifts']}>
+              <For each={shown().gifts}>
+                {(gift, index) => (
+                  <NewcomerGiftChoice
+                    title={gift.products
+                      .map(({ code, textKey }) => props.nameProduct(code, textKey))
+                      .join(decodeURIComponent(readText('nux.gift.selection.separator')))}
+                    picture={props.locateImage(gift.picture)}
+                    onTake={() => choose(index())}
+                  />
+                )}
+              </For>
+            </div>
+          )}
+        </Show>
+      </div>
     </Panel>
   );
 };
