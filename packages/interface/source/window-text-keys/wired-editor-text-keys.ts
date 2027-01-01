@@ -1,4 +1,8 @@
 export const WIRED_EDITOR_TEXT_KEYS = [
+  'wired.ui.input.add',
+  'wired.ui.input.invalid_selection',
+  'wired.ui.input.remove',
+  'wired.ui.input.select',
   'wired.ui.input.title',
   'wiredfurni.applysnapshot',
   'wiredfurni.context_menu.conditions.add',

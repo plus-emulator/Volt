@@ -77,6 +77,21 @@
     }
   }
 
+  .tree {
+    --chooser-hovered: var(--tree-hovered, #e0e0e0);
+
+    inset-block-start: anchor(end);
+    inline-size: clamp(11.25rem, anchor-size(width), 17.5rem);
+    padding: 0.0625rem;
+    position-try-fallbacks: flip-block;
+
+    & .branch {
+      inset-block-start: calc(anchor(start) - 0.125rem);
+      margin-inline-start: 0.0625rem;
+      padding-block: 0.0625rem;
+    }
+  }
+
   .tabs {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -170,8 +185,12 @@
       background: var(--chooser-alternate, #fafafa);
     }
 
+    &[data-chosen] {
+      background: var(--chooser-choice, #b8e2fc);
+    }
+
     &:is(:hover, :focus-visible, [aria-expanded="true"]) {
-      background: var(--chooser-choice, #e0e0e0);
+      background: var(--chooser-hovered, var(--chooser-choice, #e0e0e0));
     }
 
     &[aria-disabled] {

@@ -1,0 +1,26 @@
+@layer components {
+  .rows {
+    display: grid;
+    gap: 0.3125rem;
+  }
+
+  .row {
+    --select-height: max(1.5rem, var(--size-control));
+    --size-control: max(1.5625rem, var(--size-touch));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-control);
+    align-items: center;
+    gap: 0.3125rem;
+
+    & > button:last-child {
+      display: grid;
+      place-items: center;
+      padding: 0;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+}

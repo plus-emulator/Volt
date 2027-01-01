@@ -7,7 +7,7 @@ import { slider } from '../wired-fields/number-fields.tsx';
 import { bitRows, check, checks, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
 import { rows, rowText } from '../wired-fields/row-fields.tsx';
 import { section, when } from '../wired-fields/section.tsx';
-import { inputNames } from '../wired-fields/special-fields.tsx';
+import { inputNames } from '../wired-fields/input-rows.tsx';
 import { text, textMenu } from '../wired-fields/text-fields.tsx';
 import { variable, variableSelect } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
@@ -157,7 +157,7 @@ export const TRIGGER_BOXES: WiredDescriptions = {
     ]),
   ),
   32: describeWith(windows),
-  33: describeWith({ ...windows, width: 1.2 }, inputNames),
+  33: describeWith({ ...windows, width: 1.2 }, ...inputNames),
   34: describe(),
   35: describeWith(
     { hasPicksInSources: true, holder: { holderAt: 0, holders: TARGET_HOLDERS } },

@@ -1,12 +1,12 @@
 import type { WiredVariable } from '@volt/world';
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import { readRecentVariables } from './recent-variables.ts';
-import { growShortTree, growTree, type VariableNode } from './variable-tree.ts';
+import { growShortTree, growTree, type TreeNode } from './name-tree.ts';
 
 export interface ChooserTab {
   readonly name: string;
   readonly title: WiredTextKey;
-  readonly list: (variables: readonly WiredVariable[], words: string) => readonly VariableNode[];
+  readonly list: (variables: readonly WiredVariable[], words: string) => readonly TreeNode<WiredVariable>[];
 }
 
 const MADE_BY_PLAYER: readonly number[] = [0, 2];

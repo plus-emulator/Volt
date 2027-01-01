@@ -6,7 +6,7 @@
     min-block-size: 1.625rem;
 
     & button:disabled:not(fieldset:disabled *) > * {
-      opacity: 50%;
+      opacity: 0.5;
     }
   }
 

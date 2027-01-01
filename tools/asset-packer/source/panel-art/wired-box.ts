@@ -139,6 +139,7 @@ const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
     { name: 'open-editor', sheet: `${art.pictures}_message_editor_popout` },
     { name: 'more-tiles', sheet: `${art.pictures}_enlarge_image` },
     { name: 'fewer-tiles', sheet: `${art.pictures}_reduce_image` },
+    { name: 'remove-input', sheet: 'wired_input_remove' },
     ...TILE_TOOLS.map((tool) => ({ name: `${tool}-tiles`, sheet: `wired_${tool}` })),
     ...TILE_ICONS,
   ];

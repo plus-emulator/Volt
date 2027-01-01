@@ -35,6 +35,7 @@
     --chooser-picture-hovered: 1;
     --chooser-picture-chosen: 1;
     --chooser-tab-hovered: var(--color-hovered);
+    --tree-hovered: var(--color-hovered);
     --chooser-tab-hovered-shadow: var(--chooser-tab-shadow);
   }
 

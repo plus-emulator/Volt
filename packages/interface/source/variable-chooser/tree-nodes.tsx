@@ -1,58 +1,59 @@
-import type { WiredVariable } from '@volt/world';
 import { createSignal, createUniqueId, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './variable-chooser.module.css';
-import { canReach, type VariableNode } from './variable-tree.ts';
+import { canReach, type Named, type TreeNode } from './name-tree.ts';
 
-interface NodeChoice {
-  readonly canChoose: (variable: WiredVariable) => boolean;
-  readonly onChoose: (variable: WiredVariable) => void;
+interface NodeChoice<Item> {
+  readonly chosen?: Item | undefined;
+  readonly hint?: (node: TreeNode<Item>) => string;
+  readonly canChoose: (item: Item) => boolean;
+  readonly onChoose: (item: Item) => void;
 }
 
-interface VariableNodesProps extends NodeChoice {
-  readonly nodes: readonly VariableNode[];
+interface TreeNodesProps<Item> extends NodeChoice<Item> {
+  readonly nodes: readonly TreeNode<Item>[];
+  readonly rowHeight?: number;
 }
 
-interface NodeRowProps extends NodeChoice {
-  readonly node: VariableNode;
+interface NodeRowProps<Item> extends NodeChoice<Item> {
+  readonly node: TreeNode<Item>;
   readonly isStriped: boolean;
   readonly isOpen: boolean;
   readonly anchor: string;
   readonly onEnter: () => void;
 }
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
+const TOUCH_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 0;
+const USUAL_HEIGHT = 20;
 const LONGEST_LIST = 300;
 
-const NodeRow = (props: NodeRowProps) => {
-  const text = useWiredTexts();
-  const ownVariable = () => {
-    const { variable } = props.node;
-    return variable && props.canChoose(variable) ? variable : undefined;
+const markWhen = (isMarked: boolean | undefined): '' | undefined => (isMarked ? '' : undefined);
+
+const NodeRow = <Item extends Named>(props: NodeRowProps<Item>) => {
+  const ownItem = () => {
+    const { item } = props.node;
+    return item && props.canChoose(item) ? item : undefined;
   };
-  const isUseless = () => !canReach(props.node, props.canChoose);
-  const hint = (): string => {
-    if (isUseless()) return text('wiredfurni.variable_picker.tooltip_disabled');
-    return ownVariable() ? '' : text('wiredfurni.variable_picker.tooltip_not_selectable');
-  };
+  const isChosen = () => props.chosen !== undefined && props.node.item === props.chosen;
+  const openState = () => (props.isOpen ? 'true' : 'false');
   return (
     <button
       class={styles['node']}
       type="button"
-      title={hint()}
-      aria-disabled={ownVariable() ? undefined : 'true'}
-      aria-expanded={props.node.children.length > 0 ? (props.isOpen ? 'true' : 'false') : undefined}
-      data-striped={props.isStriped ? '' : undefined}
-      data-useless={isUseless() ? '' : undefined}
+      title={props.hint?.(props.node)}
+      aria-disabled={ownItem() ? undefined : 'true'}
+      aria-expanded={props.node.children.length > 0 ? openState() : undefined}
+      data-striped={markWhen(props.isStriped)}
+      data-useless={markWhen(!canReach(props.node, props.canChoose))}
+      data-chosen={markWhen(isChosen())}
       style={{ 'anchor-name': props.isOpen ? props.anchor : 'none' }}
       onPointerEnter={() => props.onEnter()}
       onFocus={() => props.onEnter()}
       onClick={() => {
-        const variable = ownVariable();
-        if (variable) props.onChoose(variable);
+        const item = ownItem();
+        if (item) props.onChoose(item);
       }}
     >
       <span class={styles['name']}>{props.node.name}</span>
@@ -63,27 +64,27 @@ const NodeRow = (props: NodeRowProps) => {
   );
 };
 
-export const VariableNodes = (props: VariableNodesProps) => {
+export const TreeNodes = <Item extends Named>(props: TreeNodesProps<Item>) => {
   const anchor = `--${createUniqueId()}`;
   const [openName, setOpenName] = createSignal<string>();
   const openNode = () => props.nodes.find(({ children, name }) => children.length > 0 && name === openName());
-  const height = () => props.nodes.length * ROW_HEIGHT;
+  const rowHeight = () => Math.max(props.rowHeight ?? USUAL_HEIGHT, TOUCH_HEIGHT);
+  const height = () => props.nodes.length * rowHeight();
   return (
     <>
       <div
         class={[styles['nodes'], scrollStyles['flat']]}
         style={{ 'block-size': `${Math.min(height(), LONGEST_LIST)}px` }}
       >
-        <VirtualGrid entries={props.nodes} cellHeight={ROW_HEIGHT}>
+        <VirtualGrid entries={props.nodes} cellHeight={rowHeight()}>
           {(node, position) => (
             <NodeRow
+              {...props}
               node={node()}
               isStriped={position % 2 === 1}
               isOpen={node() === openNode()}
               anchor={anchor}
-              canChoose={props.canChoose}
               onEnter={() => setOpenName(node().name)}
-              onChoose={props.onChoose}
             />
           )}
         </VirtualGrid>
@@ -95,7 +96,7 @@ export const VariableNodes = (props: VariableNodesProps) => {
             data-beside-bar={height() > LONGEST_LIST ? '' : undefined}
             style={{ 'position-anchor': anchor }}
           >
-            <VariableNodes nodes={node().children} canChoose={props.canChoose} onChoose={props.onChoose} />
+            <TreeNodes {...props} nodes={node().children} />
           </div>
         )}
       </Show>

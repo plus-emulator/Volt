@@ -20,7 +20,7 @@ export const createSearch = (sources: SearchSources) => {
     return sources.variables.find((variable) => variable.name.toLowerCase() === wanted && sources.canChoose(variable));
   };
   const findFirst = (): WiredVariable | undefined => {
-    const variable = tab() === SEARCH_TAB ? nodes()[0]?.variable : undefined;
+    const variable = tab() === SEARCH_TAB ? nodes()[0]?.item : undefined;
     return variable && sources.canChoose(variable) ? variable : undefined;
   };
   const choose = (variable: WiredVariable | undefined): void => {
