@@ -12,6 +12,12 @@
     --color-row: var(--color-field-hovered);
     --color-row-striped: #eee;
     --color-row-tools: #d9d9d9;
+    --color-name-row-shaded: #e9e9e1;
+    --color-name-row-hovered: #b6d9ff;
+    --color-name-row-chosen: #9ab8d9;
+    --color-profile-note: #878787;
+    --color-profile-cover: rgb(137 137 133 / 80%);
+    --color-profile-cover-card: #e9e9e1;
     --color-tool: #fff;
     --color-link-hovered: #91c2ff;
     --color-shop-header: #0e3f52;

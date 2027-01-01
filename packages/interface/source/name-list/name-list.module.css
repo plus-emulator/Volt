@@ -31,15 +31,15 @@
     }
 
     &[data-is-shaded] {
-      background: #e9e9e1;
+      background: var(--color-name-row-shaded);
     }
 
     &:hover {
-      background: #b6d9ff;
+      background: var(--color-name-row-hovered);
     }
 
     &:has([aria-pressed="true"]) {
-      background: #9ab8d9;
+      background: var(--color-name-row-chosen);
     }
 
     &:hover::after {

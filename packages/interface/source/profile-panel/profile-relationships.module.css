@@ -87,7 +87,7 @@
   .note {
     grid-column: 2;
     padding-inline-start: 0.6875rem;
-    color: #878787;
+    color: var(--color-profile-note);
     line-height: 1rem;
   }
 }
