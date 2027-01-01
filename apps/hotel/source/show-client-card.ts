@@ -1,9 +1,6 @@
 import type { ControlSources } from './hotel-controls.ts';
 
-const readBuild = (): string => {
-  const build: unknown = import.meta.env['VITE_BUILD'];
-  return typeof build === 'string' ? build : 'unknown';
-};
+const readBuild = (): string => document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? 'unknown';
 
 interface ClientCard {
   readonly id: string;
