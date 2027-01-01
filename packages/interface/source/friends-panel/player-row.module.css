@@ -184,6 +184,7 @@
     color: var(--color-text-on-bubble);
     font: inherit;
     font-weight: bold;
+    white-space: pre;
 
     @media (pointer: coarse) {
       block-size: var(--size-control);

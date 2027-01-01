@@ -7,7 +7,6 @@
     min-inline-size: 0;
     align-self: stretch;
     text-align: start;
-    white-space: nowrap;
 
     &::after {
       flex: none;
