@@ -14,6 +14,7 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - The hotel does not answer a photo request in some cases, so the client stops waiting after 30 seconds.
 - A bought poster flies to the inventory button, as in the official client.
 - The hotel refuses a poster with an ordinary alert. The camera treats any alert as a refusal while it waits for a poster.
+- A hotel can deny a player the camera. The camera button and the picture in the room window then go away, and the `camera` link does nothing. The official client reads a second permission, `NAVIGATOR_ROOM_THUMBNAIL_CAMERA`, for the room window. PlusEMU gives both permissions the same value, so the client reads only `CAMERA`.
 - `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.
 
 A video plays in the official window, which opens over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.

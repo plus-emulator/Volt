@@ -34,13 +34,15 @@ const readBubbleLink =
     return choose && (() => preferences.hideBubbles(choose(preferences.hasHiddenBubbles)));
   };
 
+const ignoreLink = (): void => undefined;
+
 export const createToolLinks = ({ openPanel, player, preferences, room }: LinkSources): LinkReaders => {
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
       canOpen ? () => openPanel(name) : undefined;
   return {
-    camera: open('camera'),
+    camera: player.canUseCamera ? open('camera') : () => ignoreLink,
     'chat-history': open('past-chat'),
     'floor-editor': open('floor', isRoomOwner(room)),
     'furni-chooser': open('furniture'),
@@ -81,8 +83,6 @@ const readWiredLink =
       ? () =>
           sources.wired.canRead ? sources.openPanel('wired', [action, ...place].join('/')) : refuseWiredMenu(sources)
       : undefined;
-
-const ignoreLink = (): void => undefined;
 
 const readTrackLink =
   (openPanel: LinkSources['openPanel']): LinkReader =>
