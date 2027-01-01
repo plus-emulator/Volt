@@ -1,6 +1,6 @@
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { ownWords } from '../wired-fields/field-text.ts';
-import { note, usage } from '../wired-fields/note.tsx';
+import { usage } from '../wired-fields/note.tsx';
 import { namedNumber, number, sliderOf } from '../wired-fields/number-fields.tsx';
 import { check, checks, menu, radioRows, radios, radiosOf, select, titled } from '../wired-fields/plain-fields.tsx';
 import { rewardLimit, rewardRows } from '../wired-fields/reward-fields.tsx';
@@ -92,11 +92,7 @@ export const PLAYER_ACTION_BOXES: WiredDescriptions = {
       ),
       enabledWhen((form) => form.readNumber(0) > 0, [namedNumber(3, ownWords('n ='), { least: 1, most: 1000 })]),
     ]),
-    checks(ownWords('Unique rewards'), [
-      check(1, ownWords('Give each reward once'), {
-        below: [note(ownWords('Each player gets every reward one time. The chances are not used.'))],
-      }),
-    ]),
+    checks('wiredfurni.params.reward.unique', [check(1, 'wiredfurni.params.reward.unique.info')]),
     rewardRows,
   ),
   31: describe(

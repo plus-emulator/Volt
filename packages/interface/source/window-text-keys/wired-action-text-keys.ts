@@ -90,6 +90,8 @@ export const WIRED_ACTION_TEXT_KEYS = [
   'wiredfurni.params.progress_achievement.mode.1',
   'wiredfurni.params.progress_achievement.name',
   'wiredfurni.params.progress_achievement.score',
+  'wiredfurni.params.reward.unique',
+  'wiredfurni.params.reward.unique.info',
   'wiredfurni.params.reward_track.add_to_existing_score',
   'wiredfurni.params.reward_track.progress.ids',
   'wiredfurni.params.reward_track.progress.mode',

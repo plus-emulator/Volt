@@ -22,7 +22,13 @@ export const BoxMenu = (props: { readonly commands: readonly BoxCommand[] }) => 
   const describeHint = (hint: WiredTextKey | undefined) => hint && text(hint);
   return (
     <>
-      <button class={styles['opener']} type="button" aria-label="Menu" title="Menu" popovertarget={menuId}>
+      <button
+        class={styles['opener']}
+        type="button"
+        aria-label={text('wiredfurni.params.menu')}
+        title={text('wiredfurni.params.menu')}
+        popovertarget={menuId}
+      >
         <ArtIcon name="box-menu" title="≡" />
       </button>
       <div id={menuId} class={styles['menu']} popover="auto">

@@ -65,6 +65,7 @@ export const WIRED_EDITOR_TEXT_KEYS = [
   'wiredfurni.params.link.row',
   'wiredfurni.params.link.row_count',
   'wiredfurni.params.link.row_error',
+  'wiredfurni.params.menu',
   'wiredfurni.params.menu.clear_picks',
   'wiredfurni.params.menu.close',
   'wiredfurni.params.menu.copy',
