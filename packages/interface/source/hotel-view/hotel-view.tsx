@@ -32,7 +32,6 @@ export const HotelView = (props: HotelViewProps) => {
   });
   return (
     <main
-      class={styles['view']}
       style={{
         '--news-text': colors.textColor,
         '--news-etching': colors.etchingColor,

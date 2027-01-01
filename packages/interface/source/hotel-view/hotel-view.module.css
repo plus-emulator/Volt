@@ -1,14 +1,9 @@
 @layer components {
-  .view {
-    position: absolute;
-    inset: 0;
-    background: var(--color-hotel-backdrop);
-  }
-
   .content {
     position: absolute;
     inset-block: calc(var(--edge-top) + 0.625rem) calc(var(--edge-bottom) + 0.75rem);
     inset-inline-start: 16rem;
+    z-index: -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -22,6 +17,11 @@
       inset-block-start: 14.75rem;
       inset-inline-start: 1rem;
       inline-size: calc(100% - 2rem);
+
+      @supports (inset-block-start: anchor(end)) {
+        position-anchor: --purse-column;
+        inset-block-start: max(calc(anchor(end, 0rem) + 0.25rem), 12.75rem);
+      }
     }
   }
 }

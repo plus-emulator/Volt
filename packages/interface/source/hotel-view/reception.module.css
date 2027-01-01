@@ -2,7 +2,8 @@
   .reception {
     position: absolute;
     inset: 0;
-    inset-block-end: calc(var(--edge-bottom) - 0.5rem);
+    z-index: -1;
+    border-block-end: calc(var(--edge-bottom) - 0.5rem) solid var(--color-hotel-backdrop);
     background:
       var(--sky) bottom / 100% max(100%, 64rem),
       linear-gradient(#28287f, #130f44);
