@@ -1,5 +1,7 @@
 # Wallpaper, floors and landscapes are tried on before they are bought
 
+Accepted on 1 January 2027.
+
 In the official shop a player drags any single piece of furniture into the room, and is asked to buy it there. We do the same for floor and wall furniture, wallpaper, floors and landscapes.
 
 A decoration counts as dropped anywhere on the floor or on a wall. The room then shows the new look while the shop asks. The other two parts of the room keep their look. The old look comes back when the player refuses, cannot pay or the purchase fails. After the purchase we apply the bought item, unless the room already has that look.

@@ -1,6 +1,6 @@
 # Habbo pages keep their headings and leave out pictures
 
-Draft of 31 December 2026.
+Accepted on 1 January 2027.
 
 The official client draws a Habbo page with its own small style sheet, `habbopedia_css`. Ours reads the same marks: three sizes of orange headings, paragraphs, bullets, bold orange links and the empty lines `padding-top` and `padding-bottom`. The line breaks of the file itself do not count, as in the official client.
 

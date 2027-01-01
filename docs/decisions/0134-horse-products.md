@@ -1,6 +1,6 @@
 # The packer lists what horse products change
 
-Draft of 1 January 2027.
+Accepted on 1 January 2027.
 
 The window that treats a horse and the shop both show the horse after the treatment, as the official client does. The client must know which parts a saddle, a hairstyle or a dye changes. The hotel's furniture data says this, but the client does not load that large file.
 

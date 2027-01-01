@@ -1,5 +1,7 @@
 # The home room of a group shows the group
 
+Accepted on 1 January 2027.
+
 In the home room of a group the official client shows a box below the purse, with the badge and name of the group. A visitor joins there or asks for membership, and the owner manages the group. The hotel setting `groupRoomInfo.enabled` turns the box on. We could not read that setting of the official hotel. The box is always on here, because Volt shows it too and PlusEMU sends all it needs.
 
 The box follows `group_room_info`. A click on the title folds it, and new facts about the group unfold it again. A click on the badge or the name opens the group window.

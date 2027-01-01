@@ -1,6 +1,6 @@
 # A menu keeps its height over a moving avatar
 
-Draft of 1 January 2027.
+Accepted on 1 January 2027.
 
 Menus and name tags stand over the full picture of an avatar, with the space that the official client has there. Over a pet they stand over its drawn body.
 
