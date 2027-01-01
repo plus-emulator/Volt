@@ -20,6 +20,8 @@ The list of forums, the threads of a forum and the messages of a thread share on
 
 A thread opens at the first message that the player did not read.
 
+A forum without messages reaches the client with an empty name for its last author. The official client writes its usual line with a gap for the name, and ours does the same. The gap is no link, because it leads to nobody.
+
 ## The hotel says why a player may not read a forum
 
 The hotel sends a reason with each right that a player lacks. When a player may not read a forum, the client closes it and shows that reason. For the other rights the reason stands under the button that is off.

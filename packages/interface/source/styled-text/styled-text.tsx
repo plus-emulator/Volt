@@ -18,7 +18,7 @@ export const StyledText = (props: StyledTextProps) => {
       {({ isBold, link, text }) => {
         const filled = () => fillText(text, props.values ?? {});
         return (
-          <Show when={props.onFollow && link} fallback={isBold ? <b>{filled()}</b> : filled()}>
+          <Show when={filled() && props.onFollow && link} fallback={isBold ? <b>{filled()}</b> : filled()}>
             {(followed) => <LinkButton onPress={() => props.onFollow?.(followed())}>{filled()}</LinkButton>}
           </Show>
         );
