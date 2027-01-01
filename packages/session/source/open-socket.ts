@@ -18,7 +18,7 @@ export const openSocket = (url: string, ticket: string): EarlySocket => {
     socket,
     takeChunks: () => {
       socket.removeEventListener('message', keepChunk);
-      return chunks;
+      return chunks.splice(0);
     },
   };
 };
