@@ -28,9 +28,7 @@ const createAnswers = (props: FriendRequestsProps) => {
     );
     return [...new Set([...kept, ...props.requests])];
   });
-  const acceptAll = (): void => {
-    for (const { playerId } of props.requests) props.controls.acceptRequest(playerId);
-  };
+  const acceptAll = (): void => props.controls.acceptRequests(props.requests.map(({ playerId }) => playerId));
   const declineAll = (): void => {
     noteDeclined(props.requests);
     props.controls.declineAllRequests();

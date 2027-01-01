@@ -42,7 +42,7 @@ export const FriendRequestCard = (props: FriendRequestCardProps) => {
           </LinkButton>
         </span>
         <span class={styles['accept']}>
-          <LookButton look="thick" onPress={() => props.friends.acceptRequest(props.request.playerId)}>
+          <LookButton look="thick" onPress={() => props.friends.acceptRequests([props.request.playerId])}>
             <ArtIcon name="request-accept" title="" />
             {readText('widget.friendrequest.accept')}
           </LookButton>

@@ -18,7 +18,7 @@ export const FriendshipState = (props: FriendshipStateProps) => {
   const readText = useWindowTexts();
   const isFriend = followSource(friends, ({ friendsById }) => friendsById.has(props.shown.accountId));
   const isAsked = followSource(friends, ({ askedNames }) => askedNames.has(props.shown.name));
-  const isFull = followSource(friends, (source) => source.isFull);
+  const isFull = followSource(friends, (source) => !source.hasRoomFor(1));
   return (
     <Switch
       fallback={

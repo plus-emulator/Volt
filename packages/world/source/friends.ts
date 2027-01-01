@@ -78,8 +78,8 @@ export class Friends extends Subscribable {
     return this.#askedNames;
   }
 
-  get isFull(): boolean {
-    return this.#friendsById.size >= this.#limit;
+  hasRoomFor(friendCount: number): boolean {
+    return this.#friendsById.size + friendCount <= this.#limit;
   }
 
   limit(limit: number): void {

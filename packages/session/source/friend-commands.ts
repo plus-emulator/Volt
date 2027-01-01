@@ -25,6 +25,7 @@ import {
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
+const MOST_ACCEPTED_AT_ONCE = 50;
 const MOST_REMOVED_AT_ONCE = 100;
 const OWN_LIST_FULL = 1;
 
@@ -64,7 +65,7 @@ export class FriendCommands {
   };
 
   readonly requestFriendship = (playerName: string): void => {
-    if (this.friends.isFull) {
+    if (!this.friends.hasRoomFor(1)) {
       this.#refuseFullList();
       return;
     }
@@ -72,9 +73,14 @@ export class FriendCommands {
     this.#send(encodeRequestFriendship({ playerName }));
   };
 
-  readonly acceptRequest = (playerId: number): void => {
-    if (this.friends.isFull) this.#refuseFullList();
-    else this.#send(encodeAcceptFriendRequests({ playerIds: [playerId] }));
+  readonly acceptRequests = (playerIds: readonly number[]): void => {
+    if (!this.friends.hasRoomFor(playerIds.length)) {
+      this.#refuseFullList();
+      return;
+    }
+    for (let start = 0; start < playerIds.length; start += MOST_ACCEPTED_AT_ONCE) {
+      this.#send(encodeAcceptFriendRequests({ playerIds: playerIds.slice(start, start + MOST_ACCEPTED_AT_ONCE) }));
+    }
   };
 
   readonly declineRequest = (playerId: number): void => {

@@ -41,7 +41,7 @@ export const FriendRequestRow = (props: FriendRequestRowProps) => {
           title="✓"
           label={`${readText('friendlist.tip.accept')}: ${props.request.name}`}
           tip={readText('friendlist.tip.accept')}
-          onPress={() => props.controls.acceptRequest(props.request.playerId)}
+          onPress={() => props.controls.acceptRequests([props.request.playerId])}
         />
         <ArtButton
           icon="friend-decline"
