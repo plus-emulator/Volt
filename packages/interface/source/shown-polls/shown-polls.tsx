@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { Show } from 'solid-js';
+import { hideDismissed } from '../dismissals.ts';
 import { followSource } from '../follow-source.ts';
 import type { PollControls } from '../poll-controls.ts';
 import { PollOfferCard } from '../poll-panel/poll-offer-card.tsx';
@@ -20,11 +21,11 @@ export const ShownPolls = (props: ShownPollsProps) => {
   const quickPoll = followSource(roomPolls, (source) => source.quickPoll);
   return (
     <>
-      <Show when={offer()}>{(shown) => <PollOfferCard offer={shown()} controls={props.polls} />}</Show>
-      <Show when={poll()} keyed>
+      <Show when={hideDismissed(offer())}>{(shown) => <PollOfferCard offer={shown()} controls={props.polls} />}</Show>
+      <Show when={hideDismissed(poll())} keyed>
         {(shown) => <PollPanel poll={shown} controls={props.polls} />}
       </Show>
-      <Show when={quickPoll()}>
+      <Show when={hideDismissed(quickPoll())}>
         {(shown) => (
           <QuickPollCard quickPoll={shown()} controls={props.polls} player={props.player} view={props.view} />
         )}

@@ -30,7 +30,8 @@ export class RoomPolls extends Subscribable {
     this.#room = room;
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      this.closePoll();
+      this.#offer = undefined;
+      this.#poll = undefined;
       this.showQuickPoll(undefined);
     });
   }
@@ -62,12 +63,6 @@ export class RoomPolls extends Subscribable {
     this.announce();
   }
 
-  readonly closePoll = (): void => {
-    this.#offer = undefined;
-    this.#poll = undefined;
-    this.announce();
-  };
-
   showQuickPoll(quickPoll: QuickPoll | undefined): void {
     this.#quickPoll = quickPoll;
     this.announce();
@@ -85,6 +80,4 @@ export class RoomPolls extends Subscribable {
     if (!this.#quickPoll) return;
     this.showQuickPoll({ ...this.#quickPoll, counts, closesAt, isOver: true, votes: new Map() });
   }
-
-  readonly closeQuickPoll = (): void => this.showQuickPoll(undefined);
 }
