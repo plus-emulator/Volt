@@ -26,7 +26,8 @@ const packListedTexts = (texts: JsonObject, keys: readonly string[]): string =>
 
 export const packFirstRoomTexts = (texts: JsonObject): string => packListedTexts(texts, FIRST_ROOM_TEXT_KEYS);
 
-export const packWindowTexts = (texts: JsonObject): string => packListedTexts(texts, WINDOW_TEXT_KEYS);
+export const packWindowTexts = (texts: JsonObject): string =>
+  [packListedTexts(texts, WINDOW_TEXT_KEYS), packTexts(texts, /^widget\.progmenu\.rewardtrack\./)].join('\n');
 
 export const packWiredTexts = (texts: JsonObject): string => packListedTexts(texts, WIRED_TEXT_KEYS);
 

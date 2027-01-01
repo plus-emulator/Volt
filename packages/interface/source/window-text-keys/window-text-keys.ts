@@ -135,4 +135,6 @@ export const WINDOW_TEXT_KEYS = [
   ...WIRED_SCREEN_TEXT_KEYS,
 ] as const;
 
-export type WindowTextKey = (typeof WINDOW_TEXT_KEYS)[number];
+type TrackTitleKey = `widget.progmenu.rewardtrack.${string}`;
+
+export type WindowTextKey = (typeof WINDOW_TEXT_KEYS)[number] | TrackTitleKey;

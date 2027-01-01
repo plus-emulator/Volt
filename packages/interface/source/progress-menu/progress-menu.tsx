@@ -8,8 +8,7 @@ import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import menuStyles from '../icon-menu/icon-menu.module.css';
 import { loadPanelArt } from '../panel-art.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import { PROGRESS_MENU_TEXT_KEYS } from '../window-text-keys/progress-menu-text-keys.ts';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { listMenuEntries } from './list-menu-entries.ts';
 import styles from './progress-menu.module.css';
 
@@ -20,11 +19,6 @@ interface ProgressMenuProps {
 }
 
 const TOOLBAR_BUTTON = '[data-label]';
-
-const nameEntry = (readText: TextReader, name: string): string => {
-  const key = PROGRESS_MENU_TEXT_KEYS.find((listed) => listed === `widget.progmenu.${name}`);
-  return key ? readText(key) : name;
-};
 
 export const ProgressMenu = (props: ProgressMenuProps) => {
   loadPanelArt('progress-menu');
@@ -53,7 +47,7 @@ export const ProgressMenu = (props: ProgressMenuProps) => {
       class={[menuStyles['menu'], styles['menu']]}
       popover="manual"
     >
-      <For each={entries()} keyed={({ name }) => name}>
+      <For each={entries()} keyed={({ title }) => title}>
         {(entry) => (
           <IconChoice
             icon={
@@ -61,7 +55,7 @@ export const ProgressMenu = (props: ProgressMenuProps) => {
                 <ArtIcon name={entry().icon} title="" />
               </span>
             }
-            title={nameEntry(readText, entry().name)}
+            title={readText(entry().title)}
             onPress={() => {
               props.onClose();
               props.onOpenSection(entry().window, entry().trackId);
