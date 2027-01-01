@@ -1,6 +1,7 @@
 import type { ReachedLevel } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
+import { createSmoothScroll, WHEEL_PIXELS_PER_LINE } from '../create-smooth-scroll.ts';
 import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
 import { TalentProduct } from '../talent-product/talent-product.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -12,27 +13,23 @@ interface LevelRewardsProps {
   readonly locateImage: ProgressControls['locateImage'];
 }
 
-type RowEvent<Kind extends Event> = Kind & { readonly currentTarget: HTMLElement };
+type RowWheelEvent = WheelEvent & { readonly currentTarget: HTMLElement };
 
-const PIXELS_PER_WHEEL_PIXEL = 25 / 40;
+const PIXELS_PER_WHEEL_PIXEL = 25 / WHEEL_PIXELS_PER_LINE;
 
 export const LevelRewards = (props: LevelRewardsProps) => {
   const text = useWindowTexts();
-  let goal = 0;
-  const scrollSideways = ({ currentTarget: row, deltaX, deltaY }: RowEvent<WheelEvent>): void => {
+  const smoothScroll = createSmoothScroll();
+  const scrollSideways = ({ currentTarget: row, deltaX, deltaY }: RowWheelEvent): void => {
     if (Math.abs(deltaX) > Math.abs(deltaY)) return;
-    goal = Math.max(0, Math.min(goal + deltaY * PIXELS_PER_WHEEL_PIXEL, row.scrollWidth - row.clientWidth));
-    row.scrollTo({ left: goal, behavior: 'smooth' });
-  };
-  const rest = ({ currentTarget: row }: RowEvent<Event>): void => {
-    goal = row.scrollLeft;
+    smoothScroll.scroll(row, { left: deltaY * PIXELS_PER_WHEEL_PIXEL });
   };
   const hasRewards = () => props.reached.perks.length + props.reached.rewards.length > 0;
   return (
     <Show when={hasRewards()}>
       <div class={styles['rewards']}>
         <strong>{text('talent.track.common.levelup.rewards')}</strong>
-        <ul onWheel={scrollSideways} onScrollEnd={rest}>
+        <ul onWheel={scrollSideways} onScrollEnd={smoothScroll.rest}>
           <For each={props.reached.perks}>
             {(perk) => (
               <li>
