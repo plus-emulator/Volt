@@ -45,6 +45,7 @@ const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
 
 export class Conversations extends Subscribable {
   #conversationsById: ReadonlyMap<number, Conversation> = new Map();
+  #friendIds: readonly number[] = [];
   #currentFriendId: number | undefined;
   #isOpen = false;
   #lastConfirmationId = 0;
@@ -58,7 +59,7 @@ export class Conversations extends Subscribable {
   }
 
   get friendIds(): readonly number[] {
-    return [...this.#conversationsById.keys()];
+    return this.#friendIds;
   }
 
   get unreadCount(): number {
@@ -83,7 +84,7 @@ export class Conversations extends Subscribable {
   forget(friendId: number): void {
     const remaining = new Map(this.#conversationsById);
     remaining.delete(friendId);
-    this.#conversationsById = remaining;
+    this.#keep(remaining);
     if (this.#currentFriendId !== friendId) this.announce();
     else this.#showFirst();
   }
@@ -177,9 +178,14 @@ export class Conversations extends Subscribable {
     });
   }
 
+  #keep(conversationsById: ReadonlyMap<number, Conversation>): void {
+    if (conversationsById.size !== this.#friendIds.length) this.#friendIds = [...conversationsById.keys()];
+    this.#conversationsById = conversationsById;
+  }
+
   #change(friendId: number, change: Partial<Conversation>): void {
     if (!this.#isOpen && !this.#conversationsById.has(friendId)) this.#currentFriendId = friendId;
-    this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change });
+    this.#keep(new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change }));
     this.announce();
   }
 }
