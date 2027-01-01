@@ -17,17 +17,27 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
   const isOwnAvatar = () => props.target.accountId === player.details?.id;
   const hasSheet = () => isPhone() && !props.target.isBlocked;
   const isMenuOpen = () => (hasSheet() ? isMoreShown() : selection.isMenuOpen());
-  const card = () => ({
-    target: props.target,
-    isOwnAvatar: isOwnAvatar(),
-    people: props.controls,
-    onClose: selection.deselect,
-  });
   return (
     <>
       <Show when={!props.target.isBlocked}>
-        <Show when={hasSheet()} fallback={<AvatarCard {...card()} />}>
-          <AvatarSheet {...card()} onShowMore={() => setMoreShown(!isMoreShown())} />
+        <Show
+          when={hasSheet()}
+          fallback={
+            <AvatarCard
+              target={props.target}
+              isOwnAvatar={isOwnAvatar()}
+              people={props.controls}
+              onClose={selection.deselect}
+            />
+          }
+        >
+          <AvatarSheet
+            target={props.target}
+            isOwnAvatar={isOwnAvatar()}
+            people={props.controls}
+            onClose={selection.deselect}
+            onShowMore={() => setMoreShown(!isMoreShown())}
+          />
         </Show>
       </Show>
       <Show when={isMenuOpen()}>
