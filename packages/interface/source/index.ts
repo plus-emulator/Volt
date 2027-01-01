@@ -87,6 +87,7 @@ export {
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { Overlap, RoomSelection } from './room-selection.ts';
 export type { BotView, Painters, Portrait, TintedFurniture, TurnedFigure } from './painters.ts';
+export { createEventExtension } from './room-event-controls.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export { createRewardWindows, type RewardWindows } from './reward-panel/create-reward-windows.ts';
 export { createForumWindow, type ForumWindow } from './forum-controls.ts';

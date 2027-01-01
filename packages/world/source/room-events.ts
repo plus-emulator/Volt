@@ -13,10 +13,6 @@ export interface RunningEvent extends EventTexts {
   readonly categoryId: number;
 }
 
-export interface ExtendedEvent extends RunningEvent {
-  readonly room: PromotableRoom;
-}
-
 export interface NewRoomEvent extends RunningEvent {
   readonly pageId: number;
   readonly offerId: number;
@@ -32,16 +28,11 @@ export const canNameEvent = (name: string): boolean => name.trim().length >= SHO
 
 export class RoomEvents extends Subscribable {
   #running: RunningEvent | undefined;
-  #extended: ExtendedEvent | undefined;
   #rooms: readonly PromotableRoom[] | undefined;
   #categories: readonly RoomCategory[] = [];
 
   get running(): RunningEvent | undefined {
     return this.#running;
-  }
-
-  get extended(): ExtendedEvent | undefined {
-    return this.#extended;
   }
 
   get rooms(): readonly PromotableRoom[] | undefined {
@@ -54,11 +45,6 @@ export class RoomEvents extends Subscribable {
 
   describeRunning(running: RunningEvent | undefined): void {
     this.#running = running;
-    this.announce();
-  }
-
-  extend(extended: ExtendedEvent | undefined): void {
-    this.#extended = extended;
     this.announce();
   }
 

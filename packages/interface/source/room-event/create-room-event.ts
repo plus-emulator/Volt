@@ -3,7 +3,6 @@ import {
   type CataloguePage,
   canNameEvent,
   type EventTexts,
-  type ExtendedEvent,
   type NewRoomEvent,
   type PromotableRoom,
   type RoomCategory,
@@ -14,6 +13,7 @@ import { createShortage, type Shortage } from '../purchase/create-shortage.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
+import type { ExtendedEvent } from '../room-event-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomEventPageProps {
@@ -61,8 +61,8 @@ const findProblem = ({ name, roomId }: EventDraft): WindowTextKey | undefined =>
 export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): RoomEventForm => {
   const { purse, room, roomEvents: events } = controls;
   const { canPay, ...shortage } = createShortage(purse);
-  const extended = followSource(events.roomEvents, (source) => source.extended);
-  onCleanup(() => events.roomEvents.extend(undefined));
+  const { extend, extended } = events.extension;
+  onCleanup(() => extend(undefined));
   const freeRooms = followSource(events.roomEvents, (source) => source.rooms ?? NO_ROOMS);
   const rooms = createMemo(() => addExtendedRoom(freeRooms(), extended()));
   const categories = followSource(events.roomEvents, (source) => source.categories);
@@ -77,7 +77,7 @@ export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): 
   }));
   const confirmation = createPurchaseConfirmation(controls.catalogue.catalogue, {
     onBought: () => {
-      events.roomEvents.extend(undefined);
+      extend(undefined);
       setWanted((current) => ({ ...current, ...EMPTY_TEXTS }));
       events.commands.requestRooms();
     },

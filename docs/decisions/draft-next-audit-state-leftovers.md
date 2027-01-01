@@ -13,3 +13,7 @@ One signal holds which windows are open. Every window read its opening from it, 
 ## A request opens a window once
 
 The app keeps the last request for a window, because links ask for windows from outside the interface. The interface is built again after a SnowStorm match, and it then repeated that request: a shop that a link had opened came back, also when the player had closed it. The interface now marks each request as used, with the same `dismissals.ts` as the messages that the player closed.
+
+## The extended room event belongs to the interface
+
+No packet says which room event the player wants to extend. The button on the event card sets it, the page of the shop reads it, and it is forgotten when that page closes or the event is bought. So it lives in `createEventExtension` in `room-event-controls.ts` and not in `world`.

@@ -15,11 +15,11 @@ interface EventEditingProps {
 export const EventEditing = (props: EventEditingProps) => {
   const readText = useWindowTexts();
   const { room } = props.controls;
-  const { commands, roomEvents } = props.controls.roomEvents;
+  const { commands, extension } = props.controls.roomEvents;
   const [isEditing, setIsEditing] = createSignal(false);
   const extend = (): void => {
     const { details, roomId } = room.visit;
-    roomEvents.extend({ ...props.event, room: { id: roomId, name: details?.name ?? '' } });
+    extension.extend({ ...props.event, room: { id: roomId, name: details?.name ?? '' } });
     props.onPromote();
   };
   return (

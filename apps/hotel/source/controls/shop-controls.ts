@@ -1,4 +1,4 @@
-import type { HotelControls } from '@volt/interface';
+import { createEventExtension, type HotelControls } from '@volt/interface';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { createOfferPlacement } from './offer-placement.ts';
@@ -11,6 +11,12 @@ const createDragonControls = ({ artSources, session, world }: ControlSources): H
     const { openDragonPreview } = await import('../previews/dragon-preview.ts');
     return openDragonPreview(stage, packages, artSources);
   },
+});
+
+const createEventControls = ({ session, world }: ControlSources): HotelControls['roomEvents'] => ({
+  roomEvents: world.roomEvents,
+  extension: createEventExtension(),
+  commands: session.panelCommands.roomEvents,
 });
 
 export const createShopControls = (
@@ -46,7 +52,7 @@ export const createShopControls = (
       settings: settings.recycler,
       commands: session.panelCommands.recycler,
     },
-    roomEvents: { roomEvents: world.roomEvents, commands: session.panelCommands.roomEvents },
+    roomEvents: createEventControls(sources),
     targetedOffers: {
       targetedOffers: world.targetedOffers,
       commands: session.targetedOffers,
