@@ -1,4 +1,4 @@
-import { lazy } from 'solid-js';
+import { createMemo, lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -23,6 +23,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
   const hasCinematic = followSource(props.wiredRoom.snapshot.cinematic, ({ hasStarted }) => hasStarted);
   const hasLabels = followSource(props.wiredRoom.snapshot.labels, ({ byFurnitureId }) => byFurnitureId.size > 0);
   const hasPictures = followSource(props.wiredRoom.snapshot.pictures, ({ piles }) => piles.length > 0);
+  const hasShownPictures = createMemo((hasShown = false) => hasShown || hasPictures());
   const hasRankings = followSource(props.wiredRoom.snapshot.rankings, ({ shown }) => shown.length > 0);
   const hasScreenWindow = followSource(
     props.wiredRoom.snapshot.screens,
@@ -35,7 +36,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
       <LoadedPanel when={hasCinematic()}>
         <CinematicStage {...props} />
       </LoadedPanel>
-      <LoadedPanel when={hasPictures()}>
+      <LoadedPanel when={hasShownPictures()}>
         <VariablePictures {...props} />
       </LoadedPanel>
       <LoadedPanel when={hasRankings() || props.wiredRoom.rankings.draft() !== undefined}>
