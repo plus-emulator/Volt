@@ -47,6 +47,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   OptionalText: '../optional-text.ts',
   OwnMarketOffer: '../own-market-offer.ts',
   OwnedFurniture: '../owned-furniture.ts',
+  PendingCaseAnswer: '../pending-case.ts',
   PictureOption: '../picture-value.ts',
   PictureValue: '../picture-value.ts',
   Quest: '../quest.ts',
