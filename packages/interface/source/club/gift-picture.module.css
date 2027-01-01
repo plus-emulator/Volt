@@ -11,7 +11,7 @@
     position: absolute;
     inset-block-start: 0.125rem;
     inset-inline-start: 0.625rem;
-    padding-inline: 0.1875rem;
+    padding-inline: 0.3125rem 0.125rem;
     border-radius: 0.5rem;
     background: #f30;
     color: #cc6;
