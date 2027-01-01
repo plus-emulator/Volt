@@ -16,7 +16,7 @@ A figure asks for more files, and a page of hairstyles in the clothes panel asks
 
 ## The socket opens before the client has loaded
 
-`connection.ts` is a separate script of less than 1 KB. It reads `hotel-settings.json`, opens the socket and starts the art worker while the browser still downloads the client. The build must name it as an entry, or the bundler would put it back into the large file. `main.tsx` may not use a top-level `await`: the bundler then stops merging shared modules, and the first room then needs about 60 more scripts and stylesheets.
+`connection.ts` is a separate script of about 2 KB. It reads `hotel-settings.json`, opens the socket and starts the art worker while the browser still downloads the client. The build must name it as an entry, or the bundler would put it back into the large file. `main.tsx` may not use a top-level `await`: the bundler then stops merging shared modules, and the first room then needs about 60 more scripts and stylesheets.
 
 ## Rejected
 
