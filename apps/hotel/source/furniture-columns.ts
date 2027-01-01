@@ -1,6 +1,6 @@
 import type { BuildingControls, FurnitureDescriptionFinder, FurnitureTraitFinder } from '@volt/interface';
 import { POSTER_CLASS } from './furniture-names.ts';
-import { type FurnitureTexts, loadFurnitureTexts, splitFurnitureTexts } from './furniture-texts.ts';
+import type { FurnitureTexts } from './furniture-texts.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { loadText } from './load-text.ts';
 import { readMessageTexts } from './message-texts.ts';
@@ -9,8 +9,10 @@ import type { ArtSources } from './room-art.ts';
 type ColumnLoaders = Pick<BuildingControls, 'loadClassifier' | 'loadDescriptions' | 'loadShopOffer' | 'loadTraits'>;
 
 export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'names'>): ColumnLoaders => {
-  const loadColumn = async (fileName: string): Promise<FurnitureTexts> =>
-    loadFurnitureTexts(`${artSources.assetUrl}/packed/${fileName}`, await artSources.names);
+  const loadColumn = async (fileName: string): Promise<FurnitureTexts> => {
+    const { loadFurnitureTexts } = await import('./furniture-facts.ts');
+    return loadFurnitureTexts(`${artSources.assetUrl}/packed/${fileName}`, await artSources.names);
+  };
   const loadShopOffers = keepLoaded(() => loadColumn('shop-offer-ids.txt'));
   return {
     loadClassifier: keepLoaded(async () => {
@@ -18,6 +20,7 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
       return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names);
     }),
     loadTraits: keepLoaded(async (): Promise<FurnitureTraitFinder> => {
+      const { splitFurnitureTexts } = await import('./furniture-facts.ts');
       const traits = splitFurnitureTexts(await loadColumn('furniture-traits.txt'), ' ');
       return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.includes(trait) ?? false;
     }),

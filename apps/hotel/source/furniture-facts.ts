@@ -1,5 +1,6 @@
 export { loadFurnitureDescriber } from './furniture-describer.ts';
 export { createFurnitureSearch } from './furniture-search.ts';
+export { loadFurnitureTexts, splitFurnitureTexts } from './furniture-texts.ts';
 export { listFurniture } from './list-furniture.ts';
 export { loadFigureDresser } from './load-figure-dresser.ts';
 export { loadFurnitureClassifier } from './load-furniture-classifier.ts';
