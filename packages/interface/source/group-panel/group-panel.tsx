@@ -19,11 +19,11 @@ export const GroupPanel = (props: GroupPanelProps) => {
   loadPanelArt('groups', 'group-page', 'people', 'alert');
   const isFounded = followSource(props.controls.openGroup, (openGroup) => openGroup.isFounded);
   const { closePart, isOpen, openMembers, openPart } = createOpenParts(props);
-  const word = useWindowTexts();
+  const readText = useWindowTexts();
   return (
     <>
       <Show when={isOpen('summary')}>
-        <Panel title={word('group.window.title')} rules={SUMMARY_RULES} onClose={() => closePart('summary')}>
+        <Panel title={readText('group.window.title')} rules={SUMMARY_RULES} onClose={() => closePart('summary')}>
           <div class={styles['group']}>
             <GroupSummary
               onOpenManagement={() => openPart('management')}
@@ -35,21 +35,20 @@ export const GroupPanel = (props: GroupPanelProps) => {
         </Panel>
       </Show>
       <Show when={isFounded()}>
-        <FoundedWindow controls={props.controls} word={word} />
+        <FoundedWindow controls={props.controls} />
       </Show>
       <Show when={isOpen('management') && props.details.role === 'owner'}>
         <ManageWindow
-          word={word}
           onOpenMembers={() => openMembers('everyone')}
           onClose={() => closePart('management')}
           {...props}
         />
       </Show>
       <Show when={isOpen('members')}>
-        <MemberBrowser word={word} onClose={() => closePart('members')} {...props} />
+        <MemberBrowser onClose={() => closePart('members')} {...props} />
       </Show>
       <Show when={isOpen('invitation') && props.details.canInvite}>
-        <FriendInviter word={word} onClose={() => closePart('invitation')} {...props} />
+        <FriendInviter onClose={() => closePart('invitation')} {...props} />
       </Show>
     </>
   );

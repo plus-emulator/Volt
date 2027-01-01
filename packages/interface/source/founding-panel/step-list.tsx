@@ -1,10 +1,9 @@
 import { For } from 'solid-js';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './step-list.module.css';
 
 interface StepListProps {
   readonly chosenIndex: number;
-  readonly word: TextReader;
   readonly locateImage: (path: string) => string;
 }
 
@@ -15,19 +14,22 @@ const STEPS = [
   { step: 4, picture: 4 },
 ] as const;
 
-export const StepList = (props: StepListProps) => (
-  <ol class={styles['steps']} data-last={props.chosenIndex === STEPS.length - 1 ? '' : undefined}>
-    <For each={STEPS}>
-      {({ picture, step }, index) => (
-        <li class={styles['step']} aria-current={index() === props.chosenIndex ? 'step' : undefined}>
-          <img
-            src={props.locateImage(`guilds/gcreate_${picture}_${index() === props.chosenIndex ? 1 : 0}.png`)}
-            alt=""
-          />
-          <span class={styles['label']}>{props.word(`group.create.steplabel.${step}`)}</span>
-        </li>
-      )}
-    </For>
-    <img class={styles['credit']} src={props.locateImage('guilds/gcreate_icon_credit.png')} alt="" />
-  </ol>
-);
+export const StepList = (props: StepListProps) => {
+  const readText = useWindowTexts();
+  return (
+    <ol class={styles['steps']} data-last={props.chosenIndex === STEPS.length - 1 ? '' : undefined}>
+      <For each={STEPS}>
+        {({ picture, step }, index) => (
+          <li class={styles['step']} aria-current={index() === props.chosenIndex ? 'step' : undefined}>
+            <img
+              src={props.locateImage(`guilds/gcreate_${picture}_${index() === props.chosenIndex ? 1 : 0}.png`)}
+              alt=""
+            />
+            <span class={styles['label']}>{readText(`group.create.steplabel.${step}`)}</span>
+          </li>
+        )}
+      </For>
+      <img class={styles['credit']} src={props.locateImage('guilds/gcreate_icon_credit.png')} alt="" />
+    </ol>
+  );
+};

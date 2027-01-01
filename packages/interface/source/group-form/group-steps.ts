@@ -13,13 +13,13 @@ export const EDITING_STEPS = { identity: 1, badge: 2, colors: 3, final: 5 } as c
 
 export const findStepPicture = (page: GroupFormPage): string => `guilds/group_UI_${PICTURES[page]}.png`;
 
-export const readStepWords = (word: TextReader, page: GroupFormPage, isEditing: boolean) =>
+export const readStepWords = (readText: TextReader, page: GroupFormPage, isEditing: boolean) =>
   isEditing
     ? {
-        caption: word(`group.edit.tabcaption.${EDITING_STEPS[page]}`),
-        description: word(`group.edit.tabdesc.${EDITING_STEPS[page]}`),
+        caption: readText(`group.edit.tabcaption.${EDITING_STEPS[page]}`),
+        description: readText(`group.edit.tabdesc.${EDITING_STEPS[page]}`),
       }
     : {
-        caption: word(`group.create.stepcaption.${FOUNDING_STEPS[page]}`),
-        description: word(`group.create.stepdesc.${FOUNDING_STEPS[page]}`),
+        caption: readText(`group.create.stepcaption.${FOUNDING_STEPS[page]}`),
+        description: readText(`group.create.stepdesc.${FOUNDING_STEPS[page]}`),
       };

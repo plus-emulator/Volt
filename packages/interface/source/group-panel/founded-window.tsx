@@ -5,20 +5,20 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import styles from './founded-window.module.css';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface FoundedWindowProps {
   readonly controls: GroupControls;
-  readonly word: TextReader;
 }
 
 const FOUNDED_RULES: WindowRules = { size: [358, 381], place: 'center', margins: [33, 0, 3] };
 
 export const FoundedWindow = (props: FoundedWindowProps) => {
-  const pieces = createMemo(() => readTextPieces(props.word('group.created.info')));
+  const readText = useWindowTexts();
+  const pieces = createMemo(() => readTextPieces(readText('group.created.info')));
   return (
     <Panel
-      title={props.word('group.created.title')}
+      title={readText('group.created.title')}
       rules={FOUNDED_RULES}
       onClose={props.controls.openGroup.forgetFounded}
     >
@@ -34,7 +34,7 @@ export const FoundedWindow = (props: FoundedWindowProps) => {
         </p>
         <img class={styles['picture']} src={props.controls.locateImage('guilds/group_welcome_info.png')} alt="" />
         <LookButton look="thick" onPress={props.controls.openGroup.forgetFounded}>
-          {props.word('group.created.ok')}
+          {readText('group.created.ok')}
         </LookButton>
       </div>
     </Panel>

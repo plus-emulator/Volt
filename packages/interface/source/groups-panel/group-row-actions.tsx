@@ -2,7 +2,7 @@ import type { ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './groups-panel.module.css';
@@ -10,11 +10,11 @@ import styles from './groups-panel.module.css';
 interface GroupRowActionsProps {
   readonly group: ListedGroup;
   readonly controls: GroupControls;
-  readonly word: TextReader;
   readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const GroupRowActions = (props: GroupRowActionsProps) => {
+  const readText = useWindowTexts();
   const isInvitation = () => props.group.invitationId > 0;
   const isAnswered = followSource(props.controls.invitations, ({ isAnswered: isDone }) =>
     isDone(props.group.invitationId),
@@ -28,7 +28,7 @@ export const GroupRowActions = (props: GroupRowActionsProps) => {
         <Show when={props.group.roomId > 0}>
           <span class={styles['homeRoom']}>
             <LinkButton onPress={() => props.onEnterRoom(props.group.roomId)}>
-              {props.word('groups.home_room')}
+              {readText('groups.home_room')}
             </LinkButton>
           </span>
         </Show>
@@ -36,10 +36,10 @@ export const GroupRowActions = (props: GroupRowActionsProps) => {
     >
       <span class={styles['answers']}>
         <PushButton isDisabled={isAnswered()} onPress={() => answer(true)}>
-          {props.word('groups.invitation.accept')}
+          {readText('groups.invitation.accept')}
         </PushButton>
         <PushButton isDisabled={isAnswered()} onPress={() => answer(false)}>
-          {props.word('groups.invitation.reject')}
+          {readText('groups.invitation.reject')}
         </PushButton>
       </span>
     </Show>

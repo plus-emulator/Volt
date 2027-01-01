@@ -5,14 +5,13 @@ import type { GroupControls } from '../group-controls.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './friend-inviter.module.css';
 
 interface InvitedFriendRowProps {
   readonly friend: Friend;
   readonly groupId: number;
   readonly controls: GroupControls;
-  readonly word: TextReader;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -22,19 +21,20 @@ const PROGRESS_KEYS: Readonly<Record<InvitationProgress, WindowTextKey>> = {
 };
 
 export const InvitedFriendRow = (props: InvitedFriendRowProps) => {
+  const readText = useWindowTexts();
   const progress = followSource(props.controls.openGroup, (openGroup) =>
     openGroup.findInvitationProgress(props.friend.id),
   );
   const title = (): string => {
     const reached = progress();
-    return props.word(reached ? PROGRESS_KEYS[reached] : 'groups.invite_friends.invite');
+    return readText(reached ? PROGRESS_KEYS[reached] : 'groups.invite_friends.invite');
   };
   return (
     <div class={[etchedStyles['box'], styles['row']]}>
       <button
         class={styles['face']}
         type="button"
-        title={props.word('group.members.showinfo')}
+        title={readText('group.members.showinfo')}
         aria-label={`Profile of ${props.friend.name}`}
         onClick={() => props.onOpenProfile(props.friend.id)}
       >

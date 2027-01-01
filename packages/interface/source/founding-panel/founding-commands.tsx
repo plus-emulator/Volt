@@ -1,6 +1,6 @@
 import type { NewGroup } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { createFoundingPurchase } from './create-founding-purchase.ts';
@@ -14,11 +14,11 @@ import { findIdentityProblem, type IdentityProblem } from './identity-problem.ts
 interface FoundingCommandsProps extends FoundingPanelProps {
   readonly draft: NewGroup;
   readonly stepIndex: number;
-  readonly word: TextReader;
   readonly onChangeStep: (stepIndex: number) => void;
 }
 
 export const FoundingCommands = (props: FoundingCommandsProps) => {
+  const readText = useWindowTexts();
   const [problem, setProblem] = createSignal<IdentityProblem | undefined>();
   const purchase = createFoundingPurchase(props.controls.groups);
   let warnedRoomId = 0;
@@ -35,12 +35,10 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
       <span class={styles['back']}>
         <Show
           when={props.stepIndex > 0}
-          fallback={
-            <LinkButton onPress={props.controls.groups.stopFounding}>{props.word('generic.cancel')}</LinkButton>
-          }
+          fallback={<LinkButton onPress={props.controls.groups.stopFounding}>{readText('generic.cancel')}</LinkButton>}
         >
           <LinkButton onPress={() => props.onChangeStep(props.stepIndex - 1)}>
-            {props.word('group.create.previousstep')}
+            {readText('group.create.previousstep')}
           </LinkButton>
         </Show>
       </span>
@@ -48,14 +46,14 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
         when={isLastStep()}
         fallback={
           <span class={styles['next']}>
-            <PushButton onPress={goOn}>{props.word('group.create.nextstep')}</PushButton>
+            <PushButton onPress={goOn}>{readText('group.create.nextstep')}</PushButton>
           </span>
         }
       >
         <FoundingPurchase {...props} purchase={purchase} />
       </Show>
       <Show when={problem()}>
-        {(shown) => <IdentityProblemCard problem={shown()} word={props.word} onClose={() => setProblem(undefined)} />}
+        {(shown) => <IdentityProblemCard problem={shown()} onClose={() => setProblem(undefined)} />}
       </Show>
     </div>
   );

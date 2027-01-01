@@ -7,9 +7,9 @@ import type { GroupPanelProps } from './group-panel-props.ts';
 import { listMemberFilters } from './member-filters.ts';
 import type { TextReader } from '../window-texts.tsx';
 
-export const createMemberSearch = (props: GroupPanelProps, word: TextReader) => {
+export const createMemberSearch = (props: GroupPanelProps, readText: TextReader) => {
   const groupId = createMemo(() => props.details.id);
-  const filters = createMemo(() => listMemberFilters(props.details.role, word));
+  const filters = createMemo(() => listMemberFilters(props.details.role, readText));
   const wantedPart = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedPart);
   const [filter, setFilter] = createSignal<MemberFilter>((previous) => {
     const wanted = wantedPart();

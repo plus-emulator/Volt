@@ -4,11 +4,10 @@ import { describeDate } from '../describe-time.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import styles from './group-header.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupHeaderProps {
   readonly details: GroupDetails;
-  readonly word: TextReader;
   readonly locateImage: (path: string) => string;
   readonly children: SolidElement;
 }
@@ -20,6 +19,7 @@ const ACCESS_KEYS: Readonly<Record<GroupAccess, WindowTextKey>> = {
 };
 
 export const GroupHeader = (props: GroupHeaderProps) => {
+  const readText = useWindowTexts();
   const date = () => (props.details.foundedOn ? describeDate(props.details.foundedOn) : '');
   return (
     <header class={styles['header']}>
@@ -29,18 +29,18 @@ export const GroupHeader = (props: GroupHeaderProps) => {
       <div class={styles['words']}>
         <strong class={styles['name']}>{props.details.name}</strong>
         <span class={styles['access']}>
-          {props.word(ACCESS_KEYS[props.details.access])}
+          {readText(ACCESS_KEYS[props.details.access])}
           <Show when={props.details.canMembersDecorate}>
             <img
               class={styles['decorate']}
               src={props.locateImage('guilds/group_decorate_icon.png')}
               alt=""
-              title={props.word('group.memberscandecorate')}
+              title={readText('group.memberscandecorate')}
             />
           </Show>
         </span>
         <span class={styles['created']}>
-          {props.word('groups.detail.created', { date: date() })}
+          {readText('groups.detail.created', { date: date() })}
           <u>{props.details.ownerName}</u>
         </span>
       </div>

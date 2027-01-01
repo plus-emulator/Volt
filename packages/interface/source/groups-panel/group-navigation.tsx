@@ -3,7 +3,7 @@ import { type Element as SolidElement, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { GROUP_LISTS } from './group-lists.ts';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import styles from './group-navigation.module.css';
@@ -11,7 +11,6 @@ import styles from './group-navigation.module.css';
 interface GroupNavigationProps {
   readonly chosen: GroupListName;
   readonly controls: GroupControls;
-  readonly word: TextReader;
   readonly onChoose: (list: GroupListName) => void;
   readonly children: SolidElement;
 }
@@ -22,13 +21,14 @@ const SECTIONS = [
 ] as const;
 
 export const GroupNavigation = (props: GroupNavigationProps) => {
+  const readText = useWindowTexts();
   const invitationCount = followSource(props.controls.groups, (groups) => groups.invitationCount);
   return (
     <nav class={[etchedStyles['box'], styles['navigation']]} aria-label="Group lists">
       <For each={SECTIONS}>
         {({ key, names }) => (
           <section class={styles['section']}>
-            <h3 class={styles['title']}>{props.word(`groups.navigation.${key}`)}</h3>
+            <h3 class={styles['title']}>{readText(`groups.navigation.${key}`)}</h3>
             <For each={names}>
               {(name) => (
                 <button
@@ -38,7 +38,7 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
                   onClick={() => props.onChoose(name)}
                 >
                   <ArtIcon name={`group-list-${name}`} title="" />
-                  <span class={styles['label']}>{props.word(`groups.list.${GROUP_LISTS[name].number}`)}</span>
+                  <span class={styles['label']}>{readText(`groups.list.${GROUP_LISTS[name].number}`)}</span>
                   <Show when={name === 'invitations' && invitationCount() > 0}>
                     <span class={[etchedStyles['box'], styles['count']]}>{invitationCount()}</span>
                   </Show>

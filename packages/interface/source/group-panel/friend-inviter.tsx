@@ -11,20 +11,20 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import { InvitedFriendRow } from './invited-friend-row.tsx';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 const ROW_HEIGHT = 58;
 const LONGEST_NAME = 25;
 const PAGE_SIZE = 50;
 
 interface FriendInviterProps extends GroupPanelProps {
-  readonly word: TextReader;
   readonly onClose: () => void;
 }
 
 const INVITER_RULES: WindowRules = { size: [370, 437], place: 'center', margins: [36, 3, 3] };
 
 export const FriendInviter = (props: FriendInviterProps) => {
+  const readText = useWindowTexts();
   const friendsById = followSource(props.friends, (source) => source.friendsById);
   const [searchText, setSearchText] = createSignal('');
   const [wantedPage, setWantedPage] = createSignal(0);
@@ -37,17 +37,17 @@ export const FriendInviter = (props: FriendInviterProps) => {
     setWantedPage(0);
   };
   return (
-    <Panel title={props.word('groups.invite_friends.title')} rules={INVITER_RULES} onClose={() => props.onClose()}>
+    <Panel title={readText('groups.invite_friends.title')} rules={INVITER_RULES} onClose={() => props.onClose()}>
       <div class={styles['inviter']}>
         <strong class={styles['name']}>{props.details.name}</strong>
         <div class={styles['search']}>
-          <SearchBox label={props.word('groups.invite_friends.search')} longestText={LONGEST_NAME} onInput={search} />
+          <SearchBox label={readText('groups.invite_friends.search')} longestText={LONGEST_NAME} onInput={search} />
         </div>
         <div class={[etchedStyles['box'], scrollStyles['thin'], styles['list']]}>
           <Show
             when={friends().length > 0 ? pageNumber() + 1 : 0}
             keyed
-            fallback={<p class={styles['empty']}>{props.word('groups.invite_friends.empty')}</p>}
+            fallback={<p class={styles['empty']}>{readText('groups.invite_friends.empty')}</p>}
           >
             <VirtualGrid entries={shownFriends()} cellHeight={ROW_HEIGHT}>
               {(friend) => (
@@ -55,7 +55,6 @@ export const FriendInviter = (props: FriendInviterProps) => {
                   friend={friend()}
                   groupId={props.details.id}
                   controls={props.controls}
-                  word={props.word}
                   onOpenProfile={props.onOpenProfile}
                 />
               )}
@@ -66,7 +65,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
           <PageTurner
             pageNumber={pageNumber()}
             pageCount={pageCount()}
-            hotelText={props.word('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
+            hotelText={readText('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
             onTurn={setWantedPage}
           />
         </div>

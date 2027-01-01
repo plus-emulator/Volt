@@ -4,11 +4,10 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MembershipLineProps {
   readonly details: GroupDetails;
-  readonly word: TextReader;
   readonly onDepart: () => void;
 }
 
@@ -29,17 +28,18 @@ const ROLE_KEYS: Readonly<Record<GroupRole, WindowTextKey>> = {
 };
 
 export const MembershipLine = (props: MembershipLineProps) => {
+  const readText = useWindowTexts();
   const isOwner = () => props.details.role === 'owner';
   return (
     <>
       <span class={styles['role']}>
         <ArtIcon name={ROLE_ICONS[props.details.role] ?? 'group-list-joined'} title="" />
-        {props.word(ROLE_KEYS[props.details.role])}
+        {readText(ROLE_KEYS[props.details.role])}
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>
           <LinkButton onPress={props.onDepart}>
-            {isOwner() ? props.word('group.delete') : props.word('group.leave')}
+            {isOwner() ? readText('group.delete') : readText('group.leave')}
           </LinkButton>
         </span>
       </Show>

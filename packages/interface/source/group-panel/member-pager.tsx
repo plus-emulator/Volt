@@ -4,26 +4,24 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './member-browser.module.css';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberPagerProps {
   readonly page: MemberPage;
-  readonly word: TextReader;
   readonly onTurn: (pageNumber: number) => void;
 }
 
 const LONGEST_PAGE_NUMBER = 3;
 
 export const MemberPager = (props: MemberPagerProps) => {
+  const readText = useWindowTexts();
   const pageCount = () => Math.max(1, props.page.pageCount);
   const [numberText, setNumberText] = createSignal(() => String(props.page.pageNumber + 1));
   const pageWords = () => {
-    const [before = '', after = ''] = props
-      .word('group.members.pageinfo', {
-        amount: String(props.page.matchCount),
-        totalPages: String(pageCount()),
-      })
-      .split('%page%');
+    const [before = '', after = ''] = readText('group.members.pageinfo', {
+      amount: String(props.page.matchCount),
+      totalPages: String(pageCount()),
+    }).split('%page%');
     return { before, after };
   };
   const turnToWanted = (): void => {

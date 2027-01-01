@@ -7,11 +7,10 @@ import { canDismissMember } from './find-member-task.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
-import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberRowProps extends GroupPanelProps {
   readonly member: GroupMember;
-  readonly word: TextReader;
 }
 
 export const MemberRow = (props: MemberRowProps) => {
@@ -25,7 +24,7 @@ export const MemberRow = (props: MemberRowProps) => {
       <button
         class={styles['player']}
         type="button"
-        title={props.word('group.members.showinfo')}
+        title={readText('group.members.showinfo')}
         aria-label={`Profile of ${props.member.name}`}
         onClick={() => props.onOpenProfile(props.member.accountId)}
       >

@@ -16,10 +16,10 @@ interface GroupSummaryProps extends GroupPanelProps {
 }
 
 export const GroupSummary = (props: GroupSummaryProps) => {
-  const word = useWindowTexts();
+  const readText = useWindowTexts();
   return (
     <div class={styles['summary']}>
-      <GroupHeader details={props.details} word={word} locateImage={props.controls.locateImage}>
+      <GroupHeader details={props.details} locateImage={props.controls.locateImage}>
         <Show when={props.details.role === 'owner'}>
           <ArtButton
             icon="group-settings"
@@ -37,23 +37,24 @@ export const GroupSummary = (props: GroupSummaryProps) => {
           <Show when={props.details.roomId > 0}>
             <span class={styles['visit']}>
               <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>
-                {word('groups.detail.homeroom')}
+                {readText('groups.detail.homeroom')}
               </PushButton>
             </span>
           </Show>
           <span class={styles['second']}>
             <Show when={props.details.canInvite}>
-              <PushButton onPress={() => props.onOpenInvitation()}>{word('groups.invite_friends.title')}</PushButton>
+              <PushButton onPress={() => props.onOpenInvitation()}>
+                {readText('groups.invite_friends.title')}
+              </PushButton>
             </Show>
             <JoinButton
               details={props.details}
-              word={word}
               onJoin={props.controls.commands.join}
               locateImage={props.controls.locateImage}
             />
           </span>
         </div>
-        <GroupOverview {...props} word={word} />
+        <GroupOverview {...props} />
       </div>
     </div>
   );

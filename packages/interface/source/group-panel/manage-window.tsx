@@ -4,18 +4,18 @@ import { followSource } from '../follow-source.ts';
 import { GROUP_WINDOW_RULES } from '../group-form/group-form-heading.tsx';
 import type { GroupFormPage } from '../group-form/group-form-page.ts';
 import styles from '../group-form/group-window.module.css';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { ManagedGroupForm } from './managed-group-form.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 
 interface ManageWindowProps extends GroupPanelProps {
-  readonly word: TextReader;
   readonly onOpenMembers: () => void;
   readonly onClose: () => void;
 }
 
 export const ManageWindow = (props: ManageWindowProps) => {
+  const readText = useWindowTexts();
   const management = followSource(props.controls.openGroup, (openGroup) => openGroup.management);
   const [page, setPage] = createSignal<GroupFormPage>('identity');
   const [draft, setDraft] = createSignal<GroupManagement | undefined>(() => management());
@@ -31,7 +31,7 @@ export const ManageWindow = (props: ManageWindowProps) => {
   };
   onCleanup(save);
   return (
-    <Panel title={props.word('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={props.onClose}>
+    <Panel title={readText('group.window.title')} rules={GROUP_WINDOW_RULES} onClose={props.onClose}>
       <div class={styles['window']}>
         <Show when={draft()}>
           {(shown) => (

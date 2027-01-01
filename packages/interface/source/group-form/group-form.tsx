@@ -2,7 +2,7 @@ import type { GroupDraft } from '@volt/world';
 import { createMemo, type Element as SolidElement, Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { BadgeEditor } from './badge-editor.tsx';
 import { GroupColorStep } from './group-color-step.tsx';
 import type { GroupFormPage } from './group-form-page.ts';
@@ -13,7 +13,6 @@ interface GroupFormProps {
   readonly draft: GroupDraft;
   readonly page: GroupFormPage;
   readonly controls: GroupControls;
-  readonly word: TextReader;
   readonly saved?: GroupDraft;
   readonly identityExtra: SolidElement;
   readonly children: SolidElement;
@@ -21,12 +20,13 @@ interface GroupFormProps {
 }
 
 export const GroupForm = (props: GroupFormProps) => {
+  const readText = useWindowTexts();
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   return (
     <div class={styles['step']} data-step={props.page}>
       <Switch fallback={props.children}>
         <Match when={props.page === 'identity'}>
-          <GroupIdentityFields draft={props.draft} word={props.word} onChange={props.onChange} />
+          <GroupIdentityFields draft={props.draft} onChange={props.onChange} />
           {props.identityExtra}
         </Match>
         <Match when={props.page === 'badge'}>
@@ -34,12 +34,11 @@ export const GroupForm = (props: GroupFormProps) => {
             badgeKit={badgeKit()}
             pieces={props.draft.badgePieces}
             savedPieces={props.saved?.badgePieces}
-            word={props.word}
             onChange={(badgePieces) => props.onChange({ badgePieces })}
           />
         </Match>
         <Match when={props.page === 'colors'}>
-          <GroupColorStep badgeKit={badgeKit()} draft={props.draft} word={props.word} onChange={props.onChange} />
+          <GroupColorStep badgeKit={badgeKit()} draft={props.draft} onChange={props.onChange} />
           <Show when={props.saved}>
             {(saved) => (
               <span class={styles['resetColors']}>
@@ -48,7 +47,7 @@ export const GroupForm = (props: GroupFormProps) => {
                     props.onChange({ firstColorId: saved().firstColorId, secondColorId: saved().secondColorId })
                   }
                 >
-                  {props.word('group.edit.reset.color')}
+                  {readText('group.edit.reset.color')}
                 </PushButton>
               </span>
             )}

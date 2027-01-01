@@ -20,15 +20,15 @@ const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], place: 'center', ma
 
 export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   loadPanelArt('groups');
-  const word = useWindowTexts();
-  const pieces = createMemo(() => readTextPieces(word(`group.hcrequired.info.${props.action}`)));
+  const readText = useWindowTexts();
+  const pieces = createMemo(() => readTextPieces(readText(`group.hcrequired.info.${props.action}`)));
   const close = (): void => props.controls.groups.openGroup.needClub();
   const join = (): void => {
     props.controls.shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
     close();
   };
   return (
-    <Panel title={word('group.hcrequired.title')} rules={CLUB_REQUIRED_RULES} onClose={close}>
+    <Panel title={readText('group.hcrequired.title')} rules={CLUB_REQUIRED_RULES} onClose={close}>
       <div class={styles['window']}>
         <div class={styles['banner']}>
           <ArtIcon name="group-club-logo" title="" />
@@ -42,15 +42,15 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
             </For>
           </p>
           <span class={styles['more']}>
-            <LinkButton onPress={join}>{word('group.hcrequired.moreinfo')}</LinkButton>
+            <LinkButton onPress={join}>{readText('group.hcrequired.moreinfo')}</LinkButton>
           </span>
         </div>
         <span class={styles['cancel']}>
-          <LinkButton onPress={close}>{word('generic.cancel')}</LinkButton>
+          <LinkButton onPress={close}>{readText('generic.cancel')}</LinkButton>
         </span>
         <span class={styles['join']}>
           <LookButton look="thick" onPress={join}>
-            {word('group.hcrequired.join')}
+            {readText('group.hcrequired.join')}
           </LookButton>
         </span>
       </div>

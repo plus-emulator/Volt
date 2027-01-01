@@ -22,37 +22,31 @@ const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
   const { groups } = props.controls;
-  const word = useWindowTexts();
+  const readText = useWindowTexts();
   const groupSearch = createGroupSearch(props.controls);
   const [isSetting, setIsSetting] = createSignal(false);
-  const listWords = () => readListWords(word, groupSearch.list());
+  const listWords = () => readListWords(readText, groupSearch.list());
 
   onCleanup(groups.closePage);
 
   return (
     <>
-      <Panel title={word('groups.title')} rules={GROUPS_RULES} onClose={props.onClose}>
+      <Panel title={readText('groups.title')} rules={GROUPS_RULES} onClose={props.onClose}>
         <div class={styles['groups']}>
           <GroupListHeader
             title={listWords().title}
             summary={listWords().summary}
-            settingsTitle={word('groups.settings.title')}
+            settingsTitle={readText('groups.settings.title')}
             onOpenSettings={() => setIsSetting(true)}
           />
-          <GroupNavigation
-            chosen={groupSearch.list()}
-            controls={props.controls}
-            word={word}
-            onChoose={groupSearch.chooseList}
-          >
-            <FoundingButton {...props} word={word} />
+          <GroupNavigation chosen={groupSearch.list()} controls={props.controls} onChoose={groupSearch.chooseList}>
+            <FoundingButton {...props} />
           </GroupNavigation>
           <GroupResults
             list={groupSearch.list()}
             page={groupSearch.page()}
             isLoading={groupSearch.isLoading()}
             controls={props.controls}
-            word={word}
             onSearch={groupSearch.search}
             onEnterRoom={props.onEnterRoom}
             onTurn={groupSearch.turn}
@@ -60,7 +54,7 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
         </div>
       </Panel>
       <Show when={isSetting()}>
-        <InvitationSettings controls={props.controls} word={word} onClose={() => setIsSetting(false)} />
+        <InvitationSettings controls={props.controls} onClose={() => setIsSetting(false)} />
       </Show>
     </>
   );

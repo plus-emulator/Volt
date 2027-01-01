@@ -14,7 +14,7 @@ export const GROUP_LISTS = {
   newest: { number: 5 },
 } as const satisfies Readonly<Record<GroupListName, GroupList>>;
 
-export const readListWords = (word: TextReader, list: GroupListName) => ({
-  title: word(`groups.list.${GROUP_LISTS[list].number}`),
-  summary: word(`groups.list.description.${GROUP_LISTS[list].number}`),
+export const readListWords = (readText: TextReader, list: GroupListName) => ({
+  title: readText(`groups.list.${GROUP_LISTS[list].number}`),
+  summary: readText(`groups.list.description.${GROUP_LISTS[list].number}`),
 });

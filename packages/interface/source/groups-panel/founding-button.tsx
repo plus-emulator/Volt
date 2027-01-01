@@ -4,7 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import type { GroupControls } from '../group-controls.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './group-navigation.module.css';
 
 export interface FoundingControls {
@@ -13,7 +13,8 @@ export interface FoundingControls {
   readonly player: Player;
 }
 
-export const FoundingButton = (props: FoundingControls & { readonly word: TextReader }) => {
+export const FoundingButton = (props: FoundingControls) => {
+  const readText = useWindowTexts();
   const prepareFounding = (): void => {
     if (props.player.isClubMember) {
       props.controls.commands.prepareFounding();
@@ -26,7 +27,7 @@ export const FoundingButton = (props: FoundingControls & { readonly word: TextRe
   return (
     <button class={[etchedStyles['box'], styles['choice']]} type="button" onClick={prepareFounding}>
       <ArtIcon name="group-list-founding" title="" />
-      <span class={styles['label']}>{props.word('groups.create')}</span>
+      <span class={styles['label']}>{readText('groups.create')}</span>
     </button>
   );
 };

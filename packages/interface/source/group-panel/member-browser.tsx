@@ -7,29 +7,28 @@ import { MemberFinder } from './member-finder.tsx';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberBrowserProps extends GroupPanelProps {
-  readonly word: TextReader;
   readonly onClose: () => void;
 }
 
 const MEMBERS_RULES: WindowRules = { size: [352, 431], place: 'center', margins: [33, 0, 3] };
 
 export const MemberBrowser = (props: MemberBrowserProps) => {
-  const search = createMemberSearch(props, props.word);
+  const readText = useWindowTexts();
+  const search = createMemberSearch(props, readText);
   onCleanup(props.controls.openGroup.forgetRemoval);
 
   return (
     <Panel
-      title={props.word('group.members.title', { groupName: props.details.name })}
+      title={readText('group.members.title', { groupName: props.details.name })}
       rules={MEMBERS_RULES}
       onClose={() => props.onClose()}
     >
       <div class={styles['members']}>
         <MemberFinder
           badge={props.details.badge}
-          word={props.word}
           filters={search.filters()}
           filter={search.filter()}
           isSearching={search.isSearching()}
@@ -41,9 +40,7 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
             {(member) => <MemberRow member={member()} {...props} />}
           </For>
         </ul>
-        <Show when={search.memberPage()}>
-          {(page) => <MemberPager page={page()} word={props.word} onTurn={search.turn} />}
-        </Show>
+        <Show when={search.memberPage()}>{(page) => <MemberPager page={page()} onTurn={search.turn} />}</Show>
       </div>
     </Panel>
   );

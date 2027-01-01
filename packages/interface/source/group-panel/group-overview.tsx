@@ -5,36 +5,38 @@ import { GroupCard } from './group-card.tsx';
 import { GroupFooter } from './group-footer.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-summary.module.css';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupOverviewProps extends GroupPanelProps {
-  readonly word: TextReader;
   readonly onOpenMembers: (filter: MemberFilter) => void;
 }
 
-export const GroupOverview = (props: GroupOverviewProps) => (
-  <div class={styles['overview']}>
-    <div class={styles['cards']}>
-      <GroupCard
-        icon="group-list-joined"
-        title={props.word('groups.detail.members')}
-        note={props.word('groups.members', { count: props.details.memberCount })}
-        isDisabled={false}
-        onOpen={() => props.onOpenMembers('everyone')}
-      />
-      <GroupCard
-        icon="group-list-forums"
-        title={props.word('groups.detail.forum')}
-        note={props.word('groups.detail.discussions')}
-        isDisabled={!props.details.hasForum}
-        onOpen={() => props.controls.forums.commands.open(props.details.id)}
-      />
+export const GroupOverview = (props: GroupOverviewProps) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['overview']}>
+      <div class={styles['cards']}>
+        <GroupCard
+          icon="group-list-joined"
+          title={readText('groups.detail.members')}
+          note={readText('groups.members', { count: props.details.memberCount })}
+          isDisabled={false}
+          onOpen={() => props.onOpenMembers('everyone')}
+        />
+        <GroupCard
+          icon="group-list-forums"
+          title={readText('groups.detail.forum')}
+          note={readText('groups.detail.discussions')}
+          isDisabled={!props.details.hasForum}
+          onOpen={() => props.controls.forums.commands.open(props.details.id)}
+        />
+      </div>
+      <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>
+        <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers('requested')}>
+          {readText('groups.detail.pending', { count: props.details.requestCount })}
+        </button>
+      </Show>
+      <GroupFooter {...props} />
     </div>
-    <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>
-      <button class={styles['pending']} type="button" onClick={() => props.onOpenMembers('requested')}>
-        {props.word('groups.detail.pending', { count: props.details.requestCount })}
-      </button>
-    </Show>
-    <GroupFooter {...props} word={props.word} />
-  </div>
-);
+  );
+};

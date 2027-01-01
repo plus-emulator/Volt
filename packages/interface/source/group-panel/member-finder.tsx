@@ -1,6 +1,6 @@
 import type { MemberFilter } from '@volt/world';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { SearchingIcon } from '../searching-icon/searching-icon.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -10,7 +10,6 @@ const LONGEST_NAME = 125;
 
 interface MemberFinderProps {
   readonly badge: string;
-  readonly word: TextReader;
   readonly filters: readonly SelectOption<MemberFilter>[];
   readonly filter: MemberFilter;
   readonly isSearching: boolean;
@@ -18,25 +17,28 @@ interface MemberFinderProps {
   readonly onType: (query: string) => void;
 }
 
-export const MemberFinder = (props: MemberFinderProps) => (
-  <div class={styles['header']}>
-    <GroupBadgeImage code={props.badge} />
-    <TextField
-      type="search"
-      label={props.word('group.members.searchinfo')}
-      longestText={LONGEST_NAME}
-      onInput={props.onType}
-    />
-    <span class={styles['searching']}>
-      <SearchingIcon isSearching={props.isSearching} />
-    </span>
-    <SelectField
-      look="boxed"
-      title="Show"
-      isTitleHidden
-      options={props.filters}
-      value={props.filter}
-      onChange={props.onFilter}
-    />
-  </div>
-);
+export const MemberFinder = (props: MemberFinderProps) => {
+  const readText = useWindowTexts();
+  return (
+    <div class={styles['header']}>
+      <GroupBadgeImage code={props.badge} />
+      <TextField
+        type="search"
+        label={readText('group.members.searchinfo')}
+        longestText={LONGEST_NAME}
+        onInput={props.onType}
+      />
+      <span class={styles['searching']}>
+        <SearchingIcon isSearching={props.isSearching} />
+      </span>
+      <SelectField
+        look="boxed"
+        title="Show"
+        isTitleHidden
+        options={props.filters}
+        value={props.filter}
+        onChange={props.onFilter}
+      />
+    </div>
+  );
+};

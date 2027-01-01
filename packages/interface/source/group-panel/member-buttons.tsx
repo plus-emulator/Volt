@@ -2,7 +2,7 @@ import type { GroupDetails, GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
-import type { TextReader } from '../window-texts.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { canDismissMember, findMemberTask } from './find-member-task.ts';
 import { GuildPicture } from './guild-picture.tsx';
 import { MemberStanding } from './member-standing.tsx';
@@ -11,12 +11,12 @@ interface MemberActionsProps {
   readonly member: GroupMember;
   readonly details: GroupDetails;
   readonly controls: GroupControls;
-  readonly word: TextReader;
 }
 
 const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png', 'guilds/icon_close_down.png'];
 
 export const MemberActions = (props: MemberActionsProps) => {
+  const readText = useWindowTexts();
   const { members } = props.controls;
   const task = () => findMemberTask(props.details.role, props.member.role);
   const act = (): void => {
@@ -37,17 +37,11 @@ export const MemberActions = (props: MemberActionsProps) => {
   };
   return (
     <>
-      <MemberStanding
-        member={props.member}
-        task={task()}
-        word={props.word}
-        locate={props.controls.locateImage}
-        onAct={act}
-      />
+      <MemberStanding member={props.member} task={task()} locate={props.controls.locateImage} onAct={act} />
       <Show when={canDismissMember(props.details.role, props.member.role)}>
         <GuildPicture
           paths={CLOSE_PICTURES}
-          label={props.word(dismissKey())}
+          label={readText(dismissKey())}
           locate={props.controls.locateImage}
           onPress={dismiss}
         />
