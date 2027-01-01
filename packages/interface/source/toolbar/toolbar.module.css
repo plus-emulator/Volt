@@ -39,6 +39,10 @@
     }
   }
 
+  .toolbar > hr {
+    anchor-name: --toolbar-divider;
+  }
+
   .toolbar.phone {
     justify-content: safe center;
     gap: 0;

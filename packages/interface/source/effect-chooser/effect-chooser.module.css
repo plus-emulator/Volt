@@ -1,8 +1,4 @@
 @layer components {
-  nav[aria-label="Hotel"] > hr {
-    anchor-name: --toolbar-divider;
-  }
-
   .chooser {
     position: absolute;
     inset-block-end: 0;
