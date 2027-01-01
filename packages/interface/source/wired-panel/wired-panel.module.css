@@ -42,6 +42,7 @@
 
   .names {
     display: grid;
+    justify-self: start;
     min-inline-size: 0;
     padding-inline-start: 0.1875rem;
   }

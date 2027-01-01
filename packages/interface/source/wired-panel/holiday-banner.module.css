@@ -27,6 +27,10 @@
       inline-size: 6rem;
       block-size: 4rem;
       background: var(--icon-holiday-sparks);
+      mask:
+        linear-gradient(rgb(0 0 0 / 80%), rgb(0 0 0 / 80%)) calc(6.5625rem - 100cqi) 2.3125rem /
+        calc(var(--name-width) + 0.25rem) 1.875rem no-repeat exclude,
+        linear-gradient(#000, #000);
       animation:
         celebrate 1s steps(16) infinite,
         celebrate-row 60s infinite,

@@ -1,4 +1,4 @@
-import { type Element as SolidElement, Show } from 'solid-js';
+import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { BoxLink, WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
@@ -35,15 +35,16 @@ const findLink = (form: WiredForm, link: BoxLink): (() => void) | undefined => {
 };
 
 export const WiredHeading = (props: WiredHeadingProps) => {
+  const [nameBox, setNameBox] = createSignal<HTMLElement>();
   const names = () => splitName(props.name);
   return (
     <header class={styles['heading']} data-holiday={props.isHoliday ? '' : undefined}>
       <div class={styles['banner']} aria-hidden="true">
         <Show when={props.isHoliday}>
-          <HolidayBanner />
+          <HolidayBanner names={nameBox()} />
         </Show>
       </div>
-      <div class={styles['names']}>
+      <div ref={setNameBox} class={styles['names']}>
         <span class={styles['kind']}>{names()[0]}</span>
         <h3 class={styles['name']}>{names()[1]}</h3>
       </div>
