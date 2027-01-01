@@ -2,6 +2,7 @@ import type { RoomScene } from '@volt/scene';
 import type { Announcements, Music, Preferences, Room, SoundCues } from '@volt/world';
 import { announceSongs } from './announce-songs.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import type { playSounds } from './play-sounds.ts';
 
 export interface SoundSources {
   readonly announcements: Announcements;
@@ -15,6 +16,7 @@ export interface SoundSources {
 
 const GESTURES = ['pointerup', 'keydown'] as const;
 const FRAMES_PER_SECOND = 44_100;
+const RETRY_MILLISECONDS = 10_000;
 
 const waitForGesture = <Result>(act: () => Result | Promise<Result>): Promise<Result> =>
   new Promise((resolve) => {
@@ -32,11 +34,21 @@ const startAudio = (): AudioContext => {
   return context;
 };
 
+const loadPlaySounds = async (): Promise<typeof playSounds> => {
+  try {
+    return (await import('./play-sounds.ts')).playSounds;
+  } catch (error) {
+    reportError(error);
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MILLISECONDS));
+    return waitForGesture(loadPlaySounds);
+  }
+};
+
 export const openSounds = async (sources: SoundSources): Promise<void> => {
   const { announcements, furnitureSounds, music, soundCues } = sources;
   furnitureSounds.subscribe((sound) => soundCues.give({ kind: 'sample', channel: 'furniture', ...sound }));
   announceSongs(music, announcements);
   const context = await waitForGesture(startAudio);
-  const { playSounds } = await import('./play-sounds.ts');
-  playSounds(context, sources);
+  const play = await loadPlaySounds();
+  play(context, sources);
 };

@@ -19,7 +19,7 @@ const readLinkedRoomId = (): number => {
   return Number.isInteger(roomId) && roomId > 0 ? roomId : 0;
 };
 
-export const startHotel = async (container: Element, { earlySocket, loader, settings }: Connection): Promise<void> => {
+export const startHotel = (container: Element, { earlySocket, loader, settings }: Connection): void => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const world = createHotelWorld();
@@ -54,5 +54,5 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   showHotelInterface(container, controls);
   stage.attachTo(container);
   void openSounds({ ...world, settings, furnitureSounds: stage.furnitureSounds });
-  await openPlugins({ world, session, chatField, contributions, settings, stage, controls });
+  void openPlugins({ world, session, chatField, contributions, settings, stage, controls });
 };

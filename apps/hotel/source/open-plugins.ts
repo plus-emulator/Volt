@@ -1,4 +1,5 @@
 import type { ChatField, Contributions, HotelControls } from '@volt/interface';
+import type { startPlugins } from '@volt/plugin-host';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { RoomStage } from './room-stage.ts';
@@ -13,13 +14,24 @@ interface PluginSources {
   readonly settings: HotelSettings;
 }
 
+const loadStartPlugins = async ({ announcements }: HotelWorld): Promise<typeof startPlugins | undefined> => {
+  try {
+    return (await import('@volt/plugin-host')).startPlugins;
+  } catch (error) {
+    reportError(error);
+    const text = 'The plugins of this hotel could not be loaded. Open the hotel from the website again to retry.';
+    announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined });
+    return undefined;
+  }
+};
+
 export const openPlugins = async (sources: PluginSources): Promise<void> => {
   const { chatField, contributions, controls, session, settings, stage, world } = sources;
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
   const { loadDescriber, loadSearch } = controls.building;
-  const { startPlugins } = await import('@volt/plugin-host');
-  startPlugins({
+  const start = await loadStartPlugins(world);
+  start?.({
     ...world,
     chatField,
     contributions,
