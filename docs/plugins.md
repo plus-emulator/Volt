@@ -65,7 +65,7 @@ export const plugin: Plugin = {
 
 ## 2. Build and load
 
-`pnpm build:plugins dist/plugins` builds every folder in `plugins` into `dist/plugins/<id>`. It shares the client's Solid, so Name call is about 1 KB, and refuses Solid functions that `apps/hotel/source/shared-modules` does not list, and an `id` or `api` that the client would refuse. To check types, copy `package.json` and `tsconfig.json` from `plugins/lamp-glow`, rename the package, and run `pnpm install` and `pnpm --filter <package> exec tsc`.
+`pnpm build:plugins dist/plugins` builds every folder in `plugins` into `dist/plugins/<id>`. It shares the client's Solid, so Name call is about 1 KB. It refuses an `id` or `api` that the client would refuse, `import * as Solid`, and every Solid function that `apps/hotel/source/shared-modules` does not list. To check types, copy `package.json` and `tsconfig.json` from `plugins/lamp-glow`, rename the package, and run `pnpm install` and `pnpm --filter <package> exec tsc`.
 
 Copy `dist/plugins/namecall` next to the hotel's client and add it to `pluginUrls` in `hotel-settings.json` ([Set up a hotel](hotel-setup.md)). Reload: the toolbar has a Name call button, `:namecall-calls` opens the panel, and the switch is in the settings.
 

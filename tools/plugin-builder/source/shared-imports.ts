@@ -24,14 +24,16 @@ const SHARED_NAMES = new Map([
 
 export const SHARED_MODULE_NAMES = [...SHARED_NAMES.keys(), '@volt/plugin-api'];
 
-const IMPORT_STATEMENT = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
+const IMPORT_STATEMENT = /import\s*([\w$\s*,]*)(?:\{([^}]*)\}\s*)?from\s*["']([^"']+)["']/g;
 
 export const findUnsharedImports = (code: string): readonly string[] =>
   code
     .matchAll(IMPORT_STATEMENT)
-    .flatMap(([, names = '', moduleName = '']) => {
+    .flatMap(([, wholeImport = '', names = '', moduleName = '']) => {
       const sharedNames = SHARED_NAMES.get(moduleName);
+      if (!sharedNames) return [];
+      if (wholeImport !== '') return [`${moduleName} as a whole`];
       const importedNames = splitNames(names).map((name) => name.replace(/\s.*$/, ''));
-      return sharedNames ? importedNames.filter((name) => !sharedNames.has(name)) : [];
+      return importedNames.filter((name) => !sharedNames.has(name));
     })
     .toArray();
