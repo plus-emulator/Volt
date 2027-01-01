@@ -11,7 +11,7 @@ import { TopicChooser } from './topic-chooser.tsx';
 
 interface ReportStepsProps {
   readonly subject: ReportSubject;
-  readonly people: Pick<HotelControls, 'friends' | 'room' | 'safety'>;
+  readonly people: HotelControls;
   readonly draft: DraftReport;
 }
 

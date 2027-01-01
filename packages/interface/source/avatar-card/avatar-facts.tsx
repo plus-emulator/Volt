@@ -9,7 +9,7 @@ import styles from './avatar-card.module.css';
 
 interface AvatarFactsProps {
   readonly avatar: Avatar;
-  readonly people: Pick<HotelControls, 'announcements' | 'links'>;
+  readonly people: HotelControls;
 }
 
 export const AvatarFacts = (props: AvatarFactsProps) => {

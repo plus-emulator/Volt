@@ -2,7 +2,7 @@ import type { RoomListing } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { notePress } from '../panel/press-point.ts';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +14,7 @@ export interface RoomEntryProps {
   readonly listing: RoomListing;
   readonly title: string;
   readonly hasPicture: boolean;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
 }
 
 const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey>>> = {
@@ -24,7 +24,8 @@ const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey
 };
 
 export const RoomEntry = (props: RoomEntryProps) => {
-  const { enterRoom, locatePicture, navigator } = props.controls;
+  const { locateImage: locatePicture } = props.controls;
+  const { enterRoom, navigator } = props.controls.navigator;
   const readText = useWindowTexts();
   const styles = () => findRowStyles(props.hasPicture);
   const enter = (event: MouseEvent): void => {

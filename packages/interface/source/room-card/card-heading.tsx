@@ -2,13 +2,13 @@ import type { RoomListing } from '@volt/world';
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import styles from './card-heading.module.css';
 
 interface CardHeadingProps {
   readonly listing: RoomListing;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
 }
 
 export const CardHeading = (props: CardHeadingProps) => {
@@ -20,7 +20,7 @@ export const CardHeading = (props: CardHeadingProps) => {
           <RoomPicture
             roomId={props.listing.id}
             picturePath={props.listing.picturePath}
-            locatePicture={props.controls.locatePicture}
+            locatePicture={props.controls.locateImage}
           />
         </Show>
         <Show when={props.listing.group}>

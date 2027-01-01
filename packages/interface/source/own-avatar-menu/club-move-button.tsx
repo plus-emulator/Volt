@@ -7,7 +7,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { ClubMark } from './club-mark.tsx';
 
 interface ClubMoveButtonProps {
-  readonly people: Pick<HotelControls, 'links' | 'player'>;
+  readonly people: HotelControls;
   readonly isDisabled: boolean;
   readonly onPress: () => void;
   readonly children: SolidElement;

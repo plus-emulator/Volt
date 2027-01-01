@@ -2,7 +2,7 @@ import type { FoundRooms } from '@volt/world';
 import { type Accessor, createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createCardSpot } from './create-card-spot.ts';
@@ -20,11 +20,11 @@ const hasEvents = (category: string): boolean =>
 interface RoomSectionsProps {
   readonly found: FoundRooms;
   readonly tileCount: number;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
 }
 
 const followRoomLines = (props: RoomSectionsProps): Accessor<readonly RoomLine[]> => {
-  const listFoldedCodes = followSource(props.controls.navigator, (navigator) =>
+  const listFoldedCodes = followSource(props.controls.navigator.navigator, (navigator) =>
     props.found.sections.map(({ code }) => code).filter((code) => navigator.isFolded(code)),
   );
   const foldedCodes = createMemo(listFoldedCodes, { equals: hasSameItems });

@@ -1,6 +1,6 @@
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { nameSection } from '../name-section.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { RoomLine } from './list-room-lines.ts';
 import styles from './room-sections.module.css';
@@ -8,11 +8,12 @@ import { SectionButtons } from './section-buttons.tsx';
 
 interface SectionHeadingProps {
   readonly roomLine: RoomLine;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
 }
 
 export const SectionHeading = (props: SectionHeadingProps) => {
-  const { commands, player } = props.controls;
+  const { player } = props.controls;
+  const { commands } = props.controls.navigator;
   const readText = useWindowTexts();
   const section = () => props.roomLine.section;
   const canSeePictures = followSource(player, (source) => source.canUseCamera);
@@ -34,7 +35,7 @@ export const SectionHeading = (props: SectionHeadingProps) => {
       <SectionButtons
         section={section()}
         canChooseView={canSeePictures() && !props.roomLine.isFolded}
-        controls={props.controls}
+        controls={props.controls.navigator}
       />
     </div>
   );

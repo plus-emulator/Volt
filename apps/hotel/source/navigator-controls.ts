@@ -1,17 +1,15 @@
-import type { Contributions, GroupControls, LinkControls, NavigatorControls, ReportWindow } from '@volt/interface';
+import type { LinkControls, NavigatorControls, ReportWindow } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import { type Navigator, type Player, type Room, type RoomListing, RoomTrail } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { InterfaceRequests } from './interface-requests.ts';
 
 interface NavigatorSources extends Pick<InterfaceRequests, 'browsing' | 'openPanel'> {
-  readonly contributions: Contributions;
   readonly navigator: Navigator;
   readonly player: Player;
   readonly room: Room;
   readonly session: HotelSession;
   readonly reportWindow: ReportWindow;
-  readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly settings: HotelSettings;
   readonly locateImage: (path: string) => string;
@@ -22,8 +20,6 @@ const isLockedFor = ({ access, ownerId }: RoomListing, { details }: Player): boo
 
 export const createNavigatorControls = ({
   browsing,
-  contributions,
-  groups,
   links,
   locateImage,
   navigator,
@@ -34,13 +30,9 @@ export const createNavigatorControls = ({
   session,
   settings: { habboPagesUrl },
 }: NavigatorSources): NavigatorControls => ({
-  buttons: contributions.buttons.roomListing,
   navigator,
-  player,
   trail: new RoomTrail(room),
-  groups,
   browsing,
-  openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openClub: () => links.follow('habboUI/open/hccenter'),
   openHelpPage: habboPagesUrl ? (page) => links.follow(`habbopages/${page}`) : undefined,
@@ -64,6 +56,5 @@ export const createNavigatorControls = ({
     if (isFavourite && navigator.hasMostFavourites) openPanel('favourites-full');
     else session.navigator.changeFavourite(roomId, isFavourite);
   },
-  locatePicture: locateImage,
   locateModelImage: (modelName) => locateImage(`newroom/${modelName}.png`),
 });

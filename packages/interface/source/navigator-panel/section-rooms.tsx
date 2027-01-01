@@ -1,7 +1,7 @@
 import type { RoomListing } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import type { CardSpot } from './create-card-spot.ts';
 import type { RoomLine } from './list-room-lines.ts';
@@ -12,12 +12,15 @@ interface SectionRoomsProps {
   readonly roomLine: RoomLine;
   readonly rooms: readonly RoomListing[];
   readonly hasEventNames: boolean;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly cardSpot: CardSpot;
 }
 
 export const SectionRooms = (props: SectionRoomsProps) => {
-  const hasButtons = followSource(props.controls.buttons, ({ entries }) => entries.length > 0);
+  const hasButtons = followSource(
+    props.controls.contributions.buttons.roomListing,
+    ({ entries }) => entries.length > 0,
+  );
   const nameRoom = ({ event, name }: RoomListing): string => (props.hasEventNames && event?.name) || name;
   return (
     <div
@@ -38,7 +41,7 @@ export const SectionRooms = (props: SectionRoomsProps) => {
               cardSpot={props.cardSpot}
             />
             <Show when={hasButtons()}>
-              <TargetButtons buttons={props.controls.buttons} target={listing()} />
+              <TargetButtons buttons={props.controls.contributions.buttons.roomListing} target={listing()} />
             </Show>
           </>
         )}

@@ -1,6 +1,5 @@
 import { onCleanup, Show } from 'solid-js';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { OwnershipControls } from '../ownership-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { createHelpOpener } from '../help-page-opener.ts';
@@ -12,19 +11,18 @@ import styles from './navigator-panel.module.css';
 import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 
 export interface NavigatorPanelProps {
-  readonly controls: NavigatorControls;
-  readonly ownership: OwnershipControls;
+  readonly controls: HotelControls;
   readonly onCreate: () => void;
   readonly onClose: () => void;
 }
 
 export const NavigatorPanel = (props: NavigatorPanelProps) => {
   loadPanelArt('navigator');
-  const { edit, editedRoom } = props.controls.browsing;
+  const { edit, editedRoom } = props.controls.navigator.browsing;
   const readText = useWindowTexts();
-  const running = followRoomSearch(props.controls);
-  const rules = followSavedRules(props.controls);
-  const { press, release } = createPlaceKeeper(props.controls);
+  const running = followRoomSearch(props.controls.navigator);
+  const rules = followSavedRules(props.controls.navigator);
+  const { press, release } = createPlaceKeeper(props.controls.navigator);
   const stopEditing = (): void => edit(undefined);
   onCleanup(stopEditing);
   return (
@@ -37,7 +35,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
         <Panel
           title={readText(running.isBusy() ? 'navigator.title.is.busy' : 'navigator.title')}
           rules={rules()}
-          onHelp={createHelpOpener(props.controls, 'navigator')}
+          onHelp={createHelpOpener(props.controls.navigator, 'navigator')}
           onClose={props.onClose}
         >
           <RoomSearch controls={props.controls} running={running} onCreate={props.onCreate} onClose={props.onClose} />
@@ -46,8 +44,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
       <Show when={editedRoom()} keyed>
         {(listing) => (
           <RoomSettingsWindow
-            navigation={props.controls}
-            controls={props.ownership}
+            controls={props.controls}
             hasGroup={listing.group !== undefined}
             roomId={listing.id}
             onClose={stopEditing}

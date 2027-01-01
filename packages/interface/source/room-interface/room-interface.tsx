@@ -74,7 +74,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenWired controls={props.controls} />
       <OpenChests controls={props.controls.wiredChests} />
       <OpenRewards windows={props.controls.announcements.rewardWindows} controls={props.controls.wiredChests} />
-      <OpenHighScores room={props.controls.room} view={props.controls.view} />
+      <OpenHighScores controls={props.controls} />
     </>
   );
 };

@@ -1,6 +1,6 @@
 import type { RoomListing } from '@volt/world';
 import { For, Show } from 'solid-js';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { CardCommands } from './card-commands.tsx';
 import { CardEvent } from './card-event.tsx';
@@ -12,7 +12,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface RoomCardProps {
   readonly listing: RoomListing;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -23,7 +23,7 @@ const TRADING: Readonly<Record<RoomListing['trade'], WindowTextKey>> = {
 };
 
 export const RoomCard = (props: RoomCardProps) => {
-  const { browse } = props.controls.browsing;
+  const { browse } = props.controls.navigator.browsing;
   const readText = useWindowTexts();
   return (
     <div class={styles['card']}>

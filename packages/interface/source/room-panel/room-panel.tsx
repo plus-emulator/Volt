@@ -13,7 +13,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
-  readonly controls: Pick<HotelControls, 'friends' | 'navigator' | 'ownership' | 'player' | 'reputation' | 'room'>;
+  readonly controls: HotelControls;
   readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
@@ -57,8 +57,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
       >
         <Match when={page() === 'settings'}>
           <RoomSettingsWindow
-            navigation={props.controls.navigator}
-            controls={props.controls.ownership}
+            controls={props.controls}
             friendsInside={props.controls.friends.friends}
             hasGroup={hasGroup()}
             roomId={props.controls.room.visit.roomId}

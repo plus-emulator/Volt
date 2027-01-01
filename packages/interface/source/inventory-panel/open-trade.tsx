@@ -7,7 +7,7 @@ const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { ex
 const WiredTradeSection = lazy(() => import('../wired-trade/wired-trade-section.tsx'), { export: 'WiredTradeSection' });
 
 interface OpenTradeProps {
-  readonly controls: Pick<HotelControls, 'building' | 'room' | 'catalogue' | 'trade' | 'wiredChests'>;
+  readonly controls: HotelControls;
   readonly ownSide: TradeSide | undefined;
   readonly partnerSide: TradeSide | undefined;
   readonly wiredTrade: WiredTrade | undefined;

@@ -1,8 +1,8 @@
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { RoomLimitCard } from '../navigator-alert/room-limit-card.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -13,7 +13,7 @@ import styles from './creator-panel.module.css';
 import { ModelGrid } from './model-grid.tsx';
 
 interface CreatorPanelProps {
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -23,8 +23,9 @@ const LONGEST_DESCRIPTION = 128;
 
 const RoomCreator = (props: CreatorPanelProps) => {
   const text = useWindowTexts();
-  const { locateModelImage, navigator, openClub, player } = props.controls;
-  const { change, create, hasNameError, models, room } = createRoomDraft(props.controls);
+  const { player } = props.controls;
+  const { locateModelImage, navigator, openClub } = props.controls.navigator;
+  const { change, create, hasNameError, models, room } = createRoomDraft(props.controls.navigator);
   const isClubMember = followSource(player, (source) => source.isClubMember);
 
   return (
@@ -65,8 +66,8 @@ const RoomCreator = (props: CreatorPanelProps) => {
 export const CreatorPanel = (props: CreatorPanelProps) => {
   loadPanelArt('navigator');
   const text = useWindowTexts();
-  props.controls.commands.startCreating();
-  const ownRoomLimit = followSource(props.controls.navigator, (navigator) => navigator.ownRoomLimit);
+  props.controls.navigator.commands.startCreating();
+  const ownRoomLimit = followSource(props.controls.navigator.navigator, (navigator) => navigator.ownRoomLimit);
   return (
     <Show when={ownRoomLimit()}>
       {(limit) => (
@@ -78,7 +79,7 @@ export const CreatorPanel = (props: CreatorPanelProps) => {
             </Panel>
           }
         >
-          <RoomLimitCard mostRooms={limit().most} navigation={props.controls} onClose={props.onClose} />
+          <RoomLimitCard mostRooms={limit().most} controls={props.controls} onClose={props.onClose} />
         </Show>
       )}
     </Show>

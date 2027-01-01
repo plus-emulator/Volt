@@ -14,7 +14,7 @@ const READING_MILLISECONDS = 6000;
 
 interface NameWarningProps {
   readonly partnerId: number;
-  readonly controls: Pick<HotelControls, 'friends' | 'profile' | 'room'>;
+  readonly controls: HotelControls;
 }
 
 interface PartnerWarningProps {

@@ -1,13 +1,12 @@
-import type { RoomSettings } from '@volt/world';
+import type { Player, RoomSettings } from '@volt/world';
 import { createSignal, onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
 import { findSettingsProblem, findTimeProblem } from './find-settings-problem.ts';
 import { followSettingsError, type SettingsErrorSources } from './follow-settings-error.ts';
 import type { SettingsDraft, SettingsPageProps } from './settings-page-props.ts';
 
 interface SettingsSources extends SettingsErrorSources {
-  readonly navigation: NavigatorControls;
+  readonly player: Player;
 }
 
 const markTag = (tag: string): string => `#${tag}`;
@@ -24,7 +23,7 @@ export const createSettingsDraft = (sources: SettingsSources) => {
   const { commands, ownership } = sources.controls;
   const { findError, showProblem } = followSettingsError(sources);
   const settings = followSource(ownership, (source) => source.findSettings(sources.roomId));
-  const isClubMember = followSource(sources.navigation.player, (player) => player.isClubMember);
+  const isClubMember = followSource(sources.player, (player) => player.isClubMember);
   const [draft, setDraft] = createSignal<SettingsDraft | undefined>(() => {
     const loaded = settings();
     return loaded && openDraft(loaded);

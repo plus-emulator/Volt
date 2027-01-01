@@ -2,8 +2,7 @@ import type { Friends } from '@volt/world';
 import { createMemo, createSignal, Match, Show, Switch } from 'solid-js';
 import { followFavourite } from '../follow-favourite.ts';
 import { createHelpOpener } from '../help-page-opener.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { OwnershipControls } from '../ownership-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -20,8 +19,7 @@ import { RulesPage } from './rules-page.tsx';
 import type { SettingsField, SettingsPageProps } from './settings-page-props.ts';
 
 interface RoomSettingsProps {
-  readonly navigation: NavigatorControls;
-  readonly controls: OwnershipControls;
+  readonly controls: HotelControls;
   readonly roomId: number;
   readonly hasGroup: boolean;
   readonly friendsInside?: Friends;
@@ -55,25 +53,30 @@ interface SettingsPagesProps extends RoomSettingsProps {
 }
 
 const SettingsPages = (props: SettingsPagesProps) => {
-  const { isHome } = followFavourite(props.navigation.navigator, () => props.roomId);
+  const { isHome } = followFavourite(props.controls.navigator.navigator, () => props.roomId);
   const isInside = () => props.friendsInside !== undefined;
   return (
     <Switch>
       <Match when={props.tab === 'general'}>
         <GeneralPage
           {...props}
+          navigation={props.controls.navigator}
           {...props.page}
           isInside={isInside()}
           isHome={isHome()}
-          onDelete={() => props.controls.commands.deleteRoom(props.roomId)}
+          onDelete={() => props.controls.ownership.commands.deleteRoom(props.roomId)}
         />
       </Match>
       <Match when={props.tab === 'access'}>
-        <AccessPage {...props.page} hasGroup={props.hasGroup} navigation={props.navigation} />
+        <AccessPage {...props.page} hasGroup={props.hasGroup} controls={props.controls} />
       </Match>
       <Match when={props.tab === 'rights' && props.friendsInside}>
         {(friends) => (
-          <RightsHolders controls={props.controls} friends={friends()} onOpenProfile={props.navigation.openProfile} />
+          <RightsHolders
+            controls={props.controls.ownership}
+            friends={friends()}
+            onOpenProfile={props.controls.profile.open}
+          />
         )}
       </Match>
       <Match when={props.tab === 'club'}>
@@ -82,9 +85,9 @@ const SettingsPages = (props: SettingsPagesProps) => {
       <Match when={props.tab === 'rules'}>
         <RulesPage
           {...props.page}
-          controls={props.controls}
+          controls={props.controls.ownership}
           isInside={isInside()}
-          onOpenProfile={props.navigation.openProfile}
+          onOpenProfile={props.controls.profile.open}
         />
       </Match>
     </Switch>
@@ -95,10 +98,10 @@ export const RoomSettingsWindow = (props: RoomSettingsProps) => {
   loadPanelArt('room-settings');
   const text = useWindowTexts();
   const [tab, setTab] = createSignal<Tab>('general');
-  const openHelp = createHelpOpener(props.navigation, FLOOD_HELP_PAGE);
+  const openHelp = createHelpOpener(props.controls.navigator, FLOOD_HELP_PAGE);
   const { describePage, draft } = createSettingsDraft({
-    controls: props.controls,
-    navigation: props.navigation,
+    controls: props.controls.ownership,
+    player: props.controls.player,
     roomId: props.roomId,
     onError: (field) => setTab(TAB_OF_FIELD[field]),
   });

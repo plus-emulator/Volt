@@ -2,7 +2,7 @@ import { OWN_ROOMS } from '@volt/world';
 import { createEffect, createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createQueryDraft } from './create-query-draft.ts';
@@ -16,14 +16,14 @@ import { SearchBar } from './search-bar.tsx';
 const TABS = ['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS] as const;
 
 interface RoomSearchProps {
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly running: RunningSearch;
   readonly onCreate: () => void;
   readonly onClose: () => void;
 }
 
 export const RoomSearch = (props: RoomSearchProps) => {
-  const { browsing, commands, navigator } = props.controls;
+  const { browsing, commands, navigator } = props.controls.navigator;
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const { search } = browsing;
@@ -54,12 +54,12 @@ export const RoomSearch = (props: RoomSearchProps) => {
       </nav>
       <div class={styles['body']}>
         <Show when={hasSavedSearches()}>
-          <SavedSearches controls={props.controls} />
+          <SavedSearches controls={props.controls.navigator} />
         </Show>
         <div class={styles['search']}>
           <SearchBar draft={draft} onRepeat={() => props.running.start(search())} />
           <RoomResults controls={props.controls} running={props.running} />
-          <NavigatorFooter {...props} />
+          <NavigatorFooter controls={props.controls.navigator} onCreate={props.onCreate} onClose={props.onClose} />
         </div>
       </div>
     </div>

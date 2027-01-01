@@ -8,7 +8,7 @@ import { ClubMoveButton } from './club-move-button.tsx';
 import { hasChosenEffect, isFloating } from './read-effect.ts';
 
 interface ExpressionButtonsProps {
-  readonly people: Pick<HotelControls, 'avatar' | 'links' | 'player'>;
+  readonly people: HotelControls;
   readonly avatar: Avatar;
 }
 

@@ -1,12 +1,12 @@
 import { createSignal, onCleanup, Show } from 'solid-js';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { RunningSearch } from './follow-room-search.ts';
 import { countTiles } from './list-room-lines.ts';
 import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
 
 interface RoomResultsProps {
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly running: RunningSearch;
 }
 

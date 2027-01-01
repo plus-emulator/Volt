@@ -8,7 +8,7 @@ import { PainterProvider } from '../painters.ts';
 import styles from './overlap-menu.module.css';
 
 interface OverlapRowSources {
-  readonly controls: Pick<HotelControls, 'building' | 'room'>;
+  readonly controls: HotelControls;
 }
 
 interface OverlapRowProps extends OverlapRowSources {

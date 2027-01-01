@@ -8,7 +8,7 @@ import { keepLeaving, type PlacedPile } from './keep-leaving.ts';
 import { PicturePile } from './picture-pile.tsx';
 
 interface VariablePicturesProps {
-  readonly controls: Pick<HotelControls, 'selection' | 'view' | 'wiredRoom'>;
+  readonly controls: HotelControls;
 }
 
 export const VariablePictures = (props: VariablePicturesProps) => {

@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-identity.module.css';
 
 interface OwnProfileLinksProps {
-  readonly people: Pick<HotelControls, 'links' | 'player' | 'profile'>;
+  readonly people: HotelControls;
 }
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {

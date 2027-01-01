@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RoomSummaryFactsProps {
-  readonly controls: Pick<HotelControls, 'navigator' | 'reputation'>;
+  readonly controls: HotelControls;
   readonly listing: RoomListing;
 }
 
@@ -24,7 +24,7 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
           class={styles['owner']}
           type="button"
           title={text('infostand.profile.link.tooltip')}
-          onClick={() => props.controls.navigator.openProfile(props.listing.ownerId)}
+          onClick={() => props.controls.profile.open(props.listing.ownerId)}
         >
           <b class={styles['caption']}>{text('navigator.roomownercaption')}</b>
           <ArtIcon name="friend-profile" title="" />

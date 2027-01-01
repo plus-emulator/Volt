@@ -7,7 +7,7 @@ import { PollPanel } from '../poll-panel/poll-panel.tsx';
 import { QuickPollCard } from '../quick-poll-card/quick-poll-card.tsx';
 
 export interface ShownPollsProps {
-  readonly controls: Pick<HotelControls, 'player' | 'polls' | 'view'>;
+  readonly controls: HotelControls;
 }
 
 export const ShownPolls = (props: ShownPollsProps) => {

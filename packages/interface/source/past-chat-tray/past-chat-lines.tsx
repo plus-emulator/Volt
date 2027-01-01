@@ -11,7 +11,7 @@ import { IgnoreQuestion } from './ignore-question.tsx';
 import { PastChatLine } from './past-chat-line.tsx';
 
 interface PastChatLinesProps {
-  readonly controls: Pick<HotelControls, 'clickAvatar' | 'moderation' | 'player' | 'room' | 'safety'>;
+  readonly controls: HotelControls;
   readonly isOpen: boolean;
 }
 

@@ -188,7 +188,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
     logoutUrl: settings.logoutUrl,
     music: sources.music,
-    navigator: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
+    navigator: createNavigatorControls({ ...sources, ...world, ...stage }),
     newThings,
     hotelNews: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),

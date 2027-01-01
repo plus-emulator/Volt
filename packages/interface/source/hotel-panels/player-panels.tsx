@@ -34,7 +34,7 @@ const SmallPlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('create-room')}>
-      <CreatorPanel controls={props.controls.navigator} onClose={() => props.onToggle('create-room')} />
+      <CreatorPanel controls={props.controls} onClose={() => props.onToggle('create-room')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('favourites-full')}>
       <FavouritesFullCard onClose={() => props.onToggle('favourites-full')} />

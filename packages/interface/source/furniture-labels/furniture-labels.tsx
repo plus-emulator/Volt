@@ -8,7 +8,7 @@ import { LabelBubble } from './label-bubble.tsx';
 import { LabelStyleWindow } from './label-style-window.tsx';
 
 interface FurnitureLabelsProps {
-  readonly controls: Pick<HotelControls, 'room' | 'selection' | 'view' | 'wired' | 'wiredRoom'>;
+  readonly controls: HotelControls;
 }
 
 const followOpenLabels = ({ pressed }: HotelControls['selection']) => {

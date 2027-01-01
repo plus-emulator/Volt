@@ -3,14 +3,11 @@ import {
   type Navigator,
   type NavigatorWindow,
   type NewRoom,
-  type Player,
   type RoomListing,
   type RoomSearch,
   type RoomTrail,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import type { Contributions } from './contributions.ts';
-import type { GroupControls } from './group-controls.ts';
 
 interface NavigatorCommands {
   readonly describeRoom: (roomId: number) => void;
@@ -37,14 +34,10 @@ export interface RoomBrowsing {
 }
 
 export interface NavigatorControls {
-  readonly buttons: Contributions['buttons']['roomListing'];
   readonly browsing: RoomBrowsing;
   readonly commands: NavigatorCommands;
   readonly navigator: Navigator;
-  readonly player: Player;
   readonly trail: RoomTrail;
-  readonly groups: GroupControls;
-  readonly openProfile: (accountId: number) => void;
   readonly openEventShop: () => void;
   readonly openClub: () => void;
   readonly openHelpPage: ((page: string) => void) | undefined;
@@ -56,7 +49,6 @@ export interface NavigatorControls {
   readonly leaveDoor: () => void;
   readonly forgetRefusal: () => void;
   readonly changeFavourite: (roomId: number, isFavourite: boolean) => void;
-  readonly locatePicture: (path: string) => string;
   readonly locateModelImage: (modelName: string) => string;
 }
 

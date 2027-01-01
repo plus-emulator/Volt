@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followFavourite } from '../follow-favourite.ts';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './card-commands.module.css';
 
@@ -30,12 +30,13 @@ const CardCommand = (props: CardCommandProps) => (
 
 interface CardCommandsProps {
   readonly listing: RoomListing;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
 export const CardCommands = (props: CardCommandsProps) => {
-  const { changeFavourite, commands, navigator, openSettings, player, reportRoom } = props.controls;
+  const { player } = props.controls;
+  const { changeFavourite, commands, navigator, openSettings, reportRoom } = props.controls.navigator;
   const readText = useWindowTexts();
   const { isFavourite, isHome } = followFavourite(navigator, () => props.listing.id);
   const isOwn = followSource(player, ({ details }) => details?.id === props.listing.ownerId);

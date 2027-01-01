@@ -6,7 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RespectButtonProps {
-  readonly people: Pick<HotelControls, 'avatar' | 'player'>;
+  readonly people: HotelControls;
   readonly accountId: number;
 }
 

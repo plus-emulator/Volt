@@ -13,7 +13,7 @@ import { SubjectBand } from './subject-band.tsx';
 
 interface ReportPanelProps {
   readonly subject: ReportSubject;
-  readonly people: Pick<HotelControls, 'friends' | 'player' | 'room' | 'safety'>;
+  readonly people: HotelControls;
 }
 
 const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };

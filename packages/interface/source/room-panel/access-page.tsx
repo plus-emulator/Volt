@@ -1,6 +1,6 @@
 import type { RoomSettings } from '@volt/world';
 import { Show } from 'solid-js';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { CheckField } from '../check-field/check-field.tsx';
 import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
@@ -16,7 +16,7 @@ import type { SettingsPageProps } from './settings-page-props.ts';
 
 interface AccessPageProps extends SettingsPageProps {
   readonly hasGroup: boolean;
-  readonly navigation: NavigatorControls;
+  readonly controls: HotelControls;
 }
 
 interface PasswordFieldProps extends SettingsPageProps {
@@ -76,13 +76,13 @@ const AccessChoice = (props: SettingsPageProps) => {
 
 export const AccessPage = (props: AccessPageProps) => {
   const text = useWindowTexts();
-  const isStaff = followSource(props.navigation.player, ({ permissions }) => permissions.has(ENTER_LOCKED_ROOMS));
+  const isStaff = followSource(props.controls.player, ({ permissions }) => permissions.has(ENTER_LOCKED_ROOMS));
   return (
     <div class={[settingsStyles['page'], styles['access']]}>
       <h3>{text('navigator.roomsettings.roomaccess.caption')}</h3>
       <p>{text('navigator.roomsettings.roomaccess.info')}</p>
       <Show when={props.draft.isLocked && !isStaff()} fallback={<AccessChoice {...props} />}>
-        <LockedNotice navigation={props.navigation} />
+        <LockedNotice navigation={props.controls.navigator} />
       </Show>
       <Show when={props.hasGroup}>
         <p>{text('navigator.roomsettings.roomaccess.guild.disclaimer')}</p>

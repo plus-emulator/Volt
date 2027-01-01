@@ -13,7 +13,7 @@ interface SummaryPictureProps extends RoomSummaryProps {
 
 export const SummaryPicture = (props: SummaryPictureProps) => {
   const text = useWindowTexts();
-  const { locatePicture } = props.controls.navigator;
+  const { locateImage: locatePicture } = props.controls;
   const canUseCamera = followSource(props.controls.player, (player) => player.canUseCamera);
   return (
     <Show when={canUseCamera()}>

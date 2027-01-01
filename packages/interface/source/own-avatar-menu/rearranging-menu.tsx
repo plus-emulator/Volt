@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { RearrangeButton } from './rearrange-button.tsx';
 
 interface RearrangingMenuProps {
-  readonly controls: Pick<HotelControls, 'building' | 'player' | 'room' | 'selection' | 'view'>;
+  readonly controls: HotelControls;
 }
 
 export const RearrangingMenu = (props: RearrangingMenuProps) => {

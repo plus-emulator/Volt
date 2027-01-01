@@ -9,7 +9,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RoomSummaryMarksProps {
-  readonly controls: Pick<HotelControls, 'navigator' | 'ownership' | 'player'>;
+  readonly controls: HotelControls;
   readonly rightsLevel: number;
   readonly listing: RoomListing;
 }

@@ -1,13 +1,13 @@
 import type { RoomListing } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './card-owners.module.css';
 
 interface CardOwnersProps {
   readonly listing: RoomListing;
-  readonly controls: NavigatorControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -22,7 +22,7 @@ export const CardOwners = (props: CardOwnersProps) => {
           title={readText('navigator.tooltip.roominfo.owner')}
           onClick={() => {
             props.onClose();
-            props.controls.openProfile(props.listing.ownerId);
+            props.controls.profile.open(props.listing.ownerId);
           }}
         >
           <ArtIcon name="friend-profile" title="" />

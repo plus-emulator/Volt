@@ -9,7 +9,7 @@ interface PickUp {
   readonly wallPlace: ScreenPoint | undefined;
 }
 
-type FlightControls = Pick<HotelControls, 'building' | 'view'>;
+type FlightControls = HotelControls;
 
 const MOST_FLIGHTS = 8;
 const GROUNDED_CLASS = /post.it|external_image_wallitem/;
