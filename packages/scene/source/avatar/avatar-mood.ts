@@ -20,7 +20,7 @@ const EXPRESSION_MILLISECONDS: Readonly<Record<Expression['name'], number>> = {
   sign: 5000,
 };
 
-interface TimedExpression extends Expression {
+export interface TimedExpression extends Expression {
   readonly startedAt: number;
 }
 

@@ -2,6 +2,7 @@ import type { Avatar } from '@volt/world';
 import type { Point } from '../projection.ts';
 import type { SpriteImage } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import type { TimedExpression } from './avatar-mood.ts';
 import { shiftMark, STANDARD_LAYING_DROP } from './place-avatar.ts';
 
 const TYPING_PLACE = { offsetX: 14, offsetY: -83 };
@@ -38,10 +39,10 @@ const placeMark = (
   return [{ ...asset, tint: 0xffffff, alpha: 1, blend: 'normal', ...placement, offsetX, offsetY }];
 };
 
-export const placeTypingMark = (marks: AvatarMarks, avatar: Avatar): readonly SpriteImage[] =>
+const placeTypingMark = (marks: AvatarMarks, avatar: Avatar): readonly SpriteImage[] =>
   placeMark(marks.get('typing'), shiftMark(avatar, STANDARD_LAYING_DROP), TYPING_PLACE);
 
-export const placeNapMark = (marks: AvatarMarks, avatar: Avatar, now: number): readonly SpriteImage[] => {
+const placeNapMark = (marks: AvatarMarks, avatar: Avatar, now: number): readonly SpriteImage[] => {
   const { bodyRotation } = avatar;
   const side = RIGHT_FACING.has(bodyRotation) ? 'right' : 'left';
   const frame = (Math.floor(now / NAP_FRAME_MILLISECONDS) % 2) + 1;
@@ -51,7 +52,7 @@ export const placeNapMark = (marks: AvatarMarks, avatar: Avatar, now: number): r
   });
 };
 
-export const placeHeart = (marks: AvatarMarks, avatar: Avatar, elapsed: number): readonly SpriteImage[] => {
+const placeHeart = (marks: AvatarMarks, avatar: Avatar, elapsed: number): readonly SpriteImage[] => {
   const { bodyRotation: direction } = avatar;
   const shown = limitShare((elapsed - HEART_DELAY) / HEART_FADE_MILLISECONDS) ** HEART_EASING;
   const risen = limitShare((elapsed - HEART_DELAY - HEART_FADE_MILLISECONDS) / HEART_RISE_MILLISECONDS) ** HEART_EASING;
@@ -60,4 +61,25 @@ export const placeHeart = (marks: AvatarMarks, avatar: Avatar, elapsed: number):
     offsetY: Math.round(HEAD_SIDE_HEIGHT - risen * HEART_RISE),
     alpha: shown * (1 - risen),
   });
+};
+
+interface MarkedMoment {
+  readonly avatar: Avatar;
+  readonly expression: TimedExpression | undefined;
+  readonly habbicon: readonly SpriteImage[];
+  readonly now: number;
+}
+
+export const addMarks = (
+  images: readonly SpriteImage[],
+  marks: AvatarMarks,
+  { avatar, expression, habbicon, now }: MarkedMoment,
+): readonly SpriteImage[] => {
+  const placed = [
+    ...(avatar.isTyping ? placeTypingMark(marks, avatar) : []),
+    ...(avatar.isAsleep ? placeNapMark(marks, avatar, now) : []),
+    ...habbicon,
+    ...(expression?.name === 'kiss' ? placeHeart(marks, avatar, now - expression.startedAt) : []),
+  ];
+  return placed.length > 0 ? [...images, ...placed] : images;
 };

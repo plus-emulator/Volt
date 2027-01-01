@@ -1,10 +1,10 @@
 import { type Avatar, type Expression, isMoving, isRiding, locate, type Position, type Speech } from '@volt/world';
 import { CLOCK_FRAMES_PER_POSE, countPoses, findFrameStart } from '../animation-clock.ts';
-import type { Sprite, SpriteImage } from '../sprite.ts';
+import type { Sprite } from '../sprite.ts';
 import { poseInArena } from './arena-pose.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
 import { AvatarHabbicon } from './avatar-habbicon.ts';
-import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
+import { addMarks, type AvatarMarks, findNapChange } from './avatar-marks.ts';
 import { AvatarMood } from './avatar-mood.ts';
 import { type BodyPose, poseActions } from './body-pose.ts';
 import type { Dance } from './dance.ts';
@@ -150,7 +150,12 @@ export class AvatarActor {
     const isPlaying = isActive || isAnimated || danceFrame !== undefined || effectFrames.length > 1;
     return {
       art,
-      images: [...images, ...this.#placeMarks(marks, now)],
+      images: addMarks(images, marks, {
+        avatar: this.#avatar,
+        expression: this.#mood.expression,
+        habbicon: this.#habbicon.place(this.#avatar, now),
+        now,
+      }),
       effectFrame,
       endsAt: Math.min(
         this.#findQuietChange(now),
@@ -208,17 +213,6 @@ export class AvatarActor {
     this.#newGesture = undefined;
     this.#newExpression = undefined;
     this.#mood.update(this.#avatar, now);
-  }
-
-  #placeMarks(marks: AvatarMarks, now: number): readonly SpriteImage[] {
-    const { isAsleep, isTyping } = this.#avatar;
-    const { expression } = this.#mood;
-    return [
-      ...(isTyping ? placeTypingMark(marks, this.#avatar) : []),
-      ...(isAsleep ? placeNapMark(marks, this.#avatar, now) : []),
-      ...this.#habbicon.place(this.#avatar, now),
-      ...(expression?.name === 'kiss' ? placeHeart(marks, this.#avatar, now - expression.startedAt) : []),
-    ];
   }
 
   #place({ art, effectFrame, images }: ShownPose): readonly Sprite[] {
