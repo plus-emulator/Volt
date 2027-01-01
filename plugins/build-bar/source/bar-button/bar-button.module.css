@@ -1,0 +1,99 @@
+@layer components {
+  .button {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--bar-button-width, 1.25rem);
+    block-size: var(--bar-button-height, 1.25rem);
+    border-radius: var(--buildbar-corner);
+    touch-action: manipulation;
+
+    &:hover {
+      background: var(--buildbar-hover);
+    }
+
+    @media (pointer: coarse) {
+      inline-size: var(--bar-button-width, 1.75rem);
+      block-size: var(--bar-button-height, 1.75rem);
+
+      &::after {
+        position: absolute;
+        inset: -0.5rem var(--bar-button-reach, -0.5rem);
+        content: "";
+      }
+
+      &:hover {
+        background: none;
+      }
+    }
+  }
+
+  .mark {
+    display: block;
+    inline-size: 0.5625rem;
+    block-size: 0.5625rem;
+    background: currentcolor;
+    pointer-events: none;
+
+    &[data-mark="plus"] {
+      clip-path: polygon(
+        44.444% 0,
+        55.556% 0,
+        55.556% 44.444%,
+        100% 44.444%,
+        100% 55.556%,
+        55.556% 55.556%,
+        55.556% 100%,
+        44.444% 100%,
+        44.444% 55.556%,
+        0 55.556%,
+        0 44.444%,
+        44.444% 44.444%
+      );
+    }
+
+    &[data-mark="minus"] {
+      block-size: 0.125rem;
+    }
+
+    &[data-mark="cross"] {
+      clip-path: polygon(
+        0 11.111%,
+        11.111% 0,
+        50% 38.889%,
+        88.889% 0,
+        100% 11.111%,
+        61.111% 50%,
+        100% 88.889%,
+        88.889% 100%,
+        50% 61.111%,
+        11.111% 100%,
+        0 88.889%,
+        38.889% 50%
+      );
+    }
+
+    &[data-mark="pencil"] {
+      clip-path: polygon(0 100%, 0 70%, 65% 5%, 95% 35%, 30% 100%);
+    }
+
+    &:is([data-mark="left"], [data-mark="right"], [data-mark="up"], [data-mark="down"]) {
+      clip-path: polygon(66.667% 0, 83.333% 16.667%, 50% 50%, 83.333% 83.333%, 66.667% 100%, 16.667% 50%);
+    }
+
+    &[data-mark="right"] {
+      rotate: 180deg;
+    }
+
+    &[data-mark="up"] {
+      rotate: 90deg;
+      scale: 0.8;
+    }
+
+    &[data-mark="down"] {
+      rotate: -90deg;
+      scale: 0.8;
+    }
+  }
+}

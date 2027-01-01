@@ -1,33 +1,62 @@
+@layer tokens {
+  :root {
+    --buildbar-surface: rgb(43 43 43 / 96%);
+    --buildbar-text: #fff;
+    --buildbar-muted: #a5a5a5;
+    --buildbar-line: #5a5a5a;
+    --buildbar-slot: #1f1f1f;
+    --buildbar-hover: #3d3d3d;
+    --buildbar-accent: #4db8ee;
+    --buildbar-accent-soft: #1d4a63;
+    --buildbar-lock: #f2b430;
+    --buildbar-lock-text: #10131a;
+    --buildbar-club: #ffc21c;
+    --buildbar-corner: var(--radius-small);
+    --buildbar-corner-large: var(--radius-button);
+    --buildbar-shadow: inset 0 0 0 0.0625rem #5a5a5a, 0 0 0 0.0625rem #000;
+  }
+}
+
 @layer components {
   .bar {
+    --bar-shift: clamp(50% - 50vw + 0.25rem, var(--drag-x), 50vw - 50% - 0.25rem);
+
     position: relative;
     inset-inline-start: 50%;
-    display: grid;
-    justify-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.1875rem;
     inline-size: max-content;
     max-inline-size: calc(100vw - 0.5rem);
-    margin-block-end: 0.5rem;
-    color: var(--color-text-on-backdrop);
-    translate: calc(-50% + clamp(50% - 50vw, var(--drag-x), 50vw - 50%)) clamp(100% - 100vh + 7rem, var(--drag-y), 6rem);
+    margin-block-end: 0.75rem;
+    color: var(--buildbar-text);
+    font-size: var(--font-size-dense);
+    line-height: 1.2;
+    translate: calc(-50% + var(--bar-shift)) clamp(100% - 100vh + 7rem, var(--drag-y), 6rem);
+
+    & :focus-visible {
+      outline: 0.125rem solid var(--buildbar-accent);
+      outline-offset: 0.0625rem;
+    }
+
+    @media (pointer: coarse) {
+      &[data-holding] {
+        visibility: hidden;
+      }
+    }
   }
 
-  .card {
+  .body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
     box-sizing: border-box;
     max-inline-size: 100%;
-    padding: 0.25rem;
-    border: 0.125rem solid var(--color-bar-edge);
-    border-radius: var(--radius-field);
-    background: var(--color-bar);
-  }
-
-  .options {
-    flex-direction: column;
-    align-items: stretch;
-    inline-size: 24rem;
+    padding: 0.3125rem;
+    border-radius: var(--buildbar-corner-large);
+    background: var(--buildbar-surface);
+    box-shadow: var(--buildbar-shadow);
   }
 }

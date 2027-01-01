@@ -20,7 +20,8 @@ export const createHeightChoice = (storage: PluginStorage): HeightChoice => {
   return {
     choice,
     change: ({ height, isOn }) => {
-      const possibleChoice = { isOn, height: Math.min(HIGHEST, Math.max(0, height)) };
+      const possibleHeight = Math.min(HIGHEST, Math.max(0, height));
+      const possibleChoice = { isOn, height: Math.round(possibleHeight * 100) / 100 };
       setChoice(possibleChoice);
       storage.write(STORAGE_KEY, possibleChoice);
     },

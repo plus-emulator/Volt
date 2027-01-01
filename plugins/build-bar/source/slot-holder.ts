@@ -1,5 +1,6 @@
 import type { PluginApi } from '@volt/plugin-api';
 import { type Accessor, createEffect, createMemo, createSignal, untrack } from 'solid-js';
+import type { BarPanelChoice } from './bar-panel-choice.ts';
 import type { BuildProfiles } from './build-profiles.ts';
 import type { SlotView } from './generated/messages.ts';
 import { holdFurniture } from './hold-furniture.ts';
@@ -18,11 +19,15 @@ interface ChosenSlot {
   readonly slot: number;
 }
 
-export const createSlotHolder = (
-  hotel: PluginApi,
-  { active, fillSlot }: BuildProfiles,
-  { choice }: HeightChoice,
-): SlotHolder => {
+interface HolderParts {
+  readonly profiles: BuildProfiles;
+  readonly height: HeightChoice;
+  readonly panels: BarPanelChoice;
+}
+
+export const createSlotHolder = (hotel: PluginApi, { height, panels, profiles }: HolderParts): SlotHolder => {
+  const { active, fillSlot } = profiles;
+  const { choice } = height;
   const { warehouse } = hotel;
   const [chosenSlot, setChosenSlot] = createSignal<ChosenSlot>();
   const findSlot = (slot: number): SlotView | undefined => active()?.slots.find((filled) => filled.slot === slot);
@@ -54,6 +59,7 @@ export const createSlotHolder = (
     press: (slot) => {
       const profile = active();
       if (!profile) return;
+      panels.close();
       if (!findSlot(slot)) fill(slot);
       else if (heldSlot()?.slot === slot) stop();
       else setChosenSlot({ profileId: profile.id, slot });

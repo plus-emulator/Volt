@@ -1,0 +1,59 @@
+@layer components {
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    block-size: 1.625rem;
+    padding: 0 0.3125rem 0 0.25rem;
+    border-radius: var(--buildbar-corner-large);
+    background: var(--buildbar-surface);
+    box-shadow: var(--buildbar-shadow);
+
+    @media (pointer: coarse) {
+      gap: 1rem;
+      block-size: 2.125rem;
+      padding-inline: 0.25rem 0.75rem;
+    }
+  }
+
+  .name {
+    position: relative;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 11.25rem;
+    padding: 0 0.375rem;
+    border-radius: var(--buildbar-corner);
+    font-weight: bold;
+    line-height: 1.25rem;
+
+    &:hover {
+      background: var(--buildbar-hover);
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: -0.75rem -0.25rem;
+        content: "";
+      }
+
+      &:hover {
+        background: none;
+      }
+    }
+  }
+
+  .text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .count {
+    color: var(--buildbar-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

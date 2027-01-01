@@ -13,7 +13,7 @@ import {
 export interface BuildProfiles {
   readonly bar: Accessor<BarAnswer>;
   readonly active: Accessor<ProfileView | undefined>;
-  readonly run: (question: ServerQuestion<BarAnswer>) => Promise<void>;
+  readonly run: (question: ServerQuestion<BarAnswer>) => Promise<boolean>;
   readonly open: () => void;
   readonly select: (profileId: number) => void;
   readonly step: (distance: number) => void;
@@ -28,11 +28,12 @@ export const createBuildProfiles = ({ messages, notices, text }: PluginApi): Bui
   const active = createMemo(() => bar().profiles.find(({ id }) => id === bar().active));
   let lastQuestion: ServerQuestion<BarAnswer> | undefined;
 
-  const run = async (question: ServerQuestion<BarAnswer>): Promise<void> => {
+  const run = async (question: ServerQuestion<BarAnswer>): Promise<boolean> => {
     lastQuestion = question;
     const answer = await messages.ask(question);
     if (!answer || answer.error) notices.show(text(`error.${answer?.error || 'no_answer'}`));
     if (answer && question === lastQuestion) setBar(answer);
+    return answer?.error === '';
   };
 
   const select = (profileId: number): void => {

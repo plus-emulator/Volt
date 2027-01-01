@@ -1,0 +1,19 @@
+@layer components {
+  .field {
+    flex: 0 1 9.375rem;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    block-size: 1.25rem;
+    padding: 0 0.375rem;
+    border: 0.0625rem solid var(--buildbar-line);
+    border-radius: var(--buildbar-corner);
+    background: var(--buildbar-slot);
+    color: inherit;
+    font: inherit;
+
+    @media (pointer: coarse) {
+      block-size: 1.75rem;
+      font-size: var(--font-size-title);
+    }
+  }
+}

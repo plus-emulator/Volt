@@ -1,5 +1,6 @@
 import type { Plugin } from '@volt/plugin-api';
 import { createEffect, Show } from 'solid-js';
+import { createBarPanelChoice } from './bar-panel-choice.ts';
 import { BuildBar } from './build-bar/build-bar.tsx';
 import { createBuildProfiles } from './build-profiles.ts';
 import { createHeightChoice } from './set-height.ts';
@@ -13,7 +14,8 @@ export const plugin: Plugin = {
     const visibility = createStoredSwitch(hotel.storage, 'isShown');
     const profiles = createBuildProfiles(hotel);
     const height = createHeightChoice(hotel.storage);
-    const holder = createSlotHolder(hotel, profiles, height);
+    const panels = createBarPanelChoice(profiles);
+    const holder = createSlotHolder(hotel, { profiles, height, panels });
     const canBuild = (): boolean => canUseWarehouse() && visibility.isOn();
 
     createEffect(canBuild, (hasBar) => {
@@ -31,7 +33,14 @@ export const plugin: Plugin = {
       component: () => (
         <Show when={canBuild() && profiles.active()}>
           {(profile) => (
-            <BuildBar hotel={hotel} profile={profile()} profiles={profiles} height={height} holder={holder} />
+            <BuildBar
+              hotel={hotel}
+              profile={profile()}
+              profiles={profiles}
+              height={height}
+              holder={holder}
+              panels={panels}
+            />
           )}
         </Show>
       ),
@@ -46,6 +55,6 @@ export const plugin: Plugin = {
       onPress: visibility.toggle,
     });
 
-    hotel.handleKeys((event) => canBuild() && hasTakenKey(event, profiles, holder));
+    hotel.handleKeys((event) => canBuild() && hasTakenKey(event, { profiles, holder, panels }));
   },
 };

@@ -1,11 +1,26 @@
 @layer components {
   .grip {
-    align-self: stretch;
+    position: relative;
     flex: none;
-    inline-size: 1.25rem;
-    border-radius: var(--radius-inner);
-    background: radial-gradient(circle, var(--color-panel-header) 0.125rem, transparent 0.15rem) center / 0.5rem 0.5rem;
-    cursor: move;
+    inline-size: 0.75rem;
+    block-size: 2rem;
+    background:
+      radial-gradient(circle, var(--buildbar-muted) 0.0625rem, transparent 0.0938rem) center / 0.3125rem 0.3125rem;
+    cursor: grab;
     touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    @media (pointer: coarse) {
+      margin-inline-end: 0.5rem;
+
+      &::after {
+        position: absolute;
+        inset: -0.375rem -0.5rem -0.375rem -0.3125rem;
+        content: "";
+      }
+    }
   }
 }
