@@ -21,8 +21,10 @@ type NumberedKind =
 
 export type StaffWindow = { readonly kind: 'start' | 'reports' } | { readonly kind: NumberedKind; readonly id: number };
 
+type OpenStaffWindow = StaffWindow & { readonly callCount: number };
+
 interface StaffWindows {
-  readonly shown: Accessor<readonly StaffWindow[]>;
+  readonly shown: Accessor<readonly OpenStaffWindow[]>;
   readonly open: (window: StaffWindow) => void;
   readonly closeWindow: (kind: StaffWindow['kind'], id?: number) => void;
   readonly close: () => void;
@@ -44,14 +46,15 @@ const isPlayerTool = (window: StaffWindow, kind: StaffWindow['kind'], id: number
   kind === 'player' && (window.kind === 'message' || window.kind === 'sanction') && window.id === id;
 
 export const createStaffWindows = (): StaffWindows => {
-  const [shown, setShown] = createSignal<readonly StaffWindow[]>([]);
+  const [shown, setShown] = createSignal<readonly OpenStaffWindow[]>([]);
   return {
     shown,
     open: (window) => {
       const id = 'id' in window ? window.id : undefined;
       setShown((windows) => {
-        const kept = windows.find((each) => isSameWindow(each, window.kind, id)) ?? window;
-        return [...windows.filter((each) => each !== kept), kept].slice(-MOST_WINDOWS);
+        const earlier = windows.find((each) => isSameWindow(each, window.kind, id));
+        const called = { ...window, callCount: (earlier?.callCount ?? 0) + 1 };
+        return [...windows.filter((each) => each !== earlier), called].slice(-MOST_WINDOWS);
       });
     },
     closeWindow: (kind, id) =>

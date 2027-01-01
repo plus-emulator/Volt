@@ -1,4 +1,5 @@
 import { For, Match, Switch } from 'solid-js';
+import { PanelCall } from '../panel/panel-call.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { StaffWindow } from '../staff-controls.ts';
 import { followStaffAnswer } from './follow-staff-answer.ts';
@@ -14,11 +15,15 @@ import { StartPanel } from './start-panel.tsx';
 import { PlayerRecordWindow } from './player-record-window.tsx';
 import { VisitsWindow } from './visits-window.tsx';
 
+const findId = (window: StaffWindow): number => ('id' in window ? window.id : 0);
+
+const nameWindow = (window: StaffWindow): string => `${window.kind}:${findId(window)}`;
+
 const findChatKind = ({ kind }: StaffWindow) =>
   kind === 'playerChat' || kind === 'reportChat' || kind === 'roomChat' ? kind : undefined;
 
 const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow }) => {
-  const id = (): number => ('id' in props.window ? props.window.id : 0);
+  const id = (): number => findId(props.window);
   const answer = followStaffAnswer(props.controls.staff.desk, props.window.kind, id());
   return (
     <Switch>
@@ -57,8 +62,12 @@ export const StaffWindows = (props: StaffPageProps) => {
   loadPanelArt('staff', 'plain-buttons');
   return (
     <div class={styles['desk']}>
-      <For each={props.controls.staff.windows.shown()}>
-        {(window) => <StaffWindowView window={window} {...props} />}
+      <For each={props.controls.staff.windows.shown()} keyed={nameWindow}>
+        {(window) => (
+          <PanelCall value={() => window().callCount}>
+            <StaffWindowView window={window()} {...props} />
+          </PanelCall>
+        )}
       </For>
     </div>
   );

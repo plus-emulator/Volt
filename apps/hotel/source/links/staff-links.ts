@@ -25,9 +25,11 @@ export const createStaffLinks = ({ player, staff }: LinkSources): LinkReaders =>
     if (!kind || !isId(id)) return undefined;
     const wanted = Number(id);
     return () => {
-      if (staff.windows.shown().some((shown) => 'id' in shown && shown.kind === kind && shown.id === wanted)) {
-        if (verb !== 'open') staff.windows.closeWindow(kind, wanted);
-      } else if (verb !== 'close') {
+      const isShown = staff.windows
+        .shown()
+        .some((shown) => 'id' in shown && shown.kind === kind && shown.id === wanted);
+      if (isShown && verb !== 'open') staff.windows.closeWindow(kind, wanted);
+      else if (verb !== 'close') {
         staff.windows.open({ kind, id: wanted });
         openers[kind](wanted);
       }
