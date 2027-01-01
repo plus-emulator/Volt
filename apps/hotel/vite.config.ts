@@ -28,7 +28,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'connection', test: /source[\\/]connection\.ts$/, priority: 3 },
-            { name: 'index', test: /\.tsx?$/, tags: ['$initial'], priority: 2 },
+            { name: 'index', test: /^(?!.*[\\/]plugin-api[\\/.]).*\.tsx?$/, tags: ['$initial'], priority: 2 },
             { name: 'window-foundation', test: /window-foundation\.css$/, priority: 2 },
             { name: 'window-parts', test: /packages[\\/]interface[\\/]/, minShareCount: 8, priority: 1 },
           ],
