@@ -9,21 +9,30 @@ import {
   type FurnitureUsers,
   type HighScores,
   PLAIN_FURNITURE,
+  isRentableSpace,
+  readRenterId,
   type Room,
   SCORE_PERIODS,
   SCORE_RULES,
+  type SpaceTenant,
   type WallFurniture,
 } from '@volt/world';
 import { applyRoll } from './apply-roll.ts';
 import { applyWiredMove } from './apply-wired-move.ts';
 import { createApplier } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
+import { readRental } from './read-rental.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
 import { readWallSpot } from './wall-spot.ts';
 
 const USERS_BY_POLICY: Readonly<Record<number, FurnitureUsers>> = { 1: 'rightsHolders', 2: 'everyone' };
 
 const readUsers = (usagePolicy: number): FurnitureUsers => USERS_BY_POLICY[usagePolicy] ?? 'nobody';
+
+const SPACE_STATES: Readonly<Record<SpaceTenant, string>> = { nobody: '0', other: '1', player: '2' };
+
+const findSpaceState = ({ ownSpace }: Room, state: FurnitureState): string | undefined =>
+  isRentableSpace(state) ? SPACE_STATES[ownSpace.findTenant(readRenterId(state))] : undefined;
 
 const readHighScores = ({
   periodNumber,
@@ -35,8 +44,8 @@ const readHighScores = ({
   scores,
 });
 
-const readState = (state: FurnitureState) => ({
-  state: state.value,
+const readState = (room: Room, state: FurnitureState) => ({
+  state: findSpaceState(room, state) ?? state.value,
   properties: state.properties,
   texts: state.texts,
   numbers: state.numbers,
@@ -46,36 +55,38 @@ const readState = (state: FurnitureState) => ({
   groupLook: readGroupLook(state),
 });
 
-const readFloorFurniture = ({
-  extra,
-  id,
-  ownerId,
-  rotation,
-  state,
-  typeId,
-  usagePolicy,
-  x,
-  y,
-  z,
-}: FurnitureEntry): FloorFurniture => ({
+const readFloorFurniture = (
+  room: Room,
+  { extra, id, ownerId, rotation, secondsToExpiration, state, typeId, usagePolicy, x, y, z }: FurnitureEntry,
+): FloorFurniture => ({
   ...PLAIN_FURNITURE,
   id,
   typeId,
   position: { x, y, z },
   rotation,
-  ...readState(state),
+  ...readState(room, state),
+  rental: readRental(secondsToExpiration),
   wrapping: extra,
   ownerId,
   limitedEdition: state.limitedEdition,
   usableBy: readUsers(usagePolicy),
 });
 
-const readWallFurniture = ({ id, ownerId, typeId, usagePolicy, wallPosition, state }: WallEntry): WallFurniture => ({
+const readWallFurniture = ({
+  id,
+  ownerId,
+  secondsToExpiration,
+  state,
+  typeId,
+  usagePolicy,
+  wallPosition,
+}: WallEntry): WallFurniture => ({
   id,
   typeId,
   ownerId,
   spot: readWallSpot(wallPosition),
   state,
+  rental: readRental(secondsToExpiration),
   usableBy: readUsers(usagePolicy),
 });
 
@@ -90,17 +101,17 @@ const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recolo
 export const applyFurniturePacket = createApplier<Room>({
   floorFurnitureListed: (room, { furniture, owners }) => {
     room.furnitureOwners.remember(owners);
-    for (const entry of furniture) room.placeFloorFurniture(readFloorFurniture(entry));
+    for (const entry of furniture) room.placeFloorFurniture(readFloorFurniture(room, entry));
   },
   floorFurnitureAdded: (room, { furniture, ownerName }) => {
     room.furnitureOwners.remember([{ ownerId: furniture.ownerId, ownerName }]);
-    room.placeFloorFurniture(readFloorFurniture(furniture));
+    room.placeFloorFurniture(readFloorFurniture(room, furniture));
   },
-  floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
+  floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(room, furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurniture(furnitureId, readState(state)),
+    room.changeFloorFurniture(furnitureId, readState(room, state)),
   floorFurnitureStatesChanged: (room, { changes }) => {
-    for (const { furnitureId, state } of changes) room.changeFloorFurniture(furnitureId, readState(state));
+    for (const { furnitureId, state } of changes) room.changeFloorFurniture(furnitureId, readState(room, state));
   },
   wiredMoved: (room, { moves }, now) => {
     for (const move of moves) applyWiredMove(room, move, now);

@@ -8,10 +8,15 @@ interface NewThingsWorld {
   readonly progress: Progress;
 }
 
-const KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge', 'habbicon'];
+const KINDS: readonly NewThingKind[] = ['furniture', 'rental', 'pet', 'bot', 'badge', 'habbicon'];
 
 const findKind = (category: number): NewThingKind | undefined =>
   KINDS.find((kind) => NEW_THING_CATEGORIES[kind].includes(category));
+
+const forgetFurniture = (newThings: NewThings, ids: readonly number[]): void => {
+  newThings.remove('furniture', ids);
+  newThings.remove('rental', ids);
+};
 
 export const applyNewThingsPacket = createApplier<NewThingsWorld>({
   newThingsArrived: ({ newThings }, { categories }) => {
@@ -31,7 +36,7 @@ export const applyNewThingsPacket = createApplier<NewThingsWorld>({
       packet.badges.map(({ code }) => code).filter((code) => !knownCodes.has(code)),
     );
   },
-  inventoryRemoved: ({ newThings }, { furnitureId }) => newThings.remove('furniture', [furnitureId]),
-  inventoryBatchRemoved: ({ newThings }, { furnitureIds }) => newThings.remove('furniture', furnitureIds),
+  inventoryRemoved: ({ newThings }, { furnitureId }) => forgetFurniture(newThings, [furnitureId]),
+  inventoryBatchRemoved: ({ newThings }, { furnitureIds }) => forgetFurniture(newThings, furnitureIds),
   petRemoved: ({ newThings }, { petId }) => newThings.remove('pet', [petId]),
 });

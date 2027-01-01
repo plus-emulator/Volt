@@ -26,6 +26,7 @@ import type {
   StaffDesk,
   Purse,
   Recycler,
+  Rentals,
   Room,
   RoomEvents,
   RoomPolls,
@@ -82,6 +83,7 @@ export interface HotelWorld
   readonly staffDesk: StaffDesk;
   readonly purse: Purse;
   readonly recycler: Recycler;
+  readonly rentals: Rentals;
   readonly room: Room;
   readonly roomEvents: RoomEvents;
   readonly roomPolls: RoomPolls;

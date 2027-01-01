@@ -28,6 +28,7 @@ import { PollCommands } from './poll-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
+import { RentalCommands } from './rental-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ScreenCommands } from './screen-commands.ts';
@@ -68,6 +69,7 @@ const createRoomCommands = ({ send, world }: CommandSources) => ({
   moderation: new ModerationCommands(world.room, send),
   ownership: new OwnershipCommands(world, send),
   polls: new PollCommands(send),
+  rentals: new RentalCommands(world, send),
   workbench: new WorkbenchCommands(world.contents, send),
 });
 
@@ -114,6 +116,7 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   InventoryCommands.follow(commands.inventory, packet.kind, packet);
   CompanionCommands.follow(commands.companions, packet.kind, packet);
   ContentsCommands.follow(commands.contents, packet.kind, packet);
+  RentalCommands.follow(commands.rentals, packet.kind, packet);
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);

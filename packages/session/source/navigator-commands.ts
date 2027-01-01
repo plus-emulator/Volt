@@ -9,6 +9,7 @@ import {
   encodeRememberNavigatorWindow,
   encodeRemoveFavourite,
   encodeRequestBonusRare,
+  encodeRequestLimitedRelease,
   encodeRequestHotelPromotions,
   encodeRequestNavigatorChoices,
   encodeRequestOwnRoomLimit,
@@ -104,6 +105,10 @@ export class NavigatorCommands {
 
   readonly requestHotelPromotions = (): void => {
     this.#send(encodeRequestHotelPromotions());
+  };
+
+  readonly requestLimitedRelease = (): void => {
+    this.#send(encodeRequestLimitedRelease());
   };
 
   readonly requestBonusRare = (): void => {

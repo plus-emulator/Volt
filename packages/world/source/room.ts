@@ -19,6 +19,7 @@ import {
 } from './room-change.ts';
 import { RoomAvatars } from './room-avatars.ts';
 import { RoomFloor } from './room-floor.ts';
+import { OwnSpace } from './own-space.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 import { VisitorsAtDoor } from './visitors-at-door.ts';
@@ -38,6 +39,7 @@ export class Room extends Subscribable<[RoomChange]> {
   readonly visitorsAtDoor = new VisitorsAtDoor();
   readonly #avatars = new RoomAvatars(this.blockList, (roomIndex) => this.announce({ kind: 'avatar', roomIndex }));
   readonly furnitureOwners = new FurnitureOwners();
+  readonly ownSpace = new OwnSpace(this);
 
   get visit(): RoomVisit {
     return this.#visit;
@@ -212,6 +214,7 @@ export class Room extends Subscribable<[RoomChange]> {
 
   recognizePlayer(accountId: number): void {
     this.#avatars.recognize(accountId);
+    this.ownSpace.recognize(accountId);
   }
 
   addAvatar(avatar: Avatar): void {

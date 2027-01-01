@@ -2,7 +2,7 @@ import type { FloorFurniture, FurnitureReference } from './furniture.ts';
 import type { GroupLook } from './group.ts';
 import { Subscribable } from './subscribable.ts';
 
-export interface OwnedFurniture extends FurnitureReference, Pick<FloorFurniture, 'limitedEdition'> {
+export interface OwnedFurniture extends FurnitureReference, Pick<FloorFurniture, 'limitedEdition' | 'rental'> {
   readonly typeId: number;
   readonly category: number;
   readonly state: string;
@@ -27,10 +27,11 @@ const findStackLook = ({ category, groupLook, seedRarity, state }: OwnedFurnitur
   return `${state}:${groupLook.id}:${groupLook.firstColor}:${groupLook.secondColor}`;
 };
 
+const canShareStack = ({ canStack, category, rental }: OwnedFurniture): boolean =>
+  !rental && (canStack || category === SEED_CATEGORY);
+
 export const findStackKey = (owned: OwnedFurniture): string =>
-  owned.canStack || owned.category === SEED_CATEGORY
-    ? `${owned.kind}:${owned.typeId}:${findStackLook(owned)}`
-    : `${owned.id}`;
+  canShareStack(owned) ? `${owned.kind}:${owned.typeId}:${findStackLook(owned)}` : `${owned.id}`;
 
 interface InventoryPage {
   readonly pageNumber: number;

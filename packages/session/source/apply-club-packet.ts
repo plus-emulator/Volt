@@ -13,6 +13,7 @@ const readClubOffer = (entry: OfferEntry): ClubOffer => ({
   clubLevel: 0,
   canGift: entry.canGift,
   canChooseQuantity: false,
+  isRental: false,
   imagePath: '',
   months: entry.months,
   extraDays: entry.extraDays,
