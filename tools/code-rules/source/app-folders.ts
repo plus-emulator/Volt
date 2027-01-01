@@ -2,7 +2,17 @@ import { dirname, join } from 'node:path';
 
 const APP_SOURCE = 'apps/hotel/source/';
 const RELATIVE_FILE = /['"](\.{1,2}\/[^'"]+)['"]/g;
-const FREE_FOLDERS = new Set(['', 'controls']);
+const START_FILES = [
+  'connection.ts',
+  'hotel-art.ts',
+  'hotel-world.ts',
+  'load-first-room-texts.ts',
+  'loading-extras.ts',
+  'main.tsx',
+  'open-plugins.ts',
+  'start-hotel.ts',
+];
+const FREE_NAMES = new Set(['controls', ...START_FILES]);
 
 const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   arena: ['hotel-files', 'interaction', 'room-view'],
@@ -19,18 +29,16 @@ const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   sounds: ['hotel-files'],
 };
 
-const readFolder = (path: string): string => {
-  const names = path.slice(APP_SOURCE.length).split('/');
-  return names.length > 1 ? (names[0] ?? '') : '';
-};
+const readTopName = (path: string): string => path.slice(APP_SOURCE.length).split('/')[0] ?? '';
 
 export const findFolderViolations = (path: string, content: string): readonly string[] => {
-  const folder = readFolder(path);
-  if (!path.startsWith(APP_SOURCE) || FREE_FOLDERS.has(folder)) return [];
-  const allowedFolders = ALLOWED_FOLDERS[folder];
-  if (!allowedFolders) return [`${folder} has no entry in app-folders.ts`];
+  const topName = readTopName(path);
+  if (!path.startsWith(APP_SOURCE) || FREE_NAMES.has(topName)) return [];
+  if (path === `${APP_SOURCE}${topName}`) return ['a new file of the app needs a folder'];
+  const allowedFolders = ALLOWED_FOLDERS[topName];
+  if (!allowedFolders) return [`${topName} has no entry in app-folders.ts`];
   return [...content.matchAll(RELATIVE_FILE)]
     .map(([, target = '']) => join(dirname(path), target))
-    .filter((target) => target.startsWith(APP_SOURCE) && ![folder, ...allowedFolders].includes(readFolder(target)))
-    .map((target) => `${folder} may not import ${target.slice(APP_SOURCE.length)}`);
+    .filter((target) => target.startsWith(APP_SOURCE) && ![topName, ...allowedFolders].includes(readTopName(target)))
+    .map((target) => `${topName} may not import ${target.slice(APP_SOURCE.length)}`);
 };
