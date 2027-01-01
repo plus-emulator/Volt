@@ -1,6 +1,7 @@
 import { encodeRequestRoomCategories } from '@volt/protocol';
 import {
   encodeChangeFilteredWord,
+  encodeChooseRoomCategory,
   encodeDeleteRoom,
   encodeGiveRights,
   encodeGiveUpRights,
@@ -22,6 +23,7 @@ import {
   type Ownership,
   type Room,
   type RoomSettingsDraft,
+  type TradePolicy,
   writeHeightmap,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
@@ -67,9 +69,20 @@ export class OwnershipCommands {
   readonly openSettings = (roomId: number): void => {
     if (roomId === this.#room.visit.roomId) this.#ownership.clear(roomId);
     else this.#ownership.forgetSettings(roomId);
-    this.#send(encodeRequestRoomCategories());
+    this.requestCategories();
     this.requestSettings(roomId);
   };
+
+  readonly requestCategories = (): void => {
+    this.#send(encodeRequestRoomCategories());
+  };
+
+  readonly chooseCategory = (roomId: number, categoryId: number, tradePolicy: TradePolicy): void => {
+    this.#send(encodeChooseRoomCategory({ roomId, categoryId, tradeMode: TRADE_POLICIES.indexOf(tradePolicy) }));
+    this.forgetCategory();
+  };
+
+  readonly forgetCategory = (): void => this.#ownership.wantCategory(undefined);
 
   readonly requestSettings = (roomId: number): void => {
     this.#send(encodeRequestRoomSettings({ roomId }));

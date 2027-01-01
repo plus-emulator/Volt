@@ -1,0 +1,12 @@
+@layer components {
+  .choices {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem;
+
+    & > :last-child {
+      justify-self: center;
+      min-inline-size: 8.25rem;
+    }
+  }
+}

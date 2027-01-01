@@ -2,6 +2,7 @@ import type { Avatar, FurnitureReference } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import { followSource } from '../follow-source.ts';
 import { OpenBreeding } from './open-breeding.tsx';
 
 const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
@@ -9,6 +10,10 @@ const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'),
 const SelectedPlayer = lazy(() => import('./selected-player.tsx'), { export: 'SelectedPlayer' });
 const CarryingCard = lazy(() => import('./carrying-card.tsx'), { export: 'CarryingCard' });
 const RearrangingMenu = lazy(() => import('../own-avatar-menu/rearranging-menu.tsx'), { export: 'RearrangingMenu' });
+
+const RoomCategoryPanel = lazy(() => import('../room-category-panel/room-category-panel.tsx'), {
+  export: 'RoomCategoryPanel',
+});
 
 const identify = (avatar: Avatar | undefined): string | undefined => avatar && `${avatar.kind} ${avatar.accountId}`;
 
@@ -19,6 +24,17 @@ const findPlayer = (avatar: Avatar | undefined): Avatar | undefined => (avatar?.
 
 const findCompanion = (avatar: Avatar | undefined): Avatar | undefined =>
   avatar?.kind === 'player' ? undefined : avatar;
+
+const OpenRoomCategory = (props: { readonly controls: Pick<HotelControls, 'navigator' | 'ownership' | 'room'> }) => {
+  const currentRoomId = followSource(props.controls.room, (source) => source.visit.roomId);
+  const wantedRoomId = followSource(props.controls.ownership.ownership, (source) => source.uncategorizedRoomId);
+  const roomId = () => (wantedRoomId() === currentRoomId() ? wantedRoomId() : undefined);
+  return (
+    <LoadedPanel when={roomId()}>
+      {(shownId) => <RoomCategoryPanel roomId={shownId()} controls={props.controls} />}
+    </LoadedPanel>
+  );
+};
 
 export const SelectionCards = (props: { readonly controls: HotelControls }) => (
   <>
@@ -42,5 +58,6 @@ export const SelectionCards = (props: { readonly controls: HotelControls }) => (
       <RearrangingMenu controls={props.controls} />
     </LoadedPanel>
     <OpenBreeding controls={props.controls} />
+    <OpenRoomCategory controls={props.controls} />
   </>
 );

@@ -1,12 +1,14 @@
 import type { RoomListing } from './room-listing.ts';
 import type { RoomPolicies } from './room-change.ts';
 
+export type TradePolicy = RoomPolicies['trade'];
+
 export interface RoomBasics {
   readonly name: string;
   readonly description: string;
   readonly category: number;
   readonly capacity: number;
-  readonly tradePolicy: RoomPolicies['trade'];
+  readonly tradePolicy: TradePolicy;
 }
 
 export interface NewRoom extends RoomBasics {

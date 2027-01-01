@@ -23,6 +23,7 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
   #bannedPlayers: readonly NamedPlayer[] = [];
   #filteredWords: readonly string[] = [];
   #occupiedTiles: readonly Tile[] | undefined;
+  #uncategorizedRoomId: number | undefined;
 
   get rightsHolders(): readonly NamedPlayer[] {
     return this.#rightsHolders;
@@ -38,6 +39,10 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
 
   get occupiedTiles(): readonly Tile[] | undefined {
     return this.#occupiedTiles;
+  }
+
+  get uncategorizedRoomId(): number | undefined {
+    return this.#uncategorizedRoomId;
   }
 
   findSettings(roomId: number): RoomSettings | undefined {
@@ -60,6 +65,11 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
   describe(settings: RoomSettings): void {
     this.#settingsByRoom.set(settings.roomId, settings);
     forgetOldest(this.#settingsByRoom, MOST_ROOMS_WITH_SETTINGS);
+    this.announce({ kind: 'described' });
+  }
+
+  wantCategory(roomId: number | undefined): void {
+    this.#uncategorizedRoomId = roomId;
     this.announce({ kind: 'described' });
   }
 

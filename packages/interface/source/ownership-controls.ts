@@ -1,7 +1,10 @@
-import type { FloorPlanDraft, Ownership, RoomSettingsDraft } from '@volt/world';
+import type { FloorPlanDraft, Ownership, RoomSettingsDraft, TradePolicy } from '@volt/world';
 
 interface OwnershipCommands {
   readonly openSettings: (roomId: number) => void;
+  readonly requestCategories: () => void;
+  readonly chooseCategory: (roomId: number, categoryId: number, tradePolicy: TradePolicy) => void;
+  readonly forgetCategory: () => void;
   readonly requestSettings: (roomId: number) => void;
   readonly saveSettings: (draft: RoomSettingsDraft) => void;
   readonly deleteRoom: (roomId: number) => void;

@@ -1,5 +1,9 @@
 export const ROOM_TEXT_KEYS = [
   'create.room.report',
+  'enforce.category.body.text.multiline',
+  'enforce.category.ok',
+  'enforce.category.title',
+  'enforce.category.trade.setting',
   'navigator.category',
   'navigator.createroom.nameerr',
   'navigator.createroom.roomdescinfo',

@@ -1,8 +1,8 @@
 import type { RoomBasics } from '@volt/world';
 import { SelectField } from '../select-field/select-field.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-basics-fields.module.css';
+import { TradeField } from './trade-field.tsx';
 
 interface VisitorFieldsProps {
   readonly basics: RoomBasics;
@@ -14,11 +14,6 @@ const SMALLEST_CAPACITY = 10;
 const CAPACITY_STEP = 5;
 const LARGEST_CAPACITY = 50;
 const LARGEST_CLUB_CAPACITY = 75;
-const TRADE_OPTIONS: readonly (readonly [RoomBasics['tradePolicy'], WindowTextKey])[] = [
-  ['nobody', 'navigator.roomsettings.trade_not_allowed'],
-  ['owner', 'navigator.roomsettings.trade_not_with_Controller'],
-  ['everyone', 'navigator.roomsettings.trade_allowed'],
-];
 
 const listCapacities = (currentCapacity: number, isClubMember: boolean): readonly number[] => {
   const largest = isClubMember ? LARGEST_CLUB_CAPACITY : LARGEST_CAPACITY;
@@ -39,10 +34,9 @@ export const VisitorFields = (props: VisitorFieldsProps) => {
         value={props.basics.capacity}
         onChange={(capacity) => props.onChange({ capacity })}
       />
-      <SelectField
+      <TradeField
         title={text('navigator.tradesettings')}
-        options={TRADE_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
-        value={props.basics.tradePolicy}
+        tradePolicy={props.basics.tradePolicy}
         onChange={(tradePolicy) => props.onChange({ tradePolicy })}
       />
     </div>
