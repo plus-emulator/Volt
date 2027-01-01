@@ -33,6 +33,9 @@ const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = {
   4: 'petBlocked',
 };
 const MILLISECONDS_PER_SECOND = 1000;
+const DECORATED_PARTS = ['floor', 'wallpaper', 'landscape'] as const;
+const THINNEST = -2;
+const THICKEST = 1;
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
@@ -49,6 +52,8 @@ const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
         plantRarity: details.rarity,
       }
     : {};
+
+const readThickness = (thickness: number): number => Math.min(Math.max(thickness, THINNEST), THICKEST);
 
 const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
 
@@ -142,9 +147,16 @@ export const applyRoomPacket = createApplier<Room>({
   stackingChanged: (room, { changes }) => {
     for (const { stackingCode, x, y } of changes) room.stackingMap.change({ x, y }, stackingCode);
   },
-  roomAppearance: (room, { part, value }) => room.decorate({ [part]: value }),
+  roomAppearance: (room, { part, value }) => {
+    const decoratedPart = DECORATED_PARTS.find((known) => known === part);
+    if (decoratedPart) room.decorate({ [decoratedPart]: value });
+  },
   wallSettings: (room, { floorThickness, isHidden, wallThickness }) =>
-    room.decorate({ hasHiddenWalls: isHidden, wallThickness, floorThickness }),
+    room.decorate({
+      hasHiddenWalls: isHidden,
+      wallThickness: readThickness(wallThickness),
+      floorThickness: readThickness(floorThickness),
+    }),
   avatarsAdded: (room, { avatars }) => {
     for (const entry of avatars) room.addAvatar(keepActivity(readAvatar(entry), room.avatars.get(entry.roomIndex)));
   },
