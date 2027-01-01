@@ -1,4 +1,4 @@
-import type { Player } from '@volt/world';
+import { OWN_ROOMS, type Player } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
@@ -52,7 +52,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       <MenuEntry
         icon="own-rooms"
         titleKey="widget.memenu.myrooms"
-        onPress={() => props.navigation.browsing.browse('', 'myworld_view')}
+        onPress={() => props.navigation.browsing.browse('', OWN_ROOMS)}
       />
       <MenuEntry icon="figure" titleKey="widget.memenu.editavatar" onPress={() => props.onToggle('figure')} />
       <MenuEntry icon="forums" titleKey="widget.memenu.forums" onPress={props.groups.forums.forumWindow.browse}>

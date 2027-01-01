@@ -1,3 +1,4 @@
+import { OWN_ROOMS } from '@volt/world';
 import { createEffect, createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -12,7 +13,7 @@ import { RoomResults } from './room-results.tsx';
 import { SavedSearches } from './saved-searches.tsx';
 import { SearchBar } from './search-bar.tsx';
 
-const TABS = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'] as const;
+const TABS = ['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS] as const;
 
 interface RoomSearchProps {
   readonly controls: NavigatorControls;

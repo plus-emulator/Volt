@@ -27,6 +27,7 @@ export interface NavigatorWindow {
 }
 
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
+export const OWN_ROOMS = 'myworld_view';
 
 const MOST_FAVOURITES = 30;
 

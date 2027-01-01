@@ -1,3 +1,4 @@
+import { OWN_ROOMS } from '@volt/world';
 import { Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +15,7 @@ interface FooterButtonProps {
   readonly onPress: () => void;
 }
 
-const EVENT_CATEGORIES = new Set(['roomads_view', 'myworld_view']);
+const EVENT_CATEGORIES = new Set(['roomads_view', OWN_ROOMS]);
 
 const FooterButton = (props: FooterButtonProps) => {
   const readText = useWindowTexts();

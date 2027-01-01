@@ -1,7 +1,7 @@
+import { OWN_ROOMS } from '@volt/world';
 import { isId } from '../is-id.ts';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
-const OWN_ROOMS = 'myworld_view';
 const TABS: ReadonlySet<string> = new Set(['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS]);
 
 export const createNavigatorLinks = ({ browsing, navigator, openPanel, session }: LinkSources): LinkReaders => {
