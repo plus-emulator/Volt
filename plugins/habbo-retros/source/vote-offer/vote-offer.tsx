@@ -1,12 +1,11 @@
-import { followTimeLeft, type PluginApi, PushButton, type RewardDescriber } from '@volt/plugin-api';
+import { followTimeLeft, LookButton, type PluginApi, type RewardDescriber } from '@volt/plugin-api';
 import { Match, Show, Switch } from 'solid-js';
+import { CommandRow } from '../command-row/command-row.tsx';
 import type { StateMessage } from '../generated/messages.ts';
-import { MessageCard } from '../message-card/message-card.tsx';
-import { RewardRow } from '../reward-row/reward-row.tsx';
 import { StreakTrack } from '../streak-track/streak-track.tsx';
-import { listBonus } from '../streak.ts';
 import type { VoteFlow } from '../vote-flow.ts';
-import styles from './vote-offer.module.css';
+import { StageNote } from '../vote-stage/stage-note.tsx';
+import { TodaysRewards } from './todays-rewards.tsx';
 
 interface VoteOfferProps {
   readonly state: StateMessage;
@@ -19,7 +18,7 @@ interface VoteOfferProps {
 }
 
 export const VoteOffer = (props: VoteOfferProps) => {
-  const { text } = props.hotel;
+  const { locateFile, text } = props.hotel;
   const timeLeft = followTimeLeft(() => props.state.nextVoteAt);
   const canVote = () => props.state.canVote || props.isPreview;
   const canCollect = () => !canVote() && props.state.collect;
@@ -27,28 +26,20 @@ export const VoteOffer = (props: VoteOfferProps) => {
     const time = timeLeft();
     return time === undefined ? '' : text('voted.next', { time });
   };
-  const bonus = () => listBonus(props.state, props.state.nextDay);
   const vote = () => void (props.state.openIn === 'Tab' ? props.flow.voteInTab() : props.flow.voteInPanel());
 
   return (
-    <div class={styles['offer']}>
-      <Switch fallback={<MessageCard title={text('voted.title')} text={describeNextVote()} />}>
+    <>
+      <Switch
+        fallback={
+          <StageNote pictureUrl={locateFile('voted.png')} title={text('voted.title')} text={describeNextVote()} />
+        }
+      >
         <Match when={canVote()}>
-          <section class={styles['rewards']}>
-            <div>
-              {text('offer.kicker', { hotel: props.state.hotelName || text('hotel') })}
-              <RewardRow rewards={props.state.today} describe={props.describe} />
-            </div>
-            <Show when={bonus().length > 0}>
-              <div class={styles['bonus']}>
-                {text('offer.bonus')}
-                <RewardRow rewards={bonus()} describe={props.describe} />
-              </div>
-            </Show>
-          </section>
+          <TodaysRewards state={props.state} describe={props.describe} hotel={props.hotel} />
         </Match>
         <Match when={canCollect()}>
-          <MessageCard title={text('collect.title')} text={text('collect.text')} />
+          <StageNote pictureUrl={locateFile('gift.png')} title={text('collect.title')} text={text('collect.text')} />
         </Match>
       </Switch>
       <StreakTrack
@@ -57,13 +48,21 @@ export const VoteOffer = (props: VoteOfferProps) => {
         describe={props.describe}
         hotel={props.hotel}
       />
-      <div class={styles['commands']}>
+      <CommandRow>
         <Show when={canVote() || canCollect()}>
-          <PushButton onPress={vote}>{text(canCollect() ? 'collect.button' : 'offer.vote')}</PushButton>
-          <PushButton onPress={props.onSnooze}>{text('offer.snooze')}</PushButton>
+          <LookButton look="thick" isMainAction onPress={vote}>
+            {text(canCollect() ? 'collect.button' : 'offer.vote')}
+          </LookButton>
         </Show>
-        <PushButton onPress={props.onClose}>{text(canVote() ? 'offer.later' : 'close')}</PushButton>
-      </div>
-    </div>
+        <LookButton look="plain" onPress={props.onClose}>
+          {text(canVote() ? 'offer.later' : 'close')}
+        </LookButton>
+        <Show when={canVote() || canCollect()}>
+          <LookButton look="plain" onPress={props.onSnooze}>
+            {text('offer.snooze')}
+          </LookButton>
+        </Show>
+      </CommandRow>
+    </>
   );
 };

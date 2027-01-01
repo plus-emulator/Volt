@@ -1,0 +1,31 @@
+@layer tokens {
+  :root {
+    --habboretros-muted: #5c5c58;
+    --habboretros-loading: #6c757d;
+    --habboretros-panel: #f4f4ef;
+    --habboretros-panel-edge: #a9a89f;
+    --habboretros-stage: linear-gradient(#145377, #227c9d 62%, #2f97ad);
+    --habboretros-stage-edge: #0e2e42;
+    --habboretros-stage-text: #fff;
+    --habboretros-stage-shadow: 0 0.125rem 0 #0e2230;
+    --habboretros-rays: rgb(255 255 255 / 10%);
+    --habboretros-glow: rgb(255 233 150 / 55%);
+    --habboretros-amount: #fff;
+    --habboretros-amount-fill: #0e2e42;
+    --habboretros-amount-edge: #05141e;
+    --habboretros-bonus: #f2a531;
+    --habboretros-bonus-text: #3b2400;
+    --habboretros-bonus-fill: #ffc93c;
+    --habboretros-bonus-edge: #6b4300;
+    --habboretros-bonus-bar: #0e3f5b;
+    --habboretros-bonus-bar-edge: #05141e;
+    --habboretros-accent: #3e9bd6;
+    --habboretros-done: #4cc760;
+    --habboretros-done-edge: #2a8a3e;
+    --habboretros-node: #fff;
+    --habboretros-node-edge: #a9a89f;
+    --habboretros-line: #c9c8bf;
+    --habboretros-flame: #e8661e;
+    --habboretros-flame-edge: #d89a72;
+  }
+}

@@ -1,0 +1,14 @@
+@layer components {
+  .note {
+    display: grid;
+    gap: 0.5rem;
+    padding: 2.5rem 0.75rem;
+    color: var(--habboretros-muted);
+    font-size: var(--font-size-title);
+    text-align: center;
+  }
+
+  .loading {
+    color: var(--habboretros-loading);
+  }
+}

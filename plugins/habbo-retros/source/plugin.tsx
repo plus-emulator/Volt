@@ -3,6 +3,7 @@ import { createSignal } from 'solid-js';
 import { addSetupPanel } from './add-setup-panel.tsx';
 import { addVoteButton } from './add-vote-button.ts';
 import { openMessage, tellSnooze } from './generated/messages.ts';
+import './vote-colors.css';
 import { createVoteFlow } from './vote-flow.ts';
 import { VotePanel } from './vote-panel/vote-panel.tsx';
 import { followVoteState } from './vote-state.ts';
@@ -15,7 +16,7 @@ export const plugin: Plugin = {
 
     const panel = hotel.addPanel({
       id: 'vote',
-      title: text('title'),
+      title: () => text('title', { hotel: state()?.hotelName || text('hotel') }),
       component: () => (
         <VotePanel
           state={state()}

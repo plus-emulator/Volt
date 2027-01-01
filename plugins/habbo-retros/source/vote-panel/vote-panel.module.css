@@ -1,6 +1,17 @@
 @layer components {
   .vote {
-    inline-size: 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 23.75rem;
+    min-inline-size: 100%;
     max-inline-size: 100%;
+    padding: 0.25rem 0.1875rem 0.1875rem;
+    line-height: 1.5;
+
+    &[data-wide] {
+      inline-size: 27.5rem;
+    }
   }
 }

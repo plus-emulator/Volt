@@ -29,7 +29,7 @@ export const RewardFields = (props: RewardFieldsProps) => {
         </Match>
         <Match when={props.reward.kind === 'Furni'}>
           <Show when={props.reward.furniName !== ''}>
-            <RewardRow rewards={[props.reward]} describe={props.describe} />
+            <RewardRow rewards={[props.reward]} describe={props.describe} look="small" />
           </Show>
           <FurnitureField
             hotel={props.hotel}

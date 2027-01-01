@@ -1,5 +1,6 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
+import { LookButton, type PluginApi } from '@volt/plugin-api';
 import { createSignal, onSettled } from 'solid-js';
+import { CommandRow } from '../command-row/command-row.tsx';
 import type { VoteFlow } from '../vote-flow.ts';
 import { listenToFrame } from '../vote-token.ts';
 import styles from './vote-page.module.css';
@@ -26,10 +27,14 @@ export const VotePage = (props: VotePageProps) => {
         sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
         referrerpolicy="no-referrer"
       />
-      <div class={styles['commands']}>
-        <PushButton onPress={props.flow.goBack}>{props.hotel.text('back')}</PushButton>
-        <PushButton onPress={() => void props.flow.voteInTab()}>{props.hotel.text('page.browser')}</PushButton>
-      </div>
+      <CommandRow>
+        <LookButton look="plain" onPress={props.flow.goBack}>
+          {props.hotel.text('back')}
+        </LookButton>
+        <LookButton look="plain" onPress={() => void props.flow.voteInTab()}>
+          {props.hotel.text('page.browser')}
+        </LookButton>
+      </CommandRow>
     </div>
   );
 };

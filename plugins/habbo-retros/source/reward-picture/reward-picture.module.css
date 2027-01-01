@@ -1,0 +1,6 @@
+@layer components {
+  .picture {
+    max-inline-size: none;
+    image-rendering: pixelated;
+  }
+}

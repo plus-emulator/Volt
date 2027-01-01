@@ -1,0 +1,54 @@
+@layer components {
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    align-items: center;
+    padding: 1rem 0.875rem 0.875rem;
+    overflow: hidden;
+    border: 0.0625rem solid var(--habboretros-stage-edge);
+    border-radius: var(--radius-bubble);
+    background: var(--habboretros-stage);
+    color: var(--habboretros-stage-text);
+    text-align: center;
+    text-shadow: var(--habboretros-stage-shadow);
+    isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: -60%;
+      z-index: -1;
+      background: repeating-conic-gradient(var(--habboretros-rays) 0deg 9deg, transparent 9deg 22.5deg);
+      pointer-events: none;
+      content: "";
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: turn 40s linear infinite;
+      }
+    }
+  }
+
+  .picture {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    image-rendering: pixelated;
+  }
+
+  .title {
+    font-size: var(--font-size-heading);
+    line-height: 1.2;
+  }
+
+  .text {
+    margin: 0;
+    font-size: var(--font-size-medium);
+    opacity: 0.92;
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

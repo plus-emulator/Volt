@@ -1,12 +1,13 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
+import type { PluginApi } from '@volt/plugin-api';
 import { createMemo, Loading, Match, Show, Switch } from 'solid-js';
 import type { StateMessage } from '../generated/messages.ts';
-import { MessageCard } from '../message-card/message-card.tsx';
 import type { VoteFlow } from '../vote-flow.ts';
+import { LoadingNote } from '../loading-note/loading-note.tsx';
 import { VoteGranted } from '../vote-granted/vote-granted.tsx';
 import { VoteOffer } from '../vote-offer/vote-offer.tsx';
 import { VotePage } from '../vote-page/vote-page.tsx';
 import { VoteProblem } from '../vote-problem/vote-problem.tsx';
+import { OpenTabCard } from './open-tab-card.tsx';
 import styles from './vote-panel.module.css';
 
 interface VotePanelProps {
@@ -19,7 +20,6 @@ interface VotePanelProps {
 }
 
 export const VotePanel = (props: VotePanelProps) => {
-  const { text } = props.hotel;
   const describe = createMemo(() => props.hotel.loadRewardDescriber());
   const configuredState = () => (props.state?.configured ? props.state : undefined);
   const page = () => {
@@ -35,7 +35,7 @@ export const VotePanel = (props: VotePanelProps) => {
     return view.kind === 'problem' ? view.code : undefined;
   };
   return (
-    <div class={styles['vote']}>
+    <div class={styles['vote']} data-wide={page() ? '' : undefined}>
       <Loading>
         <Switch
           fallback={
@@ -44,6 +44,9 @@ export const VotePanel = (props: VotePanelProps) => {
             </Show>
           }
         >
+          <Match when={!props.state}>
+            <LoadingNote hotel={props.hotel} />
+          </Match>
           <Match when={page()}>{(shown) => <VotePage url={shown().url} flow={props.flow} hotel={props.hotel} />}</Match>
           <Match when={granted()}>
             {(answer) => (
@@ -52,13 +55,10 @@ export const VotePanel = (props: VotePanelProps) => {
           </Match>
           <Match when={problem()}>{(code) => <VoteProblem {...props} code={code()} />}</Match>
           <Match when={props.flow.view().kind === 'checking'}>
-            <MessageCard title={text('checking')} text="" />
+            <LoadingNote text={props.hotel.text('checking')} hotel={props.hotel} />
           </Match>
           <Match when={props.flow.view().kind === 'tab'}>
-            <MessageCard title={text('tab.title')} text={text('tab.text')}>
-              <PushButton onPress={() => void props.flow.voteInTab()}>{text('tab.again')}</PushButton>
-              <PushButton onPress={props.flow.goBack}>{text('back')}</PushButton>
-            </MessageCard>
+            <OpenTabCard flow={props.flow} hotel={props.hotel} />
           </Match>
         </Switch>
       </Loading>
