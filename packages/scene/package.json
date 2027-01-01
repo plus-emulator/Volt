@@ -8,6 +8,7 @@
   "exports": {
     ".": "./source/index.ts",
     "./list-sprite-owners.ts": "./source/list-sprite-owners.ts",
+    "./lamps": "./source/lamps/index.ts",
     "./marks": "./source/marks/index.ts",
     "./wired": "./source/wired/index.ts"
   },

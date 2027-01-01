@@ -14,7 +14,7 @@ import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
 import { Highlights } from './highlights.ts';
 import type { LampLight } from './lamps/lamp-light.ts';
-import { RoomLamps } from './lamps/room-lamps.ts';
+import type { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
 import type { Point } from './projection.ts';
 import { ScenePointer } from './scene-pointer.ts';
@@ -44,7 +44,6 @@ export class RoomScene {
   readonly dressedFurniture: DressedFurniture;
   readonly tileMarks: TileMarks;
   readonly pointer: ScenePointer;
-  readonly lamps = new RoomLamps(() => this.#refresh());
   readonly highlights = new Highlights();
   readonly #room: Room;
   readonly #onChange: () => void;
@@ -55,6 +54,7 @@ export class RoomScene {
   readonly #arranger = new LayerArranger();
   readonly #shell: RoomShell;
   readonly #scenery: WindowScenery;
+  #lamps: RoomLamps | undefined;
   #layers: readonly SceneLayer[] = [];
   #isStale = false;
 
@@ -106,7 +106,7 @@ export class RoomScene {
   }
 
   get lampLight(): LampLight | undefined {
-    return this.lamps.light;
+    return this.#lamps?.light;
   }
 
   get darkArea(): DarkArea | undefined {
@@ -124,7 +124,7 @@ export class RoomScene {
       this.#scenery.nextChangeAt,
       this.#avatars.nextChangeAt,
       this.#light.nextChangeAt,
-      this.lamps.nextChangeAt,
+      this.#lamps?.nextChangeAt ?? Number.POSITIVE_INFINITY,
     );
   }
 
@@ -145,6 +145,11 @@ export class RoomScene {
     const showDress = (): void => (dresser.canDressFurniture ? this.dressedFurniture.dressAgain() : this.#refresh());
     source.subscribe(showDress);
     showDress();
+  }
+
+  addLamps(lamps: RoomLamps): void {
+    this.#lamps = lamps;
+    lamps.subscribe(() => this.#refresh());
   }
 
   tryDecorations(decorations: Decorations | undefined): void {
@@ -181,14 +186,14 @@ export class RoomScene {
       this.#avatars.update(now),
       this.#light.update(now),
       this.#scenery.nextChangeAt <= now,
-      this.lamps.nextChangeAt <= now,
+      this.#lamps !== undefined && this.#lamps.nextChangeAt <= now,
       this.#dressers.nextChangeAt <= now,
     ].includes(true);
   }
 
   #arrange(furnitureChange: FurnitureChange, now: number): void {
     this.#scenery.update(this.#furnishings.wall.placedFurniture, now);
-    this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
+    this.#lamps?.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
     this.dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#shell.surfaces),

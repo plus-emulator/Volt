@@ -12,6 +12,10 @@ Each sprite tells the program the shape of the thing it shows: a floor, a wall, 
 
 The shape adds 32 bytes to every sprite in the draw list, also when no lamp shines. A second buffer for the shapes would save about 5 KB per upload in a full room and would need its own bookkeeping.
 
+## Loaded with the first lamps
+
+Only a plugin turns the lamp light on, so the first room does not load the code that measures the shapes and chooses the shadows. It loads when a plugin first shows lamps, and not for a room without any type of lamp. When the download fails, the next time a plugin shows lamps tries again. The shader stays in the first load.
+
 ## Limits
 
 At most 8 lamps shine at once, and the 32 nearest pieces of furniture and avatars cast shadows. The old plugin had the same limits.

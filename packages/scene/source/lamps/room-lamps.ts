@@ -1,4 +1,4 @@
-import { locate, type Position } from '@volt/world';
+import { locate, type Position, Subscribable } from '@volt/world';
 import type { Furnishings } from '../furniture/furnishings.ts';
 import type { FurnitureChange, RedrawnFurniture } from '../furniture/furniture-display.ts';
 import type { PlacedFurniture } from '../furniture/play-furniture.ts';
@@ -65,8 +65,7 @@ const isSamePosition = (first: Position, second: Position): boolean =>
 const isSameShape = (first: LightShape, second: LightShape): boolean =>
   first.kind === second.kind && isSamePosition(first.place, second.place) && isSamePosition(first.size, second.size);
 
-export class RoomLamps {
-  readonly #onChange: () => void;
+export class RoomLamps extends Subscribable {
   readonly #switches = new LampSwitches();
   #knownShapes = new WeakMap<readonly Sprite[], LightShape>();
   #shapes = new WeakMap<readonly SpriteImage[], LightShape>();
@@ -75,10 +74,6 @@ export class RoomLamps {
   #light: LampLight | undefined;
   #updatedAt = 0;
   #hasNewSettings = false;
-
-  constructor(onChange: () => void) {
-    this.#onChange = onChange;
-  }
 
   get light(): LampLight | undefined {
     return this.#light;
@@ -121,7 +116,7 @@ export class RoomLamps {
     this.#hasNewSettings = true;
     this.#knownShapes = new WeakMap();
     this.#shapes = new WeakMap();
-    this.#onChange();
+    this.announce();
   }
 
   #cast({ blockers, lamps }: FurnitureLight, avatars: RoomContents['avatars'], settings: LampSettings): LampLight {

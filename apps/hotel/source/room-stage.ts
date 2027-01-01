@@ -21,6 +21,7 @@ import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import { lightRoom } from './light-room.ts';
 import { createLinks } from './links/create-links.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import { RoomBuilder } from './room-builder.ts';
@@ -101,7 +102,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     ...requests,
     furnitureSounds: scene.furnitureSounds,
     contents: createContentsControls({ ...sources, scene, user, openPanel }),
-    lighting: scene.lamps,
+    lighting: lightRoom(scene),
     picking: picker,
     selection,
     builder,
