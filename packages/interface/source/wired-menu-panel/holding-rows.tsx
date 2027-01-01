@@ -4,7 +4,7 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { nameKnown } from '../name-known.ts';
-import { HOLDER_TYPES } from './holdings-filters.tsx';
+import { HOLDER_TYPES, PLAYER_TYPE } from './holder-types.ts';
 import { readValueCell } from './read-variable.ts';
 
 interface HoldingRowsProps {
@@ -19,7 +19,7 @@ interface HoldingRow {
   readonly holding: Holding;
 }
 
-const PLAYER_TYPE = 1;
+const KNOWN_TYPES = HOLDER_TYPES.map(({ type }) => type);
 
 export const HoldingRows = (props: HoldingRowsProps) => {
   const text = useWiredTexts();
@@ -36,7 +36,7 @@ export const HoldingRows = (props: HoldingRowsProps) => {
       title: text('wiredmenu.variable_management.col.usertype'),
       share: 0.1,
       read: ({ holding: { holderType } }) => ({
-        text: nameKnown(HOLDER_TYPES, holderType, (known) => text(`wiredfurni.params.usertype.${known}`)),
+        text: nameKnown(KNOWN_TYPES, holderType, (known) => text(`wiredfurni.params.usertype.${known}`)),
       }),
     },
     { title: text('wiredmenu.variable_management.col.name'), share: 0.18, read: ({ holding }) => readName(holding) },

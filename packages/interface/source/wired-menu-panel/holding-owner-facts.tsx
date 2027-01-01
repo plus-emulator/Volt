@@ -2,6 +2,7 @@ import type { HoldingOwner, PlayerHoldings } from '@volt/world';
 import { Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
+import { HOLDER_TYPES, PLAYER_TYPE } from './holder-types.ts';
 import styles from './player-holdings-window.module.css';
 import parts from './wired-parts.module.css';
 
@@ -11,16 +12,9 @@ interface HoldingOwnerFactsProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-const PLAYER_TYPE = 1;
-const HOLDERS = [
-  { holderType: PLAYER_TYPE, name: 'user', kind: 'player' },
-  { holderType: 2, name: 'pet', kind: 'pet' },
-  { holderType: 4, name: 'bot', kind: 'bot' },
-] as const;
-
 export const HoldingOwnerFacts = (props: HoldingOwnerFactsProps) => {
   const text = useWiredTexts();
-  const holder = () => HOLDERS.find(({ holderType }) => holderType === props.owner.holderType) ?? HOLDERS[0];
+  const holder = () => HOLDER_TYPES.find(({ type }) => type === props.owner.holderType) ?? HOLDER_TYPES[0];
   return (
     <section>
       <h4 class={parts['heading']}>{text('wiredmenu.variable_management_detail.holder_info')}</h4>

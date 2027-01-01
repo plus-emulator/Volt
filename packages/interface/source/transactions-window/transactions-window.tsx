@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
+import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
@@ -18,7 +19,6 @@ interface TransactionsWindowProps {
   readonly onClose: () => void;
 }
 
-const FIRST_PAGE = 1;
 const PAGE_SIZE = 25;
 const TRANSACTIONS_RULES: WindowRules = {
   size: [880, 391],

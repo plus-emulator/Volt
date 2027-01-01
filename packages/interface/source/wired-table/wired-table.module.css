@@ -132,6 +132,10 @@
     color: inherit;
     font: inherit;
     outline: none;
+
+    @media (pointer: coarse) {
+      block-size: 2.75rem;
+    }
   }
 
   .link {

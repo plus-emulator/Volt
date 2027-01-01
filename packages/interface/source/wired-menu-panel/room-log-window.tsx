@@ -9,6 +9,7 @@ import styles from '../wired-list/wired-list.module.css';
 import { repeatWhileVisible } from './repeat-request.ts';
 import { ANY_KIND, RoomLogFilters } from './room-log-filters.tsx';
 import { RoomLogLines } from './room-log-lines.tsx';
+import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 
 interface RoomLogWindowProps {
@@ -16,7 +17,6 @@ interface RoomLogWindowProps {
   readonly onClose: () => void;
 }
 
-const FIRST_PAGE = 1;
 const MILLISECONDS_BETWEEN_REFRESHES = 2500;
 const EVERYTHING: RoomLogSearch = { pageNumber: FIRST_PAGE, level: ANY_KIND, origin: ANY_KIND, query: '' };
 

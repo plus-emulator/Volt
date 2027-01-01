@@ -9,6 +9,7 @@ import type { HoldingsSearch, WiredMenuControls } from '../wired-menu-controls.t
 import { HoldingRows } from './holding-rows.tsx';
 import { EVERY_TYPE, HoldingsFilters } from './holdings-filters.tsx';
 import styles from '../wired-list/wired-list.module.css';
+import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 
 interface HoldingsWindowProps {
@@ -17,8 +18,6 @@ interface HoldingsWindowProps {
   readonly onManage: (owner: HoldingOwner) => void;
   readonly onClose: () => void;
 }
-
-const FIRST_PAGE = 1;
 
 export const HoldingsWindow = (props: HoldingsWindowProps) => {
   const text = useWiredTexts();

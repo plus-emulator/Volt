@@ -2,6 +2,7 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import type { HoldingsSearch } from '../wired-menu-controls.ts';
 import styles from '../wired-list/wired-list.module.css';
 import { WiredSelect } from '../wired-select/wired-select.tsx';
+import { HOLDER_TYPES } from './holder-types.ts';
 
 interface HoldingsFiltersProps {
   readonly variableName: string;
@@ -11,14 +12,16 @@ interface HoldingsFiltersProps {
 
 export const EVERY_TYPE = -1;
 
-export const HOLDER_TYPES = [1, 2, 4] as const;
 const ORDERS = [0, 1, 2, 3, 4, 5] as const;
 
 export const HoldingsFilters = (props: HoldingsFiltersProps) => {
   const text = useWiredTexts();
   const holderTypes = [
     { value: EVERY_TYPE, title: text('wiredmenu.variable_management.usertype.all') },
-    ...HOLDER_TYPES.map((value) => ({ value, title: text(`wiredmenu.variable_management.usertype.${value}`) })),
+    ...HOLDER_TYPES.map(({ type }) => ({
+      value: type,
+      title: text(`wiredmenu.variable_management.usertype.${type}`),
+    })),
   ];
   return (
     <div class={styles['filters']} data-kind="holdings">
