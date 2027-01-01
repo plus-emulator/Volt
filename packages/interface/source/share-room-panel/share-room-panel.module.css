@@ -56,7 +56,8 @@
   .link {
     justify-self: start;
     min-block-size: 1.25rem;
-    color: inherit;
+    text-decoration: underline;
+    user-select: text;
   }
 
   .field {

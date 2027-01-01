@@ -27,9 +27,7 @@ export const ShareRoomPanel = (props: ShareRoomPanelProps) => {
         <div class={styles['words']}>
           <h3 class={styles['headline']}>{readText('navigator.embed.headline')}</h3>
           <p class={styles['text']}>{readText('navigator.embed.info')}</p>
-          <a class={styles['link']} href={link()}>
-            {link()}
-          </a>
+          <span class={styles['link']}>{link()}</span>
           <p class={styles['text']}>{readText('navigator.embed.direct.info')}</p>
           <input
             class={styles['field']}
