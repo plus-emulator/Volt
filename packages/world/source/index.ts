@@ -117,6 +117,7 @@ export * from './recycler.ts';
 export * from './riding.ts';
 export * from './poll.ts';
 export * from './room-polls.ts';
+export * from './room-queue.ts';
 export * from './room-reputation.ts';
 export { RoomTrail } from './room-trail.ts';
 export * from './room.ts';

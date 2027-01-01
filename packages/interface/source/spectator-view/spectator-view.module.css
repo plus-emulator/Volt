@@ -1,0 +1,18 @@
+@layer components {
+  .frame {
+    position: absolute;
+    inset: 0 0 var(--edge-bottom);
+    z-index: -1;
+    background:
+      var(--icon-spectator-top-left) left top no-repeat,
+      var(--icon-spectator-top-right) right top no-repeat,
+      var(--icon-spectator-bottom-left) left bottom no-repeat,
+      var(--icon-spectator-bottom-right) right bottom no-repeat,
+      var(--icon-spectator-top-middle) left top repeat-x,
+      var(--icon-spectator-bottom-middle) left bottom repeat-x,
+      var(--icon-spectator-middle-left) left top repeat-y,
+      var(--icon-spectator-middle-right) right top repeat-y;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+}

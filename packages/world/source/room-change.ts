@@ -2,6 +2,7 @@ import type { BubbleWidth } from './preferences.ts';
 import type { Avatar, Expression } from './avatar.ts';
 import type { FurnitureReference } from './furniture.ts';
 import type { RoomGroup } from './group.ts';
+import type { RoomQueue } from './room-queue.ts';
 
 export interface RoomAppearance {
   readonly floor: string;
@@ -22,14 +23,6 @@ export interface RoomPolicies {
   readonly chatResumesAt: number;
   readonly group: RoomGroup | undefined;
 }
-
-export const NO_VISIT: RoomVisit = {
-  phase: 'outside',
-  roomId: 0,
-  details: undefined,
-  refusal: undefined,
-  hasTriedPassword: false,
-};
 
 export const DEFAULT_APPEARANCE: RoomAppearance = {
   floor: '111',
@@ -82,7 +75,8 @@ export type RoomChange =
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
-export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword' | 'kicked';
+export type RoomRefusal =
+  'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword' | 'kicked' | 'queueFull' | 'queueClosed' | 'queueFailed';
 
 interface RoomDetails {
   readonly name: string;
@@ -91,9 +85,10 @@ interface RoomDetails {
 }
 
 export interface RoomVisit {
-  readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
+  readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'queueing' | 'spectating' | 'inside';
   readonly roomId: number;
   readonly details: RoomDetails | undefined;
   readonly refusal: RoomRefusal | undefined;
+  readonly queue: RoomQueue | undefined;
   readonly hasTriedPassword: boolean;
 }

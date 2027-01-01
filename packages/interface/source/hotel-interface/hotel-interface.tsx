@@ -14,6 +14,7 @@ import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
 import { OpenReport } from './open-report.tsx';
+import { OpenRoomQueue } from './open-room-queue.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
@@ -23,6 +24,8 @@ import { WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
+
+const HOTEL_VIEW_PHASES: ReadonlySet<RoomVisit['phase']> = new Set(['outside', 'queueing', 'waitingAtDoor']);
 
 interface HotelInterfaceProps {
   readonly controls: HotelControls;
@@ -40,10 +43,11 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
           <RoomInterface controls={props.controls} canBuild={canBuild()} />
         </Show>
         <HotelPanels controls={props.controls} canBuild={canBuild()} visit={visit()} />
-        <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
+        <LoadedPanel when={HOTEL_VIEW_PHASES.has(visit().phase)}>
           <HotelView controls={props.controls} />
         </LoadedPanel>
         <OpenEntryPanel controls={props.controls} visit={visit()} />
+        <OpenRoomQueue controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />
