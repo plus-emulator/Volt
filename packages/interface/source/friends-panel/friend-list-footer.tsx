@@ -2,7 +2,7 @@ import type { Friend } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FriendFilter } from './friend-filter.tsx';
@@ -49,7 +49,7 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
       >
         <ArtIcon name="friend-open-homepage" title="Home" />
       </PushButton>
-      <Show when={!isPhone()}>
+      <Show when={!isUprightPhone()}>
         <FriendFilter text={props.searchText} onSearch={props.onSearch} />
       </Show>
       <PushButton

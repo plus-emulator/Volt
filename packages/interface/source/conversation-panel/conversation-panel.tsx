@@ -4,7 +4,7 @@ import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -43,7 +43,7 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
       title={readText('messenger.window.title', { OPEN_CHAT_COUNT: friendIds().length })}
       frame="illumina-conversations"
       rules={CONVERSATION_RULES}
-      phoneForm={isPhone() ? 'screen' : undefined}
+      phoneForm={isUprightPhone() ? 'screen' : undefined}
       onClose={props.controls.conversationWindow.close}
     >
       <div class={styles['conversation']}>

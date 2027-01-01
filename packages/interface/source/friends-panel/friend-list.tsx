@@ -3,7 +3,7 @@ import { type Accessor, createMemo, createSignal, Show, untrack } from 'solid-js
 import { followSource } from '../follow-source.ts';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { IS_TOUCH, isPhone } from '../is-phone.ts';
+import { IS_TOUCH, isUprightPhone } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import {
   arrangeFriends,
@@ -78,7 +78,7 @@ export const FriendList = (props: FriendListProps) => {
 
   return (
     <>
-      <Show when={isPhone()}>
+      <Show when={isUprightPhone()}>
         <FriendFilterBar text={searchText()} onSearch={setSearchText} />
       </Show>
       <div class={styles['list']}>
@@ -98,7 +98,7 @@ export const FriendList = (props: FriendListProps) => {
           )}
         </VirtualGrid>
       </div>
-      <Show when={!isPhone() || choice.chosenFriends().length > 0}>
+      <Show when={!isUprightPhone() || choice.chosenFriends().length > 0}>
         <FriendListFooter
           controls={props.controls}
           friendsById={props.friendsById}

@@ -2,7 +2,7 @@ import type { FriendRequest } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './player-row.module.css';
 import { ProfileButton } from './profile-button.tsx';
@@ -25,7 +25,7 @@ export const FriendRequestRow = (props: FriendRequestRowProps) => {
       data-striped={props.isStriped ? '' : undefined}
     >
       <Show
-        when={isPhone()}
+        when={isUprightPhone()}
         fallback={
           <>
             <ProfileButton

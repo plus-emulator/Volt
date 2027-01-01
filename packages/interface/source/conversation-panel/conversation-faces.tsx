@@ -3,7 +3,7 @@ import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import styles from './conversation-faces.module.css';
@@ -44,9 +44,9 @@ export const ConversationFaces = (props: ConversationFacesProps) => {
   });
   onCleanup(() => observer.disconnect());
   const friends = () => props.friendIds.flatMap((friendId) => props.friendsById.get(friendId) ?? []);
-  const hiddenCount = () => (isPhone() ? 0 : Math.max(0, friends().length - capacity()));
+  const hiddenCount = () => (isUprightPhone() ? 0 : Math.max(0, friends().length - capacity()));
   const firstShown = () => Math.min(shift(), hiddenCount());
-  const shownFriends = () => (isPhone() ? friends() : friends().slice(firstShown(), firstShown() + capacity()));
+  const shownFriends = () => (isUprightPhone() ? friends() : friends().slice(firstShown(), firstShown() + capacity()));
   return (
     <div ref={(faces) => observer.observe(faces)} class={styles['faces']}>
       <Show when={firstShown() > 0}>

@@ -2,7 +2,7 @@ import type { Avatar } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { AvatarCard } from '../avatar-card/avatar-card.tsx';
 import { AvatarSheet } from '../avatar-card/avatar-sheet.tsx';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectedMenu } from './selected-menu.tsx';
 
@@ -15,7 +15,7 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
   const { player, selection } = props.controls;
   const [isMoreShown, setMoreShown] = createSignal(false);
   const isOwnAvatar = () => props.target.accountId === player.details?.id;
-  const hasSheet = () => isPhone() && !props.target.isBlocked;
+  const hasSheet = () => isUprightPhone() && !props.target.isBlocked;
   const isMenuOpen = () => (hasSheet() ? isMoreShown() : selection.isMenuOpen());
   return (
     <>

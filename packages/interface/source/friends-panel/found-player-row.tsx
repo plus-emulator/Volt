@@ -2,7 +2,7 @@ import type { FoundPlayer } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ChatButton } from './friend-contact.tsx';
@@ -24,7 +24,7 @@ export const FoundPlayerRow = (props: FoundPlayerRowProps) => {
   return (
     <div class={[styles['row'], styles[props.isFriend ? 'known' : 'found']]}>
       <Show
-        when={isPhone()}
+        when={isUprightPhone()}
         fallback={
           <>
             <span class={styles['face']}>

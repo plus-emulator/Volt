@@ -1,6 +1,6 @@
 import type { Friends } from '@volt/world';
 import { type Element as SolidElement, Show, untrack } from 'solid-js';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import styles from './folding-section.module.css';
 import type { FriendsSection } from './friends-section.ts';
 import { createSectionTitle } from './section-title.ts';
@@ -19,7 +19,7 @@ export const FoldingSection = (props: FoldingSectionProps) => {
   const isOpen = () => props.openSection === props.name;
   return (
     <>
-      <Show when={!isPhone()}>
+      <Show when={!isUprightPhone()}>
         <button
           class={[styles['header'], styles[props.name], props.hasArrivals && styles['arrived']]}
           type="button"

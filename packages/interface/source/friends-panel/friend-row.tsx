@@ -2,7 +2,7 @@ import type { Friend } from '@volt/world';
 import { Show } from 'solid-js';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { FriendContact } from './friend-contact.tsx';
 import { PlayerSummary } from './player-summary.tsx';
@@ -25,7 +25,7 @@ export const FriendRow = (props: FriendRowProps) => (
     class={[styles['row'], styles['friend'], props.isChosen && styles['chosen']]}
     data-striped={props.isStriped ? '' : undefined}
   >
-    <Show when={!isPhone()}>
+    <Show when={!isUprightPhone()}>
       <span class={styles['face']}>
         <Show when={props.friend.isOnline && props.friend.figure}>
           {(figure) => <SpeakerFace speaker={{ figure: figure(), kind: 'player' }} />}
@@ -40,7 +40,7 @@ export const FriendRow = (props: FriendRowProps) => (
       onClick={() => props.onChoose()}
       onDblClick={() => props.controls.conversationWindow.open(props.friend.id)}
     >
-      <Show when={isPhone()} fallback={<span class={styles['name']}>{props.friend.name}</span>}>
+      <Show when={isUprightPhone()} fallback={<span class={styles['name']}>{props.friend.name}</span>}>
         <PlayerSummary
           name={props.friend.name}
           figure={props.friend.figure}
@@ -48,11 +48,11 @@ export const FriendRow = (props: FriendRowProps) => (
           isOnline={props.friend.isOnline}
         />
       </Show>
-      <Show when={isPhone()}>
+      <Show when={isUprightPhone()}>
         <CountBadge count={props.unreadCount} label="unread messages" />
       </Show>
     </button>
-    <Show when={!isPhone()}>
+    <Show when={!isUprightPhone()}>
       <RelationshipMenu
         friend={props.friend}
         onChoose={(relationship) => props.controls.commands.changeRelationship(props.friend.id, relationship)}

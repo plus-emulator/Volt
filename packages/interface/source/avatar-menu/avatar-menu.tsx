@@ -1,7 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { type Element as SolidElement } from 'solid-js';
 import { AvatarName } from '../avatar-name/avatar-name.tsx';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import type { RoomView } from '../room-view.ts';
 import { MenuFrame } from './menu-frame.tsx';
 
@@ -27,7 +27,7 @@ export const AvatarMenu = (props: AvatarMenuProps) => (
     follow={(onMove) => props.followAvatar(props.avatar, onMove)}
     look={findLook(props)}
     mark={props.mark}
-    onOpenName={props.avatar.isBlocked || isPhone() ? undefined : props.onOpenProfile}
+    onOpenName={props.avatar.isBlocked || isUprightPhone() ? undefined : props.onOpenProfile}
   >
     {props.children}
   </MenuFrame>

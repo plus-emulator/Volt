@@ -1,4 +1,4 @@
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import type { BubbleBox } from './stack-bubbles.ts';
 
 const FARTHEST_NEIGHBOUR = 380;
@@ -38,6 +38,6 @@ export const placeNearNeighbours = (speakerCenter: number, width: number, neighb
 };
 
 export const keepInView = ({ start, width }: Extent, view: Span, isLineByLine: boolean): number => {
-  if (isPhone()) return keepWithin(start, view.start + PHONE_MARGIN, view.end - width - PHONE_MARGIN);
+  if (isUprightPhone()) return keepWithin(start, view.start + PHONE_MARGIN, view.end - width - PHONE_MARGIN);
   return isLineByLine ? keepWithin(start, view.start + LINE_START, view.end - width - LINE_END) : start;
 };

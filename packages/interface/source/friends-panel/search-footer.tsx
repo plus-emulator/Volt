@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { HiddenText } from '../hidden-text/hidden-text.tsx';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -29,7 +29,7 @@ export const SearchFooter = (props: SearchFooterProps) => {
       />
       <PushButton onPress={props.onSearch}>
         <ArtIcon name="friend-search" title="" />
-        <Show when={isPhone()} fallback={readText('generic.search')}>
+        <Show when={isUprightPhone()} fallback={readText('generic.search')}>
           <HiddenText>{readText('generic.search')}</HiddenText>
         </Show>
       </PushButton>

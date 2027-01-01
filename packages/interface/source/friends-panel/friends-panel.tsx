@@ -2,7 +2,7 @@ import type { Player } from '@volt/world';
 import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -43,7 +43,7 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const friendsById = followSource(friends, (source) => source.friendsById);
   const requests = followSource(friends, (source) => source.requests);
   const hasRequests = () => requests().length > 0 || props.openSection === 'requests';
-  const openSection = () => props.openSection ?? (isPhone() ? 'friends' : undefined);
+  const openSection = () => props.openSection ?? (isUprightPhone() ? 'friends' : undefined);
   const hasArrivals = followArrivals(friends, () => openSection() === 'friends');
   const openRules = () => (hasRequests() ? REQUESTS_RULES : OPEN_RULES);
   return (
@@ -51,11 +51,11 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
       title={readText('friendlist.friends')}
       frame="blue"
       rules={props.openSection ? openRules() : FOLDED_RULES}
-      phoneForm={isPhone() ? 'screen' : undefined}
+      phoneForm={isUprightPhone() ? 'screen' : undefined}
       onClose={props.onClose}
     >
       <TipFrame>
-        <Show when={isPhone()}>
+        <Show when={isUprightPhone()}>
           <FriendsTabs friends={friends} openSection={openSection()} onOpenSection={props.onOpenSection} />
         </Show>
         <FoldingSection

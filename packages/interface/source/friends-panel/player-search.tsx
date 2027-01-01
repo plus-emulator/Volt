@@ -2,7 +2,7 @@ import type { FoundPlayer, Friend, Player } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { isUprightPhone } from '../is-phone.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FriendAlert } from './friend-alert.tsx';
 import { FoundPlayers } from './found-players.tsx';
@@ -60,7 +60,7 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
   const [askedName, setAskedName] = createSignal<string | undefined>();
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
   const name = () => query().trim();
-  const canMeetPlayers = () => isPhone() && name() === '';
+  const canMeetPlayers = () => isUprightPhone() && name() === '';
   const search = (): void => {
     if (name() !== '') props.controls.commands.searchPlayers(name());
   };
