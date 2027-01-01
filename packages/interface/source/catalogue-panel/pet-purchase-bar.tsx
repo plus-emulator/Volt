@@ -1,6 +1,7 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { createConfirmation } from '../create-confirmation.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -26,36 +27,38 @@ interface PetPurchaseBarProps {
 const createNaming = (props: PetPurchaseBarProps, purchase: OngoingPurchase) => {
   const readText = useWindowTexts();
   const [name, setName] = createSignal('');
-  const [refusal, setRefusal] = createSignal('');
+  const nameCheck = createConfirmation('');
+  const isChecking = () => nameCheck.stage() === 'waiting';
   onCleanup(
     props.controls.catalogue.subscribe((change) => {
-      if (change.kind !== 'petNameChecked') return;
-      setRefusal(change.refusal ? describePetNameRefusal(readText, change.refusal) : '');
+      if (change.kind !== 'petNameChecked' || !isChecking()) return;
+      nameCheck.settle(change.refusal ? describePetNameRefusal(readText, change.refusal) : '');
       if (!change.refusal) purchase.start(1);
     }),
   );
   return {
     name,
+    isChecking,
     rename: (newName: string): void => {
       setName(newName);
       if (purchase.stage() === 'confirming') purchase.cancel();
     },
     cancel: (): void => {
-      setRefusal('');
+      nameCheck.cancel();
       purchase.cancel();
     },
     check: (): void => {
-      if (name() === '') setRefusal(readText('catalog.alert.petname.empty'));
-      else props.controls.checkPetName(name());
+      if (name() === '') nameCheck.ask(readText('catalog.alert.petname.empty'));
+      else nameCheck.send(() => props.controls.checkPetName(name()));
     },
-    notice: (): string => refusal() || purchase.notice(),
+    notice: (): string => nameCheck.notice() || purchase.notice(),
   };
 };
 
 export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
   const readText = useWindowTexts();
   const purchase = createPurchase(props.controls, () => ({ pageId: props.page.id, offer: props.offer }));
-  const { cancel, check, name, notice, rename } = createNaming(props, purchase);
+  const { cancel, check, isChecking, name, notice, rename } = createNaming(props, purchase);
   return (
     <>
       <div class={styles['name']}>
@@ -75,7 +78,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
         purchase={{ ...purchase, cancel }}
         notice={notice()}
         summary={{ title: `${name()} (${props.typeName})`, price: props.offer, paint: props.paint }}
-        canStart
+        canStart={!isChecking()}
         isStretched
         locateImage={props.controls.locateImage}
         onStart={check}

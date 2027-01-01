@@ -43,7 +43,6 @@ export const createSale = ({ controls, readText, rules, stack }: SaleOptions): S
   const [isAccepted, setIsAccepted] = createSignal(false);
   const sellingRefusal = followSource(marketplace, (source) => source.sellingRefusal);
   const mostAmount = Math.min(MOST_PER_MARKET_OFFER, furniture.length);
-  let isSent = false;
 
   onSettled(commands.checkSelling);
   onCleanup(
@@ -69,8 +68,6 @@ export const createSale = ({ controls, readText, rules, stack }: SaleOptions): S
     setAmount: (wanted) => setAmount(Math.min(mostAmount, Math.max(1, wanted))),
     mostAmount,
     sell: () => {
-      if (isSent) return;
-      isSent = true;
       const furnitureIds = furniture.slice(0, amount()).map(({ id }) => id);
       confirmation.send(() => commands.sell({ kind: top.kind, price: price(), furnitureIds }));
     },

@@ -27,17 +27,19 @@ export const createConfirmation = (silenceNotice: string | (() => string)): Conf
   };
   const giveUp = (): void => settle(typeof silenceNotice === 'string' ? silenceNotice : silenceNotice());
   const ask = (refusal = ''): void => {
+    if (answerTimer !== undefined) return;
     setNotice(refusal);
     if (refusal === '') setStage('confirming');
   };
   const send = (sendCommand: () => void): void => {
+    if (answerTimer !== undefined) return;
     setStage('waiting');
     answerTimer = setTimeout(giveUp, ANSWER_TIMEOUT_MILLISECONDS);
     sendCommand();
   };
   const cancel = (): void => {
-    setStage('choosing');
     setNotice('');
+    if (answerTimer === undefined) setStage('choosing');
   };
 
   onCleanup(() => clearTimeout(answerTimer));
