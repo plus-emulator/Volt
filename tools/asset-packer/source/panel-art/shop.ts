@@ -2,6 +2,7 @@ import { cutThickButtons } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const CATALOGUE_BUNDLE = 'habbo-catalog-com.hab';
+const PRICE_EDGE = { sheet: 'habbo_skin_ubuntu_png', region: [80, 10, 20, 20], slices: [8] } as const;
 
 export const SHOP_ART: PanelArt = {
   fileName: 'shop.css',
@@ -10,6 +11,10 @@ export const SHOP_ART: PanelArt = {
     ...cutThickButtons('place-one', [0xdd, 0xa1, 0x00]),
     ...cutThickButtons('place-many', [0x0a, 0x9b, 0xc5]),
     ...cutThickButtons('offer-button', [0x4f, 0xaf, 0x4f]),
+    { ...PRICE_EDGE, name: 'price-credits', tint: { color: [0xe4, 0xc5, 0x7d] } },
+    { ...PRICE_EDGE, name: 'price-duckets', tint: { color: [0xab, 0xc6, 0xd7] } },
+    { ...PRICE_EDGE, name: 'price-points', tint: { color: [0x89, 0xd3, 0xc8] } },
+    { ...PRICE_EDGE, name: 'price-mixed' },
   ],
   icons: [
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },

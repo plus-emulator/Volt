@@ -1,5 +1,6 @@
 import { type CatalogueOffer, countFreeItems, priceOffer } from '@volt/world';
 import { Show } from 'solid-js';
+import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { QuantityField } from '../quantity-field/quantity-field.tsx';
@@ -14,6 +15,7 @@ interface QuantityRowProps {
 }
 
 export const QuantityRow = (props: QuantityRowProps) => {
+  loadPanelArt('reward-pictures');
   const readText = useWindowTexts();
   const freeItems = () => countFreeItems(props.quantity);
   return (
