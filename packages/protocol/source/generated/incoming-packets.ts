@@ -4561,4 +4561,9 @@ export type PanelPacket =
   | WeeklyGroupScoresListedPacket
   | MatchOffersListedPacket
   | BullyReportAnsweredPacket
-  | CinematicOrderedPacket;
+  | CinematicOrderedPacket
+  | LinkOpenedPacket
+  | LinkListedPacket
+  | LinkAnsweredPacket
+  | LinkConnectionsListedPacket
+  | LinkNetworkRemovedPacket;

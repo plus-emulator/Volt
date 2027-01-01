@@ -1,5 +1,5 @@
 import type { LinkOperation, WiredLinks } from '@volt/world';
-import { createApplier, type PacketByKind } from './packet-appliers.ts';
+import { createPanelApplier, type PacketByKind } from './packet-appliers.ts';
 
 const OPERATIONS: ReadonlyMap<number, LinkOperation> = new Map([
   [1, 'choose'],
@@ -15,7 +15,7 @@ const applyAnswer = (links: WiredLinks, packet: PacketByKind['linkAnswered']): v
   links.change(furnitureId, { ...choice, ...(choice && { networks }), answer: { operation, problem } });
 };
 
-export const applyLinksPacket = createApplier<WiredLinks>({
+export const applyLinksPacket = createPanelApplier<WiredLinks>({
   linkOpened: (links, { furnitureId }) => links.offer(furnitureId),
   linkListed: (links, { furnitureId, isHearingOwnRoom, networkId, networks }) =>
     links.change(furnitureId, { isHearingOwnRoom, networkId, networks }),

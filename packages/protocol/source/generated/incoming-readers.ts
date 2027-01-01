@@ -5,7 +5,6 @@ import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readMessageContent } from '../message-content.ts';
 import { readLongNumber } from '../long-number.ts';
-import { readOptionalLinkChoice } from '../link-choice.ts';
 import { readOptionalRider } from '../roller-rider.ts';
 import { readOptionalText } from '../optional-text.ts';
 import { readPictureOption } from '../picture-value.ts';
@@ -54,8 +53,6 @@ import type {
   RankingChoice,
   Ranking,
   RankingRow,
-  LinkNetwork,
-  LinkConnection,
   HolderMenuEntry,
   VariablePicture,
   FurnitureLabel,
@@ -361,21 +358,6 @@ const readRankingRow = (reader: PacketReader): RankingRow => ({
   changedAt: reader.readLong(),
   level: readOptionalText(reader),
   valueText: readOptionalText(reader),
-});
-
-const readLinkNetwork = (reader: PacketReader): LinkNetwork => ({
-  id: reader.readString(),
-  name: reader.readString(),
-  connectionCount: reader.readInteger(),
-  isUsedInRoom: reader.readBoolean(),
-});
-
-const readLinkConnection = (reader: PacketReader): LinkConnection => ({
-  roomId: reader.readInteger(),
-  roomName: reader.readString(),
-  furnitureId: reader.readInteger(),
-  isFromWarehouse: reader.readBoolean(),
-  isHearingOwnRoom: reader.readBoolean(),
 });
 
 const readHolderMenuEntry = (reader: PacketReader): HolderMenuEntry => ({
@@ -1564,55 +1546,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
-    [2590, (reader) => ({ kind: 'linkOpened', furnitureId: reader.readInteger() })],
-
-    [
-      1174,
-      (reader) => ({
-        kind: 'linkListed',
-        roomId: reader.readInteger(),
-        furnitureId: reader.readInteger(),
-        networkId: reader.readString(),
-        isHearingOwnRoom: reader.readBoolean(),
-        networks: reader.readList(readLinkNetwork),
-      }),
-    ],
-
-    [
-      2915,
-      (reader) => ({
-        kind: 'linkAnswered',
-        roomId: reader.readInteger(),
-        furnitureId: reader.readInteger(),
-        operation: reader.readInteger(),
-        problem: reader.readInteger(),
-        choice: readOptionalLinkChoice(reader),
-        removedNetworkId: reader.readString(),
-        networks: reader.readList(readLinkNetwork),
-      }),
-    ],
-
-    [
-      3118,
-      (reader) => ({
-        kind: 'linkConnectionsListed',
-        roomId: reader.readInteger(),
-        furnitureId: reader.readInteger(),
-        networkId: reader.readString(),
-        connections: reader.readList(readLinkConnection),
-      }),
-    ],
-
-    [
-      3679,
-      (reader) => ({
-        kind: 'linkNetworkRemoved',
-        roomId: reader.readInteger(),
-        furnitureId: reader.readInteger(),
-        networkId: reader.readString(),
-      }),
-    ],
-
     [1559, (reader) => ({ kind: 'rankingsListed', rankings: reader.readList(readRanking) })],
 
     [
@@ -2139,10 +2072,10 @@ export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   24, 1746, 1262, 139, 2699, 2153, 3979, 748, 462, 2282, 1462, 2667, 2545, 1949, 106, 3863, 1874, 700, 3725, 386, 903,
   3667, 2154, 1133, 3763, 2281, 2767, 15, 3872, 3616, 3071, 2317, 179, 869, 1806, 2593, 1487, 18, 1779, 1549, 2366,
   3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 1851, 2824, 321, 2444, 1584, 59, 1300,
-  268, 3200, 615, 940, 1020, 799, 891, 2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309, 3153, 1788, 2730, 2729, 912,
-  2980, 918, 1643, 634, 2680, 2526, 2404, 3760, 3793, 2086, 1483, 2243, 447, 599, 3658, 42, 3011, 734, 2295, 2626, 3977,
-  1711, 10, 1075, 1496, 3299, 1127, 1690, 1122, 2228, 2936, 1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488,
-  2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315, 2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116,
-  2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222, 1710, 334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827,
-  862, 3628, 3882, 1048, 127, 1461, 3133,
+  268, 3200, 615, 940, 1020, 799, 891, 2590, 1174, 2915, 3118, 3679, 2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309,
+  3153, 1788, 2730, 2729, 912, 2980, 918, 1643, 634, 2680, 2526, 2404, 3760, 3793, 2086, 1483, 2243, 447, 599, 3658, 42,
+  3011, 734, 2295, 2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 1122, 2228, 2936, 1292, 1987, 3940, 1323, 1929,
+  161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315, 2013, 1228, 1732, 2478, 1873,
+  198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222, 1710, 334, 1515, 2189, 3294,
+  3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
 ]);

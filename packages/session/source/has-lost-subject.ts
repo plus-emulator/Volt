@@ -2,6 +2,7 @@ import type { IncomingPacket } from '@volt/protocol';
 import { applyBreedingPacket } from './apply-breeding-packet.ts';
 import { applyCinematicPacket } from './apply-cinematic-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyLinksPacket } from './apply-links-packet.ts';
 import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
 import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
@@ -12,6 +13,7 @@ const ROOM_APPLIERS = [
   applyBreedingPacket,
   applyCinematicPacket,
   applyContentsPacket,
+  applyLinksPacket,
   applyWiredPacket,
   applyWiredChestsPacket,
   applyWiredMenuPacket,

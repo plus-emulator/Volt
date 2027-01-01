@@ -13,6 +13,7 @@ import { readHashedVariable } from '../wired-variable.ts';
 import { readInspectedObject } from '../inspected-object.ts';
 import { readMarketFurniture } from '../market-furniture.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
+import { readOptionalLinkChoice } from '../link-choice.ts';
 import { readOptionalPackagedPet } from '../packaged-pet.ts';
 import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
@@ -41,6 +42,8 @@ import type {
   WiredSources,
   WiredRules,
   WiredBox,
+  LinkNetwork,
+  LinkConnection,
   TalentTask,
   TalentReward,
   TalentLevel,
@@ -198,6 +201,21 @@ const readWiredBox = (reader: PacketReader): WiredBox => ({
   furnitureSources: reader.readList((entry) => entry.readInteger()),
   playerSources: reader.readList((entry) => entry.readInteger()),
   code: reader.readInteger(),
+});
+
+const readLinkNetwork = (reader: PacketReader): LinkNetwork => ({
+  id: reader.readString(),
+  name: reader.readString(),
+  connectionCount: reader.readInteger(),
+  isUsedInRoom: reader.readBoolean(),
+});
+
+const readLinkConnection = (reader: PacketReader): LinkConnection => ({
+  roomId: reader.readInteger(),
+  roomName: reader.readString(),
+  furnitureId: reader.readInteger(),
+  isFromWarehouse: reader.readBoolean(),
+  isHearingOwnRoom: reader.readBoolean(),
 });
 
 const readTalentTask = (reader: PacketReader): TalentTask => ({
@@ -1131,6 +1149,55 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       kind: 'cinematicOrdered',
       roomId: reader.readInteger(),
       orders: reader.readList(readCinematicOrder),
+    }),
+  ],
+
+  [2590, (reader) => ({ kind: 'linkOpened', furnitureId: reader.readInteger() })],
+
+  [
+    1174,
+    (reader) => ({
+      kind: 'linkListed',
+      roomId: reader.readInteger(),
+      furnitureId: reader.readInteger(),
+      networkId: reader.readString(),
+      isHearingOwnRoom: reader.readBoolean(),
+      networks: reader.readList(readLinkNetwork),
+    }),
+  ],
+
+  [
+    2915,
+    (reader) => ({
+      kind: 'linkAnswered',
+      roomId: reader.readInteger(),
+      furnitureId: reader.readInteger(),
+      operation: reader.readInteger(),
+      problem: reader.readInteger(),
+      choice: readOptionalLinkChoice(reader),
+      removedNetworkId: reader.readString(),
+      networks: reader.readList(readLinkNetwork),
+    }),
+  ],
+
+  [
+    3118,
+    (reader) => ({
+      kind: 'linkConnectionsListed',
+      roomId: reader.readInteger(),
+      furnitureId: reader.readInteger(),
+      networkId: reader.readString(),
+      connections: reader.readList(readLinkConnection),
+    }),
+  ],
+
+  [
+    3679,
+    (reader) => ({
+      kind: 'linkNetworkRemoved',
+      roomId: reader.readInteger(),
+      furnitureId: reader.readInteger(),
+      networkId: reader.readString(),
     }),
   ],
 

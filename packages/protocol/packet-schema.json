@@ -4686,7 +4686,12 @@
     "requestWeeklyGroupScores",
     "requestMatchOffers",
     "buyMatches",
-    "cinematicOrdered"
+    "cinematicOrdered",
+    "linkOpened",
+    "linkListed",
+    "linkAnswered",
+    "linkConnectionsListed",
+    "linkNetworkRemoved"
   ],
   "outgoing": {
     "clientHello": {
