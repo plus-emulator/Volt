@@ -18,7 +18,7 @@ export const LabelStyleButton = (props: LabelStyleButtonProps) => {
   const isLabel = () => props.furniture.kind === 'floor' && labels().has(props.furniture.id);
   return (
     <Show when={canChange() && isLabel()}>
-      <PushButton onPress={() => wiredRoom.labels.openStyle(props.furniture.id)}>
+      <PushButton onPress={() => wiredRoom.labelWindow.open(props.furniture.id)}>
         {readText('infostand.button.label_settings')}
       </PushButton>
     </Show>

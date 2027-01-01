@@ -22,7 +22,7 @@ const followOpenLabels = ({ pressed }: HotelControls['selection']) => {
 };
 
 export const FurnitureLabels = (props: FurnitureLabelsProps) => {
-  const { labels: styling, snapshot } = props.controls.wiredRoom;
+  const { labels: commands, labelWindow, snapshot } = props.controls.wiredRoom;
   const labels = followSource(snapshot.labels, ({ byFurnitureId }) => byFurnitureId);
   const canChange = followSource(props.controls.wired.wired, (wired) => wired.canChange);
   const openIds = followOpenLabels(props.controls.selection);
@@ -32,11 +32,11 @@ export const FurnitureLabels = (props: FurnitureLabelsProps) => {
     return holder?.kind === 'floor' && holder.id === furnitureId;
   };
   const write = (furnitureId: number, text: string): void => {
-    if (props.controls.room.visit.phase === 'inside') styling.write(furnitureId, text);
+    if (props.controls.room.visit.phase === 'inside') commands.write(furnitureId, text);
   };
   const shown = () => [...labels().values()].filter((label) => isOpen(label) || isPointedAt(label));
   const styled = () =>
-    [...labels().values()].filter(({ furnitureId }) => canChange() && furnitureId === styling.styledId());
+    [...labels().values()].filter(({ furnitureId }) => canChange() && furnitureId === labelWindow.styledId());
   return (
     <>
       <For each={shown()} keyed={({ furnitureId }) => furnitureId}>
@@ -58,8 +58,8 @@ export const FurnitureLabels = (props: FurnitureLabelsProps) => {
         {(label) => (
           <LabelStyleWindow
             label={label()}
-            onSave={(style) => styling.style(label().furnitureId, style)}
-            onClose={styling.closeStyle}
+            onSave={(style) => commands.style(label().furnitureId, style)}
+            onClose={labelWindow.close}
           />
         )}
       </For>

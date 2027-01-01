@@ -8,7 +8,7 @@ import type {
   WarehouseFurniture,
   WrappedGift,
 } from '@volt/world';
-import type { Accessor } from 'solid-js';
+import { type Accessor, createSignal } from 'solid-js';
 import type { ProductPreviewOpener } from './product-preview.ts';
 
 export interface OfferDescription {
@@ -66,13 +66,18 @@ export interface GiftControls {
   readonly setRecipientName: (recipientName: string) => void;
 }
 
-export interface WarehouseControls {
+type FurnitureReceiver = (furniture: WarehouseFurniture) => void;
+
+interface FurnitureChoice {
+  readonly isChoosing: Accessor<boolean>;
+  readonly choose: (onChoose: FurnitureReceiver) => () => void;
+  readonly stopChoosing: () => void;
+}
+
+export interface WarehouseControls extends FurnitureChoice {
   readonly warehouse: Warehouse;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
-  readonly isChoosing: Accessor<boolean>;
   readonly hold: (furniture: WarehouseFurniture) => () => void;
-  readonly choose: (onChoose: (furniture: WarehouseFurniture) => void) => () => void;
-  readonly stopChoosing: () => void;
   readonly take: (offer: CatalogueOffer, isPlacedOnce?: boolean) => void;
 }
 
@@ -99,3 +104,35 @@ export interface CatalogueControls {
 export interface WarehouseCatalogueControls extends CatalogueControls {
   readonly warehouse: WarehouseControls;
 }
+
+export const createGiftOrder = (): GiftControls => {
+  const [order, setOrder] = createSignal<GiftOrder>();
+  const [recipientName, setRecipientName] = createSignal('');
+  return { order, setOrder, recipientName, setRecipientName };
+};
+
+export const createFurnitureChoice = (): FurnitureChoice & {
+  readonly answer: (furniture: WarehouseFurniture) => boolean;
+} => {
+  const [choice, setChoice] = createSignal<{ readonly onChoose: FurnitureReceiver }>();
+  const stopChoosing = (): void => {
+    setChoice(undefined);
+  };
+  return {
+    isChoosing: () => choice() !== undefined,
+    choose: (onChoose) => {
+      const newChoice = { onChoose };
+      setChoice(newChoice);
+      return () => {
+        setChoice((current) => (current === newChoice ? undefined : current));
+      };
+    },
+    stopChoosing,
+    answer: (furniture) => {
+      const wanted = choice();
+      stopChoosing();
+      wanted?.onChoose(furniture);
+      return wanted !== undefined;
+    },
+  };
+};

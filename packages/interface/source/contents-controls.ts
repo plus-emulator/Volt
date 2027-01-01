@@ -52,7 +52,6 @@ export interface ContentsControls {
     wrapping: Partial<Pick<OpenedGiftContent, 'recyclerBoxTypeId' | 'senderFigure' | 'senderName'>>,
   ) => void;
   readonly takeOpenedGift: (furnitureId: number) => boolean;
-  readonly giveBack: (recipientName: string) => void;
   readonly consumeFurniture: (furnitureId: number) => void;
   readonly loadDressedFigure: (typeId: number) => Promise<string>;
   readonly videoScreen: VideoScreen;

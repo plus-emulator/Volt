@@ -1,8 +1,7 @@
-import type { CatalogueControls, WarehouseCatalogueControls } from '@volt/interface';
+import { type CatalogueControls, createFurnitureChoice, type WarehouseCatalogueControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { CatalogueOffer, Warehouse, WarehouseFurniture } from '@volt/world';
-import { createSignal } from 'solid-js';
-import type { NewFurniturePlacer } from './new-furniture.ts';
+import type { Warehouse } from '@volt/world';
+import { type NewFurniturePlacer, readFurniture } from './new-furniture.ts';
 import type { RoomStage } from './room-stage.ts';
 
 interface WarehouseSources {
@@ -13,23 +12,10 @@ interface WarehouseSources {
   readonly stage: Pick<RoomStage, 'builder'>;
 }
 
-interface FurnitureChoice {
-  readonly onChoose: (furniture: WarehouseFurniture) => void;
-}
-
-export const readFurniture = ({ id, products }: CatalogueOffer): WarehouseFurniture | undefined => {
-  const [product] = products;
-  if (product?.kind !== 'floor' && product?.kind !== 'wall') return undefined;
-  return { offerId: id, kind: product.kind, typeId: product.typeId, variant: product.variant };
-};
-
 export const createWarehouseControls = (sources: WarehouseSources): WarehouseCatalogueControls => {
   const { session, shop, warehouse } = sources;
   const { builder } = sources.stage;
-  const [choice, setChoice] = createSignal<FurnitureChoice>();
-  const stopChoosing = (): void => {
-    setChoice(undefined);
-  };
+  const { answer, ...choice } = createFurnitureChoice();
   const placer: NewFurniturePlacer = {
     placeOnFloor: (chosen, placed) => session.panelCommands.warehouse.placeOnFloor(chosen, placed),
     hang: (chosen, placed) => session.panelCommands.warehouse.hang(chosen, placed),
@@ -41,25 +27,13 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     pages: session.panelCommands.warehouse,
     loadOfferTitles: sources.loadOfferTitles,
     warehouse: {
+      ...choice,
       warehouse,
       heldFurniture: builder.heldFurniture,
-      isChoosing: () => choice() !== undefined,
       hold: (furniture) => builder.carryNew({ furniture, placer }),
-      choose: (onChoose) => {
-        const newChoice = { onChoose };
-        setChoice(newChoice);
-        return () => {
-          setChoice((current) => (current === newChoice ? undefined : current));
-        };
-      },
-      stopChoosing,
       take: (offer, isPlacedOnce = false) => {
         const furniture = readFurniture(offer);
-        if (!furniture) return;
-        const wanted = choice();
-        stopChoosing();
-        if (wanted) wanted.onChoose(furniture);
-        else builder.carryNew({ furniture, isPlacedOnce, placer });
+        if (furniture && !answer(furniture)) builder.carryNew({ furniture, isPlacedOnce, placer });
       },
     },
   };

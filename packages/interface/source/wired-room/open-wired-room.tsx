@@ -40,7 +40,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
       <LoadedPanel when={hasShownPictures()}>
         <VariablePictures controls={props.controls} />
       </LoadedPanel>
-      <LoadedPanel when={hasRankings() || props.controls.wiredRoom.rankings.draft() !== undefined}>
+      <LoadedPanel when={hasRankings() || props.controls.wiredRoom.rankingEdit.draft() !== undefined}>
         <RankingBoards controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={hasLabels()}>

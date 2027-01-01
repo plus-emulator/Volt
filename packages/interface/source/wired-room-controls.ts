@@ -1,5 +1,6 @@
 import type {
   HolderReference,
+  Labels,
   LabelStyle,
   ShownRanking,
   SpeechCard,
@@ -8,15 +9,18 @@ import type {
   WiredRoom,
   WiredScreen,
 } from '@volt/world';
-import type { Accessor } from 'solid-js';
+import { type Accessor, createSignal } from 'solid-js';
 import type { RankingDraft } from './ranking-draft.ts';
 
-export interface LabelControls {
+interface LabelCommands {
   readonly write: (furnitureId: number, text: string) => void;
   readonly style: (furnitureId: number, style: LabelStyle) => void;
+}
+
+interface LabelWindow {
   readonly styledId: Accessor<number | undefined>;
-  readonly openStyle: (furnitureId: number) => void;
-  readonly closeStyle: () => void;
+  readonly open: (furnitureId: number) => void;
+  readonly close: () => void;
 }
 
 interface CinematicControls {
@@ -34,9 +38,12 @@ export interface WiredLinkControls {
   readonly requestConnections: (furnitureId: number, networkId: string) => void;
 }
 
-interface RankingControls {
+interface RankingCommands {
   readonly chooseVariable: (rankingId: number, variableId: string) => void;
   readonly follow: (ranking: ShownRanking, parts: readonly number[]) => void;
+}
+
+interface RankingEdit {
   readonly draft: Accessor<RankingDraft | undefined>;
   readonly showDraft: (draft: RankingDraft | undefined) => void;
 }
@@ -60,9 +67,27 @@ interface ClickCommands {
 export interface WiredRoomControls {
   readonly snapshot: WiredRoom;
   readonly cinematic: CinematicControls;
-  readonly labels: LabelControls;
+  readonly labels: LabelCommands;
+  readonly labelWindow: LabelWindow;
   readonly clicks: ClickCommands;
   readonly links: WiredLinkControls;
-  readonly rankings: RankingControls;
+  readonly rankings: RankingCommands;
+  readonly rankingEdit: RankingEdit;
   readonly screens: ScreenControls;
 }
+
+export const createLabelWindow = (labels: Labels): LabelWindow => {
+  const [styledId, setStyledId] = createSignal<number>();
+  const close = (): void => {
+    setStyledId(undefined);
+  };
+  labels.subscribe(() => {
+    if (!labels.byFurnitureId.has(styledId() ?? 0)) close();
+  });
+  return { styledId, open: (furnitureId) => setStyledId(furnitureId), close };
+};
+
+export const createRankingEdit = (): RankingEdit => {
+  const [draft, setDraft] = createSignal<RankingDraft>();
+  return { draft, showDraft: (shown) => setDraft(shown) };
+};

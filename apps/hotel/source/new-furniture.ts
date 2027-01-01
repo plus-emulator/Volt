@@ -1,6 +1,7 @@
 import type { Carrying, FurnitureLook } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import {
+  type CatalogueOffer,
   type FloorFurniture,
   type GroupLook,
   PLAIN_FURNITURE,
@@ -23,6 +24,12 @@ export interface NewFurnitureOrder {
   readonly groupLook?: GroupLook | undefined;
   readonly placer: NewFurniturePlacer;
 }
+
+export const readFurniture = ({ id, products }: CatalogueOffer): WarehouseFurniture | undefined => {
+  const [product] = products;
+  if (product?.kind !== 'floor' && product?.kind !== 'wall') return undefined;
+  return { offerId: id, kind: product.kind, typeId: product.typeId, variant: product.variant };
+};
 
 export const findPlacing = (
   { furniture, placer }: NewFurnitureOrder,

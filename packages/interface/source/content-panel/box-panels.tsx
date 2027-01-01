@@ -1,3 +1,4 @@
+import type { OpenedGiftContent } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { GiftPanel } from '../gift-panel/gift-panel.tsx';
 import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
@@ -14,32 +15,54 @@ interface BoxPanelsProps {
 
 const STAR_PATH = 'Quests/ach_receive_star.png';
 
+interface OpenedGiftProps {
+  readonly gift: OpenedGiftContent;
+  readonly controls: HotelControls;
+  readonly onGiveBack: (senderName: string) => void;
+}
+
+const OpenedGift = (props: OpenedGiftProps) => {
+  const { building, contents, selection } = props.controls;
+  return (
+    <Show
+      when={props.gift.recyclerBoxTypeId}
+      fallback={
+        <OpenedGiftPanel
+          gift={props.gift}
+          building={building}
+          selection={selection}
+          onGiveBack={props.onGiveBack}
+          onClose={contents.close}
+        />
+      }
+    >
+      {(boxTypeId) => (
+        <RecyclerCard
+          boxTypeId={boxTypeId()}
+          prize={props.gift.product}
+          controls={props.controls}
+          onClose={contents.close}
+        />
+      )}
+    </Show>
+  );
+};
+
 export const BoxPanels = (props: BoxPanelsProps) => {
-  const { building, contents, locateImage, player, purse, room, selection } = props.controls;
+  const { building, contents, locateImage, player, purse, room } = props.controls;
   const { close } = contents;
+  const giveBack = (senderName: string): void => {
+    props.controls.catalogue.gifts.setRecipientName(senderName);
+    props.controls.openPanel('catalogue');
+  };
   const find = createContentFinder(() => props.content);
   return (
     <Switch>
-      <Match when={find('gift')}>{(gift) => <GiftPanel gift={gift()} controls={contents} />}</Match>
+      <Match when={find('gift')}>
+        {(gift) => <GiftPanel gift={gift()} controls={contents} onGiveBack={giveBack} />}
+      </Match>
       <Match when={find('openedGift')}>
-        {(gift) => (
-          <Show
-            when={gift().recyclerBoxTypeId}
-            fallback={
-              <OpenedGiftPanel
-                gift={gift()}
-                building={building}
-                selection={selection}
-                onGiveBack={contents.giveBack}
-                onClose={close}
-              />
-            }
-          >
-            {(boxTypeId) => (
-              <RecyclerCard boxTypeId={boxTypeId()} prize={gift().product} controls={props.controls} onClose={close} />
-            )}
-          </Show>
-        )}
+        {(gift) => <OpenedGift gift={gift()} controls={props.controls} onGiveBack={giveBack} />}
       </Match>
       <Match when={find('mysteryBox')}>
         {(box) => (

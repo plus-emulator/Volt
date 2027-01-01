@@ -2,7 +2,9 @@ import {
   type ConversationWindow,
   createConversationWindow,
   createForumWindow,
+  createGiftOrder,
   createGroupWindows,
+  createPanelRequests,
   createReportWindow,
   createRewardWindows,
   createRoomBrowsing,
@@ -10,15 +12,13 @@ import {
   type ForumWindow,
   type GiftControls,
   type GroupControls,
-  type PanelName,
-  type PanelRequest,
+  type PanelRequests,
   type ReportWindow,
   type RewardWindows,
   type RoomBrowsing,
   type StaffControls,
 } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import type { GiftOrder } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface RequestSources
@@ -29,7 +29,7 @@ interface RequestSources
   readonly session: HotelSession;
 }
 
-export interface InterfaceRequests {
+export interface InterfaceRequests extends PanelRequests {
   readonly browsing: RoomBrowsing;
   readonly conversationWindow: ConversationWindow;
   readonly forumWindow: ForumWindow;
@@ -37,8 +37,6 @@ export interface InterfaceRequests {
   readonly groupWindows: GroupControls['windows'];
   readonly hasHiddenBubbles: Accessor<boolean>;
   readonly hideBubbles: (isHidden: boolean) => void;
-  readonly openPanel: (name: PanelName, section?: string) => void;
-  readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly reportWindow: ReportWindow;
   readonly rewardWindows: RewardWindows;
   readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
@@ -46,11 +44,8 @@ export interface InterfaceRequests {
 
 export const createInterfaceRequests = (sources: RequestSources): InterfaceRequests => {
   const { conversations, groups, reports, room, session, staffDesk, wiredChests } = sources;
-  const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
-  const openPanel: InterfaceRequests['openPanel'] = (name, section) => setPanelRequest({ name, section });
+  const panels = createPanelRequests();
   const [hasHiddenBubbles, hideBubbles] = createSignal(false);
-  const [order, setOrder] = createSignal<GiftOrder>();
-  const [recipientName, setRecipientName] = createSignal('');
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
     if (change === 'opened') windows.open({ kind: 'start' });
@@ -59,15 +54,14 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     }
   });
   return {
-    browsing: createRoomBrowsing(() => openPanel('navigator')),
+    browsing: createRoomBrowsing(() => panels.openPanel('navigator')),
     conversationWindow: createConversationWindow(conversations, session.friends),
     forumWindow: createForumWindow(sources, session.panelCommands.forums),
-    gifts: { order, setOrder, recipientName, setRecipientName },
+    gifts: createGiftOrder(),
     groupWindows: createGroupWindows(groups),
     hasHiddenBubbles,
     hideBubbles,
-    openPanel,
-    panelRequest,
+    ...panels,
     reportWindow: createReportWindow(reports),
     rewardWindows: createRewardWindows(room, wiredChests),
     staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },

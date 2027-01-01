@@ -36,9 +36,9 @@ const findState = (draft: RankingDraft | undefined, ownDraft: RankingDraft | und
 };
 
 const PlacedRanking = (props: PlacedRankingProps) => {
-  const { rankings } = props.controls.wiredRoom;
+  const { rankingEdit, rankings } = props.controls.wiredRoom;
   const { view } = props.controls;
-  const ownDraft = () => (rankings.draft()?.ranking.id === props.ranking.id ? rankings.draft() : undefined);
+  const ownDraft = () => (rankingEdit.draft()?.ranking.id === props.ranking.id ? rankingEdit.draft() : undefined);
   const grip = createRankingDrag(view, ownDraft);
   const [isUnfolded, setIsUnfolded] = createSignal(false);
   const [layer, setLayer] = createSignal(0);
@@ -60,7 +60,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   return (
     <div
       class={styles['place']}
-      data-state={findState(rankings.draft(), ownDraft())}
+      data-state={findState(rankingEdit.draft(), ownDraft())}
       style={{
         translate: pinRanking(view, props.ranking.place, isSmallScreen()),
         scale: isSmallScreen() ? undefined : view.roomScale(),
@@ -84,7 +84,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
 
 export const RankingBoards = (props: { readonly controls: HotelControls }) => {
   const shown = followSource(props.controls.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
-  const rankings = createMemo(() => applyRankingDraft(shown(), props.controls.wiredRoom.rankings.draft()));
+  const rankings = createMemo(() => applyRankingDraft(shown(), props.controls.wiredRoom.rankingEdit.draft()));
   return (
     <WiredTextProvider load={props.controls.wired.loadTexts}>
       <div class={styles['boards']}>

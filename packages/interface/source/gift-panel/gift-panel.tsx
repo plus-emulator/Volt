@@ -14,6 +14,7 @@ import styles from './gift-panel.module.css';
 interface GiftPanelProps {
   readonly gift: GiftContent;
   readonly controls: ContentsControls;
+  readonly onGiveBack: (senderName: string) => void;
 }
 
 const GIFT_RULES: WindowRules = { size: [334, 'auto'], place: 'center', margins: [36, 3, 3], dragArea: 'window' };
@@ -44,7 +45,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
           </LookButton>
           <Show when={props.gift.senderName}>
             {(name) => (
-              <PushButton onPress={() => props.controls.giveBack(name())}>
+              <PushButton onPress={() => props.onGiveBack(name())}>
                 {text('widget.furni.present.give_gift', { name: name() })}
               </PushButton>
             )}

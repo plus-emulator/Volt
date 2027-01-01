@@ -1,9 +1,8 @@
-import type { HotelControls } from '@volt/interface';
+import { createLabelWindow, createRankingEdit, type HotelControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 import { createTraxControls } from './trax-controls.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
-import { createWiredRoomControls } from './wired-room-controls.ts';
 
 export const createWiredToolControls = (
   sources: ControlSources,
@@ -20,7 +19,17 @@ export const createWiredToolControls = (
       followLink: stage.links.follow,
     }),
     wiredChests: createWiredChestControls(sources),
-    wiredRoom: createWiredRoomControls(world.wiredRoom, session),
+    wiredRoom: {
+      snapshot: world.wiredRoom,
+      cinematic: session.panelCommands.cinematic,
+      labels: session.panelCommands.labels,
+      labelWindow: createLabelWindow(world.wiredRoom.labels),
+      clicks: session.clicks,
+      links: session.panelCommands.links,
+      rankings: session.rankings,
+      rankingEdit: createRankingEdit(),
+      screens: session.panelCommands.screens,
+    },
     wiredMenu: { menu: world.wiredMenu, commands: session.panelCommands.wiredMenu },
   };
 };

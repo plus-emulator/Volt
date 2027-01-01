@@ -1,3 +1,5 @@
+import { type Accessor, createSignal } from 'solid-js';
+
 export const PROGRESS_NAMES = [
   'achievements',
   'quests',
@@ -53,6 +55,11 @@ export interface PanelRequest {
   readonly section: string | undefined;
 }
 
+export interface PanelRequests {
+  readonly openPanel: (name: PanelName, section?: string) => void;
+  readonly panelRequest: Accessor<PanelRequest | undefined>;
+}
+
 export interface PanelOpening {
   readonly section: string | undefined;
 }
@@ -67,3 +74,8 @@ export interface PanelToggles {
 export interface ToolbarToggles extends PanelToggles {
   readonly onApproach: (name: PanelName) => void;
 }
+
+export const createPanelRequests = (): PanelRequests => {
+  const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
+  return { openPanel: (name, section) => setPanelRequest({ name, section }), panelRequest };
+};

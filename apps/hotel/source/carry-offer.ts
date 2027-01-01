@@ -8,10 +8,9 @@ import {
   type WarehouseFurniture,
 } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
-import type { NewFurniturePlacer } from './new-furniture.ts';
+import { type NewFurniturePlacer, readFurniture } from './new-furniture.ts';
 import type { RoomStage } from './room-stage.ts';
 import { type Decoration, findDecoration } from './staged-placements.ts';
-import { readFurniture } from './warehouse-controls.ts';
 
 type CarryEnd = (isBought: boolean) => CarryEnd | undefined;
 

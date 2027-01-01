@@ -1,8 +1,12 @@
-import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, FurnitureTaker } from '@volt/interface';
+import {
+  type BuildingControls,
+  createFurnitureTaking,
+  type FurnitureDescriber,
+  type FurniturePainterLoader,
+} from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory, Room } from '@volt/world';
-import { createSignal } from 'solid-js';
 import { createColumnLoaders } from './furniture-columns.ts';
 import type { FurniturePanel } from './furniture-panel.ts';
 import type { FurnitureUser } from './furniture-user.ts';
@@ -31,19 +35,6 @@ const createPainterLoader =
     const { createFurniturePainter } = await import('./painting.ts');
     return look && createFurniturePainter(look, details);
   };
-
-const createFurnitureTaking = (): Pick<BuildingControls, 'furnitureTaker' | 'giveFurnitureTo'> => {
-  const [furnitureTaker, setFurnitureTaker] = createSignal<FurnitureTaker>();
-  return {
-    furnitureTaker,
-    giveFurnitureTo: (taker) => {
-      setFurnitureTaker(taker);
-      return () => {
-        setFurnitureTaker((current) => (current === taker ? undefined : current));
-      };
-    },
-  };
-};
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
   const { artSources, builder, inventory, loadDescriber, session, user } = sources;

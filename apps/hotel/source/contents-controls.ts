@@ -1,4 +1,4 @@
-import type { ContentsControls, FigureControls, GiftControls, PanelName } from '@volt/interface';
+import type { ContentsControls, FigureControls } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { FurnitureContents, Room, VideoScreen } from '@volt/world';
@@ -12,7 +12,6 @@ import type { ArtSources } from './room-art.ts';
 
 interface ContentsSources {
   readonly artSources: ArtSources;
-  readonly gifts: Pick<GiftControls, 'setRecipientName'>;
   readonly contents: FurnitureContents;
   readonly figure: FigureControls;
   readonly furniturePanel: FurniturePanel;
@@ -22,7 +21,6 @@ interface ContentsSources {
   readonly videoScreen: VideoScreen;
   readonly scene: RoomScene;
   readonly user: FurnitureUser;
-  readonly openPanel: (name: PanelName) => void;
 }
 
 const createPaletteLoader =
@@ -58,7 +56,7 @@ const createGiftOpening = (
 };
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
-  const { figure, furniturePanel, gifts, openPanel, room, scene, session, user } = sources;
+  const { figure, furniturePanel, room, scene, session, user } = sources;
   const { names } = sources.artSources;
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
@@ -70,10 +68,6 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     workbench,
     previewMoodLight: (preset) => scene.previewLight(preset),
     ...createGiftOpening(contents),
-    giveBack: (recipientName) => {
-      gifts.setRecipientName(recipientName);
-      openPanel('catalogue');
-    },
     consumeFurniture: user.consume,
     loadDressedFigure: createFigureDresser(sources),
     videoScreen: sources.videoScreen,

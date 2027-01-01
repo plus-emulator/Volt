@@ -2,38 +2,40 @@ export type { ConnectionStatus } from './connection-screen/connection-screen.tsx
 export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
 export type { CameraControls, PhotoEffect, Viewfinder } from './camera-controls.ts';
-export type {
-  CatalogueControls,
-  GiftControls,
-  OfferDescriber,
-  OfferDescription,
-  OfferPlacement,
-  OfferTitle,
-  ShapeFinder,
-  WarehouseCatalogueControls,
-  WarehouseControls,
+export {
+  type CatalogueControls,
+  createFurnitureChoice,
+  createGiftOrder,
+  type GiftControls,
+  type OfferDescriber,
+  type OfferDescription,
+  type OfferPlacement,
+  type OfferTitle,
+  type ShapeFinder,
+  type WarehouseCatalogueControls,
+  type WarehouseControls,
 } from './catalogue-controls.ts';
-export type {
-  BuildingControls,
-  Carrying,
-  FoundFurniture,
-  FurnitureDescriber,
-  FurnitureDescriptionFinder,
-  FurnitureSearch,
-  FurnitureLook,
-  FurnitureTaker,
-  FurnitureTraitFinder,
-  FurnitureClass,
-  FurnitureClassifier,
-  FurnitureMenuName,
-  SelectedFurniture,
+export {
+  type BuildingControls,
+  type Carrying,
+  createFurnitureTaking,
+  type FoundFurniture,
+  type FurnitureDescriber,
+  type FurnitureDescriptionFinder,
+  type FurnitureSearch,
+  type FurnitureLook,
+  type FurnitureTraitFinder,
+  type FurnitureClass,
+  type FurnitureClassifier,
+  type FurnitureMenuName,
+  type SelectedFurniture,
 } from './building-controls.ts';
 export type { ProductPreview, ProductSetting, ProductTurns, StagedProduct, TurnStep } from './product-preview.ts';
 export type { CompanionControls, PetGroomer, PetNames } from './companion-controls.ts';
 export type { HotelControls } from './hotel-controls.ts';
 export { showHotelInterface, showHotelMessage } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
-export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
+export { createPanelRequests, type PanelName, type PanelRequests } from './hotel-panels/panel-names.ts';
 export { createStaffWindows } from './staff-controls.ts';
 export { createRoomBrowsing } from './navigator-controls.ts';
 export type { EffectControls } from './effect-controls.ts';
@@ -93,6 +95,5 @@ export type { StaffControls } from './staff-controls.ts';
 export type { ListedFurniture, WiredChestControls } from './wired-chest-controls.ts';
 export type { WiredControls } from './wired-controls.ts';
 export type { WiredMenuControls } from './wired-menu-controls.ts';
-export type { LabelControls, WiredRoomControls } from './wired-room-controls.ts';
+export { createLabelWindow, createRankingEdit } from './wired-room-controls.ts';
 export { useWindowTexts } from './window-texts.tsx';
-export type { RankingDraft } from './ranking-draft.ts';

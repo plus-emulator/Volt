@@ -7,7 +7,7 @@ import type {
   Inventory,
   OwnedFurniture,
 } from '@volt/world';
-import type { Accessor } from 'solid-js';
+import { type Accessor, createSignal } from 'solid-js';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 
 interface FurnitureDescription {
@@ -85,7 +85,7 @@ export interface Carrying {
   readonly owned?: OwnedFurniture;
 }
 
-export interface FurnitureTaker {
+interface FurnitureTaker {
   readonly takenIds: Accessor<ReadonlySet<number>>;
   readonly take: (furniture: readonly OwnedFurniture[]) => void;
 }
@@ -125,3 +125,16 @@ export interface BuildingControls {
   readonly saveBillboard: (furnitureId: number, billboard: Billboard) => void;
   readonly loadShopOffer: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => Promise<number | undefined>;
 }
+
+export const createFurnitureTaking = (): Pick<BuildingControls, 'furnitureTaker' | 'giveFurnitureTo'> => {
+  const [furnitureTaker, setFurnitureTaker] = createSignal<FurnitureTaker>();
+  return {
+    furnitureTaker,
+    giveFurnitureTo: (taker) => {
+      setFurnitureTaker(taker);
+      return () => {
+        setFurnitureTaker((current) => (current === taker ? undefined : current));
+      };
+    },
+  };
+};
