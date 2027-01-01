@@ -50,13 +50,13 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
           <span>{text(`high.score.display.${isTimed(props.highScores.rule) ? 'time' : 'score'}.header`)}</span>
         </p>
         <ol class={`${styles['scores']} ${thinScrollbar['thin']}`}>
-          <For each={props.highScores.scores}>
-            {({ playerNames, score }) => (
+          <For each={props.highScores.scores} keyed={false}>
+            {(entry) => (
               <li class={styles['row']}>
-                <span class={styles['names']} title={playerNames.join(', ')}>
-                  {playerNames.join(', ')}
+                <span class={styles['names']} title={entry().playerNames.join(', ')}>
+                  {entry().playerNames.join(', ')}
                 </span>
-                <span>{writeScore(score, props.highScores.rule)}</span>
+                <span>{writeScore(entry().score, props.highScores.rule)}</span>
               </li>
             )}
           </For>

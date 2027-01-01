@@ -43,10 +43,10 @@ export const RankingTable = (props: RankingTableProps) => {
             </tr>
           </thead>
           <tbody>
-            <For each={lack() ? [] : listRankingRows(props.ranking)}>
+            <For each={lack() ? [] : listRankingRows(props.ranking)} keyed={false}>
               {(row) => (
                 <RankingRowCells
-                  row={row}
+                  row={row()}
                   columns={props.ranking.columns}
                   now={now()}
                   onOpenProfile={props.onOpenProfile}
