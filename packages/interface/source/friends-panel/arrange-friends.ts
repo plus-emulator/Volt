@@ -1,5 +1,5 @@
 import type { Friend, FriendCategory } from '@volt/world';
-import { compareNames } from '../compare-names.ts';
+import { compareNames } from './compare-names.ts';
 
 export interface FriendHeading {
   readonly categoryId: number;

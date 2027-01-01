@@ -2,7 +2,7 @@ import type { OwnedCompanion } from '@volt/world';
 import { createMemo, Show, useContext } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { GrabRegion } from '../grab-region/grab-region.tsx';
+import { GrabRegion } from './grab-region.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { PainterProvider } from '../painters.ts';
 import { PushButton } from '../push-button/push-button.tsx';

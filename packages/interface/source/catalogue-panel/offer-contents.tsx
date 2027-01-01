@@ -1,7 +1,7 @@
 import { type CatalogueOffer, listMainProducts } from '@volt/world';
 import { For } from 'solid-js';
 import type { OfferDescriber } from '../catalogue-controls.ts';
-import { CountLabel } from '../count-label/count-label.tsx';
+import { CountLabel } from './count-label.tsx';
 import styles from './offer-contents.module.css';
 
 interface OfferContentsProps {

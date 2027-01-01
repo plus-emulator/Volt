@@ -1,7 +1,7 @@
 import type { Song } from '@volt/world';
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
-import { GrabRegion } from '../grab-region/grab-region.tsx';
+import { GrabRegion } from './grab-region.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';

@@ -2,7 +2,7 @@ import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { MenuCells } from '../menu-frame/menu-group.tsx';
-import { SIGNS } from '../avatar-moves.ts';
+import { SIGNS } from './avatar-moves.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 

@@ -2,7 +2,7 @@ import { type CatalogueOffer, findSingleProduct, type GroupLook, hasNinjaEffect 
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { OfferDescription } from '../catalogue-controls.ts';
-import { CountLabel } from '../count-label/count-label.tsx';
+import { CountLabel } from './count-label.tsx';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { LimitedMark } from '../limited-mark/limited-mark.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';

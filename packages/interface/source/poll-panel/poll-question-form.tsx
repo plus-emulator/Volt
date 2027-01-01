@@ -1,6 +1,6 @@
 import type { PollQuestion } from '@volt/world';
 import { createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
+import { ButtonRow } from './button-row.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
