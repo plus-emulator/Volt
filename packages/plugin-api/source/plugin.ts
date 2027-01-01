@@ -1,6 +1,7 @@
 import type {
   AvatarPart,
   BadgeControls,
+  CatalogueControls,
   ChatField,
   Contribution,
   FurnitureDescriber,
@@ -14,7 +15,7 @@ import type {
   TargetButton,
   WarehouseControls,
 } from '@volt/interface';
-import type { Guard, Purse, Tile } from '@volt/world';
+import type { Guard, Purse, Tile, WarehouseFurniture } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type {
   Avatar,
@@ -134,7 +135,18 @@ export interface HotelState {
   readonly selectedFurniture: Accessor<SelectedFurniture | undefined>;
 }
 
-export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>;
+export interface WarehousePage {
+  readonly id: number;
+  readonly title: string;
+  readonly offerIds: readonly number[];
+}
+
+export interface PluginWarehouse
+  extends Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>,
+    Pick<CatalogueControls, 'loadOfferTitles'> {
+  readonly loadPages: () => Promise<readonly WarehousePage[]>;
+  readonly loadPageFurniture: (pageId: number) => Promise<readonly WarehouseFurniture[]>;
+}
 
 export interface PluginChatField
   extends Pick<ChatField, 'changeMessages' | 'focus' | 'handleKeys' | 'isFocused' | 'text' | 'write'> {

@@ -10,10 +10,10 @@ import {
   type RoomLighting,
   type RoomPicking,
   type RoomSelection,
-  type WarehouseControls,
+  type WarehouseCatalogueControls,
 } from '@volt/interface';
 import { loadRewardDescriber } from '@volt/interface/reward-describer';
-import { type HotelState, isText, type PluginApi, type PluginLinks, type PluginWarehouse } from '@volt/plugin-api';
+import { type HotelState, isText, type PluginApi, type PluginLinks } from '@volt/plugin-api';
 import {
   type Announcements,
   type Badges,
@@ -35,6 +35,7 @@ import type { PluginRun } from './plugin-run.ts';
 import { createPluginSounds } from './plugin-sounds.ts';
 import { createPluginStorage } from './plugin-storage.ts';
 import { createPluginTimers } from './plugin-timers.ts';
+import { createPluginWarehouse } from './plugin-warehouse.ts';
 import { createPluginWatchers } from './plugin-watchers.ts';
 import { protectPanel, protectPart } from './protected-part.tsx';
 import type { ServerPartConnection } from './server-part-connection.ts';
@@ -57,7 +58,7 @@ export interface HostSources extends RewardSources {
   readonly selection: RoomSelection;
   readonly soundCues: SoundCues;
   readonly badges: Badges;
-  readonly warehouse: WarehouseControls;
+  readonly warehouse: WarehouseCatalogueControls;
 }
 
 export interface PluginFiles {
@@ -113,25 +114,6 @@ const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSo
   open: run.allowUntilEnd(followLink),
   handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
 });
-
-const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): PluginWarehouse => {
-  let stopChoosing: (() => void) | undefined;
-  return {
-    heldFurniture: warehouse.heldFurniture,
-    hold: (furniture) => run.keep(warehouse.hold(furniture)),
-    choose: (onChoose) => {
-      stopChoosing?.();
-      const finish = run.protect(onChoose);
-      stopChoosing = run.keep(
-        warehouse.choose((furniture) => {
-          stopChoosing?.();
-          finish(furniture);
-        }),
-      );
-      return stopChoosing;
-    },
-  };
-};
 
 const handleKeys = (handler: (event: KeyboardEvent) => boolean): (() => void) => {
   const listening = new AbortController();

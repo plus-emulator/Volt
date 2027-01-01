@@ -51,7 +51,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     picking: stage.picking,
     selection: stage.selection,
     messages: world.pluginMessages,
-    warehouse: controls.warehouse.warehouse,
+    warehouse: controls.warehouse,
     send: (message) => session.sendPluginMessage(message),
     onProblem: (folderUrl, error) => reportError(new Error(`Problem in the plugin ${folderUrl}`, { cause: error })),
   });
