@@ -13,7 +13,7 @@ export const OpenForums = (props: HotelControls) => {
         groups={props.groups}
         links={props.shop.links}
         onOpenProfile={props.profile.open}
-        onReport={props.safety.reports.start}
+        onReport={props.safety.reportWindow.open}
       />
     </LoadedPanel>
   );

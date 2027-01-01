@@ -38,7 +38,7 @@ export const PastChat = (props: PastChatProps) => {
   const canReport = ({ speaker }: PastSpeech): boolean =>
     speaker.kind === 'player' && speaker.accountId !== props.player.details?.id;
   const report = ({ id, roomId, speaker: { accountId, name } }: PastSpeech): void =>
-    props.controls.reports.start({ kind: 'player', accountId, name, roomId, speechId: id });
+    props.controls.reportWindow.open({ kind: 'player', accountId, name, roomId, speechId: id });
 
   return (
     <>

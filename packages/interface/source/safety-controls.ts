@@ -1,9 +1,11 @@
-import type { BlockList, ChatHistory, Quizzes, QuizCode, Report, Reports } from '@volt/world';
+import type { BlockList, ChatHistory, Quizzes, QuizCode, Report, Reports, ReportSubject } from '@volt/world';
+import { type Accessor, createSignal } from 'solid-js';
 import type { Contributions } from './contributions.ts';
 
 interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
   readonly withdrawReport: () => void;
+  readonly dismissAnswer: () => void;
   readonly sendBullyReport: (accountId: number) => void;
   readonly block: (accountId: number) => void;
   readonly unblock: (accountId: number) => void;
@@ -20,10 +22,17 @@ export interface License {
   readonly text: string;
 }
 
+export interface ReportWindow {
+  readonly subject: Accessor<ReportSubject | undefined>;
+  readonly open: (subject: ReportSubject) => void;
+  readonly close: () => void;
+}
+
 export interface SafetyControls {
   readonly buttons: Contributions['buttons']['pastSpeech'];
   readonly faqUrl: string | undefined;
   readonly reports: Reports;
+  readonly reportWindow: ReportWindow;
   readonly blockList: BlockList;
   readonly chatHistory: ChatHistory;
   readonly quizzes: Quizzes;
@@ -34,3 +43,20 @@ export interface SafetyControls {
   readonly loadQuizTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly loadTopicTexts: () => Promise<ReadonlyMap<string, string>>;
 }
+
+export const createReportWindow = (reports: Reports): ReportWindow => {
+  const [subject, setSubject] = createSignal<ReportSubject>();
+  const close = (): void => {
+    setSubject(undefined);
+  };
+  reports.subscribe((change) => {
+    if (change === 'sent') close();
+  });
+  return {
+    subject,
+    open: (chosen) => {
+      setSubject(chosen);
+    },
+    close,
+  };
+};

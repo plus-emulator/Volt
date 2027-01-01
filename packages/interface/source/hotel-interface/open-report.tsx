@@ -6,12 +6,9 @@ import type { PeopleControls } from '../people-controls.ts';
 const ReportWindows = lazy(() => import('../report-panel/report-windows.tsx'), { export: 'ReportWindows' });
 
 export const OpenReport = (props: PeopleControls) => {
-  const hasReportWindow = followSource(
-    props.safety.reports,
-    ({ answer, subject }) => (subject ?? answer) !== undefined,
-  );
+  const hasAnswer = followSource(props.safety.reports, ({ answer }) => answer !== undefined);
   return (
-    <LoadedPanel when={hasReportWindow()}>
+    <LoadedPanel when={props.safety.reportWindow.subject() !== undefined || hasAnswer()}>
       <ReportWindows people={props} />
     </LoadedPanel>
   );

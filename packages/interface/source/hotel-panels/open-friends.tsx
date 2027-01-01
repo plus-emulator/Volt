@@ -34,7 +34,8 @@ export const OpenFriends = (props: OpenFriendsProps) => {
     const { currentFriendId, isOpen } = props.friends.conversationWindow;
     return isOpen() ? friendsById().get(currentFriendId() ?? 0) : undefined;
   };
-  const report = ({ id, name }: Friend): void => props.safety.reports.start({ kind: 'friend', accountId: id, name });
+  const report = ({ id, name }: Friend): void =>
+    props.safety.reportWindow.open({ kind: 'friend', accountId: id, name });
   return (
     <>
       <OpenPanel opening={props.panels.openPanels().get('friends')}>

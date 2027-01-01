@@ -29,7 +29,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   };
   const report = (subject: ReportSubject): void => {
     props.onClose();
-    props.controls.reports.start(subject);
+    props.controls.reportWindow.open(subject);
   };
   loadPanelArt('help');
   return (

@@ -63,7 +63,6 @@ export class SafetyCommands {
     }
     this.#send(encodeReport(report));
     this.#lastReportAt = performance.now();
-    this.#reports.close();
     this.#reports.send(report);
     this.#announcements.add({ kind: 'reportSent' });
   };
@@ -73,6 +72,8 @@ export class SafetyCommands {
     this.#reports.withdraw();
     this.#announcements.add({ kind: 'report', news: 'withdrawn' });
   };
+
+  readonly dismissAnswer = (): void => this.#reports.dismissAnswer();
 
   readonly sendBullyReport = (accountId: number): void => {
     this.#send(encodeSendBullyReport({ accountId }));

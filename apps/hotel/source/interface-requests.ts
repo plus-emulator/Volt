@@ -2,21 +2,24 @@ import {
   type ConversationWindow,
   createConversationWindow,
   createGroupWindows,
+  createReportWindow,
   createRoomBrowsing,
   createStaffWindows,
   type GroupControls,
   type PanelName,
   type PanelRequest,
+  type ReportWindow,
   type RoomBrowsing,
   type StaffControls,
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Conversations, Groups, StaffDesk } from '@volt/world';
+import type { Conversations, Groups, Reports, StaffDesk } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface RequestSources {
   readonly conversations: Conversations;
   readonly groups: Groups;
+  readonly reports: Reports;
   readonly session: HotelSession;
   readonly staffDesk: StaffDesk;
 }
@@ -27,12 +30,14 @@ export interface InterfaceRequests {
   readonly groupWindows: GroupControls['windows'];
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
+  readonly reportWindow: ReportWindow;
   readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
 }
 
 export const createInterfaceRequests = ({
   conversations,
   groups,
+  reports,
   session,
   staffDesk,
 }: RequestSources): InterfaceRequests => {
@@ -51,6 +56,7 @@ export const createInterfaceRequests = ({
     groupWindows: createGroupWindows(groups),
     openPanel,
     panelRequest,
+    reportWindow: createReportWindow(reports),
     staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },
   };
 };

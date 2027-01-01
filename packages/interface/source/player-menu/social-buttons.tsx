@@ -26,7 +26,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
   const report = (): void => {
     const { name } = props.target;
     const { roomId } = room.visit;
-    safety.reports.start({ kind: 'player', accountId: accountId(), name, roomId, speechId: undefined });
+    safety.reportWindow.open({ kind: 'player', accountId: accountId(), name, roomId, speechId: undefined });
   };
   return (
     <>

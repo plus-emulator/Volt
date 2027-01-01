@@ -121,7 +121,7 @@ export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkRead
 };
 
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
-  const { openPanel, reports, room, settings } = sources;
+  const { openPanel, reportWindow, room, settings } = sources;
   const openFigure: LinkReader =
     ([part]) =>
     () =>
@@ -144,7 +144,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     'friends-messenger': openFriends,
     help: ([action = '']) =>
       action === 'report' && room.visit.phase === 'inside'
-        ? () => reports.start(chooseVisitedRoom(room.visit))
+        ? () => reportWindow.open(chooseVisitedRoom(room.visit))
         : () => openPanel(HELP_PANELS.get(action) ?? 'safety'),
     inventory:
       ([, tab = '']) =>

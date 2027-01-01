@@ -1,6 +1,6 @@
-import type { Contributions, GroupControls, LinkControls, NavigatorControls } from '@volt/interface';
+import type { Contributions, GroupControls, LinkControls, NavigatorControls, ReportWindow } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import { type Navigator, type Player, type Reports, type Room, type RoomListing, RoomTrail } from '@volt/world';
+import { type Navigator, type Player, type Room, type RoomListing, RoomTrail } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { InterfaceRequests } from './interface-requests.ts';
 
@@ -10,7 +10,7 @@ interface NavigatorSources extends Pick<InterfaceRequests, 'browsing' | 'openPan
   readonly player: Player;
   readonly room: Room;
   readonly session: HotelSession;
-  readonly reports: Reports;
+  readonly reportWindow: ReportWindow;
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly settings: HotelSettings;
@@ -29,7 +29,7 @@ export const createNavigatorControls = ({
   navigator,
   openPanel,
   player,
-  reports,
+  reportWindow,
   room,
   session,
   settings: { habboPagesUrl },
@@ -48,7 +48,7 @@ export const createNavigatorControls = ({
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
     else browsing.edit(listing);
   },
-  reportRoom: ({ id, name }) => reports.start({ kind: 'room', roomId: id, name }),
+  reportRoom: ({ id, name }) => reportWindow.open({ kind: 'room', roomId: id, name }),
   commands: session.navigator,
   enterRoom: (roomId, password) => {
     const listing = password === undefined ? navigator.findListing(roomId) : undefined;

@@ -20,7 +20,7 @@ const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: 
 
 export const ReportPanel = (props: ReportPanelProps) => {
   const readText = useWindowTexts();
-  const { chatHistory, openHelp, reports } = props.people.safety;
+  const { chatHistory, openHelp, reportWindow } = props.people.safety;
   const draft = createDraftReport(chatHistory, () => props.subject);
   const isSilent = untrack(() => props.subject.kind === 'player' && draft.evidence.speeches().length === 0);
   const reportedId = () => (props.subject.kind === 'player' ? props.subject.accountId : undefined);
@@ -29,12 +29,12 @@ export const ReportPanel = (props: ReportPanelProps) => {
     return props.people.friends.friends.friendsById.get(props.subject.accountId)?.figure;
   };
   const leave = (): void => {
-    reports.close();
+    reportWindow.close();
     openHelp();
   };
-  if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reports.close} />;
+  if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reportWindow.close} />;
   return (
-    <Panel title={readText('help.button.cfh')} rules={REPORT_RULES} onClose={reports.close}>
+    <Panel title={readText('help.button.cfh')} rules={REPORT_RULES} onClose={reportWindow.close}>
       <div class={styles['report']}>
         <Show
           when={draft.page() !== 'players'}
@@ -44,7 +44,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
               player={props.people.player}
               chosenId={reportedId()}
               onBack={leave}
-              onPick={reports.start}
+              onPick={reportWindow.open}
             />
           }
         >

@@ -86,7 +86,7 @@ export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { Overlap, RoomSelection } from './room-selection.ts';
 export type { BotView, Painters, Portrait, TintedFurniture, TurnedFigure } from './painters.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
-export type { License, SafetyControls } from './safety-controls.ts';
+export { createReportWindow, type License, type ReportWindow, type SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';
 export type { StaffControls } from './staff-controls.ts';
 export type { ListedFurniture, WiredChestControls } from './wired-chest-controls.ts';

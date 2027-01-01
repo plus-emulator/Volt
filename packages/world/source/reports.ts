@@ -63,9 +63,8 @@ export interface ReportAnswer {
   readonly outcome: 'waiting' | BullyReportOutcome;
 }
 
-export class Reports extends Subscribable {
+export class Reports extends Subscribable<[change?: 'sent']> {
   #topicGroups: readonly ReportTopicGroup[] = [];
-  #subject: ReportSubject | undefined;
   #waitingText: string | undefined;
   #sent: readonly SentReport[] = [];
   #lastId = 0;
@@ -73,10 +72,6 @@ export class Reports extends Subscribable {
 
   get topicGroups(): readonly ReportTopicGroup[] {
     return this.#topicGroups;
-  }
-
-  get subject(): ReportSubject | undefined {
-    return this.#subject;
   }
 
   get waitingText(): string | undefined {
@@ -96,26 +91,22 @@ export class Reports extends Subscribable {
     this.announce();
   }
 
-  readonly dismissAnswer = (): void => {
+  dismissAnswer(): void {
     this.#answer = undefined;
     this.announce();
-  };
+  }
 
   listTopics(topicGroups: readonly ReportTopicGroup[]): void {
     this.#topicGroups = topicGroups;
     this.announce();
   }
 
-  readonly start = (subject: ReportSubject): void => this.#choose(subject);
-
-  readonly close = (): void => this.#choose(undefined);
-
   send({ subject, text, topicId }: Report): void {
     this.#lastId += 1;
     const sent = { id: this.#lastId, subjectName: subject.name, topicId, sentAt: Date.now(), decision: undefined };
     this.#sent = [sent, ...this.#sent].slice(0, MOST_SENT_REPORTS);
     this.#waitingText = text;
-    this.announce();
+    this.announce('sent');
   }
 
   refuse(waitingText: string): void {
@@ -143,11 +134,6 @@ export class Reports extends Subscribable {
   #finish(): void {
     this.#waitingText = undefined;
     if (this.#answer?.outcome === 'waiting') this.#answer = undefined;
-    this.announce();
-  }
-
-  #choose(subject: ReportSubject | undefined): void {
-    this.#subject = subject;
     this.announce();
   }
 }

@@ -10,15 +10,14 @@ interface ReportWindowsProps {
 }
 
 export const ReportWindows = (props: ReportWindowsProps) => {
-  const { commands, reports } = props.people.safety;
-  const subject = followSource(reports, (shown) => shown.subject);
+  const { commands, reports, reportWindow } = props.people.safety;
   const openAnswer = followSource(reports, (shown) => shown.answer?.outcome);
   const waitingText = followSource(reports, (shown) => shown.waitingText);
-  const shownWaitingText = () => (openAnswer() === 'waiting' || subject() ? waitingText() : undefined);
-  const newSubject = () => (waitingText() === undefined ? subject() : undefined);
+  const shownWaitingText = () => (openAnswer() === 'waiting' || reportWindow.subject() ? waitingText() : undefined);
+  const newSubject = () => (waitingText() === undefined ? reportWindow.subject() : undefined);
   const keep = (): void => {
-    reports.dismissAnswer();
-    reports.close();
+    commands.dismissAnswer();
+    reportWindow.close();
   };
   const bullyReportOutcome = () => {
     const shown = openAnswer();
@@ -33,7 +32,7 @@ export const ReportWindows = (props: ReportWindowsProps) => {
         {(text) => <WaitingReportPanel text={text()} onKeep={keep} onWithdraw={commands.withdrawReport} />}
       </Show>
       <Show when={bullyReportOutcome()}>
-        {(outcome) => <BullyReportAnswer outcome={outcome()} onClose={reports.dismissAnswer} />}
+        {(outcome) => <BullyReportAnswer outcome={outcome()} onClose={commands.dismissAnswer} />}
       </Show>
     </>
   );

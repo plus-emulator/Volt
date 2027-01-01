@@ -77,6 +77,7 @@ const createSafetyControls = ({
   buttons: contributions.buttons.pastSpeech,
   faqUrl: settings.faqUrl,
   reports: world.reports,
+  reportWindow: stage.reportWindow,
   blockList: world.blockList,
   chatHistory: world.chatHistory,
   quizzes: world.quizzes,

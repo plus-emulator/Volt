@@ -54,7 +54,7 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
         onOpenCamera={closeAfter(() => {
           if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
         })}
-        onReport={closeAfter(() => props.safety.reports.start(chooseVisitedRoom(props.visit)))}
+        onReport={closeAfter(() => props.safety.reportWindow.open(chooseVisitedRoom(props.visit)))}
         onEditFloor={closeAfter(() => {
           if (!props.openPanels.has('floor')) props.onToggle('floor');
         })}
