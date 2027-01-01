@@ -3,11 +3,13 @@
     --fight-size: 100%;
     --fight-tail: none;
     --facts-wrap: wrap;
+    --name-wrap: balance;
 
     position: absolute;
     inset-block-start: calc(var(--edge-top) + 0.25rem);
     inset-inline-start: calc(var(--edge-start) + 0.25rem);
     display: grid;
+    grid-template-columns: 100%;
     justify-items: center;
     inline-size: min(13.25rem, 100dvi - 12.75rem);
     pointer-events: none;
