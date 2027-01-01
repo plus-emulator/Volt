@@ -138,7 +138,7 @@ export class FurnitureContents extends Subscribable {
   constructor(room: Room) {
     super();
     room.subscribe((change) => {
-      if (hasLostFurniture(room, change, this.#shown?.furnitureId)) this.close();
+      if (hasLostFurniture(room, change, this.#shown?.furnitureId)) this.#loseFurniture(change.kind === 'cleared');
       if (hasLostFurniture(room, change, this.#group?.furnitureId)) this.closeGroup();
     });
   }
@@ -168,4 +168,10 @@ export class FurnitureContents extends Subscribable {
   readonly closeGroup = (): void => {
     if (this.#group) this.describeGroup(undefined);
   };
+
+  #loseFurniture(hasLeftRoom: boolean): void {
+    const shown = this.#shown;
+    if (hasLeftRoom || shown?.kind !== 'openedGift' || shown.recyclerBoxTypeId) this.close();
+    else if (shown.isInRoom) this.show({ ...shown, isInRoom: false });
+  }
 }

@@ -1,11 +1,12 @@
 import type { OpenedGiftContent } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
+import { createMemo, Loading, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls } from '../building-controls.ts';
 import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import type { RoomSelection } from '../room-selection.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { GiftCommands } from './gift-commands.tsx';
@@ -14,6 +15,7 @@ import styles from './opened-gift-panel.module.css';
 export interface OpenedGiftPanelProps {
   readonly gift: OpenedGiftContent;
   readonly building: BuildingControls;
+  readonly selection: Pick<RoomSelection, 'selectHolder'>;
   readonly onGiveBack: (recipientName: string) => void;
   readonly onClose: () => void;
 }
@@ -76,6 +78,10 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
   loadPanelArt('opened-gift');
   const text = useWindowTexts();
   const className = createMemo(() => props.building.loadClassName(props.gift.product));
+  onSettled(() => {
+    const { furnitureId, isInRoom, product } = props.gift;
+    if (isInRoom) props.selection.selectHolder({ kind: product.kind, id: furnitureId });
+  });
   return (
     <Panel
       title={

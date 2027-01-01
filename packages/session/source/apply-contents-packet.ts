@@ -48,7 +48,8 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
         }),
       ),
     }),
-  giftOpened: (contents, { furnitureId, isInRoom, productKind, typeId }) =>
+  giftOpened: (contents, { furnitureId, isInRoom, productKind, typeId }) => {
+    contents.lastGiftId = undefined;
     contents.show({
       kind: 'openedGift',
       furnitureId,
@@ -57,7 +58,8 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
       product: { kind: readProductKind(productKind), typeId },
       isInRoom,
       recyclerBoxTypeId: contents.lastRecyclerBoxTypeId,
-    }),
+    });
+  },
   friendLockStarted: (contents, { furnitureId }) => contents.show({ kind: 'friendLock', furnitureId }),
   friendLockClosed: (contents) => {
     if (contents.shown?.kind === 'friendLock') contents.close();

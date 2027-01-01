@@ -16,7 +16,7 @@ interface BoxPanelsProps {
 const STAR_PATH = 'Quests/ach_receive_star.png';
 
 export const BoxPanels = (props: BoxPanelsProps) => {
-  const { building, contents, player, room } = props.controls;
+  const { building, contents, player, room, selection } = props.controls;
   const { close } = contents.contents;
   const find = createContentFinder(() => props.content);
   return (
@@ -27,7 +27,13 @@ export const BoxPanels = (props: BoxPanelsProps) => {
           <Show
             when={gift().recyclerBoxTypeId}
             fallback={
-              <OpenedGiftPanel gift={gift()} building={building} onGiveBack={contents.giveBack} onClose={close} />
+              <OpenedGiftPanel
+                gift={gift()}
+                building={building}
+                selection={selection}
+                onGiveBack={contents.giveBack}
+                onClose={close}
+              />
             }
           >
             {(boxTypeId) => (
