@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -29,7 +30,7 @@ const run = (script: string, ...paths: readonly string[]): void => {
 };
 
 run('convert-assets', assets);
-const officialTexts = official ? [join(official, 'habbo-localization-com.hab')] : [];
+const officialTexts = official ? [join(official, 'habbo-localization-com.hab')].filter(existsSync) : [];
 run('pack-assets', gamedata, join(configuration, 'pets.json'), packed, ...officialTexts);
 run('pack-room-art', join(renderer, 'packages/assets/src/assets'), packed);
 run('pack-photo-effects', join(configuration, 'ui-config.json'), hotelTexts, packed);
