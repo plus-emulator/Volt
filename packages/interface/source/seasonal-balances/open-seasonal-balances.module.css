@@ -1,0 +1,9 @@
+@layer components {
+  .place {
+    min-block-size: calc(var(--balance-count) * 1.9375rem - 0.125rem);
+
+    @media (width < 60rem) or (height < 30rem) {
+      min-block-size: 1.8125rem;
+    }
+  }
+}
