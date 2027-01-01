@@ -5,6 +5,7 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./bundle-format": "./source/bundle-format.ts"
   }
 }

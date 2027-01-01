@@ -502,6 +502,9 @@ importers:
 
   tools/asset-packer:
     dependencies:
+      '@volt/assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
       '@volt/interface':
         specifier: workspace:*
         version: link:../../packages/interface

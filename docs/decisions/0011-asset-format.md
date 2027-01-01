@@ -26,6 +26,8 @@ The converter sorts frames by name, so the steps of an animation lie close toget
 
 The browser inflates the content natively. Our code only turns columns into rows and adds up the palette, so no image decoder, canvas or colour search runs. The zlib checksum rejects damaged files, and the header may not promise more than deflate can produce from the file.
 
+The asset packer writes the format and `@volt/assets` reads it. `packages/assets/source/bundle-format.ts` holds the numbers that both need: the signature, the places in the header, the bytes of a colour and the bytes of a pixel. The asset packer may import `@volt/assets` for this file alone, which has no browser code.
+
 ## Measurements
 
 The samples are 664 bundles: 316 pieces of furniture, 290 of them drawn at random from the catalogue, and all figures, effects, pets and packed room art of our development hotel. Sizes are bytes.

@@ -5,6 +5,7 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "dependencies": {
+    "@volt/assets": "workspace:*",
     "@volt/interface": "workspace:*"
   },
   "devDependencies": {

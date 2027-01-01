@@ -1,4 +1,5 @@
 import type { ColorIndexes } from './asset-bundle.ts';
+import { BYTES_PER_COLOR, countIndexBytes } from './bundle-format.ts';
 import type { FrameSize } from './frame-sizes.ts';
 
 interface FramePixels {
@@ -7,7 +8,7 @@ interface FramePixels {
 }
 
 const BITS_PER_BYTE = 8;
-export const BYTES_PER_COLOR = 4;
+const INDEX_ARRAYS = { 1: Uint8Array, 2: Uint16Array, 4: Uint32Array };
 
 export const unpackPalette = (planes: Uint8Array): Uint32Array<ArrayBuffer> => {
   const colorCount = planes.length / BYTES_PER_COLOR;
@@ -22,10 +23,8 @@ export const unpackPalette = (planes: Uint8Array): Uint32Array<ArrayBuffer> => {
   return new Uint32Array(channels.buffer);
 };
 
-export const createColorIndexes = (pixelCount: number, colorCount: number): ColorIndexes => {
-  if (colorCount <= 2 ** 8) return new Uint8Array(pixelCount);
-  return colorCount <= 2 ** 16 ? new Uint16Array(pixelCount) : new Uint32Array(pixelCount);
-};
+export const createColorIndexes = (pixelCount: number, colorCount: number): ColorIndexes =>
+  new INDEX_ARRAYS[countIndexBytes(colorCount)](pixelCount);
 
 const placeColumns = (columns: Uint8Array, shift: number, frame: FramePixels): void => {
   const { colorIndexes, width } = frame;

@@ -1,11 +1,10 @@
 import { promisify } from 'node:util';
 import { deflate } from 'node:zlib';
+import { HEADER_BYTES, HEADER_OFFSETS, SIGNATURE } from '@volt/assets/bundle-format';
 import { cutFrames } from './cut-frames.ts';
 import { indexColors, packPalette, packPixels } from './pack-colors.ts';
 import type { SourceBundle } from './read-bundle.ts';
 
-const SIGNATURE = 'VLT1';
-const HEADER_BYTES = 16;
 const SMALLEST_OUTPUT = { level: 9, memLevel: 5 };
 
 const compress = promisify<Buffer, typeof SMALLEST_OUTPUT, Buffer>(deflate);
@@ -25,8 +24,8 @@ export const encodeBundle = async ({ description, name, picture }: SourceBundle)
 
   const header = Buffer.alloc(HEADER_BYTES);
   header.write(SIGNATURE);
-  header.writeUInt32LE(content.length, 4);
-  header.writeUInt32LE(packedDescription.length, 8);
-  header.writeUInt32LE(indexByColor.size, 12);
+  header.writeUInt32LE(content.length, HEADER_OFFSETS.contentLength);
+  header.writeUInt32LE(packedDescription.length, HEADER_OFFSETS.descriptionLength);
+  header.writeUInt32LE(indexByColor.size, HEADER_OFFSETS.colorCount);
   return Buffer.concat([header, await compress(content, SMALLEST_OUTPUT)]);
 };

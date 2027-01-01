@@ -1,4 +1,6 @@
-const CHANNEL_SHIFTS = [0, 8, 16, 24];
+import { BYTES_PER_COLOR, countIndexBytes } from '@volt/assets/bundle-format';
+
+const CHANNEL_SHIFTS = Array.from({ length: BYTES_PER_COLOR }, (_shift, channel) => channel * 8);
 
 export const indexColors = (pixelGroups: readonly Uint32Array[]): ReadonlyMap<number, number> => {
   const indexByColor = new Map<number, number>();
@@ -15,11 +17,6 @@ export const packPalette = (colors: Uint32Array): Buffer =>
       Buffer.from(colors.map((color, position) => (color >>> shift) - ((colors[position - 1] ?? 0) >>> shift))),
     ),
   );
-
-const countIndexBytes = (colorCount: number): number => {
-  if (colorCount <= 2 ** 8) return 1;
-  return colorCount <= 2 ** 16 ? 2 : 4;
-};
 
 export const packPixels = (
   pixelGroups: readonly Uint32Array[],
