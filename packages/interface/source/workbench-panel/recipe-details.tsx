@@ -1,5 +1,5 @@
 import type { Craftable, WorkbenchContent } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import type { WorkbenchControls } from '../contents-controls.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { CraftButton } from './craft-button.tsx';
@@ -37,16 +37,20 @@ const adviseCrafting = (readText: TextReader, units: Units, missedTitle: string 
 const describeProduct = (product: Material | undefined, missedUnit: Material | undefined) =>
   missedUnit ? { product: missedUnit } : { product, productName: product?.title };
 
+const findProduct = ({ findMaterial, recipeCode, workbench }: RecipeDetailsProps): Material | undefined => {
+  const craftable = workbench.craftables?.find((entry) => entry.recipeCode === recipeCode);
+  return craftable && findMaterial(craftable.className);
+};
+
 export const RecipeDetails = (props: RecipeDetailsProps) => {
   const readText = useWindowTexts();
   const [missed, setMissed] = createSignal<MissedUnit>();
   const missedUnit = () => (missed()?.recipe === props.workbench.recipe ? missed()?.unit : undefined);
-  const units = (): Units => props.workbench.recipe && listUnits(props.workbench.recipe, props.findMaterial);
+  const units = createMemo(
+    (): Units => props.workbench.recipe && listUnits(props.workbench.recipe, props.findMaterial),
+  );
   const hasEverything = () => isComplete(units());
-  const product = () => {
-    const craftable = props.workbench.craftables?.find(({ recipeCode }) => recipeCode === props.recipeCode);
-    return craftable && props.findMaterial(craftable.className);
-  };
+  const product = createMemo(() => findProduct(props));
   const shownProduct = () => (props.workbench.recipe ? describeProduct(product(), missedUnit()) : {});
   const captionCraft = (): string => {
     if (!props.isOwn) return readText('crafting.btn.notowner');

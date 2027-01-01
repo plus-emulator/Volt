@@ -1,5 +1,5 @@
 import type { Friends } from '@volt/world';
-import { createSignal, Match, Show, Switch } from 'solid-js';
+import { createMemo, createSignal, Match, Show, Switch } from 'solid-js';
 import { followFavourite } from '../follow-favourite.ts';
 import { createHelpOpener } from '../help-page-opener.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -117,7 +117,12 @@ export const RoomSettingsWindow = (props: RoomSettingsProps) => {
     >
       <div class={styles['settings']} style={{ '--tab-count': tabs().length }}>
         <TabBar tabs={tabs()} chosen={tab()} onChoose={setTab} />
-        <Show when={draft()}>{(shown) => <SettingsPages {...props} tab={tab()} page={describePage(shown())} />}</Show>
+        <Show when={draft()}>
+          {(shown) => {
+            const page = createMemo(() => describePage(shown()));
+            return <SettingsPages {...props} tab={tab()} page={page()} />;
+          }}
+        </Show>
       </div>
     </Panel>
   );
