@@ -32,12 +32,18 @@ import { packProgressTexts, packQuestTexts } from './pack-progress-texts.ts';
 import { packTreatments } from './pack-treatments.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
 import { loadOfficialTexts } from './load-official-texts.ts';
-import { loadJson } from './read-json.ts';
+import { type JsonObject, loadJson, readObjects } from './read-json.ts';
 
 const [gamedataFolder, petsPath, outputFolder, officialTextsPath] = process.argv.slice(2);
 if (!gamedataFolder || !petsPath || !outputFolder) {
   throw new Error('Usage: pack-assets <gamedata folder> <pets.json> <output folder> [habbo-localization-com.hab]');
 }
+
+const loadSection = async (path: string, section: string): Promise<JsonObject> => {
+  const content = await loadJson(path);
+  if (readObjects(content[section]).length === 0) throw new Error(`${path} has no "${section}"`);
+  return content;
+};
 
 const [
   furnitureCatalogue,
@@ -48,28 +54,16 @@ const [
   effectCatalogue,
   productCatalogue,
   hotelTexts,
-] = await Promise.all(
-  [
-    join(gamedataFolder, 'FurnitureData.json'),
-    join(gamedataFolder, 'FigureData.json'),
-    join(gamedataFolder, 'FigureMap.json'),
-    join(gamedataFolder, 'HabboAvatarActions.json'),
-    petsPath,
-    join(gamedataFolder, 'EffectMap.json'),
-    join(gamedataFolder, 'ProductData.json'),
-    join(gamedataFolder, 'ExternalTexts.json'),
-  ].map(loadJson),
-);
-const isComplete =
-  furnitureCatalogue &&
-  figureCatalogue &&
-  figureMap &&
-  avatarActions &&
-  petCatalogue &&
-  effectCatalogue &&
-  productCatalogue &&
-  hotelTexts;
-if (!isComplete) throw new Error('The gamedata folder is incomplete');
+] = await Promise.all([
+  loadSection(join(gamedataFolder, 'FurnitureData.json'), 'roomitemtypes'),
+  loadSection(join(gamedataFolder, 'FigureData.json'), 'setTypes'),
+  loadSection(join(gamedataFolder, 'FigureMap.json'), 'libraries'),
+  loadSection(join(gamedataFolder, 'HabboAvatarActions.json'), 'actions'),
+  loadSection(petsPath, 'pets'),
+  loadSection(join(gamedataFolder, 'EffectMap.json'), 'effects'),
+  loadSection(join(gamedataFolder, 'ProductData.json'), 'productdata'),
+  loadJson(join(gamedataFolder, 'ExternalTexts.json')),
+]);
 
 const officialTexts = officialTextsPath ? await loadOfficialTexts(officialTextsPath) : {};
 const listedTexts = { ...officialTexts, ...hotelTexts };

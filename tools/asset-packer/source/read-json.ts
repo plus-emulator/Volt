@@ -13,5 +13,8 @@ export const listFurnitureTypes = (section: unknown): readonly JsonObject[] =>
 
 export const loadJson = async (path: string): Promise<JsonObject> => {
   const content: unknown = JSON.parse(await readFile(path, 'utf8'));
-  return readObject(content);
+  if (!isJsonObject(content) || Array.isArray(content) || Object.keys(content).length === 0) {
+    throw new Error(`${path} holds no JSON object with content`);
+  }
+  return content;
 };
