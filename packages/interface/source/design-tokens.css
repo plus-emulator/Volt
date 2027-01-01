@@ -20,6 +20,7 @@
     --color-etching: rgb(0 0 0 / 28%);
     --color-link: #7ecaee;
     --color-card: #2b2924;
+    --color-selection: #3d3d3d;
     --color-bar-edge: #3b3933;
     --color-chat-field: #e5e5e5;
     --color-name: #2c2c2b;
@@ -34,6 +35,9 @@
     --radius-bubble: 0.3125rem;
     --radius-button: 0.3125rem;
     --radius-row: 0.125rem;
+    --pixel-corners:
+      calc(100% - 0.625rem) 100%, calc(100% - 0.375rem) calc(100% - 0.125rem),
+      calc(100% - 0.25rem) calc(100% - 0.25rem), calc(100% - 0.125rem) calc(100% - 0.375rem), 100% calc(100% - 0.625rem);
     --size-control: 1.5rem;
     --size-bar: 2.875rem;
     --edge-top: env(safe-area-inset-top);

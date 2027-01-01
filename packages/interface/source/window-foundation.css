@@ -21,7 +21,6 @@
     --color-shade: rgb(14 21 28 / 72%);
     --color-shadow: rgb(0 0 0 / 35%);
     --color-picture-backdrop: #c4c4bc;
-    --color-selection: #3d3d3d;
     --color-selection-rule: #333;
     --color-selection-well: #666;
     --color-bar: rgb(46 45 41 / 85%);
@@ -38,9 +37,6 @@
     --font-size-phone: 0.8125rem;
     --font-size-phone-title: 0.9375rem;
     --font-size-phone-name: 1.0625rem;
-    --pixel-corners:
-      calc(100% - 0.625rem) 100%, calc(100% - 0.375rem) calc(100% - 0.125rem),
-      calc(100% - 0.25rem) calc(100% - 0.25rem), calc(100% - 0.125rem) calc(100% - 0.375rem), 100% calc(100% - 0.625rem);
     --art-note: var(--art-field);
 
     @media (pointer: coarse) {

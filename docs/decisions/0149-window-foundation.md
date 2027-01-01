@@ -2,11 +2,11 @@
 
 Accepted on 1 January 2027.
 
-`window-foundation.css` holds the tokens that only lazy windows, cards and menus read, and the official scrollbars. `design-tokens.css` keeps what the first room shows.
+`window-foundation.css` holds the tokens that only lazy windows, cards and menus read, and the official scrollbars. `design-tokens.css` keeps what the first room shows, which includes the notices that can arrive before any window opens.
 
 ## Why
 
-Nothing in the first room reads these 40 tokens, and its only part that always scrolls, the toolbar, hides its scrollbar. They still cost every player 0.6 KB. Without them the styles of the first room go from 8714 to 8099 bytes.
+Nothing in the first room reads these 38 tokens, and its only part that always scrolls, the toolbar, hides its scrollbar. They still cost every player 0.6 KB. Without them the styles of the first room go from 8714 to 8103 bytes.
 
 ## Which file imports it
 
