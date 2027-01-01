@@ -1,13 +1,12 @@
-import { createMemo, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import type { HotelControls } from '../hotel-interface/hotel-interface.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
-import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-required-window.module.css';
 
@@ -21,7 +20,6 @@ const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], place: 'center', ma
 export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   loadPanelArt('groups');
   const readText = useWindowTexts();
-  const pieces = createMemo(() => readTextPieces(readText(`group.hcrequired.info.${props.action}`)));
   const close = (): void => props.controls.groups.openGroup.needClub();
   const join = (): void => {
     props.controls.shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
@@ -33,13 +31,7 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
         <div class={styles['banner']}>
           <ArtIcon name="group-club-logo" title="" />
           <p class={styles['text']}>
-            <For each={pieces()}>
-              {(piece) => (
-                <Show when={piece.isBold} fallback={piece.text}>
-                  <b>{piece.text}</b>
-                </Show>
-              )}
-            </For>
+            <StyledText name={`group.hcrequired.info.${props.action}`} />
           </p>
           <span class={styles['more']}>
             <LinkButton onPress={join}>{readText('group.hcrequired.moreinfo')}</LinkButton>

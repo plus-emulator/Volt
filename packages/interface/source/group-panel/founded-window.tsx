@@ -1,8 +1,7 @@
-import { createMemo, For, Show } from 'solid-js';
-import { readTextPieces } from '../linked-text/read-text-pieces.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import { StyledText } from '../styled-text/styled-text.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import styles from './founded-window.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -15,7 +14,6 @@ const FOUNDED_RULES: WindowRules = { size: [358, 381], place: 'center', margins:
 
 export const FoundedWindow = (props: FoundedWindowProps) => {
   const readText = useWindowTexts();
-  const pieces = createMemo(() => readTextPieces(readText('group.created.info')));
   return (
     <Panel
       title={readText('group.created.title')}
@@ -24,13 +22,7 @@ export const FoundedWindow = (props: FoundedWindowProps) => {
     >
       <div class={styles['founded']}>
         <p class={styles['words']}>
-          <For each={pieces()}>
-            {(piece) => (
-              <Show when={piece.isBold} fallback={piece.text}>
-                <b>{piece.text}</b>
-              </Show>
-            )}
-          </For>
+          <StyledText name="group.created.info" />
         </p>
         <img class={styles['picture']} src={props.controls.locateImage('guilds/group_welcome_info.png')} alt="" />
         <LookButton look="thick" onPress={props.controls.openGroup.forgetFounded}>
