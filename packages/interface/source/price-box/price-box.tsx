@@ -15,7 +15,7 @@ const findLook = ({ credits, points, pointsType }: Price): string => {
 };
 
 export const PriceBox = (props: PriceBoxProps) => {
-  loadPanelArt('shop', 'reward-pictures');
+  loadPanelArt('price-box', 'reward-pictures');
   return (
     <strong class={styles['box']} data-currency={findLook(props.price)}>
       <PriceTag price={props.price} locateImage={props.locateImage} />

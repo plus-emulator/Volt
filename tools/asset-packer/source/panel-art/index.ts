@@ -44,6 +44,7 @@ export { PEOPLE_ART } from './people.ts';
 export { PLAIN_SCROLLBAR_ART } from './plain-scrollbar.ts';
 export { PHOTO_ART } from './photo.ts';
 export { POLLS_ART } from './polls.ts';
+export { PRICE_BOX_ART } from './price-box.ts';
 export { PROFILE_ART } from './profile.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART, PROGRESS_MENU_ART, REWARD_TRACK_ART } from './progress.ts';
 export { ETCHED_BUTTONS_ART, PAUSE_BUTTON_ART, PLAIN_BUTTONS_ART, SEED_ART } from './questions.ts';
