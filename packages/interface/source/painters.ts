@@ -34,6 +34,7 @@ export interface Painters {
   readonly loadTreatedHorse: (treatmentTypeId: number | undefined) => Promise<ImageData | undefined>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
   readonly loadHabbiconImage: (habbiconId: number) => Promise<ImageData | undefined>;
+  readonly loadRightFacingHabbicon: (habbiconId: number) => Promise<ImageData | undefined>;
   readonly loadHabbiconSetImage: (setId: number) => Promise<ImageData | undefined>;
 }
 

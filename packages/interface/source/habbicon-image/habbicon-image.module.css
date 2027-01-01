@@ -1,9 +1,13 @@
 @layer components {
   .frame {
     display: inline-grid;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: var(--habbicon-size, 2.5rem);
+    block-size: var(--habbicon-size, 2.5rem);
     vertical-align: middle;
     image-rendering: pixelated;
+
+    & > canvas {
+      inline-size: 100%;
+    }
   }
 }

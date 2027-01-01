@@ -67,7 +67,7 @@ const Bubble = (props: ConversationBubbleProps) => (
     </Show>
     <Show when={props.line.habbiconId > 0} fallback={props.line.text}>
       <figure class={styles['habbicon']} aria-label="Habbicon">
-        <HabbiconImage habbiconId={props.line.habbiconId} />
+        <HabbiconImage habbiconId={props.line.habbiconId} isFacingRight={props.line.isOwn} />
       </figure>
     </Show>
   </div>

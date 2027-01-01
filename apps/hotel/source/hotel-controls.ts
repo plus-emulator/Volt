@@ -41,6 +41,24 @@ export interface ControlSources {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
+const createHabbiconPainters = ({
+  openHabbicons,
+}: ArtSources): Pick<
+  HotelControls['painters'],
+  'loadHabbiconImage' | 'loadHabbiconSetImage' | 'loadRightFacingHabbicon'
+> => ({
+  loadHabbiconImage: async (habbiconId) => {
+    const picture = await (await openHabbicons()).loadPicture(habbiconId);
+    return picture && paintImage(picture);
+  },
+  loadRightFacingHabbicon: async (habbiconId) =>
+    (await import('./right-facing-habbicon.ts')).loadRightFacingHabbicon(await openHabbicons(), habbiconId),
+  loadHabbiconSetImage: async (setId) => {
+    const icon = await (await openHabbicons()).loadSetIcon(setId);
+    return icon && paintImage(icon);
+  },
+});
+
 const createHotelFileControls = (
   { art, artSources, session, settings, stage, world }: ControlSources,
   {
@@ -77,14 +95,7 @@ const createHotelFileControls = (
     loadTreatedHorse: async (productTypeId) =>
       (await import('./treated-horse.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
-    loadHabbiconImage: async (habbiconId) => {
-      const picture = await (await artSources.openHabbicons()).loadPicture(habbiconId);
-      return picture && paintImage(picture);
-    },
-    loadHabbiconSetImage: async (setId) => {
-      const icon = await (await artSources.openHabbicons()).loadSetIcon(setId);
-      return icon && paintImage(icon);
-    },
+    ...createHabbiconPainters(artSources),
   },
 });
 
