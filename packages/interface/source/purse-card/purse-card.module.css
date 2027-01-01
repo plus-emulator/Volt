@@ -108,7 +108,10 @@
 
   .join {
     justify-self: center;
-    margin-inline-start: -1.25rem;
+
+    @media (width >= 48rem) {
+      margin-inline-start: -1.25rem;
+    }
   }
 
   .commands {
