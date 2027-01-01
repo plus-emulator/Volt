@@ -1,0 +1,128 @@
+@keyframes drift {
+  0% {
+    translate: 0 0;
+  }
+
+  100% {
+    translate: var(--drift-x) calc(var(--lift) * var(--drift-y));
+  }
+}
+
+@keyframes shrink {
+  0% {
+    background-image: var(--cloud-1);
+  }
+
+  33% {
+    background-image: var(--cloud-2);
+  }
+
+  56% {
+    background-image: var(--cloud-3);
+  }
+
+  78%,
+  100% {
+    background-image: var(--cloud-4);
+  }
+}
+
+@keyframes vanish {
+  100% {
+    visibility: hidden;
+  }
+}
+
+@layer components {
+  .stage {
+    position: absolute;
+    inset-block-start: 5.25rem;
+    inset-inline-start: 2.625rem;
+    inline-size: 19.75rem;
+    block-size: 20rem;
+    pointer-events: none;
+
+    &::before {
+      position: absolute;
+      inset: 12.5rem auto auto 5.625rem;
+      inline-size: 6.875rem;
+      block-size: 3.5625rem;
+      background: var(--icon-first-visit-halo) no-repeat;
+      content: "";
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: var(--icon-first-visit-glow) no-repeat;
+      mix-blend-mode: plus-lighter;
+      content: "";
+    }
+
+    @media (width < 64rem) {
+      position: relative;
+      inset: auto;
+      block-size: 16rem;
+      margin: -1.5rem auto 0;
+    }
+  }
+
+  .figure {
+    position: absolute;
+    inset: 1.25rem 0.75rem auto auto;
+    z-index: 1;
+    inline-size: 19.75rem;
+    block-size: 17.25rem;
+    overflow: clip;
+  }
+
+  .clouds {
+    position: absolute;
+    inset: 0 auto auto 3.4375rem;
+    z-index: 2;
+    animation: vanish 0.72s step-end forwards;
+
+    & > span {
+      position: absolute;
+      inline-size: 6.25rem;
+      block-size: 5rem;
+      background-repeat: no-repeat;
+      animation:
+        drift 0.72s steps(9) forwards,
+        shrink 0.72s step-end forwards;
+    }
+
+    & > :nth-child(1) {
+      --cloud-1: var(--icon-cloud-3-1);
+      --cloud-2: var(--icon-cloud-3-2);
+      --cloud-3: var(--icon-cloud-4-3);
+      --cloud-4: var(--icon-cloud-3-4);
+      --drift-x: 0;
+      --drift-y: 0.73rem;
+
+      inset: 8.75rem auto auto 4.6875rem;
+    }
+
+    & > :nth-child(2) {
+      --cloud-1: var(--icon-cloud-2-1);
+      --cloud-2: var(--icon-cloud-2-2);
+      --cloud-3: var(--icon-cloud-2-3);
+      --cloud-4: var(--icon-cloud-2-4);
+      --drift-x: -7rem;
+      --drift-y: -0.56rem;
+
+      inset: 7.1875rem auto auto 1.875rem;
+    }
+
+    & > :nth-child(3) {
+      --cloud-1: var(--icon-cloud-1-1);
+      --cloud-2: var(--icon-cloud-4-2);
+      --cloud-3: var(--icon-cloud-1-3);
+      --cloud-4: var(--icon-cloud-4-4);
+      --drift-x: 7rem;
+      --drift-y: -0.56rem;
+
+      inset: 6.875rem auto auto 5.3125rem;
+    }
+  }
+}

@@ -22,6 +22,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | extent          | How much of a section the hotel lists              | action             |
 | saved search    | A room search a player keeps                       | quick link         |
 | pane            | The side of the navigator with the saved searches  | sidebar, left pane |
+| first visit     | What a new player chooses before seeing the hotel  | onboarding         |
+| style           | The figure and name a new player starts with       | looks              |
+| first room      | The furnished room a new player starts with        | starter room       |
+| beginner        | A player whom the hotel calls very new             | noob, newbie       |
+| lobby offer     | The window that invites a beginner to a busy room  | popup              |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |

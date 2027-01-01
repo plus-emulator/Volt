@@ -13,6 +13,7 @@ import { DRAGON_TEXT_KEYS } from './dragon-text-keys.ts';
 import { EARNINGS_TEXT_KEYS } from './earnings-text-keys.ts';
 import { ENTRY_TEXT_KEYS } from './entry-text-keys.ts';
 import { FIGURE_GATE_TEXT_KEYS } from './figure-gate-text-keys.ts';
+import { FIRST_VISIT_TEXT_KEYS } from './first-visit-text-keys.ts';
 import { FLOOR_EDITOR_TEXT_KEYS } from './floor-editor-text-keys.ts';
 import { FORUM_TEXT_KEYS } from './forum-text-keys.ts';
 import { FRIEND_TEXT_KEYS } from './friend-text-keys.ts';
@@ -91,6 +92,7 @@ export const WINDOW_TEXT_KEYS = [
   ...EARNINGS_TEXT_KEYS,
   ...ENTRY_TEXT_KEYS,
   ...FIGURE_GATE_TEXT_KEYS,
+  ...FIRST_VISIT_TEXT_KEYS,
   ...FLOOR_EDITOR_TEXT_KEYS,
   ...FORUM_TEXT_KEYS,
   ...FRIEND_TEXT_KEYS,

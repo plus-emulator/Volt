@@ -10,10 +10,12 @@ import {
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
+type RoomSuggestion = 'random_friending_room' | 'predefined_noob_lobby';
+
 interface NavigatorCommands {
   readonly describeRoom: (roomId: number) => void;
   readonly searchRooms: (search: RoomSearch) => void;
-  readonly enterRandomRoom: () => void;
+  readonly enterSuggestedRoom: (suggestion: RoomSuggestion) => void;
   readonly forgetRefusal: () => void;
   readonly startCreating: () => void;
   readonly createRoom: (room: NewRoom) => void;

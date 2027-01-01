@@ -19,6 +19,7 @@ import type { ContentsControls } from './contents-controls.ts';
 import type { Contributions } from './contributions.ts';
 import type { EffectControls } from './effect-controls.ts';
 import type { FigureControls } from './figure-controls.ts';
+import type { FirstVisitControls } from './first-visit-controls.ts';
 import type { FriendsControls } from './friends-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { HabbiconControls } from './habbicon-controls.ts';
@@ -68,6 +69,7 @@ export interface HotelControls {
   readonly effects: EffectControls;
   readonly figure: FigureControls;
   readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
+  readonly firstVisit: FirstVisitControls;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;

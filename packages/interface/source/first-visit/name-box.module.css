@@ -1,0 +1,83 @@
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@layer components {
+  .box {
+    margin-block-start: 0.6875rem;
+  }
+
+  .field {
+    position: relative;
+    isolation: isolate;
+    block-size: max(1.9375rem, var(--size-control));
+    color: #666;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 0 solid;
+      border-image: var(--art-name-field);
+      content: "";
+    }
+
+    & > input {
+      box-sizing: border-box;
+      inline-size: 100%;
+      block-size: 100%;
+      padding: 0 2rem 0.0625rem 1.125rem;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: var(--font-size-heading);
+      font-weight: bold;
+      outline: none;
+
+      &::placeholder {
+        color: inherit;
+        opacity: 1;
+      }
+    }
+  }
+
+  .box[data-refused] > .field::before {
+    border-image: var(--art-name-field-refused);
+  }
+
+  .mark {
+    position: absolute;
+    inset: 0 0.4375rem 0 auto;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .waiting {
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    background: conic-gradient(rgb(102 102 102 / 0%), #666);
+    mask: repeating-conic-gradient(#000 0 15deg, #0000 15deg 45deg), radial-gradient(#0000 50%, #000 50%);
+    mask-composite: intersect;
+    animation: spin 1s steps(8) infinite;
+  }
+
+  .refusal {
+    display: block;
+    box-sizing: border-box;
+    min-block-size: 1.25rem;
+    margin-block-start: 0.25rem;
+    padding: 0.25rem 1.125rem;
+    border-radius: var(--radius-inner);
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-fine);
+    line-height: 0.75rem;
+  }
+
+  .box[data-refused] > .refusal {
+    background: #d19800;
+  }
+}

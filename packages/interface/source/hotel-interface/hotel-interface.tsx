@@ -13,6 +13,7 @@ import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
+import { OpenLobbyOffer } from './open-lobby-offer.tsx';
 import { OpenReport } from './open-report.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
@@ -22,6 +23,7 @@ import { PainterProvider } from '../painters.ts';
 import { WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
+const FirstVisit = lazy(() => import('../first-visit/first-visit.tsx'), { export: 'FirstVisit' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
 interface HotelInterfaceProps {
@@ -29,13 +31,14 @@ interface HotelInterfaceProps {
 }
 
 const SignedInInterface = (props: HotelInterfaceProps) => {
-  const { contributions, room, snowstorm } = props.controls;
+  const { contributions, firstVisit, room, snowstorm } = props.controls;
   const canBuild = followSource(room, (source) => source.canBuild);
   const visit = followSource(room, (source): RoomVisit => source.visit);
   const isPlaying = followSource(snowstorm.snowstorm, (source) => source.isPlaying);
+  const isFirstVisit = followSource(firstVisit.firstVisit, (source) => source.step !== undefined);
   return (
     <>
-      <Show when={!isPlaying()}>
+      <Show when={!isPlaying() && !isFirstVisit()}>
         <Show when={visit().phase === 'inside'}>
           <RoomInterface controls={props.controls} canBuild={canBuild()} />
         </Show>
@@ -50,11 +53,17 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <OpenForums controls={props.controls} />
         <OpenReport controls={props.controls} />
         <OpenStaffDesk controls={props.controls} />
+        <OpenLobbyOffer controls={props.controls} />
       </Show>
+      <LoadedPanel when={isFirstVisit()}>
+        <FirstVisit controls={props.controls} />
+      </LoadedPanel>
       <LoadedPanel when={isPlaying()}>
         <ArenaScreen controls={props.controls} />
       </LoadedPanel>
-      <OpenAnnouncements controls={props.controls} />
+      <Show when={!isFirstVisit()}>
+        <OpenAnnouncements controls={props.controls} />
+      </Show>
     </>
   );
 };

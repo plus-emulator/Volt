@@ -1,0 +1,38 @@
+@layer components {
+  .row {
+    display: flex;
+    gap: 0.625rem;
+    block-size: 3.3125rem;
+    margin: 0 0 0.625rem 0.125rem;
+    padding: 0;
+    border: 0;
+
+    &:first-of-type {
+      margin-block-start: 1rem;
+    }
+  }
+
+  .garment {
+    display: grid;
+    place-items: center;
+    inline-size: 3.125rem;
+    block-size: 3.3125rem;
+    background: var(--icon-style-cell) 0 0 / 100% 100% no-repeat;
+
+    & > canvas {
+      grid-area: 1 / 1;
+    }
+
+    &[aria-pressed="true"] {
+      background-image: var(--icon-style-cell-worn);
+    }
+
+    &[data-latest] {
+      background-image: var(--icon-style-cell-latest);
+    }
+
+    &:hover:not([data-latest]) {
+      background-image: var(--icon-style-cell-hovered);
+    }
+  }
+}
