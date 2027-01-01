@@ -6,6 +6,7 @@ import { FishPicture } from '../fish-picture/fish-picture.tsx';
 import { Float } from '../float/float.tsx';
 import { followFight, followPointer } from '../follow-fight.ts';
 import gameLook from '../game-look/game-look.module.css';
+import { IS_PHONE } from '../phone-corner/phone-corner.tsx';
 import styles from './fight-scene.module.css';
 
 interface FightSceneProps {
@@ -57,7 +58,7 @@ export const FightScene = (props: FightSceneProps) => {
   };
   const { hint, isDashing, isLit } = followFight(props.fight, drawMoves, props.onEnd);
 
-  followPointer(props.fight, water);
+  followPointer(props.fight, IS_PHONE ? () => document.documentElement : water);
 
   return (
     <div
