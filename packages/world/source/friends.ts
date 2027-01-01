@@ -42,6 +42,7 @@ export interface FriendNews {
 
 export class Friends extends Subscribable {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
+  #onlineFriendIds: ReadonlySet<number> = new Set();
   #categories: readonly FriendCategory[] = [];
   #requests: readonly FriendRequest[] = [];
   #foundPlayers: readonly FoundPlayer[] | undefined;
@@ -51,6 +52,10 @@ export class Friends extends Subscribable {
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
+  }
+
+  get onlineFriendIds(): ReadonlySet<number> {
+    return this.#onlineFriendIds;
   }
 
   get categories(): readonly FriendCategory[] {
@@ -87,6 +92,7 @@ export class Friends extends Subscribable {
   }
 
   describe(friends: readonly Friend[]): void {
+    this.#orderOnline(friends);
     const friendsById = new Map(this.#friendsById);
     for (const friend of friends) friendsById.set(friend.id, friend);
     this.#friendsById = friendsById;
@@ -98,6 +104,13 @@ export class Friends extends Subscribable {
     const remaining = new Map(this.#friendsById);
     remaining.delete(friendId);
     this.#friendsById = remaining;
+    this.#onlineFriendIds = this.#onlineFriendIds.difference(new Set([friendId]));
+    this.announce();
+  }
+
+  bringForward(friendId: number): void {
+    if (!this.#onlineFriendIds.has(friendId)) return;
+    this.#onlineFriendIds = new Set([friendId, ...this.#onlineFriendIds]);
     this.announce();
   }
 
@@ -127,6 +140,7 @@ export class Friends extends Subscribable {
       news,
     ]);
     this.announce();
+    this.bringForward(friendId);
   }
 
   readonly forgetNews = (friendId: number): void => {
@@ -144,5 +158,16 @@ export class Friends extends Subscribable {
   forgetLastAsked(): void {
     this.#askedNames = new Set([...this.#askedNames].slice(0, -1));
     this.announce();
+  }
+
+  #orderOnline(friends: readonly Friend[]): void {
+    const onlineIds = new Set(this.#onlineFriendIds);
+    const arrivedIds: number[] = [];
+    for (const { id, isOnline } of friends) {
+      if (!isOnline) onlineIds.delete(id);
+      else if (this.#friendsById.get(id)?.isOnline === false) arrivedIds.push(id);
+      else onlineIds.add(id);
+    }
+    this.#onlineFriendIds = new Set([...arrivedIds.toReversed(), ...onlineIds]);
   }
 }

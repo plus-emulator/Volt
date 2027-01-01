@@ -19,6 +19,7 @@ export const createPreferenceControls = (sources: ControlSources): PreferenceCon
     chooseOnlineNotice: preferences.chooseOnlineNotice,
     keepCameraStill: preferences.keepCameraStill,
     ignoreInvitations: preferences.ignoreInvitations,
+    showFriendBar: preferences.showFriendBar,
     showRoomTools: preferences.showRoomTools,
     warnAboutScreens: preferences.warnAboutScreens,
     changeWired: preferences.changeWired,

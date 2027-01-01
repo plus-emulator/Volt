@@ -38,11 +38,12 @@ export interface WiredPreferences {
   readonly wiredStyle: string;
 }
 
+const FRIEND_BAR_FLAG = 1;
 const ROOM_TOOLS_FLAG = 2;
 const SILENT_SCREENS_FLAG = 4;
 
 export class Preferences extends Subscribable {
-  #interfaceFlags = 0;
+  #interfaceFlags = FRIEND_BAR_FLAG;
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
@@ -91,6 +92,10 @@ export class Preferences extends Subscribable {
 
   get interfaceFlags(): number {
     return this.#interfaceFlags;
+  }
+
+  get hasFriendBar(): boolean {
+    return (this.#interfaceFlags & FRIEND_BAR_FLAG) !== 0;
   }
 
   get hasRoomTools(): boolean {
@@ -156,6 +161,10 @@ export class Preferences extends Subscribable {
 
   warnAboutScreens(isWarning: boolean): void {
     this.#raiseFlag(SILENT_SCREENS_FLAG, !isWarning);
+  }
+
+  showFriendBar(isShown: boolean): void {
+    this.#raiseFlag(FRIEND_BAR_FLAG, isShown);
   }
 
   showRoomTools(isShown: boolean): void {

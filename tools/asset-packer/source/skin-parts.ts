@@ -140,6 +140,8 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'friends', sheet: 'friend_bar_all_friends' },
   { name: 'find-friends', sheet: 'friend_bar_search_habbos' },
   { name: 'conversations', sheet: 'friend_bar_friendlist_messenger' },
+  { name: 'conversations-lit', sheet: 'friend_bar_friendlist_messenger_notify_0' },
+  { name: 'conversations-dim', sheet: 'friend_bar_friendlist_messenger_notify_1' },
   { name: 'friend-news', sheet: 'friend_bar_event_notification_icon' },
   { name: 'bar-divider', sheet: 'bottom_bar_divider_1px' },
   { name: 'browse-backdrop', sheet: 'friend_bar_friends_browse_bg', tint: BAR_BROWN },

@@ -2,7 +2,9 @@ import type { RoomVisit } from '@volt/world';
 import { createEffect, createSignal, type Element as SolidElement, onCleanup } from 'solid-js';
 import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import styles from './friend-bar.module.css';
 import { FriendTabs } from './friend-tabs.tsx';
@@ -12,6 +14,7 @@ interface FriendBarProps {
   readonly controls: FriendsControls;
   readonly children: SolidElement;
   readonly phase: RoomVisit['phase'];
+  readonly preferences: PreferenceControls;
   readonly progress: ProgressControls;
   readonly onFindFriends: () => void;
   readonly onOpenProfile: (accountId: number) => void;
@@ -30,7 +33,7 @@ export const FriendBar = (props: FriendBarProps) => {
   const [width, setWidth] = createSignal(0);
   const tabCapacity = () => countTabs(width());
   const pagedCapacity = () => countTabs(width() - ARROWS_WIDTH);
-  const [isFolded, setIsFolded] = createSignal(false);
+  const isFolded = followSource(props.preferences.preferences, ({ hasFriendBar }) => !hasFriendBar);
   const observer = new ResizeObserver(([measured]) => {
     setWidth(measured?.contentRect.width ?? 0);
   });
@@ -63,7 +66,7 @@ export const FriendBar = (props: FriendBarProps) => {
         side="end"
         label={isFolded() ? 'Show online friends' : 'Hide online friends'}
         isFolded={isFolded()}
-        onPress={() => setIsFolded(!isFolded())}
+        onPress={() => props.preferences.showFriendBar(isFolded())}
       />
     </div>
   );

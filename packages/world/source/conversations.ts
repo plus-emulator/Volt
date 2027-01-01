@@ -45,11 +45,16 @@ const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
 
 export class Conversations extends Subscribable {
   #conversationsById: ReadonlyMap<number, Conversation> = new Map();
-  #openFriendId: number | undefined;
+  #currentFriendId: number | undefined;
+  #isOpen = false;
   #lastConfirmationId = 0;
 
   get openFriendId(): number | undefined {
-    return this.#openFriendId;
+    return this.#isOpen ? this.#currentFriendId : undefined;
+  }
+
+  get currentFriendId(): number | undefined {
+    return this.#currentFriendId;
   }
 
   get friendIds(): readonly number[] {
@@ -65,12 +70,13 @@ export class Conversations extends Subscribable {
   }
 
   open(friendId: number): void {
-    this.#openFriendId = friendId;
+    this.#currentFriendId = friendId;
+    this.#isOpen = true;
     this.#change(friendId, { unreadCount: 0 });
   }
 
   close(): void {
-    this.#openFriendId = undefined;
+    this.#isOpen = false;
     this.announce();
   }
 
@@ -78,8 +84,8 @@ export class Conversations extends Subscribable {
     const remaining = new Map(this.#conversationsById);
     remaining.delete(friendId);
     this.#conversationsById = remaining;
-    if (this.#openFriendId === friendId) this.#openFriendId = undefined;
-    this.announce();
+    if (this.#currentFriendId !== friendId) this.announce();
+    else this.#showFirst();
   }
 
   startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId' | 'isSentOffline'>): number {
@@ -107,7 +113,7 @@ export class Conversations extends Subscribable {
       });
       return;
     }
-    const isUnread = !line.isOwn && friendId !== this.#openFriendId;
+    const isUnread = !line.isOwn && friendId !== this.openFriendId;
     this.#append(friendId, line);
     if (isUnread) this.#change(friendId, { unreadCount: unreadCount + 1 });
   }
@@ -155,6 +161,13 @@ export class Conversations extends Subscribable {
     return true;
   }
 
+  #showFirst(): void {
+    const [firstFriendId] = this.#conversationsById.keys();
+    this.#currentFriendId = firstFriendId;
+    if (firstFriendId !== undefined && this.#isOpen) this.open(firstFriendId);
+    else this.close();
+  }
+
   #append(friendId: number, line: ConversationLine): void {
     const { history, lines } = this.find(friendId);
     const isFull = lines.length >= LONGEST_CONVERSATION;
@@ -165,6 +178,7 @@ export class Conversations extends Subscribable {
   }
 
   #change(friendId: number, change: Partial<Conversation>): void {
+    if (!this.#isOpen && !this.#conversationsById.has(friendId)) this.#currentFriendId = friendId;
     this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change });
     this.announce();
   }

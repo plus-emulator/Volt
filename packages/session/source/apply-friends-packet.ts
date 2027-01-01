@@ -136,5 +136,8 @@ export const applyFriendsPacket = createApplier<FriendsWorld>({
       friendId,
       messages.map((message) => readLine(message, friendId)),
     ),
-  invitationReceived: ({ conversations }, { friendId, text }) => conversations.receiveInvitation(friendId, text),
+  invitationReceived: ({ conversations, friends }, { friendId, text }) => {
+    conversations.receiveInvitation(friendId, text);
+    if (conversations.openFriendId === undefined) friends.bringForward(friendId);
+  },
 });

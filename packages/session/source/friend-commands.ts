@@ -113,8 +113,8 @@ export class FriendCommands {
 
   readonly leaveConversation = (friendId: number): void => {
     this.conversations.forget(friendId);
-    const nextFriendId = this.conversations.friendIds.at(-1);
-    if (nextFriendId !== undefined) this.openConversation(nextFriendId);
+    const { openFriendId } = this.conversations;
+    if (openFriendId !== undefined) this.openConversation(openFriendId);
   };
 
   readonly requestPastMessages = (friendId: number): void => {

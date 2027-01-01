@@ -77,6 +77,11 @@ export class PreferenceCommands {
     this.#saveInterfaceFlags();
   };
 
+  readonly showFriendBar = (isShown: boolean): void => {
+    this.#preferences.showFriendBar(isShown);
+    this.#saveInterfaceFlags();
+  };
+
   readonly showRoomTools = (isShown: boolean): void => {
     this.#preferences.showRoomTools(isShown);
     this.#saveInterfaceFlags();

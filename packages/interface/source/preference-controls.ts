@@ -19,6 +19,7 @@ export interface PreferenceControls {
   readonly chooseBubbleStyle: (bubbleStyle: number) => void;
   readonly loadChoosableBubbles: () => Promise<readonly number[]>;
   readonly keepCameraStill: (isStill: boolean) => void;
+  readonly showFriendBar: (isShown: boolean) => void;
   readonly showRoomTools: (isShown: boolean) => void;
   readonly warnAboutScreens: (isWarning: boolean) => void;
   readonly changeWired: (change: Partial<WiredPreferences>) => void;

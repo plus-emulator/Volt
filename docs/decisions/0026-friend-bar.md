@@ -12,10 +12,12 @@ A face needs the clothes of a friend, and those are files that the room does not
 
 The bar measures the space that the other buttons leave and shows that many friends. Arrows turn to the next ones. A player with 500 online friends therefore loads no more faces than a player with five. When not even one friend fits, as on a phone, the bar shows its buttons and loads no faces.
 
-A friend with unread messages moves to the front. The chats button counts every unread message, also those of friends behind an arrow.
+The tabs keep the order of the official client: the order in which the hotel lists the friends. A friend who comes online, has news or sends an invitation while the chats are closed moves to the front. A message moves nobody and marks no tab. The chats button blinks as long as one message is unread, and its hidden text gives the count.
+
+The arrow at the end folds the tabs. The hotel keeps that choice with the other interface flags, so the bar is the same after the next sign-in. The official bar slides for 140 milliseconds; ours changes at once.
 
 ## Conversations have their own panel
 
-A player can write to a friend without the friend list in the way, and can open a conversation from the bar. A conversation is open from its first message until the player closes it. Closing the panel keeps the conversations, closing one conversation forgets its lines. The hotel sends the messages again when the player opens it, but not the invitations.
+A player can write to a friend without the friend list in the way, and can open a conversation from the bar. A conversation is open from its first message until the player closes it. Closing the panel keeps the conversations, and the chats button opens the last one again. Closing one conversation forgets its lines and shows the first of the others. The hotel sends the messages again when the player opens it, but not the invitations.
 
 Following a friend can fail while no panel is open, so the hotel's refusals appear as announcements.

@@ -1,7 +1,6 @@
 import type { Friend, FriendNews } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { CountBadge } from '../count-badge/count-badge.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
@@ -16,7 +15,6 @@ interface FriendTabProps {
   readonly friend: Friend;
   readonly news: readonly FriendNews[] | undefined;
   readonly progress: ProgressControls;
-  readonly unreadCount: number;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -41,7 +39,6 @@ export const FriendTab = (props: FriendTabProps) => {
           <button class={styles['name']} type="button" title={props.friend.name} popovertarget={menuId}>
             {props.friend.name}
           </button>
-          <CountBadge count={props.unreadCount} label="unread messages" />
           <Show when={props.news}>
             <span class={styles['mark']}>
               <ArtIcon name="friend-news" title="!" />

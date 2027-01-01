@@ -9,6 +9,10 @@ interface TabFrameProps {
   readonly onClose?: () => void;
 }
 
+const closeBesideButtons = ({ currentTarget, target }: MouseEvent & { readonly currentTarget: HTMLElement }): void => {
+  if (target instanceof Element && !target.closest('button')) currentTarget.hidePopover();
+};
+
 export const TabFrame = (props: TabFrameProps) => {
   const menuId = createUniqueId();
   const [isOpen, setIsOpen] = createSignal(false);
@@ -24,6 +28,8 @@ export const TabFrame = (props: TabFrameProps) => {
         class={[styles['frame'], styles[props.look], styles['menu']]}
         style={{ 'position-anchor': `--${menuId}` }}
         popover="auto"
+        role="presentation"
+        onClick={closeBesideButtons}
         onToggle={changeOpen}
       >
         <Show when={isOpen()}>{props.header(menuId)}</Show>
