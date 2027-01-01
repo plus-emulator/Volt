@@ -113,10 +113,6 @@
       inline-size: min(23.875rem, 100% - 2rem);
       padding-block-end: 0.9375rem;
 
-      &::backdrop {
-        background: none;
-      }
-
       & > header > button {
         visibility: hidden;
       }
