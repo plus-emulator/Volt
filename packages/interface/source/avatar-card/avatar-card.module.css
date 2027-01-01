@@ -81,7 +81,7 @@
     border-image: var(--art-avatar-well);
     border-radius: var(--radius-field);
     background: var(--motto-fill, none);
-    line-height: 0.625rem;
+    line-height: var(--line-card);
     overflow-wrap: anywhere;
   }
 

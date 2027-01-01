@@ -37,7 +37,7 @@
     padding: var(--alert-text-top) calc(var(--alert-width) - var(--alert-text-start) - var(--alert-text-width)) 0
       var(--alert-text-start);
     font: var(--font-card);
-    line-height: 0.625rem;
+    line-height: var(--line-card);
   }
 
   .text {
