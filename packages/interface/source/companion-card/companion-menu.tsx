@@ -24,8 +24,13 @@ export const CompanionMenu = (props: CompanionMenuProps) => {
         <Show when={isPet()}>
           <PetCommandList {...props} pet={props.target} />
         </Show>
-        <Show when={!isPet() && props.permissions.canChange}>
-          <BotCommandList bot={props.target} controls={companions} onStart={props.onStart} />
+        <Show when={!isPet()}>
+          <BotCommandList
+            bot={props.target}
+            permissions={props.permissions}
+            controls={companions}
+            onStart={props.onStart}
+          />
         </Show>
         <TargetButtons buttons={contributions.buttons.companion} target={props.target} />
       </AvatarMenu>

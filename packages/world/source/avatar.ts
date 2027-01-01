@@ -11,6 +11,7 @@ export interface ArenaPose {
 export interface AvatarPlacement extends Movement {
   readonly posture: Posture;
   readonly postureHeight: number;
+  readonly canStandUp: boolean;
   readonly petPosture: string;
   readonly headRotation: number;
   readonly bodyRotation: number;
@@ -81,6 +82,7 @@ export const PLAIN_AVATAR: Omit<Avatar, AvatarIdentity | AvatarStance> = {
   step: undefined,
   posture: 'stand',
   postureHeight: 0,
+  canStandUp: false,
   petPosture: '',
   rightsLevel: 0,
   isRoomGroupMember: false,

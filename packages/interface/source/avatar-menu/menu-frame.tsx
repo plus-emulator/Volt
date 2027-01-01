@@ -10,10 +10,10 @@ import styles from './avatar-menu.module.css';
 
 interface MenuFrameProps {
   readonly label: string;
-  readonly name: SolidElement;
+  readonly name?: SolidElement;
   readonly follow: (onMove: (point: ScreenPoint | undefined) => void) => () => void;
   readonly children: SolidElement;
-  readonly look: 'group' | 'other' | 'own' | 'pet' | 'wired';
+  readonly look: 'bare' | 'group' | 'other' | 'own' | 'pet' | 'wired';
   readonly mark?: SolidElement;
   readonly onOpenName: (() => void) | undefined;
 }
@@ -21,6 +21,7 @@ interface MenuFrameProps {
 const [isFolded, setFolded] = createSignal(false);
 
 const describeLook = (look: MenuFrameProps['look']) => ({
+  'data-bare': look === 'bare' ? '' : undefined,
   'data-own': look === 'other' ? undefined : '',
   'data-pet': look === 'pet' ? '' : undefined,
   'data-group': look === 'group' ? '' : undefined,
@@ -44,17 +45,21 @@ const MenuName = (props: Pick<MenuFrameProps, 'name' | 'onOpenName'>) => {
 };
 
 export const MenuFrame = (props: MenuFrameProps) => {
-  const canFold = () => props.look !== 'wired';
+  const canFold = () => props.look !== 'wired' && props.look !== 'bare';
   const isShownFolded = () => canFold() && isFolded();
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   let hasAppeared = false;
+  let move: ((point: ScreenPoint | undefined) => void) | undefined;
+  let latestPoint: ScreenPoint | undefined;
   const appear = (): void => {
     hasAppeared = true;
     if (!isTyping()) menu()?.focus({ preventScroll: true });
   };
   const follow = (onMove: (point: ScreenPoint | undefined) => void): (() => void) =>
     props.follow((point) => {
-      onMove(point);
+      move = onMove;
+      latestPoint = point;
+      if (!point || !menu()?.matches(':hover')) onMove(point);
       if (point && !hasAppeared) appear();
     });
   loadPanelArt('selected-avatar');
@@ -67,10 +72,11 @@ export const MenuFrame = (props: MenuFrameProps) => {
         data-folded={isShownFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={props.label}
+        onPointerLeave={() => move?.(latestPoint)}
       >
         <Show when={!isShownFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
-          <MenuName name={props.name} onOpenName={props.onOpenName} />
+          {props.name && <MenuName name={props.name} onOpenName={props.onOpenName} />}
           <div class={styles['commands']}>{props.children}</div>
         </Show>
         <Show when={canFold()}>

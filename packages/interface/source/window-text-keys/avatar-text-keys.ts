@@ -3,6 +3,7 @@ export const AVATAR_TEXT_KEYS = [
   'avatar.widget.drop_hand_item',
   'avatar.widget.pass_hand_item',
   'infostand.ambassador.alert',
+  'infostand.blocked_user',
   'infostand.button.ban',
   'infostand.button.ban_day',
   'infostand.button.ban_hour',

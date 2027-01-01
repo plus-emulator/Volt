@@ -8,11 +8,12 @@ interface MenuGroupProps {
 
 interface SubmenuButtonProps extends MenuGroupProps {
   readonly isBack?: boolean;
+  readonly isDisabled?: boolean;
   readonly onPress: () => void;
 }
 
 export const SubmenuButton = (props: SubmenuButtonProps) => (
-  <PushButton onPress={props.onPress}>
+  <PushButton isDisabled={props.isDisabled} onPress={props.onPress}>
     {props.children}
     <i class={styles['arrow']} data-back={props.isBack ? '' : undefined} />
   </PushButton>

@@ -26,6 +26,11 @@
       inline-size: 6.4375rem;
     }
 
+    &[data-bare] {
+      padding-block: 0.4375rem;
+      opacity: 0.8;
+    }
+
     &[data-wired] {
       --art-avatar-menu: var(--art-holder-menu);
       --icon-avatar-menu-pointer: var(--icon-holder-menu-pointer);
@@ -204,7 +209,7 @@
     inset-inline-end: 0.4375rem;
     inline-size: 0.3125rem;
     block-size: 0.625rem;
-    background: currentcolor;
+    background: #d4d1cd;
     clip-path: polygon(
       0 0,
       20% 0,
@@ -230,6 +235,10 @@
 
     [data-own] & {
       inset-inline-end: 0.5625rem;
+    }
+
+    :disabled > & {
+      background: currentcolor;
     }
 
     &[data-back] {

@@ -2,6 +2,7 @@ export const COMPANION_TEXT_KEYS = [
   'avatar.widget.change_bot_name',
   'avatar.widget.dance',
   'avatar.widget.dress_up',
+  'avatar.widget.pick_up',
   'avatar.widget.random_walk',
   'avatar.widget.setup_chat',
   'bot.skill.chatter.configuration.automatic.chat',

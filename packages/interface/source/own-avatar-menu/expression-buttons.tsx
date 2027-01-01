@@ -1,14 +1,15 @@
-import type { Expression, Posture } from '@volt/world';
+import { type Avatar, type Expression, isRiding } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubMoveButton } from './club-move-button.tsx';
+import { hasChosenEffect, isFloating } from './read-effect.ts';
 
 interface ExpressionButtonsProps {
   readonly people: Pick<PeopleControls, 'announcements' | 'avatar' | 'player'>;
-  readonly posture: Posture;
+  readonly avatar: Avatar;
 }
 
 const CLUB_EXPRESSIONS: readonly { readonly name: Expression['name']; readonly titleKey?: WindowTextKey }[] = [
@@ -19,20 +20,27 @@ const CLUB_EXPRESSIONS: readonly { readonly name: Expression['name']; readonly t
 
 export const ExpressionButtons = (props: ExpressionButtonsProps) => {
   const { avatar } = props.people;
+  const isUpright = () => !isFloating(props.avatar) && !isRiding(props.avatar);
   const readText = useWindowTexts();
   const express = (name: Expression['name']): void => avatar.express({ name, signNumber: undefined });
   return (
     <>
-      <Show
-        when={props.posture === 'sit'}
-        fallback={<MenuCommand onPress={() => avatar.changePosture(true)}>{readText('widget.memenu.sit')}</MenuCommand>}
-      >
+      <Show when={isUpright() && props.avatar.posture === 'stand'}>
+        <MenuCommand onPress={() => avatar.changePosture(true)}>{readText('widget.memenu.sit')}</MenuCommand>
+      </Show>
+      <Show when={isUpright() && props.avatar.canStandUp}>
         <MenuCommand onPress={() => avatar.changePosture(false)}>{readText('widget.memenu.stand')}</MenuCommand>
       </Show>
-      <MenuCommand onPress={() => express('wave')}>{readText('widget.memenu.wave')}</MenuCommand>
+      <MenuCommand isDisabled={isFloating(props.avatar)} onPress={() => express('wave')}>
+        {readText('widget.memenu.wave')}
+      </MenuCommand>
       <For each={CLUB_EXPRESSIONS}>
         {({ name, titleKey }) => (
-          <ClubMoveButton people={props.people} onPress={() => express(name)}>
+          <ClubMoveButton
+            people={props.people}
+            isDisabled={isFloating(props.avatar) || hasChosenEffect(props.avatar)}
+            onPress={() => express(name)}
+          >
             {titleKey ? readText(titleKey) : '67'}
           </ClubMoveButton>
         )}

@@ -8,6 +8,7 @@ import { ClubMark } from './club-mark.tsx';
 
 interface ClubMoveButtonProps {
   readonly people: Pick<PeopleControls, 'announcements' | 'player'>;
+  readonly isDisabled: boolean;
   readonly onPress: () => void;
   readonly children: SolidElement;
 }
@@ -25,7 +26,7 @@ export const ClubMoveButton = (props: ClubMoveButtonProps) => {
         </PushButton>
       }
     >
-      <MenuCommand onPress={props.onPress}>
+      <MenuCommand isDisabled={props.isDisabled} onPress={props.onPress}>
         {props.children}
         <ClubMark />
       </MenuCommand>

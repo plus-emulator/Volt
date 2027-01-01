@@ -10,9 +10,11 @@ import { DanceButtons } from './dance-buttons.tsx';
 import { DismountButton } from './dismount-button.tsx';
 import { ExpressionButtons } from './expression-buttons.tsx';
 import { MainButtons, type MainButtonsProps, type OwnSubmenu } from './main-buttons.tsx';
+import { hasChosenEffect } from './read-effect.ts';
 import { SignButtons } from './sign-buttons.tsx';
 
-interface OwnAvatarMenuProps extends Omit<MainButtonsProps, 'danceNumber' | 'isRiding' | 'onOpenSubmenu'> {
+interface OwnAvatarMenuProps
+  extends Omit<MainButtonsProps, 'danceNumber' | 'hasEffect' | 'isRiding' | 'onOpenSubmenu'> {
   readonly target: Avatar;
   readonly care: PetCare;
   readonly followAvatar: RoomView['followAvatar'];
@@ -21,7 +23,9 @@ interface OwnAvatarMenuProps extends Omit<MainButtonsProps, 'danceNumber' | 'isR
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
   const { avatar, contributions, player, profile } = props.people;
   const readText = useWindowTexts();
-  const isDancingAsMember = untrack(() => props.target.danceNumber > 0 && player.isClubMember);
+  const isDancingAsMember = untrack(
+    () => props.target.danceNumber > 0 && player.isClubMember && !hasChosenEffect(props.target),
+  );
   const [submenu, setSubmenu] = createSignal<OwnSubmenu | undefined>(isDancingAsMember ? 'dances' : undefined);
   return (
     <AvatarMenu
@@ -36,6 +40,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
             <MainButtons
               {...props}
               danceNumber={props.target.danceNumber}
+              hasEffect={hasChosenEffect(props.target)}
               isRiding={isRiding(props.target)}
               onOpenSubmenu={setSubmenu}
             />
@@ -45,7 +50,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
         }
       >
         <Match when={submenu() === 'expressions'}>
-          <ExpressionButtons people={props.people} posture={props.target.posture} />
+          <ExpressionButtons people={props.people} avatar={props.target} />
         </Match>
         <Match when={submenu() === 'dances'}>
           <DanceButtons danceNumber={props.target.danceNumber} onDance={avatar.dance} />

@@ -1,7 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { type Element as SolidElement } from 'solid-js';
 import { AvatarName } from '../avatar-name/avatar-name.tsx';
-import { describeAvatarName } from '../avatar-name/describe-avatar-name.ts';
 import { isPhone } from '../is-phone.ts';
 import type { RoomView } from '../room-view.ts';
 import { MenuFrame } from './menu-frame.tsx';
@@ -23,7 +22,7 @@ const findLook = ({ isOwn, isPet }: AvatarMenuProps): 'other' | 'own' | 'pet' =>
 
 export const AvatarMenu = (props: AvatarMenuProps) => (
   <MenuFrame
-    label={`Commands for ${describeAvatarName(props.avatar)}`}
+    label={props.avatar.isBlocked ? 'Commands for a blocked player' : `Commands for ${props.avatar.name}`}
     name={<AvatarName avatar={props.avatar} />}
     follow={(onMove) => props.followAvatar(props.avatar, onMove)}
     look={findLook(props)}

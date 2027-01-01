@@ -25,6 +25,8 @@ const choosePosture = (actions: ReadonlyMap<string, string>): Posture => {
   return actions.has('lay') ? 'lay' : 'stand';
 };
 
+const STANDS_UP_ON_COMMAND = '1';
+
 const choosePetPosture = (actions: ReadonlyMap<string, string>): string =>
   [...actions.keys()].findLast((name) => !POSTURELESS_ACTIONS.has(name)) ?? 'std';
 
@@ -57,6 +59,7 @@ export const readAvatarStatus = (
     posture: choosePosture(actions),
     petPosture: choosePetPosture(actions),
     postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
+    canStandUp: actions.get('sit')?.split(' ')[1] === STANDS_UP_ON_COMMAND,
     headRotation: avatar.headRotation,
     bodyRotation: avatar.bodyRotation,
     rightsLevel: Number(actions.get('flatctrl') ?? 0),
