@@ -2,7 +2,7 @@
 
 Accepted on 30 December 2026.
 
-The budget for the styles of the first room goes from 7.7 KB to 8.9 KB. The budget of 4 requests stays.
+The budget for the styles of the first room goes from 7.7 KB to 8.9 KB. The budget of requests does not change.
 
 ## Why
 

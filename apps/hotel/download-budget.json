@@ -1,8 +1,8 @@
 {
   "firstRoomModules": ["index.html"],
   "budgets": {
-    "js": { "brotliKilobytes": 147, "requests": 8 },
-    "css": { "brotliKilobytes": 8.9, "requests": 4 }
+    "js": { "brotliKilobytes": 147, "requests": 6 },
+    "css": { "brotliKilobytes": 8.9, "requests": 2 }
   },
   "hotelFiles": { "requests": 3, "textKeys": 66 }
 }
