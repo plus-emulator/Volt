@@ -45,6 +45,7 @@ const loadSection = async (path: string, section: string): Promise<JsonObject> =
   return content;
 };
 
+const hotelTextsPath = join(gamedataFolder, 'ExternalTexts.json');
 const [
   furnitureCatalogue,
   figureCatalogue,
@@ -62,8 +63,9 @@ const [
   loadSection(petsPath, 'pets'),
   loadSection(join(gamedataFolder, 'EffectMap.json'), 'effects'),
   loadSection(join(gamedataFolder, 'ProductData.json'), 'productdata'),
-  loadJson(join(gamedataFolder, 'ExternalTexts.json')),
+  loadJson(hotelTextsPath),
 ]);
+if (packFirstRoomTexts(hotelTexts) === '') throw new Error(`${hotelTextsPath} has none of the texts of the first room`);
 
 const officialTexts = officialTextsPath ? await loadOfficialTexts(officialTextsPath) : {};
 const listedTexts = { ...officialTexts, ...hotelTexts };
