@@ -8,4 +8,4 @@ The list puts its rows into the page itself with `placeRows`. Solid moves rows t
 
 The rows are a real list. Each row gives its place and the length of the whole list, because a screen reader sees only the built rows.
 
-A virtual grid uses the same `BuiltRows` for its cells. Each cell names its own row and column in the grid, so a cell that is built away from the others stays at its place.
+A virtual grid uses the same `BuiltRows` for its cells. Each cell names its own row and column in the grid, so a cell that is built away from the others stays at its place. Safari then lays out every row above the lowest built cell, so a virtual grid is for lists below about 5,000 rows. A longer list uses `VirtualList`.
