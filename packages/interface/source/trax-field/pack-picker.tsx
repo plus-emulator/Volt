@@ -2,6 +2,7 @@ import { Portal } from '@solidjs/web';
 import { For } from 'solid-js';
 import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import look from '../wired-panel/box-look.module.css';
 import palettes from '../wired-panel/box-palettes.module.css';
@@ -12,6 +13,7 @@ import { PackPicture } from './pack-picture.tsx';
 import styles from './trax-field.module.css';
 import { TRAX_PACKS } from './trax-packs.ts';
 
+const PICKER_RULES: WindowRules = { size: [360, 'auto'], place: 'center', isKeptInside: true };
 const PACKS_PER_ROW = 3;
 const LIKELY_ROW_HEIGHT = 93;
 const PACK_ROWS = Array.from({ length: Math.ceil(TRAX_PACKS.length / PACKS_PER_ROW) }, (_row, position) =>
@@ -32,7 +34,7 @@ export const PackPicker = (props: PackPickerProps) => {
       <Panel
         title={text('wiredfurni.params.trax_sound.picker_title')}
         frame={findBoxFrame(props.wiredStyle)}
-        rules={{ size: [360, 'auto'], place: 'center', isKeptInside: true }}
+        rules={PICKER_RULES}
         onClose={props.onClose}
       >
         <div class={[look['box'], palettes['palettes'], styles['picker']]} data-wired-style={props.wiredStyle}>

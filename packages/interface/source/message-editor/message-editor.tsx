@@ -4,6 +4,7 @@ import { createSignal } from 'solid-js';
 import look from '../wired-panel/box-look.module.css';
 import palettes from '../wired-panel/box-palettes.module.css';
 import { Panel } from '../panel/panel.tsx';
+import type { WindowRules } from '../panel/window-rules.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { findBoxFrame, type WiredStyle } from '../wired-styles.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
@@ -11,6 +12,8 @@ import { insertWords, toggleTag } from './change-words.ts';
 import styles from './message-editor.module.css';
 import { MessagePreview, type PreviewLook } from './message-preview.tsx';
 import { MessageToolbar } from './message-toolbar.tsx';
+
+const EDITOR_RULES: WindowRules = { size: [700, 'auto'], place: 'center', isKeptInside: true };
 
 interface MessageEditorProps {
   readonly words: string;
@@ -41,7 +44,7 @@ export const MessageEditor = (props: MessageEditorProps) => {
       <Panel
         title={text('wiredfurni.params.message_editor.title')}
         frame={findBoxFrame(props.wiredStyle)}
-        rules={{ size: [700, 'auto'], place: 'center', isKeptInside: true }}
+        rules={EDITOR_RULES}
         onClose={props.onClose}
       >
         <div
