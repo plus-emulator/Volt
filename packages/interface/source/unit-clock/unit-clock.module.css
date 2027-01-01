@@ -1,0 +1,34 @@
+@layer components {
+  .clock {
+    display: flex;
+    justify-content: center;
+    gap: 0.5625rem;
+    margin-block: 0.125rem;
+  }
+
+  .cell {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1.4375rem 0.875rem;
+    inline-size: 1.6875rem;
+    background: var(--icon-clock-cell) top / 100% 1.4375rem no-repeat;
+
+    & > b {
+      color: var(--color-text-on-dark);
+      line-height: 1.4375rem;
+    }
+
+    & > small {
+      font-size: inherit;
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      inset-block-start: 0.3125rem;
+      inset-inline-start: 100%;
+      inline-size: 0.5625rem;
+      font-weight: bold;
+      content: ":";
+    }
+  }
+}
