@@ -20,7 +20,7 @@ import { createRoomStage } from './room-stage.ts';
 
 const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
   keepLoaded(async () => {
-    const { loadFurnitureDescriber } = await import('./furniture-describer.ts');
+    const { loadFurnitureDescriber } = await import('./furniture-facts.ts');
     const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
     const posterTitlesUrl = `${assetUrl}/packed/poster-titles.txt`;
     return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl });
@@ -72,7 +72,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const contributions = createContributions();
   const art = new RoomArt(artSources);
   const loadDresser = keepLoaded(async () => {
-    const { loadFigureDresser } = await import('./load-figure-dresser.ts');
+    const { loadFigureDresser } = await import('./furniture-facts.ts');
     return loadFigureDresser(artSources);
   });
   const parts = { session, settings, art, artSources, figure, loadDescriber, loadDresser, contributions };

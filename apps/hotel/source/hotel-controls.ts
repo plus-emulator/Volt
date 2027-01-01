@@ -87,14 +87,14 @@ const createHotelFileControls = (
   loadWindowTexts: texts.loadWindowTexts,
   painters: {
     loadPortrait: art.loadPortrait,
-    loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
-    loadBotImage: async (figure, view) => (await import('./bot-image.ts')).loadBotImage(art, figure, view),
-    loadTintedIcon: async (furniture) => (await import('./tinted-icon.ts')).loadTintedIcon(art, furniture),
+    loadCompanionHead: async (companion) => (await import('./painting.ts')).loadCompanionHead(art, companion),
+    loadBotImage: async (figure, view) => (await import('./painting.ts')).loadBotImage(art, figure, view),
+    loadTintedIcon: async (furniture) => (await import('./painting.ts')).loadTintedIcon(art, furniture),
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),
     loadTreatedHorse: async (productTypeId) =>
-      (await import('./treated-horse.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
+      (await import('./painting.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     ...createHabbiconPainters(artSources),
   },

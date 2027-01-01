@@ -42,7 +42,7 @@ export const createShopControls = (
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
   const { names } = artSources;
   const createTitleLoader = (idsFile: string) => async () => {
-    const { loadOfferTitles } = await import('./offer-titles.ts');
+    const { loadOfferTitles } = await import('./furniture-facts.ts');
     return loadOfferTitles({ names, loadDescriber, idsUrl: `${settings.assetUrl}/packed/${idsFile}` });
   };
   const locateImage = (path: string): string => `${settings.imageUrl}/${path.replace(/^\//, '')}`;

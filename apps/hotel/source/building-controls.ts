@@ -35,7 +35,7 @@ const createPainterLoader =
   (art: RoomArt): FurniturePainterLoader =>
   async ({ kind, state, typeId, ...details }) => {
     const look = await art.loadFurnitureLook(kind, { typeId, state });
-    const { createFurniturePainter } = await import('./furniture-painter.ts');
+    const { createFurniturePainter } = await import('./painting.ts');
     return look && createFurniturePainter(look, details);
   };
 
@@ -69,7 +69,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     loadClassName: async ({ kind, typeId }) => (await artSources.names)[kind].get(typeId)?.className ?? '',
     ...createColumnLoaders(artSources),
     loadSearch: async () => {
-      const { createFurnitureSearch } = await import('./furniture-search.ts');
+      const { createFurnitureSearch } = await import('./furniture-facts.ts');
       return createFurnitureSearch(await artSources.names, await loadDescriber());
     },
     loadFurniturePainter: createPainterLoader(sources.art),

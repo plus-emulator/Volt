@@ -7,6 +7,6 @@ export const createLinks = (sources: LinkSources): LinkControls => ({
     return (link) => findLinkTarget(link, sources) !== undefined;
   },
   follow: (link) => {
-    if (link !== '') void import('./follow-link.ts').then(({ followLink }) => followLink(link, sources));
+    if (link !== '') void import('./find-link-target.ts').then(({ followLink }) => followLink(link, sources));
   },
 });

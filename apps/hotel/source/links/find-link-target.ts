@@ -24,3 +24,18 @@ export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget |
   const contributedLink = sources.contributions.links.entries.find(({ id }) => `${place}/`.startsWith(`${id}/`));
   return contributedLink && (() => contributedLink.onOpen(place));
 };
+
+export const followLink = (link: string, sources: LinkSources): void => {
+  const open = findLinkTarget(link, sources);
+  if (open) open();
+  else {
+    sources.announcements.add({
+      kind: 'message',
+      topic: '',
+      title: 'This link leads nowhere yet',
+      text: `This client cannot open “${link}”.`,
+      linkUrl: '',
+      linkTitle: '',
+    });
+  }
+};

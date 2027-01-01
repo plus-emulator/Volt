@@ -155,7 +155,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     redeemVoucher: (code) => session.panelCommands.catalogue.redeemVoucher(code),
     loadOfferDescriber: keepLoaded(() => loadDescriberOfOffers(sources)),
     loadShapeFinder: keepLoaded(async () => {
-      const { loadShapeFinder } = await import('./shape-finder.ts');
+      const { loadShapeFinder } = await import('./furniture-facts.ts');
       return loadShapeFinder(`${artSources.assetUrl}/packed/furniture-colors.txt`, await artSources.names);
     }),
     loadOfferTitles: sources.loadOfferTitles,

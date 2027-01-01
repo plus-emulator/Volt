@@ -40,5 +40,5 @@ export const createCompanionControls = ({
     const { readPetNames } = await import('./pet-names.ts');
     return readPetNames(text);
   }),
-  loadPetGroomer: keepLoaded(async () => (await import('./load-pet-groomer.ts')).loadPetGroomer(art, artSources)),
+  loadPetGroomer: keepLoaded(async () => (await import('./furniture-facts.ts')).loadPetGroomer(art, artSources)),
 });

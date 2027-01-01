@@ -17,7 +17,7 @@ export const createWiredChestControls = (
   building: stage.building,
   links: stage.links,
   loadFurnitureList: async () => {
-    const { listFurniture } = await import('./list-furniture.ts');
+    const { listFurniture } = await import('./furniture-facts.ts');
     return listFurniture(await artSources.names, await stage.building.loadDescriber());
   },
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,

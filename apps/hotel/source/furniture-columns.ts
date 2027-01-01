@@ -14,7 +14,7 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
   const loadShopOffers = keepLoaded(() => loadColumn('shop-offer-ids.txt'));
   return {
     loadClassifier: keepLoaded(async () => {
-      const { loadFurnitureClassifier } = await import('./load-furniture-classifier.ts');
+      const { loadFurnitureClassifier } = await import('./furniture-facts.ts');
       return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names);
     }),
     loadTraits: keepLoaded(async (): Promise<FurnitureTraitFinder> => {
