@@ -15,6 +15,9 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
+export const packNewcomerTexts = (texts: JsonObject): string =>
+  packTexts(texts, /^(?:nux|avatar\.widget\.nux)\.|^(?:generic\.proceed|tooltip\.habboclub)$/);
+
 const readListedText = (texts: JsonObject, key: string): unknown => {
   const text = texts[key];
   if (typeof text === 'string' || key !== 'inventory.marketplace.trading_lock.info') return text;
