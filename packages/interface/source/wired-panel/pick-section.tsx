@@ -12,13 +12,13 @@ interface PickSectionProps {
   readonly isPastingInto: boolean;
 }
 
-export const FIRST_PICKS = 100;
+const FIRST_PICKS = 100;
 export const SECOND_PICKS = 101;
 
-const PICK_LISTS: readonly { readonly list: PickList; readonly source: number }[] = [
-  { list: 'picks', source: FIRST_PICKS },
-  { list: 'secondPicks', source: SECOND_PICKS },
-];
+export const PICK_LISTS = [
+  { list: 'picks', source: FIRST_PICKS, icon: 'picks-1' },
+  { list: 'secondPicks', source: SECOND_PICKS, icon: 'picks-2' },
+] as const;
 
 const NO_PICKS: readonly number[] = [];
 

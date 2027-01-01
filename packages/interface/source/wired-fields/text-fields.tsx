@@ -21,7 +21,7 @@ interface TextLimits {
   readonly clean?: ((written: string) => string) | undefined;
 }
 
-const LINE = /\r?\n/g;
+const LINE = /\r?\n/;
 const SPACES = / /g;
 
 export const textBox =
@@ -106,8 +106,8 @@ export const names = (title: FieldText, longest: number): WiredField =>
         <LongTextField
           label={props.form.text(title)}
           longestText={longest}
-          text={props.form.settings().text.replaceAll('\t', '\n')}
-          onInput={(written) => props.form.change({ text: written.replaceAll(LINE, '\t') })}
+          text={props.form.readParts().join('\n')}
+          onInput={(written) => props.form.writeParts(written.split(LINE))}
         />
       </div>
     ),

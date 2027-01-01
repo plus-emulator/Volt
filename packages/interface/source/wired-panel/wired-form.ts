@@ -33,6 +33,8 @@ const PART_SEPARATOR = '\t';
 const WORD_BITS = 32;
 const WORD_RANGE = 2 ** WORD_BITS;
 
+export const splitParts = (text: string): readonly string[] => text.split(PART_SEPARATOR);
+
 const replaceAt = <Value>(values: readonly Value[], position: number, value: Value): readonly Value[] =>
   values.map((previous, place) => (place === position ? value : previous));
 
@@ -107,13 +109,21 @@ export class WiredForm {
     this.writeNumber(lowPosition, Number(BigInt.asIntN(WORD_BITS, BigInt(value))));
   }
 
+  readParts(): readonly string[] {
+    return splitParts(this.settings().text);
+  }
+
+  writeParts(parts: readonly string[]): void {
+    this.change({ text: parts.join(PART_SEPARATOR) });
+  }
+
   readPart(position: number): string {
-    return this.settings().text.split(PART_SEPARATOR)[position] ?? '';
+    return this.readParts()[position] ?? '';
   }
 
   writePart(position: number, part: string, partCount = position + 1): void {
     this.#update(({ text }) => {
-      const parts = text.split(PART_SEPARATOR);
+      const parts = [...splitParts(text)];
       while (parts.length < partCount) parts.push('');
       return { text: replaceAt(parts, position, part).join(PART_SEPARATOR) };
     });

@@ -6,7 +6,7 @@ import { type FieldOption, RadioRows } from '../wired-fields/option-rows.tsx';
 import { titled } from '../wired-fields/plain-fields.tsx';
 import { Section } from '../wired-fields/section.tsx';
 import { SourceStepper } from '../wired-fields/source-stepper.tsx';
-import { FIRST_PICKS, SECOND_PICKS } from './pick-section.tsx';
+import { PICK_LISTS, SECOND_PICKS } from './pick-section.tsx';
 import { locateSource, type SourceRow } from './source-rows.ts';
 import type { WiredForm } from './wired-form.ts';
 import styles from './wired-panel.module.css';
@@ -47,11 +47,6 @@ const QUANTIFIED: ReadonlyMap<number, Quantified> = new Map([
   ],
 ]);
 
-const PICK_BUTTONS = [
-  { list: 'picks', source: FIRST_PICKS, icon: 'picks-1' },
-  { list: 'secondPicks', source: SECOND_PICKS, icon: 'picks-2' },
-] as const;
-
 const PickButtons = (props: { readonly form: WiredForm; readonly row: SourceRow }) => {
   const hasSecondPicks = props.form.box.furnitureChoices.some((choices) => choices.includes(SECOND_PICKS));
   const source = (): number | undefined => {
@@ -60,7 +55,7 @@ const PickButtons = (props: { readonly form: WiredForm; readonly row: SourceRow 
   };
   return (
     <Show when={hasSecondPicks}>
-      <For each={PICK_BUTTONS.filter((button) => button.source === source())}>
+      <For each={PICK_LISTS.filter((picks) => picks.source === source())}>
         {({ icon, list }) => (
           <button
             class={styles['pick']}

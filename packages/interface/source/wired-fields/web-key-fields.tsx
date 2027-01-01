@@ -10,7 +10,6 @@ import { note } from './note.tsx';
 import { OptionRow } from './option-rows.tsx';
 import { enabledWhen, row, section } from './section.tsx';
 
-const PART_SEPARATOR = '\t';
 const READ_KEY = 0;
 const WRITE_KEY = 1;
 const MANY_DELETIONS = {
@@ -20,8 +19,8 @@ const MANY_DELETIONS = {
 
 const storeKey = (form: WiredForm, part: number, key: string): void => {
   const keys = [READ_KEY, WRITE_KEY].map((position) => (position === part ? key : form.readPart(position)));
-  const numbers = keys[WRITE_KEY] === '' ? [0] : form.settings().numbers;
-  form.change({ text: keys.join(PART_SEPARATOR), numbers });
+  form.writeParts(keys);
+  if (keys[WRITE_KEY] === '') form.change({ numbers: [0] });
 };
 
 const hasWriteKey = (form: WiredForm): boolean => form.readPart(WRITE_KEY) !== '';

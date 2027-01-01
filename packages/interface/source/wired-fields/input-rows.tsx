@@ -7,14 +7,9 @@ import styles from './input-rows.module.css';
 import { refusedWhen, section } from './section.tsx';
 
 const MOST_INPUTS = 10;
-const PART_SEPARATOR = '\t';
 const LAST_TO_FIRST_KEYS = ['enter', 'space', 'down', 'up', 'right', 'left'].map((key) => `keyboard.key_${key}`);
 
-const readNames = (form: WiredForm): readonly string[] =>
-  form.settings().text.split(PART_SEPARATOR).slice(0, MOST_INPUTS);
-
-const writeNames = (form: WiredForm, names: readonly string[]): void =>
-  form.change({ text: names.join(PART_SEPARATOR) });
+const readNames = (form: WiredForm): readonly string[] => form.readParts().slice(0, MOST_INPUTS);
 
 const readWindowKind = (name: string): string => name.split('.', 1).join('');
 
@@ -37,12 +32,12 @@ const InputRows: WiredField = (props) => {
               emptyText={props.form.text('wired.ui.input.select')}
               items={inputs()}
               chosenName={name()}
-              onChoose={(chosen) => writeNames(props.form, names().with(position, chosen))}
+              onChoose={(chosen) => props.form.writeParts(names().with(position, chosen))}
             />
             <PushButton
               label={props.form.text('wired.ui.input.remove')}
               isDisabled={names().length === 1}
-              onPress={() => writeNames(props.form, names().toSpliced(position, 1))}
+              onPress={() => props.form.writeParts(names().toSpliced(position, 1))}
             >
               <ArtIcon name="remove-input" title="×" />
             </PushButton>
@@ -50,7 +45,7 @@ const InputRows: WiredField = (props) => {
         )}
       </For>
       <Show when={names().length < MOST_INPUTS}>
-        <PushButton onPress={() => writeNames(props.form, [...names(), ''])}>
+        <PushButton onPress={() => props.form.writeParts([...names(), ''])}>
           {props.form.text('wired.ui.input.add')}
         </PushButton>
       </Show>

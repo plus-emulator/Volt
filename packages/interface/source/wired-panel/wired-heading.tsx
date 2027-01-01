@@ -4,7 +4,7 @@ import type { BoxLink, WiredDescription } from '../wired-boxes/wired-description
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import { HolderChoice } from '../wired-fields/holder-choice.tsx';
 import { HolidayBanner } from './holiday-banner.tsx';
-import type { WiredForm } from './wired-form.ts';
+import { splitParts, type WiredForm } from './wired-form.ts';
 import styles from './wired-panel.module.css';
 
 interface WiredHeadingProps {
@@ -30,7 +30,7 @@ const findLink = (form: WiredForm, link: BoxLink): (() => void) | undefined => {
   const { box, controls } = form;
   if (link === 'snapshot') return () => controls.applySnapshot(box.furnitureId);
   if (link === 'log') return () => controls.openMenu('logs');
-  const canOpenMenu = controls.wired.canRead && box.settings.text.split('\t')[0] !== '';
+  const canOpenMenu = controls.wired.canRead && splitParts(box.settings.text)[0] !== '';
   return canOpenMenu ? () => controls.openMenu(`open/variable_overview/${form.readPart(0)}`) : undefined;
 };
 
