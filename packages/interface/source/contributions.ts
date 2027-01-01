@@ -1,7 +1,7 @@
 import type { Avatar, Friend, PastSpeech, RoomListing } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
-import { type Contribution, ContributionList } from './contribution-list.ts';
+import { type Contribution, ContributionList, keepAddedOrder } from './contribution-list.ts';
 import type { Frame } from './panel/frames.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
 import type { Wording } from './window-texts.tsx';
@@ -105,7 +105,7 @@ export const createContributions = (): Contributions => ({
   chatCommands: new ContributionList(),
   links: new ContributionList(),
   panels: new ContributionList(),
-  questions: new ContributionList(),
+  questions: new ContributionList(keepAddedOrder),
   settings: new ContributionList(),
   roomTools: new ContributionList(),
   toolbarButtons: new ContributionList(),
