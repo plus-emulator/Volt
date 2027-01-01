@@ -8,7 +8,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { TaskPicture } from '../progress-panel/task-picture.tsx';
 import styles from './notice-picture.module.css';
 
-type NoticeArt =
+export type NoticeArt =
   | 'notice-recycled'
   | 'notice-earnings'
   | 'notice-diamonds'
@@ -17,10 +17,12 @@ type NoticeArt =
   | 'notice-chest-succeeded'
   | 'notice-chest-rejected'
   | 'notice-chest-trade'
+  | 'notice-chest-earnings'
   | 'notice-track-free'
   | 'notice-track-premium';
 
 export type NoticePictureContent =
+  | { readonly isBlank: true }
   | { readonly art: NoticeArt }
   | { readonly petFigure: string }
   | { readonly bubbleStyle: number }

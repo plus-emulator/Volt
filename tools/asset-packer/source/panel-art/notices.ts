@@ -15,6 +15,7 @@ export const NOTICES_ART: PanelArt = {
     { name: 'notice-chest-succeeded', sheet: 'chests_icon_successful' },
     { name: 'notice-chest-rejected', sheet: 'chests_icon_rejected' },
     { name: 'notice-chest-trade', sheet: 'chests_icon_trading_error' },
+    { name: 'notice-chest-earnings', sheet: 'chests_icon_chest_capacity_exceeds' },
     { name: 'notice-track-free', bundle: WINDOW_BUNDLE, sheet: 'reward_track_free_track' },
     { name: 'notice-track-premium', bundle: WINDOW_BUNDLE, sheet: 'reward_track_premium_track' },
     {

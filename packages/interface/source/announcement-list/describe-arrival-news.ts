@@ -41,6 +41,7 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
   },
   song: ({ creator, title }) => ({
     message: { key: 'soundmachine.notification.playing', values: { songname: title, songauthor: creator } },
+    picture: { isBlank: true },
   }),
   dragonClaim: ({ answer }) => ({
     message: {

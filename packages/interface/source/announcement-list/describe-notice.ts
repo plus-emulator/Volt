@@ -8,7 +8,7 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
-import type { NoticePictureContent } from './notice-picture.tsx';
+import type { NoticeArt, NoticePictureContent } from './notice-picture.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 
@@ -40,6 +40,8 @@ type NoticeDescribers = {
 const INVITATIONS_LINK = 'event:groups/invites';
 const OWN_PETS_LINK = 'inventory/open/pets';
 
+const TOPIC_ART: ReadonlyMap<string, NoticeArt> = new Map([['wired_chests.earnings', 'notice-chest-earnings']]);
+
 const WIRED_EDIT_KEYS: Readonly<Record<WiredEdit, WindowTextKey>> = {
   copied: 'notification.wired.copied',
   saved: 'notification.wired.saved',
@@ -50,9 +52,10 @@ const WIRED_EDIT_KEYS: Readonly<Record<WiredEdit, WindowTextKey>> = {
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   message: async (content, { controls }) => {
     const { imageUrl, link, text } = await describeMessage(content, controls);
+    const art = TOPIC_ART.get(content.topic);
     return {
       message: text,
-      ...(imageUrl && { imageUrl }),
+      ...(art ? { picture: { art } } : imageUrl && { imageUrl }),
       ...(link && { onPress: () => controls.links.follow(link.url) }),
     };
   },
