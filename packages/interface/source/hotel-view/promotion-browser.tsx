@@ -4,6 +4,7 @@ import { createTimedHold } from '../create-timed-hold.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { isPageStill } from '../is-page-still.ts';
 import { loadPanelArt } from '../panel-art.ts';
+import { readPlainText } from '../read-plain-text.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PromotionArticle } from './promotion-article.tsx';
 import styles from './promotion-browser.module.css';
@@ -45,8 +46,8 @@ export const PromotionBrowser = (props: PromotionBrowserProps) => {
               <button
                 class={styles['choice']}
                 type="button"
-                title={title}
-                aria-label={title}
+                title={readPlainText(title)}
+                aria-label={readPlainText(title)}
                 aria-pressed={id === shown()?.id ? 'true' : 'false'}
                 onClick={() => choose(id)}
               />
