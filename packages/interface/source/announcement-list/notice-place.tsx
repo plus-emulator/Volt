@@ -17,7 +17,7 @@ interface TimedPlaceProps extends NoticePlaceProps {
 }
 
 export const NoticePlace = (props: TimedPlaceProps) => {
-  const [layer, setLayer] = createSignal(claimHighestLayer());
+  const [layer, setLayer] = createSignal(IS_TOUCH ? 0 : claimHighestLayer());
   const [dismissal, setDismissal] = createSignal<Departure>();
   const [isTimeUp, setIsTimeUp] = createSignal(false);
   const [isHovered, setIsHovered] = createSignal(false);
@@ -31,7 +31,7 @@ export const NoticePlace = (props: TimedPlaceProps) => {
     return () => clearTimeout(timer);
   });
   return (
-    <output class={styles['place']} data-departure={departure()} style={{ 'z-index': IS_TOUCH ? undefined : layer() }}>
+    <output class={styles['place']} data-departure={departure()} style={{ 'z-index': layer() }}>
       <span
         class={styles['slot']}
         onPointerDown={() => setLayer(raiseLayer)}

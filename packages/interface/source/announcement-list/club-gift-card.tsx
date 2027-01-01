@@ -1,5 +1,7 @@
+import { createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { LinkControls } from '../link-controls.ts';
+import { claimHighestLayer } from '../panel/layers.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-gift-card.module.css';
@@ -15,8 +17,14 @@ const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 export const ClubGiftCard = (props: ClubGiftCardProps) => {
   loadPanelArt('gift-card');
   const readText = useWindowTexts();
+  const [layer, setLayer] = createSignal<number>();
   return (
-    <section class={styles['card']} aria-label={readText('notifications.title.club_gift')}>
+    <section
+      class={styles['card']}
+      style={{ 'z-index': layer() }}
+      aria-label={readText('notifications.title.club_gift')}
+      onPointerDown={() => setLayer(claimHighestLayer())}
+    >
       <ArtIcon name="gift-card-club" title="" />
       <p class={styles['text']}>{readText('notifications.text.club_gift')}</p>
       <div class={styles['commands']}>
