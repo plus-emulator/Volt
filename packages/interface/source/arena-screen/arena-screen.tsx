@@ -15,35 +15,60 @@ interface ArenaScreenProps {
   readonly controls: SnowstormControls;
 }
 
-export const ArenaScreen = (props: ArenaScreenProps) => {
-  const { commands, openArena, snowstorm } = props.controls;
-  loadPanelArt('snowstorm', 'snowstorm-arena');
+interface ArenaStageProps extends ArenaScreenProps {
+  readonly isPlaying: boolean;
+}
+
+const ArenaStage = (props: ArenaStageProps) => {
+  const { openArena, snowstorm } = props.controls;
   const [stage, setStage] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [arena, setArena] = createSignal<Arena>();
-  const opened = followSource(snowstorm, (source) => source.arena);
-  const result = followSource(snowstorm, (source) => source.result);
-  const rematchLobby = followSource(snowstorm, ({ arena: running, lobby }) => (running ? undefined : lobby));
-  const playedArena = () => (opened()?.isLoading === false ? arena() : undefined);
+  const open = async (container: Element): Promise<Arena | undefined> => {
+    try {
+      const opened = await openArena(container);
+      setArena(opened);
+      return opened;
+    } catch (error) {
+      reportError(error);
+      snowstorm.learn({ refusal: 'failed' });
+      return undefined;
+    }
+  };
 
   onSettled(() => {
     const element = stage();
-    const opening = element && openArena(element);
-    void opening?.then(setArena);
+    const opening = element && open(element);
     return () => {
-      void opening?.then(({ close }) => close());
+      void opening?.then((opened) => opened?.close());
     };
   });
 
   return (
-    <section class={styles['screen']} aria-label="SnowStorm">
+    <>
       <div ref={setStage} class={styles['stage']} />
+      <Show when={props.isPlaying && arena()}>{(played) => <MatchBoard arena={played()} {...props} />}</Show>
+    </>
+  );
+};
+
+export const ArenaScreen = (props: ArenaScreenProps) => {
+  const { commands, snowstorm } = props.controls;
+  loadPanelArt('snowstorm', 'snowstorm-arena');
+  const opened = followSource(snowstorm, (source) => source.arena);
+  const result = followSource(snowstorm, (source) => source.result);
+  const rematchLobby = followSource(snowstorm, ({ arena: running, lobby }) => (running ? undefined : lobby));
+  const isPlaying = () => opened()?.isLoading === false;
+  return (
+    <section class={styles['screen']} aria-label="SnowStorm">
+      <Show when={opened()?.plan} keyed>
+        <ArenaStage controls={props.controls} isPlaying={isPlaying()} />
+      </Show>
       <Show when={opened()?.isLoading && opened()}>
         {(loading) => <ArenaLoading arena={loading()} controls={props.controls} />}
       </Show>
-      <Show when={opened()?.isLoading === false}>
+      <Show when={isPlaying()}>
         <LeaveButton onLeave={commands.leave} />
       </Show>
-      <Show when={playedArena()}>{(played) => <MatchBoard arena={played()} controls={props.controls} />}</Show>
       <Show when={result()}>{(shown) => <MatchResultCard result={shown()} controls={props.controls} />}</Show>
       <Show when={rematchLobby()}>{(lobby) => <RematchLobby lobby={lobby()} controls={props.controls} />}</Show>
       <Show when={opened()?.isLoading !== true}>
