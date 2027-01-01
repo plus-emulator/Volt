@@ -1,7 +1,7 @@
 import { canUseChooser, DONATE_TO_SELF, type Expression, isRoomOwner } from '@volt/world';
 import { askToCollect } from './ask-to-collect.ts';
 import { askToReload } from './ask-to-reload.ts';
-import type { ControlSources } from './hotel-controls.ts';
+import type { ControlSources } from './controls/hotel-controls.ts';
 import { shakeRoom, swingRoom } from './play-room-prank.ts';
 import { saveScreenshot } from './save-screenshot.ts';
 import { showClientCard, showPluginCard } from './show-client-card.ts';

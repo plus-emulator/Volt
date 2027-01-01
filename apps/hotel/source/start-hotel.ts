@@ -1,23 +1,23 @@
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
-import { addStylesheet } from './add-stylesheet.ts';
-import { startArrowWalking } from './arrow-walking.ts';
+import { addStylesheet } from './hotel-files/add-stylesheet.ts';
+import { startArrowWalking } from './interaction/arrow-walking.ts';
 import type { Connection } from './connection.ts';
-import { createFigureControls } from './figure-controls.ts';
+import { createFigureControls } from './controls/figure-controls.ts';
 import { createHotelArt } from './hotel-art.ts';
-import { createHotelControls } from './hotel-controls.ts';
-import { createHotelTexts } from './hotel-texts.ts';
+import { createHotelControls } from './controls/hotel-controls.ts';
+import { createHotelTexts } from './hotel-files/hotel-texts.ts';
 import { createHotelWorld } from './hotel-world.ts';
-import { isId } from './is-id.ts';
+import { isId } from './links/is-id.ts';
 import { loadFirstRoomTexts } from './load-first-room-texts.ts';
 import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { startRoomRules } from './room-rules.ts';
-import { createRoomStage } from './room-stage.ts';
+import { createRoomStage } from './controls/room-stage.ts';
 import { SongPreviewer } from './song-previewer.ts';
-import { startTheme } from './theme-controls.ts';
+import { startTheme } from './controls/theme-controls.ts';
 
 const readLinkedRoomId = (): number => {
   const askedRoom = new URLSearchParams(location.search).get('room') ?? '';

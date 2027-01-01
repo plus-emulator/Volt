@@ -1,4 +1,4 @@
-import type { RoomCanvas } from '../room-canvas.ts';
+import type { RoomCanvas } from '../room-view/room-canvas.ts';
 
 const NARROWEST_WIDE_SCREEN = 768;
 const WIDE_EDGE = { across: 128, above: 140, below: 120 };

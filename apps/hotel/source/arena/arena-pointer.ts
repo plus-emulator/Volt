@@ -1,5 +1,5 @@
 import type { LobStyle } from '@volt/interface';
-import { followGesture } from '../pointer-gesture.ts';
+import { followGesture } from '../interaction/pointer-gesture.ts';
 import type { ArenaStage } from './arena-stage.ts';
 import type { Aim, ContestantControl } from './contestant-control.ts';
 

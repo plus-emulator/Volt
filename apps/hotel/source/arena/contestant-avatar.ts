@@ -1,7 +1,7 @@
 import type { Contestant } from '@volt/snowstorm';
 import { UNITS_PER_TILE } from '@volt/snowstorm';
 import type { ArenaPose, Avatar, Position } from '@volt/world';
-import { poseAvatar } from '../pose-avatar.ts';
+import { poseAvatar } from '../room-view/pose-avatar.ts';
 import { SUBTURN_MILLISECONDS } from './arena-playback.ts';
 import { dressForTeam } from './dress-for-team.ts';
 

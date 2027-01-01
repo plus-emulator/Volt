@@ -1,5 +1,5 @@
 import type { MemberFilter } from '@volt/world';
-import { isId } from '../is-id.ts';
+import { isId } from './is-id.ts';
 import type { LinkReaders, LinkSources } from './link-target.ts';
 
 const MEMBER_LEVELS: ReadonlyMap<string, MemberFilter> = new Map<string, MemberFilter>([

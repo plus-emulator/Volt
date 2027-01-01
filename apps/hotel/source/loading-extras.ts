@@ -1,7 +1,7 @@
 import type { ConnectionStatus } from '@volt/interface';
 import { type Accessor, createSignal } from 'solid-js';
-import { addStylesheet } from './add-stylesheet.ts';
-import { loadText } from './load-text.ts';
+import { addStylesheet } from './hotel-files/add-stylesheet.ts';
+import { loadText } from './hotel-files/load-text.ts';
 
 interface LoadingExtras {
   readonly waitingLines: Accessor<readonly string[]>;

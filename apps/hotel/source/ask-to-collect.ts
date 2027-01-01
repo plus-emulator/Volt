@@ -1,7 +1,7 @@
 import type { WindowTextKey } from '@volt/interface/window-text-keys';
 import { isRoomOwner } from '@volt/world';
 import { askRoomQuestion } from './ask-room-question.ts';
-import type { ControlSources } from './hotel-controls.ts';
+import type { ControlSources } from './controls/hotel-controls.ts';
 
 type CollectingCommand = ':pickall' | ':pickallbc' | ':ejectall';
 

@@ -1,6 +1,6 @@
 import type { ArenaPlan, OpenArena } from '@volt/world';
-import { type ArtSources, RoomArt } from '../room-art.ts';
-import { RoomCanvas } from '../room-canvas.ts';
+import { type ArtSources, RoomArt } from '../room-view/room-art.ts';
+import { RoomCanvas } from '../room-view/room-canvas.ts';
 import { ArenaTypes, createArenaArtSources } from './arena-art.ts';
 import { type ArenaScenery, createArenaScenery } from './arena-scenery.ts';
 import { ArenaRoom } from './arena-room.ts';

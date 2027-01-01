@@ -1,7 +1,7 @@
 import type { Point } from '@volt/scene';
 import { projectPosition } from '@volt/scene';
 import type { ArenaFurniture } from '@volt/world';
-import { WEB_ADDRESS } from '../web-address.ts';
+import { WEB_ADDRESS } from '../hotel-files/web-address.ts';
 import { ARENA_ZOOM } from './arena-zoom.ts';
 
 export const SCENERY_CLASS = 'ads_background';

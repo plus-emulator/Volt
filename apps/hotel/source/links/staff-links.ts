@@ -1,4 +1,4 @@
-import { isId } from '../is-id.ts';
+import { isId } from './is-id.ts';
 import type { LinkReaders, LinkSources, LinkTarget } from './link-target.ts';
 
 type StaffWindow = 'player' | 'playerChat' | 'room' | 'roomChat';

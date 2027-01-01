@@ -1,7 +1,7 @@
 import type { HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
-import { keepText } from './keep-loaded.ts';
-import { readMessageTexts } from './message-texts.ts';
+import { keepText } from './hotel-files/keep-loaded.ts';
+import { readMessageTexts } from './hotel-files/message-texts.ts';
 
 type FirstRoomTexts = ReadonlyMap<string, string>;
 

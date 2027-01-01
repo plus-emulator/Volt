@@ -3,7 +3,7 @@ import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Announcements, Preferences, Room, SoundCues } from '@volt/world';
 import { announceSongs } from './announce-songs.ts';
-import type { HotelSettings } from './hotel-settings.ts';
+import type { HotelSettings } from './hotel-files/hotel-settings.ts';
 import type { playSounds } from './play-sounds.ts';
 import type { SongPreviewer } from './song-previewer.ts';
 

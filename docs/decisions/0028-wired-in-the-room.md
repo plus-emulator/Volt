@@ -10,7 +10,7 @@ A dresser receives the sprites of one holder and returns the sprites to draw. Tr
 
 A director receives the point the view looks at and returns the point, zoom and sway for this frame. Without a director the view works as before.
 
-`apps/hotel/source/wired-view.ts` is the only lazy entry to both. A second entry made the bundler split shared scene code and raised the first download by 10 KB.
+`apps/hotel/source/room-view/wired-view.ts` is the only lazy entry to both. A second entry made the bundler split shared scene code and raised the first download by 10 KB.
 
 ## Darkness has its own version of the sprite shader
 

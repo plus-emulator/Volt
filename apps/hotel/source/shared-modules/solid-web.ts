@@ -1,4 +1,4 @@
-export { effect, insert } from '../owned-effects.ts';
+export { effect, insert } from './owned-effects.ts';
 export {
   addEvent,
   claimElement,

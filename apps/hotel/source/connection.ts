@@ -1,8 +1,8 @@
 import { BundleLoader } from '@volt/assets';
 import { type EarlySocket, openSocket } from '@volt/session/open-socket.ts';
-import { FIRST_ROOM_FILES } from './first-room-files.ts';
-import { type HotelSettings, loadHotelSettings } from './hotel-settings.ts';
-import { startLoadingText } from './load-text.ts';
+import { FIRST_ROOM_FILES } from './hotel-files/first-room-files.ts';
+import { type HotelSettings, loadHotelSettings } from './hotel-files/hotel-settings.ts';
+import { startLoadingText } from './hotel-files/load-text.ts';
 
 export interface Connection {
   readonly loader: BundleLoader;

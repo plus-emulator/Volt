@@ -12,7 +12,7 @@ import { isJsonObject, readStrings } from './json-object.ts';
 
 const BYTES_PER_KILOBYTE = 1024;
 const FONT_EXTENSION = '.woff2';
-const FIRST_ROOM_FILES = `${APP_DIRECTORY}/source/first-room-files.ts`;
+const FIRST_ROOM_FILES = `${APP_DIRECTORY}/source/hotel-files/first-room-files.ts`;
 const FIRST_ROOM_TEXT_KEYS = 'packages/interface/source/window-text-keys/first-room-text-keys.ts';
 const QUOTED = /'[^']+'/g;
 

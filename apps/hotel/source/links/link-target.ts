@@ -9,7 +9,7 @@ import type {
   StaffControls,
 } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import type { HotelSettings } from '../hotel-settings.ts';
+import type { HotelSettings } from '../hotel-files/hotel-settings.ts';
 
 export interface LinkSources extends HotelWorld {
   readonly browsing: RoomBrowsing;

@@ -2,7 +2,7 @@ import type { Arena, LobStyle } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Player, Snowstorm, SoundCues } from '@volt/world';
 import { createSignal } from 'solid-js';
-import type { ArtSources } from '../room-art.ts';
+import type { ArtSources } from '../room-view/room-art.ts';
 import { ArenaPlayback } from './arena-playback.ts';
 import { followArenaPointer } from './arena-pointer.ts';
 import { ArenaSounds } from './arena-sounds.ts';

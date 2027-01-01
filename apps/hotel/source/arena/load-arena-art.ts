@@ -1,5 +1,5 @@
 import type { TeamMember } from '@volt/world';
-import type { RoomArt } from '../room-art.ts';
+import type { RoomArt } from '../room-view/room-art.ts';
 import type { ArenaTypes } from './arena-art.ts';
 import { dressForTeam } from './dress-for-team.ts';
 

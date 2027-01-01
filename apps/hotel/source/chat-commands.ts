@@ -1,4 +1,4 @@
-import type { ControlSources } from './hotel-controls.ts';
+import type { ControlSources } from './controls/hotel-controls.ts';
 
 const COMMAND_START = /^(?::|;d(?: |$)|_?o\/|_b(?: |$))/i;
 

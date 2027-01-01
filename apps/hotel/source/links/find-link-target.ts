@@ -1,4 +1,4 @@
-import { isId } from '../is-id.ts';
+import { isId } from './is-id.ts';
 import { createGroupLinks } from './group-links.ts';
 import type { LinkSources, LinkTarget } from './link-target.ts';
 import { createNavigatorLinks } from './navigator-links.ts';

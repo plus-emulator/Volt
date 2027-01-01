@@ -1,7 +1,7 @@
 import { enlargeSmallArt } from '@volt/scene';
 import type { ArenaPlan } from '@volt/world';
-import type { FurnitureName, FurnitureNames } from '../furniture-names.ts';
-import type { ArtSources } from '../room-art.ts';
+import type { FurnitureName, FurnitureNames } from '../hotel-files/furniture-names.ts';
+import type { ArtSources } from '../room-view/room-art.ts';
 import { SCENERY_CLASS } from './arena-scenery.ts';
 
 const SNOWBALL_CLASS = 'snst_snowball';

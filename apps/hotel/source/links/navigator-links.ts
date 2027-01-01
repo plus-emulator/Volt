@@ -1,5 +1,5 @@
 import { OWN_ROOMS } from '@volt/world';
-import { isId } from '../is-id.ts';
+import { isId } from './is-id.ts';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const TABS: ReadonlySet<string> = new Set(['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS]);

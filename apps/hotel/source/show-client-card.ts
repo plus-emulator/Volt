@@ -1,4 +1,4 @@
-import type { ControlSources } from './hotel-controls.ts';
+import type { ControlSources } from './controls/hotel-controls.ts';
 
 const readBuild = (): string => document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? 'unknown';
 

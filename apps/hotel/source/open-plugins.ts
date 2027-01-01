@@ -1,8 +1,8 @@
 import type { ChatField, Contributions, HotelControls } from '@volt/interface';
 import type { startPlugins } from '@volt/plugin-host';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import type { HotelSettings } from './hotel-settings.ts';
-import type { RoomStage } from './room-stage.ts';
+import type { HotelSettings } from './hotel-files/hotel-settings.ts';
+import type { RoomStage } from './controls/room-stage.ts';
 
 interface PluginSources {
   readonly world: HotelWorld;

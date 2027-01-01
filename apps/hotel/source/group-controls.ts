@@ -1,8 +1,8 @@
 import type { GroupControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Forums, GroupInvitations, GroupMembers, Groups, OpenForum } from '@volt/world';
-import type { GroupBadgeComposer } from './group-badge-composer.ts';
-import type { RoomStage } from './room-stage.ts';
+import type { GroupBadgeComposer } from './room-view/group-badge-composer.ts';
+import type { RoomStage } from './controls/room-stage.ts';
 
 interface GroupSources {
   readonly forums: Forums;
