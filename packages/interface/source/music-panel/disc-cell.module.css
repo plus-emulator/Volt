@@ -4,39 +4,12 @@
   }
 
   .choice {
-    position: relative;
-    isolation: isolate;
+    --color-disc-chosen: #def6bf;
+
     display: grid;
     justify-items: start;
     align-content: start;
-    box-sizing: border-box;
-    inline-size: 100%;
-    block-size: 100%;
     padding: 0.375rem 0.375rem 0;
-    border: 0.0625rem solid transparent;
-    border-radius: 0.375rem;
-    background: none;
-
-    &::before {
-      position: absolute;
-      z-index: -1;
-      inset: 0.125rem;
-      border-radius: 0.375rem;
-      background: #f1f1f1;
-      content: "";
-    }
-
-    &[aria-pressed="true"] {
-      border-color: var(--color-disc-edge);
-
-      &::before {
-        background: #def6bf;
-      }
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .title {

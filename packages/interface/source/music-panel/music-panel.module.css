@@ -109,6 +109,38 @@
     }
   }
 
+  .choice {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0.0625rem solid transparent;
+    border-radius: 0.375rem;
+    background: none;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0.125rem;
+      border-radius: 0.375rem;
+      background: #f1f1f1;
+      content: "";
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-disc-edge);
+
+      &::before {
+        background: var(--color-disc-chosen);
+      }
+    }
+
+    &:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+
   .tracks {
     --bar-start: 0.3125rem;
     --bar-end: 0.1875rem;

@@ -2,6 +2,7 @@ import type { Song } from '@volt/world';
 import { Show } from 'solid-js';
 import { DiscCommand } from './disc-command.tsx';
 import { DiscPicture } from './disc-picture.tsx';
+import panelStyles from './music-panel.module.css';
 import styles from './playlist-row.module.css';
 import { SongLines } from './song-lines.tsx';
 
@@ -16,7 +17,7 @@ interface PlaylistRowProps {
 export const PlaylistRow = (props: PlaylistRowProps) => (
   <div class={styles['row']}>
     <button
-      class={styles['choice']}
+      class={[panelStyles['choice'], styles['choice']]}
       type="button"
       aria-pressed={props.isChosen ? 'true' : 'false'}
       aria-current={props.isPlayed ? 'true' : undefined}

@@ -4,6 +4,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './disc-cell.module.css';
 import { DiscCommand } from './disc-command.tsx';
 import { DiscPicture } from './disc-picture.tsx';
+import panelStyles from './music-panel.module.css';
 
 interface DiscCellProps {
   readonly song: Song | undefined;
@@ -28,7 +29,7 @@ export const DiscCell = (props: DiscCellProps) => {
   return (
     <div class={styles['cell']}>
       <button
-        class={styles['choice']}
+        class={[panelStyles['choice'], styles['choice']]}
         type="button"
         title={title()}
         aria-pressed={props.isChosen ? 'true' : 'false'}
