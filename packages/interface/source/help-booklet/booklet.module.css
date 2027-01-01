@@ -45,6 +45,7 @@
     place-items: center;
     inline-size: 1.5625rem;
     margin-inline-start: -0.0625rem;
+    margin-block-end: 0.0625rem;
   }
 
   .marks:has(+ :not(.page)) {
@@ -52,6 +53,7 @@
 
     & > .mark {
       inline-size: 1.875rem;
+      margin-block-end: 0;
     }
   }
 
