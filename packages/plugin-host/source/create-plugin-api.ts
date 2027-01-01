@@ -144,7 +144,7 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
       if (!COMMAND.test(command)) throw new TypeError(`The chat command ${command} may have only a-z and digits`);
       return run.keep(contributions.chatCommands.add({ id: `${run.id}-${command}`, onUse: run.protect(onUse) }));
     },
-    addPanel: ({ component, id, ...panel }) => {
+    addPanel: ({ component, id, title, ...panel }) => {
       const [isOpen, setIsOpen] = createSignal(false, { ownedWrite: true });
       const close = (): void => {
         setIsOpen(false);
@@ -153,6 +153,7 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
         contributions.panels.add({
           ...panel,
           id: nameEntry(id),
+          title: typeof title === 'string' ? () => title : run.protectReading(title, ''),
           isOpen,
           component: protectPanel(run, component),
           onClose: close,

@@ -51,7 +51,7 @@ export interface ToolbarButton extends Contribution {
 }
 
 export interface ContributedPanel extends Contribution {
-  readonly title: string;
+  readonly title: Accessor<string>;
   readonly isOpen: Accessor<boolean>;
   readonly component: Component;
   readonly onClose: () => void;

@@ -38,7 +38,7 @@ export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPres
 }
 
 export interface PluginPanel extends Contribution {
-  readonly title: string;
+  readonly title: string | Accessor<string>;
   readonly component: Component;
 }
 

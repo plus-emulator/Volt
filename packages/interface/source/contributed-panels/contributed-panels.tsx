@@ -11,7 +11,7 @@ export const ContributedPanels = (props: ContributedPanelsProps) => (
   <For each={props.panels}>
     {({ component: Content, isOpen, onClose, title }) => (
       <Show when={isOpen()}>
-        <Panel title={title} onClose={onClose}>
+        <Panel title={title()} onClose={onClose}>
           <div class={styles['content']}>
             <Loading fallback={<p>Loading…</p>}>
               <Content />
