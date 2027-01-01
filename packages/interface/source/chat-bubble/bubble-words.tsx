@@ -27,10 +27,11 @@ export const BubbleWords = (props: BubbleWordsProps) => (
     <SpeakerFace speaker={props.speech.speaker} />
     {props.children}
     <span data-words>
-      <Show when={!props.speech.isNameHidden}>
-        <b data-name>{props.speech.speaker.name}: </b>
-      </Show>
-      <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text} />
+      <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text}>
+        <Show when={!props.speech.isNameHidden}>
+          <b data-name>{props.speech.speaker.name}: </b>
+        </Show>
+      </SpokenText>
     </span>
   </p>
 );

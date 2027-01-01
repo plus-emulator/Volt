@@ -1,10 +1,11 @@
-import { createMemo, For, Show } from 'solid-js';
+import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
 import { type MarkedRun, readMarkedText, splitWholeColor } from '../marked-text/read-marked-text.ts';
-import { hasColumns, splitColumns } from '../marked-text/split-columns.ts';
+import { countTabs, hasColumns, placeCell, splitColumns } from '../marked-text/split-columns.ts';
 
 interface SpokenTextProps {
   readonly bubbleStyle: number;
   readonly text: string;
+  readonly children?: SolidElement;
 }
 
 const NOTICE_STYLES = new Set([31, 34]);
@@ -26,21 +27,31 @@ const Runs = (props: { readonly runs: readonly MarkedRun[] }) => (
 
 export const SpokenText = (props: SpokenTextProps) => {
   const runs = createMemo(() => readRuns(props));
+  const lines = createMemo(() => splitColumns(runs()));
   return (
-    <Show when={isNotice(props.bubbleStyle) && hasColumns(runs())} fallback={<Runs runs={runs()} />}>
-      <For each={splitColumns(runs())}>
-        {(row) => (
-          <span data-row>
-            <For each={row}>
-              {(cell) => (
-                <span data-cell>
+    <Show
+      when={isNotice(props.bubbleStyle) && hasColumns(runs())}
+      fallback={
+        <>
+          {props.children}
+          <Runs runs={runs()} />
+        </>
+      }
+    >
+      <span data-columns style={{ '--tabs': countTabs(lines()) }}>
+        <For each={lines()}>
+          {(cells, line) => (
+            <For each={cells}>
+              {(cell, column) => (
+                <span data-cell style={{ 'grid-column': placeCell(column(), cells) }}>
+                  <Show when={line() + column() === 0}>{props.children}</Show>
                   <Runs runs={cell} />
                 </span>
               )}
             </For>
-          </span>
-        )}
-      </For>
+          )}
+        </For>
+      </span>
     </Show>
   );
 };

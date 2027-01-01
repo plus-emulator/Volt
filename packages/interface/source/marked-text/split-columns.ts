@@ -4,6 +4,12 @@ type Cell = readonly MarkedRun[];
 
 const COLUMN_TAG = '[a]';
 
+export const countTabs = (lines: readonly (readonly Cell[])[]): number =>
+  Math.max(...lines.map((cells) => cells.length - 1));
+
+export const placeCell = (column: number, cells: readonly Cell[]): string =>
+  `${column + 1} / ${column === cells.length - 1 ? -1 : 'auto'}`;
+
 const isColumnTag = (run: MarkedRun | undefined): boolean => run?.text.toLowerCase() === COLUMN_TAG;
 
 export const hasColumns = (runs: readonly MarkedRun[]): boolean => runs.some(isColumnTag);
