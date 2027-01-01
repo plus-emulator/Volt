@@ -17,9 +17,10 @@ interface OwnLine {
   readonly line: FishingLine;
   readonly findFish: FishBucket['findFish'];
   readonly painter: FishPainter;
+  readonly onOpenBucket: () => void;
 }
 
-const showOwnLine = (hotel: PluginApi, { findFish, line, painter }: OwnLine): void => {
+const showOwnLine = (hotel: PluginApi, { findFish, line, onOpenBucket, painter }: OwnLine): void => {
   const { addAvatarPart, addPart, handleKeys, locateFile, notices, state, text } = hotel;
 
   createEffect(line.state, (current) => {
@@ -45,7 +46,7 @@ const showOwnLine = (hotel: PluginApi, { findFish, line, painter }: OwnLine): vo
     const { landed } = current;
     const fish = findFish(landed.fishId);
     if (!fish) return undefined;
-    notices.show(text('caught', { name: fish.name }), locateFile('img/icon.png'));
+    notices.show(text('caught', { name: fish.name }), locateFile('img/icon.png'), onOpenBucket);
     return addAvatarPart({
       id: 'catch',
       playerId,
@@ -83,7 +84,7 @@ export const plugin: Plugin = {
     });
     hotel.links.handle('bucket', panel.open);
     playLineSounds(hotel, line);
-    showOwnLine(hotel, { line, findFish: bucket.findFish, painter });
+    showOwnLine(hotel, { line, findFish: bucket.findFish, painter, onOpenBucket: panel.open });
     showAnglers(hotel, bucket.findFish, painter);
   },
 };

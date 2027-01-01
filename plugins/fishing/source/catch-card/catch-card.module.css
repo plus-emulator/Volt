@@ -1,84 +1,129 @@
 @layer components {
   .catch {
-    --rarity: #7d97a5;
-
     display: grid;
     justify-items: center;
-    margin-block-end: 0.5rem;
-
-    &[data-rarity="Uncommon"] {
-      --rarity: #3f9d6b;
-    }
-
-    &[data-rarity="Rare"] {
-      --rarity: #3b82d6;
-    }
-
-    &[data-rarity="Epic"] {
-      --rarity: #a04fd8;
-    }
-
-    &[data-rarity="Legendary"] {
-      --rarity: #e08a1e;
-    }
+    gap: 0.125rem;
+    margin-block-end: 0.375rem;
+    animation: rise 0.26s cubic-bezier(0.2, 1.4, 0.4, 1);
   }
 
   .picture {
     position: relative;
-    zoom: 2;
-    inline-size: 3.5rem;
-    block-size: 3.5rem;
-    animation: jump 0.6s ease-out;
+    display: grid;
+    place-items: center;
+    min-inline-size: 7.5rem;
+    min-block-size: 4rem;
+    animation: land 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 
     &::before {
-      content: "";
       position: absolute;
-      inset: -1rem;
-      background: repeating-conic-gradient(var(--rarity) 0 10deg, transparent 10deg 30deg);
-      mask: radial-gradient(closest-side, #000, transparent);
-      opacity: 0.6;
+      inset: calc(50% - 4.6875rem);
+      background: repeating-conic-gradient(
+        color-mix(in srgb, var(--rarity) 45%, transparent) 0 12deg,
+        transparent 12deg 30deg
+      );
+      mask: radial-gradient(circle, #000 0 30%, transparent 66%);
+      animation: spin 10s linear infinite;
+      content: "";
     }
+  }
 
-    & > * {
-      position: relative;
-    }
+  .spark {
+    position: absolute;
+    inset-block-start: calc(1.75rem + sin(var(--spark) * 1.9rad) * 1.5rem);
+    inset-inline-start: calc(50% + (var(--spark) - 2.5) * 1.375rem);
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    background:
+      linear-gradient(var(--fishing-spark) 0 0) center / 0.125rem 100% no-repeat,
+      linear-gradient(var(--fishing-spark) 0 0) center / 100% 0.125rem no-repeat;
+    animation: twinkle 0.9s calc(var(--spark) * -0.15s) steps(2) infinite;
+  }
+
+  .fish {
+    position: relative;
+    filter: drop-shadow(0 0.125rem rgb(0 0 0 / 25%));
   }
 
   .card {
-    position: relative;
     display: grid;
-    gap: 0.25rem;
     justify-items: center;
-    padding: 0.5rem 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-shade);
+    gap: 0.125rem;
+    padding: 0.25rem 0.625rem 0.3125rem;
   }
 
   .mark {
-    color: var(--color-focus);
+    padding-inline: 0.375rem;
+    color: var(--fishing-new);
+    line-height: 0.875rem;
+    animation: pulse 0.4s ease-in-out infinite alternate;
+
+    &[data-mark="record"] {
+      color: var(--fishing-record);
+    }
+  }
+
+  .name {
+    font-size: var(--font-size-medium);
+    line-height: 1rem;
   }
 
   .facts {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    line-height: 1rem;
+    white-space: nowrap;
   }
 
-  .rarity {
-    padding-inline: 0.375rem;
-    border-radius: var(--radius-window);
+  .chip {
+    padding-inline: 0.3125rem;
+    border: 0.0625rem solid var(--fishing-ink);
+    border-radius: var(--fishing-chip-radius);
     background: var(--rarity);
-    font-weight: bold;
+    font-size: var(--font-size-fine);
+    line-height: 0.875rem;
   }
 
-  @keyframes jump {
-    0% {
-      transform: translateY(6rem) scale(0.3) rotate(-40deg);
+  @media (prefers-reduced-motion: reduce) {
+    .catch,
+    .picture,
+    .picture::before,
+    .spark,
+    .mark {
+      animation: none;
     }
+  }
 
-    60% {
-      transform: translateY(-1rem) rotate(8deg);
+  @keyframes rise {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes land {
+    from {
+      transform: translateY(2.5rem) scale(0.6) rotate(-14deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes twinkle {
+    to {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes pulse {
+    to {
+      transform: scale(1.05);
     }
   }
 }

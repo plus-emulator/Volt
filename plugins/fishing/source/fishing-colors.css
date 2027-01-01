@@ -56,5 +56,9 @@
     --fishing-hud-shadow: 0 0.125rem 0 rgb(0 0 0 / 30%);
     --fishing-hud-text: #e9ecef;
     --fishing-hud-outline: 0.0625rem 0.0625rem 0 #000;
+    --fishing-spark: #fff6a8;
+    --fishing-new: #7fd8ff;
+    --fishing-record: #ffd23c;
+    --fishing-chip-radius: 0.5625rem;
   }
 }
