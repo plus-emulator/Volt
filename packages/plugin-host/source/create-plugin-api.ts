@@ -112,11 +112,24 @@ const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSo
   handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
 });
 
-const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): PluginWarehouse => ({
-  heldFurniture: warehouse.heldFurniture,
-  hold: (furniture) => run.keep(warehouse.hold(furniture)),
-  choose: (onChoose) => run.keep(warehouse.choose(run.protect(onChoose))),
-});
+const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): PluginWarehouse => {
+  let stopChoosing: (() => void) | undefined;
+  return {
+    heldFurniture: warehouse.heldFurniture,
+    hold: (furniture) => run.keep(warehouse.hold(furniture)),
+    choose: (onChoose) => {
+      stopChoosing?.();
+      const finish = run.protect(onChoose);
+      stopChoosing = run.keep(
+        warehouse.choose((furniture) => {
+          stopChoosing?.();
+          finish(furniture);
+        }),
+      );
+      return stopChoosing;
+    },
+  };
+};
 
 const handleKeys = (handler: (event: KeyboardEvent) => boolean): (() => void) => {
   const listening = new AbortController();

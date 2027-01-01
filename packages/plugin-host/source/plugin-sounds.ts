@@ -12,13 +12,15 @@ export const createPluginSounds = (
   const owner = new SoundOwner();
   const lastHeardAt = new Map<string, number>();
   run.keep(() => owner.silence());
-  run.keep(
-    soundCues.subscribe((cue) => {
-      if (cue.kind === 'hotelSound') lastHeardAt.set(cue.name, performance.now());
-    }),
-  );
   const isEcho = (name: string): boolean =>
     performance.now() - (lastHeardAt.get(name) ?? Number.NEGATIVE_INFINITY) < ECHO_MILLISECONDS;
+  run.keep(
+    soundCues.subscribe((cue) => {
+      if (cue.kind !== 'hotelSound') return;
+      for (const name of lastHeardAt.keys()) if (!isEcho(name)) lastHeardAt.delete(name);
+      lastHeardAt.set(cue.name, performance.now());
+    }),
+  );
   return {
     play: (name) => {
       if (!isEcho(name)) soundCues.give({ kind: 'hotelSound', name, owner });

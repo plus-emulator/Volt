@@ -1,5 +1,6 @@
 import type { PluginApi } from '@volt/plugin-api';
 import { drawFish, type FishDrawing } from './draw-fish.ts';
+import { fishMessage } from './generated/messages.ts';
 import { cropPicture, hardenEdges } from './picture-canvas.ts';
 
 export interface FishLook extends FishDrawing {
@@ -18,6 +19,7 @@ const FRONT_ROTATION = 2;
 export const createFishPainter = (hotel: PluginApi): FishPainter => {
   const { loadFurniturePainter, loadFurnitureType, locateFile } = hotel;
   const picturesByName = new Map<string, Promise<ImageData | undefined>>();
+  hotel.messages.listen(fishMessage, () => picturesByName.clear());
 
   const paintFurniture = async (className: string): Promise<ImageData | undefined> => {
     const typeId = await loadFurnitureType(className);

@@ -49,8 +49,11 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
       isChoosing: () => choice() !== undefined,
       hold: (furniture) => builder.carryNew({ furniture, placer }),
       choose: (onChoose) => {
-        setChoice({ onChoose });
-        return stopChoosing;
+        const newChoice = { onChoose };
+        setChoice(newChoice);
+        return () => {
+          setChoice((current) => (current === newChoice ? undefined : current));
+        };
       },
       stopChoosing,
       take: (offer, isPlacedOnce = false) => {

@@ -8,6 +8,7 @@ export const followTypingFriends = (hotel: PluginApi): Accessor<ReadonlySet<numb
   const [friendIds, setFriendIds] = createSignal<ReadonlySet<number>>(new Set<number>());
   const stopTimers = new Map<number, () => void>();
   const forget = (friendId: number): void => {
+    stopTimers.delete(friendId);
     setFriendIds((known) => known.difference(new Set([friendId])));
   };
 
