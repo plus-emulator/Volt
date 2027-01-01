@@ -16,8 +16,7 @@
     display: grid;
     align-content: start;
     gap: 0.3125rem;
-    inline-size: 24.0625rem;
-    max-inline-size: 100%;
+    max-inline-size: 24.0625rem;
     margin-inline-start: 1.875rem;
     padding-inline-end: 0.8125rem;
     box-sizing: border-box;
