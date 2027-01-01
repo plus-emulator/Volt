@@ -48,21 +48,19 @@ export class ForumCommands {
     this.#send = send;
   }
 
-  readonly browse = (list: ForumListName = 'own', pageNumber = 0): void => {
+  readonly requestList = (list: ForumListName, pageNumber: number): void => {
     this.#choose(undefined);
-    this.#forums.open();
     const listNumber = FORUM_LIST_NUMBERS[list];
     this.#send(encodeRequestForums({ listNumber, start: pageNumber * FORUM_PAGE_SIZE, count: FORUM_PAGE_SIZE }));
   };
 
-  readonly close = (): void => {
+  readonly leave = (): void => {
     this.#choose(undefined);
-    this.#forums.close();
+    this.#forums.forgetPage();
   };
 
-  readonly open = (groupId: number): void => {
+  readonly openForum = (groupId: number): void => {
     this.#choose(groupId);
-    this.#forums.open();
     this.requestThreads(0);
   };
 
@@ -131,16 +129,12 @@ export class ForumCommands {
       if (unreadCount > 0) this.#markRead(groupId, lastMessageId, true);
     }
     this.#countUnread();
-    this.close();
   };
 
   readonly markForumRead = (): void => {
     const { forum, lastReadId } = this.#openForum;
     if (forum) this.#markRead(forum.groupId, Math.max(forum.lastMessageId, lastReadId), true);
     this.#countUnread();
-    const { page } = this.#forums;
-    if (page) this.browse(page.list, page.pageNumber);
-    else this.close();
   };
 
   #showReply(threadId: number, position: number): void {

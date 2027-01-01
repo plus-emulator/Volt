@@ -22,7 +22,7 @@ const FORUMS_RULES: WindowRules = {
 export const ForumsPanel = (props: ForumsPanelProps) => {
   loadPanelArt('forums', 'groups');
   const readText = useWindowTexts();
-  const { commands, openForum, openHelp } = props.groups.forums;
+  const { forumWindow, openForum, openHelp } = props.groups.forums;
   const draft = createMessageDraft();
   const forum = followSource(openForum, (source) => (source.threadPage ? source.forum : undefined));
   const [corner, setCorner] = createSignal<Corner>({ x: 0, y: 0 });
@@ -42,7 +42,7 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
         title={readText('groupforum.view.window_title')}
         rules={FORUMS_RULES}
         onHelp={openHelp}
-        onClose={commands.close}
+        onClose={forumWindow.close}
       >
         <div
           ref={(element) => {

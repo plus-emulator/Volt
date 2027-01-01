@@ -14,7 +14,7 @@ interface GroupSources {
   readonly badgeComposer: GroupBadgeComposer;
   readonly locateImage: GroupControls['locateImage'];
   readonly habboPagesUrl?: string;
-  readonly stage: Pick<RoomStage, 'groupWindows' | 'links'>;
+  readonly stage: Pick<RoomStage, 'forumWindow' | 'groupWindows' | 'links'>;
 }
 
 export const createGroupControls = ({
@@ -39,6 +39,7 @@ export const createGroupControls = ({
     forums,
     openForum,
     commands: session.panelCommands.forums,
+    forumWindow: stage.forumWindow,
     openHelp: habboPagesUrl ? () => stage.links.follow('habbopages/forums') : undefined,
   },
   loadBadgeKit: badgeComposer.loadBadgeKit,

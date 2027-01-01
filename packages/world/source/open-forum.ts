@@ -9,7 +9,7 @@ export interface OpenThread {
 
 const countRead = ({ messageCount, unreadCount }: ForumThread): number => messageCount - unreadCount;
 
-export class OpenForum extends Subscribable {
+export class OpenForum extends Subscribable<[change?: 'refused']> {
   #groupId: number | undefined;
   #forum: Forum | undefined;
   #threadPage: ForumThreadPage | undefined;
@@ -45,6 +45,11 @@ export class OpenForum extends Subscribable {
     this.#lastReadId = 0;
     this.#readCounts.clear();
     this.announce();
+  }
+
+  refuse(): void {
+    this.choose(undefined);
+    this.announce('refused');
   }
 
   describe(forum: Forum): void {

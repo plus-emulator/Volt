@@ -97,7 +97,7 @@ export class FurnitureUses {
 
   #openForum(id: number): void {
     const groupId = this.#findGroupId(id);
-    if (groupId) this.#options.session.panelCommands.forums.open(groupId);
+    if (groupId) this.#options.followLink(`groupforum/${groupId}`);
   }
 
   #useMusicPlayer(musicPlayer: TouchedFurniture): void {

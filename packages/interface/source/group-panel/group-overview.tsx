@@ -30,7 +30,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
           title={readText('groups.detail.forum')}
           note={readText('groups.detail.discussions')}
           isDisabled={!props.details.hasForum}
-          onOpen={() => props.controls.forums.commands.open(props.details.id)}
+          onOpen={() => props.controls.forums.forumWindow.open(props.details.id)}
         />
       </div>
       <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>

@@ -14,14 +14,13 @@ interface AnnouncedForumsWorld extends ForumsWorld {
 
 export const applyForumsPacket = createPanelApplier<AnnouncedForumsWorld>({
   forumsListed: ({ forums }, packet) => forums.showPage(readForumPage(packet)),
-  forumOpened: ({ announcements, forums, openForum }, packet) => {
+  forumOpened: ({ announcements, openForum }, packet) => {
     const forum = readForum(packet);
     if (!forum.refusals.read || forum.groupId !== openForum.groupId) {
       openForum.describe(forum);
       return;
     }
-    openForum.choose(undefined);
-    if (!forums.page) forums.close();
+    openForum.refuse();
     announcements.add({ kind: 'forumClosed', refusal: forum.refusals.read });
   },
   forumThreadsListed: ({ openForum }, { groupId, start, threads }) =>

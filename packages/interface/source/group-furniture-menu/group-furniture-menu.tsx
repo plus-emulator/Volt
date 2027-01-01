@@ -44,7 +44,7 @@ export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {
           </MenuCommand>
         </Show>
         <Show when={props.furniture.hasForum}>
-          <MenuCommand onPress={() => groups.forums.commands.open(props.furniture.groupId)}>
+          <MenuCommand onPress={() => groups.forums.forumWindow.open(props.furniture.groupId)}>
             {readText('widget.furniture.button.open_group_forum')}
           </MenuCommand>
         </Show>

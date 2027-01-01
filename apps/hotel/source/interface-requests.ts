@@ -1,11 +1,13 @@
 import {
   type ConversationWindow,
   createConversationWindow,
+  createForumWindow,
   createGroupWindows,
   createReportWindow,
   createRewardWindows,
   createRoomBrowsing,
   createStaffWindows,
+  type ForumWindow,
   type GroupControls,
   type PanelName,
   type PanelRequest,
@@ -18,13 +20,17 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface RequestSources
-  extends Pick<HotelWorld, 'conversations' | 'groups' | 'reports' | 'room' | 'staffDesk' | 'wiredChests'> {
+  extends Pick<
+    HotelWorld,
+    'conversations' | 'forums' | 'groups' | 'openForum' | 'reports' | 'room' | 'staffDesk' | 'wiredChests'
+  > {
   readonly session: HotelSession;
 }
 
 export interface InterfaceRequests {
   readonly browsing: RoomBrowsing;
   readonly conversationWindow: ConversationWindow;
+  readonly forumWindow: ForumWindow;
   readonly groupWindows: GroupControls['windows'];
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
@@ -47,6 +53,7 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
   return {
     browsing: createRoomBrowsing(() => openPanel('navigator')),
     conversationWindow: createConversationWindow(conversations, session.friends),
+    forumWindow: createForumWindow(sources, session.panelCommands.forums),
     groupWindows: createGroupWindows(groups),
     openPanel,
     panelRequest,

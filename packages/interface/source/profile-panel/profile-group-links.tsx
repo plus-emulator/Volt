@@ -57,7 +57,9 @@ export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
           </LinkButton>
         </Show>
         <Show when={props.details.hasForum}>
-          <LinkButton onPress={() => forums.commands.open(props.details.id)}>{readText('group.showforum')}</LinkButton>
+          <LinkButton onPress={() => forums.forumWindow.open(props.details.id)}>
+            {readText('group.showforum')}
+          </LinkButton>
         </Show>
       </div>
     </div>

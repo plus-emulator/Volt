@@ -4,14 +4,9 @@ import { Subscribable } from './subscribable.ts';
 const POST_PAUSE_MILLISECONDS = 30_000;
 
 export class Forums extends Subscribable {
-  #isOpen = false;
   #page: ForumPage | undefined;
   #unreadCount = 0;
   #nextPostAt = 0;
-
-  get isOpen(): boolean {
-    return this.#isOpen;
-  }
 
   get page(): ForumPage | undefined {
     return this.#page;
@@ -25,13 +20,7 @@ export class Forums extends Subscribable {
     return this.#nextPostAt;
   }
 
-  open(): void {
-    this.#isOpen = true;
-    this.announce();
-  }
-
-  close(): void {
-    this.#isOpen = false;
+  forgetPage(): void {
     this.#page = undefined;
     this.announce();
   }

@@ -1,6 +1,7 @@
 import type {
   Contributions,
   ConversationWindow,
+  ForumWindow,
   GroupControls,
   PanelName,
   ReportWindow,
@@ -17,6 +18,7 @@ export interface LinkSources extends HotelWorld {
   readonly groupWindows: GroupControls['windows'];
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'hasDailyTasks'>;
+  readonly forumWindow: ForumWindow;
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly reportWindow: ReportWindow;
   readonly staff: Pick<StaffControls, 'commands' | 'windows'>;

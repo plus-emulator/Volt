@@ -16,7 +16,13 @@ interface ThreadListProps extends OpenForumProps {
 
 export const ThreadList = (props: ThreadListProps) => {
   const readText = useWindowTexts();
-  const { commands } = props.groups.forums;
+  const { commands, forums, forumWindow } = props.groups.forums;
+  const markRead = (): void => {
+    commands.markForumRead();
+    const { page } = forums;
+    if (page) forumWindow.browse(page.list, page.pageNumber);
+    else forumWindow.close();
+  };
   return (
     <ForumView
       heading={readText('groupforum.view.all_threads')}
@@ -26,7 +32,7 @@ export const ThreadList = (props: ThreadListProps) => {
       status={describeRefusal(readText, props.forum.refusals.start, 'post_thread')}
       pageNumber={props.page.pageNumber}
       pageCount={countPages({ total: props.forum.threadCount, pageSize: FORUM_PAGE_SIZE })}
-      onLeave={commands.markForumRead}
+      onLeave={markRead}
       onWrite={props.onWrite}
       onTurn={commands.requestThreads}
     >

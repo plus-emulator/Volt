@@ -56,7 +56,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
         onPress={() => props.navigation.browsing.browse('', 'myworld_view')}
       />
       <MenuEntry icon="figure" titleKey="widget.memenu.editavatar" onPress={() => props.onToggle('figure')} />
-      <MenuEntry icon="forums" titleKey="widget.memenu.forums" onPress={props.groups.forums.commands.browse}>
+      <MenuEntry icon="forums" titleKey="widget.memenu.forums" onPress={props.groups.forums.forumWindow.browse}>
         <CountBadge count={unreadForumCount()} label="unread forums" />
       </MenuEntry>
       <Show when={props.isInRoom && IS_COARSE}>
