@@ -44,6 +44,8 @@ export interface ScreenControls {
   readonly answer: (furnitureId: number, input: string) => void;
   readonly close: (furnitureId: number) => void;
   readonly requestSetup: (furnitureId: number) => void;
+  readonly forgetProblem: () => void;
+  readonly closeSetup: () => void;
   readonly save: (screen: WiredScreen) => void;
 }
 

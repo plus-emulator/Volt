@@ -27,7 +27,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
   const hasRankings = followSource(props.wiredRoom.snapshot.rankings, ({ shown }) => shown.length > 0);
   const hasScreenWindow = followSource(
     props.wiredRoom.snapshot.screens,
-    ({ isWarningNeeded, setup, shown }) => isWarningNeeded || setup !== undefined || shown.length > 0,
+    ({ hasPlayerMadeScreens, setup, shown }) => hasPlayerMadeScreens || setup !== undefined || shown.length > 0,
   );
   const link = followSource(props.wiredRoom.snapshot.links, ({ open }) => open);
   const menu = followSource(props.wiredRoom.snapshot.clicks, (clicks) => clicks.menu);

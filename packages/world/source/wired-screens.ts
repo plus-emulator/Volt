@@ -44,15 +44,14 @@ const NO_PROBLEM = 0;
 export class WiredScreens extends Subscribable {
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
-  #isWarningNeeded = false;
-  #isWarningUnderstood = false;
+  #hasPlayerMadeScreens = false;
 
   constructor(room: Room) {
     super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      if (this.#isWarningNeeded) this.#withdrawWarning();
-      if (this.#shown.length === 0 && !this.#setup) return;
+      if (this.#shown.length === 0 && !this.#setup && !this.#hasPlayerMadeScreens) return;
+      this.#hasPlayerMadeScreens = false;
       this.#shown = [];
       this.closeSetup();
     });
@@ -62,8 +61,8 @@ export class WiredScreens extends Subscribable {
     return this.#shown;
   }
 
-  get isWarningNeeded(): boolean {
-    return this.#isWarningNeeded;
+  get hasPlayerMadeScreens(): boolean {
+    return this.#hasPlayerMadeScreens;
   }
 
   get setup(): ScreenSetup | undefined {
@@ -71,19 +70,14 @@ export class WiredScreens extends Subscribable {
   }
 
   expectScreens(isExpecting: boolean): void {
-    if (isExpecting) this.#requestWarning();
+    if (!isExpecting) return;
+    this.#hasPlayerMadeScreens = true;
     this.announce();
   }
 
-  readonly understandWarning = (): void => {
-    this.#isWarningUnderstood = true;
-    this.#isWarningNeeded = false;
-    this.announce();
-  };
-
   show(screen: WiredScreen): void {
     this.#shown = [...this.#omit(screen.furnitureId), screen];
-    if (screen.content.kind !== 'keyboard') this.#requestWarning();
+    if (screen.content.kind !== 'keyboard') this.#hasPlayerMadeScreens = true;
     this.announce();
   }
 
@@ -107,20 +101,13 @@ export class WiredScreens extends Subscribable {
     this.#changeSetup(problem === NO_PROBLEM ? undefined : { ...this.#setup, problem });
   }
 
-  readonly forgetProblem = (): void => {
+  forgetProblem(): void {
     if (this.#setup?.screen) this.#changeSetup({ ...this.#setup, problem: NO_PROBLEM });
     else this.closeSetup();
-  };
-
-  readonly closeSetup = (): void => this.#changeSetup(undefined);
-
-  #requestWarning(): void {
-    if (!this.#isWarningUnderstood) this.#isWarningNeeded = true;
   }
 
-  #withdrawWarning(): void {
-    this.#isWarningNeeded = false;
-    this.announce();
+  closeSetup(): void {
+    this.#changeSetup(undefined);
   }
 
   #omit(furnitureId: number): readonly WiredScreen[] {
