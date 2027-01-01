@@ -114,9 +114,9 @@
   }
 
   .rows {
-    --row-height: 1.5625rem;
+    --row-height: max(1.5625rem, var(--size-touch));
 
-    block-size: calc(var(--row-count) * var(--row-height) + 1.8125rem);
+    block-size: calc(var(--row-count) * 1.5625rem + 1.8125rem);
     overflow: auto;
   }
 
