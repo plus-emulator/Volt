@@ -74,11 +74,21 @@
   }
 
   .packs {
+    block-size: 22.875rem;
+
+    & > div {
+      scrollbar-gutter: auto;
+    }
+  }
+
+  .packRow {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.375rem;
-    max-block-size: 22.875rem;
-    overflow-y: auto;
+
+    &.spaced {
+      margin-block-start: 0.375rem;
+    }
   }
 
   .pack.pack {
