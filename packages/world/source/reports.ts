@@ -59,7 +59,7 @@ export interface SentReport {
 
 export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported' | 'invalid';
 
-export interface ReportAnswer {
+interface ReportAnswer {
   readonly outcome: 'waiting' | BullyReportOutcome;
 }
 

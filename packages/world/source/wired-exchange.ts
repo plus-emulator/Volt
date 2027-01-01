@@ -106,10 +106,3 @@ export const canPayWith = (
     .flat()
     .some(({ furniture }) => (furniture ? !isWorthCredits && isSameType(furniture, type) : isWorthCredits));
 };
-
-const hasParts = (rule: ExchangeRule): boolean => rule.length > 0;
-
-export const isContractComplete = ({ hasListedPayments, kind, payments, reward }: WiredContract): boolean => {
-  const needsPayment = kind === 'trade' || (kind === 'payment' && hasListedPayments);
-  return (!needsPayment || payments.some(hasParts)) && (kind === 'payment' || hasParts(reward));
-};

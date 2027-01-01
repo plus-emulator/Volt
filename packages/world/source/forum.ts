@@ -2,7 +2,7 @@ export const FORUM_AUDIENCES = ['everyone', 'members', 'administrators', 'owner'
 
 export type ForumAudience = (typeof FORUM_AUDIENCES)[number];
 
-export type ForumTask = 'read' | 'reply' | 'start' | 'moderate' | 'report';
+type ForumTask = 'read' | 'reply' | 'start' | 'moderate' | 'report';
 
 export type ForumRefusal = 'not_member' | 'not_admin' | 'not_owner';
 

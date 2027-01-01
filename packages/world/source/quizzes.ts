@@ -1,6 +1,6 @@
 import { Subscribable } from './subscribable.ts';
 
-export const QUIZ_CODES = ['HabboWay1', 'SafetyQuiz1'] as const;
+const QUIZ_CODES = ['HabboWay1', 'SafetyQuiz1'] as const;
 
 export type QuizCode = (typeof QUIZ_CODES)[number];
 

@@ -19,7 +19,7 @@ export interface LinkConnection {
 
 export type LinkOperation = 'choose' | 'create' | 'rename' | 'delete' | 'listConnections';
 
-export interface LinkAnswer {
+interface LinkAnswer {
   readonly operation: LinkOperation;
   readonly problem: number;
 }

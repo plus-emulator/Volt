@@ -24,7 +24,7 @@ export interface NewRoomEvent extends RunningEvent {
   readonly isExtending: boolean;
 }
 
-export const SHORTEST_EVENT_NAME = 5;
+const SHORTEST_EVENT_NAME = 5;
 export const LONGEST_EVENT_NAME = 25;
 export const LONGEST_EVENT_TEXT = 100;
 

@@ -3,6 +3,7 @@
   "workspaces": {
     ".": { "entry": [".agents/skills/*/scripts/*.ts"] },
     "apps/hotel": { "entry": ["source/main.tsx", "source/shared-modules/*.ts"] },
+    "packages/world": { "includeEntryExports": true },
     "plugins/*": { "entry": ["source/plugin.tsx", "source/generated/messages.ts"] },
     "tools/code-rules": { "entry": ["source/check-*.ts"] }
   }

@@ -42,7 +42,7 @@ export interface RoomLogLine {
   readonly writtenAtText: string;
 }
 
-export interface RoomLogPage extends CountedPage {
+interface RoomLogPage extends CountedPage {
   readonly lines: readonly RoomLogLine[];
 }
 
@@ -52,7 +52,7 @@ export interface WiredRoomSettings {
   readonly timeZone: string;
 }
 
-export interface VariableHolders {
+interface VariableHolders {
   readonly variableId: string;
   readonly values: ReadonlyMap<number, number>;
 }
@@ -74,7 +74,7 @@ export interface Holding extends HoldingOwner, KeptValue {
   readonly changedAtText: string;
 }
 
-export interface HoldingsPage extends CountedPage {
+interface HoldingsPage extends CountedPage {
   readonly variableId: string;
   readonly holdings: readonly Holding[];
 }
@@ -90,7 +90,7 @@ export interface WiredSubject {
   readonly objectId: number;
 }
 
-export interface InspectedObject extends WiredSubject {
+interface InspectedObject extends WiredSubject {
   readonly values: ReadonlyMap<string, number>;
   readonly boxIds: readonly number[];
 }

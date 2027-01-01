@@ -106,7 +106,7 @@ export const GROUP_ORDERS = [
   'fewestMembers',
 ] as const;
 
-export type GroupOrder = (typeof GROUP_ORDERS)[number];
+type GroupOrder = (typeof GROUP_ORDERS)[number];
 
 export interface GroupSearch {
   readonly list: GroupListName;

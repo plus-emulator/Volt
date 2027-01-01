@@ -10,7 +10,7 @@ export interface Song {
   readonly milliseconds: number;
 }
 
-export interface MusicTrack {
+interface MusicTrack {
   readonly discId: number;
   readonly songId: number;
 }

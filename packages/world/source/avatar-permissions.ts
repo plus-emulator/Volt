@@ -19,7 +19,7 @@ type RoomRules = Pick<Room, 'policies' | 'rightsLevel'>;
 
 export const isRoomOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= ROOM_OWNER;
 
-export const isRightsHolder = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= RIGHTS_HOLDER;
+const isRightsHolder = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= RIGHTS_HOLDER;
 
 export const hasGivenRights = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel === RIGHTS_HOLDER;
 

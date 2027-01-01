@@ -2,7 +2,7 @@ import { listDoors } from './calendar.ts';
 import type { Progress } from './progress.ts';
 import { countReadyRewards } from './reward-track.ts';
 
-export interface ReadyCounts {
+interface ReadyCounts {
   readonly dailyTasks: number;
   readonly rewardTracks: number;
   readonly calendar: number;

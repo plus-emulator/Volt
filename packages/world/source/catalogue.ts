@@ -31,7 +31,7 @@ export interface CatalogueOffer extends Price {
   readonly imagePath: string;
 }
 
-export interface CataloguePromotion {
+interface CataloguePromotion {
   readonly position: number;
   readonly title: string;
   readonly imagePath: string;
