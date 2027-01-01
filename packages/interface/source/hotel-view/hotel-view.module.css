@@ -19,7 +19,7 @@
 
   @media (width < 40rem) {
     .content {
-      inset-block-start: 12.5rem;
+      inset-block-start: 14.75rem;
       inset-inline-start: 1rem;
       inline-size: calc(100% - 2rem);
     }
