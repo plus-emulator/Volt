@@ -21,6 +21,15 @@ interface OwnMenuProps extends PanelToggles {
   readonly children?: SolidElement;
 }
 
+const GuideEntry = (props: Pick<HotelControls, 'player'> & { readonly onPress: () => void }) => {
+  const canBeGuide = followSource(props.player, (player) => player.canBeGuide);
+  return (
+    <Show when={canBeGuide()}>
+      <MenuEntry icon="staff" titleKey="widget.memenu.guide" onPress={props.onPress} />
+    </Show>
+  );
+};
+
 export const OwnMenu = (props: OwnMenuProps) => {
   const ownId = () => props.controls.player.details?.id ?? 0;
   const invitationCount = followSource(props.controls.groups.groups, (groups) => groups.invitationCount);
@@ -60,6 +69,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       >
         <CountBadge count={unreadForumCount()} label="unread forums" />
       </MenuEntry>
+      <GuideEntry player={props.controls.player} onPress={() => props.onToggle('guide-tool')} />
       <Show when={props.isInRoom && IS_TOUCH}>
         <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
       </Show>

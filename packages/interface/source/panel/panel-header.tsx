@@ -21,7 +21,7 @@ interface PanelHeaderProps {
   readonly subtitle?: string | undefined;
   readonly grip?: Grip | undefined;
   readonly onHelp?: (() => void) | undefined;
-  readonly onClose: () => void;
+  readonly onClose?: (() => void) | undefined;
 }
 
 export const PanelHeader = (props: PanelHeaderProps) => {
@@ -41,7 +41,7 @@ export const PanelHeader = (props: PanelHeaderProps) => {
       <Show when={props.onHelp}>
         {(showHelp) => <HelpButton class={[styles['button'], styles['help']]} onPress={() => showHelp()()} />}
       </Show>
-      <CloseButton onPress={() => props.onClose()} />
+      <Show when={props.onClose}>{(close) => <CloseButton onPress={() => close()()} />}</Show>
     </header>
   );
 };

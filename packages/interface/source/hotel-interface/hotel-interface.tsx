@@ -13,6 +13,7 @@ import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
+import { OpenGuides } from './open-guides.tsx';
 import { OpenReport } from './open-report.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
@@ -48,6 +49,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />
         <OpenForums controls={props.controls} />
+        <OpenGuides controls={props.controls} />
         <OpenReport controls={props.controls} />
         <OpenStaffDesk controls={props.controls} />
       </Show>

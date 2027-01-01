@@ -20,6 +20,7 @@ import {
   GroupMembers,
   Groups,
   Habbicons,
+  HelpDesk,
   HotelNews,
   Inventory,
   Music,
@@ -79,10 +80,16 @@ const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
   return { preferences, room };
 };
 
+const createSafetyWorld = (): Pick<HotelWorld, 'helpDesk' | 'reports'> => ({
+  helpDesk: new HelpDesk(),
+  reports: new Reports(),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const { preferences, room } = createRoomWorld();
   return {
+    ...createSafetyWorld(),
     ...createShopWorld(),
     ...createWiredWorld(room),
     announcements: new Announcements(),
@@ -117,7 +124,6 @@ export const createHotelWorld = (): HotelWorld => {
     progress: new Progress(),
     purse: new Purse(),
     quizzes: new Quizzes(),
-    reports: new Reports(),
     room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
