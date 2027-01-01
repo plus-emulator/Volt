@@ -43,7 +43,7 @@
     position: relative;
     grid-column: 2;
     align-self: start;
-    padding-block-start: 0.0938rem;
+    padding-block: 0.0938rem 0.1875rem;
     max-block-size: 4lh;
     margin: 0;
     overflow-y: auto;
