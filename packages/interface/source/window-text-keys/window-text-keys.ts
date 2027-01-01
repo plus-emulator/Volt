@@ -68,8 +68,10 @@ const SHARED_TEXT_KEYS = [
   'generic.hccenter',
   'generic.level',
   'generic.loading',
+  'generic.no',
   'generic.ok',
   'generic.search',
+  'generic.yes',
   'save',
 ] as const;
 

@@ -1,4 +1,5 @@
 import type { JSX } from '@solidjs/web';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './help-button.module.css';
 
@@ -9,11 +10,12 @@ interface HelpButtonProps {
 
 export const HelpButton = (props: HelpButtonProps) => {
   loadPanelArt('frame-help');
+  const readText = useFirstRoomTexts();
   return (
     <button
       class={[styles['help'], props.class]}
       type="button"
-      aria-label="Help"
+      aria-label={readText('toolbar.help')}
       onPointerDown={(event) => event.stopPropagation()}
       onClick={() => props.onPress()}
     >
