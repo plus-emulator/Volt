@@ -8,6 +8,8 @@ import {
   encodeForgetSearch,
   encodeRememberNavigatorWindow,
   encodeRemoveFavourite,
+  encodeCheckBadgeRequest,
+  encodeRequestBadge,
   encodeRequestBonusRare,
   encodeRequestHotelPromotions,
   encodeRequestNavigatorChoices,
@@ -104,6 +106,14 @@ export class NavigatorCommands {
 
   readonly requestHotelPromotions = (): void => {
     this.#send(encodeRequestHotelPromotions());
+  };
+
+  readonly checkBadgeRequest = (requestCode: string): void => {
+    this.#send(encodeCheckBadgeRequest({ requestCode }));
+  };
+
+  readonly requestBadge = (requestCode: string): void => {
+    this.#send(encodeRequestBadge({ requestCode }));
   };
 
   readonly requestBonusRare = (): void => {

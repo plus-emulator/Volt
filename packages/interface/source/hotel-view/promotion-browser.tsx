@@ -11,7 +11,7 @@ import styles from './promotion-browser.module.css';
 
 interface PromotionBrowserProps {
   readonly promotions: readonly HotelPromotion[];
-  readonly controls: Pick<HotelControls, 'links' | 'locateImage'>;
+  readonly controls: Pick<HotelControls, 'hotelNews' | 'links' | 'locateImage'>;
 }
 
 const FADE_MILLISECONDS = 500;

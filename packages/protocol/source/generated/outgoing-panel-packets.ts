@@ -2079,12 +2079,6 @@ export const encodeRequestPopularFigures = (packet: { readonly count: number }):
 export const encodeRequestBadgeDescription = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1043).writeString(packet.code).finish();
 
-export const encodeRequestBadge = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(105).writeString(packet.requestCode).finish();
-
-export const encodeCheckBadgeRequest = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(1784).writeString(packet.requestCode).finish();
-
 export const encodeHangPoleNote = (packet: {
   readonly furnitureId: number;
   readonly location: string;

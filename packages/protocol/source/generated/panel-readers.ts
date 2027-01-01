@@ -2343,11 +2343,6 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
-  [
-    614,
-    (reader) => ({ kind: 'badgeRequestAnswered', requestCode: reader.readString(), isFulfilled: reader.readBoolean() }),
-  ],
-
   [1287, (reader) => ({ kind: 'poleNoteWanted', furnitureId: reader.readInteger(), location: reader.readString() })],
 
   [

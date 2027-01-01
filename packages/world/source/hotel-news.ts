@@ -18,6 +18,7 @@ export interface BonusRare {
 export class HotelNews extends Subscribable {
   #promotions: readonly HotelPromotion[] = [];
   #bonusRare: BonusRare | undefined;
+  #answersByRequestCode: ReadonlyMap<string, boolean> = new Map();
 
   get promotions(): readonly HotelPromotion[] {
     return this.#promotions;
@@ -27,8 +28,17 @@ export class HotelNews extends Subscribable {
     return this.#bonusRare;
   }
 
+  hasGivenBadge(requestCode: string): boolean | undefined {
+    return this.#answersByRequestCode.get(requestCode);
+  }
+
   listPromotions(promotions: readonly HotelPromotion[]): void {
     this.#promotions = promotions;
+    this.announce();
+  }
+
+  answerBadgeRequest(requestCode: string, isFulfilled: boolean): void {
+    this.#answersByRequestCode = new Map(this.#answersByRequestCode).set(requestCode, isFulfilled);
     this.announce();
   }
 

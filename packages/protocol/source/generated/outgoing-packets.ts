@@ -413,3 +413,9 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
+
+export const encodeRequestBadge = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(105).writeString(packet.requestCode).finish();
+
+export const encodeCheckBadgeRequest = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1784).writeString(packet.requestCode).finish();

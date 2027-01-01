@@ -4820,7 +4820,6 @@ export type PanelPacket =
   | ScratchRefusedPacket
   | PopularFiguresListedPacket
   | BadgeDescribedPacket
-  | BadgeRequestAnsweredPacket
   | PoleNoteWantedPacket
   | NestQuestionAskedPacket
   | NestAnsweredPacket

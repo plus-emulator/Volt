@@ -14,6 +14,8 @@ export interface NewsColors {
 interface HotelNewsCommands {
   readonly requestHotelPromotions: () => void;
   readonly requestBonusRare: () => void;
+  readonly checkBadgeRequest: (requestCode: string) => void;
+  readonly requestBadge: (requestCode: string) => void;
 }
 
 export interface HotelNewsControls {

@@ -11,6 +11,8 @@ export const applyHotelNewsPacket = createApplier<HotelNews>({
         link: linkType === NO_LINK ? '' : link.trim(),
       })),
     ),
+  badgeRequestAnswered: (hotelNews, { isFulfilled, requestCode }) =>
+    hotelNews.answerBadgeRequest(requestCode, isFulfilled),
   bonusRareShown: (hotelNews, { className, credits, creditsLeft }) =>
     hotelNews.showBonusRare(credits > 0 ? { className, credits, creditsLeft } : undefined),
 });

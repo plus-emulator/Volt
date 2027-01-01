@@ -1801,6 +1801,15 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         name: reader.readString(),
       }),
     ],
+
+    [
+      614,
+      (reader) => ({
+        kind: 'badgeRequestAnswered',
+        requestCode: reader.readString(),
+        isFulfilled: reader.readBoolean(),
+      }),
+    ],
   ],
 );
 
@@ -1816,5 +1825,5 @@ export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   2228, 2381, 3468, 2936, 1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008,
   1511, 1319, 1915, 2315, 2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732,
   3488, 2353, 2968, 3222, 334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
-  1939, 425, 3109, 3792, 3961, 614, 1287, 1306, 935, 798, 3372, 1898,
+  1939, 425, 3109, 3792, 3961, 1287, 1306, 935, 798, 3372, 1898,
 ]);
