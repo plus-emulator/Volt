@@ -1,8 +1,27 @@
 import type { Sprite } from './sprite.ts';
 
+const WALL_SHIFT = 0.5;
+
 const readOwnerNumber = ({ owner }: Sprite): number => {
   if (owner?.kind === 'avatar') return owner.roomIndex;
-  return owner?.id ?? 0;
+  return owner?.kind === 'wall' ? owner.id - WALL_SHIFT : (owner?.id ?? 0);
+};
+
+export const compareDepth = (first: Sprite, second: Sprite): number =>
+  second.depth - first.depth || readOwnerNumber(second) - readOwnerNumber(first);
+
+export const countBehind = (sprites: readonly Sprite[], depth: number, knownCount = 0): number => {
+  const next = sprites[knownCount];
+  if (!next || next.depth < depth) return knownCount;
+  let lowest = knownCount + 1;
+  let highest = sprites.length;
+  while (lowest < highest) {
+    const middle = Math.floor((lowest + highest) / 2);
+    const sprite = sprites[middle];
+    if (sprite && sprite.depth >= depth) lowest = middle + 1;
+    else highest = middle;
+  }
+  return lowest;
 };
 
 export class DepthOrder {
@@ -23,22 +42,6 @@ export class DepthOrder {
     }
     this.#arranged = arranged;
     return arranged;
-  }
-
-  countBehind(depth: number, knownCount: number): number {
-    let lowest = knownCount;
-    let highest = this.#places.length;
-    if (this.#depthAt(lowest) < depth) return lowest;
-    while (lowest < highest) {
-      const middle = Math.floor((lowest + highest) / 2);
-      if (this.#depthAt(middle) >= depth) lowest = middle + 1;
-      else highest = middle;
-    }
-    return lowest;
-  }
-
-  #depthAt(rank: number): number {
-    return this.#depths[this.#places[rank] ?? 0] ?? 0;
   }
 
   #hasNewDepths(sprites: readonly Sprite[]): boolean {

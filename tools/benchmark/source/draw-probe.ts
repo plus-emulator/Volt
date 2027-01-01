@@ -1,3 +1,4 @@
+import type { RoomCanvas } from '@volt/hotel/room-canvas.ts';
 import { RoomRenderer } from '@volt/webgl';
 import { watchCalls } from './watch-calls.ts';
 
@@ -18,10 +19,6 @@ export interface DrawCosts {
   readonly mostDrawCalls: number;
   readonly mostTextureBytes: number;
   readonly longestFrame: FrameWork | undefined;
-}
-
-interface SceneOwner {
-  readonly update: (now: number) => void;
 }
 
 const readNumber = (value: unknown): number => (typeof value === 'number' ? value : 0);
@@ -69,7 +66,7 @@ export class DrawProbe {
     return this.#lastDrawAt;
   }
 
-  watchScene(scene: SceneOwner): void {
+  watchScene(scene: RoomCanvas['scene']): void {
     watchCalls(scene, 'update', (_scene, _input, sceneMilliseconds) => this.#addWork({ sceneMilliseconds }));
   }
 

@@ -20,10 +20,12 @@ export { enlargeSmallArt } from './furniture/enlarge-art.ts';
 export { drawTintedIcon } from './furniture/draw-icon.ts';
 export { drawFurniture, listStates } from './furniture/draw-furniture.ts';
 export { findStateAfter } from './furniture/furniture-animation.ts';
-export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furniture/furniture-display.ts';
+export type { FurnitureLookLoader, PictureLoader } from './furniture/look-loader.ts';
+export type { FurnitureLook } from './furniture/play-furniture.ts';
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
 export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
 export type { DarkArea } from './dark-area.ts';
+export { type DrawUrgency, type FrameBudget, isHeldBack } from './frame-budget.ts';
 export { findTile } from './find-tile.ts';
 export {
   type Lamp,

@@ -5,7 +5,7 @@ import { findPlayingAnimation } from './animation-queue.ts';
 import { composeFurniture } from './compose-furniture.ts';
 import { readStateNumber } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
-import type { FurnitureLook } from './furniture-display.ts';
+import type { FurnitureLook } from './play-furniture.ts';
 
 const FRAMES_UNTIL_SETTLED = 1_000_000;
 const FIRST_TRANSITION = 100;

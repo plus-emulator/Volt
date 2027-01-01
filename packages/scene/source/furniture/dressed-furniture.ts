@@ -2,9 +2,11 @@ import type { FurnitureReference } from '@volt/world';
 import { DepthOrder } from '../depth-order.ts';
 import type { Dressers } from '../dressers.ts';
 import type { Sprite } from '../sprite.ts';
-import type { Furnishings, FurnitureChange } from './furnishings.ts';
-import type { RedrawnFurniture } from './furniture-display.ts';
+import type { Furnishings } from './furnishings.ts';
+import type { FurnitureChange, RedrawnFurniture } from './furniture-display.ts';
+import { SortedSprites } from './sorted-sprites.ts';
 
+const MOST_EXCHANGED_SHARE = 0.15;
 const FADED_OPACITY = 0.2;
 
 interface DressOptions {
@@ -13,10 +15,18 @@ interface DressOptions {
   readonly onChange: () => void;
 }
 
+interface Exchange {
+  readonly previous: readonly Sprite[];
+  readonly dressed: readonly Sprite[];
+}
+
+const hasSameDepths = ({ dressed, previous }: Exchange): boolean =>
+  dressed.length === previous.length && dressed.every(({ depth }, place) => depth === previous[place]?.depth);
+
 export class DressedFurniture {
   readonly #options: DressOptions;
   readonly #order = new DepthOrder();
-  #sprites: Sprite[] = [];
+  readonly #sorted = new SortedSprites();
   readonly #fadedSprites = new WeakMap<Sprite, Sprite>();
   #isFaded = false;
   #hasNewDress = false;
@@ -26,11 +36,7 @@ export class DressedFurniture {
   }
 
   get sprites(): readonly Sprite[] {
-    return this.#sprites;
-  }
-
-  countBehind(depth: number, knownCount: number): number {
-    return this.#order.countBehind(depth, knownCount);
+    return this.#sorted.sprites;
   }
 
   fade(isFaded: boolean): void {
@@ -44,10 +50,12 @@ export class DressedFurniture {
     this.#options.onChange();
   }
 
-  update({ hasNewFurniture, redrawnFurniture }: FurnitureChange, now: number): void {
-    const isOutdated = this.#options.dressers.prepare(now) || this.#hasNewDress || hasNewFurniture;
+  update({ hasLostFurniture, redrawnFurniture }: FurnitureChange, now: number): void {
+    const { dressers, furnishings } = this.#options;
+    const hasManyChanges = redrawnFurniture.length > furnishings.placedCount * MOST_EXCHANGED_SHARE;
+    const isOutdated = dressers.prepare(now) || this.#hasNewDress || hasLostFurniture || hasManyChanges;
     this.#hasNewDress = false;
-    if (isOutdated || !redrawnFurniture.every((redrawn) => this.#exchange(redrawn))) this.#dressAll();
+    if (isOutdated || !this.#exchangeAll(redrawnFurniture.map((redrawn) => this.#dressBoth(redrawn)))) this.#dressAll();
   }
 
   #dressAll(): void {
@@ -57,7 +65,7 @@ export class DressedFurniture {
         for (const sprite of this.#dress({ kind, id: furniture.id }, sprites)) dressed.push(sprite);
       }
     }
-    this.#sprites = [...this.#order.arrange(dressed)];
+    this.#sorted.replaceAll(this.#order.arrange(dressed));
   }
 
   #dress(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {
@@ -71,21 +79,28 @@ export class DressedFurniture {
     return faded;
   }
 
-  #exchange({ kind, placed, previousSprites }: RedrawnFurniture): boolean {
+  #dressBoth({ kind, placed, previousSprites }: RedrawnFurniture): Exchange {
     const furniture = { kind, id: placed.furniture.id };
-    const previous = this.#dress(furniture, previousSprites);
-    const dressed = this.#dress(furniture, placed.sprites);
-    return dressed.length === previous.length && dressed.every((sprite, place) => this.#swap(previous[place], sprite));
+    return { previous: this.#dress(furniture, previousSprites), dressed: this.#dress(furniture, placed.sprites) };
   }
 
-  #swap(previous: Sprite | undefined, sprite: Sprite): boolean {
-    if (sprite === previous) return true;
-    const { depth } = sprite;
-    if (depth !== previous?.depth) return false;
-    let place = this.countBehind(depth, 0) - 1;
-    while (this.#sprites[place]?.depth === depth && this.#sprites[place] !== previous) place -= 1;
-    if (this.#sprites[place] !== previous) return false;
-    this.#sprites[place] = sprite;
-    return true;
+  #exchangeAll(exchanges: readonly Exchange[]): boolean {
+    const moved: Exchange[] = [];
+    for (const exchange of exchanges) {
+      if (!hasSameDepths(exchange)) moved.push(exchange);
+      else if (!this.#swapAll(exchange)) return false;
+    }
+    if (moved.length === 0) return true;
+    return this.#sorted.exchange(
+      moved.flatMap(({ previous }) => previous),
+      moved.flatMap(({ dressed }) => dressed),
+    );
+  }
+
+  #swapAll({ dressed, previous }: Exchange): boolean {
+    return dressed.every((sprite, place) => {
+      const shown = previous[place];
+      return shown === sprite || (shown !== undefined && this.#sorted.swap(shown, sprite));
+    });
   }
 }

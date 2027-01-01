@@ -1,22 +1,23 @@
-import type { FloorFurniture, FurnitureReference, MoodLightPreset, Room, RoomChange, Tile } from '@volt/world';
+import type { FloorFurniture, FurnitureReference, MoodLightPreset, Room, RoomChange } from '@volt/world';
 import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
 import { CompanionCarrier } from './avatar/companion-carrier.ts';
 import type { DarkArea } from './dark-area.ts';
 import { type Dresser, Dressers } from './dressers.ts';
+import { type DrawUrgency, type FrameBudget, isHeldBack } from './frame-budget.ts';
 import { turnFurniture } from './furniture/fit-furniture.ts';
 import { DressedFurniture } from './furniture/dressed-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import { Furnishings, type FurnitureArtSource } from './furniture/furnishings.ts';
 import type { FurnitureArt } from './furniture/furniture-art.ts';
+import type { FurnitureChange } from './furniture/furniture-display.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
-import { findTile } from './find-tile.ts';
-import { isOnRoom } from './is-on-room.ts';
 import { Highlights } from './highlights.ts';
 import type { LampLight } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
 import type { Point } from './projection.ts';
+import { ScenePointer } from './scene-pointer.ts';
 import type { SpriteOwner } from './sprite.ts';
 import type { Landscape } from './surfaces/landscape.ts';
 import type { MarkedArea } from './surfaces/marked-area.ts';
@@ -36,14 +37,13 @@ interface DressSource {
 
 const UNSEEN_CHANGES = new Set<RoomChange['kind']>(['visit', 'rights', 'policies', 'placementRefused']);
 
-type WalkTileFinder = (point: Point, owner: SpriteOwner | undefined) => Tile | undefined;
-
 export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
   readonly dressedFurniture: DressedFurniture;
   readonly tileMarks: TileMarks;
+  readonly pointer: ScenePointer;
   readonly lamps = new RoomLamps(() => this.#refresh());
   readonly highlights = new Highlights();
   readonly #room: Room;
@@ -56,8 +56,6 @@ export class RoomScene {
   readonly #shell: RoomShell;
   readonly #scenery: WindowScenery;
   #layers: readonly SceneLayer[] = [];
-  #point: Point | undefined;
-  #pointedOwner: SpriteOwner | undefined;
   #isStale = false;
 
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
@@ -69,14 +67,9 @@ export class RoomScene {
     this.#furnishings = new Furnishings({
       room,
       artSource,
-      onFloorChange: () => {
-        this.#light.lookAgain();
-        this.#refresh();
-      },
-      onWallChange: () => {
-        this.#scenery.lookAgain();
-        this.#refresh();
-      },
+      onChange: () => this.#refresh(),
+      onFloorChange: () => this.#light.lookAgain(),
+      onWallChange: () => this.#scenery.lookAgain(),
     });
     this.dressedFurniture = new DressedFurniture({
       furnishings: this.#furnishings,
@@ -92,6 +85,7 @@ export class RoomScene {
     });
     this.#avatars = new AvatarCast(room, artSource, onChange);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
+    this.pointer = new ScenePointer({ room, furnishings: this.#furnishings, shell: this.#shell, scene: this });
     room.subscribe((change) => this.#follow(change));
   }
 
@@ -167,62 +161,39 @@ export class RoomScene {
     return art && turnFurniture(furniture, art);
   }
 
-  readonly findWalkTile: WalkTileFinder = (point, owner) => {
-    if (owner?.kind === 'floor') return this.#furnishings.floor.findSeatTile(owner.id, point);
-    return owner ? undefined : findTile(point, this.#room.floorPlan);
-  };
-
-  get pointedOwner(): SpriteOwner | undefined {
-    return this.#pointedOwner;
-  }
-
-  get isRoomPointed(): boolean {
-    return this.#point !== undefined && isOnRoom(this.#point, this.#room);
-  }
-
-  get #isCarrying(): boolean {
-    const { companionCarrier, floorCarrier, wallCarrier } = this;
-    return floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined || companionCarrier.isCarrying;
-  }
-
   readonly markArea = (markedArea: MarkedArea | undefined): void => {
     this.#shell.markArea(markedArea);
   };
 
-  pointAt(point: Point | undefined, findMarkedTile = this.findWalkTile): void {
-    this.#point = point;
-    const tile = point && findTile(point, this.#room.stackingMap);
-    const freePoint = this.#isCarrying ? undefined : point;
-    this.#pointedOwner = freePoint && this.findOwnerAt(freePoint);
-    const walkPoint = this.#shell.hasMarkedArea ? undefined : freePoint;
-    this.tileMarks.pointAt(
-      walkPoint && findMarkedTile(walkPoint, this.#pointedOwner),
-      walkPoint && this.#findSeatHeight(walkPoint),
-    );
-    this.floorCarrier.pointAt(tile);
-    this.companionCarrier.pointAt(tile);
-    this.wallCarrier.pointAt(point);
+  update(now: number, budget: FrameBudget): DrawUrgency {
+    const urgency = this.#furnishings.compose(now, budget);
+    if (isHeldBack(urgency)) return urgency;
+    const furnitureChange = this.#furnishings.update(now);
+    if (this.#hasChanged(furnitureChange, now)) this.#arrange(furnitureChange, now);
+    const isResting = urgency === 'soon' && furnitureChange.hasNewFurniture && !budget.hasTimeLeft();
+    return isResting ? 'later' : urgency;
   }
 
-  update(now: number): void {
-    const furnitureChange = this.#furnishings.update(now);
-    const changes = [
+  #hasChanged({ redrawnFurniture }: FurnitureChange, now: number): boolean {
+    return [
       this.#isStale,
-      furnitureChange.redrawnFurniture.length > 0,
+      redrawnFurniture.length > 0,
       this.#avatars.update(now),
       this.#light.update(now),
       this.#scenery.nextChangeAt <= now,
       this.lamps.nextChangeAt <= now,
       this.#dressers.nextChangeAt <= now,
-    ];
-    if (!changes.includes(true)) return;
+    ].includes(true);
+  }
+
+  #arrange(furnitureChange: FurnitureChange, now: number): void {
     this.#scenery.update(this.#furnishings.wall.placedFurniture, now);
     this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
     this.dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#shell.surfaces),
       windowViews: this.#scenery.windowViews,
-      furniture: this.dressedFurniture,
+      furnitureSprites: this.dressedFurniture.sprites,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#shell.patterns.tileCursor),
       avatars: this.#dressers.dressAvatars(this.#avatars.members),
     });
@@ -230,16 +201,12 @@ export class RoomScene {
   }
 
   #follow(change: RoomChange): void {
+    if (change.kind === 'cleared') this.#layers = [];
     this.#shell.follow(change);
     this.#furnishings.follow(change);
     this.#avatars.follow(change);
     this.#light.follow(change);
     if (!UNSEEN_CHANGES.has(change.kind)) this.#refresh();
-  }
-
-  #findSeatHeight(point: Point): number | undefined {
-    const isOverSeat = this.findWalkTile(point, this.#pointedOwner) !== undefined;
-    return isOverSeat ? this.#furnishings.findSeatHeight(this.#pointedOwner) : undefined;
   }
 
   #refresh(): void {

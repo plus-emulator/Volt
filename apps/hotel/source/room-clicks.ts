@@ -61,8 +61,10 @@ export class RoomClicks {
   readonly findWalkTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined => {
     const { scene, wiredRoom } = this.#sources;
     if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
-    if (owner?.kind !== 'avatar') return scene.findWalkTile(point, this.#findReached(owner));
-    return this.#isWalkedUnder(owner.roomIndex) ? scene.findWalkTile(point, undefined) : this.#findAvatarTile(owner);
+    if (owner?.kind !== 'avatar') return scene.pointer.findWalkTile(point, this.#findReached(owner));
+    return this.#isWalkedUnder(owner.roomIndex)
+      ? scene.pointer.findWalkTile(point, undefined)
+      : this.#findAvatarTile(owner);
   };
 
   readonly findMarkedTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined =>

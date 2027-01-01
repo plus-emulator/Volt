@@ -27,7 +27,7 @@ export const followArenaPointer = ({ control, takeChosenLob, stage }: PointerOpt
 
   const pointAt = (aim: Aim | undefined): void => {
     arenaRoom.aimAt(aim && control.findOpponent(aim)?.id);
-    roomCanvas.scene.pointAt(aim?.point);
+    roomCanvas.scene.pointer.pointAt(aim?.point);
   };
 
   element.addEventListener('pointerdown', (start) => {

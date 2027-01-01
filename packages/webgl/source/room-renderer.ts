@@ -1,7 +1,9 @@
+import type { FrameBudget } from '@volt/scene';
 import darknessSource from './darkness.glsl?raw';
 import { type BlendGroup, DrawList, type Picture } from './draw-list.ts';
 import { DrawListTexture } from './draw-list-texture.ts';
 import { FrameAtlas } from './frame-atlas.ts';
+import { type DrawTiming, FramePace } from './frame-pace.ts';
 import fullViewSource from './full-view.glsl?raw';
 import { RoomPrograms } from './room-programs.ts';
 import { ShrunkenPicture } from './shrunken-picture.ts';
@@ -23,6 +25,7 @@ const isSameShift = (shift: RoomShift, drawn: RoomShift | undefined): boolean =>
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
   readonly #isSeeThrough: boolean;
+  readonly #pace = new FramePace();
   #drawList = new DrawList();
   #graphics: GraphicsState;
   #filledLayers: Picture['layers'] | undefined;
@@ -73,13 +76,19 @@ export class RoomRenderer {
     this.#drawnShift = undefined;
   }
 
-  draw(picture: Picture, shift: RoomShift, uploadDeadline: number): boolean {
+  planFrame(deadline: number): FrameBudget {
+    return this.#pace.plan(deadline, this.#graphics.atlas.waitingPixelCount);
+  }
+
+  postpone(isBuilding: boolean): void {
+    this.#pace.postpone(isBuilding);
+  }
+
+  draw(picture: Picture, shift: RoomShift, timing: DrawTiming): boolean {
     if (isSameShift(shift, this.#drawnShift) && this.#isDrawn(picture)) return true;
     const { backdrop, darkArea, lampLight, layers, light } = picture;
     if (layers !== this.#filledLayers) this.#uploadDrawList(picture);
-    const { atlas } = this.#graphics;
-    atlas.uploadWaitingFrames(uploadDeadline);
-    if (atlas.hasWaitingFrames) return false;
+    if (!this.#pace.upload(this.#graphics.atlas, timing, this.#drawnPicture !== undefined)) return false;
     this.#drawnShift = shift;
     this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;

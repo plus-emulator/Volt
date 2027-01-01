@@ -26,11 +26,11 @@ export interface NewFurnitureOrder {
 
 export const findPlacing = (
   { furniture, placer }: NewFurnitureOrder,
-  { floorCarrier, isRoomPointed, wallCarrier }: Pick<RoomScene, 'floorCarrier' | 'isRoomPointed' | 'wallCarrier'>,
+  { floorCarrier, pointer, wallCarrier }: Pick<RoomScene, 'floorCarrier' | 'pointer' | 'wallCarrier'>,
 ): (() => void) | undefined => {
   const { fittedFurniture: floorFurniture } = floorCarrier;
   const { fittedFurniture: wallFurniture } = wallCarrier;
-  if (placer.decorate) return isRoomPointed ? placer.decorate : undefined;
+  if (placer.decorate) return pointer.isOnRoom ? placer.decorate : undefined;
   if (floorFurniture) return () => placer.placeOnFloor(furniture, floorFurniture);
   return wallFurniture && (() => placer.hang(furniture, wallFurniture));
 };

@@ -1,35 +1,22 @@
-import { type FurnitureReference, isMoving, locate, type Posture, type Tile } from '@volt/world';
-import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
+import type { FurnitureReference, Tile } from '@volt/world';
+import type { FrameBudget } from '../frame-budget.ts';
 import { type Bounds, measureBounds } from '../measure-bounds.ts';
 import { outline } from '../outline.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
-import { findNextFloat } from './chest-contents.ts';
-import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
+import { ChangeTimetable } from './change-timetable.ts';
+import type { PositionedFurniture } from './compose-furniture.ts';
 import { findSeatTile, measureSeatHeight } from './find-seat-tile.ts';
-import { findPlayingAnimation, listCurrentAnimations, planAnimations } from './animation-queue.ts';
+import { planAnimations } from './animation-queue.ts';
 import type { FurnitureArt } from './furniture-art.ts';
-import type { LayerPicture } from './layer-picture.ts';
-
-export interface FurnitureLook {
-  readonly art: FurnitureArt;
-  readonly colorNumber: number;
-  readonly posture: Posture | undefined;
-}
+import { FurnitureQueue } from './furniture-queue.ts';
+import { type FurnitureLookLoader, type FurnitureModel, isSameModel, type PictureLoader } from './look-loader.ts';
+import { NewArtCounter } from './new-art-counter.ts';
+import { type FurnitureLook, type LookedFurniture, type PlacedFurniture, playFurniture } from './play-furniture.ts';
 
 interface FurniturePreview {
   readonly id: number;
   readonly furniture: PositionedFurniture | undefined;
-}
-
-export interface PlacedFurniture {
-  readonly furniture: PositionedFurniture;
-  readonly look: FurnitureLook;
-  readonly picture: LayerPicture | undefined;
-  readonly animations: readonly number[];
-  readonly animationStart: number | undefined;
-  readonly sprites: readonly Sprite[];
-  readonly nextChangeAt: number;
 }
 
 export interface RedrawnFurniture {
@@ -38,17 +25,11 @@ export interface RedrawnFurniture {
   readonly previousSprites: readonly Sprite[];
 }
 
-type FurnitureModel = Pick<PositionedFurniture, 'typeId' | 'state'>;
-
-export type FurnitureLookLoader = (
-  kind: FurnitureReference['kind'],
-  model: FurnitureModel,
-) => Promise<FurnitureLook | undefined>;
-
-export type PictureLoader = (
-  art: FurnitureArt,
-  furniture: PositionedFurniture,
-) => Promise<LayerPicture | undefined> | undefined;
+export interface FurnitureChange {
+  readonly hasNewFurniture: boolean;
+  readonly hasLostFurniture: boolean;
+  readonly redrawnFurniture: readonly RedrawnFurniture[];
+}
 
 interface DisplayOptions {
   readonly kind: FurnitureReference['kind'];
@@ -62,18 +43,22 @@ interface DisplayOptions {
 const PREVIEW_OPACITY = 0.5;
 const HALF_VISIBLE = 0.5;
 
-const isSameModel = (first: FurnitureModel, second: FurnitureModel): boolean =>
-  first.typeId === second.typeId && first.state === second.state;
-
 export class FurnitureDisplay {
   readonly #options: DisplayOptions;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
-  readonly #changingIds = new Set<number>();
+  readonly #queue = new FurnitureQueue();
+  readonly #newFurniture = new Map<number, RedrawnFurniture>();
+  readonly #timetable = new ChangeTimetable();
+  readonly #newArt = new NewArtCounter();
   #preview: FurniturePreview | undefined;
-  #nextChangeAt = Number.POSITIVE_INFINITY;
+  #hasLostFurniture = false;
 
   constructor(options: DisplayOptions) {
     this.#options = options;
+  }
+
+  get placedCount(): number {
+    return this.#placedFurniture.size;
   }
 
   get placedFurniture(): IteratorObject<PlacedFurniture> {
@@ -81,7 +66,7 @@ export class FurnitureDisplay {
   }
 
   get nextChangeAt(): number {
-    return this.#nextChangeAt;
+    return this.#hasLostFurniture || !this.#queue.isEmpty ? 0 : this.#timetable.nextChangeAt;
   }
 
   loadLook(model: FurnitureModel): Promise<FurnitureLook | undefined> {
@@ -89,14 +74,19 @@ export class FurnitureDisplay {
   }
 
   clear(): void {
+    this.#queue.clear();
+    this.#newFurniture.clear();
+    this.#newArt.forget();
     this.#placedFurniture.clear();
-    this.#options.onChange();
+    this.#loseFurniture();
   }
 
   async follow(id: number): Promise<void> {
     const requested = this.#findFurniture(id);
     if (!requested) {
-      if (this.#placedFurniture.delete(id)) this.#options.onChange();
+      this.#queue.delete(id);
+      this.#newFurniture.delete(id);
+      if (this.#placedFurniture.delete(id)) this.#loseFurniture();
       return;
     }
     const look = await this.loadLook(requested);
@@ -114,7 +104,7 @@ export class FurnitureDisplay {
   }
 
   findArt(id: number): FurnitureArt | undefined {
-    return this.#placedFurniture.get(id)?.look.art;
+    return this.#find(id)?.look.art;
   }
 
   findPoint(id: number): Point | undefined {
@@ -135,41 +125,82 @@ export class FurnitureDisplay {
   }
 
   findSeatTile(id: number, point: Point): Tile | undefined {
-    const placed = this.#placedFurniture.get(id);
+    const placed = this.#find(id);
     if (!placed?.look.posture) return undefined;
     const { art, posture } = placed.look;
     return findSeatTile(placed.furniture, { size: art.size, posture }, point);
   }
 
   findSeatHeight(id: number): number | undefined {
-    const placed = this.#placedFurniture.get(id);
+    const placed = this.#find(id);
     if (!placed?.look.posture) return undefined;
     const { art, posture } = placed.look;
     return measureSeatHeight(placed.furniture, { size: art.size, posture });
   }
 
-  update(now: number): readonly RedrawnFurniture[] {
-    if (this.#nextChangeAt > now) return [];
-    this.#nextChangeAt = Number.POSITIVE_INFINITY;
+  composeChanged(now: number): boolean {
+    const { hasChanged } = this.#queue;
+    for (const changed of this.#queue.takeChanged()) this.#compose(changed, now);
+    return hasChanged;
+  }
+
+  composeAdded(now: number, { hasTimeLeft, mostNewPixels }: FrameBudget): boolean {
+    if (mostNewPixels <= 0) return true;
+    let pixelCount = 0;
+    for (const added of this.#queue.takeAdded()) {
+      pixelCount += this.#newArt.countPixels(added.look.art, this.#compose(added, now));
+      if (!hasTimeLeft()) return false;
+      if (pixelCount > mostNewPixels) return true;
+    }
+    return true;
+  }
+
+  update(now: number): FurnitureChange {
+    const redrawnFurniture = [...this.#newFurniture.values(), ...this.#playAnimations(now)];
+    const change = {
+      hasNewFurniture: this.#newFurniture.size > 0,
+      hasLostFurniture: this.#hasLostFurniture,
+      redrawnFurniture,
+    };
+    this.#newFurniture.clear();
+    this.#hasLostFurniture = false;
+    if (change.hasNewFurniture || this.#timetable.nextChangeAt <= now) {
+      this.#timetable.plan((id) => this.#placedFurniture.get(id)?.nextChangeAt);
+    }
+    return change;
+  }
+
+  #compose(looked: LookedFurniture, now: number): readonly Sprite[] {
+    const { id } = looked.furniture;
+    const { previousSprites } = this.#newFurniture.get(id) ?? {};
+    const redrawn = this.#redraw(looked, now);
+    this.#newFurniture.set(id, previousSprites ? { ...redrawn, previousSprites } : redrawn);
+    this.#timetable.add(id);
+    return redrawn.placed.sprites;
+  }
+
+  #playAnimations(now: number): readonly RedrawnFurniture[] {
+    if (this.#timetable.nextChangeAt > now) return [];
     const redrawnFurniture: RedrawnFurniture[] = [];
-    for (const id of this.#changingIds) {
-      const previous = this.#placedFurniture.get(id);
-      if (previous && previous.nextChangeAt <= now) redrawnFurniture.push(this.#redraw(previous, now));
-      this.#awaitChange(id);
+    for (const id of this.#timetable.changingIds) {
+      const placed = this.#newFurniture.has(id) ? undefined : this.#placedFurniture.get(id);
+      if (placed && placed.nextChangeAt <= now) redrawnFurniture.push(this.#redraw(placed, now, placed.sprites));
     }
     return redrawnFurniture;
   }
 
-  #redraw(previous: PlacedFurniture, now: number): RedrawnFurniture {
-    const placed = this.#compose(previous, now);
-    this.#placedFurniture.set(placed.furniture.id, placed);
-    return { kind: this.#options.kind, placed, previousSprites: previous.sprites };
+  #redraw(looked: LookedFurniture, now: number, shownSprites: readonly Sprite[] = []): RedrawnFurniture {
+    const { kind } = this.#options;
+    const { id } = looked.furniture;
+    const previousSprites = this.#placedFurniture.get(id)?.sprites ?? [];
+    const opacity = this.#preview?.id === id ? PREVIEW_OPACITY : 1;
+    const placed = playFurniture(looked, { kind, now, opacity, shownSprites });
+    this.#placedFurniture.set(id, placed);
+    return { kind, placed, previousSprites };
   }
 
-  #awaitChange(id: number): void {
-    const { nextChangeAt } = this.#placedFurniture.get(id) ?? { nextChangeAt: Number.POSITIVE_INFINITY };
-    this.#nextChangeAt = Math.min(this.#nextChangeAt, nextChangeAt);
-    if (nextChangeAt === Number.POSITIVE_INFINITY) this.#changingIds.delete(id);
+  #find(id: number): LookedFurniture | undefined {
+    return this.#queue.find(id) ?? this.#placedFurniture.get(id);
   }
 
   #findFurniture(id: number): PositionedFurniture | undefined {
@@ -177,19 +208,16 @@ export class FurnitureDisplay {
   }
 
   #place(furniture: PositionedFurniture, look: FurnitureLook): void {
-    const previous = this.#placedFurniture.get(furniture.id);
+    const previous = this.#find(furniture.id);
     const isSameState =
       previous?.furniture.state === furniture.state && previous.furniture.rolledAt === furniture.rolledAt;
-    this.#placedFurniture.set(furniture.id, {
+    this.#draw({
       furniture,
       look,
       picture: previous?.picture,
       animations: isSameState ? previous.animations : planAnimations(look.art, furniture, previous?.furniture),
       animationStart: isSameState ? previous.animationStart : undefined,
-      sprites: [],
-      nextChangeAt: 0,
     });
-    this.#startDrawing(furniture.id);
     this.#compareState(previous?.furniture.state, furniture, look.art);
   }
 
@@ -200,46 +228,21 @@ export class FurnitureDisplay {
 
   async #hangPicture(furniture: PositionedFurniture, art: FurnitureArt): Promise<void> {
     const loading = this.#options.loadPicture(art, furniture);
-    if (!loading && !this.#placedFurniture.get(furniture.id)?.picture) return;
+    if (!loading && !this.#find(furniture.id)?.picture) return;
     const picture = await loading;
-    const placed = this.#placedFurniture.get(furniture.id);
+    const placed = this.#find(furniture.id);
     if (placed?.furniture !== furniture) return;
-    this.#placedFurniture.set(furniture.id, { ...placed, picture, sprites: [], nextChangeAt: 0 });
-    this.#startDrawing(furniture.id);
+    this.#draw({ ...placed, picture });
   }
 
-  #startDrawing(id: number): void {
-    this.#changingIds.add(id);
-    this.#nextChangeAt = 0;
+  #draw(looked: LookedFurniture): void {
+    if (this.#placedFurniture.has(looked.furniture.id)) this.#queue.change(looked);
+    else this.#queue.add(looked);
     this.#options.onChange();
   }
 
-  #compose(placed: PlacedFurniture, now: number): PlacedFurniture {
-    const { animations, animationStart, furniture, look, picture, sprites } = placed;
-    const clockFrame = readClockFrame(now);
-    const startFrame = animationStart ?? alignToPose(clockFrame);
-    const elapsedFrames = clockFrame - startFrame;
-    const queue = listCurrentAnimations(furniture, animations, elapsedFrames);
-    const playing = findPlayingAnimation(look.art, queue, elapsedFrames);
-    const shownFurniture = { ...furniture, position: locate(furniture, now) };
-    const nextFrame = Math.min(playing.nextChange, findNextFloat(look.art, picture, elapsedFrames));
-    const opacity = this.#preview?.id === furniture.id ? PREVIEW_OPACITY : 1;
-    return {
-      ...placed,
-      animationStart: startFrame,
-      sprites: composeFurniture(
-        {
-          kind: this.#options.kind,
-          furniture: shownFurniture,
-          ...look,
-          picture,
-          animation: playing.animation,
-          elapsedFrames: playing.elapsedFrames,
-          opacity,
-        },
-        furniture.step ? [] : sprites,
-      ),
-      nextChangeAt: isMoving(furniture, now) ? now : findFrameStart(startFrame + nextFrame),
-    };
+  #loseFurniture(): void {
+    this.#hasLostFurniture = true;
+    this.#options.onChange();
   }
 }

@@ -1,5 +1,5 @@
 import { readStateNumber } from '../furniture/furniture-animation.ts';
-import type { PlacedFurniture } from '../furniture/furniture-display.ts';
+import type { PlacedFurniture } from '../furniture/play-furniture.ts';
 import type { LampSettings } from './lamp-light.ts';
 import { type Bulb, readBulb } from './read-bulb.ts';
 

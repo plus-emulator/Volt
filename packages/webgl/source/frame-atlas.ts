@@ -36,6 +36,8 @@ const countNeighbours = (shelf: readonly Placement[]): number => {
   return count;
 };
 
+const countPixels = ({ height, width }: Frame): number => width * height;
+
 const findShelfKey = ({ page, y }: PageArea): number => page * PAGE_SIZE + y;
 
 export class FrameAtlas {
@@ -48,6 +50,7 @@ export class FrameAtlas {
   readonly #bandPixels = new Uint32Array(MOST_PIXELS_PER_UPLOAD);
   #texture: WebGLTexture | null = null;
   #isFull = false;
+  #waitingPixelCount = 0;
 
   constructor(gl: WebGL2RenderingContext) {
     this.#gl = gl;
@@ -80,7 +83,7 @@ export class FrameAtlas {
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
     this.#lastRoomAreas = new Map();
-    this.#waitingShelves = new Map();
+    this.#forgetWaitingFrames();
   }
 
   get hasLastRoomFrames(): boolean {
@@ -107,8 +110,16 @@ export class FrameAtlas {
       this.restart(1);
       return;
     }
+    for (const shelf of this.#waitingShelves.values()) {
+      for (const [frame] of shelf) this.#areas.delete(frame);
+    }
+    this.#forgetWaitingFrames();
     this.#lastRoomAreas = this.#areas;
     this.#areas = new Map();
+  }
+
+  get waitingPixelCount(): number {
+    return this.#waitingPixelCount;
   }
 
   get hasWaitingFrames(): boolean {
@@ -141,6 +152,7 @@ export class FrameAtlas {
       return undefined;
     }
     this.#areas.set(frame, area);
+    this.#waitingPixelCount += countPixels(frame);
     const shelfKey = findShelfKey(area);
     const shelf = this.#waitingShelves.get(shelfKey);
     if (shelf) shelf.push([frame, area]);
@@ -150,7 +162,7 @@ export class FrameAtlas {
 
   #isRoomSmall(): boolean {
     let pixelCount = 0;
-    for (const { height, width } of this.#areas.keys()) pixelCount += width * height;
+    for (const frame of this.#areas.keys()) pixelCount += countPixels(frame);
     return pixelCount <= PAGE_SIZE * PAGE_SIZE;
   }
 
@@ -158,7 +170,14 @@ export class FrameAtlas {
     const [shelfKey, shelf] = this.#waitingShelves.entries().next().value ?? [0, []];
     const count = countNeighbours(shelf);
     if (count === shelf.length) this.#waitingShelves.delete(shelfKey);
-    return shelf.splice(0, count);
+    const neighbours = shelf.splice(0, count);
+    for (const [frame] of neighbours) this.#waitingPixelCount -= countPixels(frame);
+    return neighbours;
+  }
+
+  #forgetWaitingFrames(): void {
+    this.#waitingShelves = new Map();
+    this.#waitingPixelCount = 0;
   }
 
   #upload(neighbours: readonly Placement[]): void {

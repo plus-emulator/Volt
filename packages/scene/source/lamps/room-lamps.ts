@@ -1,6 +1,7 @@
 import { locate, type Position } from '@volt/world';
-import type { Furnishings, FurnitureChange } from '../furniture/furnishings.ts';
-import type { PlacedFurniture, RedrawnFurniture } from '../furniture/furniture-display.ts';
+import type { Furnishings } from '../furniture/furnishings.ts';
+import type { FurnitureChange, RedrawnFurniture } from '../furniture/furniture-display.ts';
+import type { PlacedFurniture } from '../furniture/play-furniture.ts';
 import { HEIGHT_UNIT, TILE_HALF_HEIGHT } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import {
@@ -110,8 +111,8 @@ export class RoomLamps {
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 
-  #mustLightAgain({ hasNewFurniture, redrawnFurniture }: FurnitureChange, now: number): boolean {
-    if (hasNewFurniture || this.#hasNewSettings || this.#switches.isFading) return true;
+  #mustLightAgain({ hasLostFurniture, hasNewFurniture, redrawnFurniture }: FurnitureChange, now: number): boolean {
+    if (hasNewFurniture || hasLostFurniture || this.#hasNewSettings || this.#switches.isFading) return true;
     return this.#furnitureLight !== undefined && !redrawnFurniture.every((redrawn) => this.#reshape(redrawn, now));
   }
 

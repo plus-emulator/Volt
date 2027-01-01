@@ -1,4 +1,4 @@
-import { type Point, projectPosition, RoomScene } from '@volt/scene';
+import { isHeldBack, type Point, projectPosition, RoomScene } from '@volt/scene';
 import { RoomRenderer, type RoomShift } from '@volt/webgl';
 import { findPlayerAvatar, type Room, type Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
@@ -205,12 +205,16 @@ export class RoomCanvas {
     return this.element.width > 0 && this.element.height > 0;
   }
 
-  #draw(now: number, uploadDeadline = now + FRAME_WORK_MILLISECONDS): number {
-    this.scene.update(now);
+  #draw(now: number, deadline = now + FRAME_WORK_MILLISECONDS): number {
+    const urgency = this.scene.update(now, this.#renderer.planFrame(deadline));
+    if (isHeldBack(urgency)) {
+      this.#renderer.postpone(urgency === 'building');
+      return now;
+    }
     this.#followKeptPlayer();
     if (this.#director) this.#letDirect(this.#director, now);
     const shift = this.#findShift();
-    const isDrawn = this.#renderer.draw(this.scene, shift, uploadDeadline);
+    const isDrawn = this.#renderer.draw(this.scene, shift, { deadline, urgency });
     this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
     this.followers.update();
     if (!isDrawn) return now;

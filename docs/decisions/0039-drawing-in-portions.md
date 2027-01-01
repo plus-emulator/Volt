@@ -2,6 +2,8 @@
 
 Accepted on 29 December 2026.
 
+[0150](0150-room-loading.md) replaces two parts: the scene is built in portions, and a frame that must draw may pass the deadline while little art waits.
+
 After the atlas learned to plan before it uploads, the longest frame of a room change still turned colour indexes of about 300,000 pixels into colours and uploaded them. On the owner's iPhone that frame was too long for 60 frames per second.
 
 ## A frame uploads until 8 ms of script have passed

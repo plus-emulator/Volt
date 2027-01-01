@@ -49,7 +49,7 @@ export class RoomPointer {
       if (builder.isCarrying() && !element.hasPointerCapture(pointerId)) builder.drop();
     });
     element.addEventListener('pointerleave', () => {
-      scene.pointAt(undefined);
+      scene.pointer.pointAt(undefined);
       this.#options.pointAt(undefined);
     });
     element.addEventListener('dblclick', (event) => this.#use(event));
@@ -117,9 +117,9 @@ export class RoomPointer {
   #hover(event: PointerEvent): void {
     const { clicks, pointAt, roomCanvas } = this.#options;
     const { element, scene } = roomCanvas;
-    scene.pointAt(roomCanvas.locatePointer(event), clicks.findMarkedTile);
-    element.style.cursor = clicks.canPress(scene.pointedOwner) ? 'pointer' : '';
-    pointAt(scene.pointedOwner);
+    scene.pointer.pointAt(roomCanvas.locatePointer(event), clicks.findMarkedTile);
+    element.style.cursor = clicks.canPress(scene.pointer.pointedOwner) ? 'pointer' : '';
+    pointAt(scene.pointer.pointedOwner);
   }
 
   #click(event: PointerEvent): void {
