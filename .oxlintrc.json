@@ -82,7 +82,7 @@
       "rules": { "typescript/no-deprecated": "off" }
     },
     {
-      "files": ["plugins/habbo-retros/source/vote-token.ts"],
+      "files": ["plugins/habbo-retros/source/vote-token.ts", "apps/hotel/source/log-out.ts"],
       "rules": { "unicorn/require-post-message-target-origin": "off" }
     },
     {

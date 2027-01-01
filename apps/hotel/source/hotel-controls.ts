@@ -159,10 +159,12 @@ const createChatControls = (
 
 const createConnectionControls = ({
   connection,
+  session,
   settings,
   waitingLines,
-}: ControlSources): Pick<HotelControls, 'connection' | 'logoutUrl' | 'waitingLines'> => ({
+}: ControlSources): Pick<HotelControls, 'connection' | 'logOut' | 'logoutUrl' | 'waitingLines'> => ({
   connection,
+  logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
   logoutUrl: settings.logoutUrl,
   waitingLines,
 });

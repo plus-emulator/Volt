@@ -37,7 +37,7 @@ import type { PanelCommands } from './panel-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { RankingCommands } from './ranking-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
-import { SessionEnding, type SessionStatus } from './session-ending.ts';
+import { LOGGED_OUT_REASON, SessionEnding, type SessionStatus } from './session-ending.ts';
 import { TargetedOfferCommands } from './targeted-offer-commands.ts';
 
 const EARNINGS_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set(['earningsAdded', 'earningsClaimed']);
@@ -132,6 +132,11 @@ export class HotelSession {
 
   sendPluginMessage(message: PluginMessage): void {
     this.#socket.send(encodeSendPluginMessage(message));
+  }
+
+  logOut(): void {
+    this.#ending.endWithReason(LOGGED_OUT_REASON, false);
+    this.disconnect();
   }
 
   disconnect(): void {

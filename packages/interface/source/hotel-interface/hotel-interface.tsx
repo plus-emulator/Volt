@@ -50,6 +50,7 @@ export interface HotelControls extends RoomControls {
   readonly loadPanelCommands: () => void;
   readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
   readonly loadWindowTexts: () => Promise<WindowTexts>;
+  readonly logOut: () => void;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;

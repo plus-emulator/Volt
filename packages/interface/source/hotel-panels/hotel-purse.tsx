@@ -14,19 +14,19 @@ import { OpenRoomGroup } from './open-room-group.tsx';
 interface HotelPurseProps {
   readonly contributions: Contributions;
   readonly groups: GroupControls;
-  readonly logoutUrl: string | undefined;
   readonly panels: OpenPanels;
   readonly progress: ProgressControls;
   readonly room: Room;
   readonly shop: CatalogueControls;
+  readonly logOut: () => void;
 }
 
 export const HotelPurse = (props: HotelPurseProps) => (
   <PurseCard
     controls={props.shop}
-    logoutUrl={props.logoutUrl}
     parts={props.contributions.parts.purse}
     progress={props.progress.progress}
+    onLogOut={props.logOut}
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >

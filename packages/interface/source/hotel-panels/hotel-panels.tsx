@@ -65,7 +65,7 @@ interface HotelPanelsProps {
   readonly habbicons: HabbiconControls;
   readonly habboPages: HabboPageControls;
   readonly loadPanelCommands: () => void;
-  readonly logoutUrl: string | undefined;
+  readonly logOut: () => void;
   readonly market: MarketplaceControls;
   readonly moderation: ModerationControls;
   readonly navigation: NavigatorControls;

@@ -16,10 +16,10 @@ import styles from './purse-card.module.css';
 
 interface PurseCardProps {
   readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'purse' | 'locateImage'>;
-  readonly logoutUrl: string | undefined;
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
   readonly children: SolidElement;
+  readonly onLogOut: () => void;
   readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety') => void;
   readonly onOpenSettings: (section: string) => void;
 }
@@ -50,13 +50,9 @@ export const PurseCard = (props: PurseCardProps) => {
           >
             {readText('toolbar.help')}
           </button>
-          <Show when={props.logoutUrl}>
-            {(logoutUrl) => (
-              <a class={styles['logout']} href={logoutUrl()} target="_top" title={readText('toolbar.logout')}>
-                <ArtIcon name="logout" title={readText('toolbar.logout')} />
-              </a>
-            )}
-          </Show>
+          <button class={styles['logout']} type="button" title={readText('toolbar.logout')} onClick={props.onLogOut}>
+            <ArtIcon name="logout" title={readText('toolbar.logout')} />
+          </button>
           <SettingsMenu openerClass={styles['settings']} onOpen={props.onOpenSettings} />
         </div>
       </div>
