@@ -24,7 +24,7 @@ export const ForumBrowser = (props: ForumBrowserProps) => {
       <ForumHeading
         forum={props.forum}
         list={list()}
-        onOpenGroup={props.groups.commands.open}
+        onOpenGroup={props.groups.windows.open}
         onChangeRules={props.onChangeRules}
       />
       <Shortcuts forums={forums} onBrowse={commands.browse} />

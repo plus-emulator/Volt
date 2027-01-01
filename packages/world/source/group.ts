@@ -76,15 +76,6 @@ export interface GroupMember {
 
 export type MemberFilter = 'everyone' | 'administrators' | 'requested' | 'invited';
 
-export interface WantedMembers {
-  readonly groupId: number;
-  readonly filter: MemberFilter;
-}
-
-export type WantedGroupPart =
-  | { readonly groupId: number; readonly part: 'summary' | 'management' | 'invitation' }
-  | (WantedMembers & { readonly part: 'members' });
-
 export interface MemberSearch {
   readonly groupId: number;
   readonly filter: MemberFilter;
@@ -98,12 +89,9 @@ export interface MemberPage extends MemberSearch {
   readonly pageCount: number;
 }
 
-export interface AskedRemoval {
+export interface MemberRemoval {
   readonly groupId: number;
   readonly accountId: number;
-}
-
-export interface MemberRemoval extends AskedRemoval {
   readonly furnitureCount: number;
 }
 

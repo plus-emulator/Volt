@@ -1,4 +1,4 @@
-import type { FoundingOptions, GroupDetails, GroupLook, GroupPage, RoomGroup } from './group.ts';
+import type { FoundingOptions, GroupDetails, GroupLook, GroupManagement, GroupPage, RoomGroup } from './group.ts';
 import { forgetOldest } from './forget-oldest.ts';
 import type { BadgeKit } from './group-badge.ts';
 import { Subscribable } from './subscribable.ts';
@@ -11,14 +11,19 @@ export interface OwnGroup extends RoomGroup, GroupLook {
   readonly isOwner: boolean;
 }
 
-export class Groups extends Subscribable {
+export type GroupsChange =
+  | { readonly kind: 'foundingOffered'; readonly options: FoundingOptions }
+  | { readonly kind: 'founded'; readonly groupId: number }
+  | { readonly kind: 'clubNeeded'; readonly action: 'join' | 'manage' };
+
+export class Groups extends Subscribable<[change?: GroupsChange]> {
   #own: readonly OwnGroup[] | undefined;
   #page: GroupPage | undefined;
-  #foundingOptions: FoundingOptions | undefined;
   #foundingRefusalCount = 0;
   #badgeKit: BadgeKit | undefined;
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
+  #management: GroupManagement | undefined;
   readonly #detailsById = new Map<number, GroupDetails>();
 
   get own(): readonly OwnGroup[] | undefined {
@@ -27,10 +32,6 @@ export class Groups extends Subscribable {
 
   get page(): GroupPage | undefined {
     return this.#page;
-  }
-
-  get foundingOptions(): FoundingOptions | undefined {
-    return this.#foundingOptions;
   }
 
   get foundingRefusalCount(): number {
@@ -43,6 +44,10 @@ export class Groups extends Subscribable {
 
   get invitationCount(): number {
     return this.#invitationCount;
+  }
+
+  get management(): GroupManagement | undefined {
+    return this.#management;
   }
 
   get detailsById(): ReadonlyMap<number, GroupDetails> {
@@ -75,25 +80,32 @@ export class Groups extends Subscribable {
     this.announce();
   }
 
-  readonly closePage = (): void => {
+  closePage(): void {
     this.#page = undefined;
     this.announce();
-  };
+  }
 
-  prepareFounding(options: FoundingOptions): void {
-    this.#foundingOptions = options;
+  manage(management: GroupManagement): void {
+    this.#management = management;
     this.announce();
+  }
+
+  offerFounding(options: FoundingOptions): void {
+    this.announce({ kind: 'foundingOffered', options });
+  }
+
+  finishFounding(groupId: number): void {
+    this.announce({ kind: 'founded', groupId });
+  }
+
+  needClub(action: 'join' | 'manage'): void {
+    this.announce({ kind: 'clubNeeded', action });
   }
 
   refuseFounding(): void {
     this.#foundingRefusalCount += 1;
     this.announce();
   }
-
-  readonly stopFounding = (): void => {
-    this.#foundingOptions = undefined;
-    this.announce();
-  };
 
   receiveBadgeKit(badgeKit: BadgeKit): void {
     this.#badgeKit = badgeKit;

@@ -20,7 +20,7 @@ const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], place: 'center', ma
 export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   loadPanelArt('groups');
   const readText = useWindowTexts();
-  const close = (): void => props.controls.groups.openGroup.needClub();
+  const close = props.controls.groups.windows.closeClubNeed;
   const join = (): void => {
     props.controls.shop.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
     close();

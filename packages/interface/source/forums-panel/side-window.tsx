@@ -26,7 +26,7 @@ export const SideWindow = (props: SideWindowProps) => (
         forum={props.forum}
         title={props.forum.name}
         text={props.forum.description}
-        onOpen={props.groups.commands.open}
+        onOpen={props.groups.windows.open}
       />
       {props.children}
     </div>

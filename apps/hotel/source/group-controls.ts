@@ -1,36 +1,37 @@
 import type { GroupControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Forums, GroupInvitations, Groups, OpenForum, OpenGroup } from '@volt/world';
+import type { Forums, GroupInvitations, GroupMembers, Groups, OpenForum } from '@volt/world';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { RoomStage } from './room-stage.ts';
 
 interface GroupSources {
   readonly forums: Forums;
   readonly groupInvitations: GroupInvitations;
+  readonly groupMembers: GroupMembers;
   readonly groups: Groups;
   readonly openForum: OpenForum;
-  readonly openGroup: OpenGroup;
   readonly session: HotelSession;
   readonly badgeComposer: GroupBadgeComposer;
   readonly locateImage: GroupControls['locateImage'];
   readonly habboPagesUrl?: string;
-  readonly stage: Pick<RoomStage, 'links'>;
+  readonly stage: Pick<RoomStage, 'groupWindows' | 'links'>;
 }
 
 export const createGroupControls = ({
   badgeComposer,
   forums,
   groupInvitations,
+  groupMembers,
   groups,
   habboPagesUrl,
   locateImage,
   openForum,
-  openGroup,
   session,
   stage,
 }: GroupSources): GroupControls => ({
+  groupMembers,
   groups,
-  openGroup,
+  windows: stage.groupWindows,
   invitations: groupInvitations,
   commands: session.panelCommands.groups,
   members: session.panelCommands.members,

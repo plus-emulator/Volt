@@ -61,7 +61,7 @@ export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
-export type { GroupControls } from './group-controls.ts';
+export { createGroupWindows, type GroupControls } from './group-controls.ts';
 export type { HabbiconControls } from './habbicon-controls.ts';
 export type { HabboPage, HabboPageControls } from './habbo-page-controls.ts';
 export type { LinkControls } from './link-controls.ts';

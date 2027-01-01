@@ -35,7 +35,9 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
       <span class={styles['back']}>
         <Show
           when={props.stepIndex > 0}
-          fallback={<LinkButton onPress={props.controls.groups.stopFounding}>{readText('generic.cancel')}</LinkButton>}
+          fallback={
+            <LinkButton onPress={props.controls.windows.closeFounding}>{readText('generic.cancel')}</LinkButton>
+          }
         >
           <LinkButton onPress={() => props.onChangeStep(props.stepIndex - 1)}>
             {readText('group.create.previousstep')}

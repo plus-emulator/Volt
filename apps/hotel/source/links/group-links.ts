@@ -9,14 +9,17 @@ const MEMBER_LEVELS: ReadonlyMap<string, MemberFilter> = new Map<string, MemberF
   ['4', 'invited'],
 ]);
 
-export const createGroupLinks = ({ openPanel, session }: LinkSources): LinkReaders => {
+export const createGroupLinks = ({ groupWindows, openPanel, session }: LinkSources): LinkReaders => {
   const { forums, groups } = session.panelCommands;
-  const openGroup = (id = '') => (isId(id) ? () => groups.open(Number(id)) : undefined);
+  const openGroup = (id = '') => (isId(id) ? () => groupWindows.open(Number(id)) : undefined);
   return {
     group: ([id]) => openGroup(id),
     'group-members': ([id = '', level = '0']) =>
       isId(id)
-        ? () => groups.openMembers({ groupId: Number(id), filter: MEMBER_LEVELS.get(level) ?? 'everyone' })
+        ? () => {
+            const filter = MEMBER_LEVELS.get(level) ?? 'everyone';
+            groupWindows.openPart({ groupId: Number(id), part: 'members', filter });
+          }
         : undefined,
     groupforum: ([id = '']) => (isId(id) ? () => forums.open(Number(id)) : forums.browse),
     groups: ([action = 'open', id]) => {

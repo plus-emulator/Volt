@@ -23,7 +23,7 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
     <Panel
       title={readText('group.window.title')}
       rules={GROUP_WINDOW_RULES}
-      onClose={props.controls.groups.stopFounding}
+      onClose={props.controls.windows.closeFounding}
     >
       <div class={styles['window']}>
         <GroupFormHeading page={page()} isEditing={false} locateImage={locateImage}>

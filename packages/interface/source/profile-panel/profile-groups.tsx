@@ -1,5 +1,5 @@
-import type { PlayerProfile } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import type { GroupDetails, PlayerProfile } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
 import { followGroupDetails } from '../follow-group-details.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import cornerStyles from '../pixel-corners/pixel-corners.module.css';
@@ -24,7 +24,10 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
   const readText = useWindowTexts();
   const [chosenId, setChosenId] = createSignal<number>();
   const shownId = () => (props.groups.find(({ id }) => id === chosenId()) ?? props.groups[0])?.id;
-  const details = followGroupDetails(groups, shownId);
+  const described = followGroupDetails(groups, shownId);
+  const details = createMemo<GroupDetails | undefined>((shown) =>
+    [described(), shown].find((known) => known?.id === shownId()),
+  );
   return (
     <section class={styles['groups']}>
       <div class={styles['column']}>

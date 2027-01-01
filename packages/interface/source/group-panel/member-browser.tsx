@@ -1,4 +1,4 @@
-import { For, onCleanup, Show } from 'solid-js';
+import { For, Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { createMemberSearch } from './create-member-search.ts';
@@ -19,8 +19,6 @@ const MEMBERS_RULES: WindowRules = { size: [352, 431], place: 'center', margins:
 export const MemberBrowser = (props: MemberBrowserProps) => {
   const readText = useWindowTexts();
   const search = createMemberSearch(props, readText);
-  onCleanup(props.controls.openGroup.forgetRemoval);
-
   return (
     <Panel
       title={readText('group.members.title', { groupName: props.details.name })}

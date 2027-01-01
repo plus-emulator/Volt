@@ -16,7 +16,9 @@ interface ManageWindowProps extends OpenGroupProps {
 
 export const ManageWindow = (props: ManageWindowProps) => {
   const readText = useWindowTexts();
-  const management = followSource(props.controls.openGroup, (openGroup) => openGroup.management);
+  const management = followSource(props.controls.groups, (groups) =>
+    groups.management?.groupId === props.details.id ? groups.management : undefined,
+  );
   const [page, setPage] = createSignal<GroupFormPage>('identity');
   const [draft, setDraft] = createSignal<GroupManagement | undefined>(() => management());
   onSettled(() => props.controls.commands.requestManagement(props.details.id));

@@ -1,10 +1,9 @@
 import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import { followSource } from '../follow-source.ts';
 import faceStyles from '../player-face/cropped-face.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
-import { canDismissMember } from './find-member-task.ts';
+import { createRemoval } from './create-removal.ts';
 import type { OpenGroupProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
@@ -17,10 +16,11 @@ interface MemberRowProps extends OpenGroupProps {
 
 export const MemberRow = (props: MemberRowProps) => {
   const readText = useWindowTexts();
-  const removal = followSource(props.controls.openGroup, ({ findRemoval }) =>
-    findRemoval(props.details.id, props.member.accountId),
+  const { ask, close, confirm, removal } = createRemoval(
+    props.controls,
+    () => props.details.id,
+    () => props.member.accountId,
   );
-  const dismissal = () => (canDismissMember(props.details.role, props.member.role) ? removal() : undefined);
   return (
     <li class={styles['row']}>
       <button
@@ -35,8 +35,8 @@ export const MemberRow = (props: MemberRowProps) => {
         </span>
         <b class={styles['name']}>{props.member.name}</b>
       </button>
-      <MemberActions member={props.member} details={props.details} controls={props.controls} />
-      <Show when={dismissal()}>
+      <MemberActions member={props.member} details={props.details} controls={props.controls} onAskRemoval={ask} />
+      <Show when={removal()}>
         {(asked) => (
           <ConfirmationCard
             question={readText('group.kickconfirm.title')}
@@ -46,8 +46,8 @@ export const MemberRow = (props: MemberRowProps) => {
                 : readText('group.kickconfirm_nofurni.desc', { user: props.member.name })
             }
             confirmTitle={readText('generic.ok')}
-            onConfirm={() => props.controls.members.remove(props.details.id, props.member.accountId)}
-            onClose={props.controls.openGroup.forgetRemoval}
+            onConfirm={confirm}
+            onClose={close}
           />
         )}
       </Show>

@@ -22,9 +22,6 @@ import {
   type Groups,
   type GroupSearch,
   type NewGroup,
-  type OpenGroup,
-  type WantedGroupPart,
-  type WantedMembers,
 } from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
 import { createApplier } from './packet-appliers.ts';
@@ -61,32 +58,14 @@ export class GroupCommands {
     groupFounded: (groups) => groups.#searchAgain(),
   });
   readonly #groups: Groups;
-  readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
   readonly #followedIds: number[] = [];
   #lastSearch: GroupSearch | undefined;
 
-  constructor({ groups, openGroup }: { readonly groups: Groups; readonly openGroup: OpenGroup }, send: PacketSender) {
+  constructor({ groups }: { readonly groups: Groups }, send: PacketSender) {
     this.#groups = groups;
-    this.#openGroup = openGroup;
     this.#send = send;
   }
-
-  readonly open = (groupId: number): void => {
-    this.#openPart({ groupId, part: 'summary' });
-  };
-
-  readonly openMembers = (wanted: WantedMembers): void => {
-    this.#openPart({ ...wanted, part: 'members' });
-  };
-
-  readonly openManagement = (groupId: number): void => {
-    this.#openPart({ groupId, part: 'management' });
-  };
-
-  readonly openInvitation = (groupId: number): void => {
-    this.#openPart({ groupId, part: 'invitation' });
-  };
 
   readonly follow = (groupId: number): void => {
     this.#followedIds.push(groupId);
@@ -111,6 +90,11 @@ export class GroupCommands {
         order: GROUP_ORDERS.indexOf(order),
       }),
     );
+  };
+
+  readonly stopSearching = (): void => {
+    this.#lastSearch = undefined;
+    this.#groups.closePage();
   };
 
   readonly requestOwn = (): void => {
@@ -163,29 +147,19 @@ export class GroupCommands {
     this.#send(encodeDeleteGroup({ groupId }));
   };
 
-  #openPart(wanted: WantedGroupPart): void {
-    this.#openGroup.wantPart(wanted);
-    this.#send(encodeRequestGroup({ groupId: wanted.groupId, isOpening: true }));
-  }
-
   #describe(groupId: number): void {
     this.#send(encodeRequestGroup({ groupId, isOpening: false }));
   }
 
   #searchAgain(): void {
-    if (this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
+    if (this.#lastSearch) this.search(this.#lastSearch);
   }
 
   #refresh(groupId: number): void {
-    if (this.#listRefreshedIds().has(groupId)) this.#describe(groupId);
+    if (this.#followedIds.includes(groupId)) this.#describe(groupId);
   }
 
   #refreshFollowed(): void {
-    for (const groupId of this.#listRefreshedIds()) this.#describe(groupId);
-  }
-
-  #listRefreshedIds(): ReadonlySet<number> {
-    const openId = this.#openGroup.details?.id;
-    return new Set(openId === undefined ? this.#followedIds : [...this.#followedIds, openId]);
+    for (const groupId of new Set(this.#followedIds)) this.#describe(groupId);
   }
 }

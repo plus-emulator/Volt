@@ -29,7 +29,7 @@ export const RoomSummary = (props: RoomSummaryProps) => {
           <RoomSummaryFacts {...props} listing={listing()} />
           <SummaryPicture {...props} listing={listing()} />
           <Show when={listing().group}>
-            {(group) => <HomeGroup group={group()} onOpen={() => groups.commands.open(group().id)} />}
+            {(group) => <HomeGroup group={group()} onOpen={() => groups.windows.open(group().id)} />}
           </Show>
           <RoomSummaryCommands {...props} />
         </div>

@@ -21,7 +21,6 @@ interface GroupBoxProps {
 
 const GroupAction = (props: GroupBoxProps) => {
   const readText = useWindowTexts();
-  const { commands } = props.controls;
   const { isAsked, join } = createJoining(props);
   const step = () => findMembershipStep(props.details);
   return (
@@ -35,7 +34,10 @@ const GroupAction = (props: GroupBoxProps) => {
         </Show>
       }
     >
-      <LookButton look="thick" onPress={() => commands.openManagement(props.details.id)}>
+      <LookButton
+        look="thick"
+        onPress={() => props.controls.windows.openPart({ groupId: props.details.id, part: 'management' })}
+      >
         {readText('group.manage')}
       </LookButton>
     </Show>
@@ -44,7 +46,7 @@ const GroupAction = (props: GroupBoxProps) => {
 
 const GroupBox = (props: GroupBoxProps) => {
   const readText = useWindowTexts();
-  const { commands, locateImage } = props.controls;
+  const { locateImage, windows } = props.controls;
   const [foldedDetails, setFoldedDetails] = createSignal<GroupDetails>();
   const isUnfolded = () => foldedDetails() !== props.details;
   const toggle = (): void => {
@@ -62,7 +64,7 @@ const GroupBox = (props: GroupBoxProps) => {
         {readText('group.homeroominfo.title')}
       </button>
       <Show when={isUnfolded()}>
-        <button class={styles['group']} type="button" onClick={() => commands.open(props.details.id)}>
+        <button class={styles['group']} type="button" onClick={() => windows.open(props.details.id)}>
           <GroupBadgeImage code={props.details.badge} />
           <span class={styles['name']}>{props.details.name}</span>
         </button>

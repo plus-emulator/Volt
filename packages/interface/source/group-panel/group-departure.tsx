@@ -4,6 +4,7 @@ import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { createRemoval } from './create-removal.ts';
 
 interface GroupDepartureProps {
   readonly details: GroupDetails;
@@ -13,34 +14,27 @@ interface GroupDepartureProps {
 }
 
 export const GroupDeparture = (props: GroupDepartureProps) => {
-  const { commands, members, openGroup } = props.controls;
   const readText = useWindowTexts();
-  const [isDeparting, setDeparting] = createSignal(false);
-  const isOwner = () => props.details.role === 'owner';
+  const [isDeleting, setDeleting] = createSignal(false);
   const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
-  const removal = followSource(openGroup, ({ findRemoval }) => findRemoval(props.details.id, ownId()));
-  const leaving = () => (isDeparting() ? removal() : undefined);
+  const { ask, close, confirm, removal } = createRemoval(props.controls, () => props.details.id, ownId);
   const depart = (): void => {
-    setDeparting(true);
-    if (!isOwner()) members.askRemoval(props.details.id, ownId());
-  };
-  const stay = (): void => {
-    setDeparting(false);
-    openGroup.forgetRemoval();
+    if (props.details.role === 'owner') setDeleting(true);
+    else ask();
   };
   return (
     <>
       {props.children(depart)}
-      <Show when={isDeparting() && isOwner()}>
+      <Show when={isDeleting()}>
         <ConfirmationCard
           question={readText('group.deleteconfirm.title')}
           consequence={readText('group.deleteconfirm.desc')}
           confirmTitle={readText('generic.ok')}
-          onConfirm={() => commands.delete(props.details.id)}
-          onClose={() => setDeparting(false)}
+          onConfirm={() => props.controls.commands.delete(props.details.id)}
+          onClose={() => setDeleting(false)}
         />
       </Show>
-      <Show when={leaving()}>
+      <Show when={removal()}>
         {(asked) => (
           <ConfirmationCard
             question={readText('group.leaveconfirm.title')}
@@ -50,8 +44,8 @@ export const GroupDeparture = (props: GroupDepartureProps) => {
                 : readText('group.leaveconfirm_nofurni.desc')
             }
             confirmTitle={readText('generic.ok')}
-            onConfirm={() => members.remove(props.details.id, ownId())}
-            onClose={stay}
+            onConfirm={confirm}
+            onClose={close}
           />
         )}
       </Show>

@@ -9,6 +9,7 @@ import { MemberStanding } from './member-standing.tsx';
 
 interface MemberActionsProps extends OpenGroupProps {
   readonly member: GroupMember;
+  readonly onAskRemoval: () => void;
 }
 
 const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png', 'guilds/icon_close_down.png'];
@@ -31,7 +32,7 @@ export const MemberActions = (props: MemberActionsProps) => {
     const { accountId, invitationId, role } = props.member;
     if (role === 'invited') members.cancelInvitation(props.details.id, invitationId);
     else if (role === 'requested') members.decline(props.details.id, accountId);
-    else members.askRemoval(props.details.id, accountId);
+    else props.onAskRemoval();
   };
   return (
     <>

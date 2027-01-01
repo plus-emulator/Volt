@@ -18,21 +18,27 @@ interface ProfileGroupLinksProps {
 const GROUP_FURNITURE_LINK = 'catalog/open/guild_custom_furni';
 
 export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
-  const { commands, forums } = props.controls;
+  const { forums, windows } = props.controls;
   const readText = useWindowTexts();
   return (
     <div class={styles['links']}>
       <div class={styles['counts']}>
-        <LinkButton onPress={() => commands.openMembers({ groupId: props.details.id, filter: 'everyone' })}>
+        <LinkButton
+          onPress={() => windows.openPart({ groupId: props.details.id, part: 'members', filter: 'everyone' })}
+        >
           <b>{readText('group.membercount', { totalMembers: props.details.memberCount })}</b>
         </LinkButton>
         <Show when={props.details.requestCount > 0}>
-          <LinkButton onPress={() => commands.openMembers({ groupId: props.details.id, filter: 'requested' })}>
+          <LinkButton
+            onPress={() => windows.openPart({ groupId: props.details.id, part: 'members', filter: 'requested' })}
+          >
             <b>{readText('group.pendingmembercount', { amount: props.details.requestCount })}</b>
           </LinkButton>
         </Show>
         <Show when={props.details.role === 'owner'}>
-          <LinkButton onPress={() => commands.openManagement(props.details.id)}>{readText('group.manage')}</LinkButton>
+          <LinkButton onPress={() => windows.openPart({ groupId: props.details.id, part: 'management' })}>
+            {readText('group.manage')}
+          </LinkButton>
           <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
             {(depart) => <LinkButton onPress={depart}>{readText('group.delete')}</LinkButton>}
           </GroupDeparture>
@@ -46,7 +52,7 @@ export const ProfileGroupLinks = (props: ProfileGroupLinksProps) => {
         </Show>
         <LinkButton onPress={() => props.links.follow(GROUP_FURNITURE_LINK)}>{readText('group.buyfurni')}</LinkButton>
         <Show when={props.details.canInvite}>
-          <LinkButton onPress={() => commands.openInvitation(props.details.id)}>
+          <LinkButton onPress={() => windows.openPart({ groupId: props.details.id, part: 'invitation' })}>
             {readText('groups.invite_friends.title')}
           </LinkButton>
         </Show>

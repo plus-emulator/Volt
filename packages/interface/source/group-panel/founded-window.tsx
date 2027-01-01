@@ -15,17 +15,13 @@ const FOUNDED_RULES: WindowRules = { size: [358, 381], place: 'center', margins:
 export const FoundedWindow = (props: FoundedWindowProps) => {
   const readText = useWindowTexts();
   return (
-    <Panel
-      title={readText('group.created.title')}
-      rules={FOUNDED_RULES}
-      onClose={props.controls.openGroup.forgetFounded}
-    >
+    <Panel title={readText('group.created.title')} rules={FOUNDED_RULES} onClose={props.controls.windows.closeFounded}>
       <div class={styles['founded']}>
         <p class={styles['words']}>
           <StyledText name="group.created.info" />
         </p>
         <img class={styles['picture']} src={props.controls.locateImage('guilds/group_welcome_info.png')} alt="" />
-        <LookButton look="thick" onPress={props.controls.openGroup.forgetFounded}>
+        <LookButton look="thick" onPress={props.controls.windows.closeFounded}>
           {readText('group.created.ok')}
         </LookButton>
       </div>

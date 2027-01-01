@@ -1,25 +1,24 @@
-import type { MemberFilter, WantedGroupPart } from '@volt/world';
-import { createSignal } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import type { MemberFilter } from '@volt/world';
+import { createMemo, createSignal } from 'solid-js';
+import type { WantedGroupPart } from '../group-controls.ts';
 import type { OpenGroupProps } from './group-panel-props.ts';
 
 type GroupPart = WantedGroupPart['part'];
 
 export const createOpenParts = (props: OpenGroupProps) => {
-  const wantedPart = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedPart);
-  const [openParts, setOpenParts] = createSignal<ReadonlySet<GroupPart>>((previous) => {
-    const wanted = wantedPart();
-    return wanted ? new Set([...(previous ?? []), wanted.part]) : (previous ?? new Set(['summary']));
+  const { close, openPart, wanted } = props.controls.windows;
+  const groupId = createMemo(() => props.details.id);
+  const [openParts, setOpenParts] = createSignal<ReadonlySet<GroupPart>>((previous = new Set()) => {
+    const part = wanted();
+    return part?.groupId === groupId() ? new Set([...previous, part.part]) : previous;
   });
   return {
     isOpen: (part: GroupPart): boolean => openParts().has(part),
-    openPart: (part: 'management' | 'invitation'): void =>
-      props.controls.openGroup.wantPart({ groupId: props.details.id, part }),
-    openMembers: (filter: MemberFilter): void =>
-      props.controls.openGroup.wantPart({ groupId: props.details.id, part: 'members', filter }),
+    openPart: (part: 'management' | 'invitation'): void => openPart({ groupId: groupId(), part }),
+    openMembers: (filter: MemberFilter): void => openPart({ groupId: groupId(), part: 'members', filter }),
     closePart: (closed: GroupPart): void => {
       const rest = [...openParts()].filter((part) => part !== closed);
-      if (rest.length === 0) props.controls.openGroup.close();
+      if (rest.length === 0) close();
       else setOpenParts(new Set(rest));
     },
   };

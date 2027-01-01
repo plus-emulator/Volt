@@ -29,7 +29,7 @@ export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {
         name={props.furniture.groupName}
         follow={(onMove) => view.followHolder({ kind: 'floor', id: props.furniture.furnitureId }, onMove)}
         onOpenName={() => {
-          groups.commands.open(props.furniture.groupId);
+          groups.windows.open(props.furniture.groupId);
           close();
         }}
       >

@@ -16,7 +16,7 @@ export const RankedRow = (props: RankedRowProps) => {
   const isGroup = () => props.ranking.scope === 'groups';
   const isOwn = () => props.entry.id === (isGroup() ? props.ranking.ownGroupId : player.details?.id);
   const open = (): void => {
-    if (isGroup()) groups.commands.open(props.entry.id);
+    if (isGroup()) groups.windows.open(props.entry.id);
     else profile.open(props.entry.id);
   };
   return (

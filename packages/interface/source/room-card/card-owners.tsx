@@ -37,7 +37,7 @@ export const CardOwners = (props: CardOwnersProps) => {
             title={readText('navigator.tooltip.groupinfo.owner')}
             onClick={() => {
               props.onClose();
-              props.controls.groups.commands.open(group().id);
+              props.controls.groups.windows.open(group().id);
             }}
           >
             <ArtIcon name="group-room" title="" />

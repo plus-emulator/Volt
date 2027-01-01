@@ -14,7 +14,6 @@ import {
   encodeRequestPreferences,
   encodeRequestPurse,
   encodeSendPluginMessage,
-  type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
 } from '@volt/protocol';
@@ -66,7 +65,7 @@ export class HotelSession {
     doorbellRung: (session, { playerName }) => session.#refuseUnlistedVisitor(playerName),
     doorOpened: (session, packet) => session.#enterOpenedRoom(packet),
     roomEntered: (session) => session.rankings.requestAll(),
-    groupFounded: (session, packet) => session.#showFoundedGroup(packet),
+    groupFounded: (session, { roomId }) => session.navigator.requestRoomDetails(roomId),
     earningsAdded: (session) => session.#requestEarnings(),
     earningsClaimed: (session) => session.#requestEarnings(),
     pluginMessageReceived: (session, packet) => session.#options.world.pluginMessages.receive(packet),
@@ -216,11 +215,6 @@ export class HotelSession {
   #refuseUnlistedVisitor(playerName: string): void {
     const isListed = this.#options.world.room.visitorsAtDoor.names.includes(playerName);
     if (playerName !== '' && !isListed) this.panelCommands.moderation.answerDoorbell(playerName, false);
-  }
-
-  #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {
-    this.navigator.requestRoomDetails(roomId);
-    this.panelCommands.groups.open(groupId);
   }
 
   #refreshCatalogue(): void {

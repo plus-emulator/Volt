@@ -1,10 +1,11 @@
-import type { Contributions, PanelName, RoomBrowsing, StaffControls } from '@volt/interface';
+import type { Contributions, GroupControls, PanelName, RoomBrowsing, StaffControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import type { HotelSettings } from '../hotel-settings.ts';
 
 export interface LinkSources extends HotelWorld {
   readonly browsing: RoomBrowsing;
   readonly contributions: Contributions;
+  readonly groupWindows: GroupControls['windows'];
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'hasDailyTasks'>;
   readonly openPanel: (name: PanelName, section?: string) => void;

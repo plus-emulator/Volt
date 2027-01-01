@@ -65,7 +65,7 @@ export const GroupRow = (props: GroupRowProps) => {
         class={styles['open']}
         type="button"
         aria-label={`Group ${props.group.name}`}
-        onClick={() => props.controls.commands.open(props.group.id)}
+        onClick={() => props.controls.windows.open(props.group.id)}
       >
         <span class={styles['badge']}>
           <GroupBadgeImage code={props.group.badge} />
@@ -84,7 +84,7 @@ export const GroupRow = (props: GroupRowProps) => {
       <GroupRowActions group={props.group} controls={props.controls} onEnterRoom={props.onEnterRoom} />
       <Byline {...props} />
       <span class={styles['details']}>
-        <PushButton onPress={() => props.controls.commands.open(props.group.id)}>
+        <PushButton onPress={() => props.controls.windows.open(props.group.id)}>
           {readText('groups.details')}
         </PushButton>
       </span>

@@ -23,8 +23,8 @@ const PROGRESS_KEYS: Readonly<Record<InvitationProgress, WindowTextKey>> = {
 
 export const InvitedFriendRow = (props: InvitedFriendRowProps) => {
   const readText = useWindowTexts();
-  const progress = followSource(props.controls.openGroup, (openGroup) =>
-    openGroup.findInvitationProgress(props.friend.id),
+  const progress = followSource(props.controls.groupMembers, (groupMembers) =>
+    groupMembers.findInvitationProgress(props.groupId, props.friend.id),
   );
   const title = (): string => {
     const reached = progress();

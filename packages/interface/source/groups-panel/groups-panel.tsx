@@ -21,13 +21,12 @@ const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: 
 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
-  const { groups } = props.controls;
   const readText = useWindowTexts();
   const groupSearch = createGroupSearch(props.controls);
   const [isSetting, setIsSetting] = createSignal(false);
   const listWords = () => readListWords(readText, groupSearch.list());
 
-  onCleanup(groups.closePage);
+  onCleanup(props.controls.commands.stopSearching);
 
   return (
     <>

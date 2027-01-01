@@ -1,5 +1,4 @@
-import { Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { onCleanup, Show } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -18,9 +17,9 @@ const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margi
 
 export const GroupPanel = (props: GroupPanelProps) => {
   loadPanelArt('groups', 'group-page', 'people', 'alert');
-  const isFounded = followSource(props.controls.openGroup, (openGroup) => openGroup.isFounded);
   const { closePart, isOpen, openMembers, openPart } = createOpenParts(props);
   const readText = useWindowTexts();
+  onCleanup(props.controls.members.stopFollowing);
   return (
     <>
       <Show when={isOpen('summary')}>
@@ -36,7 +35,7 @@ export const GroupPanel = (props: GroupPanelProps) => {
           </div>
         </Panel>
       </Show>
-      <Show when={isFounded()}>
+      <Show when={props.controls.windows.foundedId() === props.details.id}>
         <FoundedWindow controls={props.controls} />
       </Show>
       <Show when={isOpen('management') && props.details.role === 'owner'}>

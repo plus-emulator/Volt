@@ -114,7 +114,8 @@ export * from './furniture-contents.ts';
 export * from './group.ts';
 export * from './group-badge.ts';
 export { GroupInvitations, type QuietPlace } from './group-invitations.ts';
-export { Groups, type OwnGroup } from './groups.ts';
+export { Groups, type GroupsChange, type OwnGroup } from './groups.ts';
+export { GroupMembers } from './group-members.ts';
 export * from './guards.ts';
 export * from './forum.ts';
 export { Forums } from './forums.ts';
@@ -139,7 +140,6 @@ export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.t
 export { readPhotoDetails } from './photo-details.ts';
 export { findPrintId, findRoomPicturePath, findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export * from './player.ts';
-export { OpenGroup } from './open-group.ts';
 export {
   BUBBLE_WIDTHS,
   type BubbleWidth,

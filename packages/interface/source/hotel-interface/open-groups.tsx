@@ -11,11 +11,8 @@ const InvitationWindow = lazy(() => import('../group-invitation/invitation-windo
 });
 
 export const OpenGroups = (props: HotelControls) => {
-  const isOpen = followSource(
-    props.groups.openGroup,
-    (openGroup) => openGroup.details !== undefined || openGroup.clubNeed !== undefined,
-  );
-  const foundingOptions = followSource(props.groups.groups, (groups) => groups.foundingOptions);
+  const { clubNeed, founding, wanted } = props.groups.windows;
+  const isOpen = () => wanted() !== undefined || clubNeed() !== undefined;
   const invitation = followSource(props.groups.invitations, (invitations) => invitations.asking);
   return (
     <>
@@ -25,7 +22,7 @@ export const OpenGroups = (props: HotelControls) => {
       <LoadedPanel when={isOpen()}>
         <GroupWindows {...props} />
       </LoadedPanel>
-      <LoadedPanel when={foundingOptions()}>
+      <LoadedPanel when={founding()}>
         {(options) => (
           <FoundingPanel
             options={options()}
