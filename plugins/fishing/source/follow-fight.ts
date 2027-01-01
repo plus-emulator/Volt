@@ -4,6 +4,7 @@ import type { Fight } from './fight.ts';
 interface FightProgress {
   readonly hint: Accessor<'hooked' | 'hint' | 'over'>;
   readonly isLit: Accessor<boolean>;
+  readonly isDashing: Accessor<boolean>;
 }
 
 const HOOKED_MILLISECONDS = 900;
@@ -12,6 +13,7 @@ const MEASURE_MILLISECONDS = 500;
 export const followFight = (fight: Fight, onDraw: () => void, onEnd: (isCaught: boolean) => void): FightProgress => {
   const [hint, setHint] = createSignal<'hooked' | 'hint' | 'over'>('hooked');
   const [isLit, setIsLit] = createSignal(true);
+  const [isDashing, setIsDashing] = createSignal(false);
 
   onSettled(() => {
     let drawnAt = performance.now();
@@ -22,6 +24,7 @@ export const followFight = (fight: Fight, onDraw: () => void, onEnd: (isCaught: 
       drawnAt = now;
       onDraw();
       setIsLit(fight.isLit);
+      setIsDashing(fight.isDashing);
       if (hasStarted) setHint(ending ? 'over' : 'hint');
       if (ending) onEnd(ending === 'caught');
       else frame = requestAnimationFrame(draw);
@@ -30,7 +33,7 @@ export const followFight = (fight: Fight, onDraw: () => void, onEnd: (isCaught: 
     return () => cancelAnimationFrame(frame);
   });
 
-  return { hint, isLit };
+  return { hint, isDashing, isLit };
 };
 
 export const followPointer = (fight: Fight, water: Accessor<HTMLElement | undefined>): void => {

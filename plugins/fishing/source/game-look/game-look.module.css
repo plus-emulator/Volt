@@ -32,4 +32,20 @@
       0.0625rem 0.0625rem var(--fishing-ink),
       0 0.125rem var(--fishing-ink);
   }
+
+  .bubble {
+    border: 0.0625rem solid var(--fishing-hud-edge);
+    border-radius: var(--fishing-hud-radius);
+    background: var(--fishing-hud);
+    box-shadow: var(--fishing-hud-shadow);
+    color: var(--fishing-hud-text);
+    font-size: var(--font-size-tools);
+    font-weight: bold;
+  }
+
+  .title {
+    color: var(--fishing-hud-title);
+    text-shadow: var(--fishing-hud-outline);
+    white-space: nowrap;
+  }
 }

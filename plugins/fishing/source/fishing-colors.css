@@ -26,5 +26,35 @@
     --fishing-missed: linear-gradient(#6f7b86, #4f5a64);
     --fishing-action: rgb(255 255 255 / 92%);
     --fishing-action-text: #1d3a4d;
+    --fishing-hud-edge: #000;
+    --fishing-hud: rgb(22 24 28 / 86%);
+    --fishing-hooked: #ffd23c;
+    --fishing-water-edge: #0d2c40;
+    --fishing-water-radius: var(--radius-small);
+    --fishing-floor-light: #e6cc8e;
+    --fishing-floor: #c8a464;
+    --fishing-water: linear-gradient(
+      #63cdf4 0 0.4375rem,
+      #34a6dd 0.4375rem 1.25rem,
+      #2789c6 1.25rem 2.125rem,
+      #1d6ea8 2.125rem
+    );
+    --fishing-wave: #fff;
+    --fishing-wave-light: #b9e8fb;
+    --fishing-beam-edge: #fff1a8;
+    --fishing-beam: rgb(255 246 196 / 38%);
+    --fishing-beam-out-edge: #ff7a62;
+    --fishing-beam-out: rgb(255 112 90 / 34%);
+    --fishing-reel: #62d83c;
+    --fishing-hud-title: #fff;
+    --fishing-strain-color: #ff5a3c;
+    --fishing-track-edge: #000;
+    --fishing-bar-radius: var(--radius-row);
+    --fishing-groove: #2b2f36;
+    --fishing-fill-light: rgb(255 255 255 / 45%);
+    --fishing-hud-radius: var(--radius-field);
+    --fishing-hud-shadow: 0 0.125rem 0 rgb(0 0 0 / 30%);
+    --fishing-hud-text: #e9ecef;
+    --fishing-hud-outline: 0.0625rem 0.0625rem 0 #000;
   }
 }

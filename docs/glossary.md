@@ -250,6 +250,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | fight           | Holding a fish in the light until it is landed     | minigame           |
 | light           | The beam that a player keeps over a fish           | zone, cursor       |
 | reel            | How far a fish is on its way to land               | progress           |
+| dash            | A short, fast swim of a fish that pulls the line   | sprint, burst      |
 | strain          | How close a line is to letting a fish escape       | tension, damage    |
 | angler          | A player with a line in the water                  | fisher             |
 | fish bucket     | The fish that a player caught and can sell         | inventory          |

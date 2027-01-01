@@ -61,6 +61,10 @@ export class Fight {
     return this.#speed < 0;
   }
 
+  get isDashing(): boolean {
+    return this.#swim.pace > 1;
+  }
+
   aim(place: number): void {
     this.#aim = clamp(place, 0, 1);
   }
