@@ -10,6 +10,18 @@ interface VirtualGridProps<Entry> {
   readonly children: (entry: () => Entry, position: number) => SolidElement;
 }
 
+interface GridEntryProps {
+  readonly position: number;
+  readonly count: number;
+  readonly children: SolidElement;
+}
+
+const GridEntry = (props: GridEntryProps) => (
+  <li class={styles['entry']} aria-posinset={props.position + 1} aria-setsize={props.count}>
+    {props.children}
+  </li>
+);
+
 export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>) => {
   const [size, setSize] = createSignal({ width: 0, height: 0 });
   const [scrollTop, setScrollTop] = createSignal(0);
@@ -33,7 +45,7 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
       class={styles['viewport']}
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
     >
-      <div
+      <ul
         class={styles['grid']}
         style={{
           'block-size': `${rowCount() * props.cellHeight}px`,
@@ -43,9 +55,17 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
         }}
       >
         <Repeat count={shownEntryCount()} from={firstEntry()}>
-          {(position) => <Show when={entries()[position]}>{(entry) => props.children(entry, position)}</Show>}
+          {(position) => (
+            <Show when={entries()[position]}>
+              {(entry) => (
+                <GridEntry position={position} count={entries().length}>
+                  {props.children(entry, position)}
+                </GridEntry>
+              )}
+            </Show>
+          )}
         </Repeat>
-      </div>
+      </ul>
     </div>
   );
 };
