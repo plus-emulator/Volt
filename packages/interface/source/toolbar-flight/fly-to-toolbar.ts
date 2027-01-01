@@ -17,7 +17,7 @@ const SINE_IN = 'cubic-bezier(0.47, 0, 0.745, 0.715)';
 const measureFlight = (across: number, down: number): number =>
   Math.max(0, LONGEST_MILLISECONDS - MILLISECONDS_SAVED_PER_NEARNESS / Math.max(1, Math.hypot(across, down)));
 
-export const flyToToolbar = (picture: HTMLElement, start: ScreenPoint, goal: FlightGoal): void => {
+export const flyToToolbar = async (picture: HTMLElement, start: ScreenPoint, goal: FlightGoal): Promise<void> => {
   const icon = document.querySelector(`[data-flight-goal="${goal}"]`);
   if (!icon?.checkVisibility() || isPageStill()) return;
   const { left, top } = icon.getBoundingClientRect();
@@ -42,8 +42,9 @@ export const flyToToolbar = (picture: HTMLElement, start: ScreenPoint, goal: Fli
     duration,
   );
   const flight = picture.animate({ translate: ['0 0', `${across + LANDING_SHIFT}px ${down}px`] }, duration);
-  flight.addEventListener('finish', () => picture.remove());
   if (icon.getAnimations().length === 0) {
     bounce(icon, ICON_JUMP, { duration: ICON_BOUNCE_MILLISECONDS, delay: duration + LANDING_PAUSE });
   }
+  await flight.finished;
+  picture.remove();
 };

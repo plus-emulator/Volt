@@ -12,5 +12,5 @@ export const flyShownPicture = (frame: Element | undefined, goal: FlightGoal, wi
   const picture = frame?.querySelector<HTMLCanvasElement | HTMLImageElement>('canvas, img');
   if (!picture?.offsetWidth) return;
   const { left, top } = picture.getBoundingClientRect();
-  flyToToolbar(copyPicture(picture, width ?? picture.offsetWidth), { x: left, y: top }, goal);
+  void flyToToolbar(copyPicture(picture, width ?? picture.offsetWidth), { x: left, y: top }, goal);
 };
