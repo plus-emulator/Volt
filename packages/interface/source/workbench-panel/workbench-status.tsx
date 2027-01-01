@@ -9,33 +9,30 @@ interface WorkbenchStatusProps {
   readonly findMaterial: MaterialFinder;
   readonly advice: string;
   readonly product?: Material | undefined;
+  readonly productName?: string | undefined;
 }
 
 export const WorkbenchStatus = (props: WorkbenchStatusProps) => {
   const text = useWindowTexts();
   const isWorking = () => !props.workbench.craftables || props.workbench.isCrafting;
-  const product = (): Material | undefined => {
-    const { outcome } = props.workbench;
-    if (outcome?.madeClassName) return props.findMaterial(outcome.madeClassName);
-    return outcome || isWorking() ? undefined : props.product;
+  const made = (): Material | undefined => {
+    const className = props.workbench.outcome?.madeClassName;
+    return className ? props.findMaterial(className) : undefined;
   };
   const describe = (): string => {
-    const { outcome } = props.workbench;
     if (isWorking()) return text('crafting.info.working');
-    if (!outcome) return props.advice;
-    return text(outcome.madeClassName ? 'crafting.info.result.ok' : 'crafting.failed.alert.body');
+    return made() ? text('crafting.info.result.ok') : props.advice;
   };
+  const productName = () => made()?.title ?? (isWorking() ? undefined : props.productName);
   return (
     <div class={styles['status']}>
       <p>{describe()}</p>
-      <Show when={product()}>
+      <Show when={productName()}>{(name) => <p class={styles['product']}>{name()}</p>}</Show>
+      <Show when={made() ?? props.product}>
         {(shown) => (
-          <>
-            <p class={styles['product']}>{shown().title}</p>
-            <span class={styles['picture']}>
-              <img src={shown().iconUrl} alt="" />
-            </span>
-          </>
+          <span class={styles['picture']}>
+            <img src={shown().iconUrl} alt="" />
+          </span>
         )}
       </Show>
     </div>

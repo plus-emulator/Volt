@@ -4,7 +4,6 @@ export const FURNITURE_TEXT_KEYS = [
   'catelog.redeem.dialog.readmore.description',
   'crafting.btn.craft',
   'crafting.btn.notowner',
-  'crafting.failed.alert.body',
   'crafting.info.mixer.empty',
   'crafting.info.mixer.hit',
   'crafting.info.mixer.hit.plus.others',

@@ -70,7 +70,7 @@
       border-radius: var(--radius-inner);
       background: linear-gradient(transparent 50%, rgb(0 0 0 / 7%) 50%) var(--craft-fill);
       pointer-events: none;
-      animation: prepare 3.5s linear;
+      animation: prepare 3.5s steps(50);
       content: "";
     }
   }
@@ -92,6 +92,12 @@
 
     & > fieldset {
       grid-area: cells;
+
+      @media (width >= 34rem) {
+        gap: 0.3125rem;
+        inline-size: calc(100% + 0.25rem);
+        block-size: 5.3125rem;
+      }
     }
 
     & > .craft {
@@ -148,7 +154,7 @@
 
   @keyframes prepare {
     from {
-      inline-size: 0.875rem;
+      inline-size: 0;
     }
 
     to {

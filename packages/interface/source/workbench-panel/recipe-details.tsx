@@ -4,7 +4,7 @@ import type { WorkbenchControls } from '../contents-controls.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { CraftButton } from './craft-button.tsx';
 import type { Preparation } from './create-preparation.ts';
-import type { MaterialFinder } from './follow-stock.ts';
+import type { Material, MaterialFinder } from './follow-stock.ts';
 import type { ShownMaterial } from './create-workshop.ts';
 import { listUnits } from './list-units.ts';
 import { MaterialCells } from './material-cells.tsx';
@@ -20,8 +20,8 @@ interface RecipeDetailsProps {
 }
 
 interface MissedUnit {
-  readonly recipeCode: string;
-  readonly title: string;
+  readonly recipe: WorkbenchContent['recipe'];
+  readonly unit: ShownMaterial;
 }
 
 type Units = readonly ShownMaterial[] | undefined;
@@ -34,16 +34,20 @@ const adviseCrafting = (readText: TextReader, units: Units, missedTitle: string 
   return readText(isComplete(units) ? 'crafting.info.product.complete' : 'crafting.info.product.incomplete');
 };
 
+const describeProduct = (product: Material | undefined, missedUnit: Material | undefined) =>
+  missedUnit ? { product: missedUnit } : { product, productName: product?.title };
+
 export const RecipeDetails = (props: RecipeDetailsProps) => {
   const readText = useWindowTexts();
   const [missed, setMissed] = createSignal<MissedUnit>();
-  const missedTitle = () => (missed()?.recipeCode === props.recipeCode ? missed()?.title : undefined);
+  const missedUnit = () => (missed()?.recipe === props.workbench.recipe ? missed()?.unit : undefined);
   const units = (): Units => props.workbench.recipe && listUnits(props.workbench.recipe, props.findMaterial);
   const hasEverything = () => isComplete(units());
   const product = () => {
     const craftable = props.workbench.craftables?.find(({ recipeCode }) => recipeCode === props.recipeCode);
     return craftable && props.findMaterial(craftable.className);
   };
+  const shownProduct = () => (props.workbench.recipe ? describeProduct(product(), missedUnit()) : {});
   const captionCraft = (): string => {
     if (!props.isOwn) return readText('crafting.btn.notowner');
     return readText(hasEverything() ? 'crafting.btn.craft' : 'crafting.status.recipe.incomplete');
@@ -61,14 +65,14 @@ export const RecipeDetails = (props: RecipeDetailsProps) => {
         materials={units() ?? []}
         onSelect={(position) => {
           const unit = units()?.[position];
-          if (unit?.isMissing) setMissed({ recipeCode: props.recipeCode, title: unit.title });
+          if (unit?.isMissing) setMissed({ recipe: props.workbench.recipe, unit });
         }}
       />
       <WorkbenchStatus
         workbench={props.workbench}
         findMaterial={props.findMaterial}
-        advice={adviseCrafting(readText, units(), missedTitle())}
-        product={props.workbench.recipe && !missedTitle() ? product() : undefined}
+        advice={adviseCrafting(readText, units(), missedUnit()?.title)}
+        {...shownProduct()}
       />
       <Show when={props.workbench.recipe}>
         <CraftButton

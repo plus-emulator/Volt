@@ -24,8 +24,9 @@ export interface Workshop {
 
 const MOST_INGREDIENTS = 10;
 
-const createMixture = (materials: Accessor<readonly Material[]>) => {
-  const [chosenIds, setChosenIds] = createSignal<readonly number[]>([]);
+const createMixture = (materials: Accessor<readonly Material[]>, workbench: Accessor<WorkbenchContent>) => {
+  const [pressedIds, setChosenIds] = createSignal<readonly number[]>([]);
+  const chosenIds = () => (workbench().outcome ? [] : pressedIds());
   const mixture = createMemo(() =>
     chosenIds().flatMap((id) => {
       const material = materials().find(({ ownedIds }) => ownedIds.includes(id));
@@ -50,10 +51,13 @@ export const createWorkshop = (
 ): Workshop => {
   const { workbench: commands } = controls.contents;
   const findMaterial = followStock(controls);
-  const [recipeCode, setRecipeCode] = createSignal('');
-  const [isMixing, setIsMixing] = createSignal(false);
+  const [pressedCode, setRecipeCode] = createSignal('');
+  const [hasMixed, setIsMixing] = createSignal(false);
+  const hasFailed = () => workbench().outcome?.madeClassName === '';
+  const recipeCode = () => (hasFailed() ? '' : pressedCode());
+  const isMixing = () => hasFailed() || hasMixed();
   const materials = createMemo(() => workbench().ingredients.map(findMaterial()));
-  const { hasLostIngredient, mixture, setChosenIds, stock } = createMixture(materials);
+  const { hasLostIngredient, mixture, setChosenIds, stock } = createMixture(materials, workbench);
   const mix = (furnitureIds: readonly number[]): void => {
     if (!canChange()) return;
     setRecipeCode('');

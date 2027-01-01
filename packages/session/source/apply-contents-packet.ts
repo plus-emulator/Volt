@@ -1,4 +1,5 @@
 import {
+  EMPTY_MIXER,
   failCrafting,
   type FurnitureContents,
   type FurnitureReference,
@@ -60,7 +61,10 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   friendLockClosed: (contents) => {
     if (contents.shown?.kind === 'friendLock') contents.close();
   },
-  craftablesListed: (contents, { craftables, ingredients }) => updateWorkbench(contents, { craftables, ingredients }),
+  craftablesListed: (contents, { craftables, ingredients }) => {
+    if (craftables.length > 0 || ingredients.length > 0) updateWorkbench(contents, { craftables, ingredients });
+    else if (contents.shown?.kind === 'workbench') contents.close();
+  },
   recipeDescribed: (contents, { ingredients }) => updateWorkbench(contents, { recipe: ingredients }),
   recipesCounted: (contents, mixture) => updateWorkbench(contents, { mixture }),
   serverFailed: (contents, { messageId }) => {
@@ -71,8 +75,8 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   },
   craftingFinished: (contents, { isSuccessful, product }) =>
     updateWorkbench(contents, {
-      outcome: { madeClassName: isSuccessful ? product.className : undefined },
-      isCrafting: false,
+      ...EMPTY_MIXER,
+      outcome: { madeClassName: isSuccessful ? product.className : '' },
     }),
   petPackageOpened: (contents, { furnitureId }) =>
     contents.show({ kind: 'petPackage', furnitureId, refusal: undefined }),

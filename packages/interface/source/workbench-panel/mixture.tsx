@@ -1,4 +1,5 @@
 import type { WorkbenchContent } from '@volt/world';
+import { Show } from 'solid-js';
 import type { WorkbenchControls } from '../contents-controls.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { CraftButton } from './craft-button.tsx';
@@ -39,6 +40,8 @@ const captionCraft = (readText: TextReader, isOwn: boolean, isComplete: boolean)
 
 export const Mixture = (props: MixtureProps) => {
   const readText = useWindowTexts();
+  const isCounting = () =>
+    props.workshop.mixture().length > 0 && !props.workshop.hasLostIngredient() && !props.workbench.mixture;
   const isComplete = () => !props.workshop.hasLostIngredient() && (props.workbench.mixture?.isComplete ?? false);
   const start = (): void => {
     const { furnitureId } = props.workbench;
@@ -57,13 +60,15 @@ export const Mixture = (props: MixtureProps) => {
         findMaterial={props.workshop.findMaterial()}
         advice={describeMixture(readText, props)}
       />
-      <CraftButton
-        title={captionCraft(readText, props.isOwn, isComplete())}
-        workbench={props.workbench}
-        preparation={props.preparation}
-        canCraft={props.isOwn && isComplete()}
-        onStart={start}
-      />
+      <Show when={!isCounting()}>
+        <CraftButton
+          title={captionCraft(readText, props.isOwn, isComplete())}
+          workbench={props.workbench}
+          preparation={props.preparation}
+          canCraft={props.isOwn && isComplete()}
+          onStart={start}
+        />
+      </Show>
     </>
   );
 };

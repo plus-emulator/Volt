@@ -14,10 +14,12 @@ export class WorkbenchCommands {
   readonly #contents: FurnitureContents;
   readonly #send: PacketSender;
   #craftTimer: ReturnType<typeof setTimeout> | undefined;
+  #knownOutcome: WorkbenchContent['outcome'];
 
   constructor(contents: FurnitureContents, send: PacketSender) {
     this.#contents = contents;
     this.#send = send;
+    contents.subscribe(() => this.#listAgainAfterCraft());
   }
 
   open(furnitureId: number): void {
@@ -43,6 +45,13 @@ export class WorkbenchCommands {
   readonly craftMixture = (furnitureId: number, ingredientIds: readonly number[]): void => {
     if (this.#startCrafting(furnitureId)) this.#send(encodeCraftMixture({ furnitureId, ingredientIds }));
   };
+
+  #listAgainAfterCraft(): void {
+    const { shown } = this.#contents;
+    if (shown?.kind !== 'workbench' || shown.outcome === this.#knownOutcome) return;
+    this.#knownOutcome = shown.outcome;
+    if (shown.outcome?.madeClassName) this.#send(encodeRequestCraftables({ furnitureId: shown.furnitureId }));
+  }
 
   #startCrafting(furnitureId: number): boolean {
     const { shown } = this.#contents;

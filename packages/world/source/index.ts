@@ -220,7 +220,14 @@ export {
   type StaffReport,
 } from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';
-export { type Craftable, EMPTY_WORKBENCH, failCrafting, type Ingredient, type WorkbenchContent } from './workbench.ts';
+export {
+  type Craftable,
+  EMPTY_MIXER,
+  EMPTY_WORKBENCH,
+  failCrafting,
+  type Ingredient,
+  type WorkbenchContent,
+} from './workbench.ts';
 export { type RunningVideo, type SkipDirection, type Video, VideoScreen } from './video-screen.ts';
 export { canShareTile } from './share-tile.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
