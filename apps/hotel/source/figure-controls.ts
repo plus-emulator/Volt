@@ -1,7 +1,7 @@
 import type { FigureControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Closet, Player } from '@volt/world';
-import { loadText } from './load-text.ts';
+import { keepText } from './keep-loaded.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 
 interface FigureSources {
@@ -15,9 +15,7 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
   closet,
   player,
   commands: session.panelCommands.figure,
-  loadFigureRules: () => {
-    return loadText(`${artSources.assetUrl}/packed/figure-rules.txt`);
-  },
+  loadFigureRules: keepText(`${artSources.assetUrl}/packed/figure-rules.txt`, (rules) => rules),
   openPainter: () => {
     const art = new RoomArt(artSources);
     return {

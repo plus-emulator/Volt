@@ -10,10 +10,10 @@ import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import type { HotelTexts } from './hotel-texts.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { locateMessageImage } from './locate-message-image.ts';
-import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import { paintImage } from './paint-image.ts';
 import { createPreferenceControls } from './preference-controls.ts';
@@ -34,6 +34,7 @@ export interface ControlSources {
   readonly contributions: Contributions;
   readonly figure: FigureControls;
   readonly stage: RoomStage;
+  readonly texts: HotelTexts;
   readonly connection: HotelControls['connection'];
   readonly firstRoomTexts: HotelControls['firstRoomTexts'];
   readonly waitingLines: HotelControls['waitingLines'];
@@ -60,7 +61,7 @@ const createHabbiconPainters = ({
 });
 
 const createHotelFileControls = (
-  { art, artSources, session, settings, stage, world }: ControlSources,
+  { art, artSources, session, settings, stage, texts, world }: ControlSources,
   {
     loadPetGroomer,
     loadRewardDescriber,
@@ -73,9 +74,9 @@ const createHotelFileControls = (
     announcements: world.announcements,
     links: stage.links,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
-    loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
+    loadMessageTexts: texts.loadMessageTexts,
     loadRewardDescriber,
-    loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
+    loadCarriedItemTitles: texts.loadCarriedItemTitles,
   },
   habboPages: {
     links: stage.links,
@@ -83,7 +84,7 @@ const createHotelFileControls = (
   },
   loadPanelCommands: session.loadPanelCommands,
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
-  loadWindowTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/window-texts.txt`),
+  loadWindowTexts: texts.loadWindowTexts,
   painters: {
     loadPortrait: art.loadPortrait,
     loadCompanionHead: async (companion) => (await import('./companion-head.ts')).loadCompanionHead(art, companion),
@@ -104,6 +105,7 @@ const createSafetyControls = ({
   session,
   settings,
   stage,
+  texts,
   world,
 }: ControlSources): HotelControls['safety'] => ({
   buttons: contributions.buttons.pastSpeech,
@@ -116,8 +118,8 @@ const createSafetyControls = ({
   openHelp: () => stage.openPanel('safety'),
   locateImage: (path) => `${settings.imageUrl}/${path}`,
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
-  loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
-  loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
+  loadQuizTexts: texts.loadQuizTexts,
+  loadTopicTexts: texts.loadTopicTexts,
 });
 
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({

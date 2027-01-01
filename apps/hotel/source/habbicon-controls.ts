@@ -1,10 +1,8 @@
 import type { HabbiconControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
-import { keepText } from './keep-loaded.ts';
-import { readMessageTexts } from './message-texts.ts';
 
 export const createHabbiconControls = (
-  { artSources, session, stage, world }: ControlSources,
+  { session, stage, texts, world }: ControlSources,
   locateImage: HabbiconControls['locateImage'],
 ): HabbiconControls => ({
   habbicons: world.habbicons,
@@ -12,7 +10,7 @@ export const createHabbiconControls = (
   purse: world.purse,
   newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
   commands: session.panelCommands.habbicons,
-  loadTitles: keepText(`${artSources.assetUrl}/packed/habbicon-titles.txt`, readMessageTexts),
+  loadTitles: texts.loadHabbiconTitles,
   locateImage,
   openCollection: () => stage.openPanel('habbicons'),
 });

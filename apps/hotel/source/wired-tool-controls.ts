@@ -1,7 +1,5 @@
 import type { HotelControls, WiredMenuControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
-import { keepLoaded } from './keep-loaded.ts';
-import { loadMessageTexts } from './message-texts.ts';
 import { offerInspection } from './offer-inspection.ts';
 import { createTraxControls } from './trax-controls.ts';
 import { createWiredChestControls } from './wired-chest-controls.ts';
@@ -35,8 +33,8 @@ export const createWiredToolControls = (
   sources: ControlSources,
   { preferences, locateImage }: Pick<WiredMenuControls, 'preferences' | 'locateImage'>,
 ): Pick<HotelControls, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => {
-  const { session, settings, stage, world } = sources;
-  const loadTexts = keepLoaded(() => loadMessageTexts(`${settings.assetUrl}/packed/wired-texts.txt`));
+  const { session, settings, stage, texts, world } = sources;
+  const { loadWiredTexts: loadTexts } = texts;
   const art = { loadTexts, pictureArtUrl: `${settings.assetUrl}/packed/pictures` };
   const wiredChests = createWiredChestControls(sources, { loadTexts, locateImage });
   askBeforeRemovingVariables(sources);
@@ -47,7 +45,7 @@ export const createWiredToolControls = (
       ...art,
       trax: createTraxControls(sources),
       followLink: stage.links.follow,
-      loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
+      loadCarriedItemTitles: texts.loadCarriedItemTitles,
       requestGroups: session.panelCommands.groups.requestOwn,
     }),
     wiredChests,

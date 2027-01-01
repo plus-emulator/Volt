@@ -1,13 +1,15 @@
 import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
 import { type CatalogueOffer, type CatalogueProduct, findAddedBadge, findSingleProduct, isBundle } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
+import type { HotelTexts } from './hotel-texts.ts';
 import { loadText } from './load-text.ts';
-import { loadMessageTexts, readMessageTexts } from './message-texts.ts';
+import { readMessageTexts } from './message-texts.ts';
 
 interface OfferSources {
   readonly packedUrl: string;
   readonly names: Promise<FurnitureNames>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadEffectTitles: HotelTexts['loadEffectTitles'];
   readonly locateImage: (path: string) => string;
 }
 
@@ -50,7 +52,7 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
     sources.names,
     sources.loadDescriber(),
     loadText(`${packedUrl}/product-titles.txt`),
-    loadMessageTexts(`${packedUrl}/effect-titles.txt`),
+    sources.loadEffectTitles(),
   ]);
   const titles = readMessageTexts(productTitles, '|');
   const locateIcon = createIconLocator(names, describeFurniture, locateImage);

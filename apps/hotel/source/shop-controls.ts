@@ -37,7 +37,7 @@ const createMarketControls = (
 });
 
 export const createShopControls = (
-  { artSources, contributions, loadDescriber, loadDresser, session, settings, stage, world }: ControlSources,
+  { artSources, contributions, loadDescriber, loadDresser, session, settings, stage, texts, world }: ControlSources,
   { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
   const { names } = artSources;
@@ -64,6 +64,7 @@ export const createShopControls = (
     openClubHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/habboclub') : undefined,
     session,
     artSources,
+    texts,
     locateImage,
     loadDescriber,
     loadDresser,

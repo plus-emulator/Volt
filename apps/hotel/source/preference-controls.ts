@@ -2,6 +2,7 @@ import type { PreferenceControls } from '@volt/interface';
 import { addStylesheet } from './add-stylesheet.ts';
 import { createArrowWalking } from './arrow-walking.ts';
 import type { ControlSources } from './hotel-controls.ts';
+import { keepText } from './keep-loaded.ts';
 import { createThemeControls } from './theme-controls.ts';
 
 export const createPreferenceControls = (sources: ControlSources): PreferenceControls => {
@@ -26,9 +27,6 @@ export const createPreferenceControls = (sources: ControlSources): PreferenceCon
     changeChatDisplay: preferences.changeChatDisplay,
     chooseTextSize: preferences.chooseTextSize,
     chooseBubbleStyle: preferences.chooseBubbleStyle,
-    loadChoosableBubbles: async () => {
-      const response = await fetch(`${bubbleUrl}/choosable.txt`);
-      return response.ok ? (await response.text()).split('\n').map(Number) : [];
-    },
+    loadChoosableBubbles: keepText(`${bubbleUrl}/choosable.txt`, (text) => (text ? text.split('\n').map(Number) : [])),
   };
 };

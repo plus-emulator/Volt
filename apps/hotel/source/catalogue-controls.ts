@@ -25,9 +25,9 @@ import type {
   Warehouse,
 } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
-import { keepLoaded, keepText } from './keep-loaded.ts';
+import type { HotelTexts } from './hotel-texts.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
-import { readMessageTexts } from './message-texts.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
@@ -49,6 +49,7 @@ interface CatalogueSources {
   readonly targetedOffers: TargetedOffers;
   readonly session: HotelSession;
   readonly artSources: ArtSources;
+  readonly texts: HotelTexts;
   readonly locateImage: (path: string) => string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadDresser: () => Promise<FigureDresser>;
@@ -99,12 +100,14 @@ const loadDescriberOfOffers = async ({
   artSources,
   loadDescriber,
   locateImage,
+  texts,
 }: CatalogueSources): Promise<OfferDescriber> => {
   const { loadOfferDescriber } = await import('./offer-describer.ts');
   return loadOfferDescriber({
     packedUrl: `${artSources.assetUrl}/packed`,
     names: artSources.names,
     loadDescriber,
+    loadEffectTitles: texts.loadEffectTitles,
     locateImage,
   });
 };
@@ -133,7 +136,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     targeted: {
       targetedOffers: sources.targetedOffers,
       commands: session.targetedOffers,
-      loadTexts: keepText(`${artSources.assetUrl}/packed/targeted-offer-texts.txt`, readMessageTexts),
+      loadTexts: sources.texts.loadTargetedOfferTexts,
     },
     placement: sources.placement,
     locateImage,

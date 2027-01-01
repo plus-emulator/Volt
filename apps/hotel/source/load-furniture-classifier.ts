@@ -1,7 +1,8 @@
 import type { FurnitureClass, FurnitureClassifier } from '@volt/interface';
 import type { FurnitureNames } from './furniture-names.ts';
 import { loadFurnitureTexts, splitFurnitureTexts } from './furniture-texts.ts';
-import { loadMessageTexts } from './message-texts.ts';
+import { loadText } from './load-text.ts';
+import { readMessageTexts } from './message-texts.ts';
 
 const COLUMNS: readonly FurnitureClass[] = ['furnitureType', 'clothingType', 'design', 'environment'];
 
@@ -23,7 +24,7 @@ export const loadFurnitureClassifier = async (
 ): Promise<FurnitureClassifier> => {
   const [lines, titles] = await Promise.all([
     loadFurnitureTexts(`${packedUrl}/furniture-classes.txt`, names),
-    loadMessageTexts(`${packedUrl}/furniture-class-titles.txt`),
+    loadText(`${packedUrl}/furniture-class-titles.txt`).then((text) => readMessageTexts(text)),
   ]);
   const classes = splitFurnitureTexts(lines, '|');
   return {

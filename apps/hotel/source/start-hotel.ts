@@ -8,6 +8,7 @@ import { createFigureControls } from './figure-controls.ts';
 import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import { createHotelTexts } from './hotel-texts.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { loadFirstRoomTexts } from './load-first-room-texts.ts';
@@ -79,6 +80,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const chatField = new ChatField();
   const controls = createHotelControls({
     ...parts,
+    texts: createHotelTexts(`${assetUrl}/packed`),
     world,
     stage,
     connection: status,
