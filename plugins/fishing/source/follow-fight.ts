@@ -7,6 +7,7 @@ interface FightProgress {
 }
 
 const HOOKED_MILLISECONDS = 900;
+const MEASURE_MILLISECONDS = 500;
 
 export const followFight = (fight: Fight, onDraw: () => void, onEnd: (isCaught: boolean) => void): FightProgress => {
   const [hint, setHint] = createSignal<'hooked' | 'hint' | 'over'>('hooked');
@@ -33,9 +34,14 @@ export const followFight = (fight: Fight, onDraw: () => void, onEnd: (isCaught: 
 };
 
 export const followPointer = (fight: Fight, water: Accessor<HTMLElement | undefined>): void => {
-  const aim = ({ clientX }: PointerEvent): void => {
-    const { left = 0, width = 1 } = water()?.getBoundingClientRect() ?? {};
-    fight.aim((clientX - left) / width);
+  let rectangle = new DOMRect(0, 0, 1);
+  let measuredAt = Number.NEGATIVE_INFINITY;
+  const aim = ({ clientX, timeStamp }: PointerEvent): void => {
+    if (timeStamp - measuredAt > MEASURE_MILLISECONDS) {
+      rectangle = water()?.getBoundingClientRect() ?? rectangle;
+      measuredAt = timeStamp;
+    }
+    fight.aim((clientX - rectangle.left) / rectangle.width);
   };
   onSettled(() => {
     const listening = new AbortController();

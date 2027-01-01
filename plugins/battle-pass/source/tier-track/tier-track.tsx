@@ -27,13 +27,15 @@ export const TierTrack = (props: TierTrackProps) => {
   const [scroller, setScroller] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
   const [firstShown, setFirstShown] = createSignal(0);
   const shownTiers = () => props.season.tiers.slice(firstShown(), firstShown() + MOST_SHOWN_TIERS);
+  let columnWidth = 1;
   const reachedColumns = () => measureReachedColumns(props.season, props.progress);
 
   onSettled(() => {
     const element = scroller();
     if (!element) return;
-    const share = findStartColumn(props.season, props.progress) / props.season.tiers.length;
-    element.scrollLeft = share * element.scrollWidth - element.clientWidth / 2;
+    const { clientWidth, scrollWidth } = element;
+    columnWidth = scrollWidth / props.season.tiers.length;
+    element.scrollLeft = findStartColumn(props.season, props.progress) * columnWidth - clientWidth / 2;
   });
 
   return (
@@ -48,9 +50,7 @@ export const TierTrack = (props: TierTrackProps) => {
       <div
         ref={setScroller}
         class={styles['scroller']}
-        onScroll={({ currentTarget: { scrollLeft, scrollWidth } }) =>
-          setFirstShown(Math.trunc((scrollLeft / scrollWidth) * props.season.tiers.length))
-        }
+        onScroll={({ currentTarget }) => setFirstShown(Math.trunc(currentTarget.scrollLeft / columnWidth))}
         onWheel={turnWheel}
       >
         <div class={styles['tiers']} style={{ '--tiers': props.season.tiers.length, '--reached': reachedColumns() }}>
