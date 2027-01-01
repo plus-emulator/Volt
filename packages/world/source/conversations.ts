@@ -32,7 +32,7 @@ const LONGEST_CONVERSATION = 500;
 
 const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
 
-const createEventLine = (kind: ConversationLine['kind'], text: string): ConversationLine => ({
+export const createEventLine = (kind: ConversationLine['kind'], text: string): ConversationLine => ({
   kind,
   id: '',
   confirmationId: 0,

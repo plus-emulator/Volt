@@ -11,6 +11,22 @@ export interface PlayerDetails {
   readonly canChangeName: boolean;
 }
 
+interface Perks {
+  readonly canUseCamera: boolean;
+  readonly canBuildLargeFloors: boolean;
+  readonly canAskGuides: boolean;
+  readonly canBeGuide: boolean;
+  readonly canReviewChats: boolean;
+}
+
+const NO_PERKS: Perks = {
+  canUseCamera: false,
+  canBuildLargeFloors: false,
+  canAskGuides: false,
+  canBeGuide: false,
+  canReviewChats: false,
+};
+
 export type NameVerdict = 'free' | 'short' | 'long' | 'invalid' | 'taken';
 
 export interface NameCheck {
@@ -22,8 +38,7 @@ export interface NameCheck {
 export class Player extends Subscribable {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
-  #canUseCamera = false;
-  #canBuildLargeFloors = false;
+  #perks = NO_PERKS;
   #ignoredIds: ReadonlySet<number> = new Set();
   #nameCheck: NameCheck | undefined;
   #permissions: ReadonlySet<string> = new Set();
@@ -37,11 +52,23 @@ export class Player extends Subscribable {
   }
 
   get canUseCamera(): boolean {
-    return this.#canUseCamera;
+    return this.#perks.canUseCamera;
   }
 
   get canBuildLargeFloors(): boolean {
-    return this.#canBuildLargeFloors;
+    return this.#perks.canBuildLargeFloors;
+  }
+
+  get canAskGuides(): boolean {
+    return this.#perks.canAskGuides;
+  }
+
+  get canBeGuide(): boolean {
+    return this.#perks.canBeGuide;
+  }
+
+  get canReviewChats(): boolean {
+    return this.#perks.canReviewChats;
   }
 
   get ignoredIds(): ReadonlySet<number> {
@@ -93,9 +120,8 @@ export class Player extends Subscribable {
     this.announce();
   }
 
-  grantPerks({ canBuildLargeFloors, canUseCamera }: Pick<Player, 'canBuildLargeFloors' | 'canUseCamera'>): void {
-    this.#canUseCamera = canUseCamera;
-    this.#canBuildLargeFloors = canBuildLargeFloors;
+  grantPerks(perks: Perks): void {
+    this.#perks = perks;
     this.announce();
   }
 
