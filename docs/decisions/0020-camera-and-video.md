@@ -17,6 +17,8 @@ PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its Came
 - A hotel can deny a player the camera. The camera button and the picture in the room window then go away, and the `camera` link does nothing. The official client reads a second permission, `NAVIGATOR_ROOM_THUMBNAIL_CAMERA`, for the room window. PlusEMU gives both permissions the same value, so the client reads only `CAMERA`.
 - `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.
 
-A video plays in the official window, which opens over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
+A video plays in the official window, which opens in the centre. The HTML5 client has this window but cannot play a video, so the behaviour follows the script of the AIR client. That script offers the list of videos and the step buttons only to some players. As in Nitro, these are the owner of the video screen and staff. Other players get a window that is 250 pixels narrower, with only the video. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
 
 PlusEMU reads the direction of a step to another video and drops it, so the buttons for the previous and the next video both show a random one. PlusEMU starts a video only for the player who asked and always sends 0 as the start. Players in one room therefore do not see the same moment. The client uses the start and end when a hotel sends them.
+
+PlusEMU names no chosen video when it lists them, so the list marks the video that runs. Pressing the marked row stops the video. The step buttons work only while a row is marked, as in the official script.
