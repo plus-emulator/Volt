@@ -20,7 +20,7 @@ import {
 import { RoomAvatars } from './room-avatars.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
-import { addVisitorAtDoor } from './visitors-at-door.ts';
+import { VisitorsAtDoor } from './visitors-at-door.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
   #visit = NO_VISIT;
@@ -30,12 +30,13 @@ export class Room extends Subscribable<[RoomChange]> {
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: EntryTile | undefined;
   #rightsLevel = 0;
+  #isPlayTest = false;
   #policies = STRICT_POLICIES;
-  #visitorsAtDoor: readonly string[] = [];
   #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly blockList = new BlockList();
+  readonly visitorsAtDoor = new VisitorsAtDoor();
   readonly #avatars = new RoomAvatars(this.blockList, (roomIndex) => this.announce({ kind: 'avatar', roomIndex }));
   readonly furnitureOwners = new FurnitureOwners();
 
@@ -64,15 +65,15 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get canBuild(): boolean {
-    return this.#rightsLevel > 0;
+    return this.#rightsLevel > 0 && !this.#isPlayTest;
+  }
+
+  get isPlayTest(): boolean {
+    return this.#isPlayTest;
   }
 
   get policies(): RoomPolicies {
     return this.#policies;
-  }
-
-  get visitorsAtDoor(): readonly string[] {
-    return this.#visitorsAtDoor;
   }
 
   get wallStepsPerTile(): number {
@@ -107,7 +108,7 @@ export class Room extends Subscribable<[RoomChange]> {
     this.#entryTile = undefined;
     this.#rightsLevel = 0;
     this.#policies = STRICT_POLICIES;
-    this.#visitorsAtDoor = [];
+    this.visitorsAtDoor.clear();
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
     this.#avatars.clear();
@@ -161,6 +162,12 @@ export class Room extends Subscribable<[RoomChange]> {
     this.announce({ kind: 'rights' });
   }
 
+  followPlayTest(isPlayTest: boolean): void {
+    if (isPlayTest === this.#isPlayTest) return;
+    this.#isPlayTest = isPlayTest;
+    this.announce({ kind: 'rights' });
+  }
+
   describe(details: RoomVisit['details']): void {
     this.#changeVisit({ ...this.#visit, details });
   }
@@ -168,14 +175,6 @@ export class Room extends Subscribable<[RoomChange]> {
   applyPolicies(policies: Partial<RoomPolicies>): void {
     this.#policies = { ...this.#policies, ...policies };
     this.announce({ kind: 'policies' });
-  }
-
-  hearDoorbell(playerName: string): void {
-    this.#changeVisitors(addVisitorAtDoor(this.#visitorsAtDoor, playerName));
-  }
-
-  forgetVisitor(playerName: string): void {
-    this.#changeVisitors(this.#visitorsAtDoor.filter((visitor) => visitor !== playerName));
   }
 
   refusePlacement(reason: PlacementRefusal): void {
@@ -236,11 +235,6 @@ export class Room extends Subscribable<[RoomChange]> {
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
     const speaker = this.avatars.get(roomIndex);
     if (speaker && !speaker.isBlocked) this.announce({ kind: 'speech', speech: { ...speech, speaker } });
-  }
-
-  #changeVisitors(visitorsAtDoor: readonly string[]): void {
-    this.#visitorsAtDoor = visitorsAtDoor;
-    this.announce({ kind: 'visitors' });
   }
 
   #changeVisit(visit: RoomVisit): void {

@@ -22,7 +22,7 @@ const isOwnedBy = (player: Player, { owner }: Avatar): boolean =>
 
 export const findCompanionPermissions = (room: Room, player: Player, target: Avatar): CompanionPermissions => {
   const isOwn = isOwnedBy(player, target);
-  const canMove = (isOwn || room.canBuild) && canBeMoved(target);
+  const canMove = !room.isPlayTest && (isOwn || room.canBuild) && canBeMoved(target);
   if (target.kind === 'pet') return { canChange: isOwn, canPickUp: isOwn || isRoomOwner(room), canMove };
   return {
     canChange: isOwn || player.permissions.has(CHANGE_ANY_BOT),

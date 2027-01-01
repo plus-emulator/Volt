@@ -77,7 +77,6 @@ export type RoomChange =
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
   | { readonly kind: 'policies' }
-  | { readonly kind: 'visitors' }
   | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'pickedUp'; readonly furniture: FurnitureReference; readonly playerId: number }

@@ -39,12 +39,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
   const rewards = createRewardWindows(props.room);
-  announceRoomNews({
-    announcements: props.announcements.announcements,
-    room: props.room,
-    chests: props.wiredChests.chests,
-    openReward: rewards.open,
-  });
+  announceRoomNews(props, rewards.open);
   return (
     <>
       <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />

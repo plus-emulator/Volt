@@ -35,7 +35,16 @@ export type RefusedAction =
 
 export type WiredMenuRefusal = 'changeFailed' | 'ownerOnly';
 
-export type WiredNews = 'copied' | 'saved' | 'pastedInto' | 'pasteRefused' | 'tooManyHolders' | WiredMenuRefusal;
+export type WiredNews =
+  | 'copied'
+  | 'saved'
+  | 'pastedInto'
+  | 'pasteRefused'
+  | 'tooManyHolders'
+  | 'playTestActive'
+  | 'playTestStarted'
+  | 'playTestEnded'
+  | WiredMenuRefusal;
 
 export type Announcement =
   | HotelMessage

@@ -24,13 +24,13 @@ export class ModerationCommands {
   }
 
   readonly answerDoorbell = (playerName: string, isWelcome: boolean): void => {
-    this.#room.forgetVisitor(playerName);
+    this.#room.visitorsAtDoor.forget(playerName);
     this.#send(encodeAnswerDoorbell({ playerName, isWelcome }));
   };
 
   follow(packet: IncomingPacket): void {
     if (packet.kind !== 'doorbellRung' || packet.playerName === '') return;
-    if (!this.#room.visitorsAtDoor.includes(packet.playerName)) this.answerDoorbell(packet.playerName, false);
+    if (!this.#room.visitorsAtDoor.names.includes(packet.playerName)) this.answerDoorbell(packet.playerName, false);
   }
 
   readonly kick = (accountId: number): void => {

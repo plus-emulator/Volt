@@ -1,4 +1,4 @@
-import { canManageRoom, isRightsHolder, isRoomOwner } from './avatar-permissions.ts';
+import { canManageRoom, isRoomOwner } from './avatar-permissions.ts';
 import type { FloorFurniture } from './furniture.ts';
 import type { Player } from './player.ts';
 import type { Room } from './room.ts';
@@ -17,7 +17,7 @@ export interface FurniturePermissions {
 }
 
 const canUse = (room: Room, { damage, usableBy }: Pick<FloorFurniture, 'damage' | 'usableBy'>): boolean =>
-  damage !== undefined || usableBy === 'everyone' || (usableBy === 'rightsHolders' && isRightsHolder(room));
+  damage !== undefined || usableBy === 'everyone' || (usableBy === 'rightsHolders' && room.canBuild);
 
 export const findFurniturePermissions = (
   room: Room,

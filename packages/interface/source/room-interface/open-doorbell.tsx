@@ -12,7 +12,7 @@ interface OpenDoorbellProps {
 }
 
 export const OpenDoorbell = (props: OpenDoorbellProps) => {
-  const visitors = followSource(props.room, (room) => room.visitorsAtDoor);
+  const visitors = followSource(props.room.visitorsAtDoor, ({ names }) => names);
   const refuseAll = (): void => {
     for (const playerName of visitors()) props.onAnswer(playerName, false);
   };

@@ -15,12 +15,13 @@ export const CinematicStage = (props: RoomControls) => {
   const rules = followSource(cinematic, (source) => source.rules);
   const speechCards = followSource(cinematic, (source) => source.speechCards);
   const canChangeWired = followSource(props.wired.wired, (wired) => wired.canChange);
+  const isPlayTest = followSource(props.room, (room) => room.isPlayTest);
   return (
     <div class={[styles['stage'], rules() && styles['directed']]}>
       <ScreenEffects cinematic={cinematic} />
       <div class={[styles['bar'], styles['top']]}>
         <p class={styles['notice']}>{readText('wired.cinematic.indicator')}</p>
-        <Show when={rules()?.canSkip || (rules() && canChangeWired())}>
+        <Show when={rules()?.canSkip || (rules() && canChangeWired() && !isPlayTest())}>
           <span class={styles['skip']}>
             <LinkButton onPress={props.wiredRoom.cinematic.skip}>{readText('wired.cinematic.skip')}</LinkButton>
           </span>

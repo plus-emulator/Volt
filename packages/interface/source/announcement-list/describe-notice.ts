@@ -99,7 +99,10 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     };
   },
   clicksPausable: ({ clicks }) => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { clicks } }),
-  wired: ({ news }) => describeWiredNews(news),
+  wired: ({ news }, { controls }) => {
+    const { link, ...description } = describeWiredNews(news);
+    return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
+  },
   progress: ({ news }, { controls }) => {
     const { link, ...description } = describeProgressNews(news.kind, news);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };

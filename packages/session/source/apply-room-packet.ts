@@ -106,13 +106,13 @@ export const applyRoomPacket = createApplier<Room>({
   },
   doorbellRung: (room, { playerName }) => {
     if (playerName === '') room.waitAtDoor();
-    else room.hearDoorbell(playerName);
+    else room.visitorsAtDoor.add(playerName);
   },
   doorKeptShut: (room, { playerName }) => {
     if (playerName === '') room.refuseEntry('denied');
-    else room.forgetVisitor(playerName);
+    else room.visitorsAtDoor.forget(playerName);
   },
-  doorOpened: (room, { playerName }) => room.forgetVisitor(playerName),
+  doorOpened: (room, { playerName }) => room.visitorsAtDoor.forget(playerName),
   noticeShown: (room, { details, topic }) => {
     const reason = topic === PLACEMENT_TOPIC && PLACEMENT_REFUSALS[details[0]?.text ?? ''];
     if (reason) room.refusePlacement(reason);

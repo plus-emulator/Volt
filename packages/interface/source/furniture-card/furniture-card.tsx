@@ -27,8 +27,10 @@ interface FurnitureCardProps {
 const followPermissions = (props: FurnitureCardProps) => {
   const { player, room } = props.controls;
   const rightsLevel = followSource(room, (followedRoom) => followedRoom.rightsLevel);
+  const isPlayTest = followSource(room, (followedRoom) => followedRoom.isPlayTest);
   return createMemo(() => {
     rightsLevel();
+    isPlayTest();
     return findFurniturePermissions(room, player, props.furniture);
   });
 };

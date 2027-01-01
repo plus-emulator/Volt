@@ -77,9 +77,16 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
+const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
+  const room = new Room();
+  const preferences = new Preferences();
+  preferences.subscribe(() => room.followPlayTest(preferences.wired.isWiredPlayTest));
+  return { preferences, room };
+};
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
-  const room = new Room();
+  const { preferences, room } = createRoomWorld();
   return {
     ...createSafetyWorld(),
     ...createShopWorld(),
@@ -111,7 +118,7 @@ export const createHotelWorld = (): HotelWorld => {
     ownership: new Ownership(),
     player,
     pluginMessages: new PluginMessages(),
-    preferences: new Preferences(),
+    preferences,
     profile: new Profile(),
     progress: new Progress(),
     purse: new Purse(),

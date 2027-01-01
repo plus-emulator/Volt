@@ -1,11 +1,13 @@
-import type { Announcements, PlacementRefusal, Room, TransactionReward, WiredChests } from '@volt/world';
+import type { PlacementRefusal, TransactionReward } from '@volt/world';
 import { onCleanup } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
+import type { RoomControls } from '../room-controls.ts';
+import { announcePlayTest } from './announce-play-test.ts';
 
-interface RoomNewsSources {
-  readonly announcements: Announcements;
-  readonly room: Room;
-  readonly chests: WiredChests;
-  readonly openReward: (reward: TransactionReward) => void;
+interface RoomNewsSources extends Pick<RoomControls, 'room' | 'wiredChests'> {
+  readonly announcements: AnnouncementControls;
+  readonly preferences: PreferenceControls;
 }
 
 const PLACEMENT_KEYS: Readonly<Record<PlacementRefusal, string>> = {
@@ -17,7 +19,11 @@ const PLACEMENT_KEYS: Readonly<Record<PlacementRefusal, string>> = {
   petsLimited: 'max_pets',
 };
 
-export const announceRoomNews = ({ announcements, chests, openReward, room }: RoomNewsSources): void => {
+export const announceRoomNews = (sources: RoomNewsSources, openReward: (reward: TransactionReward) => void): void => {
+  const { room } = sources;
+  const { announcements } = sources.announcements;
+  const { chests } = sources.wiredChests;
+  announcePlayTest(announcements, sources.preferences.preferences);
   let knownNews = chests.content.news;
   onCleanup(
     room.subscribe((change) => {
