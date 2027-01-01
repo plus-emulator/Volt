@@ -69,6 +69,7 @@ const createHeldKeys = (keyboard: () => ScreenKeyboard, onAnswer: (input: string
 export const holdKeys = ({ chat, keyboard, onAnswer }: HeldKeyboard) => {
   const { heldKeys, press, release, releaseAll } = createHeldKeys(keyboard, onAnswer);
   const openChat = visitChat(chat);
+  const keysByPlace = new Map<string, number>();
   const controller = new AbortController();
   const { signal } = controller;
 
@@ -76,10 +77,13 @@ export const holdKeys = ({ chat, keyboard, onAnswer }: HeldKeyboard) => {
     if (isMeantForPage(event)) return;
     const key = findScreenKey(keyboard(), event);
     if (key !== undefined || event.key.length === 1) swallow(event);
-    if (key !== undefined && !event.repeat) press(key);
+    if (key === undefined || event.repeat) return;
+    keysByPlace.set(event.code, key);
+    press(key);
   };
   const leaveKey = (event: KeyboardEvent): void => {
-    const key = findScreenKey(keyboard(), event);
+    const key = keysByPlace.get(event.code);
+    keysByPlace.delete(event.code);
     if (key !== undefined) release(key);
     else if (event.key.toUpperCase() === CHAT_LETTER && !isMeantForPage(event)) openChat();
   };
