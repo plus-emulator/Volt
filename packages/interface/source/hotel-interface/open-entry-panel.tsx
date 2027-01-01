@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 const EntryPanel = lazy(() => import('../entry-panel/entry-panel.tsx'), { export: 'EntryPanel' });
 
 interface OpenEntryPanelProps {
-  readonly controls: Pick<HotelControls, 'navigator' | 'room'>;
+  readonly controls: Pick<HotelControls, 'navigator'>;
   readonly visit: RoomVisit;
 }
 

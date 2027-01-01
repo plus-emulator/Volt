@@ -131,7 +131,9 @@ export class Room extends Subscribable<[RoomChange]> {
     this.#changeVisit({ ...this.#visit, phase: 'outside', refusal });
   }
 
-  readonly forgetRefusal = (): void => this.#changeVisit({ ...this.#visit, refusal: undefined });
+  forgetRefusal(): void {
+    this.#changeVisit({ ...this.#visit, refusal: undefined });
+  }
 
   finishEntry(): void {
     this.#changeVisit({ ...this.#visit, phase: 'inside' });

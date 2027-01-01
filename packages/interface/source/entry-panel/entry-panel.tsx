@@ -8,7 +8,7 @@ import { RingPanel } from './ring-panel.tsx';
 
 interface EntryPanelProps {
   readonly lockedRoom: RoomListing | undefined;
-  readonly controls: Pick<HotelControls, 'navigator' | 'room'>;
+  readonly controls: Pick<HotelControls, 'navigator'>;
   readonly visit: RoomVisit;
 }
 
@@ -18,8 +18,7 @@ const closeWith = (leave: () => void) => (): void => {
 };
 
 export const EntryPanel = (props: EntryPanelProps) => {
-  const { browsing, enterRoom, leaveRoom } = props.controls.navigator;
-  const { forgetRefusal } = props.controls.room;
+  const { browsing, commands, enterRoom, leaveRoom } = props.controls.navigator;
   const leaveDoor = (): void => browsing.stopAtDoor(undefined);
   const visitedName = () => props.visit.details?.name ?? '';
   return (
@@ -47,18 +46,18 @@ export const EntryPanel = (props: EntryPanelProps) => {
         <RingPanel roomName={visitedName()} stage="waiting" onClose={closeWith(leaveRoom)} />
       </Match>
       <Match when={props.visit.refusal === 'denied'}>
-        <RingPanel roomName={visitedName()} stage="unanswered" onClose={closeWith(forgetRefusal)} />
+        <RingPanel roomName={visitedName()} stage="unanswered" onClose={closeWith(commands.forgetRefusal)} />
       </Match>
       <Match when={props.visit.refusal === 'wrongPassword'}>
         <PasswordPanel
           roomName={visitedName()}
           isRetry={props.visit.hasTriedPassword}
           onTry={(password) => enterRoom(props.visit.roomId, password)}
-          onClose={closeWith(forgetRefusal)}
+          onClose={closeWith(commands.forgetRefusal)}
         />
       </Match>
       <Match when={props.visit.refusal}>
-        {(refusal) => <RefusalCard refusal={refusal()} onClose={forgetRefusal} />}
+        {(refusal) => <RefusalCard refusal={refusal()} onClose={commands.forgetRefusal} />}
       </Match>
     </Switch>
   );

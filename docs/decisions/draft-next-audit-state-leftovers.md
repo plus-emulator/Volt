@@ -29,6 +29,8 @@ The window of one room stays open when the hotel opens the door of another. The 
 
 `enterRoom` says whether the player enters or stopped at the door. The row of the room needs that to open the window under the pointer.
 
+The refusal of an entry comes in a packet, so it stays in `world`. When the player closes its card, the interface gives the session the command `forgetRefusal`.
+
 ## The session takes the answer to a question of the hotel
 
 The hotel asks before it picks up a Wired variable box and before it hides the room for a visitor's furniture. The question is in `world`, because it came in a packet. The app shows it and gives the answer to the session with `answerPickUp` or `answerHiding`. The session removes the question from `world` and sends the packet when the player agreed.

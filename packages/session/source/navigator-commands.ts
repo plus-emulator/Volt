@@ -110,6 +110,8 @@ export class NavigatorCommands {
     this.#send(encodeRequestBonusRare());
   };
 
+  readonly forgetRefusal = (): void => this.#room.forgetRefusal();
+
   readonly startCreating = (): void => {
     this.#navigator.limitOwnRooms(undefined);
     this.#send(encodeRequestRoomCategories());

@@ -14,6 +14,7 @@ interface NavigatorCommands {
   readonly describeRoom: (roomId: number) => void;
   readonly searchRooms: (search: RoomSearch) => void;
   readonly enterRandomRoom: () => void;
+  readonly forgetRefusal: () => void;
   readonly startCreating: () => void;
   readonly createRoom: (room: NewRoom) => void;
   readonly chooseHomeRoom: (roomId: number) => void;
