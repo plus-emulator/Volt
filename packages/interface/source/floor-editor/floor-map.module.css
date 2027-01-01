@@ -69,6 +69,10 @@
     }
   }
 
+  .content {
+    display: grid;
+  }
+
   .ground {
     position: relative;
     padding-block: var(--map-margin);
