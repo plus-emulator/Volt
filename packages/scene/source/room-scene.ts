@@ -11,6 +11,7 @@ import type { FurnitureArt } from './furniture/furniture-art.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
+import { isOnRoom } from './is-on-room.ts';
 import { Highlights } from './highlights.ts';
 import type { LampLight } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
@@ -20,7 +21,7 @@ import type { SpriteOwner } from './sprite.ts';
 import type { Landscape } from './surfaces/landscape.ts';
 import type { MarkedArea } from './surfaces/marked-area.ts';
 import { RoomLight } from './surfaces/room-light.ts';
-import { RoomShell, type SurfaceArtSource } from './surfaces/room-shell.ts';
+import { type Decorations, RoomShell, type SurfaceArtSource } from './surfaces/room-shell.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
 import { TileMarks } from './surfaces/tile-marks.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
@@ -55,6 +56,7 @@ export class RoomScene {
   readonly #shell: RoomShell;
   readonly #scenery: WindowScenery;
   #layers: readonly SceneLayer[] = [];
+  #point: Point | undefined;
   #pointedOwner: SpriteOwner | undefined;
   #isStale = false;
 
@@ -83,7 +85,11 @@ export class RoomScene {
     });
     this.floorCarrier = new FloorCarrier(room, this.#furnishings.floor);
     this.wallCarrier = new WallCarrier(room, this.#furnishings.wall);
-    this.#scenery = new WindowScenery(room, artSource.loadLandscape, () => this.#refresh());
+    this.#scenery = new WindowScenery(room, {
+      shell: this.#shell,
+      loadLandscape: artSource.loadLandscape,
+      onChange: () => this.#refresh(),
+    });
     this.#avatars = new AvatarCast(room, artSource, onChange);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
@@ -147,6 +153,10 @@ export class RoomScene {
     showDress();
   }
 
+  tryDecorations(decorations: Decorations | undefined): void {
+    this.#shell.tryDecorations(decorations);
+  }
+
   previewLight(preset: MoodLightPreset | undefined): void {
     this.#light.show(preset);
     this.#refresh();
@@ -166,6 +176,10 @@ export class RoomScene {
     return this.#pointedOwner;
   }
 
+  get isRoomPointed(): boolean {
+    return this.#point !== undefined && isOnRoom(this.#point, this.#room);
+  }
+
   get #isCarrying(): boolean {
     const { companionCarrier, floorCarrier, wallCarrier } = this;
     return floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined || companionCarrier.isCarrying;
@@ -177,6 +191,7 @@ export class RoomScene {
   };
 
   pointAt(point: Point | undefined, findMarkedTile = this.findWalkTile): void {
+    this.#point = point;
     const tile = point && findTile(point, this.#room.stackingMap);
     const freePoint = this.#isCarrying ? undefined : point;
     this.#pointedOwner = freePoint && this.findOwnerAt(freePoint);
@@ -202,7 +217,7 @@ export class RoomScene {
       this.#dressers.nextChangeAt <= now,
     ];
     if (!changes.includes(true)) return;
-    this.#scenery.update(this.#furnishings.wall.placedFurniture, this.#shell.patterns.masks, now);
+    this.#scenery.update(this.#furnishings.wall.placedFurniture, now);
     this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
     this.#dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {

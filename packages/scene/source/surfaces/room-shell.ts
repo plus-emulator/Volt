@@ -1,7 +1,9 @@
-import type { Room, RoomChange } from '@volt/world';
+import type { Room, RoomAppearance, RoomChange } from '@volt/world';
 import { buildSurfaces, type RoomSurfaces } from './build-surfaces.ts';
 import { isSameMarkedArea, type MarkedArea } from './marked-area.ts';
 import { EMPTY_PATTERNS, type SurfacePatterns } from './surface-patterns.ts';
+
+export type Decorations = Partial<Pick<RoomAppearance, 'floor' | 'landscape' | 'wallpaper'>>;
 
 export interface SurfaceArtSource {
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
@@ -15,6 +17,7 @@ export class RoomShell {
   #patterns = EMPTY_PATTERNS;
   #surfaces: RoomSurfaces | undefined;
   #markedArea: MarkedArea | undefined;
+  #triedDecorations: Decorations | undefined;
 
   constructor(room: Room, artSource: SurfaceArtSource, onChange: () => void) {
     this.#room = room;
@@ -27,8 +30,16 @@ export class RoomShell {
   }
 
   get surfaces(): RoomSurfaces {
-    this.#surfaces ??= buildSurfaces(this.#room, this.#patterns, this.#markedArea);
+    this.#surfaces ??= buildSurfaces(this.#room, {
+      appearance: { ...this.#room.appearance, ...this.#triedDecorations },
+      patterns: this.#patterns,
+      markedArea: this.#markedArea,
+    });
     return this.#surfaces;
+  }
+
+  get landscape(): string {
+    return this.#triedDecorations?.landscape ?? this.#room.appearance.landscape;
   }
 
   get hasMarkedArea(): boolean {
@@ -36,12 +47,18 @@ export class RoomShell {
   }
 
   follow({ kind }: RoomChange): void {
+    if (kind === 'cleared') this.#triedDecorations = undefined;
     if (SURFACE_CHANGES.has(kind)) this.#surfaces = undefined;
   }
 
   markArea(markedArea: MarkedArea | undefined): void {
     if (isSameMarkedArea(markedArea, this.#markedArea)) return;
     this.#markedArea = markedArea;
+    this.#change();
+  }
+
+  tryDecorations(decorations: Decorations | undefined): void {
+    this.#triedDecorations = decorations;
     this.#change();
   }
 

@@ -1,4 +1,4 @@
-import { createEffect } from 'solid-js';
+import { createEffect, onCleanup } from 'solid-js';
 import type { OfferPlacement } from '../catalogue-controls.ts';
 import type { OngoingPurchase } from './create-purchase.ts';
 
@@ -12,4 +12,5 @@ export const followOfferPlacement = ({ finish, hasPlaced }: OfferPlacement, purc
   createEffect(purchase.stage, (stage, previous) => {
     if (stage === 'choosing' && previous !== undefined) finish(previous === 'waiting' && purchase.notice() === '');
   });
+  onCleanup(() => finish(false));
 };

@@ -1,4 +1,5 @@
-import type { FurnitureLook } from '@volt/interface';
+import type { Carrying, FurnitureLook } from '@volt/interface';
+import type { RoomScene } from '@volt/scene';
 import {
   type FloorFurniture,
   type GroupLook,
@@ -13,6 +14,7 @@ export const NEW_FURNITURE_ID = -1;
 export interface NewFurniturePlacer {
   readonly placeOnFloor: (chosen: WarehouseFurniture, placed: FloorFurniture) => void;
   readonly hang: (chosen: WarehouseFurniture, placed: WallFurniture) => void;
+  readonly decorate?: () => void;
 }
 
 export interface NewFurnitureOrder {
@@ -21,6 +23,17 @@ export interface NewFurnitureOrder {
   readonly groupLook?: GroupLook | undefined;
   readonly placer: NewFurniturePlacer;
 }
+
+export const findPlacing = (
+  { furniture, placer }: NewFurnitureOrder,
+  { floorCarrier, isRoomPointed, wallCarrier }: Pick<RoomScene, 'floorCarrier' | 'isRoomPointed' | 'wallCarrier'>,
+): (() => void) | undefined => {
+  const { fittedFurniture: floorFurniture } = floorCarrier;
+  const { fittedFurniture: wallFurniture } = wallCarrier;
+  if (placer.decorate) return isRoomPointed ? placer.decorate : undefined;
+  if (floorFurniture) return () => placer.placeOnFloor(furniture, floorFurniture);
+  return wallFurniture && (() => placer.hang(furniture, wallFurniture));
+};
 
 export const createCargo = (
   furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<FloorFurniture>,
@@ -37,6 +50,12 @@ export const describeLook = ({ furniture, groupLook }: NewFurnitureOrder): Furni
   typeId: furniture.typeId,
   state: furniture.variant,
   groupLook,
+});
+
+export const describeCarrying = (order: NewFurnitureOrder): Carrying => ({
+  kind: order.placer.decorate ? 'decoration' : order.furniture.kind,
+  isPlaced: false,
+  look: describeLook(order),
 });
 
 export const createOrderedCargo = ({ furniture, groupLook }: NewFurnitureOrder): FloorFurniture =>

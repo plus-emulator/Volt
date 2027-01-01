@@ -2,6 +2,7 @@ import type { FloorPlan, Room, Tile } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureArt } from '../furniture/furniture-art.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
+import type { RoomShell } from './room-shell.ts';
 import type { Surface, WindowViews } from './surface.ts';
 import { buildViews, findOpenings, findViewedWalls, type RoomWindow, type ViewedWall } from './window-views.ts';
 
@@ -9,6 +10,12 @@ const LEFT_WALL_ROTATION = 2;
 const MILLISECONDS_BETWEEN_CLOUD_MOVES = 500;
 
 type LandscapeLoader = (id: string) => Promise<Landscape | undefined>;
+
+interface ScenerySources {
+  readonly shell: RoomShell;
+  readonly loadLandscape: LandscapeLoader;
+  readonly onChange: () => void;
+}
 
 interface HungFurniture {
   readonly furniture: PositionedFurniture;
@@ -50,6 +57,7 @@ const isSameScenery = (first: Scenery, second: Scenery | undefined): boolean =>
 
 export class WindowScenery {
   readonly #room: Room;
+  readonly #shell: RoomShell;
   readonly #loadLandscape: LandscapeLoader;
   readonly #onChange: () => void;
   #landscapeId = '';
@@ -60,8 +68,9 @@ export class WindowScenery {
   #windowViews: WindowViews | undefined;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
-  constructor(room: Room, loadLandscape: LandscapeLoader, onChange: () => void) {
+  constructor(room: Room, { loadLandscape, onChange, shell }: ScenerySources) {
     this.#room = room;
+    this.#shell = shell;
     this.#loadLandscape = loadLandscape;
     this.#onChange = onChange;
   }
@@ -78,9 +87,9 @@ export class WindowScenery {
     this.#hungWindows = undefined;
   }
 
-  update(hungFurniture: Iterable<HungFurniture>, masks: ReadonlyMap<string, SidedAsset>, now: number): void {
+  update(hungFurniture: Iterable<HungFurniture>, now: number): void {
     this.#nextChangeAt = Number.POSITIVE_INFINITY;
-    const hungWindows = this.#findWindows(hungFurniture, masks);
+    const hungWindows = this.#findWindows(hungFurniture, this.#shell.patterns.masks);
     const landscape = hungWindows.windows.length > 0 ? this.#findLandscape() : undefined;
     const cloudMoveCount = landscape?.clouds.length ? Math.floor(now / MILLISECONDS_BETWEEN_CLOUD_MOVES) : 0;
     if (landscape?.clouds.length) this.#nextChangeAt = (cloudMoveCount + 1) * MILLISECONDS_BETWEEN_CLOUD_MOVES;
@@ -101,7 +110,7 @@ export class WindowScenery {
   }
 
   #findLandscape(): Landscape | undefined {
-    const { landscape } = this.#room.appearance;
+    const { landscape } = this.#shell;
     if (landscape !== this.#landscapeId) void this.#load(landscape);
     return this.#landscape;
   }

@@ -21,10 +21,11 @@ import { createCompanionMover } from './companion-mover.ts';
 import {
   createCargo,
   createOrderedCargo,
+  describeCarrying,
   describeLook,
+  findPlacing,
   NEW_FURNITURE_ID,
   type NewFurnitureOrder,
-  type NewFurniturePlacer,
 } from './new-furniture.ts';
 
 export type BuildingShortcut = 'move' | 'turn' | 'pickUp';
@@ -46,7 +47,7 @@ export class RoomBuilder {
   readonly #setCarrying: Setter<Carrying | undefined>;
   readonly #setIsRearranging: Setter<boolean>;
   readonly #setHeldFurniture: Setter<WarehouseFurniture | undefined>;
-  readonly carriers: Pick<RoomScene, 'floorCarrier' | 'wallCarrier'>;
+  readonly carriers: Pick<RoomScene, 'floorCarrier' | 'tryDecorations' | 'wallCarrier'>;
   readonly companionMover: ReturnType<typeof createCompanionMover>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
@@ -103,7 +104,7 @@ export class RoomBuilder {
     this.stopCarrying();
     this.#order = order;
     this.#setHeldFurniture(() => furniture);
-    this.#setCarrying({ kind: furniture.kind, isPlaced: false, look: describeLook(order) });
+    this.#setCarrying(describeCarrying(order));
     if (furniture.kind === 'wall') void wallCarrier.carry({ id: NEW_FURNITURE_ID, ...describeLook(order) });
     else void floorCarrier.carry(createOrderedCargo(order), furniture.height);
     return () => {
@@ -147,6 +148,10 @@ export class RoomBuilder {
   }
 
   #dropFurniture(): void {
+    if (this.#order) {
+      this.#dropNew(this.#order);
+      return;
+    }
     const { scene } = this.#options;
     const { fittedFurniture: floorFurniture } = scene.floorCarrier;
     const { fittedFurniture: wallFurniture } = scene.wallCarrier;
@@ -154,16 +159,16 @@ export class RoomBuilder {
     if (wallFurniture) this.#dropOnWall(wallFurniture);
   }
 
-  #finishOrder({ isPlacedOnce, placer }: NewFurnitureOrder): NewFurniturePlacer {
-    if (isPlacedOnce) this.stopCarrying();
-    return placer;
+  #dropNew(order: NewFurnitureOrder): void {
+    const place = findPlacing(order, this.#options.scene);
+    if (!place) return;
+    if (order.isPlacedOnce) this.stopCarrying();
+    place();
   }
 
   #dropOnFloor(furniture: FloorFurniture): void {
     const { session } = this.#options;
-    const order = this.#order;
-    if (order) this.#finishOrder(order).placeOnFloor(order.furniture, furniture);
-    else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
+    if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
     else {
       this.stopCarrying();
       session.furniture.moveOnFloor(furniture);
@@ -172,9 +177,7 @@ export class RoomBuilder {
 
   #dropOnWall(furniture: WallFurniture): void {
     const { session } = this.#options;
-    const order = this.#order;
-    if (order) this.#finishOrder(order).hang(order.furniture, furniture);
-    else if (this.#placedFurniture) session.furniture.hang(furniture);
+    if (this.#placedFurniture) session.furniture.hang(furniture);
     else {
       this.stopCarrying();
       session.furniture.moveOnWall(furniture);

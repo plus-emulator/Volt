@@ -78,7 +78,7 @@ export type FurnitureLook = Pick<OwnedFurniture, 'kind' | 'typeId' | 'state'> & 
 };
 
 export interface Carrying {
-  readonly kind: 'floor' | 'wall' | 'companion';
+  readonly kind: 'floor' | 'wall' | 'companion' | 'decoration';
   readonly isPlaced: boolean;
   readonly look?: FurnitureLook;
   readonly owned?: OwnedFurniture;

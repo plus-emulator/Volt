@@ -1,4 +1,4 @@
-import type { FloorPlan, Room, Tile } from '@volt/world';
+import type { FloorPlan, Room, RoomAppearance, Tile } from '@volt/world';
 import { buildFloorSurfaces, buildTile } from './floor-surfaces.ts';
 import type { MarkedArea } from './marked-area.ts';
 import { measureThickness, type Surface } from './surface.ts';
@@ -10,13 +10,21 @@ export interface RoomSurfaces {
   readonly interior: readonly Surface[];
 }
 
+interface ShellLook {
+  readonly appearance: RoomAppearance;
+  readonly patterns: SurfacePatterns;
+  readonly markedArea: MarkedArea | undefined;
+}
+
 const findEntrance = (entryTile: Tile | undefined, floorPlan: FloorPlan): Entrance | undefined => {
   const height = entryTile && floorPlan.heightAt(entryTile);
   return entryTile && height !== undefined ? { ...entryTile, height } : undefined;
 };
 
-export const buildSurfaces = (room: Room, patterns: SurfacePatterns, markedArea?: MarkedArea): RoomSurfaces => {
-  const { appearance, entryTile, floorPlan, shownFloor } = room;
+export const buildSurfaces = (
+  { entryTile, floorPlan, shownFloor }: Room,
+  { appearance, markedArea, patterns }: ShellLook,
+): RoomSurfaces => {
   const floorPattern = patterns.floors.get(appearance.floor) ?? PLAIN_PATTERN;
   const floorThickness = measureThickness(appearance.floorThickness);
   const entrance = findEntrance(entryTile, floorPlan);
