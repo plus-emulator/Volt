@@ -6,7 +6,8 @@ export {
   Announcements,
   type HotelMessage,
   type RefusedAction,
-  type WiredEdit,
+  type WiredMenuRefusal,
+  type WiredNews,
 } from './announcements.ts';
 export {
   type ArenaPose,

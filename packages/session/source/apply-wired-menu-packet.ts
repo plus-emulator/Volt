@@ -2,9 +2,7 @@ import type { WiredMenu, WiredMenuRefusal } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 
 const REFUSALS: ReadonlyMap<number, WiredMenuRefusal> = new Map([
-  [2, 'noHolders'],
-  [3, 'noHoldings'],
-  [4, 'unknownPlayer'],
+  [1, 'changeFailed'],
   [7, 'ownerOnly'],
 ]);
 
@@ -55,5 +53,8 @@ export const applyWiredMenuPacket = createPanelApplier<WiredMenu>({
       },
     }),
   wiredObjectInspected: (menu, { inspected }) => menu.show({ inspected }),
-  wiredMenuRefused: (menu, { reason }) => menu.show({ refusal: REFUSALS.get(reason) ?? 'failed' }),
+  wiredMenuRefused: (menu, packet) => {
+    const reason = REFUSALS.get(packet.reason);
+    if (reason) menu.show({ refusal: { reason } });
+  },
 });

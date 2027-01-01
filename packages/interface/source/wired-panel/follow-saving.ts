@@ -1,4 +1,4 @@
-import type { WiredBox, WiredEdit, WiredReply } from '@volt/world';
+import type { WiredBox, WiredNews, WiredReply } from '@volt/world';
 import { type Accessor, createEffect, createSignal, onCleanup, untrack } from 'solid-js';
 import { rememberVariables } from '../variable-chooser/recent-variables.ts';
 import { isSameType } from './copied-settings.ts';
@@ -11,7 +11,7 @@ export const followSaving = (form: WiredForm, reply: Accessor<WiredReply | undef
   const [isPastingInto, setIsPastingInto] = createSignal(false);
   const [isSaving, setIsSaving] = createSignal(false);
   const alertFault = (fault: string): void => controls.showAlert(form.text('wiredfurni.error.title'), fault);
-  let awaited: WiredEdit | undefined;
+  let awaited: WiredNews | undefined;
   createEffect(reply, (received) => {
     if (!received || received.kind === 'keyCreated') return;
     setIsSaving(false);
@@ -21,7 +21,7 @@ export const followSaving = (form: WiredForm, reply: Accessor<WiredReply | undef
     } else alertFault(explainRefusal(received.reason, received.details, form.text));
     awaited = undefined;
   });
-  const saveInto = (target: WiredBox, edit?: WiredEdit): void => {
+  const saveInto = (target: WiredBox, edit?: WiredNews): void => {
     const fault = untrack(() => form.findFault());
     if (fault) {
       alertFault(form.text(fault));

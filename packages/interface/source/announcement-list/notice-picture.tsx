@@ -18,6 +18,8 @@ export type NoticeArt =
   | 'notice-chest-rejected'
   | 'notice-chest-trade'
   | 'notice-chest-earnings'
+  | 'notice-wired-info'
+  | 'notice-wired-refused'
   | 'notice-track-free'
   | 'notice-track-premium';
 

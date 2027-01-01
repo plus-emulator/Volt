@@ -1,4 +1,4 @@
-import type { Avatar, Groups, Preferences, Wired, WiredBox, WiredEdit, WiredSettings } from '@volt/world';
+import type { Avatar, Groups, Preferences, Wired, WiredBox, WiredNews, WiredSettings } from '@volt/world';
 
 export interface TraxPack {
   readonly title: string;
@@ -12,7 +12,7 @@ export interface WiredControls {
   readonly pictureArtUrl: string;
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openMenu: (place: string) => void;
-  readonly announce: (result: WiredEdit) => void;
+  readonly announce: (news: WiredNews) => void;
   readonly showAlert: (title: string, text: string) => void;
   readonly save: (box: WiredBox, settings: WiredSettings) => void;
   readonly refreshVariables: (hash: number) => void;

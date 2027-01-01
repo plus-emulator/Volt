@@ -22,7 +22,7 @@ const SUBJECT_READERS: SubjectReaders = {
   progress: ({ news }) => Object.values(news).join(' '),
   report: ({ news }) => news,
   tradeCompleted: ({ kind }) => kind,
-  wiredEdited: ({ result }) => result,
+  wired: ({ news }) => news,
 };
 
 const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: NoticeByKind[Kind]): string | number =>

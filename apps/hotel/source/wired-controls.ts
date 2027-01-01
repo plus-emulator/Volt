@@ -43,7 +43,7 @@ export const createWiredControls = (
   requestGroups,
   loadTexts,
   pictureArtUrl,
-  announce: (result) => announcements.add({ kind: 'wiredEdited', result }),
+  announce: (news) => announcements.add({ kind: 'wired', news }),
   showAlert: (title, text) =>
     announcements.add({ kind: 'message', topic: '', title, text, linkUrl: '', linkTitle: '' }),
   openMenu: (place) => followLink(`wiredmenu/${place}`),

@@ -1,4 +1,13 @@
-import type { HoldingOwner, Room, ValueChange, Wired, WiredMenu, WiredRoomSettings, WiredSubject } from '@volt/world';
+import type {
+  HoldingOwner,
+  Room,
+  ValueChange,
+  Wired,
+  WiredMenu,
+  WiredNews,
+  WiredRoomSettings,
+  WiredSubject,
+} from '@volt/world';
 import type { BuildingControls } from './building-controls.ts';
 import type { PreferenceControls } from './preference-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
@@ -59,5 +68,5 @@ export interface WiredMenuControls {
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openProfile: ProfileControls['open'];
   readonly openHoldingsHelp: (() => void) | undefined;
-  readonly showNotice: (text: string) => void;
+  readonly announce: (news: WiredNews) => void;
 }

@@ -1,3 +1,4 @@
+import type { WiredMenuRefusal } from './announcements.ts';
 import { RoomContent } from './room-content.ts';
 
 export const FURNITURE_HOLDER = 0;
@@ -94,8 +95,6 @@ export interface InspectedObject extends WiredSubject {
   readonly boxIds: readonly number[];
 }
 
-export type WiredMenuRefusal = 'failed' | 'noHolders' | 'noHoldings' | 'unknownPlayer' | 'ownerOnly';
-
 export type ValueChange = 'set' | 'create' | 'delete';
 
 interface WiredMenuContent {
@@ -107,7 +106,7 @@ interface WiredMenuContent {
   readonly holdings: HoldingsPage | undefined;
   readonly playerHoldings: PlayerHoldings | undefined;
   readonly inspected: InspectedObject | undefined;
-  readonly refusal: WiredMenuRefusal | undefined;
+  readonly refusal: { readonly reason: WiredMenuRefusal } | undefined;
 }
 
 export class WiredMenu extends RoomContent<WiredMenuContent> {}

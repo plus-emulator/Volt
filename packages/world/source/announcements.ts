@@ -33,7 +33,9 @@ export type RefusedAction =
   | 'trading'
   | 'wiredTrading';
 
-export type WiredEdit = 'copied' | 'saved' | 'pastedInto' | 'pasteRefused';
+export type WiredMenuRefusal = 'changeFailed' | 'ownerOnly';
+
+export type WiredNews = 'copied' | 'saved' | 'pastedInto' | 'pasteRefused' | 'tooManyHolders' | WiredMenuRefusal;
 
 export type Announcement =
   | HotelMessage
@@ -44,9 +46,9 @@ export type Announcement =
       readonly onPress: (() => void) | undefined;
     }
   | { readonly kind: 'chestNews'; readonly news: ChestNews; readonly onPress: (() => void) | undefined }
-  | { readonly kind: 'wiredEdited'; readonly result: WiredEdit }
   | { readonly kind: 'clicksChanged'; readonly isIgnored: boolean }
   | { readonly kind: 'clicksPausable'; readonly clicks: Clicks }
+  | { readonly kind: 'wired'; readonly news: WiredNews }
   | { readonly kind: 'dailyMessages'; readonly texts: readonly string[] }
   | { readonly kind: 'closing'; readonly minutes: number; readonly closedMinutes?: number }
   | { readonly kind: 'itemReceived'; readonly giverName: string; readonly itemId: number }

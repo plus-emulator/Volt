@@ -1,12 +1,12 @@
 import { dynamic } from '@solidjs/web';
-import { FURNITURE_HOLDER, type WiredMenuRefusal, type WiredSubject } from '@volt/world';
+import { FURNITURE_HOLDER, type WiredSubject } from '@volt/world';
 import { type Component, createMemo, createSignal, lazy, Loading } from 'solid-js';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import { useWiredTexts, WiredTextProvider, type WiredTextReader } from '../wired-texts.tsx';
+import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { announceRefusals } from './announce-refusals.ts';
 import { isRoomLogWanted, readWantedPlace } from './read-wanted-place.ts';
@@ -41,13 +41,6 @@ const NOTHING_CHOSEN: WiredSubject = { holder: FURNITURE_HOLDER, objectId: 0 };
 
 const isPageName = (name: string | undefined): name is PageName => name !== undefined && Object.hasOwn(PAGES, name);
 
-const describeRefusal = (refusal: WiredMenuRefusal, text: WiredTextReader): string =>
-  text(
-    refusal === 'ownerOnly'
-      ? 'wiredmenu.error_message.7'
-      : 'wiredmenu.variable_management_detail.notification.modification_failed',
-  );
-
 const WiredMenu = (props: WiredMenuPanelProps) => {
   loadPanelArt('wired');
   const text = useWiredTexts();
@@ -64,7 +57,7 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
   const change = (wanted: OpenWiredWindows): void => {
     setOpened((previous) => ({ ...previous, ...wanted }));
   };
-  announceRefusals(props.controls.menu, (refusal) => props.controls.showNotice(describeRefusal(refusal, text)));
+  announceRefusals(props.controls.menu, props.controls.announce);
   const tabs = createMemo(() => PAGE_NAMES.map((name) => ({ value: name, title: text(`wiredmenu.${name}.tab`) })));
   return (
     <>

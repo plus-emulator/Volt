@@ -5,7 +5,6 @@ import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeOnHead } from '../following-frame/place-frame.ts';
-import { useWiredTexts } from '../wired-texts.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from './marked-holders.module.css';
 import { describeValue } from './read-variable.ts';
@@ -27,8 +26,7 @@ const MOST_HOLDERS = 1000;
 const MOST_VALUES = 400;
 
 export const MarkedHolders = (props: MarkedHoldersProps) => {
-  const text = useWiredTexts();
-  const { commands, menu, picking, room, showNotice, view } = props.controls;
+  const { announce, commands, menu, picking, room, view } = props.controls;
   const variable = createMemo(() => props.variable);
   const holders = followSource(menu, ({ content }) => content.holders);
   const isTooMany = createMemo(() => {
@@ -52,7 +50,7 @@ export const MarkedHolders = (props: MarkedHoldersProps) => {
   const markedIds = createMemo(() => marked().map(({ objectId }) => objectId), { equals: hasSameItems });
   createEffect(isTooMany, (hasTooMany) => {
     if (!hasTooMany) return;
-    showNotice(text('wiredmenu.variable_overview.highlight.error.too_many'));
+    announce('tooManyHolders');
     props.onStop();
   });
   createEffect(

@@ -70,7 +70,7 @@ export const createWiredToolControls = (
       loadTexts,
       openProfile: session.profile.open,
       openHoldingsHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/wct_uservars') : undefined,
-      showNotice: (text) => world.announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined }),
+      announce: (news) => world.announcements.add({ kind: 'wired', news }),
     },
   };
 };
