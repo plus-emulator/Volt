@@ -9,7 +9,10 @@
       linear-gradient(#28287f, #130f44);
     overflow: hidden;
     image-rendering: pixelated;
-    pointer-events: none;
+
+    & > * {
+      pointer-events: none;
+    }
   }
 
   .left,
