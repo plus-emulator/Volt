@@ -8,7 +8,7 @@ interface WiredTableTitlesProps {
 
 export const WiredTableTitles = (props: WiredTableTitlesProps) => (
   <thead class={styles['titles']}>
-    <tr class={styles['row']}>
+    <tr class={styles['row']} aria-rowindex={1}>
       <For each={props.columns}>
         {({ alignment, share, title }) => (
           <th class={styles['title']} data-alignment={alignment} style={{ '--column-share': share }}>

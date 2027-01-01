@@ -1,4 +1,5 @@
 import { createMemo, createSignal, onCleanup, Show } from 'solid-js';
+import { HiddenText } from '../hidden-text/hidden-text.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
@@ -41,6 +42,7 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
   const [edited, setEdited] = createSignal<EditedCell>();
   const selectedId = () => props.selectedId ?? ownSelectedId();
   const columns = createMemo(() => props.columns);
+  const titleRows = () => (props.hasTitles === false ? 0 : 1);
   const select = (id: RowId): void => {
     setOwnSelectedId(id);
     props.onSelect?.(id);
@@ -48,11 +50,14 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
   return (
     <table
       class={styles['table']}
-      aria-label={props.label}
+      aria-rowcount={titleRows() + props.rows.length}
       data-disabled={props.isDisabled ? '' : undefined}
       style={{ '--row-width': `${rowWidth()}px` }}
     >
-      <Show when={props.hasTitles !== false}>
+      <caption>
+        <HiddenText>{props.label}</HiddenText>
+      </caption>
+      <Show when={titleRows() > 0}>
         <WiredTableTitles columns={columns()} />
       </Show>
       <tbody ref={follow} class={styles['rows']}>
@@ -64,6 +69,7 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
             {(row, position) => (
               <WiredTableRow
                 row={row()}
+                place={titleRows() + position + 1}
                 columns={columns()}
                 isStriped={position % 2 === 1}
                 isSelected={row().id === selectedId()}

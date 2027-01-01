@@ -18,6 +18,7 @@ export interface EditedCell {
 
 interface WiredTableRowProps<Row> {
   readonly row: Row;
+  readonly place: number;
   readonly columns: readonly WiredColumn<Row>[];
   readonly isStriped: boolean;
   readonly isSelected: boolean;
@@ -36,6 +37,7 @@ export const WiredTableRow = <Row extends { readonly id: RowId }>(props: WiredTa
     <tr
       class={styles['row']}
       tabindex={0}
+      aria-rowindex={props.place}
       aria-selected={props.isSelected ? 'true' : 'false'}
       data-striped={props.isStriped ? '' : undefined}
       onFocusIn={() => props.onSelect()}
