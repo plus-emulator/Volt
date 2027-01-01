@@ -1,4 +1,4 @@
-import { Match, Show, Switch } from 'solid-js';
+import { Match, Show, Switch, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { isComposing } from '../is-composing.ts';
 import styles from './wired-table.module.css';
@@ -27,7 +27,7 @@ const CellField = (props: WiredTableCellProps) => (
     ref={(field) => queueMicrotask(() => field.select())}
     class={styles['field']}
     aria-label={props.title}
-    value={props.cell.copiedText ?? props.cell.text}
+    value={untrack(() => props.cell.copiedText ?? props.cell.text)}
     readonly={!props.cell.onChange}
     onBlur={() => props.onEdit(false)}
     onKeyDown={(event) => {
