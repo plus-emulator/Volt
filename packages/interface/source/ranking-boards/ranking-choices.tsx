@@ -1,5 +1,6 @@
 import type { ShownRanking } from '@volt/world';
 import { createUniqueId, For } from 'solid-js';
+import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './ranking-choices.module.css';
 
 interface RankingChoicesProps {
@@ -8,14 +9,14 @@ interface RankingChoicesProps {
 }
 
 export const RankingChoices = (props: RankingChoicesProps) => {
+  const text = useWiredTexts();
   const listId = createUniqueId();
   return (
     <>
       <button
         class={styles['opener']}
         type="button"
-        aria-label="Variable"
-        title="Choose a variable"
+        aria-label={text('wiredfurni.params.variables.variable_selection.tooltip')}
         popovertarget={listId}
       />
       <div id={listId} class={styles['choices']} popover="auto">
