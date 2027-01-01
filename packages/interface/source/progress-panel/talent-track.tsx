@@ -1,10 +1,13 @@
 import type { TalentLevel, TalentTrackName } from '@volt/world';
-import { createEffect, createMemo, createSignal, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import { TalentBeginning } from './talent-beginning.tsx';
 import { TalentGoal } from './talent-goal.tsx';
-import { TalentPanorama } from './talent-panorama.tsx';
+import { TalentLevelCard } from './talent-level-card.tsx';
 import { TalentProgress } from './talent-progress.tsx';
+import styles from './talent-section.module.css';
 
 interface TalentTrackProps {
   readonly trackName: TalentTrackName;
@@ -28,28 +31,44 @@ const scrollToLevel = (track: HTMLElement | undefined, index: number): void => {
   else track.scrollLeft = track.scrollWidth;
 };
 
-export const TalentTrack = (props: TalentTrackProps) => {
+const followOpenLevel = (props: TalentTrackProps) => {
   const [panorama, setPanorama] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  const [goalCode, setGoalCode] = createSignal<string>();
-  const goal = createMemo(() =>
-    props.levels.flatMap(({ tasks }) => tasks).find(({ badgeCode }) => badgeCode === goalCode()),
-  );
   const openIndex = createMemo(() => findOpenIndex(props.levels));
   const showLevel = (index: number): void => scrollToLevel(panorama(), index);
   createEffect(
     () => [panorama(), props.trackName, openIndex()] as const,
     ([, , index]) => showLevel(index),
   );
+  return { openIndex, setPanorama, showLevel };
+};
+
+export const TalentTrack = (props: TalentTrackProps) => {
+  const { openIndex, setPanorama, showLevel } = followOpenLevel(props);
+  const [goalCode, setGoalCode] = createSignal<string>();
+  const goal = createMemo(() =>
+    props.levels.flatMap(({ tasks }) => tasks).find(({ badgeCode }) => badgeCode === goalCode()),
+  );
   return (
     <>
-      <TalentPanorama
-        trackName={props.trackName}
-        levels={props.levels}
-        controls={props.controls}
-        onReady={setPanorama}
-        onChoose={({ badgeCode }) => setGoalCode(badgeCode)}
-        onShowCitizenship={props.onShowCitizenship}
-      />
+      <div class={styles['scene']}>
+        <ol ref={setPanorama} class={[styles['panorama'], scrollStyles['thin']]}>
+          <TalentBeginning
+            trackName={props.trackName}
+            player={props.controls.player}
+            onShowCitizenship={props.onShowCitizenship}
+          />
+          <For each={props.levels} keyed={({ level }) => level}>
+            {(level) => (
+              <TalentLevelCard
+                trackName={props.trackName}
+                level={level()}
+                controls={props.controls}
+                onChoose={({ badgeCode }) => setGoalCode(badgeCode)}
+              />
+            )}
+          </For>
+        </ol>
+      </div>
       <TalentProgress
         trackName={props.trackName}
         levels={props.levels}

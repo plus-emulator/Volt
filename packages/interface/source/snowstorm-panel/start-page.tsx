@@ -7,12 +7,12 @@ import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
 import { JoiningRefusal } from './joining-refusal.tsx';
 import { MatchOffers } from './match-offers.tsx';
 import styles from './snowstorm-panel.module.css';
-import { WideButton } from './wide-button.tsx';
 
 export type SnowstormPageName = 'start' | 'lessons' | 'ranking';
 
@@ -44,9 +44,11 @@ export const StartPage = (props: StartPageProps) => {
           <MatchOffers controls={props.controls} matchesLeft={facts().matchesLeft} offers={facts().offers} />
         </Show>
         <Show when={facts().matchesLeft !== 0}>
-          <WideButton isDisabled={!canPress()} onPress={commands.join}>
-            {blockedSeconds() > 0 ? writeMinutes(blockedSeconds()) : readText('snowwar.play')}
-          </WideButton>
+          <div class={styles['play']}>
+            <PushButton isMainAction isDisabled={!canPress()} onPress={commands.join}>
+              {blockedSeconds() > 0 ? writeMinutes(blockedSeconds()) : readText('snowwar.play')}
+            </PushButton>
+          </div>
         </Show>
         <span class={styles['club']}>
           <LinkButton onPress={() => shop.links.follow(CLUB_CENTER_LINK)}>

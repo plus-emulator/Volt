@@ -115,6 +115,21 @@
     padding-inline-end: 0.8125rem;
   }
 
+  .play {
+    --size-control: 3.125rem;
+
+    display: grid;
+    flex: 0 1 11.875rem;
+    min-inline-size: 0;
+    margin-inline: auto 0;
+    margin-block-start: 4rem;
+    font-size: 1.25rem;
+
+    @media (width < 30rem) {
+      flex: 1 1 8rem;
+    }
+  }
+
   .club {
     position: absolute;
     inset-block-start: -0.125rem;
