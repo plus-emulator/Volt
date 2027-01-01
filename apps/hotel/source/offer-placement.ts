@@ -1,11 +1,9 @@
 import type { OfferPlacement } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { NewThingId, NewThings, Room } from '@volt/world';
+import type { NewThings, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
-import type { ChosenSpot } from './carry-offer.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
-import { readFurniture } from './warehouse-controls.ts';
 
 interface PlacementSources {
   readonly names: ArtSources['names'];
@@ -15,36 +13,37 @@ interface PlacementSources {
   readonly stage: Pick<RoomStage, 'builder'>;
 }
 
-interface WaitingSpot extends ChosenSpot {
-  readonly knownIds: ReadonlySet<NewThingId>;
-  readonly roomId: number;
-}
-
 export const createOfferPlacement = (sources: PlacementSources): OfferPlacement => {
-  const { newThings, room } = sources;
-  const [hasPlaced, setHasPlaced] = createSignal(false);
-  let chosenSpot: WaitingSpot | undefined;
-  const choose = (spot: ChosenSpot): void => {
-    chosenSpot = { ...spot, knownIds: newThings.findIds('furniture'), roomId: room.visit.roomId };
-    setHasPlaced(true);
+  const { room } = sources;
+  const [placedOfferId, setPlacedOfferId] = createSignal<number>();
+  let endCarry: OfferPlacement['finish'] | undefined;
+  const finish = (isBought: boolean): void => {
+    if (!endCarry) return;
+    endCarry(isBought);
+    endCarry = undefined;
+    setPlacedOfferId(undefined);
   };
+  room.subscribe(({ kind }) => {
+    if (kind === 'cleared') finish(false);
+  });
   return {
     room,
-    hasPlaced,
+    placedOfferId,
+    finish,
     carry: async (offer, groupLook) => {
-      const furniture = readFurniture(offer);
-      if (!furniture) return;
+      finish(false);
+      const loading = new AbortController();
+      endCarry = () => loading.abort();
       const { carryOffer } = await import('./carry-offer.ts');
-      carryOffer({ ...sources, names: await sources.names, furniture, groupLook, choose });
-    },
-    finish: (isBought) => {
-      if (!chosenSpot) return;
-      const { knownIds, place, release, roomId } = chosenSpot;
-      chosenSpot = undefined;
-      setHasPlaced(false);
-      release();
-      const [boughtId] = newThings.findIds('furniture').difference(knownIds);
-      if (isBought && roomId === room.visit.roomId && typeof boughtId === 'number') place(boughtId);
+      const names = await sources.names;
+      if (loading.signal.aborted) return;
+      endCarry = carryOffer({
+        ...sources,
+        names,
+        offer,
+        groupLook,
+        onPlaced: () => setPlacedOfferId(offer.id),
+      });
     },
   };
 };

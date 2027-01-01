@@ -8,6 +8,10 @@ A decoration counts as dropped anywhere on the floor or on a wall. The room then
 
 `RoomShell` in `scene` owns the choice. It holds the look that is being tried and lays it over the look that the hotel sent. The world knows nothing about it, because the hotel does not know it either. Starting or ending a try builds the walls and the floor once, as a change by the hotel does. Nothing runs while the player thinks.
 
+A drag belongs to the offer that the player pulled out of the shop. It ends, and the room goes back to its old look, when the player chooses another offer, page or group, when the shop closes, when the offer can no longer be bought, and when the player leaves the room. This also holds while the code for the first drag still loads. Without this rule the shop could ask about another offer than the one in the room, or stay hidden for good.
+
+The hotel does not say which furniture a purchase made. It announces new furniture first and confirms the purchase directly after that. So we place the furniture that was announced last before the confirmation. A reward or a trade that arrives while the shop asks stays in the inventory.
+
 `carry-offer.ts` holds all rules for dropping an offer. It loads with the first drag, and not with the first room.
 
 While the player carries a decoration, its icon stays at the pointer, also over a wall. The official client hides the icon over a wall, because it hangs an object there. Nobody can see that a decoration hangs there, so the icon is more use.

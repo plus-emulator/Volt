@@ -1,26 +1,34 @@
 import type { HotelSession } from '@volt/session';
-import type { GroupLook, Room, WarehouseFurniture } from '@volt/world';
+import type { CatalogueOffer, GroupLook, NewThings, Room, WarehouseFurniture } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 import type { NewFurniturePlacer } from './new-furniture.ts';
 import type { RoomStage } from './room-stage.ts';
 import { type Decoration, findDecoration } from './staged-placements.ts';
+import { readFurniture } from './warehouse-controls.ts';
 
-export interface ChosenSpot {
+interface ChosenSpot {
   readonly place: (boughtId: number) => void;
   readonly release: () => void;
 }
 
-interface OfferCargo {
-  readonly furniture: WarehouseFurniture;
+interface CarrySources {
+  readonly offer: CatalogueOffer;
   readonly groupLook: GroupLook | undefined;
   readonly names: FurnitureNames;
+  readonly newThings: NewThings;
   readonly room: Room;
   readonly session: HotelSession;
   readonly stage: Pick<RoomStage, 'builder'>;
-  readonly choose: (spot: ChosenSpot) => void;
+  readonly onPlaced: () => void;
 }
 
-const createFurniturePlacer = ({ choose, session, stage }: OfferCargo): NewFurniturePlacer => {
+interface OfferCargo extends CarrySources {
+  readonly furniture: WarehouseFurniture;
+}
+
+type SpotChooser = (spot: ChosenSpot) => void;
+
+const createFurniturePlacer = ({ session, stage }: OfferCargo, choose: SpotChooser): NewFurniturePlacer => {
   const { floorCarrier, wallCarrier } = stage.builder.carriers;
   return {
     placeOnFloor: (_chosen, placed) => {
@@ -38,7 +46,8 @@ const createFurniturePlacer = ({ choose, session, stage }: OfferCargo): NewFurni
 };
 
 const createDecorator = (
-  { choose, furniture, room, session, stage }: OfferCargo,
+  { furniture, room, session, stage }: OfferCargo,
+  choose: SpotChooser,
   decoration: Decoration,
 ): (() => void) => {
   const { carriers } = stage.builder;
@@ -54,14 +63,30 @@ const createDecorator = (
   };
 };
 
-export const carryOffer = (cargo: OfferCargo): void => {
-  const { furniture, groupLook, names, stage } = cargo;
-  const placer = createFurniturePlacer(cargo);
+export const carryOffer = (sources: CarrySources): ((isBought: boolean) => void) | undefined => {
+  const { groupLook, names, newThings, offer, onPlaced, stage } = sources;
+  const furniture = readFurniture(offer);
+  if (!furniture) return undefined;
+  const cargo = { ...sources, furniture };
+  let spot: ChosenSpot | undefined;
+  let knownIds = newThings.findIds('furniture');
+  const choose = (chosenSpot: ChosenSpot): void => {
+    spot = chosenSpot;
+    knownIds = newThings.findIds('furniture');
+    onPlaced();
+  };
+  const placer = createFurniturePlacer(cargo, choose);
   const decoration = furniture.kind === 'wall' ? findDecoration(names, furniture.typeId) : undefined;
-  stage.builder.carryNew({
+  const stopCarrying = stage.builder.carryNew({
     furniture,
     groupLook,
     isPlacedOnce: true,
-    placer: decoration ? { ...placer, decorate: createDecorator(cargo, decoration) } : placer,
+    placer: decoration ? { ...placer, decorate: createDecorator(cargo, choose, decoration) } : placer,
   });
+  return (isBought) => {
+    stopCarrying();
+    spot?.release();
+    const latestId = [...newThings.findIds('furniture').difference(knownIds)].at(-1);
+    if (isBought && typeof latestId === 'number') spot?.place(latestId);
+  };
 };

@@ -72,7 +72,7 @@ export interface WarehouseControls {
 
 export interface OfferPlacement {
   readonly room: Room;
-  readonly hasPlaced: Accessor<boolean>;
+  readonly placedOfferId: Accessor<number | undefined>;
   readonly carry: (offer: CatalogueOffer, groupLook: GroupLook | undefined) => Promise<void>;
   readonly finish: (isBought: boolean) => void;
 }

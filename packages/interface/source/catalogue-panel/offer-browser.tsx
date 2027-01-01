@@ -139,7 +139,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
     const painted = recoloring.paintedOffer();
     return painted && changeVariant(painted, badgeCode());
   });
-  const pull = createOfferPuller(props, recoloring.paint);
+  const pull = createOfferPuller(props, recoloring.paint, offer);
   loadPanelArt('shop');
   return (
     <div class={styles['browser']} data-layout={props.page.layout} data-grouped={shapes.isGrouped() ? '' : undefined}>

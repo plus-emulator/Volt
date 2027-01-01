@@ -1,3 +1,4 @@
+import { createEffect, onCleanup, type Accessor } from 'solid-js';
 import { type CatalogueOffer, type CataloguePage, canPlaceOffers, findSingleProduct, type Room } from '@volt/world';
 import type { CatalogueControls, WarehouseControls } from '../catalogue-controls.ts';
 import type { GroupChoice } from './choose-group.ts';
@@ -26,14 +27,30 @@ const canBuyAtOnce = ({ groupChoice, page: { layout } }: PullSources): boolean =
 export const createOfferPuller = (
   props: PullSources,
   paint: (offer: CatalogueOffer) => CatalogueOffer,
+  chosenOffer: Accessor<CatalogueOffer | undefined>,
 ): ((offer: CatalogueOffer) => void) => {
   const needsClub = followClubNeed(props.controls.club.club);
   const canPull = (offer: CatalogueOffer): boolean =>
     findSingleProduct(offer) !== undefined && !isSoldOut(offer) && !needsClub(offer);
+  const nameCargo = (offer: CatalogueOffer | undefined): string | undefined =>
+    offer && canBuyAtOnce(props) && canPull(offer) ? `${offer.id}/${props.groupChoice?.group()?.id}` : undefined;
+  let pulledCargo: string | undefined;
+  const letGo = (): void => {
+    if (pulledCargo !== undefined) props.controls.placement.finish(false);
+    pulledCargo = undefined;
+  };
+  createEffect(
+    () => nameCargo(chosenOffer()),
+    (cargo) => {
+      if (cargo !== pulledCargo) letGo();
+    },
+  );
+  onCleanup(letGo);
   return (offer) => {
     const { placement, warehouse } = props.controls;
     if (warehouse) pullFromWarehouse(warehouse, paint(offer));
     else if (isPlaceable(placement.room) && canBuyAtOnce(props) && canPull(offer)) {
+      pulledCargo = nameCargo(offer);
       void placement.carry(paint(offer), props.groupChoice?.group());
     }
   };

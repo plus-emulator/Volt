@@ -58,7 +58,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
     pageId: props.page.id,
     offer: props.offer,
   }));
-  followOfferPlacement(props.controls.placement, purchase);
+  followOfferPlacement(props, purchase);
   const [quantity, setQuantity] = createSignal(1);
   const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);
