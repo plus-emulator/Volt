@@ -4539,6 +4539,7 @@
     "applyWiredSnapshot",
     "shareWiredAddons",
     "createWiredKey",
+    "pickUpQuestionedFurniture",
     "writeLabel",
     "styleLabel",
     "requestScreenSetup",

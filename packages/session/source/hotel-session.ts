@@ -108,7 +108,7 @@ export class HotelSession {
     this.clicks = new ClickCommands(options.world.wiredRoom.clicks, send);
     this.club = new ClubCommands(send);
     this.friends = new FriendCommands(options.world, send);
-    this.furniture = new FurnitureCommands(options.world.room, options.world.wiredRoom.removal, send);
+    this.furniture = new FurnitureCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(options.world, send);
     this.profile = new ProfileCommands(options.world.profile, (packet) => {

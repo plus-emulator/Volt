@@ -17,7 +17,7 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSourc
       acceptTitle: { key: 'generic.ok' },
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
-      onAnswer: (answer) => session.furniture.answerPickUp(answer !== undefined),
+      onAnswer: (answer) => session.panelCommands.wired.answerPickUp(answer !== undefined),
     });
   });
 };
