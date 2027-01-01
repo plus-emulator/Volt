@@ -1,4 +1,5 @@
 import { cutLargeButtons } from '../sheet-names.ts';
+import { ETCHED_BOX } from './groups.ts';
 import type { PanelArt } from './panel-art.ts';
 import { ETCHED_FIELD } from './people.ts';
 
@@ -30,6 +31,13 @@ export const CLEAR_SEARCH_ART: PanelArt = {
   fileName: 'clear-search.css',
   bundle: WINDOW_BUNDLE,
   icons: [{ name: 'clear-search', sheet: 'icons_close' }],
+};
+
+export const ETCHED_BOX_ART: PanelArt = {
+  fileName: 'etched-box.css',
+  bundle: WINDOW_BUNDLE,
+  parts: [ETCHED_BOX],
+  icons: [],
 };
 
 export const ETCHED_FIELD_ART: PanelArt = {

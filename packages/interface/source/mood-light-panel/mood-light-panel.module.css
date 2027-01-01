@@ -4,6 +4,8 @@
     --swatch-frame: var(--icon-dimmer-color-frame);
     --swatch-chosen: var(--icon-dimmer-color-chosen), var(--icon-dimmer-color-frame);
     --light-hint: #999;
+    --tabs-line: none;
+    --tab-padding: 0.0625rem 0.5rem 0 0.5625rem;
 
     display: flex;
     flex-direction: column;
@@ -12,14 +14,19 @@
     min-block-size: 12.4375rem;
     max-inline-size: 100%;
     padding: 0 0.5rem 0.5625rem 0.5625rem;
+
+    & > :first-child {
+      position: relative;
+      z-index: 1;
+    }
   }
 
   .well,
   .darkness {
     box-sizing: border-box;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
+    border: 0.0625rem solid;
+    border-image: var(--art-field);
+    image-rendering: pixelated;
     font: var(--font-card);
 
     @media not (pointer: coarse) {

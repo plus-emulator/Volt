@@ -16,7 +16,7 @@ const TABS: readonly SkinPart[] = Object.entries(TAB_REGIONS).map(([name, region
   region,
   slices: [5],
 }));
-const ETCHED_BOX: SkinPart = {
+export const ETCHED_BOX: SkinPart = {
   name: 'etched-box',
   sheet: 'illumina_light_border_etched_filled_png',
   region: [0, 0, 9, 9],

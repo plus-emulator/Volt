@@ -14,10 +14,11 @@
     gap: 0.5625rem;
     box-sizing: border-box;
     min-block-size: 12.1875rem;
-    padding: 0.1875rem 0.1875rem 0.5rem 0.4375rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-field);
+    padding: 0.25rem 0.25rem 0.5625rem 0.5rem;
+    border: 0 solid;
+    border-image: var(--art-etched-box);
     background: var(--color-field-hovered);
+    image-rendering: pixelated;
     font-size: var(--font-size-small);
 
     & p {
@@ -34,13 +35,15 @@
   }
 
   .swatch {
+    --tone-edge: linear-gradient(#999);
+
     flex: none;
-    box-sizing: border-box;
     inline-size: 1.875rem;
     block-size: 1.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--tone);
+    background:
+      linear-gradient(var(--tone)) 0.0625rem 0.0625rem / 1.75rem 1.625rem no-repeat,
+      var(--tone-edge) 0.125rem 0 / 1.5625rem 0.0625rem no-repeat,
+      var(--tone-edge) 0 0.125rem / 0.0625rem 1.4375rem no-repeat;
   }
 
   .hexColor {

@@ -1,6 +1,7 @@
 import { type BackdropTone, findTone, mixTone } from '@volt/world';
 import { For } from 'solid-js';
 import { useEtchedField } from '../etched-field/use-etched-field.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { readHexColor } from '../read-hex-color.ts';
 import { SliderField } from '../slider-field/slider-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -24,6 +25,7 @@ const TONES: readonly (keyof BackdropTone)[] = ['hue', 'saturation', 'lightness'
 
 export const ToneFields = (props: ToneFieldsProps) => {
   const text = useWindowTexts();
+  loadPanelArt('etched-box');
   const etchedField = useEtchedField();
   const hexColor = () => writeHexColor(mixTone(props.draft.tone));
   const typeColor = (typedColor: string): void => {
