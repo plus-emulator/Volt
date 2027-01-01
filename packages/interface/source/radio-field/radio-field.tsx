@@ -4,22 +4,14 @@ import checkStyles from '../check-field/check-field.module.css';
 import type { SelectFieldProps } from '../select-field/select-field.tsx';
 import styles from './radio-field.module.css';
 
-interface RadioFieldProps<Value> extends SelectFieldProps<Value> {
-  readonly isInRow?: boolean;
-}
-
-export const RadioField = <Value extends string | number>(props: RadioFieldProps<Value>) => {
+export const RadioField = <Value extends string | number>(props: SelectFieldProps<Value>) => {
   const name = createUniqueId();
   return (
     <fieldset class={styles['field']} disabled={props.isDisabled}>
       <legend class={styles['title']} data-hidden={props.isTitleHidden ? '' : undefined}>
         {props.title}
       </legend>
-      <div
-        class={styles['options']}
-        data-in-row={props.isInRow ? '' : undefined}
-        data-has-icons={props.options.some(({ icon }) => icon) ? '' : undefined}
-      >
+      <div class={styles['options']} data-has-icons={props.options.some(({ icon }) => icon) ? '' : undefined}>
         <For each={props.options} keyed={({ value }) => value}>
           {(option) => (
             <label class={checkStyles['field']} title={option().icon && option().title}>

@@ -4,11 +4,6 @@
     min-block-size: var(--size-control);
     text-decoration: underline;
 
-    &[data-alarming] {
-      color: var(--color-alert-text);
-      font-weight: bold;
-    }
-
     &:disabled {
       opacity: 0.6;
       text-decoration: none;

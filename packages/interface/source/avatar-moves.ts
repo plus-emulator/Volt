@@ -13,9 +13,4 @@ export const SIGNS = [
 
 export const PLAIN_DANCE_NUMBER = 1;
 
-export const DANCES = [
-  { danceNumber: PLAIN_DANCE_NUMBER, title: 'Dance' },
-  { danceNumber: 2, title: 'Pogo Mogo' },
-  { danceNumber: 3, title: 'Duck Funk' },
-  { danceNumber: 4, title: 'The Rollie' },
-] as const;
+export const DANCES = [PLAIN_DANCE_NUMBER, 2, 3, 4] as const;

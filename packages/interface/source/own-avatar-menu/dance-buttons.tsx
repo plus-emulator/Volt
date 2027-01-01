@@ -17,7 +17,7 @@ export const DanceButtons = (props: DanceButtonsProps) => {
         {readText('widget.memenu.dance.stop')}
       </MenuCommand>
       <For each={DANCES}>
-        {({ danceNumber }) => (
+        {(danceNumber) => (
           <MenuCommand onPress={() => props.onDance(danceNumber)}>
             {readText(`widget.memenu.dance${danceNumber}`)}
             <Show when={danceNumber !== PLAIN_DANCE_NUMBER}>
