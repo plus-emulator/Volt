@@ -9,7 +9,7 @@ interface OpenAlertsProps {
 }
 
 export const OpenAlerts = (props: OpenAlertsProps) => {
-  const { dismiss } = props.controls.announcements;
+  const { dismiss } = props.controls.commands;
   return (
     <>
       <For each={props.shown.filter(isPlayOnAlert)} keyed={({ kind }) => kind}>

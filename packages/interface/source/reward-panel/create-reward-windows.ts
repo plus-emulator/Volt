@@ -1,5 +1,5 @@
-import type { Room, TransactionReward } from '@volt/world';
-import { type Accessor, createSignal, onCleanup } from 'solid-js';
+import type { Room, TransactionReward, WiredChests } from '@volt/world';
+import { type Accessor, createSignal } from 'solid-js';
 
 interface RewardWindow {
   readonly reward: TransactionReward;
@@ -24,18 +24,23 @@ const addWindow = (opened: readonly RewardWindow[], reward: TransactionReward): 
   return [...kept, { reward, slot: last ? (last.slot + 1) % MOST_WINDOWS : 0, calls: 0 }];
 };
 
-export const createRewardWindows = (room: Room): RewardWindows => {
-  const [opened, setOpened] = createSignal<readonly RewardWindow[]>([], { ownedWrite: true });
-  onCleanup(
-    room.subscribe(({ kind }) => {
-      if (kind === 'cleared') setOpened([]);
-    }),
-  );
+export const createRewardWindows = (room: Room, chests: WiredChests): RewardWindows => {
+  const [opened, setOpened] = createSignal<readonly RewardWindow[]>([]);
+  const open = (reward: TransactionReward): void => {
+    setOpened((known) => addWindow(known, reward));
+  };
+  let knownNews = chests.content.news;
+  chests.subscribe(() => {
+    const { news } = chests.content;
+    if (news !== knownNews && news?.kind === 'rewarded' && news.reward.isShownAtOnce) open(news.reward);
+    knownNews = news;
+  });
+  room.subscribe(({ kind }) => {
+    if (kind === 'cleared') setOpened([]);
+  });
   return {
     opened,
-    open: (reward) => {
-      setOpened((known) => addWindow(known, reward));
-    },
+    open,
     close: (reward) => {
       setOpened((known) => known.filter((shown) => shown.reward !== reward));
     },

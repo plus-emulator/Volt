@@ -9,7 +9,6 @@ import {
   type AvatarAct,
   DEFAULT_APPEARANCE,
   NO_VISIT,
-  type PlacementRefusal,
   type RoomAppearance,
   type RoomChange,
   type RoomPolicies,
@@ -176,10 +175,6 @@ export class Room extends Subscribable<[RoomChange]> {
   applyPolicies(policies: Partial<RoomPolicies>): void {
     this.#policies = { ...this.#policies, ...policies };
     this.announce({ kind: 'policies' });
-  }
-
-  refusePlacement(reason: PlacementRefusal): void {
-    this.announce({ kind: 'placementRefused', reason });
   }
 
   receiveStackingMap(stackingMap: StackingMap): void {

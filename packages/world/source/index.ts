@@ -192,7 +192,6 @@ export { RoomTrail } from './room-trail.ts';
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {
-  PlacementRefusal,
   RoomAppearance,
   RoomChange,
   RoomPolicies,

@@ -17,7 +17,7 @@ interface AnnouncementListProps {
 }
 
 export const AnnouncementList = (props: AnnouncementListProps) => {
-  const { dismiss } = props.controls.announcements;
+  const { dismiss } = props.controls.commands;
   const [isGiftPutOff, setIsGiftPutOff] = createSignal(false);
   const clubGifts = () => !isGiftPutOff() && props.shown.find(({ kind }) => kind === 'clubGiftsReady');
   const dailyMessages = () => props.shown.find((announcement) => announcement.kind === 'dailyMessages');

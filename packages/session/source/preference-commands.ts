@@ -9,6 +9,7 @@ import {
   encodeKeepCameraStill,
 } from '@volt/protocol/panel-packets.ts';
 import {
+  type Announcements,
   BUBBLE_WIDTHS,
   CHAT_SPEEDS,
   type ChatDisplay,
@@ -21,11 +22,18 @@ import type { PacketSender } from './packet-sender.ts';
 
 const SAME_BUBBLE_STYLE = -1;
 
+interface PreferencesSurroundings {
+  readonly announcements: Announcements;
+  readonly preferences: Preferences;
+}
+
 export class PreferenceCommands {
+  readonly #announcements: Announcements;
   readonly #preferences: Preferences;
   readonly #send: PacketSender;
 
-  constructor(preferences: Preferences, send: PacketSender) {
+  constructor({ announcements, preferences }: PreferencesSurroundings, send: PacketSender) {
+    this.#announcements = announcements;
     this.#preferences = preferences;
     this.#send = send;
   }
@@ -68,8 +76,12 @@ export class PreferenceCommands {
   };
 
   readonly changeWired = (change: Partial<WiredPreferences>): void => {
-    this.#preferences.changeWired({ ...this.#preferences.wired, ...change });
-    this.#send(encodeChangeWiredPreferences(this.#preferences.wired));
+    const { wired } = this.#preferences;
+    const changed = { ...wired, ...change };
+    this.#preferences.changeWired(changed);
+    this.#send(encodeChangeWiredPreferences(changed));
+    if (changed.isWiredPlayTest === wired.isWiredPlayTest) return;
+    this.#announcements.add({ kind: 'wired', news: changed.isWiredPlayTest ? 'playTestStarted' : 'playTestEnded' });
   };
 
   readonly warnAboutScreens = (isWarning: boolean): void => {

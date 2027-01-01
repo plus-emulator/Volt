@@ -51,7 +51,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyTradePacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);
-  applyWiredChestsPacket(world.wiredChests, packet.kind, packet);
+  applyWiredChestsPacket(world, packet.kind, packet);
   applyWiredMenuPacket(world.wiredMenu, packet.kind, packet);
   applyServerFailurePacket(world, packet.kind, packet);
   applySnowstormPacket(world.snowstorm, packet.kind, packet);

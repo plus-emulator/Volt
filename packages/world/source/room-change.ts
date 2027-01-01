@@ -77,15 +77,12 @@ export type RoomChange =
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
   | { readonly kind: 'policies' }
-  | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'pickedUp'; readonly furniture: FurnitureReference; readonly playerId: number }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword' | 'kicked';
-
-export type PlacementRefusal = 'blocked' | 'petBlocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
 
 interface RoomDetails {
   readonly name: string;

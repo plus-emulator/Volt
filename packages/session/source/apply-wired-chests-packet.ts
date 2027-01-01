@@ -1,4 +1,6 @@
 import {
+  type Announcements,
+  type ChestNews,
   type ExchangeRule,
   type ExchangeTerms,
   Inventory,
@@ -11,6 +13,11 @@ import { addSeconds } from './add-seconds.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 import { readTradedFurniture } from './read-traded-furniture.ts';
+
+interface ChestsWorld {
+  readonly announcements: Announcements;
+  readonly wiredChests: WiredChests;
+}
 
 const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
   0: 'deposit',
@@ -34,12 +41,17 @@ const limitTerms = <Terms extends ExchangeTerms>(terms: Terms): Terms => ({
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
 
-export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
-  chestCreditsCounted: (chests, { credits, furnitureId, isUpdate }) => {
+const tellNews = ({ announcements, wiredChests }: ChestsWorld, news: ChestNews): void => {
+  wiredChests.show({ news });
+  announcements.add({ kind: 'chestNews', news });
+};
+
+export const applyWiredChestsPacket = createPanelApplier<ChestsWorld>({
+  chestCreditsCounted: ({ wiredChests: chests }, { credits, furnitureId, isUpdate }) => {
     if (isUpdate && chests.content.chest?.furnitureId !== furnitureId) return;
     chests.show({ chest: { kind: 'credits', furnitureId, credits } });
   },
-  chestFurnitureListed: (chests, { furniture, furnitureId, pageCount, pageNumber }) => {
+  chestFurnitureListed: ({ wiredChests: chests }, { furniture, furnitureId, pageCount, pageNumber }) => {
     if (pageNumber === 0) chests.show({ chest: { kind: 'furniture', furnitureId, stored: new Inventory() } });
     findStored(chests, furnitureId)?.receivePage({
       furniture: furniture.map(readTradedFurniture),
@@ -47,24 +59,22 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
       pageNumber,
     });
   },
-  chestFurnitureChanged: (chests, { added, furnitureId, removedIds }) => {
+  chestFurnitureChanged: ({ wiredChests: chests }, { added, furnitureId, removedIds }) => {
     const stored = findStored(chests, furnitureId);
     stored?.remove(removedIds);
     stored?.add(added.map(readTradedFurniture));
   },
-  chestSettingsSaved: (chests, { furnitureId, isNoticeForm }) =>
-    chests.show({ news: { kind: 'settingsSaved', furnitureId, isNoticeForm } }),
-  chestUpgraded: (chests, { result }) => chests.show({ news: { kind: 'upgraded', code: result } }),
-  transactionFailed: (chests, { reason }) => chests.show({ news: { kind: 'transactionFailed', code: reason } }),
-  transactionCompleted: (chests, { transaction: { reward, type } }) => {
+  chestSettingsSaved: (world, { furnitureId, isNoticeForm }) =>
+    tellNews(world, { kind: 'settingsSaved', furnitureId, isNoticeForm }),
+  chestUpgraded: (world, { result }) => tellNews(world, { kind: 'upgraded', code: result }),
+  transactionFailed: (world, { reason }) => tellNews(world, { kind: 'transactionFailed', code: reason }),
+  transactionCompleted: (world, { transaction: { reward, type } }) => {
     const transaction = TRANSACTIONS[type];
-    if (transaction) chests.show({ news: { kind: 'transactionCompleted', transaction } });
+    if (transaction) tellNews(world, { kind: 'transactionCompleted', transaction });
     if (!reward) return;
-    chests.show({
-      news: { kind: 'rewarded', reward: { ...reward, parts: reward.parts.slice(0, MOST_REWARDED_PARTS) } },
-    });
+    tellNews(world, { kind: 'rewarded', reward: { ...reward, parts: reward.parts.slice(0, MOST_REWARDED_PARTS) } });
   },
-  wiredTradeStarted: (chests, { hasOpenTerms, isReplacement, secondsLeft, terms }, now) =>
+  wiredTradeStarted: ({ wiredChests: chests }, { hasOpenTerms, isReplacement, secondsLeft, terms }, now) =>
     chests.show({
       trade: {
         terms: limitTerms(terms),
@@ -77,26 +87,27 @@ export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
         times: 0,
       },
     }),
-  wiredTradeChanged: (chests, { canAccept, given, received, times }) => {
+  wiredTradeChanged: ({ wiredChests: chests }, { canAccept, given, received, times }) => {
     const { trade } = chests.content;
     if (!trade) return;
     chests.show({
       trade: { ...trade, given: readTradeSide(given), received: readTradeSide(received), canAccept, times },
     });
   },
-  wiredTradeCompleted: (chests) => chests.show({ trade: undefined }),
-  wiredTradeCancelled: (chests, { reason }) =>
-    chests.show({
-      trade: undefined,
-      ...(reason === CANCELLED_BY_PLAYER ? {} : { news: { kind: 'tradeCancelled', reason } }),
-    }),
-  wiredOfferRefused: (chests, { reason }) => chests.show({ news: { kind: 'offerRefused', code: reason } }),
-  transactionsListed: (chests, { pageNumber, pageSize, scope, scopeId, total, transactions }) =>
+  wiredTradeCompleted: ({ wiredChests: chests }) => chests.show({ trade: undefined }),
+  wiredTradeCancelled: ({ announcements, wiredChests: chests }, { reason }) => {
+    chests.show({ trade: undefined });
+    if (reason !== CANCELLED_BY_PLAYER) announcements.add({ kind: 'refused', action: 'wiredTrading', reason });
+  },
+  wiredOfferRefused: (world, { reason }) => tellNews(world, { kind: 'offerRefused', code: reason }),
+  transactionsListed: ({ wiredChests: chests }, { pageNumber, pageSize, scope, scopeId, total, transactions }) =>
     chests.show({
       transactions: { chestId: scope === ONE_CHEST ? scopeId : undefined, total, pageNumber, pageSize, transactions },
     }),
-  sandboxFurnitureAnswered: (chests, { result }) => chests.show({ news: { kind: 'sandboxAnswered', code: result } }),
-  contractShown: (chests, { contract }) => chests.show({ contract: limitTerms(contract) }),
-  contractAnswered: (chests, { isSaved }) =>
-    chests.show(isSaved ? { contract: undefined } : { news: { kind: 'contractRefused' } }),
+  sandboxFurnitureAnswered: (world, { result }) => tellNews(world, { kind: 'sandboxAnswered', code: result }),
+  contractShown: ({ wiredChests: chests }, { contract }) => chests.show({ contract: limitTerms(contract) }),
+  contractAnswered: ({ announcements, wiredChests: chests }, { isSaved }) => {
+    if (isSaved) chests.show({ contract: undefined });
+    else announcements.add({ kind: 'contractRefused' });
+  },
 });

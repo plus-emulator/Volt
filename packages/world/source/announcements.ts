@@ -54,7 +54,7 @@ export type Announcement =
       readonly imageUrl: string | undefined;
       readonly onPress: (() => void) | undefined;
     }
-  | { readonly kind: 'chestNews'; readonly news: ChestNews; readonly onPress: (() => void) | undefined }
+  | { readonly kind: 'chestNews'; readonly news: ChestNews }
   | { readonly kind: 'clicksChanged'; readonly isIgnored: boolean }
   | { readonly kind: 'clicksPausable'; readonly clicks: Clicks }
   | { readonly kind: 'wired'; readonly news: WiredNews }
@@ -121,9 +121,9 @@ export class Announcements extends Subscribable {
     this.#replace([...kept, announcement]);
   }
 
-  readonly dismiss = (announcement: Announcement): void => {
+  dismiss(announcement: Announcement): void {
     this.#replace(this.#shown.filter((shown) => shown !== announcement));
-  };
+  }
 
   #replace(announcements: readonly Announcement[]): void {
     this.#shown = announcements;

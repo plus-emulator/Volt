@@ -1,6 +1,14 @@
 import type { CatalogueProduct } from '@volt/protocol';
-import type { Announcements, ArrivalNews, Conversations, HotelMessage, Player, Reward, Room } from '@volt/world';
-import { PLACEMENT_TOPIC } from './notice-topics.ts';
+import type {
+  Announcements,
+  ArrivalNews,
+  Conversations,
+  HotelMessage,
+  Player,
+  Preferences,
+  Reward,
+  Room,
+} from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 import { DIAMONDS } from './points-types.ts';
 
@@ -8,11 +16,26 @@ export interface AnnouncementsWorld {
   readonly announcements: Announcements;
   readonly conversations: Conversations;
   readonly player: Player;
+  readonly preferences: Preferences;
   readonly room: Room;
 }
 
 const FADING_DISPLAY = 'BUBBLE';
 const RECYCLED = 1;
+const PLACEMENT_TOPIC = 'furni_placement_error';
+const PLACEMENT_BLOCKED = '${room.error.cant_set_item}';
+
+const PLACEMENT_REFUSALS: ReadonlySet<string> = new Set([
+  PLACEMENT_BLOCKED,
+  '${room.error.cant_set_not_owner}',
+  '${room.error.type_limit}',
+]);
+
+const PET_REFUSALS: ReadonlyMap<number, string> = new Map([
+  [1, '${room.error.pets.forbidden_in_flat}'],
+  [2, '${room.error.max_pets}'],
+  [4, '${room.error.pets.selected_tile_not_free}'],
+]);
 
 const OFFICIAL_REWARD_RESULTS: ReadonlyMap<number, number> = new Map([
   [1, 0],
@@ -47,6 +70,9 @@ const readGift = ({ kind, typeId }: CatalogueProduct): Reward | undefined => {
   return kind === 'e' ? { kind: 'effect', typeId, minutes: 0 } : undefined;
 };
 
+const refusePlacement = (announcements: Announcements, message: string): void =>
+  announcements.add(readMessage('', { message, display: FADING_DISPLAY }));
+
 const announceArrival = (announcements: Announcements, news: ArrivalNews): void =>
   announcements.add({ kind: 'arrived', news });
 
@@ -60,8 +86,17 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   moderatorSpoke: ({ announcements }, { linkUrl, text }) =>
     announcements.add({ ...readMessage('', { message: text, linkUrl }), isFromModerator: true }),
   noticeShown: ({ announcements }, { details, topic }) => {
-    if (topic === PLACEMENT_TOPIC) return;
-    announcements.add(readMessage(topic, Object.fromEntries(details.map(({ name, text }) => [name, text]))));
+    if (topic !== PLACEMENT_TOPIC) {
+      announcements.add(readMessage(topic, Object.fromEntries(details.map(({ name, text }) => [name, text]))));
+      return;
+    }
+    const reason = details[0]?.text ?? '';
+    if (PLACEMENT_REFUSALS.has(reason)) refusePlacement(announcements, reason);
+  },
+  petPlacementRefused: ({ announcements }, { reason }) =>
+    refusePlacement(announcements, PET_REFUSALS.get(reason) ?? PLACEMENT_BLOCKED),
+  roomEntered: ({ announcements, preferences }) => {
+    if (preferences.wired.isWiredPlayTest) announcements.add({ kind: 'wired', news: 'playTestActive' });
   },
   hotelCloses: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
   maintenanceAnnounced: ({ announcements }, { duration, minutes }) =>

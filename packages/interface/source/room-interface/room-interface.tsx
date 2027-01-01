@@ -11,14 +11,12 @@ import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
-import { announceRoomNews } from '../room-notices/announce-room-news.ts';
 import { OpenChests } from './open-chests.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenFriendRequests } from './open-friend-requests.tsx';
 import { OpenWiredRoom } from '../wired-room/open-wired-room.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenRewards } from './open-rewards.tsx';
-import { createRewardWindows } from '../reward-panel/create-reward-windows.ts';
 import { OpenPolls } from './open-polls.tsx';
 import { OpenWired } from './open-wired.tsx';
 import { OpenContent } from './open-content.tsx';
@@ -37,8 +35,6 @@ const NO_PLACE = {};
 export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
-  const rewards = createRewardWindows(props.room);
-  announceRoomNews(props, rewards.open);
   return (
     <>
       <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
@@ -73,7 +69,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenContent controls={props} canBuild={props.canBuild} onEnterRoom={props.navigation.enterRoom} />
       <OpenWired controls={props} />
       <OpenChests controls={props.wiredChests} />
-      <OpenRewards windows={rewards} controls={props.wiredChests} />
+      <OpenRewards windows={props.announcements.rewardWindows} controls={props.wiredChests} />
       <OpenHighScores room={props.room} view={props.view} />
     </>
   );

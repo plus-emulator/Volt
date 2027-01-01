@@ -35,7 +35,7 @@ interface DressSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
-const UNSEEN_CHANGES = new Set<RoomChange['kind']>(['visit', 'rights', 'policies', 'placementRefused']);
+const UNSEEN_CHANGES = new Set<RoomChange['kind']>(['visit', 'rights', 'policies']);
 
 export class RoomScene {
   readonly floorCarrier: FloorCarrier;

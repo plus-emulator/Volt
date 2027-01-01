@@ -49,6 +49,8 @@ const createHotelFileControls = (
 > => ({
   announcements: {
     announcements: world.announcements,
+    commands: session.announcements,
+    rewardWindows: stage.rewardWindows,
     links: stage.links,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
     loadMessageTexts: texts.loadMessageTexts,

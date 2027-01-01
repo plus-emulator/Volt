@@ -4,14 +4,12 @@ import {
   findRiddenPet,
   FloorPlan,
   PLAIN_AVATAR,
-  type PlacementRefusal,
   type Room,
   type RoomRefusal,
   StackingMap,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { limitName } from './limit-name.ts';
-import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus } from './read-avatar-status.ts';
@@ -23,16 +21,6 @@ const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
 const KICKED_ERROR = 4008;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
-const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
-  '${room.error.cant_set_item}': 'blocked',
-  '${room.error.cant_set_not_owner}': 'forbidden',
-  '${room.error.type_limit}': 'limited',
-};
-const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = {
-  1: 'petsForbidden',
-  2: 'petsLimited',
-  4: 'petBlocked',
-};
 const DECORATED_PARTS = ['floor', 'wallpaper', 'landscape'] as const;
 const THINNEST = -2;
 const THICKEST = 1;
@@ -118,11 +106,6 @@ export const applyRoomPacket = createApplier<Room>({
     else room.visitorsAtDoor.forget(playerName);
   },
   doorOpened: (room, { playerName }) => room.visitorsAtDoor.forget(playerName),
-  noticeShown: (room, { details, topic }) => {
-    const reason = topic === PLACEMENT_TOPIC && PLACEMENT_REFUSALS[details[0]?.text ?? ''];
-    if (reason) room.refusePlacement(reason);
-  },
-  petPlacementRefused: (room, { reason }) => room.refusePlacement(PET_REFUSALS[reason] ?? 'blocked'),
   roomEntered: (room) => room.finishEntry(),
   roomDescribed: (room, description) => {
     if (description.room.id !== room.visit.roomId) return;

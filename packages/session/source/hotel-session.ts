@@ -18,6 +18,7 @@ import {
   PacketStream,
 } from '@volt/protocol';
 import type { PluginMessage } from '@volt/world';
+import { AnnouncementCommands } from './announcement-commands.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { ClickCommands } from './click-commands.ts';
 import { ClubCommands } from './club-commands.ts';
@@ -70,6 +71,7 @@ export class HotelSession {
     earningsClaimed: (session) => session.#requestEarnings(),
     pluginMessageReceived: (session, packet) => session.#options.world.pluginMessages.receive(packet),
   });
+  readonly announcements: AnnouncementCommands;
   readonly avatar: AvatarCommands;
   readonly clicks: ClickCommands;
   readonly club: ClubCommands;
@@ -101,6 +103,7 @@ export class HotelSession {
       handle: (packet) => this.#handle(packet),
     });
     this.panelCommands = deferCommands(this.#intake.runCommand);
+    this.announcements = new AnnouncementCommands(options.world.announcements);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.clicks = new ClickCommands(send);
     this.club = new ClubCommands(send);

@@ -51,7 +51,10 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
       ...(link && { onPress: () => controls.links.follow(link.url) }),
     };
   },
-  chestNews: ({ news, onPress }) => ({ ...describeChestNews(news), ...(onPress && { onPress }) }),
+  chestNews: ({ news }, { controls }) => ({
+    ...describeChestNews(news),
+    ...(news.kind === 'rewarded' && { onPress: () => controls.rewardWindows.open(news.reward) }),
+  }),
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
   itemReceived: async ({ giverName, itemId }, { controls }) => {

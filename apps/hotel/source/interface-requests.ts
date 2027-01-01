@@ -3,25 +3,23 @@ import {
   createConversationWindow,
   createGroupWindows,
   createReportWindow,
+  createRewardWindows,
   createRoomBrowsing,
   createStaffWindows,
   type GroupControls,
   type PanelName,
   type PanelRequest,
   type ReportWindow,
+  type RewardWindows,
   type RoomBrowsing,
   type StaffControls,
 } from '@volt/interface';
-import type { HotelSession } from '@volt/session';
-import type { Conversations, Groups, Reports, StaffDesk } from '@volt/world';
+import type { HotelSession, HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
 
-interface RequestSources {
-  readonly conversations: Conversations;
-  readonly groups: Groups;
-  readonly reports: Reports;
+interface RequestSources
+  extends Pick<HotelWorld, 'conversations' | 'groups' | 'reports' | 'room' | 'staffDesk' | 'wiredChests'> {
   readonly session: HotelSession;
-  readonly staffDesk: StaffDesk;
 }
 
 export interface InterfaceRequests {
@@ -31,16 +29,12 @@ export interface InterfaceRequests {
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly reportWindow: ReportWindow;
+  readonly rewardWindows: RewardWindows;
   readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
 }
 
-export const createInterfaceRequests = ({
-  conversations,
-  groups,
-  reports,
-  session,
-  staffDesk,
-}: RequestSources): InterfaceRequests => {
+export const createInterfaceRequests = (sources: RequestSources): InterfaceRequests => {
+  const { conversations, groups, reports, room, session, staffDesk, wiredChests } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const openPanel: InterfaceRequests['openPanel'] = (name, section) => setPanelRequest({ name, section });
   const windows = createStaffWindows();
@@ -57,6 +51,7 @@ export const createInterfaceRequests = ({
     openPanel,
     panelRequest,
     reportWindow: createReportWindow(reports),
+    rewardWindows: createRewardWindows(room, wiredChests),
     staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },
   };
 };
