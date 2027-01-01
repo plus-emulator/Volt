@@ -32,7 +32,9 @@ export const BreedingResult = (props: BreedingResultProps) => {
     building.carryFromInventory(owned);
     close();
   };
-  onSettled(() => building.requestInventory());
+  onSettled(() => {
+    if (!building.inventory.furniture) building.requestInventory();
+  });
   return (
     <Panel title={readText('breedpetsresult.widget.title')} rules={RESULT_RULES} onClose={close}>
       <div class={styles['result']}>
