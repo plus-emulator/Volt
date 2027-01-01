@@ -1,4 +1,5 @@
 import { lazy } from 'solid-js';
+import { hideDismissed } from '../dismissals.ts';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
@@ -8,7 +9,7 @@ const QuizPanel = lazy(() => import('../quiz-panel/quiz-panel.tsx'), { export: '
 export const OpenQuiz = (props: { readonly controls: SafetyControls }) => {
   const quiz = followSource(props.controls.quizzes, ({ started }) => started);
   return (
-    <LoadedPanel when={quiz()} isKeyed>
+    <LoadedPanel when={hideDismissed(quiz())} isKeyed>
       {(started) => <QuizPanel quiz={started()} controls={props.controls} />}
     </LoadedPanel>
   );

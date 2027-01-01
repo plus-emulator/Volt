@@ -21,7 +21,7 @@ export class Quizzes extends Subscribable {
     return this.#wrongIds;
   }
 
-  start(quiz: Quiz | undefined): void {
+  start(quiz: Quiz): void {
     this.#started = quiz;
     this.#wrongIds = undefined;
     this.announce();

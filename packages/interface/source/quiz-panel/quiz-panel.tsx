@@ -1,5 +1,6 @@
 import type { Quiz } from '@volt/world';
 import { createMemo, Match, Show, Switch } from 'solid-js';
+import { dismiss } from '../dismissals.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -26,7 +27,7 @@ export const QuizPanel = (props: QuizPanelProps) => {
   const attempt = createQuizAttempt(() => props.quiz, props.controls);
   const look = createMemo(() => findQuizLook(props.quiz.code));
   const markUrl = () => look().markPath && props.controls.locateImage(look().markPath ?? '');
-  const close = (): void => props.controls.quizzes.start(undefined);
+  const close = (): void => dismiss(props.quiz);
   const ruleText = () => {
     if (attempt.stage() === 'review') return readText(look().keys.wrongAnswers);
     if (attempt.stage() !== 'question') return undefined;
