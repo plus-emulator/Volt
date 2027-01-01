@@ -1,5 +1,5 @@
 @layer components {
-  .figure[data-framed] {
+  .figure {
     position: absolute;
     inset: 0;
     display: grid;
@@ -21,7 +21,7 @@
     }
   }
 
-  .figure[data-framed="pet"] canvas {
+  .figure[data-kind="pet"] canvas {
     object-fit: scale-down;
   }
 }

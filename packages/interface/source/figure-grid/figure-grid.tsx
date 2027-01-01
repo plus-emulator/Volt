@@ -8,9 +8,6 @@ import { RarityMark } from '../rarity-mark/rarity-mark.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './figure-grid.module.css';
 
-const CELL_WIDTH = 80;
-const CELL_HEIGHT = 104;
-
 interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
   readonly id: number;
   readonly plantRarity?: number | undefined;
@@ -18,7 +15,6 @@ interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
 
 interface FigureGridProps<Figure> {
   readonly figures: readonly Figure[];
-  readonly isFramed?: boolean;
   readonly newIds?: ReadonlySet<NewThingId>;
   readonly selectedId: number | undefined;
   readonly onSelect: (id: number) => void;
@@ -29,24 +25,20 @@ interface FigureGridProps<Figure> {
 export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Figure>) => {
   const { loadCompanionHead } = useContext(PainterProvider);
   return (
-    <VirtualGrid
-      entries={props.figures}
-      cellWidth={props.isFramed ? FRAMED_SIZE : CELL_WIDTH}
-      cellHeight={props.isFramed ? FRAMED_SIZE : CELL_HEIGHT}
-    >
+    <VirtualGrid entries={props.figures} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
       {(entry) => (
         <IconCell
           title={entry().name}
           label={entry().name}
-          isFramed={props.isFramed}
+          isFramed
           isNew={props.newIds?.has(entry().id)}
           isSelected={entry().id === props.selectedId}
           onSelect={() => props.onSelect(entry().id)}
           onChoose={() => props.onChoose?.(entry())}
           onPull={props.onPull && (() => props.onPull?.(entry()))}
         >
-          <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
-            <FigureImage avatar={entry()} loadFigureImage={props.isFramed ? loadCompanionHead : undefined} />
+          <span class={styles['figure']} data-kind={entry().kind}>
+            <FigureImage avatar={entry()} loadFigureImage={loadCompanionHead} />
           </span>
           <Show when={entry().plantRarity !== undefined}>
             <RarityMark level={entry().plantRarity ?? 0} />

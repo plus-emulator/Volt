@@ -52,7 +52,6 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
       <OwnedGrid ownedCount={owned()?.length} isEmpty={!selected()} onOpenShop={props.onOpenShop}>
         <FigureGrid
           figures={shown()}
-          isFramed
           newIds={newIds()}
           selectedId={selected()?.id}
           onSelect={select}
