@@ -40,6 +40,8 @@
 
   .needle {
     --face-scale: 1;
+    --color-talent-balloon: #a3201d;
+    --balloon-middle: calc(clamp(0.9375rem, calc(var(--progress) * 100cqi), calc(100cqi - 0.9375rem)) + 0.3125rem);
 
     position: absolute;
     inset: 1.6875rem auto auto 0;
@@ -56,6 +58,15 @@
       );
       content: "";
     }
+
+    &::after {
+      position: absolute;
+      inset: 2.3125rem auto auto calc(50% - 0.0625rem);
+      border: 0.375rem solid transparent;
+      border-block-start: 0;
+      border-block-end-color: var(--color-talent-balloon);
+      content: "";
+    }
   }
 
   .needle [data-face] {
@@ -66,8 +77,6 @@
   }
 
   .here {
-    --color-talent-balloon: #a3201d;
-
     position: absolute;
     inset: 2.625rem auto auto calc(50% + 0.3125rem);
     box-sizing: border-box;
@@ -86,13 +95,8 @@
     text-align: center;
     text-shadow: none;
 
-    &::before {
-      position: absolute;
-      inset: -0.375rem auto auto calc(50% - 0.375rem);
-      border: 0.375rem solid transparent;
-      border-block-start: 0;
-      border-block-end-color: var(--color-talent-balloon);
-      content: "";
+    @media (width < 48rem) {
+      translate: clamp(-1 * var(--balloon-middle), -50%, 100cqi - 100% - var(--balloon-middle));
     }
   }
 }
