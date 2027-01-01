@@ -22,7 +22,7 @@ interface ArenaSources {
 
 const followMatch = ({ commands, snowstorm, soundCues }: ArenaSources, stage: ArenaStage, ownPlayerId: number) => {
   const { followNews, followState, status } = createMatchStatus(ownPlayerId);
-  const sounds = new ArenaSounds(soundCues);
+  const sounds = new ArenaSounds(soundCues, ownPlayerId);
   const playback = new ArenaPlayback((state, startedAt) => {
     stage.arenaRoom.show(state, startedAt);
     sounds.follow(state);

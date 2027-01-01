@@ -43,7 +43,7 @@
     background: var(--icon-make-snowball) no-repeat;
     touch-action: none;
 
-    &:active {
+    &:active:hover {
       background-image: var(--icon-make-snowball-pressed);
     }
   }

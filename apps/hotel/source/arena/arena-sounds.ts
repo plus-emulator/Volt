@@ -28,12 +28,14 @@ const hasNewSnowball = (state: ArenaState, previous: ArenaState): boolean => {
 
 export class ArenaSounds {
   readonly #soundCues: SoundCues;
+  readonly #ownPlayerId: number;
   #previous: ArenaState | undefined;
   #walkedSubturns = 0;
   #warningTimer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(soundCues: SoundCues) {
+  constructor(soundCues: SoundCues, ownPlayerId: number) {
     this.#soundCues = soundCues;
+    this.#ownPlayerId = ownPlayerId;
   }
 
   announce(news: MatchNews): void {
@@ -66,7 +68,13 @@ export class ArenaSounds {
   #warnBeforeEnd(seconds: number): void {
     clearTimeout(this.#warningTimer);
     const delay = Math.max(0, seconds - WARNED_SECONDS) * MILLISECONDS_PER_SECOND;
-    this.#warningTimer = setTimeout(() => this.#play('warning'), delay);
+    this.#warningTimer = setTimeout(() => this.#warn(Math.min(seconds, WARNED_SECONDS)), delay);
+  }
+
+  #warn(secondsLeft: number): void {
+    if (secondsLeft <= 0) return;
+    this.#play('warning');
+    this.#warningTimer = setTimeout(() => this.#warn(secondsLeft - 1), MILLISECONDS_PER_SECOND);
   }
 
   #walk(state: ArenaState): void {
@@ -80,10 +88,11 @@ export class ArenaSounds {
 
   #compareSupplies(state: ArenaState, previous: ArenaState): void {
     const known = new Map(listContestants(previous).map((contestant) => [contestant.id, contestant]));
-    for (const { activity, id, snowballCount } of listContestants(state)) {
+    for (const { activity, id, playerId, snowballCount } of listContestants(state)) {
       const before = known.get(id);
       if (!before) continue;
-      if (activity === 'making' && before.activity !== 'making') this.#play('making');
+      const hasStartedMaking = activity === 'making' && before.activity !== 'making';
+      if (hasStartedMaking && playerId === this.#ownPlayerId) this.#play('making');
       if (snowballCount > before.snowballCount && before.activity !== 'making') this.#play('taking');
     }
   }
