@@ -97,7 +97,7 @@ const Indicator = (props: { readonly recycling: Recycling }) => {
       <Container name="indicator" />
       <span class={styles['indicator']}>
         <ArtIcon name="recycler-indicator" title="" />
-        <SwingingPointer swings={props.recycling.swings()} />
+        <SwingingPointer swings={props.recycling.plan()?.swings} />
         <ArtIcon name="recycler-pointer-base" title="" />
       </span>
       <Show when={props.recycling.isSpinning()}>
@@ -125,12 +125,17 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
   const readText = useWindowTexts();
   const [widget, setWidget] = createSignal<HTMLElement>();
   followSpinFocus(widget, props.recycling.isSpinning);
+  const describeSpin = () => (props.recycling.plan()?.isWild ? 'wild' : '');
   const caption = () =>
     props.secondsToWait > 0
       ? readText('catalog.recycler.button.wait', { s: props.secondsToWait })
       : readText('catalog.recycler.button.recycle');
   return (
-    <div ref={setWidget} class={styles['widget']} data-is-spinning={props.recycling.isSpinning() ? '' : undefined}>
+    <div
+      ref={setWidget}
+      class={styles['widget']}
+      data-is-spinning={props.recycling.isSpinning() ? describeSpin() : undefined}
+    >
       <Show when={props.recycling.price.points > 0}>
         <strong class={styles['cost']}>
           {props.recycling.price.points}

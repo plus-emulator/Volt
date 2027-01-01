@@ -24,7 +24,9 @@ export const BubbleWords = (props: BubbleWordsProps) => (
     data-bubble={props.speech.bubbleStyle}
     style={props.style}
   >
-    <SpeakerFace speaker={props.speech.speaker} />
+    <Show when={props.speech.speaker.figure}>
+      <SpeakerFace speaker={props.speech.speaker} />
+    </Show>
     {props.children}
     <span data-words>
       <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text}>

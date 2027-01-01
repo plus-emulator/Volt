@@ -1,29 +1,30 @@
 import { type Accessor, createSignal, onCleanup } from 'solid-js';
-import { measureSwings, planSwings, type Swing } from './plan-swings.ts';
+import { measureSwings, planSpin, type SpinPlan } from './plan-swings.ts';
 
 export interface Spin {
-  readonly swings: Accessor<readonly Swing[] | undefined>;
-  readonly start: () => void;
+  readonly plan: Accessor<SpinPlan | undefined>;
+  readonly start: (isWild: Promise<boolean>) => Promise<void>;
   readonly abort: () => void;
 }
 
 export const createSpin = (finish: () => void): Spin => {
-  const [swings, setSwings] = createSignal<readonly Swing[]>();
+  const [plan, setPlan] = createSignal<SpinPlan>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
   return {
-    swings,
+    plan,
     abort: () => {
       clearTimeout(timer);
-      setSwings(undefined);
+      setPlan(undefined);
     },
-    start: () => {
-      const planned = planSwings();
-      setSwings(planned);
+    start: async (isWild) => {
+      const planned = planSpin(await isWild);
+      if (plan()) return;
+      setPlan(planned);
       timer = setTimeout(() => {
-        setSwings(undefined);
+        setPlan(undefined);
         finish();
-      }, measureSwings(planned));
+      }, measureSwings(planned.swings));
     },
   };
 };

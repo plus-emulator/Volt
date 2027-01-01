@@ -1,0 +1,43 @@
+@layer components {
+  .pet {
+    position: absolute;
+    inset: 0.6875rem auto auto 14.6875rem;
+    display: grid;
+    inline-size: 7.1875rem;
+    block-size: 1.875rem;
+  }
+
+  .feeling {
+    --rise: -16.25rem;
+
+    position: absolute;
+    inset: 13.125rem auto auto calc(0.75rem + var(--shift));
+    animation: rise var(--rise-time) linear forwards;
+    pointer-events: none;
+
+    & > span {
+      display: block;
+      animation: appear 0.8s linear;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feeling {
+      --rise: 0;
+
+      inset-block-start: 9rem;
+    }
+  }
+
+  @keyframes rise {
+    to {
+      translate: 0 var(--rise);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -18,6 +18,8 @@ export const RECYCLER_ART: PanelArt = {
     { name: 'recycler-pointer-base', sheet: 'recycler_furnimatic_indicator_pointer_base' },
     { name: 'recycler-frank', sheet: 'image_frank_dont_know' },
     { name: 'recycler-sad-face', sheet: 'franks_emotions_sad' },
+    { name: 'recycler-blush', sheet: 'franks_emotions_blush' },
+    { name: 'recycler-heart', sheet: 'franks_emotions_heart' },
     { name: 'recycler-slot', bundle: 'habbo-catalog-com.hab', sheet: 'ctlg_recycler_slot_bg' },
   ],
 };

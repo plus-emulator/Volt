@@ -90,6 +90,7 @@ export const SHOP_TEXT_KEYS = [
   'recycler.alert.privateroom',
   'recycler.alert.trading',
   'recycler.info.closed',
+  'recycler.pat_frank',
   'recycler.prizes.category.1',
   'recycler.prizes.category.2',
   'recycler.prizes.category.3',

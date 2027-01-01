@@ -34,42 +34,48 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .recycler:has([data-is-spinning]) .machine {
+    .recycler:has([data-is-spinning]) .machine > :last-child {
+      --shake: 0.0625rem;
+
       animation: shake 0.4s step-end infinite;
+    }
+
+    .recycler:has([data-is-spinning="wild"]) .machine > :last-child {
+      --shake: 0.5rem;
     }
   }
 
   @keyframes shake {
     0% {
-      translate: -0.125rem 0.0625rem;
+      translate: calc(var(--shake) * -2) var(--shake);
     }
 
     12.5% {
-      translate: 0.125rem -0.1875rem;
+      translate: calc(var(--shake) * 2) calc(var(--shake) * -3);
     }
 
     25% {
-      translate: 0 0.125rem;
+      translate: 0 calc(var(--shake) * 2);
     }
 
     37.5% {
-      translate: -0.1875rem -0.0625rem;
+      translate: calc(var(--shake) * -3) calc(var(--shake) * -1);
     }
 
     50% {
-      translate: 0.0625rem 0;
+      translate: var(--shake) 0;
     }
 
     62.5% {
-      translate: -0.0625rem -0.125rem;
+      translate: calc(var(--shake) * -1) calc(var(--shake) * -2);
     }
 
     75% {
-      translate: 0.125rem 0.0625rem;
+      translate: calc(var(--shake) * 2) var(--shake);
     }
 
     87.5% {
-      translate: -0.1875rem 0.125rem;
+      translate: calc(var(--shake) * -3) calc(var(--shake) * 2);
     }
   }
 

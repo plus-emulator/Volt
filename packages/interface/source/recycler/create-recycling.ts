@@ -1,5 +1,6 @@
 import type { OwnedFurniture, Price } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
+import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
@@ -7,6 +8,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { createSpin, type Spin } from './create-spin.ts';
 
 const DUCKETS = 0;
+const WILD_CLASS = 'wf_act_reset_timers';
 
 type Refusal = 'catalog.alert.recycler.inventory' | 'recycler.alert.privateroom' | 'recycler.alert.trading';
 
@@ -14,7 +16,12 @@ type RecyclerSlots = readonly (OwnedFurniture | undefined)[];
 
 const findIds = (slots: RecyclerSlots): readonly number[] => slots.flatMap((furniture) => furniture?.id ?? []);
 
-export interface Recycling extends Pick<Spin, 'swings' | 'abort'> {
+const hasWildFurniture = async ({ loadClassName }: BuildingControls, slots: RecyclerSlots): Promise<boolean> => {
+  const classNames = await Promise.all(slots.flatMap((furniture) => (furniture ? [loadClassName(furniture)] : [])));
+  return classNames.includes(WILD_CLASS);
+};
+
+export interface Recycling extends Pick<Spin, 'plan' | 'abort'> {
   readonly confirmation: Confirmation;
   readonly shortage: Shortage;
   readonly price: Price;
@@ -28,7 +35,7 @@ export interface Recycling extends Pick<Spin, 'swings' | 'abort'> {
 }
 
 export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
-  const { commands, recycler, settings, trade } = recycling;
+  const { building, commands, recycler, settings, trade } = recycling;
   const readText = useWindowTexts();
   const { canPay, ...shortage } = createShortage(purse);
   const confirmation = createConfirmation(() => readText('recycler.info.closed'));
@@ -37,7 +44,7 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
   const chosenIds = createMemo(() => new Set(findIds(chosen())));
   const price = { credits: 0, points: settings.ducketPrice, pointsType: DUCKETS };
   const spin = createSpin(() => confirmation.send(() => commands.recycle(findIds(chosen()))));
-  const isSpinning = () => spin.swings() !== undefined;
+  const isSpinning = () => spin.plan() !== undefined;
   const canChange = () => confirmation.stage() === 'choosing' && !isSpinning();
   const refuse = (reason: Refusal): void => confirmation.ask(readText(reason));
   onCleanup(
@@ -64,12 +71,12 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
     putBack: (position) => {
       if (canChange()) setChosen((slots) => slots.with(position, undefined));
     },
-    swings: spin.swings,
+    plan: spin.plan,
     isSpinning,
     spin: () => {
       if (!canChange()) return;
       if (trade.ownSide) refuse('recycler.alert.trading');
-      else if (canPay(price)) spin.start();
+      else if (canPay(price)) void spin.start(hasWildFurniture(building, chosen()));
     },
     abort: spin.abort,
   };

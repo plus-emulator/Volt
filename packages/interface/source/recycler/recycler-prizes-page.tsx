@@ -1,6 +1,7 @@
 import type { PrizeLevel, RecyclerPrize } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { BubbleWords, type SpokenWords } from '../chat-bubble/bubble-words.tsx';
 import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -40,9 +41,16 @@ const PrizePreview = (
     const { kind, typeId } = props.prize;
     return kind === 'chatStyle' ? undefined : { kind, typeId, state: '' };
   };
+  const speech = (): SpokenWords => ({
+    bubbleStyle: props.prize.typeId,
+    isNameHidden: false,
+    volume: 'talk',
+    text: '',
+    speaker: { name: props.controls.player.details?.name ?? '', figure: '', kind: 'player' },
+  });
   return (
     <section class={styles['preview']}>
-      <Show when={furniture()} fallback={<BubblePreview bubbleStyle={props.prize.typeId} />}>
+      <Show when={furniture()} fallback={<BubbleWords speech={speech()} />}>
         {(shown) => <FurnitureFront furniture={shown()} loadPainter={props.controls.loadFurniturePainter} />}
       </Show>
       <strong class={styles['name']}>{props.describe(props.prize).title}</strong>

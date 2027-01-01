@@ -2,6 +2,7 @@ import { createEffect, onCleanup } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { measureSwings, type Swing } from './plan-swings.ts';
 
+const FULL_TURN = 360;
 const RETURN_MILLISECONDS = 250;
 const RETURN_DELAY_WHEN_DONE = 1000;
 const RETURN_DELAY_WHEN_ABORTED = 650;
@@ -31,7 +32,7 @@ export const SwingingPointer = (props: { readonly swings: readonly Swing[] | und
     if (!pointer || !swinging) return;
     const delay = swinging.playState === 'finished' ? RETURN_DELAY_WHEN_DONE : RETURN_DELAY_WHEN_ABORTED;
     swinging.pause();
-    const { rotate } = getComputedStyle(pointer);
+    const rotate = `${Number.parseFloat(getComputedStyle(pointer).rotate) % FULL_TURN || 0}deg`;
     swinging.cancel();
     swinging = pointer.animate([{ rotate }, { rotate: '0deg' }], {
       duration: RETURN_MILLISECONDS,

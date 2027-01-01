@@ -3,6 +3,12 @@ export interface Swing {
   readonly milliseconds: number;
 }
 
+export interface SpinPlan {
+  readonly swings: readonly Swing[];
+  readonly isWild: boolean;
+}
+
+const WILD_SPIN: SpinPlan = { swings: [{ rotation: -10_940, milliseconds: 5000 }], isWild: true };
 const WIDEST_ROTATION = 88;
 const EDGE = 5;
 const LAST_SWING_FROM = 68;
@@ -29,7 +35,7 @@ const pickRotation = (rotation: number, spentTime: number): number => {
   return Math.max(-WIDEST_ROTATION, Math.min(WIDEST_ROTATION, target));
 };
 
-export const planSwings = (): readonly Swing[] => {
+const planSwings = (): readonly Swing[] => {
   const swings: Swing[] = [];
   let rotation = 0;
   let spentTime = 0;
@@ -41,6 +47,8 @@ export const planSwings = (): readonly Swing[] => {
   }
   return swings;
 };
+
+export const planSpin = (isWild: boolean): SpinPlan => (isWild ? WILD_SPIN : { swings: planSwings(), isWild });
 
 export const measureSwings = (swings: readonly Swing[]): number =>
   swings.reduce((total, { milliseconds }) => total + milliseconds, 0);
