@@ -46,12 +46,10 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   createEffect(followed, (ranking) => {
     if (ranking.id !== NEW_RANKING) rankings.follow(ranking, listRankingParts(ranking));
   });
-  createEffect(
-    () => props.ranking.pageSize,
-    () => {
-      if (untrack(() => props.ranking.pageNumber) > 0) turnPage(0);
-    },
-  );
+  const pageSize = createMemo(() => props.ranking.pageSize);
+  createEffect(pageSize, () => {
+    if (untrack(() => props.ranking.pageNumber) > 0) turnPage(0);
+  });
   return (
     <div
       class={styles['place']}
