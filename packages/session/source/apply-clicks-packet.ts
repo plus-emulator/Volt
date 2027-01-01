@@ -8,11 +8,12 @@ interface ClicksWorld {
 }
 
 const AVATAR_RULES: readonly ClickRules['avatars'][] = ['usual', 'walkBehind', 'passThrough'];
-const FURNITURE_RULES: readonly ClickRules['furniture'][] = ['usual', 'passThrough'];
+const FURNITURE_PASSES_THROUGH = 1;
 
 const announceRules = ({ announcements, wiredRoom: { clicks } }: ClicksWorld): void => {
-  if (clicks.isPaused || clicks.hasUsualRules || !clicks.canPause) {
-    announcements.add({ kind: 'clicksChanged', isIgnored: clicks.isPaused && !clicks.hasUsualRules });
+  const isIgnored = clicks.isPaused && !clicks.hasUsualRules;
+  if (isIgnored || clicks.hasUsualRules || !clicks.canPause) {
+    announcements.add({ kind: 'clicksChanged', isIgnored });
   } else if (!announcements.shown.some(({ kind }) => kind === 'clicksPausable')) {
     announcements.add({ kind: 'clicksPausable', clicks });
   }
@@ -23,7 +24,7 @@ export const applyClicksPacket = createApplier<ClicksWorld>({
   clickRulesChanged: (world, { avatarClicks, furnitureClicks }) => {
     const rules: ClickRules = {
       avatars: AVATAR_RULES[avatarClicks] ?? 'usual',
-      furniture: FURNITURE_RULES[furnitureClicks] ?? 'usual',
+      furniture: furnitureClicks === FURNITURE_PASSES_THROUGH ? 'passThrough' : 'usual',
     };
     if (world.wiredRoom.clicks.changeRules(rules, world.wired.canChange)) announceRules(world);
   },

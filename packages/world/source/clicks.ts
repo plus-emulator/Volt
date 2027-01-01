@@ -83,19 +83,18 @@ export class Clicks extends Subscribable {
   }
 
   changeRules(rules: ClickRules, canPause: boolean): boolean {
-    const mustResume = this.#isPaused && !canPause;
-    const isNews = mustResume || !isSameRules(rules, this.#rules);
+    const isNews = (this.#isPaused && !canPause) || !isSameRules(rules, this.#rules);
     this.#rules = rules;
     this.#canPause = canPause;
-    if (mustResume) this.#isPaused = false;
+    this.#isPaused &&= canPause;
     if (isNews) this.announce();
     return isNews;
   }
 
-  readonly pauseRules = (isPaused: boolean): void => {
-    this.#isPaused = isPaused && this.#canPause;
+  pauseRules(isPaused: boolean): void {
+    this.#isPaused = isPaused;
     this.announce();
-  };
+  }
 
   expectAnswers(isAnswered: boolean): void {
     this.#isAnswered = isAnswered;
