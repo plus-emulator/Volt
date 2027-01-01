@@ -9,12 +9,13 @@ oldest_node=$(printf '%s\n' "$pinned_node" "${installed_node#v}" | sort --versio
 if [[ $oldest_node != "$pinned_node" ]]; then
   echo "Installing Node.js $pinned_node over $installed_node"
   release="node-v$pinned_node-linux-$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')"
+  checksums=$PWD/.node-checksums
   download=$(mktemp --directory)
-  curl --fail --silent --show-error --location --remote-name-all --output-dir "$download" \
-    "https://nodejs.org/dist/v$pinned_node/{$release.tar.xz,SHASUMS256.txt}"
-  (cd "$download" && sha256sum --check --ignore-missing SHASUMS256.txt)
+  trap 'rm --recursive --force "$download"' EXIT
+  curl --fail --silent --show-error --location --remote-name --output-dir "$download" \
+    "https://nodejs.org/dist/v$pinned_node/$release.tar.xz"
+  (cd "$download" && sha256sum --check --ignore-missing "$checksums")
   sudo tar --extract --xz --strip-components=1 --directory=/usr/local --file="$download/$release.tar.xz" "$release/bin/node"
-  rm --recursive "$download"
 fi
 
 time pnpm install --frozen-lockfile --prefer-offline
