@@ -1,4 +1,4 @@
-import type { ChatField, Contributions, FigureControls, FurnitureDescriber, HotelControls } from '@volt/interface';
+import type { ChatField, Contributions, FigureControls, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from './add-stylesheet.ts';
 import { createBadgeControls } from './badge-controls.ts';
@@ -9,27 +9,24 @@ import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
+import type { HotelArt } from './hotel-art.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { HotelTexts } from './hotel-texts.ts';
 import { createInterfacePainters } from './interface-painters.ts';
-import type { FigureDresser } from './load-figure-dresser.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { locateMessageImage } from './locate-message-image.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
-import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
 import { createWiredToolControls } from './wired-tool-controls.ts';
 
-export interface ControlSources {
+export interface ControlSources extends HotelArt {
   readonly world: HotelWorld;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
-  readonly art: RoomArt;
-  readonly artSources: ArtSources;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly figure: FigureControls;
@@ -38,9 +35,6 @@ export interface ControlSources {
   readonly connection: HotelControls['connection'];
   readonly firstRoomTexts: HotelControls['firstRoomTexts'];
   readonly waitingLines: HotelControls['waitingLines'];
-  readonly locateImage: (path: string) => string;
-  readonly loadDescriber: () => Promise<FurnitureDescriber>;
-  readonly loadDresser: () => Promise<FigureDresser>;
 }
 
 const createHotelFileControls = (

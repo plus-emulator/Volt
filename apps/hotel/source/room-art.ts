@@ -60,8 +60,15 @@ const readLines = (text: string): readonly string[] => text.split('\n');
 
 export const dressPlainly = (figure: string): EquippedFigure => ({ figure, carriedItemId: 0, signNumber: undefined });
 
-export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
-  new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
+export const loadWardrobe = async (url: string, onMissing?: () => void): Promise<Wardrobe> => {
+  try {
+    return new Wardrobe(JSON.parse(await loadText(url)));
+  } catch (error) {
+    reportError(error);
+    onMissing?.();
+    return new Wardrobe({});
+  }
+};
 
 const MOST_FIGURES = 150;
 const MOST_FIGURE_BUNDLES = 400;

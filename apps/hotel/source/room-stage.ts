@@ -3,7 +3,6 @@ import type {
   ContentsControls,
   Contributions,
   FigureControls,
-  FurnitureDescriber,
   KeptSwitch,
   LinkControls,
   RoomLighting,
@@ -19,13 +18,12 @@ import { createContentsControls } from './contents-controls.ts';
 import { createKeptSwitch } from './create-kept-switch.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
+import type { HotelArt } from './hotel-art.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { lightRoom } from './light-room.ts';
 import { createLinks } from './links/create-links.ts';
-import type { FigureDresser } from './load-figure-dresser.ts';
 import { RoomBuilder } from './room-builder.ts';
-import type { ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
 import { RoomPointer } from './room-pointer.ts';
 import { RoomSelection } from './room-selection.ts';
@@ -36,15 +34,10 @@ import type { RoomZoom } from './room-zoom.ts';
 
 const NO_PLAYER = 0;
 
-interface StageSources extends HotelWorld {
+interface StageSources extends HotelArt, HotelWorld {
   readonly contributions: Contributions;
   readonly figure: FigureControls;
   readonly session: HotelSession;
-  readonly art: RoomArt;
-  readonly artSources: ArtSources;
-  readonly locateImage: (path: string) => string;
-  readonly loadDescriber: () => Promise<FurnitureDescriber>;
-  readonly loadDresser: () => Promise<FigureDresser>;
   readonly settings: HotelSettings;
 }
 

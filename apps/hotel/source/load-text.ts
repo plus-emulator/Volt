@@ -25,8 +25,8 @@ export const startLoadingText = (url: string): void => {
   startedTexts.set(url, readOrReport(url));
 };
 
-export const loadText = (url: string): Promise<string> => {
+export const loadText = async (url: string): Promise<string> => {
   const started = startedTexts.get(url);
   startedTexts.delete(url);
-  return started ?? readOrReport(url);
+  return (await started) || readOrReport(url);
 };

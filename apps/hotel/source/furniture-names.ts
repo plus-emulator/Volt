@@ -95,8 +95,10 @@ class PackedNames implements FurnitureNameList {
   }
 }
 
-export const loadFurnitureNames = async (url: string): Promise<FurnitureNames> => {
-  const [floorList = '', wallList = ''] = (await loadText(url)).split('\n\n');
+export const loadFurnitureNames = async (url: string, onMissing: () => void): Promise<FurnitureNames> => {
+  const text = await loadText(url);
+  if (!text) onMissing();
+  const [floorList = '', wallList = ''] = text.split('\n\n');
   return { floor: new PackedNames(floorList), wall: new PackedNames(wallList) };
 };
 
