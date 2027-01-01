@@ -3,7 +3,6 @@ import type { ControlSources } from './hotel-controls.ts';
 
 export const createHotelNewsControls = ({
   loadDescriber,
-  locateImage,
   session,
   settings,
   stage,
@@ -17,6 +16,4 @@ export const createHotelNewsControls = ({
     const furniture = (await stage.contents.loadFurnitureFinder())(className);
     return furniture && (await loadDescriber())(furniture);
   },
-  links: stage.links,
-  locateImage,
 });

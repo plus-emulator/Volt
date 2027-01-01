@@ -1,9 +1,7 @@
-import type { Player } from '@volt/world';
 import { Loading, onSettled, Show } from 'solid-js';
-import type { ContributionList } from '../contribution-list.ts';
-import type { PlacedPart } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import type { HotelNewsControls, NewsColors } from '../hotel-news-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
+import type { NewsColors } from '../hotel-news-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
@@ -12,23 +10,22 @@ import { PromotionBrowser } from './promotion-browser.tsx';
 import { Reception } from './reception.tsx';
 
 interface HotelViewProps {
-  readonly news: HotelNewsControls;
-  readonly player: Player;
-  readonly parts: ContributionList<PlacedPart<object>>;
+  readonly controls: HotelControls;
 }
 
 const NO_PLACE = {};
 const OFFICIAL_COLORS: NewsColors = { textColor: '#000000', etchingColor: '#ffffff', etchingSide: 'bottom' };
 
 export const HotelView = (props: HotelViewProps) => {
-  const promotions = followSource(props.news.hotelNews, (hotelNews) => hotelNews.promotions);
-  const bonusRare = followSource(props.news.hotelNews, (hotelNews) => hotelNews.bonusRare);
-  const colors = props.news.colors ?? OFFICIAL_COLORS;
+  const { hotelNews: news } = props.controls;
+  const promotions = followSource(news.hotelNews, (hotelNews) => hotelNews.promotions);
+  const bonusRare = followSource(news.hotelNews, (hotelNews) => hotelNews.bonusRare);
+  const colors = news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
-    props.news.requestBonusRare();
+    news.requestBonusRare();
     if (hasFreshPromotions()) return;
     notePromotionRequest();
-    props.news.requestPromotions();
+    news.requestPromotions();
   });
   return (
     <main
@@ -38,14 +35,14 @@ export const HotelView = (props: HotelViewProps) => {
         '--news-etching-y': colors.etchingSide === 'top' ? '-0.0625rem' : '0.0625rem',
       }}
     >
-      <Reception player={props.player} locateImage={props.news.locateImage} />
+      <Reception player={props.controls.player} locateImage={props.controls.locateImage} />
       <div class={styles['content']}>
-        <PlacedParts parts={props.parts} place={NO_PLACE} />
+        <PlacedParts parts={props.controls.contributions.parts.hotelView} place={NO_PLACE} />
         <Loading>
-          <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.news} />}</Show>
+          <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.controls} />}</Show>
         </Loading>
         <Show when={promotions().length > 0}>
-          <PromotionBrowser promotions={promotions()} controls={props.news} />
+          <PromotionBrowser promotions={promotions()} controls={props.controls} />
         </Show>
       </div>
     </main>

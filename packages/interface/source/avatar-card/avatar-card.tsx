@@ -72,7 +72,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
         </div>
       </div>
       <AvatarMotto avatar={props.target} isOwnAvatar={props.isOwnAvatar} onChange={avatar.changeMotto} />
-      <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
+      <AvatarFacts avatar={props.target} people={props.people} />
       <div class={styles['relationships']}>
         <RelationshipList accountId={props.target.accountId} controls={profile} />
       </div>

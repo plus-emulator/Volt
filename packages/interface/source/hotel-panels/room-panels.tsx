@@ -48,7 +48,7 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
     <OpenPanel opening={props.openPanels.get('camera')}>
-      <CameraPanel controls={props.controls.camera} onClose={() => props.onToggle('camera')} />
+      <CameraPanel controls={props.controls} onClose={() => props.onToggle('camera')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('share-room')}>
       <ShareRoomPanel roomId={props.visit.roomId} onClose={() => props.onToggle('share-room')} />

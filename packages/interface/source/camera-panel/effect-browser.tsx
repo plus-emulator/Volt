@@ -1,8 +1,9 @@
 import { countReachedLevels, type Progress } from '@volt/world';
 import { createMemo, createSignal, For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CameraControls, PhotoEffect } from '../camera-controls.ts';
+import type { PhotoEffect } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import type { PhotoEdit } from './create-photo-edit.ts';
@@ -10,7 +11,7 @@ import { EffectCell } from './effect-cell.tsx';
 import styles from './photo-editor.module.css';
 
 interface EffectBrowserProps {
-  readonly controls: CameraControls;
+  readonly controls: HotelControls;
   readonly photo: HTMLImageElement;
   readonly edit: PhotoEdit;
 }
@@ -33,8 +34,8 @@ const findCameraLevel = ({ achievements }: Progress): number => {
 export const EffectBrowser = (props: EffectBrowserProps) => {
   loadPanelArt('plain-scrollbar');
   const [tab, setTab] = createSignal<EffectTab>('color');
-  const effects = createMemo(() => props.controls.loadPhotoEffects());
-  const cameraLevel = followSource(props.controls.progress, findCameraLevel);
+  const effects = createMemo(() => props.controls.camera.loadPhotoEffects());
+  const cameraLevel = followSource(props.controls.progress.progress, findCameraLevel);
   const isActive = (name: string) => props.edit.layers().some(({ effect }) => effect.name === name);
   const openTab = (name: EffectTab): void => {
     props.edit.stopChoosing();

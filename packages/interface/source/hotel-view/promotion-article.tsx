@@ -1,7 +1,7 @@
 import type { HotelPromotion } from '@volt/world';
 import { Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { readPlainText } from '../read-plain-text.ts';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { isWebAddress } from '../is-web-address.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -10,7 +10,7 @@ import styles from './promotion-article.module.css';
 
 interface PromotionArticleProps {
   readonly promotion: HotelPromotion;
-  readonly controls: HotelNewsControls;
+  readonly controls: HotelControls;
 }
 
 export const PromotionArticle = (props: PromotionArticleProps) => {

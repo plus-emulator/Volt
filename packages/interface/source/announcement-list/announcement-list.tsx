@@ -1,7 +1,6 @@
-import { type Announcement, type Cinematic, isAlert, isNotice } from '@volt/world';
+import { type Announcement, isAlert, isNotice } from '@volt/world';
 import { createSignal, lazy } from 'solid-js';
-import type { AnnouncementControls } from '../announcement-controls.ts';
-import type { BadgeControls } from '../badge-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { NoticeColumn } from './notice-column.tsx';
 
@@ -11,25 +10,17 @@ const OpenAlerts = lazy(() => import('./open-alerts.tsx'), { export: 'OpenAlerts
 
 interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
-  readonly controls: AnnouncementControls;
-  readonly badges: BadgeControls;
-  readonly cinematic: Cinematic;
+  readonly controls: HotelControls;
 }
 
 export const AnnouncementList = (props: AnnouncementListProps) => {
-  const { dismiss } = props.controls.commands;
+  const { dismiss } = props.controls.announcements.commands;
   const [isGiftPutOff, setIsGiftPutOff] = createSignal(false);
   const clubGifts = () => !isGiftPutOff() && props.shown.find(({ kind }) => kind === 'clubGiftsReady');
   const dailyMessages = () => props.shown.find((announcement) => announcement.kind === 'dailyMessages');
   return (
     <>
-      <NoticeColumn
-        notices={props.shown.filter(isNotice)}
-        controls={props.controls}
-        badges={props.badges}
-        cinematic={props.cinematic}
-        onFade={dismiss}
-      >
+      <NoticeColumn notices={props.shown.filter(isNotice)} controls={props.controls} onFade={dismiss}>
         <LoadedPanel when={clubGifts()}>
           {(gifts) => (
             <ClubGiftCard

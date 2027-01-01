@@ -22,7 +22,7 @@ export interface OwnMainButtonsProps extends RearrangeButtonProps {
 }
 
 export const OwnMainButtons = (props: OwnMainButtonsProps) => {
-  const { announcements, avatar, player, profile, room } = props.people;
+  const { avatar, links, player, profile, room } = props.people;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   const isClubMember = followSource(player, (source) => source.isClubMember);
@@ -31,7 +31,7 @@ export const OwnMainButtons = (props: OwnMainButtonsProps) => {
   return (
     <>
       <Show when={canChangeName()}>
-        <MenuCommand onPress={() => announcements.links.follow(CHANGE_NAME_LINK)}>
+        <MenuCommand onPress={() => links.follow(CHANGE_NAME_LINK)}>
           <u>{readText('widget.avatar.change_name')}</u>
         </MenuCommand>
       </Show>
@@ -58,7 +58,7 @@ export const OwnMainButtons = (props: OwnMainButtonsProps) => {
         <MenuCommand onPress={avatar.dropCarriedItem}>{readText('avatar.widget.drop_hand_item')}</MenuCommand>
       </Show>
       <Show when={!props.isRiding}>
-        <MenuCommand onPress={() => announcements.links.follow(EFFECTS_LINK)}>
+        <MenuCommand onPress={() => links.follow(EFFECTS_LINK)}>
           <u>{readText('widget.memenu.effects')}</u>
         </MenuCommand>
       </Show>

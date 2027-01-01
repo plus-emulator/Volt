@@ -1,4 +1,4 @@
-import type { Announcement, Cinematic, Notice } from '@volt/world';
+import type { Announcement, Notice } from '@volt/world';
 import {
   type Accessor,
   createEffect,
@@ -11,15 +11,15 @@ import {
   Loading,
   onSettled,
 } from 'solid-js';
-import type { NoticeSources } from './describe-notice.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { NoticeBox } from './notice-box.tsx';
 import styles from './notice-column.module.css';
 
 const DescribedNotice = lazy(() => import('./described-notice.tsx'), { export: 'DescribedNotice' });
 
-interface NoticeColumnProps extends NoticeSources {
-  readonly cinematic: Cinematic;
+interface NoticeColumnProps {
+  readonly controls: HotelControls;
   readonly notices: readonly Notice[];
   readonly children: SolidElement;
   readonly onFade: (notice: Announcement) => void;
@@ -62,7 +62,7 @@ const followCrowding = (
 export const NoticeColumn = (props: NoticeColumnProps) => {
   const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
   const slotCount = measureSlots(column);
-  const hasCinemaBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
+  const hasCinemaBar = followSource(props.controls.wiredRoom.snapshot.cinematic, ({ rules }) => rules !== undefined);
   const placed = createMemo(() => props.notices.slice(0, slotCount()));
   const crowdedOut = followCrowding(placed, slotCount);
   return (
@@ -94,7 +94,6 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
                 <DescribedNotice
                   content={notice}
                   controls={props.controls}
-                  badges={props.badges}
                   isCrowdedOut={crowdedOut().has(notice)}
                   onFade={leave}
                 />

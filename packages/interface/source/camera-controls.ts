@@ -1,4 +1,4 @@
-import type { Camera, PrintOrder, Progress, Purse } from '@volt/world';
+import type { Camera, PrintOrder } from '@volt/world';
 
 interface EffectDescription {
   readonly name: string;
@@ -28,8 +28,6 @@ export interface Viewfinder {
 
 export interface CameraControls {
   readonly camera: Camera;
-  readonly progress: Progress;
-  readonly purse: Purse;
   readonly viewfinder: Viewfinder;
   readonly commands: {
     readonly discardShot: (shotId: string) => void;
@@ -37,9 +35,7 @@ export interface CameraControls {
     readonly buyPoster: (printId: string) => void;
     readonly publish: (printId: string) => void;
   };
-  readonly requestAchievements: () => void;
   readonly loadPhotoEffects: () => Promise<readonly PhotoEffect[]>;
-  readonly locateImage: (path: string) => string;
   readonly openHelp: (() => void) | undefined;
   readonly openInventory: () => void;
 }

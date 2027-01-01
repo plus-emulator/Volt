@@ -1,9 +1,9 @@
 import type { Camera, Price } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
-import type { CameraControls } from '../camera-controls.ts';
 import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { flyShownPicture } from '../toolbar-flight/fly-shown-picture.ts';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { TextReader } from '../window-texts.tsx';
@@ -48,7 +48,7 @@ const followAnswers = (camera: Camera, readText: TextReader, onPosterBought: () 
   return { alert, confirmation, forgetAlert: () => setAlert(''), hasFailed, isPublished, posterCount };
 };
 
-export const createPhotoOrder = ({ camera, commands, purse }: CameraControls, readText: TextReader) => {
+export const createPhotoOrder = ({ camera: { camera, commands }, purse }: HotelControls, readText: TextReader) => {
   let picture: Element | undefined;
   const print = followSource(camera, (source) => source.print);
   const { confirmation, ...answers } = followAnswers(camera, readText, () =>

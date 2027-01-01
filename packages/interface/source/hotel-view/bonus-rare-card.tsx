@@ -1,6 +1,6 @@
 import type { BonusRare } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -8,7 +8,7 @@ import styles from './bonus-rare-card.module.css';
 
 interface BonusRareCardProps {
   readonly bonusRare: BonusRare;
-  readonly controls: HotelNewsControls;
+  readonly controls: HotelControls;
 }
 
 const SHOP_LINK = 'catalog/open';
@@ -16,7 +16,7 @@ const SHOP_LINK = 'catalog/open';
 export const BonusRareCard = (props: BonusRareCardProps) => {
   loadPanelArt('hotel-view');
   const readText = useWindowTexts();
-  const description = createMemo(() => props.controls.describeRare(props.bonusRare.className));
+  const description = createMemo(() => props.controls.hotelNews.describeRare(props.bonusRare.className));
   const spentCredits = () => props.bonusRare.credits - props.bonusRare.creditsLeft;
   return (
     <Show when={description()}>

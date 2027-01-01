@@ -1,20 +1,22 @@
 import { createMemo, Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWording } from '../window-texts.tsx';
-import { describeNotice, type NoticeContent, type NoticeSources } from './describe-notice.ts';
+import { describeNotice, type NoticeContent } from './describe-notice.ts';
 import { FriendNotice } from './friend-notice.tsx';
 import { NoticeBox } from './notice-box.tsx';
 import { NoticePicture } from './notice-picture.tsx';
 import type { NoticePlaceProps } from './notice-place.tsx';
 import { WiredNotice } from './wired-notice.tsx';
 
-interface DescribedNoticeProps extends NoticeSources, NoticePlaceProps {
+interface DescribedNoticeProps extends NoticePlaceProps {
+  readonly controls: HotelControls;
   readonly content: NoticeContent;
 }
 
 export const DescribedNotice = (props: DescribedNoticeProps) => {
   const write = useWording();
-  const notice = createMemo(() => describeNotice(props.content.kind, props.content, props));
+  const notice = createMemo(() => describeNotice(props.content.kind, props.content, props.controls));
   const message = () => write(notice().message);
   return (
     <Switch
@@ -47,7 +49,7 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
       <Match when={notice().wiredTiming}>
         {(timing) => (
           <WiredNotice
-            controls={props.controls.clicks}
+            controls={props.controls.announcements.clicks}
             message={message()}
             timing={timing()}
             isCrowdedOut={props.isCrowdedOut}

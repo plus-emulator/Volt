@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
-import type { CameraControls } from '../camera-controls.ts';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -12,7 +12,7 @@ import styles from './photo-checkout.module.css';
 import { PhotoOffers } from './photo-offers.tsx';
 
 interface PhotoCheckoutProps {
-  readonly controls: CameraControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -20,7 +20,7 @@ const CHECKOUT_RULES: WindowRules = { size: [340, 'auto'], place: 'center', drag
 
 export const PhotoCheckout = (props: PhotoCheckoutProps) => {
   const readText = useWindowTexts();
-  const { camera } = props.controls;
+  const { camera } = props.controls.camera;
   const order = createPhotoOrder(props.controls, readText);
   const prices = followSource(camera, (source) => source.prices);
   return (
@@ -33,7 +33,7 @@ export const PhotoCheckout = (props: PhotoCheckoutProps) => {
         </div>
         <output class={styles['state']}>{order.describeState()}</output>
         <Show when={prices()}>
-          {(shown) => <PhotoOffers controls={props.controls} order={order} prices={shown()} />}
+          {(shown) => <PhotoOffers controls={props.controls.camera} order={order} prices={shown()} />}
         </Show>
         <p class={styles['disclaimer']}>{readText('camera.warning.disclaimer')}</p>
         <div class={styles['cancel']}>

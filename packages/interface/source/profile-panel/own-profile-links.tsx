@@ -7,11 +7,11 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-identity.module.css';
 
 interface OwnProfileLinksProps {
-  readonly people: Pick<HotelControls, 'announcements' | 'player' | 'profile'>;
+  readonly people: Pick<HotelControls, 'links' | 'player' | 'profile'>;
 }
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
-  const { announcements, player, profile } = props.people;
+  const { links, player, profile } = props.people;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   return (
@@ -19,7 +19,7 @@ export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
       <LinkButton onPress={profile.changeFigure}>{readText('extended.profile.change.looks')}</LinkButton>
       <LinkButton onPress={profile.changeBadges}>{readText('extended.profile.change.badges')}</LinkButton>
       <Show when={canChangeName()}>
-        <LinkButton onPress={() => announcements.links.follow(CHANGE_NAME_LINK)}>
+        <LinkButton onPress={() => links.follow(CHANGE_NAME_LINK)}>
           {readText('help.tutorial.button.changename')}
         </LinkButton>
       </Show>

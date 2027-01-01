@@ -1,20 +1,20 @@
 import { type Alert, isPlayOnAlert } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
-import type { AnnouncementControls } from '../announcement-controls.ts';
 import { AlertCard } from './alert-card.tsx';
 import { describeAlert } from './describe-alert.ts';
 import { NewsCard } from './news-card.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface OpenAlertProps {
   readonly alert: Alert;
-  readonly controls: AnnouncementControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
 const isNews = (alert: Alert): boolean => alert.kind === 'message' && alert.topic !== '';
 
 export const OpenAlert = (props: OpenAlertProps) => {
-  const description = createMemo(() => describeAlert(props.alert.kind, props.alert, props.controls));
+  const description = createMemo(() => describeAlert(props.alert.kind, props.alert, props.controls.announcements));
   return (
     <Loading>
       <Show when={description()}>

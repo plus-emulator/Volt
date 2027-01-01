@@ -10,7 +10,7 @@ interface OwnSheetButtonsProps {
 }
 
 export const OwnSheetButtons = (props: OwnSheetButtonsProps) => {
-  const { announcements, avatar, profile } = props.people;
+  const { avatar, links, profile } = props.people;
   const readText = useWindowTexts();
   return (
     <>
@@ -22,9 +22,7 @@ export const OwnSheetButtons = (props: OwnSheetButtonsProps) => {
         <ArtIcon name="friend-open-homepage" title="" />
         Profile
       </PushButton>
-      <PushButton onPress={() => announcements.links.follow(ACHIEVEMENTS_LINK)}>
-        {readText('widget.memenu.achievements')}
-      </PushButton>
+      <PushButton onPress={() => links.follow(ACHIEVEMENTS_LINK)}>{readText('widget.memenu.achievements')}</PushButton>
     </>
   );
 };

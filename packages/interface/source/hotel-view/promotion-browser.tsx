@@ -1,7 +1,7 @@
 import type { HotelPromotion } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { createTimedHold } from '../create-timed-hold.ts';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { isPageStill } from '../is-page-still.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { readPlainText } from '../read-plain-text.ts';
@@ -11,7 +11,7 @@ import styles from './promotion-browser.module.css';
 
 interface PromotionBrowserProps {
   readonly promotions: readonly HotelPromotion[];
-  readonly controls: HotelNewsControls;
+  readonly controls: HotelControls;
 }
 
 const FADE_MILLISECONDS = 500;

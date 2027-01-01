@@ -47,7 +47,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenPanel opening={props.openPanels.get('groups')}>
       <GroupsPanel
         controls={props.controls.groups}
-        announcements={props.controls.announcements}
+        announcements={props.controls}
         player={props.controls.player}
         onEnterRoom={props.controls.navigator.enterRoom}
         onClose={() => props.onToggle('groups')}
@@ -58,7 +58,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('habbo-page')}>
       <HabboPagePanel
-        controls={props.controls.habboPages}
+        controls={props.controls}
         path={props.openPanels.get('habbo-page')?.section ?? ''}
         onClose={() => props.onToggle('habbo-page')}
       />

@@ -41,7 +41,7 @@ export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
       <ProfileGroupLinks
         details={props.details}
         controls={groups}
-        links={props.people.announcements.links}
+        links={props.people.links}
         player={player}
         onEnterRoom={props.onEnterRoom}
       />

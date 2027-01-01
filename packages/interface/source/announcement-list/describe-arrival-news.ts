@@ -1,5 +1,5 @@
 import type { ArrivalNews } from '@volt/world';
-import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import type { NoticePictureContent } from './notice-picture.tsx';
@@ -16,7 +16,7 @@ type NewsByKind = { readonly [News in ArrivalNews as News['kind']]: News };
 type ArrivalDescribers = {
   readonly [Kind in keyof NewsByKind]: (
     news: NewsByKind[Kind],
-    controls: AnnouncementControls,
+    controls: HotelControls,
   ) => ArrivalDescription | Promise<ArrivalDescription>;
 };
 
@@ -35,7 +35,7 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
     message: { key: 'notifications.text.loyalty.received', values: { AMOUNT: amount } },
     picture: { art: 'notice-diamonds' },
   }),
-  clubGift: async ({ gift }, { loadRewardDescriber }) => {
+  clubGift: async ({ gift }, { progress: { loadRewardDescriber } }) => {
     const imageUrl = gift && (await loadRewardDescriber([gift]))(gift).iconUrl;
     return { message: { key: 'notifications.text.club_gift.received' }, ...(imageUrl && { imageUrl }) };
   },
@@ -64,5 +64,5 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
 export const describeArrivalNews = <Kind extends keyof NewsByKind>(
   kind: Kind,
   news: NewsByKind[Kind],
-  controls: AnnouncementControls,
+  controls: HotelControls,
 ): ArrivalDescription | Promise<ArrivalDescription> => ARRIVAL_DESCRIBERS[kind](news, controls);

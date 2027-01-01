@@ -1,8 +1,8 @@
 import { type CameraPhoto, PHOTO_SIZE, type PrintOrder } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -20,7 +20,7 @@ import { StrengthSlider } from './strength-slider.tsx';
 
 interface PhotoEditorProps {
   readonly shot: CameraPhoto;
-  readonly controls: CameraControls;
+  readonly controls: HotelControls;
   readonly onOrder: (order: PrintOrder) => void;
   readonly onCancel: () => void;
   readonly onClose: () => void;
@@ -73,7 +73,7 @@ export const PhotoEditor = (props: PhotoEditorProps) => {
   const readText = useWindowTexts();
   const edit = createPhotoEdit();
   const photo = createMemo(() => loadPicture(props.shot.path));
-  const isBusy = followSource(props.controls.camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
+  const isBusy = followSource(props.controls.camera.camera, ({ awaitedRequest }) => awaitedRequest !== undefined);
   const order = (): void =>
     props.onOrder({
       shotId: props.shot.id,
@@ -85,7 +85,7 @@ export const PhotoEditor = (props: PhotoEditorProps) => {
       title={readText('camera.editor.button.text')}
       frame="gray"
       rules={EDITOR_RULES}
-      onHelp={props.controls.openHelp}
+      onHelp={props.controls.camera.openHelp}
       onClose={props.onClose}
     >
       <div class={styles['editor']}>

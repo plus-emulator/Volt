@@ -40,10 +40,7 @@ export interface ControlSources extends HotelArt, Pick<PreferenceControls, 'arro
 
 const createHotelFileControls = (
   { art, artSources, session, settings, stage, texts, world }: ControlSources,
-  {
-    loadPetGroomer,
-    loadRewardDescriber,
-  }: Pick<HotelControls['companions'], 'loadPetGroomer'> & Pick<HotelControls['progress'], 'loadRewardDescriber'>,
+  { loadPetGroomer }: HotelControls['companions'],
 ): Pick<
   HotelControls,
   'announcements' | 'habboPages' | 'loadPanelArt' | 'loadPanelCommands' | 'loadWindowTexts' | 'painters'
@@ -53,14 +50,11 @@ const createHotelFileControls = (
     commands: session.announcements,
     clicks: { clicks: world.wiredRoom.clicks, commands: session.clicks },
     rewardWindows: stage.rewardWindows,
-    links: stage.links,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
     loadMessageTexts: texts.loadMessageTexts,
-    loadRewardDescriber,
     loadCarriedItemTitles: texts.loadCarriedItemTitles,
   },
   habboPages: {
-    links: stage.links,
     loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
   },
   loadPanelCommands: session.loadPanelCommands,
@@ -176,9 +170,9 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const friends = createFriendsControls(sources);
   const progress = createProgressControls(sources, { badges, newThings });
   return {
-    ...createHotelFileControls(sources, { ...companions, ...progress }),
+    ...createHotelFileControls(sources, companions),
     badges,
-    camera: createCameraControls(sources, shopControls.catalogue),
+    camera: createCameraControls(sources),
     ...createChatControls(sources),
     companions,
     connection: sources.connection,

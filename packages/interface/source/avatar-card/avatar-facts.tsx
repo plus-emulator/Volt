@@ -1,15 +1,15 @@
 import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
-import type { AnnouncementControls } from '../announcement-controls.ts';
 import { CarriedItem } from '../carried-item/carried-item.tsx';
 import { isCarrying } from '../follow-carried-item.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { RANKING_LINK } from '../ranking-link.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 
 interface AvatarFactsProps {
   readonly avatar: Avatar;
-  readonly announcements: AnnouncementControls;
+  readonly people: Pick<HotelControls, 'announcements' | 'links'>;
 }
 
 export const AvatarFacts = (props: AvatarFactsProps) => {
@@ -19,7 +19,7 @@ export const AvatarFacts = (props: AvatarFactsProps) => {
       <Show when={props.avatar.badgeRank}>
         {(rank) => (
           <p class={styles['score']}>
-            <button type="button" onClick={() => props.announcements.links.follow(RANKING_LINK)}>
+            <button type="button" onClick={() => props.people.links.follow(RANKING_LINK)}>
               {readText('infostand.text.badges_rank', { rank: `#${rank()}` })}
             </button>
           </p>
@@ -30,7 +30,7 @@ export const AvatarFacts = (props: AvatarFactsProps) => {
         <span>{props.avatar.achievementScore}</span>
       </p>
       <Show when={isCarrying(props.avatar)}>
-        <CarriedItem itemId={props.avatar.carriedItemId} controls={props.announcements} />
+        <CarriedItem itemId={props.avatar.carriedItemId} controls={props.people.announcements} />
       </Show>
     </>
   );

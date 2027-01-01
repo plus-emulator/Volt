@@ -2,12 +2,12 @@ import type { Player } from '@volt/world';
 import { Loading } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import styles from './reception.module.css';
 
 interface ReceptionProps {
   readonly player: Player;
-  readonly locateImage: HotelNewsControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 export const Reception = (props: ReceptionProps) => {

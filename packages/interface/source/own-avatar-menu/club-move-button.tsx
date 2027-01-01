@@ -7,20 +7,20 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { ClubMark } from './club-mark.tsx';
 
 interface ClubMoveButtonProps {
-  readonly people: Pick<HotelControls, 'announcements' | 'player'>;
+  readonly people: Pick<HotelControls, 'links' | 'player'>;
   readonly isDisabled: boolean;
   readonly onPress: () => void;
   readonly children: SolidElement;
 }
 
 export const ClubMoveButton = (props: ClubMoveButtonProps) => {
-  const { announcements, player } = props.people;
+  const { links, player } = props.people;
   const isClubMember = followSource(player, (source) => source.isClubMember);
   return (
     <Show
       when={isClubMember()}
       fallback={
-        <PushButton onPress={() => announcements.links.follow(CLUB_CENTER_LINK)}>
+        <PushButton onPress={() => links.follow(CLUB_CENTER_LINK)}>
           <span data-locked>{props.children}</span>
           <ClubMark />
         </PushButton>

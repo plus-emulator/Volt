@@ -1,6 +1,4 @@
-import type { Announcement, Announcements, Clicks, HotelMessage, Reward } from '@volt/world';
-import type { LinkControls } from './link-controls.ts';
-import type { RewardDescriber } from './load-reward-describer.ts';
+import type { Announcement, Announcements, Clicks, HotelMessage } from '@volt/world';
 import type { RewardWindows } from './reward-panel/create-reward-windows.ts';
 
 export interface ClickControls {
@@ -19,9 +17,7 @@ export interface AnnouncementControls {
   };
   readonly clicks: ClickControls;
   readonly rewardWindows: RewardWindows;
-  readonly links: LinkControls;
   readonly locateMessageImage: (message: Pick<HotelMessage, 'image' | 'topic'>) => string | undefined;
   readonly loadMessageTexts: () => Promise<ReadonlyMap<string, string>>;
-  readonly loadRewardDescriber: (rewards: readonly Reward[]) => Promise<RewardDescriber>;
   readonly loadCarriedItemTitles: () => Promise<ReadonlyMap<string, string>>;
 }

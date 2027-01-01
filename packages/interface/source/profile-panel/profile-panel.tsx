@@ -22,7 +22,7 @@ interface ProfilePanelProps {
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
-  const { announcements, friends, player, profile, safety } = props.people;
+  const { friends, links, player, profile, safety } = props.people;
   const readText = useWindowTexts();
   loadPanelArt('people', 'profile');
   const isOwnProfile = followSource(player, ({ details }) => details?.id === props.shown.accountId);
@@ -46,7 +46,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
         <ProfileNumbers
           shown={props.shown}
           onBrowseRooms={() => props.onBrowseRooms(`owner:${props.shown.name}`)}
-          onOpenRanking={() => announcements.links.follow(RANKING_LINK)}
+          onOpenRanking={() => links.follow(RANKING_LINK)}
         />
         <ProfileGroups
           groups={props.shown.groups}

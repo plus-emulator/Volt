@@ -40,11 +40,7 @@ const HotelStage = (props: HotelStageProps) => (
     </Show>
     <HotelPanels controls={props.controls} canBuild={props.canBuild} visit={props.visit} />
     <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
-      <HotelView
-        news={props.controls.hotelNews}
-        player={props.controls.player}
-        parts={props.controls.contributions.parts.hotelView}
-      />
+      <HotelView controls={props.controls} />
     </LoadedPanel>
   </>
 );

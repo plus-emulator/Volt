@@ -53,7 +53,7 @@ export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin)
         return mannequin().name;
       },
       checks,
-      onJoinClub: () => props.controls.announcements.links.follow(CLUB_CENTER_LINK),
+      onJoinClub: () => props.controls.links.follow(CLUB_CENTER_LINK),
       onWear: wear,
       onClose: props.onClose,
     },
