@@ -812,6 +812,41 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [
+    2828,
+    (reader) => ({
+      kind: 'raidProtectionDescribed',
+      roomId: reader.readInteger(),
+      isEnabled: reader.readBoolean(),
+      sensitivity: reader.readInteger(),
+      action: reader.readInteger(),
+      banSeconds: reader.readInteger(),
+      isGuardEnabled: reader.readBoolean(),
+      guardSeconds: reader.readInteger(),
+      guardSensitivity: reader.readInteger(),
+      isRaidActive: reader.readBoolean(),
+      lastRaidTime: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1665,
+    (reader) => ({
+      kind: 'raidProtectionAnswered',
+      roomId: reader.readInteger(),
+      result: reader.readInteger(),
+      isEnabled: reader.readBoolean(),
+      sensitivity: reader.readInteger(),
+      action: reader.readInteger(),
+      banSeconds: reader.readInteger(),
+      isGuardEnabled: reader.readBoolean(),
+      guardSeconds: reader.readInteger(),
+      guardSensitivity: reader.readInteger(),
+      isRaidActive: reader.readBoolean(),
+      lastRaidTime: reader.readInteger(),
+    }),
+  ],
+
+  [
     3979,
     (reader) => ({
       kind: 'rightsHoldersListed',

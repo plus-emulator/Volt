@@ -163,6 +163,32 @@ export const encodeSaveRoomSettings = (packet: {
     .writeBoolean(packet.hasSilentPets)
     .finish();
 
+export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2491).writeInteger(packet.roomId).finish();
+
+export const encodeSaveRaidProtection = (packet: {
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isConfirmed: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1629)
+    .writeInteger(packet.roomId)
+    .writeBoolean(packet.isEnabled)
+    .writeInteger(packet.sensitivity)
+    .writeInteger(packet.action)
+    .writeInteger(packet.banSeconds)
+    .writeBoolean(packet.isGuardEnabled)
+    .writeInteger(packet.guardSeconds)
+    .writeInteger(packet.guardSensitivity)
+    .writeBoolean(packet.isConfirmed)
+    .finish();
+
 export const encodeDeleteRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2134).writeInteger(packet.roomId).finish();
 
