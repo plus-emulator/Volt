@@ -2,7 +2,7 @@
 
 Accepted on 28 December 2026.
 
-The client reads one format, `.volt`. `pnpm convert:assets <folder>` writes a `.volt` file beside every `.hab` and `.nitro` file in a folder and skips files that are up to date. No visible pixel changes; a fully transparent pixel loses its hidden colour.
+The client reads one format, `.volt`. `pnpm convert:assets <folder>` writes a `.volt` file beside every `.hab` and `.nitro` file in a folder and skips files that are up to date. `converter-revision.txt` in the folder names the converter that wrote them. Whoever changes what the converter writes raises `CONVERTER_REVISION` in `convert-assets.ts`, and the next run of each hotel converts every bundle again. No visible pixel changes; a fully transparent pixel loses its hidden colour.
 
 ## Layout
 

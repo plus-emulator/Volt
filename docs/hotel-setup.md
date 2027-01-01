@@ -33,9 +33,9 @@ pnpm pack:hotel \
   --official <folder with the official bundles>
 ```
 
-Leave out `--habbicons` or `--official` if you do not have them. The first run takes a few minutes for 17,700 bundles. Later runs take seconds, because they skip bundles that did not change. Run the command again after you add furniture or change the texts. Volt's own files stay as they are.
+Leave out `--habbicons` or `--official` if you do not have them. The first run takes a few minutes for 17,700 bundles. Later runs take seconds, because they skip bundles that did not change. When an update brings a new converter, the next run converts every bundle again. Run the command again after you add furniture or change the texts. Volt's own files stay as they are.
 
-- `assets` holds the `.hab` or `.nitro` bundles in `figure`, `furniture`, `effect` and `pet`. Each gets a `.volt` file beside it. The client loads only those, so a server that does not run Volt does not need the sources. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole.
+- `assets` holds the `.hab` or `.nitro` bundles in `figure`, `furniture`, `effect` and `pet`. Each gets a `.volt` file beside it, so a `.hab` and a `.nitro` file in one folder may not share a name. The client loads only those, so a server that does not run Volt does not need the sources. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole.
 - `gamedata` holds `FurnitureData.json`, `FigureData.json`, `FigureMap.json`, `HabboAvatarActions.json`, `EffectMap.json`, `ProductData.json` and `ExternalTexts.json`.
 - Include the Wired menu texts in `ExternalTexts.json`. The packer writes `wired-texts.txt` separately so only players who open Wired need to download it.
 - `configuration` holds Volt's `pets.json` and `ui-config.json`.
