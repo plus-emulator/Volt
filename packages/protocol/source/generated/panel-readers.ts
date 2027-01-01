@@ -94,6 +94,10 @@ import type {
   SentReportEntry,
   SanctionStep,
   OwnSanctionEntry,
+  NestParent,
+  BabyChance,
+  PopularFigure,
+  ClassifiedPlayer,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -658,6 +662,30 @@ const readOwnSanctionEntry = (reader: PacketReader): OwnSanctionEntry => ({
   isOnProbation: reader.readBoolean(),
   probationHours: reader.readInteger(),
   nextStep: readSanctionStep(reader),
+});
+
+const readNestParent = (reader: PacketReader): NestParent => ({
+  petId: reader.readInteger(),
+  name: reader.readString(),
+  level: reader.readInteger(),
+  figure: reader.readString(),
+  ownerName: reader.readString(),
+});
+
+const readBabyChance = (reader: PacketReader): BabyChance => ({
+  percentage: reader.readInteger(),
+  paletteNumbers: reader.readList((entry) => entry.readInteger()),
+});
+
+const readPopularFigure = (reader: PacketReader): PopularFigure => ({
+  gender: reader.readString(),
+  figure: reader.readString(),
+});
+
+const readClassifiedPlayer = (reader: PacketReader): ClassifiedPlayer => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  className: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2285,4 +2313,60 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [3133, (reader) => ({ kind: 'matchOffersListed', offers: reader.readList(readMatchOffer) })],
+
+  [
+    1939,
+    (reader) => ({
+      kind: 'marketOffersTakenBack',
+      offerIds: reader.readList((entry) => entry.readInteger()),
+      isTakenBack: reader.readBoolean(),
+    }),
+  ],
+
+  [425, (reader) => ({ kind: 'teleportersPaired', outcome: reader.readShort() })],
+
+  [
+    3109,
+    (reader) => ({ kind: 'scratchRefused', requiredDays: reader.readInteger(), accountDays: reader.readInteger() }),
+  ],
+
+  [3792, (reader) => ({ kind: 'popularFiguresListed', figures: reader.readList(readPopularFigure) })],
+
+  [
+    3961,
+    (reader) => ({
+      kind: 'badgeDescribed',
+      badgeId: reader.readInteger(),
+      code: reader.readString(),
+      ownerCount: reader.readInteger(),
+      rarity: reader.readInteger(),
+    }),
+  ],
+
+  [
+    614,
+    (reader) => ({ kind: 'badgeRequestAnswered', requestCode: reader.readString(), isFulfilled: reader.readBoolean() }),
+  ],
+
+  [1287, (reader) => ({ kind: 'poleNoteWanted', furnitureId: reader.readInteger(), location: reader.readString() })],
+
+  [
+    1306,
+    (reader) => ({
+      kind: 'nestQuestionAsked',
+      nestId: reader.readInteger(),
+      firstParent: readNestParent(reader),
+      secondParent: readNestParent(reader),
+      chances: reader.readList(readBabyChance),
+      babyTypeId: reader.readInteger(),
+    }),
+  ],
+
+  [935, (reader) => ({ kind: 'nestAnswered', nestId: reader.readInteger(), outcome: reader.readInteger() })],
+
+  [798, (reader) => ({ kind: 'babyBorn', petId: reader.readInteger(), rarity: reader.readInteger() })],
+
+  [3372, (reader) => ({ kind: 'roomCategoryWanted', reservedNumber: reader.readInteger() })],
+
+  [1898, (reader) => ({ kind: 'playersClassified', players: reader.readList(readClassifiedPlayer) })],
 ]);

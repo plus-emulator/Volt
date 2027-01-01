@@ -879,6 +879,26 @@
       "isOnProbation": "boolean",
       "probationHours": "integer",
       "nextStep": "SanctionStep"
+    },
+    "NestParent": {
+      "petId": "integer",
+      "name": "string",
+      "level": "integer",
+      "figure": "string",
+      "ownerName": "string"
+    },
+    "BabyChance": {
+      "percentage": "integer",
+      "paletteNumbers": "integer[]"
+    },
+    "PopularFigure": {
+      "gender": "string",
+      "figure": "string"
+    },
+    "ClassifiedPlayer": {
+      "accountId": "integer",
+      "name": "string",
+      "className": "string"
     }
   },
   "incoming": {
@@ -1494,7 +1514,11 @@
         "scratchesLeft": "integer",
         "hasFriendStream": "boolean",
         "lastOnlineAt": "string",
-        "canChangeName": "boolean"
+        "canChangeName": "boolean",
+        "isLocked": "boolean",
+        "reservedNote": "string",
+        "respectRefillsLeft": "integer",
+        "dailyRespects": "integer"
       }
     },
     "roomDescribed": {
@@ -4301,6 +4325,91 @@
       "fields": {
         "offers": "MatchOffer[]"
       }
+    },
+    "marketOffersTakenBack": {
+      "header": 1939,
+      "fields": {
+        "offerIds": "integer[]",
+        "isTakenBack": "boolean"
+      }
+    },
+    "teleportersPaired": {
+      "header": 425,
+      "fields": {
+        "outcome": "short"
+      }
+    },
+    "scratchRefused": {
+      "header": 3109,
+      "fields": {
+        "requiredDays": "integer",
+        "accountDays": "integer"
+      }
+    },
+    "popularFiguresListed": {
+      "header": 3792,
+      "fields": {
+        "figures": "PopularFigure[]"
+      }
+    },
+    "badgeDescribed": {
+      "header": 3961,
+      "fields": {
+        "badgeId": "integer",
+        "code": "string",
+        "ownerCount": "integer",
+        "rarity": "integer"
+      }
+    },
+    "badgeRequestAnswered": {
+      "header": 614,
+      "fields": {
+        "requestCode": "string",
+        "isFulfilled": "boolean"
+      }
+    },
+    "poleNoteWanted": {
+      "header": 1287,
+      "fields": {
+        "furnitureId": "integer",
+        "location": "string"
+      }
+    },
+    "nestQuestionAsked": {
+      "header": 1306,
+      "fields": {
+        "nestId": "integer",
+        "firstParent": "NestParent",
+        "secondParent": "NestParent",
+        "chances": "BabyChance[]",
+        "babyTypeId": "integer"
+      }
+    },
+    "nestAnswered": {
+      "header": 935,
+      "fields": {
+        "nestId": "integer",
+        "outcome": "integer"
+      }
+    },
+    "babyBorn": {
+      "header": 798,
+      "fields": {
+        "petId": "integer",
+        "rarity": "integer"
+      }
+    },
+    "roomCategoryWanted": {
+      "header": 3372,
+      "fields": {
+        "reservedNumber": "integer"
+      }
+    },
+    "playersClassified": {
+      "header": 1898,
+      "fields": {
+        "players": "ClassifiedPlayer[]"
+      }
     }
   },
   "panelPackets": [
@@ -4835,7 +4944,37 @@
     "linkListed",
     "linkAnswered",
     "linkConnectionsListed",
-    "linkNetworkRemoved"
+    "linkNetworkRemoved",
+    "marketOffersTakenBack",
+    "teleportersPaired",
+    "scratchRefused",
+    "popularFiguresListed",
+    "badgeDescribed",
+    "badgeRequestAnswered",
+    "poleNoteWanted",
+    "nestQuestionAsked",
+    "nestAnswered",
+    "babyBorn",
+    "roomCategoryWanted",
+    "playersClassified",
+    "takeBackMarketOffers",
+    "pairTeleporters",
+    "refillRespects",
+    "requestPopularFigures",
+    "requestBadgeDescription",
+    "requestBadge",
+    "checkBadgeRequest",
+    "hangPoleNote",
+    "openMysteryTrophy",
+    "harvestPlant",
+    "compostPlant",
+    "confirmNest",
+    "cancelNest",
+    "acceptGroupRequests",
+    "unblockGroupMember",
+    "chooseRoomCategory",
+    "classifyRoomPlayers",
+    "classifyFriends"
   ],
   "outgoing": {
     "clientHello": {
@@ -5767,7 +5906,8 @@
       "header": 2780,
       "fields": {
         "groupId": "integer",
-        "accountId": "integer"
+        "accountId": "integer",
+        "isBlocking": "boolean"
       }
     },
     "requestGroups": {
@@ -7599,6 +7739,121 @@
       "header": 1020,
       "fields": {
         "offerId": "integer"
+      }
+    },
+    "takeBackMarketOffers": {
+      "header": 291,
+      "fields": {}
+    },
+    "pairTeleporters": {
+      "header": 2291,
+      "fields": {
+        "furnitureId": "integer",
+        "partnerId": "integer"
+      }
+    },
+    "refillRespects": {
+      "header": 668,
+      "fields": {}
+    },
+    "requestPopularFigures": {
+      "header": 1011,
+      "fields": {
+        "count": "byte"
+      }
+    },
+    "requestBadgeDescription": {
+      "header": 1043,
+      "fields": {
+        "code": "string"
+      }
+    },
+    "requestBadge": {
+      "header": 105,
+      "fields": {
+        "requestCode": "string"
+      }
+    },
+    "checkBadgeRequest": {
+      "header": 1784,
+      "fields": {
+        "requestCode": "string"
+      }
+    },
+    "hangPoleNote": {
+      "header": 1745,
+      "fields": {
+        "furnitureId": "integer",
+        "location": "string",
+        "color": "string",
+        "text": "string"
+      }
+    },
+    "openMysteryTrophy": {
+      "header": 1293,
+      "fields": {
+        "furnitureId": "integer",
+        "text": "string"
+      }
+    },
+    "harvestPlant": {
+      "header": 180,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "compostPlant": {
+      "header": 2244,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "confirmNest": {
+      "header": 839,
+      "fields": {
+        "nestId": "integer",
+        "name": "string",
+        "petId": "integer",
+        "partnerId": "integer"
+      }
+    },
+    "cancelNest": {
+      "header": 609,
+      "fields": {
+        "nestId": "integer"
+      }
+    },
+    "acceptGroupRequests": {
+      "header": 3768,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "unblockGroupMember": {
+      "header": 3433,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "chooseRoomCategory": {
+      "header": 470,
+      "fields": {
+        "roomId": "integer",
+        "categoryId": "integer",
+        "tradeMode": "integer"
+      }
+    },
+    "classifyRoomPlayers": {
+      "header": 611,
+      "fields": {
+        "className": "string"
+      }
+    },
+    "classifyFriends": {
+      "header": 1114,
+      "fields": {
+        "className": "string"
       }
     }
   }

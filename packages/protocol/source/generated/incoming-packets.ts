@@ -1037,6 +1037,30 @@ export interface OwnSanctionEntry {
   readonly nextStep: SanctionStep;
 }
 
+export interface NestParent {
+  readonly petId: number;
+  readonly name: string;
+  readonly level: number;
+  readonly figure: string;
+  readonly ownerName: string;
+}
+
+export interface BabyChance {
+  readonly percentage: number;
+  readonly paletteNumbers: readonly number[];
+}
+
+export interface PopularFigure {
+  readonly gender: string;
+  readonly figure: string;
+}
+
+export interface ClassifiedPlayer {
+  readonly accountId: number;
+  readonly name: string;
+  readonly className: string;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1575,6 +1599,10 @@ export interface PlayerDescribedPacket {
   readonly hasFriendStream: boolean;
   readonly lastOnlineAt: string;
   readonly canChangeName: boolean;
+  readonly isLocked: boolean;
+  readonly reservedNote: string;
+  readonly respectRefillsLeft: number;
+  readonly dailyRespects: number;
 }
 
 export interface RoomDescribedPacket {
@@ -4049,6 +4077,79 @@ export interface MatchOffersListedPacket {
   readonly offers: readonly MatchOffer[];
 }
 
+export interface MarketOffersTakenBackPacket {
+  readonly kind: 'marketOffersTakenBack';
+  readonly offerIds: readonly number[];
+  readonly isTakenBack: boolean;
+}
+
+export interface TeleportersPairedPacket {
+  readonly kind: 'teleportersPaired';
+  readonly outcome: number;
+}
+
+export interface ScratchRefusedPacket {
+  readonly kind: 'scratchRefused';
+  readonly requiredDays: number;
+  readonly accountDays: number;
+}
+
+export interface PopularFiguresListedPacket {
+  readonly kind: 'popularFiguresListed';
+  readonly figures: readonly PopularFigure[];
+}
+
+export interface BadgeDescribedPacket {
+  readonly kind: 'badgeDescribed';
+  readonly badgeId: number;
+  readonly code: string;
+  readonly ownerCount: number;
+  readonly rarity: number;
+}
+
+export interface BadgeRequestAnsweredPacket {
+  readonly kind: 'badgeRequestAnswered';
+  readonly requestCode: string;
+  readonly isFulfilled: boolean;
+}
+
+export interface PoleNoteWantedPacket {
+  readonly kind: 'poleNoteWanted';
+  readonly furnitureId: number;
+  readonly location: string;
+}
+
+export interface NestQuestionAskedPacket {
+  readonly kind: 'nestQuestionAsked';
+  readonly nestId: number;
+  readonly firstParent: NestParent;
+  readonly secondParent: NestParent;
+  readonly chances: readonly BabyChance[];
+  readonly babyTypeId: number;
+}
+
+export interface NestAnsweredPacket {
+  readonly kind: 'nestAnswered';
+  readonly nestId: number;
+  readonly outcome: number;
+}
+
+export interface BabyBornPacket {
+  readonly kind: 'babyBorn';
+  readonly petId: number;
+  readonly rarity: number;
+}
+
+export interface RoomCategoryWantedPacket {
+  readonly kind: 'roomCategoryWanted';
+  readonly reservedNumber: number;
+}
+
+export interface PlayersClassifiedPacket {
+  readonly kind: 'playersClassified';
+  readonly players: readonly ClassifiedPlayer[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -4475,7 +4576,19 @@ export type IncomingPacket =
   | WeeklyFriendScoresListedPacket
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
-  | MatchOffersListedPacket;
+  | MatchOffersListedPacket
+  | MarketOffersTakenBackPacket
+  | TeleportersPairedPacket
+  | ScratchRefusedPacket
+  | PopularFiguresListedPacket
+  | BadgeDescribedPacket
+  | BadgeRequestAnsweredPacket
+  | PoleNoteWantedPacket
+  | NestQuestionAskedPacket
+  | NestAnsweredPacket
+  | BabyBornPacket
+  | RoomCategoryWantedPacket
+  | PlayersClassifiedPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -4701,4 +4814,16 @@ export type PanelPacket =
   | LinkListedPacket
   | LinkAnsweredPacket
   | LinkConnectionsListedPacket
-  | LinkNetworkRemovedPacket;
+  | LinkNetworkRemovedPacket
+  | MarketOffersTakenBackPacket
+  | TeleportersPairedPacket
+  | ScratchRefusedPacket
+  | PopularFiguresListedPacket
+  | BadgeDescribedPacket
+  | BadgeRequestAnsweredPacket
+  | PoleNoteWantedPacket
+  | NestQuestionAskedPacket
+  | NestAnsweredPacket
+  | BabyBornPacket
+  | RoomCategoryWantedPacket
+  | PlayersClassifiedPacket;
