@@ -28,6 +28,7 @@ import { describeCurrency } from './describe-currency.ts';
 import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';
+import { createPluginPicking } from './plugin-picking.ts';
 import type { PluginRun } from './plugin-run.ts';
 import { createPluginSounds } from './plugin-sounds.ts';
 import { createPluginStorage } from './plugin-storage.ts';
@@ -107,13 +108,6 @@ const createPluginChatField = (run: PluginRun, chatField: ChatField): PluginApi[
 const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSources): PluginLinks => ({
   open: followLink,
   handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
-});
-
-const createPluginPicking = (run: PluginRun, picking: RoomPicking): PluginApi['picking'] => ({
-  highlight: (holders, look) => run.keep(picking.highlight(holders, look)),
-  pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
-  pickTile: (onPick) => run.keep(picking.pickTile(run.protect(onPick))),
-  pickArea: (onPick, gesture) => run.keep(picking.pickArea(run.protect(onPick), gesture)),
 });
 
 const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => {

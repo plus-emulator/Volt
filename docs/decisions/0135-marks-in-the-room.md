@@ -8,6 +8,8 @@ The open Wired box turns pale blue and a little transparent. Picked furniture ke
 
 These pictures are made once and remembered. They load with the other Wired looks, so a room in which nobody opens such a window does not pay for them. The sprite shader knew three highlight colours before. It no longer does.
 
+Plugins get the same looks. `picking.highlight` took furniture and one of the colours `green`, `blue` and `purple`. It now takes holders, which are furniture or avatars, and the name of a look. Another name or an unknown kind of holder throws an error that the client reports for the plugin, because an unnoticed wrong name would show no mark.
+
 A chosen area recolours the floor itself: brighter for a Wired selector, darker for the area hider. Furniture is drawn at a fifth of its strength while the window is open, and only avatars can be clicked. A drag with Shift starts an area without the button, as in the official client.
 
 The player, typing signs and carried items are one picture in our client. A mark therefore also changes a typing sign, which the official client leaves alone.

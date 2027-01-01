@@ -1,7 +1,17 @@
 import type { FurnitureReference, HolderReference, Tile, TileArea } from '@volt/world';
 
-export type HighlightLook =
-  'picked' | 'firstPicks' | 'secondPicks' | 'opened' | 'marked' | 'chosen' | 'pointed' | 'pointedPlayer';
+export const HIGHLIGHT_LOOKS = [
+  'picked',
+  'firstPicks',
+  'secondPicks',
+  'opened',
+  'marked',
+  'chosen',
+  'pointed',
+  'pointedPlayer',
+] as const;
+
+export type HighlightLook = (typeof HIGHLIGHT_LOOKS)[number];
 
 export type AreaGesture = 'drag' | 'shiftDrag';
 
