@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { CHANGE_NAME_LINK } from '../change-name-link.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
@@ -8,8 +9,6 @@ import styles from './profile-identity.module.css';
 interface OwnProfileLinksProps {
   readonly people: Pick<PeopleControls, 'announcements' | 'player' | 'profile'>;
 }
-
-const CHANGE_NAME_LINK = 'avatareditor/namechange';
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
   const { announcements, player, profile } = props.people;

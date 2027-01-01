@@ -1,4 +1,4 @@
-import { createMemo, Loading } from 'solid-js';
+import { Loading } from 'solid-js';
 import { GROUP_WINDOW_RULES, GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GroupForm } from '../group-form/group-form.tsx';
 import styles from '../group-form/group-window.module.css';
@@ -17,7 +17,6 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
   loadPanelArt('groups', 'alert');
   const { locateImage } = props.controls;
   const readText = useWindowTexts();
-  const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const { change, changeStep, draft, stepIndex } = createFoundingDraft(props);
   const page = () => findStep(stepIndex());
   return (
@@ -35,17 +34,19 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
             draft={draft()}
             page={page()}
             controls={props.controls}
-            identityExtra={
+            identityExtra={() => (
               <GroupRoomField
                 rooms={props.options.rooms}
                 chosenId={draft().roomId}
                 onChoose={(roomId) => change({ roomId })}
                 onCreateRoom={() => props.links.follow('navigator/create')}
               />
-            }
+            )}
             onChange={change}
           >
-            <FoundingSummary badgeKit={badgeKit()} draft={draft()} player={props.player} links={props.links} />
+            {(badgeKit) => (
+              <FoundingSummary badgeKit={badgeKit()} draft={draft()} player={props.player} links={props.links} />
+            )}
           </GroupForm>
         </Loading>
         <FoundingCommands draft={draft()} stepIndex={stepIndex()} onChangeStep={changeStep} {...props} />

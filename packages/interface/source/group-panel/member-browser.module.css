@@ -225,13 +225,6 @@
     inline-size: 2.0625rem;
     block-size: 2.125rem;
     overflow: hidden;
-
-    & > canvas {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: none;
-      object-position: round(to-zero, 50%, 1px) round(to-zero, 50%, 1px);
-    }
   }
 
   .name {

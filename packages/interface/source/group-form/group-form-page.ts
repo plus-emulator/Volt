@@ -1,1 +1,3 @@
-export type GroupFormPage = 'identity' | 'badge' | 'colors' | 'final';
+export const GROUP_FORM_PAGES = ['identity', 'badge', 'colors', 'final'] as const;
+
+export type GroupFormPage = (typeof GROUP_FORM_PAGES)[number];

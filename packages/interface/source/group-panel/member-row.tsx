@@ -2,6 +2,7 @@ import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import faceStyles from '../player-face/cropped-face.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { canDismissMember } from './find-member-task.ts';
 import type { OpenGroupProps } from './group-panel-props.ts';
@@ -29,7 +30,7 @@ export const MemberRow = (props: MemberRowProps) => {
         aria-label={`Profile of ${props.member.name}`}
         onClick={() => props.onOpenProfile(props.member.accountId)}
       >
-        <span class={styles['face']}>
+        <span class={[styles['face'], faceStyles['cropped']]}>
           <Show when={props.member.figure}>{(figure) => <PlayerFace figure={figure()} />}</Show>
         </span>
         <b class={styles['name']}>{props.member.name}</b>

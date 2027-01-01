@@ -1,5 +1,6 @@
 import type { NewGroup } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { GROUP_FORM_PAGES } from '../group-form/group-form-page.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -7,7 +8,6 @@ import { createFoundingPurchase } from './create-founding-purchase.ts';
 import type { FoundingPanelProps } from './founding-panel-props.ts';
 import styles from './founding-commands.module.css';
 import { FoundingPurchase } from './founding-purchase.tsx';
-import { FOUNDING_PAGES } from './founding-steps.ts';
 import { IdentityProblemCard } from './identity-problem-card.tsx';
 import { findIdentityProblem, type IdentityProblem } from './identity-problem.ts';
 
@@ -22,7 +22,7 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
   const [problem, setProblem] = createSignal<IdentityProblem | undefined>();
   const purchase = createFoundingPurchase(props.controls.groups);
   let warnedRoomId = 0;
-  const isLastStep = () => props.stepIndex === FOUNDING_PAGES.length - 1;
+  const isLastStep = () => props.stepIndex === GROUP_FORM_PAGES.length - 1;
   const goOn = (): void => {
     const found =
       props.stepIndex === 0 ? findIdentityProblem(props.draft, props.options.rooms, warnedRoomId) : undefined;

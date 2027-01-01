@@ -1,4 +1,4 @@
-import type { GroupDraft } from '@volt/world';
+import type { BadgeKit, GroupDraft } from '@volt/world';
 import { createMemo, type Element as SolidElement, Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -14,8 +14,8 @@ interface GroupFormProps {
   readonly page: GroupFormPage;
   readonly controls: GroupControls;
   readonly saved?: GroupDraft;
-  readonly identityExtra: SolidElement;
-  readonly children: SolidElement;
+  readonly identityExtra: (badgeKit: () => BadgeKit) => SolidElement;
+  readonly children: (badgeKit: () => BadgeKit) => SolidElement;
   readonly onChange: (change: Partial<GroupDraft>) => void;
 }
 
@@ -24,10 +24,10 @@ export const GroupForm = (props: GroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   return (
     <div class={styles['step']} data-step={props.page}>
-      <Switch fallback={props.children}>
+      <Switch fallback={props.children(badgeKit)}>
         <Match when={props.page === 'identity'}>
           <GroupIdentityFields draft={props.draft} onChange={props.onChange} />
-          {props.identityExtra}
+          {props.identityExtra(badgeKit)}
         </Match>
         <Match when={props.page === 'badge'}>
           <BadgeEditor

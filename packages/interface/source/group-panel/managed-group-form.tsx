@@ -2,7 +2,7 @@ import type { GroupManagement } from '@volt/world';
 import { createMemo } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
-import type { GroupFormPage } from '../group-form/group-form-page.ts';
+import { GROUP_FORM_PAGES, type GroupFormPage } from '../group-form/group-form-page.ts';
 import { GroupForm } from '../group-form/group-form.tsx';
 import { DraftBadgeBox } from '../group-form/group-look-boxes.tsx';
 import { EDITING_STEPS } from '../group-form/group-steps.ts';
@@ -24,13 +24,10 @@ interface ManagedGroupFormProps {
   readonly onChange: (part: Partial<GroupManagement>) => void;
 }
 
-const TABS: readonly GroupFormPage[] = ['identity', 'badge', 'colors', 'final'];
-
 export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
   const readText = useWindowTexts();
-  const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   const tabs = createMemo(() =>
-    TABS.map((value) => ({ value, title: readText(`group.edit.tab.${EDITING_STEPS[value]}`) })),
+    GROUP_FORM_PAGES.map((value) => ({ value, title: readText(`group.edit.tab.${EDITING_STEPS[value]}`) })),
   );
   return (
     <>
@@ -44,7 +41,7 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
         saved={props.saved}
         page={props.page}
         controls={props.controls}
-        identityExtra={
+        identityExtra={(badgeKit) => (
           <>
             <span class={identityStyles['badgeBox']}>
               <DraftBadgeBox badgeKit={badgeKit()} draft={props.draft} />
@@ -57,10 +54,10 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
               </LinkButton>
             </span>
           </>
-        }
+        )}
         onChange={props.onChange}
       >
-        <GroupRules rules={props.draft} locateImage={props.controls.locateImage} onChange={props.onChange} />
+        {() => <GroupRules rules={props.draft} locateImage={props.controls.locateImage} onChange={props.onChange} />}
       </GroupForm>
     </>
   );
