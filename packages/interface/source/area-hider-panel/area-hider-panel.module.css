@@ -13,11 +13,13 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     box-sizing: border-box;
-    min-block-size: 15.625rem;
-    padding: 0.5rem 0.3125rem 0.25rem 0.4375rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-field);
+    min-block-size: 15.5625rem;
+    margin: 0 0.0625rem 0.0625rem 0;
+    padding: 0.5rem 0.25rem 0.1875rem 0.4375rem;
+    border: 0.0625rem solid #999;
+    border-radius: 0.125rem;
     background: var(--color-field-hovered);
+    box-shadow: 0.0625rem 0.0625rem var(--color-field-hovered);
     font-size: var(--font-size-small);
 
     & h3,
