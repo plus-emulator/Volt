@@ -9,6 +9,7 @@ import {
   type RoomRefusal,
   StackingMap,
 } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import { limitName } from './limit-name.ts';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
@@ -32,7 +33,6 @@ const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = {
   2: 'petsLimited',
   4: 'petBlocked',
 };
-const MILLISECONDS_PER_SECOND = 1000;
 const DECORATED_PARTS = ['floor', 'wallpaper', 'landscape'] as const;
 const THINNEST = -2;
 const THICKEST = 1;
@@ -132,8 +132,7 @@ export const applyRoomPacket = createApplier<Room>({
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },
   roomMuted: (room, { isMuted }) => room.applyPolicies({ isMuted }),
-  chatPaused: (room, { seconds }) =>
-    room.applyPolicies({ chatResumesAt: performance.now() + seconds * MILLISECONDS_PER_SECOND }),
+  chatPaused: (room, { seconds }, now) => room.applyPolicies({ chatResumesAt: addSeconds(now, seconds) }),
   roomFlagsChanged: (room, { isChooserBlocked }) => room.applyPolicies({ isChooserBlocked }),
   roomEntryTile: (room, entryTile) => room.markEntryTile(entryTile),
   floorPlan: (room, { heightmap, hiddenAreas, isZoomedIn, wallHeight }) => {

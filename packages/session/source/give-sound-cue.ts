@@ -1,5 +1,6 @@
 import type { Conversations, Player, Purse, Room, SoundCues } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
+import { DUCKETS } from './points-types.ts';
 
 export interface SoundCuesWorld {
   readonly conversations: Conversations;
@@ -9,7 +10,6 @@ export interface SoundCuesWorld {
   readonly soundCues: SoundCues;
 }
 
-const DUCKETS = 0;
 const NORMAL_SPEED = 1;
 
 const giveHotelSound = ({ soundCues }: SoundCuesWorld, name: string): void =>

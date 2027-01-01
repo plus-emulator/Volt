@@ -2,6 +2,7 @@ import type { CatalogueProduct } from '@volt/protocol';
 import type { Announcements, ArrivalNews, Conversations, HotelMessage, Player, Reward, Room } from '@volt/world';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
+import { DIAMONDS } from './points-types.ts';
 
 export interface AnnouncementsWorld {
   readonly announcements: Announcements;
@@ -11,7 +12,6 @@ export interface AnnouncementsWorld {
 }
 
 const FADING_DISPLAY = 'BUBBLE';
-const DIAMONDS_TYPE = 5;
 const RECYCLED = 1;
 
 const OFFICIAL_REWARD_RESULTS: ReadonlyMap<number, number> = new Map([
@@ -82,7 +82,7 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   achievementReached: ({ announcements }, { badgeCode, category }) =>
     announcements.add({ kind: 'achieved', badgeCode, category }),
   pointsChanged: ({ announcements }, { change, pointsType }) => {
-    if (change <= 0 || pointsType !== DIAMONDS_TYPE) return;
+    if (change <= 0 || pointsType !== DIAMONDS) return;
     announceArrival(announcements, { kind: 'diamonds', amount: change });
   },
   clubGiftTaken: ({ announcements }, { products: [product] }) => {

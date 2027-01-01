@@ -1,10 +1,10 @@
 import type { FadedHolder, HighlightedHolder } from '@volt/protocol';
-import type { Disguises, Easing, FadeOrder, HighlightOrder, HighlightStyle, HolderReference } from '@volt/world';
+import type { Disguises, FadeOrder, HighlightOrder, HighlightStyle, HolderReference } from '@volt/world';
+import { EASINGS } from './easings.ts';
 import { createApplier, type PacketByKind } from './packet-appliers.ts';
 
 type HolderKind = Extract<HolderReference['kind'], 'floor' | 'avatar'>;
 
-const EASINGS: readonly Easing[] = ['instant', 'even', 'slowStart', 'slowEnd', 'slowEnds'];
 const STYLES: readonly HighlightStyle[] = ['outline', 'softGlow', 'darken', 'tint', 'brighten', 'neon'];
 
 const listHolders = (kind: HolderKind, ids: readonly number[]): readonly HolderReference[] =>

@@ -1,5 +1,6 @@
 import type { CinematicOrder } from '@volt/protocol';
-import type { Cinematic, DarknessOrder, Easing, HolderReference, ScreenEffectName } from '@volt/world';
+import type { Cinematic, DarknessOrder, HolderReference, ScreenEffectName } from '@volt/world';
+import { EASINGS } from './easings.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 
 type OrderApplier = (cinematic: Cinematic, numbers: readonly number[], options: OrderOptions) => void;
@@ -14,7 +15,6 @@ const HOLDER_KINDS: ReadonlyMap<number, HolderReference['kind']> = new Map([
   [20, 'wall'],
   [100, 'avatar'],
 ]);
-const EASINGS: readonly Easing[] = ['instant', 'even', 'slowStart', 'slowEnd', 'slowEnds'];
 const EFFECTS: ReadonlyMap<number, ScreenEffectName> = new Map([
   [0, 'damage'],
   [1, 'poison'],

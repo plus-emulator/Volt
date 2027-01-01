@@ -1,7 +1,6 @@
 import { type Camera, findPrintId, type PhotoReply, readPhotoDetails } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-
-const DUCKETS = 0;
+import { DUCKETS } from './points-types.ts';
 
 const readPhotoReply = (details: string): PhotoReply => {
   const { readText } = readPhotoDetails(details);
