@@ -45,6 +45,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | frame           | The edge, title bar and close button of a panel    | skin, chrome       |
 | window rules    | The official size, limits and drag area of a panel | layout, geometry   |
 | panel art       | The pictures a panel loads when it is first shown  | assets, sprites    |
+| skin            | The official art that `skin.css` gives every panel | theme, look        |
 | soft face       | The Volter font for light text, with soft edges    | light font         |
 | snapshot        | A read-only copy of room state for the interface   | state, model       |
 | command         | A request from the interface to the session        | action, message    |
