@@ -11,6 +11,7 @@ export { DOORBELL_ART } from './doorbell.ts';
 export { DRAGON_ADOPTION_ART } from './dragon-adoption.ts';
 export { EFFECTS_ART } from './effects.ts';
 export { FIRST_VISIT_ART } from './first-visit.ts';
+export { LOBBY_OFFER_ART } from './lobby-offer.ts';
 export { FLAT_BUTTONS_ART } from './flat-buttons.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
