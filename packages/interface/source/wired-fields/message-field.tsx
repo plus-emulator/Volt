@@ -17,6 +17,7 @@ interface MessageLimits {
   readonly part?: number;
   readonly isUsed?: (form: WiredForm) => boolean;
   readonly hint?: FieldText;
+  readonly clean?: (words: string) => string;
   readonly readLook?: (form: WiredForm) => PreviewLook;
 }
 
@@ -45,6 +46,7 @@ export const describeBotSpeech =
   });
 
 export const messageField = ({
+  clean,
   height,
   hint,
   isUsed = () => true,
@@ -52,7 +54,7 @@ export const messageField = ({
   part = 0,
   readLook = () => NOTICE_LOOK,
 }: MessageLimits): WiredField => {
-  const Field = longTextBox('wiredfurni.params.message', { longest, part, height, hint });
+  const Field = longTextBox('wiredfurni.params.message', { longest, part, height, hint, clean });
   return (props) => {
     const [isOpen, setIsOpen] = createSignal(false);
     createEffect(
@@ -78,6 +80,7 @@ export const messageField = ({
           <MessageEditor
             words={props.form.readPart(part)}
             longest={longest}
+            clean={clean}
             look={readLook(props.form)}
             placeholders={props.form.box.suggestions.placeholders}
             preferences={props.form.controls.preferences}

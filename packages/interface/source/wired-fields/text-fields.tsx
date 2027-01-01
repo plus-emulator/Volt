@@ -19,13 +19,17 @@ interface TextLimits {
   readonly placeholder?: FieldText;
   readonly height?: number;
   readonly mark?: string;
+  readonly clean?: ((written: string) => string) | undefined;
 }
 
 const LINE = /\r?\n/g;
 const SPACES = / /g;
 
 export const textBox =
-  (title: FieldText, { hint, longest, part = 0, partCount, placeholder }: TextLimits): WiredField =>
+  (
+    title: FieldText,
+    { clean = (written) => written, hint, longest, part = 0, partCount, placeholder }: TextLimits,
+  ): WiredField =>
   (props) => (
     <LimitedField length={props.form.readPart(part).length} longest={longest}>
       <input
@@ -37,7 +41,11 @@ export const textBox =
         autocomplete="off"
         maxlength={longest}
         value={props.form.readPart(part)}
-        onInput={(event) => props.form.writePart(part, event.currentTarget.value, partCount)}
+        onInput={({ currentTarget: field }) => {
+          const cleaned = clean(field.value);
+          if (cleaned !== field.value) field.value = cleaned;
+          props.form.writePart(part, cleaned, partCount);
+        }}
       />
     </LimitedField>
   );
@@ -73,7 +81,7 @@ export const optionalText =
   };
 
 export const longTextBox =
-  (title: FieldText, { hint, longest, part = 0, height = 60 }: TextLimits): WiredField =>
+  (title: FieldText, { clean, hint, longest, part = 0, height = 60 }: TextLimits): WiredField =>
   (props) => (
     <div class={styles['long']} style={{ '--height': height }}>
       <LimitedField length={props.form.readPart(part).length} longest={longest}>
@@ -81,6 +89,7 @@ export const longTextBox =
           label={props.form.text(title)}
           hint={hint === undefined ? '' : readPlainText(props.form.text(hint))}
           longestText={longest}
+          clean={clean}
           text={props.form.readPart(part)}
           onInput={(written) => props.form.writePart(part, written)}
         />

@@ -19,6 +19,7 @@ interface MessageEditorProps {
   readonly placeholders: readonly string[];
   readonly preferences: Preferences;
   readonly wiredStyle: WiredStyle;
+  readonly clean: ((words: string) => string) | undefined;
   readonly onChange: (words: string) => void;
   readonly onClose: () => void;
 }
@@ -62,6 +63,7 @@ export const MessageEditor = (props: MessageEditorProps) => {
             label={text('wiredfurni.params.message_editor.title')}
             text={props.words}
             longestText={props.longest}
+            clean={props.clean}
             onInput={props.onChange}
           />
           <MessagePreview look={props.look} words={props.words} preferences={props.preferences} />

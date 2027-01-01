@@ -15,7 +15,6 @@ import type { WiredControls } from '../wired-controls.ts';
 import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
 import type { WiredStyle } from '../wired-styles.ts';
 import type { WiredTextReader } from '../wired-texts.tsx';
-import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import { type HolderRow, locateSource, type SourceKind, type SourceRow } from './source-rows.ts';
 
 export type WiredField = (props: { readonly form: WiredForm }) => SolidElement;
@@ -37,7 +36,7 @@ const WORD_RANGE = 2 ** WORD_BITS;
 const replaceAt = <Value>(values: readonly Value[], position: number, value: Value): readonly Value[] =>
   values.map((previous, place) => (place === position ? value : previous));
 
-type FaultReader = () => WiredTextKey | undefined;
+type FaultReader = () => FieldText | undefined;
 
 export class WiredForm {
   readonly box: WiredBox;
@@ -150,7 +149,7 @@ export class WiredForm {
     };
   }
 
-  findFault(): WiredTextKey | undefined {
+  findFault(): FieldText | undefined {
     return [...this.#faults].map((read) => read()).find((fault) => fault !== undefined);
   }
 

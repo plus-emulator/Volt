@@ -2,7 +2,7 @@ import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { conditionRows } from '../wired-fields/condition-rows.tsx';
 import { ownWords } from '../wired-fields/field-text.ts';
 import { check, checks, select } from '../wired-fields/plain-fields.tsx';
-import { when } from '../wired-fields/section.tsx';
+import { refusedWhen, when } from '../wired-fields/section.tsx';
 import { text } from '../wired-fields/text-fields.tsx';
 import { amount, variableOf } from '../wired-fields/variable-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
@@ -46,6 +46,12 @@ const PET_KINDS = [
   { value: 1, title: 'wiredfurni.context_menu.restrictions.pet.mine' },
   { value: 2, title: 'wiredfurni.context_menu.restrictions.pet.others' },
 ] as const;
+
+const ID = /^\w{1,32}$/;
+
+const writeId = (written: string): string => written.replaceAll(' ', '_').toLowerCase();
+
+const hasFaultyId = (id: string): boolean => id !== '' && !ID.test(id);
 
 const isRuleOn =
   (at: number) =>
@@ -108,7 +114,12 @@ export const CONTEXT_MENU_ITEM = describeWith(
     holder: { holderAt: 0, holders: TARGET_HOLDERS },
     width: 1.2,
   },
-  text('wiredfurni.context_menu.id', { longest: LONGEST_NAME }),
+  text('wiredfurni.context_menu.id', { longest: LONGEST_NAME, clean: writeId }),
+  refusedWhen((form) => hasFaultyId(form.readPart(0)), 'wiredfurni.error.context_menu.invalid_id'),
+  refusedWhen(
+    (form) => form.readPart(0) !== '' && form.readPart(1).trim() === '',
+    'wiredfurni.error.context_menu.invalid_text',
+  ),
   text('wiredfurni.context_menu.text', {
     longest: LONGEST_BUTTON_TEXT,
     part: 1,

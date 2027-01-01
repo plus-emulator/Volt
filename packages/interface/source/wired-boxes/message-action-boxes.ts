@@ -15,8 +15,9 @@ import {
   titled,
 } from '../wired-fields/plain-fields.tsx';
 import { rows, rowText } from '../wired-fields/row-fields.tsx';
-import { enabledWhen, type Fold, section, when } from '../wired-fields/section.tsx';
+import { enabledWhen, type Fold, refusedWhen, section, when } from '../wired-fields/section.tsx';
 import { describeNotice, messageBox } from '../wired-fields/message-field.tsx';
+import { removeEmoji } from '../wired-fields/remove-emoji.ts';
 import { text } from '../wired-fields/text-fields.tsx';
 import { amountInput, variableSelect } from '../wired-fields/variable-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
@@ -67,6 +68,9 @@ const windowBox = (group: FieldText, option: FieldText, fold?: Fold) =>
 const links = furnitureRow(0, 'wiredfurni.params.link.endpoints');
 
 const MOST_ROWS = 12;
+const MOST_MESSAGE_BYTES = 1000;
+
+const countBytes = (words: string): number => new TextEncoder().encode(words).length;
 
 const sentValue = (row: number): AmountRow => {
   const optionAt = 1 + row * NUMBERS_PER_ROW;
@@ -97,7 +101,7 @@ const isOwnMessage = (form: WiredForm): boolean => form.readNumber(0) === 1;
 export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
   7: describe(
     usage('wiredfurni.params.show_message.usage_info', 'folded'),
-    messageBox({ longest: LONGEST_MESSAGE, height: 40, readLook: describeNotice }),
+    messageBox({ longest: LONGEST_MESSAGE, height: 40, readLook: describeNotice, clean: removeEmoji }),
     section(
       'wiredfurni.params.show_message.visibility_selection.title',
       [
@@ -119,7 +123,7 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
       'folded',
     ),
   ),
-  19: describe(text('wiredfurni.params.message', { longest: 200 })),
+  19: describe(text('wiredfurni.params.message', { longest: 100 })),
   20: describe(
     text('wiredfurni.params.message', { longest: 100 }),
     slider('wiredfurni.params.length.minutes', 0, { least: 0, most: 10, name: 'minutes' }),
@@ -132,6 +136,10 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
       { value: 0, title: 'wiredfurni.params.link.from_trigger' },
       { value: 1, title: 'wiredfurni.params.link.custom_message' },
     ]),
+    refusedWhen(
+      (form) => countBytes(form.settings().text) > MOST_MESSAGE_BYTES,
+      'wiredfurni.params.link.message_too_large',
+    ),
     enabledWhen(isOwnMessage, [messageBox({ longest: 1000, height: 60, isUsed: isOwnMessage })]),
   ),
   64: describeWith(

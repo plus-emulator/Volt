@@ -3,6 +3,7 @@ import { section } from '../wired-fields/section.tsx';
 import { carriedItem } from '../wired-fields/carried-item-field.tsx';
 import { figureField } from '../wired-fields/figure-field.tsx';
 import { describeBotSpeech, messageField } from '../wired-fields/message-field.tsx';
+import { removeEmoji } from '../wired-fields/remove-emoji.ts';
 import { optionalText, text, textBox } from '../wired-fields/text-fields.tsx';
 import { playerRow } from '../wired-panel/source-rows.ts';
 import { BUBBLE_WIDTHS, CARRIED_ITEMS, LONGEST_NAME } from './shared-choices.ts';
@@ -26,6 +27,7 @@ const speech = (secondVolume: 'shout' | 'whisper') =>
         longest: LONGEST_MESSAGE,
         part: 1,
         height: 40,
+        clean: removeEmoji,
         hint: 'wiredfurni.tooltip.bot.chatmessage',
         readLook: describeBotSpeech(secondVolume),
       }),

@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show, untrack } from 'solid-js';
+import { createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { NumberInput } from '../number-field/number-input.tsx';
 import textStyles from '../text-field/text-field.module.css';
@@ -128,6 +128,13 @@ const createRewardList = (form: WiredForm) => {
 export const rewardRows: WiredField = (props) => {
   const list = createRewardList(untrack(() => props.form));
   const hasChances = () => props.form.readNumber(UNIQUE_AT) === 0;
+  const problem = () => findRewardProblem(list.rows(), hasChances());
+  onCleanup(
+    props.form.watchFault(() => {
+      const words = problem();
+      return words === undefined ? undefined : ownWords(words);
+    }),
+  );
   return (
     <Section
       title="Rewards"
@@ -152,9 +159,7 @@ export const rewardRows: WiredField = (props) => {
           )}
         </For>
       </div>
-      <Show when={findRewardProblem(list.rows(), hasChances())}>
-        {(problem) => <output class={styles['problem']}>{problem()}</output>}
-      </Show>
+      <Show when={problem()}>{(words) => <output class={styles['problem']}>{words()}</output>}</Show>
     </Section>
   );
 };
