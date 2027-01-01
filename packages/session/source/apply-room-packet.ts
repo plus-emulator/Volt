@@ -13,7 +13,7 @@ import { limitName } from './limit-name.ts';
 import { PLACEMENT_TOPIC } from './notice-topics.ts';
 import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
-import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
+import { readAvatarStatus } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
 import { readSpeech } from './read-speech.ts';
 import { boundRoomTags } from './room-tags.ts';
@@ -162,16 +162,12 @@ export const applyRoomPacket = createApplier<Room>({
   },
   avatarStatusesChanged: (room, { statuses }, now) => {
     for (const status of statuses) {
-      room.changeAvatar(status.roomIndex, readAvatarStatus(status, room.avatars.get(status.roomIndex), now));
-      const gesture = readPetGesture(status);
-      if (gesture !== undefined) room.perform({ kind: 'gesture', roomIndex: status.roomIndex, gesture });
-      const signNumber = readSignNumber(status);
+      const { roomIndex } = status;
+      const { gesture, placement, signNumber } = readAvatarStatus(status, room.avatars.get(roomIndex), now);
+      room.changeAvatar(roomIndex, placement);
+      if (gesture !== undefined) room.perform({ kind: 'gesture', roomIndex, gesture });
       if (signNumber !== undefined) {
-        room.perform({
-          kind: 'expression',
-          roomIndex: status.roomIndex,
-          expression: { name: 'sign', signNumber },
-        });
+        room.perform({ kind: 'expression', roomIndex, expression: { name: 'sign', signNumber } });
       }
     }
   },

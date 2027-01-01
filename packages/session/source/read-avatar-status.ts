@@ -3,6 +3,12 @@ import { type AvatarPlacement, type Movement, type Position, type Posture, STEP_
 
 const POSTURELESS_ACTIONS = new Set(['flatctrl', 'gst', 'sign', 'trd', 'wf']);
 
+interface AvatarReading {
+  readonly placement: AvatarPlacement;
+  readonly gesture: string | undefined;
+  readonly signNumber: number | undefined;
+}
+
 const parseActions = (status: string): ReadonlyMap<string, string> =>
   new Map(
     status
@@ -30,13 +36,6 @@ const STANDS_UP_ON_COMMAND = '1';
 const choosePetPosture = (actions: ReadonlyMap<string, string>): string =>
   [...actions.keys()].findLast((name) => !POSTURELESS_ACTIONS.has(name)) ?? 'std';
 
-export const readPetGesture = ({ status }: AvatarStatus): string | undefined => parseActions(status).get('gst');
-
-export const readSignNumber = ({ status }: AvatarStatus): number | undefined => {
-  const signNumber = parseActions(status).get('sign');
-  return signNumber === undefined ? undefined : Number(signNumber);
-};
-
 const readMovement = ({ x, y, z }: AvatarStatus, destination: string | undefined, now: number): Movement => ({
   position: destination === undefined ? { x, y, z } : parsePosition(destination),
   step:
@@ -48,21 +47,22 @@ const continueStep = (previous: Movement | undefined, movement: Movement): Movem
   return isArriving && !movement.step ? { ...movement, step: previous.step } : movement;
 };
 
-export const readAvatarStatus = (
-  avatar: AvatarStatus,
-  previous: Movement | undefined,
-  now: number,
-): AvatarPlacement => {
+export const readAvatarStatus = (avatar: AvatarStatus, previous: Movement | undefined, now: number): AvatarReading => {
   const actions = parseActions(avatar.status);
+  const signNumber = actions.get('sign');
   return {
-    ...continueStep(previous, readMovement(avatar, actions.get('mv'), now)),
-    posture: choosePosture(actions),
-    petPosture: choosePetPosture(actions),
-    postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
-    canStandUp: actions.get('sit')?.split(' ')[1] === STANDS_UP_ON_COMMAND,
-    headRotation: avatar.headRotation,
-    bodyRotation: avatar.bodyRotation,
-    rightsLevel: Number(actions.get('flatctrl') ?? 0),
-    isRoomGroupMember: avatar.roomGroupRole > 0,
+    placement: {
+      ...continueStep(previous, readMovement(avatar, actions.get('mv'), now)),
+      posture: choosePosture(actions),
+      petPosture: choosePetPosture(actions),
+      postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
+      canStandUp: actions.get('sit')?.split(' ')[1] === STANDS_UP_ON_COMMAND,
+      headRotation: avatar.headRotation,
+      bodyRotation: avatar.bodyRotation,
+      rightsLevel: Number(actions.get('flatctrl') ?? 0),
+      isRoomGroupMember: avatar.roomGroupRole > 0,
+    },
+    gesture: actions.get('gst'),
+    signNumber: signNumber === undefined ? undefined : Number(signNumber),
   };
 };
