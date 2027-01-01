@@ -1,9 +1,9 @@
 import { type CatalogueOffer, type CataloguePage, canPlaceOffers, findSingleProduct, type Room } from '@volt/world';
 import type { CatalogueControls, WarehouseControls } from '../catalogue-controls.ts';
-import { followSource } from '../follow-source.ts';
 import type { GroupChoice } from './choose-group.ts';
 import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
-import { findPurchaseObstacle } from './find-purchase-obstacle.ts';
+import { followClubNeed } from './follow-club-need.ts';
+import { isSoldOut } from './limited-supply.tsx';
 import { hasRequestField } from './request-field.tsx';
 
 interface PullSources {
@@ -27,9 +27,9 @@ export const createOfferPuller = (
   props: PullSources,
   paint: (offer: CatalogueOffer) => CatalogueOffer,
 ): ((offer: CatalogueOffer) => void) => {
-  const isClubMember = followSource(props.controls.club.club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);
+  const needsClub = followClubNeed(props.controls.club.club);
   const canPull = (offer: CatalogueOffer): boolean =>
-    findSingleProduct(offer) !== undefined && !findPurchaseObstacle(offer, isClubMember());
+    findSingleProduct(offer) !== undefined && !isSoldOut(offer) && !needsClub(offer);
   return (offer) => {
     const { placement, warehouse } = props.controls;
     if (warehouse) pullFromWarehouse(warehouse, paint(offer));

@@ -75,7 +75,7 @@ export const OfferCell = (props: OfferCellProps) => (
     </Show>
     <Show when={props.offer.clubLevel > 0}>
       <span class={styles['club']}>
-        <ArtIcon name="club" title="Club" />
+        <ArtIcon name={props.offer.clubLevel === 1 ? 'offer-club' : 'offer-vip'} title="Club" />
       </span>
     </Show>
     <OfferContent {...props} />

@@ -1,8 +1,11 @@
 @layer components {
   .club {
     position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
+    inset: 0.25rem auto auto 1.4375rem;
+    z-index: 1;
+    display: grid;
+    justify-items: end;
+    inline-size: 1.1875rem;
   }
 
   .limited {

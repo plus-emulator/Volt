@@ -28,8 +28,6 @@ export const SHOP_TEXT_KEYS = [
   'catalog.alert.voucherredeem.ok.title',
   'catalog.bundlewidget.price',
   'catalog.bundlewidget.quantity',
-  'catalog.buy.widget.get.vip.button',
-  'catalog.buy.widget.get.vip.to.unlock.this.product',
   'catalog.gift_wrapping.cancel',
   'catalog.gift_wrapping.give_gift',
   'catalog.gift_wrapping.pick_box',

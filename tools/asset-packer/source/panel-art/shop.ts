@@ -13,6 +13,8 @@ export const SHOP_ART: PanelArt = {
   ],
   icons: [
     { name: 'offer-seal', sheet: 'catalogue_ufo_pricebg' },
+    { name: 'offer-club', sheet: 'habbo_icons_png', region: [96, 0, 16, 10] },
+    { name: 'offer-vip', sheet: 'habbo_icons_png', region: [113, 0, 19, 10] },
     { name: 'preview-pose', sheet: 'avatar_editor_tabs_ae_tabs_generic', region: [10, 0, 22, 22] },
     { name: 'badge-stage', sheet: 'catalogue_badge_background' },
     { name: 'badge-added', bundle: CATALOGUE_BUNDLE, sheet: 'catalog_icon_badge_included' },

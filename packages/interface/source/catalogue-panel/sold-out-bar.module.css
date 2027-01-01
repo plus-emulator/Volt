@@ -1,12 +1,20 @@
 @layer components {
   .bar {
     display: grid;
-    place-items: center end;
+    place-items: center;
     box-sizing: border-box;
     inline-size: 22.5rem;
     max-inline-size: 100%;
     block-size: 1.875rem;
-    padding-inline-end: 1.1875rem;
+    padding: 0.125rem 1.1875rem 0 12.75rem;
     background: var(--icon-limited-sold-out, var(--color-bubble)) no-repeat;
+
+    & > strong {
+      --color-sold-out: #101027;
+
+      color: var(--color-sold-out);
+      opacity: 0.7;
+      text-shadow: 0 0.0625rem #fff;
+    }
   }
 }

@@ -1,9 +1,11 @@
 import { type CatalogueOffer, type CataloguePage, isBundle, priceOffer } from '@volt/world';
 import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
+import { followClubNeed } from './follow-club-need.ts';
 import { followOfferPlacement } from './follow-offer-placement.ts';
 import { createPurchase } from './create-purchase.ts';
 import { PurchaseFooter } from './purchase-footer.tsx';
@@ -42,6 +44,14 @@ const followSummary = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>, quan
   });
 };
 
+const followMembership = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>) => {
+  const needsClub = followClubNeed(props.controls.club.club);
+  return (start: () => void): void => {
+    if (needsClub(props.offer)) props.controls.links.follow(CLUB_CENTER_LINK);
+    else start();
+  };
+};
+
 export const PurchaseBar = (props: PurchaseBarProps) => {
   const readText = useWindowTexts();
   const purchase = createPurchase(props.controls, () => ({
@@ -53,6 +63,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
   const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);
   const isChoosing = () => purchase.stage() === 'choosing';
+  const startAsMember = followMembership(props);
 
   return (
     <>
@@ -71,14 +82,16 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         canStart={canStart()}
         isStretched
         locateImage={props.controls.locateImage}
-        onStart={() => purchase.start(quantity())}
+        onStart={() => startAsMember(() => purchase.start(quantity()))}
         onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
       >
         <Show when={props.page.layout !== FORUM_LAYOUT}>
           <PushButton
             isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
             onPress={() =>
-              props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() })
+              startAsMember(() =>
+                props.controls.catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() }),
+              )
             }
           >
             {readText('catalog.purchase_confirmation.gift')}
