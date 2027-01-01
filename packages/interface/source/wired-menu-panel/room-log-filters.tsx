@@ -29,7 +29,7 @@ export const RoomLogFilters = (props: RoomLogFiltersProps) => {
   ];
   return (
     <div class={styles['filters']}>
-      <span class={styles['filter']} style={{ '--label-width': '2.8125rem' }}>
+      <span class={styles['filter']} data-name="words">
         <b>{text('wiredmenu.logs_overview.filter')}</b>
         <TextField
           type="text"
@@ -40,7 +40,7 @@ export const RoomLogFilters = (props: RoomLogFiltersProps) => {
           onEnter={() => props.onChange({ query: query() })}
         />
       </span>
-      <span class={styles['filter']} style={{ '--label-width': '4.625rem' }}>
+      <span class={styles['filter']} data-name="origin">
         <b>{text('wiredmenu.logs_overview.log_source')}</b>
         <WiredSelect
           title={text('wiredmenu.logs_overview.log_source')}
@@ -49,7 +49,7 @@ export const RoomLogFilters = (props: RoomLogFiltersProps) => {
           onChange={(origin) => props.onChange({ origin, query: query() })}
         />
       </span>
-      <span class={styles['filter']} style={{ '--label-width': '3.875rem' }}>
+      <span class={styles['filter']} data-name="level">
         <b>{text('wiredmenu.logs_overview.log_level')}</b>
         <WiredSelect
           title={text('wiredmenu.logs_overview.log_level')}

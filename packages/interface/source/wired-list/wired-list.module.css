@@ -103,6 +103,28 @@
     & select {
       inline-size: var(--select-width, 5.625rem);
     }
+
+    &[data-name="holder-type"] {
+      --label-width: 4.25rem;
+      --select-width: 8.1875rem;
+    }
+
+    &[data-name="order"] {
+      --label-width: 3.3125rem;
+      --select-width: 8.4375rem;
+    }
+
+    &[data-name="words"] {
+      --label-width: 2.8125rem;
+    }
+
+    &[data-name="origin"] {
+      --label-width: 4.625rem;
+    }
+
+    &[data-name="level"] {
+      --label-width: 3.875rem;
+    }
   }
 
   .name {

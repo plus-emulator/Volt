@@ -29,7 +29,7 @@ export const HoldingsFilters = (props: HoldingsFiltersProps) => {
         <b>{text('wiredmenu.variable_management.variable_name')}</b>
         {props.variableName}
       </span>
-      <span class={styles['filter']} style={{ '--label-width': '4.25rem', '--select-width': '8.1875rem' }}>
+      <span class={styles['filter']} data-name="holder-type">
         <b>{text('wiredmenu.variable_management.usertype')}</b>
         <WiredSelect
           title={text('wiredmenu.variable_management.usertype')}
@@ -38,7 +38,7 @@ export const HoldingsFilters = (props: HoldingsFiltersProps) => {
           onChange={(holderType) => props.onChange({ holderType })}
         />
       </span>
-      <span class={styles['filter']} style={{ '--label-width': '3.3125rem', '--select-width': '8.4375rem' }}>
+      <span class={styles['filter']} data-name="order">
         <b>{text('wiredmenu.variable_management.sort_by')}</b>
         <WiredSelect
           title={text('wiredmenu.variable_management.sort_by')}

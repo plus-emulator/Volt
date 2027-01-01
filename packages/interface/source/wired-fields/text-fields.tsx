@@ -102,7 +102,7 @@ export const longText = (title: FieldText, limits: TextLimits): WiredField =>
 export const names = (title: FieldText, longest: number): WiredField =>
   section(title, [
     (props) => (
-      <div class={styles['long']} style={{ '--height': 140 }}>
+      <div class={[styles['long'], styles['names']]}>
         <LongTextField
           label={props.form.text(title)}
           longestText={longest}

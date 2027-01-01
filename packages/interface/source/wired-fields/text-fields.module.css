@@ -9,6 +9,10 @@
     line-height: 0.875rem;
   }
 
+  .names {
+    --height: 140;
+  }
+
   .limited {
     position: relative;
     display: grid;
