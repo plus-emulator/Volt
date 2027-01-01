@@ -21,8 +21,14 @@
     text-align: start;
     white-space: nowrap;
 
-    &:hover {
-      border-color: var(--color-well-edge);
+    &:disabled {
+      color: #666;
+    }
+
+    &:hover:enabled {
+      border-color: #c0c0c0;
+      border-image: var(--art-staff-tool-hovered);
+      background-color: #e2e2e2;
     }
 
     @media (pointer: coarse) {
