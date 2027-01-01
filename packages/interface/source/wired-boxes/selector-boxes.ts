@@ -18,25 +18,26 @@ import { describe, describeWith, type WiredDescriptions } from './wired-descript
 const SHIFT = { least: -64, most: 64, width: 28 };
 const LONGEST_NAMES = 1000;
 
-const neighbourhood = describeWith(
-  {
-    sources: [
-      {
-        title: 'wiredfurni.params.sources.merged.title.neighborhood',
-        holderAt: 0,
-        furniture: 0,
-        player: 0,
-        holders: TARGET_HOLDERS,
-      },
-    ],
-    hasOpenSources: true,
-    hasPicksInSources: true,
-  },
-  section('wiredfurni.params.neighborhood_selection', [
-    nearbyTiles({ at: 3, referenceAt: [1, 2] }),
-    rowAtEnd(namedNumber(1, ownWords('x:'), SHIFT), namedNumber(2, ownWords('y:'), SHIFT)),
-  ]),
-);
+const neighbourhood = () =>
+  describeWith(
+    {
+      sources: [
+        {
+          title: 'wiredfurni.params.sources.merged.title.neighborhood',
+          holderAt: 0,
+          furniture: 0,
+          player: 0,
+          holders: TARGET_HOLDERS,
+        },
+      ],
+      hasOpenSources: true,
+      hasPicksInSources: true,
+    },
+    section('wiredfurni.params.neighborhood_selection', [
+      nearbyTiles({ at: 3, referenceAt: [1, 2] }),
+      rowAtEnd(namedNumber(1, ownWords('x:'), SHIFT), namedNumber(2, ownWords('y:'), SHIFT)),
+    ]),
+  );
 
 const matching = (holder: number) =>
   describeWith({ sources: [MATCHED_VALUE], hasPicksInSources: true }, variable({ slot: 0, holder }), ...matchedValue);
@@ -54,13 +55,13 @@ export const SELECTOR_BOXES: WiredDescriptions = {
     ),
   ),
   5: describe(),
-  6: neighbourhood,
+  6: neighbourhood(),
   7: describe(area),
   8: describe(),
   9: describe(...avatarAction),
   10: describe(),
   11: describe(names('wiredfurni.params.enter_names', LONGEST_NAMES)),
-  12: neighbourhood,
+  12: neighbourhood(),
   13: describe(area),
   14: describe(carriedItem('wiredfurni.tooltip.handitem', CARRIED_ITEMS)),
   15: describe(groupChoice),
