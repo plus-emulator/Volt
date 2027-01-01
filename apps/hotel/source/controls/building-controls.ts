@@ -65,6 +65,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
         .some(({ id }) => sources.scene.findFurnitureArt({ id, kind: 'floor' })?.name === STICKY_POLE_CLASS),
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     ...createFurnitureTaking(),
+    openPairing: ({ id }) => sources.furniturePanel.open({ kind: 'live', topic: 'teleporterPair', furnitureId: id }),
     treatPet: ({ id }) => sources.furniturePanel.open({ kind: 'live', topic: 'treatment', furnitureId: id }),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),

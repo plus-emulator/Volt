@@ -13,6 +13,7 @@ export interface FurnitureSettings {
   readonly changeGateFigure: (furnitureId: number, figure: SavedFigure) => void;
   readonly changeBackdrop: (furnitureId: number, tone: BackdropTone) => void;
   readonly changeAreaHider: (furnitureId: number, hider: AreaHider) => void;
+  readonly pairTeleporters: (furnitureId: number, partnerId: number) => void;
   readonly recolor: (recoloring: {
     readonly furnitureId: number;
     readonly scope: RecolorScope;

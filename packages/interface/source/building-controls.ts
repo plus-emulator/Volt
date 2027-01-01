@@ -113,6 +113,7 @@ export interface BuildingControls {
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
   readonly furnitureTaker: Accessor<FurnitureTaker | undefined>;
   readonly giveFurnitureTo: (taker: FurnitureTaker) => () => void;
+  readonly openPairing: (furniture: FurnitureReference) => void;
   readonly treatPet: (furniture: OwnedFurniture) => void;
   readonly carryFromRoom: (furniture: FurnitureReference) => void;
   readonly turn: (furniture: FurnitureReference) => void;

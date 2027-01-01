@@ -6,12 +6,13 @@ import { PushButton } from '../push-button/push-button.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LabelStyleButton } from './label-style-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { PairButton } from '../teleporter-panel/pair-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface FurnitureCommandsProps {
   readonly furniture: SelectedFurniture;
   readonly permissions: FurniturePermissions;
-  readonly controls: Pick<HotelControls, 'building' | 'contributions' | 'wired' | 'wiredRoom'>;
+  readonly controls: Pick<HotelControls, 'building' | 'contributions' | 'player' | 'wired' | 'wiredRoom'>;
   readonly onSaveBillboard: (() => void) | undefined;
 }
 
@@ -43,6 +44,7 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
           {readText(building.isRecolorable(props.furniture) ? 'infostand.button.recolor' : 'infostand.button.use')}
         </PushButton>
       </Show>
+      <PairButton furniture={props.furniture} controls={props.controls} />
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
       <LabelStyleButton furniture={props.furniture} controls={props.controls} />
     </FlatButtons>

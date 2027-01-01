@@ -39,6 +39,7 @@ export type LiveTopic =
   | 'seed'
   | 'skullEngraving'
   | 'stackHeight'
+  | 'teleporterPair'
   | 'treatment'
   | 'walkHeight'
   | 'wantedEngraving';

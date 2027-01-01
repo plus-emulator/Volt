@@ -17,6 +17,7 @@ import { applyLinksPacket } from './apply-links-packet.ts';
 import { applyMarketplacePacket } from './apply-marketplace-packet.ts';
 import { applyOwnSafetyPacket } from './apply-own-safety-packet.ts';
 import { applyOwnershipPacket } from './apply-ownership-packet.ts';
+import { applyPairingPacket } from './apply-pairing-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
 import { applyRecyclerPacket } from './apply-recycler-packet.ts';
@@ -65,5 +66,6 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyProgressPanelPacket(world, packet.kind, packet);
   applyBullyReportPacket(world.reports, packet.kind, packet);
   applyOwnSafetyPacket(world, packet.kind, packet);
+  applyPairingPacket(world.announcements, packet.kind, packet);
   applyScratchRefusalPacket(world, packet.kind, packet);
 };

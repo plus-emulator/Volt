@@ -20,6 +20,7 @@ export type Alert = Extract<
       | 'reportSent'
       | 'scratchRefused'
       | 'serverFailed'
+      | 'teleportersPaired'
       | 'tradeCancelled'
       | 'wiredReward';
   }
@@ -45,6 +46,7 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'reportSent',
   'scratchRefused',
   'serverFailed',
+  'teleportersPaired',
   'tradeCancelled',
   'wiredReward',
 ]);

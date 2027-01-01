@@ -80,6 +80,8 @@ export const FURNITURE_TEXT_KEYS = [
   'mysterybox.context.owner.use',
   'mysterybox.context.title',
   'petpackage.header.title',
+  'teleport.relink',
+  'teleport.relink.help',
   'useproduct.widget.bind_clothing',
   'useproduct.widget.info.bind_clothing',
   'useproduct.widget.monsterplant.plant.description',

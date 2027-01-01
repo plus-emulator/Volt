@@ -75,6 +75,7 @@ export type Announcement =
     }
   | { readonly kind: 'discRefused' }
   | { readonly kind: 'forumClosed'; readonly refusal: ForumRefusal }
+  | { readonly kind: 'teleportersPaired'; readonly isPaired: boolean }
   | { readonly kind: 'tradeCancelled' }
   | { readonly kind: 'tradeCompleted' }
   | { readonly kind: 'questExpired' }

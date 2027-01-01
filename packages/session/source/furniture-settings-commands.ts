@@ -8,6 +8,7 @@ import {
   encodeDressMannequin,
   encodeNameMannequin,
   encodeNudgeStackHeight,
+  encodePairTeleporters,
   encodeRecolorFurniture,
 } from '@volt/protocol/panel-packets.ts';
 import {
@@ -99,6 +100,10 @@ export class FurnitureSettingsCommands {
 
   readonly changeAreaHider = (furnitureId: number, { area, hasWallFurniture, isInvisible }: AreaHider): void => {
     this.#send(encodeChangeHiddenArea({ furnitureId, ...area, isInvisible, hasWallFurniture }));
+  };
+
+  readonly pairTeleporters = (furnitureId: number, partnerId: number): void => {
+    this.#send(encodePairTeleporters({ furnitureId, partnerId }));
   };
 
   readonly recolor = ({ color, furnitureId, scope }: Recoloring): void => {

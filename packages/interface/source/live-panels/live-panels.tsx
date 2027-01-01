@@ -15,6 +15,7 @@ import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';
 import { SeedPanel } from '../seed-panel/seed-panel.tsx';
 import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
+import { TeleporterPanel } from '../teleporter-panel/teleporter-panel.tsx';
 import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
 import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -33,6 +34,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof Hot
   recyclerBox: RecyclerBoxPanel,
   seed: SeedPanel,
   stackHeight: StackHeightPanel,
+  teleporterPair: TeleporterPanel,
   treatment: TreatmentPanel,
   walkHeight: WalkHeightPanel,
   engraving: createEngravingPanel('love'),
