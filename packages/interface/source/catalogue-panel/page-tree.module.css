@@ -16,23 +16,22 @@
     inline-size: 100%;
     min-block-size: 1.3125rem;
     padding: 0 0.125rem 0 0;
-    color: var(--color-placeholder);
+    color: var(--color-top-page);
     font-weight: bold;
     line-height: 1.2;
     text-align: start;
     white-space: nowrap;
 
-    &:hover {
-      background: var(--color-field-hovered);
-    }
-
+    &:hover,
     &[aria-current="page"] {
       background: linear-gradient(
         var(--color-chosen-edge) 0.125rem,
-        var(--color-chosen) 0 calc(100% - 0.125rem),
-        var(--color-chosen-edge) 0
+        var(--color-chosen) 0 calc(100% - 0.1875rem),
+        var(--color-chosen-edge) 0 calc(100% - 0.0625rem),
+        var(--color-row-shade) 0
       );
-      color: var(--color-text-on-backdrop);
+      color: #fff;
+      text-shadow: 0 -0.0625rem var(--color-page-etching);
     }
 
     &[aria-expanded]::after {
@@ -60,6 +59,7 @@
 
   .title {
     min-inline-size: 0;
+    padding-inline-end: 0.125rem;
     overflow: clip visible;
     text-overflow: ellipsis;
   }
@@ -71,8 +71,11 @@
     object-fit: contain;
   }
 
-  .nodes .nodes .node:not([aria-current]) {
-    color: var(--color-child-page);
+  .nodes .nodes .node {
     font-style: italic;
+
+    &:not(:hover, [aria-current]) {
+      color: var(--color-child-page);
+    }
   }
 }

@@ -1,8 +1,11 @@
 @layer components {
   .catalogue {
     --color-chosen-edge: #82d1ed;
+    --color-top-page: #666;
     --color-child-page: #52819a;
+    --color-page-etching: #b4b4ae;
     --color-fold-arrow: #999;
+    --color-row-shade: #b4b4ae;
     --color-notes-panel: #8899a2;
     --color-price-credits: #e4c57d;
     --color-price-duckets: #abc6d7;
@@ -19,6 +22,8 @@
     &[data-warehouse] {
       --color-chosen: #ff8d00;
       --color-chosen-edge: #ffb53c;
+      --color-child-page: #b77734;
+      --color-page-etching: #cf7200;
     }
   }
 

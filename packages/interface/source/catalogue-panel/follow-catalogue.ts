@@ -1,34 +1,22 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { type Accessor, createSignal, onCleanup, onSettled } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { type CataloguePath, findPath, listVisibleChildren, reachPage } from './catalogue-path.ts';
+import { type CataloguePath, findPath, listVisibleChildren } from './catalogue-path.ts';
+import { createPagePath, type PagePath } from './create-page-path.ts';
 
 const OFFER_LINK = /^offerId\/(\d+)$/;
 
-interface CatalogueVisit {
+interface CatalogueVisit extends PagePath {
   readonly tabs: Accessor<readonly CatalogueNode[]>;
   readonly page: Accessor<CataloguePage | undefined>;
-  readonly path: Accessor<CataloguePath>;
-  readonly follow: (path: CataloguePath, chosenOfferId?: number) => void;
-  readonly collapse: (path: CataloguePath) => void;
   readonly open: (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number) => void;
 }
 
 export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: CatalogueControls): CatalogueVisit => {
   const [tabs, setTabs] = createSignal<readonly CatalogueNode[]>([]);
   const [page, setPage] = createSignal(catalogue.page);
-  const [path, setPath] = createSignal<CataloguePath>([]);
-  let hasOpenedPage = false;
-
-  const follow = (wantedPath: CataloguePath, chosenOfferId?: number): void => {
-    const newPath = reachPage(wantedPath);
-    const pageId = newPath.at(-1)?.pageId ?? 0;
-    setPath(newPath);
-    const isShown = hasOpenedPage && pageId === page()?.id && chosenOfferId === undefined;
-    if (pageId <= 0 || isShown) return;
-    hasOpenedPage = true;
-    openPage(pageId, chosenOfferId);
-  };
+  const pagePath = createPagePath(page, openPage);
+  const { follow } = pagePath;
   const open = (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number): void => {
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
     if (wantedPath) follow(wantedPath, chosenOfferId);
@@ -62,5 +50,5 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
     else requestCatalogue();
   });
 
-  return { tabs, page, path, follow, collapse: setPath, open };
+  return { ...pagePath, tabs, page, open };
 };

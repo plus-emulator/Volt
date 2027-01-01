@@ -11,18 +11,21 @@ interface PageTreeProps {
   readonly shownNodes?: ReadonlySet<CatalogueNode> | undefined;
   readonly locateImage: (path: string) => string;
   readonly onOpen: (node: CatalogueNode) => void;
-  readonly onCollapse: (path: CataloguePath) => void;
+  readonly isFolded: boolean;
+  readonly onFold: (path: CataloguePath) => void;
 }
 
 export const PageTree = (props: PageTreeProps) => {
   const listShown = (nodes: readonly CatalogueNode[]): readonly CatalogueNode[] =>
     props.shownNodes ? listShownNodes(nodes, props.shownNodes) : listVisibleChildren(nodes);
-  const isExpanded = (node: CatalogueNode): boolean =>
-    props.shownNodes ? listShown(node.children).length > 0 : props.path[props.depth] === node;
   const isLast = (node: CatalogueNode): boolean => props.path.at(-1) === node;
+  const isExpanded = (node: CatalogueNode): boolean =>
+    props.shownNodes
+      ? listShown(node.children).length > 0
+      : props.path[props.depth] === node && !(isLast(node) && props.isFolded);
   const press = (node: CatalogueNode): void => {
     if (!props.shownNodes && isExpanded(node) && node.children.length > 0) {
-      props.onCollapse(props.path.slice(0, props.depth));
+      props.onFold(props.path.slice(0, props.depth + 1));
     } else {
       props.onOpen(node);
     }

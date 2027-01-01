@@ -19,7 +19,8 @@ interface PageBrowserProps {
   readonly search: CatalogueSearch;
   readonly controls: CatalogueControls;
   readonly onOpen: (node: CatalogueNode, chosenOfferId?: number) => void;
-  readonly onCollapse: (path: CataloguePath) => void;
+  readonly isFolded: boolean;
+  readonly onFold: (path: CataloguePath) => void;
 }
 
 export const PageBrowser = (props: PageBrowserProps) => {
@@ -58,7 +59,8 @@ export const PageBrowser = (props: PageBrowserProps) => {
                 shownNodes={isSearching() ? props.search.result().shownNodes : undefined}
                 locateImage={props.controls.locateImage}
                 onOpen={props.onOpen}
-                onCollapse={props.onCollapse}
+                isFolded={props.isFolded}
+                onFold={props.onFold}
               />
             </Loading>
           </div>
