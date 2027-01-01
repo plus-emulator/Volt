@@ -56,9 +56,9 @@ export const createRoomBrowsing = (room: Room, openNavigator: () => void): RoomB
   let widerSearch = EVERY_ROOM;
   room.subscribe(() => {
     const { phase, roomId } = room.visit;
-    const wantedId = phase === 'entering' ? roomId : 0;
-    if (wantedId > 0 && wantedId !== enteredId) stopAtDoor(undefined);
-    enteredId = wantedId;
+    const isOnTheWay = phase === 'entering' || phase === 'waitingAtDoor';
+    if (isOnTheWay && (roomId !== enteredId || roomId === lockedRoom()?.id)) stopAtDoor(undefined);
+    enteredId = isOnTheWay ? roomId : 0;
   });
   return {
     search,

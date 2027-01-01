@@ -20,7 +20,12 @@ No packet says which room event the player wants to extend. The button on the ev
 
 ## The interface knows at which locked room the player stopped
 
-A press on a room with a bell or a password opens a window before anything goes to the hotel. So the hotel does not know about it, and neither does `world`. `createRoomBrowsing` in `navigator-controls.ts` holds that room next to the search. It forgets the room when the client starts to enter any room, also when a link or the hotel started it.
+A press on a room with a bell or a password opens a window before anything goes to the hotel. So the hotel does not know about it, and neither does `world`. `createRoomBrowsing` in `navigator-controls.ts` holds that room next to the search. It forgets the room in two cases:
+
+- The client starts to enter another room than the one it is on its way to, also when a link or the hotel started it.
+- The client is on its way to the locked room itself. So the window is gone when the player gets in, also when the player asked for the same room twice.
+
+The window of one room stays open when the hotel opens the door of another. The player may ring at one room, or wait for an open room to load, and press a locked room in that time. That window is the player's newest choice, and the earlier entry says nothing about it.
 
 `enterRoom` says whether the player enters or stopped at the door. The row of the room needs that to open the window under the pointer.
 
