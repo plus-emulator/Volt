@@ -14,8 +14,7 @@ export const offerInspection = ({ contributions, stage, world }: ControlSources)
   };
   let removers: readonly (() => void)[] = [];
   const follow = (): void => {
-    const { hasWiredInspector, hasWiredMenu } = preferences.wired;
-    const isOffered = hasWiredMenu && hasWiredInspector && wired.canRead;
+    const isOffered = preferences.wired.hasWiredInspector && wired.canRead;
     if (isOffered === removers.length > 0) return;
     for (const remove of removers) remove();
     const { avatar, companion, furniture } = contributions.buttons;

@@ -51,7 +51,7 @@ export const MainButtons = (props: MainButtonsProps) => {
         </SubmenuButton>
       </Show>
       <Show when={isStaff()}>
-        <MenuCommand onPress={() => openStaffWindow(staff, 'player', accountId())}>Inspect</MenuCommand>
+        <MenuCommand onPress={() => openStaffWindow(staff, 'player', accountId())}>User info</MenuCommand>
       </Show>
       <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
     </>
