@@ -60,6 +60,7 @@ export class RoomPicker implements RoomPicking {
 
   readonly showArea: RoomPicking['showArea'] = (markedArea) => {
     this.#shownArea = markedArea;
+    this.#scene.dressedFurniture.fade(markedArea !== undefined);
     this.#scene.markArea(markedArea);
   };
 

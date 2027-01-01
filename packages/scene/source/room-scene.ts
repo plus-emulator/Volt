@@ -42,6 +42,7 @@ export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
+  readonly dressedFurniture: DressedFurniture;
   readonly tileMarks: TileMarks;
   readonly lamps = new RoomLamps(() => this.#refresh());
   readonly highlights = new Highlights();
@@ -51,7 +52,6 @@ export class RoomScene {
   readonly #avatars: AvatarCast;
   readonly #light: RoomLight;
   readonly #dressers = new Dressers();
-  readonly #dressedFurniture: DressedFurniture;
   readonly #arranger = new LayerArranger();
   readonly #shell: RoomShell;
   readonly #scenery: WindowScenery;
@@ -78,7 +78,7 @@ export class RoomScene {
         this.#refresh();
       },
     });
-    this.#dressedFurniture = new DressedFurniture({
+    this.dressedFurniture = new DressedFurniture({
       furnishings: this.#furnishings,
       dressers: this.#dressers,
       onChange: () => this.#refresh(),
@@ -148,7 +148,7 @@ export class RoomScene {
 
   addDresser(dresser: Dresser, source: DressSource): void {
     this.#dressers.add(dresser);
-    const showDress = (): void => (dresser.canDressFurniture ? this.#dressedFurniture.dressAgain() : this.#refresh());
+    const showDress = (): void => (dresser.canDressFurniture ? this.dressedFurniture.dressAgain() : this.#refresh());
     source.subscribe(showDress);
     showDress();
   }
@@ -186,7 +186,6 @@ export class RoomScene {
   }
 
   readonly markArea = (markedArea: MarkedArea | undefined): void => {
-    this.#dressedFurniture.fade(markedArea !== undefined);
     this.#shell.markArea(markedArea);
   };
 
@@ -219,11 +218,11 @@ export class RoomScene {
     if (!changes.includes(true)) return;
     this.#scenery.update(this.#furnishings.wall.placedFurniture, now);
     this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
-    this.#dressedFurniture.update(furnitureChange, now);
+    this.dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#shell.surfaces),
       windowViews: this.#scenery.windowViews,
-      furniture: this.#dressedFurniture,
+      furniture: this.dressedFurniture,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#shell.patterns.tileCursor),
       avatars: this.#dressers.dressAvatars(this.#avatars.members),
     });
