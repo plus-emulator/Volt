@@ -1,7 +1,7 @@
 import { createEffect, createMemo, For, onCleanup } from 'solid-js';
 import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './trax-field.module.css';
-import { findPackColor, findSampleId, SAMPLES_PER_PACK } from './trax-packs.ts';
+import { findPackColor, findSampleId, SAMPLES_PER_PACK, TRAX_PACKS } from './trax-packs.ts';
 
 interface TraxPadProps {
   readonly pack: number;
@@ -34,7 +34,7 @@ export const TraxPad = (props: TraxPadProps) => {
             onClick={() => {
               stop();
               props.onChoose(sample);
-              stopSample = props.playSample(findSampleId(props.pack, sample));
+              if (TRAX_PACKS.includes(props.pack)) stopSample = props.playSample(findSampleId(props.pack, sample));
             }}
           />
         )}
