@@ -10,6 +10,7 @@ import {
 import { type Accessor, createSignal, type Element as SolidElement, type Setter } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { RoomPicking } from '../room-picking.ts';
+import type { RankingDraft } from '../ranking-draft.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
 import type { WiredStyle } from '../wired-styles.ts';
@@ -24,6 +25,7 @@ interface FormSources {
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
   readonly rows: readonly SourceRow[];
+  readonly showRankingDraft: (draft: RankingDraft | undefined) => void;
   readonly style: WiredStyle;
   readonly text: WiredTextReader;
 }
@@ -42,6 +44,7 @@ export class WiredForm {
   readonly controls: WiredControls;
   readonly picking: RoomPicking;
   readonly rows: readonly SourceRow[];
+  readonly showRankingDraft: (draft: RankingDraft | undefined) => void;
   readonly style: WiredStyle;
   readonly text: (text: FieldText, values?: TextValues) => string;
   readonly settings: Accessor<WiredSettings>;
@@ -55,7 +58,7 @@ export class WiredForm {
   readonly #setRevision: Setter<number>;
   readonly #faults = new Set<FaultReader>();
 
-  constructor({ box, controls, picking, rows, style, text }: FormSources) {
+  constructor({ box, controls, picking, rows, showRankingDraft, style, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
     const [revision, setRevision] = createSignal(1);
     const [pickList, choosePickList] = createSignal<PickList>('picks');
@@ -68,6 +71,7 @@ export class WiredForm {
     this.controls = controls;
     this.picking = picking;
     this.rows = rows;
+    this.showRankingDraft = showRankingDraft;
     this.style = style;
     this.text = (title, values) => {
       if (typeof title === 'string') return text(title, values);

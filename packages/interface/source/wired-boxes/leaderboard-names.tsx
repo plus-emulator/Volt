@@ -17,14 +17,14 @@ const LONGEST_NAME = 22;
 const WORD_ENDS = /[_\-\s]+/;
 const POSITIONS = Array.from({ length: MOST_NAMES }, (_unused, position) => position);
 
-const suggestName = (name: string): string =>
+export const suggestName = (name: string): string =>
   name
     .split(WORD_ENDS)
     .map((word) => `${word.slice(0, 1).toUpperCase()}${word.slice(1).toLowerCase()}`)
     .join(' ')
     .trim() || 'Variable';
 
-const readNames = (form: WiredForm): ShownNames =>
+export const readNames = (form: WiredForm): ShownNames =>
   new Map(
     POSITIONS.slice(0, form.readNumber(NAME_COUNT)).map((position) => [
       form.readVariable(FIRST_ID + position),

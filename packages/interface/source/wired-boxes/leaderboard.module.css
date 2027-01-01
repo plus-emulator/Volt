@@ -6,6 +6,17 @@
     line-height: var(--text-line);
   }
 
+  .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .second {
+    margin-inline-start: auto;
+  }
+
   .names {
     display: grid;
     grid-template-columns: fit-content(50%) minmax(0, 1fr);

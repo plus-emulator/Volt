@@ -1,4 +1,4 @@
-import type { Avatar, HolderReference, Position } from '@volt/world';
+import type { Avatar, HolderReference, Position, Tile } from '@volt/world';
 
 export interface ScreenPoint {
   readonly x: number;
@@ -22,6 +22,8 @@ export interface RoomView {
   readonly followHolder: Follower<HolderReference>;
   readonly followHolderFrame: Follower<HolderReference>;
   readonly roomShift: () => ScreenPoint;
+  readonly roomScale: () => number;
   readonly locatePosition: (position: Position) => ScreenPoint;
+  readonly findTile: (point: ScreenPoint) => Tile;
   readonly locateSpeaker: (roomIndex: number) => number;
 }

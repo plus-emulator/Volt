@@ -26,6 +26,7 @@ interface StackedVariable {
 }
 
 interface LeaderboardStack {
+  readonly rankingId: number;
   readonly x: number;
   readonly y: number;
   readonly variableCount: number;
@@ -75,17 +76,15 @@ const readStackedVariable = (reader: PacketReader): StackedVariable => {
   return variable;
 };
 
-const readLeaderboard = (reader: PacketReader): WiredContext => {
-  reader.readInteger();
-  return {
-    leaderboard: {
-      x: reader.readInteger(),
-      y: reader.readInteger(),
-      variableCount: reader.readInteger(),
-      variables: reader.readList(readStackedVariable),
-    },
-  };
-};
+const readLeaderboard = (reader: PacketReader): WiredContext => ({
+  leaderboard: {
+    rankingId: reader.readInteger(),
+    x: reader.readInteger(),
+    y: reader.readInteger(),
+    variableCount: reader.readInteger(),
+    variables: reader.readList(readStackedVariable),
+  },
+});
 
 const readTextNames = (reader: PacketReader): WiredContext => {
   const placeholders = reader.readList(readString);

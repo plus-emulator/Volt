@@ -1,5 +1,5 @@
 import type { RoomView } from '@volt/interface';
-import { type Point, projectPosition } from '@volt/scene';
+import { type Point, projectPosition, unprojectPoint } from '@volt/scene';
 import type { Room } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import type { RoomArt } from './room-art.ts';
@@ -32,6 +32,7 @@ export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
     view: {
       zoom,
       roomShift,
+      roomScale: pixelSize,
       followAvatar: roomCanvas.followers.followAvatar,
       followFigure: roomCanvas.followers.followFigure,
       followHolder: roomCanvas.followers.followHolder,
@@ -40,6 +41,7 @@ export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
         const { x, y } = projectPosition(position);
         return { x: x * pixelSize(), y: y * pixelSize() };
       },
+      findTile: ({ x, y }) => unprojectPoint({ x: x / pixelSize(), y: y / pixelSize() }, 0),
       locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
     },
   };

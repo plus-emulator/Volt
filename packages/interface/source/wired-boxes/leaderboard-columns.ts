@@ -43,7 +43,7 @@ const USUAL_COLUMNS: readonly Column[] = [
 
 const findUsual = (type: number): Column => USUAL_COLUMNS.find((column) => column.type === type) ?? NO_COLUMN;
 
-const readColumns = (form: WiredForm): readonly Column[] =>
+export const readColumns = (form: WiredForm): readonly Column[] =>
   POSITIONS.slice(0, form.readNumber(COUNT)).map((position) => ({
     type: form.readNumber(TYPES + position),
     name: form.readPart(NAMES + position),

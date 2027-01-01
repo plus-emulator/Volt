@@ -41,6 +41,7 @@ export interface WiredVariable {
 }
 
 export interface LeaderboardStack {
+  readonly rankingId: number;
   readonly x: number;
   readonly y: number;
   readonly variableCount: number;

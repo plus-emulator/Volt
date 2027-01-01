@@ -1,4 +1,4 @@
-import type { LabelControls, WiredRoomControls } from '@volt/interface';
+import type { LabelControls, RankingDraft, WiredRoomControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Labels, WiredRoom } from '@volt/world';
 import { createSignal } from 'solid-js';
@@ -17,6 +17,11 @@ const createLabelControls = (
   return { write, style, styledId, openStyle: (furnitureId) => setStyledId(furnitureId), closeStyle };
 };
 
+const createRankingControls = ({ follow }: HotelSession['rankings']): WiredRoomControls['rankings'] => {
+  const [draft, setDraft] = createSignal<RankingDraft>();
+  return { follow, draft, showDraft: (shown) => setDraft(shown) };
+};
+
 export const createWiredRoomControls = (
   snapshot: WiredRoom,
   { clicks, panelCommands, rankings }: HotelSession,
@@ -27,7 +32,7 @@ export const createWiredRoomControls = (
   cinematic: panelCommands.cinematic,
   labels: createLabelControls(snapshot.labels, panelCommands.labels),
   links: panelCommands.links,
-  rankings,
+  rankings: createRankingControls(rankings),
   screens: panelCommands.screens,
   chooseMenuEntry: clicks.chooseMenuEntry,
   pictureArtUrl,

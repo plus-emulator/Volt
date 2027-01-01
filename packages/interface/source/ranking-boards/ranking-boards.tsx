@@ -1,11 +1,14 @@
 import { listRankingParts, type ShownRanking } from '@volt/world';
-import { createEffect, createMemo, createSignal, For } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { pinAbove } from '../pin-above.ts';
+import type { RankingDraft } from '../ranking-draft.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { WiredTextProvider } from '../wired-texts.tsx';
+import { applyRankingDraft, NEW_RANKING } from './apply-ranking-draft.ts';
+import { pinRanking } from './place-ranking.ts';
 import { RankingBoard } from './ranking-board.tsx';
 import styles from './ranking-boards.module.css';
+import { createRankingDrag } from './ranking-drag.ts';
 
 interface PlacedRankingProps {
   readonly ranking: ShownRanking;
@@ -21,8 +24,16 @@ const hasSameRows = (one: ShownRanking, other: ShownRanking): boolean =>
   one.variableId === other.variableId &&
   String(listRankingParts(one)) === String(listRankingParts(other));
 
+const findState = (draft: RankingDraft | undefined, ownDraft: RankingDraft | undefined): string | undefined => {
+  if (ownDraft) return 'movable';
+  return draft ? 'faded' : undefined;
+};
+
 const PlacedRanking = (props: PlacedRankingProps) => {
   const { rankings, snapshot } = props.controls.wiredRoom;
+  const { view } = props.controls;
+  const ownDraft = () => (rankings.draft()?.ranking.id === props.ranking.id ? rankings.draft() : undefined);
+  const grip = createRankingDrag(view, ownDraft);
   const [isOpen, setIsOpen] = createSignal(!SMALL_SCREEN.matches);
   const [layer, setLayer] = createSignal(0);
   const fold = (): void => {
@@ -30,20 +41,34 @@ const PlacedRanking = (props: PlacedRankingProps) => {
     setLayer(isOpen() ? 0 : highestLayer);
     setIsOpen(!isOpen());
   };
-  const place = (): string => {
-    const { roomShift, locatePosition } = props.controls.view;
-    return pinAbove(roomShift(), locatePosition(props.ranking.position));
-  };
+  const turnPage = (pageNumber: number): void => snapshot.rankings.turnPage(props.ranking.id, pageNumber);
   const followed = createMemo(() => props.ranking, { equals: hasSameRows });
-  createEffect(followed, (ranking) => rankings.follow(ranking, listRankingParts(ranking)));
+  createEffect(followed, (ranking) => {
+    if (ranking.id !== NEW_RANKING) rankings.follow(ranking, listRankingParts(ranking));
+  });
+  createEffect(
+    () => props.ranking.pageSize,
+    () => {
+      if (untrack(() => props.ranking.pageNumber) > 0) turnPage(0);
+    },
+  );
   return (
-    <div class={styles['place']} style={{ translate: place(), 'z-index': layer() }}>
+    <div
+      class={styles['place']}
+      data-state={findState(rankings.draft(), ownDraft())}
+      style={{
+        translate: pinRanking(view, props.ranking.place, SMALL_SCREEN.matches),
+        scale: SMALL_SCREEN.matches ? undefined : view.roomScale(),
+        'z-index': layer(),
+      }}
+      {...grip}
+    >
       <RankingBoard
         ranking={props.ranking}
         isOpen={isOpen()}
         onFold={SMALL_SCREEN.matches ? fold : undefined}
         onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
-        onTurn={(pageNumber) => snapshot.rankings.turnPage(props.ranking.id, pageNumber)}
+        onTurn={turnPage}
         onOpenProfile={props.controls.profile.open}
       />
     </div>
@@ -52,10 +77,11 @@ const PlacedRanking = (props: PlacedRankingProps) => {
 
 export const RankingBoards = (props: RoomControls) => {
   const shown = followSource(props.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
+  const rankings = createMemo(() => applyRankingDraft(shown(), props.wiredRoom.rankings.draft()));
   return (
     <WiredTextProvider load={props.wiredRoom.loadTexts}>
       <div class={styles['boards']}>
-        <For each={shown()} keyed={({ id }) => id}>
+        <For each={rankings()} keyed={({ id }) => id}>
           {(ranking) => <PlacedRanking ranking={ranking()} controls={props} />}
         </For>
       </div>

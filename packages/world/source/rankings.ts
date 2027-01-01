@@ -1,8 +1,18 @@
-import type { Position } from './movement.ts';
 import type { Room } from './room.ts';
 import { Subscribable } from './subscribable.ts';
 
-export type RankingFact = 'name' | 'value' | 'changedAt' | 'createdAt' | 'level' | 'valueText';
+export const RANKING_FACTS = ['name', 'value', 'changedAt', 'createdAt', 'level', 'valueText'] as const;
+
+export type RankingFact = (typeof RANKING_FACTS)[number];
+
+export const RANKING_LENGTHS = [10, 15, 20] as const;
+
+export interface RankingPlace {
+  readonly x: number;
+  readonly y: number;
+  readonly shift: number;
+  readonly altitude: number;
+}
 
 export interface RankingColumn {
   readonly fact: RankingFact;
@@ -20,7 +30,7 @@ export interface Ranking {
   readonly revision: number;
   readonly title: string;
   readonly description: string;
-  readonly position: Position;
+  readonly place: RankingPlace;
   readonly columns: readonly RankingColumn[];
   readonly choices: readonly RankingChoice[];
   readonly firstVariableId: string;
@@ -58,7 +68,7 @@ export interface ShownRanking extends Ranking {
 
 const ROWS_PER_PART = 50;
 
-const openRanking = (ranking: Ranking, variableId: string): ShownRanking => ({
+export const openRanking = (ranking: Ranking, variableId: string): ShownRanking => ({
   ...ranking,
   variableId,
   pageNumber: 0,
@@ -67,16 +77,13 @@ const openRanking = (ranking: Ranking, variableId: string): ShownRanking => ({
   parts: new Map(),
 });
 
-const takePart = (shown: ShownRanking, { part, rowCount, rows }: RankingPart): ShownRanking => {
-  const pageCount = Math.max(1, Math.ceil(rowCount / shown.pageSize));
-  return {
-    ...shown,
-    rowCount,
-    pageCount,
-    pageNumber: Math.min(shown.pageNumber, pageCount - 1),
-    parts: new Map(shown.parts).set(part, rows),
-  };
+export const countRankingPages = (shown: ShownRanking): ShownRanking => {
+  const pageCount = Math.max(1, Math.ceil((shown.rowCount ?? 0) / shown.pageSize));
+  return { ...shown, pageCount, pageNumber: Math.min(shown.pageNumber, pageCount - 1) };
 };
+
+const takePart = (shown: ShownRanking, { part, rowCount, rows }: RankingPart): ShownRanking =>
+  countRankingPages({ ...shown, rowCount, parts: new Map(shown.parts).set(part, rows) });
 
 export const listRankingParts = ({ pageNumber, pageSize }: ShownRanking): readonly number[] => {
   const firstRow = pageNumber * pageSize;

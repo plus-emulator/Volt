@@ -8,6 +8,7 @@ import type {
   WiredScreen,
 } from '@volt/world';
 import type { Accessor } from 'solid-js';
+import type { RankingDraft } from './ranking-draft.ts';
 
 export interface LabelControls {
   readonly write: (furnitureId: number, text: string) => void;
@@ -33,6 +34,8 @@ export interface LinkControls {
 
 interface RankingControls {
   readonly follow: (ranking: ShownRanking, parts: readonly number[]) => void;
+  readonly draft: Accessor<RankingDraft | undefined>;
+  readonly showDraft: (draft: RankingDraft | undefined) => void;
 }
 
 export interface ScreenControls {

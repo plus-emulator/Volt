@@ -1,19 +1,19 @@
 import { ownWords } from '../wired-fields/field-text.ts';
-import { PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
-import { number, type NumberRange } from '../wired-fields/number-fields.tsx';
+import { RANKING_LENGTHS } from '@volt/world';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
-import { check, checks, type FormOptions, named, select } from '../wired-fields/plain-fields.tsx';
-import { row, section } from '../wired-fields/section.tsx';
+import { type FormOptions, named, select } from '../wired-fields/plain-fields.tsx';
+import { refusedWhen, section } from '../wired-fields/section.tsx';
 import { namedText } from '../wired-fields/text-fields.tsx';
-import { amount, variableSelect } from '../wired-fields/variable-fields.tsx';
-import type { WiredField } from '../wired-panel/wired-form.ts';
-import { hasLeaderboardValue, leaderboardColumns } from './leaderboard-columns.ts';
+import { hasLeaderboardValue, leaderboardColumns, readColumns } from './leaderboard-columns.ts';
+import { leaderboardDraft } from './leaderboard-draft.ts';
+import { filterFaults, leaderboardFilter } from './leaderboard-filter.tsx';
 import { leaderboardNames } from './leaderboard-names.tsx';
-import { LITERAL_PART, leaderboardState } from './leaderboard-state.tsx';
+import { leaderboardPlace } from './leaderboard-place.tsx';
+import { leaderboardState } from './leaderboard-state.tsx';
 import { describeWith } from './wired-description.ts';
 
-const OPERAND_TITLE = 'wiredfurni.params.variable_leaderboard.filter.operand';
-const PAGE_LENGTHS = [10, 15, 20].map((length, value) => ({ value, title: ownWords(`${length}`) }));
+const SHORTEST_COLUMN_NAME = 2;
+const PAGE_LENGTHS = RANKING_LENGTHS.map((length, value) => ({ value, title: ownWords(`${length}`) }));
 const SORTINGS: readonly FieldOption[] = [
   { value: 0, title: 'wiredfurni.params.variable_leaderboard.sort.highest_value' },
   { value: 1, title: 'wiredfurni.params.variable_leaderboard.sort.lowest_value' },
@@ -28,16 +28,6 @@ const listSortings: FormOptions<number> = (form) =>
   SORTINGS.filter(
     ({ value }) => hasLeaderboardValue(form) || !VALUE_SORTINGS.has(value) || value === form.readNumber(0),
   );
-
-const comparison = amount(
-  { title: OPERAND_TITLE, slot: 1, holder: ROOM_HOLDER, optionAt: 8, numberAt: LITERAL_PART, isTextPart: true },
-  OPERAND_TITLE,
-);
-
-const place = (at: number, name: string, range: NumberRange): WiredField =>
-  number(at, ownWords(name), { ...range, width: 40 });
-
-const TILE = { least: 0, most: 1000 };
 
 export const LEADERBOARD = describeWith(
   { width: 1.35 },
@@ -56,23 +46,14 @@ export const LEADERBOARD = describeWith(
   ]),
   leaderboardColumns,
   leaderboardNames,
-  checks(
-    'wiredfurni.params.variable_leaderboard.section.filter',
-    [
-      check(6, 'wiredfurni.params.variable_leaderboard.filter.enabled', {
-        below: [
-          variableSelect({ slot: 0, holder: PLAYER_HOLDER }),
-          check(7, 'wiredfurni.params.variable_leaderboard.filter.compare', { below: [comparison] }),
-        ],
-      }),
-    ],
-    'folded',
+  leaderboardFilter,
+  leaderboardPlace,
+  leaderboardDraft,
+  refusedWhen(({ box }) => !box.suggestions.leaderboard, 'wiredfurni.error.variable_leaderboard.missing_context'),
+  refusedWhen((form) => form.readPart(0) === '', 'wiredfurni.error.variable_leaderboard.title_required'),
+  refusedWhen(
+    (form) => readColumns(form).some(({ name }) => name.length < SHORTEST_COLUMN_NAME),
+    'wiredfurni.error.variable_leaderboard.column_name_length',
   ),
-  section('wiredfurni.params.variable_leaderboard.section.location', [
-    named('wiredfurni.params.variable_leaderboard.location.tile', row(place(10, 'X', TILE), place(11, 'Y', TILE))),
-    named(
-      'wiredfurni.params.variable_leaderboard.location.offset',
-      row(place(12, 'X offset', { least: -32, most: 32 }), place(13, 'Altitude', { least: -100_000, most: 100_000 })),
-    ),
-  ]),
+  ...filterFaults,
 );

@@ -88,3 +88,4 @@ export type { ListedFurniture, WiredChestControls } from './wired-chest-controls
 export type { WiredControls } from './wired-controls.ts';
 export type { WiredMenuControls } from './wired-menu-controls.ts';
 export type { LabelControls, WiredRoomControls } from './wired-room-controls.ts';
+export type { RankingDraft } from './ranking-draft.ts';

@@ -9,8 +9,8 @@ import type { WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import { Fields } from '../wired-fields/section.tsx';
 import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
-import { findBoxFrame } from '../wired-styles.ts';
-import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
+import { findBoxFrame, type WiredStyle } from '../wired-styles.ts';
+import { useWiredTexts, WiredTextProvider, type WiredTextReader } from '../wired-texts.tsx';
 import { BoxMenu } from './box-menu.tsx';
 import { DelaySection } from './delay-section.tsx';
 import { followBoxStyle } from './follow-box-style.ts';
@@ -64,13 +64,27 @@ const BoxFields = (props: BoxFieldsProps) => (
   </fieldset>
 );
 
+const openForm = (props: WiredPanelProps, style: WiredStyle, text: WiredTextReader) => {
+  const { picking, wired, wiredRoom } = props.controls;
+  const { box, description } = describeBox(props.box, wired);
+  const form = new WiredForm({
+    box,
+    controls: wired,
+    picking,
+    rows: listSourceRows(box, description.sources),
+    showRankingDraft: wiredRoom.rankings.showDraft,
+    style,
+    text,
+  });
+  return { description, form };
+};
+
 const WiredEditor = (props: WiredPanelProps) => {
   const controls = props.controls.wired;
   const { wired } = controls;
   const { isHoliday, style } = followBoxStyle(controls);
-  const { box, description } = describeBox(props.box, controls);
-  const rows = listSourceRows(box, description.sources);
-  const form = new WiredForm({ box, controls, picking: props.controls.picking, rows, style, text: useWiredTexts() });
+  const { description, form } = openForm(props, style, useWiredTexts());
+  const { box } = form;
   const canChange = followSource(wired, (source) => source.canChange);
   const name = createMemo(() => nameBox(box.furnitureId, props.controls));
   if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);

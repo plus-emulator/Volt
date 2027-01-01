@@ -12,7 +12,22 @@
     inset-inline-start: 0;
     inline-size: max-content;
     padding-block-end: 0.25rem;
+    transform-origin: bottom;
     pointer-events: auto;
+
+    &[data-state="faded"] {
+      opacity: 0.35;
+    }
+
+    &[data-state="movable"] {
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+
+      & > section {
+        pointer-events: none;
+      }
+    }
   }
 
   .board {
@@ -22,8 +37,6 @@
     flex-direction: column;
     box-sizing: border-box;
     min-inline-size: 15.125rem;
-    max-inline-size: calc(100vi - 0.5rem);
-    max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     border: 0.0625rem solid #000;
     border-radius: 0.25rem;
     background: #252525;
@@ -32,6 +45,11 @@
 
     @media (pointer: coarse) {
       --size-touch: 2.75rem;
+    }
+
+    @media (width < 60rem) or (height < 30rem) {
+      max-inline-size: calc(100vi - 0.5rem);
+      max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     }
   }
 
@@ -45,6 +63,7 @@
   .title {
     margin: 0;
     min-inline-size: 0;
+    min-block-size: 1.5rem;
     overflow: clip visible;
     font-size: 1.0625rem;
     line-height: 1.5rem;
