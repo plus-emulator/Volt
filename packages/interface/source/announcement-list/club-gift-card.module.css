@@ -11,7 +11,7 @@
     padding: 0.375rem 0.4375rem 0.5625rem 0.3125rem;
     border: 0.0625rem solid rgb(0 0 0 / 64%);
     border-image: var(--art-gift-card, linear-gradient(rgb(45 45 42 / 64%) 0 0) 1 fill / 0.0625rem);
-    color: #fff;
+    color: var(--color-text-on-dark);
     line-height: 1.1167;
     image-rendering: pixelated;
     pointer-events: auto;
