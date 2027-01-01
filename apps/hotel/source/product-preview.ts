@@ -31,6 +31,13 @@ interface PreviewOptions {
   readonly onTurnsChange: (turns: ProductTurns) => void;
 }
 
+type PreviewPlace = 'shop' | 'inventory';
+
+const lastLooks: Record<PreviewPlace, Partial<RoomAppearance>> = {
+  shop: NEUTRAL_APPEARANCE,
+  inventory: NEUTRAL_APPEARANCE,
+};
+
 class ProductRoom implements ProductPreview {
   readonly #options: PreviewOptions;
   readonly #room = new Room();
@@ -38,7 +45,7 @@ class ProductRoom implements ProductPreview {
   readonly #framing: ProductFraming;
   readonly #states: ProductStates;
   readonly #player: StagedPlayer;
-  #appearance: Partial<RoomAppearance> = NEUTRAL_APPEARANCE;
+  #place: PreviewPlace = 'shop';
   #shownProduct: StagedProduct | undefined;
   #turns: ProductTurns = 'none';
 
@@ -57,6 +64,7 @@ class ProductRoom implements ProductPreview {
 
   readonly show = async (product: StagedProduct, setting: ProductSetting): Promise<boolean> => {
     this.#shownProduct = product;
+    this.#place = setting.isWithoutWalls ? 'inventory' : 'shop';
     if (product.kind !== 'floor' && product.kind !== 'effect') this.#player.leave();
     if (product.kind === 'floor') await this.#showFloorProduct(product, setting);
     else if (product.kind === 'effect') this.#dressPlayer(this.#options.findFigure(), product.typeId);
@@ -102,7 +110,7 @@ class ProductRoom implements ProductPreview {
     this.#room.clear();
     this.#canvas.panFrom(pan, { x: 0, y: 0 });
     this.#room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
-    this.#room.decorate({ ...this.#appearance, hasHiddenWalls: isWithoutWalls });
+    this.#room.decorate({ ...lastLooks[this.#place], hasHiddenWalls: isWithoutWalls });
     this.#states.restart();
   }
 
@@ -159,7 +167,7 @@ class ProductRoom implements ProductPreview {
 
   #decorate(decoration: Decoration, variant: string): void {
     const { floor, landscape, wallpaper } = this.#options.findRoomAppearance() ?? DECORATED_APPEARANCE;
-    this.#appearance = { floor, landscape, wallpaper, [decoration]: variant };
+    lastLooks[this.#place] = { floor, landscape, wallpaper, [decoration]: variant };
     this.#clearStage();
     this.#framing.frameTile(STAGE_CENTER);
   }
