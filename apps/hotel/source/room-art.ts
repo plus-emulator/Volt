@@ -152,11 +152,17 @@ export class RoomArt {
 
   readonly loadEffect = (effectNumber: number): Promise<AvatarEffect | undefined> =>
     this.#effects.find(String(effectNumber), async (forget) => {
-      const [{ loadEffectArt }, names] = await Promise.all([import('./effect-art.ts'), this.#loadEffectNames()]);
-      const loadBundle = (name: string) => this.#loadBundle('effect', name, forget);
-      const effect = await loadEffectArt(effectNumber, { names, loadBundle });
-      if (!effect) forget();
-      return effect;
+      try {
+        const [{ loadEffectArt }, names] = await Promise.all([import('./effect-art.ts'), this.#loadEffectNames()]);
+        const loadBundle = (name: string) => this.#loadBundle('effect', name, forget);
+        const effect = await loadEffectArt(effectNumber, { names, loadBundle });
+        if (!effect) forget();
+        return effect;
+      } catch (error) {
+        reportError(error);
+        forget();
+        return undefined;
+      }
     });
 
   readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
