@@ -60,6 +60,12 @@ export class PetCareCommands {
     this.#breeding.awaitAnswer(pair);
   };
 
+  readonly stopWaiting = (): void => this.#breeding.show({ awaited: undefined });
+
+  readonly forgetCancellation = (): void => this.#breeding.show({ isCancelled: false });
+
+  readonly forgetBredSeeds = (): void => this.#breeding.show({ bredSeeds: undefined });
+
   readonly cancelBreeding = (pair: PlantPair): void => {
     if (this.#breeding.close(pair)) this.#send(encodeBreedPlants({ state: BREEDING_STATES.cancelled, ...pair }));
   };

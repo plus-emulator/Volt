@@ -26,7 +26,7 @@ export const BreedingResult = (props: BreedingResultProps) => {
   const furniture = followOwnedFurniture(building.inventory);
   const isOwn = (seed: BredSeed): boolean => seed.ownerId === player.details?.id;
   const isLucky = () => props.seeds.some(isOwn);
-  const close = (): void => companions.breeding.forgetBredSeeds();
+  const close = (): void => companions.care.forgetBredSeeds();
   const place = (seed: BredSeed): void => {
     const owned = furniture()?.get(seed.furnitureId);
     if (!owned) return;

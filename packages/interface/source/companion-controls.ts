@@ -27,6 +27,9 @@ export interface PetCare {
   readonly water: (petId: number) => void;
   readonly toggleBreedingPermission: (petId: number) => void;
   readonly breed: (pair: PlantPair) => void;
+  readonly stopWaiting: () => void;
+  readonly forgetCancellation: () => void;
+  readonly forgetBredSeeds: () => void;
   readonly cancelBreeding: (pair: PlantPair) => void;
   readonly acceptBreeding: (pair: PlantPair) => void;
 }
