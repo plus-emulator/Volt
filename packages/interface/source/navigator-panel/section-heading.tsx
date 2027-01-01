@@ -1,0 +1,41 @@
+import { followSource } from '../follow-source.ts';
+import { nameSection } from '../name-section.ts';
+import type { NavigatorControls } from '../navigator-controls.ts';
+import { useWindowTexts } from '../window-texts.tsx';
+import type { RoomLine } from './list-room-lines.ts';
+import styles from './room-sections.module.css';
+import { SectionButtons } from './section-buttons.tsx';
+
+interface SectionHeadingProps {
+  readonly roomLine: RoomLine;
+  readonly controls: NavigatorControls;
+}
+
+export const SectionHeading = (props: SectionHeadingProps) => {
+  const { choices, player } = props.controls;
+  const readText = useWindowTexts();
+  const section = () => props.roomLine.section;
+  const canSeePictures = followSource(player, (source) => source.canUseCamera);
+  return (
+    <div
+      class={[styles['line'], styles['heading']]}
+      data-extent={section().extent}
+      data-last={props.roomLine.isLast ? '' : undefined}
+    >
+      <button
+        class={styles['title']}
+        type="button"
+        title={readText(`navigator.tooltip.category.${props.roomLine.isFolded ? 'expand' : 'collapse'}`)}
+        aria-expanded={props.roomLine.isFolded ? 'false' : 'true'}
+        onClick={() => choices.foldSection(section().code, !props.roomLine.isFolded)}
+      >
+        {section().title || nameSection(readText, section().code)}
+      </button>
+      <SectionButtons
+        section={section()}
+        canChooseView={canSeePictures() && !props.roomLine.isFolded}
+        controls={props.controls}
+      />
+    </div>
+  );
+};

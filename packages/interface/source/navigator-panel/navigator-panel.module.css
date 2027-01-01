@@ -202,15 +202,22 @@
   .results {
     flex: 1 1 26.4375rem;
     min-block-size: 9rem;
+    display: flex;
     margin: 0 0 1.25rem 0.1875rem;
-    overflow: hidden scroll;
 
-    &::-webkit-scrollbar-track:disabled,
-    &::-webkit-scrollbar-button:disabled {
-      background-position-x: -3.75rem;
+    & > :not([popover]) {
+      flex: 1;
+      block-size: auto;
+      min-inline-size: 0;
+      overflow: hidden scroll;
+
+      &::-webkit-scrollbar-track:disabled,
+      &::-webkit-scrollbar-button:disabled {
+        background-position-x: -3.75rem;
+      }
     }
 
-    &[aria-busy="true"] > :not([popover]) {
+    &[aria-busy="true"] > :not([popover]) > * {
       opacity: 0.565;
       pointer-events: none;
     }

@@ -8,7 +8,7 @@ import { createQueryDraft } from './create-query-draft.ts';
 import type { RunningSearch } from './follow-room-search.ts';
 import { NavigatorFooter } from './navigator-footer.tsx';
 import styles from './navigator-panel.module.css';
-import { RoomSections } from './room-sections.tsx';
+import { RoomResults } from './room-results.tsx';
 import { SavedSearches } from './saved-searches.tsx';
 import { SearchBar } from './search-bar.tsx';
 
@@ -57,11 +57,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
         </Show>
         <div class={styles['search']}>
           <SearchBar draft={draft} onRepeat={() => props.running.start(search())} />
-          <div class={styles['results']} aria-busy={props.running.isBusy() ? 'true' : 'false'}>
-            <Show when={props.running.foundRooms()}>
-              {(shownRooms) => <RoomSections found={shownRooms()} controls={props.controls} />}
-            </Show>
-          </div>
+          <RoomResults controls={props.controls} running={props.running} />
           <NavigatorFooter {...props} />
         </div>
       </div>

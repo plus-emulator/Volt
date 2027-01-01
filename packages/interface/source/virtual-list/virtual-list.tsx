@@ -1,5 +1,6 @@
 import { createMemo, createSignal, type Element as SolidElement, Repeat } from 'solid-js';
-import { followPlace } from './follow-place.ts';
+import { followPlace, type ListLayout } from './follow-place.ts';
+import { keepFirstRow } from './keep-first-row.ts';
 import { measureRows } from './measure-rows.ts';
 import { MeasuredRow } from './measured-row.tsx';
 import styles from './virtual-list.module.css';
@@ -7,9 +8,9 @@ import '../window-foundation.css';
 
 export interface VirtualListProps {
   readonly count: number;
-  readonly firstPosition: number;
+  readonly firstPosition?: number;
   readonly likelyRowHeight: number | ((position: number) => number);
-  readonly isLastRowOwn: boolean;
+  readonly isLastRowOwn?: boolean;
   readonly spaceAfter?: number;
   readonly keyOf?: (position: number) => unknown;
   readonly children: (position: number) => SolidElement;
@@ -51,15 +52,10 @@ export const VirtualList = (props: VirtualListProps) => {
     return end === -1 ? props.count : end;
   };
 
-  const rememberAnchor = followPlace(props, {
-    keyOf,
-    findTop,
-    findEnd,
-    rowTops,
-    findFirstRow,
-    viewportHeight,
-    viewport,
-  });
+  const findPosition = (key: unknown): number | undefined =>
+    Array.from({ length: props.count }, (_key, position) => position).find((position) => keyOf(position) === key);
+  const layout: ListLayout = { keyOf, findPosition, findTop, findEnd, rowTops, findFirstRow, viewportHeight, viewport };
+  const rememberPlace = props.firstPosition === undefined ? keepFirstRow(layout) : followPlace(props, layout);
 
   return (
     <div
@@ -70,10 +66,10 @@ export const VirtualList = (props: VirtualListProps) => {
       class={styles['viewport']}
       onScroll={({ currentTarget }) => {
         setScrollTop(currentTarget.scrollTop);
-        rememberAnchor(currentTarget.scrollTop);
+        rememberPlace(currentTarget.scrollTop);
       }}
     >
-      <div class={styles['space']} style={{ 'block-size': `${findTop(firstRow())}px` }} />
+      <div style={{ 'block-size': `${findTop(firstRow())}px` }} />
       <Repeat count={endRow() - firstRow()} from={firstRow()}>
         {(position) => (
           <MeasuredRow rowKey={keyOf(position)} onMount={followRow}>
@@ -81,7 +77,7 @@ export const VirtualList = (props: VirtualListProps) => {
           </MeasuredRow>
         )}
       </Repeat>
-      <div class={styles['space']} style={{ 'block-size': `${findEnd() - findTop(endRow())}px` }} />
+      <div style={{ 'block-size': `${findEnd() - findTop(endRow())}px` }} />
     </div>
   );
 };

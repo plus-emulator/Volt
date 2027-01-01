@@ -29,6 +29,14 @@
     }
   }
 
+  :not(:has([data-has-card])) > .place {
+    @media (width >= 48rem) {
+      @supports (position-area: right) {
+        visibility: hidden;
+      }
+    }
+  }
+
   .place::before {
     @media (width >= 48rem) {
       @supports (position-area: right) {

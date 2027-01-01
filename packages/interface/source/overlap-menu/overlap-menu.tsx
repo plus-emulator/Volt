@@ -46,7 +46,7 @@ export const OverlapMenu = (props: OverlapMenuProps) => {
       style={{ translate: `${place().x}px ${place().y}px`, 'block-size': `${place().height + ROW_GAP}px` }}
       onPointerLeave={() => setPointed(undefined)}
     >
-      <VirtualList count={holders().length} firstPosition={0} likelyRowHeight={ROW_STEP} isLastRowOwn={false}>
+      <VirtualList count={holders().length} likelyRowHeight={ROW_STEP}>
         {(position) => <OverlapRow {...props} holder={holders()[position]} onPoint={setPointed} onChoose={choose} />}
       </VirtualList>
     </nav>
