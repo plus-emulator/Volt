@@ -6,6 +6,7 @@ import { hasSameItems } from '../has-same-items.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeOnHead } from '../following-frame/place-frame.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
+import { followAboveTile } from './follow-above-tile.ts';
 import styles from './marked-holders.module.css';
 import { describeValue } from './read-variable.ts';
 import { repeatRequest } from './repeat-request.ts';
@@ -62,7 +63,7 @@ export const MarkedHolders = (props: MarkedHoldersProps) => {
       <Portal>
         <For each={marked()} keyed={({ objectId }) => objectId}>
           {(mark) => (
-            <FollowingFrame place={placeOnHead} follow={(onMove) => view.followHolder(mark().holder, onMove)}>
+            <FollowingFrame place={placeOnHead} follow={(onMove) => followAboveTile(view, mark().holder, onMove)}>
               <span class={styles['value']} data-holder={isPet(mark().holder) ? 'pet' : mark().holder.kind}>
                 {describeValue(variable(), mark().value)}
               </span>

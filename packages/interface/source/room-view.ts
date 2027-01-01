@@ -21,6 +21,7 @@ export interface RoomView {
   readonly followFigure: Follower<FollowedAvatar>;
   readonly followHolder: Follower<HolderReference>;
   readonly followHolderFrame: Follower<HolderReference>;
+  readonly followHolderTile: Follower<HolderReference>;
   readonly roomShift: () => ScreenPoint;
   readonly roomScale: () => number;
   readonly locatePosition: (position: Position) => ScreenPoint;

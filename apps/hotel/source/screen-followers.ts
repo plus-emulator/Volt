@@ -21,6 +21,7 @@ export class ScreenFollowers {
   readonly followFigure = this.#createAvatarFollower('figure');
   readonly followHolder = this.#createHolderFollower('figure');
   readonly followHolderFrame = this.#createHolderFollower('frame');
+  readonly followHolderTile = this.#createHolderFollower('tile');
 
   constructor(surroundings: FollowerSurroundings) {
     this.#surroundings = surroundings;
@@ -44,12 +45,15 @@ export class ScreenFollowers {
     };
   }
 
-  #createHolderFollower(top: AvatarTop): HolderFollower {
+  #createHolderFollower(part: AvatarTop | 'tile'): HolderFollower {
     return ({ id, kind }: HolderReference, onMove) => {
-      const { scene } = this.#surroundings;
-      const findTop =
-        kind === 'avatar' ? this.#createTopFinder(() => id, top) : () => scene.furnitureFinder.findTop({ id, kind });
-      return this.#follow(findTop, onMove);
+      const { avatars, furnitureFinder } = this.#surroundings.scene;
+      const findFurniture = part === 'tile' ? 'findPoint' : 'findTop';
+      if (kind !== 'avatar') return this.#follow(() => furnitureFinder[findFurniture]({ id, kind }), onMove);
+      return this.#follow(
+        part === 'tile' ? () => avatars.findPoint(id) : this.#createTopFinder(() => id, part),
+        onMove,
+      );
     };
   }
 
