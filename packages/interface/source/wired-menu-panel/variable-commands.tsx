@@ -1,16 +1,16 @@
 import { FURNITURE_HOLDER, isRoomOwner, PLAYER_HOLDER, type WiredVariable } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { ClearVariable } from './clear-variable.tsx';
 import { MarkedHolders } from './marked-holders.tsx';
 import { isKept, MADE_BY_HOTEL, MADE_BY_PLAYER } from './read-variable.ts';
 import styles from './variables-page.module.css';
 
 interface VariableCommandsProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly variable: WiredVariable | undefined;
   readonly onManage: (variableId: string) => void;
 }
@@ -28,7 +28,9 @@ const canClear = (variable: WiredVariable): boolean =>
 
 export const VariableCommands = (props: VariableCommandsProps) => {
   const text = useWiredTexts();
-  const { commands, room, wired } = props.controls;
+  const { room } = props.controls;
+  const { wired } = props.controls.wired;
+  const { commands } = props.controls.wiredMenu;
   const isOwner = followSource(room, isRoomOwner);
   const canChange = followSource(wired, (source) => source.canChange);
   const [isMarking, setIsMarking] = createSignal(false);

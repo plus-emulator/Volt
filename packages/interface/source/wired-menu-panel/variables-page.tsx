@@ -54,7 +54,8 @@ const findVariable = (
 
 export const VariablesPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { checkVariables, wired } = props.controls;
+  const { wired } = props.controls.wired;
+  const { checkVariables } = props.controls.wired.commands;
   const variables = followSource(wired, (source) => source.variables);
   const wantedId = createMemo(() => findVariable(variables(), props.wantedVariable)?.id);
   const [chosenId, setChosenId] = createSignal<RowId | undefined>((previous) => wantedId() ?? previous);

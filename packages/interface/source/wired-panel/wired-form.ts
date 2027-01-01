@@ -9,9 +9,7 @@ import {
 } from '@volt/world';
 import { type Accessor, createSignal, type Element as SolidElement, type Setter } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { RoomPicking } from '../room-picking.ts';
-import type { RankingDraft } from '../ranking-draft.ts';
-import type { WiredControls } from '../wired-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
 import type { WiredStyle } from '../wired-styles.ts';
 import type { WiredTextReader } from '../wired-texts.tsx';
@@ -21,10 +19,8 @@ export type WiredField = (props: { readonly form: WiredForm }) => SolidElement;
 
 interface FormSources {
   readonly box: WiredBox;
-  readonly controls: WiredControls;
-  readonly picking: RoomPicking;
+  readonly controls: HotelControls;
   readonly rows: readonly SourceRow[];
-  readonly showRankingDraft: (draft: RankingDraft | undefined) => void;
   readonly style: WiredStyle;
   readonly text: WiredTextReader;
 }
@@ -42,10 +38,8 @@ type FaultReader = () => FieldText | undefined;
 
 export class WiredForm {
   readonly box: WiredBox;
-  readonly controls: WiredControls;
-  readonly picking: RoomPicking;
+  readonly controls: HotelControls;
   readonly rows: readonly SourceRow[];
-  readonly showRankingDraft: (draft: RankingDraft | undefined) => void;
   readonly style: WiredStyle;
   readonly text: (text: FieldText, values?: TextValues) => string;
   readonly settings: Accessor<WiredSettings>;
@@ -59,7 +53,7 @@ export class WiredForm {
   readonly #setRevision: Setter<number>;
   readonly #faults = new Set<FaultReader>();
 
-  constructor({ box, controls, picking, rows, showRankingDraft, style, text }: FormSources) {
+  constructor({ box, controls, rows, style, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
     const [revision, setRevision] = createSignal(1);
     const [pickList, choosePickList] = createSignal<PickList>('picks');
@@ -70,9 +64,7 @@ export class WiredForm {
     this.pickList = pickList;
     this.choosePickList = choosePickList;
     this.controls = controls;
-    this.picking = picking;
     this.rows = rows;
-    this.showRankingDraft = showRankingDraft;
     this.style = style;
     this.text = (title, values) => {
       if (typeof title === 'string') return text(title, values);
@@ -80,7 +72,7 @@ export class WiredForm {
     };
     this.settings = settings;
     this.revision = revision;
-    this.variables = followSource(controls.wired, ({ variables }) => variables);
+    this.variables = followSource(controls.wired.wired, ({ variables }) => variables);
     this.#setSettings = setSettings;
     this.#setRevision = setRevision;
   }
@@ -186,6 +178,7 @@ export class WiredForm {
 
   #update(change: (settings: WiredSettings) => Partial<WiredSettings>): void {
     this.#setSettings((settings) => ({ ...settings, ...change(settings) }));
-    if (this.controls.wired.reply) this.controls.commands.forgetReply();
+    const { commands, wired } = this.controls.wired;
+    if (wired.reply) commands.forgetReply();
   }
 }

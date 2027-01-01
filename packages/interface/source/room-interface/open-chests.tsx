@@ -1,13 +1,13 @@
 import { lazy, Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export: 'ChestPanel' });
 const ContractPanel = lazy(() => import('../contract-panel/contract-panel.tsx'), { export: 'ContractPanel' });
 
-export const OpenChests = (props: { readonly controls: WiredChestControls }) => {
-  const content = followSource(props.controls.chests, (source) => source.content);
+export const OpenChests = (props: { readonly controls: HotelControls }) => {
+  const content = followSource(props.controls.wiredChests.chests, (source) => source.content);
   return (
     <>
       <Show when={content().chest}>

@@ -17,7 +17,7 @@ const WINDOWS: Readonly<Record<ChestWindow, (props: ChestWindowProps) => SolidEl
   notices: (props) => <NoticesWindow {...props} />,
   upgrade: (props) => <CapacityWindow {...props} />,
   log: (props) => (
-    <WiredTextProvider load={props.controls.loadTexts}>
+    <WiredTextProvider load={props.controls.wired.loadTexts}>
       <TransactionsWindow controls={props.controls} chestId={props.chest.furnitureId} onClose={props.onClose} />
     </WiredTextProvider>
   ),

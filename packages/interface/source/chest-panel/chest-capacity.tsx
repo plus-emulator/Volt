@@ -14,7 +14,11 @@ export const ChestCapacity = (props: ChestCapacityProps) => {
   const { most } = followCapacity(props);
   const change = (capacity: number): void => {
     const { isLocked, isLockedOnLeaving } = props.settings;
-    props.controls.commands.changeSafety(props.chest.furnitureId, { isLocked, isLockedOnLeaving, capacity });
+    props.controls.wiredChests.commands.changeSafety(props.chest.furnitureId, {
+      isLocked,
+      isLockedOnLeaving,
+      capacity,
+    });
   };
   return (
     <div class={[styles['options'], styles['capacity']]}>

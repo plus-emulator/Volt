@@ -193,6 +193,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
     waitingLines: sources.waitingLines,
-    ...createWiredToolControls(sources, preferences),
+    ...createWiredToolControls(sources),
   };
 };

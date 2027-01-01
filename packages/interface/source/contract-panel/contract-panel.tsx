@@ -1,7 +1,7 @@
 import type { WiredContract } from '@volt/world';
 import { createMemo, Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { WiredFormWindow } from '../wired-form-window/wired-form-window.tsx';
 import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
 import { createContractDraft } from './contract-draft.ts';
@@ -12,7 +12,7 @@ import { RewardRequirements } from './reward-requirements.tsx';
 import { RewardSections } from './reward-sections.tsx';
 
 interface ContractPanelProps {
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
   readonly contract: WiredContract;
 }
 
@@ -25,7 +25,9 @@ const TITLES = {
 
 const ContractEditor = (props: ContractPanelProps) => {
   const text = useWiredTexts();
-  const { building, loadFurnitureList, trading, wired } = props.controls;
+  const { building } = props.controls;
+  const { wired } = props.controls.wired;
+  const { loadFurnitureList, trading } = props.controls.wiredChests;
   const canChange = followSource(wired, (source) => source.canChange);
   const describer = createMemo(() => building.loadDescriber());
   const draft = createContractDraft(() => props.contract);
@@ -69,7 +71,7 @@ const ContractEditor = (props: ContractPanelProps) => {
 };
 
 export const ContractPanel = (props: ContractPanelProps) => (
-  <WiredTextProvider load={props.controls.loadTexts}>
+  <WiredTextProvider load={props.controls.wired.loadTexts}>
     <ContractEditor {...props} />
   </WiredTextProvider>
 );

@@ -1,4 +1,4 @@
-import type { Avatar, Groups, Preferences, ServerForm, Wired, WiredBox, WiredNews, WiredSettings } from '@volt/world';
+import type { Avatar, ServerForm, Wired, WiredBox, WiredNews, WiredSettings } from '@volt/world';
 
 export interface TraxPack {
   readonly title: string;
@@ -6,6 +6,7 @@ export interface TraxPack {
 }
 
 interface WiredCommands {
+  readonly checkVariables: () => void;
   readonly save: (box: WiredBox, settings: WiredSettings) => void;
   readonly close: () => void;
   readonly forgetReply: () => void;
@@ -19,16 +20,12 @@ interface WiredCommands {
 export interface WiredControls {
   readonly wired: Wired;
   readonly commands: WiredCommands;
-  readonly groups: Groups;
-  readonly preferences: Preferences;
   readonly pictureArtUrl: string;
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openMenu: (place: string) => void;
   readonly announce: (news: WiredNews) => void;
   readonly showAlert: (title: string, text: string) => void;
-  readonly requestGroups: () => void;
   readonly readOwnAvatar: () => Pick<Avatar, 'carriedItemId' | 'figure'>;
-  readonly loadCarriedItemTitles: () => Promise<ReadonlyMap<string, string>>;
   readonly readServerForms: () => readonly ServerForm[];
   readonly loadTraxPacks: () => Promise<(pack: number) => TraxPack>;
   readonly playTraxSample: (sampleId: number) => () => void;

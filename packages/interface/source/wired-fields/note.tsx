@@ -24,7 +24,7 @@ export const menuLink =
   (place: string): WiredField =>
   (props) => (
     <div class={styles['link']}>
-      <LinkButton onPress={() => props.form.controls.openMenu(place)}>
+      <LinkButton onPress={() => props.form.controls.wired.openMenu(place)}>
         {props.form.text('wiredfurni.view_in_menu')}
       </LinkButton>
     </div>

@@ -22,7 +22,7 @@ export const figureField: WiredField = (props) => {
           )}
         </Show>
       </div>
-      <PushButton onPress={() => props.form.writePart(FIGURE_PART, props.form.controls.readOwnAvatar().figure)}>
+      <PushButton onPress={() => props.form.writePart(FIGURE_PART, props.form.controls.wired.readOwnAvatar().figure)}>
         {props.form.text('wiredfurni.params.capture.figure')}
       </PushButton>
     </>

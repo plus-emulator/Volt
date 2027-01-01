@@ -2,18 +2,20 @@ import { isRoomOwner } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 import styles from './chests-page.module.css';
 import { createPause } from '../create-pause.ts';
 import parts from './wired-parts.module.css';
 
 const LOCKING_PAUSE = 500;
 
-export const ChestLocks = (props: { readonly controls: WiredChestControls }) => {
+export const ChestLocks = (props: { readonly controls: HotelControls }) => {
   const text = useWiredTexts();
-  const { commands, room, wired } = props.controls;
+  const { room } = props.controls;
+  const { wired } = props.controls.wired;
+  const { commands } = props.controls.wiredChests;
   const canChange = followSource(wired, (source) => source.canChange);
   const isOwner = followSource(room, isRoomOwner);
   const { isPausing, start } = createPause(LOCKING_PAUSE);

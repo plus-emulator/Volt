@@ -3,17 +3,10 @@ import type {
   ChestNotices,
   ChestSafety,
   FurnitureType,
-  Player,
-  Purse,
-  Room,
   TransactionPage,
-  Wired,
   WiredChests,
   WiredContract,
 } from '@volt/world';
-import type { BuildingControls } from './building-controls.ts';
-import type { FurnitureFinder } from './contents-controls.ts';
-import type { LinkControls } from './link-controls.ts';
 
 export interface ListedFurniture extends FurnitureType {
   readonly id: string;
@@ -54,16 +47,6 @@ export interface WiredChestControls {
   readonly chests: WiredChests;
   readonly commands: WiredChestCommands;
   readonly trading: WiredTradeCommands;
-  readonly wired: Wired;
-  readonly room: Room;
-  readonly player: Player;
-  readonly purse: Purse;
-  readonly building: BuildingControls;
-  readonly links: LinkControls;
-  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
-  readonly locateImage: (path: string) => string;
-  readonly openProfile: (accountId: number) => void;
   readonly loadFurnitureList: () => Promise<readonly ListedFurniture[]>;
-  readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadCreditTypeIds: () => Promise<ReadonlySet<number>>;
 }

@@ -51,7 +51,6 @@ export interface ScreenControls {
 }
 
 export interface WiredRoomControls {
-  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly snapshot: WiredRoom;
   readonly cinematic: CinematicControls;
   readonly labels: LabelControls;
@@ -60,5 +59,4 @@ export interface WiredRoomControls {
   readonly screens: ScreenControls;
   readonly chooseMenuEntry: (holder: HolderReference, entryId: number) => void;
   readonly closeMenu: () => void;
-  readonly pictureArtUrl: string;
 }

@@ -2,15 +2,17 @@ import { isRoomOwner } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from './room-settings-page.module.css';
 import parts from './wired-parts.module.css';
 
-export const RoomReloading = (props: { readonly controls: WiredMenuControls }) => {
+export const RoomReloading = (props: { readonly controls: HotelControls }) => {
   const text = useWiredTexts();
-  const { commands, room, wired } = props.controls;
+  const { room } = props.controls;
+  const { wired } = props.controls.wired;
+  const { commands } = props.controls.wiredMenu;
   const [isAsking, setIsAsking] = createSignal(false);
   const isOwner = followSource(room, isRoomOwner);
   const canChange = followSource(wired, (source) => source.canChange);

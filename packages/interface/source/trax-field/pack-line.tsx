@@ -16,7 +16,7 @@ interface PackLineProps {
 
 export const PackLine = (props: PackLineProps) => {
   const [isPicking, setIsPicking] = createSignal(false);
-  const packs = createMemo(() => props.form.controls.loadTraxPacks());
+  const packs = createMemo(() => props.form.controls.wired.loadTraxPacks());
   const describePack = (pack: number): TraxPack => {
     const { iconUrl, title } = packs()(pack);
     return { iconUrl, title: title || props.form.text('wiredfurni.params.trax_sound.pack_name', { id: pack }) };

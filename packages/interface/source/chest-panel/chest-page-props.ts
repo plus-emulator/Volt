@@ -1,8 +1,8 @@
 import type { ChestRights, ChestSettings, OpenChest } from '@volt/world';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export interface ChestPageProps {
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
   readonly chest: OpenChest;
   readonly settings: ChestSettings;
   readonly rights: ChestRights;

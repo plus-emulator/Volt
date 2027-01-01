@@ -86,7 +86,7 @@ const explained = new WeakSet<WiredForm>();
 const explainReload = (form: WiredForm): void => {
   if (explained.has(form) || form.box.settings.numbers[0] === EVERYONE) return;
   explained.add(form);
-  form.controls.showAlert(
+  form.controls.wired.showAlert(
     form.text('wiredfurni.params.furni_visualization.audience.everyone_info.title'),
     form.text('wiredfurni.params.furni_visualization.audience.everyone_info.body'),
   );

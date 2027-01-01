@@ -1,9 +1,9 @@
 import type { TransactionPage } from '@volt/world';
 import { createMemo, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
@@ -14,7 +14,7 @@ import { TransactionsTop } from './transactions-top.tsx';
 import styles from './transactions-window.module.css';
 
 interface TransactionsWindowProps {
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
   readonly chestId?: number;
   readonly onClose: () => void;
 }
@@ -29,7 +29,9 @@ const TRANSACTIONS_RULES: WindowRules = {
 
 export const TransactionsWindow = (props: TransactionsWindowProps) => {
   const text = useWiredTexts();
-  const { chests, commands, openProfile, room } = props.controls;
+  const { room } = props.controls;
+  const { open: openProfile } = props.controls.profile;
+  const { chests, commands } = props.controls.wiredChests;
   const received = followSource(chests, ({ content }) => content.transactions);
   const page = createMemo((previous: TransactionPage | undefined) => {
     const newest = received();

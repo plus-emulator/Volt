@@ -1,17 +1,17 @@
 import { type HoldingOwner, PLAYER_HOLDER } from '@volt/world';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SearchingIcon } from '../searching-icon/searching-icon.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { followPlayerHoldings } from './follow-player-holdings.ts';
 import { HoldingOwnerFacts } from './holding-owner-facts.tsx';
 import styles from './player-holdings-window.module.css';
 import { VariableValues } from './variable-values.tsx';
 
 interface PlayerHoldingsWindowProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly owner: HoldingOwner;
   readonly onClose: () => void;
 }
@@ -30,7 +30,7 @@ export const PlayerHoldingsWindow = (props: PlayerHoldingsWindowProps) => {
     <Panel
       title={text('wiredmenu.variable_management_detail.title')}
       rules={HOLDINGS_RULES}
-      onHelp={props.controls.openHoldingsHelp}
+      onHelp={props.controls.wiredMenu.openHoldingsHelp}
       onClose={props.onClose}
     >
       <div class={styles['window']}>
@@ -41,7 +41,7 @@ export const PlayerHoldingsWindow = (props: PlayerHoldingsWindowProps) => {
             <SearchingIcon isSearching={isSearching()} />
           </span>
         </div>
-        <HoldingOwnerFacts owner={props.owner} holdings={holdings()} onOpenProfile={props.controls.openProfile} />
+        <HoldingOwnerFacts owner={props.owner} holdings={holdings()} onOpenProfile={props.controls.profile.open} />
         <VariableValues
           title={text('wiredmenu.variable_management_detail.variables')}
           controls={props.controls}

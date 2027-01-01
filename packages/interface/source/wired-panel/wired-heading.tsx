@@ -27,7 +27,8 @@ const splitName = (name: string): readonly [kind: string, title: string] => {
 };
 
 const findLink = (form: WiredForm, link: BoxLink): (() => void) | undefined => {
-  const { box, controls } = form;
+  const { box } = form;
+  const controls = form.controls.wired;
   if (link === 'snapshot') return () => controls.commands.applySnapshot(box.furnitureId);
   if (link === 'log') return () => controls.openMenu('logs');
   const canOpenMenu = controls.wired.canRead && splitParts(box.settings.text)[0] !== '';

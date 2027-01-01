@@ -15,7 +15,8 @@ const UNKNOWN_SETTINGS: WiredRoomSettings = { changers: 0, readers: 0, timeZone:
 
 export const RoomSettingsPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { commands, menu, preferences, room } = props.controls;
+  const { preferences, room } = props.controls;
+  const { commands, menu } = props.controls.wiredMenu;
   const settings = followSource(menu, ({ content }) => content.roomSettings ?? UNKNOWN_SETTINGS);
   const isOwner = followSource(room, isRoomOwner);
   const change = (wanted: Partial<WiredRoomSettings>): void =>

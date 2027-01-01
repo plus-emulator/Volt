@@ -10,7 +10,7 @@ const nameItem = (itemId: number): string => `handitem${itemId}`;
 export const carriedItem = (hint: FieldText, offered: readonly number[]): WiredField =>
   section('wiredfurni.params.handitem', [
     (props) => {
-      const titles = createMemo(() => props.form.controls.loadCarriedItemTitles());
+      const titles = createMemo(() => props.form.controls.announcements.loadCarriedItemTitles());
       const chosen = () => props.form.readNumber(0);
       const options = () =>
         [...new Set([...offered, chosen()])].map((itemId) => ({
@@ -27,7 +27,9 @@ export const carriedItem = (hint: FieldText, offered: readonly number[]): WiredF
               onChange={(itemId) => props.form.writeNumber(0, itemId)}
             />
           </Loading>
-          <PushButton onPress={() => props.form.writeNumber(0, props.form.controls.readOwnAvatar().carriedItemId)}>
+          <PushButton
+            onPress={() => props.form.writeNumber(0, props.form.controls.wired.readOwnAvatar().carriedItemId)}
+          >
             {props.form.text('wiredfurni.params.capture.handitem')}
           </PushButton>
         </>

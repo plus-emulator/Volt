@@ -10,7 +10,8 @@ interface CommandParts {
 }
 
 export const listBoxCommands = (form: WiredForm, parts: CommandParts): readonly BoxCommand[] => {
-  const { box, controls, settings } = form;
+  const { box, settings } = form;
+  const controls = form.controls.wired;
   const isDisabled = !parts.canChange;
   const copied = findCopiedSettings(box);
   const hasPicks = settings().picks.length + settings().secondPicks.length > 0;

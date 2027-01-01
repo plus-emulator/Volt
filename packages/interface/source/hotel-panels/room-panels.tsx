@@ -80,13 +80,13 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     </LoadedPanel>
     <OpenPanel opening={props.openPanels.get('wired')}>
       <WiredMenuPanel
-        controls={props.controls.wiredMenu}
+        controls={props.controls}
         opening={props.openPanels.get('wired')}
         onClose={() => props.onToggle('wired')}
       />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('donation')}>
-      <DonationWindow controls={props.controls.wiredChests} onClose={() => props.onToggle('donation')} />
+      <DonationWindow controls={props.controls} onClose={() => props.onToggle('donation')} />
     </OpenPanel>
   </Show>
 );

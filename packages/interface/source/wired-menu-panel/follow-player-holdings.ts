@@ -1,16 +1,17 @@
 import type { HoldingOwner } from '@volt/world';
 import { createEffect, createMemo } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { createSearching } from '../searching-icon/create-searching.ts';
-import type { VariableWrite, WiredMenuControls } from '../wired-menu-controls.ts';
+import type { VariableWrite } from '../wired-menu-controls.ts';
 
 interface PlayerHoldingsProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly owner: HoldingOwner;
 }
 
 export const followPlayerHoldings = (props: PlayerHoldingsProps) => {
-  const { commands, menu } = props.controls;
+  const { commands, menu } = props.controls.wiredMenu;
   const received = followSource(menu, ({ content }) => content.playerHoldings);
   const holdings = createMemo(() =>
     received()?.accountId === props.owner.accountId && received()?.holderType === props.owner.holderType

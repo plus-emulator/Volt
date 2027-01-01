@@ -17,7 +17,8 @@ const NO_FAULTS: readonly WiredFault[] = [];
 
 export const MonitorPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { commands, menu, wired } = props.controls;
+  const { wired } = props.controls.wired;
+  const { commands, menu } = props.controls.wiredMenu;
   const load = followSource(menu, ({ content }) => content.load);
   const faults = followSource(menu, ({ content }) => content.faults ?? NO_FAULTS);
   const canChange = followSource(wired, (source) => source.canChange);

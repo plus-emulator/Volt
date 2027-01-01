@@ -40,7 +40,7 @@ export const traxField = (row: TraxRow): WiredField => {
           <TraxPad
             pack={pack()}
             chosen={sample()}
-            playSample={props.form.controls.playTraxSample}
+            playSample={props.form.controls.wired.playTraxSample}
             onChoose={setSample}
           />
           <PushButton isDisabled={sample() === 0} onPress={applySample}>

@@ -83,7 +83,7 @@ export const messageField = ({
             clean={clean}
             look={readLook(props.form)}
             placeholders={props.form.box.suggestions.placeholders}
-            preferences={props.form.controls.preferences}
+            preferences={props.form.controls.preferences.preferences}
             wiredStyle={props.form.style}
             onChange={(words) => props.form.writePart(part, words)}
             onClose={() => setIsOpen(false)}

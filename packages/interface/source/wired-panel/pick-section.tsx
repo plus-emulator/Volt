@@ -33,18 +33,18 @@ export const PickSection = (props: PickSectionProps) => {
   });
   createEffect(
     () => (props.isPastingInto ? undefined : activeList()),
-    (list) => list && props.form.picking.pickFurniture((picked) => props.form.togglePick(list, picked)),
+    (list) => list && props.form.controls.picking.pickFurniture((picked) => props.form.togglePick(list, picked)),
   );
   const hasTwoLists = () =>
     PICK_LISTS.every(({ source }) => props.form.box.furnitureChoices.some((choices) => choices.includes(source)));
   createEffect(
     () => props.form.box.furnitureId,
-    (id) => props.form.picking.highlight([{ kind: 'floor', id }], 'opened'),
+    (id) => props.form.controls.picking.highlight([{ kind: 'floor', id }], 'opened'),
   );
   for (const { list, source } of PICK_LISTS) {
     const shownPicks = createMemo(() => (isUsed(list, source) ? props.form.settings()[list] : NO_PICKS));
     const look = () => (hasTwoLists() ? (`${source === FIRST_PICKS ? 'first' : 'second'}Picks` as const) : 'picked');
-    createEffect(shownPicks, (picks) => props.form.picking.highlight(picks.map(readPick), look()));
+    createEffect(shownPicks, (picks) => props.form.controls.picking.highlight(picks.map(readPick), look()));
   }
   const caption = () =>
     props.form.text('wiredfurni.pickfurnis.caption', {

@@ -69,7 +69,7 @@ export const webKey = (title: FieldText, isReadKey: boolean): WiredField => {
   const part = isReadKey ? READ_KEY : WRITE_KEY;
   const hasKey = (form: WiredForm): boolean => form.readPart(part) !== '';
   const create: WiredField = (props) => (
-    <PushButton onPress={() => props.form.controls.commands.createKey(props.form.box.furnitureId, isReadKey)}>
+    <PushButton onPress={() => props.form.controls.wired.commands.createKey(props.form.box.furnitureId, isReadKey)}>
       {props.form.text(
         hasKey(props.form) ? 'wiredfurni.params.web_api.regenerate' : 'wiredfurni.params.web_api.generate',
       )}
@@ -87,10 +87,10 @@ export const webKey = (title: FieldText, isReadKey: boolean): WiredField => {
   );
   const shownKey: WiredField = (props) => {
     const receiveKey = (): void => {
-      const { reply } = props.form.controls.wired;
+      const { reply } = props.form.controls.wired.wired;
       if (reply?.kind === 'keyCreated' && reply.isReadKey === isReadKey) storeKey(props.form, part, reply.key);
     };
-    onCleanup(props.form.controls.wired.subscribe(receiveKey));
+    onCleanup(props.form.controls.wired.wired.subscribe(receiveKey));
     return (
       <input
         class={textStyles['field']}

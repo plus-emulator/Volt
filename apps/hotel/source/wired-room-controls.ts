@@ -25,10 +25,8 @@ const createRankingControls = ({ chooseVariable, follow }: HotelSession['ranking
 export const createWiredRoomControls = (
   snapshot: WiredRoom,
   { clicks, panelCommands, rankings }: HotelSession,
-  { loadTexts, pictureArtUrl }: Pick<WiredRoomControls, 'loadTexts' | 'pictureArtUrl'>,
 ): WiredRoomControls => ({
   snapshot,
-  loadTexts,
   cinematic: panelCommands.cinematic,
   labels: createLabelControls(snapshot.labels, panelCommands.labels),
   links: panelCommands.links,
@@ -36,5 +34,4 @@ export const createWiredRoomControls = (
   screens: panelCommands.screens,
   chooseMenuEntry: clicks.chooseMenuEntry,
   closeMenu: clicks.closeMenu,
-  pictureArtUrl,
 });

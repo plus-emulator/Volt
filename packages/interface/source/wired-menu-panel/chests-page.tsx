@@ -16,13 +16,13 @@ const NEWEST = { pageNumber: 1, pageSize: 10 };
 
 export const ChestsPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { chests, commands } = props.controls.chests;
+  const { chests, commands } = props.controls.wiredChests;
   const received = followSource(chests, ({ content }) => content.transactions);
   const rows = createMemo((previous: readonly WiredTransaction[] = []) => {
     const page = received();
     return page && page.chestId === undefined && page.pageSize === NEWEST.pageSize ? page.transactions : previous;
   });
-  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.openProfile });
+  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.profile.open });
   repeatRequest(
     () => undefined,
     () => commands.requestTransactions(undefined, NEWEST),
@@ -30,7 +30,7 @@ export const ChestsPage = (props: WiredPageProps) => {
   );
   return (
     <div class={styles['page']}>
-      <ChestLocks controls={props.controls.chests} />
+      <ChestLocks controls={props.controls} />
       <section class={styles['transactions']}>
         <h4 class={[parts['heading'], styles['heading']]}>
           {text('wiredmenu.chests.room_logs')}

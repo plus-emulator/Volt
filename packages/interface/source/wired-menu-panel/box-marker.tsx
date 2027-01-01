@@ -1,13 +1,13 @@
 import { readPick, type WiredSubject } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
 import { hasSameItems } from '../has-same-items.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from './inspection-page.module.css';
 
 interface BoxMarkerProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly boxIds: readonly number[];
   readonly subject: WiredSubject;
 }

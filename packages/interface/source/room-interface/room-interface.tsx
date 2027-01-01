@@ -72,8 +72,8 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         onEnterRoom={props.controls.navigator.enterRoom}
       />
       <OpenWired controls={props.controls} />
-      <OpenChests controls={props.controls.wiredChests} />
-      <OpenRewards windows={props.controls.announcements.rewardWindows} controls={props.controls.wiredChests} />
+      <OpenChests controls={props.controls} />
+      <OpenRewards windows={props.controls.announcements.rewardWindows} controls={props.controls} />
       <OpenHighScores controls={props.controls} />
     </>
   );

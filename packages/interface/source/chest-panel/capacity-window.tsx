@@ -17,7 +17,7 @@ export const CapacityWindow = (props: ChestWindowProps) => {
   const { isStarter, most, step, upgradesLeft } = followCapacity(props);
   const [wantedUpgrades, setWantedUpgrades] = createSignal(1);
   const closeAfter = closeOnNews(
-    props.controls,
+    props.controls.wiredChests,
     ({ kind }) => kind === 'upgraded',
     () => props.onClose(),
   );
@@ -49,7 +49,7 @@ export const CapacityWindow = (props: ChestWindowProps) => {
           <img src={props.controls.locateImage(locatePointsImage(DIAMONDS))} alt={findPointsName(DIAMONDS)} />
         </>
       }
-      onBuy={() => closeAfter(() => props.controls.commands.upgrade(props.chest.furnitureId, upgrades()))}
+      onBuy={() => closeAfter(() => props.controls.wiredChests.commands.upgrade(props.chest.furnitureId, upgrades()))}
     >
       <h4>{readText('wiredchests.upgrade.capacity.extra', { purchase_capacity: extra() })}</h4>
       <p>{readText('wiredchests.upgrade.capacity.current', { current_capacity: most() })}</p>

@@ -13,7 +13,7 @@ interface WiredButtonProps extends PanelToggles {
 }
 
 export const WiredButton = (props: WiredButtonProps) => {
-  const canReadWired = followSource(props.controls.wiredMenu.wired, ({ canRead }) => canRead);
+  const canReadWired = followSource(props.controls.wired.wired, ({ canRead }) => canRead);
   const hasWiredMenu = followSource(props.controls.preferences.preferences, ({ wired }) => wired.hasWiredMenu);
   return (
     <Show when={props.visit.phase === 'inside' && canReadWired() && hasWiredMenu()}>

@@ -6,7 +6,8 @@ import { explainRefusal } from './explain-refusal.ts';
 import type { WiredForm } from './wired-form.ts';
 
 export const followSaving = (form: WiredForm, reply: Accessor<WiredReply | undefined>) => {
-  const { box, controls } = form;
+  const { box } = form;
+  const controls = form.controls.wired;
   const { commands } = controls;
   const [isPastingInto, setIsPastingInto] = createSignal(false);
   const [isSaving, setIsSaving] = createSignal(false);

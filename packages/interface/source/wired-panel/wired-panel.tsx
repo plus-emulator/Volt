@@ -65,14 +65,11 @@ const BoxFields = (props: BoxFieldsProps) => (
 );
 
 const openForm = (props: WiredPanelProps, style: WiredStyle, text: WiredTextReader) => {
-  const { picking, wired, wiredRoom } = props.controls;
-  const { box, description } = describeBox(props.box, wired);
+  const { box, description } = describeBox(props.box, props.controls.wired);
   const form = new WiredForm({
     box,
-    controls: wired,
-    picking,
+    controls: props.controls,
     rows: listSourceRows(box, description.sources),
-    showRankingDraft: wiredRoom.rankings.showDraft,
     style,
     text,
   });
@@ -82,7 +79,7 @@ const openForm = (props: WiredPanelProps, style: WiredStyle, text: WiredTextRead
 const WiredEditor = (props: WiredPanelProps) => {
   const controls = props.controls.wired;
   const { wired } = controls;
-  const { isHoliday, style } = followBoxStyle(controls);
+  const { isHoliday, style } = followBoxStyle(props.controls);
   const { description, form } = openForm(props, style, useWiredTexts());
   const { box } = form;
   const canChange = followSource(wired, (source) => source.canChange);

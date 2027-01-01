@@ -38,13 +38,13 @@ const followSelected = (selection: RoomSelection, readHolder: () => number) => {
 
 export const InspectionPage = (props: WiredPageProps) => {
   const text = useWiredTexts();
-  const { checkVariables, commands, menu, selection } = props.controls;
+  const { commands, menu } = props.controls.wiredMenu;
   const [isPinned, setIsPinned] = createSignal(false);
   const inspected = followSource(menu, ({ content }) => content.inspected);
   const shown = createMemo(() => (isSameSubject(inspected(), props.subject) ? inspected() : undefined));
   const isPickable = () => props.subject.holder === FURNITURE_HOLDER || props.subject.holder === PLAYER_HOLDER;
-  const selected = followSelected(selection, () => props.subject.holder);
-  checkVariables();
+  const selected = followSelected(props.controls.selection, () => props.subject.holder);
+  props.controls.wired.commands.checkVariables();
   createEffect(selected, (subject) => {
     if (subject && !isSameSubject(props.subject, subject) && !(isPinned() && shown())) props.onInspect(subject);
   });

@@ -1,11 +1,12 @@
 import type { HoldingOwner } from '@volt/world';
 import { createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import { LIST_RULES } from '../wired-list/list-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { HoldingsSearch, WiredMenuControls } from '../wired-menu-controls.ts';
+import type { HoldingsSearch } from '../wired-menu-controls.ts';
 import { HoldingRows } from './holding-rows.tsx';
 import { EVERY_TYPE, HoldingsFilters } from './holdings-filters.tsx';
 import styles from '../wired-list/wired-list.module.css';
@@ -13,7 +14,7 @@ import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 
 interface HoldingsWindowProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly variableId: string;
   readonly onManage: (owner: HoldingOwner) => void;
   readonly onClose: () => void;
@@ -21,7 +22,9 @@ interface HoldingsWindowProps {
 
 export const HoldingsWindow = (props: HoldingsWindowProps) => {
   const text = useWiredTexts();
-  const { commands, menu, openProfile, wired } = props.controls;
+  const { open: openProfile } = props.controls.profile;
+  const { wired } = props.controls.wired;
+  const { commands, menu } = props.controls.wiredMenu;
   const holdings = followSource(menu, ({ content }) => content.holdings);
   const variables = followSource(wired, (source) => source.variables);
   const variable = () => variables().get(props.variableId);

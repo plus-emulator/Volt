@@ -7,7 +7,7 @@ import { row, section } from './section.tsx';
 
 const areaButtons: WiredField = (props) => {
   const choice = createAreaChoice({
-    picking: untrack(() => props.form.picking),
+    picking: untrack(() => props.form.controls.picking),
     tone: 'brighten',
     area: () => {
       const [x = 0, y = 0, width = 0, length = 0] = props.form.settings().numbers;

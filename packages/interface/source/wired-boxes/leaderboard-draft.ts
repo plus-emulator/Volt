@@ -44,8 +44,10 @@ const readDraft = (form: WiredForm): Omit<Ranking, 'revision'> | undefined => {
 export const leaderboardDraft: WiredField = (props) => {
   const draft = createMemo(() => readDraft(props.form));
   createEffect(draft, (ranking) => {
-    props.form.showRankingDraft(ranking && { ranking, onMove: (place) => writePlace(props.form, place) });
+    props.form.controls.wiredRoom.rankings.showDraft(
+      ranking && { ranking, onMove: (place) => writePlace(props.form, place) },
+    );
   });
-  onCleanup(() => props.form.showRankingDraft(undefined));
+  onCleanup(() => props.form.controls.wiredRoom.rankings.showDraft(undefined));
   return undefined;
 };

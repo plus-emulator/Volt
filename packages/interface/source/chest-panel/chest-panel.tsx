@@ -1,10 +1,10 @@
 import { findChestRights, isRoomOwner, type OpenChest, readChestSettings } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ChestContents } from './chest-contents.tsx';
@@ -14,7 +14,7 @@ import styles from './chest-panel.module.css';
 import { type ChestWindow, OpenChestWindow } from './open-chest-window.tsx';
 
 interface ChestPanelProps {
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
   readonly chest: OpenChest;
 }
 
@@ -39,7 +39,9 @@ const describeWindow = (kind: OpenChest['kind'], footer: keyof typeof FOOTER_HEI
 };
 
 export const ChestPanel = (props: ChestPanelProps) => {
-  const { commands, player, room, wired } = props.controls;
+  const { player, room } = props.controls;
+  const { wired } = props.controls.wired;
+  const { commands } = props.controls.wiredChests;
   loadPanelArt('inventory', 'wired-chest');
   const readText = useWindowTexts();
   const [openWindow, setOpenWindow] = createSignal<ChestWindow>();

@@ -1,7 +1,7 @@
 import type { HoldingOwner, WiredFault } from '@volt/world';
 import { lazy } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 
 const FaultWindow = lazy(() => import('./fault-window.tsx'), { export: 'FaultWindow' });
 const HoldingsWindow = lazy(() => import('./holdings-window.tsx'), { export: 'HoldingsWindow' });
@@ -20,7 +20,7 @@ export interface OpenWiredWindows {
 }
 
 interface WiredWindowsProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly opened: OpenWiredWindows;
   readonly onChange: (change: OpenWiredWindows) => void;
 }
@@ -31,7 +31,7 @@ export const WiredWindows = (props: WiredWindowsProps) => (
       {(fault) => <FaultWindow fault={fault()} onClose={() => props.onChange({ fault: undefined })} />}
     </LoadedPanel>
     <LoadedPanel when={props.opened.hasRoomLog}>
-      <RoomLogWindow controls={props.controls} onClose={() => props.onChange({ hasRoomLog: false })} />
+      <RoomLogWindow controls={props.controls.wiredMenu} onClose={() => props.onChange({ hasRoomLog: false })} />
     </LoadedPanel>
     <LoadedPanel when={props.opened.holdingsOf} isKeyed>
       {(variableId) => (
@@ -53,7 +53,7 @@ export const WiredWindows = (props: WiredWindowsProps) => (
       )}
     </LoadedPanel>
     <LoadedPanel when={props.opened.hasTransactions}>
-      <TransactionsWindow controls={props.controls.chests} onClose={() => props.onChange({ hasTransactions: false })} />
+      <TransactionsWindow controls={props.controls} onClose={() => props.onChange({ hasTransactions: false })} />
     </LoadedPanel>
   </>
 );

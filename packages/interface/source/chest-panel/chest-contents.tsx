@@ -16,7 +16,9 @@ export const ChestContents = (props: ChestPageProps) => (
               furnitureId={chest().furnitureId}
               credits={chest().credits}
               canWithdraw={props.rights.canWithdraw}
-              onWithdraw={(credits) => props.controls.commands.withdrawCredits(chest().furnitureId, credits)}
+              onWithdraw={(credits) =>
+                props.controls.wiredChests.commands.withdrawCredits(chest().furnitureId, credits)
+              }
             />
           )}
         </Show>
@@ -27,7 +29,9 @@ export const ChestContents = (props: ChestPageProps) => (
           stored={chest.stored}
           building={props.controls.building}
           canWithdraw={props.rights.canWithdraw}
-          onWithdraw={(type, amount) => props.controls.commands.withdrawFurniture(chest.furnitureId, type, amount)}
+          onWithdraw={(type, amount) =>
+            props.controls.wiredChests.commands.withdrawFurniture(chest.furnitureId, type, amount)
+          }
         />
       )}
     </Show>

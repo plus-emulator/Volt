@@ -18,7 +18,7 @@ export const SettingsWindow = (props: ChestWindowProps) => {
   const [isUpgrading, setIsUpgrading] = createSignal(false);
   const draft = (): ChestDisplay => ({ ...props.settings, ...changes() });
   const closeAfter = closeOnNews(
-    props.controls,
+    props.controls.wiredChests,
     (news) => isSaved(news, props.chest, 'settings'),
     () => props.onClose(),
   );
@@ -26,7 +26,9 @@ export const SettingsWindow = (props: ChestWindowProps) => {
     setChanges((previous) => ({ ...previous, ...wanted }));
   };
   const save = (isWired: boolean): void =>
-    closeAfter(() => props.controls.commands.changeSettings(props.chest.furnitureId, { ...draft(), isWired }));
+    closeAfter(() =>
+      props.controls.wiredChests.commands.changeSettings(props.chest.furnitureId, { ...draft(), isWired }),
+    );
   return (
     <>
       <WiredFormWindow

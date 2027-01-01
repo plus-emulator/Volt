@@ -1,13 +1,13 @@
 import { FURNITURE_HOLDER, type WiredSubject } from '@volt/world';
 import { type Component, createEffect, createMemo, createSignal, lazy, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { announceRefusals } from './announce-refusals.ts';
 import { isRoomLogWanted, readWantedPlace } from './read-wanted-place.ts';
 import styles from './wired-menu-panel.module.css';
@@ -16,7 +16,7 @@ import { type OpenWiredWindows, WiredWindows } from './wired-windows.tsx';
 
 interface WiredMenuPanelProps {
   readonly opening: PanelOpening | undefined;
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -56,11 +56,11 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
   const change = (wanted: OpenWiredWindows): void => {
     setOpened((previous) => ({ ...previous, ...wanted }));
   };
-  const canRead = followSource(props.controls.wired, (source) => source.canRead);
+  const canRead = followSource(props.controls.wired.wired, (source) => source.canRead);
   createEffect(canRead, (isAllowed) => {
     if (!isAllowed) props.onClose();
   });
-  announceRefusals(props.controls.menu, props.controls.announce);
+  announceRefusals(props.controls.wiredMenu.menu, props.controls.wired.announce);
   const tabs = createMemo(() => PAGE_NAMES.map((name) => ({ value: name, title: text(`wiredmenu.${name}.tab`) })));
   return (
     <>
@@ -93,7 +93,7 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
 };
 
 export const WiredMenuPanel = (props: WiredMenuPanelProps) => (
-  <WiredTextProvider load={props.controls.loadTexts}>
+  <WiredTextProvider load={props.controls.wired.loadTexts}>
     <WiredMenu {...props} />
   </WiredTextProvider>
 );

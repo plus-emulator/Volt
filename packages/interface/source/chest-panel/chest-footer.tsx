@@ -31,12 +31,12 @@ export const ChestFooter = (props: ChestFooterProps) => {
             isDisabled={!props.rights.canWithdraw || props.settings.amount === 0}
             question={readText('wiredchests.withdraw_all.confirm.title')}
             consequence={readText('wiredchests.withdraw_all.confirm.desc')}
-            onConfirm={() => props.controls.commands.empty(props.chest.furnitureId)}
+            onConfirm={() => props.controls.wiredChests.commands.empty(props.chest.furnitureId)}
           />
         </Show>
         <PushButton
           isDisabled={!props.rights.canDeposit}
-          onPress={() => props.controls.commands.startDeposit(props.chest.furnitureId)}
+          onPress={() => props.controls.wiredChests.commands.startDeposit(props.chest.furnitureId)}
         >
           {readText(props.canInspect ? 'wiredchests.start_deposit' : 'wiredchests.donate')}
         </PushButton>

@@ -86,7 +86,7 @@ export const RankingBoards = (props: { readonly controls: HotelControls }) => {
   const shown = followSource(props.controls.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
   const rankings = createMemo(() => applyRankingDraft(shown(), props.controls.wiredRoom.rankings.draft()));
   return (
-    <WiredTextProvider load={props.controls.wiredRoom.loadTexts}>
+    <WiredTextProvider load={props.controls.wired.loadTexts}>
       <div class={styles['boards']}>
         <For each={rankings()} keyed={({ id }) => id}>
           {(ranking) => <PlacedRanking ranking={ranking()} controls={props.controls} />}

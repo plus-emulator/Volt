@@ -1,14 +1,14 @@
 import { createMemo, createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { CoinPicture } from './coin-picture.tsx';
 import styles from './stored-credits.module.css';
 import { WithdrawField } from './withdraw-field.tsx';
 
 interface StoredCreditsProps {
-  readonly controls: Pick<WiredChestControls, 'loadFurnitureFinder' | 'room'>;
+  readonly controls: HotelControls;
   readonly furnitureId: number;
   readonly credits: number;
   readonly canWithdraw: boolean;
@@ -18,7 +18,8 @@ interface StoredCreditsProps {
 const DARK_CLASS = 'wf_storage_coins1';
 
 export const StoredCredits = (props: StoredCreditsProps) => {
-  const { loadFurnitureFinder, room } = props.controls;
+  const { room } = props.controls;
+  const { loadFurnitureFinder } = props.controls.contents;
   const readText = useWindowTexts();
   const [wanted, setWanted] = createSignal(1);
   const finder = createMemo(() => loadFurnitureFinder());

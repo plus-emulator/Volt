@@ -15,7 +15,7 @@ export const VariablePictures = (props: VariablePicturesProps) => {
   const piles = followSource(props.controls.wiredRoom.snapshot.pictures, (pictures) => pictures.piles);
   const [leftUntil, setLeftUntil] = createSignal(0);
   const placedPiles = createMemo<readonly PlacedPile[]>((before = []) => keepLeaving(before, piles(), leftUntil()));
-  const locateArt = (name: string): string => `${props.controls.wiredRoom.pictureArtUrl}/${name}.png`;
+  const locateArt = (name: string): string => `${props.controls.wired.pictureArtUrl}/${name}.png`;
   const pointedName = (): string | undefined => {
     const holder = props.controls.selection.pointed();
     return holder && nameHolder(holder);

@@ -1,10 +1,10 @@
 import { canPayWith, type OwnedFurniture, type WiredTrade } from '@volt/world';
 import { createMemo } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { TradeTable } from '../trade-table/trade-table.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { createWiredAnswers } from './create-wired-answers.ts';
 import { isPayment } from './is-payment.ts';
 import { TimeLeft } from './time-left.tsx';
@@ -12,14 +12,15 @@ import { TradeTerms } from './trade-terms.tsx';
 import { WiredOffers } from './wired-offers.tsx';
 
 interface WiredTradeSectionProps {
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
   readonly trade: WiredTrade;
   readonly openPreview: ProductPreviewOpener;
   readonly onCancel: () => void;
 }
 
 export const WiredTradeSection = (props: WiredTradeSectionProps) => {
-  const { building, loadCreditTypeIds, trading } = props.controls;
+  const { building } = props.controls;
+  const { loadCreditTypeIds, trading } = props.controls.wiredChests;
   loadPanelArt('wired-trade');
   const readText = useWindowTexts();
   const { answers, checkingLeft, hasConfirmed, isChecking } = createWiredAnswers(trading);

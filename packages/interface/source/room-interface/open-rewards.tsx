@@ -1,14 +1,14 @@
 import { For, lazy } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
 import type { RewardWindows } from '../reward-panel/create-reward-windows.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 const RewardPanel = lazy(() => import('../reward-panel/reward-panel.tsx'), { export: 'RewardPanel' });
 
 interface OpenRewardsProps {
   readonly windows: RewardWindows;
-  readonly controls: WiredChestControls;
+  readonly controls: HotelControls;
 }
 
 export const OpenRewards = (props: OpenRewardsProps) => (

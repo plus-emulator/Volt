@@ -46,7 +46,7 @@ const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }
           <PictureCanvas
             shown={shown()}
             isSeen={true}
-            locateArt={(name) => `${props.form.controls.pictureArtUrl}/${name}.png`}
+            locateArt={(name) => `${props.form.controls.wired.pictureArtUrl}/${name}.png`}
             onPaint={fitZoom}
           />
         </LoadedPanel>

@@ -2,15 +2,15 @@ import { FURNITURE_HOLDER, PLAYER_HOLDER, readPick, type WiredSubject } from '@v
 import { createMemo, Loading, Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { BoxMarker } from './box-marker.tsx';
 import styles from './inspection-page.module.css';
 import parts from './wired-parts.module.css';
 
 interface InspectionPreviewProps {
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly subject: WiredSubject;
   readonly boxIds: readonly number[];
 }
@@ -28,7 +28,7 @@ const FurniturePreview = (props: Pick<InspectionPreviewProps, 'controls' | 'subj
     const furniture = props.controls.room.findFurniture(reference);
     if (!furniture) return undefined;
     const { state, typeId } = furniture;
-    const painter = await props.controls.loadFurniturePainter({ kind: reference.kind, state, typeId });
+    const painter = await props.controls.building.loadFurniturePainter({ kind: reference.kind, state, typeId });
     return painter?.paint(FRONT, state);
   });
   return (

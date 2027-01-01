@@ -1,20 +1,4 @@
-import type {
-  HoldingOwner,
-  Room,
-  ValueChange,
-  Wired,
-  WiredMenu,
-  WiredNews,
-  WiredRoomSettings,
-  WiredSubject,
-} from '@volt/world';
-import type { BuildingControls } from './building-controls.ts';
-import type { PreferenceControls } from './preference-controls.ts';
-import type { ProfileControls } from './profile-controls.ts';
-import type { RoomPicking } from './room-picking.ts';
-import type { RoomSelection } from './room-selection.ts';
-import type { RoomView } from './room-view.ts';
-import type { WiredChestControls } from './wired-chest-controls.ts';
+import type { HoldingOwner, ValueChange, WiredMenu, WiredRoomSettings, WiredSubject } from '@volt/world';
 
 export interface RoomLogSearch {
   readonly pageNumber: number;
@@ -54,19 +38,6 @@ interface WiredMenuCommands {
 
 export interface WiredMenuControls {
   readonly menu: WiredMenu;
-  readonly wired: Wired;
-  readonly room: Room;
   readonly commands: WiredMenuCommands;
-  readonly picking: RoomPicking;
-  readonly selection: RoomSelection;
-  readonly locateImage: (path: string) => string;
-  readonly view: RoomView;
-  readonly preferences: PreferenceControls;
-  readonly chests: WiredChestControls;
-  readonly checkVariables: () => void;
-  readonly loadFurniturePainter: BuildingControls['loadFurniturePainter'];
-  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
-  readonly openProfile: ProfileControls['open'];
   readonly openHoldingsHelp: (() => void) | undefined;
-  readonly announce: (news: WiredNews) => void;
 }

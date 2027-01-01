@@ -13,7 +13,12 @@ export const ChestLock = (props: ChestPageProps) => {
     readPlainText(readText(`wiredchests.${props.settings.isLocked ? 'unlock' : 'lock'}.confirm.${part}`));
   const change = (safety: { readonly isLocked?: boolean; readonly isLockedOnLeaving?: boolean }): void => {
     const { capacity, isLocked, isLockedOnLeaving } = props.settings;
-    props.controls.commands.changeSafety(props.chest.furnitureId, { capacity, isLocked, isLockedOnLeaving, ...safety });
+    props.controls.wiredChests.commands.changeSafety(props.chest.furnitureId, {
+      capacity,
+      isLocked,
+      isLockedOnLeaving,
+      ...safety,
+    });
   };
   const toggle = (): void => {
     if (props.settings.isLocked || !props.rights.canManage) setIsAsking(true);

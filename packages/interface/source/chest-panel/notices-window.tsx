@@ -18,14 +18,15 @@ export const NoticesWindow = (props: ChestWindowProps) => {
   const [changes, setChanges] = createSignal<Partial<ChestNotices>>({});
   const draft = (): ChestNotices => ({ ...props.settings, ...changes() });
   const closeAfter = closeOnNews(
-    props.controls,
+    props.controls.wiredChests,
     (news) => isSaved(news, props.chest, 'notices'),
     () => props.onClose(),
   );
   const change = (wanted: Partial<ChestNotices>): void => {
     setChanges((previous) => ({ ...previous, ...wanted }));
   };
-  const save = (): void => closeAfter(() => props.controls.commands.changeNotices(props.chest.furnitureId, draft()));
+  const save = (): void =>
+    closeAfter(() => props.controls.wiredChests.commands.changeNotices(props.chest.furnitureId, draft()));
   return (
     <WiredFormWindow
       title={readText('wiredchests.notification_settings.title', { chest_type: props.typeName })}

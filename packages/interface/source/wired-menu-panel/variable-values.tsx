@@ -1,8 +1,9 @@
 import { ROOM_HOLDER, type WiredVariable } from '@volt/world';
 import { createMemo, createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
-import type { VariableWrite, WiredMenuControls } from '../wired-menu-controls.ts';
+import type { VariableWrite } from '../wired-menu-controls.ts';
 import type { RowId, WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { compareVariables, readValueCell, type VariableRow } from './read-variable.ts';
@@ -13,7 +14,7 @@ import parts from './wired-parts.module.css';
 
 interface VariableValuesProps {
   readonly title: string;
-  readonly controls: WiredMenuControls;
+  readonly controls: HotelControls;
   readonly holder: number;
   readonly values: ReadonlyMap<string, number> | undefined;
   readonly isKeptOnly?: boolean;
@@ -35,7 +36,7 @@ const listRows = (
 
 export const VariableValues = (props: VariableValuesProps) => {
   const text = useWiredTexts();
-  const { wired } = props.controls;
+  const { wired } = props.controls.wired;
   const variables = followSource(wired, (source) => source.variables);
   const canChange = followSource(wired, (source) => source.canChange);
   const [selectedId, setSelectedId] = createSignal<RowId>();
