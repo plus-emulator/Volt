@@ -30,7 +30,7 @@
       align-content: end;
 
       & > [data-departure] {
-        align-items: end;
+        overflow-y: clip;
       }
     }
   }
