@@ -23,6 +23,7 @@ export class VisitorsAtDoor extends Subscribable {
   }
 
   #change(names: readonly string[]): void {
+    if (names.length === this.#names.length) return;
     this.#names = names;
     this.announce();
   }
