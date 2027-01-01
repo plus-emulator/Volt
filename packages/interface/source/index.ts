@@ -53,6 +53,7 @@ export {
   type Question,
   type TargetButton,
 } from './contributions.ts';
+export { fillText } from './fill-text.ts';
 export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';
 export type { FriendsControls } from './friends-controls.ts';

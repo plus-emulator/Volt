@@ -4,7 +4,6 @@
   "api": "2.0",
   "texts": {
     "title": "Commands",
-    "count": "%count% commands",
-    "count.one": "1 command"
+    "count": "%{count||1 command|%% commands}"
   }
 }

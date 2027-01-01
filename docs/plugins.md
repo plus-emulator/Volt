@@ -91,7 +91,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 - `sounds.play` plays a hotel sound, `sounds.playFile` a file from `public`. A hotel sound that already started less than a second ago is skipped, so a reward does not ring twice.
 - `storage` keeps values in this browser, and reads them back through a guard such as `isNumber`.
 - `messages` talks to the server part; `wait` and `repeat` run code later; `handleKeys` sees keys first.
-- `text`, `locateFile`, `describeCurrency` and the `load…` and `locateBadge` functions give texts, files, names and pictures.
+- `text`, `locateFile`, `describeCurrency` and the `load…` and `locateBadge` functions give texts, files, names and pictures. `text` fills `%name%` with a value and chooses a form with `%{count|none|one|%% many}`.
 - The package also exports guards and shared parts such as `PushButton`, `TabBar` and `SelectField`, which follow the hotel's theme.
 
 ## Limits

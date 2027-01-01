@@ -14,12 +14,6 @@ const LIST_ID = 'command-list';
 const identifyOption = (name: string): string => `${LIST_ID}-${name}`;
 
 export const CommandMenu = (props: CommandMenuProps) => {
-  const describeCount = (): string => {
-    const count = props.choice.matches().length;
-    if (count === 0) return '';
-    return count === 1 ? props.hotel.text('count.one') : props.hotel.text('count', { count });
-  };
-
   createEffect(
     () => props.choice.active()?.name,
     (name) => {
@@ -32,7 +26,7 @@ export const CommandMenu = (props: CommandMenuProps) => {
 
   return (
     <>
-      <output class={styles['count']}>{describeCount()}</output>
+      <output class={styles['count']}>{props.hotel.text('count', { count: props.choice.matches().length })}</output>
       <Show when={props.choice.matches().length > 0}>
         <div
           tabindex="-1"

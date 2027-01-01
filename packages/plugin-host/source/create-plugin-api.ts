@@ -1,6 +1,7 @@
 import {
   type ChatField,
   type Contributions,
+  fillText,
   followSource,
   type FurniturePainterLoader,
   type FurnitureSearch,
@@ -193,11 +194,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     sounds: createPluginSounds(run, sources.soundCues, locateFile),
     storage: createPluginStorage(run.id),
     warehouse: createPluginWarehouse(run, sources.warehouse),
-    text: (key, values = {}) =>
-      Object.entries(values).reduce(
-        (text, [name, value]) => text.replaceAll(`%${name}%`, String(value)),
-        files.texts[key] ?? key,
-      ),
+    text: (key, values = {}) => fillText(files.texts[key] ?? key, values),
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
     turnAvatar: sources.turnAvatar,
     locateFile,
