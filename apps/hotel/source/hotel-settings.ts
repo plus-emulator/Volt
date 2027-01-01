@@ -98,19 +98,19 @@ const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
   hotelNews: isOptional(isNewsColors),
 };
 
-const findWrongSetting = (value: unknown): string | undefined => {
-  const settings = new Map<string, unknown>(typeof value === 'object' && value !== null ? Object.entries(value) : []);
-  return Object.entries(SETTING_CHECKS).find(([name, isRight]) => !isRight(settings.get(name)))?.[0];
+const findFault = (value: unknown): string | undefined => {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return 'the file must hold one object';
+  const settings = new Map<string, unknown>(Object.entries(value));
+  const wrongName = Object.entries(SETTING_CHECKS).find(([name, isRight]) => !isRight(settings.get(name)))?.[0];
+  return wrongName && `the setting "${wrongName}" is missing or wrong, see docs/hotel-setup.md`;
 };
 
-const isHotelSettings = (value: unknown): value is HotelSettings => findWrongSetting(value) === undefined;
+const isHotelSettings = (value: unknown): value is HotelSettings => findFault(value) === undefined;
 
 export const loadHotelSettings = async (): Promise<HotelSettings> => {
   const response = await fetch('hotel-settings.json', { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
   if (!response.ok) throw new Error(`hotel-settings.json is missing, the server answered ${response.status}`);
   const settings: unknown = await response.json();
-  if (!isHotelSettings(settings)) {
-    throw new Error(`hotel-settings.json has no right value for ${findWrongSetting(settings)}`);
-  }
+  if (!isHotelSettings(settings)) throw new Error(`hotel-settings.json: ${findFault(settings)}`);
   return settings;
 };
