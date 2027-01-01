@@ -9,11 +9,19 @@ export interface EventTexts {
   readonly text: string;
 }
 
-export interface NewRoomEvent extends EventTexts {
+export interface RunningEvent extends EventTexts {
+  readonly categoryId: number;
+}
+
+export interface ExtendedEvent extends RunningEvent {
+  readonly room: PromotableRoom;
+}
+
+export interface NewRoomEvent extends RunningEvent {
   readonly pageId: number;
   readonly offerId: number;
   readonly roomId: number;
-  readonly categoryId: number;
+  readonly isExtending: boolean;
 }
 
 export const SHORTEST_EVENT_NAME = 5;
@@ -23,12 +31,17 @@ export const LONGEST_EVENT_TEXT = 100;
 export const canNameEvent = (name: string): boolean => name.trim().length >= SHORTEST_EVENT_NAME;
 
 export class RoomEvents extends Subscribable {
-  #running: EventTexts | undefined;
+  #running: RunningEvent | undefined;
+  #extended: ExtendedEvent | undefined;
   #rooms: readonly PromotableRoom[] | undefined;
   #categories: readonly RoomCategory[] = [];
 
-  get running(): EventTexts | undefined {
+  get running(): RunningEvent | undefined {
     return this.#running;
+  }
+
+  get extended(): ExtendedEvent | undefined {
+    return this.#extended;
   }
 
   get rooms(): readonly PromotableRoom[] | undefined {
@@ -39,8 +52,13 @@ export class RoomEvents extends Subscribable {
     return this.#categories;
   }
 
-  describeRunning(running: EventTexts | undefined): void {
+  describeRunning(running: RunningEvent | undefined): void {
     this.#running = running;
+    this.announce();
+  }
+
+  extend(extended: ExtendedEvent | undefined): void {
+    this.#extended = extended;
     this.announce();
   }
 

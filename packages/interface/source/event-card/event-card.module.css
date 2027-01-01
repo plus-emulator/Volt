@@ -139,4 +139,9 @@
       min-block-size: var(--size-control);
     }
   }
+
+  .extend {
+    inset-inline: auto 0.9375rem;
+    inline-size: auto;
+  }
 }

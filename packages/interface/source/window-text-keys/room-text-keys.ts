@@ -45,6 +45,7 @@ export const ROOM_TEXT_KEYS = [
   'navigator.tradesettings',
   'open.floor.plan.editor',
   'roomad.event.expiration_time',
+  'roomad.extend.event',
   'roomad.get.event',
   'tooltip.navigator.room.info.add.thumbnail',
   'trading.mode.controller',

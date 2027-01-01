@@ -18,7 +18,7 @@ export class RoomEventCommands {
 
   readonly requestCategories = (): void => this.#send(encodeRequestEventCategories());
 
-  readonly buy = (event: NewRoomEvent): void => this.#send(encodeBuyRoomEvent({ ...event, isExtending: false }));
+  readonly buy = (event: NewRoomEvent): void => this.#send(encodeBuyRoomEvent(event));
 
   readonly edit = (roomId: number, { name, text }: EventTexts): void =>
     this.#send(encodeEditRoomEvent({ roomId, name: name.trim(), text }));

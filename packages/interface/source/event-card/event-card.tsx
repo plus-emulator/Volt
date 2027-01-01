@@ -50,7 +50,7 @@ export const EventCard = (props: EventCardProps) => {
               when={isOwner()}
               fallback={<strong class={styles['progress']}>{readText('navigator.eventinprogress')}</strong>}
             >
-              <EventEditing texts={event()} controls={props.controls} />
+              <EventEditing event={event()} controls={props.controls} onPromote={props.onPromote} />
             </Show>
           </Show>
         </aside>

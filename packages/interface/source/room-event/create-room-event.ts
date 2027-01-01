@@ -3,11 +3,12 @@ import {
   type CataloguePage,
   canNameEvent,
   type EventTexts,
+  type ExtendedEvent,
   type NewRoomEvent,
   type PromotableRoom,
   type RoomCategory,
 } from '@volt/world';
-import { type Accessor, createMemo, createSignal } from 'solid-js';
+import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
@@ -21,7 +22,7 @@ export interface RoomEventPageProps {
   readonly controls: CatalogueControls;
 }
 
-type EventDraft = Omit<NewRoomEvent, 'pageId' | 'offerId'>;
+type EventDraft = Omit<NewRoomEvent, 'pageId' | 'offerId' | 'isExtending'>;
 
 export interface RoomEventForm {
   readonly confirmation: Confirmation;
@@ -42,6 +43,15 @@ const NOTHING_CHOSEN = 0;
 const chooseId = (entries: readonly { readonly id: number }[], ...wantedIds: readonly number[]): number =>
   wantedIds.find((wantedId) => entries.some(({ id }) => id === wantedId)) ?? entries[0]?.id ?? NOTHING_CHOSEN;
 
+const addExtendedRoom = (
+  rooms: readonly PromotableRoom[],
+  extended: ExtendedEvent | undefined,
+): readonly PromotableRoom[] =>
+  extended && rooms.every(({ id }) => id !== extended.room.id) ? [...rooms, extended.room] : rooms;
+
+const readTexts = (extended: ExtendedEvent | undefined): EventTexts | undefined =>
+  extended && { name: extended.name, text: extended.text };
+
 const findProblem = ({ name, roomId }: EventDraft): WindowTextKey | undefined => {
   if (roomId === NOTHING_CHOSEN) return 'roomad.alert.no.available.room';
   return canNameEvent(name) ? undefined : 'roomad.alert.name.empty';
@@ -50,18 +60,23 @@ const findProblem = ({ name, roomId }: EventDraft): WindowTextKey | undefined =>
 export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): RoomEventForm => {
   const { catalogue, events, purse } = controls;
   const { canPay, ...shortage } = createShortage(purse);
-  const rooms = followSource(events.roomEvents, (source) => source.rooms ?? []);
+  const extended = followSource(events.roomEvents, (source) => source.extended);
+  onCleanup(() => events.roomEvents.extend(undefined));
+  const freeRooms = followSource(events.roomEvents, (source) => source.rooms ?? []);
+  const rooms = createMemo(() => addExtendedRoom(freeRooms(), extended()));
   const categories = followSource(events.roomEvents, (source) => source.categories);
   const [wanted, setWanted] = createSignal<Partial<EventDraft>>({});
   const [problem, setProblem] = createSignal<WindowTextKey>();
   const draft = createMemo<EventDraft>(() => ({
     ...EMPTY_TEXTS,
+    ...readTexts(extended()),
     ...wanted(),
     roomId: chooseId(rooms(), wanted().roomId ?? NOTHING_CHOSEN, events.room.visit.roomId),
-    categoryId: chooseId(categories(), wanted().categoryId ?? NOTHING_CHOSEN),
+    categoryId: chooseId(categories(), wanted().categoryId ?? extended()?.categoryId ?? NOTHING_CHOSEN),
   }));
   const confirmation = createPurchaseConfirmation(catalogue, {
     onBought: () => {
+      events.roomEvents.extend(undefined);
       setWanted((current) => ({ ...current, ...EMPTY_TEXTS }));
       events.commands.requestRooms();
     },
@@ -82,7 +97,13 @@ export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): 
     forgetProblem: () => setProblem(undefined),
     buy: () =>
       confirmation.send(() =>
-        events.commands.buy({ ...draft(), name: draft().name.trim(), pageId: page.id, offerId: offer.id }),
+        events.commands.buy({
+          ...draft(),
+          name: draft().name.trim(),
+          pageId: page.id,
+          offerId: offer.id,
+          isExtending: draft().roomId === extended()?.room.id,
+        }),
       ),
   };
 };

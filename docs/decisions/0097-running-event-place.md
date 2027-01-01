@@ -12,4 +12,4 @@ Three parts differ, because of PlusEMU:
 - The offer to promote the room is shown to the owner only, because PlusEMU sells an event only for a player's own room.
 - An event ends by its time only, because PlusEMU has no request that ends it earlier.
 
-The official link Extend is not built yet.
+Extend opens the shop page with the name, the text, the category and the room of the running event filled in. PlusEMU adds two hours when such an event is bought. A player who leaves the page starts again with an empty form.
