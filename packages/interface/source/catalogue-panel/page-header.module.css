@@ -60,12 +60,24 @@
     }
   }
 
+  @media (pointer: coarse) {
+    .header {
+      block-size: auto;
+      min-block-size: 5.625rem;
+    }
+
+    .text {
+      max-block-size: none;
+    }
+  }
+
   @media (height < 45rem) and (pointer: coarse) {
     .header {
       grid-template: minmax(0, 1fr) / 3rem auto minmax(0, 1fr);
       gap: 0.5rem;
       align-items: center;
       block-size: 2.75rem;
+      min-block-size: 0;
       padding-block: 0.1875rem;
     }
 
