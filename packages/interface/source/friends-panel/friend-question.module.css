@@ -19,10 +19,21 @@
     background: var(--color-field-hovered) padding-box;
     color: var(--color-text-on-bubble);
     font: var(--font-card);
-    line-height: 0.625rem;
     overflow: hidden auto;
     overflow-wrap: anywhere;
     image-rendering: pixelated;
+
+    @media not (pointer: coarse) {
+      line-height: 0.625rem;
+    }
+
+    &:has(> .names) {
+      margin-inline-end: -0.125rem;
+    }
+  }
+
+  .question:has(.names) {
+    overflow: visible;
   }
 
   .answers {

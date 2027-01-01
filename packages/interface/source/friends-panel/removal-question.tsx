@@ -1,5 +1,6 @@
 import type { Friend } from '@volt/world';
 import { useWindowTexts } from '../window-texts.tsx';
+import styles from './friend-question.module.css';
 import { FriendQuestion, type QuestionPlace } from './friend-question.tsx';
 
 interface RemovalQuestionProps {
@@ -24,7 +25,9 @@ export const RemovalQuestion = (props: RemovalQuestionProps) => {
       }}
       onClose={props.onClose}
     >
-      {readText('friendlist.removefriendconfirm.userlist', { user_names: names() })}
+      <span class={styles['names']}>
+        {readText('friendlist.removefriendconfirm.userlist', { user_names: names() })}
+      </span>
     </FriendQuestion>
   );
 };
