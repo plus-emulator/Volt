@@ -8,13 +8,17 @@ import { MatchFrame } from './match-frame.tsx';
 import styles from './match-result-card.module.css';
 import { ResultButtons } from './result-buttons.tsx';
 import { TeamResult } from './team-result.tsx';
+import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface MatchResultCardProps {
   readonly result: MatchResult;
   readonly controls: SnowstormControls;
 }
 
-const WINNER_KEYS: Readonly<Record<number, WindowTextKey>> = { 1: 'snowwar.team_1_wins', 2: 'snowwar.team_2_wins' };
+const WINNER_KEYS: Readonly<Record<number, WindowTextKey>> = {
+  [BLUE_TEAM]: 'snowwar.team_1_wins',
+  [RED_TEAM]: 'snowwar.team_2_wins',
+};
 
 export const MatchResultCard = (props: MatchResultCardProps) => {
   const readText = useWindowTexts();

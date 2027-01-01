@@ -7,13 +7,13 @@ import { followSource } from '../follow-source.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './arena-chat.module.css';
+import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
   readonly controls: Pick<SnowstormControls, 'preferences' | 'say' | 'snowstorm'>;
 }
 
 const LONGEST_SPEECH = 100;
-const RED_TEAM = 2;
 const DISTANCE_FROM_MIDDLE = 300;
 const BLUE_BUBBLE = 121;
 const RED_BUBBLE = 120;

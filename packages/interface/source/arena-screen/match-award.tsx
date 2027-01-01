@@ -13,7 +13,7 @@ export const MatchAward = (props: MatchAwardProps) => (
   <figure class={styles['award']} data-team={props.winner.team}>
     <figcaption class={styles['awardTitle']}>{props.title}</figcaption>
     <span class={styles['awardPlace']}>
-      <ContestantFigure member={props.winner} controls={props.controls} />
+      <ContestantFigure contestant={props.winner} controls={props.controls} />
     </span>
     <b class={styles['awardName']}>{props.winner.name}</b>
   </figure>

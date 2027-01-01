@@ -14,19 +14,19 @@ interface TeamResultProps {
 
 export const TeamResult = (props: TeamResultProps) => {
   const readText = useWindowTexts();
-  const members = () => props.result.contestants.filter(({ team }) => team === props.team);
+  const contestants = () => props.result.contestants.filter(({ team }) => team === props.team);
   return (
-    <For each={members()} keyed={({ playerId }) => playerId}>
-      {(member) => (
+    <For each={contestants()} keyed={({ playerId }) => playerId}>
+      {(contestant) => (
         <ContestantRow
-          member={member()}
+          contestant={contestant()}
           isMarked={false}
           controls={props.controls}
-          corner={<AskFriend contestant={member()} controls={props.controls} />}
+          corner={<AskFriend contestant={contestant()} controls={props.controls} />}
           score={
             <>
-              {member().score}
-              <Show when={props.result.rematchIds.has(member().playerId)}>
+              {contestant().score}
+              <Show when={props.result.rematchIds.has(contestant().playerId)}>
                 <span class={styles['glow']} />
               </Show>
             </>
@@ -34,9 +34,9 @@ export const TeamResult = (props: TeamResultProps) => {
         >
           <dl class={styles['counts']} data-team={props.team}>
             <dt>{readText('snowwar.results.hits')}</dt>
-            <dd>{member().hits}</dd>
+            <dd>{contestant().hits}</dd>
             <dt>{readText('snowwar.results.kills')}</dt>
-            <dd>{member().knockouts}</dd>
+            <dd>{contestant().knockouts}</dd>
           </dl>
         </ContestantRow>
       )}

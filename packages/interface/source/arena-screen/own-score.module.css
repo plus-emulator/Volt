@@ -26,13 +26,13 @@
     }
   }
 
-  .energy {
+  .hitPoints {
     position: absolute;
     inset-block-start: 0.875rem;
     inset-inline-start: 4.5625rem;
     inline-size: 0.5rem;
     block-size: 2.875rem;
-    content: var(--energy);
+    content: var(--hit-points);
   }
 
   .score {

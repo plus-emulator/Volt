@@ -4,9 +4,10 @@ import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import styles from './contestant-row.module.css';
+import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface ContestantRowProps {
-  readonly member: TeamMember;
+  readonly contestant: TeamMember;
   readonly isMarked: boolean;
   readonly controls: Pick<SnowstormControls, 'dressForTeam'>;
   readonly score: SolidElement;
@@ -14,27 +15,27 @@ interface ContestantRowProps {
   readonly corner?: SolidElement;
 }
 
-const TOWARDS_THE_MIDDLE: Readonly<Record<number, number>> = { 1: 2, 2: 4 };
+const TOWARDS_THE_MIDDLE: Readonly<Record<number, number>> = { [BLUE_TEAM]: 2, [RED_TEAM]: 4 };
 
-export const ContestantFigure = (props: Pick<ContestantRowProps, 'member' | 'controls'>) => {
+export const ContestantFigure = (props: Pick<ContestantRowProps, 'contestant' | 'controls'>) => {
   const { loadFigureImage } = useContext(PainterProvider);
   const load = (figure: string): Promise<ImageData | undefined> =>
-    loadFigureImage({ figure, kind: 'player' }, TOWARDS_THE_MIDDLE[props.member.team]);
+    loadFigureImage({ figure, kind: 'player' }, TOWARDS_THE_MIDDLE[props.contestant.team]);
   return (
     <span class={styles['figure']}>
-      <LoadedImage source={props.controls.dressForTeam(props.member.figure, props.member.team)} load={load} />
+      <LoadedImage source={props.controls.dressForTeam(props.contestant.figure, props.contestant.team)} load={load} />
     </span>
   );
 };
 
 export const ContestantRow = (props: ContestantRowProps) => (
-  <div class={styles['row']} data-team={props.member.team}>
+  <div class={styles['row']} data-team={props.contestant.team}>
     <span class={styles['place']} data-marked={props.isMarked ? '' : undefined}>
-      <ContestantFigure member={props.member} controls={props.controls} />
+      <ContestantFigure contestant={props.contestant} controls={props.controls} />
       {props.corner}
     </span>
     <div class={styles['facts']}>
-      <b class={styles['name']}>{props.member.name}</b>
+      <b class={styles['name']}>{props.contestant.name}</b>
       {props.children}
     </div>
     <span class={styles['score']}>{props.score}</span>

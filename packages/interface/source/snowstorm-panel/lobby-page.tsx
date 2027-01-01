@@ -34,7 +34,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
           {(player) => (
             <li class={styles['player']} title={player()?.name}>
               <Show when={player()} fallback={<SnowWheel />}>
-                {(member) => <SpeakerFace speaker={{ figure: member().figure, kind: 'player' }} />}
+                {(waiting) => <SpeakerFace speaker={{ figure: waiting().figure, kind: 'player' }} />}
               </Show>
             </li>
           )}

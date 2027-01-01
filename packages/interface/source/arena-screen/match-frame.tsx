@@ -1,6 +1,7 @@
 import { type Element as SolidElement, For } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './match-frame.module.css';
+import { TEAMS } from './teams.ts';
 
 interface MatchFrameProps {
   readonly title: string;
@@ -9,8 +10,6 @@ interface MatchFrameProps {
   readonly listTeam: (team: number) => SolidElement;
   readonly children: SolidElement;
 }
-
-const TEAMS = [1, 2];
 
 export const MatchFrame = (props: MatchFrameProps) => {
   loadPanelArt('snowstorm-scenery');

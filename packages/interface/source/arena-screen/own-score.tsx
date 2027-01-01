@@ -34,7 +34,7 @@ export const OwnScore = (props: OwnScoreProps) => {
       <span class={styles['face']}>
         <Show when={figure()}>{(shown) => <SpeakerFace speaker={{ figure: shown(), kind: 'player' }} />}</Show>
       </span>
-      <span class={styles['energy']} style={{ '--energy': `var(--icon-energy-${standing().hitPoints})` }}>
+      <span class={styles['hitPoints']} style={{ '--hit-points': `var(--icon-energy-${standing().hitPoints})` }}>
         {`Energy ${standing().hitPoints} of ${MOST_HIT_POINTS}`}
       </span>
       <Show when={standing()} keyed>
