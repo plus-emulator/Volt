@@ -2,6 +2,7 @@ import type { Element as SolidElement } from 'solid-js';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { LONGEST_MESSAGE } from './add-quote.ts';
 import styles from './message-writer.module.css';
 
 interface MessageFieldsProps {
@@ -16,7 +17,6 @@ interface MessageFieldsProps {
 }
 
 const LONGEST_TITLE = 120;
-const LONGEST_TEXT = 4000;
 
 export const MessageFields = (props: MessageFieldsProps) => {
   const readText = useWindowTexts();
@@ -42,7 +42,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
         <LongTextField
           label={readText('groupforum.compose.message')}
           text={props.text}
-          longestText={LONGEST_TEXT}
+          longestText={LONGEST_MESSAGE}
           isDisabled={props.isTextFixed}
           onInput={props.onTextChange}
         />

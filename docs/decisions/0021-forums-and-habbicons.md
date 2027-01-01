@@ -6,6 +6,8 @@ Accepted on 29 December 2026.
 
 PlusEMU ignores a message that is too short, too soon or not allowed. The client checks the length and the pause of 30 seconds itself. After 10 seconds of silence it says that the hotel did not accept the message, and it keeps the text.
 
+A quote can make a message longer than the 4,000 characters that PlusEMU accepts. The official client does not check this, and the hotel then drops the reply. Ours cuts the quote so that about 500 characters stay free for the reply, and adds no quote when less than 100 characters of it would fit.
+
 ## Unread messages have one mark for each forum
 
 The hotel stores only the last message that a player read in a forum. Reading the newest message therefore marks older threads as read too. The official client counts what the player read in each thread while a forum is open, and moves the mark when the player leaves the forum. Our client does the same.

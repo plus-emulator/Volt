@@ -1,6 +1,7 @@
 import type { ForumMessage, ForumThread } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
+import { addQuote } from './add-quote.ts';
 import { writeQuote } from './write-quote.ts';
 
 interface MessageDraft {
@@ -27,7 +28,7 @@ export const createMessageDraft = () => {
     start,
     quote: (groupId: number, thread: ForumThread, message: ForumMessage): void => {
       start(groupId, thread);
-      setText((written) => `${written && `${written}\n\n`}${writeQuote(readText, message)}`);
+      setText((written) => addQuote(written, writeQuote(readText, message)));
     },
     close: (): void => {
       setDraft(undefined);

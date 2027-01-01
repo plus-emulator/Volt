@@ -20,5 +20,5 @@ export const writeQuote = (readText: TextReader, { authorName, sentAt, text }: F
     author_name: authorName,
     creation_time: describeAge(readText, sentAt),
   });
-  return `${[heading, ...quoted.map((line) => `> ${line}`)].join('\n')}\n\n`;
+  return [heading, ...quoted.map((line) => `> ${line}`)].join('\n');
 };
