@@ -8,7 +8,7 @@ import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { ClubNote } from './club-note.tsx';
+import { ClubNote } from '../club-note/club-note.tsx';
 import { DailyTaskList } from './daily-task-list.tsx';
 import styles from './daily-task-section.module.css';
 import type { SectionProps } from './section-props.ts';

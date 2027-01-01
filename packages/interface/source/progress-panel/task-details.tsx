@@ -5,7 +5,7 @@ import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './task-details.module.css';
 import { findTaskLevel } from './task-level.ts';
-import { TaskPicture } from './task-picture.tsx';
+import { TaskPicture } from '../task-picture/task-picture.tsx';
 import pointStyles from './task-points.module.css';
 import { TrackBar } from './track-bar.tsx';
 import boxStyles from './track-box.module.css';

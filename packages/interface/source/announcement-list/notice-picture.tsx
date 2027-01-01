@@ -5,7 +5,7 @@ import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import { TaskPicture } from '../progress-panel/task-picture.tsx';
+import { TaskPicture } from '../task-picture/task-picture.tsx';
 import styles from './notice-picture.module.css';
 
 export type NoticeArt =

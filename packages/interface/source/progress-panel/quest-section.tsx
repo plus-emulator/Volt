@@ -4,7 +4,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
 import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
-import { ClubNote } from './club-note.tsx';
+import { ClubNote } from '../club-note/club-note.tsx';
 import styles from './quest-section.module.css';
 import type { SectionProps } from './section-props.ts';
 import { SectionWindow } from './section-window.tsx';

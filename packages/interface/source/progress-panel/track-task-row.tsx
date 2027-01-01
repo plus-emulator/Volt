@@ -1,7 +1,7 @@
 import type { TrackTask } from '@volt/world';
 import type { ProgressText } from '../progress-controls.ts';
 import { findTaskLevel } from './task-level.ts';
-import { TaskPicture } from './task-picture.tsx';
+import { TaskPicture } from '../task-picture/task-picture.tsx';
 import pointStyles from './task-points.module.css';
 import { TrackBar } from './track-bar.tsx';
 import boxStyles from './track-box.module.css';
