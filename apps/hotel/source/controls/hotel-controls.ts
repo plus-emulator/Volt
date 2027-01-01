@@ -121,6 +121,7 @@ const createStaffControls = ({
 
 const createOwnershipControls = ({ session, settings, world }: ControlSources): HotelControls['ownership'] => ({
   ownership: world.ownership,
+  raidProtection: world.raidProtection,
   commands: session.panelCommands.ownership,
   floorTilesUrl: `${settings.assetUrl}/packed/floor-tiles.png`,
 });

@@ -34,6 +34,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | favourite       | A room, group or habbicon a player keeps at hand   | bookmark, star     |
 | home room       | The one room a player returns to with one press    | start room         |
 | ownership       | What a room's owner sees and changes about it      | administration     |
+| raid            | Many strangers who enter a room at the same time   | attack, flood      |
+| raid guard      | The part that stops visitors after a raid          | shield, block      |
 | filtered word   | A word the chat of a room replaces                 | banned word        |
 | club            | The paid membership with extra choices             | HC, VIP            |
 | visit           | How far the player is into entering a room         | session            |

@@ -21,6 +21,7 @@ export interface RoomPolicies {
   readonly isMuted: boolean;
   readonly isChooserBlocked: boolean;
   readonly chatResumesAt: number;
+  readonly canManageRaidProtection: boolean;
   readonly group: RoomGroup | undefined;
 }
 
@@ -41,6 +42,7 @@ export const STRICT_POLICIES: RoomPolicies = {
   isMuted: false,
   isChooserBlocked: false,
   chatResumesAt: 0,
+  canManageRaidProtection: false,
   group: undefined,
 };
 

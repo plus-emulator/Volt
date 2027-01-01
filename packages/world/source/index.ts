@@ -113,6 +113,7 @@ export * from './reward.ts';
 export * from './reward-track.ts';
 export * from './reports.ts';
 export * from './quizzes.ts';
+export * from './raid-protection.ts';
 export * from './recycler.ts';
 export * from './riding.ts';
 export * from './poll.ts';

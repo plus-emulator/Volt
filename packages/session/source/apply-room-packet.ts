@@ -112,6 +112,9 @@ export const applyRoomPacket = createApplier<Room>({
   watchingEnded: (room, { roomId }) => {
     if (room.visit.phase === 'spectating') room.startEntry(roomId);
   },
+  raidProtectionOffered: (room, { canManage, roomId }) => {
+    if (roomId === room.visit.roomId) room.applyPolicies({ canManageRaidProtection: canManage });
+  },
   roomClosed: (room) => room.leave(),
   roomRefused: (room, { detail, reason }) => room.refuseEntry(readRefusal(reason, detail)),
   hotelError: (room, { code }) => {

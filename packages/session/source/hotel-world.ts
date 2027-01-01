@@ -25,6 +25,7 @@ import type {
   Snowstorm,
   StaffDesk,
   Purse,
+  RaidProtection,
   Recycler,
   Room,
   RoomEvents,
@@ -81,6 +82,7 @@ export interface HotelWorld
   readonly snowstorm: Snowstorm;
   readonly staffDesk: StaffDesk;
   readonly purse: Purse;
+  readonly raidProtection: RaidProtection;
   readonly recycler: Recycler;
   readonly room: Room;
   readonly roomEvents: RoomEvents;
