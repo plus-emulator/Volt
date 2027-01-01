@@ -6,6 +6,8 @@ import { indexPagesByOffer, type SearchResult, searchCatalogue } from './search-
 const SHORTEST_SEARCH = 3;
 const NO_RESULT: SearchResult = { offers: [], shownNodes: new Set() };
 
+const readNeedle = (text: string): string => text.trim().toLowerCase();
+
 export interface CatalogueSearch {
   readonly typed: Accessor<string>;
   readonly needle: Accessor<string>;
@@ -21,7 +23,6 @@ export const createCatalogueSearch = (
   tabs: Accessor<readonly CatalogueNode[]>,
 ): CatalogueSearch => {
   const [typed, setTyped] = createSignal('');
-  const [needleText, setNeedleText] = createSignal('');
   const [needle, setNeedle] = createSignal('');
   const [isShown, setIsShown] = createSignal(false);
   const [hasSearched, setHasSearched] = createSignal(false);
@@ -49,12 +50,11 @@ export const createCatalogueSearch = (
     isShown,
     result,
     type: (text) => {
-      const wanted = text.trim().toLowerCase();
+      const wanted = readNeedle(text);
       setTyped(text);
-      setNeedleText(wanted);
       if (wanted === '' || wanted.length >= SHORTEST_SEARCH) search(wanted);
     },
-    submit: () => search(needleText()),
+    submit: () => search(readNeedle(typed())),
     hide: () => setIsShown(false),
   };
 };

@@ -1,4 +1,4 @@
-import { For } from 'solid-js';
+import { createMemo, For } from 'solid-js';
 import styles from './market-details.module.css';
 
 interface ChartDay {
@@ -27,7 +27,7 @@ const roundUp = (amount: number): number => {
 };
 
 export const PriceChart = (props: PriceChartProps) => {
-  const highest = () => roundUp(Math.max(0, ...props.days.map(({ amount }) => amount)));
+  const highest = createMemo(() => roundUp(Math.max(0, ...props.days.map(({ amount }) => amount))));
   const textWidth = () => String(highest()).length * DIGIT_WIDTH;
   const plotStart = () => textWidth() + 2.44;
   const plotWidth = () => CHART_WIDTH - plotStart();

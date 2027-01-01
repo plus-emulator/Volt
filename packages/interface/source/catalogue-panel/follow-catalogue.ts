@@ -29,19 +29,23 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
     );
     follow(wantedPath ?? fallback, offerId);
   };
-  const showNodes = (): void => {
-    const shownTabs = listVisibleChildren(catalogue.nodes ?? []);
+  const showWantedPage = (shownTabs: readonly CatalogueNode[]): void => {
     const shownPath = findPath(shownTabs, ({ pageId }) => pageId === catalogue.page?.id);
-    setTabs(shownTabs);
     const shownPage = shownPath ?? shownTabs.slice(0, 1);
     const wantedLink = catalogue.takeWantedPageLink();
     if (wantedLink === '') follow(shownPage);
     else openLink(wantedLink, shownPage);
   };
+  const showNodes = (): void => {
+    const listedTabs = listVisibleChildren(catalogue.nodes ?? []);
+    setTabs(listedTabs);
+    showWantedPage(listedTabs);
+  };
 
   onCleanup(
     catalogue.subscribe(({ kind }) => {
-      if (kind === 'listed' || (kind === 'pageWanted' && catalogue.nodes)) showNodes();
+      if (kind === 'listed') showNodes();
+      else if (kind === 'pageWanted' && catalogue.nodes) showWantedPage(tabs());
       else if (kind === 'pageOpened') setPage(catalogue.page);
     }),
   );
