@@ -7,9 +7,9 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-offers.module.css';
 import { OfferImage } from './offer-image.tsx';
 import rowStyles from './offer-row.module.css';
+import { writeAveragePrice } from './write-average-price.ts';
 
 export const OFFER_ROW_HEIGHT = 59;
-const NO_AVERAGE = ' - ';
 
 interface OfferListing {
   readonly describe: FurnitureDescriber;
@@ -37,7 +37,7 @@ const OfferRow = (props: OfferRowProps) => {
       <span class={[rowStyles['price'], styles['price']]}>
         {readText('catalog.marketplace.offer.price_public_item.currency', {
           price: props.offer.price,
-          average: props.offer.averagePrice || NO_AVERAGE,
+          average: writeAveragePrice(props.offer),
           currency: readText('catalog.marketplace.offer.credits'),
         })}
       </span>

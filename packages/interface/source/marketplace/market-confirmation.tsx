@@ -7,8 +7,9 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { OfferImage } from './offer-image.tsx';
 import styles from './market-confirmation.module.css';
+import marketStyles from './marketplace.module.css';
+import { writeAveragePrice } from './write-average-price.ts';
 
-const NO_AVERAGE = ' - ';
 const CONFIRMATION_RULES: WindowRules = { size: [279, 'auto'], place: 'center' };
 
 interface MarketConfirmationProps {
@@ -25,7 +26,7 @@ export const MarketConfirmation = (props: MarketConfirmationProps) => {
     <Portal>
       <Panel title={readText('catalog.marketplace.confirm_title')} rules={CONFIRMATION_RULES} onClose={props.onClose}>
         <div class={styles['offer']}>
-          <span class={styles['picture']}>
+          <span class={marketStyles['picture']}>
             <OfferImage furniture={props.offer.furniture} iconUrl={props.description.iconUrl} />
           </span>
           <strong class={styles['name']}>{props.description.title}</strong>
@@ -34,7 +35,7 @@ export const MarketConfirmation = (props: MarketConfirmationProps) => {
           <span>
             {readText('catalog.marketplace.offer_details.average_price', {
               days: props.averageDays,
-              average: props.offer.averagePrice || NO_AVERAGE,
+              average: writeAveragePrice(props.offer),
             })}
           </span>
           <span>{readText('catalog.marketplace.offer_details.offer_count', { count: props.offer.offerCount })}</span>

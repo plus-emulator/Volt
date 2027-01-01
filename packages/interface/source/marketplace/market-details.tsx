@@ -1,15 +1,17 @@
 import type { MarketHistory, MarketOffer } from '@volt/world';
-import { createEffect, createSignal, For, Show } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
 import type { OfferDescription } from '../catalogue-controls.ts';
+import { followPriceHistory } from '../follow-price-history.ts';
 import { followSource } from '../follow-source.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './market-details.module.css';
+import marketStyles from './marketplace.module.css';
 import { PriceChart } from './price-chart.tsx';
+import { writeAveragePrice } from './write-average-price.ts';
 
-const NO_AVERAGE = ' - ';
 const FEWEST_DAYS = 2;
 const CHARTS = ['price_development', 'trade_volume'] as const;
 
@@ -30,7 +32,7 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistory
   const averageDays = followSource(props.controls.marketplace, ({ rules }) => rules?.averageDays ?? 0);
   return (
     <div class={styles['summary']}>
-      <span class={styles['picture']}>
+      <span class={[marketStyles['picture'], styles['picture']]}>
         <img src={props.description.iconUrl} alt="" />
         <Show when={props.offer.furniture.limitedEdition}>
           {(edition) => (
@@ -52,7 +54,7 @@ const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistory
         <span>
           {readText('catalog.marketplace.offer_details.average_price', {
             days: averageDays(),
-            average: props.offer.averagePrice || NO_AVERAGE,
+            average: writeAveragePrice(props.offer),
           })}
         </span>
       </span>
@@ -102,17 +104,7 @@ const OfferCharts = (props: OfferHistoryProps) => {
 
 export const MarketDetails = (props: MarketDetailsProps) => {
   const readText = useWindowTexts();
-  const { commands, marketplace } = props.controls;
-  const latest = followSource(marketplace, ({ history }) => history);
-  const history = () => {
-    const shown = latest();
-    const { kind, typeId } = props.offer.furniture;
-    return shown?.kind === kind && shown.typeId === typeId ? shown : undefined;
-  };
-  createEffect(
-    () => props.offer.furniture,
-    (furniture) => commands.requestHistory(furniture),
-  );
+  const history = followPriceHistory(props.controls, () => props.offer.furniture);
   return (
     <section class={styles['details']} aria-label={props.description.title}>
       <PushButton onPress={props.onReturn}>{readText('catalog.marketplace.offer_details.back')}</PushButton>

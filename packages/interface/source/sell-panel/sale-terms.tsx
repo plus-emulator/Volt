@@ -1,7 +1,7 @@
 import type { MarketFurniture, MarketplaceRules } from '@volt/world';
-import { createEffect, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { copyText } from '../copy-text.ts';
-import { followSource } from '../follow-source.ts';
+import { followPriceHistory } from '../follow-price-history.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -17,21 +17,12 @@ interface SaleTermsProps {
 
 const MarketPrices = (props: SaleTermsProps) => {
   const readText = useWindowTexts();
-  const { commands, marketplace } = props.controls;
-  const latest = followSource(marketplace, ({ history }) => history);
-  const history = () => {
-    const shown = latest();
-    return shown?.kind === props.furniture.kind && shown.typeId === props.furniture.typeId ? shown : undefined;
-  };
+  const history = followPriceHistory(props.controls, () => props.furniture);
   const suggestedPrice = () => history()?.suggestedPrice ?? 0;
   const copySuggestedPrice = (): void => {
     const price = props.sale.setPrice(suggestedPrice());
     copyText(String(price));
   };
-  createEffect(
-    () => ({ kind: props.furniture.kind, typeId: props.furniture.typeId }),
-    (furniture) => commands.requestHistory(furniture),
-  );
   return (
     <>
       <Show when={history()?.averagePrice}>

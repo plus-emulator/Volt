@@ -27,16 +27,8 @@
   }
 
   .picture {
-    display: grid;
     grid-row: 1 / -1;
-    place-items: center;
-    box-sizing: border-box;
-    isolation: isolate;
-    position: relative;
     block-size: 3.875rem;
-    border: 0.0625rem solid var(--color-well-edge);
-    border-radius: var(--radius-inner);
-    background: var(--color-field);
   }
 
   .plaque {
