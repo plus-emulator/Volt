@@ -1,4 +1,5 @@
 import type { PromotableRoom, RoomCategory } from '@volt/world';
+import { createMemo } from 'solid-js';
 import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { nameSection } from '../name-section.ts';
 import { SelectField } from '../select-field/select-field.tsx';
@@ -32,13 +33,15 @@ const listRooms = (rooms: readonly PromotableRoom[], readText: TextReader) =>
 export const RoomEventFields = (props: RoomEventFieldsProps) => {
   const readText = useWindowTexts();
   const etchedField = useEtchedField();
+  const categories = createMemo(() => listCategories(props.form.categories(), readText));
+  const rooms = createMemo(() => listRooms(props.form.rooms(), readText));
   return (
     <fieldset class={[styles['fields'], etchedField]} disabled={props.form.confirmation.stage() !== 'choosing'}>
       <SelectField
         look="boxed"
         title={readText('navigator.category')}
         isTitleHidden
-        options={listCategories(props.form.categories(), readText)}
+        options={categories()}
         value={props.form.draft().categoryId}
         onChange={(categoryId) => props.form.change({ categoryId })}
       />
@@ -51,7 +54,7 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => {
       <SelectField
         look="boxed"
         title={readText('roomad.catalog_roomname')}
-        options={listRooms(props.form.rooms(), readText)}
+        options={rooms()}
         value={props.form.draft().roomId}
         onChange={(roomId) => props.form.change({ roomId })}
       />

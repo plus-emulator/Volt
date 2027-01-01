@@ -39,6 +39,7 @@ export interface RoomEventForm {
 
 const EMPTY_TEXTS: EventTexts = { name: '', text: '' };
 const NOTHING_CHOSEN = 0;
+const NO_ROOMS: readonly PromotableRoom[] = [];
 
 const chooseId = (entries: readonly { readonly id: number }[], ...wantedIds: readonly number[]): number =>
   wantedIds.find((wantedId) => entries.some(({ id }) => id === wantedId)) ?? entries[0]?.id ?? NOTHING_CHOSEN;
@@ -62,7 +63,7 @@ export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): 
   const { canPay, ...shortage } = createShortage(purse);
   const extended = followSource(events.roomEvents, (source) => source.extended);
   onCleanup(() => events.roomEvents.extend(undefined));
-  const freeRooms = followSource(events.roomEvents, (source) => source.rooms ?? []);
+  const freeRooms = followSource(events.roomEvents, (source) => source.rooms ?? NO_ROOMS);
   const rooms = createMemo(() => addExtendedRoom(freeRooms(), extended()));
   const categories = followSource(events.roomEvents, (source) => source.categories);
   const [wanted, setWanted] = createSignal<Partial<EventDraft>>({});

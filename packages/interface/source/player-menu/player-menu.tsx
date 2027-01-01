@@ -1,8 +1,9 @@
-import { type Avatar, findAvatarPermissions } from '@volt/world';
-import { createSignal, Match, Switch } from 'solid-js';
+import { type Avatar, type AvatarPermissions, findAvatarPermissions } from '@volt/world';
+import { createMemo, createSignal, Match, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
+import { hasSameItems } from '../has-same-items.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -19,9 +20,13 @@ interface PlayerMenuProps {
   readonly followAvatar: RoomView['followAvatar'];
 }
 
+const hasSamePermissions = (before: AvatarPermissions, after: AvatarPermissions): boolean =>
+  hasSameItems(Object.values(before), Object.values(after));
+
 export const PlayerMenu = (props: PlayerMenuProps) => {
   const [submenu, setSubmenu] = createSignal<PlayerSubmenu | undefined>();
-  const permissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
+  const foundPermissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
+  const permissions = createMemo(() => foundPermissions(), { equals: hasSamePermissions });
   const readText = useWindowTexts();
   const ActionsButton = () => (
     <SubmenuButton isBack onPress={() => setSubmenu(undefined)}>
