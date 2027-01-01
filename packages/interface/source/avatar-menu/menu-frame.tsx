@@ -1,6 +1,7 @@
 import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
-import { placeAroundAvatar } from '../following-frame/place-frame.ts';
+import { placeAroundAvatar, placeOnScreen } from '../following-frame/place-frame.ts';
+import { IS_PHONE } from '../is-phone.ts';
 import { isTyping } from '../is-typing.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { ScreenPoint } from '../room-view.ts';
@@ -64,7 +65,7 @@ export const MenuFrame = (props: MenuFrameProps) => {
     });
   loadPanelArt('selected-avatar');
   return (
-    <FollowingFrame follow={follow} place={placeAroundAvatar} isClearOfCards>
+    <FollowingFrame follow={follow} place={IS_PHONE ? placeAroundAvatar : placeOnScreen} isClearOfCards={IS_PHONE}>
       <nav
         ref={setMenu}
         class={[bubbleStyles['bubble'], styles['menu']]}
