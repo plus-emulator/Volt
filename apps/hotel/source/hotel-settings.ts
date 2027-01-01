@@ -1,4 +1,4 @@
-import type { RecyclerSettings, Theme } from '@volt/interface';
+import type { NewsColors, RecyclerSettings, Theme } from '@volt/interface';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -17,66 +17,100 @@ export interface HotelSettings {
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
   readonly ducketLimit?: number;
-  readonly hotelNews?: unknown;
+  readonly hotelNews?: NewsColors;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
-const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
-const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'faqUrl', 'botHelpUrl', 'habboPagesUrl'];
-const OPTIONAL_SWITCH_NAMES = ['hasQuests', 'hasDailyTasks'];
 const MOST_RECYCLER_SLOTS = 8;
-const WEB_PROTOCOLS = new Set(['http:', 'https:']);
+const WEB_PROTOCOLS = ['http:', 'https:'];
+const SOCKET_PROTOCOLS = [...WEB_PROTOCOLS, 'ws:', 'wss:'];
+const COLOR_PATTERN = /^#[\da-f]{6}$/i;
+const ETCHING_SIDES = new Set<unknown>(['top', 'bottom']);
 
-const isWebPath = (value: unknown): boolean =>
-  typeof value === 'string' &&
-  URL.canParse(value, location.href) &&
-  WEB_PROTOCOLS.has(new URL(value, location.href).protocol);
+type Check = (value: unknown) => boolean;
 
-const isSlotCount = (value: unknown): boolean =>
-  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MOST_RECYCLER_SLOTS;
+const isOptional =
+  (isRight: Check): Check =>
+  (value) =>
+    value === undefined || isRight(value);
 
-const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
+const isAddressWith =
+  (protocols: readonly string[]): Check =>
+  (value) => {
+    if (typeof value !== 'string' || !URL.canParse(value, location.href)) return false;
+    const { password, protocol, username } = new URL(value, location.href);
+    return protocols.includes(protocol) && username === '' && password === '';
+  };
+
+const isWebAddress = isAddressWith(WEB_PROTOCOLS);
+
+const isSwitch: Check = (value) => typeof value === 'boolean';
+
+const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0;
+
+const isColor: Check = (value) => typeof value === 'string' && COLOR_PATTERN.test(value);
+
+const isRecyclerSettings: Check = (value) =>
   typeof value === 'object' &&
   value !== null &&
   'slotCount' in value &&
-  isSlotCount(value.slotCount) &&
+  isCount(value.slotCount) &&
+  value.slotCount >= 1 &&
+  value.slotCount <= MOST_RECYCLER_SLOTS &&
   'ducketPrice' in value &&
-  typeof value.ducketPrice === 'number';
+  isCount(value.ducketPrice);
 
-const isTheme = (value: unknown): value is Theme =>
+const isTheme: Check = (value) =>
   typeof value === 'object' &&
   value !== null &&
   'title' in value &&
   typeof value.title === 'string' &&
   'stylesheetUrl' in value &&
-  typeof value.stylesheetUrl === 'string';
+  isWebAddress(value.stylesheetUrl);
 
-const hasTextsAndSwitches = (settings: ReadonlyMap<string, unknown>): boolean =>
-  SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
-  OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name))) &&
-  OPTIONAL_SWITCH_NAMES.every((name) => ['boolean', 'undefined'].includes(typeof settings.get(name))) &&
-  ['number', 'undefined'].includes(typeof settings.get('ducketLimit')) &&
-  (settings.get('logoutUrl') === undefined || isWebPath(settings.get('logoutUrl')));
+const isNewsColors: Check = (value) =>
+  typeof value === 'object' &&
+  value !== null &&
+  'textColor' in value &&
+  isColor(value.textColor) &&
+  'etchingColor' in value &&
+  isColor(value.etchingColor) &&
+  'etchingSide' in value &&
+  ETCHING_SIDES.has(value.etchingSide);
 
-const isHotelSettings = (value: unknown): value is HotelSettings => {
-  if (typeof value !== 'object' || value === null) return false;
-  const settings = new Map<string, unknown>(Object.entries(value));
-  const pluginUrls = settings.get('pluginUrls');
-  const themes = settings.get('themes');
-  return (
-    hasTextsAndSwitches(settings) &&
-    isRecyclerSettings(settings.get('recycler')) &&
-    Array.isArray(pluginUrls) &&
-    pluginUrls.every((url) => typeof url === 'string') &&
-    Array.isArray(themes) &&
-    themes.every(isTheme)
-  );
+const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
+  socketUrl: isAddressWith(SOCKET_PROTOCOLS),
+  assetUrl: isWebAddress,
+  furnitureIconUrl: isWebAddress,
+  imageUrl: isWebAddress,
+  soundUrl: isWebAddress,
+  sampleUrl: isWebAddress,
+  pluginUrls: (value) => Array.isArray(value) && value.every(isWebAddress),
+  themes: (value) => Array.isArray(value) && value.every(isTheme),
+  recycler: isRecyclerSettings,
+  logoutUrl: isOptional(isWebAddress),
+  faqUrl: isOptional(isWebAddress),
+  botHelpUrl: isOptional(isWebAddress),
+  habboPagesUrl: isOptional(isWebAddress),
+  hasQuests: isOptional(isSwitch),
+  hasDailyTasks: isOptional(isSwitch),
+  ducketLimit: isOptional(isCount),
+  hotelNews: isOptional(isNewsColors),
 };
+
+const findWrongSetting = (value: unknown): string | undefined => {
+  const settings = new Map<string, unknown>(typeof value === 'object' && value !== null ? Object.entries(value) : []);
+  return Object.entries(SETTING_CHECKS).find(([name, isRight]) => !isRight(settings.get(name)))?.[0];
+};
+
+const isHotelSettings = (value: unknown): value is HotelSettings => findWrongSetting(value) === undefined;
 
 export const loadHotelSettings = async (): Promise<HotelSettings> => {
   const response = await fetch('hotel-settings.json', { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
   if (!response.ok) throw new Error(`hotel-settings.json is missing, the server answered ${response.status}`);
   const settings: unknown = await response.json();
-  if (!isHotelSettings(settings)) throw new Error('hotel-settings.json is incomplete');
+  if (!isHotelSettings(settings)) {
+    throw new Error(`hotel-settings.json has no right value for ${findWrongSetting(settings)}`);
+  }
   return settings;
 };

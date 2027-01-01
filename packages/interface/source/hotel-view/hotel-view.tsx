@@ -3,13 +3,12 @@ import { Loading, onSettled, Show } from 'solid-js';
 import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
+import type { HotelNewsControls, NewsColors } from '../hotel-news-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
 import { PromotionBrowser } from './promotion-browser.tsx';
-import { readNewsColors } from './read-news-colors.ts';
 import { Reception } from './reception.tsx';
 
 interface HotelViewProps {
@@ -19,11 +18,12 @@ interface HotelViewProps {
 }
 
 const NO_PLACE = {};
+const OFFICIAL_COLORS: NewsColors = { textColor: '#000000', etchingColor: '#ffffff', etchingSide: 'bottom' };
 
 export const HotelView = (props: HotelViewProps) => {
   const promotions = followSource(props.news.hotelNews, (hotelNews) => hotelNews.promotions);
   const bonusRare = followSource(props.news.hotelNews, (hotelNews) => hotelNews.bonusRare);
-  const colors = readNewsColors(props.news.colors);
+  const colors = props.news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
     props.news.requestBonusRare();
     if (hasFreshPromotions()) return;

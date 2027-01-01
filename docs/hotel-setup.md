@@ -92,15 +92,15 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                       |
 | `recycler`         | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                               |
 | `logoutUrl`        | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                     |
-| `faqUrl`           | Optional: the hotel's safety FAQ (`cfh.faq.url`). Help shows the link only for an absolute HTTP or HTTPS address without credentials.                                                                                       |
-| `botHelpUrl`       | Optional: the hotel's help on bots (`link.format.bots.help`). A bot's speech window shows the link only for an absolute HTTP or HTTPS address without credentials.                                                          |
+| `faqUrl`           | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                        |
+| `botHelpUrl`       | Optional: the hotel's help on bots (`link.format.bots.help`). Without it a bot's speech window shows no such link                                                                                                           |
 | `habboPagesUrl`    | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` with its headings, bullets and links. Without it such links show a message |
 | `hasQuests`        | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                                      |
 | `hasDailyTasks`    | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                              |
 | `ducketLimit`      | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                              |
 | `hotelNews`        | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                    |
 
-All settings marked optional may be left out, the others are required, and `logoutUrl` must be an `http` or `https` address or a path. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
+All settings marked optional may be left out, the others are required. An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
 
 ## 5. Serve the files
 
