@@ -23,7 +23,7 @@ export const SetRail = (props: SetRailProps) => (
           aria-pressed={props.chosenId === set().id ? 'true' : 'false'}
           onClick={() => props.onChoose(set().id)}
         >
-          <Show when={set().habbicons[0]}>{(first) => <HabbiconImage habbiconId={first().id} isPlain />}</Show>
+          <Show when={set().habbicons[0]}>{(first) => <HabbiconImage habbiconId={first().id} />}</Show>
           <b>{props.findTitle(set())}</b>
           <span>
             <FillBar label={props.findTitle(set())} progress={countCollected(set())} goal={set().habbicons.length} />

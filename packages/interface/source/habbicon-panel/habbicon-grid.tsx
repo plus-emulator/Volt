@@ -34,7 +34,7 @@ export const HabbiconGrid = (props: HabbiconGridProps) => (
           data-owned={isOwnedHabbicon(habbicon()) ? '' : undefined}
           onClick={({ currentTarget }) => props.choice.choose(habbicon().id, currentTarget)}
         >
-          <HabbiconImage habbiconId={habbicon().id} isPlain />
+          <HabbiconImage habbiconId={habbicon().id} />
           <Show when={SIGNS[habbicon().state]}>{(sign) => <ArtIcon name={sign()} title="" />}</Show>
         </button>
       )}

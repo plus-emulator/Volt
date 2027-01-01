@@ -22,6 +22,10 @@
     block-size: max(1.75rem, var(--size-control));
     color: var(--habbicon-search);
 
+    & button {
+      padding-block-end: 0.0625rem;
+    }
+
     & ::placeholder {
       color: var(--habbicon-hint);
       font-style: italic;
@@ -45,15 +49,16 @@
     box-sizing: border-box;
     block-size: 1.25rem;
     margin: 0;
+    padding-inline-start: 0.125rem;
     color: var(--habbicon-title);
     font-size: 0.625rem;
     font-weight: normal;
-    line-height: 1.125rem;
+    line-height: 1rem;
   }
 
   .later {
-    block-size: 1.375rem;
-    padding-block-start: 0.125rem;
+    block-size: 1.5rem;
+    padding-block-start: 0.25rem;
   }
 
   .row {
@@ -65,6 +70,7 @@
 
   .cell,
   .empty {
+    position: relative;
     display: grid;
     place-items: center;
     block-size: max(2.625rem, var(--size-control));
@@ -75,13 +81,10 @@
     overflow: hidden;
   }
 
-  .cell > * {
-    margin: -0.0625rem;
-
-    & canvas {
-      max-inline-size: 100%;
-      max-block-size: 100%;
-    }
+  .cell > [title] {
+    position: absolute;
+    inset: 0.0625rem 0.0625rem auto auto;
+    margin: 0;
   }
 
   .cell:hover {

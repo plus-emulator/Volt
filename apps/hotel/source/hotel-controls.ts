@@ -77,8 +77,8 @@ const createHotelFileControls = (
     loadTreatedHorse: async (productTypeId) =>
       (await import('./treated-horse.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
-    loadHabbiconImage: async (habbiconId, isPlain = false) => {
-      const picture = await artSources.habbicons.loadPicture(habbiconId, isPlain);
+    loadHabbiconImage: async (habbiconId) => {
+      const picture = await artSources.habbicons.loadPicture(habbiconId);
       return picture && paintImage(picture);
     },
     loadHabbiconSetImage: async (setId) => {

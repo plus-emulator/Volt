@@ -28,4 +28,6 @@ The hotel sends a reason with each right that a player lacks. When a player may 
 
 ## Habbicons are one packed file
 
-`pnpm pack:habbicons <habbicon folder> <hotel texts> <output folder>` writes `habbicons.volt` and `habbicon-titles.txt`. Put them in `packed` in the asset folder. The packer draws the white outline, so the client needs no filter for it. It also keeps each still picture without the outline, because the collection window shows the habbicons plain. The client downloads the file when it shows the first habbicon.
+`pnpm pack:habbicons <habbicon folder> <hotel texts> <output folder>` writes `habbicons.volt` and `habbicon-titles.txt`. Put them in `packed` in the asset folder. The packer draws the white outline, so the client needs no filter for it. It also keeps each still picture without the outline, because every official window shows the habbicons plain. Only the room and the button of the chat bar use the outline. The client downloads the file when it shows the first habbicon.
+
+A habbicon that the player did not see yet has a "1" in the chat bar's list. Choosing it there removes its mark. Closing the list without a choice, or closing the collection window, removes all marks. Favourites come first in the results of a search. All of this follows the official client, except that the official collection window removes the marks when it opens.

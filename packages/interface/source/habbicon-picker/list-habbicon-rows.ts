@@ -45,11 +45,14 @@ const listSections = (
       .filter(isOwnedHabbicon)
       .map((habbicon) => [habbicon.id, habbicon]),
   );
-  const byName = [...owned.values()].toSorted(
-    (first, second) => findTitle(String(first.id)).localeCompare(findTitle(String(second.id))) || first.id - second.id,
+  const favouritesFirst = [...owned.values()].toSorted(
+    (first, second) =>
+      Number(second.state === 'favourite') - Number(first.state === 'favourite') ||
+      findTitle(String(first.id)).localeCompare(findTitle(String(second.id))) ||
+      first.id - second.id,
   );
   if (wanted !== '') {
-    const found = byName.filter(({ id }) => findTitle(String(id)).toLowerCase().includes(wanted));
+    const found = favouritesFirst.filter(({ id }) => findTitle(String(id)).toLowerCase().includes(wanted));
     return found.length > 0 ? [{ key: 'search', title: readText('habbicon.search.results'), habbicons: found }] : [];
   }
   const recent = recentIds.slice(0, MOST_RECENT).flatMap((id) => owned.get(id) ?? []);
@@ -62,7 +65,7 @@ const listSections = (
     {
       key: 'favourites',
       title: readText('habbicons.favourites.title'),
-      habbicons: byName.filter(({ state }) => state === 'favourite'),
+      habbicons: favouritesFirst.filter(({ state }) => state === 'favourite'),
     },
     { key: 'recent', title: readText('habbicon.recently.used'), habbicons: recent },
     ...collections,

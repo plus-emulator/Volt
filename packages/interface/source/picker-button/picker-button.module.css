@@ -94,7 +94,7 @@
     color: var(--color-text-on-backdrop);
     overflow: hidden;
 
-    &[data-look="block"] {
+    &:not([data-look="field"]) {
       --picker-area: block-start span-inline-end;
     }
   }

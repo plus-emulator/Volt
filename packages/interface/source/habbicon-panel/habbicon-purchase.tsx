@@ -51,7 +51,7 @@ const PurchasePreview = (props: HabbiconOrder & { readonly setTitle: string }) =
     <figure class={styles['preview']}>
       <span>
         <Show when={props.habbicon} fallback={<LoadedImage source={props.set.id} load={loadHabbiconSetImage} />}>
-          {(habbicon) => <HabbiconImage habbiconId={habbicon().id} isPlain />}
+          {(habbicon) => <HabbiconImage habbiconId={habbicon().id} />}
         </Show>
       </span>
       <figcaption>{props.habbicon ? props.setTitle : readText('habbicon_purchase.confirm.set.preview')}</figcaption>

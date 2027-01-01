@@ -1,11 +1,10 @@
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
-import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './habbicon-picker.module.css';
+import { HabbiconSearch } from './habbicon-search.tsx';
 import { HabbiconSections } from './habbicon-sections.tsx';
 import { listHabbiconRows } from './list-habbicon-rows.ts';
 
@@ -17,21 +16,26 @@ interface HabbiconPickerProps {
 
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
   loadPanelArt('people');
-  const { commands, habbicons, loadTitles, openCollection } = props.controls;
+  const { commands, habbicons, loadTitles, newThings, openCollection } = props.controls;
   const readText = useWindowTexts();
   const isLoaded = followSource(habbicons, (source) => source.sets !== undefined);
-  const emptyText = () => (isLoaded() ? readText('habbicons.no_habbicons') : 'Loading your habbicons…');
+  const emptyText = () => readText(isLoaded() ? 'habbicons.no_habbicons' : 'habbicon_book.loading');
   const sets = followSource(habbicons, (source) => source.sets);
   const recentIds = followSource(habbicons, (source) => source.recentIds);
   const titles = createMemo(loadTitles);
+  const newIds = followSource(newThings.newThings, (source) => source.findIds('habbicon'));
   const [query, setQuery] = createSignal('');
+  let isClosedByChoice = false;
   const findTitle = (code: string): string => titles().get(code) ?? code;
   const rows = createMemo(() =>
     listHabbiconRows({ sets: sets(), recentIds: recentIds() }, { findTitle, readText }, query().trim().toLowerCase()),
   );
   const choose = (habbiconId: number, isKeptOpen: boolean): void => {
+    if (newIds().has(habbiconId)) newThings.markSeen('habbicon', [habbiconId]);
     props.onChoose(habbiconId);
-    if (!isKeptOpen) props.onClose();
+    if (isKeptOpen) return;
+    isClosedByChoice = true;
+    props.onClose();
   };
   const browse = (): void => {
     openCollection();
@@ -40,22 +44,14 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
   onSettled(() => {
     if (!habbicons.sets) commands.request();
   });
+  onCleanup(() => {
+    if (!isClosedByChoice) newThings.markSeen('habbicon');
+  });
   return (
     <div class={styles['picker']}>
-      <div class={styles['commands']}>
-        <TextField
-          type="search"
-          label={readText('generic.search')}
-          longestText={24}
-          text={query()}
-          onInput={setQuery}
-        />
-        <LookButton look="night" onPress={browse}>
-          {readText('habbicons.hud.get_more')}
-        </LookButton>
-      </div>
+      <HabbiconSearch query={query()} onSearch={setQuery} onBrowse={browse} />
       <Show when={rows().length > 0} fallback={<p class={styles['nothing']}>{emptyText()}</p>}>
-        <HabbiconSections rows={rows()} findTitle={findTitle} onChoose={choose} />
+        <HabbiconSections rows={rows()} newIds={newIds()} findTitle={findTitle} onChoose={choose} />
       </Show>
     </div>
   );

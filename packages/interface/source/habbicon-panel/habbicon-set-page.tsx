@@ -33,7 +33,7 @@ const SetReward = (props: Pick<HabbiconSetPageProps, 'controls'> & { reward: Non
     <section class={styles['reward']}>
       <b>{readText('habbicon_book.reward.title')}</b>
       <span class={styles['picture']}>
-        <HabbiconImage habbiconId={props.reward.id} isPlain />
+        <HabbiconImage habbiconId={props.reward.id} />
       </span>
       <small>{readText(stateKey())}</small>
       <PushButton

@@ -25,9 +25,9 @@ export class HabbiconLoader {
     return (await this.#loadBundle()).habbicons.get(habbiconId);
   };
 
-  readonly loadPicture = async (habbiconId: number, isPlain: boolean): Promise<SpriteAsset | undefined> => {
+  readonly loadPicture = async (habbiconId: number): Promise<SpriteAsset | undefined> => {
     const { pictures } = await this.#loadBundle();
-    return (isPlain ? pictures.get(`plain-${habbiconId}`) : undefined) ?? pictures.get(String(habbiconId));
+    return pictures.get(`plain-${habbiconId}`) ?? pictures.get(String(habbiconId));
   };
 
   readonly loadSetIcon = async (setId: number): Promise<SpriteAsset | undefined> => {
