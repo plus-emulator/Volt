@@ -87,7 +87,7 @@ const WiredEditor = (props: WiredPanelProps) => {
   const { box } = form;
   const canChange = followSource(wired, (source) => source.canChange);
   const name = createMemo(() => nameBox(box.furnitureId, props.controls));
-  if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
+  if (box.suggestions.variablesHash !== undefined) controls.commands.refreshVariables(box.suggestions.variablesHash);
   const reply = followSource(wired, (source) => source.reply);
   const { isPastingInto, isSaving, save, saveAndStay, setIsPastingInto } = followSaving(form, reply);
   return (
@@ -95,7 +95,7 @@ const WiredEditor = (props: WiredPanelProps) => {
       title="Wired"
       frame={findBoxFrame(style)}
       rules={{ size: [Math.trunc(USUAL_WIDTH * (form.width() ?? description.width ?? 1)), 'auto'], isKeptInside: true }}
-      onClose={wired.close}
+      onClose={controls.commands.close}
     >
       <div class={[look['box'], palettes['palettes']]} data-wired-style={style}>
         <WiredHeading
@@ -117,7 +117,12 @@ const WiredEditor = (props: WiredPanelProps) => {
         <Show when={form.revision()} keyed>
           <BoxFields form={form} description={description} canChange={canChange()} isPastingInto={isPastingInto()} />
         </Show>
-        <WiredFooter form={form} canChange={canChange() && !isSaving()} onSave={save} onClose={wired.close} />
+        <WiredFooter
+          form={form}
+          canChange={canChange() && !isSaving()}
+          onSave={save}
+          onClose={controls.commands.close}
+        />
       </div>
     </Panel>
   );

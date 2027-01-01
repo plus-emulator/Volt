@@ -15,9 +15,10 @@ export const createWiredToolControls = (
   const announce: WiredControls['announce'] = (news) => world.announcements.add({ kind: 'wired', news });
   const wiredChests = createWiredChestControls(sources);
   return {
-    wired: createWiredControls(session.panelCommands.wired, {
+    wired: createWiredControls({
       ...world,
       ...art,
+      commands: session.panelCommands.wired,
       announce,
       trax: createTraxControls(sources),
       followLink: stage.links.follow,

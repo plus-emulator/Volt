@@ -9,6 +9,7 @@ import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { WiredChestCommands } from './wired-chest-commands.ts';
+import { WiredCommands } from './wired-commands.ts';
 import { WiredTradeCommands } from './wired-trade-commands.ts';
 
 export type RoomLoss = { readonly kind: 'room' } | { readonly kind: 'furniture'; readonly id: number };
@@ -24,6 +25,7 @@ const ROOM_APPLIERS = [
   applyWiredMenuPacket,
   ContentsCommands.follow,
   WiredChestCommands.follow,
+  WiredCommands.follow,
   WiredTradeCommands.follow,
 ];
 

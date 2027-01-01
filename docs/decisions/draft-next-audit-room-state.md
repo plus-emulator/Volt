@@ -9,3 +9,11 @@ A trophy, a coin, a wrapped gift and every panel that follows its furniture, suc
 - **What a request remembers.** `ContentsCommands` remembers the sender and the box of a request, because the answer of the hotel does not repeat them. It builds the contents when the answer arrives.
 - **Closing.** The interface closes contents with a session command, so the session is the only writer.
 - **No flight for an opened gift.** The hotel removes a gift with the same packet as furniture that the player picks up. The controls keep the id of the gift that the player opened until that packet arrives, so the gift does not fly to the inventory.
+
+# The session catches Wired boxes for the editor
+
+Accepted on 1 January 2027.
+
+A player can copy the settings of one Wired box into other boxes. While this mode is on, a box that the player uses takes the settings and does not open. `Wired` in `world` held a function of the interface for this, so `world` called the interface.
+
+`WiredCommands` now holds that function. It reads the packets that open a box, and either gives the box to the editor or opens it in `world`. The editor asks for boxes only while the mode is on.

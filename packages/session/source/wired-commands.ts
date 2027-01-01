@@ -14,8 +14,10 @@ import {
 import type { Wired, WiredBox, WiredCategory, WiredSettings } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
+import { readWiredBox } from './read-wired-box.ts';
 
 type SavedWired = WiredSettings & Pick<WiredBox, 'furnitureId'>;
+type BoxCatcher = (box: WiredBox) => void;
 
 const SAVE_ENCODERS: Readonly<Record<WiredCategory, (saved: SavedWired) => Uint8Array<ArrayBuffer>>> = {
   trigger: encodeSaveWiredTrigger,
@@ -28,10 +30,28 @@ const SAVE_ENCODERS: Readonly<Record<WiredCategory, (saved: SavedWired) => Uint8
 
 export class WiredCommands {
   static readonly follow = createPanelApplier<WiredCommands>({
+    wiredTriggerOpened: (wired, packet) => wired.#open(readWiredBox(packet, 'trigger')),
+    wiredActionOpened: (wired, packet) => {
+      const box = readWiredBox(packet, 'action');
+      wired.#open({ ...box, settings: { ...box.settings, delay: packet.delay } });
+    },
+    wiredConditionOpened: (wired, packet) => {
+      const box = readWiredBox(packet, 'condition');
+      const { isNegative, quantified, quantifier } = packet;
+      wired.#open({ ...box, settings: { ...box.settings, quantifier }, isNegative, quantified });
+    },
+    wiredSelectorOpened: (wired, packet) => {
+      const box = readWiredBox(packet, 'selector');
+      const { isFilter, isInverted } = packet;
+      wired.#open({ ...box, settings: { ...box.settings, isFilter, isInverted } });
+    },
+    wiredAddonOpened: (wired, packet) => wired.#open(readWiredBox(packet, 'addon')),
+    wiredVariableOpened: (wired, packet) => wired.#open(readWiredBox(packet, 'variable')),
     wiredVariablesHashed: (wired, { hash }) => wired.refreshVariables(hash),
   });
   readonly #wired: Wired;
   readonly #send: PacketSender;
+  #catchBox: BoxCatcher | undefined;
 
   constructor(wired: Wired, send: PacketSender) {
     this.#wired = wired;
@@ -39,8 +59,16 @@ export class WiredCommands {
   }
 
   readonly save = ({ category, furnitureId }: WiredBox, settings: WiredSettings): void => {
-    this.#wired.answer(undefined);
+    this.forgetReply();
     this.#send(SAVE_ENCODERS[category]({ ...settings, furnitureId }));
+  };
+
+  readonly close = (): void => this.#wired.close();
+
+  readonly forgetReply = (): void => this.#wired.answer(undefined);
+
+  readonly catchBoxes = (catchBox: BoxCatcher | undefined): void => {
+    this.#catchBox = catchBox;
   };
 
   readonly checkVariables = (): void => this.#send(encodeRequestWiredVariablesHash());
@@ -56,4 +84,9 @@ export class WiredCommands {
 
   readonly createKey = (furnitureId: number, isReadKey: boolean): void =>
     this.#send(encodeCreateWiredKey({ furnitureId, isReadKey }));
+
+  #open(box: WiredBox): void {
+    if (this.#catchBox) this.#catchBox(box);
+    else this.#wired.open(box);
+  }
 }

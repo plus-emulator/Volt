@@ -69,7 +69,7 @@ export const webKey = (title: FieldText, isReadKey: boolean): WiredField => {
   const part = isReadKey ? READ_KEY : WRITE_KEY;
   const hasKey = (form: WiredForm): boolean => form.readPart(part) !== '';
   const create: WiredField = (props) => (
-    <PushButton onPress={() => props.form.controls.createKey(props.form.box.furnitureId, isReadKey)}>
+    <PushButton onPress={() => props.form.controls.commands.createKey(props.form.box.furnitureId, isReadKey)}>
       {props.form.text(
         hasKey(props.form) ? 'wiredfurni.params.web_api.regenerate' : 'wiredfurni.params.web_api.generate',
       )}

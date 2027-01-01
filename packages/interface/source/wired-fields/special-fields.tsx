@@ -31,7 +31,7 @@ export const moment = (title: FieldText, at: number): WiredField =>
   ]);
 
 export const shareButton: WiredField = (props) => (
-  <PushButton onPress={() => props.form.controls.shareAddons(props.form.box.furnitureId)}>
+  <PushButton onPress={() => props.form.controls.commands.shareAddons(props.form.box.furnitureId)}>
     {props.form.text('wiredfurni.params.variables.addon_share.synchronize')}
   </PushButton>
 );

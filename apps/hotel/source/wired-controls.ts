@@ -5,6 +5,7 @@ import { findPlayerAvatar } from '@volt/world';
 
 interface WiredSources {
   readonly announcements: Announcements;
+  readonly commands: HotelSession['panelCommands']['wired'];
   readonly groups: Groups;
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
@@ -20,26 +21,25 @@ interface WiredSources {
   readonly requestGroups: () => void;
 }
 
-export const createWiredControls = (
-  commands: HotelSession['panelCommands']['wired'],
-  {
-    announce,
-    announcements,
-    followLink,
-    groups,
-    loadTexts,
-    pictureArtUrl,
-    player,
-    pluginMessages,
-    preferences,
-    requestGroups,
-    loadCarriedItemTitles,
-    room,
-    trax,
-    wired,
-  }: WiredSources,
-): WiredControls => ({
+export const createWiredControls = ({
+  announce,
+  announcements,
+  commands,
+  followLink,
+  groups,
+  loadTexts,
+  pictureArtUrl,
+  player,
+  pluginMessages,
+  preferences,
+  requestGroups,
+  loadCarriedItemTitles,
+  room,
+  trax,
   wired,
+}: WiredSources): WiredControls => ({
+  wired,
+  commands,
   groups,
   preferences,
   requestGroups,
@@ -49,11 +49,6 @@ export const createWiredControls = (
   showAlert: (title, text) =>
     announcements.add({ kind: 'message', topic: '', title, text, linkUrl: '', linkTitle: '' }),
   openMenu: (place) => followLink(`wiredmenu/${place}`),
-  save: commands.save,
-  refreshVariables: commands.refreshVariables,
-  applySnapshot: commands.applySnapshot,
-  shareAddons: commands.shareAddons,
-  createKey: commands.createKey,
   readOwnAvatar: () => ({
     figure: player.details?.figure ?? '',
     carriedItemId: findPlayerAvatar(room.avatars, player.details?.id ?? 0)?.carriedItemId ?? 0,

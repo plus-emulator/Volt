@@ -186,6 +186,6 @@ export class WiredForm {
 
   #update(change: (settings: WiredSettings) => Partial<WiredSettings>): void {
     this.#setSettings((settings) => ({ ...settings, ...change(settings) }));
-    if (this.controls.wired.reply) this.controls.wired.answer(undefined);
+    if (this.controls.wired.reply) this.controls.commands.forgetReply();
   }
 }

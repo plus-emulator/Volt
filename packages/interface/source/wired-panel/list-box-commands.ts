@@ -52,6 +52,6 @@ export const listBoxCommands = (form: WiredForm, parts: CommandParts): readonly 
       isDisabled,
       run: parts.onSave,
     },
-    { name: 'wiredfurni.params.menu.close', run: controls.wired.close },
+    { name: 'wiredfurni.params.menu.close', run: controls.commands.close },
   ];
 };
