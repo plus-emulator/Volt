@@ -24,7 +24,7 @@ const splitLines = (run: MarkedRun): readonly MarkedRun[] => {
 };
 
 const trimAtTags = (run: MarkedRun, before?: MarkedRun, after?: MarkedRun): MarkedRun => {
-  const text = isColumnTag(after) ? run.text.replace(/[ \t]+$/, '') : run.text;
+  const text = isColumnTag(after) ? run.text.replace(/(?<![ \t])[ \t]+$/, '') : run.text;
   const trimmed = isColumnTag(before) ? text.replace(/^[ \t]+/, '') : text;
   return { ...run, text: trimmed, start: run.start + text.length - trimmed.length };
 };
