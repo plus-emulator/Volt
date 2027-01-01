@@ -34,5 +34,9 @@ const LOOKS: Readonly<Record<WiredNews, WiredNewsLook>> = {
 
 export const describeWiredNews = (news: WiredNews): WiredNewsDescription => {
   const { art, key, link } = LOOKS[news];
-  return { message: { key }, ...(art ? { picture: { art } } : { wiredTiming: { shownMilliseconds: 3300 } }), ...(link && { link }) };
+  return {
+    message: { key },
+    ...(art ? { picture: { art } } : { wiredTiming: { shownMilliseconds: 3300 } }),
+    ...(link && { link }),
+  };
 };

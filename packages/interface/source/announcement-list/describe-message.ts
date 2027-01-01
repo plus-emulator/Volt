@@ -5,9 +5,6 @@ import type { Wording } from '../window-texts.tsx';
 import type { AlertDescription } from './alert-card.tsx';
 
 const CRITICAL_STYLE = 'critical';
-const TOPIC_IMAGES: ReadonlyMap<string, string> = new Map([
-  ['content_moderation.message_blocked', '${image.library.url}album1584/NO2.png'],
-]);
 
 type MessageTexts = ReadonlyMap<string, string>;
 
@@ -31,7 +28,6 @@ export const describeMessage = async (
 ): Promise<AlertDescription> => {
   const texts = await loadMessageTexts();
   const topic = `notification.${message.topic}`;
-  const image = TOPIC_IMAGES.get(message.topic) ?? message.image;
   const find = (part: 'message' | 'title', sent: string): string =>
     readPlainText(fillPlaceholders(texts.get(sent || `${topic}.${part}`) ?? sent, texts));
   const linkUrl = message.linkUrl || (texts.get(`${topic}.linkUrl`) ?? '');
@@ -41,7 +37,7 @@ export const describeMessage = async (
     ...describeHeading(message, find('title', message.title)),
     text: find('message', message.text) || message.topic,
     link: linkUrl === '' ? undefined : { url: linkUrl, title: linkTitle },
-    imageUrl: locateMessageImage({ topic: message.topic, ...(image && { image }) }),
+    imageUrl: locateMessageImage(message),
     isCritical: message.alertStyle === CRITICAL_STYLE,
   };
 };
