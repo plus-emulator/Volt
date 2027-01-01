@@ -18,6 +18,8 @@ const SLOT_COUNT = 5;
 const MOST_WEARERS = 200;
 const EMPTY_SLOTS: BadgeSlots = Array.from({ length: SLOT_COUNT }, () => undefined);
 
+export const findBadgeRarity = (number: number): BadgeRarity => BADGE_RARITIES[number] ?? 'common';
+
 export const removeBadge = (slots: BadgeSlots, code: string): BadgeSlots =>
   slots.map((badge) => (badge?.code === code ? undefined : badge));
 
@@ -36,6 +38,7 @@ const isSameBadge = (badge: Badge | undefined, other: Badge | undefined): boolea
 
 export class Badges extends Subscribable {
   #owned: readonly Badge[] | undefined;
+  #described: Badge | undefined;
   #requirements: ReadonlyMap<string, number> = new Map();
   readonly #slotsByAccount = new Map<number, BadgeSlots>();
   readonly #player: Player;
@@ -47,6 +50,15 @@ export class Badges extends Subscribable {
 
   get owned(): readonly Badge[] | undefined {
     return this.#owned;
+  }
+
+  get described(): Badge | undefined {
+    return this.#described;
+  }
+
+  describe(badge: Badge): void {
+    this.#described = badge;
+    this.announce();
   }
 
   findRequirement(code: string): number {

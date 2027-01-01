@@ -3,8 +3,10 @@ import {
   encodeAnswerFriendLock,
   encodeChangeMoodLight,
   encodeChooseVideo,
+  encodeHangPoleNote,
   encodeOpenGift,
   encodeOpenMoodLight,
+  encodeOpenMysteryTrophy,
   encodeOpenNote,
   encodeRedeemCredits,
   encodeReleaseMysteryBox,
@@ -22,6 +24,7 @@ import type {
   FurnitureContents,
   MoodLightPreset,
   NoteContent,
+  PoleNoteContent,
   OpenedGiftContent,
   SkipDirection,
   VideoScreen,
@@ -68,6 +71,15 @@ export class ContentsCommands {
   readonly writeNote = (note: NoteContent): void => {
     if (this.#contents.shown?.furnitureId === note.furnitureId) this.#contents.show(note);
     this.#send(encodeWriteNote(note));
+  };
+
+  readonly hangNote = ({ furnitureId, location }: PoleNoteContent, color: string, text: string): void => {
+    this.#contents.close();
+    this.#send(encodeHangPoleNote({ furnitureId, location, color, text }));
+  };
+
+  readonly openMysteryTrophy = (furnitureId: number, text: string): void => {
+    this.#send(encodeOpenMysteryTrophy({ furnitureId, text }));
   };
 
   readonly removeNote = (furnitureId: number): void => {

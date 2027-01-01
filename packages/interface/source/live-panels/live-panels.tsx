@@ -6,6 +6,7 @@ import { createEngravingPanel } from '../engraving-panel/engraving-panel.tsx';
 import { FigureGatePanel } from '../figure-gate-panel/figure-gate-panel.tsx';
 import { MannequinPanel } from '../mannequin-panel/mannequin-panel.tsx';
 import { MusicPanel } from '../music-panel/music-panel.tsx';
+import { MysteryTrophyPanel } from '../mystery-trophy-panel/mystery-trophy-panel.tsx';
 import { OneTimeUsePanel } from '../one-time-use-panel/one-time-use-panel.tsx';
 import type { LiveContent, LiveTopic } from '../opened-furniture.ts';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
@@ -25,6 +26,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof Hot
   figureGate: FigureGatePanel,
   mannequin: MannequinPanel,
   musicPlayer: MusicPanel,
+  mysteryTrophy: MysteryTrophyPanel,
   oneTimeUse: OneTimeUsePanel,
   photo: PhotoPanel,
   recolorable: RecolorPanel,

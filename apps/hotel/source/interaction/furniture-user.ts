@@ -17,7 +17,13 @@ export interface UserOptions {
   readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
-const OWNER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set(['credits', 'oneTimeUse', 'petTreatment', 'seed']);
+const OWNER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
+  'credits',
+  'mysteryTrophy',
+  'oneTimeUse',
+  'petTreatment',
+  'seed',
+]);
 const BUILDER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
   'areaHider',
   'backdrop',

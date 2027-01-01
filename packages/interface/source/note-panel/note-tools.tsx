@@ -1,14 +1,13 @@
-import type { NoteContent } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
-import type { ContentsControls } from '../contents-controls.ts';
 import styles from './note-panel.module.css';
 
 interface NoteToolsProps {
-  readonly note: NoteContent;
+  readonly color: string;
   readonly hasColors: boolean;
-  readonly controls: Pick<ContentsControls, 'commands'>;
+  readonly onColor: (color: string) => void;
+  readonly onThrowAway: () => void;
 }
 
 const NOTE_COLORS: readonly ColorOption[] = [
@@ -24,20 +23,11 @@ const NOTE_COLORS: readonly ColorOption[] = [
 
 export const NoteTools = (props: NoteToolsProps) => (
   <div class={styles['tools']}>
-    <button
-      class={styles['bin']}
-      type="button"
-      title="Throw away"
-      onClick={() => props.controls.commands.removeNote(props.note.furnitureId)}
-    >
+    <button class={styles['bin']} type="button" title="Throw away" onClick={() => props.onThrowAway()}>
       <ArtIcon name="note-paper-bin" title="🗑" />
     </button>
     <Show when={props.hasColors}>
-      <ColorChoice
-        options={NOTE_COLORS}
-        chosenCode={props.note.color}
-        onChoose={(color) => props.controls.commands.writeNote({ ...props.note, color })}
-      />
+      <ColorChoice options={NOTE_COLORS} chosenCode={props.color} onChoose={props.onColor} />
     </Show>
   </div>
 );

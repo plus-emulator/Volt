@@ -7,6 +7,7 @@ import type {
   NoteContent,
   OpenedGiftContent,
   OwnedFurniture,
+  PoleNoteContent,
   SkipDirection,
   VideoScreen,
   WorkbenchContent,
@@ -28,6 +29,8 @@ export interface WorkbenchControls {
 interface ContentsCommands {
   readonly closeGroup: () => void;
   readonly writeNote: (note: NoteContent) => void;
+  readonly hangNote: (note: PoleNoteContent, color: string, text: string) => void;
+  readonly openMysteryTrophy: (furnitureId: number, text: string) => void;
   readonly removeNote: (furnitureId: number) => void;
   readonly switchMoodLight: () => void;
   readonly changeMoodLight: (preset: MoodLightPreset) => void;

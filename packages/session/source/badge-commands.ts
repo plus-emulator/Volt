@@ -1,5 +1,9 @@
 import { encodeRequestBadges } from '@volt/protocol';
-import { encodeRequestWornBadges, encodeWearBadges } from '@volt/protocol/panel-packets.ts';
+import {
+  encodeRequestBadgeDescription,
+  encodeRequestWornBadges,
+  encodeWearBadges,
+} from '@volt/protocol/panel-packets.ts';
 import type { BadgeSlots } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -16,6 +20,10 @@ export class BadgeCommands {
 
   readonly requestWorn = (accountId: number): void => {
     this.#send(encodeRequestWornBadges({ accountId }));
+  };
+
+  readonly requestDescription = (code: string): void => {
+    this.#send(encodeRequestBadgeDescription({ code }));
   };
 
   readonly wear = (slots: BadgeSlots): void => {

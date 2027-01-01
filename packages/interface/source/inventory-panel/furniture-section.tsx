@@ -1,3 +1,4 @@
+import type { OwnedFurniture } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
@@ -11,7 +12,7 @@ import { followDiscSongs } from '../song-preview/follow-disc-songs.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { isDecoration } from './furniture-filters.ts';
+import { isDecoration, NOTE_CATEGORY } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { UseOnPet } from './use-on-pet.tsx';
@@ -29,8 +30,10 @@ interface FurnitureSectionProps {
 
 export const FurnitureSection = (props: FurnitureSectionProps) => {
   const readText = useWindowTexts();
+  const canPlace = ({ category }: OwnedFurniture): boolean =>
+    props.canBuild || (category === NOTE_CATEGORY && props.building.canHangNotes());
   const place = ({ furniture, top }: FurnitureStack): void => {
-    if (props.canBuild && furniture.length > 0) props.building.carryFromInventory(top);
+    if (canPlace(top) && furniture.length > 0) props.building.carryFromInventory(top);
   };
   const choose = (stack: FurnitureStack): void => {
     const taker = props.building.furnitureTaker();
@@ -60,7 +63,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
       >
         {(stack) => (
           <>
-            <PushButton isMainAction={IS_TOUCH} isDisabled={!props.canBuild} onPress={() => place(stack())}>
+            <PushButton isMainAction={IS_TOUCH} isDisabled={!canPlace(stack().top)} onPress={() => place(stack())}>
               {readText('inventory.furni.placetoroom')}
             </PushButton>
             <UseOnPet furniture={stack().top} building={props.building} />

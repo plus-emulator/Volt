@@ -109,6 +109,7 @@ export interface BuildingControls {
   readonly loadClassifier: () => Promise<FurnitureClassifier>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadSearch: () => Promise<FurnitureSearch>;
+  readonly canHangNotes: () => boolean;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
   readonly furnitureTaker: Accessor<FurnitureTaker | undefined>;
   readonly giveFurnitureTo: (taker: FurnitureTaker) => () => void;

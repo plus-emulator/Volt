@@ -27,6 +27,7 @@ interface ControlSources {
 }
 
 const DISC_CLASS = 'song_disk';
+const STICKY_POLE_CLASS = 'note_tag';
 
 const createPainterLoader =
   (art: RoomArt): FurniturePainterLoader =>
@@ -58,6 +59,10 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     },
     loadFurniturePainter: createPainterLoader(sources.art),
     requestInventory: session.panelCommands.inventory.request,
+    canHangNotes: () =>
+      sources.room.floorFurniture
+        .values()
+        .some(({ id }) => sources.scene.findFurnitureArt({ id, kind: 'floor' })?.name === STICKY_POLE_CLASS),
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     ...createFurnitureTaking(),
     treatPet: ({ id }) => sources.furniturePanel.open({ kind: 'live', topic: 'treatment', furnitureId: id }),

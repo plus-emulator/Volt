@@ -31,6 +31,7 @@ export type LiveTopic =
   | 'figureGate'
   | 'mannequin'
   | 'musicPlayer'
+  | 'mysteryTrophy'
   | 'oneTimeUse'
   | 'photo'
   | 'recolorable'

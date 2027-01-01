@@ -17,6 +17,7 @@ export type FurniturePurpose =
   | 'moodLight'
   | 'musicPlayer'
   | 'mysteryBox'
+  | 'mysteryTrophy'
   | 'note'
   | 'oneTimeUse'
   | 'petTreatment'
@@ -62,6 +63,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_mannequin: 'mannequin',
   furniture_monsterplant_seed: 'seed',
   furniture_mysterybox: 'mysteryBox',
+  furniture_mysterytrophy: 'mysteryTrophy',
   furniture_one_way_door: 'gate',
   furniture_pet_customization: 'petTreatment',
   furniture_present: 'gift',

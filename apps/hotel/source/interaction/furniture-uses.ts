@@ -41,6 +41,7 @@ export class FurnitureUses {
       moodLight: () => contents.openMoodLight(),
       musicPlayer: (player) => this.#useMusicPlayer(player),
       mysteryBox: ({ id }) => contents.openMysteryBox(id),
+      mysteryTrophy: this.#show('mysteryTrophy'),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
       petTreatment: this.#show('treatment'),

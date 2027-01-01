@@ -13,6 +13,12 @@ export interface NoteContent {
   readonly text: string;
 }
 
+export interface PoleNoteContent {
+  readonly kind: 'poleNote';
+  readonly furnitureId: number;
+  readonly location: string;
+}
+
 export interface MoodLightContent {
   readonly kind: 'moodLight';
   readonly furnitureId: number;
@@ -64,6 +70,7 @@ export interface GroupFurniture {
 
 export type FurnitureContent =
   | NoteContent
+  | PoleNoteContent
   | MoodLightContent
   | OpenedGiftContent
   | FriendLockContent

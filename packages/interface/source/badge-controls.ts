@@ -10,6 +10,7 @@ export type BadgeDescriber = (code: string) => BadgeText;
 interface BadgeCommands {
   readonly requestOwned: () => void;
   readonly requestWorn: (accountId: number) => void;
+  readonly requestDescription: (code: string) => void;
   readonly wear: (slots: BadgeSlots) => void;
 }
 

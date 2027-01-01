@@ -21,6 +21,7 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
     const [, color = DEFAULT_NOTE_COLOR, text = ''] = NOTE.exec(content) ?? [];
     contents.show({ kind: 'note', furnitureId: Number(furnitureId), color, text });
   },
+  poleNoteWanted: (contents, { furnitureId, location }) => contents.show({ kind: 'poleNote', furnitureId, location }),
   moodLightOpened: (contents, { furnitureId, settings }) =>
     contents.show({
       kind: 'moodLight',

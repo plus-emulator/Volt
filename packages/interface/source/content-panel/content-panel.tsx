@@ -3,6 +3,7 @@ import { CreditsPanel } from '../credits-panel/credits-panel.tsx';
 import { FriendLockPanel } from '../friend-lock-panel/friend-lock-panel.tsx';
 import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
+import { PoleNotePanel } from '../note-panel/pole-note-panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PetPackagePanel } from '../pet-package-panel/pet-package-panel.tsx';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
@@ -20,6 +21,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
         <Match when={find('note')}>
           {(note) => <NotePanel note={note()} canWrite={props.canBuild} room={room} controls={contents} />}
         </Match>
+        <Match when={find('poleNote')}>{(note) => <PoleNotePanel note={note()} controls={contents} />}</Match>
         <Match when={find('trophy')}>{(trophy) => <TrophyPanel trophy={trophy()} controls={contents} />}</Match>
         <Match when={find('moodLight')}>
           {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}

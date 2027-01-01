@@ -1,6 +1,7 @@
 @layer components {
   .plaque {
     --color-metal: #ecc547;
+    --color-tint: #fff;
 
     display: grid;
     grid-template-rows: 1.375rem 1fr 2rem;
@@ -8,7 +9,9 @@
     inline-size: 21.25rem;
     block-size: 10.8125rem;
     padding-inline: 1.375rem;
-    background: var(--panel-art, var(--color-metal));
+    background: linear-gradient(var(--color-tint) 0 0), var(--panel-art, var(--color-metal));
+    background-blend-mode: multiply;
+    mask: var(--panel-art) no-repeat;
 
     &[data-metal="silver"] {
       --color-metal: #c9bdcc;
@@ -16,6 +19,26 @@
 
     &[data-metal="bronze"] {
       --color-metal: #b87834;
+    }
+
+    &[data-rarity="uncommon"] {
+      --color-tint: color-mix(in srgb, #ffb74d 75%, #fff);
+    }
+
+    &[data-rarity="rare"] {
+      --color-tint: color-mix(in srgb, #85f97f 70%, #fff);
+    }
+
+    &[data-rarity="epic"] {
+      --color-tint: color-mix(in srgb, #66baff 65%, #fff);
+    }
+
+    &[data-rarity="mythical"] {
+      --color-tint: color-mix(in srgb, #c376d6 60%, #fff);
+    }
+
+    &[data-rarity="legendary"] {
+      --color-tint: color-mix(in srgb, #d62f24 55%, #fff);
     }
   }
 
@@ -26,7 +49,8 @@
     max-inline-size: 16rem;
     padding-block: 0.1875rem 0.125rem;
     overflow: clip visible;
-    background: var(--color-metal);
+    background: linear-gradient(var(--color-tint) 0 0), var(--color-metal);
+    background-blend-mode: multiply;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;

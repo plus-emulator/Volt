@@ -1,11 +1,11 @@
 import type { OwnedBadge } from '@volt/protocol';
-import { type Badge, BADGE_RARITIES, type Badges } from '@volt/world';
+import { type Badge, type Badges, findBadgeRarity } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 
 const readBadge = ({ code, ownerCount, rarity }: Omit<OwnedBadge, 'id'>): Badge => ({
   code,
   ownerCount,
-  rarity: BADGE_RARITIES[rarity] ?? 'common',
+  rarity: findBadgeRarity(rarity),
 });
 
 export const applyBadgesPacket = createApplier<Badges>({

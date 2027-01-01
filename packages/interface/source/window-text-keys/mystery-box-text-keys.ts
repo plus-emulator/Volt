@@ -28,4 +28,7 @@ export const MYSTERY_BOX_TEXT_KEYS = [
   'mysterybox.tracker.key.turquoise',
   'mysterybox.tracker.key.yellow',
   'mysterybox.tracker.title',
+  'mysterytrophy.header.description',
+  'mysterytrophy.header.title',
+  'mysterytrophy.name.title',
 ] as const;

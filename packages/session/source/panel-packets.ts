@@ -1,4 +1,5 @@
 import type { IncomingPacket } from '@volt/protocol';
+import { applyBadgeDescriptionPacket } from './apply-badge-description-packet.ts';
 import { applyBreedingPacket } from './apply-breeding-packet.ts';
 import { applyBullyReportPacket } from './apply-bully-report-packet.ts';
 import { applyCameraReplyPacket } from './apply-camera-reply-packet.ts';
@@ -35,6 +36,7 @@ export { createPanelCommands, followPanelPacket } from './panel-commands.ts';
 
 export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): void => {
   applyOwnershipPacket(world.ownership, packet.kind, packet);
+  applyBadgeDescriptionPacket(world.badges, packet.kind, packet);
   applyBreedingPacket(world.breeding, packet.kind, packet);
   applyCameraReplyPacket(world.camera, packet.kind, packet);
   applyCataloguePacket(world, packet.kind, packet);
