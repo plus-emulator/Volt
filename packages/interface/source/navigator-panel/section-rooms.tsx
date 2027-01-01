@@ -9,6 +9,7 @@ import styles from './room-sections.module.css';
 
 interface SectionRoomsProps {
   readonly section: RoomSection;
+  readonly hasPictures: boolean;
   readonly hasEventNames: boolean;
   readonly controls: NavigatorControls;
   readonly cardSpot: CardSpot;
@@ -18,14 +19,14 @@ export const SectionRooms = (props: SectionRoomsProps) => {
   const hasButtons = followSource(props.controls.buttons, ({ entries }) => entries.length > 0);
   const nameRoom = ({ event, name }: RoomListing): string => (props.hasEventNames && event?.name) || name;
   return (
-    <ul class={styles['rooms']} data-tiles={props.section.hasPictures ? '' : undefined}>
+    <ul class={styles['rooms']} data-tiles={props.hasPictures ? '' : undefined}>
       <For each={props.section.rooms} keyed={({ id }) => id}>
         {(listing) => (
           <li class={styles['room']}>
             <RoomRow
               listing={listing()}
               title={nameRoom(listing())}
-              hasPicture={props.section.hasPictures}
+              hasPicture={props.hasPictures}
               controls={props.controls}
               cardSpot={props.cardSpot}
             />

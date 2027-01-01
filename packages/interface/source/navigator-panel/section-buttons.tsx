@@ -37,7 +37,7 @@ const SectionButton = (props: SectionButtonProps) => {
 
 interface SectionButtonsProps {
   readonly section: RoomSection;
-  readonly isFolded: boolean;
+  readonly canChooseView: boolean;
   readonly controls: NavigatorControls;
 }
 
@@ -46,7 +46,7 @@ export const SectionButtons = (props: SectionButtonsProps) => {
   const search = followSource(navigator, (source) => source.search);
   return (
     <div class={styles['buttons']}>
-      <Show when={!props.isFolded}>
+      <Show when={props.canChooseView}>
         <SectionButton
           {...(props.section.hasPictures ? SHOW_LIST : SHOW_PICTURES)}
           onPress={() => choices.showPictures(props.section.code, !props.section.hasPictures)}
