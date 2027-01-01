@@ -1,5 +1,5 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
-import { type Accessor, createEffect, createSignal, onCleanup, onSettled } from 'solid-js';
+import { type Accessor, createEffect, createMemo, createSignal, onCleanup, onSettled } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { findPath, listVisibleChildren } from './catalogue-path.ts';
@@ -59,7 +59,7 @@ export const followCatalogue = (props: OpenedCatalogue): CatalogueVisit => {
     else pages.request();
   });
   createEffect(
-    () => props.opening,
+    createMemo(() => props.opening),
     (reopened) => {
       if (reopened?.section && catalogue.nodes) openLink(reopened.section, tabs());
     },
