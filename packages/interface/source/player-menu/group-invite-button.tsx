@@ -6,16 +6,16 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupInviteButtonProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly target: Avatar;
 }
 
 export const GroupInviteButton = (props: GroupInviteButtonProps) => {
   const readText = useWindowTexts();
-  const canInvite = followSource(props.people.room, (room) => canInviteToRoomGroup(room, props.target));
+  const canInvite = followSource(props.controls.room, (room) => canInviteToRoomGroup(room, props.target));
   return (
     <Show when={canInvite()}>
-      <MenuCommand onPress={() => props.people.groups.members.inviteAvatar(props.target.accountId)}>
+      <MenuCommand onPress={() => props.controls.groups.members.inviteAvatar(props.target.accountId)}>
         {readText('infostand.button.invite_to_group')}
       </MenuCommand>
     </Show>

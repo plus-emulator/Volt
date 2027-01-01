@@ -20,7 +20,7 @@ interface AvatarSheetProps extends AvatarCardProps {
 export const AvatarSheet = (props: AvatarSheetProps) => {
   const readText = useWindowTexts();
   loadPanelArt('friends');
-  const { avatar, badges, contributions, groups, profile } = props.people;
+  const { avatar, badges, contributions, groups, profile } = props.controls;
   return (
     <Panel title={props.target.name} phoneForm="sheet" onClose={props.onClose}>
       <div class={styles['sheet']}>
@@ -53,7 +53,7 @@ export const AvatarSheet = (props: AvatarSheetProps) => {
         <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
         <div class={styles['commands']}>
           <Show when={props.isOwnAvatar} fallback={<PlayerSheetButtons {...props} />}>
-            <OwnSheetButtons people={props.people} accountId={props.target.accountId} />
+            <OwnSheetButtons controls={props.controls} accountId={props.target.accountId} />
           </Show>
           <PushButton onPress={props.onShowMore}>More</PushButton>
         </div>

@@ -14,8 +14,8 @@ interface SelectedMenuProps {
 
 export const SelectedMenu = (props: SelectedMenuProps) => (
   <MenuClosing value={props.onClose}>
-    <Show when={props.isOwnAvatar} fallback={<PlayerMenu target={props.target} people={props.controls} />}>
-      <OwnAvatarMenu target={props.target} people={props.controls} />
+    <Show when={props.isOwnAvatar} fallback={<PlayerMenu target={props.target} controls={props.controls} />}>
+      <OwnAvatarMenu target={props.target} controls={props.controls} />
     </Show>
   </MenuClosing>
 );

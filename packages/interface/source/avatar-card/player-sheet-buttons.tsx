@@ -8,13 +8,13 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlayerSheetButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly target: Avatar;
   readonly onClose: () => void;
 }
 
 export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
-  const { avatar, chatField, friends, player, profile, room, trade } = props.people;
+  const { avatar, chatField, friends, player, profile, room, trade } = props.controls;
   const readText = useWindowTexts();
   const respectsLeft = followSource(player, ({ details }) => details?.respectsLeft ?? 0);
   const canTrade = followSource(room, (source) => findAvatarPermissions(source, props.target).canTrade);

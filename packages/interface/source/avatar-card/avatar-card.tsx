@@ -17,7 +17,7 @@ import { WornGroup } from './worn-group.tsx';
 export interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -41,7 +41,7 @@ const CardTitle = (props: { readonly name: string; readonly onPress: () => void 
 };
 
 export const AvatarCard = (props: AvatarCardProps) => {
-  const { avatar, badges, contributions, groups, profile } = props.people;
+  const { avatar, badges, contributions, groups, profile } = props.controls;
   const openProfile = (): void => profile.commands.open(props.target.accountId);
   loadPanelArt('selected-avatar');
   return (
@@ -72,7 +72,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
         </div>
       </div>
       <AvatarMotto avatar={props.target} isOwnAvatar={props.isOwnAvatar} onChange={avatar.changeMotto} />
-      <AvatarFacts avatar={props.target} people={props.people} />
+      <AvatarFacts avatar={props.target} controls={props.controls} />
       <div class={styles['relationships']}>
         <RelationshipList accountId={props.target.accountId} controls={profile} />
       </div>

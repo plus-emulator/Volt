@@ -13,12 +13,12 @@ import styles from './profile-groups.module.css';
 interface ProfileGroupsProps {
   readonly groups: PlayerProfile['groups'];
   readonly isOwnProfile: boolean;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly onBrowseGroups: () => void;
 }
 
 export const ProfileGroups = (props: ProfileGroupsProps) => {
-  const { groups } = props.people;
+  const { groups } = props.controls;
   const readText = useWindowTexts();
   const [chosenId, setChosenId] = createSignal<number>();
   const shownId = () => (props.groups.find(({ id }) => id === chosenId()) ?? props.groups[0])?.id;
@@ -36,7 +36,7 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           groups={props.groups}
           shownId={shownId()}
           canChooseFavourite={props.isOwnProfile}
-          controls={props.people}
+          controls={props.controls}
           onShow={setChosenId}
         />
       </div>
@@ -46,13 +46,13 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           fallback={
             <NoGroups
               isOwnProfile={props.isOwnProfile}
-              locateImage={props.people.locateImage}
+              locateImage={props.controls.locateImage}
               onBrowse={props.onBrowseGroups}
             />
           }
         >
           <Show when={details()} fallback={<p class={styles['loading']}>{readText('generic.loading')}</p>}>
-            {(shown) => <ProfileGroupDetails details={shown()} people={props.people} />}
+            {(shown) => <ProfileGroupDetails details={shown()} controls={props.controls} />}
           </Show>
         </Show>
       </div>

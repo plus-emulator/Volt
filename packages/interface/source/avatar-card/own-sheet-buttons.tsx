@@ -5,16 +5,16 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface OwnSheetButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly accountId: number;
 }
 
 export const OwnSheetButtons = (props: OwnSheetButtonsProps) => {
-  const { avatar, links, profile } = props.people;
+  const { avatar, links, profile } = props.controls;
   const readText = useWindowTexts();
   return (
     <>
-      <PushButton onPress={() => props.people.openPanel('figure')}>{readText('widget.memenu.myclothes')}</PushButton>
+      <PushButton onPress={() => props.controls.openPanel('figure')}>{readText('widget.memenu.myclothes')}</PushButton>
       <PushButton onPress={() => avatar.express({ name: 'wave', signNumber: undefined })}>
         {readText('widget.memenu.wave')}
       </PushButton>

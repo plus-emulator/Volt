@@ -9,7 +9,7 @@ export const OpenReport = (props: { readonly controls: HotelControls }) => {
   const hasAnswer = followSource(props.controls.safety.reports, ({ answer }) => answer !== undefined);
   return (
     <LoadedPanel when={props.controls.safety.reportWindow.subject() !== undefined || hasAnswer()}>
-      <ReportWindows people={props.controls} />
+      <ReportWindows controls={props.controls} />
     </LoadedPanel>
   );
 };

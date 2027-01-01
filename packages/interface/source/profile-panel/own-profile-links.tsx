@@ -7,11 +7,11 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-identity.module.css';
 
 interface OwnProfileLinksProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {
-  const { links, openPanel, player } = props.people;
+  const { links, openPanel, player } = props.controls;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   return (

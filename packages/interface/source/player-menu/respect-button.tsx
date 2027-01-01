@@ -6,12 +6,12 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RespectButtonProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly accountId: number;
 }
 
 export const RespectButton = (props: RespectButtonProps) => {
-  const { avatar, player } = props.people;
+  const { avatar, player } = props.controls;
   const closeMenu = useContext(MenuClosing);
   const readText = useWindowTexts();
   const respectsLeft = followSource(player, ({ details }) => details?.respectsLeft ?? 0);

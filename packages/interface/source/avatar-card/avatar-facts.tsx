@@ -9,7 +9,7 @@ import styles from './avatar-card.module.css';
 
 interface AvatarFactsProps {
   readonly avatar: Avatar;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const AvatarFacts = (props: AvatarFactsProps) => {
@@ -19,7 +19,7 @@ export const AvatarFacts = (props: AvatarFactsProps) => {
       <Show when={props.avatar.badgeRank}>
         {(rank) => (
           <p class={styles['score']}>
-            <button type="button" onClick={() => props.people.links.follow(RANKING_LINK)}>
+            <button type="button" onClick={() => props.controls.links.follow(RANKING_LINK)}>
               {readText('infostand.text.badges_rank', { rank: `#${rank()}` })}
             </button>
           </p>
@@ -30,7 +30,7 @@ export const AvatarFacts = (props: AvatarFactsProps) => {
         <span>{props.avatar.achievementScore}</span>
       </p>
       <Show when={isCarrying(props.avatar)}>
-        <CarriedItem itemId={props.avatar.carriedItemId} controls={props.people.announcements} />
+        <CarriedItem itemId={props.avatar.carriedItemId} controls={props.controls.announcements} />
       </Show>
     </>
   );

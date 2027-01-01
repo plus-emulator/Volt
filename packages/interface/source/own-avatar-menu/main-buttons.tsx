@@ -14,7 +14,7 @@ const EFFECTS_LINK = 'inventory/open/effects';
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
 interface OwnMainButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly danceNumber: number;
   readonly isRiding: boolean;
   readonly hasEffect: boolean;
@@ -22,12 +22,12 @@ interface OwnMainButtonsProps {
 }
 
 export const OwnMainButtons = (props: OwnMainButtonsProps) => {
-  const { avatar, links, openPanel, player, room } = props.people;
+  const { avatar, links, openPanel, player, room } = props.controls;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
   const isClubMember = followSource(player, (source) => source.isClubMember);
   const canBuild = followSource(room, (source) => source.canBuild);
-  const isCarrying = followCarriedItem(props.people);
+  const isCarrying = followCarriedItem(props.controls);
   return (
     <>
       <Show when={canChangeName()}>
@@ -36,7 +36,7 @@ export const OwnMainButtons = (props: OwnMainButtonsProps) => {
         </MenuCommand>
       </Show>
       <Show when={isClubMember() && canBuild()}>
-        <RearrangeButton building={props.people.building} selection={props.people.selection} />
+        <RearrangeButton building={props.controls.building} selection={props.controls.selection} />
       </Show>
       <MenuCommand onPress={() => openPanel('figure')}>
         <u>{readText('widget.memenu.myclothes')}</u>

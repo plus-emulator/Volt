@@ -9,14 +9,14 @@ import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 interface SocialButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
 
 export const SocialButtons = (props: SocialButtonsProps) => {
-  const { chatField, friends, moderation, player, room, safety, trade } = props.people;
+  const { chatField, friends, moderation, player, room, safety, trade } = props.controls;
   const readText = useWindowTexts();
   const accountId = () => props.target.accountId;
   const isFriend = followSource(friends.friends, ({ friendsById }) => friendsById.has(accountId()));
@@ -43,7 +43,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
       <MenuCommand onPress={() => chatField.write(`:whisper ${props.target.name} `)}>
         {readText('infostand.button.whisper')}
       </MenuCommand>
-      <RespectButton people={props.people} accountId={accountId()} />
+      <RespectButton controls={props.controls} accountId={accountId()} />
       <Show when={isFriend()}>
         <SubmenuButton onPress={() => props.onOpenSubmenu('relationship')}>
           {readText('infostand.link.relationship')}

@@ -13,24 +13,24 @@ import { SubjectBand } from './subject-band.tsx';
 
 interface ReportPanelProps {
   readonly subject: ReportSubject;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };
 
 export const ReportPanel = (props: ReportPanelProps) => {
   const readText = useWindowTexts();
-  const { chatHistory, reportWindow } = props.people.safety;
+  const { chatHistory, reportWindow } = props.controls.safety;
   const draft = createDraftReport(chatHistory, () => props.subject);
   const isSilent = untrack(() => props.subject.kind === 'player' && draft.evidence.speeches().length === 0);
   const reportedId = () => (props.subject.kind === 'player' ? props.subject.accountId : undefined);
   const figure = () => {
     if (props.subject.kind !== 'friend') return draft.evidence.speeches()[0]?.speaker.figure;
-    return props.people.friends.friends.friendsById.get(props.subject.accountId)?.figure;
+    return props.controls.friends.friends.friendsById.get(props.subject.accountId)?.figure;
   };
   const leave = (): void => {
     reportWindow.close();
-    props.people.openPanel('safety');
+    props.controls.openPanel('safety');
   };
   if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reportWindow.close} />;
   return (
@@ -41,7 +41,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
           fallback={
             <PlayerPicker
               chatHistory={chatHistory}
-              player={props.people.player}
+              player={props.controls.player}
               chosenId={reportedId()}
               onBack={leave}
               onPick={reportWindow.open}
@@ -53,7 +53,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
             figure={figure()}
             onChange={reportedId() === undefined ? undefined : () => draft.setPage('players')}
           />
-          <ReportSteps subject={props.subject} people={props.people} draft={draft} />
+          <ReportSteps subject={props.subject} controls={props.controls} draft={draft} />
         </Show>
       </div>
     </Panel>

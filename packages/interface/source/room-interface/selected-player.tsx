@@ -26,7 +26,7 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
             <AvatarCard
               target={props.target}
               isOwnAvatar={isOwnAvatar()}
-              people={props.controls}
+              controls={props.controls}
               onClose={selection.deselect}
             />
           }
@@ -34,7 +34,7 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
           <AvatarSheet
             target={props.target}
             isOwnAvatar={isOwnAvatar()}
-            people={props.controls}
+            controls={props.controls}
             onClose={selection.deselect}
             onShowMore={() => setMoreShown(!isMoreShown())}
           />

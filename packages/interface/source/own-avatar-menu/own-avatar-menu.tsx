@@ -14,11 +14,11 @@ import { SignButtons } from './sign-buttons.tsx';
 
 interface OwnAvatarMenuProps {
   readonly target: Avatar;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
-  const { avatar, contributions, player, profile } = props.people;
+  const { avatar, contributions, player, profile } = props.controls;
   const readText = useWindowTexts();
   const isDancingAsMember = untrack(
     () => props.target.danceNumber > 0 && player.isClubMember && !hasChosenEffect(props.target),
@@ -28,32 +28,32 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
     <AvatarMenu
       isOwn
       avatar={props.target}
-      followAvatar={props.people.view.followAvatar}
+      followAvatar={props.controls.view.followAvatar}
       onOpenProfile={() => profile.commands.open(props.target.accountId)}
     >
       <Switch
         fallback={
           <>
             <OwnMainButtons
-              people={props.people}
+              controls={props.controls}
               danceNumber={props.target.danceNumber}
               hasEffect={hasChosenEffect(props.target)}
               isRiding={isRiding(props.target)}
               onOpenSubmenu={setSubmenu}
             />
-            <DismountButton people={props.people} />
+            <DismountButton controls={props.controls} />
             <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
           </>
         }
       >
         <Match when={submenu() === 'expressions'}>
-          <ExpressionButtons people={props.people} avatar={props.target} />
+          <ExpressionButtons controls={props.controls} avatar={props.target} />
         </Match>
         <Match when={submenu() === 'dances'}>
           <DanceButtons danceNumber={props.target.danceNumber} onDance={avatar.dance} />
         </Match>
         <Match when={submenu() === 'signs'}>
-          <SignButtons people={props.people} />
+          <SignButtons controls={props.controls} />
         </Match>
       </Switch>
       <Show when={submenu()}>

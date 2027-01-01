@@ -5,16 +5,16 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface DismountButtonProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const DismountButton = (props: DismountButtonProps) => {
   const readText = useWindowTexts();
-  const riddenPet = followRiddenPet(props.people);
+  const riddenPet = followRiddenPet(props.controls);
   return (
     <Show when={riddenPet()}>
       {(pet) => (
-        <PushButton onPress={() => props.people.companions.care.dismount(pet().accountId)}>
+        <PushButton onPress={() => props.controls.companions.care.dismount(pet().accountId)}>
           {readText('infostand.button.dismount')}
         </PushButton>
       )}

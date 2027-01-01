@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 const SIGN_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13, 15, 14, 17, 16];
 
-export const SignButtons = (props: { readonly people: HotelControls }) => {
+export const SignButtons = (props: { readonly controls: HotelControls }) => {
   loadPanelArt('signs');
   return (
     <MenuCells>
@@ -18,7 +18,7 @@ export const SignButtons = (props: { readonly people: HotelControls }) => {
             {(sign) => (
               <MenuCommand
                 label={sign().title}
-                onPress={() => props.people.avatar.express({ name: 'sign', signNumber })}
+                onPress={() => props.controls.avatar.express({ name: 'sign', signNumber })}
               >
                 {typeof sign().drawing === 'number' ? (
                   <b>{sign().drawing}</b>

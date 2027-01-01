@@ -11,7 +11,7 @@ import styles from './profile-group-details.module.css';
 
 interface ProfileGroupDetailsProps {
   readonly details: GroupDetails;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
@@ -27,17 +27,17 @@ export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
       </span>
       <div class={styles['about']}>
         <div class={styles['name']}>
-          <img src={props.people.locateImage(ACCESS_PICTURES[props.details.access])} alt="" />
+          <img src={props.controls.locateImage(ACCESS_PICTURES[props.details.access])} alt="" />
           <Show when={props.details.canMembersDecorate}>
-            <img src={props.people.locateImage('guilds/group_decorate_icon.png')} alt="" />
+            <img src={props.controls.locateImage('guilds/group_decorate_icon.png')} alt="" />
           </Show>
           <strong>{props.details.name}</strong>
         </div>
         <small>{readText('group.created', founding())}</small>
         <p class={styles['description']}>{props.details.description}</p>
       </div>
-      <ProfileGroupLinks details={props.details} controls={props.people} />
-      <ProfileGroupFooter details={props.details} controls={props.people} />
+      <ProfileGroupLinks details={props.details} controls={props.controls} />
+      <ProfileGroupFooter details={props.details} controls={props.controls} />
     </article>
   );
 };

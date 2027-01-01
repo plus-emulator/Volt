@@ -16,12 +16,12 @@ import { ProfileRelationships } from './profile-relationships.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly onBrowseRooms: (query: string) => void;
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
-  const { friends, links, player, profile, safety } = props.people;
+  const { friends, links, player, profile, safety } = props.controls;
   const readText = useWindowTexts();
   loadPanelArt('people', 'profile');
   const isOwnProfile = followSource(player, ({ details }) => details?.id === props.shown.accountId);
@@ -34,7 +34,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
     >
       <div class={styles['profile']}>
         <div class={styles['person']}>
-          <ProfileIdentity shown={props.shown} isOwnProfile={isOwnProfile()} people={props.people} />
+          <ProfileIdentity shown={props.shown} isOwnProfile={isOwnProfile()} controls={props.controls} />
           <ProfileRelationships
             accountId={props.shown.accountId}
             friendCount={props.shown.friendCount}
@@ -50,7 +50,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
         <ProfileGroups
           groups={props.shown.groups}
           isOwnProfile={isOwnProfile()}
-          people={props.people}
+          controls={props.controls}
           onBrowseGroups={() => props.onBrowseRooms('group:')}
         />
         <Show when={!isOwnProfile()}>

@@ -15,7 +15,7 @@ import { RelationshipButtons } from './relationship-buttons.tsx';
 
 interface PlayerMenuProps {
   readonly target: Avatar;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 const hasSamePermissions = (before: AvatarPermissions, after: AvatarPermissions): boolean =>
@@ -23,7 +23,7 @@ const hasSamePermissions = (before: AvatarPermissions, after: AvatarPermissions)
 
 export const PlayerMenu = (props: PlayerMenuProps) => {
   const [submenu, setSubmenu] = createSignal<PlayerSubmenu | undefined>();
-  const foundPermissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
+  const foundPermissions = followSource(props.controls.room, (room) => findAvatarPermissions(room, props.target));
   const permissions = createMemo(() => foundPermissions(), { equals: hasSamePermissions });
   const readText = useWindowTexts();
   const ActionsButton = () => (
@@ -34,31 +34,31 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
   return (
     <AvatarMenu
       avatar={props.target}
-      followAvatar={props.people.view.followAvatar}
-      mark={<RelationshipMark friends={props.people.friends.friends} accountId={props.target.accountId} />}
-      onOpenProfile={() => props.people.profile.commands.open(props.target.accountId)}
+      followAvatar={props.controls.view.followAvatar}
+      mark={<RelationshipMark friends={props.controls.friends.friends} accountId={props.target.accountId} />}
+      onOpenProfile={() => props.controls.profile.commands.open(props.target.accountId)}
     >
       <Switch>
         <Match when={submenu() === undefined}>
           <PlayerMainButtons
-            people={props.people}
+            controls={props.controls}
             target={props.target}
             permissions={permissions()}
             onOpenSubmenu={setSubmenu}
           />
         </Match>
         <Match when={submenu() === 'relationship'}>
-          <RelationshipButtons friendId={props.target.accountId} controls={props.people.friends} />
+          <RelationshipButtons friendId={props.target.accountId} controls={props.controls.friends} />
           <ActionsButton />
         </Match>
         <Match when={submenu() === 'ambassador'}>
           <ActionsButton />
-          <AmbassadorButtons people={props.people} accountId={props.target.accountId} permissions={permissions()} />
+          <AmbassadorButtons controls={props.controls} accountId={props.target.accountId} permissions={permissions()} />
         </Match>
         <Match when={submenu()}>
           <ModerationButtons
             submenu={submenu()}
-            people={props.people}
+            controls={props.controls}
             target={props.target}
             permissions={permissions()}
             onOpenSubmenu={setSubmenu}

@@ -11,15 +11,15 @@ import { TopicChooser } from './topic-chooser.tsx';
 
 interface ReportStepsProps {
   readonly subject: ReportSubject;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly draft: DraftReport;
 }
 
 const OFFLINE_TEXT = 'The hotel accepts a report about a player only while that player is online.';
 
 export const ReportSteps = (props: ReportStepsProps) => {
-  const { commands, loadTopicTexts, reports } = props.people.safety;
-  const presence = followPresence(props.subject, props.people);
+  const { commands, loadTopicTexts, reports } = props.controls.safety;
+  const presence = followPresence(props.subject, props.controls);
   return (
     <Switch>
       <Match when={presence() === 'offline'}>

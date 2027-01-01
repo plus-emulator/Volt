@@ -15,11 +15,11 @@ const MUTES = [
 interface AmbassadorButtonsProps {
   readonly accountId: number;
   readonly permissions: AvatarPermissions;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const AmbassadorButtons = (props: AmbassadorButtonsProps) => {
-  const { moderation, safety } = props.people;
+  const { moderation, safety } = props.controls;
   const readText = useWindowTexts();
   return (
     <ModerationCommands>

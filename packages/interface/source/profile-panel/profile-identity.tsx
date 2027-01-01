@@ -15,13 +15,13 @@ import styles from './profile-identity.module.css';
 interface ProfileIdentityProps {
   readonly shown: PlayerProfile;
   readonly isOwnProfile: boolean;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 const FEWEST_UNITS = 3;
 
 export const ProfileIdentity = (props: ProfileIdentityProps) => {
-  const { badges, locateImage } = props.people;
+  const { badges, locateImage } = props.controls;
   const readText = useWindowTexts();
   const describeLastVisit = (): string => {
     const { amount, unit } = measureAge(props.shown.secondsSinceVisit, FEWEST_UNITS);
@@ -56,11 +56,11 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => {
               alt={readText(props.shown.isOnline ? 'friendlist.online' : 'friendlist.offline')}
             />
           </span>
-          <FriendshipState shown={props.shown} isOwnProfile={props.isOwnProfile} controls={props.people.friends} />
+          <FriendshipState shown={props.shown} isOwnProfile={props.isOwnProfile} controls={props.controls.friends} />
         </div>
       </div>
       <Show when={props.isOwnProfile}>
-        <OwnProfileLinks people={props.people} />
+        <OwnProfileLinks controls={props.controls} />
       </Show>
       <div class={[styles['badges'], cornerStyles['cut']]}>
         <BadgeRow accountId={props.shown.accountId} controls={badges} />

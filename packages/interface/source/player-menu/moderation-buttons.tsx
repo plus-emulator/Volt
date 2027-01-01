@@ -22,13 +22,13 @@ const BANS = [
 interface ModerationButtonsProps {
   readonly submenu: PlayerSubmenu | undefined;
   readonly target: Avatar;
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
 
 const PowerButtons = (props: ModerationButtonsProps) => {
-  const { moderation } = props.people;
+  const { moderation } = props.controls;
   const readText = useWindowTexts();
   const accountId = () => props.target.accountId;
   return (
@@ -61,17 +61,17 @@ export const ModerationButtons = (props: ModerationButtonsProps) => {
   return (
     <>
       <Show when={props.submenu === 'moderation'}>
-        <GroupInviteButton people={props.people} target={props.target} />
+        <GroupInviteButton controls={props.controls} target={props.target} />
       </Show>
       <ModerationCommands>
         <Switch fallback={<PowerButtons {...props} />}>
           <Match when={props.submenu === 'mute'}>
-            <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.people.moderation} />
+            <MuteButtons mutes={MUTES} accountId={props.target.accountId} moderation={props.controls.moderation} />
           </Match>
           <Match when={props.submenu === 'ban'}>
             <For each={BANS}>
               {({ duration, titleKey }) => (
-                <MenuCommand onPress={() => props.people.moderation.ban(props.target.accountId, duration)}>
+                <MenuCommand onPress={() => props.controls.moderation.ban(props.target.accountId, duration)}>
                   {readText(titleKey)}
                 </MenuCommand>
               )}

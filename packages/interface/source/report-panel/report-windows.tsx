@@ -6,11 +6,11 @@ import { WaitingReportPanel } from '../waiting-report/waiting-report-panel.tsx';
 import { ReportPanel } from './report-panel.tsx';
 
 interface ReportWindowsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
 }
 
 export const ReportWindows = (props: ReportWindowsProps) => {
-  const { commands, reports, reportWindow } = props.people.safety;
+  const { commands, reports, reportWindow } = props.controls.safety;
   const openAnswer = followSource(reports, (shown) => shown.answer?.outcome);
   const waitingText = followSource(reports, (shown) => shown.waitingText);
   const shownWaitingText = () => (openAnswer() === 'waiting' || reportWindow.subject() ? waitingText() : undefined);
@@ -26,7 +26,7 @@ export const ReportWindows = (props: ReportWindowsProps) => {
   return (
     <>
       <Show when={newSubject()} keyed>
-        {(shown) => <ReportPanel subject={shown} people={props.people} />}
+        {(shown) => <ReportPanel subject={shown} controls={props.controls} />}
       </Show>
       <Show when={shownWaitingText()}>
         {(text) => <WaitingReportPanel text={text()} onKeep={keep} onWithdraw={commands.withdrawReport} />}

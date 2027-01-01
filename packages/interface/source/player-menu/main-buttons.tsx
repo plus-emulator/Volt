@@ -12,20 +12,20 @@ import { SocialButtons } from './social-buttons.tsx';
 import { openStaffWindow } from '../staff-panel/open-staff-window.ts';
 
 interface PlayerMainButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
 
 export const PlayerMainButtons = (props: PlayerMainButtonsProps) => {
-  const { avatar, contributions, player, profile, room, staff } = props.people;
+  const { avatar, contributions, player, profile, room, staff } = props.controls;
   const readText = useWindowTexts();
   const accountId = () => props.target.accountId;
   const isAmbassador = followSource(player, ({ permissions }) => permissions.has('ambassador'));
   const isStaff = followSource(player, ({ permissions }) => permissions.has('moderation.tool'));
   const canInvite = followSource(room, (source) => canInviteToRoomGroup(source, props.target));
-  const isCarrying = followCarriedItem(props.people);
+  const isCarrying = followCarriedItem(props.controls);
   const canModerate = () => {
     const { canTrade: _canTrade, ...powers } = props.permissions;
     return canInvite() || Object.values(powers).includes(true);

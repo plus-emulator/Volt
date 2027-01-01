@@ -8,7 +8,7 @@ import { ClubMoveButton } from './club-move-button.tsx';
 import { hasChosenEffect, isFloating } from './read-effect.ts';
 
 interface ExpressionButtonsProps {
-  readonly people: HotelControls;
+  readonly controls: HotelControls;
   readonly avatar: Avatar;
 }
 
@@ -19,7 +19,7 @@ const CLUB_EXPRESSIONS: readonly { readonly name: Expression['name']; readonly t
 ];
 
 export const ExpressionButtons = (props: ExpressionButtonsProps) => {
-  const { avatar } = props.people;
+  const { avatar } = props.controls;
   const isUpright = () => !isFloating(props.avatar) && !isRiding(props.avatar);
   const readText = useWindowTexts();
   const express = (name: Expression['name']): void => avatar.express({ name, signNumber: undefined });
@@ -37,7 +37,7 @@ export const ExpressionButtons = (props: ExpressionButtonsProps) => {
       <For each={CLUB_EXPRESSIONS}>
         {({ name, titleKey }) => (
           <ClubMoveButton
-            people={props.people}
+            controls={props.controls}
             isDisabled={isFloating(props.avatar) || hasChosenEffect(props.avatar)}
             onPress={() => express(name)}
           >
