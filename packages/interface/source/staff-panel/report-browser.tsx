@@ -9,7 +9,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { splitSeconds, writeClockPart } from '../write-duration.ts';
+import { splitSeconds } from '../write-duration.ts';
 import styles from './report-browser.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 
@@ -18,6 +18,8 @@ type ReportTab = 'open' | 'mine' | 'picked';
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: 'center', margins: [25, 6, 7] };
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
 const MILLISECONDS_PER_SECOND = 1000;
+const HOURS_PER_DAY = 24;
+const LONGEST_PAIRED_UNIT = 2;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
   { value: 'open', title: 'Open Issues' },
   { value: 'mine', title: 'My issues' },
@@ -45,9 +47,19 @@ export const describeReportSource = (sourceId: number): string => REPORT_SOURCES
 
 export const REPORT_CLOCK_MILLISECONDS = 15_000;
 
-export const describeAge = ({ sentAt }: StaffReport, now: number): string => {
+const listAgeUnits = ({ sentAt }: StaffReport, now: number): readonly [larger: string, smaller: string] => {
   const [hours, minutes] = splitSeconds((now - sentAt) / MILLISECONDS_PER_SECOND);
-  return `${writeClockPart(hours)}:${writeClockPart(minutes)}`;
+  if (hours >= HOURS_PER_DAY) return [`${Math.floor(hours / HOURS_PER_DAY)}d`, `${hours % HOURS_PER_DAY}h`];
+  return [`${hours}h`, `${minutes}m`];
+};
+
+export const ReportAge = (props: { readonly report: StaffReport; readonly now: number }) => {
+  const units = () => listAgeUnits(props.report, props.now);
+  const shortAge = () => {
+    const [larger, smaller] = units();
+    return larger.length > LONGEST_PAIRED_UNIT ? larger : `${larger} ${smaller}`;
+  };
+  return <span title={`Open for ${units().join(' ')}`}>{shortAge()}</span>;
 };
 
 interface ReportRowProps extends StaffPageProps {
@@ -70,7 +82,7 @@ const ReportRow = (props: ReportRowProps) => {
         <span title={props.report.reported?.name}>{props.report.reported?.name}</span>
         <span class={styles['age']}>
           <ArtIcon name={props.report.reported ? 'staff-reported-player' : 'staff-reported-room'} title="" />
-          {describeAge(props.report, props.now)}
+          <ReportAge report={props.report} now={props.now} />
         </span>
         <Show when={props.tab === 'mine'}>
           <span>{props.report.text === '' ? 0 : 1}</span>

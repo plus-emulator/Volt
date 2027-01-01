@@ -12,12 +12,7 @@ import type { StaffPageProps } from './staff-page-props.ts';
 import { ChatLog } from './chat-log-window.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import { PlayerRecordFacts } from './player-record-window.tsx';
-import {
-  describeAge,
-  describeReportSource,
-  listMostUrgentFirst,
-  REPORT_CLOCK_MILLISECONDS,
-} from './report-browser.tsx';
+import { describeReportSource, listMostUrgentFirst, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
 
 interface ReportHandlerProps extends StaffPageProps {
   readonly id: number;
@@ -57,7 +52,9 @@ const ReportParties = (props: ReportDetailsProps) => {
           <span>{props.report.sender.name}</span>
           <span title={topic()}>{topic()}</span>
           <span>{describeReportSource(props.report.sourceId)}</span>
-          <span>{describeAge(props.report, now())}</span>
+          <span class={styles['age']}>
+            <ReportAge report={props.report} now={now()} />
+          </span>
         </div>
       </div>
       <b class={styles['caption']}>Caller User Info</b>

@@ -49,6 +49,11 @@
     overflow-y: auto;
   }
 
+  .header > .age {
+    justify-self: end;
+    overflow: visible;
+  }
+
   .header > span,
   .caption {
     translate: 0 0.0625rem;
