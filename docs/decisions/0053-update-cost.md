@@ -8,7 +8,7 @@ The display knows which pieces still change and composes only those. The new spr
 
 A packet that changes a piece costs the same as an animation step. After it the scene looks for a backdrop again. That search passes every floor piece, so it is a plain loop that makes no object per piece.
 
-The lamps keep the shapes within their reach. A piece that only changes its size replaces its own shape there. A piece that changes its place lights the room again.
+The lamps keep the shapes within their reach. A piece that only changes its size replaces its own shape there. A new piece, a piece that changes its place, or a lamp that changes its state lights the room again.
 
 ## A disguise that changes dresses its own holder
 

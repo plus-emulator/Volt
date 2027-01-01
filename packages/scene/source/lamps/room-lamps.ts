@@ -98,7 +98,7 @@ export class RoomLamps extends Subscribable {
     }
     const elapsed = now - this.#updatedAt;
     this.#updatedAt = now;
-    if (this.#mustLightAgain(furnitureChange, now)) {
+    if (this.#mustLightAgain(furnitureChange, this.#settings, now)) {
       this.#hasNewSettings = false;
       this.#switches.fade([...furnishings.floor.placedFurniture], this.#settings, elapsed);
       this.#furnitureLight = this.#switches.hasLight
@@ -111,8 +111,13 @@ export class RoomLamps extends Subscribable {
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 
-  #mustLightAgain({ hasLostFurniture, hasNewFurniture, redrawnFurniture }: FurnitureChange, now: number): boolean {
-    if (hasNewFurniture || hasLostFurniture || this.#hasNewSettings || this.#switches.isFading) return true;
+  #mustLightAgain(
+    { hasLostFurniture, redrawnFurniture }: FurnitureChange,
+    settings: LampSettings,
+    now: number,
+  ): boolean {
+    if (hasLostFurniture || this.#hasNewSettings || this.#switches.isFading) return true;
+    if (redrawnFurniture.some((redrawn) => this.#switches.isOutdated(redrawn, settings))) return true;
     return this.#furnitureLight !== undefined && !redrawnFurniture.every((redrawn) => this.#reshape(redrawn, now));
   }
 

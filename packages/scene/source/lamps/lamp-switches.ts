@@ -1,4 +1,5 @@
 import { readStateNumber } from '../furniture/furniture-animation.ts';
+import type { RedrawnFurniture } from '../furniture/furniture-display.ts';
 import type { PlacedFurniture } from '../furniture/play-furniture.ts';
 import type { LampSettings } from './lamp-light.ts';
 import { type Bulb, readBulb } from './read-bulb.ts';
@@ -34,6 +35,11 @@ export class LampSwitches {
 
   find(id: number): LampSwitch | undefined {
     return this.#switches.get(id);
+  }
+
+  isOutdated({ kind, placed }: RedrawnFurniture, settings: LampSettings): boolean {
+    const state = isLamp(placed, settings) ? placed.furniture.state : undefined;
+    return kind === 'floor' && this.find(placed.furniture.id)?.state !== state;
   }
 
   clear(): void {
