@@ -1,5 +1,4 @@
-import type { Portrait, TurnedFigure } from '@volt/interface';
-import type { Avatar } from '@volt/world';
+import type { Painters, Portrait, TurnedFigure } from '@volt/interface';
 import {
   type ArtBundle,
   type AvatarEffect,
@@ -64,7 +63,7 @@ export interface ArtSources {
 
 const loadStandIns = () => import('./stand-in-art.ts');
 
-type Likeness = Pick<Avatar, 'figure' | 'kind'>;
+type Likeness = Parameters<Painters['loadFigureImage']>[0];
 
 const readLines = (text: string): readonly string[] => text.split('\n');
 
@@ -178,8 +177,11 @@ export class RoomArt {
     return portrait && paintPortrait(portrait);
   };
 
-  readonly loadFigureImage = async ({ figure, kind }: Likeness, direction?: number): Promise<ImageData | undefined> => {
-    if (kind === 'pet') return paintPet((await this.#loadPetOf(figure))?.drawFullFigure(figure, direction));
+  readonly loadFigureImage = async (
+    { figure, kind, petPosture }: Likeness,
+    direction?: number,
+  ): Promise<ImageData | undefined> => {
+    if (kind === 'pet') return paintPet((await this.#loadPetOf(figure))?.drawFullFigure(figure, direction, petPosture));
     const image = (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
     return image && paintImage(image);
   };

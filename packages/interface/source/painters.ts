@@ -17,7 +17,7 @@ interface BreedColors {
   readonly second: string;
 }
 
-type Likeness = Pick<Avatar, 'figure' | 'kind'>;
+type Likeness = Pick<Avatar, 'figure' | 'kind'> & { readonly petPosture?: string | undefined };
 
 export type TintedFurniture = Pick<OwnedFurniture, 'groupLook' | 'kind' | 'state' | 'typeId'>;
 

@@ -105,8 +105,8 @@ export class PetArt {
     return (headLayers.length > 0 ? headLayers : layers).map(({ image }) => image);
   }
 
-  drawFullFigure(figure: string, direction?: number): readonly SpriteImage[] {
-    return this.#poseStill(figure, direction).map(({ image }) => image);
+  drawFullFigure(figure: string, direction?: number, posture?: string): readonly SpriteImage[] {
+    return this.#poseStill(figure, direction, posture).map(({ image }) => image);
   }
 
   planPosture(queue: readonly number[], posture: string): readonly number[] {
@@ -140,17 +140,17 @@ export class PetArt {
     );
   }
 
-  #poseStill(figure: string, direction = PORTRAIT_ROTATION): readonly PosedLayer[] {
+  #poseStill(figure: string, direction = PORTRAIT_ROTATION, posture = STILL_POSTURE): readonly PosedLayer[] {
     return this.#poseLayers({
       figure: readPetFigure(figure),
       pet: {
         bodyRotation: direction,
         headRotation: direction,
         isRidden: false,
-        petPosture: STILL_POSTURE,
+        petPosture: posture,
       },
       gesture: undefined,
-      postureQueue: this.planPosture([], STILL_POSTURE),
+      postureQueue: [this.#findPosture(posture)],
       postureFrame: 0,
       gestureFrame: 0,
     });

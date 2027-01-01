@@ -1,5 +1,5 @@
 import type { PlayerDetails } from '@volt/world';
-import { loadText } from './load-text.ts';
+import { loadFurnitureCells } from './load-furniture-cells.ts';
 import type { ArtSources } from './room-art.ts';
 
 export type FigureDresser = (player: PlayerDetails, typeId: number) => string | undefined;
@@ -27,18 +27,10 @@ const wearGarments = ({ figure, gender }: PlayerDetails, cell: string): string =
   return [...worn].map(([type, choices]) => [type, ...choices].join('-')).join('.');
 };
 
-export const loadFigureDresser = async ({
-  assetUrl,
-  names,
-}: Pick<ArtSources, 'assetUrl' | 'names'>): Promise<FigureDresser> => {
-  const cells = (await loadText(`${assetUrl}/packed/furniture-garments.txt`)).split('\n');
-  const cellsByTypeId = new Map<number, string>();
-  for (const [position, typeId] of [...(await names).floor.keys()].entries()) {
-    const cell = cells[position]?.trim();
-    if (cell) cellsByTypeId.set(typeId, cell);
-  }
+export const loadFigureDresser = async (sources: Pick<ArtSources, 'assetUrl' | 'names'>): Promise<FigureDresser> => {
+  const cells = await loadFurnitureCells(sources, 'furniture-garments.txt');
   return (player, typeId) => {
-    const cell = cellsByTypeId.get(typeId);
+    const cell = cells.get(typeId);
     return cell && wearGarments(player, cell);
   };
 };

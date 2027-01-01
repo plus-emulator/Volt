@@ -18,18 +18,26 @@ export const readColorPalettes = (palettes: unknown): ReadonlyMap<number, ColorP
 export interface BreedColors {
   readonly first: string;
   readonly second: string;
+  readonly breedNumber: number;
+  readonly colorTag: number;
 }
 
 const COLOR = /^[\da-f]{6}$/i;
 const WHITE = 'ffffff';
+const NO_COLOR_TAG = -1;
 
 const readColor = (color: unknown, fallback: string): string =>
   typeof color === 'string' && COLOR.test(color) ? color : fallback;
 
 export const readBreedColors = (palettes: unknown): ReadonlyMap<number, BreedColors> =>
-  mapNumberedEntries(palettes, ({ color1, color2 }) => {
+  mapNumberedEntries(palettes, ({ breed, color1, color2, colorTag }) => {
     const first = readColor(color1, WHITE);
-    return { first, second: readColor(color2, first) };
+    return {
+      first,
+      second: readColor(color2, first),
+      breedNumber: readNumber(breed, 0),
+      colorTag: readNumber(colorTag, NO_COLOR_TAG),
+    };
   });
 
 const FIRST_BREED = 1;

@@ -2,7 +2,7 @@ import type { Avatar } from './avatar.ts';
 import type { PlantTreatment } from './pet-news.ts';
 import { findPetSpecies } from './pet-species.ts';
 
-type HorseTreatment = 'coat' | 'hairstyle' | 'hairDye' | 'saddle';
+export type HorseTreatment = 'coat' | 'hairstyle' | 'hairDye' | 'saddle';
 export type Treatment = HorseTreatment | PlantTreatment;
 
 const ADULT_PLANT_LEVEL = 7;
@@ -31,7 +31,10 @@ const isRarityFor = (className: string, rarity: number): boolean => {
   return rarity >= lowest && rarity <= highest;
 };
 
-const isAdult = ({ petLevel }: Avatar): boolean => petLevel >= ADULT_PLANT_LEVEL;
+const isAdult = ({ petLevel }: Pick<Avatar, 'petLevel'>): boolean => petLevel >= ADULT_PLANT_LEVEL;
+export const choosePlantPosture = (pet: Pick<Avatar, 'figure' | 'petLevel'>): string | undefined =>
+  findPetSpecies(pet) === 'plant' && !isAdult(pet) ? `grw${pet.petLevel}` : undefined;
+
 const isHorse = (pet: Avatar): boolean => findPetSpecies(pet) === 'horse';
 const isLivingPlant = (pet: Avatar): boolean => findPetSpecies(pet) === 'plant' && !pet.canRevive;
 
@@ -45,6 +48,9 @@ const CONDITIONS: Readonly<Record<Treatment, (pet: Avatar, className: string) =>
     isLivingPlant(pet) && isAdult(pet) && !pet.canBreed && isRarityFor(className, pet.plantRarity),
   fertilised: (pet) => isLivingPlant(pet) && !isAdult(pet),
 };
+
+export const isHorseTreatment = (treatment: Treatment): treatment is HorseTreatment =>
+  CONDITIONS[treatment] === isHorse;
 
 export const canTreat = (className: string, pet: Avatar): boolean => {
   const treatment = findTreatment(className);

@@ -1,4 +1,4 @@
-import { canTreat, findTreatment } from '@volt/world';
+import { type Avatar, canTreat, findTreatment, isHorseTreatment, type Treatment } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
@@ -20,10 +20,15 @@ export const TreatmentPanel = (props: LivePanelProps) => {
   );
   const patients = createMemo(() => ownPets().filter((pet) => canTreat(className(), pet)));
   const [pickedId, setPickedId] = createSignal<number>();
+  const groomer = createMemo(() => companions.loadPetGroomer());
+  const groom = (pet: Avatar, treatment: Treatment): Avatar =>
+    isHorseTreatment(treatment)
+      ? { ...pet, figure: groomer()({ figure: pet.figure, treatment, typeId: product().typeId }) }
+      : pet;
   const choice = createMemo(() => {
     const pet = patients().find(({ accountId }) => accountId === pickedId());
     const treatment = findTreatment(className());
-    return pet && treatment && { pet, treatment, productName: describer()(product()).title };
+    return pet && treatment && { pet: groom(pet, treatment), treatment, productName: describer()(product()).title };
   });
   const treat = (petId: number): void => {
     companions.care.treat(petId, props.furnitureId);

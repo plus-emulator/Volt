@@ -2,10 +2,13 @@ import type { CompanionControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Breeding, Companions } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
-import { keepText } from './keep-loaded.ts';
+import { keepLoaded, keepText } from './keep-loaded.ts';
+import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 
 interface CompanionSources {
+  readonly art: Pick<RoomArt, 'loadPetArt'>;
+  readonly artSources: Pick<ArtSources, 'assetUrl' | 'names'>;
   readonly breeding: Breeding;
   readonly companions: Companions;
   readonly session: HotelSession;
@@ -17,6 +20,8 @@ const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
 const TRAINING_HELP_LINK = 'habbopages/help/pets/training';
 
 export const createCompanionControls = ({
+  art,
+  artSources,
   breeding,
   companions,
   session,
@@ -35,4 +40,5 @@ export const createCompanionControls = ({
     const { readPetNames } = await import('./pet-names.ts');
     return readPetNames(text);
   }),
+  loadPetGroomer: keepLoaded(async () => (await import('./load-pet-groomer.ts')).loadPetGroomer(art, artSources)),
 });
