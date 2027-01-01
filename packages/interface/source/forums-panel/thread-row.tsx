@@ -5,11 +5,11 @@ import { describeAge } from './describe-age.ts';
 import { canRead, describeModeration } from './describe-moderation.ts';
 import type { OpenForumProps } from './forums-panel-props.ts';
 import { MessageCounts } from './message-counts.tsx';
+import { ModerationCommands } from './moderation-commands.tsx';
 import styles from './row-list.module.css';
-import { ThreadCommands } from './thread-commands.tsx';
 import { ThreadMarks } from './thread-marks.tsx';
 
-export interface ThreadRowProps extends OpenForumProps {
+interface ThreadRowProps extends OpenForumProps {
   readonly thread: ForumThread;
 }
 
@@ -47,7 +47,16 @@ export const ThreadRow = (props: ThreadRowProps) => {
         </p>
       </div>
       <MessageCounts messageCount={props.thread.messageCount} unreadCount={props.thread.unreadCount} />
-      <ThreadCommands {...props} />
+      <span class={styles['commands']}>
+        <ModerationCommands
+          forum={props.forum}
+          post={props.thread}
+          threadId={props.thread.id}
+          messageId={undefined}
+          onModerate={() => commands.moderateThread(props.thread)}
+          onReport={props.onReport}
+        />
+      </span>
     </li>
   );
 };

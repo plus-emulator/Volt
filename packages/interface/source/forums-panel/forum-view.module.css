@@ -16,6 +16,14 @@
     overflow: clip visible;
   }
 
+  .messageBar {
+    --message-bar: #227aad;
+    --message-bar-text: #eee;
+
+    background: var(--message-bar);
+    color: var(--message-bar-text);
+  }
+
   .list {
     flex: 1;
     display: grid;

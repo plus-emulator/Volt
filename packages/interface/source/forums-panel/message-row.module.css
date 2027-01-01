@@ -2,8 +2,6 @@
   .message {
     --message-fill: #fff;
     --message-author: #c6eff9;
-    --message-bar: #227aad;
-    --message-bar-text: #eee;
     --message-quote: #ccc;
 
     &[data-visibility="hidden"] {
@@ -25,8 +23,6 @@
     display: flex;
     justify-content: space-between;
     block-size: 1.625rem;
-    background: var(--message-bar);
-    color: var(--message-bar-text);
     font-size: 0.75rem;
 
     @media (pointer: coarse) {

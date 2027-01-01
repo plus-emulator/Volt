@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
 import { describeAge } from './describe-age.ts';
 import { canRead, describeModeration } from './describe-moderation.ts';
+import viewStyles from './forum-view.module.css';
 import type { OpenThreadProps } from './forums-panel-props.ts';
 import { MessageAuthor } from './message-author.tsx';
 import { MessageCommands } from './message-commands.tsx';
@@ -19,7 +20,7 @@ export const MessageRow = (props: MessageRowProps) => {
   const isNew = () => props.message.position >= props.open.firstUnreadPosition;
   return (
     <li class={styles['message']} data-visibility={isNew() ? 'new' : props.message.visibility}>
-      <header class={styles['bar']}>
+      <header class={[viewStyles['messageBar'], styles['bar']]}>
         <span class={styles['time']}>{describeAge(readText, props.message.sentAt)}</span>
         <MessageCommands {...props} />
       </header>

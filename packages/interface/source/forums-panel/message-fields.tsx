@@ -3,6 +3,7 @@ import { LongTextField } from '../text-field/long-text-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LONGEST_MESSAGE } from './add-quote.ts';
+import viewStyles from './forum-view.module.css';
 import styles from './message-writer.module.css';
 
 interface MessageFieldsProps {
@@ -22,7 +23,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
   const readText = useWindowTexts();
   return (
     <>
-      <div class={styles['bar']}>{props.heading}</div>
+      <div class={[viewStyles['messageBar'], styles['bar']]}>{props.heading}</div>
       <div class={styles['title']}>
         <TextField
           type="text"
@@ -34,7 +35,7 @@ export const MessageFields = (props: MessageFieldsProps) => {
           onInput={props.onTitleChange}
         />
       </div>
-      <div class={styles['bar']}>
+      <div class={[viewStyles['messageBar'], styles['bar']]}>
         {readText('groupforum.compose.message')}
         <span class={styles['help']}>{props.help}</span>
       </div>
