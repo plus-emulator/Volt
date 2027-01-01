@@ -14,6 +14,7 @@ const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   previews: ['hotel-files', 'room-view'],
   'room-view': ['hotel-files'],
   'shared-modules': [],
+  sounds: ['hotel-files'],
 };
 
 const readFolder = (path: string): string => {
