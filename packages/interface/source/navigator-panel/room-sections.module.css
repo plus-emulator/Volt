@@ -1,12 +1,17 @@
 @layer components {
   .section {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin-block-end: 0.3125rem;
     background: var(--color-field-hovered);
 
     @media (width >= 48rem) and (not (pointer: coarse)) {
       inline-size: 24.625rem;
     }
+  }
+
+  .section > * {
+    grid-area: 1 / 1;
   }
 
   .section > [open] {
