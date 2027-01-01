@@ -40,10 +40,6 @@
       &:first-child {
         padding-block-start: 0.0625rem;
       }
-
-      &:disabled > * {
-        opacity: 0.5;
-      }
     }
   }
 }
