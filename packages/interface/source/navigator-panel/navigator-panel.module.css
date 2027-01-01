@@ -95,6 +95,10 @@
     &:focus-visible {
       outline-offset: -0.125rem;
     }
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
   }
 
   .body {
