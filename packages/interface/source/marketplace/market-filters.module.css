@@ -8,19 +8,8 @@
     & > button {
       block-size: max(1.5625rem, var(--size-control));
       padding-block-end: 0;
-      border-radius: 0;
       font-size: var(--font-size-small);
       font-weight: bold;
-    }
-
-    & > :first-child {
-      border-start-start-radius: var(--radius-field);
-      border-end-start-radius: var(--radius-field);
-    }
-
-    & > :last-child {
-      border-start-end-radius: var(--radius-field);
-      border-end-end-radius: var(--radius-field);
     }
   }
 
