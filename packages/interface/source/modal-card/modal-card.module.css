@@ -94,7 +94,7 @@
 
     &[data-look="purchase"] {
       inline-size: min(20.3125rem, 100% - 2rem);
-      padding-block-end: 0.7188rem;
+      padding-block-end: 0.75rem;
 
       &::backdrop {
         background: none;
@@ -320,11 +320,12 @@
       --art-main-button-pressed: var(--art-thick-main-button-pressed);
       --art-main-button-off: var(--art-thick-main-button-off);
 
+      min-block-size: 1.6875rem;
       margin-inline: 0.8125rem 0.875rem;
 
       & > * {
         inline-size: 6.875rem;
-        min-block-size: 1.6875rem;
+        min-block-size: max(1.6875rem, var(--size-control));
       }
     }
 

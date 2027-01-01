@@ -78,7 +78,7 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfir
         </Show>
       </div>
       <div class={styles['properties']}>
-        <strong class={styles['name']}>{props.summary.title}</strong>
+        <strong>{props.summary.title}</strong>
         <Show when={(props.summary.quantity ?? 1) > 1}>
           <strong>X {props.summary.quantity}</strong>
         </Show>
