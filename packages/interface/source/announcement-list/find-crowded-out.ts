@@ -9,6 +9,8 @@ const SUBJECT_READERS: SubjectReaders = {
   arrived: ({ news }) => Object.values(news).join(' '),
   blockChanged: ({ isBlocked }) => Number(isBlocked),
   chestNews: ({ news }) => Object.values(news).join(' '),
+  clicksChanged: ({ isIgnored }) => Number(isIgnored),
+  clicksPausable: ({ kind }) => kind,
   friendOnline: ({ name }) => name,
   friendInSameRoom: ({ kind }) => kind,
   group: ({ news }) => Object.values(news).join(' '),
@@ -29,6 +31,8 @@ const readSubject = <Kind extends keyof NoticeByKind>(kind: Kind, notice: Notice
 const hasSameWords = (first: Notice, second: Notice): boolean =>
   first.kind === second.kind && readSubject(first.kind, first) === readSubject(second.kind, second);
 
+const canLeave = ({ kind }: Notice): boolean => kind !== 'clicksPausable';
+
 export const findCrowdedOut = (notices: readonly Notice[], limit: number): ReadonlySet<Notice> => {
   const staying = [...notices];
   const crowdedOut = new Set<Notice>();
@@ -36,7 +40,8 @@ export const findCrowdedOut = (notices: readonly Notice[], limit: number): Reado
     const repeated = staying.findIndex((notice, position) =>
       staying.slice(position + 1).some((later) => hasSameWords(notice, later)),
     );
-    for (const notice of staying.splice(Math.max(0, repeated), 1)) crowdedOut.add(notice);
+    const [leaving] = staying.splice(repeated < 0 ? staying.findIndex(canLeave) : repeated, 1);
+    if (leaving) crowdedOut.add(leaving);
   }
   return crowdedOut;
 };

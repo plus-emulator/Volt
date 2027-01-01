@@ -70,9 +70,9 @@ type Cut = Pick<SkinIcon, 'region' | 'tint' | 'shine' | 'opacity'> & Pick<SkinPa
 
 const dressPicture = (whole: Picture, { cover, region, shine, tint }: Cut): Picture => {
   const picture = region ? cutRegion(whole, region) : whole;
-  const tinted = tint ? tintPicture(picture, tint) : picture;
-  const shining = shine ? shinePicture(tinted, cutRegion(whole, shine)) : tinted;
-  return cover ? coverPicture(shining, cutRegion(whole, cover.region), cover.top) : shining;
+  const covered = cover ? coverPicture(picture, cutRegion(whole, cover.region), cover.top) : picture;
+  const tinted = tint ? tintPicture(covered, tint) : covered;
+  return shine ? shinePicture(tinted, cutRegion(whole, shine)) : tinted;
 };
 
 export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;

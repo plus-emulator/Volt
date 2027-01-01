@@ -44,8 +44,10 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
           />
         )}
       </Match>
-      <Match when={notice().isFromWired}>
-        <WiredNotice message={message()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
+      <Match when={notice().wiredTiming}>
+        {(timing) => (
+          <WiredNotice message={message()} timing={timing()} isCrowdedOut={props.isCrowdedOut} onFade={props.onFade} />
+        )}
       </Match>
     </Switch>
   );

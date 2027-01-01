@@ -45,7 +45,7 @@ export { PHOTO_ART } from './photo.ts';
 export { POLLS_ART } from './polls.ts';
 export { PROFILE_ART } from './profile.ts';
 export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART, PROGRESS_MENU_ART, REWARD_TRACK_ART } from './progress.ts';
-export { ETCHED_BUTTONS_ART, PLAIN_BUTTONS_ART, SEED_ART } from './questions.ts';
+export { ETCHED_BUTTONS_ART, PAUSE_BUTTON_ART, PLAIN_BUTTONS_ART, SEED_ART } from './questions.ts';
 export { QUESTS_ART } from './quests.ts';
 export { RECYCLER_ART } from './recycler.ts';
 export { REWARD_PICTURES_ART } from './reward-pictures.ts';

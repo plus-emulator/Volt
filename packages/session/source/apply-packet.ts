@@ -3,6 +3,7 @@ import { applyAnnouncementsPacket } from './apply-announcements-packet.ts';
 import { applyBadgesPacket } from './apply-badges-packet.ts';
 import { applyCameraPacket } from './apply-camera-packet.ts';
 import { applyClubPacket } from './apply-club-packet.ts';
+import { applyClicksPacket } from './apply-clicks-packet.ts';
 import { applyClosetPacket } from './apply-closet-packet.ts';
 import { applyEffectsPacket } from './apply-effects-packet.ts';
 import { applyFriendsPacket } from './apply-friends-packet.ts';
@@ -63,6 +64,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyUnreadForumsPacket(world.forums, packet.kind, packet);
   applyWiredRightsPacket(world.wired, packet.kind, packet);
   applyWiredRoomPacket(world.wiredRoom, packet.kind, packet);
+  applyClicksPacket(world, packet.kind, packet);
   applyMusicPacket(world.music, packet.kind, packet);
   applyPreferencesPacket(world.preferences, packet.kind, packet);
   applySafetyPacket(world, packet.kind, packet);

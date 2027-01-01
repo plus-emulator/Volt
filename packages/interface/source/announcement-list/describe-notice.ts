@@ -11,6 +11,7 @@ import { describeMute, describeReportNews } from './describe-safety-news.ts';
 import type { NoticeArt, NoticePictureContent } from './notice-picture.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
+import type { WiredNoticeTiming } from './wired-notice.tsx';
 
 export type NoticeContent = Exclude<Notice, { readonly kind: 'notice' }>;
 
@@ -19,7 +20,7 @@ interface NoticeDescription {
   readonly imageUrl?: string;
   readonly picture?: NoticePictureContent;
   readonly figure?: string;
-  readonly isFromWired?: boolean;
+  readonly wiredTiming?: WiredNoticeTiming;
   readonly onPress?: () => void;
 }
 
@@ -39,6 +40,7 @@ type NoticeDescribers = {
 
 const INVITATIONS_LINK = 'event:groups/invites';
 const OWN_PETS_LINK = 'inventory/open/pets';
+const CLICKS_CHANGED = 'notification.click_settings';
 
 const TOPIC_ART: ReadonlyMap<string, NoticeArt> = new Map([['wired_chests.earnings', 'notice-chest-earnings']]);
 
@@ -95,7 +97,19 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     const { link, ...description } = await describeArrivalNews(news.kind, news, controls);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
   },
-  wiredEdited: ({ result }) => ({ message: { key: WIRED_EDIT_KEYS[result] }, isFromWired: true }),
+  wiredEdited: ({ result }) => ({
+    message: { key: WIRED_EDIT_KEYS[result] },
+    wiredTiming: { shownMilliseconds: 3300 },
+  }),
+  clicksChanged: async ({ isIgnored }, { controls }) => {
+    const texts = await controls.loadMessageTexts();
+    const keys = [...(isIgnored ? ['notification.click_settings_ignored'] : []), CLICKS_CHANGED];
+    return {
+      message: keys.map((key) => texts.get(key) ?? key).join(' '),
+      wiredTiming: { shownMilliseconds: 10_800 },
+    };
+  },
+  clicksPausable: ({ clicks }) => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { clicks } }),
   progress: ({ news }, { controls }) => {
     const { link, ...description } = describeProgressNews(news.kind, news);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };

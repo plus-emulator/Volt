@@ -12,7 +12,7 @@ export interface NoticePlaceProps {
 }
 
 interface TimedPlaceProps extends NoticePlaceProps {
-  readonly shownMilliseconds: number;
+  readonly shownMilliseconds: number | undefined;
   readonly children: (leave: (departure: Departure) => void) => SolidElement;
 }
 
@@ -25,10 +25,9 @@ export const NoticePlace = (props: TimedPlaceProps) => {
     (begun) => begun ?? dismissal() ?? (props.isCrowdedOut || (isTimeUp() && !isHovered()) ? 'faded' : undefined),
   );
   onSettled(() => {
-    const timer = setTimeout(
-      () => setIsTimeUp(true),
-      untrack(() => props.shownMilliseconds),
-    );
+    const shownMilliseconds = untrack(() => props.shownMilliseconds);
+    if (shownMilliseconds === undefined) return undefined;
+    const timer = setTimeout(() => setIsTimeUp(true), shownMilliseconds);
     return () => clearTimeout(timer);
   });
   return (

@@ -64,6 +64,28 @@ export const ETCHED_BUTTONS_ART: PanelArt = {
   icons: [],
 };
 
+const PAUSE_BUTTON = {
+  sheet: 'illumina_light_button_dark_recolorable_png',
+  slices: [8, 4, 8, 6],
+  tint: { color: [0x6e, 0x8c, 0xb7], rows: 28 },
+} as const;
+
+export const PAUSE_BUTTON_ART: PanelArt = {
+  fileName: 'pause-button.css',
+  bundle: WINDOW_BUNDLE,
+  parts: [
+    { ...PAUSE_BUTTON, name: 'pause-button', region: [0, 0, 11, 28], cover: { region: [0, 31, 11, 5], top: 11 } },
+    {
+      ...PAUSE_BUTTON,
+      name: 'pause-button-hovered',
+      region: [0, 86, 11, 28],
+      cover: { region: [0, 117, 11, 5], top: 11 },
+    },
+    { ...PAUSE_BUTTON, name: 'pause-button-pressed', region: [0, 50, 11, 28] },
+  ],
+  icons: [],
+};
+
 export const SEED_ART: PanelArt = {
   fileName: 'seed.css',
   bundle: 'habbo-room-ui-com.hab',

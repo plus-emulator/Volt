@@ -1,0 +1,28 @@
+@layer components {
+  .button {
+    justify-self: end;
+    min-inline-size: 4.0625rem;
+    block-size: 1.5625rem;
+    margin-inline-end: -0.0625rem;
+    padding: 0 0.75rem;
+    border: 0 solid;
+    border-image: var(--art-pause-button);
+    background: none;
+    color: #eee;
+    font-size: 0.625rem;
+    font-weight: bold;
+    image-rendering: pixelated;
+
+    &:hover {
+      border-image: var(--art-pause-button-hovered);
+    }
+
+    &:active {
+      border-image: var(--art-pause-button-pressed);
+    }
+
+    @media (pointer: coarse) {
+      block-size: var(--size-control);
+    }
+  }
+}

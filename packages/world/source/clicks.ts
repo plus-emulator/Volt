@@ -26,8 +26,13 @@ interface AvatarClickAnswer {
 
 const USUAL_RULES: ClickRules = { avatars: 'usual', furniture: 'usual' };
 
+const isSameRules = (first: ClickRules, second: ClickRules): boolean =>
+  first.avatars === second.avatars && first.furniture === second.furniture;
+
 export class Clicks extends Subscribable {
   #rules = USUAL_RULES;
+  #canPause = false;
+  #isPaused = false;
   #isAnswered = false;
   #isInTeamGame = false;
   #answer: AvatarClickAnswer | undefined;
@@ -37,7 +42,7 @@ export class Clicks extends Subscribable {
     super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      this.#rules = USUAL_RULES;
+      this.changeRules(USUAL_RULES, false);
       this.#isAnswered = false;
       this.#isInTeamGame = false;
       this.#answer = undefined;
@@ -46,7 +51,19 @@ export class Clicks extends Subscribable {
   }
 
   get rules(): ClickRules {
-    return this.#rules;
+    return this.#isPaused ? USUAL_RULES : this.#rules;
+  }
+
+  get hasUsualRules(): boolean {
+    return isSameRules(this.#rules, USUAL_RULES);
+  }
+
+  get canPause(): boolean {
+    return this.#canPause;
+  }
+
+  get isPaused(): boolean {
+    return this.#isPaused;
   }
 
   get isAnswered(): boolean {
@@ -65,9 +82,20 @@ export class Clicks extends Subscribable {
     return this.#menu;
   }
 
-  changeRules(rules: ClickRules): void {
+  changeRules(rules: ClickRules, canPause: boolean): boolean {
+    const mustResume = this.#isPaused && !canPause;
+    const isNews = mustResume || !isSameRules(rules, this.#rules);
     this.#rules = rules;
+    this.#canPause = canPause;
+    if (mustResume) this.#isPaused = false;
+    if (isNews) this.announce();
+    return isNews;
   }
+
+  readonly pauseRules = (isPaused: boolean): void => {
+    this.#isPaused = isPaused && this.#canPause;
+    this.announce();
+  };
 
   expectAnswers(isAnswered: boolean): void {
     this.#isAnswered = isAnswered;
