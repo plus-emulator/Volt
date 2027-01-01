@@ -1,6 +1,6 @@
 import type { RewardTrack, TrackTask } from '@volt/world';
 import { isTaskComplete } from './task-level.ts';
-import { createSignal, For, Show } from 'solid-js';
+import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { ProgressDescriber } from '../progress-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -66,8 +66,8 @@ export const TrackTasks = (props: TrackTasksProps) => {
   const text = useWindowTexts();
   const [tab, setTab] = createSignal<TaskTab>('all_tasks');
   const [chosenId, setChosenId] = createSignal('');
-  const listed = () => props.track.tasks.filter(TABS[tab()]);
-  const chosen = () => listed().find(({ id }) => id === chosenId()) ?? listed()[0];
+  const listed = createMemo(() => props.track.tasks.filter(TABS[tab()]));
+  const chosen = createMemo(() => listed().find(({ id }) => id === chosenId()) ?? listed()[0]);
   const describeTask = (task: TrackTask) => props.describe(`reward_track.${props.track.id}.task.${task.id}`);
   const isUpgradable = () => props.track.premiumOffer !== undefined && !props.track.hasPremium;
   return (

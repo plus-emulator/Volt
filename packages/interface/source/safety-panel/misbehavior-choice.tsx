@@ -1,6 +1,5 @@
 import type { ChatHistory, Player } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { followSuspects } from '../bully-report/follow-suspects.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HelpChoice } from './help-choice.tsx';
@@ -13,11 +12,14 @@ interface MisbehaviorChoiceProps {
 
 export const MisbehaviorChoice = (props: MisbehaviorChoiceProps) => {
   const readText = useWindowTexts();
-  const suspects = followSuspects(props.chatHistory, () => props.player.details?.id);
   const [isSilent, setIsSilent] = createSignal(false);
   const pick = (): void => {
-    if (suspects().length === 0) setIsSilent(true);
-    else props.onPick();
+    const ownId = props.player.details?.id;
+    const hasSuspects = props.chatHistory.speeches.some(
+      ({ speaker: { accountId, kind } }) => kind === 'player' && accountId !== ownId,
+    );
+    if (hasSuspects) props.onPick();
+    else setIsSilent(true);
   };
   return (
     <>

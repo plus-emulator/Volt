@@ -29,7 +29,7 @@ const describeSpeech = ({ figure, name, team }: TeamMember, text: string): Float
 });
 
 const findSpeakerCenter = (team: number): number =>
-  document.documentElement.clientWidth / 2 + (team === RED_TEAM ? DISTANCE_FROM_MIDDLE : -DISTANCE_FROM_MIDDLE);
+  innerWidth / 2 + (team === RED_TEAM ? DISTANCE_FROM_MIDDLE : -DISTANCE_FROM_MIDDLE);
 
 const SpeechField = (props: { readonly onSay: (text: string) => void }) => {
   const readText = useFirstRoomTexts();
