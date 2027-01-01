@@ -28,6 +28,7 @@
   }
 
   .portrait {
+    position: relative;
     display: grid;
     flex: none;
     place-items: center;
@@ -48,6 +49,13 @@
     }
   }
 
+  .portrait > .crocodile {
+    position: absolute;
+    inset: 2.125rem auto auto -0.5625rem;
+    block-size: auto;
+    pointer-events: none;
+  }
+
   .badges {
     --badge-columns: 2;
 
@@ -55,7 +63,13 @@
   }
 
   .group {
+    position: relative;
     grid-area: 1 / 2;
+  }
+
+  .groupName {
+    display: block;
+    padding: 0.125rem 0.125rem 0.0625rem 0.1875rem;
   }
 
   .motto {
@@ -135,7 +149,8 @@
       }
     }
 
-    &[data-unsent] > textarea {
+    &[data-unsent] > textarea,
+    & > textarea:focus {
       color: var(--color-selection-hint);
     }
 

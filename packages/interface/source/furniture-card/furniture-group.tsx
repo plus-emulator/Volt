@@ -18,7 +18,8 @@ export const FurnitureGroup = (props: FurnitureGroupProps) => {
   return (
     <GroupBadgeButton
       groupId={props.groupId}
-      title={readText('infostand.group.link.tooltip')}
+      label={readText('infostand.group.link.tooltip')}
+      tooltip={readText('infostand.group.link.tooltip')}
       controls={props.controls}
     >
       {name()}

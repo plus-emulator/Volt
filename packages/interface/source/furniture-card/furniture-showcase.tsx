@@ -19,6 +19,7 @@ export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {
     <div
       class={styles['picture']}
       data-limited={props.furniture.limitedEdition ? '' : undefined}
+      data-rare={props.furniture.seedRarity === undefined ? undefined : ''}
       data-music={building.isMusicPlayer(props.furniture) ? '' : undefined}
     >
       <Loading>
@@ -26,6 +27,9 @@ export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {
       </Loading>
       <Show when={props.furniture.limitedEdition}>
         {(edition) => <LimitedPlate serialNumber={edition().serialNumber} seriesSize={edition().seriesSize} />}
+      </Show>
+      <Show when={props.furniture.seedRarity !== undefined}>
+        <b class={styles['rarity']}>{props.furniture.seedRarity}</b>
       </Show>
       <Show when={props.furniture.chest?.isWired}>
         <ChestMarks isLocked={props.furniture.chest?.isLocked ?? false} locateImage={contents.locateImage} />

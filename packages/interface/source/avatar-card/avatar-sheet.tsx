@@ -41,7 +41,7 @@ export const AvatarSheet = (props: AvatarSheetProps) => {
             <div class={styles['badges']}>
               <BadgeRow accountId={props.target.accountId} controls={badges}>
                 <Show when={props.target.groupName}>
-                  {(name) => <GroupBadgeButton groupId={props.target.groupId} title={name()} controls={groups} />}
+                  {(name) => <GroupBadgeButton groupId={props.target.groupId} label={name()} controls={groups} />}
                 </Show>
               </BadgeRow>
             </div>

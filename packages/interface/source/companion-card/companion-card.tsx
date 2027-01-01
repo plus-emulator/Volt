@@ -40,6 +40,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
   const kind = () => (props.target.kind === 'pet' ? 'pet' : 'bot');
   const isPet = () => kind() === 'pet';
   const permissions = followSource(room, () => findCompanionPermissions(room, player, props.target));
+  const hasCommands = () => isPet() || permissions().canChange || permissions().canPickUp;
   const hasMoreButtons = followSource(contributions.buttons.companion, ({ entries }) => entries.length > 0);
   loadPanelArt('companions');
   return (
@@ -62,7 +63,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
         <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
       </SelectionCard>
       <CompanionTasks target={props.target} task={task()} controls={props.controls} onClose={closeTask} />
-      <Show when={selection.isMenuOpen() && (isPet() || permissions().canChange || hasMoreButtons())}>
+      <Show when={selection.isMenuOpen() && (hasCommands() || hasMoreButtons())}>
         <CompanionMenu target={props.target} permissions={permissions()} controls={props.controls} onStart={setTask} />
       </Show>
     </>

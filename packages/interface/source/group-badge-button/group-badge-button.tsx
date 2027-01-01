@@ -6,7 +6,8 @@ import styles from './group-badge-button.module.css';
 
 interface GroupBadgeButtonProps {
   readonly groupId: number;
-  readonly title: string;
+  readonly label: string;
+  readonly tooltip?: string;
   readonly controls: GroupControls;
   readonly children?: SolidElement;
 }
@@ -24,8 +25,8 @@ export const GroupBadgeButton = (props: GroupBadgeButtonProps) => {
     <button
       class={styles['button']}
       type="button"
-      title={props.title}
-      aria-label={props.title}
+      title={props.tooltip}
+      aria-label={props.label}
       onClick={() => commands.open(props.groupId)}
     >
       <Show when={badges().get(props.groupId)}>{(code) => <GroupBadgeImage code={code()} />}</Show>

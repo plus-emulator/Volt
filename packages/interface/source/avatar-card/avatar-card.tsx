@@ -3,7 +3,6 @@ import { Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
@@ -13,6 +12,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
 import { AvatarMotto } from './avatar-motto.tsx';
+import { WornGroup } from './worn-group.tsx';
 
 export interface AvatarCardProps {
   readonly target: Avatar;
@@ -20,6 +20,8 @@ export interface AvatarCardProps {
   readonly people: PeopleControls;
   readonly onClose: () => void;
 }
+
+const CROCODILE_WORD = /crikey/i;
 
 const CardTitle = (props: { readonly name: string; readonly onPress: () => void }) => {
   const readText = useWindowTexts();
@@ -50,17 +52,22 @@ export const AvatarCard = (props: AvatarCardProps) => {
     >
       <div class={styles['looks']}>
         <button class={styles['portrait']} type="button" aria-label="Open profile" onClick={openProfile}>
-          <Loading>
-            <FigureImage avatar={props.target} />
-          </Loading>
+          <Show
+            when={CROCODILE_WORD.test(props.target.motto)}
+            fallback={
+              <Loading>
+                <FigureImage avatar={props.target} />
+              </Loading>
+            }
+          >
+            <span class={styles['crocodile']}>
+              <ArtIcon name="motto-crocodile" title="" />
+            </span>
+          </Show>
         </button>
         <div class={styles['badges']}>
           <BadgeRow accountId={props.target.accountId} controls={badges}>
-            <span class={styles['group']}>
-              <Show when={props.target.groupName}>
-                {(name) => <GroupBadgeButton groupId={props.target.groupId} title={name()} controls={groups} />}
-              </Show>
-            </span>
+            <WornGroup avatar={props.target} controls={groups} />
           </BadgeRow>
         </div>
       </div>

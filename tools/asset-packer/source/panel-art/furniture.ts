@@ -31,6 +31,9 @@ export const FURNITURE_CARD_ART: PanelArt = {
   fileName: 'furniture-card.css',
   bundle: 'habbo-window-manager-com.hab',
   icons: [
+    { name: 'card-profile-hovered', sheet: 'habbo_icons_png', region: [165, 0, 13, 11] },
+    { name: 'seed-rarity-plate', sheet: 'rarity_item_rarity_preview_bg' },
+    { name: 'furniture-placeholder', sheet: 'placeholder_furni_small_png' },
     { name: 'chest-locked', sheet: 'forum_forum_locked' },
     { name: 'limited-iron', sheet: 'unique_item_large_iron' },
     { name: 'limited-glass', sheet: 'unique_item_large_glass_mid' },

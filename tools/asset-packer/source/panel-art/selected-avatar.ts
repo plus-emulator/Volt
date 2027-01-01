@@ -36,6 +36,7 @@ export const SELECTED_AVATAR_ART: PanelArt = {
   ],
   icons: [
     { name: 'avatar-home', bundle: 'habbo-room-ui-com.hab', sheet: 'icon_home' },
+    { name: 'motto-crocodile', sheet: 'sticker_croco' },
     { name: 'avatar-menu-pointer', sheet: BUBBLE_SHEET, region: [10, 230, 13, 9], tint: BUBBLE_BROWN },
     { name: 'holder-menu-pointer', sheet: BUBBLE_SHEET, region: [10, 230, 13, 9], tint: BUBBLE_BLUE },
     { name: 'avatar-menu-fold', sheet: ICON_SHEET, region: [54, 6, 10, 5] },

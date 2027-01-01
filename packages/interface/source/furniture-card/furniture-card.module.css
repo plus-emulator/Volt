@@ -48,9 +48,24 @@
       }
     }
 
+    &[data-rare] {
+      min-block-size: 8.125rem;
+    }
+
     &[data-music] canvas {
       margin: 0.125rem 1.875rem 0.125rem 0;
     }
+  }
+
+  .rarity {
+    position: absolute;
+    inset: 0.375rem 0.375rem auto auto;
+    inline-size: 2.25rem;
+    block-size: 1.75rem;
+    background: var(--icon-seed-rarity-plate) no-repeat;
+    color: #333301;
+    line-height: 1.625rem;
+    text-align: center;
   }
 
   .fact {
@@ -125,7 +140,7 @@
     }
 
     &:is(button):hover {
-      text-decoration: underline;
+      --icon-card-profile: var(--icon-card-profile-hovered);
     }
   }
 

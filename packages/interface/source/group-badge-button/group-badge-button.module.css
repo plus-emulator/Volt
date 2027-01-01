@@ -8,9 +8,5 @@
     border-radius: var(--radius-inner);
     text-align: start;
     background: var(--badge-backdrop, none);
-
-    &:hover {
-      background: var(--color-field-hovered);
-    }
   }
 }
