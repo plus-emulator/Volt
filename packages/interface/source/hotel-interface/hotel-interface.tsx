@@ -28,23 +28,6 @@ interface HotelInterfaceProps {
   readonly controls: HotelControls;
 }
 
-interface HotelStageProps extends HotelInterfaceProps {
-  readonly canBuild: boolean;
-  readonly visit: RoomVisit;
-}
-
-const HotelStage = (props: HotelStageProps) => (
-  <>
-    <Show when={props.visit.phase === 'inside'}>
-      <RoomInterface controls={props.controls} canBuild={props.canBuild} />
-    </Show>
-    <HotelPanels controls={props.controls} canBuild={props.canBuild} visit={props.visit} />
-    <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
-      <HotelView controls={props.controls} />
-    </LoadedPanel>
-  </>
-);
-
 const SignedInInterface = (props: HotelInterfaceProps) => {
   const { contributions, room, snowstorm } = props.controls;
   const canBuild = followSource(room, (source) => source.canBuild);
@@ -53,7 +36,13 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
   return (
     <>
       <Show when={!isPlaying()}>
-        <HotelStage controls={props.controls} canBuild={canBuild()} visit={visit()} />
+        <Show when={visit().phase === 'inside'}>
+          <RoomInterface controls={props.controls} canBuild={canBuild()} />
+        </Show>
+        <HotelPanels controls={props.controls} canBuild={canBuild()} visit={visit()} />
+        <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
+          <HotelView controls={props.controls} />
+        </LoadedPanel>
         <OpenEntryPanel controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
