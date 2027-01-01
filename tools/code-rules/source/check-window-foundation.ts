@@ -25,9 +25,7 @@ const foundationFile = [...listDownloads(buildManifest, lazyModules)].find((file
 if (!foundationFile) throw new Error('No lazy part imports window-foundation.css');
 
 const firstRoomContents = readContents(firstRoomFiles);
-const foundationNames = listNames(readBuiltFile(foundationFile).toString(), SETTING).difference(
-  listNames(firstRoomContents, SETTING),
-);
+const foundationNames = listNames(readBuiltFile(foundationFile).toString(), SETTING);
 
 const findFoundationUses = (contents: string): readonly string[] => [
   ...listNames(contents, USE).intersection(foundationNames),
@@ -36,7 +34,7 @@ const findFoundationUses = (contents: string): readonly string[] => [
 
 const firstRoomUses = listNames(firstRoomContents, USE).intersection(foundationNames);
 const violations = [
-  ...[...firstRoomUses].map((name) => `The first room reads ${name}, which only window-foundation.css sets`),
+  ...[...firstRoomUses].map((name) => `The first room reads ${name}, which window-foundation.css sets`),
   ...lazyModules.flatMap((moduleName) => {
     const files = listDownloads(buildManifest, [moduleName]);
     if (files.has(foundationFile)) return [];

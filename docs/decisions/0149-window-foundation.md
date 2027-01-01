@@ -14,7 +14,7 @@ A part that loads later and reads one of these tokens, or scrolls, imports `wind
 
 The client shows a lazy part only after the stylesheets of that part are there, so no window appears without its colours. With this stylesheet held back for three seconds, the first window opened three seconds later and was complete in its first frame.
 
-`pnpm check:window-foundation` reads the build. It fails when the first room reads a token that only this stylesheet sets, and when a lazy part reads one or scrolls without the stylesheet among its static imports.
+`pnpm check:window-foundation` reads the build. It fails when the first room reads a token of this stylesheet, and when a lazy part reads one or scrolls without the stylesheet among its static imports. It does so also when a part of the first room sets the same name for itself.
 
 ## A chunk of its own
 
