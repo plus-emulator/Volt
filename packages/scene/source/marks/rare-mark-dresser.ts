@@ -38,6 +38,10 @@ export class RareMarkDresser implements Dresser {
     this.#marks = marks;
   }
 
+  get hasHolders(): boolean {
+    return this.#numbers.size > 0 || this.#player.ignoredIds.size > 0;
+  }
+
   get nextChangeAt(): number {
     return this.#numbers.size > 0 ? this.#now + FRAME_MILLISECONDS : Number.POSITIVE_INFINITY;
   }

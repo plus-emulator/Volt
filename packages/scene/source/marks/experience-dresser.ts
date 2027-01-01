@@ -18,6 +18,10 @@ export class ExperienceDresser implements Dresser {
   readonly #shown = new Map<number, ShownExperience>();
   #now = 0;
 
+  get hasHolders(): boolean {
+    return this.#shown.size > 0;
+  }
+
   get nextChangeAt(): number {
     return this.#shown.size > 0 ? this.#now + FRAME_MILLISECONDS : Number.POSITIVE_INFINITY;
   }

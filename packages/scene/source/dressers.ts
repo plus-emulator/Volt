@@ -5,6 +5,7 @@ import type { Sprite } from './sprite.ts';
 
 export interface Dresser {
   readonly canDressFurniture: boolean;
+  readonly hasHolders: boolean;
   readonly nextChangeAt: number;
   readonly darkArea?: DarkArea | undefined;
   readonly prepare: (now: number) => void;
@@ -46,11 +47,12 @@ export class Dressers {
   }
 
   dressAvatars(members: IteratorObject<CastMember>): IteratorObject<CastMember> {
-    if (this.#dressers.length === 0) return members;
-    return members.map(({ position, roomIndex, sprites }) => ({
-      position,
-      roomIndex,
-      sprites: dressWith(this.#dressers, { kind: 'avatar', id: roomIndex }, sprites),
-    }));
+    const dressers = this.#dressers.filter(({ hasHolders }) => hasHolders);
+    if (dressers.length === 0) return members;
+    return members.map((member) => {
+      const { position, roomIndex, sprites } = member;
+      const dressed = dressWith(dressers, { kind: 'avatar', id: roomIndex }, sprites);
+      return dressed === sprites ? member : { position, roomIndex, sprites: dressed };
+    });
   }
 }

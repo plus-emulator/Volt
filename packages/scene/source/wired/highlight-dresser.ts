@@ -25,16 +25,22 @@ const mergePlain = (images: readonly SpriteImage[]): readonly SpriteImage[] => {
 export class HighlightDresser implements Dresser {
   readonly canDressFurniture = true;
   readonly nextChangeAt = Number.POSITIVE_INFINITY;
+  readonly #highlights: Highlights;
   readonly #frames = new ChangedFrames();
   #looks: ReturnType<typeof chooseLooks>;
   readonly #mergedImages = new WeakMap<readonly SpriteImage[], readonly SpriteImage[]>();
   readonly #highlightedSprites = new WeakMap<Sprite, HighlightedSprite>();
 
   constructor(highlights: Highlights) {
+    this.#highlights = highlights;
     this.#looks = chooseLooks(highlights.shown);
     highlights.subscribe(() => {
       this.#looks = chooseLooks(highlights.shown);
     });
+  }
+
+  get hasHolders(): boolean {
+    return this.#highlights.shown.size > 0;
   }
 
   readonly prepare = (): void => undefined;

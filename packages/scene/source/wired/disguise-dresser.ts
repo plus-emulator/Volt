@@ -43,6 +43,10 @@ export class DisguiseDresser implements Dresser {
     this.#disguises = disguises;
   }
 
+  get hasHolders(): boolean {
+    return this.#disguises.all.some(() => true);
+  }
+
   get nextChangeAt(): number {
     return this.#nextChangeAt;
   }

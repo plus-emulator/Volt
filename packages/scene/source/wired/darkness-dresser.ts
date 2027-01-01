@@ -64,6 +64,10 @@ export class DarknessDresser implements Dresser {
     this.#locate = locate;
   }
 
+  get hasHolders(): boolean {
+    return this.#darkArea !== undefined;
+  }
+
   get nextChangeAt(): number {
     return this.#nextChangeAt;
   }
