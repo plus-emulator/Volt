@@ -47,15 +47,6 @@ export interface PurchaseQuestionProps {
   readonly onConfirm: () => void;
 }
 
-const OfferPicture = (props: { readonly paint: OfferPainting }) => {
-  const image = createMemo(() => props.paint());
-  return (
-    <Loading>
-      <PaintedImage image={image()} />
-    </Loading>
-  );
-};
-
 const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   <Show
     when={props.summary.artName}
@@ -65,6 +56,17 @@ const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   </Show>
 );
 
+const OfferPicture = (props: { readonly paint: OfferPainting; readonly summary: PurchaseSummary }) => {
+  const image = createMemo(() => props.paint());
+  return (
+    <Loading>
+      <Show when={image()} fallback={<OfferIcon summary={props.summary} />}>
+        {(shownImage) => <PaintedImage image={shownImage()} />}
+      </Show>
+    </Loading>
+  );
+};
+
 const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfirm'>) => {
   const readText = useWindowTexts();
   const freeItems = () => (props.summary.layout ? 0 : countFreeItems(props.summary.quantity ?? 1));
@@ -72,7 +74,7 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfir
     <div class={styles['details']} data-layout={props.summary.layout}>
       <div ref={props.purchase.holdPicture} class={styles['picture']}>
         <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
-          {(paint) => <OfferPicture paint={paint()} />}
+          {(paint) => <OfferPicture paint={paint()} summary={props.summary} />}
         </Show>
       </div>
       <div class={styles['properties']}>
