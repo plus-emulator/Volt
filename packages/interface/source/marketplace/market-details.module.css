@@ -134,6 +134,7 @@
     }
 
     & > polyline {
+      stroke-miterlimit: 10;
       fill: none;
       stroke: #00f;
       stroke-width: 2;
