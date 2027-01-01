@@ -16,8 +16,8 @@ export interface RoomSummaryProps extends RoomPanelProps {
 
 export const RoomSummary = (props: RoomSummaryProps) => {
   loadPanelArt('room-summary');
-  const { groups, navigator } = props.navigation;
-  const roomId = () => props.room.visit.roomId;
+  const { groups, navigator } = props.controls.navigation;
+  const roomId = () => props.controls.room.visit.roomId;
   const described = followSource(navigator, ({ describedRoom }) =>
     describedRoom?.id === roomId() ? describedRoom : undefined,
   );
@@ -25,8 +25,8 @@ export const RoomSummary = (props: RoomSummaryProps) => {
     <Show when={described()} fallback={<div class={styles['waiting']} aria-busy="true" />}>
       {(listing) => (
         <div class={styles['summary']}>
-          <RoomSummaryMarks {...props} listing={listing()} />
-          <RoomSummaryFacts {...props} listing={listing()} />
+          <RoomSummaryMarks controls={props.controls} rightsLevel={props.rightsLevel} listing={listing()} />
+          <RoomSummaryFacts controls={props.controls} listing={listing()} />
           <SummaryPicture {...props} listing={listing()} />
           <Show when={listing().group}>
             {(group) => <HomeGroup group={group()} onOpen={() => groups.windows.open(group().id)} />}

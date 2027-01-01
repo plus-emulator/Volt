@@ -1,6 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { BotTask } from './bot-task.tsx';
 import type { CompanionTask } from './companion-task.ts';
 import { PetTask } from './pet-task.tsx';
@@ -8,7 +8,7 @@ import { PetTask } from './pet-task.tsx';
 interface CompanionTasksProps {
   readonly target: Avatar;
   readonly task: CompanionTask | undefined;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 

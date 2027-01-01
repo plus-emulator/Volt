@@ -1,11 +1,9 @@
-import { PlayerPanels, type PlayerPanelsProps } from './player-panels.tsx';
+import { PlayerPanels } from './player-panels.tsx';
 import { RoomPanels, type RoomPanelsProps } from './room-panels.tsx';
 
-export interface NamedPanelsProps extends PlayerPanelsProps, RoomPanelsProps {}
-
-export const NamedPanels = (props: NamedPanelsProps) => (
+export const NamedPanels = (props: RoomPanelsProps) => (
   <>
-    <PlayerPanels {...props} />
+    <PlayerPanels controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <RoomPanels {...props} />
   </>
 );

@@ -1,8 +1,8 @@
 import { onCleanup } from 'solid-js';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { ScreenPoint } from '../room-view.ts';
 
-export const followPickedUp = (controls: RoomControls): void => {
+export const followPickedUp = (controls: HotelControls): void => {
   const { contents, player, room, view } = controls;
   onCleanup(
     room.subscribe((change) => {

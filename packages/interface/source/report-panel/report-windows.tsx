@@ -1,12 +1,12 @@
 import { Show } from 'solid-js';
 import { BullyReportAnswer } from '../bully-report/bully-report-answer.tsx';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { WaitingReportPanel } from '../waiting-report/waiting-report-panel.tsx';
 import { ReportPanel } from './report-panel.tsx';
 
 interface ReportWindowsProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
 }
 
 export const ReportWindows = (props: ReportWindowsProps) => {

@@ -1,9 +1,6 @@
-import type { Room } from '@volt/world';
 import { lazy } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { RoomPicking } from '../room-picking.ts';
-import type { RoomSelection } from '../room-selection.ts';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
@@ -12,23 +9,24 @@ const FurnitureChooser = lazy(() => import('../room-chooser/furniture-chooser.ts
 
 const OverlapMenu = lazy(() => import('../overlap-menu/overlap-menu.tsx'), { export: 'OverlapMenu' });
 
-export interface ChooserSources extends PanelToggles {
-  readonly building: BuildingControls;
-  readonly picking: RoomPicking;
-  readonly room: Room;
-  readonly selection: RoomSelection;
+interface OpenChoosersProps extends PanelToggles {
+  readonly controls: HotelControls;
 }
 
-export const OpenChoosers = (props: ChooserSources) => (
+export const OpenChoosers = (props: OpenChoosersProps) => (
   <>
-    <LoadedPanel isKeyed when={props.selection.overlap()}>
-      {(overlap) => <OverlapMenu {...props} overlap={overlap()} />}
+    <LoadedPanel isKeyed when={props.controls.selection.overlap()}>
+      {(overlap) => <OverlapMenu controls={props.controls} overlap={overlap()} />}
     </LoadedPanel>
     <OpenPanel opening={props.openPanels.get('avatars')}>
-      <AvatarChooser room={props.room} selection={props.selection} onClose={() => props.onToggle('avatars')} />
+      <AvatarChooser
+        room={props.controls.room}
+        selection={props.controls.selection}
+        onClose={() => props.onToggle('avatars')}
+      />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('furniture')}>
-      <FurnitureChooser {...props} onClose={() => props.onToggle('furniture')} />
+      <FurnitureChooser controls={props.controls} onClose={() => props.onToggle('furniture')} />
     </OpenPanel>
   </>
 );

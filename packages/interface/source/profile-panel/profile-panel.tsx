@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { RANKING_LINK } from '../ranking-link.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { BlockButton } from './block-button.tsx';
@@ -16,7 +16,7 @@ import { ProfileRelationships } from './profile-relationships.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly onBrowseRooms: (query: string) => void;
   readonly onEnterRoom: (roomId: number) => void;
 }

@@ -2,12 +2,12 @@ import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface LabelStyleButtonProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: Pick<RoomControls, 'wired' | 'wiredRoom'>;
+  readonly controls: Pick<HotelControls, 'wired' | 'wiredRoom'>;
 }
 
 export const LabelStyleButton = (props: LabelStyleButtonProps) => {

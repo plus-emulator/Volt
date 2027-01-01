@@ -8,7 +8,7 @@ const FriendRequestCards = lazy(() => import('../friend-request-card/friend-requ
 });
 
 export const OpenFriendRequests = (props: FriendRequestCardsProps) => {
-  const hasRequests = followSource(props.friends.friends, (friends) => friends.requests.length > 0);
+  const hasRequests = followSource(props.controls.friends.friends, (friends) => friends.requests.length > 0);
   return (
     <LoadedPanel when={hasRequests()}>
       <FriendRequestCards {...props} />

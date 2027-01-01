@@ -4,12 +4,12 @@ import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { MysteryPrizePanel } from '../mystery-prize-panel/mystery-prize-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
 import { RecyclerCard } from '../recycler-box-panel/recycler-card.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { createContentFinder, type PanelContent } from './create-content-finder.ts';
 
 interface BoxPanelsProps {
   readonly content: PanelContent;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const STAR_PATH = 'Quests/ach_receive_star.png';

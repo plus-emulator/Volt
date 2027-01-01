@@ -1,7 +1,8 @@
-import { type Avatar, type Friends, findPlayerAvatar, type Room } from '@volt/world';
+import { type Avatar, findPlayerAvatar } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, Show, useContext } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PainterProvider } from '../painters.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -13,9 +14,7 @@ const READING_MILLISECONDS = 6000;
 
 interface NameWarningProps {
   readonly partnerId: number;
-  readonly room: Room;
-  readonly friends: Friends;
-  readonly onOpenProfile: (accountId: number) => void;
+  readonly controls: Pick<HotelControls, 'friends' | 'profile' | 'room'>;
 }
 
 interface PartnerWarningProps {
@@ -85,13 +84,13 @@ const readNames = (named: Iterable<{ readonly name: string }>): readonly string[
 export const NameWarning = (props: NameWarningProps) => {
   const readText = useWindowTexts();
   const [isRead, setIsRead] = createSignal(false);
-  const partner = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerId));
+  const partner = createMemo(() => findPlayerAvatar(props.controls.room.avatars, props.partnerId));
   const namesInRoom = createMemo(() => {
-    const players = props.room.avatars.values().filter(({ kind }) => kind === 'player');
+    const players = props.controls.room.avatars.values().filter(({ kind }) => kind === 'player');
     return findSimilarNames(partner()?.name ?? '', readNames(players));
   });
   const friendNames = createMemo(() =>
-    findSimilarNames(partner()?.name ?? '', readNames(props.friends.friendsById.values())),
+    findSimilarNames(partner()?.name ?? '', readNames(props.controls.friends.friends.friendsById.values())),
   );
   const suspect = () => (!isRead() && namesInRoom().length + friendNames().length > 0 ? partner() : undefined);
   return (
@@ -99,7 +98,7 @@ export const NameWarning = (props: NameWarningProps) => {
       {(avatar) => (
         <PartnerWarning
           partner={avatar()}
-          onOpenProfile={() => props.onOpenProfile(props.partnerId)}
+          onOpenProfile={() => props.controls.profile.open(props.partnerId)}
           onClose={() => setIsRead(true)}
         >
           <SimilarNames title={readText('inventory.trading.namescam.similar_in_room')} names={namesInRoom()} />

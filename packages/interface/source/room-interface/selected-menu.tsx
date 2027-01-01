@@ -3,11 +3,11 @@ import { Show } from 'solid-js';
 import { MenuClosing } from '../avatar-menu/menu-command.tsx';
 import { OwnAvatarMenu } from '../own-avatar-menu/own-avatar-menu.tsx';
 import { PlayerMenu } from '../player-menu/player-menu.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface SelectedMenuProps {
   readonly target: Avatar;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly isOwnAvatar: boolean;
   readonly onClose: () => void;
 }

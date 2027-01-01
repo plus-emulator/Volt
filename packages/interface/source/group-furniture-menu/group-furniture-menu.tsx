@@ -2,12 +2,12 @@ import type { GroupFurniture } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
 import { MenuClosing, MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupFurnitureMenuProps {
   readonly furniture: GroupFurniture;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onEnterRoom: (roomId: number) => void;
 }
 

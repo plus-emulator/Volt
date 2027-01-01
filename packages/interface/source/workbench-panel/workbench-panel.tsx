@@ -5,7 +5,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PanelBody } from '../panel-body/panel-body.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { createPreparation } from './create-preparation.ts';
 import { createWorkshop, type Workshop } from './create-workshop.ts';
 import { MaterialCells } from './material-cells.tsx';
@@ -17,7 +17,7 @@ import { WorkbenchStatus } from './workbench-status.tsx';
 
 interface WorkbenchPanelProps {
   readonly workbench: WorkbenchContent;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const Shelves = (props: { readonly workshop: Workshop }) => {

@@ -2,7 +2,7 @@ import { type Avatar, type CompanionPermissions, findPetSpecies } from '@volt/wo
 import { Show } from 'solid-js';
 import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './companion-card.module.css';
 import type { CompanionTask } from './companion-task.ts';
@@ -13,7 +13,7 @@ import { isThirsty, WaterButton } from './water-button.tsx';
 interface CompanionButtonsProps {
   readonly target: Avatar;
   readonly permissions: CompanionPermissions;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onStart: (task: CompanionTask) => void;
 }
 

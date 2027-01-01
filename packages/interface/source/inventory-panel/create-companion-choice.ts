@@ -1,23 +1,17 @@
-import { canPlaceCompanion, type CompanionReference, type OwnedCompanion, type Room } from '@volt/world';
+import { canPlaceCompanion, type CompanionReference, type OwnedCompanion } from '@volt/world';
 import { createMemo, createSignal, onSettled } from 'solid-js';
-import type { CompanionControls } from '../companion-controls.ts';
 import { followSource } from '../follow-source.ts';
-import type { NewThingsControls } from '../new-things-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { viewNewThings } from '../view-new-things.ts';
 import { type CompanionQuery, EVERY_RARITY, EVERY_TYPE, findCompanions } from './find-companions.ts';
 
-interface CompanionSources {
-  readonly kind: CompanionReference['kind'];
-  readonly companions: CompanionControls;
-  readonly newThings: NewThingsControls;
-  readonly room: Room;
-}
+type CompanionSources = Pick<HotelControls, 'companions' | 'newThings' | 'room'>;
 
-export const createCompanionChoice = (props: CompanionSources) => {
-  const { commands, companions } = props.companions;
-  const ownedById = followSource(companions, () => companions.findOwned(props.kind));
-  const { firstIds, markSeen, newIds } = viewNewThings(props.newThings, props.kind);
+export const createCompanionChoice = (controls: CompanionSources, kind: CompanionReference['kind']) => {
+  const { commands, companions } = controls.companions;
+  const ownedById = followSource(companions, () => companions.findOwned(kind));
+  const { firstIds, markSeen, newIds } = viewNewThings(controls.newThings, kind);
   const [query, setQuery] = createSignal<CompanionQuery>({
     text: '',
     typeId: EVERY_TYPE,
@@ -26,18 +20,18 @@ export const createCompanionChoice = (props: CompanionSources) => {
   });
   const [selectedId, setSelectedId] = createSignal<number>();
   const owned = createMemo(() => ownedById()?.values().toArray());
-  const petNames = createMemo(() => (props.kind === 'pet' ? props.companions.loadPetNames() : undefined));
+  const petNames = createMemo(() => (kind === 'pet' ? controls.companions.loadPetNames() : undefined));
   const shown = createMemo(() =>
     putNewFirst(findCompanions(owned() ?? [], query(), petNames()), ({ id }) => firstIds().has(id)),
   );
   const selected = () => shown().find(({ id }) => id === selectedId()) ?? shown()[0];
-  const canPlace = followSource(props.room, (room) => canPlaceCompanion(room, props.kind));
+  const canPlace = followSource(controls.room, (room) => canPlaceCompanion(room, kind));
   const select = (id: number): void => {
     setSelectedId(id);
     markSeen([id]);
   };
   const place = (companion: OwnedCompanion): void => {
-    if (canPlace()) props.companions.carry(companion);
+    if (canPlace()) controls.companions.carry(companion);
   };
   const pull = (companion: OwnedCompanion): void => {
     select(companion.id);
@@ -45,7 +39,7 @@ export const createCompanionChoice = (props: CompanionSources) => {
   };
 
   onSettled(() => {
-    if (!ownedById()) commands.requestOwned(props.kind);
+    if (!ownedById()) commands.requestOwned(kind);
   });
 
   return { canPlace, newIds, owned, place, pull, query, select, selected, setQuery, shown };

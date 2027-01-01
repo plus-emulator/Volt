@@ -4,7 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
@@ -17,7 +17,7 @@ import { WornGroup } from './worn-group.tsx';
 export interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly onClose: () => void;
 }
 

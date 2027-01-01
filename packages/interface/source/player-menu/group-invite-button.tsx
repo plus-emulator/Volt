@@ -2,11 +2,11 @@ import { type Avatar, canInviteToRoomGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupInviteButtonProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly target: Avatar;
 }
 

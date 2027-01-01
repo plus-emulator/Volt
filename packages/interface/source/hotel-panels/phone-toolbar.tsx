@@ -11,8 +11,8 @@ import { PanelButton } from './panel-button.tsx';
 
 export const PhoneToolbar = (props: HotelToolbarProps) => {
   const isInRoom = () => props.visit.phase === 'inside';
-  const readyCount = followReadyCount(props.progress.progress);
-  const contributed = followSource(props.contributions.toolbarButtons, ({ entries }) => entries);
+  const readyCount = followReadyCount(props.controls.progress.progress);
+  const contributed = followSource(props.controls.contributions.toolbarButtons, ({ entries }) => entries);
   const movedCount = () =>
     contributed()
       .filter(({ isVisible }) => isVisible())
@@ -32,7 +32,7 @@ export const PhoneToolbar = (props: HotelToolbarProps) => {
         <MovedButtons {...props} />
       </OwnMenu>
       <FriendsButton {...props} />
-      <OpenConversationsButton controls={props.friends} />
+      <OpenConversationsButton controls={props.controls.friends} />
     </PhoneBar>
   );
 };

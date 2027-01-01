@@ -4,7 +4,7 @@ import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { CHANGE_NAME_LINK } from '../change-name-link.ts';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DanceCommand } from './dance-command.tsx';
 import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
@@ -14,7 +14,7 @@ const EFFECTS_LINK = 'inventory/open/effects';
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
 export interface OwnMainButtonsProps extends RearrangeButtonProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly danceNumber: number;
   readonly isRiding: boolean;
   readonly hasEffect: boolean;

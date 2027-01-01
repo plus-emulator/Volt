@@ -1,9 +1,7 @@
 import { createSignal, lazy } from 'solid-js';
-import type { ChatField } from '../chat-field.ts';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { PreferenceControls } from '../preference-controls.ts';
-import type { WiredRoomControls } from '../wired-room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const ScreenSetupPanel = lazy(() => import('../screen-setup-panel/screen-setup-panel.tsx'), {
   export: 'ScreenSetupPanel',
@@ -13,26 +11,30 @@ const WiredScreens = lazy(() => import('../wired-screens/wired-screens.tsx'), { 
 
 const [isWarningUnderstood, setIsWarningUnderstood] = createSignal(false);
 
-export interface OpenScreensProps {
-  readonly chatField: ChatField;
-  readonly preferences: PreferenceControls;
-  readonly wiredRoom: WiredRoomControls;
+interface OpenScreensProps {
+  readonly controls: Pick<HotelControls, 'chatField' | 'preferences' | 'wiredRoom'>;
 }
 
 export const OpenScreens = (props: OpenScreensProps) => {
-  const hasScreens = followSource(props.wiredRoom.snapshot.screens, ({ shown }) => shown.length > 0);
-  const hasCameraBars = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules !== undefined);
-  const isWarning = followSource(props.preferences.preferences, (preferences) => preferences.isWarningAboutScreens);
-  const hasPlayerMade = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.hasPlayerMadeScreens);
-  const setup = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.setup);
+  const hasScreens = followSource(props.controls.wiredRoom.snapshot.screens, ({ shown }) => shown.length > 0);
+  const hasCameraBars = followSource(props.controls.wiredRoom.snapshot.cinematic, ({ rules }) => rules !== undefined);
+  const isWarning = followSource(
+    props.controls.preferences.preferences,
+    (preferences) => preferences.isWarningAboutScreens,
+  );
+  const hasPlayerMade = followSource(
+    props.controls.wiredRoom.snapshot.screens,
+    (screens) => screens.hasPlayerMadeScreens,
+  );
+  const setup = followSource(props.controls.wiredRoom.snapshot.screens, (screens) => screens.setup);
   return (
     <>
       <LoadedPanel when={hasScreens()}>
         <WiredScreens
-          chat={props.chatField}
-          snapshot={props.wiredRoom.snapshot.screens}
+          chat={props.controls.chatField}
+          snapshot={props.controls.wiredRoom.snapshot.screens}
           hasCameraBars={hasCameraBars()}
-          controls={props.wiredRoom.screens}
+          controls={props.controls.wiredRoom.screens}
         />
       </LoadedPanel>
       <LoadedPanel when={isWarning() && hasPlayerMade() && !isWarningUnderstood()}>
@@ -42,9 +44,9 @@ export const OpenScreens = (props: OpenScreensProps) => {
         {(opened) => (
           <ScreenSetupPanel
             setup={opened()}
-            controls={props.wiredRoom.screens}
-            onForgetProblem={props.wiredRoom.screens.forgetProblem}
-            onClose={props.wiredRoom.screens.closeSetup}
+            controls={props.controls.wiredRoom.screens}
+            onForgetProblem={props.controls.wiredRoom.screens.forgetProblem}
+            onClose={props.controls.wiredRoom.screens.closeSetup}
           />
         )}
       </LoadedPanel>

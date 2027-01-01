@@ -2,7 +2,7 @@ import type { WiredBox } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { describeServerBox } from '../wired-boxes/describe-server-box.ts';
 import { findDescription } from '../wired-boxes/find-description.ts';
 import type { WiredDescription } from '../wired-boxes/wired-description.ts';
@@ -29,12 +29,12 @@ import styles from './wired-panel.module.css';
 
 interface WiredPanelProps {
   readonly box: WiredBox;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const USUAL_WIDTH = 240;
 
-const nameBox = async (furnitureId: number, { building, room }: RoomControls): Promise<string> => {
+const nameBox = async (furnitureId: number, { building, room }: HotelControls): Promise<string> => {
   const describe = await building.loadDescriber();
   const box = room.floorFurniture.get(furnitureId);
   return box ? describe({ kind: 'floor', typeId: box.typeId }).title : '';

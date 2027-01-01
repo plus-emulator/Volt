@@ -6,7 +6,7 @@ import { placeInView } from '../following-frame/place-frame.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { MarkedColumns } from '../marked-text/marked-columns.tsx';
 import { readMarkedText } from '../marked-text/read-marked-text.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { followSpeechTime } from './follow-speech-time.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './speech-card.module.css';
@@ -14,7 +14,7 @@ import { SpeakerSign } from './speaker-sign.tsx';
 
 interface SpeechCardProps {
   readonly card: Card;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const finishSpeech = ({ card, controls: { room, wiredRoom } }: SpeechCardProps, ending: SpeechEnding): void =>

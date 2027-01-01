@@ -2,23 +2,23 @@ import type { RoomVisit } from '@volt/world';
 import { type Component, type ComponentProps, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { PanelToggles } from './panel-names.ts';
 
 interface HomeButtonProps extends PanelToggles {
+  readonly controls: HotelControls;
   readonly button: Component<ComponentProps<typeof ToolbarButton>>;
   readonly caption: 'label' | 'tooltip';
-  readonly navigation: NavigatorControls;
   readonly visit: RoomVisit;
 }
 
 export const HomeButton = (props: HomeButtonProps) => {
   const readText = useFirstRoomTexts();
-  const homeRoomId = followSource(props.navigation.navigator, (navigator) => navigator.homeRoomId);
+  const homeRoomId = followSource(props.controls.navigation.navigator, (navigator) => navigator.homeRoomId);
   const goHome = (): void => {
-    if (homeRoomId() > 0) props.navigation.enterRoom(homeRoomId());
+    if (homeRoomId() > 0) props.controls.navigation.enterRoom(homeRoomId());
     else props.onToggle('navigator');
   };
   return (
@@ -37,7 +37,7 @@ export const HomeButton = (props: HomeButtonProps) => {
         icon={<ArtIcon name="hotel-view" title="Leave" />}
         iconAt={[8, 5]}
         title={readText(`toolbar.icon.${props.caption}.exitroom.hotelview`)}
-        onPress={props.navigation.leaveRoom}
+        onPress={props.controls.navigation.leaveRoom}
       />
     </Show>
   );

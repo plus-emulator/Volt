@@ -1,7 +1,7 @@
 import { Loading, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ChestMarks } from './chest-facts.tsx';
 import styles from './furniture-card.module.css';
 import { FurniturePicture } from './furniture-picture.tsx';
@@ -9,7 +9,7 @@ import { LimitedPlate } from './limited-plate.tsx';
 
 interface FurnitureShowcaseProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: Pick<RoomControls, 'building' | 'contents'>;
+  readonly controls: Pick<HotelControls, 'building' | 'contents'>;
 }
 
 export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {

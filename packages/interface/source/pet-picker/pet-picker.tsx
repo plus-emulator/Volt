@@ -2,11 +2,11 @@ import type { Avatar } from '@volt/world';
 import { createEffect, For, onSettled } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface PetPickerProps {
   readonly pets: readonly Avatar[];
-  readonly controls: Pick<RoomControls, 'selection' | 'view'>;
+  readonly controls: Pick<HotelControls, 'selection' | 'view'>;
   readonly nameCommand: (pet: Avatar) => string;
   readonly onPick: (petId: number) => void;
   readonly onClose: () => void;

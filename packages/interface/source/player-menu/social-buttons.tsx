@@ -3,13 +3,13 @@ import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { ModerationCommands, SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 interface SocialButtonsProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;

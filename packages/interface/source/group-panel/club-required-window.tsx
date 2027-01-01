@@ -1,6 +1,6 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
-import type { HotelControls } from '../hotel-interface/hotel-interface.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';

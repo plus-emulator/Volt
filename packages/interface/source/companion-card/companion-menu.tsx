@@ -2,7 +2,7 @@ import type { Avatar, CompanionPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { MenuClosing } from '../avatar-menu/menu-command.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotCommandList } from './bot-command-list.tsx';
 import type { CompanionTask } from './companion-task.ts';
@@ -11,7 +11,7 @@ import { PetCommandList } from './pet-command-list.tsx';
 interface CompanionMenuProps {
   readonly target: Avatar;
   readonly permissions: CompanionPermissions;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onStart: (task: CompanionTask) => void;
 }
 

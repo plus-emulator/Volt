@@ -1,7 +1,7 @@
 import { lazy, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const FurnitureMenu = lazy(() => import('../furniture-menu/furniture-menu.tsx'), { export: 'FurnitureMenu' });
 const GroupFurnitureMenu = lazy(() => import('../group-furniture-menu/group-furniture-menu.tsx'), {
@@ -9,7 +9,7 @@ const GroupFurnitureMenu = lazy(() => import('../group-furniture-menu/group-furn
 });
 
 interface OpenFurnitureMenuProps {
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onEnterRoom: (roomId: number) => void;
 }
 

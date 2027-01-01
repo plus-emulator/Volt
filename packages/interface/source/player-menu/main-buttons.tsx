@@ -4,7 +4,7 @@ import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -12,7 +12,7 @@ import { SocialButtons } from './social-buttons.tsx';
 import { openStaffWindow } from '../staff-panel/open-staff-window.ts';
 
 interface PlayerMainButtonsProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;

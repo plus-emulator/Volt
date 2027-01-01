@@ -8,18 +8,15 @@ import {
   type WallFurniture,
 } from '@volt/world';
 import { createMemo } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
 import { followHolders } from '../follow-holders.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomSelection } from '../room-selection.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
 
 interface FurnitureChooserProps {
-  readonly building: BuildingControls;
-  readonly room: Room;
-  readonly selection: RoomSelection;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'selection'>;
   readonly onClose: () => void;
 }
 
@@ -76,10 +73,10 @@ const CHOOSER_RULES: WindowRules = {
 
 export const FurnitureChooser = (props: FurnitureChooserProps) => {
   const readText = useWindowTexts();
-  const describer = createMemo(() => props.building.loadDescriber());
-  const furniture = followHolders(props.room, {
+  const describer = createMemo(() => props.controls.building.loadDescriber());
+  const furniture = followHolders(props.controls.room, {
     kind: 'furniture',
-    find: (holder) => findFurniture(props.room, holder),
+    find: (holder) => findFurniture(props.controls.room, holder),
     isSame: isSameFurniture,
   });
   const holders = createMemo(() =>
@@ -89,7 +86,8 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
         id: nameHolder(holder),
         holder,
         name: describer()({ kind: holder.kind, typeId, state }).title,
-        group: source === 'player' ? props.room.furnitureOwners.findName(ownerId) : readText(SOURCE_KEYS[source]),
+        group:
+          source === 'player' ? props.controls.room.furnitureOwners.findName(ownerId) : readText(SOURCE_KEYS[source]),
       };
     }),
   );
@@ -103,7 +101,7 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
       rules={CHOOSER_RULES}
       columns={columns()}
       holders={holders()}
-      onChoose={props.selection.chooseHolder}
+      onChoose={props.controls.selection.chooseHolder}
       onClose={props.onClose}
     />
   );

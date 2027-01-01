@@ -1,14 +1,14 @@
 import { type Avatar, type Expression, isRiding } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubMoveButton } from './club-move-button.tsx';
 import { hasChosenEffect, isFloating } from './read-effect.ts';
 
 interface ExpressionButtonsProps {
-  readonly people: Pick<PeopleControls, 'announcements' | 'avatar' | 'player'>;
+  readonly people: Pick<HotelControls, 'announcements' | 'avatar' | 'player'>;
   readonly avatar: Avatar;
 }
 

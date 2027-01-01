@@ -1,14 +1,14 @@
 import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
-import type { FriendsControls } from '../friends-controls.ts';
 import { PanelButton } from './panel-button.tsx';
 import type { ToolbarToggles } from './panel-names.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface FriendsButtonProps extends ToolbarToggles {
-  readonly friends: FriendsControls;
+  readonly controls: HotelControls;
 }
 
 export const FriendsButton = (props: FriendsButtonProps) => (
   <PanelButton name="friends" iconAt={[0, 0]} titleKey="friend.bar.friends.title" toggles={props}>
-    <FriendRequestCount controls={props.friends} />
+    <FriendRequestCount controls={props.controls.friends} />
   </PanelButton>
 );

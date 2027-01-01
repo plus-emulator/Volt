@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followRiddenPet } from '../follow-ridden-pet.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { CompanionTask } from './companion-task.ts';
 import { followCondition } from './follow-condition.ts';
@@ -14,7 +14,7 @@ import { WaterButton } from './water-button.tsx';
 
 export interface PetCommandListProps {
   readonly pet: Avatar;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly permissions: CompanionPermissions;
   readonly onStart: (task: CompanionTask) => void;
 }

@@ -1,16 +1,13 @@
 import { Show } from 'solid-js';
-import type { AnnouncementControls } from '../announcement-controls.ts';
 import { AvatarNames } from '../avatar-names/avatar-names.tsx';
 import { OpenAvatarParts } from '../avatar-parts/open-avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
-import type { PreferenceControls } from '../preference-controls.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { OpenChests } from './open-chests.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenFriendRequests } from './open-friend-requests.tsx';
@@ -22,54 +19,66 @@ import { OpenWired } from './open-wired.tsx';
 import { OpenContent } from './open-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
-interface RoomInterfaceProps extends RoomControls {
-  readonly announcements: AnnouncementControls;
+interface RoomInterfaceProps {
+  readonly controls: HotelControls;
   readonly canBuild: boolean;
-  readonly clickAvatar: (roomIndex: number) => void;
-  readonly navigation: NavigatorControls;
-  readonly preferences: PreferenceControls;
 }
 
 const NO_PLACE = {};
 
+const RoomChatBar = (props: { readonly controls: HotelControls }) => (
+  <ChatBar
+    avatar={props.controls.avatar}
+    contributions={props.controls.contributions}
+    room={props.controls.room}
+    field={props.controls.chatField}
+    selection={props.controls.selection}
+    readCommand={props.controls.readChatCommand}
+    openHelp={props.controls.openChatHelp}
+    bubblePicker={<OpenBubblePicker controls={props.controls.preferences} />}
+  >
+    <OpenHabbiconPicker
+      look="note"
+      controls={props.controls.habbicons}
+      onChoose={props.controls.habbicons.commands.use}
+    />
+  </ChatBar>
+);
+
 export const RoomInterface = (props: RoomInterfaceProps) => {
-  const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
+  const cinematicRules = followSource(props.controls.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   return (
     <>
-      <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
+      <PlacedParts parts={props.controls.contributions.parts.room} place={NO_PLACE} />
       <ChatLog
-        clickAvatar={props.clickAvatar}
-        isHidden={cinematicRules()?.hasRoomChat === false || props.preferences.hasHiddenBubbles()}
-        room={props.room}
-        preferences={props.preferences.preferences}
-        view={props.view}
+        clickAvatar={props.controls.clickAvatar}
+        isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
+        room={props.controls.room}
+        preferences={props.controls.preferences.preferences}
+        view={props.controls.view}
       />
-      <OpenWiredRoom {...props} />
-      <AvatarNames {...props} />
-      <OpenAvatarParts parts={props.contributions.avatarParts} followFigure={props.view.followFigure} />
-      <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
+      <OpenWiredRoom controls={props.controls} />
+      <AvatarNames controls={props.controls} />
+      <OpenAvatarParts
+        parts={props.controls.contributions.avatarParts}
+        followFigure={props.controls.view.followFigure}
+      />
+      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.navigation.answerDoorbell} />
       <Show when={cinematicRules()?.canChat !== false}>
-        <ChatBar
-          avatar={props.avatar}
-          contributions={props.contributions}
-          room={props.room}
-          field={props.chatField}
-          selection={props.selection}
-          readCommand={props.readChatCommand}
-          openHelp={props.openChatHelp}
-          bubblePicker={<OpenBubblePicker controls={props.preferences} />}
-        >
-          <OpenHabbiconPicker look="note" controls={props.habbicons} onChoose={props.habbicons.commands.use} />
-        </ChatBar>
+        <RoomChatBar controls={props.controls} />
       </Show>
-      <OpenPolls {...props} />
-      <OpenFriendRequests friends={props.friends} profile={props.profile} room={props.room} view={props.view} />
-      <SelectionCards {...props} />
-      <OpenContent controls={props} canBuild={props.canBuild} onEnterRoom={props.navigation.enterRoom} />
-      <OpenWired controls={props} />
-      <OpenChests controls={props.wiredChests} />
-      <OpenRewards windows={props.announcements.rewardWindows} controls={props.wiredChests} />
-      <OpenHighScores room={props.room} view={props.view} />
+      <OpenPolls controls={props.controls} />
+      <OpenFriendRequests controls={props.controls} />
+      <SelectionCards controls={props.controls} />
+      <OpenContent
+        controls={props.controls}
+        canBuild={props.canBuild}
+        onEnterRoom={props.controls.navigation.enterRoom}
+      />
+      <OpenWired controls={props.controls} />
+      <OpenChests controls={props.controls.wiredChests} />
+      <OpenRewards windows={props.controls.announcements.rewardWindows} controls={props.controls.wiredChests} />
+      <OpenHighScores room={props.controls.room} view={props.controls.view} />
     </>
   );
 };

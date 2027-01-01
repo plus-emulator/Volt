@@ -1,6 +1,6 @@
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export interface StaffWindowProps {
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onEnterRoom: (roomId: number) => void;
 }

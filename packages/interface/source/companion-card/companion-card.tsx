@@ -3,7 +3,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { BotFacts } from './bot-facts.tsx';
 import { CompanionButtons } from './companion-buttons.tsx';
@@ -15,7 +15,7 @@ import { PetFacts } from './pet-facts.tsx';
 
 interface CompanionCardProps {
   readonly target: Avatar;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const hasSamePermissions = (first: CompanionPermissions, second: CompanionPermissions): boolean =>

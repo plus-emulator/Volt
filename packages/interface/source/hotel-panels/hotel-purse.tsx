@@ -1,8 +1,4 @@
-import type { Room } from '@volt/world';
-import type { CatalogueControls } from '../catalogue-controls.ts';
-import type { Contributions } from '../contributions.ts';
-import type { GroupControls } from '../group-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { OpenPanels } from './create-open-panels.ts';
 import { OpenEvent } from './open-event.tsx';
@@ -12,32 +8,27 @@ import { OpenReachedLevel } from './open-reached-level.tsx';
 import { OpenRoomGroup } from './open-room-group.tsx';
 
 interface HotelPurseProps {
-  readonly contributions: Contributions;
-  readonly groups: GroupControls;
+  readonly controls: HotelControls;
   readonly panels: OpenPanels;
-  readonly progress: ProgressControls;
-  readonly room: Room;
-  readonly shop: CatalogueControls;
-  readonly logOut: () => void;
 }
 
 export const HotelPurse = (props: HotelPurseProps) => (
   <PurseCard
-    controls={props.shop}
-    parts={props.contributions.parts.purse}
-    progress={props.progress.progress}
-    onLogOut={props.logOut}
+    controls={props.controls.shop}
+    parts={props.controls.contributions.parts.purse}
+    progress={props.controls.progress.progress}
+    onLogOut={props.controls.logOut}
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >
     <OpenEvent
-      controls={props.shop.events}
-      locateImage={props.shop.locateImage}
-      onPromote={() => props.shop.links.follow('catalog/open/room_ad')}
+      controls={props.controls.shop.events}
+      locateImage={props.controls.shop.locateImage}
+      onPromote={() => props.controls.shop.links.follow('catalog/open/room_ad')}
     />
-    <OpenQuest controls={props.progress} links={props.shop.links} />
-    <OpenReachedLevel controls={props.progress} links={props.shop.links} />
-    <OpenRoomGroup groups={props.groups} room={props.room} />
-    <OpenOfferBar controls={props.shop} />
+    <OpenQuest controls={props.controls.progress} links={props.controls.shop.links} />
+    <OpenReachedLevel controls={props.controls.progress} links={props.controls.shop.links} />
+    <OpenRoomGroup controls={props.controls} />
+    <OpenOfferBar controls={props.controls.shop} />
   </PurseCard>
 );

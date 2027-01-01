@@ -2,7 +2,7 @@ import type { ReportSubject } from '@volt/world';
 import { Show, untrack } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createDraftReport } from './create-draft-report.ts';
@@ -13,7 +13,7 @@ import { SubjectBand } from './subject-band.tsx';
 
 interface ReportPanelProps {
   readonly subject: ReportSubject;
-  readonly people: Pick<PeopleControls, 'friends' | 'player' | 'room' | 'safety'>;
+  readonly people: Pick<HotelControls, 'friends' | 'player' | 'room' | 'safety'>;
 }
 
 const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [33, 1, 3], dragArea: 'none' };

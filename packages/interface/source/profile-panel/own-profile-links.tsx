@@ -2,12 +2,12 @@ import { Show } from 'solid-js';
 import { CHANGE_NAME_LINK } from '../change-name-link.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-identity.module.css';
 
 interface OwnProfileLinksProps {
-  readonly people: Pick<PeopleControls, 'announcements' | 'player' | 'profile'>;
+  readonly people: Pick<HotelControls, 'announcements' | 'player' | 'profile'>;
 }
 
 export const OwnProfileLinks = (props: OwnProfileLinksProps) => {

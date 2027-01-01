@@ -3,7 +3,7 @@ import { createMemo, Loading, Show } from 'solid-js';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './recycler-card.module.css';
 
@@ -11,7 +11,7 @@ interface RecyclerCardProps {
   readonly boxTypeId: FurnitureReference['id'];
   readonly date?: string;
   readonly prize?: OpenedGiftContent['product'];
-  readonly controls: Pick<RoomControls, 'building' | 'contents'>;
+  readonly controls: Pick<HotelControls, 'building' | 'contents'>;
   readonly onOpen?: (() => void) | undefined;
   readonly onClose: () => void;
 }

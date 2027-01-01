@@ -1,20 +1,13 @@
-import type { Room, TradeSide, WiredTrade } from '@volt/world';
+import type { TradeSide, WiredTrade } from '@volt/world';
 import { lazy, Show } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { ProductPreviewOpener } from '../product-preview.ts';
-import type { TradeControls } from '../trade-controls.ts';
-import type { WiredChestControls } from '../wired-chest-controls.ts';
 
 const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { export: 'TradeSection' });
 const WiredTradeSection = lazy(() => import('../wired-trade/wired-trade-section.tsx'), { export: 'WiredTradeSection' });
 
 interface OpenTradeProps {
-  readonly room: Room;
-  readonly building: BuildingControls;
-  readonly openPreview: ProductPreviewOpener;
-  readonly trade: TradeControls;
-  readonly wiredChests: WiredChestControls;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'shop' | 'trade' | 'wiredChests'>;
   readonly ownSide: TradeSide | undefined;
   readonly partnerSide: TradeSide | undefined;
   readonly wiredTrade: WiredTrade | undefined;
@@ -31,10 +24,10 @@ export const OpenTrade = (props: OpenTradeProps) => (
           <LoadedPanel when={props.partnerSide}>
             {(partnerSide) => (
               <TradeSection
-                room={props.room}
-                building={props.building}
-                controls={props.trade}
-                openPreview={props.openPreview}
+                room={props.controls.room}
+                building={props.controls.building}
+                controls={props.controls.trade}
+                openPreview={props.controls.shop.openPreview}
                 ownSide={ownSide()}
                 partnerSide={partnerSide()}
                 onCancel={props.onCancelTrade}
@@ -48,9 +41,9 @@ export const OpenTrade = (props: OpenTradeProps) => (
     {(running) => (
       <LoadedPanel when={running().terms} isKeyed>
         <WiredTradeSection
-          controls={props.wiredChests}
+          controls={props.controls.wiredChests}
           trade={running()}
-          openPreview={props.openPreview}
+          openPreview={props.controls.shop.openPreview}
           onCancel={props.onCancelWiredTrade}
         />
       </LoadedPanel>

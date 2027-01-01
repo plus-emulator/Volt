@@ -1,18 +1,9 @@
-import { chooseVisitedRoom, type Player, type RoomVisit } from '@volt/world';
+import { chooseVisitedRoom, type RoomVisit } from '@volt/world';
 import { lazy, Show } from 'solid-js';
-import type { CameraControls } from '../camera-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
-import type { ContentsControls } from '../contents-controls.ts';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { GroupControls } from '../group-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { OwnershipControls } from '../ownership-controls.ts';
-import type { RoomReputationControls } from '../room-reputation-controls.ts';
-import type { SafetyControls } from '../safety-controls.ts';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import type { ChooserSources } from './open-choosers.tsx';
 import { OpenPanel } from './open-panel.tsx';
+import type { PanelToggles } from './panel-names.ts';
 
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
 const ShareRoomPanel = lazy(() => import('../share-room-panel/share-room-panel.tsx'), { export: 'ShareRoomPanel' });
@@ -25,18 +16,8 @@ const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: '
 const VideoPanel = lazy(() => import('../video-panel/video-panel.tsx'), { export: 'VideoPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
 
-export interface RoomPanelsProps extends ChooserSources {
-  readonly camera: CameraControls;
-  readonly contents: ContentsControls;
-  readonly friends: FriendsControls;
-  readonly groups: GroupControls;
-  readonly navigation: NavigatorControls;
-  readonly ownership: OwnershipControls;
-  readonly player: Player;
-  readonly reputation: RoomReputationControls;
-  readonly safety: SafetyControls;
-  readonly shop: CatalogueControls;
-  readonly wiredMenu: WiredMenuControls;
+export interface RoomPanelsProps extends PanelToggles {
+  readonly controls: HotelControls;
   readonly visit: RoomVisit;
 }
 
@@ -49,12 +30,12 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
   return (
     <OpenPanel opening={props.openPanels.get('room')}>
       <RoomPanel
-        {...props}
+        controls={props.controls}
         wantedPage={props.openPanels.get('room')?.section}
         onOpenCamera={closeAfter(() => {
           if (!props.openPanels.has('room-picture')) props.onToggle('room-picture');
         })}
-        onReport={closeAfter(() => props.safety.reportWindow.open(chooseVisitedRoom(props.visit)))}
+        onReport={closeAfter(() => props.controls.safety.reportWindow.open(chooseVisitedRoom(props.visit)))}
         onEditFloor={closeAfter(() => {
           if (!props.openPanels.has('floor')) props.onToggle('floor');
         })}
@@ -67,20 +48,20 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
     <OpenPanel opening={props.openPanels.get('camera')}>
-      <CameraPanel controls={props.camera} onClose={() => props.onToggle('camera')} />
+      <CameraPanel controls={props.controls.camera} onClose={() => props.onToggle('camera')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('share-room')}>
       <ShareRoomPanel roomId={props.visit.roomId} onClose={() => props.onToggle('share-room')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('room-picture')}>
-      <RoomPictureCamera controls={props.camera} onClose={() => props.onToggle('room-picture')} />
+      <RoomPictureCamera controls={props.controls.camera} onClose={() => props.onToggle('room-picture')} />
     </OpenPanel>
     <OpenRoomPanel {...props} />
     <OpenPanel opening={props.openPanels.get('floor')}>
       <FloorEditor
-        controls={props.ownership}
-        player={props.player}
-        room={props.room}
+        controls={props.controls.ownership}
+        player={props.controls.player}
+        room={props.controls.room}
         onClose={() => props.onToggle('floor')}
       />
     </OpenPanel>
@@ -88,9 +69,9 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       {(furnitureId) => (
         <VideoPanel
           furnitureId={Number(furnitureId())}
-          controls={props.contents}
-          player={props.player}
-          room={props.room}
+          controls={props.controls.contents}
+          player={props.controls.player}
+          room={props.controls.room}
           onClose={() => {
             if (props.openPanels.has('video-screen')) props.onToggle('video-screen');
           }}
@@ -99,13 +80,13 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     </LoadedPanel>
     <OpenPanel opening={props.openPanels.get('wired')}>
       <WiredMenuPanel
-        controls={props.wiredMenu}
+        controls={props.controls.wiredMenu}
         opening={props.openPanels.get('wired')}
         onClose={() => props.onToggle('wired')}
       />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('donation')}>
-      <DonationWindow controls={props.wiredMenu.chests} onClose={() => props.onToggle('donation')} />
+      <DonationWindow controls={props.controls.wiredChests} onClose={() => props.onToggle('donation')} />
     </OpenPanel>
   </Show>
 );

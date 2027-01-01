@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LabelStyleButton } from './label-style-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -11,7 +11,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 interface FurnitureCommandsProps {
   readonly furniture: SelectedFurniture;
   readonly permissions: FurniturePermissions;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onSaveBillboard: (() => void) | undefined;
 }
 

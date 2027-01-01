@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, For } from 'solid-js';
 import { followMedia } from '../follow-media.ts';
 import { followSource } from '../follow-source.ts';
 import type { RankingDraft } from '../ranking-draft.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { WiredTextProvider } from '../wired-texts.tsx';
 import { applyRankingDraft, NEW_RANKING } from './apply-ranking-draft.ts';
 import { pinRanking } from './place-ranking.ts';
@@ -15,7 +15,7 @@ import '../window-foundation.css';
 
 interface PlacedRankingProps {
   readonly ranking: ShownRanking;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const isSmallScreen = followMedia('(width < 60rem) or (height < 30rem)');
@@ -82,14 +82,14 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   );
 };
 
-export const RankingBoards = (props: RoomControls) => {
-  const shown = followSource(props.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
-  const rankings = createMemo(() => applyRankingDraft(shown(), props.wiredRoom.rankings.draft()));
+export const RankingBoards = (props: { readonly controls: HotelControls }) => {
+  const shown = followSource(props.controls.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
+  const rankings = createMemo(() => applyRankingDraft(shown(), props.controls.wiredRoom.rankings.draft()));
   return (
-    <WiredTextProvider load={props.wiredRoom.loadTexts}>
+    <WiredTextProvider load={props.controls.wiredRoom.loadTexts}>
       <div class={styles['boards']}>
         <For each={rankings()} keyed={({ id }) => id}>
-          {(ranking) => <PlacedRanking ranking={ranking()} controls={props} />}
+          {(ranking) => <PlacedRanking ranking={ranking()} controls={props.controls} />}
         </For>
       </div>
     </WiredTextProvider>

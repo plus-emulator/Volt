@@ -1,24 +1,24 @@
 import { createEffect } from 'solid-js';
 import { describeChatDisplay } from '../chat-log/describe-chat-display.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import type { PreferenceControls } from '../preference-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { dragToScroll } from './drag-to-scroll.ts';
-import { PastChatLines, type PastChatLinesProps } from './past-chat-lines.tsx';
+import { PastChatLines } from './past-chat-lines.tsx';
 import styles from './past-chat-tray.module.css';
 
-export interface PastChatTrayProps extends PanelToggles, PastChatLinesProps {
-  readonly preferences: PreferenceControls;
+export interface PastChatTrayProps extends PanelToggles {
+  readonly controls: Pick<HotelControls, 'clickAvatar' | 'moderation' | 'player' | 'preferences' | 'room' | 'safety'>;
 }
 
 export const PastChatTray = (props: PastChatTrayProps) => {
   loadPanelArt('past-chat');
   const readText = useFirstRoomTexts();
   const isOpen = (): boolean => props.openPanels.has('past-chat');
-  const display = followSource(props.preferences.preferences, ({ chatDisplay }) => chatDisplay);
+  const display = followSource(props.controls.preferences.preferences, ({ chatDisplay }) => chatDisplay);
   let list: HTMLDivElement | undefined;
   createEffect(isOpen, (hasOpened) => {
     const viewport = list?.firstElementChild;
@@ -39,7 +39,7 @@ export const PastChatTray = (props: PastChatTrayProps) => {
         }}
         class={[styles['lines'], scrollStyles['thin']]}
       >
-        <PastChatLines {...props} isOpen={isOpen()} />
+        <PastChatLines controls={props.controls} isOpen={isOpen()} />
       </div>
       <div class={styles['bar']}>
         <button

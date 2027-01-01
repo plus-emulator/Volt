@@ -1,6 +1,6 @@
 import { createMemo, onSettled } from 'solid-js';
 import { followOwnedFurniture } from '../follow-owned-furniture.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export interface Material {
   readonly className: string;
@@ -11,7 +11,7 @@ export interface Material {
 
 export type MaterialFinder = (className: string) => Material;
 
-export const followStock = ({ building, contents }: RoomControls): (() => MaterialFinder) => {
+export const followStock = ({ building, contents }: HotelControls): (() => MaterialFinder) => {
   const finder = createMemo(() => contents.loadFurnitureFinder());
   const describer = createMemo(() => building.loadDescriber());
   const inventory = followOwnedFurniture(building.inventory);

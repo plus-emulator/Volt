@@ -4,11 +4,11 @@ import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { MenuCells } from '../avatar-menu/menu-group.tsx';
 import { SIGNS } from '../avatar-moves.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const SIGN_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13, 15, 14, 17, 16];
 
-export const SignButtons = (props: { readonly people: Pick<PeopleControls, 'avatar'> }) => {
+export const SignButtons = (props: { readonly people: Pick<HotelControls, 'avatar'> }) => {
   loadPanelArt('signs');
   return (
     <MenuCells>

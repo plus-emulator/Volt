@@ -1,23 +1,20 @@
-import type { Player, Room } from '@volt/world';
 import { lazy } from 'solid-js';
-import type { EffectControls } from '../effect-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const EffectChooser = lazy(() => import('../effect-chooser/effect-chooser.tsx'), { export: 'EffectChooser' });
 
-export interface OpenEffectsProps extends PanelToggles {
-  readonly effects: EffectControls;
-  readonly player: Player;
-  readonly room: Room;
+interface OpenEffectsProps extends PanelToggles {
+  readonly controls: HotelControls;
 }
 
 export const OpenEffects = (props: OpenEffectsProps) => (
   <OpenPanel opening={props.openPanels.get('effects')}>
     <EffectChooser
-      controls={props.effects}
-      player={props.player}
-      room={props.room}
+      controls={props.controls.effects}
+      player={props.controls.player}
+      room={props.controls.room}
       onClose={() => props.onToggle('effects')}
     />
   </OpenPanel>

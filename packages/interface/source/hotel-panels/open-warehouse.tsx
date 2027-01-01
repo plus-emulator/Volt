@@ -1,6 +1,5 @@
 import { lazy } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
-import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
 import { SetAside } from '../set-aside/set-aside.tsx';
@@ -9,22 +8,22 @@ import type { PanelToggles } from './panel-names.ts';
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 
 interface OpenWarehouseProps extends PanelToggles {
-  readonly building: BuildingControls;
-  readonly warehouse: WarehouseCatalogueControls;
+  readonly controls: HotelControls;
 }
 
-interface WarehouseWindowProps extends Pick<OpenWarehouseProps, 'building' | 'warehouse'> {
+interface WarehouseWindowProps {
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
 const WarehouseWindow = (props: WarehouseWindowProps) => (
-  <SetAside isAside={props.building.isCarrying()}>
-    <CataloguePanel controls={props.warehouse} onClose={props.onClose} />
+  <SetAside isAside={props.controls.building.isCarrying()}>
+    <CataloguePanel controls={props.controls.warehouse} onClose={props.onClose} />
   </SetAside>
 );
 
 export const OpenWarehouse = (props: OpenWarehouseProps) => {
-  const { isChoosing, stopChoosing } = props.warehouse.warehouse;
+  const { isChoosing, stopChoosing } = props.controls.warehouse.warehouse;
   const close = (): void => {
     if (isChoosing()) stopChoosing();
     else props.onToggle('warehouse');
@@ -32,7 +31,7 @@ export const OpenWarehouse = (props: OpenWarehouseProps) => {
   return (
     <PanelCall value={() => props.openPanels.get('warehouse')}>
       <LoadedPanel when={isChoosing() || props.openPanels.has('warehouse')}>
-        <WarehouseWindow building={props.building} warehouse={props.warehouse} onClose={close} />
+        <WarehouseWindow controls={props.controls} onClose={close} />
       </LoadedPanel>
     </PanelCall>
   );

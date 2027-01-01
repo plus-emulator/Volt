@@ -1,7 +1,7 @@
 import type { Avatar, FurnitureReference } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { OpenBreeding } from './open-breeding.tsx';
 
 const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
@@ -20,27 +20,27 @@ const findPlayer = (avatar: Avatar | undefined): Avatar | undefined => (avatar?.
 const findCompanion = (avatar: Avatar | undefined): Avatar | undefined =>
   avatar?.kind === 'player' ? undefined : avatar;
 
-export const SelectionCards = (props: RoomControls) => (
+export const SelectionCards = (props: { readonly controls: HotelControls }) => (
   <>
-    <Show when={!props.building.isCarrying() && identifyFurniture(props.selection.furniture())} keyed>
-      <LoadedPanel when={props.selection.furniture()}>
-        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
+    <Show when={!props.controls.building.isCarrying() && identifyFurniture(props.controls.selection.furniture())} keyed>
+      <LoadedPanel when={props.controls.selection.furniture()}>
+        {(furniture) => <FurnitureCard furniture={furniture()} controls={props.controls} />}
       </LoadedPanel>
     </Show>
-    <Show when={!props.building.isCarrying() && identify(props.selection.avatar())} keyed>
-      <LoadedPanel when={findPlayer(props.selection.avatar())}>
-        {(target) => <SelectedPlayer target={target()} controls={props} />}
+    <Show when={!props.controls.building.isCarrying() && identify(props.controls.selection.avatar())} keyed>
+      <LoadedPanel when={findPlayer(props.controls.selection.avatar())}>
+        {(target) => <SelectedPlayer target={target()} controls={props.controls} />}
       </LoadedPanel>
-      <LoadedPanel when={findCompanion(props.selection.avatar())}>
-        {(target) => <CompanionCard target={target()} controls={props} />}
+      <LoadedPanel when={findCompanion(props.controls.selection.avatar())}>
+        {(target) => <CompanionCard target={target()} controls={props.controls} />}
       </LoadedPanel>
     </Show>
-    <LoadedPanel when={props.building.carrying()}>
-      {(carrying) => <CarryingCard carrying={carrying()} building={props.building} />}
+    <LoadedPanel when={props.controls.building.carrying()}>
+      {(carrying) => <CarryingCard carrying={carrying()} building={props.controls.building} />}
     </LoadedPanel>
-    <LoadedPanel when={props.building.isRearranging() && !props.selection.avatar()}>
-      <RearrangingMenu {...props} />
+    <LoadedPanel when={props.controls.building.isRearranging() && !props.controls.selection.avatar()}>
+      <RearrangingMenu controls={props.controls} />
     </LoadedPanel>
-    <OpenBreeding controls={props} />
+    <OpenBreeding controls={props.controls} />
   </>
 );

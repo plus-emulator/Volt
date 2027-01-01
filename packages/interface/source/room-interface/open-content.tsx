@@ -1,14 +1,14 @@
 import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { followPickedUp } from './follow-picked-up.ts';
 import { OpenFurnitureMenu } from './open-furniture-menu.tsx';
 
 const ContentPanel = lazy(() => import('../content-panel/content-panel.tsx'), { export: 'ContentPanel' });
 
 interface OpenContentProps {
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly canBuild: boolean;
   readonly onEnterRoom: (roomId: number) => void;
 }

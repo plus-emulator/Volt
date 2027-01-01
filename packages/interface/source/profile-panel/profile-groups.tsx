@@ -1,7 +1,7 @@
 import type { GroupDetails, PlayerProfile } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followGroupDetails } from '../follow-group-details.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { NoGroups } from './no-groups.tsx';
@@ -13,7 +13,7 @@ import styles from './profile-groups.module.css';
 interface ProfileGroupsProps {
   readonly groups: PlayerProfile['groups'];
   readonly isOwnProfile: boolean;
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly onEnterRoom: (roomId: number) => void;
   readonly onBrowseGroups: () => void;
 }

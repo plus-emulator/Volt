@@ -1,12 +1,12 @@
 import { Show, useContext } from 'solid-js';
 import { MenuClosing } from '../avatar-menu/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RespectButtonProps {
-  readonly people: Pick<PeopleControls, 'avatar' | 'player'>;
+  readonly people: Pick<HotelControls, 'avatar' | 'player'>;
   readonly accountId: number;
 }
 

@@ -3,12 +3,12 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlayerSheetButtonsProps {
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly target: Avatar;
   readonly onClose: () => void;
 }

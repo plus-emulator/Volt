@@ -1,8 +1,7 @@
-import type { CompanionReference, Room } from '@volt/world';
+import type { CompanionReference } from '@volt/world';
 import { Show } from 'solid-js';
-import type { CompanionControls } from '../companion-controls.ts';
 import { FigureGrid } from '../figure-grid/figure-grid.tsx';
-import type { NewThingsControls } from '../new-things-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { CompanionDetails } from './companion-details.tsx';
 import { CompanionSearch } from './companion-search.tsx';
 import { createCompanionChoice } from './create-companion-choice.ts';
@@ -11,17 +10,17 @@ import { OwnedGrid } from './owned-grid.tsx';
 
 interface CompanionBrowserProps {
   readonly kind: CompanionReference['kind'];
-  readonly companions: CompanionControls;
-  readonly newThings: NewThingsControls;
-  readonly room: Room;
+  readonly controls: Pick<HotelControls, 'companions' | 'newThings' | 'room'>;
   readonly onOpenShop: () => void;
 }
 
 const THINGS = { pet: 'pets', bot: 'bots' } as const;
 
 export const CompanionBrowser = (props: CompanionBrowserProps) => {
-  const { canPlace, newIds, owned, place, pull, query, select, selected, setQuery, shown } =
-    createCompanionChoice(props);
+  const { canPlace, newIds, owned, place, pull, query, select, selected, setQuery, shown } = createCompanionChoice(
+    props.controls,
+    props.kind,
+  );
 
   return (
     <OwnedBrowser
@@ -31,7 +30,7 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
           <CompanionSearch
             owned={owned() ?? []}
             query={query()}
-            loadPetNames={props.companions.loadPetNames}
+            loadPetNames={props.controls.companions.loadPetNames}
             onChange={setQuery}
           />
         </Show>
@@ -41,7 +40,7 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
           {(companion) => (
             <CompanionDetails
               companion={companion()}
-              loadPetNames={props.companions.loadPetNames}
+              loadPetNames={props.controls.companions.loadPetNames}
               canPlace={canPlace()}
               onPlace={() => place(companion())}
             />

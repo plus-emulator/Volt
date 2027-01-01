@@ -2,14 +2,14 @@ import type { PlantCondition } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { MenuChoice } from '../avatar-menu/menu-choice.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ShopCommand } from './shop-command.tsx';
 
 interface PlantCommandsProps {
   readonly petId: number;
   readonly plant: PlantCondition;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onBreed: () => void;
 }
 

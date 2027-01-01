@@ -6,14 +6,14 @@ import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { BredSeedCard } from './bred-seed-card.tsx';
 import styles from './breeding-result.module.css';
 
 interface BreedingResultProps {
   readonly seeds: readonly BredSeed[];
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const RESULT_RULES: WindowRules = { size: [275, 'auto'], place: 'center', margins: [36, 3, 0] };

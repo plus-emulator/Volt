@@ -1,12 +1,9 @@
-import { isRoomOwner, type Player, type Room } from '@volt/world';
+import { isRoomOwner } from '@volt/world';
 import { createSignal, Match, onSettled, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { OwnershipControls } from '../ownership-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
 import { RoomSettingsWindow } from './room-settings-window.tsx';
 import { RoomSummary } from './room-summary.tsx';
@@ -16,12 +13,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
-  readonly friends: FriendsControls;
-  readonly navigation: NavigatorControls;
-  readonly ownership: OwnershipControls;
-  readonly player: Player;
-  readonly reputation: RoomReputationControls;
-  readonly room: Room;
+  readonly controls: Pick<HotelControls, 'friends' | 'navigation' | 'ownership' | 'player' | 'reputation' | 'room'>;
   readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
@@ -44,8 +36,8 @@ const PAGE_RULES: Readonly<Record<FramedPage, WindowRules>> = {
 
 export const RoomPanel = (props: RoomPanelProps) => {
   const text = useWindowTexts();
-  const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
-  const hasGroup = followSource(props.room, ({ policies }) => policies.group !== undefined);
+  const rightsLevel = followSource(props.controls.room, (room) => room.rightsLevel);
+  const hasGroup = followSource(props.controls.room, ({ policies }) => policies.group !== undefined);
   const [wantedPage, setWantedPage] = createSignal<RoomPage>(() =>
     props.wantedPage === 'settings' ? 'settings' : 'summary',
   );
@@ -53,7 +45,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
     const room = { rightsLevel: rightsLevel() };
     return isRoomOwner(room) ? wantedPage() : 'summary';
   };
-  onSettled(() => props.navigation.commands.describeRoom(props.room.visit.roomId));
+  onSettled(() => props.controls.navigation.commands.describeRoom(props.controls.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
       <Switch
@@ -65,17 +57,17 @@ export const RoomPanel = (props: RoomPanelProps) => {
       >
         <Match when={page() === 'settings'}>
           <RoomSettingsWindow
-            navigation={props.navigation}
-            controls={props.ownership}
-            friendsInside={props.friends.friends}
+            navigation={props.controls.navigation}
+            controls={props.controls.ownership}
+            friendsInside={props.controls.friends.friends}
             hasGroup={hasGroup()}
-            roomId={props.room.visit.roomId}
+            roomId={props.controls.room.visit.roomId}
             onClose={props.onClose}
           />
         </Match>
         <Match when={page() === 'words'}>
           <Panel title={text(TITLES.words)} rules={PAGE_RULES.words} onClose={props.onClose}>
-            <FilteredWords controls={props.ownership} />
+            <FilteredWords controls={props.controls.ownership} />
           </Panel>
         </Match>
       </Switch>

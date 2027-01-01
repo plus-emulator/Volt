@@ -2,11 +2,11 @@ import { Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { PLAIN_DANCE_NUMBER } from '../avatar-moves.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface DanceCommandProps {
-  readonly avatar: PeopleControls['avatar'];
+  readonly avatar: HotelControls['avatar'];
   readonly danceNumber: number;
   readonly hasEffect: boolean;
   readonly isClubMember: boolean;

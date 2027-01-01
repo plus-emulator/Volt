@@ -1,9 +1,7 @@
 import { createMemo, lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { RoomControls } from '../room-controls.ts';
-import type { OpenScreensProps } from './open-screens.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const CinematicStage = lazy(() => import('../cinematic-stage/cinematic-stage.tsx'), { export: 'CinematicStage' });
 const FurnitureLabels = lazy(() => import('../furniture-labels/furniture-labels.tsx'), { export: 'FurnitureLabels' });
@@ -15,50 +13,53 @@ const VariablePictures = lazy(() => import('../variable-pictures/variable-pictur
   export: 'VariablePictures',
 });
 
-interface OpenWiredRoomProps extends RoomControls, OpenScreensProps {
-  readonly navigation: NavigatorControls;
+interface OpenWiredRoomProps {
+  readonly controls: HotelControls;
 }
 
 export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
-  const hasCinematic = followSource(props.wiredRoom.snapshot.cinematic, ({ hasStarted }) => hasStarted);
-  const hasLabels = followSource(props.wiredRoom.snapshot.labels, ({ byFurnitureId }) => byFurnitureId.size > 0);
-  const hasPictures = followSource(props.wiredRoom.snapshot.pictures, ({ piles }) => piles.length > 0);
+  const hasCinematic = followSource(props.controls.wiredRoom.snapshot.cinematic, ({ hasStarted }) => hasStarted);
+  const hasLabels = followSource(
+    props.controls.wiredRoom.snapshot.labels,
+    ({ byFurnitureId }) => byFurnitureId.size > 0,
+  );
+  const hasPictures = followSource(props.controls.wiredRoom.snapshot.pictures, ({ piles }) => piles.length > 0);
   const hasShownPictures = createMemo((hasShown = false) => hasShown || hasPictures());
-  const hasRankings = followSource(props.wiredRoom.snapshot.rankings, ({ shown }) => shown.length > 0);
+  const hasRankings = followSource(props.controls.wiredRoom.snapshot.rankings, ({ shown }) => shown.length > 0);
   const hasScreenWindow = followSource(
-    props.wiredRoom.snapshot.screens,
+    props.controls.wiredRoom.snapshot.screens,
     ({ hasPlayerMadeScreens, setup, shown }) => hasPlayerMadeScreens || setup !== undefined || shown.length > 0,
   );
-  const link = followSource(props.wiredRoom.snapshot.links, ({ open }) => open);
-  const menu = followSource(props.wiredRoom.snapshot.clicks, (clicks) => clicks.menu);
+  const link = followSource(props.controls.wiredRoom.snapshot.links, ({ open }) => open);
+  const menu = followSource(props.controls.wiredRoom.snapshot.clicks, (clicks) => clicks.menu);
   return (
     <>
       <LoadedPanel when={hasCinematic()}>
-        <CinematicStage {...props} />
+        <CinematicStage controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={hasShownPictures()}>
-        <VariablePictures {...props} />
+        <VariablePictures controls={props.controls} />
       </LoadedPanel>
-      <LoadedPanel when={hasRankings() || props.wiredRoom.rankings.draft() !== undefined}>
-        <RankingBoards {...props} />
+      <LoadedPanel when={hasRankings() || props.controls.wiredRoom.rankings.draft() !== undefined}>
+        <RankingBoards controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={hasLabels()}>
-        <FurnitureLabels {...props} />
+        <FurnitureLabels controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={menu()} isKeyed>
-        {(shown) => <HolderMenu menu={shown()} controls={props} />}
+        {(shown) => <HolderMenu menu={shown()} controls={props.controls} />}
       </LoadedPanel>
       <LoadedPanel when={hasScreenWindow()}>
-        <OpenScreens {...props} />
+        <OpenScreens controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={link()}>
         {(open) => (
           <LinkPanel
             link={open()}
-            links={props.wiredRoom.snapshot.links}
-            controls={props.wiredRoom.links}
-            loadTexts={props.wiredRoom.loadTexts}
-            onVisit={props.navigation.enterRoom}
+            links={props.controls.wiredRoom.snapshot.links}
+            controls={props.controls.wiredRoom.links}
+            loadTexts={props.controls.wiredRoom.loadTexts}
+            onVisit={props.controls.navigation.enterRoom}
           />
         )}
       </LoadedPanel>

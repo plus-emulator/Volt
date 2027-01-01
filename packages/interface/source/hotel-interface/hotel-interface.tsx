@@ -1,29 +1,14 @@
 import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
-import { type Accessor, Errored, lazy, Show } from 'solid-js';
+import { Errored, lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { AnnouncementControls } from '../announcement-controls.ts';
-import type { CameraControls } from '../camera-controls.ts';
-import type { HabboPageControls } from '../habbo-page-controls.ts';
-import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
-import { ConnectionScreen, type ConnectionStatus } from '../connection-screen/connection-screen.tsx';
+import { ConnectionScreen } from '../connection-screen/connection-screen.tsx';
 import { FirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
-import type { FigureControls } from '../figure-controls.ts';
-import type { FriendsControls } from '../friends-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
-import type { PanelRequest } from '../hotel-panels/panel-names.ts';
-import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
-import type { NavigatorControls } from '../navigator-controls.ts';
-import type { OwnershipControls } from '../ownership-controls.ts';
-import type { PreferenceControls } from '../preference-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
-import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
-import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
@@ -33,85 +18,73 @@ import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
 import { PanelArtLoader } from '../panel-art.ts';
-import { type Painters, PainterProvider } from '../painters.ts';
-import { type WindowTexts, WindowTextProvider } from '../window-text-provider.tsx';
+import { PainterProvider } from '../painters.ts';
+import { WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
-export interface HotelControls extends RoomControls {
-  readonly announcements: AnnouncementControls;
-  readonly camera: CameraControls;
-  readonly clickAvatar: (roomIndex: number) => void;
-  readonly connection: Accessor<ConnectionStatus>;
-  readonly waitingLines: Accessor<readonly string[]>;
-  readonly habboPages: HabboPageControls;
-  readonly loadPanelArt: (name: string) => void;
-  readonly loadPanelCommands: () => void;
-  readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
-  readonly loadWindowTexts: () => Promise<WindowTexts>;
-  readonly logOut: () => void;
-  readonly logoutUrl: string | undefined;
-  readonly market: MarketplaceControls;
-  readonly navigation: NavigatorControls;
-  readonly news: HotelNewsControls;
-  readonly ownership: OwnershipControls;
-  readonly painters: Painters;
-  readonly panelRequest: Accessor<PanelRequest | undefined>;
-  readonly preferences: PreferenceControls;
-  readonly progress: ProgressControls;
-  readonly shop: CatalogueControls;
-  readonly snowstorm: SnowstormControls;
-  readonly figure: FigureControls;
-  readonly friends: FriendsControls;
-  readonly warehouse: WarehouseCatalogueControls;
-  readonly wiredMenu: WiredMenuControls;
+interface HotelInterfaceProps {
+  readonly controls: HotelControls;
 }
 
-const SignedInInterface = (props: HotelControls) => {
-  const canBuild = followSource(props.room, (room) => room.canBuild);
-  const visit = followSource(props.room, (room): RoomVisit => room.visit);
-  const isPlaying = followSource(props.snowstorm.snowstorm, (snowstorm) => snowstorm.isPlaying);
+interface HotelStageProps extends HotelInterfaceProps {
+  readonly canBuild: boolean;
+  readonly visit: RoomVisit;
+}
+
+const HotelStage = (props: HotelStageProps) => (
+  <>
+    <Show when={props.visit.phase === 'inside'}>
+      <RoomInterface controls={props.controls} canBuild={props.canBuild} />
+    </Show>
+    <HotelPanels controls={props.controls} canBuild={props.canBuild} visit={props.visit} />
+    <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
+      <HotelView
+        news={props.controls.news}
+        player={props.controls.player}
+        parts={props.controls.contributions.parts.hotelView}
+      />
+    </LoadedPanel>
+  </>
+);
+
+const SignedInInterface = (props: HotelInterfaceProps) => {
+  const { contributions, room, snowstorm } = props.controls;
+  const canBuild = followSource(room, (source) => source.canBuild);
+  const visit = followSource(room, (source): RoomVisit => source.visit);
+  const isPlaying = followSource(snowstorm.snowstorm, (source) => source.isPlaying);
   return (
     <>
       <Show when={!isPlaying()}>
-        <Show when={visit().phase === 'inside'}>
-          <RoomInterface {...props} canBuild={canBuild()} />
-        </Show>
-        <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
-        <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
-          <HotelView news={props.news} player={props.player} parts={props.contributions.parts.hotelView} />
-        </LoadedPanel>
-        <OpenEntryPanel navigation={props.navigation} visit={visit()} />
-        <OpenProfile {...props} />
-        <OpenContributions contributions={props.contributions} />
-        <OpenGroups {...props} />
-        <OpenForums {...props} />
-        <OpenReport {...props} />
-        <OpenStaffDesk {...props} />
+        <HotelStage controls={props.controls} canBuild={canBuild()} visit={visit()} />
+        <OpenEntryPanel navigation={props.controls.navigation} visit={visit()} />
+        <OpenProfile controls={props.controls} />
+        <OpenContributions contributions={contributions} />
+        <OpenGroups controls={props.controls} />
+        <OpenForums controls={props.controls} />
+        <OpenReport controls={props.controls} />
+        <OpenStaffDesk controls={props.controls} />
       </Show>
       <LoadedPanel when={isPlaying()}>
-        <ArenaScreen controls={props.snowstorm} />
+        <ArenaScreen controls={snowstorm} />
       </LoadedPanel>
-      <OpenAnnouncements
-        announcements={props.announcements}
-        badges={props.badges}
-        cinematic={props.wiredRoom.snapshot.cinematic}
-      />
+      <OpenAnnouncements controls={props.controls} />
     </>
   );
 };
 
-const HotelInterface = (props: HotelControls) => (
-  <Show
-    when={props.connection() === 'signedIn'}
-    fallback={
-      <ConnectionScreen status={props.connection()} waitingLines={props.waitingLines()} logoutUrl={props.logoutUrl} />
-    }
-  >
-    <SignedInInterface {...props} />
-  </Show>
-);
+const HotelInterface = (props: HotelInterfaceProps) => {
+  const { connection, logoutUrl, waitingLines } = props.controls;
+  return (
+    <Show
+      when={connection() === 'signedIn'}
+      fallback={<ConnectionScreen status={connection()} waitingLines={waitingLines()} logoutUrl={logoutUrl} />}
+    >
+      <SignedInInterface controls={props.controls} />
+    </Show>
+  );
+};
 
 export const showHotelInterface = (container: Element, controls: HotelControls): void => {
   render(
@@ -132,7 +105,7 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
           <PainterProvider value={controls.painters}>
             <WindowTextProvider load={controls.loadWindowTexts}>
               <FirstRoomTexts value={controls.firstRoomTexts}>
-                <HotelInterface {...controls} />
+                <HotelInterface controls={controls} />
               </FirstRoomTexts>
             </WindowTextProvider>
           </PainterProvider>

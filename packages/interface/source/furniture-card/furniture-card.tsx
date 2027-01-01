@@ -3,7 +3,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { ChestContents } from './chest-facts.tsx';
 import { BillboardForm } from './billboard-form.tsx';
@@ -21,7 +21,7 @@ import { PlayingSong } from './playing-song.tsx';
 
 interface FurnitureCardProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const followPermissions = (props: FurnitureCardProps) => {

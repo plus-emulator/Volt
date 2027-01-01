@@ -2,11 +2,11 @@ import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal } from 'solid-js';
 import type { FriendsSection } from '../friends-panel/friends-section.ts';
 import { isInNamedPanels } from './is-in-named-panels.ts';
-import type { OpenPanelMap, PanelName, PanelRequest } from './panel-names.ts';
+import type { OpenPanelMap, PanelName } from './panel-names.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface PanelSources {
-  readonly loadPanelCommands: () => void;
-  readonly panelRequest: Accessor<PanelRequest | undefined>;
+  readonly controls: HotelControls;
   readonly visit: RoomVisit;
 }
 
@@ -54,11 +54,11 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const open = (name: PanelName, section?: string): void => {
     setOpenPanels((panels) => new Map(panels).set(name, { section }));
   };
-  createEffect(props.panelRequest, (request) => {
+  createEffect(props.controls.panelRequest, (request) => {
     if (request) open(request.name, request.section);
   });
   const approach = (name: PanelName): void => {
-    if (!PANELS_WITHOUT_COMMANDS.has(name)) props.loadPanelCommands();
+    if (!PANELS_WITHOUT_COMMANDS.has(name)) props.controls.loadPanelCommands();
     if (isInNamedPanels(name)) import('./named-panels.tsx').catch(() => undefined);
   };
   createEffect(openPanels, (panels) => {

@@ -1,6 +1,6 @@
 import type { WorkbenchContent } from '@volt/world';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { followStock, type Material, type MaterialFinder } from './follow-stock.ts';
 
 export interface ShownMaterial extends Material {
@@ -61,7 +61,7 @@ const createRecipeChoice = (workbench: Accessor<WorkbenchContent>, findMaterial:
 };
 
 export const createWorkshop = (
-  controls: RoomControls,
+  controls: HotelControls,
   workbench: Accessor<WorkbenchContent>,
   canChange: Accessor<boolean>,
 ): Workshop => {

@@ -2,12 +2,12 @@ import type { Avatar, HolderReference } from '@volt/world';
 import { createMemo, Loading, Show, useContext } from 'solid-js';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import styles from './speech-card.module.css';
 
 interface SpeakerSignProps {
   readonly speaker: HolderReference;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 const AvatarSign = (props: { readonly avatar: Avatar }) => {

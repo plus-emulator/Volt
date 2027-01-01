@@ -4,10 +4,10 @@ import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const BreedingRequests = (props: { readonly controls: RoomControls }) => {
+export const BreedingRequests = (props: { readonly controls: HotelControls }) => {
   const { companions, room } = props.controls;
   const { breeding, care } = companions;
   const readText = useWindowTexts();

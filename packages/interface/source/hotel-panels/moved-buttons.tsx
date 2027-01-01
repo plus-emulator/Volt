@@ -16,18 +16,18 @@ export const MovedButtons = (props: HotelToolbarProps) => {
       <HomeButton {...props} button={IconChoice} caption="label" />
       <Show when={isInRoom()}>
         <MenuEntry icon="progress" titleKey="toolbar.icon.label.progression" onPress={() => props.onToggle('progress')}>
-          <ProgressCount progress={props.progress.progress} />
+          <ProgressCount progress={props.controls.progress.progress} />
         </MenuEntry>
       </Show>
       <MenuEntry icon="snowstorm" titleKey="toolbar.icon.label.games" onPress={() => props.onToggle('snowstorm')} />
       <MenuEntry icon="warehouse" titleKey="toolbar.icon.label.builder" onPress={() => props.onToggle('warehouse')} />
       <WiredButton {...props} button={IconChoice} />
-      <AllowedCamera player={props.player} visit={props.visit}>
+      <AllowedCamera controls={props.controls} visit={props.visit}>
         <MenuEntry icon="camera" titleKey="camera.interface.title" onPress={() => props.onToggle('camera')} />
       </AllowedCamera>
       <MenuEntry icon="find-friends" titleKey="friend.bar.search.title" onPress={props.onFindFriends} />
-      <StaffButton player={props.player} staff={props.staff} button={IconChoice} />
-      <ContributedButtons button={IconChoice} buttons={props.contributions.toolbarButtons} />
+      <StaffButton controls={props.controls} button={IconChoice} />
+      <ContributedButtons button={IconChoice} buttons={props.controls.contributions.toolbarButtons} />
     </>
   );
 };

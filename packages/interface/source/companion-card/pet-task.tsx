@@ -2,7 +2,7 @@ import type { Avatar } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { CompanionTask } from './companion-task.ts';
 import { PetTraining } from './pet-training.tsx';
@@ -11,7 +11,7 @@ import { PlantBreeding } from './plant-breeding.tsx';
 interface PetTaskProps {
   readonly pet: Avatar;
   readonly task: CompanionTask | undefined;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 

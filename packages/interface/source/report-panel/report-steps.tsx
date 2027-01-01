@@ -1,6 +1,6 @@
 import type { ReportSubject } from '@volt/world';
 import { Loading, Match, Show, Switch } from 'solid-js';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ChatStep } from './chat-step.tsx';
 import type { DraftReport } from './create-draft-report.ts';
 import { followPresence } from './follow-presence.ts';
@@ -11,7 +11,7 @@ import { TopicChooser } from './topic-chooser.tsx';
 
 interface ReportStepsProps {
   readonly subject: ReportSubject;
-  readonly people: Pick<PeopleControls, 'friends' | 'room' | 'safety'>;
+  readonly people: Pick<HotelControls, 'friends' | 'room' | 'safety'>;
   readonly draft: DraftReport;
 }
 

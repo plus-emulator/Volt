@@ -2,7 +2,7 @@ import { Show } from 'solid-js';
 import { MenuClosing, MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
 import type { FurnitureMenuName, SelectedFurniture } from '../building-controls.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -14,7 +14,7 @@ interface MenuWords {
 
 interface FurnitureMenuProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: Pick<RoomControls, 'building' | 'player' | 'selection' | 'view'>;
+  readonly controls: Pick<HotelControls, 'building' | 'player' | 'selection' | 'view'>;
 }
 
 const WORDS: Readonly<Record<FurnitureMenuName, MenuWords>> = {

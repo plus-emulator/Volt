@@ -1,25 +1,25 @@
 import { lazy } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import { isUprightPhone } from '../is-phone.ts';
-import type { HotelControls } from './hotel-interface.tsx';
 
 const ProfilePanel = lazy(() => import('../profile-panel/profile-panel.tsx'), { export: 'ProfilePanel' });
 
-export const OpenProfile = (props: HotelControls) => {
+export const OpenProfile = (props: { readonly controls: HotelControls }) => {
   const browseRooms = (query: string): void => {
-    if (isUprightPhone()) props.profile.close();
-    props.navigation.browsing.browse(query);
+    if (isUprightPhone()) props.controls.profile.close();
+    props.controls.navigation.browsing.browse(query);
   };
-  const shown = followSource(props.profile.profile, (profile) => profile.shown);
+  const shown = followSource(props.controls.profile.profile, (profile) => profile.shown);
   return (
     <LoadedPanel when={shown()}>
       {(profile) => (
         <ProfilePanel
           shown={profile()}
-          people={props}
+          people={props.controls}
           onBrowseRooms={browseRooms}
-          onEnterRoom={props.navigation.enterRoom}
+          onEnterRoom={props.controls.navigation.enterRoom}
         />
       )}
     </LoadedPanel>

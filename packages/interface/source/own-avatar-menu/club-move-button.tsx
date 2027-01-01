@@ -2,12 +2,12 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { followSource } from '../follow-source.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ClubMark } from './club-mark.tsx';
 
 interface ClubMoveButtonProps {
-  readonly people: Pick<PeopleControls, 'announcements' | 'player'>;
+  readonly people: Pick<HotelControls, 'announcements' | 'player'>;
   readonly isDisabled: boolean;
   readonly onPress: () => void;
   readonly children: SolidElement;

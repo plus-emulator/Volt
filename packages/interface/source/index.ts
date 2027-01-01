@@ -30,11 +30,8 @@ export type {
 } from './building-controls.ts';
 export type { ProductPreview, ProductSetting, ProductTurns, StagedProduct, TurnStep } from './product-preview.ts';
 export type { CompanionControls, PetGroomer, PetNames } from './companion-controls.ts';
-export {
-  type HotelControls,
-  showHotelInterface,
-  showHotelMessage,
-} from './hotel-interface/hotel-interface.tsx';
+export type { HotelControls } from './hotel-controls.ts';
+export { showHotelInterface, showHotelMessage } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
 export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export { createStaffWindows } from './staff-controls.ts';

@@ -4,7 +4,7 @@ import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,7 +16,7 @@ import { RelationshipButtons } from './relationship-buttons.tsx';
 
 interface PlayerMenuProps {
   readonly target: Avatar;
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
   readonly followAvatar: RoomView['followAvatar'];
 }
 

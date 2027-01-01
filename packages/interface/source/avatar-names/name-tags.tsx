@@ -1,13 +1,13 @@
 import type { Avatar } from '@volt/world';
 import { For } from 'solid-js';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ARRIVAL_MILLISECONDS } from './follow-arrived-friends.ts';
 import { NameTag } from './name-tag.tsx';
 
 const POINTED_MILLISECONDS = 3000;
 
 interface NameTagsProps {
-  readonly controls: Pick<RoomControls, 'friends' | 'player' | 'room' | 'view'>;
+  readonly controls: Pick<HotelControls, 'friends' | 'player' | 'room' | 'view'>;
   readonly arrivedFriends: readonly number[];
   readonly pointed: readonly number[];
 }

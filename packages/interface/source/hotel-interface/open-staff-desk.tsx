@@ -1,14 +1,14 @@
 import { lazy } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { HotelControls } from './hotel-interface.tsx';
 
 const StaffWindows = lazy(() => import('../staff-panel/staff-windows.tsx'), { export: 'StaffWindows' });
 
-export const OpenStaffDesk = (props: HotelControls) => {
-  const isOpen = () => props.staff.windows.shown().length > 0;
+export const OpenStaffDesk = (props: { readonly controls: HotelControls }) => {
+  const isOpen = () => props.controls.staff.windows.shown().length > 0;
   return (
     <LoadedPanel when={isOpen()}>
-      <StaffWindows controls={props} onEnterRoom={props.navigation.enterRoom} />
+      <StaffWindows controls={props.controls} onEnterRoom={props.controls.navigation.enterRoom} />
     </LoadedPanel>
   );
 };

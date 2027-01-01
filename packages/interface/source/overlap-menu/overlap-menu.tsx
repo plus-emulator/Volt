@@ -1,33 +1,30 @@
 import type { HolderReference } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import type { RoomPicking } from '../room-picking.ts';
-import type { Overlap, RoomSelection } from '../room-selection.ts';
+import type { Overlap } from '../room-selection.ts';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
-import { OverlapRow, type OverlapRowSources } from './overlap-row.tsx';
+import { OverlapRow } from './overlap-row.tsx';
 import styles from './overlap-menu.module.css';
 import { placeOverlapMenu, ROW_GAP, ROW_STEP } from './place-overlap-menu.ts';
 
-interface OverlapMenuProps extends OverlapRowSources {
-  readonly building: BuildingControls;
+interface OverlapMenuProps {
+  readonly controls: Pick<HotelControls, 'building' | 'picking' | 'room' | 'selection'>;
   readonly overlap: Overlap;
-  readonly picking: RoomPicking;
-  readonly selection: RoomSelection;
 }
 
 export const OverlapMenu = (props: OverlapMenuProps) => {
   loadPanelArt('furniture-card');
   const [pointed, setPointed] = createSignal<HolderReference | undefined>();
   const isPlayer = ({ id, kind }: HolderReference): boolean =>
-    kind === 'avatar' && props.room.avatars.get(id)?.kind === 'player';
+    kind === 'avatar' && props.controls.room.avatars.get(id)?.kind === 'player';
   createEffect(
     pointed,
-    (holder) => holder && props.picking.highlight([holder], isPlayer(holder) ? 'pointedPlayer' : 'pointed'),
+    (holder) => holder && props.controls.picking.highlight([holder], isPlayer(holder) ? 'pointedPlayer' : 'pointed'),
   );
-  const present = followSource(props.room, (room) =>
+  const present = followSource(props.controls.room, (room) =>
     props.overlap.holders.filter(({ id, kind }) =>
       kind === 'avatar' ? room.avatars.has(id) : room.findFurniture({ id, kind }) !== undefined,
     ),
@@ -36,8 +33,8 @@ export const OverlapMenu = (props: OverlapMenuProps) => {
   const place = () =>
     placeOverlapMenu({ ...props.overlap, holders: holders() }, { width: innerWidth, height: innerHeight });
   const choose = (holder: HolderReference): void => {
-    props.selection.chooseHolder(holder);
-    props.selection.closeOverlap();
+    props.controls.selection.chooseHolder(holder);
+    props.controls.selection.closeOverlap();
   };
   return (
     <nav
@@ -47,7 +44,9 @@ export const OverlapMenu = (props: OverlapMenuProps) => {
       onPointerLeave={() => setPointed(undefined)}
     >
       <VirtualList count={holders().length} likelyRowHeight={ROW_STEP}>
-        {(position) => <OverlapRow {...props} holder={holders()[position]} onPoint={setPointed} onChoose={choose} />}
+        {(position) => (
+          <OverlapRow controls={props.controls} holder={holders()[position]} onPoint={setPointed} onChoose={choose} />
+        )}
       </VirtualList>
     </nav>
   );

@@ -1,10 +1,10 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface ShopCommandProps {
   readonly className: string;
-  readonly controls: Pick<RoomControls, 'building' | 'contents'>;
+  readonly controls: Pick<HotelControls, 'building' | 'contents'>;
   readonly children: SolidElement;
 }
 

@@ -1,6 +1,6 @@
 import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { createContentFinder, type PanelContent } from './create-content-finder.ts';
 
 const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
@@ -8,7 +8,7 @@ const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx
 
 export interface ContentPanelProps {
   readonly content: PanelContent;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly canBuild: boolean;
   readonly onEnterRoom: (roomId: number) => void;
 }

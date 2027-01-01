@@ -4,7 +4,7 @@ import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { describeDay } from '../describe-time.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { measureAge } from '../measure-age.ts';
-import type { PeopleControls } from '../people-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -15,7 +15,7 @@ import styles from './profile-identity.module.css';
 interface ProfileIdentityProps {
   readonly shown: PlayerProfile;
   readonly isOwnProfile: boolean;
-  readonly people: PeopleControls;
+  readonly people: HotelControls;
 }
 
 const FEWEST_UNITS = 3;

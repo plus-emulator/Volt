@@ -3,12 +3,12 @@ import { createSignal, Show } from 'solid-js';
 import { AvatarCard } from '../avatar-card/avatar-card.tsx';
 import { AvatarSheet } from '../avatar-card/avatar-sheet.tsx';
 import { isUprightPhone } from '../is-phone.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { SelectedMenu } from './selected-menu.tsx';
 
 interface SelectedPlayerProps {
   readonly target: Avatar;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 export const SelectedPlayer = (props: SelectedPlayerProps) => {

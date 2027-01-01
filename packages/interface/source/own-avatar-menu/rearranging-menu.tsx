@@ -2,21 +2,27 @@ import { findPlayerAvatar } from '@volt/world';
 import { Show } from 'solid-js';
 import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
 import { followSource } from '../follow-source.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { RearrangeButton } from './rearrange-button.tsx';
 
-export const RearrangingMenu = (props: Pick<RoomControls, 'building' | 'player' | 'room' | 'selection' | 'view'>) => {
-  const ownAvatar = followSource(props.room, ({ avatars }) => findPlayerAvatar(avatars, props.player.details?.id ?? 0));
+interface RearrangingMenuProps {
+  readonly controls: Pick<HotelControls, 'building' | 'player' | 'room' | 'selection' | 'view'>;
+}
+
+export const RearrangingMenu = (props: RearrangingMenuProps) => {
+  const ownAvatar = followSource(props.controls.room, ({ avatars }) =>
+    findPlayerAvatar(avatars, props.controls.player.details?.id ?? 0),
+  );
   return (
     <Show when={ownAvatar()}>
       {(avatar) => (
         <MenuFrame
           look="bare"
           label={`Commands for ${avatar().name}`}
-          follow={(onMove) => props.view.followAvatar(avatar(), onMove)}
+          follow={(onMove) => props.controls.view.followAvatar(avatar(), onMove)}
           onOpenName={undefined}
         >
-          <RearrangeButton building={props.building} selection={props.selection} />
+          <RearrangeButton building={props.controls.building} selection={props.controls.selection} />
         </MenuFrame>
       )}
     </Show>

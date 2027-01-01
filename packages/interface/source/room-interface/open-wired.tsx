@@ -1,12 +1,12 @@
 import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const WiredPanel = lazy(() => import('../wired-panel/wired-panel.tsx'), { export: 'WiredPanel' });
 
 interface OpenWiredProps {
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
 }
 
 export const OpenWired = (props: OpenWiredProps) => {

@@ -4,12 +4,12 @@ import { BreedingQuestion } from '../breeding-question/breeding-question.tsx';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
 import { PetPicker } from '../pet-picker/pet-picker.tsx';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlantBreedingProps {
   readonly plant: Avatar;
-  readonly controls: RoomControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 

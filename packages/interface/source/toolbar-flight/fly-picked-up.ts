@@ -1,5 +1,5 @@
 import type { FloorFurniture, FurnitureReference, WallFurniture } from '@volt/world';
-import type { RoomControls } from '../room-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { ScreenPoint } from '../room-view.ts';
 import { flyToToolbar } from './fly-to-toolbar.ts';
 
@@ -9,7 +9,7 @@ interface PickUp {
   readonly wallPlace: ScreenPoint | undefined;
 }
 
-type FlightControls = Pick<RoomControls, 'building' | 'view'>;
+type FlightControls = Pick<HotelControls, 'building' | 'view'>;
 
 const MOST_FLIGHTS = 8;
 const GROUNDED_CLASS = /post.it|external_image_wallitem/;
