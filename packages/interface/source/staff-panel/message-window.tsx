@@ -1,7 +1,7 @@
-import { createSignal } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { createStaffMessage } from './create-staff-message.ts';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import styles from './message-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
@@ -16,16 +16,11 @@ const MESSAGE_RULES: WindowRules = { size: [212, 168], place: [60, 4], margins: 
 
 export const MessageWindow = (props: MessageWindowProps) => {
   const { commands, desk, windows } = props.controls.staff;
-  const [text, setText] = createSignal('');
-  const [problem, setProblem] = createSignal<string>();
+  const message = createStaffMessage();
   const record = followStaffAnswer(desk, 'player', props.id).playerRecord;
   const close = (): void => windows.closeWindow('message', props.id);
-  const send = (): void => {
-    if (text().trim() === '') {
-      setProblem('You must input a message to the user');
-      return;
-    }
-    commands.punish({ accountId: props.id, sanction: 'message', text: text().trim(), topicId: 0 });
+  const send = (text: string): void => {
+    commands.punish({ accountId: props.id, sanction: 'message', text, topicId: 0 });
     close();
   };
   return (
@@ -33,12 +28,12 @@ export const MessageWindow = (props: MessageWindowProps) => {
       <div class={styles['message']}>
         <StaffTextField
           hint="Type your message here or select one of the predefined texts."
-          text={text()}
+          text={message.text()}
           readyTexts={desk.playerTexts}
-          onChange={setText}
+          onChange={message.setText}
         />
-        <PushButton onPress={send}>Send message</PushButton>
-        <StaffAlert text={problem()} onClose={() => setProblem(undefined)} />
+        <PushButton onPress={() => message.finish(send)}>Send message</PushButton>
+        <StaffAlert text={message.problem()} onClose={message.forgetProblem} />
       </div>
     </Panel>
   );

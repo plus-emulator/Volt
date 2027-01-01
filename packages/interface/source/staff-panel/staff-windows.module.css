@@ -24,9 +24,24 @@
       font-family: var(--font-interface);
     }
 
+    & textarea {
+      border: 0.0625rem solid var(--color-text-on-field);
+      border-image-source: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
     & textarea::placeholder {
       color: inherit;
       opacity: 1;
     }
+  }
+
+  .name {
+    min-inline-size: 0;
+    overflow: clip visible;
+    font: inherit;
+    text-decoration: underline;
+    white-space: nowrap;
   }
 }

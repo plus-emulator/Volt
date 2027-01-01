@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -17,7 +18,6 @@ type ReportTab = 'open' | 'mine' | 'picked';
 
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: 'center', margins: [25, 6, 7] };
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
-const MILLISECONDS_PER_SECOND = 1000;
 const HOURS_PER_DAY = 24;
 const LONGEST_PAIRED_UNIT = 2;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
@@ -122,8 +122,11 @@ const findTab = ({ handler }: StaffReport, ownId: number | undefined): ReportTab
   return handler.id === ownId ? 'mine' : 'picked';
 };
 
-export const listMostUrgentFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
+const listMostUrgentFirst = (reports: Iterable<StaffReport>): readonly StaffReport[] =>
   [...reports].toSorted((one, other) => one.priority - other.priority || one.sentAt - other.sentAt);
+
+export const findNextReport = (reports: Iterable<StaffReport>): StaffReport | undefined =>
+  listMostUrgentFirst(reports).find(({ handler }) => !handler);
 
 interface ReportListProps extends StaffPageProps {
   readonly reports: readonly StaffReport[];
@@ -163,7 +166,7 @@ export const ReportBrowser = (props: StaffPageProps) => {
     ),
   );
   const takeNext = (): void => {
-    const next = listMostUrgentFirst(reportsById().values()).find(({ handler }) => !handler);
+    const next = findNextReport(reportsById().values());
     if (next) staff.commands.takeReport(next.id);
   };
   const releaseAll = (): void => {

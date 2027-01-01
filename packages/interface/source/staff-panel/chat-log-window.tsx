@@ -6,6 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './chat-log-window.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
+import staffStyles from './staff-windows.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
 type ChatAnswer = Extract<StaffAnswer, { readonly subject: string }>;
@@ -66,6 +67,7 @@ const ChatLine = (props: ChatLineProps) => (
   <p class={styles['line']} data-party={props.partyRole} data-striped={props.isStriped ? '' : undefined}>
     <b>{props.chatLine.time}</b>
     <button
+      class={staffStyles['name']}
       type="button"
       disabled={props.chatLine.accountId <= 0}
       onClick={() => openStaffWindow(props.controls.staff, 'player', props.chatLine.accountId)}

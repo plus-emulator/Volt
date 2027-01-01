@@ -20,14 +20,8 @@
     }
 
     & > button {
-      padding: 0;
-      min-inline-size: 0;
-      overflow: clip visible;
-      font: inherit;
       font-weight: bold;
       text-align: start;
-      text-decoration: underline;
-      white-space: nowrap;
     }
   }
 

@@ -70,12 +70,7 @@
     & button {
       max-inline-size: 4.4375rem;
       padding: 0 0.0625rem;
-      min-inline-size: 0;
-      overflow: clip visible;
-      font: inherit;
-      text-decoration: underline;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }
   }
 
@@ -111,10 +106,6 @@
     & textarea {
       grid-row: 2;
       padding: 0 0.0625rem;
-      border: 0.0625rem solid var(--color-text-on-field);
-      border-image-source: none;
-      border-radius: 0;
-      background: transparent;
     }
   }
 

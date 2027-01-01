@@ -2,7 +2,9 @@ import type { PastVisit, StaffAnswer } from '@volt/world';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { writeClockPart } from '../write-duration.ts';
 import type { StaffPageProps } from './staff-page-props.ts';
+import staffStyles from './staff-windows.module.css';
 import styles from './visits-window.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
@@ -19,8 +21,7 @@ const VISITS_RULES: WindowRules = {
 };
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 14;
 
-const describeTime = ({ hour, minute }: PastVisit): string =>
-  `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+const describeTime = ({ hour, minute }: PastVisit): string => `${writeClockPart(hour)}:${writeClockPart(minute)}`;
 
 export const VisitsWindow = (props: VisitsWindowProps) => (
   <Panel
@@ -33,11 +34,15 @@ export const VisitsWindow = (props: VisitsWindowProps) => (
       <VirtualGrid entries={props.visited?.visits ?? []} cellHeight={ROW_HEIGHT}>
         {(visit, position) => (
           <div class={styles['visit']} data-striped={position % 2 === 0 ? '' : undefined}>
-            <button type="button" onClick={() => openStaffWindow(props.controls.staff, 'room', visit().roomId)}>
+            <button
+              class={staffStyles['name']}
+              type="button"
+              onClick={() => openStaffWindow(props.controls.staff, 'room', visit().roomId)}
+            >
               {visit().roomName}
             </button>
             <span>{describeTime(visit())}</span>
-            <button type="button" onClick={() => props.onEnterRoom(visit().roomId)}>
+            <button class={staffStyles['name']} type="button" onClick={() => props.onEnterRoom(visit().roomId)}>
               Enter
             </button>
           </div>

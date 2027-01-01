@@ -6,9 +6,11 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './room-tool-window.module.css';
+import { createStaffMessage } from './create-staff-message.ts';
 import { StaffAlert } from './staff-alert.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import { StaffTextField } from './staff-text-field.tsx';
+import staffStyles from './staff-windows.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
 interface RoomToolWindowProps extends StaffPageProps {
@@ -35,6 +37,7 @@ const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord })
         <dt>Room owner:</dt>
         <dd>
           <button
+            class={staffStyles['name']}
             type="button"
             title={props.record.owner.name}
             onClick={() => openStaffWindow(props.controls.staff, 'player', props.record.owner.id)}
@@ -85,7 +88,7 @@ const ClosingChecks = (props: ClosingChecksProps) => (
 const RoomActions = (props: RoomToolWindowProps) => {
   const { commands, desk, windows } = props.controls.staff;
   const [closing, setClosing] = createSignal(NOTHING_CHOSEN);
-  const [text, setText] = createSignal('');
+  const message = createStaffMessage();
   const isInside = followSource(
     props.controls.room,
     ({ visit }) => visit.phase === 'inside' && visit.roomId === props.id,
@@ -95,13 +98,8 @@ const RoomActions = (props: RoomToolWindowProps) => {
   const change = (part: Partial<RoomClosing>): void => {
     setClosing((previous) => ({ ...previous, ...part }));
   };
-  const [problem, setProblem] = createSignal<string>();
-  const send = (tone: 'caution' | 'message'): void => {
-    if (text().trim() === '') {
-      setProblem('You must input a message to the user');
-      return;
-    }
-    commands.addressRoom(tone, text().trim());
+  const send = (tone: 'caution' | 'message', text: string): void => {
+    commands.addressRoom(tone, text);
     if (isClosing()) commands.closeRoom(props.id, closing());
     windows.closeWindow('room', props.id);
   };
@@ -111,20 +109,20 @@ const RoomActions = (props: RoomToolWindowProps) => {
       <div class={styles['message']}>
         <StaffTextField
           hint="Type a mandatory message to the users in this text box."
-          text={text()}
+          text={message.text()}
           readyTexts={desk.roomTexts}
-          onChange={setText}
+          onChange={message.setText}
         />
       </div>
       <div class={styles['send']}>
-        <PushButton isDisabled={!canAddress()} onPress={() => send('caution')}>
+        <PushButton isDisabled={!canAddress()} onPress={() => message.finish((text) => send('caution', text))}>
           Send Caution
         </PushButton>
-        <PushButton isDisabled={!canAddress()} onPress={() => send('message')}>
+        <PushButton isDisabled={!canAddress()} onPress={() => message.finish((text) => send('message', text))}>
           Send message
         </PushButton>
       </div>
-      <StaffAlert text={problem()} onClose={() => setProblem(undefined)} />
+      <StaffAlert text={message.problem()} onClose={message.forgetProblem} />
     </>
   );
 };

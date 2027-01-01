@@ -12,7 +12,7 @@ import type { StaffPageProps } from './staff-page-props.ts';
 import { ChatLog } from './chat-log-window.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import { PlayerRecordFacts } from './player-record-window.tsx';
-import { describeReportSource, listMostUrgentFirst, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
+import { describeReportSource, findNextReport, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
 
 interface ReportHandlerProps extends StaffPageProps {
   readonly id: number;
@@ -81,9 +81,7 @@ const ReportButtons = (props: ReportDetailsProps) => {
   const { staff } = props.controls;
   const [isOpeningNext, setIsOpeningNext] = createSignal(true);
   const openNext = (): void => {
-    const next = listMostUrgentFirst(staff.desk.reportsById.values()).find(
-      ({ handler, id }) => !handler && id !== props.id,
-    );
+    const next = findNextReport(staff.desk.reportsById.values());
     if (!next) return;
     staff.commands.takeReport(next.id);
     staff.windows.open({ kind: 'report', id: next.id });
