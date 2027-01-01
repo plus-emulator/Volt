@@ -1,6 +1,9 @@
 import type { Tile } from './floor-plan.ts';
+import { forgetOldest } from './forget-oldest.ts';
 import type { RoomSettings } from './room-settings.ts';
 import { Subscribable } from './subscribable.ts';
+
+const MOST_ROOMS_WITH_SETTINGS = 20;
 
 export interface NamedPlayer {
   readonly id: number;
@@ -56,6 +59,7 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
 
   describe(settings: RoomSettings): void {
     this.#settingsByRoom.set(settings.roomId, settings);
+    forgetOldest(this.#settingsByRoom, MOST_ROOMS_WITH_SETTINGS);
     this.announce({ kind: 'described' });
   }
 

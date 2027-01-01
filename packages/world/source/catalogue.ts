@@ -1,3 +1,4 @@
+import { forgetOldest } from './forget-oldest.ts';
 import type { GiftOrder, WrappingOptions } from './gift-order.ts';
 import type { Price } from './purse.ts';
 import { Subscribable } from './subscribable.ts';
@@ -76,6 +77,7 @@ export type CatalogueChange =
   | { readonly kind: 'voucherAnswered'; readonly isAccepted: boolean };
 
 const QUANTITY_WITH_FREE_ITEM = 6;
+const MOST_BREED_LISTS = 50;
 
 export const MOST_PER_PURCHASE = 100;
 
@@ -162,6 +164,7 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
 
   listBreeds(productCode: string, breeds: readonly Breed[]): void {
     this.#breedsByProduct.set(productCode, breeds);
+    forgetOldest(this.#breedsByProduct, MOST_BREED_LISTS);
     this.announce({ kind: 'breedsListed' });
   }
 

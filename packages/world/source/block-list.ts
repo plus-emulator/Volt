@@ -24,6 +24,9 @@ export class BlockList extends Subscribable {
   }
 
   unblock(accountId: number): void {
+    const remainingNames = new Map(this.#namesById);
+    remainingNames.delete(accountId);
+    this.#namesById = remainingNames;
     this.replace(this.#blockedIds.difference(new Set([accountId])));
   }
 

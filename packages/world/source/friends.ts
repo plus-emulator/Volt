@@ -45,6 +45,8 @@ export interface FriendLimits {
   readonly clubLimit: number;
 }
 
+const MOST_ASKED_NAMES = 200;
+
 const NO_LIMIT: FriendLimits = { limit: Number.POSITIVE_INFINITY, clubLimit: Number.POSITIVE_INFINITY };
 
 export class Friends extends Subscribable {
@@ -162,7 +164,7 @@ export class Friends extends Subscribable {
   };
 
   ask(playerName: string): void {
-    this.#askedNames = new Set([...this.#askedNames, playerName]);
+    this.#askedNames = new Set([...this.#askedNames, playerName].slice(-MOST_ASKED_NAMES));
     this.announce();
   }
 
