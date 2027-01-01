@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import type { NewThingsView } from '../view-new-things.ts';
+import { followDescriber } from './decoration-texts.ts';
 import { type FurnitureQuery, isClassPlace, isWantedFurniture, listTypeOptions } from './furniture-filters.ts';
 import { searchStacks } from './search-stacks.ts';
 import { sortStacks } from './sort-stacks.ts';
@@ -23,7 +24,7 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
   const [selectedKey, setSelectedKey] = createSignal<string>();
   const [searchText, setSearchText] = createSignal('');
   const [query, setQuery] = createSignal<FurnitureQuery>({ place: 'all', type: 'any', order: 'default' });
-  const describer = createMemo(() => props.building.loadDescriber());
+  const describer = followDescriber(props.building.loadDescriber);
   const hasClassPlace = createMemo(() => isClassPlace(query().place));
   const classifier = createMemo(() => (hasClassPlace() ? props.loadClassifier?.() : undefined));
   const hasTypeFilter = createMemo(() => !hasClassPlace() && query().type !== 'any');

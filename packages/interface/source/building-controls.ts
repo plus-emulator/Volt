@@ -16,10 +16,12 @@ interface FurnitureDescription {
 }
 
 export type FurnitureDescriber = (
-  furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string },
+  furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string; readonly category?: number },
 ) => FurnitureDescription;
 
-export type FurnitureDescriptionFinder = (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => string;
+export type FurnitureDescriptionFinder = (
+  furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string },
+) => string;
 
 export type FurnitureTrait =
   | 'seat'

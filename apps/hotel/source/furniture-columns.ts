@@ -1,4 +1,5 @@
 import type { BuildingControls, FurnitureDescriptionFinder, FurnitureTraitFinder } from '@volt/interface';
+import { POSTER_CLASS } from './furniture-names.ts';
 import type { FurnitureTexts } from './furniture-texts.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources } from './room-art.ts';
@@ -25,8 +26,15 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
       return ({ kind, typeId }, trait) => traits[kind].get(typeId)?.includes(trait) ?? false;
     }),
     loadDescriptions: keepLoaded(async (): Promise<FurnitureDescriptionFinder> => {
-      const descriptions = await loadColumn('furniture-descriptions.txt');
-      return ({ kind, typeId }) => descriptions[kind].get(typeId) ?? '';
+      const { loadMessageTexts } = await import('./message-texts.ts');
+      const [descriptions, posterDescriptions, names] = await Promise.all([
+        loadColumn('furniture-descriptions.txt'),
+        loadMessageTexts(`${artSources.assetUrl}/packed/poster-descriptions.txt`),
+        artSources.names,
+      ]);
+      return ({ kind, state = '', typeId }) =>
+        (names[kind].get(typeId)?.className === POSTER_CLASS && posterDescriptions.get(state)) ||
+        (descriptions[kind].get(typeId) ?? '');
     }),
     loadShopOffer: async ({ kind, typeId }) => {
       const offers = await loadShopOffers();

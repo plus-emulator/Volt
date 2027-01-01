@@ -121,8 +121,16 @@ class ProductRoom implements ProductPreview {
     this.#announceTurns('none');
   }
 
+  async #loadDressedFigure(typeId: number): Promise<string | undefined> {
+    try {
+      return await this.#options.loadDressedFigure(typeId);
+    } catch {
+      return undefined;
+    }
+  }
+
   async #showFloorProduct(product: StagedProduct, setting: ProductSetting): Promise<void> {
-    const dressedFigure = await this.#options.loadDressedFigure(product.typeId).catch(() => undefined);
+    const dressedFigure = setting.isWithoutWalls ? undefined : await this.#loadDressedFigure(product.typeId);
     if (this.#shownProduct !== product) return;
     if (dressedFigure) {
       this.#dressPlayer(dressedFigure, 0);

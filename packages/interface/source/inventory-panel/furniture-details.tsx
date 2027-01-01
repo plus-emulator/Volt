@@ -8,6 +8,7 @@ import { RarityPlate } from '../rarity-plate/rarity-plate.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { DECORATION_TEXTS } from './decoration-texts.ts';
 import styles from './furniture-details.module.css';
 import { StackDetails } from './stack-details.tsx';
 import { StackMarks } from './stack-marks.tsx';
@@ -28,9 +29,13 @@ const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' | 'stack'>) => {
   const readText = useWindowTexts();
   const findDescription = createMemo(() => props.loadDescriptions());
+  const description = (): string => {
+    const texts = DECORATION_TEXTS.get(props.stack.top.category);
+    return texts ? readText(texts.text) : findDescription()(props.stack.top);
+  };
   return (
     <>
-      {findDescription()(props.stack.top)}
+      {description()}
       <Show when={props.stack.top.seedRarity !== undefined}>
         <br />
         {readText('inventory.rarity', { rarity: props.stack.top.seedRarity ?? 0 })}

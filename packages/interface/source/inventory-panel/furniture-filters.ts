@@ -23,9 +23,9 @@ interface FurnitureFacts {
   readonly hasTrait: FurnitureTraitFinder | undefined;
 }
 
-const WALLPAPER_CATEGORY = 2;
-const FLOOR_CATEGORY = 3;
-const LANDSCAPE_CATEGORY = 4;
+export const WALLPAPER_CATEGORY = 2;
+export const FLOOR_CATEGORY = 3;
+export const LANDSCAPE_CATEGORY = 4;
 const DECORATION_CATEGORIES: ReadonlySet<number> = new Set([WALLPAPER_CATEGORY, FLOOR_CATEGORY, LANDSCAPE_CATEGORY]);
 
 export const isDecoration = ({ category }: OwnedFurniture): boolean => DECORATION_CATEGORIES.has(category);
