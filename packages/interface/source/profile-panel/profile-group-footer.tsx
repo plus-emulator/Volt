@@ -5,6 +5,7 @@ import { createJoining } from '../group-panel/create-joining.ts';
 import { GroupDeparture } from '../group-panel/group-departure.tsx';
 import { findMembershipOffer } from '../group-panel/membership-offer.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-details.module.css';
 
@@ -14,10 +15,10 @@ interface ProfileGroupFooterProps {
   readonly player: Player;
 }
 
-const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
-  owner: { name: 'group_icon_big_owner', title: 'Group owner' },
-  administrator: { name: 'group_icon_big_admin', title: 'Administrator' },
-  member: { name: 'group_icon_big_member', title: 'Member' },
+const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly titleKey: WindowTextKey }>>> = {
+  owner: { name: 'group_icon_big_owner', titleKey: 'group.members.owner' },
+  administrator: { name: 'group_icon_big_admin', titleKey: 'group.admin' },
+  member: { name: 'group_icon_big_member', titleKey: 'group.member' },
 };
 
 export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
@@ -28,7 +29,11 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
     <footer class={styles['footer']}>
       <Show when={ROLE_IMAGES[props.details.role]}>
         {(role) => (
-          <img src={props.controls.locateImage(`guilds/${role().name}.png`)} alt={role().title} title={role().title} />
+          <img
+            src={props.controls.locateImage(`guilds/${role().name}.png`)}
+            alt={readText(role().titleKey)}
+            title={readText(role().titleKey)}
+          />
         )}
       </Show>
       <Switch>

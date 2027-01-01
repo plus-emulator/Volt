@@ -23,8 +23,8 @@ export const GroupSummary = (props: GroupSummaryProps) => {
         <Show when={props.details.role === 'owner'}>
           <ArtButton
             icon="group-settings"
-            title="Manage"
-            label="Manage this group"
+            title={readText('group.manage')}
+            label={readText('group.manage')}
             onPress={() => props.onOpenManagement()}
           />
         </Show>

@@ -52,7 +52,7 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => {
           <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>
             <img
               src={groups.locateImage(`guilds/${props.shown.isOnline ? 'online' : 'offline'}_icon.png`)}
-              alt={props.shown.isOnline ? 'Online' : 'Offline'}
+              alt={readText(props.shown.isOnline ? 'friendlist.online' : 'friendlist.offline')}
             />
           </span>
           <FriendshipState shown={props.shown} isOwnProfile={props.isOwnProfile} controls={props.people.friends} />

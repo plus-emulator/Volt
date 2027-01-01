@@ -5,6 +5,7 @@ import type { PanelToggles } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { dragToScroll } from './drag-to-scroll.ts';
 import { PastChatLines, type PastChatLinesProps } from './past-chat-lines.tsx';
 import styles from './past-chat-tray.module.css';
@@ -15,6 +16,7 @@ export interface PastChatTrayProps extends PanelToggles, PastChatLinesProps {
 
 export const PastChatTray = (props: PastChatTrayProps) => {
   loadPanelArt('past-chat');
+  const readText = useFirstRoomTexts();
   const isOpen = (): boolean => props.openPanels.has('past-chat');
   const display = followSource(props.preferences.preferences, ({ chatDisplay }) => chatDisplay);
   let list: HTMLDivElement | undefined;
@@ -26,7 +28,7 @@ export const PastChatTray = (props: PastChatTrayProps) => {
   return (
     <aside
       class={styles['tray']}
-      aria-label="Chat history"
+      aria-label={readText('room.chathistory.button.text')}
       data-open={isOpen() ? '' : undefined}
       style={describeChatDisplay(display())}
     >
