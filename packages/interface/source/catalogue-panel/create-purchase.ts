@@ -1,7 +1,7 @@
 import { type Catalogue, type CatalogueOffer, findSingleProduct, priceOffer, type PurchaseRefusal } from '@volt/world';
 import { createEffect, createSignal, onCleanup } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import { flyShownPicture } from '../toolbar-flight/fly-shown-picture.ts';
 import { createShortage, type Shortage } from './create-shortage.ts';
@@ -80,9 +80,10 @@ export const createPurchaseConfirmation = (
   };
 };
 
-export const createPurchase = (controls: CatalogueControls, readTarget: () => PurchaseTarget): OngoingPurchase => {
+export const createPurchase = (controls: HotelControls, readTarget: () => PurchaseTarget): OngoingPurchase => {
   let picture: Element | undefined;
-  const { catalogue, purse } = controls;
+  const { purse } = controls;
+  const { catalogue } = controls.catalogue;
   const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, {
     onBought: () => flyShownPicture(picture, isEffect(readTarget().offer) ? 'me' : 'inventory'),
   });
@@ -100,7 +101,7 @@ export const createPurchase = (controls: CatalogueControls, readTarget: () => Pu
     confirm: ({ quantity, request }) =>
       send(() => {
         const { offer, pageId } = readTarget();
-        controls.commands.buy({ pageId, offerId: offer.id, request, quantity });
+        controls.catalogue.commands.buy({ pageId, offerId: offer.id, request, quantity });
       }),
   };
 };

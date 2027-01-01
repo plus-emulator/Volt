@@ -1,14 +1,14 @@
 import type { CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from './page-text.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './group-front-page.module.css';
 
 interface GroupFrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export const GroupFrontPage = (props: GroupFrontPageProps) => {

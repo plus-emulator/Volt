@@ -1,7 +1,7 @@
 import type { CatalogueNode } from '@volt/world';
 import { createSignal, Loading, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { ClearButton } from '../search-row/clear-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -18,7 +18,7 @@ interface PageBrowserProps {
   readonly tabs: readonly CatalogueNode[];
   readonly path: CataloguePath;
   readonly search: CatalogueSearch;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onOpen: (node: CatalogueNode, chosenOfferId?: number) => void;
   readonly isFolded: boolean;
   readonly onFold: (path: CataloguePath) => void;

@@ -3,9 +3,9 @@ import { followSource } from '../follow-source.ts';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { MarketFilters } from './market-filters.tsx';
 import { createMarketSearch } from './create-market-search.ts';
 import { MarketOffers } from './market-offers.tsx';
@@ -16,7 +16,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './marketplace.module.css';
 
 interface MarketPageProps {
-  readonly controls: MarketplaceControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
 }
 
@@ -32,7 +32,7 @@ interface PurchaseCardsProps extends MarketPageProps {
 
 const PurchaseCards = (props: PurchaseCardsProps) => {
   const readText = useWindowTexts();
-  const averageDays = followSource(props.controls.marketplace, ({ rules }) => rules?.averageDays ?? 0);
+  const averageDays = followSource(props.controls.marketplace.marketplace, ({ rules }) => rules?.averageDays ?? 0);
   return (
     <>
       <Show when={props.purchase.asked()}>
@@ -62,13 +62,14 @@ const PurchaseCards = (props: PurchaseCardsProps) => {
 };
 
 const MarketBrowser = (props: MarketPageProps) => {
-  const { loadDescriber, loadDescriptions, marketplace } = props.controls;
+  const { loadDescriber, loadDescriptions } = props.controls.building;
+  const { marketplace } = props.controls.marketplace;
   const [inspectedId, setInspectedId] = createSignal<number>();
   const describer = createMemo(() => loadDescriber());
   const descriptions = createMemo(() => loadDescriptions());
   const offers = followSource(marketplace, (source) => source.offers);
   const inspected = createMemo(() => offers()?.find(({ id }) => id === inspectedId()));
-  const search = createMarketSearch(props.controls);
+  const search = createMarketSearch(props.controls.marketplace);
   const purchase = createMarketPurchase(props.controls, () => {
     setInspectedId(undefined);
     search.repeat();
@@ -93,7 +94,7 @@ const MarketBrowser = (props: MarketPageProps) => {
               ...describer()(offer().furniture),
               text: descriptions()(offer().furniture),
             }}
-            controls={props.controls}
+            controls={props.controls.marketplace}
             onBuy={() => purchase.start(offer())}
             onReturn={() => setInspectedId(undefined)}
           />
@@ -106,7 +107,7 @@ const MarketBrowser = (props: MarketPageProps) => {
 
 export const MarketPage = (props: MarketPageProps) => {
   const readText = useWindowTexts();
-  const { commands, marketplace } = props.controls;
+  const { commands, marketplace } = props.controls.marketplace;
   const rules = followSource(marketplace, (source) => source.rules);
   onSettled(commands.requestRules);
   return (

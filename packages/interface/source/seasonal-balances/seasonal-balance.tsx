@@ -1,11 +1,12 @@
 import { Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { findPointsName, locatePointsImage, readPointsTitle } from '../currency.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { createBalanceChange } from './create-balance-change.ts';
 import styles from './seasonal-balances.module.css';
 
-interface SeasonalBalanceProps extends Pick<CatalogueControls, 'links' | 'locateImage'> {
+interface SeasonalBalanceProps {
+  readonly controls: HotelControls;
   readonly pointsType: number;
   readonly amount: number;
 }
@@ -21,14 +22,14 @@ export const SeasonalBalance = (props: SeasonalBalanceProps) => {
       class={styles['balance']}
       type="button"
       data-currency={findPointsName(props.pointsType)}
-      onClick={() => props.links.follow(SHOP_LINK)}
+      onClick={() => props.controls.links.follow(SHOP_LINK)}
     >
       <span class={styles['name']}>{readPointsTitle(readText, props.pointsType)}</span>
       <Show when={shownAmount() !== 0} fallback={<u>{readText('purse.shells.zero.amount.text')}</u>}>
         {shownAmount()}
       </Show>
       <span class={styles['icon']}>
-        <img src={props.locateImage(locatePointsImage(props.pointsType))} alt="" />
+        <img src={props.controls.locateImage(locatePointsImage(props.pointsType))} alt="" />
       </span>
       <Show when={change()}>
         {(shown) => (

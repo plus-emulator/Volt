@@ -14,21 +14,18 @@ interface HotelPurseProps {
 
 export const HotelPurse = (props: HotelPurseProps) => (
   <PurseCard
-    controls={props.controls.catalogue}
-    parts={props.controls.contributions.parts.purse}
-    progress={props.controls.progress.progress}
-    onLogOut={props.controls.logOut}
+    controls={props.controls}
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >
     <OpenEvent
-      controls={props.controls.catalogue.events}
-      locateImage={props.controls.catalogue.locateImage}
-      onPromote={() => props.controls.catalogue.links.follow('catalog/open/room_ad')}
+      controls={props.controls}
+      locateImage={props.controls.locateImage}
+      onPromote={() => props.controls.links.follow('catalog/open/room_ad')}
     />
-    <OpenQuest controls={props.controls.progress} links={props.controls.catalogue.links} />
-    <OpenReachedLevel controls={props.controls.progress} links={props.controls.catalogue.links} />
+    <OpenQuest controls={props.controls.progress} links={props.controls.links} />
+    <OpenReachedLevel controls={props.controls.progress} links={props.controls.links} />
     <OpenRoomGroup controls={props.controls} />
-    <OpenOfferBar controls={props.controls.catalogue} />
+    <OpenOfferBar controls={props.controls} />
   </PurseCard>
 );

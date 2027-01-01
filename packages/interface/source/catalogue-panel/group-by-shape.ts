@@ -1,6 +1,7 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { type Accessor, createMemo } from 'solid-js';
-import type { CatalogueControls, ShapeFinder } from '../catalogue-controls.ts';
+import type { ShapeFinder } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 const WHITES = new Set(['ffffff', 'fffffe']);
 const WAREHOUSE_SHAPE = 'bc_';
@@ -53,13 +54,13 @@ const groupByShape = (offers: readonly CatalogueOffer[], findShape: ShapeFinder)
 };
 
 export const followShapes = (
-  props: { readonly page: CataloguePage; readonly controls: CatalogueControls },
+  props: { readonly page: CataloguePage; readonly controls: HotelControls },
   offer: Accessor<CatalogueOffer | undefined>,
 ) => {
   const isGrouped = () => props.page.layout === COLOR_LAYOUT;
   const groups = createMemo<ShapeGroups>(() =>
     isGrouped()
-      ? props.controls.loadShapeFinder().then((findShape) => groupByShape(props.page.offers, findShape))
+      ? props.controls.catalogue.loadShapeFinder().then((findShape) => groupByShape(props.page.offers, findShape))
       : { cells: props.page.offers, colorsByOffer: new Map() },
   );
   const findColors = (shown: CatalogueOffer | undefined) => (shown ? groups().colorsByOffer.get(shown) : undefined);

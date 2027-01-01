@@ -1,9 +1,9 @@
 import { createEffect, createSignal, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
@@ -15,7 +15,7 @@ import styles from './recycler-page.module.css';
 import { RecyclerWidget } from './recycler-widget.tsx';
 
 interface RecyclerPageProps {
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const RecyclerMachine = () => {
@@ -51,11 +51,12 @@ const RecyclableBrowser = (props: RecyclableBrowserProps) => {
 };
 
 export const RecyclerPage = (props: RecyclerPageProps) => {
-  const { building, commands, room, settings } = props.controls.recycling;
+  const { building, room } = props.controls;
+  const { commands, settings } = props.controls.recycler;
   const recycling = createRecycling(props.controls);
   const { choose, chosenIds, confirmation } = recycling;
   const isInRoom = followSource(room, ({ visit }) => visit.phase === 'inside');
-  const rest = followRest(props.controls.recycling);
+  const rest = followRest(props.controls.recycler);
   const [isAdding, setIsAdding] = createSignal(false);
   const isFull = () => chosenIds().size === settings.slotCount;
   onSettled(commands.requestStatus);

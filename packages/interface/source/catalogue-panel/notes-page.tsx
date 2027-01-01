@@ -1,7 +1,7 @@
 import type { CataloguePage } from '@volt/world';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from './page-text.tsx';
 import styles from './notes-page.module.css';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export const NOTES_LAYOUTS: ReadonlySet<string> = new Set(['pets2', 'pets3', 'recycler_info']);
 
@@ -9,7 +9,7 @@ const PLAIN_IMAGE = 'ctlg_pet_note';
 
 interface NotesPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export const NotesPage = (props: NotesPageProps) => (

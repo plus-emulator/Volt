@@ -1,15 +1,16 @@
 import { createEffect, onCleanup, type Accessor } from 'solid-js';
 import { type CatalogueOffer, type CataloguePage, canPlaceOffers, findSingleProduct, type Room } from '@volt/world';
-import type { CatalogueControls, WarehouseControls } from '../catalogue-controls.ts';
+import type { WarehouseControls } from '../catalogue-controls.ts';
 import type { GroupChoice } from './choose-group.ts';
 import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
 import { followClubNeed } from './follow-club-need.ts';
 import { isSoldOut } from './limited-supply.tsx';
 import { hasRequestField } from './request-field.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface PullSources {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly groupChoice?: GroupChoice;
 }
 
@@ -36,7 +37,7 @@ export const createOfferPuller = (
     offer && canBuyAtOnce(props) && canPull(offer) ? `${offer.id}/${props.groupChoice?.group()?.id}` : undefined;
   let pulledCargo: string | undefined;
   const letGo = (): void => {
-    if (pulledCargo !== undefined) props.controls.placement.finish(false);
+    if (pulledCargo !== undefined) props.controls.catalogue.placement.finish(false);
     pulledCargo = undefined;
   };
   createEffect(
@@ -47,7 +48,7 @@ export const createOfferPuller = (
   );
   onCleanup(letGo);
   return (offer) => {
-    const { placement, warehouse } = props.controls;
+    const { placement, warehouse } = props.controls.catalogue;
     if (warehouse) pullFromWarehouse(warehouse, paint(offer));
     else if (isPlaceable(placement.room) && canBuyAtOnce(props) && canPull(offer)) {
       pulledCargo = nameCargo(offer);

@@ -1,14 +1,14 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorRequest } from './color-request.tsx';
 import { RECOLOR_LAYOUT } from './create-recoloring.ts';
 import { TrophyInscription } from './trophy-inscription.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface RequestFieldProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onChange: (request: string) => void;
 }
 

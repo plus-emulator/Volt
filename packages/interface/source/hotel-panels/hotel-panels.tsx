@@ -42,13 +42,13 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       />
       <OpenNavigator controls={props.controls} panels={panels} />
       <OpenShop
-        controls={props.controls.catalogue}
+        controls={props.controls}
         opening={findOpening('catalogue')}
         isAside={isShopAside()}
         onWait={setIsShopWaiting}
         onClose={() => toggle('catalogue')}
       />
-      <OpenTargetedOffer controls={props.controls.catalogue} />
+      <OpenTargetedOffer controls={props.controls} />
       <OpenInventory
         controls={props.controls}
         canBuild={props.canBuild}

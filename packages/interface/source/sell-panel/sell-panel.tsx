@@ -4,8 +4,8 @@ import { createMemo, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -23,7 +23,7 @@ const HOURS_PER_DAY = 24;
 
 interface SellPanelProps {
   readonly stack: FurnitureStack;
-  readonly controls: MarketplaceControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -39,7 +39,7 @@ const SaleForm = (props: SaleProps) => {
   return (
     <div class={styles['form']}>
       <span class={[styles['box'], styles['picture']]}>
-        <FurnitureFront furniture={props.stack.top} loadPainter={props.controls.loadFurniturePainter} />
+        <FurnitureFront furniture={props.stack.top} loadPainter={props.controls.building.loadFurniturePainter} />
       </span>
       <Show when={props.stack.top.limitedEdition}>
         {(edition) => (
@@ -55,7 +55,12 @@ const SaleForm = (props: SaleProps) => {
         })}
       </p>
       <SaleFields sale={props.sale} />
-      <SaleTerms sale={props.sale} rules={props.rules} furniture={props.stack.top} controls={props.controls} />
+      <SaleTerms
+        sale={props.sale}
+        rules={props.rules}
+        furniture={props.stack.top}
+        controls={props.controls.marketplace}
+      />
       <div class={styles['buttons']}>
         <PushButton isDisabled={!props.sale.isPriceAllowed()} onPress={() => props.sale.confirmation.ask()}>
           {readText('inventory.marketplace.make_offer.post')}
@@ -113,7 +118,7 @@ const SaleAnswer = (props: SaleProps) => {
 const SaleSteps = (props: Omit<SaleProps, 'sale' | 'title'>) => {
   const readText = useWindowTexts();
   const sale = createSale({ ...props, readText });
-  const describer = createMemo(() => props.controls.loadDescriber());
+  const describer = createMemo(() => props.controls.building.loadDescriber());
   const title = () => describer()(props.stack.top).title;
   const stage = () => (sale.hasAnswer() ? 'answered' : sale.confirmation.stage());
   return (
@@ -135,7 +140,7 @@ const SaleSteps = (props: Omit<SaleProps, 'sale' | 'title'>) => {
 
 export const SellPanel = (props: SellPanelProps) => {
   const readText = useWindowTexts();
-  const { commands, marketplace } = props.controls;
+  const { commands, marketplace } = props.controls.marketplace;
   const rules = followSource(marketplace, (source) => source.rules);
   const openRules = createMemo(() => (rules()?.isOpen ? rules() : undefined));
   onSettled(commands.requestRules);

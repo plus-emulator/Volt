@@ -1,6 +1,5 @@
 import type { CataloguePage } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from './page-text.tsx';
 import { ROOM_BUNDLE_LAYOUT, RoomBundlePage } from './room-bundle-page.tsx';
 import { FrontPage } from './front-page.tsx';
@@ -12,10 +11,11 @@ import styles from './page-content.module.css';
 import { PetOrder } from './pet-order.tsx';
 import { TROPHIES_LAYOUT, TrophiesPage } from './trophies-page.tsx';
 import { SERVICE_LAYOUTS, ServicePage } from './service-page.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface PageContentProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onOpenLink: (link: string) => void;
 }
 

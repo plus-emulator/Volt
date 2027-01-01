@@ -1,16 +1,16 @@
 import type { RecyclerPrize } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { BubbleWords, type SpokenWords } from '../chat-bubble/bubble-words.tsx';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { type PrizeDescriber, PrizeRows } from './prize-rows.tsx';
 import styles from './recycler-prizes-page.module.css';
 
 interface RecyclerPrizesPageProps {
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 interface PrizePreviewProps extends RecyclerPrizesPageProps {
@@ -33,7 +33,7 @@ const PrizePreview = (props: PrizePreviewProps) => {
   return (
     <section class={styles['preview']}>
       <Show when={furniture()} fallback={<BubbleWords speech={speech()} />}>
-        {(shown) => <FurnitureFront furniture={shown()} loadPainter={props.controls.loadFurniturePainter} />}
+        {(shown) => <FurnitureFront furniture={shown()} loadPainter={props.controls.building.loadFurniturePainter} />}
       </Show>
       <strong class={styles['name']}>{props.describe(props.prize).title}</strong>
     </section>
@@ -42,7 +42,8 @@ const PrizePreview = (props: PrizePreviewProps) => {
 
 export const RecyclerPrizesPage = (props: RecyclerPrizesPageProps) => {
   const readText = useWindowTexts();
-  const { building, commands, recycler } = props.controls.recycling;
+  const { building } = props.controls;
+  const { commands, recycler } = props.controls.recycler;
   const describer = createMemo(() => building.loadDescriber());
   const levels = followSource(recycler, ({ prizeLevels }) => prizeLevels);
   const [picked, setPicked] = createSignal<RecyclerPrize>();

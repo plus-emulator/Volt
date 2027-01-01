@@ -3,7 +3,7 @@ import { type Accessor, createSignal, onCleanup } from 'solid-js';
 import { describePurchaseRefusal } from '../catalogue-panel/create-purchase.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import { createConfirmation } from '../create-confirmation.ts';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { priceInCredits } from '../price-in-credits.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -21,7 +21,7 @@ export interface MarketPurchase {
 }
 
 export const createMarketPurchase = (
-  { commands, marketplace, purse }: MarketplaceControls,
+  { marketplace: { commands, marketplace }, purse }: HotelControls,
   onSettle: () => void,
 ): MarketPurchase => {
   const readText = useWindowTexts();

@@ -1,11 +1,8 @@
-import type { Progress } from '@volt/world';
 import { type Element as SolidElement, Loading, lazy, Show } from 'solid-js';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CatalogueControls } from '../catalogue-controls.ts';
-import type { ContributionList } from '../contribution-list.ts';
-import type { PlacedPart } from '../contributions.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
 import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
@@ -16,11 +13,8 @@ import { PurseBalances } from './purse-balances.tsx';
 import styles from './purse-card.module.css';
 
 interface PurseCardProps {
-  readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'purse' | 'locateImage'>;
-  readonly parts: ContributionList<PlacedPart<object>>;
-  readonly progress: Progress;
+  readonly controls: HotelControls;
   readonly children: SolidElement;
-  readonly onLogOut: () => void;
   readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety') => void;
   readonly onOpenSettings: (section: SettingsSection) => void;
 }
@@ -37,10 +31,10 @@ export const PurseCard = (props: PurseCardProps) => {
   return (
     <div class={styles['corner']}>
       <div class={styles['purse']}>
-        <PurseBalances {...props.controls} />
+        <PurseBalances controls={props.controls} />
         <div class={styles['offers']}>
           <ClubButton controls={props.controls.club} onPress={() => props.onTogglePanel('club')} />
-          <EarningsButton progress={props.progress} onPress={() => props.onTogglePanel('earnings')} />
+          <EarningsButton progress={props.controls.progress.progress} onPress={() => props.onTogglePanel('earnings')} />
         </div>
         <div class={styles['commands']}>
           <button
@@ -51,20 +45,25 @@ export const PurseCard = (props: PurseCardProps) => {
           >
             {readText('toolbar.help')}
           </button>
-          <button class={styles['logout']} type="button" title={readText('toolbar.logout')} onClick={props.onLogOut}>
+          <button
+            class={styles['logout']}
+            type="button"
+            title={readText('toolbar.logout')}
+            onClick={props.controls.logOut}
+          >
             <ArtIcon name="logout" title={readText('toolbar.logout')} />
           </button>
           <SettingsMenu openerClass={styles['settings']} onOpen={props.onOpenSettings} />
         </div>
       </div>
-      <OpenSeasonalBalances {...props.controls} />
+      <OpenSeasonalBalances controls={props.controls} />
       <Show when={hasMysteryKeys()}>
         <Loading>
           <MysteryKeys purse={props.controls.purse} />
         </Loading>
       </Show>
       {props.children}
-      <PlacedParts parts={props.parts} place={NO_PLACE} />
+      <PlacedParts parts={props.controls.contributions.parts.purse} place={NO_PLACE} />
     </div>
   );
 };

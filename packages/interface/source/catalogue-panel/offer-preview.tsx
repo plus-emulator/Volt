@@ -8,7 +8,8 @@ import {
 } from '@volt/world';
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
+import type { OfferDescription } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
@@ -28,7 +29,7 @@ interface OfferPreviewProps {
   readonly isWorn?: boolean;
   readonly songKey?: string | undefined;
   readonly price?: Price | undefined;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onPull?: () => void;
 }
 
@@ -62,7 +63,7 @@ const OfferStage = (props: OfferPreviewProps) => {
           isRaised={Boolean(product().limitedEdition)}
           product={product()}
           groupLook={props.groupLook}
-          openPreview={props.controls.openPreview}
+          openPreview={props.controls.catalogue.openPreview}
           onPull={props.onPull}
         />
       )}
@@ -109,8 +110,8 @@ export const OfferPreview = (props: OfferPreviewProps) => {
               <OfferFacts
                 offer={props.offer}
                 text={props.description.text}
-                hasLimits={!props.controls.warehouse}
-                building={props.controls.recycling.building}
+                hasLimits={!props.controls.catalogue.warehouse}
+                building={props.controls.building}
               />
             </Loading>
           }

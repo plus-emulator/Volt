@@ -24,7 +24,7 @@ interface StartPageProps {
 
 export const StartPage = (props: StartPageProps) => {
   loadPanelArt('snowstorm-play');
-  const { catalogue: shop } = props.controls;
+  const { links } = props.controls;
   const { commands, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   const facts = followSource(snowstorm, (source) => source.facts);
@@ -53,7 +53,7 @@ export const StartPage = (props: StartPageProps) => {
           </div>
         </Show>
         <span class={styles['club']}>
-          <LinkButton onPress={() => shop.links.follow(CLUB_CENTER_LINK)}>
+          <LinkButton onPress={() => links.follow(CLUB_CENTER_LINK)}>
             <ArtIcon name="snowstorm-club" title="HC" />
             <span>{readText('snowwar.get_more_games')}</span>
           </LinkButton>

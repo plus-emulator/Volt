@@ -1,8 +1,8 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createConfirmation } from '../create-confirmation.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createPurchase, describePurchaseRefusal, type OngoingPurchase } from './create-purchase.ts';
@@ -19,7 +19,7 @@ interface PetPurchaseBarProps {
   readonly typeName: string;
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly appearance: string;
   readonly paint: OfferPainting;
 }
@@ -30,7 +30,7 @@ const createNaming = (props: PetPurchaseBarProps, purchase: OngoingPurchase) => 
   const nameCheck = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   const isChecking = () => nameCheck.stage() === 'waiting';
   onCleanup(
-    props.controls.catalogue.subscribe((change) => {
+    props.controls.catalogue.catalogue.subscribe((change) => {
       if (change.kind !== 'petNameChecked' || !isChecking()) return;
       nameCheck.settle(change.refusal ? describePetNameRefusal(readText, change.refusal) : '');
       if (!change.refusal) purchase.start(1);
@@ -49,7 +49,7 @@ const createNaming = (props: PetPurchaseBarProps, purchase: OngoingPurchase) => 
     },
     check: (): void => {
       if (name() === '') nameCheck.ask(readText('catalog.alert.petname.empty'));
-      else nameCheck.send(() => props.controls.commands.checkPetName(name()));
+      else nameCheck.send(() => props.controls.catalogue.commands.checkPetName(name()));
     },
     notice: (): string => nameCheck.notice() || purchase.notice(),
   };

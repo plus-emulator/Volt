@@ -12,7 +12,7 @@ const EVENT_MINUTES = 120;
 
 export const RoomEventPage = (props: RoomEventPageProps) => {
   const readText = useWindowTexts();
-  const { commands } = props.controls.events;
+  const { commands } = props.controls.roomEvents;
   const form = createRoomEvent(props);
   const { confirmation } = form;
   loadPanelArt('room-event');

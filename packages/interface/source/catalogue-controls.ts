@@ -2,30 +2,15 @@ import type {
   Catalogue,
   CatalogueOffer,
   CatalogueProduct,
-  Friends,
   GiftOrder,
   GroupLook,
-  Player,
-  Purse,
   Room,
   Warehouse,
   WarehouseFurniture,
   WrappedGift,
 } from '@volt/world';
 import type { Accessor } from 'solid-js';
-import type { BadgeControls } from './badge-controls.ts';
-import type { ClubControls } from './club-controls.ts';
-import type { PetNames } from './companion-controls.ts';
-import type { DragonAdoptionControls } from './dragon-adoption-controls.ts';
-import type { FurniturePainterLoader } from './furniture-painter.ts';
-import type { GroupControls } from './group-controls.ts';
-import type { LinkControls } from './link-controls.ts';
-import type { MarketplaceControls } from './marketplace-controls.ts';
-import type { MusicControls } from './music-controls.ts';
 import type { ProductPreviewOpener } from './product-preview.ts';
-import type { RecyclerControls } from './recycler-controls.ts';
-import type { RoomEventControls } from './room-event-controls.ts';
-import type { TargetedOfferControls } from './targeted-offer-controls.ts';
 
 export interface OfferDescription {
   readonly title: string;
@@ -105,30 +90,13 @@ export interface CatalogueControls {
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
   readonly placement: OfferPlacement;
-  readonly club: ClubControls;
-  readonly dragonAdoption: DragonAdoptionControls;
-  readonly friends: Friends;
-  readonly groups: GroupControls;
-  readonly links: LinkControls;
-  readonly market: MarketplaceControls;
-  readonly music: MusicControls;
-  readonly purse: Purse;
-  readonly player: Player;
-  readonly recycling: RecyclerControls;
-  readonly events: RoomEventControls;
-  readonly targeted: TargetedOfferControls;
-  readonly badges: BadgeControls;
-  readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
   readonly pages: PageCommands;
   readonly commands: CatalogueCommands;
   readonly gifts: GiftControls;
-  readonly loadFurniturePainter: FurniturePainterLoader;
-  readonly loadPetNames: () => Promise<PetNames>;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadShapeFinder: () => Promise<ShapeFinder>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
   readonly openPreview: ProductPreviewOpener;
-  readonly locateImage: (path: string) => string;
 }
 
 export interface WarehouseCatalogueControls extends CatalogueControls {

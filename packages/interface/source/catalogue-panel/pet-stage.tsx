@@ -1,6 +1,6 @@
 import { type CatalogueOffer, findPetSpecies } from '@volt/world';
 import { useContext } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { type Painters, PainterProvider } from '../painters.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
@@ -11,7 +11,7 @@ interface PetStageProps {
   readonly figure: string;
   readonly breedName: string;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const FRONT_DIRECTION = 2;

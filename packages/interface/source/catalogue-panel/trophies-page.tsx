@@ -1,8 +1,8 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PriceBox } from '../price-box/price-box.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -17,20 +17,20 @@ export const TROPHIES_LAYOUT = 'trophies';
 
 interface TrophiesPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 interface TrophyStageProps {
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly canTurn: boolean;
   readonly onTurn: (step: number) => void;
 }
 
 const TrophyStage = (props: TrophyStageProps) => {
   const offer = createMemo(() => props.offer);
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
+  const paintOffer = useOfferPainter(props.controls.building.loadFurniturePainter);
   const image = createMemo(() => paintOffer(offer())?.());
   return (
     <section class={styles['stage']} aria-label={describer()(offer()).title}>
@@ -59,7 +59,7 @@ export const TrophiesPage = (props: TrophiesPageProps) => {
   const [metal, setMetal] = createSignal<Metal>(METALS[0]);
   const models = createMemo(() => groupByMetal(props.page.offers));
   const offer = createMemo(() => findTrophy(models()[position()], metal()));
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   const turn = (step: number): void => {
     setPosition((current) => (current + step + models().length) % models().length);
   };

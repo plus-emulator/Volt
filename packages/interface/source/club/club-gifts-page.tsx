@@ -1,10 +1,10 @@
 import type { ClubGift } from '@volt/world';
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { describePurchaseRefusal } from '../catalogue-panel/create-purchase.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubGiftList } from './club-gift-list.tsx';
@@ -13,7 +13,7 @@ import { describeClubDays } from './describe-club-days.ts';
 import { ClubGiftQuestion } from './club-gift-question.tsx';
 
 interface ClubGiftsPageProps {
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 interface GiftCountTextProps {
@@ -32,7 +32,7 @@ const GiftCountText = (props: GiftCountTextProps) => {
   return <p class={styles['info']}>{describe()}</p>;
 };
 
-const createGiftChoice = ({ catalogue, club }: CatalogueControls) => {
+const createGiftChoice = ({ catalogue: { catalogue }, club }: HotelControls) => {
   const [chosen, setChosen] = createSignal<ClubGift>();
   const readText = useWindowTexts();
   const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
@@ -62,7 +62,7 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
   loadPanelArt('club-page');
   const readText = useWindowTexts();
   const { club, commands } = props.controls.club;
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   const listed = followSource(club, ({ gifts }) => gifts);
   const elapsedDays = followSource(club, ({ membership }) => membership?.elapsedDays ?? 0);
   const isMember = followSource(club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);

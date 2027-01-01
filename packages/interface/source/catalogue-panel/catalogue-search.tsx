@@ -1,8 +1,8 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueNode, CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -49,7 +49,7 @@ const SearchHeader = (props: SearchHeaderProps) => {
 
 interface SearchResultsProps {
   readonly offers: readonly SearchedOffer[];
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const placeOnPage = (pageId: number): CataloguePage => ({
@@ -62,11 +62,8 @@ const placeOnPage = (pageId: number): CataloguePage => ({
   promotions: [],
 });
 
-const SearchedPreview = (props: {
-  readonly offer: CatalogueOffer | undefined;
-  readonly controls: CatalogueControls;
-}) => {
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+const SearchedPreview = (props: { readonly offer: CatalogueOffer | undefined; readonly controls: HotelControls }) => {
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   return (
     <Show
       when={props.offer}
@@ -92,7 +89,7 @@ const SearchResults = (props: SearchResultsProps) => {
   const [chosen, setChosen] = createSignal<SearchedOffer | undefined>((previous) =>
     props.offers.find(({ offerId }) => offerId === previous?.offerId),
   );
-  const foundOffer = followSource(props.controls.catalogue, (catalogue) => catalogue.foundOffer);
+  const foundOffer = followSource(props.controls.catalogue.catalogue, (catalogue) => catalogue.foundOffer);
   const shownOffer = () => {
     const offer = foundOffer();
     return offer && offer.id === chosen()?.offerId ? offer : undefined;
@@ -100,7 +97,7 @@ const SearchResults = (props: SearchResultsProps) => {
   const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
   const choose = (offer: SearchedOffer): void => {
     setChosen(offer);
-    props.controls.commands.requestOffer(offer.offerId);
+    props.controls.catalogue.commands.requestOffer(offer.offerId);
   };
   return (
     <div class={styles['browser']}>
@@ -128,14 +125,20 @@ const SearchResults = (props: SearchResultsProps) => {
 interface SearchOrPageProps {
   readonly search: CatalogueSearch;
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export const ShownHeader = (props: SearchOrPageProps & { readonly node: CatalogueNode | undefined }) => (
   <Show
     when={props.search.isShown()}
     fallback={
-      <PageHeader {...props.controls} warehouse={props.controls.warehouse} page={props.page} node={props.node} />
+      <PageHeader
+        page={props.page}
+        node={props.node}
+        links={props.controls.links}
+        warehouse={props.controls.catalogue.warehouse}
+        locateImage={props.controls.locateImage}
+      />
     }
   >
     <Loading>

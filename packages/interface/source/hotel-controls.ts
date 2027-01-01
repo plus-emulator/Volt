@@ -1,3 +1,8 @@
+import type { TargetedOfferControls } from './targeted-offer-controls.ts';
+import type { RoomEventControls } from './room-event-controls.ts';
+import type { RecyclerControls } from './recycler-controls.ts';
+import type { DragonAdoptionControls } from './dragon-adoption-controls.ts';
+import type { ClubControls } from './club-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 import type { Player, Purse, Room } from '@volt/world';
 import type { Accessor } from 'solid-js';
@@ -54,10 +59,12 @@ export interface HotelControls {
   readonly catalogue: CatalogueControls;
   readonly chatField: ChatField;
   readonly clickAvatar: (roomIndex: number) => void;
+  readonly club: ClubControls;
   readonly companions: CompanionControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly contents: ContentsControls;
   readonly contributions: Contributions;
+  readonly dragonAdoption: DragonAdoptionControls;
   readonly effects: EffectControls;
   readonly figure: FigureControls;
   readonly firstRoomTexts: Accessor<WindowTexts | undefined>;
@@ -90,12 +97,15 @@ export interface HotelControls {
   readonly progress: ProgressControls;
   readonly purse: Purse;
   readonly readChatCommand: (line: string) => Promise<string>;
+  readonly recycler: RecyclerControls;
   readonly reputation: RoomReputationControls;
   readonly room: Room;
+  readonly roomEvents: RoomEventControls;
   readonly safety: SafetyControls;
   readonly selection: RoomSelection;
   readonly snowstorm: SnowstormControls;
   readonly staff: StaffControls;
+  readonly targetedOffers: TargetedOfferControls;
   readonly trade: TradeControls;
   readonly view: RoomView;
   readonly waitingLines: Accessor<readonly string[]>;

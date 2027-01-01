@@ -16,11 +16,14 @@ interface WarehouseWindowProps {
   readonly onClose: () => void;
 }
 
-const WarehouseWindow = (props: WarehouseWindowProps) => (
-  <SetAside isAside={props.controls.building.isCarrying()}>
-    <CataloguePanel controls={props.controls.warehouse} onClose={props.onClose} />
-  </SetAside>
-);
+const WarehouseWindow = (props: WarehouseWindowProps) => {
+  const warehouseControls: HotelControls = { ...props.controls, catalogue: props.controls.warehouse };
+  return (
+    <SetAside isAside={props.controls.building.isCarrying()}>
+      <CataloguePanel controls={warehouseControls} onClose={props.onClose} />
+    </SetAside>
+  );
+};
 
 export const OpenWarehouse = (props: OpenWarehouseProps) => {
   const { isChoosing, stopChoosing } = props.controls.warehouse.warehouse;

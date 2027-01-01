@@ -9,17 +9,17 @@ import {
   type RoomCategory,
 } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomEventPageProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 type EventDraft = Omit<NewRoomEvent, 'pageId' | 'offerId' | 'isExtending'>;
@@ -59,7 +59,7 @@ const findProblem = ({ name, roomId }: EventDraft): WindowTextKey | undefined =>
 };
 
 export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): RoomEventForm => {
-  const { catalogue, events, purse } = controls;
+  const { purse, room, roomEvents: events } = controls;
   const { canPay, ...shortage } = createShortage(purse);
   const extended = followSource(events.roomEvents, (source) => source.extended);
   onCleanup(() => events.roomEvents.extend(undefined));
@@ -72,10 +72,10 @@ export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): 
     ...EMPTY_TEXTS,
     ...readTexts(extended()),
     ...wanted(),
-    roomId: chooseId(rooms(), wanted().roomId ?? NOTHING_CHOSEN, events.room.visit.roomId),
+    roomId: chooseId(rooms(), wanted().roomId ?? NOTHING_CHOSEN, room.visit.roomId),
     categoryId: chooseId(categories(), wanted().categoryId ?? extended()?.categoryId ?? NOTHING_CHOSEN),
   }));
-  const confirmation = createPurchaseConfirmation(catalogue, {
+  const confirmation = createPurchaseConfirmation(controls.catalogue.catalogue, {
     onBought: () => {
       events.roomEvents.extend(undefined);
       setWanted((current) => ({ ...current, ...EMPTY_TEXTS }));

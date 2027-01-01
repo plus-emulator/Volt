@@ -1,12 +1,12 @@
 import type { Price, TargetedOffer } from '@volt/world';
 import { createSignal, Show, untrack } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import { PageText } from '../catalogue-panel/page-text.tsx';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { QuantityField } from '../catalogue-panel/quantity-field.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -20,7 +20,7 @@ import styles from './targeted-offer-panel.module.css';
 
 interface TargetedOfferPanelProps {
   readonly offer: TargetedOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const OFFER_RULES: WindowRules = { size: [575, 430], place: 'center', margins: [33, 1, 3] };
@@ -82,7 +82,7 @@ const OfferCommands = (props: OfferCommandsProps) => {
 
 export const TargetedOfferPanel = (props: TargetedOfferPanelProps) => {
   const readText = useWindowTexts();
-  const { catalogue, locateImage, targeted } = props.controls;
+  const { catalogue, locateImage, targetedOffers: targeted } = props.controls;
   const offerPrice = followPrice(props);
   const { price, quantity } = offerPrice;
   const minimize = (): void => targeted.commands.minimize(true);
@@ -90,7 +90,7 @@ export const TargetedOfferPanel = (props: TargetedOfferPanelProps) => {
     minimize();
     targeted.commands.request();
   };
-  const confirmation = createPurchaseConfirmation(catalogue, { onBought: finish });
+  const confirmation = createPurchaseConfirmation(catalogue.catalogue, { onBought: finish });
   const readOfferText = createOfferReader(targeted, () => props.offer);
   const title = () => readPlainText(readOfferText(props.offer.title));
   loadPanelArt('shop', 'credit-coin');

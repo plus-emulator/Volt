@@ -1,7 +1,7 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from './page-text.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PriceBox } from '../price-box/price-box.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './room-bundle-page.module.css';
@@ -13,11 +13,11 @@ export const ROOM_BUNDLE_LAYOUT = 'single_bundle';
 interface RoomBundlePageProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export const RoomBundlePage = (props: RoomBundlePageProps) => {
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   return (
     <div class={styles['roomBundle']}>
       <p class={styles['description']}>

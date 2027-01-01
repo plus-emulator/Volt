@@ -1,6 +1,6 @@
 import { Portal } from '@solidjs/web';
 import type { ClubOffer } from '@volt/world';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -14,7 +14,7 @@ interface MembershipQuestionProps {
   readonly offer: ClubOffer;
   readonly isExtension: boolean;
   readonly purchase: OngoingPurchase;
-  readonly locateImage: CatalogueControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
   readonly onHelp: (() => void) | undefined;
   readonly onConfirm: () => void;
 }

@@ -1,6 +1,7 @@
 import { type CatalogueOffer, type CataloguePage, findSingleProduct, type GroupLook, isBundle } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import type { CatalogueControls, OfferDescriber } from '../catalogue-controls.ts';
+import type { OfferDescriber } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { IS_TOUCH } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PageText } from './page-text.tsx';
@@ -30,21 +31,21 @@ const CELL_GAP = 3;
 
 interface OfferBrowserProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly groupChoice?: GroupChoice;
 }
 
-const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueControls, 'links' | 'locateImage'>) => (
+const OfferTeaser = (props: Pick<OfferBrowserProps, 'controls' | 'page'>) => (
   <div class={styles['teaser']}>
     <Show
       when={props.page.layout === TREATMENT_LAYOUT}
       fallback={
         <>
           <Show when={props.page.images[1]}>
-            {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
+            {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
           </Show>
           <p>
-            <PageText markup={props.page.texts[1]} links={props.links} />
+            <PageText markup={props.page.texts[1]} links={props.controls.links} />
           </p>
         </>
       }
@@ -69,13 +70,13 @@ const numberBundles = ({ offers }: CataloguePage): ReadonlyMap<number, number> =
 const OfferGrid = (props: OfferGridProps) => {
   const bundleNumbers = createMemo(() => numberBundles(props.page));
   return (
-    <div class={styles['offers']} data-bare={props.controls.warehouse ? '' : undefined}>
+    <div class={styles['offers']} data-bare={props.controls.catalogue.warehouse ? '' : undefined}>
       <Well>
         <VirtualGrid
           entries={props.shapes.cells()}
-          cellWidth={props.controls.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
-          cellHeight={props.controls.warehouse ? BARE_CELL_SIZE : CELL_HEIGHT}
-          cellGap={props.controls.warehouse ? 0 : CELL_GAP}
+          cellWidth={props.controls.catalogue.warehouse ? BARE_CELL_SIZE : CELL_WIDTH}
+          cellHeight={props.controls.catalogue.warehouse ? BARE_CELL_SIZE : CELL_HEIGHT}
+          cellGap={props.controls.catalogue.warehouse ? 0 : CELL_GAP}
         >
           {(entry) => {
             const offer = () => props.shapes.showChosen(entry());
@@ -87,7 +88,7 @@ const OfferGrid = (props: OfferGridProps) => {
                 groupLook={props.groupLook}
                 isSelected={offer() === props.offer}
                 locateImage={props.controls.locateImage}
-                hasPrice={!props.controls.warehouse}
+                hasPrice={!props.controls.catalogue.warehouse}
                 onSelect={() => props.onChoose(offer())}
                 onPull={() => {
                   props.onChoose(offer());
@@ -109,7 +110,7 @@ interface StagedOfferProps extends OfferBrowserProps {
 }
 
 const StagedOffer = (props: StagedOfferProps) => (
-  <Show when={props.offer} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
+  <Show when={props.offer} fallback={<OfferTeaser page={props.page} controls={props.controls} />}>
     {(shownOffer) => (
       <OfferPreview
         offer={shownOffer()}
@@ -120,7 +121,7 @@ const StagedOffer = (props: StagedOfferProps) => (
         groupLook={props.groupChoice?.group()}
         songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
         isWorn={props.page.layout === TREATMENT_LAYOUT}
-        price={shownOffer().canChooseQuantity || props.controls.warehouse ? undefined : shownOffer()}
+        price={shownOffer().canChooseQuantity || props.controls.catalogue.warehouse ? undefined : shownOffer()}
       />
     )}
   </Show>
@@ -133,7 +134,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   const hasBadgeChoice = () => props.page.layout === BADGE_LAYOUT;
   const [offer, setOffer] = createSignal<CatalogueOffer | undefined>(() => findFirstOffer(props.page));
   const [badgeCode, setBadgeCode] = createSignal('');
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   const shapes = followShapes(props, offer);
   const recoloring = createRecoloring(props, offer);
   const stagedOffer = createMemo(() => {

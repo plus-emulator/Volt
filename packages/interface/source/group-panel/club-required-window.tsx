@@ -22,7 +22,7 @@ export const ClubRequiredWindow = (props: ClubRequiredWindowProps) => {
   const readText = useWindowTexts();
   const close = props.controls.groups.windows.closeClubNeed;
   const join = (): void => {
-    props.controls.catalogue.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
+    props.controls.links.follow(`catalog/open/${CLUB_PAGE_LINK}`);
     close();
   };
   return (

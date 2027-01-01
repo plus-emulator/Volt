@@ -1,7 +1,7 @@
 import type { CatalogueProduct } from '@volt/world';
 import { splitColor } from '@volt/world';
 import { createEffect, createMemo, createSignal, Loading } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Well } from '../well/well.tsx';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -9,7 +9,7 @@ import styles from './offer-browser.module.css';
 
 interface ColorRequestProps {
   readonly product: CatalogueProduct;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onChange: (color: string) => void;
 }
 
@@ -22,7 +22,7 @@ const writeColor = (hexCode: string): string => {
 export const ColorRequest = (props: ColorRequestProps) => {
   const readText = useWindowTexts();
   const typeId = createMemo(() => props.product.typeId);
-  const palette = createMemo(() => props.controls.loadRecolorPalette(typeId()));
+  const palette = createMemo(() => props.controls.contents.loadRecolorPalette(typeId()));
   const [chosenCode, setChosenCode] = createSignal<string>((previous = '') =>
     palette().includes(previous) ? previous : (palette()[0] ?? ''),
   );

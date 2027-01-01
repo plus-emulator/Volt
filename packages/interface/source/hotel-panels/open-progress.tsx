@@ -39,7 +39,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
             <ProgressPanel
               section={props.openPanels.get(name)?.section}
               controls={props.controls.progress}
-              links={props.controls.catalogue.links}
+              links={props.controls.links}
               onOpenProfile={props.controls.profile.open}
               onClose={() => props.onToggle(name)}
             />

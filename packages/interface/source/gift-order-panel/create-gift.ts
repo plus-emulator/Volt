@@ -7,15 +7,15 @@ import {
   type WrappingOptions,
 } from '@volt/world';
 import { type Accessor, createSignal, untrack } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface GiftSources {
   readonly order: GiftOrder;
   readonly options: WrappingOptions;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export interface Gift extends Shortage {
@@ -41,7 +41,8 @@ const findFirstWrapping = (options: WrappingOptions): Wrapping => {
 };
 
 export const createGift = ({ controls, options, order }: GiftSources): Gift => {
-  const { catalogue, gifts, purse } = controls;
+  const { purse } = controls;
+  const { catalogue, gifts } = controls.catalogue;
   const { canPay, dismissShortage, shortCurrency } = createShortage(purse);
   const [recipientName, setRecipientName] = createSignal(untrack(gifts.recipientName));
   const [message, setMessage] = createSignal('');
@@ -77,7 +78,7 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
       if (!canPay(price())) return;
       setRecipientUnknown(false);
       confirmation.send(() =>
-        controls.commands.give({
+        controls.catalogue.commands.give({
           ...order,
           recipientName: recipientName().trim(),
           message: message(),

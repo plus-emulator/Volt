@@ -43,7 +43,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     badgeControls: controls.badges,
     loadFurnitureDescriber: loadDescriber,
     loadFurnitureSearch: loadSearch,
-    locateImage: controls.catalogue.locateImage,
+    locateImage: controls.locateImage,
     folderUrls: pluginUrls,
     turnAvatar: session.avatar.turnTo,
     followLink: stage.links.follow,

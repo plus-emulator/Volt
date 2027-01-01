@@ -1,7 +1,7 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import { PriceBox } from '../price-box/price-box.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,13 +14,13 @@ import { useOfferPainter } from './purchase-question.tsx';
 
 interface ForumPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly groupChoice: GroupChoice;
 }
 
 const ForumPicture = (props: Pick<ForumPageProps, 'controls'> & { readonly offer: CatalogueOffer }) => {
   const offer = createMemo(() => props.offer);
-  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const paintOffer = useOfferPainter(props.controls.building.loadFurniturePainter);
   const image = createMemo(() => paintOffer(offer())?.());
   return (
     <div class={styles['picture']}>

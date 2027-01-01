@@ -1,23 +1,23 @@
 import type { CataloguePage } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { followSource } from '../follow-source.ts';
 import { PageText } from '../catalogue-panel/page-text.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';
 import { ClubOfferCard } from './club-offers.tsx';
 
 interface BuildersClubPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const BUILDERS_ICON = 'catalogue/icon_193.png';
 
 export const BuildersClubPage = (props: BuildersClubPageProps) => {
   const readText = useWindowTexts();
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   const isMember = followSource(props.controls.club.warehouse, (source) => source.isMember);
   const isLocked = () => props.page.layout === 'builders_club_addons' && !isMember();
   return (

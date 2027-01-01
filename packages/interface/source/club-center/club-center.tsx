@@ -2,9 +2,9 @@ import type { Player } from '@volt/world';
 import { onSettled, Show, useContext } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
@@ -25,7 +25,7 @@ const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
 const TOWARDS_THE_COVER = 4;
 
 interface ClubCenterProps {
-  readonly controls: Pick<CatalogueControls, 'club' | 'links'>;
+  readonly controls: HotelControls;
   readonly badges: BadgeControls;
   readonly player: Player;
   readonly onClose: () => void;

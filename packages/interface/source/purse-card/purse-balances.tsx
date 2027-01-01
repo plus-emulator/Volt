@@ -1,6 +1,5 @@
 import type { Purse } from '@volt/world';
 import { For } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import {
   CREDITS,
   DIAMONDS,
@@ -13,8 +12,11 @@ import {
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import styles from './purse-balances.module.css';
+import type { HotelControls } from '../hotel-controls.ts';
 
-type PurseBalancesProps = Pick<CatalogueControls, 'links' | 'locateImage' | 'purse'>;
+interface PurseBalancesProps {
+  readonly controls: HotelControls;
+}
 
 const SHOP_LINK = 'catalog/open';
 
@@ -29,7 +31,7 @@ const listBalances = ({ credits, points }: Purse) => {
 
 export const PurseBalances = (props: PurseBalancesProps) => {
   const readText = useFirstRoomTexts();
-  const balances = followSource(props.purse, listBalances);
+  const balances = followSource(props.controls.purse, listBalances);
   return (
     <ul class={styles['balances']} aria-label="Your purse">
       <For each={balances()} keyed={({ pointsType }) => pointsType}>
@@ -40,11 +42,11 @@ export const PurseBalances = (props: PurseBalancesProps) => {
               type="button"
               data-currency={findPointsName(balance().pointsType)}
               title={readPointsTitle(readText, balance().pointsType)}
-              onClick={() => props.links.follow(findCurrency(balance().pointsType)?.pageLink ?? SHOP_LINK)}
+              onClick={() => props.controls.links.follow(findCurrency(balance().pointsType)?.pageLink ?? SHOP_LINK)}
             >
               {balance().amount}
               <img
-                src={props.locateImage(locatePointsImage(balance().pointsType))}
+                src={props.controls.locateImage(locatePointsImage(balance().pointsType))}
                 alt={readPointsTitle(readText, balance().pointsType)}
                 style={{ '--icon': `var(--icon-${findPointsName(balance().pointsType)})` }}
               />

@@ -1,8 +1,8 @@
 import type { GiftOrder, WrappingOptions } from '@volt/world';
 import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -22,7 +22,7 @@ import { WrappingPicture } from './wrapping-picture.tsx';
 
 interface GiftOrderPanelProps {
   readonly order: GiftOrder;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 interface GiftFormProps extends GiftOrderPanelProps {
@@ -40,7 +40,7 @@ const GiftOrderCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
       />
       <ShortageCard purchase={props.gift} links={props.controls.links} />
       <span class={styles['cancel']}>
-        <LinkButton onPress={() => props.controls.gifts.setOrder(undefined)}>
+        <LinkButton onPress={() => props.controls.catalogue.gifts.setOrder(undefined)}>
           {readText('catalog.gift_wrapping.cancel')}
         </LinkButton>
       </span>
@@ -62,7 +62,7 @@ const GiftForm = (props: GiftFormProps) => {
       <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
         <div class={styles['name']}>
           <RecipientField
-            friends={props.controls.friends}
+            friends={props.controls.friends.friends}
             name={recipientName()}
             onInput={gift.setRecipientName}
             onChoose={(name) => {
@@ -81,14 +81,17 @@ const GiftForm = (props: GiftFormProps) => {
         />
         <div class={styles['picture']}>
           <Loading>
-            <WrappingPicture wrapping={wrapping()} loadFurniturePainter={props.controls.loadFurniturePainter} />
+            <WrappingPicture
+              wrapping={wrapping()}
+              loadFurniturePainter={props.controls.building.loadFurniturePainter}
+            />
           </Loading>
         </div>
         <WrappingFields
           wrapping={wrapping()}
           options={props.options}
           locateImage={props.controls.locateImage}
-          loadShapeFinder={props.controls.loadShapeFinder}
+          loadShapeFinder={props.controls.catalogue.loadShapeFinder}
           onChange={gift.setWrapping}
         />
       </fieldset>
@@ -98,15 +101,15 @@ const GiftForm = (props: GiftFormProps) => {
 };
 
 const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => void }) => {
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
+  const paintOffer = useOfferPainter(props.controls.building.loadFurniturePainter);
   const paint = createMemo(() => paintOffer(props.order.offer));
   const shortage = createShortage(props.controls.purse);
   return (
     <>
       <PurchaseQuestion
         isGift
-        purchase={{ stage: () => 'confirming', cancel: () => props.controls.gifts.setOrder(undefined) }}
+        purchase={{ stage: () => 'confirming', cancel: () => props.controls.catalogue.gifts.setOrder(undefined) }}
         summary={{ ...describer()(props.order.offer), price: props.order.offer, paint: paint() }}
         locateImage={props.controls.locateImage}
         onConfirm={() => {
@@ -119,7 +122,7 @@ const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => v
 };
 
 const GiftWindow = (props: GiftOrderPanelProps) => {
-  const { catalogue, commands } = props.controls;
+  const { catalogue, commands } = props.controls.catalogue;
   const readText = useWindowTexts();
   const options = followSource(catalogue, ({ wrappingOptions }) => wrappingOptions);
   loadPanelArt('alert', 'furniture', 'furniture-warnings', 'recolor');
@@ -130,7 +133,7 @@ const GiftWindow = (props: GiftOrderPanelProps) => {
     <Panel
       title={readText('catalog.gift_wrapping.title')}
       rules={{ size: [342, 482], place: 'center', margins: [35, 6, 7], dragArea: 'window' }}
-      onClose={() => props.controls.gifts.setOrder(undefined)}
+      onClose={() => props.controls.catalogue.gifts.setOrder(undefined)}
     >
       <Show when={options()} fallback={readText('generic.loading')}>
         {(loadedOptions) => <GiftForm {...props} options={loadedOptions()} />}

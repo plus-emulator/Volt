@@ -1,6 +1,6 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, onSettled } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { findPath, listVisibleChildren } from './catalogue-path.ts';
 import { createPagePath, type PagePath } from './create-page-path.ts';
@@ -8,7 +8,7 @@ import { createPagePath, type PagePath } from './create-page-path.ts';
 const OFFER_LINK = /^offerId\/(\d+)$/;
 
 export interface OpenedCatalogue {
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly opening?: PanelOpening | undefined;
 }
 
@@ -28,7 +28,7 @@ const findLinkedPage = (nodes: readonly CatalogueNode[], wantedLink: string) => 
 };
 
 export const followCatalogue = (props: OpenedCatalogue): CatalogueVisit => {
-  const { catalogue, pages } = props.controls;
+  const { catalogue, pages } = props.controls.catalogue;
   const [tabs, setTabs] = createSignal<readonly CatalogueNode[]>([]);
   const [page, setPage] = createSignal(catalogue.page);
   const pagePath = createPagePath(page, pages.openPage);

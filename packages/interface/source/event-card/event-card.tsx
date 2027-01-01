@@ -1,14 +1,14 @@
 import { isRoomOwner } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { RoomEventControls } from '../room-event-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './event-card.module.css';
 import { EventEditing } from './event-editing.tsx';
 import { EventIcon } from './event-icon.tsx';
 
 export interface EventCardProps {
-  readonly controls: RoomEventControls;
+  readonly controls: HotelControls;
   readonly locateImage: (path: string) => string;
   readonly onPromote: () => void;
 }
@@ -27,7 +27,8 @@ const EventOffer = (props: EventCardProps) => {
 
 export const EventCard = (props: EventCardProps) => {
   const readText = useWindowTexts();
-  const { room, roomEvents } = props.controls;
+  const { room } = props.controls;
+  const { roomEvents } = props.controls.roomEvents;
   const running = followSource(roomEvents, (source) => source.running);
   const isOwner = followSource(room, isRoomOwner);
   const [isUnfolded, setIsUnfolded] = createSignal(true);

@@ -2,14 +2,14 @@ import { findMarketFee, type MarketplaceRules, MOST_PER_MARKET_OFFER, type Selli
 import { type Accessor, createSignal, onCleanup, onSettled } from 'solid-js';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { followSource } from '../follow-source.ts';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 interface SaleOptions {
   readonly stack: FurnitureStack;
   readonly rules: MarketplaceRules;
-  readonly controls: MarketplaceControls;
+  readonly controls: HotelControls;
   readonly readText: TextReader;
 }
 
@@ -35,7 +35,7 @@ const SELLING_KEYS = {
 } as const satisfies Record<SellingRefusal, string>;
 
 export const createSale = ({ controls, readText, rules, stack }: SaleOptions): Sale => {
-  const { commands, marketplace } = controls;
+  const { commands, marketplace } = controls.marketplace;
   const { furniture, top } = stack;
   const confirmation = createConfirmation(SILENCE_NOTICE);
   const [price, setPrice] = createSignal(0);

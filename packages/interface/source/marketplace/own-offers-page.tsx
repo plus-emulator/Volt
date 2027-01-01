@@ -3,7 +3,7 @@ import type { OwnMarketOffer } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
-import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -15,7 +15,7 @@ import { OwnOfferRow } from './own-offer-row.tsx';
 import styles from './own-offers.module.css';
 
 interface OwnOffersPageProps {
-  readonly controls: MarketplaceControls;
+  readonly controls: HotelControls;
 }
 
 const RefusalCard = (props: { readonly onClose: () => void }) => {
@@ -62,14 +62,15 @@ const RecallAll = (props: RecallAllProps) => {
 };
 
 export const OwnOffersPage = (props: OwnOffersPageProps) => {
-  const { commands, loadDescriber, loadDescriptions, marketplace } = props.controls;
+  const { loadDescriber, loadDescriptions } = props.controls.building;
+  const { commands, marketplace } = props.controls.marketplace;
   const readText = useWindowTexts();
   const describer = createMemo(() => loadDescriber());
   const descriptions = createMemo(() => loadDescriptions());
   const offers = followSource(marketplace, ({ ownOffers }) => ownOffers);
   const [status, setStatus] = createSignal<OwnMarketOffer['status']>('open');
   const [query, setQuery] = createSignal('');
-  const takingBack = createTakingBack(props.controls);
+  const takingBack = createTakingBack(props.controls.marketplace);
   const hasQuery = ({ furniture }: OwnMarketOffer): boolean =>
     `${describer()(furniture).title} ${descriptions()(furniture)}`.toLowerCase().includes(query());
   const shown = createMemo(() => (offers() ?? []).filter((offer) => offer.status === status() && hasQuery(offer)));

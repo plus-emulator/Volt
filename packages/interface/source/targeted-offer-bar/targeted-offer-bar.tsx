@@ -1,6 +1,6 @@
 import type { TargetedOffer } from '@volt/world';
 import { Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { TargetedOfferControls } from '../targeted-offer-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createOfferClock } from './create-offer-clock.ts';
@@ -10,7 +10,7 @@ import styles from './targeted-offer-bar.module.css';
 interface TargetedOfferBarProps {
   readonly offer: TargetedOffer;
   readonly controls: TargetedOfferControls;
-  readonly locateImage: CatalogueControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 const DEFAULT_ICON = 'targetedoffers/offer_default_icon.png';

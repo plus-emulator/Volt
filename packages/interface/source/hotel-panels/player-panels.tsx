@@ -66,7 +66,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenProgress controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenPanel opening={props.openPanels.get('club')}>
       <ClubCenter
-        controls={props.controls.catalogue}
+        controls={props.controls}
         badges={props.controls.badges}
         player={props.controls.player}
         onClose={() => props.onToggle('club')}
@@ -79,10 +79,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <SmallPlayerPanels controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenHelp controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
-      <DragonAdoptionPanel
-        controls={props.controls.catalogue.dragonAdoption}
-        onClose={() => props.onToggle('dragon-adoption')}
-      />
+      <DragonAdoptionPanel controls={props.controls.dragonAdoption} onClose={() => props.onToggle('dragon-adoption')} />
     </OpenPanel>
   </>
 );

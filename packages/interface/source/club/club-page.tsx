@@ -1,7 +1,7 @@
 import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -13,7 +13,7 @@ import { MembershipQuestion } from './membership-question.tsx';
 
 interface ClubPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {
@@ -74,7 +74,7 @@ const MembershipCard = (props: MembershipCardProps) => {
 
 export const ClubPage = (props: ClubPageProps) => {
   const readText = useWindowTexts();
-  const { catalogue } = props.controls;
+  const { catalogue } = props.controls.catalogue;
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
   const offers = followSource(club, (source) => source.offers ?? []);

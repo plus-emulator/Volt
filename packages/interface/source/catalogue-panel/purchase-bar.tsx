@@ -1,7 +1,7 @@
 import { type CatalogueOffer, type CataloguePage, isBundle, priceOffer } from '@volt/world';
 import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
@@ -17,7 +17,7 @@ import { ShortageCard } from './shortage-card.tsx';
 interface PurchaseBarProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly groupChoice?: GroupChoice | undefined;
   readonly badgeCode?: string | undefined;
 }
@@ -31,8 +31,8 @@ const followRequest = (props: Pick<PurchaseBarProps, 'page' | 'groupChoice' | 'b
 };
 
 const followSummary = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>, quantity: Accessor<number>) => {
-  const describer = createMemo(() => props.controls.loadOfferDescriber());
-  const paintOffer = useOfferPainter(props.controls.loadFurniturePainter);
+  const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
+  const paintOffer = useOfferPainter(props.controls.building.loadFurniturePainter);
   const paint = createMemo(() => paintOffer(props.offer));
   const description = () => describer()(props.offer);
   return (): PurchaseSummary => ({
@@ -54,16 +54,15 @@ const followMembership = (props: Pick<PurchaseBarProps, 'offer' | 'controls'>) =
 
 export const PurchaseBar = (props: PurchaseBarProps) => {
   const readText = useWindowTexts();
-  const purchase = createPurchase(props.controls, () => ({
-    pageId: props.page.id,
-    offer: props.offer,
-  }));
+  const purchase = createPurchase(props.controls, () => ({ pageId: props.page.id, offer: props.offer }));
   followOfferPlacement(props, purchase);
   const [quantity, setQuantity] = createSignal(1);
   const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);
   const isChoosing = () => purchase.stage() === 'choosing';
   const startAsMember = followMembership(props);
+  const give = (): void =>
+    props.controls.catalogue.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: request() });
 
   return (
     <>
@@ -88,11 +87,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         <Show when={props.page.layout !== FORUM_LAYOUT}>
           <PushButton
             isDisabled={!props.offer.canGift || !canStart() || !isChoosing() || quantity() > 1}
-            onPress={() =>
-              startAsMember(() =>
-                props.controls.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: request() }),
-              )
-            }
+            onPress={() => startAsMember(give)}
           >
             {readText('catalog.purchase_confirmation.gift')}
           </PushButton>

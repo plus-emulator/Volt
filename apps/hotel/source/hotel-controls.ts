@@ -164,7 +164,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
   const groups = createGroupControls({ ...sources, ...world, ...settings, ...artSources });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
-  const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
   const friends = createFriendsControls(sources);
@@ -200,7 +199,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     safety: createSafetyControls(sources),
     progress,
     purse: world.purse,
-    ...shopControls,
+    ...createShopControls(sources),
     snowstorm: createSnowstormControls(sources),
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },

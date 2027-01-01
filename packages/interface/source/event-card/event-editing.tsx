@@ -1,20 +1,21 @@
 import { Portal } from '@solidjs/web';
 import type { RunningEvent } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import type { RoomEventControls } from '../room-event-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { EventEditor } from '../room-event/event-editor.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './event-card.module.css';
 
 interface EventEditingProps {
   readonly event: RunningEvent;
-  readonly controls: RoomEventControls;
+  readonly controls: HotelControls;
   readonly onPromote: () => void;
 }
 
 export const EventEditing = (props: EventEditingProps) => {
   const readText = useWindowTexts();
-  const { commands, room, roomEvents } = props.controls;
+  const { room } = props.controls;
+  const { commands, roomEvents } = props.controls.roomEvents;
   const [isEditing, setIsEditing] = createSignal(false);
   const extend = (): void => {
     const { details, roomId } = room.visit;

@@ -27,7 +27,7 @@ interface ContentsSources {
   readonly openPanel: (name: PanelName) => void;
 }
 
-export const createPaletteLoader =
+const createPaletteLoader =
   (names: Promise<FurnitureNames>): ContentsControls['loadRecolorPalette'] =>
   async (typeId) => {
     const { findRecolorPalette } = await import('./recolor-palettes.ts');

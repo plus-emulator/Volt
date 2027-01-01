@@ -1,9 +1,9 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchase, type OngoingPurchase } from '../catalogue-panel/create-purchase.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -13,7 +13,7 @@ interface ClubOfferCardProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly title: string;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly isDisabled?: boolean;
   readonly question: (purchase: OngoingPurchase, onConfirm: () => void) => SolidElement;
   readonly children: SolidElement;
@@ -26,7 +26,7 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
     offer: props.offer,
   }));
   const orderGift = (): void =>
-    props.controls.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: '' });
+    props.controls.catalogue.gifts.setOrder({ pageId: props.page.id, offer: props.offer, request: '' });
   return (
     <article class={styles['card']} aria-label={props.title}>
       <h3 class={styles['length']}>

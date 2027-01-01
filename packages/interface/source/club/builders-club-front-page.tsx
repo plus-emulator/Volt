@@ -1,8 +1,8 @@
 import type { CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PageText } from '../catalogue-panel/page-text.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,7 +10,7 @@ import styles from './builders-club-front-page.module.css';
 
 interface BuildersClubFrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 const MEMBERSHIP_LINK = 'catalog/open/builders_club_membership';

@@ -1,6 +1,6 @@
 import type { CataloguePage } from '@volt/world';
 import { createSignal, For, onCleanup, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -16,12 +16,12 @@ const VOUCHER_ANSWERS = {
 
 interface FrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly onOpenLink: (link: string) => void;
 }
 
 const VoucherField = (props: Pick<FrontPageProps, 'controls'>) => {
-  const { catalogue, commands } = props.controls;
+  const { catalogue, commands } = props.controls.catalogue;
   const readText = useWindowTexts();
   const [code, setCode] = createSignal('');
   const [answer, setAnswer] = createSignal<keyof typeof VOUCHER_ANSWERS>();

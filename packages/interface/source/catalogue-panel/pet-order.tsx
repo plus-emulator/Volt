@@ -1,8 +1,8 @@
 import { type Breed, type CatalogueOffer, type CataloguePage, findPetSpecies, groomHorse } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, useContext } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PainterProvider } from '../painters.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { type BreedChoiceProps, BreedField, BreedSwatches } from './breed-choice.tsx';
@@ -16,7 +16,7 @@ import { PetPurchaseBar } from './pet-purchase-bar.tsx';
 interface PetOrderProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 interface BreedOrderProps extends PetOrderProps {
@@ -63,7 +63,7 @@ const PetChoice = (props: PetChoiceProps) => (
 );
 
 const BreedOrder = (props: BreedOrderProps) => {
-  const { loadPetNames } = props.controls;
+  const { loadPetNames } = props.controls.companions;
   const { loadFigureImage } = useContext(PainterProvider);
   const petNames = createMemo(() => loadPetNames());
   const [breed, setBreed] = createSignal(() => props.firstBreed);
@@ -108,7 +108,7 @@ const BreedOrder = (props: BreedOrderProps) => {
 };
 
 export const PetOrder = (props: PetOrderProps) => {
-  const { catalogue, commands } = props.controls;
+  const { catalogue, commands } = props.controls.catalogue;
   const breeds = followSource(catalogue, () => catalogue.findBreeds(props.offer.productCode));
   createEffect(
     () => props.offer.productCode,

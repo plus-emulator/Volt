@@ -1,6 +1,6 @@
 import type { CataloguePage } from '@volt/world';
 import { lazy } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 
 const BuildersClubFrontPage = lazy(() => import('../club/builders-club-front-page.tsx'), {
@@ -33,7 +33,7 @@ export const SERVICE_LAYOUTS: ReadonlySet<string> = new Set([
 
 interface ServicePageProps {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export const ServicePage = (props: ServicePageProps) => (
@@ -51,10 +51,10 @@ export const ServicePage = (props: ServicePageProps) => (
       <ClubGiftsPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace'}>
-      <MarketPage controls={props.controls.market} links={props.controls.links} />
+      <MarketPage controls={props.controls} links={props.controls.links} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace_own_items'}>
-      <OwnOffersPage controls={props.controls.market} />
+      <OwnOffersPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'recycler'}>
       <RecyclerPage controls={props.controls} />

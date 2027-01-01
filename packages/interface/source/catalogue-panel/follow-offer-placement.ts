@@ -1,15 +1,15 @@
 import type { CatalogueOffer } from '@volt/world';
 import { createEffect, onCleanup } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { OngoingPurchase } from './create-purchase.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface PlacedOffer {
-  readonly controls: Pick<CatalogueControls, 'placement'>;
+  readonly controls: HotelControls;
   readonly offer: CatalogueOffer;
 }
 
 export const followOfferPlacement = (props: PlacedOffer, purchase: OngoingPurchase): void => {
-  const { finish, placedOfferId } = props.controls.placement;
+  const { finish, placedOfferId } = props.controls.catalogue.placement;
   const isPlaced = () => placedOfferId() === props.offer.id;
   const end = (isBought: boolean): void => {
     if (isPlaced()) finish(isBought);

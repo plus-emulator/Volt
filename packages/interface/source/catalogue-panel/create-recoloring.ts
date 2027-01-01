@@ -1,12 +1,12 @@
 import type { CatalogueOffer, CatalogueProduct, CataloguePage } from '@volt/world';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export const RECOLOR_LAYOUT = 'recolorable_furniture';
 
 interface RecoloredPage {
   readonly page: CataloguePage;
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
 }
 
 export interface Recoloring {
@@ -26,7 +26,7 @@ export const createRecoloring = (props: RecoloredPage, offer: Accessor<Catalogue
   const paint = (plainOffer: CatalogueOffer): CatalogueOffer => changeVariant(plainOffer, color());
   return {
     product: () =>
-      props.controls.warehouse && props.page.layout === RECOLOR_LAYOUT ? offer()?.products[0] : undefined,
+      props.controls.catalogue.warehouse && props.page.layout === RECOLOR_LAYOUT ? offer()?.products[0] : undefined,
     paintedOffer: createMemo(() => {
       const chosenOffer = offer();
       return chosenOffer && paint(chosenOffer);

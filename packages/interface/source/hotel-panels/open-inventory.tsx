@@ -43,9 +43,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
         />
       </OpenPanel>
       <LoadedPanel when={soldStack()} isKeyed>
-        {(stack) => (
-          <SellPanel stack={stack()} controls={props.controls.marketplace} onClose={() => setSoldStack(undefined)} />
-        )}
+        {(stack) => <SellPanel stack={stack()} controls={props.controls} onClose={() => setSoldStack(undefined)} />}
       </LoadedPanel>
     </>
   );

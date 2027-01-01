@@ -16,11 +16,11 @@ export const describeMatchOffer = ({ matchCount }: MatchOffer): string =>
   matchCount ? `${matchCount} games` : 'More games';
 
 export const MatchPurchase = (props: MatchPurchaseProps) => {
-  const { catalogue: shop } = props.controls;
+  const { catalogue, locateImage, purse } = props.controls;
   const { commands } = props.controls.snowstorm;
   const [chosen, setChosen] = createSignal<MatchOffer>();
-  const { canPay, ...shortage } = createShortage(shop.purse);
-  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(shop.catalogue);
+  const { canPay, ...shortage } = createShortage(purse);
+  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue.catalogue);
   const choose = (offer: MatchOffer): void => {
     if (!canPay(offer)) return;
     setChosen(offer);
@@ -38,7 +38,7 @@ export const MatchPurchase = (props: MatchPurchaseProps) => {
               price: offer(),
               artName: `matches-${offer().matchCount ?? 0}`,
             }}
-            locateImage={shop.locateImage}
+            locateImage={locateImage}
             onConfirm={() => send(() => commands.buyMatches(offer().id))}
           />
         )}

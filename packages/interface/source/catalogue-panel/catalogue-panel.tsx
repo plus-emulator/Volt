@@ -31,7 +31,7 @@ const CATALOGUE_RULES: WindowRules = {
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const readText = useWindowTexts();
   const { enter, fold, follow, isFolded, open, page, path, tabs } = followCatalogue(props);
-  const search = createCatalogueSearch(props.controls, tabs);
+  const search = createCatalogueSearch(props.controls.catalogue, tabs);
   const shownNode = () => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1);
   const openNode = (wanted: CatalogueNode, chosenOfferId?: number): void => {
     search.hide();
@@ -43,8 +43,8 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
     follow(wanted);
   };
   return (
-    <Panel title={readText(props.controls.title)} rules={CATALOGUE_RULES} onClose={props.onClose}>
-      <div class={styles['catalogue']} data-warehouse={props.controls.warehouse ? '' : undefined}>
+    <Panel title={readText(props.controls.catalogue.title)} rules={CATALOGUE_RULES} onClose={props.onClose}>
+      <div class={styles['catalogue']} data-warehouse={props.controls.catalogue.warehouse ? '' : undefined}>
         <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={openTab} />
         <Show when={page()} fallback={<ShopNotice />}>
           {(shownPage) => (

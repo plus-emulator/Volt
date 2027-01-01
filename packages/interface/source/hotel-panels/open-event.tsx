@@ -9,7 +9,7 @@ const EventCard = lazy(() => import('../event-card/event-card.tsx'), { export: '
 export const OpenEvent = (props: EventCardProps) => {
   const isInside = followSource(props.controls.room, ({ visit }) => visit.phase === 'inside');
   const isOwner = followSource(props.controls.room, isRoomOwner);
-  const hasEvent = followSource(props.controls.roomEvents, ({ running }) => running !== undefined);
+  const hasEvent = followSource(props.controls.roomEvents.roomEvents, ({ running }) => running !== undefined);
   return (
     <LoadedPanel when={isInside() && (isOwner() || hasEvent())}>
       <EventCard {...props} />

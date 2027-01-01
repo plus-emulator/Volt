@@ -1,7 +1,7 @@
 import type { OwnedFurniture } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal, Repeat, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClosedNotice } from './closed-notice.tsx';
@@ -10,7 +10,7 @@ import { SwingingPointer } from './swinging-pointer.tsx';
 import styles from './recycler-widget.module.css';
 
 interface RecyclerWidgetProps {
-  readonly controls: CatalogueControls;
+  readonly controls: HotelControls;
   readonly recycling: Recycling;
   readonly secondsToWait: number;
   readonly isClosed: boolean;
@@ -26,7 +26,7 @@ const Container = (props: { readonly name: string }) => (
   </span>
 );
 
-const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: CatalogueControls['recycling'] }) => {
+const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: HotelControls }) => {
   const describer = createMemo(() => props.controls.building.loadDescriber());
   return (
     <img
@@ -39,12 +39,13 @@ const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: Ca
 };
 
 interface SlotsProps extends Pick<RecyclerWidgetProps, 'recycling' | 'onAdd'> {
-  readonly controls: CatalogueControls['recycling'];
+  readonly controls: HotelControls;
 }
 
 const Slots = (props: SlotsProps) => {
   const readText = useWindowTexts();
-  const { building, settings } = props.controls;
+  const { building } = props.controls;
+  const { settings } = props.controls.recycler;
   const hasDropped = (position: number): boolean => {
     const carrying = building.carrying();
     if (!carrying) return false;
@@ -151,7 +152,7 @@ export const RecyclerWidget = (props: RecyclerWidgetProps) => {
           {caption()}
         </PushButton>
       </span>
-      <Slots controls={props.controls.recycling} recycling={props.recycling} onAdd={props.onAdd} />
+      <Slots controls={props.controls} recycling={props.recycling} onAdd={props.onAdd} />
       <Indicator recycling={props.recycling} />
       <Show when={props.isClosed}>
         <ClosedNotice />

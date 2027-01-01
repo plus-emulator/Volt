@@ -1,10 +1,10 @@
 import type { OwnedFurniture, Price } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { DUCKETS } from '../currency.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createSpin, type Spin } from './create-spin.ts';
 
@@ -34,10 +34,10 @@ export interface Recycling extends Pick<Spin, 'plan' | 'abort'> {
   readonly spin: () => void;
 }
 
-export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
-  const { building, commands, recycler, settings, trade } = recycling;
+export const createRecycling = (controls: HotelControls): Recycling => {
+  const { commands, recycler, settings } = controls.recycler;
   const readText = useWindowTexts();
-  const { canPay, ...shortage } = createShortage(purse);
+  const { canPay, ...shortage } = createShortage(controls.purse);
   const confirmation = createConfirmation(() => readText('recycler.info.closed'));
   const emptySlots: RecyclerSlots = Array.from({ length: settings.slotCount }, () => undefined);
   const [chosen, setChosen] = createSignal<RecyclerSlots>(emptySlots);
@@ -75,8 +75,8 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
     isSpinning,
     spin: () => {
       if (!canChange()) return;
-      if (trade.ownSide) refuse('recycler.alert.trading');
-      else if (canPay(price)) void spin.start(hasWildFurniture(building, chosen()));
+      if (controls.trade.trade.ownSide) refuse('recycler.alert.trading');
+      else if (canPay(price)) void spin.start(hasWildFurniture(controls.building, chosen()));
     },
     abort: spin.abort,
   };

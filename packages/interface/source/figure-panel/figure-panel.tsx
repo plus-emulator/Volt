@@ -17,7 +17,7 @@ export const FigurePanel = (props: FigurePanelProps) => {
   const controls: FigureControls = {
     ...props.controls.figure,
     effects: { controls: props.controls.effects, room: props.controls.room },
-    links: props.controls.catalogue.links,
+    links: props.controls.links,
   };
   return (
     <Panel
