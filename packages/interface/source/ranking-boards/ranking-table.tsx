@@ -1,4 +1,4 @@
-import { listRankingRows, type ShownRanking } from '@volt/world';
+import { hasRankingPage, listRankingRows, type ShownRanking } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { createClock } from '../create-clock.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
@@ -19,7 +19,7 @@ export const RankingTable = (props: RankingTableProps) => {
   const lack = (): string | undefined => {
     const { choices, rowCount } = props.ranking;
     if (choices.length === 0 || rowCount === 0) return text('wiredfurni.variable_leaderboard.no_entries');
-    return rowCount === undefined ? text('wiredfurni.variable_leaderboard.loading') : undefined;
+    return hasRankingPage(props.ranking) ? undefined : text('wiredfurni.variable_leaderboard.loading');
   };
   return (
     <div class={styles['rows']} style={{ '--row-count': props.ranking.pageSize }}>
@@ -43,7 +43,7 @@ export const RankingTable = (props: RankingTableProps) => {
             </tr>
           </thead>
           <tbody>
-            <For each={listRankingRows(props.ranking)}>
+            <For each={lack() ? [] : listRankingRows(props.ranking)}>
               {(row) => (
                 <RankingRowCells
                   row={row}

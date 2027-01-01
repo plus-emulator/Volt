@@ -92,6 +92,9 @@ export const listRankingParts = ({ pageNumber, pageSize }: ShownRanking): readon
   return firstPart === lastPart ? [firstPart] : [firstPart, lastPart];
 };
 
+export const hasRankingPage = (shown: ShownRanking): boolean =>
+  listRankingParts(shown).every((part) => shown.parts.has(part));
+
 export const listRankingRows = (shown: ShownRanking): readonly RankingRow[] => {
   const firstRank = shown.pageNumber * shown.pageSize + 1;
   return listRankingParts(shown)
