@@ -9,6 +9,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { splitSeconds, writeClockPart } from '../write-duration.ts';
 import styles from './report-browser.module.css';
 import type { StaffPageProps } from './staff-page-props.ts';
 
@@ -16,7 +17,6 @@ type ReportTab = 'open' | 'mine' | 'picked';
 
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: 'center', margins: [25, 6, 7] };
 const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
-const SECONDS_PER_MINUTE = 60;
 const MILLISECONDS_PER_SECOND = 1000;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
   { value: 'open', title: 'Open Issues' },
@@ -46,8 +46,8 @@ export const describeReportSource = (sourceId: number): string => REPORT_SOURCES
 export const REPORT_CLOCK_MILLISECONDS = 15_000;
 
 export const describeAge = ({ sentAt }: StaffReport, now: number): string => {
-  const seconds = Math.max(0, Math.floor((now - sentAt) / MILLISECONDS_PER_SECOND));
-  return `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
+  const [hours, minutes] = splitSeconds((now - sentAt) / MILLISECONDS_PER_SECOND);
+  return `${writeClockPart(hours)}:${writeClockPart(minutes)}`;
 };
 
 interface ReportRowProps extends StaffPageProps {
