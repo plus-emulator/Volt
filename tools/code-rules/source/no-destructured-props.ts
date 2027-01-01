@@ -5,20 +5,14 @@ type ComponentFunction = ESTree.ArrowFunctionExpression | ESTree.Function;
 const COMPONENT_NAME = /^[A-Z][a-zA-Z\d]*$/;
 const FIXED_PROPS = new Set([
   'bucket',
-  'companions',
   'controls',
   'groups',
   'hotel',
   'line',
   'navigation',
-  'people',
-  'polls',
   'profiles',
-  'staff',
   'tool',
   'warehouse',
-  'wiredChests',
-  'wiredRoom',
 ]);
 
 const findName = (node: ComponentFunction): string => {
