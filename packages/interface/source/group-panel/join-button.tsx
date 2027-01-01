@@ -9,8 +9,7 @@ import { findMembershipStep, type MembershipStep } from './membership-step.ts';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
-  readonly onJoin: GroupControls['commands']['join'];
-  readonly locateImage: GroupControls['locateImage'];
+  readonly controls: Pick<GroupControls, 'commands' | 'groups' | 'locateImage'>;
 }
 
 export const ACCESS_PICTURES: Readonly<Record<GroupAccess, string>> = {
@@ -27,7 +26,7 @@ const TITLE_KEYS: Readonly<Partial<Record<MembershipStep, WindowTextKey>>> = {
 
 export const JoinButton = (props: JoinButtonProps) => {
   const readText = useWindowTexts();
-  const { isAsked, join } = createJoining(props, (groupId) => props.onJoin(groupId));
+  const { isAsked, join } = createJoining(props);
   const step = () => findMembershipStep(props.details);
   const titleKey = () => {
     const reached = step();
@@ -37,7 +36,7 @@ export const JoinButton = (props: JoinButtonProps) => {
     <Show when={titleKey()}>
       {(key) => (
         <PushButton isDisabled={step() === 'closed' || isAsked()} onPress={join}>
-          <img src={props.locateImage(ACCESS_PICTURES[props.details.access])} alt="" data-group-access />
+          <img src={props.controls.locateImage(ACCESS_PICTURES[props.details.access])} alt="" data-group-access />
           {readText(key())}
         </PushButton>
       )}

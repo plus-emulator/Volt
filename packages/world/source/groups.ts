@@ -22,6 +22,7 @@ export class Groups extends Subscribable {
   #described: GroupDetails | undefined;
   #roomGroupId: number | undefined;
   #roomGroup: GroupDetails | undefined;
+  #joiningRefusalCount = 0;
 
   get own(): readonly OwnGroup[] | undefined {
     return this.#own;
@@ -59,6 +60,10 @@ export class Groups extends Subscribable {
     return this.#roomGroup;
   }
 
+  get joiningRefusalCount(): number {
+    return this.#joiningRefusalCount;
+  }
+
   describe(details: GroupDetails): void {
     this.#described = details;
     if (details.id === this.#roomGroupId) this.#roomGroup = details;
@@ -66,7 +71,7 @@ export class Groups extends Subscribable {
   }
 
   refuseJoining(): void {
-    if (this.#described) this.#described = { ...this.#described };
+    this.#joiningRefusalCount += 1;
     this.announce();
   }
 

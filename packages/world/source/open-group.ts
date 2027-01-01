@@ -68,10 +68,6 @@ export class OpenGroup extends Subscribable {
     this.announce();
   }
 
-  refuseJoining(): void {
-    if (this.#details) this.open({ ...this.#details });
-  }
-
   markFounded(groupId: number): void {
     this.#foundedId = groupId;
     this.announce();

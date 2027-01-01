@@ -23,7 +23,7 @@ const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; r
 
 export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
   const readText = useWindowTexts();
-  const { isAsked, join } = createJoining(props, props.controls.commands.join);
+  const { isAsked, join } = createJoining(props);
   const step = () => findMembershipStep(props.details);
   return (
     <footer class={styles['footer']}>

@@ -46,11 +46,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
                 {readText('groups.invite_friends.title')}
               </PushButton>
             </Show>
-            <JoinButton
-              details={props.details}
-              onJoin={props.controls.commands.join}
-              locateImage={props.controls.locateImage}
-            />
+            <JoinButton details={props.details} controls={props.controls} />
           </span>
         </div>
         {props.children}

@@ -22,7 +22,7 @@ interface GroupBoxProps {
 const GroupAction = (props: GroupBoxProps) => {
   const readText = useWindowTexts();
   const { commands } = props.controls;
-  const { isAsked, join } = createJoining(props, commands.join);
+  const { isAsked, join } = createJoining(props);
   const step = () => findMembershipStep(props.details);
   return (
     <Show

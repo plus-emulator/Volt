@@ -1,17 +1,22 @@
 import type { GroupDetails } from '@volt/world';
 import { createSignal } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 
-export const createJoining = (
-  props: { readonly details: GroupDetails },
-  joinGroup: GroupControls['commands']['join'],
-) => {
-  const [askedDetails, setAskedDetails] = createSignal<GroupDetails>();
+interface JoiningProps {
+  readonly details: GroupDetails;
+  readonly controls: Pick<GroupControls, 'commands' | 'groups'>;
+}
+
+export const createJoining = (props: JoiningProps) => {
+  const { commands, groups } = props.controls;
+  const refusalCount = followSource(groups, (source) => source.joiningRefusalCount);
+  const [asked, setAsked] = createSignal<{ readonly details: GroupDetails; readonly refusalCount: number }>();
   return {
-    isAsked: (): boolean => askedDetails() === props.details,
+    isAsked: (): boolean => asked()?.details === props.details && asked()?.refusalCount === refusalCount(),
     join: (): void => {
-      setAskedDetails(props.details);
-      joinGroup(props.details.id);
+      setAsked({ details: props.details, refusalCount: groups.joiningRefusalCount });
+      commands.join(props.details.id);
     },
   };
 };
