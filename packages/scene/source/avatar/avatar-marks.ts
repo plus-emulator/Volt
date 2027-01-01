@@ -70,16 +70,12 @@ interface MarkedMoment {
   readonly now: number;
 }
 
-export const addMarks = (
-  images: readonly SpriteImage[],
+export const listMarks = (
   marks: AvatarMarks,
   { avatar, expression, habbicon, now }: MarkedMoment,
-): readonly SpriteImage[] => {
-  const placed = [
-    ...(avatar.isTyping ? placeTypingMark(marks, avatar) : []),
-    ...(avatar.isAsleep ? placeNapMark(marks, avatar, now) : []),
-    ...habbicon,
-    ...(expression?.name === 'kiss' ? placeHeart(marks, avatar, now - expression.startedAt) : []),
-  ];
-  return placed.length > 0 ? [...images, ...placed] : images;
-};
+): readonly SpriteImage[] => [
+  ...(avatar.isTyping ? placeTypingMark(marks, avatar) : []),
+  ...(avatar.isAsleep ? placeNapMark(marks, avatar, now) : []),
+  ...habbicon,
+  ...(expression?.name === 'kiss' ? placeHeart(marks, avatar, now - expression.startedAt) : []),
+];

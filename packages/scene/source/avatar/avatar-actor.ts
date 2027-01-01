@@ -4,7 +4,7 @@ import type { Sprite } from '../sprite.ts';
 import { poseInArena } from './arena-pose.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
 import { AvatarHabbicon } from './avatar-habbicon.ts';
-import { addMarks, type AvatarMarks, findNapChange } from './avatar-marks.ts';
+import { type AvatarMarks, findNapChange, listMarks } from './avatar-marks.ts';
 import { AvatarMood } from './avatar-mood.ts';
 import { type BodyPose, poseActions } from './body-pose.ts';
 import type { Dance } from './dance.ts';
@@ -150,7 +150,8 @@ export class AvatarActor {
     const isPlaying = isActive || isAnimated || danceFrame !== undefined || effectFrames.length > 1;
     return {
       art,
-      images: addMarks(images, marks, {
+      images,
+      marks: listMarks(marks, {
         avatar: this.#avatar,
         expression: this.#mood.expression,
         habbicon: this.#habbicon.place(this.#avatar, now),
@@ -215,18 +216,23 @@ export class AvatarActor {
     this.#mood.update(this.#avatar, now);
   }
 
-  #place({ art, effectFrame, images }: ShownPose): readonly Sprite[] {
+  #place({ art, effectFrame, images, marks }: ShownPose): readonly Sprite[] {
     const body = placeAvatar(this.#avatar, this.#position, images);
-    const sprites = this.#effect
+    const [figure = body, ...effectSprites] = this.#effect
       ? placeEffect(this.#effect, {
           body,
           frame: effectFrame,
           direction: this.#turn(this.#avatar.bodyRotation),
           groundShift: findGroundShift(this.#avatar),
         })
-      : [body];
+      : [];
     const hasShadow = art.shadow !== undefined && this.#isUpright && !isRiding(this.#avatar);
-    return hasShadow ? [placeShadow(this.#position, art.shadow), ...sprites] : sprites;
+    return [
+      ...(hasShadow ? [placeShadow(this.#position, art.shadow)] : []),
+      figure,
+      ...(marks.length > 0 ? [{ ...figure, images: marks, isMark: true }] : []),
+      ...effectSprites,
+    ];
   }
 
   #findQuietChange(now: number): number {

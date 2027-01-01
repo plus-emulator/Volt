@@ -43,4 +43,5 @@ export interface Sprite {
   readonly owner: SpriteOwner | undefined;
   readonly opacity?: number;
   readonly ownLight?: number;
+  readonly isMark?: boolean;
 }

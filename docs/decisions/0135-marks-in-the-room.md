@@ -12,4 +12,4 @@ Plugins get the same looks. `picking.highlight` took furniture and one of the co
 
 A chosen area recolours the floor itself: brighter for a Wired selector, darker for the area hider. Furniture is drawn at a fifth of its strength while the window is open, and only avatars can be clicked. An area that a plugin lets the player drag marks the floor and leaves the furniture as it is. A drag with Shift starts an area without the button, as in the official client.
 
-The player, typing signs and carried items are one picture in our client. A mark therefore also changes a typing sign, which the official client leaves alone.
+The player and carried items are one picture in our client. What floats beside the head, which is a typing sign, a sleeping sign, a heart or a habbicon, is a picture of its own. It keeps its colours, because the official client marks only the picture of the body. It has the depth and the owner of the player, so nothing comes between the two and a click on it still reaches the player.
