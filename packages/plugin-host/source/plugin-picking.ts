@@ -9,8 +9,9 @@ const isHolderList = isListOf(isRecordOf<HolderReference>({ kind: isOneOf('floor
 export const createPluginPicking = (run: PluginRun, picking: RoomPicking): PluginApi['picking'] => ({
   highlight: (holders, look) => {
     if (!isLook(look)) throw new TypeError(`A highlight needs one of the looks ${HIGHLIGHT_LOOKS.join(', ')}`);
-    if (!isHolderList(holders)) throw new TypeError('A highlight needs holders with a kind and an id');
-    return run.keep(picking.highlight(holders, look));
+    const plainHolders = Array.from(holders, ({ id, kind }) => ({ id, kind }));
+    if (!isHolderList(plainHolders)) throw new TypeError('A highlight needs holders with a kind and an id');
+    return run.keep(picking.highlight(plainHolders, look));
   },
   pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
   pickTile: (onPick) => run.keep(picking.pickTile(run.protect(onPick))),
