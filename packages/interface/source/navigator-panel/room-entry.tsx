@@ -32,7 +32,7 @@ export const RoomEntry = (props: RoomEntryProps) => {
     if (navigator.lockedRoom) notePress(event);
   };
   return (
-    <button class={styles()['entry']} type="button" title={props.listing.description} onClick={enter}>
+    <button class={styles()['entry']} type="button" title={readText('navigator.tooltip.go.to.room')} onClick={enter}>
       <Show when={props.hasPicture}>
         <span class={styles()['picture']}>
           <RoomPicture

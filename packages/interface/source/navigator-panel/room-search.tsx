@@ -38,7 +38,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
 
   return (
     <div class={styles['navigator']}>
-      <nav class={styles['shelf']}>
+      <nav class={styles['shelf']} title={readText('navigator.tooltip.select.tab')}>
         <button
           class={styles['saved']}
           type="button"

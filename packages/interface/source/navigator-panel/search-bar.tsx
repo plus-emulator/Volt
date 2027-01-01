@@ -49,6 +49,7 @@ export const SearchBar = (props: SearchBarProps) => {
       />
       <span
         class={styles['field']}
+        title={readText('navigator.tooltip.filter.input')}
         data-left-over={wanted().isLeftOver ? '' : undefined}
         onFocusIn={() => {
           if (wanted().isLeftOver) props.draft.change({ isLeftOver: false });

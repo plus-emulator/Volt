@@ -35,7 +35,12 @@ export const RoomSections = (props: RoomSectionsProps) => {
                   if (open === isFolded()) choices.foldSection(section().code, !open);
                 }}
               >
-                <summary class={styles['title']}>{section().title || nameSection(readText, section().code)}</summary>
+                <summary
+                  class={styles['title']}
+                  title={readText(`navigator.tooltip.category.${isFolded() ? 'expand' : 'collapse'}`)}
+                >
+                  {section().title || nameSection(readText, section().code)}
+                </summary>
                 <Show when={!isFolded()}>
                   <SectionRooms
                     section={section()}
