@@ -67,7 +67,6 @@
     color: var(--color-text-on-dark);
     font-weight: bold;
     -webkit-text-stroke: 0.25rem var(--outline);
-    paint-order: stroke fill;
 
     &[data-team="1"] {
       --outline: var(--color-blue-team);

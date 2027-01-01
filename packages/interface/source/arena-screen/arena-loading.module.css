@@ -14,7 +14,6 @@
     font-size: var(--font-size-title-large);
     line-height: 1.4375rem;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
-    paint-order: stroke fill;
   }
 
   .preview {

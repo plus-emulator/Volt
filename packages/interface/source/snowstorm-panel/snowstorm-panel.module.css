@@ -13,6 +13,7 @@
     padding: 6.5rem 0.75rem 0.5rem;
     background: var(--icon-snowstorm-sky) 0 0 no-repeat;
     image-rendering: pixelated;
+    paint-order: stroke fill;
     color: var(--color-text-on-bright);
     overflow: auto;
 
@@ -43,7 +44,6 @@
     line-height: 1.625rem;
     text-align: center;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
-    paint-order: stroke fill;
   }
 
   .pitch {

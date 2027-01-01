@@ -37,7 +37,6 @@
     line-height: 1.75rem;
     white-space: nowrap;
     -webkit-text-stroke: 0.25rem var(--outline);
-    paint-order: stroke fill;
   }
 
   .awardPlace {
@@ -55,7 +54,6 @@
     overflow: clip visible;
     font-size: var(--font-size-large);
     -webkit-text-stroke: 0.1875rem var(--outline);
-    paint-order: stroke fill;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -115,7 +113,6 @@
     color: var(--color-text-on-dark);
     font-size: var(--font-size-heading-large);
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
-    paint-order: stroke fill;
 
     &[data-empty] {
       -webkit-text-stroke-color: #f00;

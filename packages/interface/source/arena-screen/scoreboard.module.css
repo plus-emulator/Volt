@@ -22,13 +22,11 @@
   .blue {
     inset-inline-start: 1.8125rem;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
-    paint-order: stroke fill;
   }
 
   .red {
     inset-inline-start: 6.5rem;
     -webkit-text-stroke: 0.25rem var(--color-red-team);
-    paint-order: stroke fill;
   }
 
   .time {
@@ -39,7 +37,6 @@
     font-weight: bold;
     line-height: 1.9375rem;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
-    paint-order: stroke fill;
 
     &[data-hurry] {
       animation: blink-time 1s steps(1) infinite;

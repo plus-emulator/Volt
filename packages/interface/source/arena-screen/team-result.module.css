@@ -19,7 +19,6 @@
       text-align: end;
       font-weight: normal;
       -webkit-text-stroke: 0.1875rem var(--outline);
-      paint-order: stroke fill;
     }
   }
 

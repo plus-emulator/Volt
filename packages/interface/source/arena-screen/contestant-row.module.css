@@ -60,7 +60,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     -webkit-text-stroke: 0.1875rem var(--outline);
-    paint-order: stroke fill;
   }
 
   .score {
@@ -73,6 +72,5 @@
     font-size: var(--font-size-heading);
     font-weight: bold;
     -webkit-text-stroke: 0.25rem var(--ball-outline);
-    paint-order: stroke fill;
   }
 }
