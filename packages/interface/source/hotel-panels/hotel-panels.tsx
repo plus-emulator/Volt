@@ -10,6 +10,7 @@ import { OpenInventory } from './open-inventory.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
+import { OpenRentQuestion } from '../rental/open-rent-question.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenNavigator } from './open-navigator.tsx';
@@ -49,12 +50,12 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenTargetedOffer controls={props.controls} />
       <OpenInventory
         controls={props.controls}
-        canBuild={props.canBuild}
         opening={openPanels.get('inventory')}
         onOpenShop={() => open('catalogue')}
         onStartTrade={() => open('inventory', 'furniture')}
         onClose={() => toggle('inventory')}
       />
+      <OpenRentQuestion controls={props.controls} />
       <OpenFigure controls={props.controls} opening={openPanels.get('figure')} onClose={() => toggle('figure')} />
       <OpenFriends controls={props.controls} panels={panels} />
       <OpenSettings controls={props.controls} opening={openPanels.get('settings')} onClose={() => toggle('settings')} />

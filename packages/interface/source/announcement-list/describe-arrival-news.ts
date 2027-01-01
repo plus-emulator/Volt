@@ -49,6 +49,7 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
       values: { claim_name: { key: 'claim_product.name.cursed_dragon_adoption' } },
     },
   }),
+  raffle: ({ outcome }) => ({ message: { key: `notification.raffle.${outcome}` }, picture: { art: 'notice-limited' } }),
   recyclerBox: () => ({ message: { key: 'notifications.text.recycle.ok' }, picture: { art: 'notice-recycled' } }),
   earnings: () => ({
     message: { key: 'notification.earning.new' },

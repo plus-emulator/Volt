@@ -74,7 +74,7 @@ export class WallCarrier {
 
   #fit({ id, state, typeId }: WallCargo, spot: WallSpot): WallFurniture {
     if (this.#fittedFurniture && isSameSpot(spot, this.#fittedFurniture.spot)) return this.#fittedFurniture;
-    const { ownerId, usableBy } = PLAIN_FURNITURE;
-    return { id, typeId, state, spot, ownerId, usableBy };
+    const { ownerId, rental, usableBy } = PLAIN_FURNITURE;
+    return { id, typeId, state, spot, ownerId, rental, usableBy };
   }
 }

@@ -10,7 +10,7 @@ interface InventoryButtonProps extends ToolbarToggles {
   readonly visit: RoomVisit;
 }
 
-const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge'];
+const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'rental', 'pet', 'bot', 'badge'];
 
 export const InventoryButton = (props: InventoryButtonProps) => (
   <Show when={props.visit.phase === 'inside'}>

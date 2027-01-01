@@ -1,3 +1,5 @@
+export const SHOP_LINK = 'catalog/open';
+
 export const EVENT_SHOP_LINK = 'catalog/open/room_ad';
 
 export interface LinkControls {

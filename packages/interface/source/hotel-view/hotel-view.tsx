@@ -6,6 +6,7 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
+import { LimitedReleaseCard } from './limited-release-card.tsx';
 import { PromotionBrowser } from './promotion-browser.tsx';
 import { Reception } from './reception.tsx';
 
@@ -20,9 +21,11 @@ export const HotelView = (props: HotelViewProps) => {
   const { hotelNews: news } = props.controls;
   const promotions = followSource(news.hotelNews, (hotelNews) => hotelNews.promotions);
   const bonusRare = followSource(news.hotelNews, (hotelNews) => hotelNews.bonusRare);
+  const limitedRelease = followSource(news.hotelNews, (hotelNews) => hotelNews.limitedRelease);
   const colors = news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
     news.commands.requestBonusRare();
+    news.commands.requestLimitedRelease();
     if (hasFreshPromotions()) return;
     notePromotionRequest();
     news.commands.requestHotelPromotions();
@@ -41,6 +44,9 @@ export const HotelView = (props: HotelViewProps) => {
         <Loading>
           <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.controls} />}</Show>
         </Loading>
+        <Show when={limitedRelease()}>
+          {(release) => <LimitedReleaseCard release={release()} controls={props.controls} />}
+        </Show>
         <Show when={promotions().length > 0}>
           <PromotionBrowser promotions={promotions()} controls={props.controls} />
         </Show>

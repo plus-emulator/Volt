@@ -93,6 +93,7 @@ const createRoomControls = ({
   | 'contents'
   | 'picking'
   | 'polls'
+  | 'rentals'
   | 'reputation'
   | 'room'
   | 'selection'
@@ -104,6 +105,7 @@ const createRoomControls = ({
   contents: stage.contents,
   picking: stage.picking,
   polls: { roomPolls: world.roomPolls, commands: session.panelCommands.polls },
+  rentals: { rentals: world.rentals, commands: session.panelCommands.rentals },
   reputation: { reputation: world.roomReputation, commands: session.reputation },
   room: world.room,
   selection: stage.selection,

@@ -1,5 +1,5 @@
 import type { SpriteOwner, TouchedFurniture } from '@volt/scene';
-import type { Player, Room, Tile } from '@volt/world';
+import { canPlaceFurniture, type FurnitureReference, type Player, type Room, type Tile } from '@volt/world';
 import { followCarriedKeys } from './carried-keys.ts';
 import { followGesture, type Gesture } from './pointer-gesture.ts';
 import type { BuildingShortcut, RoomBuilder } from './room-builder.ts';
@@ -142,7 +142,7 @@ export class RoomPointer {
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
-    const { builder, clicks, picker, room } = this.#options;
+    const { builder, clicks, picker } = this.#options;
     const shortcut = this.#chooseShortcut(event);
     if (owner.kind === 'avatar') {
       if (picker.hasPickedAvatar(owner.roomIndex)) return true;
@@ -153,9 +153,15 @@ export class RoomPointer {
       clicks.click(undefined);
       return true;
     }
-    if (!shortcut || !room.canBuild) return false;
+    if (!shortcut || !this.#canChange(owner)) return false;
     builder.changeFurniture(owner, shortcut);
     return true;
+  }
+
+  #canChange(reference: FurnitureReference): boolean {
+    const { player, room } = this.#options;
+    const furniture = room.findFurniture(reference);
+    return room.canBuild || (canPlaceFurniture(room) && furniture?.ownerId === player.details?.id);
   }
 
   #chooseShortcut(event: PointerEvent) {

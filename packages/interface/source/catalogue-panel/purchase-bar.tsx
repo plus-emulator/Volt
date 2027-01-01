@@ -19,7 +19,7 @@ interface PurchaseBarProps {
   readonly offer: CatalogueOffer;
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+    'announcements' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
   >;
   readonly groupChoice?: GroupChoice | undefined;
   readonly badgeCode?: string | undefined;
@@ -81,6 +81,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
         purchase={purchase}
         notice={purchase.notice()}
         summary={summary()}
+        action={props.offer.isRental ? 'rent' : 'buy'}
         canStart={canStart()}
         isStretched
         locateImage={props.controls.locateImage}

@@ -111,7 +111,7 @@ const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => v
   return (
     <>
       <PurchaseQuestion
-        isGift
+        action="gift"
         purchase={{ stage: () => 'confirming', cancel: () => props.controls.catalogue.gifts.setOrder(undefined) }}
         summary={{ ...describer()(props.order.offer), price: props.order.offer, paint: paint() }}
         locateImage={props.controls.locateImage}

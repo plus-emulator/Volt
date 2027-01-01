@@ -13,6 +13,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { OngoingPurchase } from './create-purchase.ts';
 import styles from './purchase-question.module.css';
+import { RaffleProgress } from './raffle-progress.tsx';
 
 export type OfferPainting = () => Promise<ImageData | undefined>;
 
@@ -39,10 +40,13 @@ export interface PurchaseSummary extends Partial<OfferDescription> {
   readonly layout?: 'targeted';
 }
 
+export type PurchaseAction = 'buy' | 'gift' | 'rent';
+
 export interface PurchaseQuestionProps {
-  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'> & Partial<Pick<OngoingPurchase, 'holdPicture'>>;
+  readonly purchase: Pick<Confirmation, 'stage' | 'cancel'> &
+    Partial<Pick<OngoingPurchase, 'holdPicture' | 'isInRaffle'>>;
   readonly summary: PurchaseSummary;
-  readonly isGift?: boolean;
+  readonly action?: PurchaseAction;
   readonly locateImage: (path: string) => string;
   readonly onConfirm: () => void;
 }
@@ -67,7 +71,7 @@ const PurchasePicture = (props: { readonly paint: OfferPainting; readonly summar
   );
 };
 
-const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfirm'>) => {
+const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'action' | 'onConfirm'>) => {
   const readText = useWindowTexts();
   const freeItems = () => (props.summary.layout ? 0 : countFreeItems(props.summary.quantity ?? 1));
   return (
@@ -101,25 +105,34 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfir
 export const PurchaseQuestion = (props: PurchaseQuestionProps) => {
   const readText = useWindowTexts();
   const isWaiting = () => props.purchase.stage() === 'waiting';
+  const isInRaffle = () => props.purchase.isInRaffle?.() ?? false;
+  const isLocked = () => isWaiting() && !isInRaffle();
   return (
     <ModalCard
       title={readText(
-        props.isGift ? 'catalog.purchase_confirmation.gift.title' : 'catalog.purchase_confirmation.title',
+        props.action === 'gift' ? 'catalog.purchase_confirmation.gift.title' : 'catalog.purchase_confirmation.title',
       )}
       look="purchase"
-      isLocked={isWaiting()}
-      field={() => <PurchaseDetails {...props} />}
+      isLocked={isLocked()}
+      field={() => (
+        <>
+          <PurchaseDetails {...props} />
+          <Show when={isInRaffle()}>
+            <RaffleProgress />
+          </Show>
+        </>
+      )}
       onClose={() => {
-        if (!isWaiting()) props.purchase.cancel();
+        if (!isLocked()) props.purchase.cancel();
       }}
     >
       {(close) => (
         <>
-          <PushButton isDisabled={isWaiting()} onPress={close}>
+          <PushButton isDisabled={isLocked()} onPress={close}>
             {readText('catalog.purchase_confirmation.cancel')}
           </PushButton>
           <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
-            {readText(props.isGift ? 'catalog.purchase_confirmation.gift' : 'catalog.purchase_confirmation.buy')}
+            {readText(`catalog.purchase_confirmation.${props.action ?? 'buy'}`)}
           </PushButton>
         </>
       )}

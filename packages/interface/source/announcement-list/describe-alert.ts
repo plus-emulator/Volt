@@ -67,7 +67,15 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'friendlist.listfull.title' },
     text: { key: 'friendlist.listfull.text', values: { mylimit: limit, clublimit: clubLimit } },
   }),
+  limitedEditionSoldOut: () => ({
+    title: { key: 'catalog.alert.limited_edition_sold_out.title' },
+    text: { key: 'catalog.alert.limited_edition_sold_out.message' },
+  }),
   message: describeMessage,
+  purchaseForbidden: ({ isClubNeeded }) => ({
+    title: { key: 'catalog.alert.purchasenotallowed.title' },
+    text: { key: `catalog.alert.purchasenotallowed.${isClubNeeded ? 'hc' : 'unknown'}.description` },
+  }),
   questExpired: () => ({ title: { key: 'quests.expired.title' }, text: { key: 'quests.expired.body' } }),
   refused: describeRefusal,
   renamed: ({ name }) => ({

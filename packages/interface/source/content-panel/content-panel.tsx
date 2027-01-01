@@ -5,6 +5,7 @@ import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PetPackagePanel } from '../pet-package-panel/pet-package-panel.tsx';
+import { RentableSpacePanel } from '../rentable-space-panel/rentable-space-panel.tsx';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 import { BoxPanels } from './box-panels.tsx';
 import { createContentFinder } from './create-content-finder.ts';
@@ -26,6 +27,9 @@ export const ContentPanel = (props: ContentPanelProps) => {
         </Match>
         <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
         <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={props.controls} />}</Match>
+        <Match when={find('rentableSpace')}>
+          {(space) => <RentableSpacePanel space={space()} controls={props.controls} />}
+        </Match>
         <Match when={find('petPackage')}>
           {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={props.controls} />}
         </Match>
