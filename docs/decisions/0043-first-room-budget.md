@@ -68,13 +68,15 @@ While the script loads, the room goes on. Movement, chat and furniture are appli
 
 A room packet can still overtake a panel packet about the same thing. A player opens a note, and before the script is there somebody removes the note or the player leaves the room. In the old order the window would open and close again. So the client remembers which furniture and which room went away during the wait. It drops a waiting packet about the contents of furniture or about Wired when its furniture or its room went away after it arrived.
 
-If the download fails, the client discards the waiting panel commands and panel packets. It still applies the waiting hotel packets. The client asks the player to reopen the window. A new request retries the download without replaying old commands.
+If the download fails, the client tries it two more times, 1.5 seconds apart. Everything that waits keeps waiting, in the same order. After the third failure the client discards the waiting panel commands and panel packets. It still applies the waiting hotel packets. The client then asks the player to open the room or window again. A new request retries the download without replaying old commands.
 
 A packet that arrives at sign-in or when a player enters a plain room does not belong in the list. The parts of group badges do not either, because group furniture needs them.
 
 `staffDeskOpened` and `staffReportChanged` are hotel packets for the same reason. The hotel sends the first one to staff at sign-in, and the toolbar counts the reports that nobody handles. If it waited for the first panel, staff would not see that somebody needs help. As panel packets they cost each staff player 14.3 KB in the first room. As hotel packets they cost every player 0.4 KB.
 
 `cinematicOrdered` is a panel packet although it is about the room. Only rooms with a Wired film send it. The first film of a visit can start a moment later, while the script loads, and every other player saves its code. A film that waits is dropped when the player leaves the room.
+
+The hotel holds the player in place during a film, and sends the film once per visit. A film that the client discards therefore leaves the player standing still without a reason. The two retries get a film past a short fault of the connection. When all three tries fail, the player has to leave the room and enter it again, and the notice says so.
 
 ## Rejected
 

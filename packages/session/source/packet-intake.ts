@@ -35,10 +35,13 @@ const CHANGES_TO_PANELS: ReadonlySet<IncomingPacket['kind']> = new Set([
 
 const LOADING_FAILURE = {
   kind: 'notice',
-  text: 'Part of the hotel could not be loaded. Close this window and open it again.',
+  text: 'Part of the hotel could not be loaded. Open the room or window again.',
   imageUrl: undefined,
   onPress: undefined,
 } as const;
+
+const MOST_RETRIES = 2;
+const RETRY_PAUSE_MILLISECONDS = 1500;
 
 export class PacketIntake {
   readonly #sources: IntakeSources;
@@ -46,7 +49,6 @@ export class PacketIntake {
   #panelPackets: PanelPackets | undefined;
   #panelCommands: PanelCommands | undefined;
   #loading: Promise<void> | undefined;
-  #loadingError: unknown;
   #hasReportedFailure = false;
   #waitingSteps: (() => void)[] | undefined;
   #roomLosses: RoomLoss[] = [];
@@ -95,19 +97,14 @@ export class PacketIntake {
     else handle(packet);
   }
 
-  #receivePanelPacket(frame: Uint8Array): void {
-    const packet = this.#panelPackets?.decodePanelPacket(frame);
-    if (packet) this.#sources.handle(packet);
-  }
-
-  #receiveHeldPacket(frame: Uint8Array, laterLosses: readonly RoomLoss[]): void {
+  #receivePanelPacket(frame: Uint8Array, laterLosses: readonly RoomLoss[] = []): void {
     const packet = this.#panelPackets?.decodePanelPacket(frame);
     if (packet && !this.#panelPackets?.hasLostSubject(packet, laterLosses)) this.#sources.handle(packet);
   }
 
   #hold(frame: Uint8Array): void {
     const lossCount = this.#roomLosses.length;
-    this.#queue(() => this.#receiveHeldPacket(frame, this.#roomLosses.slice(lossCount)));
+    this.#queue(() => this.#receivePanelPacket(frame, this.#roomLosses.slice(lossCount)));
   }
 
   #queue(step: () => void): void {
@@ -121,7 +118,10 @@ export class PacketIntake {
     await this.#loadPanelPackets();
     stopFollowing();
     this.#waitingSteps = undefined;
-    if (!this.#panelPackets) this.#reportFailure();
+    if (!this.#panelPackets && !this.#hasReportedFailure) {
+      this.#hasReportedFailure = true;
+      this.#sources.world.announcements.add(LOADING_FAILURE);
+    }
     for (const step of waitingSteps) this.#attempt(step);
     this.#roomLosses = [];
   }
@@ -137,21 +137,19 @@ export class PacketIntake {
     return this.#loading;
   }
 
-  async #importPanelPackets(): Promise<void> {
+  async #importPanelPackets(retriesLeft = MOST_RETRIES): Promise<void> {
     try {
       this.#panelPackets = await import('./panel-packets.ts');
       this.#panelCommands = this.#panelPackets.createPanelCommands(this.#sources);
     } catch (error) {
-      this.#loading = undefined;
-      this.#loadingError = error;
+      if (retriesLeft > 0) {
+        await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MILLISECONDS));
+        await this.#importPanelPackets(retriesLeft - 1);
+      } else {
+        this.#loading = undefined;
+        reportError(error);
+      }
     }
-  }
-
-  #reportFailure(): void {
-    if (this.#hasReportedFailure) return;
-    this.#hasReportedFailure = true;
-    reportError(this.#loadingError);
-    this.#sources.world.announcements.add(LOADING_FAILURE);
   }
 
   #attempt(step: () => void): void {
