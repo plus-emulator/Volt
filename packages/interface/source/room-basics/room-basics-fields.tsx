@@ -1,4 +1,5 @@
 import type { Navigator, RoomBasics } from '@volt/world';
+import { createMemo } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
@@ -24,8 +25,9 @@ interface RoomBasicsFieldsProps {
 export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
   const text = useWindowTexts();
   const type = (change: Partial<RoomBasics>): void => (props.onType ?? props.onChange)(change);
-  const categories = followSource(props.navigator, (navigator) =>
-    navigator.categories
+  const categories = followSource(props.navigator, (navigator) => navigator.categories);
+  const categoryOptions = createMemo(() =>
+    categories()
       .filter(({ canChoose, id }) => canChoose || id === props.basics.category)
       .map(({ id, name }) => ({ value: id, title: name })),
   );
@@ -51,7 +53,7 @@ export const RoomBasicsFields = (props: RoomBasicsFieldsProps) => {
       </LabelledField>
       <SelectField
         title={text('navigator.category')}
-        options={categories()}
+        options={categoryOptions()}
         value={props.basics.category}
         onChange={(category) => props.onChange({ category })}
       />

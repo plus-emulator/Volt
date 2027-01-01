@@ -1,6 +1,6 @@
-import { type Avatar, type HolderReference, nameHolder, type Room } from '@volt/world';
+import { type Avatar, nameHolder, type Room } from '@volt/world';
 import { createMemo } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { followHolders } from '../follow-holders.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -18,12 +18,6 @@ const GROUP_KEYS = {
   pet: 'new_user_chooser.usertype.2',
   bot: 'new_user_chooser.usertype.4',
 } as const satisfies Record<Avatar['kind'], string>;
-
-const listAvatars = (avatars: readonly Avatar[], readText: TextReader): readonly ChoosableHolder[] =>
-  avatars.map(({ kind, name, roomIndex }) => {
-    const holder: HolderReference = { kind: 'avatar', id: roomIndex };
-    return { id: nameHolder(holder), holder, name, group: readText(GROUP_KEYS[kind]) };
-  });
 
 const listColumns = (readText: TextReader): readonly WiredColumn<ChoosableHolder>[] => [
   {
@@ -49,7 +43,17 @@ const CHOOSER_RULES: WindowRules = {
 
 export const AvatarChooser = (props: AvatarChooserProps) => {
   const readText = useWindowTexts();
-  const avatars = followSource(props.room, (room) => [...room.avatars.values()]);
+  const avatars = followHolders(props.room, {
+    kind: 'avatar',
+    find: ({ id }) => props.room.avatars.get(id),
+    isSame: (avatar, former) => avatar.kind === former.kind && avatar.name === former.name,
+  });
+  const holders = createMemo(() =>
+    avatars().map(({ kind, name, roomIndex }): ChoosableHolder => {
+      const holder = { kind: 'avatar', id: roomIndex } as const;
+      return { id: nameHolder(holder), holder, name, group: readText(GROUP_KEYS[kind]) };
+    }),
+  );
   const columns = createMemo(() => listColumns(readText));
   const groups = createMemo(() => Object.values(GROUP_KEYS).map((key) => readText(key)));
   return (
@@ -61,7 +65,7 @@ export const AvatarChooser = (props: AvatarChooserProps) => {
       rules={CHOOSER_RULES}
       columns={columns()}
       groupNames={groups()}
-      holders={listAvatars(avatars(), readText)}
+      holders={holders()}
       onChoose={props.selection.selectHolder}
       onClose={props.onClose}
     />

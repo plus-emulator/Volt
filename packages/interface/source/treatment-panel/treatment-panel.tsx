@@ -1,11 +1,30 @@
-import { type Avatar, canTreat, findTreatment, isHorseTreatment, type Treatment } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import {
+  type Avatar,
+  canTreat,
+  findTreatment,
+  isHorseTreatment,
+  type Player,
+  type Room,
+  type Treatment,
+} from '@volt/world';
+import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
+import { followHolders } from '../follow-holders.ts';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { PetPicker } from '../pet-picker/pet-picker.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { nameUse } from './describe-treatment.ts';
 import { TreatmentQuestionPanel } from './treatment-question.tsx';
+
+const followOwnPets = (room: Room, player: Player): Accessor<readonly Avatar[]> =>
+  followHolders(room, {
+    kind: 'avatar',
+    find: ({ id }) => {
+      const avatar = room.avatars.get(id);
+      return avatar?.kind === 'pet' && avatar.owner?.id === player.details?.id ? avatar : undefined;
+    },
+    isSame: Object.is,
+  });
 
 export const TreatmentPanel = (props: LivePanelProps) => {
   const { building, companions, player, room } = props.controls;
@@ -15,9 +34,7 @@ export const TreatmentPanel = (props: LivePanelProps) => {
   const product = createMemo(() => ({ kind: 'floor', typeId: (placed() ?? owned())?.typeId ?? 0 }) as const);
   const className = createMemo(() => building.loadClassName(product()));
   const describer = createMemo(() => building.loadDescriber());
-  const ownPets = followSource(room, ({ avatars }) =>
-    [...avatars.values()].filter(({ kind, owner }) => kind === 'pet' && owner?.id === player.details?.id),
-  );
+  const ownPets = followOwnPets(room, player);
   const patients = createMemo(() => ownPets().filter((pet) => canTreat(className(), pet)));
   const [pickedId, setPickedId] = createSignal<number>();
   const groomer = createMemo(() => companions.loadPetGroomer());

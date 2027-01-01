@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from 'solid-js';
+import { createMemo, createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { NameList } from '../name-list/name-list.tsx';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -20,7 +20,8 @@ export const FilteredWords = (props: FilteredWordsProps) => {
   const { commands, ownership } = props.controls;
   const [draft, setDraft] = createSignal(SAMPLE_WORD);
   const [chosenName, setChosenName] = createSignal<string | undefined>();
-  const words = followSource(ownership, ({ filteredWords }) => filteredWords.map((name) => ({ name })));
+  const filteredWords = followSource(ownership, (source) => source.filteredWords);
+  const words = createMemo(() => filteredWords().map((name) => ({ name })));
   const word = () => draft().trim();
   const canAdd = (): boolean => {
     const isKnown = words().some(({ name }) => name.toLowerCase() === word().toLowerCase());
