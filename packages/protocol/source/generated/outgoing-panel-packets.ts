@@ -1959,3 +1959,40 @@ export const encodeRequestMatchOffers = (): Uint8Array<ArrayBuffer> => new Packe
 
 export const encodeBuyMatches = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1020).writeInteger(packet.offerId).finish();
+
+export const encodeRequestRentableSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1194).writeInteger(packet.furnitureId).finish();
+
+export const encodeRentSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1701).writeInteger(packet.furnitureId).finish();
+
+export const encodeEndSpaceRent = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(783).writeInteger(packet.furnitureId).finish();
+
+export const encodeRequestRentOffer = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly className: string;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1807)
+    .writeBoolean(packet.isWallFurniture)
+    .writeString(packet.className)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendPlacedRent = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1636)
+    .writeBoolean(packet.isWallFurniture)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendOwnedRent = (packet: {
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2444).writeInteger(packet.furnitureId).writeBoolean(packet.isBuyout).finish();

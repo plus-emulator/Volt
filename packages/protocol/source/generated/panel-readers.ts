@@ -2231,4 +2231,43 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [3133, (reader) => ({ kind: 'matchOffersListed', offers: reader.readList(readMatchOffer) })],
+
+  [
+    3963,
+    (reader) => ({
+      kind: 'rentableSpaceDescribed',
+      isRented: reader.readBoolean(),
+      refusal: reader.readInteger(),
+      renterId: reader.readInteger(),
+      renterName: reader.readString(),
+      secondsLeft: reader.readInteger(),
+      price: reader.readInteger(),
+      pointsType: reader.readInteger(),
+    }),
+  ],
+
+  [3937, (reader) => ({ kind: 'rentableSpaceRented', expiresAt: reader.readInteger() })],
+
+  [359, (reader) => ({ kind: 'rentableSpaceRefused', refusal: reader.readInteger() })],
+
+  [
+    3528,
+    (reader) => ({
+      kind: 'rentOfferDescribed',
+      isWallFurniture: reader.readBoolean(),
+      className: reader.readString(),
+      isBuyout: reader.readBoolean(),
+      credits: reader.readInteger(),
+      points: reader.readInteger(),
+      pointsType: reader.readInteger(),
+    }),
+  ],
+
+  [2610, (reader) => ({ kind: 'raffleEntered', className: reader.readString() })],
+
+  [1207, (reader) => ({ kind: 'raffleDrawn', className: reader.readString(), outcome: reader.readByte() })],
+
+  [3600, () => ({ kind: 'limitedEditionSoldOut' })],
+
+  [1284, (reader) => ({ kind: 'purchaseForbidden', reason: reader.readInteger() })],
 ]);

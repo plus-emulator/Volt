@@ -413,3 +413,5 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
+
+export const encodeRequestLimitedRelease = (): Uint8Array<ArrayBuffer> => new PacketWriter(1274).finish();

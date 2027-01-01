@@ -4193,6 +4193,73 @@
       "fields": {
         "offers": "MatchOffer[]"
       }
+    },
+    "rentableSpaceDescribed": {
+      "header": 3963,
+      "fields": {
+        "isRented": "boolean",
+        "refusal": "integer",
+        "renterId": "integer",
+        "renterName": "string",
+        "secondsLeft": "integer",
+        "price": "integer",
+        "pointsType": "integer"
+      }
+    },
+    "rentableSpaceRented": {
+      "header": 3937,
+      "fields": {
+        "expiresAt": "integer"
+      }
+    },
+    "rentableSpaceRefused": {
+      "header": 359,
+      "fields": {
+        "refusal": "integer"
+      }
+    },
+    "rentOfferDescribed": {
+      "header": 3528,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "className": "string",
+        "isBuyout": "boolean",
+        "credits": "integer",
+        "points": "integer",
+        "pointsType": "integer"
+      }
+    },
+    "limitedReleaseAnnounced": {
+      "header": 3685,
+      "fields": {
+        "seconds": "integer",
+        "pageId": "integer",
+        "offerId": "integer",
+        "productCode": "string"
+      }
+    },
+    "raffleEntered": {
+      "header": 2610,
+      "fields": {
+        "className": "string"
+      }
+    },
+    "raffleDrawn": {
+      "header": 1207,
+      "fields": {
+        "className": "string",
+        "outcome": "byte"
+      }
+    },
+    "limitedEditionSoldOut": {
+      "header": 3600,
+      "fields": {}
+    },
+    "purchaseForbidden": {
+      "header": 1284,
+      "fields": {
+        "reason": "integer"
+      }
     }
   },
   "panelPackets": [
@@ -4711,7 +4778,21 @@
     "linkListed",
     "linkAnswered",
     "linkConnectionsListed",
-    "linkNetworkRemoved"
+    "linkNetworkRemoved",
+    "rentableSpaceDescribed",
+    "rentableSpaceRented",
+    "rentableSpaceRefused",
+    "rentOfferDescribed",
+    "raffleEntered",
+    "raffleDrawn",
+    "limitedEditionSoldOut",
+    "purchaseForbidden",
+    "requestRentableSpace",
+    "rentSpace",
+    "endSpaceRent",
+    "requestRentOffer",
+    "extendPlacedRent",
+    "extendOwnedRent"
   ],
   "outgoing": {
     "clientHello": {
@@ -7396,6 +7477,51 @@
       "fields": {
         "offerId": "integer"
       }
+    },
+    "requestRentableSpace": {
+      "header": 1194,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "rentSpace": {
+      "header": 1701,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "endSpaceRent": {
+      "header": 783,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "requestRentOffer": {
+      "header": 1807,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "className": "string",
+        "isBuyout": "boolean"
+      }
+    },
+    "extendPlacedRent": {
+      "header": 1636,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "furnitureId": "integer",
+        "isBuyout": "boolean"
+      }
+    },
+    "extendOwnedRent": {
+      "header": 2444,
+      "fields": {
+        "furnitureId": "integer",
+        "isBuyout": "boolean"
+      }
+    },
+    "requestLimitedRelease": {
+      "header": 1274,
+      "fields": {}
     }
   }
 }
