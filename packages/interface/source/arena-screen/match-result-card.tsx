@@ -13,6 +13,7 @@ import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 interface MatchResultCardProps {
   readonly result: MatchResult;
   readonly controls: SnowstormControls;
+  readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 
 const WINNER_KEYS: Readonly<Record<number, WindowTextKey>> = {

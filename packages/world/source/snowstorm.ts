@@ -22,7 +22,7 @@ interface SnowstormFacts {
   readonly isAvailable: boolean;
   readonly matchesLeft: number;
   readonly blockedUntil: number;
-  readonly refusal: SnowstormRefusal | undefined;
+  readonly refusal: { readonly reason: SnowstormRefusal } | undefined;
   readonly offers: readonly MatchOffer[];
   readonly ranking: MatchRanking | undefined;
 }
@@ -69,8 +69,6 @@ export class Snowstorm extends Subscribable {
     this.#facts = { ...this.#facts, ...facts };
     this.announce();
   }
-
-  readonly forgetRefusal = (): void => this.learn({ refusal: undefined });
 
   openLobby(lobby: Omit<SnowstormLobby, 'isRematch' | 'queuePosition' | 'startsAt'>): void {
     const isRematch = this.#result !== undefined || this.#lobby?.isRematch === true;

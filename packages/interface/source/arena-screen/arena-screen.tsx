@@ -1,8 +1,11 @@
+import type { TeamMember } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
 import { JoiningRefusal } from '../snowstorm-panel/joining-refusal.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { ArenaChat } from './arena-chat.tsx';
 import { ArenaLoading } from './arena-loading.tsx';
 import styles from './arena-screen.module.css';
@@ -20,9 +23,11 @@ interface ArenaStageProps extends ArenaScreenProps {
 }
 
 const ArenaStage = (props: ArenaStageProps) => {
-  const { openArena, snowstorm } = props.controls;
+  const { openArena } = props.controls;
+  const readText = useWindowTexts();
   const [stage, setStage] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [arena, setArena] = createSignal<Arena>();
+  const [hasFailed, setHasFailed] = createSignal(false);
   const open = async (container: Element): Promise<Arena | undefined> => {
     try {
       const opened = await openArena(container);
@@ -30,7 +35,7 @@ const ArenaStage = (props: ArenaStageProps) => {
       return opened;
     } catch (error) {
       reportError(error);
-      snowstorm.learn({ refusal: 'failed' });
+      setHasFailed(true);
       return undefined;
     }
   };
@@ -47,6 +52,9 @@ const ArenaStage = (props: ArenaStageProps) => {
     <>
       <div ref={setStage} class={styles['stage']} />
       <Show when={props.isPlaying && arena()}>{(played) => <MatchBoard arena={played()} {...props} />}</Show>
+      <Show when={hasFailed()}>
+        <PlainAlert text={readText('snowwar.error.generic')} onClose={() => setHasFailed(false)} />
+      </Show>
     </>
   );
 };
@@ -57,6 +65,7 @@ export const ArenaScreen = (props: ArenaScreenProps) => {
   const opened = followSource(snowstorm, (source) => source.arena);
   const result = followSource(snowstorm, (source) => source.result);
   const rematchLobby = followSource(snowstorm, ({ arena: running, lobby }) => (running ? undefined : lobby));
+  const [askedFriend, setAskedFriend] = createSignal<TeamMember>();
   const isPlaying = () => opened()?.isLoading === false;
   return (
     <section class={styles['screen']} aria-label="SnowStorm">
@@ -69,10 +78,12 @@ export const ArenaScreen = (props: ArenaScreenProps) => {
       <Show when={isPlaying()}>
         <LeaveButton onLeave={commands.leave} />
       </Show>
-      <Show when={result()}>{(shown) => <MatchResultCard result={shown()} controls={props.controls} />}</Show>
+      <Show when={result()}>
+        {(shown) => <MatchResultCard result={shown()} controls={props.controls} onAskFriend={setAskedFriend} />}
+      </Show>
       <Show when={rematchLobby()}>{(lobby) => <RematchLobby lobby={lobby()} controls={props.controls} />}</Show>
       <Show when={opened()?.isLoading !== true}>
-        <ArenaChat controls={props.controls} />
+        <ArenaChat controls={props.controls} askedFriend={askedFriend()} />
       </Show>
       <JoiningRefusal snowstorm={snowstorm} />
     </section>

@@ -1,4 +1,4 @@
-import type { MatchResult } from '@volt/world';
+import type { ContestantResult, MatchResult } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,6 +10,7 @@ interface TeamResultProps {
   readonly team: number;
   readonly result: MatchResult;
   readonly controls: SnowstormControls;
+  readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 
 export const TeamResult = (props: TeamResultProps) => {
@@ -22,7 +23,7 @@ export const TeamResult = (props: TeamResultProps) => {
           contestant={contestant()}
           isMarked={false}
           controls={props.controls}
-          corner={<AskFriend contestant={contestant()} controls={props.controls} />}
+          corner={<AskFriend contestant={contestant()} {...props} />}
           score={
             <>
               {contestant().score}

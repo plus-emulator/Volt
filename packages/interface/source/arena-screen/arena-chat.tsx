@@ -1,15 +1,17 @@
 import type { TeamMember } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { createEffect, createSignal } from 'solid-js';
 import type { FloatingWords } from '../chat-bubble/chat-bubble.tsx';
 import { BubbleLog } from '../chat-log/bubble-log.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import styles from './arena-chat.module.css';
 import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
   readonly controls: Pick<SnowstormControls, 'hasHiddenBubbles' | 'preferences' | 'say' | 'snowstorm'>;
+  readonly askedFriend: TeamMember | undefined;
 }
 
 const LONGEST_SPEECH = 100;
@@ -54,19 +56,27 @@ const SpeechField = (props: { readonly onSay: (text: string) => void }) => {
 
 export const ArenaChat = (props: ArenaChatProps) => {
   const { hasHiddenBubbles, preferences, say, snowstorm } = props.controls;
+  const readText = useWindowTexts();
   return (
     <div class={styles['chat']}>
       <BubbleLog
         isHidden={hasHiddenBubbles()}
         preferences={preferences}
         readShift={() => 0}
-        listen={(add) =>
-          snowstorm.feed.subscribe((news) => {
-            if (news.kind === 'speech') {
-              add(describeSpeech(news.speaker, news.text), findSpeakerCenter(news.speaker.team));
-            }
-          })
-        }
+        listen={(add) => {
+          const addSpeech = (speaker: TeamMember, text: string): void =>
+            add(describeSpeech(speaker, text), findSpeakerCenter(speaker.team));
+          createEffect(
+            () => props.askedFriend,
+            (friend) => {
+              if (friend) addSpeech(friend, readText('snowwar.friend_request.sent'));
+            },
+            { defer: true },
+          );
+          return snowstorm.feed.subscribe((news) => {
+            if (news.kind === 'speech') addSpeech(news.speaker, news.text);
+          });
+        }}
       />
       <SpeechField onSay={say} />
     </div>

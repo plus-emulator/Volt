@@ -7,11 +7,12 @@ import styles from './ask-friend.module.css';
 
 interface AskFriendProps {
   readonly contestant: ContestantResult;
-  readonly controls: Pick<SnowstormControls, 'friends' | 'player' | 'snowstorm'>;
+  readonly controls: Pick<SnowstormControls, 'friends' | 'player'>;
+  readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 
 export const AskFriend = (props: AskFriendProps) => {
-  const { friends, player, snowstorm } = props.controls;
+  const { friends, player } = props.controls;
   const readText = useWindowTexts();
   const [isAsked, setIsAsked] = createSignal(false);
   const friendsById = followSource(friends.friends, (source) => source.friendsById);
@@ -28,7 +29,7 @@ export const AskFriend = (props: AskFriendProps) => {
         onClick={() => {
           setIsAsked(true);
           friends.commands.requestFriendship(props.contestant.name);
-          snowstorm.hear(props.contestant.playerId, readText('snowwar.friend_request.sent'));
+          props.onAskFriend(props.contestant);
         }}
       />
     </Show>

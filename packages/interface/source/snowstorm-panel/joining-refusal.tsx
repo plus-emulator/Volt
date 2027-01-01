@@ -1,5 +1,6 @@
 import type { Snowstorm, SnowstormRefusal } from '@volt/world';
 import { Show } from 'solid-js';
+import { dismiss, hideDismissed } from '../dismissals.ts';
 import { followSource } from '../follow-source.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -15,8 +16,8 @@ export const JoiningRefusal = (props: { readonly snowstorm: Snowstorm }) => {
   const readText = useWindowTexts();
   const refusal = followSource(props.snowstorm, ({ facts }) => facts.refusal);
   return (
-    <Show when={refusal()}>
-      {(shown) => <PlainAlert text={readText(REFUSAL_KEYS[shown()])} onClose={props.snowstorm.forgetRefusal} />}
+    <Show when={hideDismissed(refusal())}>
+      {(shown) => <PlainAlert text={readText(REFUSAL_KEYS[shown().reason])} onClose={() => dismiss(shown())} />}
     </Show>
   );
 };
