@@ -260,25 +260,6 @@ export const encodeRequestBadgeParts = (): Uint8Array<ArrayBuffer> => new Packet
 export const encodeSpinWheel = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(919).writeInteger(packet.furnitureId).finish();
 
-export const encodeWriteLabel = (packet: {
-  readonly furnitureId: number;
-  readonly text: string;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(1463).writeInteger(packet.furnitureId).writeString(packet.text).finish();
-
-export const encodeStyleLabel = (packet: {
-  readonly furnitureId: number;
-  readonly color: number;
-  readonly audience: number;
-  readonly isAlwaysOpen: boolean;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(131)
-    .writeInteger(packet.furnitureId)
-    .writeInteger(packet.color)
-    .writeInteger(packet.audience)
-    .writeBoolean(packet.isAlwaysOpen)
-    .finish();
-
 export const encodeClickFurniture = (packet: {
   readonly furnitureId: number;
   readonly category: number;

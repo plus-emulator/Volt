@@ -862,6 +862,25 @@ export const encodeCreateWiredKey = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2179).writeInteger(packet.furnitureId).writeBoolean(packet.isReadKey).finish();
 
+export const encodeWriteLabel = (packet: {
+  readonly furnitureId: number;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1463).writeInteger(packet.furnitureId).writeString(packet.text).finish();
+
+export const encodeStyleLabel = (packet: {
+  readonly furnitureId: number;
+  readonly color: number;
+  readonly audience: number;
+  readonly isAlwaysOpen: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(131)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.color)
+    .writeInteger(packet.audience)
+    .writeBoolean(packet.isAlwaysOpen)
+    .finish();
+
 export const encodeRequestScreenSetup = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3069).writeInteger(packet.furnitureId).finish();
 

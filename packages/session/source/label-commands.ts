@@ -1,4 +1,4 @@
-import { encodeStyleLabel, encodeWriteLabel } from '@volt/protocol';
+import { encodeStyleLabel, encodeWriteLabel } from '@volt/protocol/panel-packets.ts';
 import type { LabelStyle } from '@volt/world';
 import { LABEL_AUDIENCES } from './label-audiences.ts';
 import type { PacketSender } from './packet-sender.ts';
