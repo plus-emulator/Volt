@@ -100,15 +100,15 @@ const createDescribers = (sources: HostSources) =>
 const createPluginChatField = (run: PluginRun, chatField: ChatField): PluginApi['chatField'] => ({
   text: chatField.text,
   isFocused: chatField.isFocused,
-  showSuggestions: chatField.showSuggestions,
-  focus: () => chatField.focus(),
-  write: (text) => chatField.write(text),
+  showSuggestions: run.allowUntilEnd((suggestions) => void chatField.showSuggestions(suggestions)),
+  focus: run.allowUntilEnd(() => chatField.focus()),
+  write: run.allowUntilEnd((text) => chatField.write(text)),
   handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
   changeMessages: (changer) => run.keep(chatField.changeMessages(run.protectChange(changer, isText))),
 });
 
 const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSources): PluginLinks => ({
-  open: followLink,
+  open: run.allowUntilEnd(followLink),
   handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
 });
 
@@ -209,7 +209,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     warehouse: createPluginWarehouse(run, sources.warehouse),
     text: (key, values = {}) => fillText(files.texts[key] ?? key, values),
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
-    turnAvatar: sources.turnAvatar,
+    turnAvatar: run.allowUntilEnd(sources.turnAvatar),
     locateFile,
     ...createDescribers(sources),
     ...createPluginTimers(run),

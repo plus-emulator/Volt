@@ -23,6 +23,7 @@ export class PluginRun {
     this.fail('slow', new Error(`Its handlers held the hotel up for ${Math.round(milliseconds)} ms`)),
   );
   #errorCount = 0;
+  #hasEnded = false;
 
   constructor(options: RunOptions) {
     this.#options = options;
@@ -49,6 +50,12 @@ export class PluginRun {
     this.#removals.add(removeOnce);
     if (this.isStopped) removeOnce();
     return removeOnce;
+  }
+
+  allowUntilEnd<Inputs extends readonly unknown[]>(act: Handler<Inputs, void>): Handler<Inputs, void> {
+    return (...inputs) => {
+      if (!this.#hasEnded) act(...inputs);
+    };
   }
 
   protect<Inputs extends readonly unknown[]>(handler: Handler<Inputs, unknown>): Handler<Inputs, void> {
@@ -108,6 +115,7 @@ export class PluginRun {
     } catch (error) {
       this.#options.onError('stop', error);
     }
+    this.#hasEnded = true;
   }
 
   #attempt<Outcome>(work: () => Outcome, fallback: Outcome): Outcome {

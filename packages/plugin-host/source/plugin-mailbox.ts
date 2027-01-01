@@ -11,12 +11,16 @@ const readContent = <Content>(message: PluginMessage, isContent: Guard<Content>)
   return content;
 };
 
+const checkName = (pluginId: string, name: string): void => {
+  if (typeof name !== 'string' || !name.startsWith(`${pluginId}.`)) {
+    throw new Error(`The plugin ${pluginId} may not send ${name}`);
+  }
+};
+
 export const createPluginMessenger = (run: PluginRun, link: PluginLink): PluginMessenger => {
-  const checkName = (name: string): void => {
-    if (typeof name !== 'string' || !name.startsWith(`${run.id}.`)) {
-      throw new Error(`The plugin ${run.id} may not send ${name}`);
-    }
-  };
+  const send = run.allowUntilEnd((name: string, content: object, questionNumber?: number) =>
+    link.send(name, content, questionNumber),
+  );
   const listenersByName = new Map<string, Set<(message: PluginMessage) => void>>();
   const openQuestions = new Map<number, (message: PluginMessage) => void>();
   let lastQuestionNumber = 0;
@@ -36,17 +40,17 @@ export const createPluginMessenger = (run: PluginRun, link: PluginLink): PluginM
       return run.keep(() => listeners.delete(listener));
     },
     send: ({ content, name }) => {
-      checkName(name);
-      link.send(name, content);
+      checkName(run.id, name);
+      send(name, content);
     },
     ask: async ({ content, isAnswer, name }) => {
-      checkName(name);
+      checkName(run.id, name);
       lastQuestionNumber += 1;
       const questionNumber = lastQuestionNumber;
       const { promise, resolve } = Promise.withResolvers<PluginMessage | undefined>();
       const deadline = setTimeout(resolve, ANSWER_MILLISECONDS);
       openQuestions.set(questionNumber, resolve);
-      link.send(name, content, questionNumber);
+      send(name, content, questionNumber);
       const answer = await promise;
       clearTimeout(deadline);
       openQuestions.delete(questionNumber);

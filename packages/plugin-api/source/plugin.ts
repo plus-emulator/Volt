@@ -10,6 +10,7 @@ import type {
   RewardDescriber,
   RoomLighting,
   RoomPicking,
+  SuggestionList,
   TargetButton,
   WarehouseControls,
 } from '@volt/interface';
@@ -135,14 +136,16 @@ export interface HotelState {
 
 export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>;
 
+export interface PluginChatField
+  extends Pick<ChatField, 'changeMessages' | 'focus' | 'handleKeys' | 'isFocused' | 'text' | 'write'> {
+  readonly showSuggestions: (suggestions: SuggestionList | undefined) => void;
+}
+
 export interface PluginApi {
   readonly id: string;
   readonly version: string;
   readonly stopSignal: AbortSignal;
-  readonly chatField: Pick<
-    ChatField,
-    'changeMessages' | 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'
-  >;
+  readonly chatField: PluginChatField;
   readonly state: HotelState;
   readonly lighting: RoomLighting;
   readonly picking: Omit<RoomPicking, 'pickAvatar' | 'showArea'>;
