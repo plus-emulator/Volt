@@ -1,5 +1,5 @@
 import type { Player } from '@volt/world';
-import { createEffect, Show, untrack } from 'solid-js';
+import { createEffect, createMemo, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { ModerationControls } from '../moderation-controls.ts';
 import { asSpeech, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
@@ -21,8 +21,10 @@ const LIKELY_LINE_HEIGHT = 22;
 const SPACE_UNDER_LINES = 100;
 
 export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boolean }) => {
-  const lines = followSource(props.safety.chatHistory, (history) =>
-    listPastLines(history.speeches, history.roomEntries),
+  const speeches = followSource(props.safety.chatHistory, (history) => history.speeches);
+  const roomEntries = followSource(props.safety.chatHistory, (history) => history.roomEntries);
+  const lines = createMemo<readonly PastLine[]>((shown) =>
+    props.isOpen ? listPastLines(speeches(), roomEntries()) : (shown ?? []),
   );
   const isOwn = (line: PastLine | undefined): boolean =>
     line !== undefined && asSpeech(line)?.speaker.accountId === props.player.details?.id;
