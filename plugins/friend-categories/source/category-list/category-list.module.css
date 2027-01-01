@@ -1,0 +1,22 @@
+@layer components {
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    line-height: 1.5;
+  }
+
+  .quiet {
+    color: var(--friendcategories-muted);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-block-size: 13.75rem;
+    margin: -0.1875rem;
+    padding: 0.1875rem;
+    overflow-y: auto;
+    list-style: none;
+  }
+}

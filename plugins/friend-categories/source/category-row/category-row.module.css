@@ -1,0 +1,18 @@
+@layer components {
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    & > input[type="text"] {
+      flex: 1;
+      inline-size: 0;
+    }
+  }
+
+  .name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

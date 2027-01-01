@@ -1,8 +1,11 @@
 import type { Friend, Plugin } from '@volt/plugin-api';
 import { createSignal, Show } from 'solid-js';
+import './category-colors.css';
 import { CategoryPanel } from './category-panel/category-panel.tsx';
 import { followTypingFriends } from './follow-typing-friends.ts';
 import { TypingLine } from './typing-line/typing-line.tsx';
+
+const PANEL_WIDTH = 300;
 
 export const plugin: Plugin = {
   activate: (hotel) => {
@@ -11,6 +14,7 @@ export const plugin: Plugin = {
     const panel = hotel.addPanel({
       id: 'categories',
       title: hotel.text('title'),
+      width: PANEL_WIDTH,
       component: () => <Show when={friend()}>{(chosen) => <CategoryPanel friend={chosen()} hotel={hotel} />}</Show>,
     });
 
