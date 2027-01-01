@@ -6,6 +6,7 @@ import { LIST_RULES } from '../wired-list/list-rules.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import type { RoomLogSearch, WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from '../wired-list/wired-list.module.css';
+import { repeatWhileVisible } from './repeat-request.ts';
 import { ANY_KIND, RoomLogFilters } from './room-log-filters.tsx';
 import { RoomLogLines } from './room-log-lines.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
@@ -35,8 +36,7 @@ export const RoomLogWindow = (props: RoomLogWindowProps) => {
     () => (isRefreshing() ? search() : undefined),
     (wanted) => {
       if (!wanted) return undefined;
-      const timer = setInterval(() => commands.searchRoomLog(wanted), MILLISECONDS_BETWEEN_REFRESHES);
-      return () => clearInterval(timer);
+      return repeatWhileVisible(() => commands.searchRoomLog(wanted), MILLISECONDS_BETWEEN_REFRESHES);
     },
   );
   return (

@@ -2,6 +2,13 @@ import { createEffect } from 'solid-js';
 
 const USUAL_PAUSE = 500;
 
+export const repeatWhileVisible = (request: () => void, pause: number): (() => void) => {
+  const timer = setInterval(() => {
+    if (!document.hidden) request();
+  }, pause);
+  return () => clearInterval(timer);
+};
+
 export const repeatRequest = <Wanted>(
   readWanted: () => Wanted,
   request: (wanted: Wanted) => void,
@@ -9,6 +16,5 @@ export const repeatRequest = <Wanted>(
 ): void =>
   createEffect(readWanted, (wanted) => {
     request(wanted);
-    const timer = setInterval(() => request(wanted), pause);
-    return () => clearInterval(timer);
+    return repeatWhileVisible(() => request(wanted), pause);
   });
