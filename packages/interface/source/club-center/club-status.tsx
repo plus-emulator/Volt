@@ -5,9 +5,7 @@ import { LinkedText } from '../linked-text/linked-text.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
-import { describeClubTime } from './describe-club-time.ts';
-
-const MINUTES_PER_DAY = 1440;
+import { describeClubTime, MINUTES_PER_DAY } from './describe-club-time.ts';
 
 interface ClubStatusProps {
   readonly membership: Membership | undefined;

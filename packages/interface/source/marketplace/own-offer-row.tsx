@@ -3,16 +3,14 @@ import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber, FurnitureDescriptionFinder } from '../building-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { SECONDS_PER_MINUTE, splitSeconds } from '../write-duration.ts';
 import { OfferImage } from './offer-image.tsx';
 import rowStyles from './offer-row.module.css';
 import styles from './own-offers.module.css';
 
-const MINUTES_PER_HOUR = 60;
-
 const describeTimeLeft = (readText: TextReader, minutesLeft: number): string => {
-  const minutes = Math.max(1, minutesLeft);
-  const hours = Math.floor(minutes / MINUTES_PER_HOUR);
-  const rest = readText('friendlytime.minutes', { amount: minutes % MINUTES_PER_HOUR });
+  const [hours, minutes] = splitSeconds(Math.max(1, minutesLeft) * SECONDS_PER_MINUTE);
+  const rest = readText('friendlytime.minutes', { amount: minutes });
   const time = hours > 0 ? `${readText('friendlytime.hours', { amount: hours })} ${rest}` : rest;
   return readText('catalog.marketplace.offer.time_left', { time });
 };

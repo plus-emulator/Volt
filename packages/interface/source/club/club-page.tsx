@@ -1,6 +1,7 @@
 import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { MINUTES_PER_DAY } from '../club-center/describe-club-time.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -14,8 +15,6 @@ interface ClubPageProps {
   readonly page: CataloguePage;
   readonly controls: CatalogueControls;
 }
-
-const MINUTES_PER_DAY = 1440;
 
 const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {
   const readText = useWindowTexts();
