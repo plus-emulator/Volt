@@ -94,10 +94,13 @@ const placeElements = (
   ];
 };
 
-const findByName = (elements: readonly PlacedElement[], name: string): readonly PlacedElement[] => {
-  const found = elements.filter(({ place }) => place.endsWith(`/${name}`));
-  if (found.length === 0) throw new Error(`The layout has no element ${name}`);
-  return found;
+const findByName = (
+  elements: readonly PlacedElement[],
+  name: string,
+): readonly [PlacedElement, ...(readonly PlacedElement[])] => {
+  const [first, ...others] = elements.filter(({ place }) => place.endsWith(`/${name}`));
+  if (!first) throw new Error(`The layout has no element ${name}`);
+  return [first, ...others];
 };
 
 const fillEmptyPictures = (client: OfficialClient, root: OfficialElement): readonly PlacedElement[] =>
@@ -128,7 +131,7 @@ const fillRows = async (
     }),
   );
   client.addRows(findByName(elements, list)[0].element, rows);
-  for (const [index, { isSelected }] of items.entries()) if (isSelected) client.select(rows[index]);
+  for (const [index, row] of rows.entries()) if (items[index]?.isSelected) client.select(row);
 };
 
 const applyState = async (client: OfficialClient, root: OfficialElement, state: ElementState): Promise<void> => {
