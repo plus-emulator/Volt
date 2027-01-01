@@ -7,7 +7,6 @@ interface MeasuredRowProps {
   readonly count: number;
   readonly spaceBefore: number;
   readonly children: SolidElement;
-  readonly onFocus: (position: number) => void;
   readonly onMount: (row: Element, rowKey: unknown) => () => void;
 }
 
@@ -24,7 +23,6 @@ export const MeasuredRow = (props: MeasuredRowProps) => {
       class={styles['row']}
       aria-posinset={props.position + 1}
       aria-setsize={props.count}
-      onFocusIn={() => props.onFocus(props.position)}
       style={{ 'margin-block-start': `${props.spaceBefore}px` }}
     >
       {props.children}

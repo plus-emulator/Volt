@@ -4,6 +4,7 @@ import { followEnd } from './follow-end.ts';
 import { keepFirstRow } from './keep-first-row.ts';
 import { layOutRows } from './list-layout.ts';
 import { measureRows } from './measure-rows.ts';
+import { MeasuredRow } from './measured-row.tsx';
 import styles from './virtual-list.module.css';
 import '../window-foundation.css';
 
@@ -38,8 +39,23 @@ export const VirtualList = (props: VirtualListProps) => {
         rememberPlace(currentTarget.scrollTop);
       }}
     >
-      <BuiltRows layout={layout} count={props.count} scrollTop={scrollTop()} onMount={followRow}>
-        {props.children}
+      <BuiltRows
+        class={styles['list']}
+        style={{ 'block-size': `${layout.findEnd()}px` }}
+        rowsInView={layout.findRowsInView(scrollTop())}
+        count={props.count}
+      >
+        {(position, findPrevious) => (
+          <MeasuredRow
+            rowKey={keyOf(position)}
+            position={position}
+            count={props.count}
+            spaceBefore={layout.findTop(position) - layout.findTop((findPrevious() ?? -1) + 1)}
+            onMount={followRow}
+          >
+            {props.children(position)}
+          </MeasuredRow>
+        )}
       </BuiltRows>
     </div>
   );

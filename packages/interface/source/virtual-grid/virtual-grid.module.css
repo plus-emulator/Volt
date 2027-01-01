@@ -15,5 +15,9 @@
 
   .entry {
     display: contents;
+
+    & > * {
+      grid-area: inherit;
+    }
   }
 }

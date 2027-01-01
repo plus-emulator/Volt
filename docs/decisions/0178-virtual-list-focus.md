@@ -7,3 +7,5 @@ A virtual list builds the rows in view, and also the row that had the keyboard f
 The list puts its rows into the page itself with `placeRows`. Solid moves rows that stay when many new ones come before them. A moved row loses the focus in Safari, and Chrome scrolls back to it. `placeRows` only removes and adds.
 
 The rows are a real list. Each row gives its place and the length of the whole list, because a screen reader sees only the built rows.
+
+A virtual grid uses the same `BuiltRows` for its cells. Each cell names its own row and column in the grid, so a cell that is built away from the others stays at its place.

@@ -1,15 +1,12 @@
 import { children, createMemo, createRenderEffect, createSignal, type Element as SolidElement, For } from 'solid-js';
-import type { ListLayout } from './list-layout.ts';
-import { MeasuredRow } from './measured-row.tsx';
 import { placeRows } from './place-rows.ts';
-import styles from './virtual-list.module.css';
 
 interface BuiltRowsProps {
-  readonly layout: ListLayout;
+  readonly class: string | undefined;
+  readonly style: Readonly<Record<string, string>>;
+  readonly rowsInView: readonly number[];
   readonly count: number;
-  readonly scrollTop: number;
-  readonly children: (position: number) => SolidElement;
-  readonly onMount: (row: Element, rowKey: unknown) => () => void;
+  readonly children: (position: number, findPrevious: () => number | undefined) => SolidElement;
 }
 
 const NEIGHBOURS = [-1, 0, 1];
@@ -22,26 +19,9 @@ const addFocusedRow = (rows: readonly number[], focusedRow: number | undefined, 
 
 export const BuiltRows = (props: BuiltRowsProps) => {
   const [focusedRow, setFocusedRow] = createSignal<number | undefined>();
-  const builtRows = createMemo(() =>
-    addFocusedRow(props.layout.findRowsInView(props.scrollTop), focusedRow(), props.count),
-  );
-  const findSpaceBefore = (position: number, place: number): number =>
-    props.layout.findTop(position) - props.layout.findTop((builtRows()[place - 1] ?? -1) + 1);
+  const builtRows = createMemo(() => addFocusedRow(props.rowsInView, focusedRow(), props.count));
   const rows = children(() => (
-    <For each={builtRows()}>
-      {(position, place) => (
-        <MeasuredRow
-          rowKey={props.layout.keyOf(position)}
-          position={position}
-          count={props.count}
-          spaceBefore={findSpaceBefore(position, place())}
-          onMount={props.onMount}
-          onFocus={setFocusedRow}
-        >
-          {props.children(position)}
-        </MeasuredRow>
-      )}
-    </For>
+    <For each={builtRows()}>{(position, place) => props.children(position, () => builtRows()[place() - 1])}</For>
   ));
   let list: HTMLElement | undefined;
   createRenderEffect(
@@ -53,8 +33,12 @@ export const BuiltRows = (props: BuiltRowsProps) => {
       ref={(element) => {
         list = element;
       }}
-      class={styles['list']}
-      style={{ 'block-size': `${props.layout.findEnd()}px` }}
+      class={props.class}
+      style={props.style}
+      onFocusIn={({ currentTarget, target }) => {
+        const place = [...currentTarget.children].findIndex((row) => row.contains(target));
+        setFocusedRow(builtRows()[place]);
+      }}
     />
   );
 };
