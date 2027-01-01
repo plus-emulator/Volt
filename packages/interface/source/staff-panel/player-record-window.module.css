@@ -11,10 +11,8 @@
     inline-size: 17.5rem;
     block-size: 12.625rem;
     padding: 0.25rem 0.25rem 0.0625rem;
-    border: 0.0625rem solid var(--color-field-border);
+    border: 0.0625rem solid;
     border-image: var(--art-field);
-    border-radius: var(--radius-inner);
-    background: var(--color-field-hovered);
     line-height: var(--player-record-row);
   }
 

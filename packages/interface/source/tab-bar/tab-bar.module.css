@@ -48,8 +48,12 @@
 
     & .tab {
       block-size: max(1.3125rem, var(--size-control));
-      padding: 0.0625rem 0.5625rem 0;
+      padding: var(--tab-padding, 0.0625rem 0.5625rem 0);
       font: var(--font-card);
+
+      &[aria-pressed="true"] {
+        background: none;
+      }
 
       @media not (pointer: coarse) {
         min-inline-size: 0;

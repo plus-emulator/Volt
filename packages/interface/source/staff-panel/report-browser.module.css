@@ -10,6 +10,11 @@
   }
 
   .browser > :first-child {
+    --tabs-line: none;
+    --tab-padding: 0.0625rem 0.4375rem 0 0.625rem;
+
+    position: relative;
+    z-index: 1;
     box-sizing: border-box;
     inline-size: 35.375rem;
   }
@@ -21,11 +26,9 @@
     box-sizing: border-box;
     inline-size: 35.375rem;
     block-size: 11.5rem;
-    padding: 1rem 0 0 1rem;
-    border-radius: var(--radius-inner);
-    border: 0.0625rem solid var(--color-field-border);
-    border-block-start: 0;
-    background: var(--color-field-hovered);
+    padding: 0.875rem 0 0 1rem;
+    border: 0.0625rem solid;
+    border-image: var(--art-field);
   }
 
   .header,
@@ -35,7 +38,7 @@
     line-height: 0.9375rem;
 
     & > span {
-      padding-inline-start: 0.125rem;
+      padding-inline-start: 0.1875rem;
     }
   }
 
@@ -70,6 +73,7 @@
     flex: none;
     inline-size: 28.4375rem;
     block-size: 1rem;
+    margin-inline-end: -0.0625rem;
 
     & > span {
       min-inline-size: 0;
@@ -81,7 +85,7 @@
 
   .age {
     display: flex;
-    gap: 0.125rem;
+    gap: 0.1875rem;
     align-items: start;
 
     .texts > & {

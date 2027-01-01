@@ -14,10 +14,8 @@
 
   .box {
     box-sizing: border-box;
-    border: 0.0625rem solid var(--color-field-border);
+    border: 0.0625rem solid;
     border-image: var(--art-field);
-    border-radius: var(--radius-inner);
-    background: var(--color-field-hovered);
   }
 
   .room {
