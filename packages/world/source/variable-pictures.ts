@@ -28,9 +28,12 @@ export interface PictureValue {
   readonly options: PictureOptions;
 }
 
-export interface ShownPicture extends PictureValue {
-  readonly picture: VariablePicture;
+interface TimedValue extends PictureValue {
   readonly shownUntil: number;
+}
+
+export interface ShownPicture extends TimedValue {
+  readonly picture: VariablePicture;
 }
 
 export interface PicturePile {
@@ -51,16 +54,15 @@ const readOrder = ({ picture }: ShownPicture): number => Number(picture.options.
 
 export class VariablePictures extends Subscribable {
   readonly #pictures = new Map<number, VariablePicture>();
-  readonly #values = new Map<string, PictureValue & { readonly shownUntil: number }>();
+  readonly #values = new Map<string, TimedValue>();
+  readonly #valueNamesByHolder = new Map<string, Set<string>>();
+  readonly #pilesByHolder = new Map<string, PicturePile>();
   #piles: readonly PicturePile[] = [];
 
   constructor(room: Room) {
     super();
     room.subscribe(({ kind }) => {
-      if (kind !== 'cleared' || this.#pictures.size === 0) return;
-      this.#pictures.clear();
-      this.#values.clear();
-      this.#pile();
+      if (kind === 'cleared') this.remove([...this.#pictures.keys()]);
     });
   }
 
@@ -70,15 +72,13 @@ export class VariablePictures extends Subscribable {
 
   list(pictures: readonly VariablePicture[]): void {
     for (const picture of pictures) this.#pictures.set(picture.id, picture);
-    this.#pile();
+    this.#pile([...this.#values.values()].filter(({ pictureId }) => pictures.some(({ id }) => id === pictureId)));
   }
 
   remove(ids: readonly number[]): void {
     for (const id of ids) this.#pictures.delete(id);
-    for (const { name, pictureId } of this.#values.values()) {
-      if (!this.#pictures.has(pictureId)) this.#values.delete(name);
-    }
-    this.#pile();
+    const lostValues = [...this.#values.values()].filter(({ pictureId }) => !this.#pictures.has(pictureId));
+    this.removeValues(lostValues.map(({ name }) => name));
   }
 
   changeValues(values: readonly PictureValue[], now: number): void {
@@ -90,28 +90,44 @@ export class VariablePictures extends Subscribable {
         ...value,
         shownUntil: isNews ? now + picture.milliseconds : (previous?.shownUntil ?? 0),
       });
+      const holderName = nameHolder(value.holder);
+      const valueNames = this.#valueNamesByHolder.get(holderName) ?? new Set();
+      this.#valueNamesByHolder.set(holderName, valueNames.add(value.name));
     }
-    this.#pile();
+    this.#pile(values);
   }
 
   removeValues(names: readonly string[]): void {
-    for (const name of names) this.#values.delete(name);
-    this.#pile();
+    const removedValues = names.flatMap((name) => this.#values.get(name) ?? []);
+    for (const { holder, name } of removedValues) {
+      const holderName = nameHolder(holder);
+      const valueNames = this.#valueNamesByHolder.get(holderName);
+      this.#values.delete(name);
+      valueNames?.delete(name);
+      if (valueNames?.size === 0) this.#valueNamesByHolder.delete(holderName);
+    }
+    this.#pile(removedValues);
   }
 
-  #pile(): void {
-    const shown = [...this.#values.values()].flatMap((value): readonly ShownPicture[] => {
-      const picture = this.#pictures.get(value.pictureId);
-      return picture ? [{ ...value, picture }] : [];
-    });
-    const piles = Map.groupBy(shown, ({ holder }) => nameHolder(holder));
-    this.#piles = [...piles].flatMap(([name, pictures]) =>
-      pictures.slice(0, 1).map(({ holder }) => ({
-        name,
-        holder,
-        pictures: pictures.toSorted((left, right) => readOrder(right) - readOrder(left)),
-      })),
-    );
+  #pile(changedValues: readonly PictureValue[]): void {
+    if (changedValues.length === 0) return;
+    for (const { holder } of changedValues) {
+      const name = nameHolder(holder);
+      const pictures = this.#listShown(name);
+      if (pictures.length > 0) this.#pilesByHolder.set(name, { name, holder, pictures });
+      else this.#pilesByHolder.delete(name);
+    }
+    this.#piles = [...this.#pilesByHolder.values()];
     this.announce();
+  }
+
+  #listShown(holderName: string): readonly ShownPicture[] {
+    const shown: ShownPicture[] = [];
+    for (const name of this.#valueNamesByHolder.get(holderName) ?? []) {
+      const value = this.#values.get(name);
+      const picture = value && this.#pictures.get(value.pictureId);
+      if (picture) shown.push({ ...value, picture });
+    }
+    return shown.toSorted((left, right) => readOrder(right) - readOrder(left));
   }
 }
