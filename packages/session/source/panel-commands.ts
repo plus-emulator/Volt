@@ -92,7 +92,7 @@ const createWiredCommands = ({ send, world }: CommandSources) => ({
   labels: new LabelCommands(send),
   links: new LinkCommands(world.wiredRoom.links, send),
   screens: new ScreenCommands(world.wiredRoom.screens, send),
-  wired: new WiredCommands(world.wired, world.wiredRoom.removal, send),
+  wired: new WiredCommands(world.wired, send),
   wiredChests: new WiredChestCommands(world.wiredChests, send),
   wiredMenu: new WiredMenuCommands(world.wiredMenu, send),
   wiredTrade: new WiredTradeCommands(world.wiredChests, send),

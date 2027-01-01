@@ -69,6 +69,17 @@ export const encodePickUpFurniture = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3222).writeInteger(packet.category).writeInteger(packet.furnitureId).finish();
 
+export const encodePickUpQuestionedFurniture = (packet: {
+  readonly category: number;
+  readonly furnitureId: number;
+  readonly isConfirmed: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3222)
+    .writeInteger(packet.category)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isConfirmed)
+    .finish();
+
 export const encodeSay = (packet: {
   readonly text: string;
   readonly style: number;

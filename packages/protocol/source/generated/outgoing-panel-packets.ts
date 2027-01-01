@@ -10,17 +10,6 @@ export const encodeAnswerDoorbell = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2026).writeString(packet.playerName).writeBoolean(packet.isWelcome).finish();
 
-export const encodePickUpQuestionedFurniture = (packet: {
-  readonly category: number;
-  readonly furnitureId: number;
-  readonly isConfirmed: boolean;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3222)
-    .writeInteger(packet.category)
-    .writeInteger(packet.furnitureId)
-    .writeBoolean(packet.isConfirmed)
-    .finish();
-
 export const encodeRequestInventory = (): Uint8Array<ArrayBuffer> => new PacketWriter(308).finish();
 
 export const encodeRequestCatalogue = (packet: { readonly mode: string }): Uint8Array<ArrayBuffer> =>

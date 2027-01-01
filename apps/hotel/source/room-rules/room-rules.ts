@@ -9,7 +9,8 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSourc
   removal.subscribe(() => {
     removeQuestion?.();
     removeQuestion = undefined;
-    if (!removal.furniture) return;
+    const { furniture } = removal;
+    if (!furniture) return;
     removeQuestion = contributions.questions.add({
       id: 'variable-removal',
       title: { key: 'wiredfurni.variables.pickup.title' },
@@ -17,7 +18,7 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSourc
       acceptTitle: { key: 'generic.ok' },
       declineTitle: { key: 'generic.cancel' },
       field: undefined,
-      onAnswer: (answer) => session.panelCommands.wired.answerPickUp(answer !== undefined),
+      onAnswer: (answer) => session.furniture.answerPickUp(furniture, answer !== undefined),
     });
   });
 };

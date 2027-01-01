@@ -27,3 +27,5 @@ A press on a room with a bell or a password opens a window before anything goes 
 ## The session takes the answer to a question of the hotel
 
 The hotel asks before it picks up a Wired variable box and before it hides the room for a visitor's furniture. The question is in `world`, because it came in a packet. The app shows it and gives the answer to the session with `answerPickUp` or `answerHiding`. The session removes the question from `world` and sends the packet when the player agreed.
+
+The answer about a variable box names the box of its question, and the session ignores it when another question is open. It is also sent at once, with the first room's script. The hotel can ask this question before the panel script is loaded. An answer that waited for that script left the card on the screen, and could pick up the box of a later question.
