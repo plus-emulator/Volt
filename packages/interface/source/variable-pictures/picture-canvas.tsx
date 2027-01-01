@@ -17,6 +17,8 @@ interface PictureCanvasProps {
   readonly onPaint?: (size: PaintedSize) => void;
 }
 
+const METER_SIZE: PaintedSize = { width: 80, height: 16 };
+
 const hasSameLook = (previous: ShownPicture, next: ShownPicture): boolean =>
   previous.picture === next.picture &&
   previous.value === next.value &&
@@ -62,7 +64,11 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
     ({ drawn, isSeen, loaded }) => {
       const startedAt = performance.now();
       const motion = follow(drawn, startedAt, isSeen);
-      if (!(loaded && hasWholeArt(drawn, loaded))) return undefined;
+      if (!loaded) return undefined;
+      if (!hasWholeArt(drawn, loaded)) {
+        props.onPaint?.(METER_SIZE);
+        return undefined;
+      }
       const shelf = new LayerShelf();
       let frame = 0;
       const draw = (frameTime: number): void => {
