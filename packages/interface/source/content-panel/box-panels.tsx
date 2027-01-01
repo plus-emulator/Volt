@@ -47,7 +47,7 @@ export const BoxPanels = (props: BoxPanelsProps) => {
             isOwn={room.floorFurniture.get(box().furnitureId)?.ownerId === player.details?.id}
             keys={contents.readMysteryKeys()}
             starUrl={contents.locateImage(STAR_PATH)}
-            onRelease={contents.releaseMysteryBox}
+            onRelease={contents.commands.releaseMysteryBox}
           />
         )}
       </Match>

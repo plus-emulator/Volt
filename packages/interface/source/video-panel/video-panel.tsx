@@ -59,7 +59,7 @@ const VideoPlayer = (props: { readonly video: RunningVideo | undefined }) => {
 
 export const VideoPanel = (props: VideoPanelProps) => {
   loadPanelArt('music');
-  const { chooseVideo, skipVideo, videoScreen } = props.controls;
+  const { commands, videoScreen } = props.controls;
   const running = followSource(videoScreen, (screen) => screen.running);
   const videos = followSource(videoScreen, (screen) => screen.videos);
   const furniture = followSource(props.room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId));
@@ -83,8 +83,8 @@ export const VideoPanel = (props: VideoPanelProps) => {
             <VideoList
               videos={videos()}
               runningId={running()?.id}
-              onChoose={(id) => chooseVideo(props.furnitureId, id)}
-              onSkip={(direction) => skipVideo(props.furnitureId, direction)}
+              onChoose={(id) => commands.chooseVideo(props.furnitureId, id)}
+              onSkip={(direction) => commands.skipVideo(props.furnitureId, direction)}
             />
           </Show>
         </div>

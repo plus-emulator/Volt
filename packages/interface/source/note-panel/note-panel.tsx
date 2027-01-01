@@ -47,7 +47,7 @@ export const NotePanel = (props: NotePanelProps) => {
           readonly={!props.canWrite}
           value={text()}
           onInput={(event) => write(event.currentTarget)}
-          onChange={() => props.controls.writeNote({ ...props.note, text: text() })}
+          onChange={() => props.controls.commands.writeNote({ ...props.note, text: text() })}
         />
       </div>
     </Panel>

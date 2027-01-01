@@ -26,19 +26,28 @@ export interface WorkbenchControls {
   readonly craftMixture: (furnitureId: number, ingredientIds: readonly number[]) => void;
 }
 
-export interface ContentsControls {
-  readonly contents: FurnitureContents;
-  readonly opened: Accessor<OpenedFurniture | undefined>;
-  readonly close: () => void;
+interface ContentsCommands {
   readonly closeGroup: () => void;
-  readonly settings: FurnitureSettings;
-  readonly workbench: WorkbenchControls;
   readonly writeNote: (note: NoteContent) => void;
   readonly removeNote: (furnitureId: number) => void;
   readonly switchMoodLight: () => void;
   readonly changeMoodLight: (preset: MoodLightPreset) => void;
-  readonly previewMoodLight: (preset: MoodLightPreset | undefined) => void;
   readonly redeemCredits: (furnitureId: number) => void;
+  readonly unpackPet: (furnitureId: number, name: string) => void;
+  readonly answerFriendLock: (lock: FriendLockContent, isConfirmed: boolean) => void;
+  readonly releaseMysteryBox: () => void;
+  readonly chooseVideo: (furnitureId: number, videoId: string) => void;
+  readonly skipVideo: (furnitureId: number, direction: SkipDirection) => void;
+}
+
+export interface ContentsControls {
+  readonly contents: FurnitureContents;
+  readonly commands: ContentsCommands;
+  readonly opened: Accessor<OpenedFurniture | undefined>;
+  readonly close: () => void;
+  readonly settings: FurnitureSettings;
+  readonly workbench: WorkbenchControls;
+  readonly previewMoodLight: (preset: MoodLightPreset | undefined) => void;
   readonly openGift: (
     furnitureId: number,
     wrapping: Partial<Pick<OpenedGiftContent, 'recyclerBoxTypeId' | 'senderFigure' | 'senderName'>>,
@@ -48,14 +57,9 @@ export interface ContentsControls {
   readonly consumeFurniture: (furnitureId: number) => void;
   readonly loadFigureRules: () => Promise<string>;
   readonly loadDressedFigure: (typeId: number) => Promise<string>;
-  readonly unpackPet: (furnitureId: number, name: string) => void;
-  readonly answerFriendLock: (lock: FriendLockContent, isConfirmed: boolean) => void;
-  readonly releaseMysteryBox: () => void;
   readonly readMysteryKeys: () => MysteryKeys;
   readonly locateImage: (path: string) => string;
   readonly videoScreen: VideoScreen;
-  readonly chooseVideo: (furnitureId: number, videoId: string) => void;
-  readonly skipVideo: (furnitureId: number, direction: SkipDirection) => void;
   readonly switchFurniture: (furnitureId: number) => void;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
   readonly loadColorNumber: (typeId: number) => Promise<number>;

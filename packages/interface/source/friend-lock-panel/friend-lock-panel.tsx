@@ -21,8 +21,8 @@ export const FriendLockPanel = (props: FriendLockPanelProps) => {
       look="friendLock"
       refusal={readText('friend.furniture.confirm.lock.button.cancel')}
       consent={readText('friend.furniture.confirm.lock.button.confirm')}
-      onRefuse={() => props.controls.answerFriendLock(props.lock, false)}
-      onConsent={() => props.controls.answerFriendLock(props.lock, true)}
+      onRefuse={() => props.controls.commands.answerFriendLock(props.lock, false)}
+      onConsent={() => props.controls.commands.answerFriendLock(props.lock, true)}
     >
       {readText('friend.furniture.confirm.lock.subtitle')}
       <Show when={!isMissing()}>

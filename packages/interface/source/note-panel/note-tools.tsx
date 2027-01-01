@@ -8,7 +8,7 @@ import styles from './note-panel.module.css';
 interface NoteToolsProps {
   readonly note: NoteContent;
   readonly hasColors: boolean;
-  readonly controls: Pick<ContentsControls, 'removeNote' | 'writeNote'>;
+  readonly controls: Pick<ContentsControls, 'commands'>;
 }
 
 const NOTE_COLORS: readonly ColorOption[] = [
@@ -28,7 +28,7 @@ export const NoteTools = (props: NoteToolsProps) => (
       class={styles['bin']}
       type="button"
       title="Throw away"
-      onClick={() => props.controls.removeNote(props.note.furnitureId)}
+      onClick={() => props.controls.commands.removeNote(props.note.furnitureId)}
     >
       <ArtIcon name="note-paper-bin" title="🗑" />
     </button>
@@ -36,7 +36,7 @@ export const NoteTools = (props: NoteToolsProps) => (
       <ColorChoice
         options={NOTE_COLORS}
         chosenCode={props.note.color}
-        onChoose={(color) => props.controls.writeNote({ ...props.note, color })}
+        onChoose={(color) => props.controls.commands.writeNote({ ...props.note, color })}
       />
     </Show>
   </div>

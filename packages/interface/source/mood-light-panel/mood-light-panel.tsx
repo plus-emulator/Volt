@@ -27,13 +27,13 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
   const changePreset = (changed: MoodLightPreset): void => {
     setPresets((current) => current.map((preset) => (preset.number === changed.number ? changed : preset)));
   };
-  const { changeMoodLight, close, previewMoodLight, switchMoodLight } = props.controls;
+  const { close, commands, previewMoodLight } = props.controls;
   const text = useWindowTexts();
   createEffect(() => (isOn() ? draft() : undefined), previewMoodLight);
   onCleanup(() => previewMoodLight(undefined));
   const applyDraft = (): void => {
     const preset = draft();
-    if (preset) changeMoodLight(preset);
+    if (preset) commands.changeMoodLight(preset);
   };
   return (
     <Panel title={text('widget.dimmer.title')} frame="blue" onClose={close}>
@@ -55,7 +55,7 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
           <LookButton look="plain" isDisabled={!isOn()} onPress={applyDraft}>
             {text('widget.dimmer.button.apply')}
           </LookButton>
-          <LookButton look="plain" onPress={switchMoodLight}>
+          <LookButton look="plain" onPress={commands.switchMoodLight}>
             {text(isOn() ? 'widget.dimmer.button.off' : 'widget.dimmer.button.on')}
           </LookButton>
         </div>

@@ -65,17 +65,12 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
     contents: sources.contents,
+    commands: contents,
     opened: furniturePanel.opened,
     close: furniturePanel.close,
-    closeGroup: contents.closeGroup,
     settings: furnitureSettings,
     workbench,
-    writeNote: contents.writeNote,
-    removeNote: contents.removeNote,
-    switchMoodLight: contents.switchMoodLight,
-    changeMoodLight: contents.changeMoodLight,
     previewMoodLight: (preset) => scene.previewLight(preset),
-    redeemCredits: contents.redeemCredits,
     ...createGiftOpening(contents),
     giveBack: (recipientName) => {
       gifts.setRecipientName(recipientName);
@@ -84,14 +79,9 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     consumeFurniture: user.consume,
     loadFigureRules: figure.loadFigureRules,
     loadDressedFigure: createFigureDresser(sources),
-    unpackPet: contents.unpackPet,
-    answerFriendLock: contents.answerFriendLock,
-    releaseMysteryBox: contents.releaseMysteryBox,
     readMysteryKeys: () => purse.mysteryKeys,
     locateImage: sources.locateImage,
     videoScreen: sources.videoScreen,
-    chooseVideo: contents.chooseVideo,
-    skipVideo: contents.skipVideo,
     switchFurniture: (furnitureId) => session.furniture.use({ kind: 'floor', id: furnitureId }),
     loadFurnitureFinder: keepLoaded(async () => createFurnitureFinder(await names)),
     loadColorNumber: async (typeId) => (await names).floor.get(typeId)?.colorNumber ?? 0,

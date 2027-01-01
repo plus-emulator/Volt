@@ -15,7 +15,7 @@ export const CreditsPanel = (props: CreditsPanelProps) => {
   const readText = useWindowTexts();
   const { close } = props.controls;
   const redeem = (): void => {
-    props.controls.redeemCredits(props.offer.furnitureId);
+    props.controls.commands.redeemCredits(props.offer.furnitureId);
     close();
   };
   const explanationUrl = () => readText('widget.furni.info.url');

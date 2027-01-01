@@ -27,7 +27,7 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
   const { close } = props.controls;
   const unpack = (): void => {
     const chosen = name().trim();
-    if (chosen) props.controls.unpackPet(props.petPackage.furnitureId, chosen);
+    if (chosen) props.controls.commands.unpackPet(props.petPackage.furnitureId, chosen);
     else setRefusal(text('catalog.alert.petname.short'));
   };
   const form = (): PackageForm => ({ name: name(), onInput: setName, onUnpack: unpack, onCancel: close });

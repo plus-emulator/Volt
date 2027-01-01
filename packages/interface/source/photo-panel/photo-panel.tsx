@@ -89,7 +89,7 @@ export const PhotoPanel = (props: LivePanelProps) => {
     if (nextId !== undefined) setShownId(nextId);
   };
   const remove = (): void => {
-    contents.removeNote(shownId());
+    contents.commands.removeNote(shownId());
     props.onClose();
   };
   return (
