@@ -43,13 +43,16 @@ export interface NetworkConnections {
 type LinkChange = Partial<Omit<WiredLink, 'furnitureId'>>;
 
 export class WiredLinks extends Subscribable {
+  readonly #room: Room;
   #open: WiredLink | undefined;
   #listed: NetworkConnections | undefined;
 
   constructor(room: Room) {
     super();
+    this.#room = room;
     room.subscribe(({ kind }) => {
-      if (kind === 'cleared' && this.#open) this.close();
+      if ((kind !== 'cleared' && kind !== 'furniture') || !this.#open) return;
+      if (!this.#isInRoom(this.#open.furnitureId)) this.close();
     });
   }
 
@@ -62,7 +65,7 @@ export class WiredLinks extends Subscribable {
   }
 
   offer(furnitureId: number): void {
-    if (this.#open?.furnitureId === furnitureId) return;
+    if (this.#open?.furnitureId === furnitureId || !this.#isInRoom(furnitureId)) return;
     this.#listed = undefined;
     this.#open = { furnitureId, networkId: NO_NETWORK, isHearingOwnRoom: false, networks: [], answer: undefined };
     this.announce();
@@ -99,4 +102,8 @@ export class WiredLinks extends Subscribable {
     this.#listed = undefined;
     this.announce();
   };
+
+  #isInRoom(id: number): boolean {
+    return this.#room.findFurniture({ kind: 'floor', id }) !== undefined;
+  }
 }
