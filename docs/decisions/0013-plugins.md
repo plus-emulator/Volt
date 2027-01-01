@@ -63,6 +63,8 @@ HabboRetros receives votes from another tab over a `BroadcastChannel`, whose `po
 
 Generated messages keep the names of the server part, so the naming rules and the line limit are off for them.
 
-## The build bar picks from the client's warehouse
+## The build bar has its own furniture picker
 
-The old build bar had its own list of Builders Club furniture. The new one asks the client to open the Warehouse, where the button then says "Choose". The player gets previews and the page tree, and the plugin holds no catalogue code. Dragging furniture from the Warehouse to a slot is gone.
+An empty slot opens a small picker above the bar, as in the first Volt: a search, a list of pages and a grid. For a while the bar opened the Warehouse window instead, which covered the room the player builds in and looked unlike the bar.
+
+The plugin still holds no catalogue code. The client gives it the pages, the furniture of one page and the names of all offers. A page that the picker loads also opens in the Warehouse window, because both read the same stock. `warehouse.choose` stays for plugins that want the whole window. Dragging furniture from the Warehouse to a slot is gone.

@@ -5,7 +5,7 @@ import type { BuildProfiles } from './build-profiles.ts';
 import type { SlotView } from './generated/messages.ts';
 import { holdFurniture } from './hold-furniture.ts';
 import type { HeightChoice } from './set-height.ts';
-import { createSlot, readSlotFurniture } from './slot-furniture.ts';
+import { readSlotFurniture } from './slot-furniture.ts';
 
 export interface SlotHolder {
   readonly heldSlot: Accessor<SlotView | undefined>;
@@ -26,7 +26,7 @@ interface HolderParts {
 }
 
 export const createSlotHolder = (hotel: PluginApi, { height, panels, profiles }: HolderParts): SlotHolder => {
-  const { active, fillSlot } = profiles;
+  const { active } = profiles;
   const { choice } = height;
   const { warehouse } = hotel;
   const [chosenSlot, setChosenSlot] = createSignal<ChosenSlot>();
@@ -44,7 +44,12 @@ export const createSlotHolder = (hotel: PluginApi, { height, panels, profiles }:
   };
   const fill = (slot: number): void => {
     stop();
-    warehouse.choose((furniture) => fillSlot(createSlot(slot, furniture)));
+    panels.show({ name: 'picker', slot });
+  };
+  const togglePicker = (slot: number): void => {
+    const shown = panels.shown();
+    if (shown?.name === 'picker' && shown.slot === slot) panels.close();
+    else fill(slot);
   };
 
   createEffect(heldFurniture, (furniture) => furniture && holdFurniture(hotel, furniture));
@@ -59,9 +64,12 @@ export const createSlotHolder = (hotel: PluginApi, { height, panels, profiles }:
     press: (slot) => {
       const profile = active();
       if (!profile) return;
+      if (!findSlot(slot)) {
+        togglePicker(slot);
+        return;
+      }
       panels.close();
-      if (!findSlot(slot)) fill(slot);
-      else if (heldSlot()?.slot === slot) stop();
+      if (heldSlot()?.slot === slot) stop();
       else setChosenSlot({ profileId: profile.id, slot });
     },
   };

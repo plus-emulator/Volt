@@ -1,7 +1,7 @@
 import { type Accessor, createSignal } from 'solid-js';
 import type { BuildProfiles } from './build-profiles.ts';
 
-type BarPanelName = 'profiles' | 'options';
+type BarPanelName = 'profiles' | 'options' | 'picker';
 
 interface BarPanel {
   readonly name: BarPanelName;

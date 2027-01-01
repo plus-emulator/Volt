@@ -6,6 +6,7 @@ interface BarPanelProps {
   readonly title: string;
   readonly closeLabel: string;
   readonly place: 'bar' | 'slot';
+  readonly isWide?: boolean;
   readonly isBelow: boolean;
   readonly children: SolidElement;
   readonly onClose: () => void;
@@ -16,6 +17,7 @@ export const BarPanel = (props: BarPanelProps) => (
     class={styles['panel']}
     aria-label={props.title}
     data-place={props.place}
+    data-wide={props.isWide ? '' : undefined}
     data-below={props.isBelow ? '' : undefined}
   >
     <div class={styles['head']}>

@@ -1,0 +1,45 @@
+@layer components {
+  .list {
+    --grid-align: start;
+    --grid-gutter: auto;
+
+    block-size: min(14.5rem, 45vh);
+    overflow: hidden;
+  }
+
+  .offer {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 2.375rem;
+    block-size: 2.375rem;
+    border: 0.0625rem solid var(--buildbar-line);
+    border-radius: var(--buildbar-corner);
+    background: var(--buildbar-slot);
+
+    &:hover {
+      background: var(--buildbar-hover);
+    }
+
+    @media (pointer: coarse) {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+  }
+
+  .icon {
+    max-inline-size: 88%;
+    max-block-size: 88%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  .note {
+    margin: 0;
+    padding: 1rem 0.5rem;
+    color: var(--buildbar-muted);
+    text-align: center;
+  }
+}
