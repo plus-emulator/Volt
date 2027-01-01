@@ -1,0 +1,21 @@
+@layer components {
+  .story {
+    margin: 0;
+    padding: 0.5625rem 0.625rem;
+    color: #333;
+  }
+
+  .answers {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.625rem;
+    margin-block-start: auto;
+    padding: 0.375rem 0.625rem;
+
+    & > button:last-child {
+      min-inline-size: 8.125rem;
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}
