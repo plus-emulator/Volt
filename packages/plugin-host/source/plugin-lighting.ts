@@ -11,14 +11,13 @@ const isLampSettings: Guard<LampSettings> = isRecordOf<LampSettings>({
   reversedLampTypes: isNumberSet,
   brightness: isFiniteNumber,
   reach: isFiniteNumber,
-  dimming: isFiniteNumber,
 });
 
 export const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => ({
   showLamps: ({ lampTypes, reversedLampTypes, ...strength }) => {
     const settings = { ...strength, lampTypes: new Set(lampTypes), reversedLampTypes: new Set(reversedLampTypes) };
     if (!isLampSettings(settings)) {
-      throw new TypeError('Lamp light needs two sets of furniture types and a finite brightness, reach and dimming');
+      throw new TypeError('Lamp light needs two sets of furniture types and a finite brightness and reach');
     }
     return run.keep(lighting.showLamps(settings));
   },

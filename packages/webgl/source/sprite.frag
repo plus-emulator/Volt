@@ -16,7 +16,7 @@ void main() {
   }
   vec4 shaded = texel * frameTint;
   if (shaded.a == 0.0) discard;
-  vec3 lit = shaded.rgb * findLight();
+  vec3 lit = min(shaded.rgb * findLight(), 1.0);
   bool isGlowing = (framePageAndFlags.y & 1u) == 1u;
   color = vec4(darken(lit, framePageAndFlags.y >> 8) * shaded.a, isGlowing ? 0.0 : shaded.a);
 }
