@@ -24,6 +24,7 @@ const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
 const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'faqUrl', 'botHelpUrl', 'habboPagesUrl'];
 const OPTIONAL_SWITCH_NAMES = ['hasQuests', 'hasDailyTasks'];
+const MOST_RECYCLER_SLOTS = 8;
 const WEB_PROTOCOLS = new Set(['http:', 'https:']);
 
 const isWebPath = (value: unknown): boolean =>
@@ -31,11 +32,14 @@ const isWebPath = (value: unknown): boolean =>
   URL.canParse(value, location.href) &&
   WEB_PROTOCOLS.has(new URL(value, location.href).protocol);
 
+const isSlotCount = (value: unknown): boolean =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MOST_RECYCLER_SLOTS;
+
 const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
   typeof value === 'object' &&
   value !== null &&
   'slotCount' in value &&
-  typeof value.slotCount === 'number' &&
+  isSlotCount(value.slotCount) &&
   'ducketPrice' in value &&
   typeof value.ducketPrice === 'number';
 
