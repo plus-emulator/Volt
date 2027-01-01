@@ -31,7 +31,7 @@ export const HoldingRows = (props: HoldingRowsProps) => {
     copiedText: name,
     ...(holderType === PLAYER_TYPE && { onOpen: () => props.onOpenProfile(accountId) }),
   });
-  const columns: readonly WiredColumn<HoldingRow>[] = [
+  const columns = (): readonly WiredColumn<HoldingRow>[] => [
     {
       title: text('wiredmenu.variable_management.col.usertype'),
       share: 0.1,
@@ -65,5 +65,5 @@ export const HoldingRows = (props: HoldingRowsProps) => {
       }),
     },
   ];
-  return <WiredTable label={text('wiredmenu.variable_management.title')} columns={columns} rows={rows()} />;
+  return <WiredTable label={text('wiredmenu.variable_management.title')} columns={columns()} rows={rows()} />;
 };

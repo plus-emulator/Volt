@@ -23,14 +23,14 @@ interface VariablePickerProps {
 
 const VariablePicker = (props: VariablePickerProps) => {
   const text = useWiredTexts();
-  const title = text('wiredmenu.variable_overview.picker');
+  const title = () => text('wiredmenu.variable_overview.picker');
   return (
     <section class={styles['picker']}>
-      <h4 class={parts['heading']}>{title}</h4>
+      <h4 class={parts['heading']}>{title()}</h4>
       <Show when={HOLDER_KINDS.find((kind) => kind.holder === props.holder)} keyed>
         {(kind) => (
           <WiredTable
-            label={`${title} ${text(kind.textKey)}`}
+            label={`${title()} ${text(kind.textKey)}`}
             columns={[{ title: '', share: 1, alignment: 'start', read: ({ name }: WiredVariable) => ({ text: name }) }]}
             rows={props.variables}
             selectedId={props.chosen?.id}

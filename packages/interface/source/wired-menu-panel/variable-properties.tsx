@@ -20,7 +20,7 @@ interface ShownVariable {
 const PropertyTable = (props: ShownVariable) => {
   const text = useWiredTexts();
   const properties = createMemo(() => (props.variable ? listProperties(props.variable, text) : []));
-  const columns: readonly WiredColumn<VariableProperty>[] = [
+  const columns = (): readonly WiredColumn<VariableProperty>[] => [
     {
       title: text('wiredmenu.variable_overview.properties.column.property'),
       share: 0.52,
@@ -37,7 +37,7 @@ const PropertyTable = (props: ShownVariable) => {
   return (
     <section class={styles['properties']}>
       <h4 class={parts['heading']}>{text('wiredmenu.variable_overview.properties')}</h4>
-      <WiredTable label={text('wiredmenu.variable_overview.properties')} columns={columns} rows={properties()} />
+      <WiredTable label={text('wiredmenu.variable_overview.properties')} columns={columns()} rows={properties()} />
     </section>
   );
 };
@@ -45,7 +45,7 @@ const PropertyTable = (props: ShownVariable) => {
 const ValueNameTable = (props: ShownVariable) => {
   const text = useWiredTexts();
   const valueNames = createMemo(() => (props.variable ? listValueNames(props.variable) : []));
-  const columns: readonly WiredColumn<ValueName>[] = [
+  const columns = (): readonly WiredColumn<ValueName>[] => [
     {
       title: text('wiredmenu.variable_overview.text.column.value'),
       share: 0.2,
@@ -63,7 +63,7 @@ const ValueNameTable = (props: ShownVariable) => {
       <h4 class={parts['heading']}>{text('wiredmenu.variable_overview.text_values')}</h4>
       <WiredTable
         label={text('wiredmenu.variable_overview.text_values')}
-        columns={columns}
+        columns={columns()}
         rows={valueNames()}
         isDisabled={valueNames().length === 0}
       />

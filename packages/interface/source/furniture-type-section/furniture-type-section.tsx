@@ -19,7 +19,6 @@ interface FurnitureTypeSectionProps {
 
 const FurnitureTypeTable = (props: FurnitureTypeSectionProps) => {
   const text = useWiredTexts();
-  const columns = listFurnitureColumns(text);
   const list = createMemo(() => props.loadList());
   const [words, setWords] = createSignal('');
   const chosen = createMemo(() => findChosen(list(), props.chosen));
@@ -49,7 +48,7 @@ const FurnitureTypeTable = (props: FurnitureTypeSectionProps) => {
       <div class={styles['table']}>
         <WiredTable
           label={text('wiredcontracts.element.itemtype.selection')}
-          columns={columns}
+          columns={listFurnitureColumns(text)}
           rows={found()}
           selectedId={chosen()?.id}
           onSelect={choose}

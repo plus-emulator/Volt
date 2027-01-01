@@ -22,7 +22,9 @@ export const ChestsPage = (props: WiredPageProps) => {
     const page = received();
     return page && page.chestId === undefined && page.pageSize === NEWEST.pageSize ? page.transactions : previous;
   });
-  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.profile.commands.open });
+  const columns = createMemo(() =>
+    listTransactionColumns({ text, place: 'menu', openProfile: props.controls.profile.commands.open }),
+  );
   repeatRequest(
     () => undefined,
     () => commands.requestTransactions(undefined, NEWEST),
@@ -38,7 +40,7 @@ export const ChestsPage = (props: WiredPageProps) => {
         </h4>
         <WiredTable
           label={text('wiredmenu.chests.room_logs')}
-          columns={[columns.type, columns.username, columns.withdraws, columns.deposits]}
+          columns={[columns().type, columns().username, columns().withdraws, columns().deposits]}
           rows={rows()}
           isDisabled={rows().length === 0}
         />

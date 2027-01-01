@@ -40,7 +40,7 @@ export const TransactionsWindow = (props: TransactionsWindowProps) => {
   const { isSearching, turn } = createPageTurning(page, (pageNumber) =>
     commands.requestTransactions(props.chestId, { pageNumber, pageSize: PAGE_SIZE }),
   );
-  const columns = listTransactionColumns({ text, place: 'window', openProfile });
+  const columns = createMemo(() => listTransactionColumns({ text, place: 'window', openProfile }));
   onSettled(() => turn(FIRST_PAGE));
   return (
     <Panel title={text('wiredchests.logs.title')} rules={TRANSACTIONS_RULES} onClose={props.onClose}>
@@ -55,12 +55,12 @@ export const TransactionsWindow = (props: TransactionsWindowProps) => {
           <WiredTable
             label={text('wiredchests.logs.title')}
             columns={[
-              columns.type,
-              columns.timestamp,
-              columns.username,
-              columns.withdraws,
-              columns.deposits,
-              columns.chests,
+              columns().type,
+              columns().timestamp,
+              columns().username,
+              columns().withdraws,
+              columns().deposits,
+              columns().chests,
             ]}
             rows={page()?.transactions ?? []}
           />

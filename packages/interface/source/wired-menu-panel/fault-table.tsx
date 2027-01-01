@@ -25,7 +25,7 @@ const describeAge = (text: WiredTextReader, happenedAt: number): string => {
 
 export const FaultTable = (props: FaultTableProps) => {
   const text = useWiredTexts();
-  const columns: readonly WiredColumn<FaultRow>[] = [
+  const columns = (): readonly WiredColumn<FaultRow>[] => [
     {
       title: text('wiredmenu.monitor.column.type'),
       share: 0.33,
@@ -56,7 +56,7 @@ export const FaultTable = (props: FaultTableProps) => {
   return (
     <WiredTable
       label={text('wiredmenu.monitor.log')}
-      columns={columns}
+      columns={columns()}
       rows={props.faults.map((fault) => ({ id: fault.name, fault }))}
     />
   );

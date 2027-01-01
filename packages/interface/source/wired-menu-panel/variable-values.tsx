@@ -48,7 +48,7 @@ export const VariableValues = (props: VariableValuesProps) => {
     if (write.change === 'delete' && !props.isKeptOnly) markDeleted(write.variableId);
     props.onChange(write);
   };
-  const columns: readonly WiredColumn<VariableRow>[] = [
+  const columns = (): readonly WiredColumn<VariableRow>[] => [
     {
       title: text('wiredmenu.inspection.variables.variable'),
       share: 0.65,
@@ -66,7 +66,7 @@ export const VariableValues = (props: VariableValuesProps) => {
       <h4 class={parts['heading']}>{props.title}</h4>
       <WiredTable
         label={props.title}
-        columns={columns}
+        columns={columns()}
         rows={rows()}
         selectedId={selected()?.id}
         isDisabled={props.values === undefined}

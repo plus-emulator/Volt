@@ -19,7 +19,7 @@ export const RoomLogLines = (props: { readonly lines: readonly RoomLogLine[] }) 
     share,
     read: (line) => ({ ...read(line), color: LEVEL_COLORS[line.level] ?? 'inherit' }),
   });
-  const columns: readonly WiredColumn<RoomLogLine>[] = [
+  const columns = (): readonly WiredColumn<RoomLogLine>[] => [
     createColumn('timestamp', 0.2, ({ writtenAtText }) => ({ text: writtenAtText, copiedText: writtenAtText })),
     createColumn('source', 0.08, ({ origin }) => ({
       text: nameKnown(ORIGINS, origin, (known) => text(`wiredmenu.logs_overview.log_source.${known}`)),
@@ -29,5 +29,5 @@ export const RoomLogLines = (props: { readonly lines: readonly RoomLogLine[] }) 
     })),
     createColumn('message', 0.64, (line) => ({ text: line.text, copiedText: line.text })),
   ];
-  return <WiredTable label={text('wiredmenu.logs_overview.title')} columns={columns} rows={props.lines} />;
+  return <WiredTable label={text('wiredmenu.logs_overview.title')} columns={columns()} rows={props.lines} />;
 };
