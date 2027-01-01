@@ -37,6 +37,8 @@ export class DisguiseDresser implements Dresser {
   readonly #silhouettes = new Silhouettes();
   readonly #disguisedSprites = new WeakMap<readonly Sprite[], DisguisedSprites>();
   #now = 0;
+  #changingHolders: readonly HolderReference[] = [];
+  #changedHolders: readonly HolderReference[] = [];
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
   constructor(disguises: Disguises) {
@@ -51,12 +53,16 @@ export class DisguiseDresser implements Dresser {
     return this.#nextChangeAt;
   }
 
+  get changedHolders(): readonly HolderReference[] {
+    return this.#changedHolders;
+  }
+
   prepare(now: number): void {
     this.#now = now;
-    this.#nextChangeAt = this.#disguises.all.reduce(
-      (earliest, disguise) => Math.min(earliest, findNextChange(disguise, now)),
-      Number.POSITIVE_INFINITY,
-    );
+    this.#changedHolders = this.#nextChangeAt <= now ? this.#changingHolders : [];
+    const changing = this.#disguises.all.filter((disguise) => Number.isFinite(findNextChange(disguise, now))).toArray();
+    this.#changingHolders = changing.map(({ holder }) => holder);
+    this.#nextChangeAt = Math.min(...changing.map((disguise) => findNextChange(disguise, now)));
   }
 
   dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {

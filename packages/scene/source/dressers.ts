@@ -8,6 +8,8 @@ export interface Dresser {
   readonly hasHolders: boolean;
   readonly nextChangeAt: number;
   readonly darkArea?: DarkArea | undefined;
+  readonly hasNewDress?: boolean;
+  readonly changedHolders?: readonly HolderReference[];
   readonly prepare: (now: number) => void;
   readonly dress: (holder: HolderReference, sprites: readonly Sprite[]) => readonly Sprite[];
 }
@@ -35,11 +37,16 @@ export class Dressers {
     if (dresser.canDressFurniture) this.#furnitureDressers.push(dresser);
   }
 
-  prepare(now: number): boolean {
-    const { darkArea } = this;
-    const hasNewDress = this.#furnitureDressers.some(({ nextChangeAt }) => nextChangeAt <= now);
+  get hasNewDress(): boolean {
+    return this.#furnitureDressers.some(({ hasNewDress }) => hasNewDress);
+  }
+
+  get changedHolders(): readonly HolderReference[] {
+    return this.#furnitureDressers.flatMap(({ changedHolders = [] }) => changedHolders);
+  }
+
+  prepare(now: number): void {
     for (const dresser of this.#dressers) dresser.prepare(now);
-    return hasNewDress || this.darkArea !== darkArea;
   }
 
   dressFurniture(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {

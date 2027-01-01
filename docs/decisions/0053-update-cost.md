@@ -10,6 +10,12 @@ A packet that changes a piece costs the same as an animation step. After it the 
 
 The lamps keep the shapes within their reach. A piece that only changes its size replaces its own shape there. A piece that changes its place lights the room again.
 
+## A disguise that changes dresses its own holder
+
+While a highlight pulses or a transparency fades, the dresser names the holders that change, and only those pieces get new sprites. A dark area that moves or fades changes the dress of furniture only when it lights the holders near its middle. Then the light of every piece depends on its distance, so the whole room is dressed again.
+
+A pulse goes on at each clock frame, 24 times per second, also when something else in the room changes in between.
+
 ## Clouds move twice a second
 
 Views behind windows are built again only when the clouds move, at fixed half seconds of the clock. A cloud then jumps up to 3 pixels. Before, clouds moved at this pace in a quiet room and glided while somebody walked. Now they move the same way in both.

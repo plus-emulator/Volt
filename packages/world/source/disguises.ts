@@ -13,6 +13,7 @@ export interface Highlight {
 }
 
 export interface Disguise {
+  readonly holder: HolderReference;
   readonly transparency: Fade;
   readonly isClickThrough: boolean;
   readonly highlight: Highlight | undefined;
@@ -30,7 +31,7 @@ export interface HighlightOrder extends Pick<Highlight, 'style' | 'color'> {
   readonly easing: Easing;
 }
 
-const UNDISGUISED: Disguise = { transparency: NO_FADE, isClickThrough: false, highlight: undefined };
+const UNDISGUISED: Omit<Disguise, 'holder'> = { transparency: NO_FADE, isClickThrough: false, highlight: undefined };
 
 const FADE_MILLISECONDS = 500;
 
@@ -89,7 +90,7 @@ export class Disguises extends Subscribable {
   #change(holders: readonly HolderReference[], disguiseAgain: (disguise: Disguise) => Disguise): void {
     for (const holder of holders) {
       const name = nameHolder(holder);
-      this.#disguises.set(name, disguiseAgain(this.#disguises.get(name) ?? UNDISGUISED));
+      this.#disguises.set(name, disguiseAgain(this.#disguises.get(name) ?? { holder, ...UNDISGUISED }));
     }
     this.announce();
   }

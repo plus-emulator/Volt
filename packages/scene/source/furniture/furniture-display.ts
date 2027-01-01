@@ -1,6 +1,5 @@
 import type { FurnitureReference, Tile } from '@volt/world';
 import type { FrameBudget } from '../frame-budget.ts';
-import { type Bounds, measureBounds } from '../measure-bounds.ts';
 import { outline } from '../outline.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
@@ -107,8 +106,12 @@ export class FurnitureDisplay {
     return this.#find(id)?.look.art;
   }
 
+  findSprites(id: number): readonly Sprite[] {
+    return this.#placedFurniture.get(id)?.sprites ?? [];
+  }
+
   findPoint(id: number): Point | undefined {
-    const sprite = this.#placedFurniture.get(id)?.sprites[0];
+    const [sprite] = this.findSprites(id);
     return sprite && { x: sprite.x, y: sprite.y };
   }
 
@@ -118,10 +121,6 @@ export class FurnitureDisplay {
     if (!sprite) return undefined;
     const { left, right, top } = outline(placed.sprites, placed.furniture.position, HALF_VISIBLE);
     return { x: sprite.x + (left + right) / 2, y: sprite.y + top };
-  }
-
-  findBounds(id: number): Bounds | undefined {
-    return measureBounds(this.#placedFurniture.get(id)?.sprites ?? []);
   }
 
   findSeatTile(id: number, point: Point): Tile | undefined {
@@ -192,7 +191,7 @@ export class FurnitureDisplay {
   #redraw(looked: LookedFurniture, now: number, shownSprites: readonly Sprite[] = []): RedrawnFurniture {
     const { kind } = this.#options;
     const { id } = looked.furniture;
-    const previousSprites = this.#placedFurniture.get(id)?.sprites ?? [];
+    const previousSprites = this.findSprites(id);
     const opacity = this.#preview?.id === id ? PREVIEW_OPACITY : 1;
     const placed = playFurniture(looked, { kind, now, opacity, shownSprites });
     this.#placedFurniture.set(id, placed);

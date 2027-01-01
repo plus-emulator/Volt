@@ -37,7 +37,7 @@ These frame counts come from a run of the real scene and renderer with a counted
 
 ## The sorted list changes in place
 
-Sprites are ordered by depth, then by the number of their owner. A wall piece comes after the floor piece of the same number. When at most 15 of 100 pieces change, their old sprites leave the list and the new ones are merged in. When the number of sprites stays the same, only the part between the first and the last changed place moves; otherwise everything behind the first changed place moves. Removed furniture, new dress and larger changes sort the whole room.
+Sprites are ordered by depth, then by the number of their owner. A wall piece comes after the floor piece of the same number. When at most 15 of 100 pieces change, their old sprites leave the list and the new ones are merged in. When the number of sprites stays the same, only the part between the first and the last changed place moves; otherwise everything behind the first changed place moves. Removed furniture, new dress and larger changes sort the whole room. A highlight that pulses or a transparency that fades exchanges only the sprites of its own holder, see [0053](0053-update-cost.md).
 
 Larger changes include animations. When more than 15 of 100 pieces change their picture at once, the list is built anew for every such change. That breaks our rule to keep arrays for furniture that stayed the same. It is allowed here because it is faster: 0.26 ms instead of 0.47 ms with 400 of 2,000 pieces.
 

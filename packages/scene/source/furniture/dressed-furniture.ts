@@ -1,4 +1,4 @@
-import type { FurnitureReference } from '@volt/world';
+import type { FurnitureReference, HolderReference } from '@volt/world';
 import { DepthOrder } from '../depth-order.ts';
 import type { Dressers } from '../dressers.ts';
 import type { Sprite } from '../sprite.ts';
@@ -27,6 +27,7 @@ export class DressedFurniture {
   readonly #options: DressOptions;
   readonly #order = new DepthOrder();
   readonly #sorted = new SortedSprites();
+  readonly #dressedSprites = new WeakMap<readonly Sprite[], readonly Sprite[]>();
   readonly #fadedSprites = new WeakMap<Sprite, Sprite>();
   #isFaded = false;
   #hasNewDress = false;
@@ -52,10 +53,14 @@ export class DressedFurniture {
 
   update({ hasLostFurniture, redrawnFurniture }: FurnitureChange, now: number): void {
     const { dressers, furnishings } = this.#options;
-    const hasManyChanges = redrawnFurniture.length > furnishings.placedCount * MOST_EXCHANGED_SHARE;
-    const isOutdated = dressers.prepare(now) || this.#hasNewDress || hasLostFurniture || hasManyChanges;
+    dressers.prepare(now);
+    const changeCount = redrawnFurniture.length + dressers.changedHolders.length;
+    const hasManyChanges = changeCount > furnishings.placedCount * MOST_EXCHANGED_SHARE;
+    const isOutdated = dressers.hasNewDress || this.#hasNewDress || hasLostFurniture || hasManyChanges;
     this.#hasNewDress = false;
-    if (isOutdated || !this.#exchangeAll(redrawnFurniture.map((redrawn) => this.#dressBoth(redrawn)))) this.#dressAll();
+    if (isOutdated || !this.#exchangeAll(this.#dressChanged(redrawnFurniture, dressers.changedHolders))) {
+      this.#dressAll();
+    }
   }
 
   #dressAll(): void {
@@ -69,8 +74,11 @@ export class DressedFurniture {
   }
 
   #dress(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {
-    const dressed = this.#options.dressers.dressFurniture(furniture, sprites);
-    return this.#isFaded ? dressed.map((sprite) => this.#fade(sprite)) : dressed;
+    const ownSprites = this.#options.dressers.dressFurniture(furniture, sprites);
+    const dressed = this.#isFaded ? ownSprites.map((sprite) => this.#fade(sprite)) : ownSprites;
+    if (dressed === sprites) this.#dressedSprites.delete(sprites);
+    else this.#dressedSprites.set(sprites, dressed);
+    return dressed;
   }
 
   #fade(sprite: Sprite): Sprite {
@@ -79,9 +87,28 @@ export class DressedFurniture {
     return faded;
   }
 
-  #dressBoth({ kind, placed, previousSprites }: RedrawnFurniture): Exchange {
-    const furniture = { kind, id: placed.furniture.id };
-    return { previous: this.#dress(furniture, previousSprites), dressed: this.#dress(furniture, placed.sprites) };
+  #dressChanged(
+    redrawnFurniture: readonly RedrawnFurniture[],
+    changedHolders: readonly HolderReference[],
+  ): readonly Exchange[] {
+    const exchanges = redrawnFurniture.map(({ kind, placed, previousSprites }) =>
+      this.#planExchange({ kind, id: placed.furniture.id }, previousSprites, placed.sprites),
+    );
+    for (const { id, kind } of changedHolders) {
+      if (kind === 'avatar') continue;
+      const sprites = this.#options.furnishings[kind].findSprites(id);
+      exchanges.push(this.#planExchange({ kind, id }, sprites, sprites));
+    }
+    return exchanges;
+  }
+
+  #planExchange(
+    furniture: FurnitureReference,
+    previousSprites: readonly Sprite[],
+    sprites: readonly Sprite[],
+  ): Exchange {
+    const previous = this.#dressedSprites.get(previousSprites) ?? previousSprites;
+    return { previous, dressed: this.#dress(furniture, sprites) };
   }
 
   #exchangeAll(exchanges: readonly Exchange[]): boolean {

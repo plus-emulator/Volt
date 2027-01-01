@@ -57,6 +57,7 @@ export class DarknessDresser implements Dresser {
   readonly #locate: HolderLocator;
   readonly #litSprites = new WeakMap<readonly Sprite[], LitSprites>();
   #darkArea: DarkArea | undefined;
+  #hasNewDress = false;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
   constructor(cinematic: Cinematic, locate: HolderLocator) {
@@ -76,12 +77,17 @@ export class DarknessDresser implements Dresser {
     return this.#darkArea;
   }
 
+  get hasNewDress(): boolean {
+    return this.#hasNewDress;
+  }
+
   prepare(now: number): void {
     const { darkness } = this.#cinematic;
+    const previousArea = this.#darkArea;
     this.#nextChangeAt = darkness && isFading(darkness.depth, now) ? now : Number.POSITIVE_INFINITY;
-    const darkArea = darkness && this.#measureArea(darkness, now);
-    const isUnchanged = darkArea && this.#darkArea && isSameArea(darkArea, this.#darkArea);
-    if (!isUnchanged) this.#darkArea = darkArea;
+    this.#darkArea = darkness && this.#measureArea(darkness, now);
+    const canChangeDress = darkness?.litHolders === 'near' || !previousArea || !this.#darkArea;
+    this.#hasNewDress = canChangeDress && this.#darkArea !== previousArea;
   }
 
   dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
@@ -96,7 +102,8 @@ export class DarknessDresser implements Dresser {
 
   #measureArea(darkness: Darkness, now: number): DarkArea | undefined {
     if (darkness.depth.to === 0 && !isFading(darkness.depth, now)) return undefined;
-    return measureArea(darkness, now, darkness.target && this.#locate(darkness.target));
+    const darkArea = measureArea(darkness, now, darkness.target && this.#locate(darkness.target));
+    return this.#darkArea && isSameArea(darkArea, this.#darkArea) ? this.#darkArea : darkArea;
   }
 
   #findOwnLight(holder: HolderReference, darkArea: DarkArea): number {
