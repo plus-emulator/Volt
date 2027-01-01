@@ -15,6 +15,7 @@ import { createInterfacePainters } from '../previews/interface-painters.ts';
 import { loadHabboPage } from '../hotel-files/load-habbo-page.ts';
 import { locateMessageImage } from '../hotel-files/locate-message-image.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
+import { createNewcomerControls } from './newcomer-controls.ts';
 import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
 import type { RoomStage } from './room-stage.ts';
@@ -163,6 +164,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     locateImage: sources.locateImage,
     music: sources.music,
     navigator: createNavigatorControls({ ...sources, ...world, ...stage }),
+    newcomer: createNewcomerControls(sources),
     newThings: { newThings: world.newThings, commands: session.panelCommands.newThings },
     hotelNews: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
