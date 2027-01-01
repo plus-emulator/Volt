@@ -20,6 +20,7 @@ export const PROGRESS_ART: PanelArt = {
     { name: 'ranking-row-odd', sheet: 'badge_leaderboard_entry_uneven' },
     { name: 'ranking-row-own', sheet: 'badge_leaderboard_entry_self' },
     { name: 'task-completed', sheet: 'common_icon_task_completed_s' },
+    { name: 'badge-awaited', sheet: 'common_loading_icon' },
     { name: 'achievement-back', sheet: 'icons_back' },
     { name: 'talent-citizenship', sheet: 'talent_citizenship_accomplished' },
     { name: 'talent-check', sheet: 'talent_check_mark_circle' },

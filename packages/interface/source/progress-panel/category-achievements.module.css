@@ -118,11 +118,7 @@
       }
     }
 
-    & > img {
-      position: relative;
-    }
-
-    &:not([data-reached]) > img {
+    &:not([data-reached]) > * {
       filter: grayscale(1);
     }
 

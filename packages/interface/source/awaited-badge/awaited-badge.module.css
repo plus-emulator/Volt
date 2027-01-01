@@ -1,0 +1,17 @@
+@layer components {
+  .place {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1rem;
+    min-block-size: 1rem;
+
+    &:not([data-arrived]) {
+      background: var(--icon-badge-awaited) center no-repeat;
+
+      & > img {
+        visibility: hidden;
+      }
+    }
+  }
+}

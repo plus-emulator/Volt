@@ -1,5 +1,6 @@
 import { type Achievement, countReachedLevels, findReachedBadge } from '@volt/world';
 import { Show } from 'solid-js';
+import { AwaitedBadge } from '../awaited-badge/awaited-badge.tsx';
 import type { BadgeText } from '../badge-controls.ts';
 import { locatePointsImage } from '../currency.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
@@ -20,7 +21,7 @@ export const AchievementDetails = (props: AchievementDetailsProps) => {
   return (
     <article class={styles['details']}>
       <span class={styles['badge']} data-reached={countReachedLevels(props.achievement) > 0 ? '' : undefined}>
-        <img src={props.controls.badges.locateBadge(findReachedBadge(props.achievement))} alt="" />
+        <AwaitedBadge url={props.controls.badges.locateBadge(findReachedBadge(props.achievement))} />
       </span>
       <h4 class={styles['name']}>{props.description.title}</h4>
       <p class={styles['text']}>{props.description.text}</p>

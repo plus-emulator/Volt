@@ -1,4 +1,5 @@
 import { type Achievement, countReachedLevels, findReachedBadge } from '@volt/world';
+import { AwaitedBadge } from '../awaited-badge/awaited-badge.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import styles from './category-achievements.module.css';
 
@@ -22,6 +23,6 @@ export const AchievementCell = (props: AchievementCellProps) => (
     data-reached={countReachedLevels(props.achievement) > 0 ? '' : undefined}
     onClick={() => props.onChoose()}
   >
-    <img src={props.badges.locateBadge(findReachedBadge(props.achievement))} alt="" decoding="async" />
+    <AwaitedBadge url={props.badges.locateBadge(findReachedBadge(props.achievement))} />
   </button>
 );
