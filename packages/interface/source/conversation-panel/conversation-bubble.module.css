@@ -41,6 +41,7 @@
     color: var(--color-conversation-name);
     font-size: var(--font-size-small);
     line-height: 0.9375rem;
+    text-align: start;
     text-shadow: var(--text-etching);
 
     @media (pointer: coarse) {
@@ -111,7 +112,11 @@
   }
 
   .waiting {
-    opacity: 0.6;
+    color: #8a8a8a;
+
+    & > figure {
+      opacity: 0.45;
+    }
   }
 
   .habbicon {

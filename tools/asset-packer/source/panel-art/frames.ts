@@ -59,6 +59,7 @@ const DIALOGS: readonly Dialog[] = [
 
 const ILLUMINA_PALETTES: Readonly<Record<string, string>> = {
   illumina: 'light',
+  'illumina-conversations': 'light',
   modal: 'light',
   wired: 'light',
   'wired-dark': 'dark_wired',
@@ -69,6 +70,8 @@ const ILLUMINA_PALETTES: Readonly<Record<string, string>> = {
   'wired-rose': 'rose_wired',
   'wired-frost': 'frost_wired',
 };
+
+const KEEPING_FRAME = 'illumina-conversations';
 
 const RANKING_SHEETS: Readonly<Record<string, string>> = {
   all: 'all',
@@ -157,7 +160,7 @@ const describeDialog = ({ name, color, emblem }: Dialog): PanelArt => ({
 const describeIlluminaClose = (name: string, palette: string): readonly SkinIcon[] =>
   BUTTON_STATES.map((state, index) => ({
     name: `frame-${name}-close${state}`,
-    sheet: `illumina_${palette}_button_frame_close_png`,
+    sheet: `illumina_${palette}_button_frame_${name === KEEPING_FRAME ? 'minimize' : 'close'}_png`,
     region: [ILLUMINA_BUTTONS[index] ?? 0, 0, 20, 20],
   }));
 

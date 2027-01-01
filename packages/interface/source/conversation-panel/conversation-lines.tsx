@@ -5,7 +5,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { ConversationBubble } from './conversation-bubble.tsx';
+import { ConversationBubble, type Speaker } from './conversation-bubble.tsx';
 import styles from './conversation-lines.module.css';
 import { AdviceBox } from './advice-box.tsx';
 
@@ -13,6 +13,7 @@ interface ConversationLinesProps {
   readonly controls: FriendsControls;
   readonly friend: Friend;
   readonly player: Player;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const LIKELY_LINE_HEIGHT = 40;
@@ -52,10 +53,16 @@ export const ConversationLines = (props: ConversationLinesProps) => {
   const lines = followSource(conversations, (source) => source.find(props.friend.id).lines);
   firstFriendId ??= conversations.friendIds[0];
   const player = followSource(props.player, ({ details }) => details);
-  const speakers = createMemo(() => ({
-    own: { name: player()?.name ?? '', figure: player()?.figure ?? '' },
-    friend: { name: props.friend.name, figure: props.friend.figure },
-  }));
+  const speakers = createMemo(
+    (): Readonly<Record<'own' | 'friend', Speaker>> => ({
+      own: { name: player()?.name ?? '', figure: player()?.figure ?? '' },
+      friend: {
+        name: props.friend.name,
+        figure: props.friend.figure,
+        openProfile: () => props.onOpenProfile(props.friend.id),
+      },
+    }),
+  );
   return (
     <div class={[styles['viewport'], scrollStyles['thin']]}>
       <VirtualList

@@ -42,7 +42,7 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
   return (
     <Panel
       title={readText('messenger.window.title', { OPEN_CHAT_COUNT: friendIds().length })}
-      frame="illumina"
+      frame="illumina-conversations"
       rules={CONVERSATION_RULES}
       phoneForm={isPhone() ? 'screen' : undefined}
       onClose={() => conversations.close()}

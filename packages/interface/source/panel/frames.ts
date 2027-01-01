@@ -30,6 +30,7 @@ const FRAME_SHAPES = {
   'ranking-legendary': 'ranking',
   'ranking-unique': 'ranking',
   illumina: 'illumina',
+  'illumina-conversations': 'illumina',
   modal: 'modal',
   wired: 'wired',
   'wired-dark': 'wired-dark',

@@ -9,9 +9,15 @@ import { AdviceBox } from './advice-box.tsx';
 import { LineFigure } from './line-figure.tsx';
 import { MessageAge } from './message-age.tsx';
 
+export interface Speaker {
+  readonly name: string;
+  readonly figure: string;
+  readonly openProfile?: () => void;
+}
+
 interface ConversationBubbleProps {
   readonly line: ConversationLine;
-  readonly speaker: { readonly name: string; readonly figure: string };
+  readonly speaker: Speaker;
   readonly isContinued: boolean;
   readonly hasContinuation: boolean;
 }
@@ -39,8 +45,21 @@ const Refusal = (props: { readonly refusal: MessageRefusal }) => {
   );
 };
 
+const SpeakerName = (props: { readonly speaker: Speaker }) => {
+  const name = () => <b class={styles['name']}>{props.speaker.name}:</b>;
+  return (
+    <Show when={props.speaker.openProfile} fallback={name()}>
+      {(openProfile) => (
+        <button type="button" onClick={() => openProfile()()}>
+          {name()}
+        </button>
+      )}
+    </Show>
+  );
+};
+
 const Bubble = (props: ConversationBubbleProps) => (
-  <div class={[styles['bubble'], props.line.isWaiting && styles['waiting']]}>
+  <div class={[styles['bubble'], (props.line.isWaiting || props.line.refusal) && styles['waiting']]}>
     <Show when={!props.isContinued}>
       <span class={styles['arrow']}>
         <ArtIcon name="conversation-arrow" title="" />
@@ -74,7 +93,7 @@ const Message = (props: ConversationBubbleProps) => {
         </span>
         <div class={styles['words']}>
           <Show when={!props.isContinued}>
-            <b class={styles['name']}>{props.speaker.name}:</b>
+            <SpeakerName speaker={props.speaker} />
           </Show>
           <Bubble {...props} />
           <Show when={!props.hasContinuation}>

@@ -1,5 +1,4 @@
 import type { Friend } from '@volt/world';
-import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -20,14 +19,12 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['buttons']}>
-      <Show when={props.friend.isOnline}>
-        <PushButton
-          label={readText('messenger.followfriend.tooltip')}
-          onPress={() => props.controls.follow(props.friend.id)}
-        >
-          <ArtIcon name="conversation-visit" title="Follow" />
-        </PushButton>
-      </Show>
+      <PushButton
+        label={readText('messenger.followfriend.tooltip')}
+        onPress={() => props.controls.follow(props.friend.id)}
+      >
+        <ArtIcon name="conversation-visit" title="Follow" />
+      </PushButton>
       <PushButton
         label={readText('infostand.profile.link.tooltip')}
         onPress={() => props.onOpenProfile(props.friend.id)}
