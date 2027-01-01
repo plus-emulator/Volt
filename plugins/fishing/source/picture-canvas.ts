@@ -36,3 +36,12 @@ export const cropPicture = (picture: ImageData): ImageData => {
     (filledRows.at(-1) ?? height - 1) - top + 1,
   );
 };
+
+export const halvePicture = (picture: ImageData): ImageData => {
+  const whole = openCanvas(picture.width, picture.height);
+  whole.putImageData(picture, 0, 0);
+  const half = openCanvas(Math.ceil(picture.width / 2), Math.ceil(picture.height / 2));
+  const { height, width } = half.canvas;
+  half.drawImage(whole.canvas, 0, 0, width, height);
+  return hardenEdges(half.getImageData(0, 0, width, height));
+};

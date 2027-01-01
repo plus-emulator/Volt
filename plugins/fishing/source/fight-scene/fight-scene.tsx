@@ -1,7 +1,7 @@
 import type { PluginApi } from '@volt/plugin-api';
 import { createSignal } from 'solid-js';
 import type { Fight } from '../fight.ts';
-import type { FishPainter } from '../fish-painter.ts';
+import type { FishFrame, FishPainter } from '../fish-painter.ts';
 import { FishPicture } from '../fish-picture/fish-picture.tsx';
 import { Float } from '../float/float.tsx';
 import { followFight, followPointer } from '../follow-fight.ts';
@@ -13,6 +13,8 @@ interface FightSceneProps {
   readonly text: PluginApi['text'];
   readonly onEnd: (isCaught: boolean) => void;
 }
+
+const FIGHT_FRAME: FishFrame = { size: 40, drawnScale: 2 };
 
 const slide = (place: number): string => `translateX(${place * 100}%)`;
 
@@ -45,6 +47,7 @@ export const FightScene = (props: FightSceneProps) => {
             <FishPicture
               look={{ ...props.fight.view, pattern: 'Plain', colors: '' }}
               painter={props.painter}
+              frame={FIGHT_FRAME}
               isShadow
             />
           </div>

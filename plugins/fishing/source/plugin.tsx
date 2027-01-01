@@ -11,6 +11,7 @@ import { FishingLine } from './fishing-line.ts';
 import { LinePrompt } from './line-prompt/line-prompt.tsx';
 import { playLineSounds } from './play-line-sounds.ts';
 import { showAnglers } from './show-anglers.tsx';
+import './fishing-colors.css';
 
 interface OwnLine {
   readonly line: FishingLine;

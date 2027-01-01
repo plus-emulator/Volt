@@ -1,4 +1,4 @@
-import { type PluginApi, PushButton, VirtualGrid } from '@volt/plugin-api';
+import { LookButton, type PluginApi, VirtualGrid } from '@volt/plugin-api';
 import { Show } from 'solid-js';
 import { type FishBucket, sumPrices } from '../fish-bucket.ts';
 import { FishCard } from '../fish-card/fish-card.tsx';
@@ -12,8 +12,7 @@ interface BucketPanelProps {
   readonly painter: FishPainter;
 }
 
-const CARD_WIDTH = 124;
-const CARD_HEIGHT = 184;
+const CARD = matchMedia('(pointer: coarse)').matches ? { width: 118, height: 166 } : { width: 120, height: 146 };
 
 export const BucketPanel = (props: BucketPanelProps) => {
   const { describeCurrency, text } = props.hotel;
@@ -25,34 +24,43 @@ export const BucketPanel = (props: BucketPanelProps) => {
   return (
     <div class={styles['bucket']}>
       <dl class={styles['facts']}>
-        <div>
+        <div class={styles['fact']}>
           <dt>{text('bucket.species')}</dt>
           <dd>
             {knownCount()}/{entries().length}
           </dd>
         </div>
-        <div>
+        <div class={styles['fact']}>
           <dt>{text('bucket.fish')}</dt>
           <dd>{fishCount().toLocaleString()}</dd>
         </div>
-        <div>
+        <div class={styles['fact']}>
           <dt>{text('bucket.worth')}</dt>
           <dd>
-            <PriceList prices={prices()} describeCurrency={describeCurrency} />
+            <Show when={prices().length > 0} fallback="-">
+              <span class={styles['worth']}>
+                <PriceList prices={prices()} describeCurrency={describeCurrency} />
+              </span>
+            </Show>
           </dd>
         </div>
-        <PushButton isDisabled={isSelling() || prices().length === 0} onPress={() => void sell(undefined)}>
+        <LookButton
+          look="thick"
+          isMainAction
+          isDisabled={isSelling() || prices().length === 0}
+          onPress={() => void sell(undefined)}
+        >
           {text('bucket.sell_all')}
-        </PushButton>
+        </LookButton>
       </dl>
-      <Show when={knownCount() === 0}>
-        <div>{text(entries().length === 0 ? 'bucket.empty' : 'bucket.tip')}</div>
-      </Show>
       <div class={styles['fish']}>
-        <VirtualGrid entries={entries()} cellWidth={CARD_WIDTH} cellHeight={CARD_HEIGHT}>
+        <VirtualGrid entries={entries()} cellWidth={CARD.width} cellHeight={CARD.height}>
           {(entry) => <FishCard {...props} entry={entry()} />}
         </VirtualGrid>
       </div>
+      <Show when={knownCount() === 0}>
+        <div class={styles['note']}>{text(entries().length === 0 ? 'bucket.empty' : 'bucket.tip')}</div>
+      </Show>
     </div>
   );
 };

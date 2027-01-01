@@ -1,0 +1,22 @@
+@layer tokens {
+  :root {
+    --fishing-text: var(--color-text-on-field);
+    --fishing-panel-edge: #9d9d96;
+    --fishing-card-radius: var(--radius-inner);
+    --fishing-panel: var(--color-field);
+    --fishing-bucket-head: linear-gradient(#ddeaf1, var(--fishing-panel));
+    --fishing-muted: #666;
+    --fishing-card-tint: 22%;
+    --fishing-card-top: #d9f2fb;
+    --fishing-card-tint-low: 10%;
+    --fishing-card-bottom: #a9dcf0;
+    --fishing-card-unknown: #e3e3de;
+    --fishing-unknown-opacity: 0.5;
+    --fishing-common: #a3adb6;
+    --fishing-uncommon: #5cc45a;
+    --fishing-rare: #3d9be9;
+    --fishing-epic: #b45ee8;
+    --fishing-legendary: #f5b62a;
+    --fishing-ink: #111417;
+  }
+}

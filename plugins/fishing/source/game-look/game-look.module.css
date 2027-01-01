@@ -1,0 +1,35 @@
+@layer components {
+  .rarity {
+    --rarity: var(--fishing-common);
+
+    &[data-rarity="Uncommon"] {
+      --rarity: var(--fishing-uncommon);
+    }
+
+    &[data-rarity="Rare"] {
+      --rarity: var(--fishing-rare);
+    }
+
+    &[data-rarity="Epic"] {
+      --rarity: var(--fishing-epic);
+    }
+
+    &[data-rarity="Legendary"] {
+      --rarity: var(--fishing-legendary);
+    }
+  }
+
+  .outlined {
+    color: #fff;
+    text-shadow:
+      -0.0625rem -0.0625rem var(--fishing-ink),
+      0 -0.0625rem var(--fishing-ink),
+      0.0625rem -0.0625rem var(--fishing-ink),
+      -0.0625rem 0 var(--fishing-ink),
+      0.0625rem 0 var(--fishing-ink),
+      -0.0625rem 0.0625rem var(--fishing-ink),
+      0 0.0625rem var(--fishing-ink),
+      0.0625rem 0.0625rem var(--fishing-ink),
+      0 0.125rem var(--fishing-ink);
+  }
+}

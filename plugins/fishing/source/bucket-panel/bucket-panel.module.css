@@ -3,32 +3,69 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    inline-size: 33rem;
+    inline-size: 31.125rem;
     max-inline-size: 100%;
-    block-size: 32rem;
-    min-block-size: 14rem;
+    padding-block-start: 0.25rem;
+    color: var(--fishing-text);
+    font-size: var(--font-size-dense);
+    line-height: 1rem;
   }
 
   .facts {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
+    gap: 0.5rem;
     margin: 0;
+    padding: 0.5rem;
+    border: 0.0625rem solid var(--fishing-panel-edge);
+    border-radius: var(--fishing-card-radius);
+    background: var(--fishing-bucket-head);
+  }
 
-    & dt {
-      font-size: var(--font-size-dense);
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    min-inline-size: 4rem;
+    text-align: center;
+
+    & > dt {
+      color: var(--fishing-muted);
+      font-size: var(--font-size-tools);
+      line-height: 0.875rem;
     }
 
-    & dd {
+    & > dd {
       margin: 0;
+      font-size: var(--font-size-title);
       font-weight: bold;
+      line-height: 1.25rem;
     }
   }
 
+  .worth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 1.25rem;
+    font-size: var(--font-size-dense);
+  }
+
   .fish {
-    flex: 1;
-    min-block-size: 0;
+    --grid-align: start;
+
+    display: flex;
+    flex-direction: column;
+    max-block-size: min(26.25rem, 100dvb - 13.75rem);
+
+    @media (pointer: coarse) {
+      --grid-align: center;
+    }
+  }
+
+  .note {
+    padding: 0.5rem;
+    color: var(--fishing-muted);
+    text-align: center;
   }
 }

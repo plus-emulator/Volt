@@ -10,7 +10,7 @@ interface PriceListProps {
 
 export const PriceList = (props: PriceListProps) => (
   <span class={styles['prices']}>
-    <For each={props.prices} keyed={({ currency }) => currency} fallback="–">
+    <For each={props.prices} keyed={({ currency }) => currency}>
       {(price) => {
         const currency = createMemo(() => props.describeCurrency(price().currency));
         return (

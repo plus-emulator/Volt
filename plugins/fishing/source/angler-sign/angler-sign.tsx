@@ -1,7 +1,7 @@
 import type { PluginApi } from '@volt/plugin-api';
 import { Match, Show, Switch } from 'solid-js';
 import { describeWeight } from '../describe-weight.ts';
-import type { FishPainter } from '../fish-painter.ts';
+import type { FishFrame, FishPainter } from '../fish-painter.ts';
 import { FishPicture } from '../fish-picture/fish-picture.tsx';
 import { Float } from '../float/float.tsx';
 import type { AnglerMessage, FishView } from '../generated/messages.ts';
@@ -13,6 +13,8 @@ interface AnglerSignProps {
   readonly painter: FishPainter;
   readonly text: PluginApi['text'];
 }
+
+const SIGN_FRAME: FishFrame = { size: 80, drawnScale: 2 };
 
 export const AnglerSign = (props: AnglerSignProps) => (
   <div class={styles['sign']}>
@@ -34,7 +36,7 @@ export const AnglerSign = (props: AnglerSignProps) => (
           {(fish) => (
             <>
               <span class={styles['picture']}>
-                <FishPicture look={fish()} painter={props.painter} />
+                <FishPicture look={fish()} painter={props.painter} frame={SIGN_FRAME} />
               </span>
               <span class={styles['label']}>
                 {fish().name} · {describeWeight(props.angler.grams)}

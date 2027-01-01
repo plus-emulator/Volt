@@ -1,7 +1,7 @@
 import type { PluginApi } from '@volt/plugin-api';
 import { Show } from 'solid-js';
 import { describeWeight } from '../describe-weight.ts';
-import type { FishPainter } from '../fish-painter.ts';
+import type { FishFrame, FishPainter } from '../fish-painter.ts';
 import { FishPicture } from '../fish-picture/fish-picture.tsx';
 import type { CatchView, FishView } from '../generated/messages.ts';
 import { PriceList } from '../price-list/price-list.tsx';
@@ -14,12 +14,14 @@ interface CatchCardProps {
   readonly painter: FishPainter;
 }
 
+const CATCH_FRAME: FishFrame = { size: 110, drawnScale: 3, canDouble: true };
+
 export const CatchCard = (props: CatchCardProps) => {
   const { describeCurrency, text } = props.hotel;
   return (
     <output class={styles['catch']} data-rarity={props.fish.rarity}>
       <div class={styles['picture']}>
-        <FishPicture look={props.fish} painter={props.painter} />
+        <FishPicture look={props.fish} painter={props.painter} frame={CATCH_FRAME} />
       </div>
       <div class={styles['card']}>
         <Show when={props.landed.newSpecies || props.landed.record}>
