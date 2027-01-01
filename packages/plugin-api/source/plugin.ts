@@ -39,6 +39,7 @@ export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPres
 
 export interface PluginPanel extends Contribution {
   readonly title: string | Accessor<string>;
+  readonly width?: number;
   readonly component: Component;
 }
 
@@ -69,6 +70,10 @@ export interface PluginQuestion {
   readonly declineTitle?: string;
 }
 
+export interface PluginConfirmation extends PluginQuestion {
+  readonly isDangerous?: boolean;
+}
+
 export interface PluginTextQuestion extends PluginQuestion {
   readonly longestText: number;
   readonly startText?: string;
@@ -81,7 +86,7 @@ export interface PluginNumberQuestion extends PluginQuestion {
 export interface PluginNotices {
   readonly show: (text: string, imageUrl?: string, onPress?: () => void) => void;
   readonly alert: (question: Pick<PluginQuestion, 'title' | 'text'>) => Promise<void>;
-  readonly confirm: (question: PluginQuestion) => Promise<boolean>;
+  readonly confirm: (question: PluginConfirmation) => Promise<boolean>;
   readonly askNumber: (question: PluginNumberQuestion) => Promise<number | undefined>;
   readonly askText: (question: PluginTextQuestion) => Promise<string | undefined>;
 }

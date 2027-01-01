@@ -87,7 +87,8 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 - `picking` lets the player point at furniture, a tile or an area. Its `highlight` marks furniture or avatars with a look, such as `picked`, `chosen` or `pointed`. An unknown look or kind of holder is an error, also the former colours `green`, `blue` and `purple`.
 - `lighting` shows lamp light; `turnAvatar` turns the player.
 - `warehouse` lets the player choose furniture in the Warehouse and hold it to place it. `loadPages`, `loadPageFurniture` and `loadOfferTitles` read its stock for a picker of your own. A page that the plugin loads also opens in the Warehouse window.
-- `notices` shows a notice or asks a question, whose buttons have the hotel's own words unless you give a title; `links` opens a link or answers one under `<id>/`.
+- `notices` shows a notice or asks a question, whose buttons have the hotel's own words unless you give a title. A question with `isDangerous` has a red title bar. `links` opens a link or answers one under `<id>/`.
+- A window of `addPanel` opens in the middle and is as wide as its content, or as wide as its `width` in pixels. `LookButton` with the look `danger` is the red button for an action that the player cannot undo.
 - `sounds.play` plays a hotel sound, `sounds.playFile` a file from `public`. A hotel sound that already started less than a second ago is skipped, so a reward does not ring twice.
 - `storage` keeps values in this browser, and reads them back through a guard such as `isNumber`.
 - `messages` talks to the server part; `wait` and `repeat` run code later; `handleKeys` sees keys first.

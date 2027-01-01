@@ -39,8 +39,10 @@ export const createPluginNotices = (run: PluginRun, { announcements, questions }
     alert: async ({ text, title }) => {
       await ask({ title, text, acceptTitle: CLOSE, declineTitle: undefined, field: undefined });
     },
-    confirm: async ({ acceptTitle = OK, declineTitle = CANCEL, text, title }) =>
-      (await ask({ title, text, acceptTitle, declineTitle, field: undefined })) !== undefined,
+    confirm: async ({ acceptTitle = OK, declineTitle = CANCEL, isDangerous, text, title }) => {
+      const frame = isDangerous ? 'red' : undefined;
+      return (await ask({ title, text, acceptTitle, declineTitle, field: undefined, frame })) !== undefined;
+    },
     askNumber: async ({ acceptTitle = OK, declineTitle = CANCEL, highest, text, title }) => {
       const longestText = String(highest).length;
       const field = { type: 'number', text: '1', longestText } as const;

@@ -11,7 +11,6 @@ We compared the plugin API with Volt's plugin SDK 1.10 and added what an author 
 - **Theme values.** Shared parts and the CSS variables of the client already follow the theme.
 - **Hotel settings, drawing of photos and pictures of pets.** No official plugin needs them. Add them when one does.
 - **A development mode.** `pnpm build:plugins` takes about a second, and the browser console shows the errors.
-- **A red button for a dangerous question.** The client has no such button either.
 
 ## A link belongs to its plugin
 

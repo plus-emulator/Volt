@@ -1,10 +1,39 @@
 @layer components {
   .look {
+    --color-danger-button: #de5347;
+    --color-danger-button-off: rgb(161 60 51 / 80%);
+    --color-danger-button-off-edge: rgb(80 30 25 / 80%);
+
     display: grid;
 
     &[data-look] > button {
       min-block-size: max(1.75rem, var(--size-control));
       font-weight: bold;
+    }
+
+    &[data-look="danger"] > button {
+      position: relative;
+      isolation: isolate;
+      color: var(--color-text-on-dark);
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--color-danger-button);
+        mix-blend-mode: multiply;
+        content: "";
+      }
+
+      &:disabled {
+        border: 0.0625rem solid var(--color-danger-button-off-edge);
+        border-radius: var(--radius-row);
+        background: var(--color-danger-button-off) padding-box;
+      }
+
+      &:disabled::before {
+        content: none;
+      }
     }
 
     &[data-look="thick"] {

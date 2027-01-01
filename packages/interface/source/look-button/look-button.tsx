@@ -10,6 +10,7 @@ const LOOK_ART = {
   'etched-flat': 'etched-buttons',
   plain: 'plain-buttons',
   night: undefined,
+  danger: undefined,
 };
 
 export type ButtonLook = keyof typeof LOOK_ART;

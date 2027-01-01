@@ -11,12 +11,14 @@ export const LabelledField = lazy(loadParts, { export: 'LabelledField' });
 export const LookButton = lazy(loadParts, { export: 'LookButton' });
 export const NumberInput = lazy(loadParts, { export: 'NumberInput' });
 export const ProgressBar = lazy(loadParts, { export: 'ProgressBar' });
+export const RadioField = lazy(loadParts, { export: 'RadioField' });
 export const RewardImage = lazy(loadParts, { export: 'RewardImage' });
 export const SelectField = lazy(loadParts, { export: 'SelectField' });
 export const SliderField = lazy(loadParts, { export: 'SliderField' });
 export const TabBar = lazy(loadParts, { export: 'TabBar' });
 export const TextField = lazy(loadParts, { export: 'TextField' });
 export const VirtualGrid = lazy(loadParts, { export: 'VirtualGrid' });
+export const VirtualList = lazy(loadParts, { export: 'VirtualList' });
 export type {
   AvatarPart,
   FurniturePainter,

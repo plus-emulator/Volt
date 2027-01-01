@@ -6,5 +6,11 @@
     min-inline-size: min(20rem, 100dvi - 2rem);
     padding: 0.5rem;
     overflow-y: auto;
+
+    @media (width >= 48rem) {
+      [data-sized] > & {
+        min-inline-size: 0;
+      }
+    }
   }
 }
