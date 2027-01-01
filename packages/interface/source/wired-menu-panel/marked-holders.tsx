@@ -28,7 +28,7 @@ const MOST_VALUES = 400;
 
 export const MarkedHolders = (props: MarkedHoldersProps) => {
   const text = useWiredTexts();
-  const { commands, menu, picking, showNotice, view } = props.controls;
+  const { commands, menu, picking, room, showNotice, view } = props.controls;
   const variable = createMemo(() => props.variable);
   const holders = followSource(menu, ({ content }) => content.holders);
   const isTooMany = createMemo(() => {
@@ -38,6 +38,7 @@ export const MarkedHolders = (props: MarkedHoldersProps) => {
   });
   const readHolder = (objectId: number): HolderReference =>
     variable().holder === FURNITURE_HOLDER ? readPick(objectId) : { kind: 'avatar', id: objectId };
+  const isPet = ({ id, kind }: HolderReference): boolean => kind === 'avatar' && room.avatars.get(id)?.kind === 'pet';
   const marked = createMemo((): readonly MarkedHolder[] => {
     const listed = holders();
     if (listed?.variableId !== variable().id || isTooMany()) return [];
@@ -64,7 +65,7 @@ export const MarkedHolders = (props: MarkedHoldersProps) => {
         <For each={marked()} keyed={({ objectId }) => objectId}>
           {(mark) => (
             <FollowingFrame place={placeOnHead} follow={(onMove) => view.followHolder(mark().holder, onMove)}>
-              <span class={styles['value']} data-holder={mark().holder.kind}>
+              <span class={styles['value']} data-holder={isPet(mark().holder) ? 'pet' : mark().holder.kind}>
                 {describeValue(variable(), mark().value)}
               </span>
             </FollowingFrame>

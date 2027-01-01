@@ -55,6 +55,7 @@
     &::before {
       background-position: left bottom;
       animation-duration: 2s, 5.3s;
+      animation-timing-function: steps(32), ease-in-out;
       animation-delay: 0s, -1.7s;
     }
 

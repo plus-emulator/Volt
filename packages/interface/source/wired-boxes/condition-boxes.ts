@@ -64,7 +64,7 @@ const badge = describe(text('wiredfurni.tooltip.badgecode', { longest: LONGEST_B
 
 const effectNumber = describe(
   section('wiredfurni.tooltip.effectid', [
-    number(0, 'wiredfurni.tooltip.effectid', { least: 0, most: MOST_EFFECT, width: 208 }),
+    number(0, 'wiredfurni.tooltip.effectid', { least: 0, most: MOST_EFFECT, width: 200 }),
   ]),
 );
 

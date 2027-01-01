@@ -21,6 +21,7 @@ export const MonitorPage = (props: WiredPageProps) => {
   const load = followSource(menu, ({ content }) => content.load);
   const faults = followSource(menu, ({ content }) => content.faults ?? NO_FAULTS);
   const canChange = followSource(wired, (source) => source.canChange);
+  const canRead = followSource(wired, (source) => source.canRead);
   const { isPausing, start } = createPause(CLEARING_PAUSE);
   repeatRequest(() => undefined, commands.measureLoad);
   const clear = (): void => {
@@ -46,7 +47,7 @@ export const MonitorPage = (props: WiredPageProps) => {
             {text('wiredmenu.monitor.clear_all')}
           </PushButton>
         </span>
-        <PushButton onPress={() => props.onOpenWindow({ hasRoomLog: true })}>
+        <PushButton isDisabled={!canRead()} onPress={() => props.onOpenWindow({ hasRoomLog: true })}>
           {text('wiredmenu.monitor.log_overview')}
         </PushButton>
       </div>

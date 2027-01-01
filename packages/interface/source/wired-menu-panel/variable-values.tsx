@@ -6,6 +6,7 @@ import type { VariableWrite, WiredMenuControls } from '../wired-menu-controls.ts
 import type { RowId, WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 import { compareVariables, readValueCell, type VariableRow } from './read-variable.ts';
+import { selectAfterDelete } from './select-after-delete.ts';
 import { ValueCommands } from './value-commands.tsx';
 import styles from './variable-values.module.css';
 import parts from './wired-parts.module.css';
@@ -41,6 +42,11 @@ export const VariableValues = (props: VariableValuesProps) => {
   const values = () => props.values ?? NO_VALUES;
   const rows = createMemo(() => listRows(values(), variables()));
   const selected = () => rows().find(({ id }) => id === selectedId());
+  const markDeleted = selectAfterDelete({ rows, selectedId, select: setSelectedId });
+  const change = (write: VariableWrite): void => {
+    if (write.change === 'delete' && !props.isKeptOnly) markDeleted(write.variableId);
+    props.onChange(write);
+  };
   const columns: readonly WiredColumn<VariableRow>[] = [
     {
       title: text('wiredmenu.inspection.variables.variable'),
@@ -72,7 +78,7 @@ export const VariableValues = (props: VariableValuesProps) => {
         selected={selected()?.variable}
         isDisabled={!canChange() || props.values === undefined || props.holder === ROOM_HOLDER}
         isKeptOnly={props.isKeptOnly === true}
-        onChange={props.onChange}
+        onChange={change}
       />
     </section>
   );
