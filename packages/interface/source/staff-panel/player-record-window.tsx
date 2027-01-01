@@ -33,7 +33,6 @@ const listFacts = (record: PlayerRecord): readonly (readonly [row: number, title
 ];
 
 export const PlayerRecordFacts = (props: PlayerRecordWindowProps) => {
-  const { windows } = props.controls.staff;
   const canSendMessage = () => props.controls.player.permissions.has('moderation.alert');
   return (
     <div class={styles['info']}>
@@ -55,12 +54,15 @@ export const PlayerRecordFacts = (props: PlayerRecordWindowProps) => {
       </Show>
       <div class={styles['buttons']}>
         <PushButton onPress={() => openStaffWindow(props.controls.staff, 'playerChat', props.id)}>Room Chat</PushButton>
-        <PushButton isDisabled={!canSendMessage()} onPress={() => windows.open({ kind: 'message', id: props.id })}>
+        <PushButton
+          isDisabled={!canSendMessage()}
+          onPress={() => openStaffWindow(props.controls.staff, 'message', props.id)}
+        >
           Send Message
         </PushButton>
         <PushButton onPress={() => openStaffWindow(props.controls.staff, 'visits', props.id)}>Room Visits</PushButton>
         <span />
-        <PushButton onPress={() => windows.open({ kind: 'sanction', id: props.id })}>Mod Action</PushButton>
+        <PushButton onPress={() => openStaffWindow(props.controls.staff, 'sanction', props.id)}>Mod Action</PushButton>
       </div>
     </div>
   );

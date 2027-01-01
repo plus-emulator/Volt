@@ -3,10 +3,12 @@ import type { StaffControls } from '../staff-controls.ts';
 type RequestName =
   'inspectPlayer' | 'inspectRoom' | 'openPastVisits' | 'openPlayerChat' | 'openRoomChat' | 'openReportChat';
 
-type RequestedKind = 'player' | 'room' | 'visits' | 'playerChat' | 'roomChat' | 'reportChat';
+type RequestedKind = 'player' | 'message' | 'sanction' | 'room' | 'visits' | 'playerChat' | 'roomChat' | 'reportChat';
 
 const REQUESTS: Readonly<Record<RequestedKind, RequestName>> = {
   player: 'inspectPlayer',
+  message: 'inspectPlayer',
+  sanction: 'inspectPlayer',
   room: 'inspectRoom',
   visits: 'openPastVisits',
   playerChat: 'openPlayerChat',

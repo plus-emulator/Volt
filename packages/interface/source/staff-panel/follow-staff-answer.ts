@@ -1,8 +1,10 @@
-import type { StaffDesk } from '@volt/world';
+import type { StaffAnswer, StaffDesk } from '@volt/world';
+import { createMemo } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 
 export const followStaffAnswer = (desk: StaffDesk, kind: string, id: number) => {
-  const answer = followSource(desk, (source) => source.findAnswer(kind, id));
+  const latest = followSource(desk, (source) => source.findAnswer(kind, id));
+  const answer = createMemo<StaffAnswer | undefined>((shown) => latest() ?? shown);
   return {
     playerRecord: () => {
       const shown = answer();
