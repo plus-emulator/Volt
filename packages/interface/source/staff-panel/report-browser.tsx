@@ -64,20 +64,19 @@ export const ReportAge = (props: { readonly report: StaffReport; readonly now: n
 
 interface ReportRowProps extends StaffPageProps {
   readonly report: StaffReport;
+  readonly topic: string;
   readonly now: number;
   readonly tab: ReportTab;
   readonly isStriped: boolean;
 }
 
 const ReportRow = (props: ReportRowProps) => {
-  const { safety, staff } = props.controls;
-  const texts = createMemo(() => safety.loadTopicTexts());
-  const topic = () => describeTopic(props.report.topicId, safety.reports.topicGroups, texts());
+  const { staff } = props.controls;
   return (
     <div class={styles['report']} data-striped={props.isStriped ? '' : undefined}>
       <span class={styles['texts']}>
         <span>{props.report.priority}</span>
-        <span title={topic()}>{topic()}</span>
+        <span title={props.topic}>{props.topic}</span>
         <span>{describeReportSource(props.report.sourceId)}</span>
         <span title={props.report.reported?.name}>{props.report.reported?.name}</span>
         <span class={styles['age']}>
@@ -132,13 +131,21 @@ interface ReportListProps extends StaffPageProps {
 }
 
 const ReportList = (props: ReportListProps) => {
+  const { safety } = props.controls;
   const now = createClock(REPORT_CLOCK_MILLISECONDS);
+  const texts = createMemo(() => safety.loadTopicTexts());
   return (
     <div class={styles['list']}>
       <Loading>
         <VirtualGrid entries={props.reports} cellHeight={ROW_HEIGHT}>
           {(report, position) => (
-            <ReportRow {...props} report={report()} now={now()} tab={props.tab} isStriped={position % 2 === 0} />
+            <ReportRow
+              {...props}
+              report={report()}
+              topic={describeTopic(report().topicId, safety.reports.topicGroups, texts())}
+              now={now()}
+              isStriped={position % 2 === 0}
+            />
           )}
         </VirtualGrid>
       </Loading>

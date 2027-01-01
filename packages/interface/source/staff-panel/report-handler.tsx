@@ -1,5 +1,5 @@
 import type { ReportVerdict, StaffReport } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
@@ -134,7 +134,9 @@ export const ReportHandler = (props: ReportHandlerProps) => {
         <Show when={report()}>
           {(shown) => (
             <>
-              <ReportParties report={shown()} {...props} />
+              <Loading>
+                <ReportParties report={shown()} {...props} />
+              </Loading>
               <Show when={isOwn()}>
                 <ReportButtons report={shown()} {...props} />
               </Show>

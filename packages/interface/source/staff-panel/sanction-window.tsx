@@ -1,5 +1,5 @@
 import type { Sanction } from '@volt/world';
-import { createMemo, createSignal } from 'solid-js';
+import { createMemo, createSignal, Loading } from 'solid-js';
 import { describeTopic } from '../describe-topic.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -114,7 +114,9 @@ export const SanctionWindow = (props: SanctionWindowProps) => {
   return (
     <Panel title={`Mod action on: ${draft.playerName()}`} frame="blue" rules={SANCTION_RULES} onClose={draft.close}>
       <div class={styles['sanction']}>
-        <TopicField {...props} topicId={draft.topicId()} onChange={draft.setTopicId} />
+        <Loading>
+          <TopicField {...props} topicId={draft.topicId()} onChange={draft.setTopicId} />
+        </Loading>
         <span class={styles['type']}>
           <SelectField
             title="Sanction type:"
