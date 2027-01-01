@@ -12,6 +12,8 @@ A drag belongs to the offer that the player pulled out of the shop. It ends, and
 
 The hotel does not say which furniture a purchase made. It announces new furniture first and confirms the purchase directly after that. So we place the furniture that was announced last before the confirmation. A reward or a trade that arrives while the shop asks stays in the inventory.
 
+The room keeps the tried look after the purchase until the hotel announces that look for the room. Otherwise the old look would show again for as long as the answer takes. If the hotel never announces it, the try ends with the next drag, or when the player leaves the room.
+
 Only the owner of the room can try a decoration. The official client also lets a member of the room's group do it, but PlusEMU applies a decoration only for the owner. A member would pay and see no change. A member can still drag other furniture.
 
 `carry-offer.ts` holds all rules for dropping an offer. It loads with the first drag, and not with the first room.

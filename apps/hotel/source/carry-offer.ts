@@ -13,9 +13,12 @@ import type { RoomStage } from './room-stage.ts';
 import { type Decoration, findDecoration } from './staged-placements.ts';
 import { readFurniture } from './warehouse-controls.ts';
 
+type CarryEnd = (isBought: boolean) => CarryEnd | undefined;
+
 interface ChosenSpot {
   readonly place: (boughtId: number) => void;
   readonly release: () => void;
+  readonly keepUntilPlaced?: () => CarryEnd | undefined;
 }
 
 interface CarrySources {
@@ -59,18 +62,39 @@ const createDecorator = (
 ): (() => void) => {
   const { carriers } = stage.builder;
   const { variant } = furniture;
+  const release = (): void => carriers.tryDecorations(undefined);
+  const hasLook = (): boolean => room.appearance[decoration] === variant;
+  const keepUntilPlaced = (): CarryEnd | undefined => {
+    if (hasLook()) return undefined;
+    const stopFollowing = room.subscribe(({ kind }) => {
+      if (kind === 'surfaces' && hasLook()) end();
+    });
+    const end = (): undefined => {
+      stopFollowing();
+      release();
+    };
+    return end;
+  };
   return () => {
     carriers.tryDecorations({ [decoration]: variant });
     choose({
       place: (id) => {
-        if (room.appearance[decoration] !== variant) session.furniture.decorateRoom(id);
+        if (!hasLook()) session.furniture.decorateRoom(id);
       },
-      release: () => carriers.tryDecorations(undefined),
+      release,
+      keepUntilPlaced,
     });
   };
 };
 
-export const carryOffer = (sources: CarrySources): ((isBought: boolean) => void) | undefined => {
+const settle = (spot: ChosenSpot | undefined, boughtId: number): CarryEnd | undefined => {
+  spot?.place(boughtId);
+  const laterEnd = spot?.keepUntilPlaced?.();
+  if (!laterEnd) spot?.release();
+  return laterEnd;
+};
+
+export const carryOffer = (sources: CarrySources): CarryEnd | undefined => {
   const { groupLook, names, newThings, offer, onPlaced, stage } = sources;
   const furniture = readFurniture(offer);
   if (!furniture) return undefined;
@@ -93,8 +117,9 @@ export const carryOffer = (sources: CarrySources): ((isBought: boolean) => void)
   });
   return (isBought) => {
     stopCarrying();
-    spot?.release();
     const latestId = [...newThings.findIds('furniture').difference(knownIds)].at(-1);
-    if (isBought && typeof latestId === 'number') spot?.place(latestId);
+    if (isBought && typeof latestId === 'number') return settle(spot, latestId);
+    spot?.release();
+    return undefined;
   };
 };
