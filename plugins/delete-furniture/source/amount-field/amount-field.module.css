@@ -1,0 +1,52 @@
+@layer components {
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-size-body);
+
+    & > input[type="number"] {
+      flex: none;
+      inline-size: 4rem;
+      min-block-size: max(1.75rem, var(--size-control));
+      padding: 0.25rem 0.5rem;
+      border: 0.0625rem solid var(--deleteitem-field-edge);
+      border-image-source: none;
+      border-radius: var(--radius-small);
+      background: var(--deleteitem-field);
+      text-align: center;
+      appearance: textfield;
+
+      &:focus-visible {
+        border-color: var(--deleteitem-field-focused-edge);
+        outline: none;
+      }
+
+      &:disabled {
+        opacity: 1;
+      }
+
+      &::-webkit-inner-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+    }
+  }
+
+  .step {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--size-control);
+    block-size: var(--size-control);
+    border: 0.0625rem solid var(--deleteitem-edge);
+    border-radius: var(--deleteitem-radius);
+    background: var(--deleteitem-panel);
+    font-weight: bold;
+    line-height: 1;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+}

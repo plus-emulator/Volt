@@ -1,0 +1,36 @@
+@layer components {
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .picture {
+    flex: none;
+    display: grid;
+    place-content: center;
+    box-sizing: border-box;
+    inline-size: 4rem;
+    block-size: 4rem;
+    overflow: hidden;
+    border: 0.0625rem solid var(--deleteitem-edge);
+    border-radius: var(--deleteitem-radius);
+    background: var(--deleteitem-panel);
+  }
+
+  .about {
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .name {
+    font-size: var(--font-size-title);
+    line-height: 1.5;
+  }
+
+  .owned {
+    color: var(--deleteitem-muted);
+  }
+}

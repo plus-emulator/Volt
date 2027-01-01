@@ -1,46 +1,49 @@
-import type { ButtonTargets, Plugin, PluginApi } from '@volt/plugin-api';
-import { createSignal } from 'solid-js';
-import { accessMessage, askDelete } from './generated/messages.ts';
+import type { ButtonTargets, Plugin } from '@volt/plugin-api';
+import { createSignal, Show } from 'solid-js';
+import './delete-colors.css';
+import { type ChosenFurniture, createDeletion } from './create-deletion.ts';
+import { DeletePanel } from './delete-panel/delete-panel.tsx';
+import { accessMessage } from './generated/messages.ts';
 
-type Stack = ButtonTargets['ownedFurniture'];
-
-const MOST_AT_ONCE = 500;
-
-const chooseAmount = async (hotel: PluginApi, owned: number, name: string): Promise<number | undefined> => {
-  if (owned === 1) return owned;
-  const highest = Math.min(owned, MOST_AT_ONCE);
-  return hotel.notices.askNumber({
-    title: hotel.text('title'),
-    text: hotel.text('amount', { owned, name, highest }),
-    highest,
-    acceptTitle: hotel.text('delete'),
-  });
-};
-
-const deleteFurniture = async (hotel: PluginApi, { furniture, top }: Stack): Promise<void> => {
-  const { notices, text } = hotel;
-  const title = text('title');
-  const describe = await hotel.loadFurnitureDescriber();
-  const { title: name } = describe(top);
-  const count = await chooseAmount(hotel, furniture.length, name);
-  if (count === undefined) return;
-  const question = { title, text: text('confirm', { count, name }), acceptTitle: text('delete') };
-  if (!(await notices.confirm(question))) return;
-
-  const answer = await hotel.messages.ask(askDelete({ furni: furniture.slice(-count).map(({ id }) => id) }));
-  if (answer?.ok) notices.show(text('done', { count: answer.deleted, name }));
-  else await notices.alert({ title, text: text(`error.${answer ? answer.error : 'no_answer'}`) });
-};
+const PANEL_WIDTH = 300;
 
 export const plugin: Plugin = {
   activate: (hotel) => {
     const [isAllowed, setIsAllowed] = createSignal(false);
+    const [chosen, setChosen] = createSignal<ChosenFurniture>();
+    const deletion = createDeletion(hotel, () => panel.close());
+    const panel = hotel.addPanel({
+      id: 'delete',
+      title: hotel.text('title'),
+      width: PANEL_WIDTH,
+      component: () => (
+        <Show when={chosen()} keyed>
+          {(furniture) => (
+            <DeletePanel
+              hotel={hotel}
+              furniture={furniture}
+              owned={deletion.listOwned(furniture).length}
+              isBusy={deletion.isBusy()}
+              onDelete={(amount) => void deletion.remove(furniture, amount)}
+              onCancel={panel.close}
+            />
+          )}
+        </Show>
+      ),
+    });
+    const choose = async ({ furniture, top }: ButtonTargets['ownedFurniture']): Promise<void> => {
+      if (deletion.isBusy()) return;
+      const describe = await hotel.loadFurnitureDescriber();
+      setChosen({ name: describe(top).title, top, furniture });
+      panel.open();
+    };
+
     hotel.messages.listen(accessMessage, ({ allowed }) => setIsAllowed(allowed));
     hotel.addButton('ownedFurniture', {
       id: 'delete',
       title: hotel.text('delete'),
       isVisible: isAllowed,
-      onPress: (stack) => deleteFurniture(hotel, stack),
+      onPress: choose,
     });
   },
 };

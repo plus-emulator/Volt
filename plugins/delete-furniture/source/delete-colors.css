@@ -1,0 +1,14 @@
+@layer tokens {
+  :root {
+    --deleteitem-surface: #dfdfdf;
+    --deleteitem-text: #000;
+    --deleteitem-muted: #6b7280;
+    --deleteitem-danger: #a81a12;
+    --deleteitem-panel: #f7f7f2;
+    --deleteitem-edge: #9d9d96;
+    --deleteitem-radius: var(--radius-inner);
+    --deleteitem-field: #fff;
+    --deleteitem-field-edge: #d7e0e8;
+    --deleteitem-field-focused-edge: #6b7280;
+  }
+}
