@@ -5,7 +5,7 @@ import { PLAIN_ZOOM_LEVEL } from './room-zoom.ts';
 
 export const createCameraControls = (
   { session, settings, stage, world }: ControlSources,
-  { locateImage }: Pick<HotelControls['shop'], 'locateImage'>,
+  { locateImage }: Pick<HotelControls['catalogue'], 'locateImage'>,
 ): CameraControls => {
   const { camera: commands, progress } = session.panelCommands;
   return {

@@ -42,7 +42,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       <MenuEntry
         icon="own-rooms"
         titleKey="widget.memenu.myrooms"
-        onPress={() => props.controls.navigation.browsing.browse('', OWN_ROOMS)}
+        onPress={() => props.controls.navigator.browsing.browse('', OWN_ROOMS)}
       />
       <MenuEntry icon="figure" titleKey="widget.memenu.editavatar" onPress={() => props.onToggle('figure')} />
       <MenuEntry

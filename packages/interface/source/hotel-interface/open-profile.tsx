@@ -9,7 +9,7 @@ const ProfilePanel = lazy(() => import('../profile-panel/profile-panel.tsx'), { 
 export const OpenProfile = (props: { readonly controls: HotelControls }) => {
   const browseRooms = (query: string): void => {
     if (isUprightPhone()) props.controls.profile.close();
-    props.controls.navigation.browsing.browse(query);
+    props.controls.navigator.browsing.browse(query);
   };
   const shown = followSource(props.controls.profile.profile, (profile) => profile.shown);
   return (
@@ -19,7 +19,7 @@ export const OpenProfile = (props: { readonly controls: HotelControls }) => {
           shown={profile()}
           people={props.controls}
           onBrowseRooms={browseRooms}
-          onEnterRoom={props.controls.navigation.enterRoom}
+          onEnterRoom={props.controls.navigator.enterRoom}
         />
       )}
     </LoadedPanel>

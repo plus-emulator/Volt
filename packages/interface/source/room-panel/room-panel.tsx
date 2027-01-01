@@ -13,7 +13,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
-  readonly controls: Pick<HotelControls, 'friends' | 'navigation' | 'ownership' | 'player' | 'reputation' | 'room'>;
+  readonly controls: Pick<HotelControls, 'friends' | 'navigator' | 'ownership' | 'player' | 'reputation' | 'room'>;
   readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
@@ -45,7 +45,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
     const room = { rightsLevel: rightsLevel() };
     return isRoomOwner(room) ? wantedPage() : 'summary';
   };
-  onSettled(() => props.controls.navigation.commands.describeRoom(props.controls.room.visit.roomId));
+  onSettled(() => props.controls.navigator.commands.describeRoom(props.controls.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
       <Switch
@@ -57,7 +57,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
       >
         <Match when={page() === 'settings'}>
           <RoomSettingsWindow
-            navigation={props.controls.navigation}
+            navigation={props.controls.navigator}
             controls={props.controls.ownership}
             friendsInside={props.controls.friends.friends}
             hasGroup={hasGroup()}

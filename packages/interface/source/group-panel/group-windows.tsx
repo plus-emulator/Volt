@@ -26,7 +26,7 @@ export const GroupWindows = (props: { readonly controls: HotelControls }) => {
             controls={props.controls.groups}
             player={props.controls.player}
             friends={props.controls.friends.friends}
-            onEnterRoom={props.controls.navigation.enterRoom}
+            onEnterRoom={props.controls.navigator.enterRoom}
             onOpenProfile={props.controls.profile.open}
           />
         )}

@@ -28,8 +28,8 @@ export const OpenGroups = (props: { readonly controls: HotelControls }) => {
             options={options()}
             controls={props.controls.groups}
             player={props.controls.player}
-            purse={props.controls.shop.purse}
-            links={props.controls.shop.links}
+            purse={props.controls.catalogue.purse}
+            links={props.controls.catalogue.links}
           />
         )}
       </LoadedPanel>

@@ -8,7 +8,7 @@ import { FurnitureSection } from './furniture-section.tsx';
 interface InventorySectionProps {
   readonly controls: Pick<
     HotelControls,
-    'badges' | 'building' | 'companions' | 'contributions' | 'music' | 'newThings' | 'player' | 'room' | 'shop'
+    'badges' | 'building' | 'companions' | 'contributions' | 'music' | 'newThings' | 'player' | 'room' | 'catalogue'
   >;
   readonly canBuild: boolean;
   readonly onOpenShop: () => void;
@@ -24,7 +24,7 @@ export const InventorySection = (props: InventorySectionProps) => (
         canBuild={props.canBuild}
         music={props.controls.music}
         newThings={props.controls.newThings}
-        openPreview={props.controls.shop.openPreview}
+        openPreview={props.controls.catalogue.openPreview}
         onOpenShop={props.onOpenShop}
         onSell={props.onSell}
         buttons={props.controls.contributions.buttons.ownedFurniture}

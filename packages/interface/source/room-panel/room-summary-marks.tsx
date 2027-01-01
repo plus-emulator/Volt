@@ -9,14 +9,14 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RoomSummaryMarksProps {
-  readonly controls: Pick<HotelControls, 'navigation' | 'ownership' | 'player'>;
+  readonly controls: Pick<HotelControls, 'navigator' | 'ownership' | 'player'>;
   readonly rightsLevel: number;
   readonly listing: RoomListing;
 }
 
 export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
   const text = useWindowTexts();
-  const { changeFavourite, commands, navigator } = props.controls.navigation;
+  const { changeFavourite, commands, navigator } = props.controls.navigator;
   const { isFavourite, isHome } = followFavourite(navigator, () => props.listing.id);
   const isOwn = followSource(props.controls.player, ({ details }) => details?.id === props.listing.ownerId);
   const [isGivingUp, setIsGivingUp] = createSignal(false);

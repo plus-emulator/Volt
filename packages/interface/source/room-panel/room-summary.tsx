@@ -16,7 +16,7 @@ export interface RoomSummaryProps extends RoomPanelProps {
 
 export const RoomSummary = (props: RoomSummaryProps) => {
   loadPanelArt('room-summary');
-  const { groups, navigator } = props.controls.navigation;
+  const { groups, navigator } = props.controls.navigator;
   const roomId = () => props.controls.room.visit.roomId;
   const described = followSource(navigator, ({ describedRoom }) =>
     describedRoom?.id === roomId() ? describedRoom : undefined,

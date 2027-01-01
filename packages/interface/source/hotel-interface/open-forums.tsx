@@ -8,7 +8,7 @@ export const OpenForums = (props: { readonly controls: HotelControls }) => (
   <LoadedPanel when={props.controls.groups.forums.forumWindow.isOpen()}>
     <ForumsPanel
       groups={props.controls.groups}
-      links={props.controls.shop.links}
+      links={props.controls.catalogue.links}
       onOpenProfile={props.controls.profile.open}
       onReport={props.controls.safety.reportWindow.open}
     />

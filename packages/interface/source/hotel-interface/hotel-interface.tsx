@@ -41,7 +41,7 @@ const HotelStage = (props: HotelStageProps) => (
     <HotelPanels controls={props.controls} canBuild={props.canBuild} visit={props.visit} />
     <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
       <HotelView
-        news={props.controls.news}
+        news={props.controls.hotelNews}
         player={props.controls.player}
         parts={props.controls.contributions.parts.hotelView}
       />
@@ -58,7 +58,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
     <>
       <Show when={!isPlaying()}>
         <HotelStage controls={props.controls} canBuild={canBuild()} visit={visit()} />
-        <OpenEntryPanel navigation={props.controls.navigation} visit={visit()} />
+        <OpenEntryPanel navigation={props.controls.navigator} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />

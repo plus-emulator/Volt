@@ -63,7 +63,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         parts={props.controls.contributions.avatarParts}
         followFigure={props.controls.view.followFigure}
       />
-      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.navigation.answerDoorbell} />
+      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.navigator.answerDoorbell} />
       <Show when={cinematicRules()?.canChat !== false}>
         <RoomChatBar controls={props.controls} />
       </Show>
@@ -73,7 +73,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenContent
         controls={props.controls}
         canBuild={props.canBuild}
-        onEnterRoom={props.controls.navigation.enterRoom}
+        onEnterRoom={props.controls.navigator.enterRoom}
       />
       <OpenWired controls={props.controls} />
       <OpenChests controls={props.controls.wiredChests} />

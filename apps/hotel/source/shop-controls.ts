@@ -37,7 +37,7 @@ const createMarketControls = (
 export const createShopControls = (
   sources: ControlSources,
   { badges, groups, loadPetNames }: ShopSurroundings,
-): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
+): Pick<HotelControls, 'marketplace' | 'catalogue' | 'warehouse'> => {
   const { artSources, loadDescriber, locateImage, session, settings, stage, texts, world } = sources;
   const { names } = artSources;
   const createTitleLoader = (idsFile: string) => async () => {
@@ -80,5 +80,5 @@ export const createShopControls = (
     stage,
     loadOfferTitles: createTitleLoader('warehouse-offer-ids.txt'),
   });
-  return { market, shop, warehouse };
+  return { marketplace: market, catalogue: shop, warehouse };
 };

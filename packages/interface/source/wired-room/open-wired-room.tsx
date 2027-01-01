@@ -59,7 +59,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
             links={props.controls.wiredRoom.snapshot.links}
             controls={props.controls.wiredRoom.links}
             loadTexts={props.controls.wiredRoom.loadTexts}
-            onVisit={props.controls.navigation.enterRoom}
+            onVisit={props.controls.navigator.enterRoom}
           />
         )}
       </LoadedPanel>

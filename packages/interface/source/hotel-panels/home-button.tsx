@@ -16,9 +16,9 @@ interface HomeButtonProps extends PanelToggles {
 
 export const HomeButton = (props: HomeButtonProps) => {
   const readText = useFirstRoomTexts();
-  const homeRoomId = followSource(props.controls.navigation.navigator, (navigator) => navigator.homeRoomId);
+  const homeRoomId = followSource(props.controls.navigator.navigator, (navigator) => navigator.homeRoomId);
   const goHome = (): void => {
-    if (homeRoomId() > 0) props.controls.navigation.enterRoom(homeRoomId());
+    if (homeRoomId() > 0) props.controls.navigator.enterRoom(homeRoomId());
     else props.onToggle('navigator');
   };
   return (
@@ -37,7 +37,7 @@ export const HomeButton = (props: HomeButtonProps) => {
         icon={<ArtIcon name="hotel-view" title="Leave" />}
         iconAt={[8, 5]}
         title={readText(`toolbar.icon.${props.caption}.exitroom.hotelview`)}
-        onPress={props.controls.navigation.leaveRoom}
+        onPress={props.controls.navigator.leaveRoom}
       />
     </Show>
   );

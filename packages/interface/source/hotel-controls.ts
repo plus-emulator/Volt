@@ -50,6 +50,7 @@ export interface HotelControls {
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
   readonly camera: CameraControls;
+  readonly catalogue: CatalogueControls;
   readonly chatField: ChatField;
   readonly clickAvatar: (roomIndex: number) => void;
   readonly companions: CompanionControls;
@@ -63,17 +64,17 @@ export interface HotelControls {
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
   readonly habboPages: HabboPageControls;
+  readonly hotelNews: HotelNewsControls;
   readonly loadPanelArt: (name: string) => void;
   readonly loadPanelCommands: () => void;
   readonly loadWindowTexts: () => Promise<WindowTexts>;
   readonly logOut: () => void;
   readonly logoutUrl: string | undefined;
-  readonly market: MarketplaceControls;
+  readonly marketplace: MarketplaceControls;
   readonly moderation: ModerationControls;
   readonly music: MusicControls;
-  readonly navigation: NavigatorControls;
+  readonly navigator: NavigatorControls;
   readonly newThings: NewThingsControls;
-  readonly news: HotelNewsControls;
   readonly openChatHelp: (() => void) | undefined;
   readonly ownership: OwnershipControls;
   readonly painters: Painters;
@@ -89,7 +90,6 @@ export interface HotelControls {
   readonly room: Room;
   readonly safety: SafetyControls;
   readonly selection: RoomSelection;
-  readonly shop: CatalogueControls;
   readonly snowstorm: SnowstormControls;
   readonly staff: StaffControls;
   readonly trade: TradeControls;

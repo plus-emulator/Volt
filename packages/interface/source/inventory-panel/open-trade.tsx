@@ -7,7 +7,7 @@ const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { ex
 const WiredTradeSection = lazy(() => import('../wired-trade/wired-trade-section.tsx'), { export: 'WiredTradeSection' });
 
 interface OpenTradeProps {
-  readonly controls: Pick<HotelControls, 'building' | 'room' | 'shop' | 'trade' | 'wiredChests'>;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'catalogue' | 'trade' | 'wiredChests'>;
   readonly ownSide: TradeSide | undefined;
   readonly partnerSide: TradeSide | undefined;
   readonly wiredTrade: WiredTrade | undefined;
@@ -27,7 +27,7 @@ export const OpenTrade = (props: OpenTradeProps) => (
                 room={props.controls.room}
                 building={props.controls.building}
                 controls={props.controls.trade}
-                openPreview={props.controls.shop.openPreview}
+                openPreview={props.controls.catalogue.openPreview}
                 ownSide={ownSide()}
                 partnerSide={partnerSide()}
                 onCancel={props.onCancelTrade}
@@ -43,7 +43,7 @@ export const OpenTrade = (props: OpenTradeProps) => (
         <WiredTradeSection
           controls={props.controls.wiredChests}
           trade={running()}
-          openPreview={props.controls.shop.openPreview}
+          openPreview={props.controls.catalogue.openPreview}
           onCancel={props.onCancelWiredTrade}
         />
       </LoadedPanel>
