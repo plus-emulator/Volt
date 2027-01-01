@@ -5,7 +5,7 @@ import type { Sprite } from './sprite.ts';
 
 export interface Dresser {
   readonly canDressFurniture: boolean;
-  readonly hasHolders: boolean;
+  readonly canDressAvatars: boolean;
   readonly nextChangeAt: number;
   readonly darkArea?: DarkArea | undefined;
   readonly hasNewDress?: boolean;
@@ -54,7 +54,7 @@ export class Dressers {
   }
 
   dressAvatars(members: readonly CastMember[]): readonly CastMember[] {
-    const dressers = this.#dressers.filter(({ hasHolders }) => hasHolders);
+    const dressers = this.#dressers.filter(({ canDressAvatars }) => canDressAvatars);
     if (dressers.length === 0) return members;
     return members.map((member) => {
       const { position, roomIndex, sprites } = member;

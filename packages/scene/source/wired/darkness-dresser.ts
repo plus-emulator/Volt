@@ -65,8 +65,10 @@ export class DarknessDresser implements Dresser {
     this.#locate = locate;
   }
 
-  get hasHolders(): boolean {
-    return this.#darkArea !== undefined;
+  get canDressAvatars(): boolean {
+    const { litHolders = 'none', target } = this.#cinematic.darkness ?? {};
+    const isLit = litHolders === 'near' || (litHolders === 'target' && target?.kind === 'avatar');
+    return isLit && this.#darkArea !== undefined;
   }
 
   get nextChangeAt(): number {

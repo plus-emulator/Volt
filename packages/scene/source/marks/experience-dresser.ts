@@ -18,7 +18,7 @@ export class ExperienceDresser implements Dresser {
   readonly #shown = new Map<number, ShownExperience>();
   #now = 0;
 
-  get hasHolders(): boolean {
+  get canDressAvatars(): boolean {
     return this.#shown.size > 0;
   }
 

@@ -38,8 +38,8 @@ export class RareMarkDresser implements Dresser {
     this.#marks = marks;
   }
 
-  get hasHolders(): boolean {
-    return this.#numbers.size > 0 || this.#player.ignoredIds.size > 0;
+  get canDressAvatars(): boolean {
+    return this.#numbers.size > 0 || this.#hasIgnoredPlayer();
   }
 
   get nextChangeAt(): number {
@@ -71,6 +71,11 @@ export class RareMarkDresser implements Dresser {
     if (images.length === 0) return sprites;
     const shift = shiftMark(avatar, STANDARD_LAYING_DROP);
     return [...sprites, { ...body, x: body.x + shift.x, y: body.y + shift.y, depth: body.depth - DEPTH_STEP, images }];
+  }
+
+  #hasIgnoredPlayer(): boolean {
+    const { ignoredIds } = this.#player;
+    return ignoredIds.size > 0 && this.#room.avatars.values().some(({ accountId }) => ignoredIds.has(accountId));
   }
 
   #markIgnored({ accountId, isBlocked, kind }: Avatar): readonly SpriteImage[] {
