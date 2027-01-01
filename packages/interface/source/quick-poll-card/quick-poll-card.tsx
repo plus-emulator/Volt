@@ -3,6 +3,7 @@ import { createEffect, createSignal, For, Show } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import type { PollControls } from '../poll-controls.ts';
 import type { RoomView } from '../room-view.ts';
+import squeezedStyles from '../squeezed-text/squeezed-text.module.css';
 import styles from './quick-poll-card.module.css';
 import { VoteButton } from './vote-button.tsx';
 import { VoteMark } from './vote-mark.tsx';
@@ -38,7 +39,7 @@ export const QuickPollCard = (props: QuickPollCardProps) => {
           when={hasVoted() || props.quickPoll.isOver}
           fallback={
             <div class={styles['question']}>
-              <strong class={styles['topic']}>{props.quickPoll.text}</strong>
+              <strong class={[squeezedStyles['squeezed'], styles['topic']]}>{props.quickPoll.text}</strong>
               <div class={styles['votes']}>
                 <VoteButton vote="no" title="No" onPress={() => vote(false)} />
                 <VoteButton vote="yes" title="Yes" onPress={() => vote(true)} />
@@ -50,7 +51,7 @@ export const QuickPollCard = (props: QuickPollCardProps) => {
             <strong class={styles['count']} data-vote="no" title="No">
               {props.quickPoll.counts.no}
             </strong>
-            <span class={styles['asked']}>{props.quickPoll.text}</span>
+            <span class={[squeezedStyles['squeezed'], styles['asked']]}>{props.quickPoll.text}</span>
             <strong class={styles['count']} data-vote="yes" title="Yes">
               {props.quickPoll.counts.yes}
             </strong>

@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import squeezedStyles from '../squeezed-text/squeezed-text.module.css';
 import styles from './arrival-card.module.css';
 import { followArrivalFold } from './follow-arrival-fold.ts';
 
@@ -28,7 +29,7 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
           onPointerLeave={() => hover(false)}
         >
           <button class={styles['summary']} type="button" onClick={fold}>
-            <span class={styles['name']}>{room().name}</span>
+            <span class={[squeezedStyles['squeezed'], styles['name']]}>{room().name}</span>
             <span class={styles['owner']}>{room().ownerName}</span>
           </button>
           <ul class={styles['tags']}>

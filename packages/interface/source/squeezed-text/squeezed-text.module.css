@@ -1,0 +1,12 @@
+@layer components {
+  .squeezed {
+    --squeeze: 0.815;
+
+    font-size: calc(var(--squeeze) * var(--squeezed-size));
+    font-weight: normal;
+    line-height: calc(var(--squeeze) * var(--squeezed-line));
+    scale: 1 calc(1 / var(--squeeze));
+    transform-origin: top;
+    -webkit-text-stroke: 0.0156rem;
+  }
+}

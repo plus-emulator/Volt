@@ -28,16 +28,8 @@
 
   .topic,
   .asked {
-    --squeeze: 0.815;
-
     display: -webkit-box;
     align-self: start;
-    font-size: calc(var(--squeeze) * var(--topic-size));
-    font-weight: normal;
-    line-height: calc(var(--squeeze) * var(--topic-line));
-    scale: 1 calc(1 / var(--squeeze));
-    transform-origin: top;
-    -webkit-text-stroke: 0.0156rem;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -45,13 +37,13 @@
   }
 
   .topic {
-    --topic-size: 1.75rem;
-    --topic-line: 1.9375rem;
+    --squeezed-size: 1.75rem;
+    --squeezed-line: 1.9375rem;
   }
 
   .asked {
-    --topic-size: 1.5rem;
-    --topic-line: 1.6875rem;
+    --squeezed-size: 1.5rem;
+    --squeezed-line: 1.6875rem;
 
     text-align: start;
   }

@@ -49,16 +49,11 @@
   }
 
   .name {
-    --squeeze: 0.815;
+    --squeezed-size: 1.125rem;
+    --squeezed-line: 1.5rem;
 
     block-size: 1.5rem;
-    font-size: calc(var(--squeeze) * 1.125rem);
-    font-weight: normal;
-    line-height: calc(var(--squeeze) * 1.5rem);
-    scale: 1 calc(1 / var(--squeeze));
     translate: 0 0.0625rem;
-    transform-origin: top;
-    -webkit-text-stroke: 0.0156rem;
   }
 
   .owner {
