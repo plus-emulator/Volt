@@ -1,9 +1,7 @@
-import { findPlayerAvatar } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import type { FigureControls } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
-
-export const NO_EFFECT = 0;
+import { followWornEffect, NO_EFFECT } from '../follow-worn-effect.ts';
 
 export interface EffectChoice {
   readonly chosenId: Accessor<number>;
@@ -17,10 +15,7 @@ export const createEffectChoice = ({ effects, player }: FigureControls): EffectC
   const { controls, room } = effects;
   const { commands } = controls;
   const owned = followSource(controls.effects, (source) => source.ownedById);
-  const roomEffectId = followSource(
-    room,
-    ({ avatars }) => findPlayerAvatar(avatars, player.details?.id ?? 0)?.effectNumber ?? NO_EFFECT,
-  );
+  const roomEffectId = followWornEffect(room, player);
   const wornId = (): number => (owned().has(roomEffectId()) ? roomEffectId() : NO_EFFECT);
   const [chosenId, setChosenId] = createSignal(() => wornId());
   const hasChanged = (): boolean => chosenId() !== wornId();

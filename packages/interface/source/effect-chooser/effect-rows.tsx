@@ -1,8 +1,10 @@
-import { findPlayerAvatar, type Player, type Room } from '@volt/world';
+import type { Player, Room } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { EffectControls } from '../effect-controls.ts';
 import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { followSource } from '../follow-source.ts';
+import { followWornEffect } from '../follow-worn-effect.ts';
+import { nameEffect } from '../name-effect.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -24,10 +26,7 @@ export const EffectRows = (props: EffectRowsProps) => {
   loadPanelArt('effects');
   const owned = followSource(effects, (source) => source.ownedById);
   const entries = createMemo(() => [...owned().values()]);
-  const wornId = followSource(
-    props.room,
-    ({ avatars }) => findPlayerAvatar(avatars, props.player.details?.id ?? 0)?.effectNumber,
-  );
+  const wornId = followWornEffect(props.room, props.player);
   const titles = createMemo(loadTitles);
   return (
     <div class={styles['rows']} style={{ '--rows-height': `${entries().length * CELL_HEIGHT}px` }}>
@@ -40,7 +39,7 @@ export const EffectRows = (props: EffectRowsProps) => {
             {(effect) => (
               <EffectRow
                 effect={effect()}
-                title={titles().get(`fx_${effect().id}`) ?? `Effect ${effect().id}`}
+                title={nameEffect(titles(), effect().id)}
                 iconUrl={locateIcon(effect().id)}
                 isWorn={effect().id === wornId()}
                 commands={commands}

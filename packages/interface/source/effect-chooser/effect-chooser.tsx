@@ -1,12 +1,12 @@
 import { createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { EffectRows, type EffectRowsProps } from '../effect-rows/effect-rows.tsx';
 import { createLayer } from '../panel/create-layer.ts';
 import { createShift } from '../panel/create-shift.ts';
 import { followPointer } from '../panel/follow-pointer.ts';
 import { holdFocus } from '../panel/hold-focus.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './effect-chooser.module.css';
+import { EffectRows, type EffectRowsProps } from './effect-rows.tsx';
 
 interface EffectChooserProps extends EffectRowsProps {
   readonly onClose: () => void;
