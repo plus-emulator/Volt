@@ -1,48 +1,37 @@
 import type { PluginApi } from '@volt/plugin-api';
+import { CopyLine } from '../copy-line/copy-line.tsx';
 import type { SaveRequest, SetupView } from '../generated/messages.ts';
-import { HintedField } from '../hinted-field/hinted-field.tsx';
 import type { SetupForm } from '../setup-form.ts';
 import { ConnectionTest } from './connection-test.tsx';
-import { HotelAddresses } from './hotel-addresses.tsx';
+import { KeyFields } from './key-fields.tsx';
+import { OnlineCountLine } from './online-count-line.tsx';
 
-interface ConnectionSectionProps {
+export interface ConnectionSectionProps {
   readonly saved: SetupView;
   readonly draft: SaveRequest;
   readonly form: SetupForm;
   readonly hotel: PluginApi;
 }
 
-const LONGEST_SLUG = 64;
-const LONGEST_KEY = 190;
-
 export const ConnectionSection = (props: ConnectionSectionProps) => {
-  const { text } = props.hotel;
-  const describeSaved = (value: string) => (value === '' ? text('setup.not_saved') : text('setup.saved_as', { value }));
+  const { locateFile, state, text } = props.hotel;
   return (
     <>
-      <HintedField
-        title={text('setup.slug')}
-        hint={text('setup.slug_hint')}
-        text={props.draft.slug}
-        longestText={LONGEST_SLUG}
-        onInput={(slug) => props.form.change({ slug: slug.toLowerCase() })}
-      />
-      <HintedField
-        title={text('setup.api_key')}
-        hint={describeSaved(props.saved.apiKey)}
-        text={props.draft.apiKey}
-        longestText={LONGEST_KEY}
-        onInput={(apiKey) => props.form.change({ apiKey })}
-      />
-      <HintedField
-        title={text('setup.secret')}
-        hint={describeSaved(props.saved.secret)}
-        text={props.draft.secret}
-        longestText={LONGEST_KEY}
-        onInput={(secret) => props.form.change({ secret })}
+      <KeyFields {...props} />
+      <CopyLine
+        title={text('setup.return_url')}
+        value={new URL(locateFile('return.html'), location.href).href}
+        hint={text('setup.return_hint')}
+        hotel={props.hotel}
       />
       <ConnectionTest draft={props.draft} hotel={props.hotel} />
-      <HotelAddresses hotel={props.hotel} />
+      <CopyLine
+        title={text('setup.player_id')}
+        value={String(state.player()?.id ?? '')}
+        hint={text('setup.player_id_hint')}
+        hotel={props.hotel}
+      />
+      <OnlineCountLine hotel={props.hotel} />
     </>
   );
 };

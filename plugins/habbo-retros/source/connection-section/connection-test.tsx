@@ -1,6 +1,7 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
-import { createSignal } from 'solid-js';
+import { LookButton, type PluginApi } from '@volt/plugin-api';
+import { createSignal, Show } from 'solid-js';
 import { askTest, type SaveRequest, type TestAnswer } from '../generated/messages.ts';
+import { type Status, StatusLine } from '../status-line/status-line.tsx';
 import styles from './connection-test.module.css';
 
 interface ConnectionTestProps {
@@ -20,20 +21,22 @@ const describeAnswer = (text: PluginApi['text'], answer: TestAnswer | undefined)
 
 export const ConnectionTest = (props: ConnectionTestProps) => {
   const { messages, text } = props.hotel;
-  const [outcome, setOutcome] = createSignal('');
+  const [outcome, setOutcome] = createSignal<Status>();
   const [isTesting, setIsTesting] = createSignal(false);
   const test = async (): Promise<void> => {
     const { apiKey, slug } = props.draft;
     setIsTesting(true);
-    setOutcome(describeAnswer(text, await messages.ask(askTest({ apiKey, slug }))));
+    setOutcome({ tone: 'busy', text: text('loading') });
+    const answer = await messages.ask(askTest({ apiKey, slug }));
+    setOutcome({ tone: answer?.ok ? 'good' : 'bad', text: describeAnswer(text, answer) });
     setIsTesting(false);
   };
   return (
     <div class={styles['test']}>
-      <PushButton isDisabled={isTesting()} onPress={() => void test()}>
+      <LookButton look="plain" isDisabled={isTesting()} onPress={() => void test()}>
         {text('setup.test')}
-      </PushButton>
-      <output>{outcome()}</output>
+      </LookButton>
+      <Show when={outcome()}>{(status) => <StatusLine status={status()} />}</Show>
     </div>
   );
 };

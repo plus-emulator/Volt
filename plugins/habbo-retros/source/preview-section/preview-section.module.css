@@ -1,0 +1,8 @@
+@layer components {
+  .preview {
+    display: grid;
+    gap: 0.625rem;
+    justify-items: start;
+    font-size: var(--font-size-medium);
+  }
+}

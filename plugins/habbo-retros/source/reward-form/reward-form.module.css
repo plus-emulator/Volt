@@ -2,8 +2,46 @@
   .form {
     display: grid;
     gap: 0.5rem;
-    padding: 0.5rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
+    padding: 0.625rem;
+    border: 0.0625rem dashed var(--habboretros-panel-edge);
+    border-radius: var(--radius-bubble);
+  }
+
+  .picked {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: var(--font-size-dense);
+    font-weight: bold;
+  }
+
+  .picture {
+    display: grid;
+    flex: none;
+    grid-template: 100% / 100%;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2rem;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+
+    & > label {
+      flex: 1;
+    }
+  }
+
+  .commands {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    & > :last-child {
+      flex: none;
+      margin-inline-start: auto;
+    }
   }
 }

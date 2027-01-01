@@ -1,0 +1,22 @@
+@layer components {
+  .field {
+    flex: 1;
+    min-inline-size: 0;
+
+    &[data-narrow] {
+      flex: 0 0 4.75rem;
+
+      @media (pointer: coarse) {
+        flex-basis: 5.5rem;
+      }
+    }
+
+    & input {
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button {
+        appearance: none;
+      }
+    }
+  }
+}

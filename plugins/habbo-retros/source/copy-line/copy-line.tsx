@@ -1,11 +1,13 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
-import { createSignal } from 'solid-js';
+import { LookButton, type PluginApi } from '@volt/plugin-api';
+import { createSignal, type Element as SolidElement } from 'solid-js';
+import { FieldHint } from '../field-hint/field-hint.tsx';
 import styles from './copy-line.module.css';
 
 interface CopyLineProps {
   readonly title: string;
   readonly value: string;
   readonly hint: string;
+  readonly children?: SolidElement;
   readonly hotel: PluginApi;
 }
 
@@ -20,15 +22,16 @@ export const CopyLine = (props: CopyLineProps) => {
     }
   };
   return (
-    <div>
+    <div class={styles['field']}>
       <strong>{props.title}</strong>
       <div class={styles['line']}>
         <code class={styles['value']}>{props.value}</code>
-        <PushButton onPress={() => void copy()}>
+        <LookButton look="plain" onPress={() => void copy()}>
           {props.hotel.text(isCopied() ? 'setup.copied' : 'setup.copy')}
-        </PushButton>
+        </LookButton>
       </div>
-      <small class={styles['hint']}>{props.hint}</small>
+      {props.children}
+      <FieldHint>{props.hint}</FieldHint>
     </div>
   );
 };

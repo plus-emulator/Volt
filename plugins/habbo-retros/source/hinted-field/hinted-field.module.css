@@ -1,5 +1,6 @@
 @layer components {
-  .hint {
-    font-size: var(--font-size-medium);
+  .field {
+    display: grid;
+    gap: 0.25rem;
   }
 }

@@ -1,8 +1,8 @@
 import {
   CheckField,
   CREDITS_TYPE,
+  LookButton,
   type PluginApi,
-  PushButton,
   type RewardDescriber,
   SelectField,
 } from '@volt/plugin-api';
@@ -56,30 +56,37 @@ export const RewardForm = (props: RewardFormProps) => {
   };
   return (
     <div class={styles['form']}>
-      <SelectField
-        title={text('setup.kind')}
-        options={REWARD_KINDS.map((value) => ({ value, title: text(`setup.kind.${value}`) }))}
-        value={reward().kind}
-        onChange={(kind) => change({ kind, amount: kind === 'Currency' ? EMPTY_REWARD.amount : 1 })}
-      />
+      <div class={styles['row']}>
+        <Show when={props.isBonus}>
+          <NumberField
+            title={text('setup.day')}
+            value={reward().day}
+            lowest={EARLIEST_BONUS_DAY}
+            highest={LATEST_BONUS_DAY}
+            isNarrow
+            onChange={(day) => change({ day })}
+          />
+        </Show>
+        <SelectField
+          title={text('setup.kind')}
+          options={REWARD_KINDS.map((value) => ({ value, title: text(`setup.kind.${value}`) }))}
+          value={reward().kind}
+          onChange={(kind) => change({ kind, amount: kind === 'Currency' ? EMPTY_REWARD.amount : 1 })}
+        />
+      </div>
       <RewardFields reward={reward()} describe={props.describe} hotel={props.hotel} onChange={change} />
-      <Show when={props.isBonus}>
-        <NumberField
-          title={text('setup.day')}
-          value={reward().day}
-          lowest={EARLIEST_BONUS_DAY}
-          highest={LATEST_BONUS_DAY}
-          onChange={(day) => change({ day })}
-        />
-        <CheckField
-          title={text('setup.repeat')}
-          isChecked={reward().repeat}
-          onChange={(repeat) => change({ repeat })}
-        />
-      </Show>
-      <PushButton isDisabled={!isComplete(reward())} onPress={() => props.onAdd({ ...reward() })}>
-        {text('setup.add')}
-      </PushButton>
+      <div class={styles['commands']}>
+        <Show when={props.isBonus}>
+          <CheckField
+            title={text('setup.repeat')}
+            isChecked={reward().repeat}
+            onChange={(repeat) => change({ repeat })}
+          />
+        </Show>
+        <LookButton look="plain" isDisabled={!isComplete(reward())} onPress={() => props.onAdd({ ...reward() })}>
+          {text('setup.add')}
+        </LookButton>
+      </div>
     </div>
   );
 };

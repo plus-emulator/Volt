@@ -1,19 +1,13 @@
-import type { PluginApi } from '@volt/plugin-api';
-import type { RewardLine } from '../generated/messages.ts';
 import { NumberField } from '../number-field/number-field.tsx';
-
-interface EffectFieldsProps {
-  readonly reward: RewardLine;
-  readonly hotel: PluginApi;
-  readonly onChange: (changes: Partial<RewardLine>) => void;
-}
+import type { KindFieldsProps } from './reward-fields.tsx';
+import styles from './reward-form.module.css';
 
 const HIGHEST_EFFECT_ID = 99_999;
 const LONGEST_MINUTES = 525_600;
 const SECONDS_PER_MINUTE = 60;
 
-export const EffectFields = (props: EffectFieldsProps) => (
-  <>
+export const EffectFields = (props: KindFieldsProps) => (
+  <div class={styles['row']}>
     <NumberField
       title={props.hotel.text('setup.effect')}
       value={props.reward.effectId}
@@ -28,5 +22,5 @@ export const EffectFields = (props: EffectFieldsProps) => (
       highest={LONGEST_MINUTES}
       onChange={(minutes) => props.onChange({ effectSeconds: minutes * SECONDS_PER_MINUTE })}
     />
-  </>
+  </div>
 );

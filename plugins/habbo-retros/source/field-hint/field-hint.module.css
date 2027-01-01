@@ -1,0 +1,7 @@
+@layer components {
+  .hint {
+    color: var(--habboretros-muted);
+    font-size: var(--font-size-tools);
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,15 @@
+@layer components {
+  .status {
+    color: var(--habboretros-muted);
+    font-size: var(--font-size-dense);
+    line-height: 1.4;
+
+    &[data-tone="good"] {
+      color: var(--habboretros-good);
+    }
+
+    &[data-tone="bad"] {
+      color: var(--habboretros-bad);
+    }
+  }
+}

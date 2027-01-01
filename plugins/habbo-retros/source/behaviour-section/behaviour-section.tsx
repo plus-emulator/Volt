@@ -1,7 +1,8 @@
-import { CheckField, type PluginApi, SelectField } from '@volt/plugin-api';
+import { CheckField, type PluginApi, SelectField, SliderField } from '@volt/plugin-api';
+import { FieldHint } from '../field-hint/field-hint.tsx';
 import type { OpenIn, PopupMode, SaveRequest } from '../generated/messages.ts';
-import { NumberField } from '../number-field/number-field.tsx';
 import type { SetupForm } from '../setup-form.ts';
+import styles from './behaviour-section.module.css';
 
 interface BehaviourSectionProps {
   readonly draft: SaveRequest;
@@ -25,27 +26,31 @@ export const BehaviourSection = (props: BehaviourSectionProps) => {
         value={props.draft.popup}
         onChange={(popup) => props.form.change({ popup })}
       />
-      <NumberField
-        title={text('setup.delay')}
+      <SliderField
+        title={text('setup.delay', { seconds: props.draft.popupDelaySeconds })}
         value={props.draft.popupDelaySeconds}
-        lowest={0}
-        highest={LONGEST_DELAY_SECONDS}
+        most={LONGEST_DELAY_SECONDS}
         onChange={(popupDelaySeconds) => props.form.change({ popupDelaySeconds })}
       />
-      <SelectField
-        title={text('setup.open_in')}
-        options={OPEN_PLACES.map((value) => ({ value, title: text(`setup.open.${value}`) }))}
-        value={props.draft.openIn}
-        onChange={(openIn) => props.form.change({ openIn })}
-      />
-      <small>{text('setup.open_hint')}</small>
-      <NumberField
-        title={text('setup.grace')}
-        value={props.draft.graceHours}
-        lowest={SHORTEST_GRACE_HOURS}
-        highest={LONGEST_GRACE_HOURS}
-        onChange={(graceHours) => props.form.change({ graceHours })}
-      />
+      <div class={styles['field']}>
+        <SelectField
+          title={text('setup.open_in')}
+          options={OPEN_PLACES.map((value) => ({ value, title: text(`setup.open.${value}`) }))}
+          value={props.draft.openIn}
+          onChange={(openIn) => props.form.change({ openIn })}
+        />
+        <FieldHint>{text('setup.open_hint')}</FieldHint>
+      </div>
+      <div class={styles['field']}>
+        <SliderField
+          title={text('setup.grace', { hours: props.draft.graceHours })}
+          value={props.draft.graceHours}
+          least={SHORTEST_GRACE_HOURS}
+          most={LONGEST_GRACE_HOURS}
+          onChange={(graceHours) => props.form.change({ graceHours })}
+        />
+        <FieldHint>{text('setup.grace_hint')}</FieldHint>
+      </div>
       <CheckField
         title={text('setup.toolbar')}
         isChecked={props.draft.toolbar}
