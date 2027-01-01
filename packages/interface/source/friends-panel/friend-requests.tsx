@@ -1,13 +1,16 @@
 import type { FriendRequest } from '@volt/world';
-import { createMemo, createSignal, For } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { findRowHeight } from './find-row-height.ts';
 import { FriendRequestRow } from './friend-request-row.tsx';
 import footerStyles from './friend-list-footer.module.css';
-import styles from './player-row.module.css';
+import styles from './friend-list.module.css';
+import rowStyles from './player-row.module.css';
 
 interface FriendRequestsProps {
   readonly controls: FriendsControls;
@@ -55,21 +58,28 @@ export const FriendRequests = (props: FriendRequestsProps) => {
   };
   return (
     <>
-      <ul class={styles['rows']}>
-        <For
-          each={shownRequests()}
-          fallback={<li class={styles['row']}>{readText('friendlist.requests.norequests')}</li>}
+      <div class={styles['list']}>
+        <Show
+          when={shownRequests().length > 0}
+          fallback={
+            <div class={rowStyles['row']} data-striped="">
+              {readText('friendlist.requests.norequests')}
+            </div>
+          }
         >
-          {(request) => (
-            <FriendRequestRow
-              {...props}
-              request={request}
-              outcome={describeOutcome(request)}
-              onDecline={() => decline(request)}
-            />
-          )}
-        </For>
-      </ul>
+          <VirtualGrid entries={shownRequests()} cellHeight={findRowHeight()}>
+            {(request, position) => (
+              <FriendRequestRow
+                {...props}
+                request={request()}
+                outcome={describeOutcome(request())}
+                isStriped={position % 2 === 0}
+                onDecline={() => decline(request())}
+              />
+            )}
+          </VirtualGrid>
+        </Show>
+      </div>
       <footer class={[footerStyles['footer'], footerStyles['answers']]}>
         <PushButton isDisabled={props.requests.length === 0} onPress={acceptAll}>
           <ArtIcon name="friend-accept" title="" />

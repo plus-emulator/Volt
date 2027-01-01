@@ -12,6 +12,7 @@ interface FriendRequestRowProps {
   readonly controls: FriendsControls;
   readonly request: FriendRequest;
   readonly outcome: string | undefined;
+  readonly isStriped: boolean;
   readonly onDecline: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -19,7 +20,10 @@ interface FriendRequestRowProps {
 export const FriendRequestRow = (props: FriendRequestRowProps) => {
   const readText = useWindowTexts();
   return (
-    <li class={[styles['row'], styles[props.outcome ? 'answered' : 'request']]}>
+    <div
+      class={[styles['row'], styles[props.outcome ? 'answered' : 'request']]}
+      data-striped={props.isStriped ? '' : undefined}
+    >
       <Show
         when={isPhone()}
         fallback={
@@ -51,6 +55,6 @@ export const FriendRequestRow = (props: FriendRequestRowProps) => {
           onPress={props.onDecline}
         />
       </Show>
-    </li>
+    </div>
   );
 };

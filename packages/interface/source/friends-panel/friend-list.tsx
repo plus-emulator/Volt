@@ -17,13 +17,12 @@ import {
 } from './arrange-friends.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createFriendChoice } from './create-friend-choice.ts';
+import { findRowHeight } from './find-row-height.ts';
 import { FriendFilterBar } from './friend-filter-bar.tsx';
 import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
-const PHONE_ROW_HEIGHT = 57;
 const PAGE_SIZE = matchMedia('(pointer: coarse)').matches ? Number.POSITIVE_INFINITY : FRIENDS_PER_PAGE;
 
 interface FriendListProps {
@@ -83,7 +82,7 @@ export const FriendList = (props: FriendListProps) => {
         <FriendFilterBar text={searchText()} onSearch={setSearchText} />
       </Show>
       <div class={styles['list']}>
-        <VirtualGrid entries={entries()} cellHeight={isPhone() ? PHONE_ROW_HEIGHT : ROW_HEIGHT}>
+        <VirtualGrid entries={entries()} cellHeight={findRowHeight()}>
           {(entry, position) => (
             <FriendListEntry
               {...props}
