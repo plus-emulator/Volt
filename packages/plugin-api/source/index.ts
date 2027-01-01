@@ -8,6 +8,7 @@ export const CheckField = lazy(loadParts, { export: 'CheckField' });
 export const FigureImage = lazy(loadParts, { export: 'FigureImage' });
 export const IconCell = lazy(loadParts, { export: 'IconCell' });
 export const LabelledField = lazy(loadParts, { export: 'LabelledField' });
+export const NumberInput = lazy(loadParts, { export: 'NumberInput' });
 export const ProgressBar = lazy(loadParts, { export: 'ProgressBar' });
 export const RewardImage = lazy(loadParts, { export: 'RewardImage' });
 export const SelectField = lazy(loadParts, { export: 'SelectField' });

@@ -3,6 +3,7 @@ export {
   FigureImage,
   IconCell,
   LabelledField,
+  NumberInput,
   ProgressBar,
   RewardImage,
   SelectField,
