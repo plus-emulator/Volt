@@ -1,21 +1,14 @@
 import { type Profile, RELATIONSHIPS } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
+import { readDay } from './read-day.ts';
 
 const ONLINE = 1;
-
-const UNKNOWN_DATE = '01/01/1970';
-
-const readDate = (text: string): Date | undefined => {
-  if (text === UNKNOWN_DATE) return undefined;
-  const [day = 1, month = 1, year] = text.split('/').map(Number);
-  return new Date(Number(year), month - 1, day);
-};
 
 export const applyProfilePacket = createPanelApplier<Profile>({
   profileOpened: (profile, { badgeRank, presence, registeredOn, ...details }) =>
     profile.open({
       ...details,
-      registeredOn: readDate(registeredOn),
+      registeredOn: readDay(registeredOn),
       isOnline: presence === ONLINE,
       badgeRank: badgeRank < 0 ? undefined : badgeRank,
     }),

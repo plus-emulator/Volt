@@ -14,14 +14,9 @@ import {
   MEMBERS_DECORATE,
   SUCCEEDED,
 } from './group-numbers.ts';
+import { readDay } from './read-day.ts';
 
 const ROLES_BY_MEMBERSHIP: readonly GroupRole[] = ['none', 'member', 'requested'];
-const UNKNOWN_DATE = '01-01-1970';
-
-const readFoundingDate = (text: string): Date | undefined => {
-  const [day = 1, month = 1, year = 0] = text.split('-').map(Number);
-  return text === UNKNOWN_DATE ? undefined : new Date(year, month - 1, day);
-};
 
 const readOwnRole = ({ isAdministrator, isOwner, membership }: GroupDescribedPacket): GroupRole => {
   if (isOwner) return 'owner';
@@ -40,7 +35,7 @@ export const readGroupDetails = (packet: GroupDescribedPacket): GroupDetails => 
     roomId: packet.roomId,
     roomName: packet.roomName,
     ownerName: packet.ownerName,
-    foundedOn: readFoundingDate(packet.foundedOn),
+    foundedOn: readDay(packet.foundedOn),
     memberCount: packet.memberCount,
     capacity: packet.capacity,
     requestCount: packet.requestCount,
