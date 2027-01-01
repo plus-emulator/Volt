@@ -9,7 +9,7 @@ import type { SafetyControls } from '../safety-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HelpPages } from './help-pages.tsx';
 import { HelpStart, type HelpWindow } from './help-start.tsx';
-import type { SafetyTab } from './safety-tab.ts';
+import type { SafetyPage } from './safety-tab.ts';
 
 interface SafetyPanelProps {
   readonly controls: SafetyControls;
@@ -22,7 +22,11 @@ const HELP_RULES: WindowRules = { size: [448, 522], place: 'center', margins: [3
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const readText = useWindowTexts();
-  const [tab, setTab] = createSignal<SafetyTab>();
+  const [page, setPage] = createSignal<SafetyPage>();
+  const tab = () => {
+    const shown = page();
+    return shown === 'bully' || shown === 'player' ? undefined : shown;
+  };
   const report = (subject: ReportSubject): void => {
     props.onClose();
     props.controls.reports.start(subject);
@@ -30,7 +34,7 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   loadPanelArt('help');
   return (
     <Show
-      when={tab() !== 'bully'}
+      when={page() !== 'bully'}
       fallback={<BullyReportPanel controls={props.controls} player={props.player} onClose={props.onClose} />}
     >
       <Panel title={readText('help.button.cfh')} rules={HELP_RULES} onClose={props.onClose}>
@@ -40,23 +44,23 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
               chatHistory={props.controls.chatHistory}
               player={props.player}
               faqUrl={props.controls.faqUrl}
-              onChoose={setTab}
+              onChoose={setPage}
               onOpen={props.onOpen}
             />
           }
         >
-          <Match when={tab() === 'player'}>
+          <Match when={page() === 'player'}>
             <PlayerPicker
               chatHistory={props.controls.chatHistory}
               player={props.player}
               chosenId={undefined}
-              onBack={() => setTab(undefined)}
+              onBack={() => setPage(undefined)}
               onPick={report}
             />
           </Match>
           <Match when={tab()}>
             {(chosen) => (
-              <HelpPages controls={props.controls} player={props.player} chosen={chosen()} onChoose={setTab} />
+              <HelpPages controls={props.controls} player={props.player} chosen={chosen()} onChoose={setPage} />
             )}
           </Match>
         </Switch>

@@ -7,7 +7,7 @@ import { HelpChoice } from './help-choice.tsx';
 import { HelpLinks } from './help-links.tsx';
 import { MisbehaviorChoice } from './misbehavior-choice.tsx';
 import styles from './safety-panel.module.css';
-import type { SafetyTab } from './safety-tab.ts';
+import type { SafetyPage } from './safety-tab.ts';
 
 export type HelpWindow = 'habbo-way' | 'licenses' | 'own-reports' | 'safety-booklet';
 
@@ -15,7 +15,7 @@ export interface HelpStartProps {
   readonly chatHistory: ChatHistory;
   readonly player: Player;
   readonly faqUrl: string | undefined;
-  readonly onChoose: (tab: SafetyTab) => void;
+  readonly onChoose: (page: SafetyPage) => void;
   readonly onOpen: (name: HelpWindow) => void;
 }
 
