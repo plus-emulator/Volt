@@ -3,11 +3,11 @@ import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type ActionName, type BodyPose, poseActions, poseFrame, type RegionPose } from './body-pose.ts';
-import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
+import { dressForEffect, EFFECT_BUNDLE, type PartsByType } from './dress-for-effect.ts';
 import { drawSilhouette, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { countFrames, findFrameAsset } from './frame-assets.ts';
-import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
+import { type BodyRegion, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
@@ -125,7 +125,7 @@ export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
 
 export class FigureArt {
   readonly #parts: readonly FigurePart[];
-  readonly #partsByType: ReadonlyMap<string, readonly FigurePart[]>;
+  readonly #partsByType: PartsByType;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
   readonly #posedFigures = new Map<string, PosedFigure>();
 
@@ -196,8 +196,7 @@ export class FigureArt {
       if (regionPose.isHidden) return [];
       const facing = region === 'head' ? headDirection : bodyDirection;
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
-      const figureParts = stackPartTypes(region, posture).flatMap((type) => this.#partsByType.get(type) ?? []);
-      return dressForEffect(figureParts, region, { pose: regionPose, effect }).map((part) => {
+      return dressForEffect(this.#partsByType, { region, posture, pose: regionPose, effect }).map((part) => {
         const { artCode, frameNumber } = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
         const assetName = nameAsset({ artCode, direction, part }, artCode);
         return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName };

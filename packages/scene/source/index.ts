@@ -1,4 +1,5 @@
-export { type AvatarEffect, readAvatarEffect } from './avatar/avatar-effect.ts';
+export type { AvatarEffect } from './avatar/avatar-effect.ts';
+export { borrowEffectArt, readAvatarEffect } from './avatar/read-avatar-effect.ts';
 export { type AvatarMarks, readAvatarMarks } from './avatar/avatar-marks.ts';
 export { type Dance, readDance } from './avatar/dance.ts';
 export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figure-art.ts';

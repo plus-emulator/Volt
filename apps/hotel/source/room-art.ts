@@ -14,7 +14,6 @@ import {
   type PetArt,
   type EquippedFigure,
   type PictureLoader,
-  readAvatarEffect,
   readAvatarMarks,
   readDance,
   readFurnitureArt,
@@ -154,8 +153,8 @@ export class RoomArt {
 
   readonly loadEffect = (effectNumber: number): Promise<AvatarEffect | undefined> =>
     this.#effects.find(String(effectNumber), async () => {
-      const name = (await this.#loadEffectNames())[effectNumber];
-      return name ? readAvatarEffect(name, await this.#loadBundle('effect', name)) : undefined;
+      const [{ loadEffectArt }, names] = await Promise.all([import('./effect-art.ts'), this.#loadEffectNames()]);
+      return loadEffectArt(effectNumber, { names, loadBundle: (name) => this.#loadBundle('effect', name) });
     });
 
   readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
