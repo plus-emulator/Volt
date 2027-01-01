@@ -32,7 +32,7 @@ const tintPixel = (pixel: number, { color }: SkinTint): number =>
 const tintPicture = (picture: Picture, tint: SkinTint): Picture => ({
   ...picture,
   pixels: picture.pixels.map((pixel, position) =>
-    position < tint.rows * picture.width ? tintPixel(pixel, tint) : pixel,
+    position < (tint.rows ?? picture.height) * picture.width ? tintPixel(pixel, tint) : pixel,
   ),
 });
 

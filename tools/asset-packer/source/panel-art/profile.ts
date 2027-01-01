@@ -8,7 +8,7 @@ const PROFILE_PARTS: readonly SkinPart[] = [
     sheet: PLAIN_SHEET,
     region: [0, 29, 18, 18],
     slices: [6],
-    tint: { color: [0xcc, 0xcc, 0xcc], rows: Number.POSITIVE_INFINITY },
+    tint: { color: [0xcc, 0xcc, 0xcc] },
   },
 ];
 
@@ -28,7 +28,7 @@ export const PROFILE_ART: PanelArt = {
       name: 'profile-friend',
       sheet: 'habbo_icons_png',
       region: [65, 0, 16, 13],
-      tint: { color: [0x3c, 0xe6, 0x00], rows: Number.POSITIVE_INFINITY },
+      tint: { color: [0x3c, 0xe6, 0x00] },
     },
   ],
 };

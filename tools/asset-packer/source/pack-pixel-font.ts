@@ -1,11 +1,10 @@
 import { encodeOutline } from './encode-outline.ts';
 import { getTable, readFontTables, readGlyphNumbers, readOutlines } from './font-tables.ts';
-import { readPixelGlyphs } from './read-pixel-glyphs.ts';
+import { PIXELS_PER_EM, readPixelGlyphs } from './read-pixel-glyphs.ts';
 import { tracePixels } from './trace-pixels.ts';
 import { writeStartPull } from './write-start-pull.ts';
 import { writeWoff } from './write-woff.ts';
 
-const PIXELS_PER_EM = 9;
 const METRICS_BYTES = 4;
 const KEPT_TABLES = ['OS/2', 'cmap', 'hhea', 'name', 'post'];
 

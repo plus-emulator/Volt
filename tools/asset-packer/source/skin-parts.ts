@@ -2,7 +2,7 @@ export type Region = readonly [x: number, y: number, width: number, height: numb
 
 export interface SkinTint {
   readonly color: readonly [red: number, green: number, blue: number];
-  readonly rows: number;
+  readonly rows?: number;
 }
 
 interface SkinCover {
@@ -33,25 +33,24 @@ export interface SkinIcon {
 
 const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
 const PLAIN_SHEET = 'habbo_blue_skin_png';
-const EVERY_ROW = Number.POSITIVE_INFINITY;
 const TITLE_BAR_ROWS = 33;
 const WINDOW_BLUE: SkinTint = { color: [0x41, 0x8d, 0xb0], rows: TITLE_BAR_ROWS };
-const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
-const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
+const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33] };
+const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00] };
 
-const TRAIL_GREEN: SkinTint = { color: [0x44, 0xa8, 0x8d], rows: EVERY_ROW };
-const BAR_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
-const COUNT_RED: SkinTint = { color: [0xee, 0x29, 0x24], rows: EVERY_ROW };
-const FRIEND_GREEN: SkinTint = { color: [0x9d, 0xbf, 0x5a], rows: EVERY_ROW };
-const FRIEND_LIGHT: SkinTint = { color: [0xd3, 0xf7, 0x94], rows: EVERY_ROW };
-const FINDER_BLUE: SkinTint = { color: [0x74, 0xdb, 0xfa], rows: EVERY_ROW };
-const FINDER_LIGHT: SkinTint = { color: [0x91, 0xe1, 0xf9], rows: EVERY_ROW };
-const OFFER_BROWN: SkinTint = { color: [0xb0, 0x60, 0x1c], rows: EVERY_ROW };
+const TRAIL_GREEN: SkinTint = { color: [0x44, 0xa8, 0x8d] };
+const BAR_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33] };
+const COUNT_RED: SkinTint = { color: [0xee, 0x29, 0x24] };
+const FRIEND_GREEN: SkinTint = { color: [0x9d, 0xbf, 0x5a] };
+const FRIEND_LIGHT: SkinTint = { color: [0xd3, 0xf7, 0x94] };
+const FINDER_BLUE: SkinTint = { color: [0x74, 0xdb, 0xfa] };
+const FINDER_LIGHT: SkinTint = { color: [0x91, 0xe1, 0xf9] };
+const OFFER_BROWN: SkinTint = { color: [0xb0, 0x60, 0x1c] };
 const FEATURE_SHEET = 'skin_ubuntu_bg_9';
 const FRIEND_BAR_BUNDLE = 'habbo-friend-bar-com.hab';
 
 const ARROW_SHEET = 'habbo_icons_png';
-const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f], rows: EVERY_ROW };
+const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f] };
 
 const LIMITED_DIGITS: readonly SkinIcon[] = [1, 6, 9, 14, 19, 24, 29, 34, 39, 44].map((left, digit) => ({
   name: `limited-digit-${digit}`,

@@ -3,7 +3,6 @@ import { CHOOSER_TABS } from './wired.ts';
 import type { SkinIcon, SkinPart, SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const EVERY_ROW = Number.POSITIVE_INFINITY;
 const ARROW_SHEET = 'habbo_icons_png';
 const MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
 const TURNS = ['cw', 'ccw'];
@@ -36,15 +35,13 @@ const PRESSED_SHIFT = 24;
 const HOVERED_BUTTON = 86;
 const PRESSED_BUTTON = 50;
 
-const tintEveryRow = (color: SkinTint['color']): SkinTint => ({ color, rows: EVERY_ROW });
-
 const fade = (opacity: number | undefined) => opacity && { opacity };
 
 const listPieceStates = ({ holders }: BoxStyle) => [
   { suffix: '', top: 5, shift: 0 },
   ...holders.flatMap(({ chosen, hovered, name }) => [
-    { suffix: `-${name}`, top: 25, shift: PRESSED_SHIFT, tint: tintEveryRow(chosen) },
-    { suffix: `-${name}-hovered`, top: 25, shift: 0, tint: tintEveryRow(hovered) },
+    { suffix: `-${name}`, top: 25, shift: PRESSED_SHIFT, tint: { color: chosen } },
+    { suffix: `-${name}-hovered`, top: 25, shift: 0, tint: { color: hovered } },
   ]),
 ];
 
@@ -53,7 +50,7 @@ const describeButton = (sheet: string, { name, tint, top = 0 }: ButtonState): Sk
   sheet,
   region: [0, top, 11, 28],
   slices: [8, 4, 8, 6],
-  ...(tint && { tint: tintEveryRow(tint) }),
+  ...(tint && { tint: { color: tint } }),
 });
 
 const listButtonStates = ({ picks }: BoxStyle): readonly ButtonState[] => [
@@ -66,9 +63,11 @@ const listButtonStates = ({ picks }: BoxStyle): readonly ButtonState[] => [
   ]),
 ];
 
+const TILE_GRAY: SkinTint = { color: [0x33, 0x33, 0x33] };
+const TILE_BLUE: SkinTint = { color: [0x00, 0x66, 0xcc] };
 const TILE_ICONS: readonly SkinIcon[] = [
-  { name: 'tile', sheet: 'floor_editor_tile_base_png', tint: tintEveryRow([0x33, 0x33, 0x33]) },
-  { name: 'tile-chosen', sheet: 'floor_editor_tile_base_png', tint: tintEveryRow([0x00, 0x66, 0xcc]) },
+  { name: 'tile', sheet: 'floor_editor_tile_base_png', tint: TILE_GRAY },
+  { name: 'tile-chosen', sheet: 'floor_editor_tile_base_png', tint: TILE_BLUE },
   { name: 'tile-reference', sheet: 'floor_editor_tile_entry_png' },
   ...Object.entries(TILE_SIDES).map(([side, letters]) => ({
     name: `tiles-${side}`,
@@ -99,9 +98,9 @@ const listParts = (style: BoxStyle): readonly SkinPart[] => {
 
 const listIcons = (style: BoxStyle): readonly SkinIcon[] => {
   const { art, chooserArrow, holders, picks, select, sharedArt, skin, stepArrow } = style;
-  const tint = art.tint && tintEveryRow(art.tint);
-  const chooserTint = tintEveryRow(chooserArrow);
-  const stepTint = tintEveryRow(stepArrow);
+  const tint = art.tint && { color: art.tint };
+  const chooserTint = { color: chooserArrow };
+  const stepTint = { color: stepArrow };
   return [
     { name: 'unchecked', sheet: `${skin}_checkbox_basic_png`, region: [0, 23, 19, 20] },
     { name: 'checked', sheet: `${skin}_checkbox_basic_png`, region: [0, 0, 19, 20] },

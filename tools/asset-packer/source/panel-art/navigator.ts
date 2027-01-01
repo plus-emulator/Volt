@@ -5,23 +5,22 @@ const WINDOW_SHEET = 'habbo_skin_ubuntu_png';
 const PLAIN_SHEET = 'habbo_blue_skin_png';
 const NAVIGATOR_BUNDLE = 'habbo-navigator-com.hab';
 const ICON_SHEET = 'habbo_icons_png';
-const REFRESH_GREEN: SkinTint = { color: [0x7c, 0xc5, 0x61], rows: Number.POSITIVE_INFINITY };
+const REFRESH_GREEN: SkinTint = { color: [0x7c, 0xc5, 0x61] };
 
-const EVERY_ROW = Number.POSITIVE_INFINITY;
 const MODEL_EDGE = { sheet: PLAIN_SHEET, region: [0, 29, 18, 18], slices: [6] } as const;
 
 const BOXES: readonly SkinPart[] = [
   { name: 'room-card', sheet: WINDOW_SHEET, region: [300, 15, 34, 33], slices: [7] },
   { name: 'navigator-box', sheet: PLAIN_SHEET, region: [0, 73, 18, 18], slices: [6] },
   { name: 'navigator-sharp-box', sheet: PLAIN_SHEET, region: [30, 29, 11, 11], slices: [5] },
-  { ...MODEL_EDGE, name: 'model', tint: { color: [0xcc, 0xcc, 0xcc], rows: EVERY_ROW } },
-  { ...MODEL_EDGE, name: 'chosen-model', tint: { color: [0x6f, 0x82, 0x85], rows: EVERY_ROW } },
+  { ...MODEL_EDGE, name: 'model', tint: { color: [0xcc, 0xcc, 0xcc] } },
+  { ...MODEL_EDGE, name: 'chosen-model', tint: { color: [0x6f, 0x82, 0x85] } },
   {
     name: 'club-offer',
     sheet: PLAIN_SHEET,
     region: [0, 229, 18, 18],
     slices: [6],
-    tint: { color: [0xd4, 0x86, 0x12], rows: EVERY_ROW },
+    tint: { color: [0xd4, 0x86, 0x12] },
   },
 ];
 

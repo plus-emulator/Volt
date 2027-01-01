@@ -1,9 +1,8 @@
 import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const WHOLE_PICTURE = Number.POSITIVE_INFINITY;
-const CARD_YELLOW: SkinTint = { color: [0xfa, 0xc9, 0x19], rows: WHOLE_PICTURE };
-const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: WHOLE_PICTURE };
+const CARD_YELLOW: SkinTint = { color: [0xfa, 0xc9, 0x19] };
+const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00] };
 
 export const FRIEND_REQUEST_ART: PanelArt = {
   fileName: 'friend-request.css',

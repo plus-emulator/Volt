@@ -4,9 +4,9 @@ import type { PanelArt } from './panel-art.ts';
 const BUBBLE_SHEET = 'habbo_skin_ubuntu_png';
 const PLAIN_SHEET = 'habbo_blue_skin_png';
 const ICON_SHEET = 'habbo_icons_png';
-const BUBBLE_BROWN: SkinTint = { color: [0x6e, 0x6b, 0x67], rows: Number.POSITIVE_INFINITY };
-const BUBBLE_BLUE: SkinTint = { color: [0x49, 0x6b, 0x82], rows: Number.POSITIVE_INFINITY };
-const WELL_GRAY: SkinTint = { color: [0x66, 0x66, 0x66], rows: Number.POSITIVE_INFINITY };
+const BUBBLE_BROWN: SkinTint = { color: [0x6e, 0x6b, 0x67] };
+const BUBBLE_BLUE: SkinTint = { color: [0x49, 0x6b, 0x82] };
+const WELL_GRAY: SkinTint = { color: [0x66, 0x66, 0x66] };
 
 export const SELECTED_AVATAR_ART: PanelArt = {
   fileName: 'selected-avatar.css',

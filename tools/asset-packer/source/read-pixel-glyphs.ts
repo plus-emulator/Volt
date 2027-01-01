@@ -1,6 +1,6 @@
 import { readObject, readObjects } from './read-json.ts';
 
-const PIXELS_PER_EM = 9;
+export const PIXELS_PER_EM = 9;
 const STEP_COUNT_BYTE = 12;
 const EM_SIZE_BYTE = 24;
 const ORIGIN_X_BYTE = 36;

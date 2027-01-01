@@ -9,7 +9,7 @@ export const CAMERA_ART: PanelArt = {
     ...cutThickButtons('thumbnail-cancel', [0xff, 0x00, 0x00]),
     ...cutThickButtons('thumbnail-capture', [0x00, 0xff, 0x00]),
     ...cutThickButtons('photo-action', [0x00, 0x9e, 0x00]),
-    ...omitOffState(listButtonParts('photo-cancel', 75, { color: [0xcc, 0xcc, 0xcc], rows: Number.POSITIVE_INFINITY })),
+    ...omitOffState(listButtonParts('photo-cancel', 75, { color: [0xcc, 0xcc, 0xcc] })),
     { name: 'shot-roll', sheet: 'habbo_skin_ubuntu_png', region: [10, 190, 25, 22], slices: [6, 6, 7, 6] },
   ],
   icons: [

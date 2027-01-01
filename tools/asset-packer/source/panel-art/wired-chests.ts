@@ -2,7 +2,7 @@ import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
-const REMOVE_GRAY: SkinTint = { color: [0x77, 0x77, 0x77], rows: Number.POSITIVE_INFINITY };
+const REMOVE_GRAY: SkinTint = { color: [0x77, 0x77, 0x77] };
 const EXTEND_COLUMNS = { '': 356, '-hovered': 382, '-pressed': 408, '-disabled': 434 };
 const COIN_PICTURES = ['light', 'dark'].flatMap((look) =>
   ['zero', 'low', 'medium', 'high'].map((balance) => ({ look, balance })),

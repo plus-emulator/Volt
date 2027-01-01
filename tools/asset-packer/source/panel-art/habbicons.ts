@@ -1,7 +1,7 @@
 import { listButtonParts, omitOffState, type SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const REMOVAL_RED: SkinTint = { color: [0x7a, 0x00, 0x30], rows: Number.POSITIVE_INFINITY };
+const REMOVAL_RED: SkinTint = { color: [0x7a, 0x00, 0x30] };
 
 export const HABBICONS_ART: PanelArt = {
   fileName: 'habbicons.css',

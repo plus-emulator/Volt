@@ -3,8 +3,8 @@ import type { PanelArt } from './panel-art.ts';
 
 const ICON_SHEET = { bundle: 'habbo-window-manager-com.hab', sheet: 'habbo_icons_png' };
 const ARROW_BLACK: SkinTint = { color: [0x00, 0x00, 0x00], rows: 10 };
-const REJECT_RED: SkinTint = { color: [0xd9, 0x40, 0x36], rows: Number.POSITIVE_INFINITY };
-const VISIT_GREEN: SkinTint = { color: [0x47, 0x8c, 0x27], rows: Number.POSITIVE_INFINITY };
+const REJECT_RED: SkinTint = { color: [0xd9, 0x40, 0x36] };
+const VISIT_GREEN: SkinTint = { color: [0x47, 0x8c, 0x27] };
 const TAB_REGIONS = {
   'group-tab': [457, 0, 11, 20],
   'group-tab-hovered': [444, 23, 11, 20],
@@ -24,32 +24,31 @@ export const ETCHED_BOX: SkinPart = {
 };
 
 const FORM_SHEET = { bundle: 'habbo-groups-com.hab' };
-const EVERY_ROW = Number.POSITIVE_INFINITY;
 const NOTICE_BOX = { sheet: 'habbo_blue_skin_png', region: [0, 29, 18, 18], slices: [6] } as const;
 const FORM_PARTS: readonly SkinPart[] = [
-  { ...NOTICE_BOX, name: 'group-club-box', tint: { color: [0xcc, 0x00, 0x00], rows: EVERY_ROW } },
-  { ...NOTICE_BOX, name: 'group-buy-box', tint: { color: [0xff, 0xc3, 0x00], rows: EVERY_ROW } },
-  { ...NOTICE_BOX, name: 'group-buy-box-off', tint: { color: [0xaa, 0xaa, 0xaa], rows: EVERY_ROW } },
+  { ...NOTICE_BOX, name: 'group-club-box', tint: { color: [0xcc, 0x00, 0x00] } },
+  { ...NOTICE_BOX, name: 'group-buy-box', tint: { color: [0xff, 0xc3, 0x00] } },
+  { ...NOTICE_BOX, name: 'group-buy-box-off', tint: { color: [0xaa, 0xaa, 0xaa] } },
   {
     name: 'group-slot',
     sheet: 'habbo_blue_skin_png',
     region: [20, 30, 8, 8],
     slices: [3],
-    tint: { color: [0xe9, 0xe9, 0xe1], rows: EVERY_ROW },
+    tint: { color: [0xe9, 0xe9, 0xe1] },
   },
   {
     name: 'group-slot-previewed',
     sheet: 'habbo_blue_skin_png',
     region: [20, 30, 8, 8],
     slices: [3],
-    tint: { color: [0xd8, 0xd6, 0xc9], rows: EVERY_ROW },
+    tint: { color: [0xd8, 0xd6, 0xc9] },
   },
   {
     name: 'group-grid',
     sheet: 'habbo_blue_skin_png',
     region: [20, 30, 8, 8],
     slices: [3],
-    tint: { color: [0xbe, 0xbb, 0xa5], rows: EVERY_ROW },
+    tint: { color: [0xbe, 0xbb, 0xa5] },
   },
   { name: 'group-edged', sheet: 'habbo_blue_skin_png', region: [30, 29, 11, 11], slices: [5] },
 ];

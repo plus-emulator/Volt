@@ -2,7 +2,7 @@ import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const SKIN_SHEET = 'habbo_blue_skin_png';
-const SLOT_GRAY: SkinTint = { color: [0xca, 0xca, 0xca], rows: Number.POSITIVE_INFINITY };
+const SLOT_GRAY: SkinTint = { color: [0xca, 0xca, 0xca] };
 
 export const INVENTORY_ART: PanelArt = {
   fileName: 'inventory.css',

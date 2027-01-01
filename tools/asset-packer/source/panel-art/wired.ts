@@ -9,12 +9,11 @@ const FAULT_CATEGORIES = ['error', 'warning'];
 export const CHOOSER_TABS = ['all', 'recent', 'usermade', 'smart', 'internal', 'search'] as const;
 const PLAIN_SHEET = 'habbo_blue_skin_png';
 const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
-const EVERY_ROW = Number.POSITIVE_INFINITY;
-const SLOT_GRAY: SkinTint = { color: [0xda, 0xda, 0xda], rows: EVERY_ROW };
-const VALUE_BLUE: SkinTint = { color: [0xad, 0xe6, 0xff], rows: EVERY_ROW };
-const FOLD_GRAY: SkinTint = { color: [0x99, 0x99, 0x99], rows: EVERY_ROW };
-const CHOOSER_GRAY: SkinTint = { color: [0x77, 0x77, 0x77], rows: EVERY_ROW };
-const DANGER_RED: SkinTint = { color: [0xe3, 0x39, 0x34], rows: EVERY_ROW };
+const SLOT_GRAY: SkinTint = { color: [0xda, 0xda, 0xda] };
+const VALUE_BLUE: SkinTint = { color: [0xad, 0xe6, 0xff] };
+const FOLD_GRAY: SkinTint = { color: [0x99, 0x99, 0x99] };
+const CHOOSER_GRAY: SkinTint = { color: [0x77, 0x77, 0x77] };
+const DANGER_RED: SkinTint = { color: [0xe3, 0x39, 0x34] };
 
 export const WIRED_ART: PanelArt = {
   fileName: 'wired.css',

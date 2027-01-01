@@ -86,7 +86,7 @@ const RANKING_SHEETS: Readonly<Record<string, string>> = {
 const RANKING_BUTTONS = [0, 18, 37];
 
 const describeClassic = ({ name, color, closeRows }: ClassicFrame): PanelArt => {
-  const tint = { color, rows: Number.POSITIVE_INFINITY };
+  const tint = { color };
   return {
     fileName: `frame-${name}.css`,
     bundle: WINDOW_BUNDLE,

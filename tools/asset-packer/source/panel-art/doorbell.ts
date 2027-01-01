@@ -1,9 +1,8 @@
 import type { SkinTint } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
-const WHOLE_PICTURE = Number.POSITIVE_INFINITY;
-const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xbb, 0x00], rows: WHOLE_PICTURE };
-const REFUSE_RED: SkinTint = { color: [0xff, 0x00, 0x00], rows: WHOLE_PICTURE };
+const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xbb, 0x00] };
+const REFUSE_RED: SkinTint = { color: [0xff, 0x00, 0x00] };
 
 export const DOORBELL_ART: PanelArt = {
   fileName: 'doorbell.css',

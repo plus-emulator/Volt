@@ -7,8 +7,8 @@ export const DRAGON_ADOPTION_ART: PanelArt = {
   fileName: 'dragon-adoption.css',
   bundle: 'habbo-window-manager-com.hab',
   parts: [
-    ...listButtonParts('blue-dragon-button', 75, { color: [0x27, 0x8b, 0x91], rows: Number.POSITIVE_INFINITY }),
-    ...listButtonParts('purple-dragon-button', 75, { color: [0x8b, 0x5f, 0xa6], rows: Number.POSITIVE_INFINITY }),
+    ...listButtonParts('blue-dragon-button', 75, { color: [0x27, 0x8b, 0x91] }),
+    ...listButtonParts('purple-dragon-button', 75, { color: [0x8b, 0x5f, 0xa6] }),
   ],
   icons: ADOPTION_PICTURES.map((picture) => ({
     name: `dragon-${picture.replace('_', '-')}`,

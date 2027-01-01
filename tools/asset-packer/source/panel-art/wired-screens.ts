@@ -3,12 +3,11 @@ import type { PanelArt } from './panel-art.ts';
 
 const CHOICE_SHEET = 'habbo_cutscene_borders_png';
 const BUTTON_ROW = 75;
-const EVERY_ROW = Number.POSITIVE_INFINITY;
-const CONFIRMATION_BLUE: SkinTint = { color: [0x4d, 0xa7, 0xd1], rows: EVERY_ROW };
-const WARNING_YELLOW: SkinTint = { color: [0xff, 0xcc, 0x48], rows: EVERY_ROW };
-const HELD_BLUE: SkinTint = { color: [0xb8, 0xe2, 0xfc], rows: EVERY_ROW };
-const CHOSEN_BLUE: SkinTint = { color: [0x9e, 0xd6, 0xf2], rows: EVERY_ROW };
-const REMOVE_GRAY: SkinTint = { color: [0x77, 0x77, 0x77], rows: EVERY_ROW };
+const CONFIRMATION_BLUE: SkinTint = { color: [0x4d, 0xa7, 0xd1] };
+const WARNING_YELLOW: SkinTint = { color: [0xff, 0xcc, 0x48] };
+const HELD_BLUE: SkinTint = { color: [0xb8, 0xe2, 0xfc] };
+const CHOSEN_BLUE: SkinTint = { color: [0x9e, 0xd6, 0xf2] };
+const REMOVE_GRAY: SkinTint = { color: [0x77, 0x77, 0x77] };
 const CHOICE_COLUMNS = { '': 0, '-hovered': 10, '-pressed': 20 };
 const CHOICE_LAYERS = { face: 18, rim: 28 };
 

@@ -1,4 +1,4 @@
-import type { SkinPart, SkinTint } from './skin-parts.ts';
+import { listButtonParts, type SkinPart, type SkinTint } from './skin-parts.ts';
 
 export const GARMENT_TABS = {
   hr: 'head_hair',
@@ -32,23 +32,13 @@ export const EARNING_SHEETS: Readonly<Record<string, string>> = {
   agencies: 'rpgs',
 };
 
-const tintWhole = (color: SkinTint['color'] | undefined): Pick<SkinPart, 'tint'> =>
-  color ? { tint: { color, rows: Number.POSITIVE_INFINITY } } : {};
-
-const THICK_BUTTON_STATES = [
-  { suffix: '', region: [32, 50, 11, 24] },
-  { suffix: '-hovered', region: [44, 50, 12, 24] },
-  { suffix: '-pressed', region: [57, 50, 11, 24] },
-  { suffix: '-off', region: [69, 50, 11, 24] },
-] as const;
+const THICK_BUTTON_TOP = 50;
+const THICK_BUTTON_HEIGHT = 24;
 
 export const cutThickButtons = (name: string, color?: SkinTint['color']): readonly SkinPart[] =>
-  THICK_BUTTON_STATES.map(({ region, suffix }) => ({
-    name: `${name}${suffix}`,
-    sheet: 'habbo_blue_skin_png',
-    region,
-    slices: [5],
-    ...tintWhole(color),
+  listButtonParts(name, THICK_BUTTON_TOP, color && { color }).map(({ region: [left, top, width], ...part }) => ({
+    ...part,
+    region: [left, top, width, THICK_BUTTON_HEIGHT],
   }));
 
 const LARGE_BUTTON_COLUMNS = { '': 110, '-hovered': 170, '-pressed': 140 };
@@ -59,5 +49,5 @@ export const cutLargeButtons = (name: string, color?: SkinTint['color']): readon
     sheet: 'habbo_skin_ubuntu_png',
     region: [left, 190, 20, 34],
     slices: [6, 6, 7],
-    ...tintWhole(color),
+    ...(color && { tint: { color } }),
   }));
