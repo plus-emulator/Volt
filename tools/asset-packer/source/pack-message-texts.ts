@@ -22,7 +22,7 @@ const readListedText = (texts: JsonObject, key: string): unknown => {
 };
 
 const packListedTexts = (texts: JsonObject, keys: readonly string[]): string =>
-  keys.flatMap((key) => writeText([key, readListedText(texts, key)])).join('\n');
+  [...new Set(keys)].flatMap((key) => writeText([key, readListedText(texts, key)])).join('\n');
 
 export const packFirstRoomTexts = (texts: JsonObject): string => packListedTexts(texts, FIRST_ROOM_TEXT_KEYS);
 
