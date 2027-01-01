@@ -66,10 +66,10 @@
     block-size: 1.5625rem;
     margin: 0;
     padding-inline: 0.375rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: var(--color-offer-card-edge);
     color: var(--color-text-on-backdrop);
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
   }
 
   .mark {
@@ -80,7 +80,7 @@
 
   .amount {
     padding: 0.25rem 0 0 0.0625rem;
-    font-size: 1rem;
+    font-size: var(--font-size-title);
   }
 
   .buy {

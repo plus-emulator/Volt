@@ -30,7 +30,7 @@
       column-gap: 0.5rem;
       min-block-size: 11.25rem;
       padding: 0.625rem 0.625rem 2.5625rem;
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
     }
 
     &[data-look="friendLock"] {

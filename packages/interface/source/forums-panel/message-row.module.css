@@ -23,7 +23,7 @@
     display: flex;
     justify-content: space-between;
     block-size: 1.625rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     @media (pointer: coarse) {
       block-size: var(--size-control);
@@ -79,7 +79,7 @@
     max-block-size: 100%;
     padding: 0.4375rem 0 0 0.25rem;
     background: var(--message-author);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.875rem;
     text-align: start;
     overflow: hidden;
@@ -117,7 +117,7 @@
   .words {
     margin: 0;
     padding: 0.25rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.8125rem;
     overflow-wrap: anywhere;
     white-space: pre-wrap;

@@ -3,7 +3,7 @@
     block-size: 1.25rem;
     margin: 0 0 0.0625rem 0.3125rem;
     color: var(--navigation-heading);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 1.125rem;
   }
 
@@ -18,7 +18,7 @@
     block-size: 2.4375rem;
     padding: 0 0 0.0625rem 0.4375rem;
     color: var(--navigation-text);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     text-align: start;
 
     & > :first-child {

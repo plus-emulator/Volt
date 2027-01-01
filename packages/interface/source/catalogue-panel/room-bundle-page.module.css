@@ -51,7 +51,7 @@
     inset: 5.8125rem auto auto 10.0625rem;
     inline-size: 10.8125rem;
     color: var(--color-alert-text);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     font-style: italic;
   }
 

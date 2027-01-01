@@ -39,7 +39,7 @@
     inline-size: 21.8125rem;
     padding: 6.6875rem 0 0 4.375rem;
     color: var(--color-text-on-dark);
-    font-size: 1.25rem;
+    font-size: var(--font-size-heading-large);
     line-height: 1.625rem;
     text-align: center;
     -webkit-text-stroke: 0.25rem var(--color-blue-team);
@@ -51,7 +51,7 @@
     inline-size: 20.6875rem;
     padding: 8.5625rem 0 0 5.5rem;
     color: var(--color-blue-team);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     text-align: center;
   }
 
@@ -123,7 +123,7 @@
     min-inline-size: 0;
     margin-inline: auto 0;
     margin-block-start: 4rem;
-    font-size: 1.25rem;
+    font-size: var(--font-size-heading-large);
 
     @media (width < 30rem) {
       flex: 1 1 8rem;

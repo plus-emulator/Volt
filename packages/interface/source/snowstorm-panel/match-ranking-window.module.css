@@ -152,7 +152,7 @@
     inset-inline-start: 15.6875rem;
     color: var(--color-text-on-dark);
     padding: 0.125rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     font-weight: bold;
     white-space: nowrap;
     -webkit-text-stroke: 0.1875rem var(--color-blue-team);
@@ -174,7 +174,7 @@
     justify-content: center;
     box-sizing: border-box;
     inline-size: 9.375rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
 
     @media (pointer: coarse) {
       inset-block-end: 0;

@@ -43,7 +43,7 @@
 
   .name {
     color: var(--color-text-on-dark);
-    font-size: 1.25rem;
+    font-size: var(--font-size-heading-large);
     line-height: 1.625rem;
   }
 
@@ -67,7 +67,7 @@
     flex-wrap: wrap;
     gap: 0 0.1875rem;
     margin-block-start: -0.0625rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.0625rem;
   }
 }

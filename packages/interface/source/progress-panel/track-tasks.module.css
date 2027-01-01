@@ -53,7 +53,7 @@
     &[aria-pressed="false"] {
       box-sizing: border-box;
       border: 0.125rem solid #b7b7b7;
-      border-radius: 0.25rem;
+      border-radius: var(--radius-inner);
       background: #dddcdc;
       color: #444;
       font-weight: bold;

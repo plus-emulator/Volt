@@ -15,7 +15,7 @@
       inset 0 0 0 0.0625rem var(--name-edge),
       0 0.0625rem #000;
     color: var(--color-text-on-backdrop);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.875rem;
     white-space: nowrap;
 

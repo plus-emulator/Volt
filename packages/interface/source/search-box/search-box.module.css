@@ -10,7 +10,7 @@
     padding: 0.4375rem 0 0 0.5rem;
     border: 0 solid;
     border-image: var(--art-etched-field);
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
 
@@ -23,7 +23,7 @@
       padding: 0 0.125rem;
       border: none;
       background: none;
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
     }
 
     & > input::placeholder {
@@ -41,7 +41,7 @@
       & > input {
         block-size: 100%;
         margin-block-start: 0;
-        font-size: 1rem;
+        font-size: var(--font-size-title);
       }
     }
   }

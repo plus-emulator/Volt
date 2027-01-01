@@ -20,14 +20,14 @@
     appearance: none;
 
     @media (pointer: coarse) {
-      font-size: 1rem;
+      font-size: var(--font-size-title);
     }
 
     &[data-look="boxed"] {
       padding-inline-end: 2rem;
       border-block-end-width: 0.125rem;
       border-image-source: none;
-      border-radius: 0.25rem;
+      border-radius: var(--radius-inner);
       background:
         conic-gradient(from -45deg at 50% calc(100% + 0.0313rem), var(--color-field-border) 90deg, transparent 0) right
         0.375rem top max(0.5rem, 50%) / 0.75rem 0.4375rem no-repeat,

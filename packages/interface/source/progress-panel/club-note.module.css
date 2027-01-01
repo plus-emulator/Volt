@@ -15,7 +15,7 @@
   .words {
     inline-size: var(--note-words, auto);
     padding-block-start: var(--note-inset, 0.375rem);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 1.0625rem;
   }
 }

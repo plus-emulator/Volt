@@ -14,7 +14,7 @@
   .title {
     padding: 0.125rem 0 0 2.3125rem;
     background: var(--icon-trade-flag) 0.4375rem 0.125rem no-repeat;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.25rem;
     min-block-size: 1.5rem;
   }

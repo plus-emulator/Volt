@@ -20,7 +20,7 @@
   .text {
     margin: 0.875rem 0 -0.0625rem;
     padding-inline: 0.75rem 0;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     font-weight: bold;
     line-height: 1.1875rem;
   }

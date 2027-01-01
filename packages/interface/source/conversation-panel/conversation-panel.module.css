@@ -52,6 +52,6 @@
 
   [data-phone] .partner {
     margin: 0;
-    font-size: var(--font-size-phone);
+    font-size: var(--font-size-medium);
   }
 }

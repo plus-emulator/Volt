@@ -9,11 +9,11 @@
     inline-size: 11.875rem;
     min-block-size: 3.75rem;
     padding: 0 0.5rem 0.8125rem;
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     overflow: hidden;
     background: #355477;
     color: var(--color-text-on-dark);
-    font: 0.6875rem / 1rem var(--font-interface);
+    font: var(--font-size-tools) / 1rem var(--font-interface);
     text-align: center;
 
     &::before {
@@ -29,7 +29,7 @@
   .title {
     margin-inline: -0.5rem;
     background: #1e3044;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
     line-height: 1.5625rem;
   }

@@ -14,7 +14,7 @@
     inline-size: 27.75rem;
     max-inline-size: 100%;
     padding: 0.75rem 0.5rem 0.6875rem 0.875rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .group {
@@ -23,7 +23,7 @@
     box-sizing: border-box;
     min-block-size: 5.625rem;
     padding: 0.8125rem 0.75rem 0.6875rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-window);
     background: var(--invitation-group);
     color: var(--invitation-text);
   }
@@ -35,7 +35,7 @@
     inline-size: 3.75rem;
     block-size: 3.75rem;
     margin-block-start: 0.1875rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-window);
     background: var(--invitation-badge);
   }
 
@@ -52,7 +52,7 @@
 
   .name {
     color: var(--invitation-name);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 1.375rem;
   }
 
@@ -89,11 +89,11 @@
     padding-block-start: 0.625rem;
     border-block-start: 0.0625rem solid var(--invitation-line);
     color: var(--invitation-note);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
 
     & select {
       inline-size: 8.375rem;
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
 
       @media not (pointer: coarse) {
         min-block-size: 1.25rem;

@@ -57,7 +57,7 @@
 
     display: block;
     inline-size: calc(100% / var(--squeeze));
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.25rem;
     scale: var(--squeeze) 1;
     transform-origin: 0;

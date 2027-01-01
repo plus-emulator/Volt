@@ -13,7 +13,7 @@
     max-inline-size: 100%;
     block-size: 28.8125rem;
     color: var(--group-form-text);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     overflow: hidden;
   }
 
@@ -49,7 +49,7 @@
   .caption {
     inset-block-start: 2.8125rem;
     inline-size: 16.4375rem;
-    font-size: 1.25rem;
+    font-size: var(--font-size-heading-large);
     line-height: 1.5rem;
 
     [data-editing] > & {
@@ -60,7 +60,7 @@
   .description {
     inset-block-start: 4.375rem;
     inline-size: 14.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 1rem;
 
     [data-editing] > & {
@@ -91,7 +91,7 @@
       background: none;
       color: var(--group-form-text);
       font:
-        0.5625rem / 1.25rem volter,
+        var(--font-size-label) / 1.25rem volter,
         sans-serif;
       vertical-align: top;
     }
@@ -190,7 +190,7 @@
 
   .boxTitle {
     position: absolute;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
     line-height: 1.0625rem;
     text-align: center;

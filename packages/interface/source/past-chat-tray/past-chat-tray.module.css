@@ -142,7 +142,7 @@
   .time {
     padding-block-start: 0.1875rem;
     color: var(--tray-time);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-style: italic;
     line-height: 1.25;
   }
@@ -152,7 +152,7 @@
     padding: 0.25rem 0 0.3125rem 1.25rem;
     background: var(--icon-room-change) no-repeat 0 0.3125rem;
     color: var(--tray-room);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 1.25;
   }
 

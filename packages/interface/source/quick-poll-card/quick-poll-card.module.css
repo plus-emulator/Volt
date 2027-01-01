@@ -68,7 +68,7 @@
     padding-inline-end: 0.125rem;
     border-radius: var(--radius-field);
     background: var(--result-like);
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     line-height: 2.125rem;
 
     &[data-vote="no"] {

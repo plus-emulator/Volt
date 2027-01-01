@@ -70,7 +70,7 @@
       min-inline-size: 0;
       block-size: 1.5rem;
       padding: 0 0.0625rem 0.0625rem 0;
-      border-radius: 0.5rem;
+      border-radius: var(--radius-window);
       background: none;
 
       & + & {

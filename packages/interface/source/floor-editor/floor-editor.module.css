@@ -178,7 +178,7 @@
     block-size: 1.5rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-turn-button);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-window);
     image-rendering: pixelated;
 
     &:hover {

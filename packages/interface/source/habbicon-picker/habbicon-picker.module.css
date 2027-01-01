@@ -51,7 +51,7 @@
     margin: 0;
     padding-inline-start: 0.125rem;
     color: var(--habbicon-title);
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     font-weight: normal;
     line-height: 1rem;
   }
@@ -99,7 +99,7 @@
     margin: 0;
     padding-block: 1.0625rem;
     color: var(--habbicon-title);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     text-align: center;
     opacity: 0.83;
   }

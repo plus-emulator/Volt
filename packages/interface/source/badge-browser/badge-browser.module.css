@@ -20,7 +20,7 @@
     box-sizing: border-box;
     min-block-size: 4.875rem;
     padding: 0.1875rem 0.25rem 0.1875rem 0.5625rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: var(--color-field-hovered);
   }
 

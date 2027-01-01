@@ -35,7 +35,7 @@
     justify-items: center;
     inline-size: 100%;
     min-block-size: 0;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
   }
 
   .reward {

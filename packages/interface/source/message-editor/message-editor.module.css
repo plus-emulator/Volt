@@ -22,7 +22,7 @@
     & button {
       block-size: max(1.1875rem, var(--size-touch));
       padding-block: 0;
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
       font-weight: normal;
       cursor: pointer;
     }
@@ -160,7 +160,7 @@
     inline-size: max(0.8125rem, var(--size-touch));
     block-size: max(0.875rem, var(--size-touch));
     border: 0.0625rem solid var(--ruler);
-    border-radius: 0.125rem;
+    border-radius: var(--radius-row);
     background: var(--color);
     cursor: pointer;
   }

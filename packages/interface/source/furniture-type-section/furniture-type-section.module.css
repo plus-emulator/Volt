@@ -64,7 +64,7 @@
     place-items: center;
     inline-size: 2.625rem;
     block-size: 2.625rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: #dadada;
     overflow: hidden;
   }

@@ -84,14 +84,14 @@
     max-inline-size: 47.5rem;
     margin: 1.5625rem 0 0;
     color: var(--color-link);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 1.1875rem;
   }
 
   .back {
     margin-block-start: 0.75rem;
     color: var(--color-link);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: var(--size-control);
   }
 

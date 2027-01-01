@@ -6,7 +6,7 @@
     display: grid;
     grid-template-columns: 1.5625rem 1.5625rem 2.8125rem 1.5625rem 1.5625rem;
     column-gap: 0.3125rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & button {
       block-size: 1.875rem;

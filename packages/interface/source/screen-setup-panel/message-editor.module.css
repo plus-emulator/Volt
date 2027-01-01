@@ -105,7 +105,7 @@
     inline-size: 0.9375rem;
     block-size: 0.9375rem;
     border: 0.0625rem solid #000;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: #ddd;
     opacity: 0;
 

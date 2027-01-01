@@ -34,7 +34,7 @@
     min-block-size: max(1.25rem, var(--size-touch));
     padding-inline: 1.75rem 0.75rem;
     font-weight: normal;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     text-align: start;
     white-space: nowrap;
     cursor: pointer;

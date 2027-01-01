@@ -7,7 +7,7 @@
     box-sizing: border-box;
     border: 0.0625rem solid #000;
     border-block-end-width: 0.125rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--label-fill);
     box-shadow: inset 0 0 0 0.0625rem var(--label-color);
 
@@ -58,7 +58,7 @@
     background: none;
     color: inherit;
     font: inherit;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.75rem;
     field-sizing: content;
     scrollbar-gutter: stable;
@@ -82,7 +82,7 @@
     inline-size: 100%;
     block-size: 100%;
     padding: 0.5rem 0.8125rem 0.625rem 0.75rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1rem;
   }
 
@@ -114,7 +114,7 @@
     display: flex;
     justify-content: space-between;
     margin-block-start: auto;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & > :last-child {
       --art-thick-main-button: var(--art-label-ready-button);

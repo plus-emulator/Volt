@@ -28,7 +28,7 @@
 
   .label {
     margin-inline-end: 0.3125rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
   }
 
   .amount {

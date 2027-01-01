@@ -13,7 +13,7 @@
     padding-inline: 2.625rem 1.75rem;
     background: var(--icon-limited-supply, var(--color-bubble)) no-repeat;
     color: var(--color-text-on-bright);
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 1;
 
     & > dd {
@@ -21,7 +21,7 @@
     }
 
     & > .left {
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
       font-weight: bold;
     }
   }

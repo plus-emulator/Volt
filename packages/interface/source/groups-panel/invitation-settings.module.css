@@ -7,7 +7,7 @@
     inline-size: 23rem;
     max-inline-size: 100%;
     block-size: 7.5625rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & > label {
       position: absolute;
@@ -37,7 +37,7 @@
     inset-block-start: 4.625rem;
     margin: 0;
     color: var(--settings-note);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.875rem;
 
     @media (pointer: coarse) {

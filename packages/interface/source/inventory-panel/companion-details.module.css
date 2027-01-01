@@ -28,7 +28,7 @@
   .name {
     grid-area: name;
     align-self: end;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
   }
 
   .text {

@@ -8,7 +8,7 @@
     margin: 0;
     padding: 0.25rem 0.4375rem 0;
     color: var(--forum-heading);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 1.125rem;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -49,7 +49,7 @@
   }
 
   .command {
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & button {
       min-inline-size: 5.9375rem;
@@ -75,7 +75,7 @@
     inset-block-start: 3.75rem;
     inset-inline-end: 4.125rem;
     inline-size: 18.75rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     text-align: center;
 
     & button {
@@ -106,7 +106,7 @@
     .status {
       position: static;
       inline-size: 100%;
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
 
       & button {
         min-inline-size: var(--size-control);

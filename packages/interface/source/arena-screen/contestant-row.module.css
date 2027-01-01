@@ -70,7 +70,7 @@
     inline-size: 3.75rem;
     block-size: 3.6875rem;
     background: var(--result-score) no-repeat;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     font-weight: bold;
     -webkit-text-stroke: 0.25rem var(--ball-outline);
     paint-order: stroke fill;

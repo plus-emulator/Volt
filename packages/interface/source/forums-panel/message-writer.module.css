@@ -18,7 +18,7 @@
     position: relative;
     inset-block-start: 0.1875rem;
     inset-inline-end: 0.125rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     color: var(--color-window-title);
 
     & button {
@@ -46,7 +46,7 @@
     block-size: 1.375rem;
 
     & > * {
-      font-size: 1rem;
+      font-size: var(--font-size-title);
     }
   }
 
@@ -56,7 +56,7 @@
     min-block-size: 6rem;
 
     & > * {
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
     }
   }
 
@@ -75,7 +75,7 @@
     box-sizing: border-box;
     min-block-size: 2.125rem;
     padding: 1rem 1.0625rem 0;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
   }
 
   @media (pointer: coarse) {
@@ -85,7 +85,7 @@
 
     .text > *,
     .title > * {
-      font-size: 1rem;
+      font-size: var(--font-size-title);
     }
 
     .title + .bar {

@@ -12,14 +12,14 @@
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     box-sizing: border-box;
     padding: 0 1.8125rem 1.25rem 1.875rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.12;
     text-shadow: 0 0.0625rem 0 rgb(255 255 255 / 70%);
     overflow: visible;
 
     & h3 {
       margin: 0;
-      font-size: 0.875rem;
+      font-size: var(--font-size-large);
       line-height: 1.2;
     }
 

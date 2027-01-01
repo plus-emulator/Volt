@@ -27,9 +27,9 @@
     block-size: 0.9375rem;
     margin: 0;
     padding: 0.4375rem 0 0 0.3125rem;
-    border-radius: 0.25rem 0.25rem 0 0;
+    border-radius: var(--radius-inner) var(--radius-inner) 0 0;
     background: var(--tracker-frame);
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
   }
 
   .fold {
@@ -59,7 +59,7 @@
 
   .description {
     margin: 0.5625rem 0.8125rem 0 0.625rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.77rem;
   }
 

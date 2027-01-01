@@ -20,7 +20,7 @@
     justify-content: space-between;
     row-gap: 1.3125rem;
     padding: 1.0625rem 0.625rem 0.4375rem 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
 
     & > p {
       grid-column: 1 / -1;

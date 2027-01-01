@@ -33,7 +33,7 @@
         margin: 0;
         padding: 0;
         background: none;
-        font: bold var(--font-size-phone-title) var(--font-interface);
+        font: bold var(--font-size-larger) var(--font-interface);
         text-overflow: ellipsis;
         text-shadow: none;
         translate: none;

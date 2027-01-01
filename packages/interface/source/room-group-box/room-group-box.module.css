@@ -5,7 +5,7 @@
     block-size: 1.5625rem;
     background-repeat: no-repeat;
     color: var(--color-text-on-dark);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     font-weight: bold;
     image-rendering: pixelated;
     pointer-events: auto;
@@ -71,7 +71,7 @@
     inset: 4.9375rem auto auto 0.625rem;
     display: grid;
     inline-size: 10.9375rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & button {
       block-size: 1.8125rem;

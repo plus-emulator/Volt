@@ -38,7 +38,7 @@
     inline-size: max(2.1875rem, var(--size-control));
     block-size: max(2.1875rem, var(--size-control));
     border: 0.0625rem solid transparent;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     image-rendering: pixelated;
 
     &[aria-pressed="true"] {

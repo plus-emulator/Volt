@@ -54,7 +54,7 @@
     padding: 0.5625rem 1.0625rem 0.5437rem 0.75rem;
     border: 0 solid var(--color-field-hovered);
     border-image: var(--art-conversation-bubble);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field-hovered) content-box;
     color: var(--color-text-on-bubble);
     image-rendering: pixelated;

@@ -9,7 +9,7 @@
     block-size: 1.5625rem;
     padding: 0.3125rem 0 0 0.4375rem;
     background: var(--color-field-hovered);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.75rem;
     white-space: nowrap;
 
@@ -28,7 +28,7 @@
       gap: 0 1rem;
       block-size: auto;
       padding-block-start: 0;
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
 
       & button {
         min-inline-size: var(--size-control);

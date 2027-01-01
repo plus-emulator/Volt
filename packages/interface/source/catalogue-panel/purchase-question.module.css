@@ -36,7 +36,7 @@
     gap: 0.4375rem;
     block-size: 7.25rem;
     margin-block-start: -0.0625rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     font-weight: bold;
     line-height: 1rem;
 

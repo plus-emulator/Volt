@@ -17,7 +17,7 @@
       position: absolute;
       inset: var(--edge);
       border: 0.0625rem solid var(--color-field-border);
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       background: linear-gradient(
         var(--color-field-hovered) calc(3rem - var(--edge)),
         #f3f3f3 calc(3rem - var(--edge)) calc(100% - 0.0625rem),
@@ -64,7 +64,7 @@
     inline-size: 5rem;
     margin-block-start: -0.0625rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: var(--color-accepted);
     color: var(--color-text-on-dark);
     font-weight: bold;
@@ -89,7 +89,7 @@
       position: absolute;
       inset: 0.0625rem 0.125rem 0.0625rem 0;
       border: 0.0625rem solid #909090;
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       background:
         var(--picture) no-repeat -0.0625rem -0.0625rem,
         linear-gradient(#f4f4f4 41%, #eee 41%);

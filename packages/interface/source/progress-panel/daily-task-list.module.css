@@ -9,6 +9,6 @@
     display: grid;
     place-items: center;
     block-size: 7.4375rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 }

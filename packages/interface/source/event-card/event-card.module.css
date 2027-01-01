@@ -16,11 +16,11 @@
     margin: 0 0.1875rem 0.1875rem 0;
     border: 0.125rem solid var(--card-edge);
     border-block-start: 0;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: linear-gradient(var(--card-heading) 1.375rem, var(--card-body) 1.375rem) padding-box;
     box-shadow: 0.1875rem 0.1875rem rgb(0 0 0 / 31%);
     color: var(--color-text-on-dark);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.875rem;
     pointer-events: auto;
 
@@ -43,7 +43,7 @@
       inline-size: 1.125rem;
       block-size: 1.1875rem;
       border: 0.0625rem solid #000;
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       background: var(--card-button);
       box-shadow: inset 0 0 0 0.0625rem var(--card-button-edge);
       content: "";
@@ -86,7 +86,7 @@
     inset: 0.125rem 1.5rem auto 1.4375rem;
     padding-block: 0.125rem;
     overflow: hidden;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     letter-spacing: -0.025rem;
     text-align: center;
     white-space: nowrap;

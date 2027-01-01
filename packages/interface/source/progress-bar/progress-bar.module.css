@@ -14,7 +14,7 @@
     block-size: 1.4375rem;
     padding: 0.125rem;
     border: 0.0625rem solid #000;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background:
       linear-gradient(var(--bar-track), var(--bar-track)) content-box,
       var(--bar-rim);

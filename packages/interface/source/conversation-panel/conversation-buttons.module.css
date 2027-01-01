@@ -81,7 +81,7 @@
 
     & > button {
       min-inline-size: 3rem;
-      font-size: var(--font-size-phone);
+      font-size: var(--font-size-medium);
     }
   }
 }

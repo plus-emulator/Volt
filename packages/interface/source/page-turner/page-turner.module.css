@@ -10,7 +10,7 @@
     --turner-text: #626457;
 
     align-items: start;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & > button {
       inline-size: var(--turner-button-width);

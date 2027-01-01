@@ -15,7 +15,7 @@
     & > button {
       min-block-size: 1.125rem;
       color: inherit;
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
       line-height: 1.0625rem;
     }
   }
@@ -68,7 +68,7 @@
     inset-block-start: 0.25rem;
     inset-inline-start: 2.4375rem;
     inline-size: 7.9375rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 1rem;
   }
 

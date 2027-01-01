@@ -22,7 +22,7 @@
     padding-block-start: 0.125rem;
     background: #fc5046;
     color: var(--color-text-on-backdrop);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 2.125rem;
     white-space: pre;
   }
@@ -92,7 +92,7 @@
     margin: 0 -2.4375rem -1.8125rem 0;
     background: var(--icon-offer-seal) center no-repeat;
     color: var(--color-text-on-bright);
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     font-weight: normal;
 
     &:has(span > span + span) {
@@ -148,7 +148,7 @@
     grid-area: 3 / 1 / 4 / -1;
     min-block-size: 1.3125rem;
     margin-block-start: 2.1875rem;
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     text-align: center;
   }
 

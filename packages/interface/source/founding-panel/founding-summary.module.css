@@ -8,7 +8,7 @@
   .name {
     inset-block-start: 0.5625rem;
     inline-size: 15.75rem;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.375rem;
     overflow-wrap: anywhere;
   }
@@ -18,7 +18,7 @@
     inline-size: 16rem;
     margin: 0;
     white-space: pre-line;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 0.9063rem;
   }
 
@@ -74,7 +74,7 @@
     border-image: var(--art-group-club-box);
     color: var(--club-text);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 1rem;
     text-align: start;
     cursor: pointer;

@@ -5,7 +5,7 @@
 
     box-sizing: border-box;
     border: 0.0625rem solid var(--edge);
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     background: var(--fill);
     box-shadow: inset 0 0 0 0.0625rem var(--rim);
   }
@@ -29,7 +29,7 @@
     box-sizing: border-box;
     border: solid #000;
     border-width: 0.0625rem 0.0625rem 0.125rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: linear-gradient(color-mix(in srgb, var(--fill) 95%, #000) 50%, var(--bottom) 0);
     box-shadow: inset 0 0 0 0.0625rem var(--bottom);
     color: var(--color-text-on-dark);

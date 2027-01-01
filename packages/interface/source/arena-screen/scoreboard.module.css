@@ -7,7 +7,7 @@
     block-size: 9.1875rem;
     background: var(--icon-scoreboard) no-repeat;
     color: var(--color-text-on-dark);
-    font-size: 1.25rem;
+    font-size: var(--font-size-heading-large);
     text-align: center;
     pointer-events: none;
   }

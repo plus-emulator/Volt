@@ -67,7 +67,7 @@
     margin-inline: auto;
     padding: 0.1875rem 0.4375rem;
     border: 0.0625rem solid var(--ruler);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--menu);
     pointer-events: none;
 

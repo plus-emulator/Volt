@@ -14,7 +14,7 @@
     inline-size: 2.9375rem;
     block-size: max(2.1875rem, var(--size-control));
     color: var(--color-text-on-field);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     image-rendering: pixelated;
 
     & > * {
@@ -49,7 +49,7 @@
     padding: 0 0 0.125rem 0.3125rem;
     border-image: var(--art-tab);
     color: var(--color-text-on-field);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     image-rendering: pixelated;
 
     @media (pointer: coarse) {

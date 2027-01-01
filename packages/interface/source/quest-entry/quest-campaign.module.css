@@ -51,10 +51,10 @@
     block-size: 1.25rem;
     border: 0.0625rem solid var(--color-field-border);
     border-block-end-width: 0.125rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--count-fill);
     color: var(--color-text-on-dark);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     font-weight: bold;
     line-height: 1.0625rem;
     text-align: center;

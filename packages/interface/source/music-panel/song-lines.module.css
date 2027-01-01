@@ -25,11 +25,11 @@
   }
 
   .title {
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .creator {
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 1rem;
 
     &::before {

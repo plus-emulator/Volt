@@ -53,7 +53,7 @@
   }
 
   .day {
-    --squeezed-size: 1.25rem;
+    --squeezed-size: var(--font-size-heading-large);
     --squeezed-line: 1.625rem;
 
     block-size: 1.625rem;

@@ -40,7 +40,7 @@
       border: 0;
       background: none;
       font-family: "Courier New", courier, monospace;
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
       line-height: 0.75rem;
       white-space: pre;
       text-overflow: clip;

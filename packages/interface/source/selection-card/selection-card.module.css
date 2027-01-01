@@ -100,7 +100,7 @@
     inline-size: 0.9375rem;
     block-size: 0.9375rem;
     margin: -0.25rem -0.1875rem 0 0;
-    font: 1rem / 0.9375rem var(--font-interface);
+    font: var(--font-size-title) / 0.9375rem var(--font-interface);
 
     &::after {
       position: absolute;

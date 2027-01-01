@@ -37,7 +37,7 @@
     box-sizing: border-box;
     min-inline-size: 15.125rem;
     border: 0.0625rem solid #000;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: #252525;
     color: #fff;
     line-height: 1rem;
@@ -64,7 +64,7 @@
     min-inline-size: 0;
     min-block-size: 1.5rem;
     overflow: clip visible;
-    font-size: 1.0625rem;
+    font-size: var(--font-size-title-large);
     line-height: 1.5rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -97,7 +97,7 @@
     min-inline-size: 0;
     overflow: clip visible;
     color: #cfcfcf;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.125rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -110,7 +110,7 @@
     min-block-size: 0;
     padding: 0.125rem 0.1875rem 0.25rem;
     border: 0.125rem solid #505050;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
   }
 
   .rows {
@@ -130,7 +130,7 @@
   .bar {
     box-sizing: border-box;
     border: 0.125rem solid transparent;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background:
       linear-gradient(#c8c8c8 0 0) padding-box,
       linear-gradient(#fafafa 0.125rem, #808080) border-box;
@@ -226,7 +226,7 @@
   .notice {
     margin: 0;
     color: #ddd;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     font-weight: bold;
     line-height: 1.125rem;
     text-align: center;
@@ -238,7 +238,7 @@
     align-items: center;
     block-size: max(2.625rem, var(--size-touch) + 0.5rem);
     padding-inline: 0.625rem 0.6875rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     font-weight: bold;
     text-align: center;
 

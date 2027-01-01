@@ -6,7 +6,7 @@
     display: grid;
     gap: 0.625rem;
     padding: 0.625rem;
-    font-size: var(--font-size-phone);
+    font-size: var(--font-size-medium);
     overscroll-behavior: contain;
   }
 
@@ -56,7 +56,7 @@
   }
 
   .name {
-    font-size: var(--font-size-phone-name);
+    font-size: var(--font-size-title-large);
     text-overflow: ellipsis;
     white-space: nowrap;
     min-inline-size: 0;

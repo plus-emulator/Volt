@@ -6,7 +6,7 @@
 
 .refusal {
   padding: 2rem;
-  font-size: 1rem;
+  font-size: var(--font-size-title);
   text-align: center;
 }
 

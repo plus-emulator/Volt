@@ -45,7 +45,7 @@
     min-block-size: 1.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-etched-field);
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     background: var(--color-field-hovered) padding-box;
     image-rendering: pixelated;
 

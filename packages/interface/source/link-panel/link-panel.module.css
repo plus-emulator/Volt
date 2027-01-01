@@ -38,14 +38,14 @@
     min-block-size: 3rem;
     padding-inline: 0.9375rem 0.5rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: var(--color-link-summary);
     color: var(--color-link-clear);
 
     & > strong {
       min-inline-size: 0;
       color: var(--color-link-selected);
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: clip visible;
@@ -60,7 +60,7 @@
   .networks {
     margin: 0.6875rem 0 0;
     padding-inline-start: 0.25rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     line-height: 1.1875rem;
   }
 
@@ -120,7 +120,7 @@
     min-block-size: 2.75rem;
     margin-block-start: 0.625rem;
     padding: 0.6875rem 0.875rem;
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     background: var(--color-link-footer);
 
     & label {

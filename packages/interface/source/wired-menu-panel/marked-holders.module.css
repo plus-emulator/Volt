@@ -10,7 +10,7 @@
     border-width: 0;
     border-image: var(--art-wired-value);
     color: #fff;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.0625rem;
     text-align: center;
     white-space: nowrap;

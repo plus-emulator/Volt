@@ -2,7 +2,7 @@
   .button {
     inline-size: 3.125rem;
     block-size: 3.125rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: var(--color-yes);
     color: var(--color-text-on-backdrop);
     font-weight: bold;

@@ -51,7 +51,7 @@
   .description {
     max-block-size: 1.625rem;
     padding: 0.125rem 0.1875rem 0 0.75rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.8125rem;
     overflow: hidden;
   }
@@ -64,10 +64,10 @@
     gap: 0.0625rem;
     block-size: 1.125rem;
     padding-inline: 0.1875rem 0.25rem;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #000;
     color: inherit;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
 
     @media (pointer: coarse) {
       block-size: var(--size-control);

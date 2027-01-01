@@ -56,7 +56,7 @@
 
     margin: 0;
     padding-inline-start: 0.125rem;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.125rem;
     white-space: nowrap;
 

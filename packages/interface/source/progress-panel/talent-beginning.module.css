@@ -10,13 +10,13 @@
 
   .title {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.25rem;
   }
 
   .words {
     margin: 0.625rem 0 0;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 0.77rem;
     white-space: pre-line;
   }
@@ -25,7 +25,7 @@
     position: absolute;
     inset: 12.75rem 3.9375rem auto auto;
     inline-size: 4.75rem;
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     font-weight: bold;
     line-height: 0.6875rem;
     text-align: end;

@@ -12,10 +12,10 @@
     inset-block-start: 0.125rem;
     inset-inline-start: 0.625rem;
     padding-inline: 0.3125rem 0.125rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-window);
     background: #f30;
     color: #cc6;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1.0625rem;
   }
 }

@@ -49,7 +49,7 @@
   }
 
   .name {
-    --squeezed-size: 1.125rem;
+    --squeezed-size: var(--font-size-heading);
     --squeezed-line: 1.5rem;
 
     block-size: 1.5rem;
@@ -59,7 +59,7 @@
   .owner {
     margin-block-start: 0.25rem;
     color: #999;
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     font-weight: bold;
     line-height: 1.3125rem;
   }
@@ -79,7 +79,7 @@
     border-radius: var(--radius-row);
     background: #1c2935;
     color: #1b79ab;
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 0.8125rem;
 
     &::after {

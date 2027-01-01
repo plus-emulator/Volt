@@ -12,7 +12,7 @@
     inset-inline-start: 2.5rem;
     inline-size: 20.9375rem;
     color: var(--color-text-on-dark);
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     font-weight: bold;
     line-height: 1.5rem;
     text-align: center;

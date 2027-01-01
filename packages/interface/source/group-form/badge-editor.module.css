@@ -73,7 +73,7 @@
 
     &::before {
       border-image-source: none;
-      border-radius: 0.25rem;
+      border-radius: var(--radius-inner);
       background: var(--color-row);
     }
 

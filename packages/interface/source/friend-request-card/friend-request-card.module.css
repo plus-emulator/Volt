@@ -1,6 +1,6 @@
 @layer components {
   .card {
-    --card-name-size: 0.75rem;
+    --card-name-size: var(--font-size-dense);
 
     position: relative;
     display: grid;

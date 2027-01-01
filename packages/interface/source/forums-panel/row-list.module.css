@@ -75,7 +75,7 @@
     display: block;
     max-inline-size: 100%;
     padding-block-start: 0.125rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.875rem;
     text-align: start;
     text-overflow: ellipsis;
@@ -109,7 +109,7 @@
   .details {
     margin: 0;
     padding-block-start: 0.125rem;
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 0.75rem;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -129,7 +129,7 @@
     align-content: start;
     grid-auto-rows: 0.9375rem;
     padding: 0.125rem 0.125rem 0;
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 0.75rem;
 
     [data-unread] & {
@@ -172,7 +172,7 @@
     }
 
     .open {
-      font-size: 0.875rem;
+      font-size: var(--font-size-large);
       line-height: 1.125rem;
     }
 
@@ -181,7 +181,7 @@
     }
 
     .details {
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
       line-height: 1rem;
       white-space: normal;
 
@@ -193,7 +193,7 @@
     .counts {
       grid-auto-rows: 1rem;
       padding: 0.25rem;
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
       line-height: 1rem;
     }
 

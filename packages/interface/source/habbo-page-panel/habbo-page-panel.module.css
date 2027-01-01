@@ -38,7 +38,7 @@
   }
 
   .subject {
-    font-size: 0.9375rem;
+    font-size: var(--font-size-larger);
   }
 
   .bullet {

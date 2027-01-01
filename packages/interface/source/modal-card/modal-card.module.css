@@ -199,7 +199,7 @@
       }
 
       @media not (pointer: coarse) {
-        font-size: 0.6875rem;
+        font-size: var(--font-size-tools);
       }
     }
   }

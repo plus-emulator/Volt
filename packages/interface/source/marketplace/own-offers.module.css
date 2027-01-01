@@ -106,9 +106,9 @@
       padding: 0.0625rem 0 0;
       border-block-end-width: 0.125rem;
       border-image-source: none;
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       box-shadow: inset 0 0 0 0.0625rem var(--color-recall-shade);
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
       background: linear-gradient(var(--color-recall) 52.4%, var(--color-recall-shade) 52.4%);
       color: var(--color-text-on-backdrop);
       -webkit-text-fill-color: currentcolor;

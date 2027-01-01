@@ -7,7 +7,7 @@
     position: relative;
     inline-size: 26.75rem;
     block-size: 11.4375rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .banner {

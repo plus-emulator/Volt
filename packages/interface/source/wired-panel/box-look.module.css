@@ -16,7 +16,7 @@
     --text-gutter: 0;
     --field-height: 1.3125rem;
     --field-inset: 0.25rem;
-    --button-text: 0.625rem;
+    --button-text: var(--font-size-fine);
     --button-weight: bold;
     --color-field: var(--color-input);
     --color-field-hovered: var(--color-input);
@@ -31,7 +31,7 @@
     max-inline-size: 100%;
     padding: 0 0.1875rem 0.1875rem;
     color: var(--color-text-on-field);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: var(--line-height);
 
     @media not (pointer: coarse) {
@@ -43,7 +43,7 @@
       --size-touch: 2.75rem;
       --text-line: 1.0625rem;
 
-      font-size: 0.875rem;
+      font-size: var(--font-size-large);
     }
 
     & button {
@@ -51,7 +51,7 @@
       font-weight: var(--button-weight);
 
       @media (pointer: coarse) {
-        font-size: 0.875rem;
+        font-size: var(--font-size-large);
       }
     }
 

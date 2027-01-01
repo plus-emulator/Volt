@@ -16,7 +16,7 @@
   .water {
     position: relative;
     block-size: 3.5rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: linear-gradient(#bfe8ff 0 8%, #35a5df 8% 32%, #2b8dcb 32% 62%, #2273ad 62% 90%, #c8a46a 90%);
     overflow: hidden;
   }
@@ -57,7 +57,7 @@
   .meter {
     block-size: 0.375rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     background: rgb(255 255 255 / 20%);
     overflow: hidden;
   }

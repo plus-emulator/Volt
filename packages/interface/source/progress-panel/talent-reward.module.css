@@ -14,7 +14,7 @@
     & small {
       position: absolute;
       inset: 0.5625rem auto auto 0.6875rem;
-      font-size: 0.5625rem;
+      font-size: var(--font-size-label);
       line-height: 0.625rem;
       text-shadow: 0 0.0625rem rgb(255 255 255 / 80%);
     }
@@ -56,7 +56,7 @@
       box-shadow:
         inset 0 0 0.25rem rgb(0 0 0 / 12%),
         0 0.0625rem rgb(255 255 255 / 30%);
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
       line-height: 0.77rem;
     }
 
@@ -73,7 +73,7 @@
       }
 
       & > b {
-        font-size: 0.625rem;
+        font-size: var(--font-size-fine);
         line-height: 0.6875rem;
         white-space: nowrap;
       }

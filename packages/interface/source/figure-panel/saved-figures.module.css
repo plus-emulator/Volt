@@ -3,7 +3,7 @@
     --closet-title: #83827e;
     --closet-well: #cbcbcb;
     --closet-picture: #acacac;
-    --closet-picture-radius: 0.1875rem;
+    --closet-picture-radius: var(--radius-small);
 
     display: flex;
     flex-direction: column;
@@ -30,7 +30,7 @@
   }
 
   .club {
-    font-size: 0.5625rem;
+    font-size: var(--font-size-label);
   }
 
   .slots {

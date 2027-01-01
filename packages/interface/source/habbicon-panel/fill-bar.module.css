@@ -7,7 +7,7 @@
     inline-size: 100%;
     block-size: 100%;
     border: 0.0625rem solid #000;
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     background: var(--color-track, #4d5d66);
     overflow: hidden;
     appearance: none;

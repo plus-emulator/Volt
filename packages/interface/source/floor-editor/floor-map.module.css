@@ -9,7 +9,7 @@
     &::before {
       position: absolute;
       inset: var(--ground-place);
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       background: var(--ground);
       content: "";
     }

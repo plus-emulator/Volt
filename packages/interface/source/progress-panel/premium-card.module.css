@@ -100,7 +100,7 @@
     align-items: start;
     gap: 0.3125rem;
     color: var(--color-text-on-field);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 1.375rem;
   }
 

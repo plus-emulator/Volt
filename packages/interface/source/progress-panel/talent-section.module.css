@@ -13,7 +13,7 @@
     position: absolute;
     inset: 0.25rem auto auto 0.625rem;
     color: #ccc;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     font-weight: bold;
   }
 

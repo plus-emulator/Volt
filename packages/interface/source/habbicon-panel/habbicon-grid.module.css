@@ -10,7 +10,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #d4c6ad;
 
     &:hover {
@@ -59,7 +59,7 @@
   }
 
   .place {
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #ece1c7;
   }
 }

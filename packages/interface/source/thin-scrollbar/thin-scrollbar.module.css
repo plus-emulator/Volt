@@ -8,14 +8,14 @@
 
       &::-webkit-scrollbar-track {
         border: 0.0625rem solid var(--thin-track-edge, #c9c5d2);
-        border-radius: 0.25rem;
+        border-radius: var(--radius-inner);
         background: var(--thin-track, #fff);
       }
 
       &::-webkit-scrollbar-thumb {
         min-block-size: 0.5625rem;
         border: 0.125rem solid transparent;
-        border-radius: 0.25rem;
+        border-radius: var(--radius-inner);
         background: var(--thin-thumb, #453b3b padding-box);
       }
 

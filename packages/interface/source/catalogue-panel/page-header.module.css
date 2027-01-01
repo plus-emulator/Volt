@@ -35,7 +35,7 @@
   .title {
     position: relative;
     margin: 0;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.25;
   }
 

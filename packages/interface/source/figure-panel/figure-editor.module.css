@@ -49,7 +49,7 @@
     border-radius: var(--radius-field);
     background: var(--color-field);
     color: var(--color-text-on-field);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     image-rendering: pixelated;
 
     &:hover {

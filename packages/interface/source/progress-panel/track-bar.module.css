@@ -4,7 +4,7 @@
     box-sizing: border-box;
     block-size: 0.4375rem;
     border: 0.0625rem solid #777;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: #ccc;
   }
 
@@ -15,13 +15,13 @@
     block-size: 0.4375rem;
     margin: -0.0625rem;
     border: 0.0625rem solid #000;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: linear-gradient(#ffec52, #ffcd33 50%, #f3ae14);
 
     &::before {
       display: block;
       block-size: 100%;
-      border-radius: 0.1875rem;
+      border-radius: var(--radius-small);
       background: linear-gradient(#b7f56a, #98d64b 50%, #79b72c);
       opacity: 0;
       content: "";

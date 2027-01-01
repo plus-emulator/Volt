@@ -12,7 +12,7 @@
     inset-inline: 0;
     inline-size: min(16.25rem, 100% - 1.25rem);
     margin-inline: auto;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     pointer-events: auto;
 
     & > input {

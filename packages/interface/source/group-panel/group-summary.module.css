@@ -18,7 +18,7 @@
     margin: 0;
     padding: 0.125rem 0.125rem 0.0875rem;
     color: var(--group-text);
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 0.9125rem;
     overflow-wrap: anywhere;
     white-space: pre-line;
@@ -85,7 +85,7 @@
       inset-block-start: 0;
       inset-inline-start: 23.6875rem;
       inline-size: 0.9375rem;
-      font-size: 1.125rem;
+      font-size: var(--font-size-heading);
       content: "›";
     }
   }

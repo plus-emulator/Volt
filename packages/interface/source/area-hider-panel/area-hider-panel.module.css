@@ -17,7 +17,7 @@
     margin: 0 0.0625rem 0.0625rem 0;
     padding: 0.5rem 0.25rem 0.1875rem 0.4375rem;
     border: 0.0625rem solid #999;
-    border-radius: 0.125rem;
+    border-radius: var(--radius-row);
     background: var(--color-field-hovered);
     box-shadow: 0.0625rem 0.0625rem var(--color-field-hovered);
     font-size: var(--font-size-small);

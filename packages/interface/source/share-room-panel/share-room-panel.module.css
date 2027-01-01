@@ -38,13 +38,13 @@
   .text,
   .link {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
     line-height: 1rem;
   }
 
   .headline {
     min-block-size: 1.5625rem;
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     font-weight: bold;
     line-height: 1.375rem;
   }
@@ -69,7 +69,7 @@
     background: var(--color-field-hovered);
     block-size: max(1.5rem, var(--size-control));
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
   }
 
   @media (width < 30rem) {

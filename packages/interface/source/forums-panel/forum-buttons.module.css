@@ -22,7 +22,7 @@
     flex: none;
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & button {
       min-inline-size: 7.5rem;

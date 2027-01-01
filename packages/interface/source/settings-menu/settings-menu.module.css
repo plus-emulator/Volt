@@ -26,7 +26,7 @@
     box-sizing: border-box;
     block-size: 1.0625rem;
     padding: 0 0 0 0.1875rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--radius-small);
     font-weight: normal;
     text-align: start;
 

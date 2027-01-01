@@ -23,7 +23,7 @@
       inset-inline-end: 0.1875rem;
       inline-size: 0.8125rem;
       color: var(--group-arrow);
-      font-size: 1.125rem;
+      font-size: var(--font-size-heading);
       line-height: 1.25rem;
       content: "›";
     }
@@ -40,7 +40,7 @@
 
     & > b {
       max-inline-size: 8.1875rem;
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
       line-height: 1.125rem;
     }
   }
@@ -48,7 +48,7 @@
   .note {
     grid-column: 2;
     color: var(--group-note);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1rem;
   }
 }

@@ -83,7 +83,7 @@
     }
 
     & > button {
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
 
       &:hover {
         color: var(--member-link-hovered);
@@ -94,7 +94,7 @@
       inset-block-start: 0.875rem;
       inset-inline-start: 3.1875rem;
       color: var(--member-since);
-      font-size: 0.625rem;
+      font-size: var(--font-size-fine);
       font-style: italic;
     }
   }
@@ -148,7 +148,7 @@
       border-image-source: none;
       border-radius: 0;
       background: var(--member-card);
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
 
       &::placeholder {
         color: inherit;
@@ -194,10 +194,10 @@
     box-sizing: border-box;
     block-size: 2.1875rem;
     border: 0.0625rem solid var(--member-edge);
-    border-radius: 0.3125rem;
+    border-radius: var(--radius-bubble);
     background: var(--member-card);
     color: var(--member-text);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & > .picture {
       position: absolute;
@@ -234,7 +234,7 @@
     max-inline-size: 4.6875rem;
     min-inline-size: 0;
     overflow: clip visible;
-    font-size: 0.6875rem;
+    font-size: var(--font-size-tools);
     line-height: 1rem;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -246,7 +246,7 @@
     justify-content: center;
     align-items: start;
     padding-block-start: 0.25rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 1.0625rem;
     color: color-mix(in srgb, var(--member-text) 70%, transparent);
     white-space: pre;

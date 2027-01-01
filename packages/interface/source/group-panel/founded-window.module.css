@@ -24,7 +24,7 @@
     inline-size: 19.125rem;
     margin: 0;
     color: var(--founded-text);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     line-height: 0.8438rem;
     white-space: pre-line;
   }

@@ -22,7 +22,7 @@
     inset-inline-end: 0;
     z-index: 1;
     padding: 0 0.3125rem 0.0625rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: rgb(34 34 34 / 70%);
     color: #fff;
     line-height: 1rem;

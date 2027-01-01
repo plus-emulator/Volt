@@ -32,7 +32,7 @@
   .headline {
     margin: var(--headline-top) 0 0;
     color: var(--color-text-on-dark);
-    font-size: 1.125rem;
+    font-size: var(--font-size-heading);
     line-height: 1.25rem;
     overflow-wrap: anywhere;
   }

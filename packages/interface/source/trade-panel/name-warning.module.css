@@ -51,7 +51,7 @@
   }
 
   .name {
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
   }
 
   .commands {

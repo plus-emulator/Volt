@@ -42,7 +42,7 @@
     color: var(--news-text);
     text-shadow: 0 var(--news-etching-y) var(--news-etching);
     text-align: center;
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 1.3125rem;
   }
 

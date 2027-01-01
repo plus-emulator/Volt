@@ -4,7 +4,7 @@
   .roomLabel {
     position: absolute;
     inset-inline-start: 8rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
     line-height: 1.125rem;
   }
 
@@ -27,7 +27,7 @@
     position: absolute;
     inset-inline-start: 7.875rem;
     inline-size: 15.4375rem;
-    font-size: 0.8125rem;
+    font-size: var(--font-size-medium);
 
     & input,
     & textarea,
@@ -88,7 +88,7 @@
 
     & > button {
       color: inherit;
-      font-size: 0.8125rem;
+      font-size: var(--font-size-medium);
       font-weight: normal;
       text-align: start;
       white-space: normal;

@@ -25,7 +25,7 @@
     inline-size: 44rem;
     max-inline-size: 100%;
     block-size: 37.625rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
 
     & > nav {
       position: absolute;
@@ -66,7 +66,7 @@
   .title {
     inset-block-start: 1.125rem;
     color: var(--color-text-on-dark);
-    font-size: 1rem;
+    font-size: var(--font-size-title);
     line-height: 1.3125rem;
   }
 
@@ -267,7 +267,7 @@
       inset-inline-start: 8.875rem;
       max-inline-size: 12.25rem;
       color: var(--groups-page);
-      font-size: 0.6875rem;
+      font-size: var(--font-size-tools);
     }
   }
 

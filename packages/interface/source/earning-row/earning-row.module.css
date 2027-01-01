@@ -35,7 +35,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-inner);
     background: var(--color-earning-source);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .picture {
@@ -52,7 +52,7 @@
     min-inline-size: 0;
     overflow: hidden;
     padding-inline-start: 0.5625rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-large);
 
     & b {
       display: grid;

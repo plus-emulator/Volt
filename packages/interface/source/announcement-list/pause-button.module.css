@@ -9,7 +9,7 @@
     border-image: var(--art-pause-button);
     background: none;
     color: #eee;
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     font-weight: bold;
     image-rendering: pixelated;
 

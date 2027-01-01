@@ -140,7 +140,7 @@
       @media (pointer: coarse) {
         min-block-size: var(--size-control);
         padding-block: 0.8125rem;
-        font-size: 1rem;
+        font-size: var(--font-size-title);
         line-height: 1.125rem;
       }
 

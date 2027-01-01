@@ -19,7 +19,7 @@
     border-inline-end: 0;
     background: var(--color-count);
     color: var(--color-count-text);
-    font-size: 0.625rem;
+    font-size: var(--font-size-fine);
     line-height: 0.75rem;
 
     @media not (pointer: coarse) {
