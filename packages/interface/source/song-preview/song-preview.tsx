@@ -15,9 +15,7 @@ export const SongPreview = (props: SongPreviewProps) => {
   const readText = useWindowTexts();
   const { music, requestOfferedSong } = props.controls;
   const songs = followSource(music, (source) => source.songs);
-  const previewedId = followSource(music, ({ preview }) => preview?.songId);
   const song = () => findSong(songs(), props.songKey);
-  const isPreviewed = () => previewedId() !== undefined && previewedId() === song()?.id;
   createEffect(
     () => (song() ? '' : props.songKey),
     (missingKey) => {
@@ -28,16 +26,15 @@ export const SongPreview = (props: SongPreviewProps) => {
     () => song()?.id,
     () => music.endPreview,
   );
-  const changePreview = (): void => {
+  const startPreview = (): void => {
     const offeredSong = song();
-    if (isPreviewed()) music.endPreview();
-    else if (offeredSong) music.startPreview(offeredSong, performance.now());
+    if (offeredSong) music.startPreview(offeredSong, performance.now());
   };
   return (
     <div class={styles['bar']}>
       {readText('play_preview')}
-      <PushButton isDisabled={!song()} onPress={changePreview}>
-        {readText(isPreviewed() ? 'playlist.editor.button.preview.stop' : 'play_preview_button')}
+      <PushButton isDisabled={!song()} onPress={startPreview}>
+        {readText('play_preview_button')}
       </PushButton>
     </div>
   );
