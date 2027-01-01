@@ -47,9 +47,10 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const loadDescriber = createDescriberLoader(settings, names);
   const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
+  const linkedRoomId = Number(new URLSearchParams(location.search).get('room'));
   const session = new HotelSession({
     earlySocket,
-    firstRoomId: Number(new URLSearchParams(location.search).get('room')),
+    firstRoomId: Number.isInteger(linkedRoomId) && linkedRoomId > 0 ? linkedRoomId : 0,
     world,
     onStatusChange: (newStatus) => {
       setStatus(newStatus);
