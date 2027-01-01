@@ -2,7 +2,6 @@ import type { Announcement, Cinematic, Notice } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, For, onSettled } from 'solid-js';
 import type { NoticeSources } from './describe-notice.ts';
 import { AnnouncementNotice } from './announcement-notice.tsx';
-import { findCrowdedOut } from './find-crowded-out.ts';
 import { followSource } from '../follow-source.ts';
 import styles from './notice-column.module.css';
 
@@ -16,6 +15,7 @@ interface NoticeColumnProps extends NoticeSources {
 const NOTICE_SPACING = 74;
 const FEWEST_BEFORE_CROWDED = 4;
 const CROWDED_SHARE = 0.65;
+const NO_NOTICES: ReadonlySet<Notice> = new Set();
 
 export const NoticeColumn = (props: NoticeColumnProps) => {
   const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
@@ -30,9 +30,12 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
     return () => observer.disconnect();
   });
   const placed = createMemo(() => props.notices.slice(0, slotCount()));
-  const crowdedOut = createMemo(() =>
-    findCrowdedOut(placed(), Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount() * CROWDED_SHARE))),
-  );
+  const crowdedOut = createMemo((): ReadonlySet<Notice> | Promise<ReadonlySet<Notice>> => {
+    const notices = placed();
+    const limit = Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount() * CROWDED_SHARE));
+    if (notices.length <= limit) return NO_NOTICES;
+    return import('./find-crowded-out.ts').then(({ findCrowdedOut }) => findCrowdedOut(notices, limit));
+  });
   return (
     <div ref={setColumn} class={[styles['column'], hasCinemaBar() && styles['belowCinemaBar']]}>
       {props.children}
