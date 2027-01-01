@@ -37,17 +37,21 @@ export const ProductStage = (props: ProductStageProps) => {
   const [turns, setTurns] = createSignal<ProductTurns>('none');
   const shownProduct = createMemo(() => props.product, { equals: isSameProduct });
   const shownLook = createMemo(() => props.groupLook, { equals: isSameLook });
-  const present = async (product: StagedProduct, groupLook: GroupLook | undefined): Promise<void> => {
+  const present = async (
+    product: StagedProduct,
+    groupLook: GroupLook | undefined,
+    isRaised: boolean,
+  ): Promise<void> => {
     const isPlayer = await (await preview)?.show(product, {
       groupLook,
-      isRaised: props.isRaised ?? false,
+      isRaised,
       isWithoutWalls: props.isWithoutWalls ?? false,
     });
     if (product === shownProduct()) setView((shown) => (isPlayer ? (shown ?? 'arrived') : undefined));
   };
   createEffect(
-    () => ({ product: shownProduct(), groupLook: shownLook() }),
-    ({ groupLook, product }) => void present(product, groupLook),
+    () => ({ product: shownProduct(), groupLook: shownLook(), isRaised: props.isRaised ?? false }),
+    ({ groupLook, isRaised, product }) => void present(product, groupLook, isRaised),
   );
   onCleanup(() => void preview?.then(({ close }) => close()));
   const turn = (step: TurnStep): void => void preview?.then((shown) => shown.turn(step));
