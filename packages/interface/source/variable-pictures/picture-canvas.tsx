@@ -69,11 +69,7 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
     ({ drawn, isSeen, loaded }) => {
       const startedAt = performance.now();
       const motion = follow(drawn, startedAt, isSeen);
-      if (!loaded) return undefined;
-      if (!hasWholeArt(drawn, loaded)) {
-        props.onPaint?.(METER_SIZE);
-        return undefined;
-      }
+      if (!(loaded && hasWholeArt(drawn, loaded))) return undefined;
       const shelf = new LayerShelf();
       let frame = 0;
       const draw = (frameTime: number): void => {
@@ -90,6 +86,9 @@ const followPainting = (props: PictureCanvasProps, canvases: PictureCanvases) =>
   const isPlain = createMemo(() => {
     const loaded = art();
     return loaded !== undefined && !hasWholeArt(untrack(shown), loaded);
+  });
+  createEffect(isPlain, (isMeter) => {
+    if (isMeter) props.onPaint?.(METER_SIZE);
   });
   return { isPlain, stripedArea };
 };
