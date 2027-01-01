@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal } from 'solid-js';
 import type { FriendsSection } from '../friends-panel/friends-section.ts';
+import { isInNamedPanels } from './is-in-named-panels.ts';
 import type { OpenPanelMap, PanelName, PanelRequest } from './panel-names.ts';
 
 interface PanelSources {
@@ -21,13 +22,13 @@ export interface OpenPanels {
 
 const PANELS_WITHOUT_COMMANDS: ReadonlySet<PanelName> = new Set([
   'avatars',
-  'change-name',
   'friends',
   'furniture',
-  'habbo-page',
-  'licenses',
   'navigator',
   'past-chat',
+  'change-name',
+  'habbo-page',
+  'licenses',
   'progress',
   'share-room',
 ]);
@@ -52,7 +53,7 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   });
   const approach = (name: PanelName): void => {
     if (!PANELS_WITHOUT_COMMANDS.has(name)) props.loadPanelCommands();
-    import('./named-panels.tsx').catch(() => undefined);
+    if (isInNamedPanels(name)) import('./named-panels.tsx').catch(() => undefined);
   };
   createEffect(openPanels, (panels) => {
     for (const name of panels.keys()) approach(name);

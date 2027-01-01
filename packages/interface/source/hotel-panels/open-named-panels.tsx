@@ -1,5 +1,6 @@
 import { lazy, Show } from 'solid-js';
 import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
+import { isInNamedPanels } from './is-in-named-panels.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import type { NamedPanelsProps } from './named-panels.tsx';
@@ -29,7 +30,7 @@ export const OpenNamedPanels = (props: OpenNamedPanelsProps) => (
     <Show when={props.visit.phase === 'inside'}>
       <OpenChoosers {...props} />
     </Show>
-    <LoadedPanel when={props.openPanels.size > 0}>
+    <LoadedPanel when={[...props.openPanels.keys()].some(isInNamedPanels)}>
       <NamedPanels {...props} />
     </LoadedPanel>
   </>
