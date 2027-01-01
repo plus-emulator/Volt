@@ -1,6 +1,6 @@
 import type { Element as SolidElement } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './avatar-menu.module.css';
+import styles from './menu-frame.module.css';
 
 interface MenuGroupProps {
   readonly children: SolidElement;

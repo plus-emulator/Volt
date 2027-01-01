@@ -1,5 +1,5 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface ShopCommandProps {

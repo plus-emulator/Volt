@@ -1,7 +1,7 @@
 import { type Avatar, type AvatarPermissions, canInviteToRoomGroup } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
+import { SubmenuButton } from '../menu-frame/menu-group.tsx';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';

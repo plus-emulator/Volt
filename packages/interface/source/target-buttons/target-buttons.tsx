@@ -1,7 +1,7 @@
 import { For } from 'solid-js';
 import type { ContributionList } from '../contribution-list.ts';
 import type { TargetButton } from '../contributions.ts';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
 import { useWording } from '../window-texts.tsx';
 

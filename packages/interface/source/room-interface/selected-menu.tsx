@@ -1,6 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuClosing } from '../avatar-menu/menu-command.tsx';
+import { MenuClosing } from '../menu-frame/menu-command.tsx';
 import { OwnAvatarMenu } from '../own-avatar-menu/own-avatar-menu.tsx';
 import { PlayerMenu } from '../player-menu/player-menu.tsx';
 import type { HotelControls } from '../hotel-controls.ts';

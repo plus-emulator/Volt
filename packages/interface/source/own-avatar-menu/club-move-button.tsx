@@ -1,5 +1,5 @@
 import { type Element as SolidElement, Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';

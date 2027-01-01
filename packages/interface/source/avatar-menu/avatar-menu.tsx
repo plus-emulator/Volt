@@ -3,7 +3,7 @@ import { type Element as SolidElement } from 'solid-js';
 import { AvatarName } from '../avatar-name/avatar-name.tsx';
 import { isUprightPhone } from '../is-phone.ts';
 import type { RoomView } from '../room-view.ts';
-import { MenuFrame } from './menu-frame.tsx';
+import { MenuFrame } from '../menu-frame/menu-frame.tsx';
 
 interface AvatarMenuProps {
   readonly avatar: Avatar;

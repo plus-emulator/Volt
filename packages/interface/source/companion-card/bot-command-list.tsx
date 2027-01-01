@@ -1,6 +1,6 @@
 import type { Avatar, CompanionPermissions } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import type { CompanionControls } from '../companion-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { CompanionTask } from './companion-task.ts';

@@ -1,6 +1,6 @@
 import type { Player } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 

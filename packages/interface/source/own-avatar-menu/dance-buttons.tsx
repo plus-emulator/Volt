@@ -1,5 +1,5 @@
 import { For, Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { DANCES, PLAIN_DANCE_NUMBER } from '../avatar-moves.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ClubMark } from './club-mark.tsx';

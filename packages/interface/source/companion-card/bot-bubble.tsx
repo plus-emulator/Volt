@@ -1,6 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { createSignal, type Element as SolidElement } from 'solid-js';
-import bubbleStyles from '../avatar-menu/avatar-bubble.module.css';
+import bubbleStyles from '../menu-frame/avatar-bubble.module.css';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeOnScreen } from '../following-frame/place-frame.ts';
 import { holdFocus } from '../panel/hold-focus.ts';

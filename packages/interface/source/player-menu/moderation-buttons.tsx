@@ -1,7 +1,7 @@
 import type { Avatar, AvatarPermissions } from '@volt/world';
 import { For, Match, Show, Switch } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { ModerationCommands, SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
+import { ModerationCommands, SubmenuButton } from '../menu-frame/menu-group.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { GroupInviteButton } from './group-invite-button.tsx';

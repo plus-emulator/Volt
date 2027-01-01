@@ -1,6 +1,6 @@
 import { findPlayerAvatar } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
+import { MenuFrame } from '../menu-frame/menu-frame.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { RearrangeButton } from './rearrange-button.tsx';

@@ -1,7 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { createEffect, For, onSettled } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PetPickerProps {

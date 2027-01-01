@@ -1,7 +1,7 @@
 import type { Avatar, CompanionPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { MenuClosing } from '../avatar-menu/menu-command.tsx';
+import { MenuClosing } from '../menu-frame/menu-command.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotCommandList } from './bot-command-list.tsx';

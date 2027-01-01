@@ -1,7 +1,7 @@
 import { type Avatar, isRiding } from '@volt/world';
 import { createSignal, Match, Show, Switch, untrack } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { SubmenuButton } from '../menu-frame/menu-group.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';

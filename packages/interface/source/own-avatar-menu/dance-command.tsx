@@ -1,6 +1,6 @@
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
+import { SubmenuButton } from '../menu-frame/menu-group.tsx';
 import { PLAIN_DANCE_NUMBER } from '../avatar-moves.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';

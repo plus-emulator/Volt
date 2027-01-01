@@ -1,5 +1,5 @@
 import type { PlantCondition } from '@volt/world';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 const WATERED_SHARE = 0.98;

@@ -1,7 +1,7 @@
 import type { Avatar, PetCondition } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { MenuChoice } from '../avatar-menu/menu-choice.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
+import { MenuChoice } from '../menu-frame/menu-choice.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ShopCommand } from './shop-command.tsx';

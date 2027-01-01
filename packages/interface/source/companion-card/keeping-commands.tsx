@@ -1,6 +1,6 @@
 import { findPetSpecies, type PetCondition } from '@volt/world';
 import { Show } from 'solid-js';
-import { MenuCommand } from '../avatar-menu/menu-command.tsx';
+import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PetCommandListProps } from './pet-command-list.tsx';
 import { PlantCommands } from './plant-commands.tsx';

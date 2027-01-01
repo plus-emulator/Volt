@@ -1,7 +1,7 @@
 import type { GroupFurniture } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
-import { MenuClosing, MenuCommand } from '../avatar-menu/menu-command.tsx';
-import { MenuFrame } from '../avatar-menu/menu-frame.tsx';
+import { MenuClosing, MenuCommand } from '../menu-frame/menu-command.tsx';
+import { MenuFrame } from '../menu-frame/menu-frame.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 

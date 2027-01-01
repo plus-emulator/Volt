@@ -1,7 +1,7 @@
 import { type Avatar, type AvatarPermissions, findAvatarPermissions } from '@volt/world';
 import { createMemo, createSignal, Match, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
+import { SubmenuButton } from '../menu-frame/menu-group.tsx';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
 import type { HotelControls } from '../hotel-controls.ts';

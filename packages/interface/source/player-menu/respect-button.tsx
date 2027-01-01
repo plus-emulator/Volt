@@ -1,5 +1,5 @@
 import { Show, useContext } from 'solid-js';
-import { MenuClosing } from '../avatar-menu/menu-command.tsx';
+import { MenuClosing } from '../menu-frame/menu-command.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
