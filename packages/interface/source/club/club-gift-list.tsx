@@ -6,7 +6,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-gifts-page.module.css';
 import { describeClubDays } from './describe-club-days.ts';
-import { GiftPicture } from './gift-picture.tsx';
+import { ClubGiftPicture } from './club-gift-picture.tsx';
 
 const ROW_HEIGHT = 59;
 
@@ -31,7 +31,7 @@ export const ClubGiftList = (props: ClubGiftListProps) => {
       {(gift) => (
         <div class={styles['gift']}>
           <span class={styles['picture']}>
-            <GiftPicture offer={gift().offer} iconUrl={props.describe(gift().offer).iconUrl} />
+            <ClubGiftPicture offer={gift().offer} iconUrl={props.describe(gift().offer).iconUrl} />
           </span>
           <span class={styles['emblem']}>
             <ArtIcon name="club-gift" title="HC" />

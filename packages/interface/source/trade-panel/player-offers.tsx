@@ -3,7 +3,7 @@ import type { FurnitureDescriber } from '../building-controls.ts';
 import type { FurniturePainterLoader } from '../furniture-painter.ts';
 import { TradeOffer } from '../trade-table/trade-offer.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { OfferSummary } from './offer-summary.tsx';
+import { TradeSideSummary } from './trade-side-summary.tsx';
 
 interface PlayerOffersProps {
   readonly ownSide: TradeSide;
@@ -35,7 +35,7 @@ export const PlayerOffers = (props: PlayerOffersProps) => {
         loadFurniturePainter={props.loadFurniturePainter}
         onWithdraw={isLocked(props.ownSide) ? undefined : props.onWithdraw}
       >
-        <OfferSummary side={props.ownSide} isLocked={isLocked(props.ownSide)} />
+        <TradeSideSummary side={props.ownSide} isLocked={isLocked(props.ownSide)} />
       </TradeOffer>
       <TradeOffer
         title={<OfferTitle traderName={props.partnerName} verb={readText('inventory.trading.isoffering')} />}
@@ -43,7 +43,7 @@ export const PlayerOffers = (props: PlayerOffersProps) => {
         describe={props.describe}
         loadFurniturePainter={props.loadFurniturePainter}
       >
-        <OfferSummary side={props.partnerSide} isLocked={isLocked(props.partnerSide)} />
+        <TradeSideSummary side={props.partnerSide} isLocked={isLocked(props.partnerSide)} />
       </TradeOffer>
     </>
   );

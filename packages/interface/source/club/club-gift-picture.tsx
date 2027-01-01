@@ -1,13 +1,13 @@
 import { type CatalogueOffer, findSingleProduct } from '@volt/world';
 import { Show } from 'solid-js';
-import styles from './gift-picture.module.css';
+import styles from './club-gift-picture.module.css';
 
-interface GiftPictureProps {
+interface ClubGiftPictureProps {
   readonly offer: CatalogueOffer;
   readonly iconUrl: string;
 }
 
-export const GiftPicture = (props: GiftPictureProps) => {
+export const ClubGiftPicture = (props: ClubGiftPictureProps) => {
   const quantity = () => findSingleProduct(props.offer)?.quantity ?? 1;
   return (
     <span class={styles['picture']}>

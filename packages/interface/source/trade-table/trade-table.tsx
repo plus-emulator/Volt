@@ -1,6 +1,6 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import type { TradeControls } from '../trade-controls.ts';
-import { OfferBrowser, type OfferSources } from './offer-browser.tsx';
+import { TradeBrowser, type OfferSources } from './trade-browser.tsx';
 import { type TradeAnswers, TradeCommands } from './trade-commands.tsx';
 import styles from './trade-table.module.css';
 
@@ -18,7 +18,7 @@ interface TradeTableProps extends OfferSources {
 
 export const TradeTable = (props: TradeTableProps) => (
   <div class={styles['table']}>
-    <OfferBrowser
+    <TradeBrowser
       {...props}
       isLocked={props.isAwaitingConfirmation || props.hasAccepted}
       onOffer={props.commands.offer}

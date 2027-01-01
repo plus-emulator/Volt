@@ -18,7 +18,7 @@ export interface OfferSources {
   readonly openPreview?: ProductPreviewOpener | undefined;
 }
 
-interface OfferBrowserProps extends OfferSources {
+interface TradeBrowserProps extends OfferSources {
   readonly isLocked: boolean;
   readonly onOffer: (furnitureIds: readonly number[]) => void;
 }
@@ -26,7 +26,7 @@ interface OfferBrowserProps extends OfferSources {
 const findTradable = ({ furniture }: FurnitureStack): readonly OwnedFurniture[] =>
   furniture.filter(({ canTrade }) => canTrade);
 
-export const OfferBrowser = (props: OfferBrowserProps) => {
+export const TradeBrowser = (props: TradeBrowserProps) => {
   const readText = useWindowTexts();
   const [wanted, setWanted] = createSignal(1);
   const offeredIds = createMemo(() => new Set(props.ownSide.furniture.map(({ id }) => id)));

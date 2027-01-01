@@ -7,9 +7,9 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-question.module.css';
-import { GiftPicture } from './gift-picture.tsx';
+import { ClubGiftPicture } from './club-gift-picture.tsx';
 
-interface GiftQuestionProps {
+interface ClubGiftQuestionProps {
   readonly offer: CatalogueOffer;
   readonly gift: OfferDescription;
   readonly confirmation: Confirmation;
@@ -18,7 +18,7 @@ interface GiftQuestionProps {
 
 const GIFT_RULES: WindowRules = { size: [280, 'auto'], place: 'center' };
 
-export const GiftQuestion = (props: GiftQuestionProps) => {
+export const ClubGiftQuestion = (props: ClubGiftQuestionProps) => {
   const readText = useWindowTexts();
   const isWaiting = () => props.confirmation.stage() === 'waiting';
   const close = (): void => {
@@ -29,7 +29,7 @@ export const GiftQuestion = (props: GiftQuestionProps) => {
       <Panel title={readText('catalog.club_gift.confirm')} rules={GIFT_RULES} onClose={close}>
         <div class={styles['gift']}>
           <span class={styles['picture']}>
-            <GiftPicture offer={props.offer} iconUrl={props.gift.iconUrl} />
+            <ClubGiftPicture offer={props.offer} iconUrl={props.gift.iconUrl} />
           </span>
           <span>{props.gift.title}</span>
           <div class={styles['choices']}>

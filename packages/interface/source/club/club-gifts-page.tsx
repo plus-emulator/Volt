@@ -10,7 +10,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { ClubGiftList } from './club-gift-list.tsx';
 import styles from './club-gifts-page.module.css';
 import { describeClubDays } from './describe-club-days.ts';
-import { GiftQuestion } from './gift-question.tsx';
+import { ClubGiftQuestion } from './club-gift-question.tsx';
 
 interface ClubGiftsPageProps {
   readonly controls: CatalogueControls;
@@ -91,7 +91,7 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
           <p class={styles['past']}>{describeClubDays(readText, 'past', elapsedDays())}</p>
           <Show when={confirmation.stage() !== 'choosing' && chosen()}>
             {(gift) => (
-              <GiftQuestion
+              <ClubGiftQuestion
                 offer={gift().offer}
                 gift={describer()(gift().offer)}
                 confirmation={confirmation}

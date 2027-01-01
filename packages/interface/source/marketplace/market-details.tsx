@@ -27,7 +27,7 @@ interface OfferHistoryProps {
   readonly history: MarketHistory | undefined;
 }
 
-const OfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistoryProps) => {
+const MarketOfferSummary = (props: Omit<MarketDetailsProps, 'onReturn'> & OfferHistoryProps) => {
   const readText = useWindowTexts();
   const averageDays = followSource(props.controls.marketplace, ({ rules }) => rules?.averageDays ?? 0);
   return (
@@ -108,7 +108,7 @@ export const MarketDetails = (props: MarketDetailsProps) => {
   return (
     <section class={styles['details']} aria-label={props.description.title}>
       <PushButton onPress={props.onReturn}>{readText('catalog.marketplace.offer_details.back')}</PushButton>
-      <OfferSummary {...props} history={history()} />
+      <MarketOfferSummary {...props} history={history()} />
       <OfferCharts history={history()} />
     </section>
   );

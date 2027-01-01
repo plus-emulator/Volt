@@ -56,7 +56,7 @@ const OfferIcon = (props: { readonly summary: PurchaseSummary }) => (
   </Show>
 );
 
-const OfferPicture = (props: { readonly paint: OfferPainting; readonly summary: PurchaseSummary }) => {
+const PurchasePicture = (props: { readonly paint: OfferPainting; readonly summary: PurchaseSummary }) => {
   const image = createMemo(() => props.paint());
   return (
     <Loading>
@@ -74,7 +74,7 @@ const PurchaseDetails = (props: Omit<PurchaseQuestionProps, 'isGift' | 'onConfir
     <div class={styles['details']} data-layout={props.summary.layout}>
       <div ref={props.purchase.holdPicture} class={styles['picture']}>
         <Show when={props.summary.paint} fallback={<OfferIcon summary={props.summary} />}>
-          {(paint) => <OfferPicture paint={paint()} summary={props.summary} />}
+          {(paint) => <PurchasePicture paint={paint()} summary={props.summary} />}
         </Show>
       </div>
       <div class={styles['properties']}>

@@ -11,13 +11,13 @@ import styles from './gift-order-panel.module.css';
 
 const HIDDEN_SENDER_PERMISSION = 'catalog.gift.staff';
 
-interface GiftCardProps {
+interface GiftMessageProps {
   readonly gift: Gift;
   readonly player: Player;
   readonly setMessageField: (field: HTMLTextAreaElement) => void;
 }
 
-export const GiftCard = (props: GiftCardProps) => {
+export const GiftMessage = (props: GiftMessageProps) => {
   const readText = useWindowTexts();
   const { loadBotImage } = useContext(PainterProvider);
   const ownDetails = followSource(props.player, ({ details }) => details);

@@ -12,7 +12,7 @@ import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { PurchaseQuestion, useOfferPainter } from '../catalogue-panel/purchase-question.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { createGift, type Gift } from './create-gift.ts';
-import { GiftCard } from './gift-card.tsx';
+import { GiftMessage } from './gift-message.tsx';
 import styles from './gift-order-panel.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { RecipientField } from './recipient-field.tsx';
@@ -28,7 +28,7 @@ interface GiftFormProps extends GiftOrderPanelProps {
   readonly options: WrappingOptions;
 }
 
-const GiftCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
+const GiftOrderCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
   const readText = useWindowTexts();
   return (
     <>
@@ -74,7 +74,7 @@ const GiftForm = (props: GiftFormProps) => {
           />
           <ArtIcon name="pen" title="" />
         </div>
-        <GiftCard
+        <GiftMessage
           gift={gift}
           player={props.controls.player}
           setMessageField={(field) => {
@@ -94,7 +94,7 @@ const GiftForm = (props: GiftFormProps) => {
           onChange={gift.setWrapping}
         />
       </fieldset>
-      <GiftCommands {...props} gift={gift} />
+      <GiftOrderCommands {...props} gift={gift} />
     </div>
   );
 };

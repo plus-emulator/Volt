@@ -1,14 +1,14 @@
 import type { TradeSide } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import styles from './offer-summary.module.css';
+import styles from './trade-side-summary.module.css';
 
-interface OfferSummaryProps {
+interface TradeSideSummaryProps {
   readonly side: TradeSide;
   readonly isLocked: boolean;
 }
 
-export const OfferSummary = (props: OfferSummaryProps) => {
+export const TradeSideSummary = (props: TradeSideSummaryProps) => {
   const readText = useWindowTexts();
   return (
     <p class={styles['summary']}>
