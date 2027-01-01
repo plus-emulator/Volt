@@ -1,5 +1,5 @@
 import type { Habbicon } from '@volt/world';
-import type { HabbiconGroup } from './create-habbicon-book.ts';
+import type { HabbiconGroup } from '../group-habbicons.ts';
 
 export interface TrayRow {
   readonly key: string;

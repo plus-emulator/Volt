@@ -1,6 +1,7 @@
 import { createMemo } from 'solid-js';
+import { groupOwnedHabbicons } from '../group-habbicons.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { groupFavourites, groupOwned, type HabbiconBook } from './create-habbicon-book.ts';
+import { groupFavourites, type HabbiconBook } from './create-habbicon-book.ts';
 import type { HabbiconChoice } from './habbicon-grid.tsx';
 import styles from './habbicon-tray.module.css';
 import { TrayRows } from './tray-rows.tsx';
@@ -31,7 +32,7 @@ export const HabbiconTray = (props: HabbiconTrayProps) => {
   const keys = () => TRAY_KEYS[props.shown];
   const groups = createMemo(() =>
     props.shown === 'owned'
-      ? groupOwned(props.book)
+      ? groupOwnedHabbicons(props.book.sets(), props.book.findSetTitle)
       : groupFavourites(props.book, readText('habbicons.favourites.title')),
   );
   const count = () => groups().reduce((sum, { habbicons }) => sum + habbicons.length, 0);

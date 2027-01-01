@@ -1,5 +1,6 @@
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { type HabbiconSetNamer, nameHabbiconSet } from '../group-habbicons.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -27,8 +28,13 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
   const [query, setQuery] = createSignal('');
   let isClosedByChoice = false;
   const findTitle = (code: string): string => titles().get(code) ?? code;
+  const nameSet: HabbiconSetNamer = (set) => nameHabbiconSet(titles(), set);
   const rows = createMemo(() =>
-    listHabbiconRows({ sets: sets(), recentIds: recentIds() }, { findTitle, readText }, query().trim().toLowerCase()),
+    listHabbiconRows(
+      { sets: sets(), recentIds: recentIds() },
+      { findTitle, nameSet, readText },
+      query().trim().toLowerCase(),
+    ),
   );
   const choose = (habbiconId: number, isKeptOpen: boolean): void => {
     if (newIds().has(habbiconId)) newThings.markSeen('habbicon', [habbiconId]);

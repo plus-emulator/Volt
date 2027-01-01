@@ -1,7 +1,7 @@
 import { createMemo, createSignal, onCleanup, Show } from 'solid-js';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
-import type { HabbiconGroup } from './create-habbicon-book.ts';
+import type { HabbiconGroup } from '../group-habbicons.ts';
 import { type HabbiconChoice, HabbiconGrid } from './habbicon-grid.tsx';
 import { countColumns, listTrayRows, measureTrayRow } from './list-tray-rows.ts';
 import styles from './tray-rows.module.css';

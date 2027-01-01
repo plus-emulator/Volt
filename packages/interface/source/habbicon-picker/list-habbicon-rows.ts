@@ -1,4 +1,5 @@
 import { type Habbicon, type Habbicons, isOwnedHabbicon, listHabbicons } from '@volt/world';
+import { groupOwnedHabbicons, type HabbiconSetNamer } from '../group-habbicons.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 export interface HabbiconRow {
@@ -31,12 +32,13 @@ type ShownHabbicons = Pick<Habbicons, 'recentIds' | 'sets'>;
 
 export interface HabbiconWords {
   readonly findTitle: (code: string) => string;
+  readonly nameSet: HabbiconSetNamer;
   readonly readText: TextReader;
 }
 
 const listSections = (
   { recentIds, sets = [] }: ShownHabbicons,
-  { findTitle, readText }: HabbiconWords,
+  { findTitle, nameSet, readText }: HabbiconWords,
   wanted: string,
 ): readonly HabbiconSection[] => {
   const owned = new Map(
@@ -56,10 +58,10 @@ const listSections = (
     return found.length > 0 ? [{ key: 'search', title: readText('habbicon.search.results'), habbicons: found }] : [];
   }
   const recent = recentIds.slice(0, MOST_RECENT).flatMap((id) => owned.get(id) ?? []);
-  const collections = sets.map((set) => ({
-    key: `set-${set.id}`,
-    title: findTitle(set.code),
-    habbicons: listHabbicons(set).filter(isOwnedHabbicon),
+  const collections = groupOwnedHabbicons(sets, nameSet).map(({ id, title, habbicons }) => ({
+    key: `set-${id}`,
+    title,
+    habbicons,
   }));
   return [
     {
