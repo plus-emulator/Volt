@@ -97,10 +97,7 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
 
 export const applyRoomPacket = createApplier<Room>({
   playerDescribed: (room, { id }) => room.recognizePlayer(id),
-  roomReady: (room, { roomId }) => {
-    room.clear();
-    room.startEntry(roomId);
-  },
+  roomReady: (room, { roomId }) => room.startEntry(roomId),
   roomClosed: (room) => room.leave(),
   roomRefused: (room, { reason }) => room.refuseEntry(REFUSALS_BY_REASON[reason] ?? 'denied'),
   hotelError: (room, { code }) => {

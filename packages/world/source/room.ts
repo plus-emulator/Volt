@@ -117,6 +117,7 @@ export class Room extends Subscribable<[RoomChange]> {
 
   startEntry(roomId: number, hasTriedPassword = false): void {
     const details = roomId === this.#visit.roomId ? this.#visit.details : undefined;
+    this.clear();
     this.#changeVisit({ phase: 'entering', roomId, details, refusal: undefined, hasTriedPassword });
   }
 

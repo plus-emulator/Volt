@@ -1,6 +1,6 @@
 import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
-import { type Accessor, Errored, lazy, Match, Show, Switch } from 'solid-js';
+import { type Accessor, Errored, lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
@@ -15,7 +15,6 @@ import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import type { PanelRequest } from '../hotel-panels/panel-names.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
-import { OpenRoomWait } from '../room-wait/open-room-wait.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -75,14 +74,9 @@ interface HotelStageProps extends HotelControls {
 
 const HotelStage = (props: HotelStageProps) => (
   <>
-    <Switch>
-      <Match when={props.visit.phase === 'inside'}>
-        <RoomInterface {...props} canBuild={props.canBuild} />
-      </Match>
-      <Match when={props.visit.phase === 'entering'}>
-        <OpenRoomWait />
-      </Match>
-    </Switch>
+    <Show when={props.visit.phase === 'inside'}>
+      <RoomInterface {...props} canBuild={props.canBuild} />
+    </Show>
     <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
       <HotelView news={props.news} player={props.player} parts={props.contributions.parts.hotelView} />
     </LoadedPanel>
