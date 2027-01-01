@@ -17,24 +17,22 @@ import { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
 import type { Point } from './projection.ts';
 import type { SpriteOwner } from './sprite.ts';
-import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { Landscape } from './surfaces/landscape.ts';
+import type { MarkedArea } from './surfaces/marked-area.ts';
 import { RoomLight } from './surfaces/room-light.ts';
+import { RoomShell, type SurfaceArtSource } from './surfaces/room-shell.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
-import { EMPTY_PATTERNS, type SurfacePatterns } from './surfaces/surface-patterns.ts';
 import { TileMarks } from './surfaces/tile-marks.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
-interface ArtSource extends AvatarArtSource, FurnitureArtSource {
+interface ArtSource extends AvatarArtSource, FurnitureArtSource, SurfaceArtSource {
   readonly loadLandscape: (id: string) => Promise<Landscape | undefined>;
-  readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
 }
 
 interface DressSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
-const SURFACE_CHANGES = new Set<RoomChange['kind']>(['surfaces', 'floorPlan', 'cleared']);
 const UNSEEN_CHANGES = new Set<RoomChange['kind']>([
   'visit',
   'rights',
@@ -53,7 +51,6 @@ export class RoomScene {
   readonly tileMarks: TileMarks;
   readonly lamps = new RoomLamps(() => this.#refresh());
   readonly #room: Room;
-  readonly #artSource: ArtSource;
   readonly #onChange: () => void;
   readonly #furnishings: Furnishings;
   readonly #avatars: AvatarCast;
@@ -61,9 +58,8 @@ export class RoomScene {
   readonly #dressers = new Dressers();
   readonly #dressedFurniture: DressedFurniture;
   readonly #arranger = new LayerArranger();
-  #patterns = EMPTY_PATTERNS;
+  readonly #shell: RoomShell;
   readonly #scenery: WindowScenery;
-  #surfaces: RoomSurfaces | undefined;
   #layers: readonly SceneLayer[] = [];
   #pointedOwner: SpriteOwner | undefined;
   #isStale = false;
@@ -71,8 +67,8 @@ export class RoomScene {
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
     this.#room = room;
     this.#light = new RoomLight(room, () => this.#furnishings.backdrop);
-    this.#artSource = artSource;
     this.#onChange = onChange;
+    this.#shell = new RoomShell(room, artSource, () => this.#refresh());
     this.tileMarks = new TileMarks(artSource.loadRareMarks, () => this.#refresh());
     this.#furnishings = new Furnishings({
       room,
@@ -97,7 +93,6 @@ export class RoomScene {
     this.#avatars = new AvatarCast(room, artSource, onChange);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
-    void this.#loadPatterns();
   }
 
   get highlights(): Highlights {
@@ -186,13 +181,20 @@ export class RoomScene {
     return floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined || companionCarrier.isCarrying;
   }
 
+  readonly markArea = (markedArea: MarkedArea | undefined): void => {
+    this.#dressedFurniture.fade(markedArea !== undefined);
+    this.#shell.markArea(markedArea);
+  };
+
   pointAt(point: Point | undefined, findMarkedTile = this.findWalkTile): void {
     const tile = point && findTile(point, this.#room.stackingMap);
     const freePoint = this.#isCarrying ? undefined : point;
     this.#pointedOwner = freePoint && this.findOwnerAt(freePoint);
-    const isOverSeat = freePoint && this.findWalkTile(freePoint, this.#pointedOwner) !== undefined;
-    const seatHeight = isOverSeat ? this.#furnishings.findSeatHeight(this.#pointedOwner) : undefined;
-    this.tileMarks.pointAt(freePoint && findMarkedTile(freePoint, this.#pointedOwner), seatHeight);
+    const walkPoint = this.#shell.hasMarkedArea ? undefined : freePoint;
+    this.tileMarks.pointAt(
+      walkPoint && findMarkedTile(walkPoint, this.#pointedOwner),
+      walkPoint && this.#findSeatHeight(walkPoint),
+    );
     this.floorCarrier.pointAt(tile);
     this.companionCarrier.pointAt(tile);
     this.wallCarrier.pointAt(point);
@@ -210,32 +212,30 @@ export class RoomScene {
       this.#dressers.nextChangeAt <= now,
     ];
     if (!changes.includes(true)) return;
-    this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
-    this.#scenery.update(this.#furnishings.wall.placedFurniture, this.#patterns.masks, now);
+    this.#scenery.update(this.#furnishings.wall.placedFurniture, this.#shell.patterns.masks, now);
     this.lamps.update({ furnitureChange, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
     this.#dressedFurniture.update(furnitureChange, now);
     this.#layers = this.#arranger.arrange(this.#room, {
-      surfaces: this.#light.illuminate(this.#surfaces),
+      surfaces: this.#light.illuminate(this.#shell.surfaces),
       windowViews: this.#scenery.windowViews,
       furniture: this.#dressedFurniture,
-      tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#patterns.tileCursor),
+      tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#shell.patterns.tileCursor),
       avatars: this.highlights.applyToAvatars(this.#dressers.dressAvatars(this.#avatars.members)),
     });
     this.#isStale = false;
   }
 
   #follow(change: RoomChange): void {
-    if (SURFACE_CHANGES.has(change.kind)) this.#surfaces = undefined;
+    this.#shell.follow(change);
     this.#furnishings.follow(change);
     this.#avatars.follow(change);
     this.#light.follow(change);
     if (!UNSEEN_CHANGES.has(change.kind)) this.#refresh();
   }
 
-  async #loadPatterns(): Promise<void> {
-    this.#patterns = await this.#artSource.loadSurfacePatterns();
-    this.#surfaces = undefined;
-    this.#refresh();
+  #findSeatHeight(point: Point): number | undefined {
+    const isOverSeat = this.findWalkTile(point, this.#pointedOwner) !== undefined;
+    return isOverSeat ? this.#furnishings.findSeatHeight(this.#pointedOwner) : undefined;
   }
 
   #refresh(): void {

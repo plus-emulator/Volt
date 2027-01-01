@@ -1,11 +1,10 @@
-import { type FloorPlan, listAreaTiles, type Tile, type TileArea } from '@volt/world';
+import type { FloorPlan, Tile } from '@volt/world';
 import type { Sprite } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarMarks } from '../avatar/avatar-marks.ts';
 import { placeSeatRing, placeTileCursor } from './tile-cursor.ts';
 
 const LOWEST_RAISED_SEAT = 0.8;
-const AREA_DEPTH = Number.NEGATIVE_INFINITY;
 
 interface PlacedMarks {
   readonly floorPlan: FloorPlan;
@@ -20,7 +19,6 @@ export class TileMarks {
   #seatHeight: number | undefined;
   #ring: SpriteAsset | undefined;
   #hasAskedForRing = false;
-  #area: TileArea | undefined;
   #placed: PlacedMarks | undefined;
 
   constructor(loadRareMarks: () => Promise<AvatarMarks>, onChange: () => void) {
@@ -33,11 +31,6 @@ export class TileMarks {
     if (isSameTile && seatHeight === this.#seatHeight) return;
     this.#pointedTile = tile;
     this.#seatHeight = seatHeight;
-    this.#change();
-  }
-
-  markArea(area: TileArea | undefined): void {
-    this.#area = area;
     this.#change();
   }
 
@@ -55,17 +48,11 @@ export class TileMarks {
   }
 
   #compose(floorPlan: FloorPlan, tileCursor: SpriteAsset): readonly Sprite[] {
-    const placeCursor = (tile: Tile): readonly Sprite[] => {
-      const z = floorPlan.heightAt(tile);
-      return z === undefined ? [] : [placeTileCursor({ ...tile, z }, tileCursor)];
-    };
-    const areaTiles = this.#area ? listAreaTiles(this.#area) : [];
-    return [
-      ...(this.#pointedTile
-        ? [...placeCursor(this.#pointedTile), ...this.#placeRing(this.#pointedTile, floorPlan)]
-        : []),
-      ...areaTiles.flatMap(placeCursor).map((cursor) => ({ ...cursor, depth: AREA_DEPTH })),
-    ];
+    const tile = this.#pointedTile;
+    if (!tile) return [];
+    const z = floorPlan.heightAt(tile);
+    const ring = this.#placeRing(tile, floorPlan);
+    return z === undefined ? ring : [placeTileCursor({ ...tile, z }, tileCursor), ...ring];
   }
 
   #placeRing(tile: Tile, floorPlan: FloorPlan): readonly Sprite[] {

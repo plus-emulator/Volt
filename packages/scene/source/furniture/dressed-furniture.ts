@@ -6,6 +6,8 @@ import type { Furnishings, FurnitureChange } from './furnishings.ts';
 import type { RedrawnFurniture } from './furniture-display.ts';
 import { Highlights } from './highlights.ts';
 
+const FADED_OPACITY = 0.2;
+
 interface DressOptions {
   readonly furnishings: Furnishings;
   readonly dressers: Dressers;
@@ -17,6 +19,8 @@ export class DressedFurniture {
   readonly #options: DressOptions;
   readonly #order = new DepthOrder();
   #sprites: Sprite[] = [];
+  readonly #fadedSprites = new WeakMap<Sprite, Sprite>();
+  #isFaded = false;
   #hasNewDress = false;
 
   constructor(options: DressOptions) {
@@ -29,6 +33,12 @@ export class DressedFurniture {
 
   countBehind(depth: number, knownCount: number): number {
     return this.#order.countBehind(depth, knownCount);
+  }
+
+  fade(isFaded: boolean): void {
+    if (isFaded === this.#isFaded) return;
+    this.#isFaded = isFaded;
+    this.dressAgain();
   }
 
   dressAgain(): void {
@@ -53,7 +63,14 @@ export class DressedFurniture {
   }
 
   #dress(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {
-    return this.highlights.apply(furniture, this.#options.dressers.dressFurniture(furniture, sprites));
+    const dressed = this.highlights.apply(furniture, this.#options.dressers.dressFurniture(furniture, sprites));
+    return this.#isFaded ? dressed.map((sprite) => this.#fade(sprite)) : dressed;
+  }
+
+  #fade(sprite: Sprite): Sprite {
+    const faded = this.#fadedSprites.get(sprite) ?? { ...sprite, opacity: (sprite.opacity ?? 1) * FADED_OPACITY };
+    this.#fadedSprites.set(sprite, faded);
+    return faded;
   }
 
   #exchange({ kind, placed, previousSprites }: RedrawnFurniture): boolean {

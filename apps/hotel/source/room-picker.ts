@@ -1,4 +1,4 @@
-import type { AreaGesture, RoomPicking } from '@volt/interface';
+import type { AreaGesture, MarkedArea, RoomPicking } from '@volt/interface';
 import { findTile, type Point, type RoomScene } from '@volt/scene';
 import { type FurnitureReference, type Room, spanTiles, type Tile, type TileArea } from '@volt/world';
 
@@ -31,8 +31,9 @@ export interface AreaDrag {
 
 export class RoomPicker implements RoomPicking {
   readonly highlight: RoomPicking['highlight'];
-  readonly showArea: RoomPicking['showArea'];
   readonly #room: Room;
+  readonly #scene: RoomScene;
+  #shownArea: MarkedArea | undefined;
   readonly #furniturePickers = new Pickers<Pick<FurnitureReference>>();
   readonly #avatarPickers = new Pickers<Pick<number>>();
   readonly #tilePickers = new Pickers<Pick<Tile>>();
@@ -43,9 +44,18 @@ export class RoomPicker implements RoomPicking {
 
   constructor(room: Room, scene: RoomScene) {
     this.#room = room;
+    this.#scene = scene;
     this.highlight = scene.highlights.show;
-    this.showArea = (area) => scene.tileMarks.markArea(area);
   }
+
+  get isMarkingArea(): boolean {
+    return this.#shownArea !== undefined;
+  }
+
+  readonly showArea: RoomPicking['showArea'] = (markedArea) => {
+    this.#shownArea = markedArea;
+    this.#scene.markArea(markedArea);
+  };
 
   readonly pickArea: RoomPicking['pickArea'] = (pick, gesture) => this.#areaPickers.add({ pick, gesture });
 
@@ -72,19 +82,21 @@ export class RoomPicker implements RoomPicking {
     if (!picker || (picker.gesture === 'shiftDrag' && !hasShift)) return undefined;
     const start = findTile(point, this.#room.floorPlan);
     if (!start) return undefined;
+    const tone = this.#shownArea?.tone ?? 'brighten';
+    const restore = (): void => this.#scene.markArea(this.#shownArea);
     let area = spanTiles(start, start);
-    this.showArea(area);
+    this.#scene.markArea({ area, tone });
     return {
       extend: (end) => {
         const tile = findTile(end, this.#room.floorPlan);
         if (tile) area = spanTiles(start, tile);
-        this.showArea(area);
+        this.#scene.markArea({ area, tone });
       },
       finish: () => {
-        this.showArea(undefined);
+        restore();
         picker.pick(area);
       },
-      cancel: () => this.showArea(undefined),
+      cancel: restore,
     };
   }
 }

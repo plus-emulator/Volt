@@ -184,6 +184,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | stack height    | How high a tile lifts what is placed on it         | magic tile         |
 | walk height     | How high avatars walk on a tile                    | magic tile         |
 | backdrop        | The colour behind the room                         | toner              |
+| marked area     | The floor tiles a window shows while one is chosen | selection          |
 | area hider      | Furniture that hides a part of the room            | area hide          |
 | billboard       | Furniture that shows a picture from the web        | ad, branding       |
 | badge display   | Furniture that shows a badge of its owner          | badge case         |

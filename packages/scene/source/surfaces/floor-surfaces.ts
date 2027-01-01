@@ -1,8 +1,15 @@
-import type { FloorPlan, Tile } from '@volt/world';
+import type { FloorPlan, Tile, TileArea } from '@volt/world';
 import { type FloorBlock, findFloorBlocks } from './floor-blocks.ts';
 import { projectVector } from '../projection.ts';
+import { changeTone, type MarkedArea } from './marked-area.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import type { Pattern } from './surface-patterns.ts';
+
+interface FloorStyle {
+  readonly pattern: Pattern;
+  readonly thickness: number;
+  readonly markedArea: MarkedArea | undefined;
+}
 
 const LEFT_EDGE_BRIGHTNESS = 0xdddddd;
 const RIGHT_EDGE_BRIGHTNESS = 0xbbbbbb;
@@ -54,5 +61,28 @@ const buildEdges = (block: FloorBlock, { frame, tint }: Pattern, thickness: numb
 export const buildTile = ({ x, y }: Tile, z: number, pattern: Pattern): Surface =>
   buildTop({ x, y, z, width: 1, length: 1 }, pattern);
 
-export const buildFloorSurfaces = (floorPlan: FloorPlan, pattern: Pattern, thickness: number): readonly Surface[] =>
-  findFloorBlocks(floorPlan).flatMap((block) => [...buildEdges(block, pattern, thickness), buildTop(block, pattern)]);
+const cropBlock = (block: FloorBlock, area: TileArea): FloorBlock | undefined => {
+  const x = Math.max(block.x, area.x);
+  const y = Math.max(block.y, area.y);
+  const width = Math.min(block.x + block.width, area.x + area.width) - x;
+  const length = Math.min(block.y + block.length, area.y + area.length) - y;
+  return width > 0 && length > 0 ? { x, y, z: block.z, width, length } : undefined;
+};
+
+const buildMarkedPart = (block: FloorBlock, { markedArea, pattern, thickness }: FloorStyle): readonly Surface[] => {
+  const marked = markedArea?.area && cropBlock(block, markedArea.area);
+  if (!marked) return [];
+  const [front, side] = buildEdges(marked, pattern, thickness);
+  const hasFront = marked.y + marked.length === block.y + block.length;
+  const hasSide = marked.x + marked.width === block.x + block.width;
+  return [hasFront && front, hasSide && side, buildTop(marked, pattern)]
+    .filter((surface) => typeof surface === 'object')
+    .map((surface) => changeTone(surface, markedArea.tone));
+};
+
+export const buildFloorSurfaces = (floorPlan: FloorPlan, style: FloorStyle): readonly Surface[] =>
+  findFloorBlocks(floorPlan).flatMap((block) => [
+    ...buildEdges(block, style.pattern, style.thickness),
+    buildTop(block, style.pattern),
+    ...buildMarkedPart(block, style),
+  ]);

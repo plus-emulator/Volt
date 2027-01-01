@@ -141,13 +141,17 @@ export class RoomPointer {
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
-    const { builder, picker, room } = this.#options;
+    const { builder, clicks, picker, room } = this.#options;
     const shortcut = this.#chooseShortcut(event);
     if (owner.kind === 'avatar') {
       if (picker.hasPickedAvatar(owner.roomIndex)) return true;
       return shortcut !== undefined && builder.changeCompanion(owner.roomIndex, shortcut);
     }
     if (picker.hasPicked(owner)) return true;
+    if (picker.isMarkingArea) {
+      clicks.click(undefined);
+      return true;
+    }
     if (!shortcut || !room.canBuild) return false;
     builder.changeFurniture(owner, shortcut);
     return true;
