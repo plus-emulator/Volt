@@ -5,8 +5,10 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './settings-frame.module.css';
 
+export type SettingsSection = 'sound' | 'chat' | 'other';
+
 interface SettingsFrameProps {
-  readonly name: 'sound' | 'chat' | 'other';
+  readonly name: SettingsSection;
   readonly title: string;
   readonly children: SolidElement;
   readonly onClose: () => void;

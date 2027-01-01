@@ -8,6 +8,7 @@ import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
+import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
 import { OpenSeasonalBalances } from '../seasonal-balances/open-seasonal-balances.tsx';
 import { ClubButton } from './club-button.tsx';
 import { EarningsButton } from './earnings-button.tsx';
@@ -21,7 +22,7 @@ interface PurseCardProps {
   readonly children: SolidElement;
   readonly onLogOut: () => void;
   readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety') => void;
-  readonly onOpenSettings: (section: string) => void;
+  readonly onOpenSettings: (section: SettingsSection) => void;
 }
 
 const NO_PLACE = {};

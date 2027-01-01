@@ -1,17 +1,18 @@
 import { createUniqueId, For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
 import styles from './settings-menu.module.css';
 
 const SECTIONS = [
-  ['audio', 'widget.memenu.settings.audio'],
+  ['sound', 'widget.memenu.settings.audio'],
   ['chat', 'widget.memenu.settings.chat'],
   ['other', 'widget.memenu.settings.other'],
 ] as const;
 
 interface SettingsMenuProps {
   readonly openerClass: string | undefined;
-  readonly onOpen: (section: string) => void;
+  readonly onOpen: (section: SettingsSection) => void;
 }
 
 export const SettingsMenu = (props: SettingsMenuProps) => {

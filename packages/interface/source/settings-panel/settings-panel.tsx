@@ -3,6 +3,7 @@ import type { Contributions } from '../contributions.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import { ChatSettings } from './chat-settings.tsx';
 import { OtherSettings } from './other-settings.tsx';
+import type { SettingsSection } from './settings-frame.tsx';
 import { SoundSettings } from './sound-settings.tsx';
 
 interface SettingsPanelProps {
@@ -12,15 +13,18 @@ interface SettingsPanelProps {
   readonly onClose: () => void;
 }
 
-export const SettingsPanel = (props: SettingsPanelProps) => (
-  <Switch
-    fallback={<OtherSettings controls={props.controls} contributions={props.contributions} onClose={props.onClose} />}
-  >
-    <Match when={props.section === 'audio'}>
-      <SoundSettings controls={props.controls} onClose={props.onClose} />
-    </Match>
-    <Match when={props.section === 'chat'}>
-      <ChatSettings controls={props.controls} onClose={props.onClose} />
-    </Match>
-  </Switch>
-);
+export const SettingsPanel = (props: SettingsPanelProps) => {
+  const isOpen = (section: SettingsSection): boolean => props.section === section;
+  return (
+    <Switch
+      fallback={<OtherSettings controls={props.controls} contributions={props.contributions} onClose={props.onClose} />}
+    >
+      <Match when={isOpen('sound')}>
+        <SoundSettings controls={props.controls} onClose={props.onClose} />
+      </Match>
+      <Match when={isOpen('chat')}>
+        <ChatSettings controls={props.controls} onClose={props.onClose} />
+      </Match>
+    </Switch>
+  );
+};
