@@ -29,5 +29,5 @@ export interface RankedWeek {
   readonly week: number;
   readonly weeksAgo: number;
   readonly oldestWeek: number;
-  readonly minutesToReset: number;
+  readonly resetsAt: number;
 }

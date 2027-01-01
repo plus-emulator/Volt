@@ -48,7 +48,10 @@ export const applySnowstormPacket = createPanelApplier<Snowstorm>({
   totalScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readMatchRanking('everyone', scores) }),
   friendScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readMatchRanking('friends', scores) }),
   groupScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readMatchRanking('groups', scores) }),
-  weeklyScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('everyone', scores) }),
-  weeklyFriendScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('friends', scores) }),
-  weeklyGroupScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('groups', scores) }),
+  weeklyScoresListed: (snowstorm, scores, now) =>
+    snowstorm.learn({ ranking: readWeeklyRanking('everyone', scores, now) }),
+  weeklyFriendScoresListed: (snowstorm, scores, now) =>
+    snowstorm.learn({ ranking: readWeeklyRanking('friends', scores, now) }),
+  weeklyGroupScoresListed: (snowstorm, scores, now) =>
+    snowstorm.learn({ ranking: readWeeklyRanking('groups', scores, now) }),
 });

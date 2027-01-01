@@ -1,5 +1,8 @@
 import type { TotalScoresListedPacket, WeeklyScoresListedPacket } from '@volt/protocol';
 import type { MatchRanking, MatchRankingScope } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
+
+const SECONDS_PER_MINUTE = 60;
 
 interface GroupScores {
   readonly ownGroupId?: number;
@@ -19,7 +22,8 @@ export const readMatchRanking = (
   week: undefined,
 });
 
-export const readWeeklyRanking = (scope: MatchRankingScope, scores: WeeklyScores): MatchRanking => {
+export const readWeeklyRanking = (scope: MatchRankingScope, scores: WeeklyScores, now: number): MatchRanking => {
   const { minutesToReset, oldestWeek, week, weeksAgo, year } = scores;
-  return { ...readMatchRanking(scope, scores), week: { minutesToReset, oldestWeek, week, weeksAgo, year } };
+  const resetsAt = addSeconds(now, minutesToReset * SECONDS_PER_MINUTE);
+  return { ...readMatchRanking(scope, scores), week: { resetsAt, oldestWeek, week, weeksAgo, year } };
 };

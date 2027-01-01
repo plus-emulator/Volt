@@ -90,7 +90,7 @@ const WeekArrows = (props: WeekArrowsProps) => (
       </button>
     </Show>
     <Show when={props.week.weeksAgo === 0}>
-      <WeekReset minutesLeft={props.week.minutesToReset} />
+      <WeekReset resetsAt={props.week.resetsAt} />
     </Show>
   </>
 );
