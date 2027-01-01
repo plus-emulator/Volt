@@ -7,7 +7,7 @@
     --box-name: #494949;
     --typed: #4a4a4a;
     --color-soft: #444;
-    --color-base: #ccc;
+    --color-base: var(--frame-ground, #ccc);
     --color-input: #fff;
     --menu: #d6d6d6;
     --color-hovered: #b2b2b2;
@@ -61,7 +61,6 @@
     --banner-shade: rgb(0 0 0 / 47.8%);
     --box-name: #b6b6b6;
     --color-soft: #c8c8c8;
-    --color-base: #1c1c1c;
     --color-input: #242424;
     --color-hovered: #414141;
     --color-text-on-field: #fff;
@@ -83,7 +82,6 @@
     --banner-edge: #2a3543;
     --box-name: #a4acb7;
     --color-soft: #c6ceda;
-    --color-base: #122132;
     --color-input: #162537;
     --color-hovered: #354557;
     --color-text-on-field: #f0f6ff;
@@ -103,7 +101,6 @@
     --banner-edge: #443854;
     --box-name: #b7acbd;
     --color-soft: #dacfde;
-    --color-base: #31253f;
     --color-input: #302441;
     --color-hovered: #544666;
     --color-text-on-field: #fff5ff;
@@ -123,7 +120,6 @@
     --banner-edge: #29423c;
     --box-name: #a3b6ac;
     --color-soft: #c6d9cc;
-    --color-base: #132d25;
     --color-input: #132e27;
     --color-hovered: #345147;
     --color-text-on-field: #f0fff2;
@@ -143,7 +139,6 @@
     --banner-edge: #ffdeea;
     --box-name: #594c52;
     --color-soft: #50464b;
-    --color-base: #fcdeeb;
     --color-input: #fffdfe;
     --color-hovered: #fef2f7;
     --color-text-on-field: #231d20;
@@ -165,7 +160,6 @@
     --banner-edge: #def0f8;
     --box-name: #45525c;
     --color-soft: #414b52;
-    --color-base: #dfedf7;
     --color-input: #fff;
     --color-hovered: #f4f9fc;
     --color-text-on-field: #192127;
@@ -187,7 +181,6 @@
     --banner-edge: #57282f;
     --box-name: #bea4a3;
     --color-soft: #e2c8c5;
-    --color-base: #47141b;
     --color-input: #39141b;
     --color-hovered: #6b353c;
     --color-text-on-field: #fff2ec;
