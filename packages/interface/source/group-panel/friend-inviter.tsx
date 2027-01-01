@@ -13,7 +13,7 @@ import type { GroupPanelProps } from './group-panel-props.ts';
 import { InvitedFriendRow } from './invited-friend-row.tsx';
 import type { TextReader } from '../window-texts.tsx';
 
-const ROW_HEIGHT = 54;
+const ROW_HEIGHT = 58;
 const LONGEST_NAME = 25;
 const PAGE_SIZE = 50;
 
