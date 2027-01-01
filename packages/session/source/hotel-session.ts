@@ -63,6 +63,7 @@ export class HotelSession {
     catalogueChanged: (session) => session.#refreshCatalogue(),
     roomForwarded: (session, { roomId }) => session.enterRoom(roomId),
     roomCreated: (session, { roomId }) => session.enterRoom(roomId),
+    doorbellRung: (session, { playerName }) => session.#refuseUnlistedVisitor(playerName),
     doorOpened: (session, packet) => session.#enterOpenedRoom(packet),
     roomEntered: (session) => session.rankings.requestAll(),
     groupFounded: (session, packet) => session.#showFoundedGroup(packet),
@@ -211,6 +212,11 @@ export class HotelSession {
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {
     const isStillWaiting = this.#options.world.room.visit.phase === 'waitingAtDoor';
     if (playerName === '' && isStillWaiting) this.#socket.send(encodeEnterOpenedRoom({ roomId }));
+  }
+
+  #refuseUnlistedVisitor(playerName: string): void {
+    const isListed = this.#options.world.room.visitorsAtDoor.names.includes(playerName);
+    if (playerName !== '' && !isListed) this.panelCommands.moderation.answerDoorbell(playerName, false);
   }
 
   #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {

@@ -9,15 +9,11 @@ import {
   encodeStopIgnoring,
 } from '@volt/protocol/panel-packets.ts';
 import type { Room } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const BAN_DURATIONS = { hour: 'RWUAM_BAN_USER_HOUR', day: 'RWUAM_BAN_USER_DAY', forever: 'RWUAM_BAN_USER_PERM' };
 
 export class ModerationCommands {
-  static readonly follow = createApplier<ModerationCommands>({
-    doorbellRung: (moderation, { playerName }) => moderation.#refuseUnlisted(playerName),
-  });
   readonly #room: Room;
   readonly #send: PacketSender;
 
@@ -58,9 +54,4 @@ export class ModerationCommands {
   readonly stopIgnoring = (accountId: number): void => {
     this.#send(encodeStopIgnoring({ accountId }));
   };
-
-  #refuseUnlisted(playerName: string): void {
-    if (playerName === '' || this.#room.visitorsAtDoor.names.includes(playerName)) return;
-    this.answerDoorbell(playerName, false);
-  }
 }
