@@ -79,12 +79,15 @@ export const shownWhen =
 export const when = (at: number, values: readonly number[], fields: readonly WiredField[]): WiredField =>
   shownWhen((form) => values.includes(form.readNumber(at)), fields);
 
-export const refusedWhen =
-  (isFaulty: (form: WiredForm) => boolean, fault: WiredTextKey): WiredField =>
+export const refusedFor =
+  (findFault: (form: WiredForm) => FieldText | undefined): WiredField =>
   (props) => {
-    onCleanup(props.form.watchFault(() => (isFaulty(props.form) ? fault : undefined)));
+    onCleanup(props.form.watchFault(() => findFault(props.form)));
     return undefined;
   };
+
+export const refusedWhen = (isFaulty: (form: WiredForm) => boolean, fault: WiredTextKey): WiredField =>
+  refusedFor((form) => (isFaulty(form) ? fault : undefined));
 
 export const enabledWhen =
   (isEnabled: (form: WiredForm) => boolean, fields: readonly WiredField[]): WiredField =>

@@ -1,28 +1,17 @@
-import type { AmountRow } from '../wired-fields/amount-row.ts';
 import type { ColorOption } from '../color-choice/color-choice.tsx';
 import type { FieldText } from '../wired-fields/field-text.ts';
 import { usage, warning } from '../wired-fields/note.tsx';
 import { slider } from '../wired-fields/number-fields.tsx';
-import {
-  check,
-  checks,
-  indexedColor,
-  menu,
-  radioRows,
-  radios,
-  select,
-  selectOf,
-  titled,
-} from '../wired-fields/plain-fields.tsx';
-import { rows, rowText } from '../wired-fields/row-fields.tsx';
-import { enabledWhen, type Fold, refusedWhen, section, when } from '../wired-fields/section.tsx';
+import { check, checks, indexedColor, menu, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
+import { countBytes } from '../wired-fields/row-faults.ts';
+import { enabledWhen, type Fold, refusedWhen, section } from '../wired-fields/section.tsx';
 import { describeNotice, messageBox } from '../wired-fields/message-field.tsx';
 import { removeEmoji } from '../wired-fields/remove-emoji.ts';
 import { text } from '../wired-fields/text-fields.tsx';
-import { amountInput, variableSelect } from '../wired-fields/variable-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
-import { furnitureRow, playerRow, type SourceRow } from '../wired-panel/source-rows.ts';
-import { BUBBLE_WIDTHS, EVERY_HOLDER, REFERENCE_TITLE } from './shared-choices.ts';
+import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { BUBBLE_WIDTHS } from './shared-choices.ts';
+import { listSentSources, sentRows } from './link-rows.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_MESSAGE = 400;
@@ -37,8 +26,6 @@ const SIGN_COLORS: readonly ColorOption[] = [
   { name: 'Cyan', hexCode: '4fcbd3' },
   { name: 'Grey', hexCode: 'e5e9ef' },
 ];
-const LONGEST_ROW_TEXT = 200;
-const NUMBERS_PER_ROW = 3;
 
 const NOTICE_STYLES = titled(
   [34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252],
@@ -67,34 +54,7 @@ const windowBox = (group: FieldText, option: FieldText, fold?: Fold) =>
 
 const links = furnitureRow(0, 'wiredfurni.params.link.endpoints');
 
-const MOST_ROWS = 12;
 const MOST_MESSAGE_BYTES = 1000;
-
-const countBytes = (words: string): number => new TextEncoder().encode(words).length;
-
-const sentValue = (row: number): AmountRow => {
-  const optionAt = 1 + row * NUMBERS_PER_ROW;
-  return {
-    title: REFERENCE_TITLE,
-    optionAt,
-    numberAt: optionAt + 1,
-    holderAt: optionAt + 2,
-    furniture: row + 1,
-    player: row,
-    slot: row,
-    holders: EVERY_HOLDER,
-    need: 'hasValue',
-    isUsed: (form) => row < form.readNumber(0) && [1, 2].includes(form.readNumber(optionAt)),
-  };
-};
-
-const listRowSources = (): readonly SourceRow[] => Array.from({ length: MOST_ROWS }, (_unused, row) => sentValue(row));
-
-const SENT_VALUES = [
-  { value: 0, title: 'wiredfurni.params.link.source.number' },
-  { value: 2, title: 'wiredfurni.params.link.source.variable_text' },
-  { value: 3, title: 'wiredfurni.params.link.source.message' },
-] as const;
 
 const isOwnMessage = (form: WiredForm): boolean => form.readNumber(0) === 1;
 
@@ -142,24 +102,7 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
     ),
     enabledWhen(isOwnMessage, [messageBox({ longest: 1000, height: 60, isUsed: isOwnMessage })]),
   ),
-  64: describeWith(
-    { sources: [links, ...listRowSources()], hasPicksInSources: true, width: 1.4 },
-    ...rows((row) => {
-      const value = sentValue(row);
-      const at = value.optionAt;
-      return {
-        beside: selectOf('wiredfurni.params.link.source', SENT_VALUES, {
-          read: (form) => (form.readNumber(at) === 1 ? 0 : form.readNumber(at)),
-          write: (form, chosen) => form.writeNumber(at, chosen),
-        }),
-        below: [
-          when(at, [0, 1], [amountInput(value, 'wiredfurni.params.link.value')]),
-          when(at, [2], [variableSelect({ slot: row, holderAt: at + 2, need: 'hasValue' })]),
-          when(at, [3], [rowText(row, 'wiredfurni.params.link.message', LONGEST_ROW_TEXT)]),
-        ],
-      };
-    }),
-  ),
+  64: describeWith({ sources: [links, ...listSentSources()], hasPicksInSources: true, width: 1.4 }, ...sentRows),
   67: windowBox('wired.ui.replacement', 'wiredfurni.params.open_ui.option'),
   68: windowBox('wired.ui.window_id', 'wiredfurni.params.close_ui.option', 'folded'),
   82: describeWith(

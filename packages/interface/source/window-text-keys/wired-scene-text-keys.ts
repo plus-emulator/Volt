@@ -93,6 +93,7 @@ export const WIRED_SCENE_TEXT_KEYS = [
   'wiredfurni.params.link.message',
   'wiredfurni.params.link.message_source',
   'wiredfurni.params.link.message_too_large',
+  'wiredfurni.params.link.select_source_variable',
   'wiredfurni.params.link.source',
   'wiredfurni.params.link.source.message',
   'wiredfurni.params.link.source.number',

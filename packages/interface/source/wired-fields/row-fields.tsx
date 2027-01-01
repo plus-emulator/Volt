@@ -8,12 +8,17 @@ import { Fields, Section, section } from './section.tsx';
 
 type Row = readonly [key: string, text: string];
 
+interface RowTextRules {
+  readonly longest: number;
+  readonly tidy?: (written: string) => string;
+}
+
 interface RowFields {
   readonly beside: WiredField;
   readonly below: readonly WiredField[];
 }
 
-const MOST_ROWS = 12;
+export const MOST_ROWS = 12;
 const LONGEST_KEY = 40;
 const ROW_COUNTS = Array.from({ length: MOST_ROWS + 1 }, (_unused, value) => ({ value, title: `${value}` }));
 
@@ -31,7 +36,7 @@ const readRows = (form: WiredForm): readonly unknown[] => {
   }
 };
 
-const readCount = (form: WiredForm): number => Math.min(MOST_ROWS, Math.max(0, form.readNumber(0)));
+export const readCount = (form: WiredForm): number => Math.min(MOST_ROWS, Math.max(0, form.readNumber(0)));
 
 const writeRows = (form: WiredForm, count: number, change?: { readonly position: number; readonly row: Row }): void => {
   const rows = readRows(form);
@@ -50,16 +55,26 @@ const readRow = (form: WiredForm, position: number): Row => {
   return isRow(row) ? row : EMPTY_ROW;
 };
 
+const KEY_EDGES = /^_+|_+$/g;
+
+const normalizeKey = (key: string): string => key.trim().replaceAll(' ', '_').replaceAll(KEY_EDGES, '').toLowerCase();
+
+export const readRowKey = (form: WiredForm, position: number): string => normalizeKey(readRow(form, position)[0]);
+
+export const readRowText = (form: WiredForm, position: number): string => readRow(form, position)[1];
+
 export const rowText =
-  (position: number, title: FieldText, longest: number): WiredField =>
+  (position: number, title: FieldText, { longest, tidy = (written) => written }: RowTextRules): WiredField =>
   (props) => (
     <input
       class={textStyles['field']}
       type="text"
       aria-label={props.form.text(title)}
       maxlength={longest}
-      value={readRow(props.form, position)[1]}
-      onInput={(event) => writeRow(props.form, position, [readRow(props.form, position)[0], event.currentTarget.value])}
+      value={readRowText(props.form, position)}
+      onInput={(event) =>
+        writeRow(props.form, position, [readRow(props.form, position)[0], tidy(event.currentTarget.value)])
+      }
     />
   );
 
@@ -72,7 +87,12 @@ const rowKey =
       aria-label={props.form.text('wiredfurni.params.link.key')}
       maxlength={LONGEST_KEY}
       value={readRow(props.form, position)[0]}
-      onInput={(event) => writeRow(props.form, position, [event.currentTarget.value, readRow(props.form, position)[1]])}
+      onInput={(event) =>
+        writeRow(props.form, position, [event.currentTarget.value, readRowText(props.form, position)])
+      }
+      onChange={(event) =>
+        writeRow(props.form, position, [normalizeKey(event.currentTarget.value), readRowText(props.form, position)])
+      }
     />
   );
 

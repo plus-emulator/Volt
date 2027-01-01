@@ -1,29 +1,22 @@
 import { PLAYER_HOLDER } from '@volt/world';
 import { ownWords } from '../wired-fields/field-text.ts';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
 import { menuLink, note, usage } from '../wired-fields/note.tsx';
 import { slider } from '../wired-fields/number-fields.tsx';
-import { bitRows, check, checks, radioRows, radios, select, titled } from '../wired-fields/plain-fields.tsx';
-import { rows, rowText } from '../wired-fields/row-fields.tsx';
+import { bitRows, check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { section, when } from '../wired-fields/section.tsx';
 import { inputNames } from '../wired-fields/input-rows.tsx';
 import { text, textMenu } from '../wired-fields/text-fields.tsx';
-import { variable, variableSelect } from '../wired-fields/variable-fields.tsx';
+import { variable } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { receivedRows } from './link-rows.ts';
 import { groupChoice } from './player-fields.ts';
 import { ANY_TEAM, clockTime, ELAPSED, LONGEST_NAME, TARGET_HOLDERS } from './shared-choices.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_KEYWORD = 100;
-const LONGEST_PLACEHOLDER = 40;
 const PICKED_BOXES = 1;
 const NOT_CHOSEN = { value: '', title: 'wiredfurni.context_menu.unconfigured' } as const;
-const DESTINATIONS = [
-  { value: 0, title: 'wiredfurni.params.link.destination.placeholder' },
-  { value: 1, title: 'wiredfurni.params.link.destination.variable' },
-] as const;
-
 const botName = text('wiredfurni.params.bot.name', { longest: LONGEST_NAME, hint: 'wiredfurni.tooltip.botname' });
 const bot = playerRow(0, 'wiredfurni.params.sources.users.title.bots');
 const windows = {
@@ -139,16 +132,7 @@ export const TRIGGER_BOXES: WiredDescriptions = {
   ),
   28: describeWith({ width: 1.5 }, usage('wiredfurni.params.room_initialized.usage_info')),
   29: describeWith(links, usage('wiredfurni.params.link.receive_message_info')),
-  30: describeWith(
-    { ...links, width: 1.4 },
-    ...rows((row) => ({
-      beside: select(1 + row, 'wiredfurni.params.link.destination', DESTINATIONS),
-      below: [
-        when(1 + row, [0], [rowText(row, 'wiredfurni.params.link.placeholder', LONGEST_PLACEHOLDER)]),
-        when(1 + row, [1], [variableSelect({ slot: row, holder: STACK_HOLDER, need: 'canBeWritten' })]),
-      ],
-    })),
-  ),
+  30: describeWith({ ...links, width: 1.4 }, ...receivedRows),
   31: describe(
     groupChoice,
     radios('wiredfurni.params.group_membership_change', 0, [
