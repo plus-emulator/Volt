@@ -7,6 +7,7 @@
   "rules": {
     "code-rules/no-vague-names": "error",
     "code-rules/boolean-name-prefix": "error",
+    "code-rules/no-constant-style": "error",
     "code-rules/no-destructured-props": "error",
     "code-rules/lazy-panel-boundary": "error",
     "code-rules/no-element-spread": "error",
