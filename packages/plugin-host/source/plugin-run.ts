@@ -35,7 +35,11 @@ export class PluginRun {
   }
 
   get isStopped(): boolean {
-    return this.stopSignal.aborted;
+    return this.stopSignal.aborted || this.#hasFailedTooOften;
+  }
+
+  get #hasFailedTooOften(): boolean {
+    return this.#errorCount >= MOST_ERRORS;
   }
 
   keep(remove: () => void): () => void {
@@ -84,6 +88,7 @@ export class PluginRun {
   }
 
   fail(kind: string, error: unknown): void {
+    if (this.#hasFailedTooOften) return;
     this.#errorCount += 1;
     this.#options.onError(kind, error);
     if (this.#errorCount === MOST_ERRORS) queueMicrotask(() => this.stop());
@@ -95,7 +100,7 @@ export class PluginRun {
   }
 
   stop(): void {
-    if (this.isStopped) return;
+    if (this.stopSignal.aborted) return;
     this.#stopping.abort();
     for (const remove of this.#removals) remove();
     try {
