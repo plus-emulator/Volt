@@ -48,7 +48,7 @@
       display: none;
     }
 
-    & img[data-group-type] {
+    & img[data-group-access] {
       margin-inline-end: 0.375rem;
       vertical-align: -0.1875rem;
     }

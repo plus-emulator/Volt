@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { describeDay } from '../describe-time.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import { TYPE_ICONS } from '../group-panel/join-button.tsx';
+import { ACCESS_PICTURES } from '../group-panel/join-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ProfileGroupFooter } from './profile-group-footer.tsx';
 import { ProfileGroupLinks } from './profile-group-links.tsx';
@@ -29,7 +29,7 @@ export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
       </span>
       <div class={styles['about']}>
         <div class={styles['name']}>
-          <img src={groups.locateImage(TYPE_ICONS[props.details.access])} alt="" />
+          <img src={groups.locateImage(ACCESS_PICTURES[props.details.access])} alt="" />
           <Show when={props.details.canMembersDecorate}>
             <img src={groups.locateImage('guilds/group_decorate_icon.png')} alt="" />
           </Show>

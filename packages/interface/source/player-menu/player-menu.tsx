@@ -9,7 +9,7 @@ import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AmbassadorButtons } from './ambassador-buttons.tsx';
-import { MainButtons } from './main-buttons.tsx';
+import { PlayerMainButtons } from './main-buttons.tsx';
 import { ModerationButtons } from './moderation-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 import { RelationshipButtons } from './relationship-buttons.tsx';
@@ -42,7 +42,7 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
     >
       <Switch>
         <Match when={submenu() === undefined}>
-          <MainButtons
+          <PlayerMainButtons
             people={props.people}
             target={props.target}
             permissions={permissions()}

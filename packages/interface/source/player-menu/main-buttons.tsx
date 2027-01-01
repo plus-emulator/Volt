@@ -11,14 +11,14 @@ import type { PlayerSubmenu } from './player-submenu.ts';
 import { SocialButtons } from './social-buttons.tsx';
 import { openStaffWindow } from '../staff-panel/open-staff-window.ts';
 
-interface MainButtonsProps {
+interface PlayerMainButtonsProps {
   readonly people: PeopleControls;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }
 
-export const MainButtons = (props: MainButtonsProps) => {
+export const PlayerMainButtons = (props: PlayerMainButtonsProps) => {
   const { avatar, contributions, player, profile, room, staff } = props.people;
   const readText = useWindowTexts();
   const accountId = () => props.target.accountId;

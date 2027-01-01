@@ -9,12 +9,12 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { DanceButtons } from './dance-buttons.tsx';
 import { DismountButton } from './dismount-button.tsx';
 import { ExpressionButtons } from './expression-buttons.tsx';
-import { MainButtons, type MainButtonsProps, type OwnSubmenu } from './main-buttons.tsx';
+import { OwnMainButtons, type OwnMainButtonsProps, type OwnSubmenu } from './main-buttons.tsx';
 import { hasChosenEffect } from './read-effect.ts';
 import { SignButtons } from './sign-buttons.tsx';
 
 interface OwnAvatarMenuProps
-  extends Omit<MainButtonsProps, 'danceNumber' | 'hasEffect' | 'isRiding' | 'onOpenSubmenu'> {
+  extends Omit<OwnMainButtonsProps, 'danceNumber' | 'hasEffect' | 'isRiding' | 'onOpenSubmenu'> {
   readonly target: Avatar;
   readonly care: PetCare;
   readonly followAvatar: RoomView['followAvatar'];
@@ -37,7 +37,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
       <Switch
         fallback={
           <>
-            <MainButtons
+            <OwnMainButtons
               {...props}
               danceNumber={props.target.danceNumber}
               hasEffect={hasChosenEffect(props.target)}

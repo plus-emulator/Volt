@@ -22,12 +22,12 @@ const ACCESS_CHOICES: readonly {
   { value: 'closed', key: 'private' },
 ];
 
-const GroupTypeBox = (props: GroupRulesProps) => {
+const GroupAccessBox = (props: GroupRulesProps) => {
   const readText = useWindowTexts();
   return (
     <>
-      <h3 class={[styles['caption'], styles['typeCaption']]}>{readText('group.edit.settings.type.caption')}</h3>
-      <fieldset class={[styles['box'], styles['types']]} aria-label={readText('group.edit.settings.type.caption')}>
+      <h3 class={[styles['caption'], styles['accessCaption']]}>{readText('group.edit.settings.type.caption')}</h3>
+      <fieldset class={[styles['box'], styles['access']]} aria-label={readText('group.edit.settings.type.caption')}>
         <span class={windowStyles['slot']} />
         <For each={ACCESS_CHOICES}>
           {({ key, value }, index) => (
@@ -53,7 +53,7 @@ export const GroupRules = (props: GroupRulesProps) => {
   const readText = useWindowTexts();
   return (
     <>
-      <GroupTypeBox {...props} />
+      <GroupAccessBox {...props} />
       <h3 class={[styles['caption'], styles['invitationCaption']]}>
         {readText('group.edit.settings.invitations.caption')}
       </h3>

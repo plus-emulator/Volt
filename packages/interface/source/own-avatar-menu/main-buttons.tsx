@@ -13,7 +13,7 @@ const EFFECTS_LINK = 'inventory/open/effects';
 
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
-export interface MainButtonsProps extends RearrangeButtonProps {
+export interface OwnMainButtonsProps extends RearrangeButtonProps {
   readonly people: PeopleControls;
   readonly danceNumber: number;
   readonly isRiding: boolean;
@@ -21,7 +21,7 @@ export interface MainButtonsProps extends RearrangeButtonProps {
   readonly onOpenSubmenu: (submenu: OwnSubmenu) => void;
 }
 
-export const MainButtons = (props: MainButtonsProps) => {
+export const OwnMainButtons = (props: OwnMainButtonsProps) => {
   const { announcements, avatar, player, profile, room } = props.people;
   const readText = useWindowTexts();
   const canChangeName = followSource(player, ({ details }) => details?.canChangeName ?? false);
