@@ -1,4 +1,4 @@
-import type { Habbicon, HabbiconSet, Price } from '@volt/world';
+import { type Habbicon, type HabbiconSet, isOwnedHabbicon, type Price } from '@volt/world';
 import { Show, untrack, useContext } from 'solid-js';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import type { HabbiconControls } from '../habbicon-controls.ts';
@@ -15,7 +15,7 @@ import type { HabbiconBook } from './create-habbicon-book.ts';
 import { createHabbiconOrder, type HabbiconOrder } from './create-habbicon-order.ts';
 import { HabbiconPrice } from './habbicon-price.tsx';
 import styles from './habbicon-purchase.module.css';
-import { countCollected, listMissing } from './measure-collection.ts';
+import { listMissing } from './measure-collection.ts';
 
 interface HabbiconPurchaseProps {
   readonly order: HabbiconOrder;
@@ -32,13 +32,14 @@ const SetSaving = (props: { readonly set: HabbiconSet }) => {
   const readText = useWindowTexts();
   const fullPrice = () => listMissing(props.set).reduce((sum, habbicon) => sum + takeMainAmount(habbicon), 0);
   const saving = () => fullPrice() - takeMainAmount(props.set);
+  const writeAmount = (amount: number): string => (props.set.price.credits > 0 ? `${amount}c` : String(amount));
   return (
     <Show when={saving() > 0}>
       <p class={styles['saving']}>
-        {readText('habbicon_purchase.confirm.normal_price')} <span>{fullPrice()}</span>
+        {readText('habbicon_purchase.confirm.normal_price')} <span>{writeAmount(fullPrice())}</span>
       </p>
       <p class={styles['saving']}>
-        <b>{readText('habbicon_purchase.confirm.discount')}</b> <b>{saving()}</b>
+        <b>{readText('habbicon_purchase.confirm.discount')}</b> <b>{writeAmount(saving())}</b>
       </p>
     </Show>
   );
@@ -77,7 +78,7 @@ const PurchaseGain = (props: { readonly set: HabbiconSet; readonly setTitle: str
 const PurchaseProgress = (props: { readonly set: HabbiconSet }) => {
   const readText = useWindowTexts();
   const total = () => props.set.habbicons.length;
-  const progress = () => Math.min(total(), countCollected(props.set) + 1);
+  const progress = () => Math.min(total(), props.set.habbicons.filter(isOwnedHabbicon).length + 1);
   return (
     <>
       <p>{readText('habbicon_purchase.confirm.habbicon.desc')}</p>

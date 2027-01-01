@@ -7,12 +7,12 @@ import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AlbumHeader } from './album-header.tsx';
+import { ChosenHabbicon } from './chosen-habbicon.tsx';
 import { createHabbiconBook, type HabbiconBook } from './create-habbicon-book.ts';
 import type { HabbiconOrder } from './create-habbicon-order.ts';
 import { createPopupChoice } from './create-popup-choice.ts';
 import { HabbiconAlbum } from './habbicon-album.tsx';
 import styles from './habbicon-panel.module.css';
-import { HabbiconPopup } from './habbicon-popup.tsx';
 import { HabbiconPurchase } from './habbicon-purchase.tsx';
 import { HabbiconTray, type TrayName } from './habbicon-tray.tsx';
 
@@ -39,11 +39,7 @@ const HabbiconHub = (props: HabbiconHubProps) => {
   const readText = useWindowTexts();
   const choice = createPopupChoice(props.book.findTitle);
   const [tab, setTab] = createSignal<TrayName>();
-  const orderHabbicon = (habbiconId: number): void => {
-    const order = props.book.findOrder(habbiconId);
-    if (order) props.onOrder(order);
-    choice.dismiss();
-  };
+  const [chosenSetId, setChosenSetId] = createSignal<number>();
   return (
     <div class={styles['hub']} onWheel={choice.dismiss}>
       <AlbumHeader sets={props.book.sets()} />
@@ -59,28 +55,26 @@ const HabbiconHub = (props: HabbiconHubProps) => {
           when={tab()}
           keyed
           fallback={
-            <HabbiconAlbum book={props.book} choice={choice} controls={props.controls} onOrder={props.onOrder} />
+            <HabbiconAlbum
+              book={props.book}
+              choice={choice}
+              controls={props.controls}
+              chosenSetId={chosenSetId()}
+              onChooseSet={setChosenSetId}
+              onOrder={props.onOrder}
+            />
           }
         >
           {(shown) => <HabbiconTray shown={shown} book={props.book} choice={choice} />}
         </Show>
       </div>
-      <Show when={choice.chosen()} keyed>
-        {({ habbiconId, place }) => (
-          <Show when={props.book.findHabbicon(habbiconId)}>
-            {(habbicon) => (
-              <HabbiconPopup
-                habbicon={habbicon()}
-                title={props.book.findTitle(habbiconId)}
-                place={place}
-                controls={props.controls}
-                onBuy={() => orderHabbicon(habbiconId)}
-                onClose={() => choice.dismissOnly(habbiconId)}
-              />
-            )}
-          </Show>
-        )}
-      </Show>
+      <ChosenHabbicon
+        book={props.book}
+        choice={choice}
+        controls={props.controls}
+        isInTray={tab() !== undefined}
+        onOrder={props.onOrder}
+      />
     </div>
   );
 };

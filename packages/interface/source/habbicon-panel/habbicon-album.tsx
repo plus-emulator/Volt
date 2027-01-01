@@ -1,4 +1,4 @@
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { HabbiconBook } from './create-habbicon-book.ts';
@@ -11,13 +11,14 @@ interface HabbiconAlbumProps {
   readonly book: HabbiconBook;
   readonly choice: HabbiconChoice;
   readonly controls: HabbiconControls;
+  readonly chosenSetId: number | undefined;
+  readonly onChooseSet: (setId: number) => void;
   readonly onOrder: (order: HabbiconOrder) => void;
 }
 
 export const HabbiconAlbum = (props: HabbiconAlbumProps) => {
   const readText = useWindowTexts();
-  const [chosenSetId, setChosenSetId] = createSignal<number>();
-  const shownSet = () => props.book.sets().find(({ id }) => id === chosenSetId()) ?? props.book.sets()[0];
+  const shownSet = () => props.book.sets().find(({ id }) => id === props.chosenSetId) ?? props.book.sets()[0];
   return (
     <Show
       when={shownSet()}
@@ -29,7 +30,7 @@ export const HabbiconAlbum = (props: HabbiconAlbumProps) => {
             sets={props.book.sets()}
             chosenId={set().id}
             findTitle={props.book.findSetTitle}
-            onChoose={setChosenSetId}
+            onChoose={props.onChooseSet}
           />
           <HabbiconSetPage
             set={set()}

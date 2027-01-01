@@ -16,7 +16,8 @@ const TILE_SIZE = 50;
 const TILE_GAP = 4;
 const GROUP_GAP = 6;
 const TITLE_HEIGHT = 30;
-const GROUP_END = 9;
+const GROUP_END = 8;
+const ONLY_ROW_END = 9;
 
 export const countColumns = (width: number): number =>
   Math.max(1, Math.floor((Math.min(width, GROUP_WIDTH) - 2 * SIDE_PADDING + TILE_GAP) / (TILE_SIZE + TILE_GAP)));
@@ -34,5 +35,10 @@ export const listTrayRows = (groups: readonly HabbiconGroup[], columnCount: numb
     }));
   });
 
-export const measureTrayRow = ({ isFirst, isLast, isLater }: TrayRow): number =>
-  (isLater ? GROUP_GAP : 0) + (isFirst ? TITLE_HEIGHT : 0) + TILE_SIZE + (isLast ? GROUP_END : TILE_GAP);
+const measureRowEnd = ({ isFirst, isLast }: TrayRow): number => {
+  if (!isLast) return TILE_GAP;
+  return isFirst ? ONLY_ROW_END : GROUP_END;
+};
+
+export const measureTrayRow = (row: TrayRow): number =>
+  (row.isLater ? GROUP_GAP : 0) + (row.isFirst ? TITLE_HEIGHT : 0) + TILE_SIZE + measureRowEnd(row);

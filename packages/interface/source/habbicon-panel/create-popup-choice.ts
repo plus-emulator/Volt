@@ -11,7 +11,7 @@ interface ChosenHabbicon {
   readonly place: PopupPlace;
 }
 
-interface PopupChoice extends HabbiconChoice {
+export interface PopupChoice extends HabbiconChoice {
   readonly chosen: Accessor<ChosenHabbicon | undefined>;
   readonly dismiss: () => void;
   readonly dismissOnly: (habbiconId: number) => void;

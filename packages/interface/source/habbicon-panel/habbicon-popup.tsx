@@ -14,32 +14,36 @@ interface HabbiconPopupProps {
   readonly place: PopupPlace;
   readonly controls: HabbiconControls;
   readonly onBuy: () => void;
+  readonly onAct: () => void;
   readonly onClose: () => void;
 }
 
-const HabbiconAction = (props: Pick<HabbiconPopupProps, 'habbicon' | 'controls'>) => {
+const HabbiconAction = (props: Pick<HabbiconPopupProps, 'habbicon' | 'controls' | 'onAct'>) => {
   const readText = useWindowTexts();
   const { commands } = props.controls;
-  const id = () => props.habbicon.id;
+  const act = (command: (habbiconId: number) => void): void => {
+    command(props.habbicon.id);
+    props.onAct();
+  };
   return (
     <Switch fallback={<span class={styles['state']}>{readText('habbicon.popup.desc.not_owned')}</span>}>
       <Match when={props.habbicon.state === 'claimable'}>
         <span class={styles['action']}>
-          <PushButton isMainAction onPress={() => commands.claim(id())}>
+          <PushButton isMainAction onPress={() => act(commands.claim)}>
             {readText('habbicon_reward.claim')}
           </PushButton>
         </span>
       </Match>
       <Match when={props.habbicon.state === 'owned'}>
         <span class={styles['action']}>
-          <PushButton isMainAction onPress={() => commands.changeFavourite(id(), true)}>
+          <PushButton isMainAction onPress={() => act((habbiconId) => commands.changeFavourite(habbiconId, true))}>
             {readText('habbicon.favourite.add')}
           </PushButton>
         </span>
       </Match>
       <Match when={props.habbicon.state === 'favourite'}>
         <span class={[styles['action'], styles['removal']]}>
-          <PushButton isMainAction onPress={() => commands.changeFavourite(id(), false)}>
+          <PushButton isMainAction onPress={() => act((habbiconId) => commands.changeFavourite(habbiconId, false))}>
             {readText('habbicon.favourite.remove')}
           </PushButton>
         </span>
@@ -64,7 +68,7 @@ export const HabbiconPopup = (props: HabbiconPopupProps) => {
       }}
     >
       <b>{props.title}</b>
-      <HabbiconAction habbicon={props.habbicon} controls={props.controls} />
+      <HabbiconAction habbicon={props.habbicon} controls={props.controls} onAct={props.onAct} />
       <Show when={props.habbicon.state === 'missing' && hasPrice(props.habbicon.price)}>
         <span class={styles['offer']}>
           <HabbiconPrice price={props.habbicon.price} locateImage={locateImage} />
