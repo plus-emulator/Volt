@@ -49,9 +49,7 @@ export const StackCell = (props: StackCellProps) => {
       <Show when={count() > 1}>
         <span class={styles['size']}>{count()}</span>
       </Show>
-      <Show when={props.stack.top.limitedEdition}>
-        {(edition) => <LimitedMark isAnimated serialNumber={edition().serialNumber} />}
-      </Show>
+      <Show when={props.stack.top.limitedEdition}>{(edition) => <LimitedMark value={edition().serialNumber} />}</Show>
       <Show when={props.stack.top.seedRarity !== undefined}>
         <RarityMark level={props.stack.top.seedRarity ?? 0} />
       </Show>

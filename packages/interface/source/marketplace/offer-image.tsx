@@ -10,8 +10,6 @@ interface OfferImageProps {
 export const OfferImage = (props: OfferImageProps) => (
   <>
     <Show when={props.iconUrl}>{(iconUrl) => <img src={iconUrl()} alt="" loading="lazy" />}</Show>
-    <Show when={props.furniture.limitedEdition}>
-      {(edition) => <LimitedMark isAnimated serialNumber={edition().serialNumber} />}
-    </Show>
+    <Show when={props.furniture.limitedEdition}>{(edition) => <LimitedMark value={edition().serialNumber} />}</Show>
   </>
 );

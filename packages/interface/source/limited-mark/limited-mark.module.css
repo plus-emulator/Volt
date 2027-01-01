@@ -40,9 +40,7 @@
     background: var(--icon-limited-label-metal) no-repeat;
 
     @media (prefers-reduced-motion: no-preference) {
-      &[data-animated] {
-        animation: shine 10.25s linear infinite;
-      }
+      animation: shine 10.25s linear infinite;
     }
   }
 

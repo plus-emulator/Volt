@@ -69,7 +69,7 @@ export const OfferCell = (props: OfferCellProps) => (
     <Show when={findLimitedEdition(props.offer)}>
       {(edition) => (
         <span class={styles['limited']} data-sold-out={isSoldOut(props.offer) ? '' : undefined}>
-          <LimitedMark isAnimated serialNumber={edition().size} />
+          <LimitedMark value={edition().size} />
         </span>
       )}
     </Show>
