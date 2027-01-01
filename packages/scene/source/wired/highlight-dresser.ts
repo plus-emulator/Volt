@@ -4,6 +4,7 @@ import { ChangedFrames } from '../changed-frames.ts';
 import type { Dresser } from '../dressers.ts';
 import type { Highlights } from '../highlights.ts';
 import type { HighlightLook, Sprite, SpriteImage } from '../sprite.ts';
+import { chooseLooks } from './choose-looks.ts';
 import { filterFrame } from './filter-frame.ts';
 import { listFilters, nameLooks } from './highlight-filters.ts';
 
@@ -24,19 +25,22 @@ const mergePlain = (images: readonly SpriteImage[]): readonly SpriteImage[] => {
 export class HighlightDresser implements Dresser {
   readonly canDressFurniture = true;
   readonly nextChangeAt = Number.POSITIVE_INFINITY;
-  readonly #highlights: Highlights;
   readonly #frames = new ChangedFrames();
+  #looks: ReturnType<typeof chooseLooks>;
   readonly #mergedImages = new WeakMap<readonly SpriteImage[], readonly SpriteImage[]>();
   readonly #highlightedSprites = new WeakMap<Sprite, HighlightedSprite>();
 
   constructor(highlights: Highlights) {
-    this.#highlights = highlights;
+    this.#looks = chooseLooks(highlights.shown);
+    highlights.subscribe(() => {
+      this.#looks = chooseLooks(highlights.shown);
+    });
   }
 
   readonly prepare = (): void => undefined;
 
   dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
-    const looks = this.#highlights.find(holder);
+    const looks = this.#looks[holder.kind].get(holder.id);
     if (!looks) return sprites;
     if (holder.kind !== 'avatar') return sprites.map((sprite) => this.#highlight(sprite, looks));
     return sprites.map((sprite) =>
