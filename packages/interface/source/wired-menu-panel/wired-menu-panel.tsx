@@ -1,6 +1,7 @@
 import { dynamic } from '@solidjs/web';
 import { FURNITURE_HOLDER, type WiredSubject } from '@volt/world';
-import { type Component, createMemo, createSignal, lazy, Loading } from 'solid-js';
+import { type Component, createEffect, createMemo, createSignal, lazy, Loading } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import type { PanelOpening } from '../hotel-panels/panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -57,6 +58,10 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
   const change = (wanted: OpenWiredWindows): void => {
     setOpened((previous) => ({ ...previous, ...wanted }));
   };
+  const canRead = followSource(props.controls.wired, (source) => source.canRead);
+  createEffect(canRead, (isAllowed) => {
+    if (!isAllowed) props.onClose();
+  });
   announceRefusals(props.controls.menu, props.controls.announce);
   const tabs = createMemo(() => PAGE_NAMES.map((name) => ({ value: name, title: text(`wiredmenu.${name}.tab`) })));
   return (
