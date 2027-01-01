@@ -51,7 +51,7 @@ export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
           {readText('infostand.button.respect', { count: respectsLeft() })}
         </PushButton>
       </Show>
-      <PushButton onPress={() => profile.open(props.target.accountId)}>
+      <PushButton onPress={() => profile.commands.open(props.target.accountId)}>
         <ArtIcon name="friend-open-homepage" title="" />
         Profile
       </PushButton>

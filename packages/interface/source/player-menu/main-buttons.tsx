@@ -33,7 +33,9 @@ export const PlayerMainButtons = (props: PlayerMainButtonsProps) => {
   return (
     <>
       <Show when={props.target.isBlocked} fallback={<SocialButtons {...props} />}>
-        <MenuCommand onPress={() => profile.open(accountId())}>{readText('infostand.button.open_profile')}</MenuCommand>
+        <MenuCommand onPress={() => profile.commands.open(accountId())}>
+          {readText('infostand.button.open_profile')}
+        </MenuCommand>
       </Show>
       <Show when={canModerate()}>
         <SubmenuButton onPress={() => props.onOpenSubmenu('moderation')}>

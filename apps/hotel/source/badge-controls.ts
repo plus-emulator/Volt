@@ -19,8 +19,6 @@ export const createBadgeControls = ({ assetUrl, badges, locateBadge, session }: 
     locateBadge,
     loadDescriber: keepDescriber('badge-texts.txt'),
     loadAchievementDescriber: keepDescriber('achievement-texts.txt'),
-    requestOwned: session.panelCommands.badges.requestOwned,
-    requestWorn: session.panelCommands.badges.requestWorn,
-    wear: session.panelCommands.badges.wear,
+    commands: session.panelCommands.badges,
   };
 };

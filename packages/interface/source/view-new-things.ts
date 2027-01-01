@@ -11,7 +11,10 @@ export interface NewThingsView {
 
 const NOTHING: ReadonlySet<NewThingId> = new Set();
 
-export const viewNewThings = ({ markSeen, newThings }: NewThingsControls, kind: NewThingKind): NewThingsView => {
+export const viewNewThings = (
+  { commands: { markSeen }, newThings }: NewThingsControls,
+  kind: NewThingKind,
+): NewThingsView => {
   onCleanup(() => markSeen(kind));
   const newIds = followSource(newThings, () => newThings.findIds(kind));
   const firstIds = createMemo((shown: ReadonlySet<NewThingId> = NOTHING) =>

@@ -33,7 +33,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
           player={props.controls.player}
           openSection={props.panels.friendsSection()}
           onOpenSection={props.panels.openFriendsSection}
-          onOpenProfile={props.controls.profile.open}
+          onOpenProfile={props.controls.profile.commands.open}
           onClose={() => props.panels.toggle('friends')}
         />
       </OpenPanel>

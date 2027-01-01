@@ -27,11 +27,11 @@ export const RoomTools = (props: RoomToolsProps) => {
       return;
     }
     if (isOpen()) {
-      slide('0', LIST_AWAY)?.addEventListener('finish', () => props.controls.showRoomTools(false));
+      slide('0', LIST_AWAY)?.addEventListener('finish', () => props.controls.commands.showRoomTools(false));
       return;
     }
     slide(LIST_AWAY, '0');
-    props.controls.showRoomTools(true);
+    props.controls.commands.showRoomTools(true);
   };
   return (
     <section class={styles['tools']} aria-label="Room tools">

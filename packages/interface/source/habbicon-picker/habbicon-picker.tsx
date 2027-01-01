@@ -38,7 +38,7 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
     ),
   );
   const choose = (habbiconId: number, isKeptOpen: boolean): void => {
-    if (newIds().has(habbiconId)) newThings.markSeen('habbicon', [habbiconId]);
+    if (newIds().has(habbiconId)) newThings.commands.markSeen('habbicon', [habbiconId]);
     props.onChoose(habbiconId);
     if (isKeptOpen) return;
     isClosedByChoice = true;
@@ -52,7 +52,7 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
     if (!habbicons.sets) commands.request();
   });
   onCleanup(() => {
-    if (!isClosedByChoice) newThings.markSeen('habbicon');
+    if (!isClosedByChoice) newThings.commands.markSeen('habbicon');
   });
   return (
     <div class={styles['picker']}>

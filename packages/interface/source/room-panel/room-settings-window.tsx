@@ -75,7 +75,7 @@ const SettingsPages = (props: SettingsPagesProps) => {
           <RightsHolders
             controls={props.controls.ownership}
             friends={friends()}
-            onOpenProfile={props.controls.profile.open}
+            onOpenProfile={props.controls.profile.commands.open}
           />
         )}
       </Match>
@@ -87,7 +87,7 @@ const SettingsPages = (props: SettingsPagesProps) => {
           {...props.page}
           controls={props.controls.ownership}
           isInside={isInside()}
-          onOpenProfile={props.controls.profile.open}
+          onOpenProfile={props.controls.profile.commands.open}
         />
       </Match>
     </Switch>

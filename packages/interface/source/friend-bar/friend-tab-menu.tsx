@@ -41,7 +41,7 @@ export const FriendTabMenu = (props: FriendTabMenuProps) => {
           title="Profile"
           label={readText('friendbar.request.profile')}
           closedMenuId={props.menuId}
-          onPress={() => props.controls.profile.open(props.friend.id)}
+          onPress={() => props.controls.profile.commands.open(props.friend.id)}
         />
       </div>
     </>

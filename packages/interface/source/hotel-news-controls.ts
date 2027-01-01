@@ -11,10 +11,14 @@ export interface NewsColors {
   readonly etchingSide: 'top' | 'bottom';
 }
 
+interface HotelNewsCommands {
+  readonly requestHotelPromotions: () => void;
+  readonly requestBonusRare: () => void;
+}
+
 export interface HotelNewsControls {
   readonly hotelNews: HotelNews;
+  readonly commands: HotelNewsCommands;
   readonly colors: NewsColors | undefined;
-  readonly requestPromotions: () => void;
-  readonly requestBonusRare: () => void;
   readonly describeRare: (className: string) => Promise<RareDescription | undefined>;
 }

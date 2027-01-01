@@ -42,7 +42,11 @@ export const PlayerHoldingsWindow = (props: PlayerHoldingsWindowProps) => {
             <SearchingIcon isSearching={isSearching()} />
           </span>
         </div>
-        <HoldingOwnerFacts owner={props.owner} holdings={holdings()} onOpenProfile={props.controls.profile.open} />
+        <HoldingOwnerFacts
+          owner={props.owner}
+          holdings={holdings()}
+          onOpenProfile={props.controls.profile.commands.open}
+        />
         <VariableValues
           title={text('wiredmenu.variable_management_detail.variables')}
           controls={props.controls}

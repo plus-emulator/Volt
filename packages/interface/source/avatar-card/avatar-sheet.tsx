@@ -29,7 +29,7 @@ export const AvatarSheet = (props: AvatarSheetProps) => {
             class={styles['figure']}
             type="button"
             aria-label="Open profile"
-            onClick={() => profile.open(props.target.accountId)}
+            onClick={() => profile.commands.open(props.target.accountId)}
           >
             <Loading>
               <FigureImage avatar={props.target} />

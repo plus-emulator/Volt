@@ -12,7 +12,7 @@ const TEXT_SIZE_NAMES = ['S', 'M', 'L', 'XL', 'XXL'];
 
 export const TextSizeRow = (props: TextSizeRowProps) => {
   const readText = useWindowTexts();
-  const { chooseTextSize, preferences } = props.controls;
+  const { commands, preferences } = props.controls;
   const chosen = followSource(preferences, ({ chatDisplay }) => chatDisplay.textSize);
   return (
     <fieldset class={styles['sizes']} aria-label={readText('widgets.chatinput.text_size')}>
@@ -23,7 +23,7 @@ export const TextSizeRow = (props: TextSizeRowProps) => {
             class={styles['size']}
             type="button"
             aria-pressed={chosen() === textSize() ? 'true' : 'false'}
-            onClick={() => chooseTextSize(textSize())}
+            onClick={() => commands.chooseTextSize(textSize())}
           >
             {name}
           </button>

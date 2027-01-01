@@ -57,7 +57,7 @@ export const ConversationLines = (props: ConversationLinesProps) => {
       friend: {
         name: props.friend.name,
         figure: props.friend.figure,
-        openProfile: () => props.controls.profile.open(props.friend.id),
+        openProfile: () => props.controls.profile.commands.open(props.friend.id),
       },
     }),
   );

@@ -99,7 +99,7 @@ export const PhotoPanel = (props: LivePanelProps) => {
           {({ picture }) => <PhotoPicture photo={picture} size={size()} onSize={setSize} />}
         </Show>
         <Show when={photo().picture} keyed>
-          {(shown) => <PhotoSignature photo={shown} onOpenProfile={profile.open} />}
+          {(shown) => <PhotoSignature photo={shown} onOpenProfile={profile.commands.open} />}
         </Show>
         <Show when={canRemove()}>
           <PhotoBin onRemove={remove} />

@@ -36,7 +36,7 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
       avatar={props.target}
       followAvatar={props.people.view.followAvatar}
       mark={<RelationshipMark friends={props.people.friends.friends} accountId={props.target.accountId} />}
-      onOpenProfile={() => props.people.profile.open(props.target.accountId)}
+      onOpenProfile={() => props.people.profile.commands.open(props.target.accountId)}
     >
       <Switch>
         <Match when={submenu() === undefined}>

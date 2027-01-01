@@ -74,7 +74,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
         furniture={props.furniture}
         openPanel={props.controls.openPanel}
         locateImage={locateImage}
-        onOpenProfile={profile.open}
+        onOpenProfile={profile.commands.open}
       />
       <FurnitureFacts furniture={props.furniture} />
       <Show when={building.isMusicPlayer(props.furniture)}>

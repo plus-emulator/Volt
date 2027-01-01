@@ -18,7 +18,7 @@ export const OwnSheetButtons = (props: OwnSheetButtonsProps) => {
       <PushButton onPress={() => avatar.express({ name: 'wave', signNumber: undefined })}>
         {readText('widget.memenu.wave')}
       </PushButton>
-      <PushButton onPress={() => profile.open(props.accountId)}>
+      <PushButton onPress={() => profile.commands.open(props.accountId)}>
         <ArtIcon name="friend-open-homepage" title="" />
         Profile
       </PushButton>

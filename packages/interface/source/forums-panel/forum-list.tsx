@@ -35,7 +35,7 @@ export const ForumList = (props: ForumListProps) => {
             <ForumRow
               forum={forum()}
               onOpen={() => forumWindow.open(forum().groupId)}
-              onOpenProfile={props.controls.profile.open}
+              onOpenProfile={props.controls.profile.commands.open}
             />
           )}
         </For>

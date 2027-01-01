@@ -64,7 +64,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               locateBadge={props.controls.locateBadge}
               notice={writeNotice()}
               onSelect={setChosenCode}
-              onChoose={(badge) => props.controls.wear(wearBadge(slots(), badge))}
+              onChoose={(badge) => props.controls.commands.wear(wearBadge(slots(), badge))}
             />
           </Loading>
         </div>

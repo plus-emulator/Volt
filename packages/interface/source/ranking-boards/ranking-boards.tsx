@@ -76,7 +76,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
         onFold={isSmallScreen() ? fold : undefined}
         onChoose={(variableId) => rankings.chooseVariable(props.ranking.id, variableId)}
         onTurn={turnPage}
-        onOpenProfile={props.controls.profile.open}
+        onOpenProfile={props.controls.profile.commands.open}
       />
     </div>
   );

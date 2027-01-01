@@ -49,7 +49,7 @@ export const FriendRequestCards = (props: FriendRequestCardsProps) => {
           request={request()}
           friends={props.controls.friends}
           followAvatar={props.controls.view.followAvatar}
-          onOpenProfile={props.controls.profile.open}
+          onOpenProfile={props.controls.profile.commands.open}
           onClose={() => setClosedIds((ids) => new Set(ids).add(request().playerId))}
         />
       )}

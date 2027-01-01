@@ -32,7 +32,7 @@ export const AccountPreferences = (props: { readonly controls: PreferenceControl
             <CheckField
               title={text(`wiredmenu.settings.preferences.${textKey}`)}
               isChecked={wired()[name]}
-              onChange={(isChecked) => props.controls.changeWired({ [name]: isChecked })}
+              onChange={(isChecked) => props.controls.commands.changeWired({ [name]: isChecked })}
             />
           )}
         </For>
@@ -43,7 +43,7 @@ export const AccountPreferences = (props: { readonly controls: PreferenceControl
           title={text('wiredmenu.settings.preferences.wired_style')}
           options={listWiredStyles(text)}
           value={findWiredStyle(wired().wiredStyle) ? wired().wiredStyle : USUAL_STYLE}
-          onChange={(wiredStyle) => props.controls.changeWired({ wiredStyle })}
+          onChange={(wiredStyle) => props.controls.commands.changeWired({ wiredStyle })}
         />
       </div>
     </>

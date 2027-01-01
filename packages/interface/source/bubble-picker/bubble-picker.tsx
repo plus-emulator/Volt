@@ -15,7 +15,7 @@ const MOST_COLUMNS = 6;
 const STYLES_PER_COLUMN = 6;
 
 export const BubblePicker = (props: BubblePickerProps) => {
-  const { chooseBubbleStyle, loadChoosableBubbles, preferences } = props.controls;
+  const { commands, loadChoosableBubbles, preferences } = props.controls;
   const allowed = followSource(preferences, (source) => source.allowedBubbleStyles);
   const chosen = followSource(preferences, (source) => source.bubbleStyle);
   const choosable = createMemo(loadChoosableBubbles);
@@ -36,7 +36,7 @@ export const BubblePicker = (props: BubblePickerProps) => {
               type="button"
               aria-label={`Bubble ${bubbleStyle}`}
               aria-pressed={chosen() === bubbleStyle ? 'true' : 'false'}
-              onClick={() => chooseBubbleStyle(bubbleStyle)}
+              onClick={() => commands.chooseBubbleStyle(bubbleStyle)}
             >
               <BubblePreview bubbleStyle={bubbleStyle} />
             </button>

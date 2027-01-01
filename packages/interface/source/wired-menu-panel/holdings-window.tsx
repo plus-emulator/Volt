@@ -22,7 +22,7 @@ interface HoldingsWindowProps {
 
 export const HoldingsWindow = (props: HoldingsWindowProps) => {
   const text = useWiredTexts();
-  const { open: openProfile } = props.controls.profile;
+  const { open: openProfile } = props.controls.profile.commands;
   const { wired } = props.controls.wired;
   const { commands, menu } = props.controls.wiredMenu;
   const holdings = followSource(menu, ({ content }) => content.holdings);

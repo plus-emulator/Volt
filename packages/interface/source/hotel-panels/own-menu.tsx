@@ -35,7 +35,11 @@ export const OwnMenu = (props: OwnMenuProps) => {
       }}
     >
       <MenuEntry icon="talents" titleKey="widget.memenu.talents" onPress={() => props.onToggle('talents')} />
-      <MenuEntry icon="profile" titleKey="widget.memenu.profile" onPress={() => props.controls.profile.open(ownId())} />
+      <MenuEntry
+        icon="profile"
+        titleKey="widget.memenu.profile"
+        onPress={() => props.controls.profile.commands.open(ownId())}
+      />
       <MenuEntry icon="groups" titleKey="widget.memenu.groups" onPress={() => props.onToggle('groups')}>
         <CountBadge count={invitationCount()} label="group invitations" />
       </MenuEntry>

@@ -24,7 +24,7 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
           class={styles['owner']}
           type="button"
           title={text('infostand.profile.link.tooltip')}
-          onClick={() => props.controls.profile.open(props.listing.ownerId)}
+          onClick={() => props.controls.profile.commands.open(props.listing.ownerId)}
         >
           <b class={styles['caption']}>{text('navigator.roomownercaption')}</b>
           <ArtIcon name="friend-profile" title="" />

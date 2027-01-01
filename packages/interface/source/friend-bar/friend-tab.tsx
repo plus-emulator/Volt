@@ -30,7 +30,7 @@ export const FriendTab = (props: FriendTabProps) => {
             aria-label={`${readText('infostand.profile.link.tooltip')}: ${props.friend.name}`}
             popovertarget={menuId}
             popovertargetaction="hide"
-            onClick={() => props.controls.profile.open(props.friend.id)}
+            onClick={() => props.controls.profile.commands.open(props.friend.id)}
           >
             <PlayerFace figure={props.friend.figure} />
           </button>

@@ -22,7 +22,7 @@ export const CardOwners = (props: CardOwnersProps) => {
           title={readText('navigator.tooltip.roominfo.owner')}
           onClick={() => {
             props.onClose();
-            props.controls.profile.open(props.listing.ownerId);
+            props.controls.profile.commands.open(props.listing.ownerId);
           }}
         >
           <ArtIcon name="friend-profile" title="" />

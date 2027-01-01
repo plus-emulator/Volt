@@ -27,7 +27,7 @@ const ONLINE_NOTICES: readonly (readonly [OnlineNotice, WindowTextKey])[] = [
 ];
 
 const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
-  const { chooseOnlineNotice, clickThrough, ignoreInvitations, keepCameraStill, preferences } = props.controls;
+  const { clickThrough, commands, preferences } = props.controls;
   const isIgnoringInvitations = followSource(preferences, (source) => source.isIgnoringInvitations);
   const isCameraStill = followSource(preferences, (source) => source.isCameraStill);
   const onlineNotice = followSource(preferences, (source) => source.onlineNotice);
@@ -37,12 +37,12 @@ const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
       <CheckField
         title={readText('memenu.settings.other.ignore.room.invites')}
         isChecked={isIgnoringInvitations()}
-        onChange={ignoreInvitations}
+        onChange={commands.ignoreInvitations}
       />
       <CheckField
         title={readText('memenu.settings.other.disable.room.camera.follow')}
         isChecked={isCameraStill()}
-        onChange={keepCameraStill}
+        onChange={commands.keepCameraStill}
       />
       <CheckField
         title={readText('memenu.settings.other.avatar.clickthrough')}
@@ -54,14 +54,14 @@ const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
         title={readText('memenu.settings.other.friend.online.notification.title')}
         options={ONLINE_NOTICES.map(([value, key]) => ({ value, title: readText(key) }))}
         value={onlineNotice()}
-        onChange={chooseOnlineNotice}
+        onChange={commands.chooseOnlineNotice}
       />
     </>
   );
 };
 
 const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>) => {
-  const { arrowWalking, changeWired, preferences, theme } = props.controls;
+  const { arrowWalking, commands, preferences, theme } = props.controls;
   const isHiddenFromWired = followSource(preferences, ({ wired }) => wired.isWiredWhisperDisabled);
   const settings = followSource(props.contributions.settings, ({ entries }) => entries);
   const readText = useWindowTexts();
@@ -71,7 +71,7 @@ const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>
       <CheckField
         title={readText('memenu.settings.wired_whisper_read_disable')}
         isChecked={isHiddenFromWired()}
-        onChange={(isWiredWhisperDisabled) => changeWired({ isWiredWhisperDisabled })}
+        onChange={(isWiredWhisperDisabled) => commands.changeWired({ isWiredWhisperDisabled })}
       />
       <Show when={theme.themes.length > 0}>
         <ThemeField controls={theme} />

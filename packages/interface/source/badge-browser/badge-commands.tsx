@@ -17,7 +17,7 @@ export const BadgeCommands = (props: BadgeCommandsProps) => {
   const isWorn = () => props.slots.some((worn) => worn && worn.code === props.badge?.code);
   const canWear = () => props.badge !== undefined && props.slots.includes(undefined);
   const wear = (change: (slots: BadgeSlots, badge: Badge) => BadgeSlots): void => {
-    if (props.badge) props.controls.wear(change(props.slots, props.badge));
+    if (props.badge) props.controls.commands.wear(change(props.slots, props.badge));
   };
   return (
     <footer class={styles['footer']}>

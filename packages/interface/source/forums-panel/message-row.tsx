@@ -25,7 +25,7 @@ export const MessageRow = (props: MessageRowProps) => {
         <MessageCommands {...props} />
       </header>
       <div class={styles['body']}>
-        <MessageAuthor message={props.message} onOpenProfile={props.controls.profile.open} />
+        <MessageAuthor message={props.message} onOpenProfile={props.controls.profile.commands.open} />
         <div class={styles['text']}>
           <Show
             when={canRead(props.forum, props.message)}

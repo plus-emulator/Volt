@@ -30,7 +30,7 @@ const TRANSACTIONS_RULES: WindowRules = {
 export const TransactionsWindow = (props: TransactionsWindowProps) => {
   const text = useWiredTexts();
   const { room } = props.controls;
-  const { open: openProfile } = props.controls.profile;
+  const { open: openProfile } = props.controls.profile.commands;
   const { chests, commands } = props.controls.wiredChests;
   const received = followSource(chests, ({ content }) => content.transactions);
   const page = createMemo((previous: TransactionPage | undefined) => {

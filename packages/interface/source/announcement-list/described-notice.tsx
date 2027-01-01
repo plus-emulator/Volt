@@ -49,7 +49,7 @@ export const DescribedNotice = (props: DescribedNoticeProps) => {
       <Match when={notice().wiredTiming}>
         {(timing) => (
           <WiredNotice
-            controls={props.controls.announcements.clicks}
+            controls={props.controls.wiredRoom}
             message={message()}
             timing={timing()}
             isCrowdedOut={props.isCrowdedOut}

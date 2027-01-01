@@ -23,7 +23,11 @@ export const RelationshipList = (props: RelationshipListProps) => {
               {(entry) => (
                 <li class={styles['relationship']}>
                   <RelationshipIcon relationship={name} />
-                  <button class={styles['friend']} type="button" onClick={() => props.controls.open(entry().friendId)}>
+                  <button
+                    class={styles['friend']}
+                    type="button"
+                    onClick={() => props.controls.commands.open(entry().friendId)}
+                  >
                     {entry().friendName}
                   </button>
                   <Show when={entry().friendCount > 1}>

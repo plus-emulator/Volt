@@ -98,7 +98,7 @@ export const NameWarning = (props: NameWarningProps) => {
       {(avatar) => (
         <PartnerWarning
           partner={avatar()}
-          onOpenProfile={() => props.controls.profile.open(props.partnerId)}
+          onOpenProfile={() => props.controls.profile.commands.open(props.partnerId)}
           onClose={() => setIsRead(true)}
         >
           <SimilarNames title={readText('inventory.trading.namescam.similar_in_room')} names={namesInRoom()} />

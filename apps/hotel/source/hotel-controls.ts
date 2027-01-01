@@ -48,7 +48,6 @@ const createHotelFileControls = (
   announcements: {
     announcements: world.announcements,
     commands: session.announcements,
-    clicks: { clicks: world.wiredRoom.clicks, commands: session.clicks },
     rewardWindows: stage.rewardWindows,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
     loadMessageTexts: texts.loadMessageTexts,
@@ -74,13 +73,6 @@ const createSafetyControls = ({ session, settings, stage, texts, world }: Contro
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: texts.loadQuizTexts,
   loadTopicTexts: texts.loadTopicTexts,
-});
-
-const createProfileControls = ({ session, world }: ControlSources): HotelControls['profile'] => ({
-  profile: world.profile,
-  open: session.profile.open,
-  close: session.profile.close,
-  requestRelationships: session.profile.requestRelationships,
 });
 
 const createFriendsControls = ({ session, stage, world }: ControlSources): HotelControls['friends'] => ({
@@ -148,12 +140,11 @@ const createConnectionControls = ({
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { art, artSources, figure, session, settings, stage, world } = sources;
-  const newThings = { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen };
+  const newThings = { newThings: world.newThings, commands: session.panelCommands.newThings };
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
   const groups = createGroupControls({ ...sources, ...world, ...settings, ...artSources });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const preferences = createPreferenceControls(sources);
-  const profile = createProfileControls(sources);
   const friends = createFriendsControls(sources);
   return {
     ...createHotelFileControls(sources, companions),
@@ -181,7 +172,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     panelRequest: stage.panelRequest,
     player: world.player,
     preferences,
-    profile,
+    profile: { profile: world.profile, commands: session.profile },
     ...createRoomControls(sources),
     safety: createSafetyControls(sources),
     progress: createProgressControls(sources, badges),

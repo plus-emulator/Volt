@@ -21,7 +21,7 @@ export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
   const [isAskingToLeave, setIsAskingToLeave] = createSignal(false);
   const meetPlayers = (): void => {
     props.onMeetPlayers();
-    props.controls.close();
+    props.controls.commands.close();
   };
   return (
     <section class={styles['friends']}>
@@ -35,7 +35,7 @@ export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
             <ProfileRelationshipRow
               relationship={relationship}
               summary={summaries().find((entry) => entry.relationship === relationship)}
-              onOpenProfile={props.controls.open}
+              onOpenProfile={props.controls.commands.open}
               onAddFriends={() => setIsAskingToLeave(true)}
             />
           )}

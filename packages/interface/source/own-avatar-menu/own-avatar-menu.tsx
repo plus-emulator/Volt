@@ -29,7 +29,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
       isOwn
       avatar={props.target}
       followAvatar={props.people.view.followAvatar}
-      onOpenProfile={() => profile.open(props.target.accountId)}
+      onOpenProfile={() => profile.commands.open(props.target.accountId)}
     >
       <Switch
         fallback={

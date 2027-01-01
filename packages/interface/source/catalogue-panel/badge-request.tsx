@@ -20,7 +20,7 @@ const CELL_GAP = 1;
 export const BadgeRequest = (props: BadgeRequestProps) => {
   const readText = useWindowTexts();
   const etchedField = useEtchedField();
-  const { badges, loadDescriber, locateBadge, requestOwned } = props.controls;
+  const { badges, commands, loadDescriber, locateBadge } = props.controls;
   const owned = followSource(badges, (source) => source.owned);
   const describer = createMemo(() => loadDescriber());
   const [needle, setNeedle] = createSignal('');
@@ -37,7 +37,7 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
     },
   );
   onSettled(() => {
-    if (!badges.owned) requestOwned();
+    if (!badges.owned) commands.requestOwned();
   });
   return (
     <div class={[styles['badges'], etchedField]}>

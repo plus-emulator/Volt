@@ -22,10 +22,10 @@ export const HotelView = (props: HotelViewProps) => {
   const bonusRare = followSource(news.hotelNews, (hotelNews) => hotelNews.bonusRare);
   const colors = news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
-    news.requestBonusRare();
+    news.commands.requestBonusRare();
     if (hasFreshPromotions()) return;
     notePromotionRequest();
-    news.requestPromotions();
+    news.commands.requestHotelPromotions();
   });
   return (
     <main

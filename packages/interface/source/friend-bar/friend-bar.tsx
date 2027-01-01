@@ -43,7 +43,7 @@ export const FriendBar = (props: FriendBarProps) => {
   const isFolded = followSource(props.controls.preferences.preferences, ({ hasFriendBar }) => !hasFriendBar);
   let bar: HTMLElement | undefined;
   const turn = (): void => {
-    if (bar) slideAlong(bar, () => props.controls.preferences.showFriendBar(isFolded()));
+    if (bar) slideAlong(bar, () => props.controls.preferences.commands.showFriendBar(isFolded()));
   };
 
   createEffect(

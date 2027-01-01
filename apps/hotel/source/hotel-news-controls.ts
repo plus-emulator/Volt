@@ -10,8 +10,7 @@ export const createHotelNewsControls = ({
 }: ControlSources): HotelNewsControls => ({
   hotelNews: world.hotelNews,
   colors: settings.hotelNews,
-  requestPromotions: session.navigator.requestHotelPromotions,
-  requestBonusRare: session.navigator.requestBonusRare,
+  commands: session.navigator,
   describeRare: async (className) => {
     const furniture = (await stage.contents.loadFurnitureFinder())(className);
     return furniture && (await loadDescriber())(furniture);

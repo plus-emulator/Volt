@@ -57,7 +57,7 @@ export const BadgeRankingPanel = (props: ProgressPanelProps) => {
           ranking={shown()}
           emblem={choice().rowEmblem}
           onPage={(wanted) => show(choice(), wanted)}
-          onOpenProfile={props.controls.profile.open}
+          onOpenProfile={props.controls.profile.commands.open}
         />
       </div>
     </ProgressWindow>

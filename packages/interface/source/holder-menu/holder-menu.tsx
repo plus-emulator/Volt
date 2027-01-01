@@ -27,7 +27,7 @@ export const HolderMenu = (props: HolderMenuProps) => {
   const { selection, view, wiredRoom } = props.controls;
   const select = (): void => {
     selection.selectHolder(props.menu.holder);
-    wiredRoom.closeMenu();
+    wiredRoom.clicks.closeMenu();
   };
   return (
     <MenuFrame
@@ -39,7 +39,7 @@ export const HolderMenu = (props: HolderMenuProps) => {
     >
       <For each={props.menu.entries}>
         {({ id, isEnabled, text }) => (
-          <MenuCommand isDisabled={!isEnabled} onPress={() => wiredRoom.chooseMenuEntry(props.menu.holder, id)}>
+          <MenuCommand isDisabled={!isEnabled} onPress={() => wiredRoom.clicks.chooseMenuEntry(props.menu.holder, id)}>
             {text}
           </MenuCommand>
         )}

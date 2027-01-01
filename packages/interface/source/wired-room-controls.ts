@@ -50,13 +50,19 @@ export interface ScreenControls {
   readonly save: (screen: WiredScreen) => void;
 }
 
+interface ClickCommands {
+  readonly pauseRules: (isPaused: boolean) => void;
+  readonly endPause: () => void;
+  readonly chooseMenuEntry: (holder: HolderReference, entryId: number) => void;
+  readonly closeMenu: () => void;
+}
+
 export interface WiredRoomControls {
   readonly snapshot: WiredRoom;
   readonly cinematic: CinematicControls;
   readonly labels: LabelControls;
+  readonly clicks: ClickCommands;
   readonly links: LinkControls;
   readonly rankings: RankingControls;
   readonly screens: ScreenControls;
-  readonly chooseMenuEntry: (holder: HolderReference, entryId: number) => void;
-  readonly closeMenu: () => void;
 }

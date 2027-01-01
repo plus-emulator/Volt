@@ -16,7 +16,7 @@ export const BadgeRow = (props: BadgeRowProps) => {
   const worn = followSource(props.controls.badges, (badges) => badges.findWorn(props.accountId));
   createEffect(
     () => props.accountId,
-    (accountId) => props.controls.requestWorn(accountId),
+    (accountId) => props.controls.commands.requestWorn(accountId),
   );
   return (
     <div class={styles['row']} onPointerLeave={() => setDescribedBadge(undefined)}>

@@ -42,7 +42,7 @@ const CardTitle = (props: { readonly name: string; readonly onPress: () => void 
 
 export const AvatarCard = (props: AvatarCardProps) => {
   const { avatar, badges, contributions, groups, profile } = props.people;
-  const openProfile = (): void => profile.open(props.target.accountId);
+  const openProfile = (): void => profile.commands.open(props.target.accountId);
   loadPanelArt('selected-avatar');
   return (
     <SelectionCard

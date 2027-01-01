@@ -17,7 +17,7 @@ export const RankedRow = (props: RankedRowProps) => {
   const isOwn = () => props.entry.id === (isGroup() ? props.ranking.ownGroupId : player.details?.id);
   const open = (): void => {
     if (isGroup()) groups.windows.open(props.entry.id);
-    else profile.open(props.entry.id);
+    else profile.commands.open(props.entry.id);
   };
   return (
     <div class={styles['row']} aria-current={isOwn() ? 'true' : undefined}>

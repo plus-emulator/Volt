@@ -24,7 +24,7 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
       </PushButton>
       <PushButton
         label={readText('infostand.profile.link.tooltip')}
-        onPress={() => props.controls.profile.open(props.friend.id)}
+        onPress={() => props.controls.profile.commands.open(props.friend.id)}
       >
         <span class={styles['card']}>
           <ArtIcon name="conversation-profile" title="Profile" />

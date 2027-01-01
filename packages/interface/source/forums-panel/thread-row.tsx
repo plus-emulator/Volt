@@ -41,7 +41,9 @@ export const ThreadRow = (props: ThreadRowProps) => {
               update_time: describeAge(readText, props.thread.lastMessageAt),
             }}
             onFollow={(link) =>
-              props.controls.profile.open(THREAD_AUTHOR.test(link) ? props.thread.authorId : props.thread.lastAuthorId)
+              props.controls.profile.commands.open(
+                THREAD_AUTHOR.test(link) ? props.thread.authorId : props.thread.lastAuthorId,
+              )
             }
           />
         </p>

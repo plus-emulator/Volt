@@ -118,7 +118,7 @@ export const ClubCenter = (props: ClubCenterProps) => {
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
   onSettled(() => {
-    if (!props.controls.badges.badges.owned) props.controls.badges.requestOwned();
+    if (!props.controls.badges.badges.owned) props.controls.badges.commands.requestOwned();
   });
   return (
     <Panel

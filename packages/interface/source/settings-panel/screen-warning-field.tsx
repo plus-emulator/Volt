@@ -12,7 +12,7 @@ interface ScreenWarningFieldProps {
 }
 
 export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
-  const { preferences, warnAboutScreens } = props.controls;
+  const { commands, preferences } = props.controls;
   const [isAsking, setIsAsking] = createSignal(false);
   const isWarning = followSource(preferences, (source) => source.isWarningAboutScreens);
   const readText = useWindowTexts();
@@ -21,7 +21,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
       <CheckField
         title={readText('memenu.settings.other.ignore.wired.ui.warning')}
         isChecked={!isWarning()}
-        onChange={(isSkipping) => (isSkipping ? setIsAsking(true) : warnAboutScreens(true))}
+        onChange={(isSkipping) => (isSkipping ? setIsAsking(true) : commands.warnAboutScreens(true))}
       />
       <Show when={isAsking()}>
         <ModalCard
@@ -38,7 +38,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
                 <PushButton
                   isDisabled={secondsLeft() > 0}
                   onPress={() => {
-                    warnAboutScreens(false);
+                    commands.warnAboutScreens(false);
                     close();
                   }}
                 >

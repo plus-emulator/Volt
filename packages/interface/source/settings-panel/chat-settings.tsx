@@ -29,7 +29,7 @@ const SPEEDS: readonly (readonly [ChatSpeed, WindowTextKey])[] = [
 ];
 
 export const ChatSettings = (props: ChatSettingsProps) => {
-  const { changeChatDisplay, preferences } = props.controls;
+  const { commands, preferences } = props.controls;
   const display = followSource(preferences, (source) => source.chatDisplay);
   const readText = useWindowTexts();
   return (
@@ -40,19 +40,19 @@ export const ChatSettings = (props: ChatSettingsProps) => {
           title={readText('toolbar.chat.settings.mode')}
           options={MODES.map(([value, key]) => ({ value, title: readText(key) }))}
           value={display().isLineByLine ? LINE_BY_LINE : 'freeFlow'}
-          onChange={(mode) => changeChatDisplay({ isLineByLine: mode === LINE_BY_LINE })}
+          onChange={(mode) => commands.changeChatDisplay({ isLineByLine: mode === LINE_BY_LINE })}
         />
         <SelectField
           title={readText('toolbar.chat.settings.bubble_width')}
           options={BUBBLE_WIDTHS.map(([value, key]) => ({ value, title: readText(key) }))}
           value={display().bubbleWidth}
-          onChange={(bubbleWidth) => changeChatDisplay({ bubbleWidth })}
+          onChange={(bubbleWidth) => commands.changeChatDisplay({ bubbleWidth })}
         />
         <SelectField
           title={readText('toolbar.chat.settings.scroll_speed')}
           options={SPEEDS.map(([value, key]) => ({ value, title: readText(key) }))}
           value={display().speed}
-          onChange={(speed) => changeChatDisplay({ speed })}
+          onChange={(speed) => commands.changeChatDisplay({ speed })}
         />
       </div>
     </SettingsFrame>

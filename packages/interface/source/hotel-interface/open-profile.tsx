@@ -8,7 +8,7 @@ const ProfilePanel = lazy(() => import('../profile-panel/profile-panel.tsx'), { 
 
 export const OpenProfile = (props: { readonly controls: HotelControls }) => {
   const browseRooms = (query: string): void => {
-    if (isUprightPhone()) props.controls.profile.close();
+    if (isUprightPhone()) props.controls.profile.commands.close();
     props.controls.navigator.browsing.browse(query);
   };
   const shown = followSource(props.controls.profile.profile, (profile) => profile.shown);

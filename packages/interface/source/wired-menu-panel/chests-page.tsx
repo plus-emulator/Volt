@@ -22,7 +22,7 @@ export const ChestsPage = (props: WiredPageProps) => {
     const page = received();
     return page && page.chestId === undefined && page.pageSize === NEWEST.pageSize ? page.transactions : previous;
   });
-  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.profile.open });
+  const columns = listTransactionColumns({ text, place: 'menu', openProfile: props.controls.profile.commands.open });
   repeatRequest(
     () => undefined,
     () => commands.requestTransactions(undefined, NEWEST),

@@ -1,5 +1,5 @@
 import { Show } from 'solid-js';
-import type { ClickControls } from '../announcement-controls.ts';
+import type { WiredRoomControls } from '../wired-room-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
@@ -15,7 +15,7 @@ export interface WiredNoticeTiming {
 interface WiredNoticeProps extends NoticePlaceProps {
   readonly message: string;
   readonly timing: WiredNoticeTiming;
-  readonly controls: ClickControls;
+  readonly controls: WiredRoomControls;
 }
 
 export const WiredNotice = (props: WiredNoticeProps) => {

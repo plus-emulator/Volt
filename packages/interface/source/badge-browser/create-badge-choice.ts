@@ -12,7 +12,7 @@ interface BadgeSources {
 
 export const createBadgeChoice = (props: BadgeSources) => {
   const readText = useWindowTexts();
-  const { badges, loadDescriber, requestOwned } = props.controls;
+  const { badges, commands, loadDescriber } = props.controls;
   const [chosenQuery, setQuery] = createSignal<BadgeQuery>({ text: '', kind: 'all', rarity: 'all' });
   const owned = followSource(badges, (source) => source.owned);
   const rarities = createMemo(() => listRarities(owned() ?? []));
@@ -39,7 +39,7 @@ export const createBadgeChoice = (props: BadgeSources) => {
   const chosenBadge = createMemo(() => owned()?.find(({ code }) => code === chosenCode()));
 
   onSettled(() => {
-    if (!badges.owned) requestOwned();
+    if (!badges.owned) commands.requestOwned();
   });
 
   return {

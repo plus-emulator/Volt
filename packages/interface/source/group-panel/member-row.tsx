@@ -27,7 +27,7 @@ export const MemberRow = (props: MemberRowProps) => {
         type="button"
         title={readText('group.members.showinfo')}
         aria-label={`Profile of ${props.member.name}`}
-        onClick={() => props.controls.profile.open(props.member.accountId)}
+        onClick={() => props.controls.profile.commands.open(props.member.accountId)}
       >
         <span class={[styles['face'], faceStyles['cropped']]}>
           <Show when={props.member.figure}>{(figure) => <PlayerFace figure={figure()} />}</Show>

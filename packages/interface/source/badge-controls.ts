@@ -7,12 +7,16 @@ export interface BadgeText {
 
 export type BadgeDescriber = (code: string) => BadgeText;
 
-export interface BadgeControls {
-  readonly badges: Badges;
-  readonly locateBadge: (code: string) => string;
-  readonly loadDescriber: () => Promise<BadgeDescriber>;
-  readonly loadAchievementDescriber: () => Promise<BadgeDescriber>;
+interface BadgeCommands {
   readonly requestOwned: () => void;
   readonly requestWorn: (accountId: number) => void;
   readonly wear: (slots: BadgeSlots) => void;
+}
+
+export interface BadgeControls {
+  readonly badges: Badges;
+  readonly commands: BadgeCommands;
+  readonly locateBadge: (code: string) => string;
+  readonly loadDescriber: () => Promise<BadgeDescriber>;
+  readonly loadAchievementDescriber: () => Promise<BadgeDescriber>;
 }

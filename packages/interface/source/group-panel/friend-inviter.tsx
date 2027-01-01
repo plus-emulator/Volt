@@ -55,7 +55,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
                   friend={friend()}
                   groupId={props.details.id}
                   controls={props.controls.groups}
-                  onOpenProfile={props.controls.profile.open}
+                  onOpenProfile={props.controls.profile.commands.open}
                 />
               )}
             </VirtualGrid>
