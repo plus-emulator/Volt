@@ -1,7 +1,7 @@
 import { createLabelWindow, createRankingEdit, type HotelControls } from '@volt/interface';
-import type { ControlSources } from './controls/hotel-controls.ts';
-import { createTraxControls } from './controls/trax-controls.ts';
-import { createWiredChestControls } from './controls/wired-chest-controls.ts';
+import type { ControlSources } from './hotel-controls.ts';
+import { createTraxControls } from './trax-controls.ts';
+import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 
 export const createWiredToolControls = (

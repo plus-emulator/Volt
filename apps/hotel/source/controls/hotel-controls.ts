@@ -6,7 +6,7 @@ import { createCameraControls } from './camera-controls.ts';
 import { createCommandReader } from '../chat-commands/chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
-import { createGroupControls } from '../group-controls.ts';
+import { createGroupControls } from './group-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelArt } from '../hotel-art.ts';
 import type { HotelSettings } from '../hotel-files/hotel-settings.ts';
@@ -20,7 +20,7 @@ import { createProgressControls } from './progress-controls.ts';
 import type { RoomStage } from './room-stage.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
-import { createWiredToolControls } from '../wired-tool-controls.ts';
+import { createWiredToolControls } from './wired-tool-controls.ts';
 
 export interface ControlSources extends HotelArt, Pick<PreferenceControls, 'arrowWalking' | 'theme'> {
   readonly world: HotelWorld;
