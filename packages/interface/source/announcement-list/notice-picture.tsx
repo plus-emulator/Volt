@@ -17,7 +17,6 @@ export type NoticeArt =
   | 'notice-chest-succeeded'
   | 'notice-chest-rejected'
   | 'notice-chest-trade'
-  | 'notice-chest-earnings'
   | 'notice-wired-info'
   | 'notice-wired-refused'
   | 'notice-track-free'

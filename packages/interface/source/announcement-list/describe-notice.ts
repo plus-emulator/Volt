@@ -9,7 +9,7 @@ import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
 import { describeWiredNews } from './describe-wired-news.ts';
-import type { NoticeArt, NoticePictureContent } from './notice-picture.tsx';
+import type { NoticePictureContent } from './notice-picture.tsx';
 import type { Wording } from '../window-texts.tsx';
 import type { WiredNoticeTiming } from './wired-notice.tsx';
 
@@ -42,15 +42,12 @@ const INVITATIONS_LINK = 'event:groups/invites';
 const OWN_PETS_LINK = 'inventory/open/pets';
 const CLICKS_CHANGED = 'notification.click_settings';
 
-const TOPIC_ART: ReadonlyMap<string, NoticeArt> = new Map([['wired_chests.earnings', 'notice-chest-earnings']]);
-
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   message: async (content, { controls }) => {
     const { imageUrl, link, text } = await describeMessage(content, controls);
-    const art = TOPIC_ART.get(content.topic);
     return {
       message: text,
-      ...(art ? { picture: { art } } : imageUrl && { imageUrl }),
+      ...(imageUrl && { imageUrl }),
       ...(link && { onPress: () => controls.links.follow(link.url) }),
     };
   },
