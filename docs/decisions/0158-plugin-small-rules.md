@@ -1,5 +1,7 @@
 # Small rules of the plugin host and the official plugins
 
+Accepted on 1 January 2027.
+
 ## A stopping plugin may act until its cleanup has ended
 
 After the stop, `send`, `ask`, `turnAvatar`, `links.open` and the chat field do nothing. They still work while the plugin cleans up, because some cleanups have to tell the server part something. The build bar tells it that the player holds no furniture any more.
