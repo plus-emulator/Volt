@@ -23,9 +23,7 @@ const createMarketControls = (
     locateImage,
     session,
     stage,
-  }: Pick<ControlSources, 'session' | 'stage' | 'loadDescriber'> & {
-    readonly locateImage: (path: string) => string;
-  },
+  }: Pick<ControlSources, 'loadDescriber' | 'locateImage' | 'session' | 'stage'>,
 ): MarketplaceControls => ({
   marketplace,
   commands: session.panelCommands.market,
@@ -37,15 +35,15 @@ const createMarketControls = (
 });
 
 export const createShopControls = (
-  { artSources, contributions, loadDescriber, loadDresser, session, settings, stage, texts, world }: ControlSources,
+  sources: ControlSources,
   { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
+  const { artSources, contributions, loadDescriber, locateImage, session, settings, stage, texts, world } = sources;
   const { names } = artSources;
   const createTitleLoader = (idsFile: string) => async () => {
     const { loadOfferTitles } = await import('./furniture-facts.ts');
     return loadOfferTitles({ names, loadDescriber, idsUrl: `${settings.assetUrl}/packed/${idsFile}` });
   };
-  const locateImage = (path: string): string => `${settings.imageUrl}/${path.replace(/^\//, '')}`;
   const market = createMarketControls(world, { session, stage, loadDescriber, locateImage });
   const shop = createCatalogueControls({
     ...world,
@@ -67,7 +65,7 @@ export const createShopControls = (
     texts,
     locateImage,
     loadDescriber,
-    loadDresser,
+    loadDresser: sources.loadDresser,
     loadOfferTitles: createTitleLoader('shop-offer-ids.txt'),
     loadPetNames,
     loadFurniturePainter: stage.building.loadFurniturePainter,

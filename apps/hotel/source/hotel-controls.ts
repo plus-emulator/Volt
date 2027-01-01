@@ -38,6 +38,7 @@ export interface ControlSources {
   readonly connection: HotelControls['connection'];
   readonly firstRoomTexts: HotelControls['firstRoomTexts'];
   readonly waitingLines: HotelControls['waitingLines'];
+  readonly locateImage: (path: string) => string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadDresser: () => Promise<FigureDresser>;
 }
@@ -102,6 +103,7 @@ const createHotelFileControls = (
 
 const createSafetyControls = ({
   contributions,
+  locateImage,
   session,
   settings,
   stage,
@@ -116,7 +118,7 @@ const createSafetyControls = ({
   quizzes: world.quizzes,
   commands: session.panelCommands.safety,
   openHelp: () => stage.openPanel('safety'),
-  locateImage: (path) => `${settings.imageUrl}/${path}`,
+  locateImage,
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: texts.loadQuizTexts,
   loadTopicTexts: texts.loadTopicTexts,
@@ -180,13 +182,14 @@ const createOwnershipControls = ({ session, settings, stage, world }: ControlSou
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { art, artSources, figure, session, settings, stage, world } = sources;
+  const newThings = { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen };
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
-  const groups = createGroupControls({ ...world, ...settings, ...artSources, session, stage });
+  const groups = createGroupControls({ ...sources, ...world, ...settings, ...artSources });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
-  const progress = createProgressControls(sources, { badges, shop: shopControls.shop });
+  const progress = createProgressControls(sources, { badges, newThings });
   return {
     ...createHotelFileControls(sources, { ...companions, ...progress }),
     ...createAvatarControls(sources),
@@ -203,11 +206,11 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     firstRoomTexts: sources.firstRoomTexts,
     friends: session.friends,
     groups,
-    habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
+    habbicons: createHabbiconControls(sources, newThings),
     music: session.music,
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
-    newThings: { newThings: world.newThings, markSeen: session.panelCommands.newThings.markSeen },
-    news: createHotelNewsControls(sources, shopControls.shop.locateImage),
+    newThings,
+    news: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
     panelRequest: stage.panelRequest,
     picking: stage.picking,
@@ -224,6 +227,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
     view: stage.view,
-    ...createWiredToolControls(sources, { preferences, locateImage: shopControls.shop.locateImage }),
+    ...createWiredToolControls(sources, preferences),
   };
 };

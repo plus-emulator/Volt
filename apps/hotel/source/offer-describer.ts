@@ -1,13 +1,14 @@
 import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
-import { type CatalogueOffer, type CatalogueProduct, findAddedBadge, findSingleProduct, isBundle } from '@volt/world';
+import { type CatalogueOffer, type CatalogueProduct, findAddedBadge, findSingleProduct } from '@volt/world';
+import { nameEffectIcon } from './effect-controls.ts';
 import type { FurnitureNames } from './furniture-names.ts';
 import type { HotelTexts } from './hotel-texts.ts';
 import { loadText } from './load-text.ts';
 import { readMessageTexts } from './message-texts.ts';
+import type { ArtSources } from './room-art.ts';
 
 interface OfferSources {
-  readonly packedUrl: string;
-  readonly names: Promise<FurnitureNames>;
+  readonly artSources: Pick<ArtSources, 'assetUrl' | 'locateBadge' | 'names'>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadEffectTitles: HotelTexts['loadEffectTitles'];
   readonly locateImage: (path: string) => string;
@@ -18,10 +19,6 @@ const PATTERN_IMAGES: Readonly<Record<string, (variant: string) => string>> = {
   wallpaper: (variant) => `catalogue/th_wall_${variant}.png`,
   landscape: (variant) => `catalogue/th_landscape_${variant.replace('.', '_')}_001.png`,
 };
-const PRODUCT_IMAGES: Readonly<Partial<Record<CatalogueProduct['kind'], (product: CatalogueProduct) => string>>> = {
-  badge: ({ variant }) => variant && `album1584/${variant}.gif`,
-  effect: ({ typeId }) => `effects/fx_icon_${typeId}.png`,
-};
 
 const findFurniture = (product: CatalogueProduct | undefined): Parameters<FurnitureDescriber>[0] | undefined => {
   if (product?.kind !== 'floor' && product?.kind !== 'wall') return undefined;
@@ -31,7 +28,7 @@ const findFurniture = (product: CatalogueProduct | undefined): Parameters<Furnit
 const createIconLocator = (
   names: FurnitureNames,
   describeFurniture: FurnitureDescriber,
-  locateImage: OfferSources['locateImage'],
+  { artSources: { locateBadge }, locateImage }: OfferSources,
 ) => {
   const locateFurnitureIcon = (kind: 'floor' | 'wall', { typeId, variant }: CatalogueProduct): string => {
     const className = names[kind].get(typeId)?.className ?? '';
@@ -39,31 +36,29 @@ const createIconLocator = (
     return patternImage ? locateImage(patternImage) : describeFurniture({ kind, typeId, state: variant }).iconUrl;
   };
   return (product: CatalogueProduct): string => {
-    const { kind } = product;
+    const { kind, typeId, variant } = product;
     if (kind === 'floor' || kind === 'wall') return locateFurnitureIcon(kind, product);
-    const image = PRODUCT_IMAGES[kind]?.(product);
-    return image ? locateImage(image) : '';
+    if (kind === 'effect') return locateImage(nameEffectIcon(typeId));
+    return kind === 'badge' && variant ? locateBadge(variant) : '';
   };
 };
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
-  const { locateImage, packedUrl } = sources;
+  const { artSources, locateImage } = sources;
   const [names, describeFurniture, productTitles, effectTitles] = await Promise.all([
-    sources.names,
+    artSources.names,
     sources.loadDescriber(),
-    loadText(`${packedUrl}/product-titles.txt`),
+    loadText(`${artSources.assetUrl}/packed/product-titles.txt`),
     sources.loadEffectTitles(),
   ]);
   const titles = readMessageTexts(productTitles, '|');
-  const locateIcon = createIconLocator(names, describeFurniture, locateImage);
+  const locateIcon = createIconLocator(names, describeFurniture, sources);
   const nameProduct = (product: CatalogueProduct | undefined): string | undefined => {
     const furniture = findFurniture(product);
     if (furniture) return describeFurniture(furniture).title;
     return product?.kind === 'effect' ? effectTitles.get(`fx_${product.typeId}`) : undefined;
   };
-  const nameOffer = (offer: CatalogueOffer): string =>
-    isBundle(offer) ? 'Bundle' : (nameProduct(findSingleProduct(offer)) ?? offer.productCode);
-  return (offer) => {
+  return (offer: CatalogueOffer) => {
     const { imagePath, productCode } = offer;
     const product = findSingleProduct(offer);
     const badge = findAddedBadge(offer);
@@ -71,9 +66,9 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
     const icon = product ? locateIcon(product) : '';
     return {
       text,
-      title: title ?? nameOffer(offer),
+      title: title ?? nameProduct(product) ?? productCode,
       iconUrl: imagePath ? locateImage(imagePath) : icon,
-      badgeUrl: badge && locateImage(`album1584/${badge}.gif`),
+      badgeUrl: badge && artSources.locateBadge(badge),
     };
   };
 };

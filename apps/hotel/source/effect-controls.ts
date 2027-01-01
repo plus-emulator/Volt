@@ -1,9 +1,11 @@
 import type { EffectControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 
-export const createEffectControls = ({ session, settings, texts, world }: ControlSources): EffectControls => ({
+export const nameEffectIcon = (effectId: number): string => `effects/fx_icon_${effectId}.png`;
+
+export const createEffectControls = ({ locateImage, session, texts, world }: ControlSources): EffectControls => ({
   effects: world.effects,
   commands: session.panelCommands.effects,
-  locateIcon: (effectId) => `${settings.imageUrl}/effects/fx_icon_${effectId}.png`,
+  locateIcon: (effectId) => locateImage(nameEffectIcon(effectId)),
   loadTitles: texts.loadEffectTitles,
 });

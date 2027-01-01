@@ -1,4 +1,4 @@
-import type { HotelControls, WiredMenuControls } from '@volt/interface';
+import type { HotelControls, WiredControls, WiredMenuControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 import { offerInspection } from './offer-inspection.ts';
 import { createTraxControls } from './trax-controls.ts';
@@ -31,18 +31,20 @@ const askBeforeRemovingVariables = ({ contributions, session, world }: ControlSo
 
 export const createWiredToolControls = (
   sources: ControlSources,
-  { preferences, locateImage }: Pick<WiredMenuControls, 'preferences' | 'locateImage'>,
+  preferences: WiredMenuControls['preferences'],
 ): Pick<HotelControls, 'wired' | 'wiredChests' | 'wiredMenu' | 'wiredRoom'> => {
-  const { session, settings, stage, texts, world } = sources;
+  const { locateImage, session, settings, stage, texts, world } = sources;
   const { loadWiredTexts: loadTexts } = texts;
   const art = { loadTexts, pictureArtUrl: `${settings.assetUrl}/packed/pictures` };
-  const wiredChests = createWiredChestControls(sources, { loadTexts, locateImage });
+  const announce: WiredControls['announce'] = (news) => world.announcements.add({ kind: 'wired', news });
+  const wiredChests = createWiredChestControls(sources);
   askBeforeRemovingVariables(sources);
   offerInspection(sources);
   return {
     wired: createWiredControls(session.panelCommands.wired, {
       ...world,
       ...art,
+      announce,
       trax: createTraxControls(sources),
       followLink: stage.links.follow,
       loadCarriedItemTitles: texts.loadCarriedItemTitles,
@@ -66,7 +68,7 @@ export const createWiredToolControls = (
       loadTexts,
       openProfile: session.profile.open,
       openHoldingsHelp: settings.habboPagesUrl ? () => stage.links.follow('habbopages/wct_uservars') : undefined,
-      announce: (news) => world.announcements.add({ kind: 'wired', news }),
+      announce,
     },
   };
 };

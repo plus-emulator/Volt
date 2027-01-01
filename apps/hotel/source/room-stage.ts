@@ -42,6 +42,7 @@ interface StageSources extends HotelWorld {
   readonly session: HotelSession;
   readonly art: RoomArt;
   readonly artSources: ArtSources;
+  readonly locateImage: (path: string) => string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadDresser: () => Promise<FigureDresser>;
   readonly settings: HotelSettings;

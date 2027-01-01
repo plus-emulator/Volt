@@ -2,7 +2,6 @@ import type { ContentsControls, FigureControls, PanelName } from '@volt/interfac
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
-import type { HotelSettings } from './hotel-settings.ts';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
@@ -18,7 +17,7 @@ interface ContentsSources {
   readonly purse: Purse;
   readonly room: Room;
   readonly session: HotelSession;
-  readonly settings: Pick<HotelSettings, 'imageUrl'>;
+  readonly locateImage: ContentsControls['locateImage'];
   readonly videoScreen: VideoScreen;
   readonly scene: RoomScene;
   readonly user: FurnitureUser;
@@ -41,7 +40,7 @@ const createFigureDresser =
   };
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
-  const { catalogue, figure, openPanel, purse, room, scene, session, settings, user } = sources;
+  const { catalogue, figure, openPanel, purse, room, scene, session, user } = sources;
   const { names } = sources.artSources;
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
@@ -67,7 +66,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
     readMysteryKeys: () => purse.mysteryKeys,
-    locateImage: (path) => `${settings.imageUrl}/${path}`,
+    locateImage: sources.locateImage,
     videoScreen: sources.videoScreen,
     chooseVideo: contents.chooseVideo,
     skipVideo: contents.skipVideo,

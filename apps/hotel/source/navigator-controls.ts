@@ -23,6 +23,7 @@ interface NavigatorSources {
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly settings: HotelSettings;
+  readonly locateImage: (path: string) => string;
   readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
@@ -47,13 +48,14 @@ export const createNavigatorControls = ({
   contributions,
   groups,
   links,
+  locateImage,
   navigator,
   openPanel,
   player,
   reports,
   room,
   session,
-  settings: { habboPagesUrl, imageUrl },
+  settings: { habboPagesUrl },
 }: NavigatorSources): NavigatorControls => ({
   buttons: contributions.buttons.roomListing,
   navigator,
@@ -88,6 +90,6 @@ export const createNavigatorControls = ({
   createRoom: session.navigator.createRoom,
   changeFavourite: session.navigator.changeFavourite,
   chooseHomeRoom: session.navigator.chooseHomeRoom,
-  locatePicture: (path) => `${imageUrl}/${path}`,
-  locateModelImage: (modelName) => `${imageUrl}/newroom/${modelName}.png`,
+  locatePicture: locateImage,
+  locateModelImage: (modelName) => locateImage(`newroom/${modelName}.png`),
 });

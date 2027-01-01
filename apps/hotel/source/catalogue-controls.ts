@@ -104,8 +104,7 @@ const loadDescriberOfOffers = async ({
 }: CatalogueSources): Promise<OfferDescriber> => {
   const { loadOfferDescriber } = await import('./offer-describer.ts');
   return loadOfferDescriber({
-    packedUrl: `${artSources.assetUrl}/packed`,
-    names: artSources.names,
+    artSources,
     loadDescriber,
     loadEffectTitles: texts.loadEffectTitles,
     locateImage,

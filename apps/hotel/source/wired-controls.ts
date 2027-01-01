@@ -15,6 +15,7 @@ interface WiredSources {
   readonly loadCarriedItemTitles: WiredControls['loadCarriedItemTitles'];
   readonly loadTexts: WiredControls['loadTexts'];
   readonly pictureArtUrl: string;
+  readonly announce: WiredControls['announce'];
   readonly followLink: (link: string) => void;
   readonly requestGroups: () => void;
 }
@@ -22,6 +23,7 @@ interface WiredSources {
 export const createWiredControls = (
   commands: HotelSession['panelCommands']['wired'],
   {
+    announce,
     announcements,
     followLink,
     groups,
@@ -43,7 +45,7 @@ export const createWiredControls = (
   requestGroups,
   loadTexts,
   pictureArtUrl,
-  announce: (news) => announcements.add({ kind: 'wired', news }),
+  announce,
   showAlert: (title, text) =>
     announcements.add({ kind: 'message', topic: '', title, text, linkUrl: '', linkTitle: '' }),
   openMenu: (place) => followLink(`wiredmenu/${place}`),

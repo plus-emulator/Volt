@@ -26,8 +26,6 @@ const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, na
     return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl });
   });
 
-const LONG_WAIT_MILLISECONDS = 1000;
-
 const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>
   announcements.add({
     kind: 'message',
@@ -51,8 +49,8 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const firstRoomTexts = loadFirstRoomTexts(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);
-  const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
+  const loadingExtras = createLoadingExtras(`${assetUrl}/packed`, status);
   const session = new HotelSession({
     earlySocket,
     firstRoomId: readLinkedRoomId(),
@@ -62,11 +60,6 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
       if (newStatus !== 'signedIn') loadingExtras.loadPhoto();
     },
   });
-  setTimeout(() => {
-    if (status() !== 'connecting') return;
-    loadingExtras.loadPhoto();
-    void loadingExtras.loadWaitingLines();
-  }, LONG_WAIT_MILLISECONDS);
   const artSources = createArtSources({ settings, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
   const contributions = createContributions();
@@ -75,7 +68,8 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
     const { loadFigureDresser } = await import('./furniture-facts.ts');
     return loadFigureDresser(artSources);
   });
-  const parts = { session, settings, art, artSources, figure, loadDescriber, loadDresser, contributions };
+  const locateImage = (path: string): string => `${settings.imageUrl}/${path.replace(/^\//, '')}`;
+  const parts = { session, settings, art, artSources, figure, locateImage, loadDescriber, loadDresser, contributions };
   const stage = createRoomStage({ ...world, ...parts });
   const chatField = new ChatField();
   const controls = createHotelControls({
