@@ -2,6 +2,7 @@ import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { RoomControls } from '../room-controls.ts';
+import { OpenFurnitureMenu } from './open-furniture-menu.tsx';
 
 const ContentPanel = lazy(() => import('../content-panel/content-panel.tsx'), { export: 'ContentPanel' });
 
@@ -13,5 +14,10 @@ interface OpenContentProps {
 
 export const OpenContent = (props: OpenContentProps) => {
   const content = followSource(props.controls.contents.contents, ({ shown }) => shown);
-  return <LoadedPanel when={content()}>{(shown) => <ContentPanel {...props} content={shown()} />}</LoadedPanel>;
+  return (
+    <>
+      <OpenFurnitureMenu controls={props.controls} onEnterRoom={props.onEnterRoom} />
+      <LoadedPanel when={content()}>{(shown) => <ContentPanel {...props} content={shown()} />}</LoadedPanel>
+    </>
+  );
 };

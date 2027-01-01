@@ -74,11 +74,11 @@ interface MysteryPrizeContent {
 export interface PetPackageContent {
   readonly kind: 'petPackage';
   readonly furnitureId: number;
+  readonly figure: string | undefined;
   readonly refusal: PetNameRefusal | undefined;
 }
 
-export interface GroupFurnitureContent {
-  readonly kind: 'groupFurniture';
+export interface GroupFurniture {
   readonly furnitureId: number;
   readonly groupId: number;
   readonly groupName: string;
@@ -123,7 +123,6 @@ export type FurnitureContent =
   | MysteryBoxContent
   | MysteryPrizeContent
   | PetPackageContent
-  | GroupFurnitureContent
   | WorkbenchContent
   | LiveContent;
 
@@ -133,16 +132,27 @@ export class FurnitureContents extends Subscribable {
   lastRecyclerBoxTypeId: number | undefined;
   lastUsedFurnitureId = 0;
   #shown: FurnitureContent | undefined;
+  #group: GroupFurniture | undefined;
 
   constructor(room: Room) {
     super();
     room.subscribe((change) => {
       if (hasLostFurniture(room, change, this.#shown?.furnitureId)) this.close();
+      if (hasLostFurniture(room, change, this.#group?.furnitureId)) this.closeGroup();
     });
   }
 
   get shown(): FurnitureContent | undefined {
     return this.#shown;
+  }
+
+  get group(): GroupFurniture | undefined {
+    return this.#group;
+  }
+
+  describeGroup(group: GroupFurniture | undefined): void {
+    this.#group = group;
+    this.announce();
   }
 
   show(content: FurnitureContent | undefined): void {
@@ -152,5 +162,9 @@ export class FurnitureContents extends Subscribable {
 
   readonly close = (): void => {
     if (this.#shown) this.show(undefined);
+  };
+
+  readonly closeGroup = (): void => {
+    if (this.#group) this.describeGroup(undefined);
   };
 }

@@ -34,15 +34,17 @@ export class FurnitureUses {
       friendLock: this.#useFriendLock('engraving'),
       gate: ({ id }) => furniture.enterGate(id),
       gift: ({ id }) => this.#lookAtGift(id),
-      groupFurniture: (item) => this.#useGroupFurniture(item),
+      groupFurniture: (item) => furniture.use(item),
       link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
       musicPlayer: (player) => this.#useMusicPlayer(player),
+      mysteryBox: (box) => furniture.use(box),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
       petTreatment: this.#show('treatment'),
       photo: this.#show('photo'),
+      randomTeleport: (teleport) => furniture.use(teleport),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),
       scoreboard: (scoreboard) => {
@@ -93,13 +95,6 @@ export class FurnitureUses {
   #openForum(id: number): void {
     const groupId = this.#findGroupId(id);
     if (groupId) this.#options.session.panelCommands.forums.open(groupId);
-  }
-
-  #useGroupFurniture(furniture: TouchedFurniture): void {
-    const { session } = this.#options;
-    const groupId = this.#findGroupId(furniture.id);
-    session.furniture.use(furniture);
-    if (groupId) session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
   }
 
   #useMusicPlayer(musicPlayer: TouchedFurniture): void {

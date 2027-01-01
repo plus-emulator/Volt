@@ -1,7 +1,7 @@
-import type { Contributions } from '@volt/interface';
+import type { Contributions, FurnitureMenuName } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, FurnitureReference, Player, Room } from '@volt/world';
+import { type FurnitureContents, type FurnitureReference, type Player, readEngraving, type Room } from '@volt/world';
 import { keepLoaded } from './keep-loaded.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -24,6 +24,15 @@ const BUILDER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
   'recolorable',
   'stackHeight',
 ]);
+
+const MENUS_BY_PURPOSE: Readonly<Partial<Record<FurniturePurpose, FurnitureMenuName>>> = {
+  friendLock: 'friendLock',
+  mysteryBox: 'mysteryBox',
+  randomTeleport: 'randomTeleport',
+  seed: 'seed',
+  skullLock: 'friendLock',
+  wantedPoster: 'friendLock',
+};
 
 export class FurnitureUser {
   readonly #options: UserOptions;
@@ -48,6 +57,13 @@ export class FurnitureUser {
     return this.#options.room.canBuild || !BUILDER_PURPOSES.has(purpose);
   }
 
+  readonly findMenu = (furniture: FurnitureReference): FurnitureMenuName | undefined => {
+    const art = this.#options.scene.findFurnitureArt(furniture);
+    if (!art?.purpose || !this.hasPurposeForPlayer(furniture)) return undefined;
+    const menu = art.isGarmentBox ? 'garment' : MENUS_BY_PURPOSE[art.purpose];
+    return menu === 'friendLock' && this.#isEngraved(furniture.id) ? undefined : menu;
+  };
+
   use(furniture: TouchedFurniture): void {
     const { contents, scene, session } = this.#options;
     contents.lastUsedFurnitureId = furniture.id;
@@ -57,9 +73,14 @@ export class FurnitureUser {
   }
 
   press(furniture: TouchedFurniture): void {
-    const { scene, session } = this.#options;
+    const { room, scene, session } = this.#options;
+    const purpose = scene.findFurnitureArt(furniture)?.purpose;
     const step = SCORE_STEPS[furniture.layerTag];
-    if (step && scene.findFurnitureArt(furniture)?.purpose === 'scoreboard') session.furniture.use(furniture, step);
+    if (step && purpose === 'scoreboard') session.furniture.use(furniture, step);
+    const groupId = room.floorFurniture.get(furniture.id)?.groupLook?.id;
+    if (groupId && purpose === 'groupFurniture') {
+      session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
+    }
   }
 
   readonly consume = (id: number): void => {
@@ -72,6 +93,11 @@ export class FurnitureUser {
   async #usePurpose(furniture: TouchedFurniture, art: FurnitureArt, purpose: FurniturePurpose): Promise<void> {
     this.#options.session.loadPanelCommands();
     (await this.#loadUses()).use(furniture, art, purpose);
+  }
+
+  #isEngraved(id: number): boolean {
+    const lock = this.#options.room.floorFurniture.get(id);
+    return lock !== undefined && readEngraving(lock) !== undefined;
   }
 
   #isOwn(id: number): boolean {

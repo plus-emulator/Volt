@@ -57,6 +57,8 @@ export interface FoundFurniture extends FurnitureDescription, Pick<OwnedFurnitur
 
 export type FurnitureSearch = (words: string) => readonly FoundFurniture[];
 
+export type FurnitureMenuName = 'friendLock' | 'garment' | 'mysteryBox' | 'randomTeleport' | 'seed';
+
 export interface SelectedFurniture
   extends FurnitureReference,
     Pick<FloorFurniture, 'damage' | 'groupLook' | 'limitedEdition' | 'usableBy'> {
@@ -67,6 +69,7 @@ export interface SelectedFurniture
   readonly ownerName: string;
   readonly billboard: Billboard;
   readonly seedRarity: number | undefined;
+  readonly menu: FurnitureMenuName | undefined;
   readonly chest: Pick<ChestSettings, 'amount' | 'isLocked' | 'isWired' | 'name'> | undefined;
 }
 

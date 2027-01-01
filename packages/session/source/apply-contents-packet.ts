@@ -9,6 +9,7 @@ import {
 import { SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
+import { writePetFigure } from './write-pet-figure.ts';
 
 const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
 const DEFAULT_NOTE_COLOR = 'FFFF33';
@@ -78,14 +79,16 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
       ...EMPTY_MIXER,
       outcome: { madeClassName: isSuccessful ? product.className : '' },
     }),
-  petPackageOpened: (contents, { furnitureId }) =>
-    contents.show({ kind: 'petPackage', furnitureId, refusal: undefined }),
+  petPackageOpened: (contents, { furnitureId, pet }) =>
+    contents.show({ kind: 'petPackage', furnitureId, figure: pet && writePetFigure(pet), refusal: undefined }),
   petPackageAnswered: (contents, { furnitureId, ...answer }) => {
     const refusal = readPetNameRefusal(answer);
-    if (refusal) contents.show({ kind: 'petPackage', furnitureId, refusal });
-    else if (contents.shown?.kind === 'petPackage') contents.close();
+    const { shown } = contents;
+    if (shown?.kind !== 'petPackage') return;
+    if (refusal) contents.show({ ...shown, furnitureId, refusal });
+    else contents.close();
   },
-  groupFurnitureDescribed: (contents, group) => contents.show({ ...group, kind: 'groupFurniture' }),
+  groupFurnitureDescribed: (contents, group) => contents.describeGroup(group),
   mysteryBoxWaits: (contents) => contents.show({ kind: 'mysteryBox', furnitureId: contents.lastUsedFurnitureId }),
   mysteryBoxReleased: (contents) => {
     if (contents.shown?.kind === 'mysteryBox') contents.close();

@@ -57,7 +57,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       />
       <OpenWiredRoom {...props} />
       <AvatarNames {...props} />
-      <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
+      <AvatarParts parts={props.contributions.avatarParts} followFigure={props.view.followFigure} />
       <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
       <Show when={cinematicRules()?.canChat !== false}>
         <ChatBar
