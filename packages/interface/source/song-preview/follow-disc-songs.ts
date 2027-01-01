@@ -14,7 +14,7 @@ export const followDiscSongs = (inventory: Inventory, controls: MusicControls): 
   const discs = followSource(controls.music, (music) => music.discs);
   const songs = followSource(controls.music, (music) => music.songs);
   createEffect(hasDiscs, (areDiscsOwned) => {
-    if (areDiscsOwned) controls.requestDiscs();
+    if (areDiscsOwned) controls.commands.requestDiscs();
   });
   return (furniture) => {
     const disc = isDisc(furniture) ? discs().find(({ discId }) => discId === furniture.id) : undefined;

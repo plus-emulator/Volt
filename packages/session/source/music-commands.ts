@@ -23,11 +23,11 @@ export class MusicCommands {
     discsListed: (music) => music.#requestUnknownSongs(),
     songStarted: (music) => music.#requestUnknownSongs(),
   });
-  readonly music: Music;
+  readonly #music: Music;
   readonly #send: PacketSender;
 
   constructor(music: Music, send: PacketSender) {
-    this.music = music;
+    this.#music = music;
     this.#send = send;
   }
 
@@ -52,8 +52,10 @@ export class MusicCommands {
     this.#send(encodeUseFurniture({ furnitureId, parameter: FIRST_POSITION }));
   };
 
+  readonly playNext = (): void => this.#music.playNext();
+
   readonly addDisc = (discId: number): void => {
-    const position = this.music.playlist?.tracks.length ?? FIRST_POSITION;
+    const position = this.#music.playlist?.tracks.length ?? FIRST_POSITION;
     this.#send(encodeAddDisc({ discId, position }));
   };
 
@@ -62,7 +64,7 @@ export class MusicCommands {
   };
 
   #requestUnknownSongs(offeredSongId?: number): void {
-    const songIds = this.music.askForUnknownSongs(offeredSongId);
+    const songIds = this.#music.askForUnknownSongs(offeredSongId);
     for (let start = 0; start < songIds.length; start += MOST_SONGS_PER_REQUEST) {
       this.#send(encodeRequestSongs({ songIds: songIds.slice(start, start + MOST_SONGS_PER_REQUEST) }));
     }

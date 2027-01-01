@@ -16,6 +16,7 @@ import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { startRoomRules } from './room-rules.ts';
 import { createRoomStage } from './room-stage.ts';
+import { SongPreviewer } from './song-previewer.ts';
 import { startTheme } from './theme-controls.ts';
 
 const readLinkedRoomId = (): number => {
@@ -45,11 +46,13 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   const contributions = createContributions();
   const parts = { ...hotelArt, session, settings, figure, contributions };
   const stage = createRoomStage({ ...world, ...parts });
+  const music = { music: world.music, commands: session.music, previewer: new SongPreviewer(world.room) };
   const chatField = new ChatField();
   const controls = createHotelControls({
     ...parts,
     texts: createHotelTexts(`${assetUrl}/packed`),
     world,
+    music,
     stage,
     connection: status,
     firstRoomTexts,
@@ -61,6 +64,6 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   startRoomRules({ contributions, session, stage, world });
   showHotelInterface(container, controls);
   stage.attachTo(container);
-  void openSounds({ ...world, settings, furnitureSounds: stage.furnitureSounds });
+  void openSounds({ ...world, music, settings, furnitureSounds: stage.furnitureSounds });
   void openPlugins({ world, session, chatField, contributions, settings, stage, controls });
 };

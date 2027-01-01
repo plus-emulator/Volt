@@ -1,13 +1,21 @@
+import type { MusicControls } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
-import type { Announcements, Music, Preferences, Room, SoundCues } from '@volt/world';
+import type { HotelSession } from '@volt/session';
+import type { Announcements, Preferences, Room, SoundCues } from '@volt/world';
 import { announceSongs } from './announce-songs.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { playSounds } from './play-sounds.ts';
+import type { SongPreviewer } from './song-previewer.ts';
+
+export interface HotelMusic extends MusicControls {
+  readonly commands: HotelSession['music'];
+  readonly previewer: SongPreviewer;
+}
 
 export interface SoundSources {
   readonly announcements: Announcements;
   readonly furnitureSounds: RoomScene['furnitureSounds'];
-  readonly music: Music;
+  readonly music: HotelMusic;
   readonly preferences: Preferences;
   readonly room: Room;
   readonly settings: HotelSettings;

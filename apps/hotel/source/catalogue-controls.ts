@@ -42,6 +42,7 @@ interface CatalogueSources {
   readonly links: LinkControls;
   readonly openClubHelp: (() => void) | undefined;
   readonly market: MarketplaceControls;
+  readonly music: CatalogueControls['music'];
   readonly purse: Purse;
   readonly recycling: RecyclerControls;
   readonly player: Player;
@@ -128,7 +129,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     groups: sources.groups,
     links: sources.links,
     market: sources.market,
-    music: session.music,
+    music: sources.music,
     purse,
     player: sources.player,
     recycling: sources.recycling,

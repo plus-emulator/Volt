@@ -1,5 +1,6 @@
-import type { Music, Song, SongPreview } from '@volt/world';
+import type { Song } from '@volt/world';
 import { Show } from 'solid-js';
+import type { SongPreviewer } from '../music-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './disc-cell.module.css';
 import { DiscCommand } from './disc-command.tsx';
@@ -8,9 +9,9 @@ import panelStyles from './music-panel.module.css';
 
 interface DiscCellProps {
   readonly song: Song | undefined;
-  readonly music: Music;
+  readonly previewer: SongPreviewer;
   readonly isChosen: boolean;
-  readonly preview: SongPreview | undefined;
+  readonly preview: SongPreviewer['preview'];
   readonly onChoose: () => void;
   readonly onAdd: () => void;
 }
@@ -23,8 +24,8 @@ export const DiscCell = (props: DiscCellProps) => {
     return props.preview.hasBegun ? 'music-pause' : 'music-load';
   };
   const changePreview = (): void => {
-    if (props.preview) props.music.endPreview();
-    else if (props.song) props.music.startPreview(props.song, performance.now());
+    if (props.preview) props.previewer.end();
+    else if (props.song) props.previewer.start(props.song);
   };
   return (
     <div class={styles['cell']}>

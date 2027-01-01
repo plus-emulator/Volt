@@ -14,5 +14,5 @@ export const playSounds = (context: AudioContext, sources: SoundSources): void =
   room.subscribe(({ kind }) => {
     if (kind === 'cleared') player.leaveRoom();
   });
-  new SongConductor({ announcements, music, preferences, player }).follow();
+  new SongConductor({ ...music, announcements, preferences, player }).follow();
 };

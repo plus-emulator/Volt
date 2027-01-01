@@ -19,16 +19,16 @@ const FEW_DISCS = 6;
 
 export const OwnDiscs = (props: OwnDiscsProps) => {
   const readText = useWindowTexts();
-  const { music } = props.controls;
+  const { commands, music, previewer } = props.controls;
   const discs = followSource(music, (source) => source.discs);
-  const preview = followSource(music, (source) => source.preview);
+  const preview = followSource(previewer, (source) => source.preview);
   const playingPreview = () => (preview()?.hasBegun ? preview() : undefined);
   const choose = (discId: number | undefined): void => {
-    if (discId !== props.chosenDiscId) music.endPreview();
+    if (discId !== props.chosenDiscId) previewer.end();
     props.onChoose(discId);
   };
   const add = (discId: number): void => {
-    props.controls.addDisc(discId);
+    commands.addDisc(discId);
     choose(undefined);
   };
   return (
@@ -41,7 +41,7 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
           {(disc) => (
             <DiscCell
               song={props.songs.get(disc().songId)}
-              music={music}
+              previewer={previewer}
               isChosen={disc().discId === props.chosenDiscId}
               preview={disc().songId === preview()?.songId ? preview() : undefined}
               onChoose={() => choose(disc().discId)}
@@ -58,7 +58,7 @@ export const OwnDiscs = (props: OwnDiscsProps) => {
           </Show>
         }
       >
-        {(playing) => <PreviewNotice song={props.songs.get(playing().songId)} onStop={music.endPreview} />}
+        {(playing) => <PreviewNotice song={props.songs.get(playing().songId)} onStop={previewer.end} />}
       </Show>
     </section>
   );

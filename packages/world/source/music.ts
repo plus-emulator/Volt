@@ -28,15 +28,6 @@ export interface Playback {
   readonly startedAt: number;
 }
 
-export interface SongPreview {
-  readonly songId: number;
-  readonly startedAt: number;
-  readonly endsAt: number;
-  readonly hasBegun: boolean;
-}
-
-const PREVIEW_MILLISECONDS = 40_000;
-const LONGEST_SKIPPED_INTRO = 15_000;
 const TOLERATED_DRIFT_MILLISECONDS = 1000;
 
 export class Music extends Subscribable {
@@ -45,7 +36,6 @@ export class Music extends Subscribable {
   #playlist: Playlist | undefined;
   #discs: readonly MusicTrack[] = [];
   #playback: Playback | undefined;
-  #preview: SongPreview | undefined;
 
   constructor(room: Room) {
     super();
@@ -68,10 +58,6 @@ export class Music extends Subscribable {
 
   get playback(): Playback | undefined {
     return this.#playback;
-  }
-
-  get preview(): SongPreview | undefined {
-    return this.#preview;
   }
 
   describeSongs(songs: readonly Song[]): void {
@@ -115,26 +101,6 @@ export class Music extends Subscribable {
     this.announce();
   }
 
-  startPreview({ id, milliseconds }: Song, now: number): void {
-    const skippedIntro = Math.min(LONGEST_SKIPPED_INTRO, Math.max(0, milliseconds - PREVIEW_MILLISECONDS));
-    const startedAt = now - skippedIntro;
-    const endsAt = Math.min(now + PREVIEW_MILLISECONDS, startedAt + milliseconds);
-    this.#preview = { songId: id, startedAt, endsAt, hasBegun: false };
-    this.announce();
-  }
-
-  beginPreview(preview: SongPreview): void {
-    if (this.#preview !== preview) return;
-    this.#preview = { ...preview, hasBegun: true };
-    this.announce();
-  }
-
-  readonly endPreview = (): void => {
-    if (!this.#preview) return;
-    this.#preview = undefined;
-    this.announce();
-  };
-
   askForUnknownSongs(offeredSongId = 0): readonly number[] {
     const tracks = [...(this.#playlist?.tracks ?? []), ...this.#discs];
     const playedIds = this.#playback ? [this.#playback.songId, this.#playback.nextSongId] : [];
@@ -149,7 +115,6 @@ export class Music extends Subscribable {
     this.#askedSongIds.clear();
     this.#playlist = undefined;
     this.#discs = [];
-    this.#preview = undefined;
     this.stop();
   }
 }

@@ -10,11 +10,11 @@ interface DiscSongProps {
 }
 
 export const DiscSong = (props: DiscSongProps) => {
-  const { music, requestOfferedSong } = props.controls;
+  const { commands, music } = props.controls;
   const songs = followSource(music, (source) => source.songs);
   createEffect(
     () => props.songId,
-    (songId) => requestOfferedSong(String(songId)),
+    (songId) => commands.requestOfferedSong(String(songId)),
   );
   return (
     <div class={styles['song']}>

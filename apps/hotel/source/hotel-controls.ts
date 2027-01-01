@@ -30,6 +30,7 @@ export interface ControlSources extends HotelArt, Pick<PreferenceControls, 'arro
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly figure: FigureControls;
+  readonly music: HotelControls['music'];
   readonly stage: RoomStage;
   readonly texts: HotelTexts;
   readonly connection: HotelControls['connection'];
@@ -190,7 +191,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     habbicons: createHabbiconControls(sources, newThings),
     logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
     logoutUrl: settings.logoutUrl,
-    music: session.music,
+    music: sources.music,
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
     newThings,
     news: createHotelNewsControls(sources),

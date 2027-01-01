@@ -20,12 +20,12 @@ export const PlayerDiscs = (props: PlayerDiscsProps) => {
   const tracks = followSource(props.controls.music, ({ playlist }) => playlist?.tracks ?? NO_TRACKS);
   const playback = followSource(props.controls.music, (music) => music.playback);
   const remove = (position: number): void => {
-    props.controls.removeDisc(position);
+    props.controls.commands.removeDisc(position);
     props.onChoose(undefined);
   };
   const play = (): void => {
     const chosenPosition = tracks().findIndex(({ discId }) => discId === props.chosenDiscId);
-    props.controls.play(props.furnitureId, Math.max(0, chosenPosition));
+    props.controls.commands.play(props.furnitureId, Math.max(0, chosenPosition));
   };
   return (
     <section class={styles['pane']}>
@@ -50,7 +50,7 @@ export const PlayerDiscs = (props: PlayerDiscsProps) => {
         songs={props.songs}
         hasTracks={tracks().length > 0}
         onPlay={play}
-        onStop={() => props.controls.stop(props.furnitureId)}
+        onStop={() => props.controls.commands.stop(props.furnitureId)}
       />
     </section>
   );

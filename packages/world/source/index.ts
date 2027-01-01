@@ -129,7 +129,7 @@ export { type HolderReference, nameHolder } from './holder.ts';
 export { type BonusRare, HotelNews, type HotelPromotion } from './hotel-news.ts';
 export { DISC_CATEGORY, findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { BARE_BODY, dressMannequin, listClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
-export { Music, type MusicTrack, type Playback, type Playlist, type Song, type SongPreview } from './music.ts';
+export { Music, type MusicTrack, type Playback, type Playlist, type Song } from './music.ts';
 export * from './marketplace.ts';
 export { type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';

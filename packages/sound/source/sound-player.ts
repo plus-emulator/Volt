@@ -1,5 +1,5 @@
-import type { Playback, Song, SongPreview, SoundCue, Volumes } from '@volt/world';
-import { SongPlayer } from './song-player.ts';
+import type { Playback, Song, SoundCue, Volumes } from '@volt/world';
+import { SongPlayer, type SongPreview } from './song-player.ts';
 import { SoundLibrary } from './sound-library.ts';
 import { SoundMixer } from './sound-mixer.ts';
 

@@ -48,6 +48,7 @@ export const createShopControls = (
   const shop = createCatalogueControls({
     ...world,
     market,
+    music: sources.music,
     recycling: {
       recycler: world.recycler,
       room: world.room,

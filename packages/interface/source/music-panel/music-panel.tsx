@@ -11,13 +11,13 @@ import { PlayerDiscs } from './player-discs.tsx';
 export const MusicPanel = (props: LivePanelProps) => {
   loadPanelArt('music', 'plain-scrollbar');
   const readText = useWindowTexts();
-  const { music, requestTracks } = props.controls.music;
+  const { commands, music, previewer } = props.controls.music;
   const songs = followSource(music, (source) => source.songs);
   const [chosenDiscId, setChosenDiscId] = createSignal<number | undefined>(undefined);
   const locatePicture = (name: string): string =>
     `url("${props.controls.contents.locateImage(`playlist/${name}.gif`)}")`;
-  onCleanup(music.endPreview);
-  onSettled(requestTracks);
+  onCleanup(previewer.end);
+  onSettled(commands.requestTracks);
   return (
     <Panel
       title={readText('playlist.editor.title')}

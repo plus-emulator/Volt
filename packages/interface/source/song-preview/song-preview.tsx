@@ -13,22 +13,22 @@ interface SongPreviewProps {
 
 export const SongPreview = (props: SongPreviewProps) => {
   const readText = useWindowTexts();
-  const { music, requestOfferedSong } = props.controls;
+  const { commands, music, previewer } = props.controls;
   const songs = followSource(music, (source) => source.songs);
   const song = () => findSong(songs(), props.songKey);
   createEffect(
     () => (song() ? '' : props.songKey),
     (missingKey) => {
-      if (missingKey) requestOfferedSong(missingKey);
+      if (missingKey) commands.requestOfferedSong(missingKey);
     },
   );
   createEffect(
     () => song()?.id,
-    () => music.endPreview,
+    () => previewer.end,
   );
   const startPreview = (): void => {
     const offeredSong = song();
-    if (offeredSong) music.startPreview(offeredSong, performance.now());
+    if (offeredSong) previewer.start(offeredSong);
   };
   return (
     <div class={styles['bar']}>

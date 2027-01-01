@@ -33,3 +33,9 @@ Every player turns the pages of a Wired ranking alone, so the page number is not
 - A new revision, another variable or another page length starts at the first page, as before.
 - When a ranking gets shorter, the last page shows. When it grows again, the page that the player chose comes back.
 - Choosing the same variable again keeps the rows. Before, it dropped them, and the hotel never sent them again.
+
+# A song preview plays outside the world
+
+Accepted on 1 January 2027.
+
+Only the player hears a preview of a song, and the hotel does not know about it. `SongPreviewer` in `apps/hotel` holds the preview, next to the conductor that plays it. The panels start and end it, and it ends when the player leaves the room. `Music` in `world` keeps the songs, the discs and the song of the room.

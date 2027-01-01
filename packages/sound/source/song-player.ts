@@ -1,6 +1,10 @@
-import type { Playback, Song, SongPreview } from '@volt/world';
+import type { Playback, Song } from '@volt/world';
 import { BEAT_SECONDS, type Clip, readArrangement } from './read-arrangement.ts';
 import type { SoundMixer } from './sound-mixer.ts';
+
+export interface SongPreview extends Pick<Playback, 'songId' | 'startedAt'> {
+  readonly endsAt: number;
+}
 
 type Samples = ReadonlyMap<number, AudioBuffer>;
 
