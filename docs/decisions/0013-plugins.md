@@ -8,7 +8,7 @@ The plugin API starts again at version 2.0. Plugins for Volt's React API do not 
 
 `pnpm build:plugins <folder>` builds every plugin in `plugins`. `pluginUrls` in `hotel-settings.json` lists the folders that the client loads. Without a plugin the client does not download the plugin host.
 
-A plugin has a `plugin.json` with its id, version, API version and texts. The builder adds the file names, so one request gives the client everything it needs to load the rest at once.
+A plugin has a `plugin.json` with its id, version, API version and texts. The builder adds the file names, so one request gives the client everything it needs to load the rest at once. `plugin-api` holds the format of this file and the API version, and the builder refuses what the client would refuse.
 
 A plugin with a server part keeps a copy of the `messages.json` that the server build writes. `pnpm generate:messages` turns it into types, guards and functions. A message of another shape never reaches the plugin.
 

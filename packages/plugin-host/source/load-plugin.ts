@@ -1,5 +1,6 @@
 import { type Guard, isRecordOf, type Plugin } from '@volt/plugin-api';
-import { loadPluginManifest, type PluginManifest } from './plugin-manifest.ts';
+import type { PluginManifest } from '@volt/plugin-api/description';
+import { loadPluginManifest } from './plugin-manifest.ts';
 
 export interface LoadedPlugin {
   readonly folderUrl: string;

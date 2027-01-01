@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./source/index.ts",
+    "./description": "./source/plugin-description.ts",
     "./guards": "./source/guards.ts"
   },
   "dependencies": {

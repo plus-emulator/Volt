@@ -1,8 +1,8 @@
+import type { PluginManifest } from '@volt/plugin-api/description';
 import { createRoot } from 'solid-js';
 import { createPluginApi, type HostSources } from './create-plugin-api.ts';
 import { type LoadedPlugin, loadPlugin } from './load-plugin.ts';
 import { type LinkSources, PluginLink, type ServerPlugin } from './plugin-link.ts';
-import type { PluginManifest } from './plugin-manifest.ts';
 import { PluginRun } from './plugin-run.ts';
 import { runContained } from './run-contained.ts';
 

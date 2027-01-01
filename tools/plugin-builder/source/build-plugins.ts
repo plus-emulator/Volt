@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import solid from '@solidjs/vite-plugin';
+import type { PluginManifest } from '@volt/plugin-api/description';
 import { build, type Rolldown } from 'vite';
 import { type PluginFolder, readPluginFolders } from './plugin-folder.ts';
 import { findUnsharedImports, SHARED_MODULE_NAMES } from './shared-imports.ts';
@@ -36,10 +37,12 @@ const buildPlugin = async ({ contract, description, path }: PluginFolder): Promi
   const chunks = output.filter((file) => file.type === 'chunk');
   const unsharedImports = chunks.flatMap(({ code }) => findUnsharedImports(code));
   if (unsharedImports.length > 0) throw new Error(`${path} uses ${unsharedImports.join(', ')}, which is not shared`);
-  const manifest = {
+  const entry = chunks.find(({ isEntry }) => isEntry)?.fileName;
+  if (entry === undefined) throw new Error(`${path} gave no entry file`);
+  const manifest: PluginManifest = {
     ...description,
     messages: contract?.messages,
-    entry: chunks.find(({ isEntry }) => isEntry)?.fileName,
+    entry,
     styles: output.map(({ fileName }) => fileName).filter((fileName) => fileName.endsWith('.css')),
   };
   writeFileSync(join(outputFolder, 'plugin.json'), JSON.stringify(manifest));
