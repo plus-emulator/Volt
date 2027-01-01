@@ -10,6 +10,7 @@ import { PanelHeader } from './panel-header.tsx';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
 import { describeReach, type WindowRules } from './window-rules.ts';
+import '../window-foundation.css';
 
 interface PanelProps {
   readonly title: string;

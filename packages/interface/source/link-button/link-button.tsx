@@ -1,5 +1,6 @@
 import type { Element as SolidElement } from 'solid-js';
 import styles from './link-button.module.css';
+import '../window-foundation.css';
 
 interface LinkButtonProps {
   readonly children: SolidElement;

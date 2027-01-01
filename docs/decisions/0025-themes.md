@@ -4,7 +4,7 @@ Accepted on 29 December 2026.
 
 `themes` in `hotel-settings.json` lists the themes a hotel offers. The player chooses one in Settings, and the choice stays on that device, so a hotel needs no server change.
 
-A theme loads after the skin, in the same cascade layer. It sets the custom properties of `design-tokens.css` and may replace or remove `--art-*` and `--icon-*`. Setting an art property to `initial` gives the plain border and colours of the component.
+A theme loads after the skin, in the same cascade layer. It sets the custom properties of `design-tokens.css` and `window-foundation.css` and may replace or remove `--art-*` and `--icon-*`. Setting an art property to `initial` gives the plain border and colours of the component.
 
 ## Themes hold no code
 
@@ -12,4 +12,4 @@ Volt's themes may replace parts of the interface with their own code, and its tw
 
 When a theme cannot reach a colour, give that colour a token.
 
-A colour that only one window uses is declared in that window, so that it does not load with the first room. A theme cannot set such a colour on the root. When a theme needs it, move it to `design-tokens.css`.
+A colour that only one window uses is declared in that window, so that it does not load with the first room. A theme cannot set such a colour on the root. When a theme needs it, move it to `window-foundation.css`.

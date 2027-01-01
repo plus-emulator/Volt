@@ -2,11 +2,12 @@
 
 Accepted on 30 December 2026.
 
-`apps/hotel/vite.config.ts` names three groups of modules for the bundler. Each becomes one chunk.
+`apps/hotel/vite.config.ts` names four groups of modules for the bundler. Each becomes one chunk.
 
 - `connection` opens the socket before the rest of the client is there. It must stay small, so it takes its modules first.
 - `index` holds everything else that the client needs at its start.
 - `window-parts` holds the parts of the interface that at least eight lazy windows use, such as the panel, the tab bar and the fields.
+- `window-foundation` holds [the tokens and scrollbars of windows](draft-window-foundation.md).
 
 ## Why
 

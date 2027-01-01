@@ -3,6 +3,7 @@ import { createSignal, type Element as SolidElement } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { holdFocus } from '../panel/hold-focus.ts';
 import styles from './selection-card.module.css';
+import '../window-foundation.css';
 
 interface SelectionCardProps {
   readonly label: string;

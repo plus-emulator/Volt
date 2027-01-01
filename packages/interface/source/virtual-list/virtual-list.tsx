@@ -3,6 +3,7 @@ import { followPlace } from './follow-place.ts';
 import { measureRows } from './measure-rows.ts';
 import { MeasuredRow } from './measured-row.tsx';
 import styles from './virtual-list.module.css';
+import '../window-foundation.css';
 
 export interface VirtualListProps {
   readonly count: number;

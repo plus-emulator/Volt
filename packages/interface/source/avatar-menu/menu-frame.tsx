@@ -8,6 +8,7 @@ import type { ScreenPoint } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import bubbleStyles from './avatar-bubble.module.css';
 import styles from './avatar-menu.module.css';
+import '../window-foundation.css';
 
 interface MenuFrameProps {
   readonly label: string;

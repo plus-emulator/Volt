@@ -8,6 +8,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './high-score-board.module.css';
 import { isTimed, writeScore } from './write-score.ts';
+import '../window-foundation.css';
 
 interface HighScoreBoardProps {
   readonly position: FloorFurniture['position'];

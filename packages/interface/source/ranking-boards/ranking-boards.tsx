@@ -9,6 +9,7 @@ import { pinRanking } from './place-ranking.ts';
 import { RankingBoard } from './ranking-board.tsx';
 import styles from './ranking-boards.module.css';
 import { createRankingDrag } from './ranking-drag.ts';
+import '../window-foundation.css';
 
 interface PlacedRankingProps {
   readonly ranking: ShownRanking;

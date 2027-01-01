@@ -1,5 +1,6 @@
 import { createMemo, createSignal, type Element as SolidElement, onCleanup, Repeat, Show } from 'solid-js';
 import styles from './virtual-grid.module.css';
+import '../window-foundation.css';
 
 interface VirtualGridProps<Entry> {
   readonly entries: readonly Entry[];

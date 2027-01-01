@@ -14,7 +14,7 @@ The check measured 7.3 KB in 3 stylesheets before these changes and 8.5 KB after
 
 ## Tokens of one window
 
-Every token in `design-tokens.css` loads with the first room. So a colour that one lazy window uses is declared in the stylesheet of that window, and `design-tokens.css` holds what several windows share.
+Every token in `design-tokens.css` loads with the first room. So a colour that one lazy window uses is declared in the stylesheet of that window. What several windows share and the first room does not show is in `window-foundation.css`, as [its decision](draft-window-foundation.md) says.
 
 On 30 December 2026, 45 colours moved to their windows, which saved 0.3 KB. The notice that staff may read the chat took that room, so the budget stays at 8.9 KB.
 

@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import styles from './bubble-picker.module.css';
 import { TextSizeRow } from './text-size-row.tsx';
+import '../window-foundation.css';
 
 interface BubblePickerProps {
   readonly controls: PreferenceControls;

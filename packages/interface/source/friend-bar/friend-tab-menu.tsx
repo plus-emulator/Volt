@@ -6,6 +6,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FriendNewsList } from './friend-news-list.tsx';
 import styles from './friend-tab-menu.module.css';
+import '../window-foundation.css';
 
 interface FriendTabMenuProps {
   readonly menuId: string;

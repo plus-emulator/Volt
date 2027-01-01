@@ -8,6 +8,7 @@ import { PanelHeader } from '../panel/panel-header.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './modal-card.module.css';
+import '../window-foundation.css';
 
 interface ModalCardProps {
   readonly title: string;
