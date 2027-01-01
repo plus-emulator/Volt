@@ -23,7 +23,7 @@ export const OfferFooter = (props: OfferFooterProps) => {
   return (
     <Switch>
       <Match when={props.controls.catalogue.warehouse} keyed>
-        {(warehouse) => <PlacementBar offer={props.offer} controls={warehouse} />}
+        {(warehouse) => <PlacementBar offer={props.offer} controls={warehouse} room={props.controls.room} />}
       </Match>
       <Match when={props.offer && isSoldOut(props.offer)}>
         <SoldOutBar />

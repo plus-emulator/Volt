@@ -9,7 +9,6 @@ import { EventIcon } from './event-icon.tsx';
 
 export interface EventCardProps {
   readonly controls: HotelControls;
-  readonly locateImage: (path: string) => string;
   readonly onPromote: () => void;
 }
 
@@ -18,7 +17,7 @@ const EventOffer = (props: EventCardProps) => {
   return (
     <aside class={styles['card']} data-folded="">
       <button class={styles['cover']} type="button" onClick={() => props.onPromote()}>
-        <EventIcon locateImage={props.locateImage} />
+        <EventIcon locateImage={props.controls.locateImage} />
         <u class={styles['offer']}>{readText('roomad.get.event')}</u>
       </button>
     </aside>
@@ -42,7 +41,7 @@ export const EventCard = (props: EventCardProps) => {
             aria-expanded={isUnfolded() ? 'true' : 'false'}
             onClick={() => setIsUnfolded((wasUnfolded) => !wasUnfolded)}
           >
-            <EventIcon locateImage={props.locateImage} />
+            <EventIcon locateImage={props.controls.locateImage} />
             <strong class={styles['name']}>{event().name}</strong>
           </button>
           <Show when={isUnfolded()}>

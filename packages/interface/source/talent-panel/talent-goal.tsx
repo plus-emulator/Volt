@@ -1,7 +1,6 @@
 import { Portal } from '@solidjs/web';
 import type { TalentTask, TalentTrackName } from '@volt/world';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -13,7 +12,6 @@ interface TalentGoalProps {
   readonly trackName: TalentTrackName;
   readonly task: TalentTask;
   readonly controls: HotelControls;
-  readonly links: LinkControls;
   readonly onLeave: () => void;
   readonly onClose: () => void;
 }
@@ -35,7 +33,7 @@ export const TalentGoal = (props: TalentGoalProps) => {
     props.onClose();
     if (link === undefined) return;
     props.onLeave();
-    props.links.follow(link);
+    props.controls.links.follow(link);
   };
   return (
     <Portal>

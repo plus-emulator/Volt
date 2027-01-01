@@ -10,7 +10,6 @@ const GroupFurnitureMenu = lazy(() => import('../group-furniture-menu/group-furn
 
 interface OpenFurnitureMenuProps {
   readonly controls: HotelControls;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const OpenFurnitureMenu = (props: OpenFurnitureMenuProps) => {

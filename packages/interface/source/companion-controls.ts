@@ -17,7 +17,7 @@ export interface PetNames {
 
 export type PetGroomer = (figure: string, productTypeId: number) => string;
 
-export interface PetCare {
+interface PetCare {
   readonly mount: (petId: number) => void;
   readonly dismount: (petId: number) => void;
   readonly toggleRidingPolicy: (petId: number) => void;

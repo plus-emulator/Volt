@@ -8,7 +8,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import { ClosetBrowser } from './closet-browser.tsx';
 import { ClubPartsDialog } from './club-parts-dialog.tsx';
-import { createEffectChoice, type EffectChoice } from './create-effect-choice.ts';
+import { createEffectChoice, type EffectChoice, type FigureHotel } from './create-effect-choice.ts';
 import { createFitting } from './create-fitting.ts';
 import { createTailor } from './create-tailor.ts';
 import { FigurePreview } from './figure-preview.tsx';
@@ -21,6 +21,7 @@ import { CLUB_PAGE_LINK } from '../club-controls.ts';
 
 interface FigureEditorProps {
   readonly controls: FigureControls;
+  readonly hotel?: FigureHotel;
   readonly rules: Promise<string>;
 }
 
@@ -53,6 +54,7 @@ const Nameplate = (props: NameplateProps) => {
 
 interface FigureModelProps {
   readonly controls: FigureControls;
+  readonly hotel: FigureHotel | undefined;
   readonly painter: FigurePainter;
   readonly tailor: Tailor;
   readonly chosen: ChosenFigure;
@@ -65,7 +67,7 @@ interface FigureModelProps {
 
 const FigureModel = (props: FigureModelProps) => {
   const [isClubAsked, setIsClubAsked] = createSignal(false);
-  const links = props.controls.links;
+  const links = props.hotel?.links;
   const openClubPage = links && (() => links.follow(`catalog/open/${CLUB_PAGE_LINK}`));
   return (
     <section class={styles['model']} aria-label="Preview">
@@ -100,7 +102,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
   const { openPainter, player } = props.controls;
   const painter = openPainter();
   const tailor = createTailor(props.controls, () => props.rules);
-  const effectChoice = createEffectChoice(props.controls);
+  const effectChoice = createEffectChoice(props.controls.player, props.hotel);
   const name = followSource(player, ({ details }) => details?.name ?? '');
   const { worn, chosen, choose, wear } = createFitting(props.controls, tailor);
   const wornFigure = createMemo(() => tailor().describe(worn()));
@@ -118,6 +120,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
         />
         <ClosetBrowser
           controls={props.controls}
+          hotel={props.hotel}
           painter={painter}
           tailor={tailor()}
           chosen={chosen()}
@@ -126,6 +129,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
         />
         <FigureModel
           controls={props.controls}
+          hotel={props.hotel}
           painter={painter}
           tailor={tailor()}
           chosen={chosen()}

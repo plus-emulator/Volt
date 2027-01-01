@@ -4,7 +4,6 @@ import type {
   CatalogueProduct,
   GiftOrder,
   GroupLook,
-  Room,
   Warehouse,
   WarehouseFurniture,
   WrappedGift,
@@ -69,7 +68,6 @@ export interface GiftControls {
 
 export interface WarehouseControls {
   readonly warehouse: Warehouse;
-  readonly room: Room;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
   readonly isChoosing: Accessor<boolean>;
   readonly hold: (furniture: WarehouseFurniture) => () => void;
@@ -79,7 +77,6 @@ export interface WarehouseControls {
 }
 
 export interface OfferPlacement {
-  readonly room: Room;
   readonly placedOfferId: Accessor<number | undefined>;
   readonly carry: (offer: CatalogueOffer, groupLook: GroupLook | undefined) => Promise<void>;
   readonly finish: (isBought: boolean) => void;

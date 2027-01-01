@@ -1,7 +1,6 @@
 import type { TalentLevel, TalentTrackName } from '@volt/world';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { TalentBeginning } from './talent-beginning.tsx';
 import { TalentGoal } from './talent-goal.tsx';
@@ -13,7 +12,6 @@ interface TalentTrackProps {
   readonly trackName: TalentTrackName;
   readonly levels: readonly TalentLevel[];
   readonly controls: HotelControls;
-  readonly links: LinkControls;
   readonly onLeave: () => void;
   readonly onShowCitizenship: () => void;
 }
@@ -82,7 +80,6 @@ export const TalentTrack = (props: TalentTrackProps) => {
             trackName={props.trackName}
             task={task()}
             controls={props.controls}
-            links={props.links}
             onLeave={props.onLeave}
             onClose={() => setGoalCode(undefined)}
           />

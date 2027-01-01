@@ -37,7 +37,7 @@ export const QuestPanel = (props: ProgressPanelProps) => {
         </Show>
       </div>
       <div class={styles['note']}>
-        <ClubNote player={player} links={props.links} />
+        <ClubNote player={player} links={props.controls.links} />
       </div>
     </ProgressWindow>
   );

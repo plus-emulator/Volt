@@ -2,7 +2,6 @@ import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -16,7 +15,6 @@ interface QuestDetailsProps {
   readonly quest: Quest;
   readonly describe: ProgressDescriber;
   readonly controls: HotelControls;
-  readonly links: LinkControls;
   readonly onClose: () => void;
 }
 
@@ -59,7 +57,7 @@ export const QuestDetails = (props: QuestDetailsProps) => {
               <Show when={link()}>
                 {(shown) => (
                   <span class={styles['link']}>
-                    <LinkButton onPress={() => props.links.follow(shown().address)}>
+                    <LinkButton onPress={() => props.controls.links.follow(shown().address)}>
                       {text(shown().titleKey)}
                     </LinkButton>
                   </span>

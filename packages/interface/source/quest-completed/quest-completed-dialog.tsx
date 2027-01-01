@@ -3,7 +3,6 @@ import type { Quest } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup, Show } from 'solid-js';
 import { dismiss } from '../dismissals.ts';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -15,7 +14,6 @@ import styles from './quest-completed-dialog.module.css';
 interface QuestCompletedDialogProps {
   readonly quest: Quest;
   readonly controls: HotelControls;
-  readonly links: LinkControls;
 }
 
 const TRACKER_MILLISECONDS = 1560;
@@ -68,7 +66,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
             <QuestCompletedCommands
               quest={props.quest}
               isCampaignFinished={isCampaignFinished()}
-              links={props.links}
+              links={props.controls.links}
               onStartNext={startNext}
             />
           </div>

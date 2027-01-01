@@ -10,7 +10,6 @@ export interface ContentPanelProps {
   readonly content: PanelContent;
   readonly controls: HotelControls;
   readonly canBuild: boolean;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const LoadedContent = (props: ContentPanelProps) => {

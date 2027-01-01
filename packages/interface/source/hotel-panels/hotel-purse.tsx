@@ -18,13 +18,9 @@ export const HotelPurse = (props: HotelPurseProps) => (
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >
-    <OpenEvent
-      controls={props.controls}
-      locateImage={props.controls.locateImage}
-      onPromote={() => props.controls.links.follow('catalog/open/room_ad')}
-    />
-    <OpenQuest controls={props.controls} links={props.controls.links} />
-    <OpenReachedLevel controls={props.controls} links={props.controls.links} />
+    <OpenEvent controls={props.controls} onPromote={() => props.controls.links.follow('catalog/open/room_ad')} />
+    <OpenQuest controls={props.controls} />
+    <OpenReachedLevel controls={props.controls} />
     <OpenRoomGroup controls={props.controls} />
     <OpenOfferBar controls={props.controls} />
   </PurseCard>

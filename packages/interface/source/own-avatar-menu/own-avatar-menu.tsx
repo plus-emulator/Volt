@@ -1,23 +1,20 @@
 import { type Avatar, isRiding } from '@volt/world';
 import { createSignal, Match, Show, Switch, untrack } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import type { PetCare } from '../companion-controls.ts';
 import { SubmenuButton } from '../avatar-menu/menu-group.tsx';
-import type { RoomView } from '../room-view.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DanceButtons } from './dance-buttons.tsx';
 import { DismountButton } from './dismount-button.tsx';
 import { ExpressionButtons } from './expression-buttons.tsx';
-import { OwnMainButtons, type OwnMainButtonsProps, type OwnSubmenu } from './main-buttons.tsx';
+import { OwnMainButtons, type OwnSubmenu } from './main-buttons.tsx';
 import { hasChosenEffect } from './read-effect.ts';
 import { SignButtons } from './sign-buttons.tsx';
 
-interface OwnAvatarMenuProps
-  extends Omit<OwnMainButtonsProps, 'danceNumber' | 'hasEffect' | 'isRiding' | 'onOpenSubmenu'> {
+interface OwnAvatarMenuProps {
   readonly target: Avatar;
-  readonly care: PetCare;
-  readonly followAvatar: RoomView['followAvatar'];
+  readonly people: HotelControls;
 }
 
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
@@ -31,20 +28,20 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
     <AvatarMenu
       isOwn
       avatar={props.target}
-      followAvatar={props.followAvatar}
+      followAvatar={props.people.view.followAvatar}
       onOpenProfile={() => profile.open(props.target.accountId)}
     >
       <Switch
         fallback={
           <>
             <OwnMainButtons
-              {...props}
+              people={props.people}
               danceNumber={props.target.danceNumber}
               hasEffect={hasChosenEffect(props.target)}
               isRiding={isRiding(props.target)}
               onOpenSubmenu={setSubmenu}
             />
-            <DismountButton people={props.people} care={props.care} />
+            <DismountButton people={props.people} />
             <TargetButtons buttons={contributions.buttons.avatar} target={props.target} />
           </>
         }

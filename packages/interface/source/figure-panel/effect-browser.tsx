@@ -21,7 +21,7 @@ const EFFECT_SHOP_LINK = 'catalog/open/temp_effects';
 interface EffectBrowserProps {
   readonly controls: EffectControls;
   readonly choice: EffectChoice;
-  readonly links: LinkControls | undefined;
+  readonly links: LinkControls;
 }
 
 interface EffectGridProps extends Pick<EffectBrowserProps, 'controls' | 'choice'> {
@@ -89,15 +89,11 @@ export const EffectBrowser = (props: EffectBrowserProps) => {
           )}
         </Show>
       </div>
-      <Show when={props.links}>
-        {(links) => (
-          <div class={styles['shop']}>
-            <LookButton look="thick" isMainAction onPress={() => links().follow(EFFECT_SHOP_LINK)}>
-              {readText('avatareditor.effects.shop')}
-            </LookButton>
-          </div>
-        )}
-      </Show>
+      <div class={styles['shop']}>
+        <LookButton look="thick" isMainAction onPress={() => props.links.follow(EFFECT_SHOP_LINK)}>
+          {readText('avatareditor.effects.shop')}
+        </LookButton>
+      </div>
       <Show when={chosen()}>
         {(effect) => <EffectDetails effect={effect()} title={nameEffect(titles(), effect().id)} />}
       </Show>

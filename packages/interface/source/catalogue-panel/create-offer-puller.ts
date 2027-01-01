@@ -16,7 +16,11 @@ interface PullSources {
 
 const UNDRAGGABLE_LAYOUTS: ReadonlySet<CataloguePage['layout']> = new Set(['sold_ltd_items', 'badge_display']);
 
-const pullFromWarehouse = ({ isChoosing, room, take, warehouse }: WarehouseControls, offer: CatalogueOffer): void => {
+const pullFromWarehouse = (
+  { isChoosing, take, warehouse }: WarehouseControls,
+  room: Room,
+  offer: CatalogueOffer,
+): void => {
   if (!isChoosing() && !isFull(warehouse) && !findRoomRefusal(room)) take(offer, true);
 };
 
@@ -48,9 +52,10 @@ export const createOfferPuller = (
   );
   onCleanup(letGo);
   return (offer) => {
+    const { room } = props.controls;
     const { placement, warehouse } = props.controls.catalogue;
-    if (warehouse) pullFromWarehouse(warehouse, paint(offer));
-    else if (isPlaceable(placement.room) && canBuyAtOnce(props) && canPull(offer)) {
+    if (warehouse) pullFromWarehouse(warehouse, room, paint(offer));
+    else if (isPlaceable(room) && canBuyAtOnce(props) && canPull(offer)) {
       pulledCargo = nameCargo(offer);
       void placement.carry(paint(offer), props.groupChoice?.group());
     }

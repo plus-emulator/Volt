@@ -1,6 +1,6 @@
 import type { CatalogueControls, WarehouseCatalogueControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { CatalogueOffer, Room, Warehouse, WarehouseFurniture } from '@volt/world';
+import type { CatalogueOffer, Warehouse, WarehouseFurniture } from '@volt/world';
 import { createSignal } from 'solid-js';
 import type { NewFurniturePlacer } from './new-furniture.ts';
 import type { RoomStage } from './room-stage.ts';
@@ -9,7 +9,6 @@ interface WarehouseSources {
   readonly shop: CatalogueControls;
   readonly loadOfferTitles: CatalogueControls['loadOfferTitles'];
   readonly warehouse: Warehouse;
-  readonly room: Room;
   readonly session: HotelSession;
   readonly stage: Pick<RoomStage, 'builder'>;
 }
@@ -43,7 +42,6 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     loadOfferTitles: sources.loadOfferTitles,
     warehouse: {
       warehouse,
-      room: sources.room,
       heldFurniture: builder.heldFurniture,
       isChoosing: () => choice() !== undefined,
       hold: (furniture) => builder.carryNew({ furniture, placer }),

@@ -7,13 +7,13 @@ import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DanceCommand } from './dance-command.tsx';
-import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
+import { RearrangeButton } from './rearrange-button.tsx';
 
 const EFFECTS_LINK = 'inventory/open/effects';
 
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
-export interface OwnMainButtonsProps extends RearrangeButtonProps {
+interface OwnMainButtonsProps {
   readonly people: HotelControls;
   readonly danceNumber: number;
   readonly isRiding: boolean;
@@ -36,7 +36,7 @@ export const OwnMainButtons = (props: OwnMainButtonsProps) => {
         </MenuCommand>
       </Show>
       <Show when={isClubMember() && canBuild()}>
-        <RearrangeButton building={props.building} selection={props.selection} />
+        <RearrangeButton building={props.people.building} selection={props.people.selection} />
       </Show>
       <MenuCommand onPress={profile.changeFigure}>
         <u>{readText('widget.memenu.myclothes')}</u>

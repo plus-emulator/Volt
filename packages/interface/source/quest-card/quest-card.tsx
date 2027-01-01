@@ -3,7 +3,6 @@ import { createMemo, createSignal, lazy, Show } from 'solid-js';
 import { createTimedHold } from '../create-timed-hold.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { findLaterImagePaths, findQuestImagePath } from './find-quest-image-path.ts';
 import { QuestTracker } from './quest-tracker.tsx';
@@ -12,7 +11,6 @@ const QuestDetails = lazy(() => import('./quest-details.tsx'), { export: 'QuestD
 
 interface QuestCardProps {
   readonly controls: HotelControls;
-  readonly links: LinkControls;
 }
 
 const NO_QUEST = 0;
@@ -48,13 +46,7 @@ export const QuestCard = (props: QuestCardProps) => {
             onDetails={() => setDetailedId((shownId) => (shownId === quest().id ? undefined : quest().id))}
           />
           <LoadedPanel when={detailedId() === quest().id}>
-            <QuestDetails
-              quest={quest()}
-              describe={describer()}
-              controls={props.controls}
-              links={props.links}
-              onClose={closeDetails}
-            />
+            <QuestDetails quest={quest()} describe={describer()} controls={props.controls} onClose={closeDetails} />
           </LoadedPanel>
         </>
       )}

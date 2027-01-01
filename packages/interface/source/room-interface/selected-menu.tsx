@@ -12,23 +12,10 @@ interface SelectedMenuProps {
   readonly onClose: () => void;
 }
 
-export const SelectedMenu = (props: SelectedMenuProps) => {
-  const { building, companions, selection, view } = props.controls;
-  return (
-    <MenuClosing value={props.onClose}>
-      <Show
-        when={props.isOwnAvatar}
-        fallback={<PlayerMenu target={props.target} people={props.controls} followAvatar={view.followAvatar} />}
-      >
-        <OwnAvatarMenu
-          target={props.target}
-          people={props.controls}
-          building={building}
-          selection={selection}
-          care={companions.care}
-          followAvatar={view.followAvatar}
-        />
-      </Show>
-    </MenuClosing>
-  );
-};
+export const SelectedMenu = (props: SelectedMenuProps) => (
+  <MenuClosing value={props.onClose}>
+    <Show when={props.isOwnAvatar} fallback={<PlayerMenu target={props.target} people={props.controls} />}>
+      <OwnAvatarMenu target={props.target} people={props.controls} />
+    </Show>
+  </MenuClosing>
+);

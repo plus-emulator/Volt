@@ -50,7 +50,6 @@ export const TalentPanel = (props: ProgressPanelProps) => {
             trackName={trackName()}
             levels={tracks().get(trackName()) ?? []}
             controls={props.controls}
-            links={props.links}
             onLeave={props.onClose}
             onShowCitizenship={() => setTrackName('citizenship')}
           />

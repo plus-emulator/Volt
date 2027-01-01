@@ -15,18 +15,16 @@ interface PlacementSources {
 }
 
 export const createOfferPlacement = (sources: PlacementSources): OfferPlacement => {
-  const { room } = sources;
   const [placedOfferId, setPlacedOfferId] = createSignal<number>();
   let endCarry: ReturnType<typeof CarryOffer>;
   const finish = (isBought: boolean): void => {
     endCarry = endCarry?.(isBought);
     setPlacedOfferId(undefined);
   };
-  room.subscribe(({ kind }) => {
+  sources.room.subscribe(({ kind }) => {
     if (kind === 'cleared') finish(false);
   });
   return {
-    room,
     placedOfferId,
     finish,
     carry: async (offer, groupLook) => {

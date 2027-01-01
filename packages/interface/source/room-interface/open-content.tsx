@@ -10,7 +10,6 @@ const ContentPanel = lazy(() => import('../content-panel/content-panel.tsx'), { 
 interface OpenContentProps {
   readonly controls: HotelControls;
   readonly canBuild: boolean;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const OpenContent = (props: OpenContentProps) => {
@@ -20,7 +19,7 @@ export const OpenContent = (props: OpenContentProps) => {
   followPickedUp(props.controls);
   return (
     <>
-      <OpenFurnitureMenu controls={props.controls} onEnterRoom={props.onEnterRoom} />
+      <OpenFurnitureMenu controls={props.controls} />
       <LoadedPanel when={content()}>{(shown) => <ContentPanel {...props} content={shown()} />}</LoadedPanel>
     </>
   );

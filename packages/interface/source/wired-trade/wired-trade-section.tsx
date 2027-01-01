@@ -1,7 +1,6 @@
 import { canPayWith, type OwnedFurniture, type WiredTrade } from '@volt/world';
 import { createMemo } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { ProductPreviewOpener } from '../product-preview.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { TradeTable } from '../trade-table/trade-table.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +13,6 @@ import { WiredOffers } from './wired-offers.tsx';
 interface WiredTradeSectionProps {
   readonly controls: HotelControls;
   readonly trade: WiredTrade;
-  readonly openPreview: ProductPreviewOpener;
   readonly onCancel: () => void;
 }
 
@@ -38,7 +36,7 @@ export const WiredTradeSection = (props: WiredTradeSectionProps) => {
     <TradeTable
       building={building}
       commands={{ offer: trading.offer, ...answers }}
-      openPreview={props.openPreview}
+      openPreview={props.controls.catalogue.openPreview}
       ownSide={props.trade.given}
       canOffer={canOffer}
       advice={advise()}

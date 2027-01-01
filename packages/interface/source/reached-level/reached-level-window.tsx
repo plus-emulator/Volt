@@ -4,7 +4,6 @@ import { createMemo } from 'solid-js';
 import { dismiss } from '../dismissals.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
-import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
@@ -17,7 +16,6 @@ import styles from './reached-level-window.module.css';
 interface ReachedLevelWindowProps {
   readonly reached: ReachedLevel;
   readonly controls: HotelControls;
-  readonly links: LinkControls;
 }
 
 const REACHED_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margins: [40, 1, 10] };
@@ -32,7 +30,7 @@ export const ReachedLevelWindow = (props: ReachedLevelWindowProps) => {
   const close = (): void => dismiss(props.reached);
   const showTrack = (): void => {
     close();
-    props.links.follow(`talent/open/${props.reached.trackName}`);
+    props.controls.links.follow(`talent/open/${props.reached.trackName}`);
   };
   return (
     <Portal>

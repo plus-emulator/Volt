@@ -59,7 +59,7 @@ export const DailyTaskPanel = (props: ProgressPanelProps) => {
         <DailyTaskList tasks={current()} controls={props.controls} />
       </div>
       <div class={styles['note']}>
-        <ClubNote player={player} links={props.links} />
+        <ClubNote player={player} links={props.controls.links} />
       </div>
       <LoadedPanel when={isShowingUnclaimed()}>
         <UnclaimedTasks tasks={unclaimed()} controls={props.controls} onClose={() => setIsShowingUnclaimed(false)} />

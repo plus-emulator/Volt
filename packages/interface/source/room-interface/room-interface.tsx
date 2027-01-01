@@ -66,14 +66,10 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenPolls controls={props.controls} />
       <OpenFriendRequests controls={props.controls} />
       <SelectionCards controls={props.controls} />
-      <OpenContent
-        controls={props.controls}
-        canBuild={props.canBuild}
-        onEnterRoom={props.controls.navigator.enterRoom}
-      />
+      <OpenContent controls={props.controls} canBuild={props.canBuild} />
       <OpenWired controls={props.controls} />
       <OpenChests controls={props.controls} />
-      <OpenRewards windows={props.controls.announcements.rewardWindows} controls={props.controls} />
+      <OpenRewards controls={props.controls} />
       <OpenHighScores controls={props.controls} />
     </>
   );

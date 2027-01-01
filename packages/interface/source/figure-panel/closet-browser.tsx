@@ -5,7 +5,7 @@ import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { useWindowTexts, useWording, type Wording } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
-import type { EffectChoice } from './create-effect-choice.ts';
+import type { EffectChoice, FigureHotel } from './create-effect-choice.ts';
 import { EffectBrowser } from './effect-browser.tsx';
 import editorStyles from './figure-editor.module.css';
 import { GARMENT_GROUPS } from './garment-groups.ts';
@@ -15,6 +15,7 @@ import type { Tailor } from './tailor.ts';
 
 interface ClosetBrowserProps {
   readonly controls: FigureControls;
+  readonly hotel: FigureHotel | undefined;
   readonly painter: FigurePainter;
   readonly tailor: Tailor;
   readonly chosen: ChosenFigure;
@@ -108,7 +109,7 @@ const GarmentCloset = (props: GarmentClosetProps) => (
           tailor={props.tailor}
           chosen={props.chosen}
           onChoose={props.onChoose}
-          onLocked={() => props.controls.links?.follow(CLUB_CENTER_LINK)}
+          onLocked={() => props.hotel?.links.follow(CLUB_CENTER_LINK)}
           type={type}
         />
       )}
@@ -143,13 +144,13 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
     <>
       <ClosetTabs tabs={tabs()} chosenIcon={groupIcon()} onOpen={open} />
       <Show
-        when={groupIcon() === EFFECTS_ICON && props.controls.effects}
+        when={groupIcon() === EFFECTS_ICON && props.hotel}
         keyed
         fallback={<GarmentCloset {...props} types={types()} shownType={shownType()} onChooseType={setChosenType} />}
       >
-        {(effects) => (
+        {(hotel) => (
           <Show when={props.effectChoice} keyed>
-            {(choice) => <EffectBrowser controls={effects.controls} choice={choice} links={props.controls.links} />}
+            {(choice) => <EffectBrowser controls={hotel.effects} choice={choice} links={hotel.links} />}
           </Show>
         )}
       </Show>

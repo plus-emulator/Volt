@@ -8,7 +8,6 @@ import { useWindowTexts } from '../window-texts.tsx';
 interface GroupFurnitureMenuProps {
   readonly furniture: GroupFurniture;
   readonly controls: HotelControls;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {
@@ -39,7 +38,7 @@ export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {
           </MenuCommand>
         </Show>
         <Show when={props.furniture.roomId > 0}>
-          <MenuCommand onPress={() => props.onEnterRoom(props.furniture.roomId)}>
+          <MenuCommand onPress={() => props.controls.navigator.enterRoom(props.furniture.roomId)}>
             {readText('widget.furniture.button.go.to.group.home.room')}
           </MenuCommand>
         </Show>

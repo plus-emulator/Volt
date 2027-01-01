@@ -1,5 +1,6 @@
+import type { Player } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import type { FigureControls } from '../figure-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { followWornEffect, NO_EFFECT } from '../follow-worn-effect.ts';
 
@@ -10,11 +11,13 @@ export interface EffectChoice {
   readonly wear: () => void;
 }
 
-export const createEffectChoice = ({ effects, player }: FigureControls): EffectChoice | undefined => {
-  if (!effects) return undefined;
-  const { controls, room } = effects;
-  const { commands } = controls;
-  const owned = followSource(controls.effects, (source) => source.ownedById);
+export type FigureHotel = Pick<HotelControls, 'effects' | 'links' | 'room'>;
+
+export const createEffectChoice = (player: Player, hotel: FigureHotel | undefined): EffectChoice | undefined => {
+  if (!hotel) return undefined;
+  const { effects, room } = hotel;
+  const { commands } = effects;
+  const owned = followSource(effects.effects, (source) => source.ownedById);
   const roomEffectId = followWornEffect(room, player);
   const wornId = (): number => (owned().has(roomEffectId()) ? roomEffectId() : NO_EFFECT);
   const [chosenId, setChosenId] = createSignal(() => wornId());

@@ -1,4 +1,4 @@
-import type { CatalogueOffer } from '@volt/world';
+import type { CatalogueOffer, Room } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { WarehouseControls } from '../catalogue-controls.ts';
@@ -12,6 +12,7 @@ import styles from './placement-bar.module.css';
 interface PlacementBarProps {
   readonly offer: CatalogueOffer | undefined;
   readonly controls: WarehouseControls;
+  readonly room: Room;
 }
 
 const REFUSALS = {
@@ -22,8 +23,8 @@ const REFUSALS = {
 
 export const PlacementBar = (props: PlacementBarProps) => {
   const readText = useWindowTexts();
-  const { isChoosing, room, take, warehouse } = props.controls;
-  const roomRefusal = followSource(room, findRoomRefusal);
+  const { isChoosing, take, warehouse } = props.controls;
+  const roomRefusal = followSource(props.room, findRoomRefusal);
   const hasReachedLimit = followSource(warehouse, isFull);
   const refusal = (): PlacementRefusal | undefined => {
     if (!props.offer || isChoosing()) return undefined;

@@ -45,7 +45,7 @@ const RoomHeader = (props: StaffWindowProps & { readonly chat: ChatRecord }) => 
   <div class={styles['room']}>
     <strong>{props.chat.roomName ? `Room: ${props.chat.roomName}` : `Room #${props.chat.roomId}`}</strong>
     <Show when={props.chat.roomId > 0}>
-      <PushButton onPress={() => props.onEnterRoom(props.chat.roomId)}>View room</PushButton>
+      <PushButton onPress={() => props.controls.navigator.enterRoom(props.chat.roomId)}>View room</PushButton>
       <PushButton onPress={() => openStaffWindow(props.controls.staff, 'room', props.chat.roomId)}>
         Room tool
       </PushButton>

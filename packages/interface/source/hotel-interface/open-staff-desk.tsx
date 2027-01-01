@@ -8,7 +8,7 @@ export const OpenStaffDesk = (props: { readonly controls: HotelControls }) => {
   const isOpen = () => props.controls.staff.windows.shown().length > 0;
   return (
     <LoadedPanel when={isOpen()}>
-      <StaffWindows controls={props.controls} onEnterRoom={props.controls.navigator.enterRoom} />
+      <StaffWindows controls={props.controls} />
     </LoadedPanel>
   );
 };

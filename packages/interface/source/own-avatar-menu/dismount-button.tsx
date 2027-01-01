@@ -1,5 +1,4 @@
 import { Show } from 'solid-js';
-import type { PetCare } from '../companion-controls.ts';
 import { followRiddenPet } from '../follow-ridden-pet.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -7,7 +6,6 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface DismountButtonProps {
   readonly people: HotelControls;
-  readonly care: PetCare;
 }
 
 export const DismountButton = (props: DismountButtonProps) => {
@@ -16,7 +14,7 @@ export const DismountButton = (props: DismountButtonProps) => {
   return (
     <Show when={riddenPet()}>
       {(pet) => (
-        <PushButton onPress={() => props.care.dismount(pet().accountId)}>
+        <PushButton onPress={() => props.people.companions.care.dismount(pet().accountId)}>
           {readText('infostand.button.dismount')}
         </PushButton>
       )}

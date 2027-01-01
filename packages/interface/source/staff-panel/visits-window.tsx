@@ -43,7 +43,11 @@ export const VisitsWindow = (props: VisitsWindowProps) => (
               {visit().roomName}
             </button>
             <span>{describeTime(visit())}</span>
-            <button class={staffStyles['name']} type="button" onClick={() => props.onEnterRoom(visit().roomId)}>
+            <button
+              class={staffStyles['name']}
+              type="button"
+              onClick={() => props.controls.navigator.enterRoom(visit().roomId)}
+            >
               Enter
             </button>
           </div>

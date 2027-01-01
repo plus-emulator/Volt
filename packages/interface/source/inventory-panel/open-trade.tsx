@@ -40,12 +40,7 @@ export const OpenTrade = (props: OpenTradeProps) => (
   >
     {(running) => (
       <LoadedPanel when={running().terms} isKeyed>
-        <WiredTradeSection
-          controls={props.controls}
-          trade={running()}
-          openPreview={props.controls.catalogue.openPreview}
-          onCancel={props.onCancelWiredTrade}
-        />
+        <WiredTradeSection controls={props.controls} trade={running()} onCancel={props.onCancelWiredTrade} />
       </LoadedPanel>
     )}
   </Show>

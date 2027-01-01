@@ -53,7 +53,7 @@ const RoomFacts = (props: RoomToolWindowProps & { readonly record: RoomRecord })
         <dd>{props.record.hasEvent ? 'Yes' : 'No'}</dd>
       </dl>
       <div class={styles['enter']}>
-        <PushButton onPress={() => props.onEnterRoom(props.id)}>Enter room</PushButton>
+        <PushButton onPress={() => props.controls.navigator.enterRoom(props.id)}>Enter room</PushButton>
         <PushButton onPress={() => openStaffWindow(props.controls.staff, 'roomChat', props.id)}>Chatlog</PushButton>
       </div>
     </div>

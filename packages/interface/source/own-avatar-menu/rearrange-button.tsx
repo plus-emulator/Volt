@@ -3,7 +3,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomSelection } from '../room-selection.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export interface RearrangeButtonProps {
+interface RearrangeButtonProps {
   readonly building: Pick<BuildingControls, 'isRearranging' | 'rearrange'>;
   readonly selection: Pick<RoomSelection, 'deselect'>;
 }
