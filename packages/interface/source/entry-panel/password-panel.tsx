@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from 'solid-js';
+import { createSignal } from 'solid-js';
 import { isTyping } from '../is-typing.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -19,10 +19,6 @@ interface PasswordPanelProps {
 export const PasswordPanel = (props: PasswordPanelProps) => {
   const readText = useWindowTexts();
   const [password, setPassword] = createSignal('');
-  const [field, setField] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  onSettled(() => {
-    if (!isTyping()) field()?.querySelector('input')?.focus({ preventScroll: true });
-  });
   const tryPassword = (): void => props.onTry(password());
   return (
     <div class={styles['place']} data-kind="password">
@@ -38,13 +34,14 @@ export const PasswordPanel = (props: PasswordPanelProps) => {
           <output class={styles['text']}>
             {readText(props.isRetry ? 'navigator.password.retryinfo' : 'navigator.password.info')}
           </output>
-          <div ref={setField} class={styles['field']}>
+          <div class={styles['field']}>
             {readText('navigator.password.enter')}
             <TextField
               type="password"
               label={readText('navigator.password.enter')}
               hint=""
               longestText={LONGEST_PASSWORD}
+              isFocusedAtOpen={!isTyping()}
               onInput={setPassword}
               onEnter={tryPassword}
             />

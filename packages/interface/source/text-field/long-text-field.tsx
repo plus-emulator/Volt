@@ -1,4 +1,5 @@
 import { isComposing } from '../is-composing.ts';
+import { focusAtOpen } from './focus-at-open.ts';
 import styles from './text-field.module.css';
 
 interface LongTextFieldProps {
@@ -7,6 +8,7 @@ interface LongTextFieldProps {
   readonly longestText: number;
   readonly hint?: string;
   readonly isDisabled?: boolean;
+  readonly isFocusedAtOpen?: boolean;
   readonly clean?: ((text: string) => string) | undefined;
   readonly onInput: (text: string) => void;
   readonly onLeave?: () => void;
@@ -21,6 +23,7 @@ const readCleaned = (field: HTMLTextAreaElement, clean: LongTextFieldProps['clea
 
 export const LongTextField = (props: LongTextFieldProps) => (
   <textarea
+    ref={focusAtOpen(() => props.isFocusedAtOpen)}
     class={[styles['field'], styles['long']]}
     aria-label={props.label}
     placeholder={props.hint}

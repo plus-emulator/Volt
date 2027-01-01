@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from 'solid-js';
+import { createSignal } from 'solid-js';
 import { IS_TOUCH } from '../is-phone.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
@@ -15,12 +15,8 @@ const LONGEST_INSCRIPTION = 300;
 
 export const TrophyInscription = (props: TrophyInscriptionProps) => {
   const [text, setText] = createSignal('');
-  const [box, setBox] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  onSettled(() => {
-    if (!IS_TOUCH) box()?.querySelector('textarea')?.focus({ preventScroll: true });
-  });
   return (
-    <div ref={setBox} class={styles['inscription']}>
+    <div class={styles['inscription']}>
       <span>
         <PageText markup={props.label} links={props.links} />
       </span>
@@ -28,6 +24,7 @@ export const TrophyInscription = (props: TrophyInscriptionProps) => {
         label={props.label ?? ''}
         text={text()}
         longestText={LONGEST_INSCRIPTION}
+        isFocusedAtOpen={!IS_TOUCH}
         onInput={(typed) => {
           setText(typed);
           props.onChange(typed.trim());

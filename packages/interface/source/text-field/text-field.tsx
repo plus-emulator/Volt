@@ -1,4 +1,5 @@
 import { isComposing } from '../is-composing.ts';
+import { focusAtOpen } from './focus-at-open.ts';
 import styles from './text-field.module.css';
 
 interface TextFieldProps {
@@ -9,6 +10,7 @@ interface TextFieldProps {
   readonly longestText?: number;
   readonly step?: number;
   readonly isDisabled?: boolean;
+  readonly isFocusedAtOpen?: boolean;
   readonly onInput: (text: string) => void;
   readonly keyActions?: Readonly<Record<string, () => void>>;
   readonly onEnter?: () => void;
@@ -17,6 +19,7 @@ interface TextFieldProps {
 
 export const TextField = (props: TextFieldProps) => (
   <input
+    ref={focusAtOpen(() => props.isFocusedAtOpen)}
     class={styles['field']}
     type={props.type}
     placeholder={props.hint ?? props.label}

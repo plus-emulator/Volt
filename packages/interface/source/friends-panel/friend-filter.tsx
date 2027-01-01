@@ -20,7 +20,6 @@ const FilterField = (props: FriendFilterProps & { readonly onClose: () => void }
     props.onClose();
   };
   onSettled(() => {
-    form()?.querySelector('input')?.focus({ preventScroll: true });
     form()?.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
@@ -34,6 +33,7 @@ const FilterField = (props: FriendFilterProps & { readonly onClose: () => void }
         type="search"
         label={readText('friendlist.tip.search')}
         text={draft()}
+        isFocusedAtOpen
         onInput={setDraft}
         onEnter={() => props.onSearch(draft())}
       />
