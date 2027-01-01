@@ -102,7 +102,8 @@ const hasSameContent = (first: Announcement, second: Announcement): boolean => {
 
 const dropOldest = (waiting: readonly Announcement[]): readonly Announcement[] => {
   const [, nextAlert] = waiting.filter(isBlockingAlert);
-  const dropped = waiting.find(isNotice) ?? nextAlert ?? waiting[0];
+  const droppedNotice = waiting.find((waits) => isNotice(waits) && waits.kind !== 'clicksPausable');
+  const dropped = droppedNotice ?? nextAlert ?? waiting[0];
   return waiting.filter((announcement) => announcement !== dropped);
 };
 

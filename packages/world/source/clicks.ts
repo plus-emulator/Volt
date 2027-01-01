@@ -31,7 +31,7 @@ const isSameRules = (first: ClickRules, second: ClickRules): boolean =>
 
 export class Clicks extends Subscribable {
   #rules = USUAL_RULES;
-  #canPause = false;
+  #isPauseOffered = false;
   #isPaused = false;
   #isAnswered = false;
   #isInTeamGame = false;
@@ -42,7 +42,8 @@ export class Clicks extends Subscribable {
     super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      this.changeRules(USUAL_RULES, false);
+      this.changeRules(USUAL_RULES);
+      this.endPause();
       this.#isAnswered = false;
       this.#isInTeamGame = false;
       this.#answer = undefined;
@@ -58,8 +59,8 @@ export class Clicks extends Subscribable {
     return isSameRules(this.#rules, USUAL_RULES);
   }
 
-  get canPause(): boolean {
-    return this.#canPause;
+  get isPauseOffered(): boolean {
+    return this.#isPauseOffered;
   }
 
   get isPaused(): boolean {
@@ -82,19 +83,27 @@ export class Clicks extends Subscribable {
     return this.#menu;
   }
 
-  changeRules(rules: ClickRules, canPause: boolean): boolean {
-    const isNews = (this.#isPaused && !canPause) || !isSameRules(rules, this.#rules);
+  changeRules(rules: ClickRules): boolean {
+    if (isSameRules(rules, this.#rules)) return false;
     this.#rules = rules;
-    this.#canPause = canPause;
-    this.#isPaused &&= canPause;
-    if (isNews) this.announce();
-    return isNews;
+    this.announce();
+    return true;
+  }
+
+  offerPause(): void {
+    this.#isPauseOffered = true;
   }
 
   pauseRules(isPaused: boolean): void {
-    this.#isPaused = isPaused;
+    this.#isPaused = isPaused && this.#isPauseOffered;
     this.announce();
   }
+
+  readonly endPause = (): void => {
+    if (!this.#isPauseOffered) return;
+    this.#isPauseOffered = false;
+    this.pauseRules(false);
+  };
 
   expectAnswers(isAnswered: boolean): void {
     this.#isAnswered = isAnswered;

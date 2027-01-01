@@ -16,17 +16,14 @@ export const PauseButton = (props: PauseButtonProps) => {
   const readText = useWindowTexts();
   loadPanelArt('pause-button');
   const isPaused = followSource(props.clicks, (clicks) => clicks.isPaused);
-  const canPause = followSource(props.clicks, (clicks) => clicks.canPause);
+  const isPauseOffered = followSource(props.clicks, (clicks) => clicks.isPauseOffered);
   const hasUsualRules = followSource(props.clicks, (clicks) => clicks.hasUsualRules);
-  createEffect(canPause, (isAllowed) => {
-    if (!isAllowed) props.onEnd();
+  createEffect(isPauseOffered, (isOffered) => {
+    if (!isOffered) props.onEnd();
   });
   createEffect(hasUsualRules, (isOver) => {
     if (!isOver) return undefined;
-    const timer = setTimeout(() => {
-      props.clicks.pauseRules(false);
-      props.onEnd();
-    }, USUAL_RULES_MILLISECONDS);
+    const timer = setTimeout(props.clicks.endPause, USUAL_RULES_MILLISECONDS);
     return () => clearTimeout(timer);
   });
   return (
