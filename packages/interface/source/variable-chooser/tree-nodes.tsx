@@ -20,6 +20,7 @@ interface TreeNodesProps<Item> extends NodeChoice<Item> {
 interface NodeRowProps<Item> extends NodeChoice<Item> {
   readonly node: TreeNode<Item>;
   readonly isStriped: boolean;
+  readonly isEntered: boolean;
   readonly isOpen: boolean;
   readonly anchor: string;
   readonly onEnter: () => void;
@@ -47,6 +48,7 @@ const NodeRow = <Item extends Named>(props: NodeRowProps<Item>) => {
       aria-expanded={props.node.children.length > 0 ? openState() : undefined}
       data-striped={markWhen(props.isStriped)}
       data-useless={markWhen(!canReach(props.node, props.canChoose))}
+      data-entered={markWhen(props.isEntered)}
       data-chosen={markWhen(isChosen())}
       style={{ 'anchor-name': props.isOpen ? props.anchor : 'none' }}
       onPointerEnter={() => props.onEnter()}
@@ -66,8 +68,8 @@ const NodeRow = <Item extends Named>(props: NodeRowProps<Item>) => {
 
 export const TreeNodes = <Item extends Named>(props: TreeNodesProps<Item>) => {
   const anchor = `--${createUniqueId()}`;
-  const [openName, setOpenName] = createSignal<string>();
-  const openNode = () => props.nodes.find(({ children, name }) => children.length > 0 && name === openName());
+  const [enteredName, setEnteredName] = createSignal<string>();
+  const openNode = () => props.nodes.find(({ children, name }) => children.length > 0 && name === enteredName());
   const rowHeight = () => Math.max(props.rowHeight ?? USUAL_HEIGHT, TOUCH_HEIGHT);
   const height = () => props.nodes.length * rowHeight();
   return (
@@ -82,9 +84,10 @@ export const TreeNodes = <Item extends Named>(props: TreeNodesProps<Item>) => {
               {...props}
               node={node()}
               isStriped={position % 2 === 1}
+              isEntered={node().name === enteredName()}
               isOpen={node() === openNode()}
               anchor={anchor}
-              onEnter={() => setOpenName(node().name)}
+              onEnter={() => setEnteredName(node().name)}
             />
           )}
         </VirtualGrid>

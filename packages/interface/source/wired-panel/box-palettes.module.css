@@ -45,6 +45,7 @@
     --color-refused: #c00;
     --color-faulty: #ffc6c9;
     --chooser-alternate: var(--chooser-tab);
+    --chooser-name-hovered: var(--color-text-on-field);
   }
 
   .palettes[data-wired-style="dark"] {

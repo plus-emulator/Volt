@@ -1,5 +1,5 @@
 @position-try --chooser-lifted {
-  inset-block: auto 0.25rem;
+  inset-block: auto 0;
 }
 
 @layer components {
@@ -189,8 +189,9 @@
       background: var(--chooser-choice, #b8e2fc);
     }
 
-    &:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    &[data-entered] {
       background: var(--chooser-hovered, var(--chooser-choice, #e0e0e0));
+      color: var(--chooser-name-hovered, var(--chooser-name, #555));
     }
 
     &[aria-disabled] {
