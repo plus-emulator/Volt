@@ -1,64 +1,200 @@
 @layer components {
   .row {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: center;
     gap: 0.5rem;
     margin-block-end: 0.5rem;
   }
 
-  .prompt,
-  .bite {
+  .prompt {
+    --edge: var(--fishing-prompt-edge);
+
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5625rem;
     box-sizing: border-box;
-    min-block-size: 3rem;
-    padding: 0.25rem 1rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: #1f7cb4;
-    color: var(--color-text-on-dark);
+    min-block-size: max(2.625rem, var(--size-control));
+    padding: 0.3125rem 0.875rem 0.3125rem 0.5rem;
+    border: 0.0625rem solid var(--edge);
+    border-radius: var(--fishing-prompt-radius);
+    background: var(--fishing-prompt);
+    box-shadow:
+      inset 0 0.0625rem rgb(255 255 255 / 35%),
+      0 0.1875rem rgb(0 0 0 / 28%);
+    color: var(--fishing-prompt-text);
+    text-align: start;
+    white-space: nowrap;
     overflow: hidden;
-
-    &:focus-visible {
-      outline-offset: 0.0625rem;
-    }
-  }
-
-  .prompt:is(button),
-  .bite {
-    &:hover {
-      filter: brightness(1.1);
-    }
+    animation: rise 0.22s cubic-bezier(0.2, 1.2, 0.4, 1);
 
     &:disabled {
-      opacity: 0.6;
+      opacity: 0.8;
       cursor: default;
+    }
+
+    &:focus-visible {
+      outline-offset: 0.125rem;
+    }
+
+    &:is(button):enabled:hover {
+      filter: brightness(1.08);
+    }
+
+    &:is(button):enabled:active {
+      transform: translateY(0.0625rem);
     }
   }
 
   .bite {
-    min-inline-size: 14rem;
-    justify-content: center;
-    background: #c2500d;
-    text-align: center;
+    background: var(--fishing-bite);
+    animation:
+      rise 0.16s cubic-bezier(0.2, 1.2, 0.4, 1),
+      pulse 0.36s ease-in-out infinite alternate;
+  }
+
+  .missed {
+    background: var(--fishing-missed);
+  }
+
+  .icon {
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin: -0.25rem -0.125rem;
+    image-rendering: pixelated;
   }
 
   .text {
     display: grid;
-    text-align: start;
+  }
+
+  .title {
+    font-size: var(--font-size-medium);
+    line-height: 1rem;
+  }
+
+  .hint {
+    font-size: var(--font-size-tools);
+    line-height: 0.875rem;
+    opacity: 0.9;
+  }
+
+  .action {
+    flex: none;
+    min-block-size: max(1.4375rem, var(--size-control));
+    margin-inline-start: 0.25rem;
+    padding: 0.1875rem 0.625rem;
+    border: 0.0625rem solid var(--fishing-prompt-edge);
+    border-radius: var(--fishing-prompt-radius);
+    background: var(--fishing-action);
+    color: var(--fishing-action-text);
+    font-size: var(--font-size-tools);
+    font-weight: bold;
+    line-height: normal;
+
+    &:hover {
+      background: #fff;
+    }
+
+    &:active {
+      transform: translateY(0.0625rem);
+    }
+  }
+
+  .alarm {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+    border: 0.0625rem solid var(--edge);
+    border-radius: 50%;
+    background: #fff;
+    color: #e2531a;
+    font-size: var(--font-size-heading);
+    font-weight: bold;
+    line-height: 1;
   }
 
   .timer {
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
-    block-size: 0.25rem;
-    background: #fff;
+    block-size: 0.1875rem;
+    background: rgb(255 255 255 / 85%);
     transform-origin: left;
     animation: run-out linear forwards;
+  }
+
+  .ripples {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: start center;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+
+    & > span {
+      animation: bob 1.1s steps(2) infinite;
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block-end: 0.125rem;
+      box-sizing: border-box;
+      inline-size: 1.5rem;
+      block-size: 0.5rem;
+      border: 0.0625rem solid rgb(255 255 255 / 80%);
+      border-radius: 50%;
+      animation: ripple 1.6s ease-out infinite;
+      content: "";
+    }
+
+    &::after {
+      animation-delay: -0.8s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt,
+    .ripples > span {
+      animation: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    to {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes bob {
+    50% {
+      transform: translateY(0.125rem);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      transform: scale(0.5);
+      opacity: 0.9;
+    }
+
+    to {
+      transform: scale(1.3);
+      opacity: 0;
+    }
   }
 
   @keyframes run-out {

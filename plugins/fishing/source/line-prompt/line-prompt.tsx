@@ -1,7 +1,8 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
+import type { PluginApi } from '@volt/plugin-api';
 import { Match, Show, Switch } from 'solid-js';
 import type { FishingLine } from '../fishing-line.ts';
 import { Float } from '../float/float.tsx';
+import gameLook from '../game-look/game-look.module.css';
 import styles from './line-prompt.module.css';
 
 interface LinePromptProps {
@@ -15,10 +16,14 @@ interface PromptTextProps {
   readonly hint: string;
 }
 
+interface StrikeButtonProps extends Pick<LinePromptProps, 'hotel' | 'line'> {
+  readonly milliseconds: number | undefined;
+}
+
 const PromptText = (props: PromptTextProps) => (
   <span class={styles['text']}>
-    <strong>{props.title}</strong>
-    <span>{props.hint}</span>
+    <strong class={[styles['title'], gameLook['outlined']]}>{props.title}</strong>
+    <span class={styles['hint']}>{props.hint}</span>
   </span>
 );
 
@@ -27,29 +32,52 @@ const CastButton = (props: Pick<LinePromptProps, 'hotel' | 'line'>) => {
   const { cast, state } = props.line;
   return (
     <button class={styles['prompt']} type="button" disabled={state().phase === 'casting'} onClick={() => void cast()}>
-      <img src={locateFile('img/icon.png')} alt="" />
+      <img class={styles['icon']} src={locateFile('img/icon.png')} alt="" />
       <PromptText title={text('cast')} hint={text('cast.hint')} />
     </button>
   );
 };
 
-interface StrikeButtonProps extends Pick<LinePromptProps, 'hotel' | 'line'> {
-  readonly milliseconds: number;
-}
+const WaitingLine = (props: Pick<LinePromptProps, 'hotel' | 'line'>) => {
+  const { text } = props.hotel;
+  return (
+    <div class={styles['prompt']}>
+      <span class={styles['ripples']}>
+        <Float />
+      </span>
+      <output>
+        <PromptText title={text('waiting')} hint={text('waiting.hint')} />
+      </output>
+      <button class={styles['action']} type="button" onClick={props.line.reelIn}>
+        {text('reel_in')}
+      </button>
+    </div>
+  );
+};
 
 const StrikeButton = (props: StrikeButtonProps) => {
   const { text } = props.hotel;
   return (
-    <button class={styles['bite']} type="button" onClick={() => void props.line.strike()}>
+    <button
+      class={[styles['prompt'], styles['bite']]}
+      type="button"
+      disabled={props.milliseconds === undefined}
+      onClick={() => void props.line.strike()}
+    >
+      <span class={styles['alarm']} aria-hidden="true">
+        !
+      </span>
       <PromptText title={text('bite')} hint={text('bite.hint')} />
-      <span class={styles['timer']} style={{ 'animation-duration': `${props.milliseconds}ms` }} />
+      <Show when={props.milliseconds}>
+        {(milliseconds) => <span class={styles['timer']} style={{ 'animation-duration': `${milliseconds()}ms` }} />}
+      </Show>
     </button>
   );
 };
 
 export const LinePrompt = (props: LinePromptProps) => {
   const { chatField, text } = props.hotel;
-  const { isNearWater, reelIn, state } = props.line;
+  const { isNearWater, state } = props.line;
   const canCast = (): boolean => isNearWater() && ['resting', 'casting', 'caught'].includes(state().phase);
   const strikeTime = (): number | undefined => {
     const line = state();
@@ -66,20 +94,22 @@ export const LinePrompt = (props: LinePromptProps) => {
         <Switch>
           <Match when={canCast()}>
             <CastButton {...props} />
-            <PushButton onPress={props.onOpenBucket}>{text('bucket')}</PushButton>
+            <button class={styles['action']} type="button" onClick={props.onOpenBucket}>
+              {text('bucket')}
+            </button>
           </Match>
           <Match when={state().phase === 'waiting'}>
-            <output class={styles['prompt']}>
-              <Float />
-              <PromptText title={text('waiting')} hint={text('waiting.hint')} />
-            </output>
-            <PushButton onPress={reelIn}>{text('reel_in')}</PushButton>
+            <WaitingLine {...props} />
           </Match>
-          <Match when={strikeTime()}>
-            {(milliseconds) => <StrikeButton {...props} milliseconds={milliseconds()} />}
+          <Match when={['biting', 'striking'].includes(state().phase)}>
+            <StrikeButton {...props} milliseconds={strikeTime()} />
           </Match>
           <Match when={missedReason()}>
-            {(reason) => <output class={styles['prompt']}>{text(`error.${reason()}`)}</output>}
+            {(reason) => (
+              <output class={[styles['prompt'], styles['missed']]}>
+                <strong class={[styles['title'], gameLook['outlined']]}>{text(`error.${reason()}`)}</strong>
+              </output>
+            )}
           </Match>
         </Switch>
       </div>

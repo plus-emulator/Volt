@@ -18,5 +18,13 @@
     --fishing-epic: #b45ee8;
     --fishing-legendary: #f5b62a;
     --fishing-ink: #111417;
+    --fishing-prompt-edge: var(--fishing-ink);
+    --fishing-prompt-radius: 1.375rem;
+    --fishing-prompt: linear-gradient(#2b9ed8, #1c6fa6);
+    --fishing-prompt-text: #fff;
+    --fishing-bite: linear-gradient(#ffbf3b, #f08a12);
+    --fishing-missed: linear-gradient(#6f7b86, #4f5a64);
+    --fishing-action: rgb(255 255 255 / 92%);
+    --fishing-action-text: #1d3a4d;
   }
 }
