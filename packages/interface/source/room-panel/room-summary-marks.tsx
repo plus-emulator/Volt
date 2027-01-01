@@ -14,7 +14,7 @@ interface RoomSummaryMarksProps extends Pick<RoomSummaryProps, 'navigation' | 'o
 
 export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
   const text = useWindowTexts();
-  const { changeFavourite, chooseHomeRoom, navigator } = props.navigation;
+  const { changeFavourite, commands, navigator } = props.navigation;
   const { isFavourite, isHome } = followFavourite(navigator, () => props.listing.id);
   const isOwn = followSource(props.player, ({ details }) => details?.id === props.listing.ownerId);
   const [isGivingUp, setIsGivingUp] = createSignal(false);
@@ -33,7 +33,7 @@ export const RoomSummaryMarks = (props: RoomSummaryMarksProps) => {
         title={isHome() ? '⌂✓' : '⌂'}
         label={text(isHome() ? 'navigator.homeroom' : 'navigator.roominfo.makehome.tooltip')}
         onPress={() => {
-          if (!isHome()) chooseHomeRoom(props.listing.id);
+          if (!isHome()) commands.chooseHomeRoom(props.listing.id);
         }}
       />
       <Show when={!isOwn()}>

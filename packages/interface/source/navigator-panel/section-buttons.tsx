@@ -41,13 +41,13 @@ interface SectionButtonsProps {
 }
 
 export const SectionButtons = (props: SectionButtonsProps) => {
-  const { browsing, choices } = props.controls;
+  const { browsing, commands } = props.controls;
   return (
     <div class={styles['buttons']}>
       <Show when={props.canChooseView}>
         <SectionButton
           {...(props.section.hasPictures ? SHOW_LIST : SHOW_PICTURES)}
-          onPress={() => choices.showPictures(props.section.code, !props.section.hasPictures)}
+          onPress={() => commands.showPictures(props.section.code, !props.section.hasPictures)}
         />
       </Show>
       <Switch>
@@ -71,7 +71,7 @@ export const SectionButtons = (props: SectionButtonsProps) => {
             icon="save-search"
             sign="★"
             textKey="navigator.tooltip.add.saved.search"
-            onPress={() => choices.saveSearch({ category: props.section.code, query: browsing.search().query })}
+            onPress={() => commands.saveSearch({ category: props.section.code, query: browsing.search().query })}
           />
         </span>
       </Show>

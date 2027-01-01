@@ -22,7 +22,7 @@ interface RoomSearchProps {
 }
 
 export const RoomSearch = (props: RoomSearchProps) => {
-  const { browsing, choices, navigator } = props.controls;
+  const { browsing, commands, navigator } = props.controls;
   const readText = useWindowTexts();
   const tabs = createMemo(() => TABS.map((value) => ({ value, title: readText(`navigator.toplevelview.${value}`) })));
   const { search } = browsing;
@@ -31,7 +31,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
   const hasSavedSearches = followSource(navigator, ({ window }) => window?.isPaneOpen ?? false);
   const toggleSavedSearches = (): void => {
     const { window } = navigator;
-    if (window) choices.rememberWindow({ ...window, isPaneOpen: !window.isPaneOpen });
+    if (window) commands.rememberWindow({ ...window, isPaneOpen: !window.isPaneOpen });
   };
 
   createEffect(search, (wanted) => props.running.start(wanted));

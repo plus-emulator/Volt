@@ -53,7 +53,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
     const room = { rightsLevel: rightsLevel() };
     return isRoomOwner(room) ? wantedPage() : 'summary';
   };
-  onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
+  onSettled(() => props.navigation.commands.describeRoom(props.room.visit.roomId));
   return (
     <div class={styles['place']} data-page={page()}>
       <Switch

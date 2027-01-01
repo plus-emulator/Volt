@@ -28,7 +28,7 @@ const readPlace = (panel: Element): WindowPlace => {
   return { x: Math.round(x), y: Math.round(y), height: Math.round(height) };
 };
 
-export const createPlaceKeeper = ({ choices, navigator }: NavigatorControls) => {
+export const createPlaceKeeper = ({ commands, navigator }: NavigatorControls) => {
   let pressedPlace: WindowPlace | undefined;
   return {
     press: (panel: Element | null): void => {
@@ -39,7 +39,7 @@ export const createPlaceKeeper = ({ choices, navigator }: NavigatorControls) => 
       if (!panel || !window || !pressedPlace) return;
       const { height, x, y } = readPlace(panel);
       const hasMoved = x !== pressedPlace.x || y !== pressedPlace.y || height !== pressedPlace.height;
-      if (hasMoved) choices.rememberWindow({ ...window, x, y, height });
+      if (hasMoved) commands.rememberWindow({ ...window, x, y, height });
       pressedPlace = undefined;
     },
   };

@@ -9,7 +9,7 @@ import styles from './saved-searches.module.css';
 
 export const SavedSearches = (props: { readonly controls: NavigatorControls }) => {
   loadPanelArt('plain-buttons');
-  const { browsing, choices, navigator } = props.controls;
+  const { browsing, commands, navigator } = props.controls;
   const readText = useWindowTexts();
   const searches = followSource(navigator, (source) => source.savedSearches);
   return (
@@ -37,7 +37,7 @@ export const SavedSearches = (props: { readonly controls: NavigatorControls }) =
                   type="button"
                   title={readText('navigator.tooltip.remove.saved.search')}
                   aria-label={`Forget the search ${name()}`}
-                  onClick={() => choices.forgetSearch(search().id)}
+                  onClick={() => commands.forgetSearch(search().id)}
                 >
                   <ArtIcon name="forget-search" title="×" />
                 </button>

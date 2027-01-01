@@ -42,7 +42,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
           <RoomSearch
             controls={props.controls}
             running={running}
-            onCreate={props.controls.startCreating}
+            onCreate={props.controls.commands.startCreating}
             onClose={props.onClose}
           />
         </Panel>

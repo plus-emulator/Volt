@@ -40,7 +40,6 @@ export const createNavigatorControls = ({
   trail: new RoomTrail(room),
   groups,
   browsing,
-  describeRoom: session.navigator.describeRoom,
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openClub: () => links.follow('habboUI/open/hccenter'),
@@ -50,23 +49,18 @@ export const createNavigatorControls = ({
     else browsing.edit(listing);
   },
   reportRoom: ({ id, name }) => reports.start({ kind: 'room', roomId: id, name }),
-  choices: session.navigator,
-  searchRooms: session.navigator.searchRooms,
+  commands: session.navigator,
   enterRoom: (roomId, password) => {
     const listing = password === undefined ? navigator.findListing(roomId) : undefined;
     const lockedRoom = listing && isLockedFor(listing, player) ? listing : undefined;
     if (lockedRoom) navigator.stopAtDoor(lockedRoom);
     else session.enterRoom(roomId, password);
   },
-  enterRandomRoom: session.navigator.enterRandomRoom,
   answerDoorbell: session.panelCommands.moderation.answerDoorbell,
   leaveRoom: () => session.leaveRoom(),
   leaveDoor: () => navigator.stopAtDoor(undefined),
   forgetRefusal: room.forgetRefusal,
-  startCreating: session.navigator.startCreating,
-  createRoom: session.navigator.createRoom,
   changeFavourite: session.navigator.changeFavourite,
-  chooseHomeRoom: session.navigator.chooseHomeRoom,
   locatePicture: locateImage,
   locateModelImage: (modelName) => locateImage(`newroom/${modelName}.png`),
 });

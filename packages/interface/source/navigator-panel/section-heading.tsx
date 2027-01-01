@@ -12,7 +12,7 @@ interface SectionHeadingProps {
 }
 
 export const SectionHeading = (props: SectionHeadingProps) => {
-  const { choices, player } = props.controls;
+  const { commands, player } = props.controls;
   const readText = useWindowTexts();
   const section = () => props.roomLine.section;
   const canSeePictures = followSource(player, (source) => source.canUseCamera);
@@ -27,7 +27,7 @@ export const SectionHeading = (props: SectionHeadingProps) => {
         type="button"
         title={readText(`navigator.tooltip.category.${props.roomLine.isFolded ? 'expand' : 'collapse'}`)}
         aria-expanded={props.roomLine.isFolded ? 'false' : 'true'}
-        onClick={() => choices.foldSection(section().code, !props.roomLine.isFolded)}
+        onClick={() => commands.foldSection(section().code, !props.roomLine.isFolded)}
       >
         {section().title || nameSection(readText, section().code)}
       </button>

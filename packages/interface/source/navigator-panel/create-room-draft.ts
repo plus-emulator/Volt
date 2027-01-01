@@ -6,7 +6,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 const SHORTEST_NAME = 3;
 const EMPTY_ROOM = { name: '', description: '', capacity: 10, tradePolicy: 'nobody' } as const;
 
-export const createRoomDraft = ({ createRoom, navigator }: NavigatorControls) => {
+export const createRoomDraft = ({ commands, navigator }: NavigatorControls) => {
   const [draft, setDraft] = createSignal<Partial<NewRoom>>({});
   const [hasNameError, setHasNameError] = createSignal(false);
   const models = followSource(navigator, (source) => source.models);
@@ -35,7 +35,7 @@ export const createRoomDraft = ({ createRoom, navigator }: NavigatorControls) =>
       setHasNameError(!isNamed);
       if (!isNamed || draft() === sentDraft) return;
       sentDraft = draft();
-      createRoom({ ...room(), name });
+      commands.createRoom({ ...room(), name });
     },
   };
 };

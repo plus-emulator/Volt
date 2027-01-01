@@ -35,7 +35,7 @@ interface CardCommandsProps {
 }
 
 export const CardCommands = (props: CardCommandsProps) => {
-  const { changeFavourite, chooseHomeRoom, navigator, openSettings, player, reportRoom } = props.controls;
+  const { changeFavourite, commands, navigator, openSettings, player, reportRoom } = props.controls;
   const readText = useWindowTexts();
   const { isFavourite, isHome } = followFavourite(navigator, () => props.listing.id);
   const isOwn = followSource(player, ({ details }) => details?.id === props.listing.ownerId);
@@ -52,7 +52,7 @@ export const CardCommands = (props: CardCommandsProps) => {
         title={readText('navigator.room.popup.room.info.home')}
         isPressed={isHome()}
         onPress={() => {
-          if (!isHome()) chooseHomeRoom(props.listing.id);
+          if (!isHome()) commands.chooseHomeRoom(props.listing.id);
         }}
       />
       <Show
