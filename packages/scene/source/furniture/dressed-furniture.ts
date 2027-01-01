@@ -36,8 +36,8 @@ export class DressedFurniture {
     this.#options = options;
   }
 
-  get sprites(): readonly Sprite[] {
-    return this.#sorted.sprites;
+  get sorted(): Pick<SortedSprites, 'sprites' | 'moveCount'> {
+    return this.#sorted;
   }
 
   fade(isFaded: boolean): void {
@@ -96,7 +96,7 @@ export class DressedFurniture {
     );
     for (const { id, kind } of changedHolders) {
       if (kind === 'avatar') continue;
-      const sprites = this.#options.furnishings[kind].findSprites(id);
+      const sprites = this.#options.furnishings.findSprites({ kind, id });
       exchanges.push(this.#planExchange({ kind, id }, sprites, sprites));
     }
     return exchanges;

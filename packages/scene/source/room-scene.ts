@@ -198,7 +198,7 @@ export class RoomScene {
     this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#shell.surfaces),
       windowViews: this.#scenery.windowViews,
-      furnitureSprites: this.dressedFurniture.sprites,
+      furniture: this.dressedFurniture.sorted,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#shell.patterns.tileCursor),
       avatars: this.#dressers.dressAvatars(this.#avatars.members),
     });

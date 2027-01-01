@@ -29,10 +29,8 @@ export class DepthOrder {
   #depths: number[] = [];
   #ownerNumbers: number[] = [];
   #places: number[] = [];
-  #arranged: readonly Sprite[] = [];
 
-  arrange(sprites: readonly Sprite[]): readonly Sprite[] {
-    if (sprites === this.#sprites) return this.#arranged;
+  arrange(sprites: readonly Sprite[]): Sprite[] {
     if (this.#hasNewDepths(sprites)) this.#sort(sprites.length);
     this.#sprites = sprites;
     const arranged: Sprite[] = [];
@@ -40,7 +38,6 @@ export class DepthOrder {
       const sprite = sprites[place];
       if (sprite) arranged.push(sprite);
     }
-    this.#arranged = arranged;
     return arranged;
   }
 

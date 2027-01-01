@@ -125,16 +125,12 @@ export class FurnitureDisplay {
 
   findSeatTile(id: number, point: Point): Tile | undefined {
     const placed = this.#find(id);
-    if (!placed?.look.posture) return undefined;
-    const { art, posture } = placed.look;
-    return findSeatTile(placed.furniture, { size: art.size, posture }, point);
+    return placed && findSeatTile(placed, point);
   }
 
   findSeatHeight(id: number): number | undefined {
     const placed = this.#find(id);
-    if (!placed?.look.posture) return undefined;
-    const { art, posture } = placed.look;
-    return measureSeatHeight(placed.furniture, { size: art.size, posture });
+    return placed && measureSeatHeight(placed);
   }
 
   composeChanged(now: number): boolean {

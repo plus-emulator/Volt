@@ -26,6 +26,14 @@ A layer names ranges in two sorted lists, one with furniture and one with avatar
 
 The list of furniture sprites changes in place. A layer is therefore valid only until the next update.
 
+## Avatars are arranged when one of them changes
+
+The ranges stay as they are while every avatar keeps its sprites and no furniture sprite moves to another place in its list. The sorted list counts its moves, because it changes in place and stays the same object. A piece that gets a new picture at the same depth is no move. So furniture that animates in a quiet crowd does no work for the avatars.
+
+The list of avatars is built again when one of them comes, goes or changes, and the lamp light on avatars with it. An avatar that is half visible in the arena or in a preview keeps its faded sprites until then, so a lamp lights it like every other avatar.
+
+While the room has a highlight, a transparency, a dark area or an ignored player, each update still asks for the dress of every avatar. Only the arranging is saved then.
+
 ## Left out
 
 The draw list still visits every sprite to see that its entry may stay. Entries of furniture could keep their places if avatars had entries of their own, but every avatar would then split the furniture into another draw call. Twenty avatars would need about forty, and the target is ten.

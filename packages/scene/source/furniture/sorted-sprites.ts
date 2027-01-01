@@ -3,13 +3,19 @@ import type { Sprite } from '../sprite.ts';
 
 export class SortedSprites {
   #sprites: Sprite[] = [];
+  #moveCount = 0;
 
   get sprites(): readonly Sprite[] {
     return this.#sprites;
   }
 
-  replaceAll(sprites: readonly Sprite[]): void {
-    this.#sprites = [...sprites];
+  get moveCount(): number {
+    return this.#moveCount;
+  }
+
+  replaceAll(sprites: Sprite[]): void {
+    this.#sprites = sprites;
+    this.#moveCount += 1;
   }
 
   swap(previous: Sprite, sprite: Sprite): boolean {
@@ -22,6 +28,7 @@ export class SortedSprites {
   exchange(lost: readonly Sprite[], added: readonly Sprite[]): boolean {
     const lostPlaces = new Set(lost.map((sprite) => this.#find(sprite)));
     if (lostPlaces.has(undefined)) return false;
+    this.#moveCount += 1;
     const sorted = added.toSorted(compareDepth);
     const growth = sorted.length - lost.length;
     const end = growth === 0 ? this.#findEnd(lostPlaces, sorted.at(-1)) : this.#sprites.length;

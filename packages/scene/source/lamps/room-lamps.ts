@@ -1,4 +1,5 @@
 import { locate, type Position, Subscribable } from '@volt/world';
+import type { CastMember } from '../avatar/avatar-cast.ts';
 import type { Furnishings } from '../furniture/furnishings.ts';
 import type { FurnitureChange, RedrawnFurniture } from '../furniture/furniture-display.ts';
 import type { PlacedFurniture } from '../furniture/play-furniture.ts';
@@ -18,7 +19,7 @@ import { shapeBody, shapeFloorFurniture, shapeWallFurniture } from './light-shap
 interface RoomContents {
   readonly furnitureChange: FurnitureChange;
   readonly furnishings: Furnishings;
-  readonly avatars: Iterable<{ readonly position: Position; readonly sprites: readonly Sprite[] }>;
+  readonly avatars: readonly CastMember[];
 }
 
 interface NearShape {
@@ -72,6 +73,7 @@ export class RoomLamps extends Subscribable {
   #furnitureLight: FurnitureLight | undefined;
   #settings: LampSettings | undefined;
   #light: LampLight | undefined;
+  #castParts: readonly unknown[] = [];
   #updatedAt = 0;
   #hasNewSettings = false;
 
@@ -103,6 +105,9 @@ export class RoomLamps extends Subscribable {
         ? this.#lightFurniture(furnishings, this.#settings, now)
         : undefined;
     }
+    const castParts = [this.#furnitureLight, avatars];
+    if (castParts.every((part, place) => part === this.#castParts[place])) return;
+    this.#castParts = castParts;
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 

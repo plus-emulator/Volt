@@ -69,6 +69,7 @@ export class AvatarCast {
   #marks: AvatarMarks = new Map();
   #standIn: FigureArt | undefined;
   #preview: Avatar | undefined;
+  #members: readonly CastMember[] | undefined;
 
   constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
     this.#room = room;
@@ -79,8 +80,9 @@ export class AvatarCast {
     void this.#loadStandIn();
   }
 
-  get members(): IteratorObject<CastMember> {
-    return this.#actors.values().map((actor) => (this.#isFaded(actor.avatar) ? fade(actor) : actor));
+  get members(): readonly CastMember[] {
+    this.#members ??= Array.from(this.#actors.values(), (actor) => (this.#isFaded(actor.avatar) ? fade(actor) : actor));
+    return this.#members;
   }
 
   get nextChangeAt(): number {
@@ -108,7 +110,10 @@ export class AvatarCast {
   }
 
   follow(change: RoomChange): void {
-    if (change.kind === 'cleared') this.#actors.clear();
+    if (change.kind === 'cleared') {
+      this.#actors.clear();
+      this.#members = undefined;
+    }
     if (change.kind === 'avatar') this.#followAvatar(change.roomIndex);
     if (change.kind === 'expression') this.#express(change.roomIndex, change.expression);
     if (change.kind === 'habbicon') void this.#showHabbicon(change.roomIndex, change.habbiconId);
@@ -124,6 +129,7 @@ export class AvatarCast {
       actor.update(now, this.#marks, this.#standIn);
       hasChanged = true;
     }
+    if (hasChanged) this.#members = undefined;
     return hasChanged;
   }
 
@@ -132,6 +138,7 @@ export class AvatarCast {
   }
 
   #followAvatar(roomIndex: number): void {
+    this.#members = undefined;
     const avatar = this.#preview?.roomIndex === roomIndex ? this.#preview : this.#room.avatars.get(roomIndex);
     if (!avatar) {
       this.#actors.delete(roomIndex);

@@ -53,7 +53,7 @@ export class Dressers {
     return dressWith(this.#furnitureDressers, furniture, sprites);
   }
 
-  dressAvatars(members: IteratorObject<CastMember>): IteratorObject<CastMember> {
+  dressAvatars(members: readonly CastMember[]): readonly CastMember[] {
     const dressers = this.#dressers.filter(({ hasHolders }) => hasHolders);
     if (dressers.length === 0) return members;
     return members.map((member) => {
