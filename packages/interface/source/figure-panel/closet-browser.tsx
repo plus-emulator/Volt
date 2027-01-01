@@ -7,6 +7,7 @@ import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
 import type { EffectChoice } from './create-effect-choice.ts';
 import { EffectBrowser } from './effect-browser.tsx';
+import editorStyles from './figure-editor.module.css';
 import { GARMENT_GROUPS } from './garment-groups.ts';
 import { GarmentBrowser } from './garment-browser.tsx';
 import { GenderButtons } from './gender-buttons.tsx';
@@ -91,7 +92,7 @@ interface GarmentClosetProps extends ClosetBrowserProps {
 }
 
 const GarmentCloset = (props: GarmentClosetProps) => (
-  <div class={styles['closet']}>
+  <div class={[editorStyles['closet'], styles['garments']]}>
     <fieldset class={styles['kinds']} aria-label="Kinds">
       <Show
         when={props.shownType !== BODY_TYPE}

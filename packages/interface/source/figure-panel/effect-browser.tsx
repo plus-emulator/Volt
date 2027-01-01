@@ -13,6 +13,7 @@ import type { EffectChoice } from './create-effect-choice.ts';
 import styles from './effect-browser.module.css';
 import { EffectCell } from './effect-cell.tsx';
 import { EffectDetails } from './effect-details.tsx';
+import editorStyles from './figure-editor.module.css';
 
 const CELL_SIZE = 50;
 const EFFECT_SHOP_LINK = 'catalog/open/temp_effects';
@@ -62,7 +63,7 @@ export const EffectBrowser = (props: EffectBrowserProps) => {
   const titles = createMemo(() => props.controls.loadTitles());
   return (
     <>
-      <div class={styles['effects']}>
+      <div class={[editorStyles['closet'], styles['effects']]}>
         <header class={styles['heading']}>
           <span class={styles['wand']}>
             <ArtIcon name="effects-wand" title="" />
