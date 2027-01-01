@@ -10,7 +10,7 @@ interface CompanionSources {
   readonly companions: Companions;
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'assetUrl' | 'botHelpUrl' | 'habboPagesUrl'>;
-  readonly stage: Pick<RoomStage, 'companionMover' | 'links'>;
+  readonly stage: Pick<RoomStage, 'builder' | 'links'>;
 }
 
 const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
@@ -27,7 +27,7 @@ export const createCompanionControls = ({
   companions,
   commands: session.panelCommands.companions,
   care: session.panelCommands.petCare,
-  ...stage.companionMover,
+  ...stage.builder.companionMover,
   openFoodShop: () => stage.links.follow(FOOD_SHOP_LINK),
   botHelpUrl: settings.botHelpUrl,
   openTrainingHelp: settings.habboPagesUrl ? () => stage.links.follow(TRAINING_HELP_LINK) : undefined,

@@ -1,15 +1,15 @@
 import { type CatalogueOffer, type CataloguePage, findSingleProduct, type GroupLook, isBundle } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import type { CatalogueControls, OfferDescriber, WarehouseControls } from '../catalogue-controls.ts';
+import type { CatalogueControls, OfferDescriber } from '../catalogue-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PageText } from './page-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import { BadgeRequest } from './badge-request.tsx';
 import type { GroupChoice } from './choose-group.ts';
-import { findRoomRefusal, isFull } from './find-placement-refusal.ts';
 import { GroupField } from './group-field.tsx';
 import { ColorRequest } from './color-request.tsx';
+import { createOfferPuller } from './create-offer-puller.ts';
 import { changeVariant, createRecoloring } from './create-recoloring.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
@@ -58,13 +58,9 @@ interface OfferGridProps extends Pick<OfferBrowserProps, 'controls' | 'page'> {
   readonly shapes: ReturnType<typeof followShapes>;
   readonly offer: CatalogueOffer | undefined;
   readonly describe: OfferDescriber;
-  readonly paint: (offer: CatalogueOffer) => CatalogueOffer;
   readonly onChoose: (offer: CatalogueOffer) => void;
+  readonly onPull: (offer: CatalogueOffer) => void;
 }
-
-const carryFrom = ({ isChoosing, room, take, warehouse }: WarehouseControls, offer: CatalogueOffer): void => {
-  if (!isChoosing() && !isFull(warehouse) && !findRoomRefusal(room)) take(offer, true);
-};
 
 const numberBundles = ({ offers }: CataloguePage): ReadonlyMap<number, number> =>
   new Map(offers.filter(isBundle).map(({ id }, position) => [id, position + 1]));
@@ -92,13 +88,10 @@ const OfferGrid = (props: OfferGridProps) => {
                 locateImage={props.controls.locateImage}
                 hasPrice={!props.controls.warehouse}
                 onSelect={() => props.onChoose(offer())}
-                onPull={
-                  props.controls.warehouse &&
-                  (() => {
-                    props.onChoose(offer());
-                    if (props.controls.warehouse) carryFrom(props.controls.warehouse, props.paint(offer()));
-                  })
-                }
+                onPull={() => {
+                  props.onChoose(offer());
+                  props.onPull(offer());
+                }}
               />
             );
           }}
@@ -111,6 +104,7 @@ const OfferGrid = (props: OfferGridProps) => {
 interface StagedOfferProps extends OfferBrowserProps {
   readonly offer: CatalogueOffer | undefined;
   readonly describe: OfferDescriber;
+  readonly onPull: (offer: CatalogueOffer) => void;
 }
 
 const StagedOffer = (props: StagedOfferProps) => (
@@ -121,6 +115,7 @@ const StagedOffer = (props: StagedOfferProps) => (
         description={props.describe(shownOffer())}
         contents={isBundle(shownOffer()) && <OfferContents offer={shownOffer()} describe={props.describe} />}
         controls={props.controls}
+        onPull={() => props.onPull(shownOffer())}
         groupLook={props.groupChoice?.group()}
         songKey={props.page.layout === SONG_LAYOUT ? findSingleProduct(shownOffer())?.variant : undefined}
         isWorn={props.page.layout === TREATMENT_LAYOUT}
@@ -144,10 +139,11 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
     const painted = recoloring.paintedOffer();
     return painted && changeVariant(painted, badgeCode());
   });
+  const pull = createOfferPuller(props, recoloring.paint);
   loadPanelArt('shop');
   return (
     <div class={styles['browser']} data-layout={props.page.layout} data-grouped={shapes.isGrouped() ? '' : undefined}>
-      <StagedOffer {...props} offer={stagedOffer()} describe={describer()} />
+      <StagedOffer {...props} offer={stagedOffer()} describe={describer()} onPull={pull} />
       <OfferGrid
         page={props.page}
         groupLook={props.groupChoice?.group()}
@@ -155,8 +151,8 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
         offer={offer()}
         describe={describer()}
         controls={props.controls}
-        paint={recoloring.paint}
         onChoose={setOffer}
+        onPull={pull}
       />
       <Show when={recoloring.product()}>
         {(product) => <ColorRequest product={product()} controls={props.controls} onChange={recoloring.chooseColor} />}

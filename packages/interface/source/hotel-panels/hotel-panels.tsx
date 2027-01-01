@@ -95,7 +95,7 @@ interface HotelPanelsProps {
 export const HotelPanels = (props: HotelPanelsProps) => {
   const panels = createOpenPanels(props);
   const { open, openPanels, toggle } = panels;
-  const isShopHidden = () => props.building.isCarrying() && (IS_COARSE || !props.building.furnitureTaker());
+  const isShopAside = () => props.building.isCarrying() && (IS_COARSE || !props.building.furnitureTaker());
   const findOpening = (name: PanelName) => openPanels().get(name);
   return (
     <>
@@ -112,7 +112,8 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       </OpenPanel>
       <OpenShop
         controls={props.shop}
-        opening={isShopHidden() ? undefined : findOpening('catalogue')}
+        opening={findOpening('catalogue')}
+        isAside={isShopAside()}
         onClose={() => toggle('catalogue')}
       />
       <OpenTargetedOffer controls={props.shop} />

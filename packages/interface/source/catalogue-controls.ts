@@ -3,6 +3,7 @@ import type {
   CatalogueOffer,
   CatalogueProduct,
   Friends,
+  GroupLook,
   Player,
   Purse,
   Room,
@@ -69,10 +70,18 @@ export interface WarehouseControls {
   readonly take: (offer: CatalogueOffer, isPlacedOnce?: boolean) => void;
 }
 
+export interface OfferPlacement {
+  readonly room: Room;
+  readonly hasPlaced: Accessor<boolean>;
+  readonly carry: (offer: CatalogueOffer, groupLook: GroupLook | undefined) => Promise<void>;
+  readonly finish: (isBought: boolean) => void;
+}
+
 export interface CatalogueControls {
   readonly title: 'catalog.title' | 'builder.catalog.title';
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
+  readonly placement: OfferPlacement;
   readonly club: ClubControls;
   readonly dragonAdoption: DragonAdoptionControls;
   readonly friends: Friends;

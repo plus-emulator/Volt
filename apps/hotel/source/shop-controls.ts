@@ -7,6 +7,7 @@ import type {
 } from '@volt/interface';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import type { ControlSources } from './hotel-controls.ts';
+import { createOfferPlacement } from './offer-placement.ts';
 import { createWarehouseControls } from './warehouse-controls.ts';
 
 interface ShopSurroundings {
@@ -68,6 +69,7 @@ export const createShopControls = (
     loadOfferTitles: createTitleLoader('shop-offer-ids.txt'),
     loadPetNames,
     loadFurniturePainter: stage.building.loadFurniturePainter,
+    placement: createOfferPlacement({ ...world, names, session, stage }),
     view: stage.view,
   });
   const { questions } = contributions;

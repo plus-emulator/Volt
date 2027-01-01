@@ -1,6 +1,5 @@
 import { chooseVisitedRoom, type Player, type RoomVisit } from '@volt/world';
-import { createEffect, createSignal, lazy, Show, untrack } from 'solid-js';
-import { isTyping } from '../is-typing.ts';
+import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
 import type { CameraControls } from '../camera-controls.ts';
@@ -12,6 +11,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
+import { SetAside } from '../set-aside/set-aside.tsx';
 import { type ChooserSources, OpenChoosers } from './open-choosers.tsx';
 import { OpenPanel } from './open-panel.tsx';
 
@@ -45,20 +45,11 @@ interface WarehouseWindowProps extends Pick<RoomPanelsProps, 'building' | 'wareh
   readonly onClose: () => void;
 }
 
-const WarehouseWindow = (props: WarehouseWindowProps) => {
-  const [frame, setFrame] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  createEffect(
-    () => props.building.isCarrying(),
-    (isCarrying) => {
-      if (!isCarrying && !isTyping()) untrack(frame)?.querySelector('section')?.focus({ preventScroll: true });
-    },
-  );
-  return (
-    <div ref={setFrame} hidden={props.building.isCarrying()}>
-      <CataloguePanel controls={props.warehouse} onClose={props.onClose} />
-    </div>
-  );
-};
+const WarehouseWindow = (props: WarehouseWindowProps) => (
+  <SetAside isAside={props.building.isCarrying()}>
+    <CataloguePanel controls={props.warehouse} onClose={props.onClose} />
+  </SetAside>
+);
 
 const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 'onToggle' | 'warehouse'>) => {
   const { isChoosing, stopChoosing } = props.warehouse.warehouse;

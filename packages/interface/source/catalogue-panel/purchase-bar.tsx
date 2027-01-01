@@ -4,6 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FORUM_LAYOUT, type GroupChoice } from './choose-group.ts';
+import { followOfferPlacement } from './follow-offer-placement.ts';
 import { createPurchase } from './create-purchase.ts';
 import { PurchaseFooter } from './purchase-footer.tsx';
 import { type PurchaseSummary, useOfferPainter } from './purchase-question.tsx';
@@ -47,6 +48,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
     pageId: props.page.id,
     offer: props.offer,
   }));
+  followOfferPlacement(props.controls.placement, purchase);
   const [quantity, setQuantity] = createSignal(1);
   const summary = followSummary(props, quantity);
   const { request, setTypedRequest, canStart } = followRequest(props);

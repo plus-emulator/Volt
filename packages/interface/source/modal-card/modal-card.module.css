@@ -1,5 +1,6 @@
 @layer components {
   .card {
+    visibility: visible;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;

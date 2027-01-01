@@ -57,9 +57,7 @@ export interface RoomStage extends InterfaceRequests {
   readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
-  readonly heldFurniture: RoomBuilder['heldFurniture'];
-  readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
-  readonly companionMover: RoomBuilder['companionMover'];
+  readonly builder: Pick<RoomBuilder, 'carriers' | 'carryNew' | 'companionMover' | 'heldFurniture'>;
   readonly pixelSize: Accessor<number>;
   readonly zoom: RoomZoom;
   readonly canvas: Pick<RoomCanvas, 'element' | 'locateViewpoint' | 'takePicture'>;
@@ -106,9 +104,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     lighting: scene.lamps,
     picking: picker,
     selection,
-    heldFurniture: builder.heldFurniture,
-    carryFromWarehouse: (furniture, isPlacedOnce) => builder.carryFromWarehouse(furniture, isPlacedOnce),
-    companionMover: builder.companionMover,
+    builder,
     canvas: roomCanvas,
     attachTo: (container) => {
       pointer.attach();

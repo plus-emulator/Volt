@@ -4,7 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { ClubOnlyBar } from './club-only-bar.tsx';
 import type { GroupChoice } from './choose-group.ts';
-import { isSoldOut } from './limited-supply.tsx';
+import { findPurchaseObstacle } from './find-purchase-obstacle.ts';
 import { PlacementBar } from './placement-bar.tsx';
 import { SoldOutBar } from './sold-out-bar.tsx';
 import styles from './purchase-footer.module.css';
@@ -23,15 +23,16 @@ interface OfferFooterProps {
 export const OfferFooter = (props: OfferFooterProps) => {
   const readText = useWindowTexts();
   const isClubMember = followSource(props.controls.club.club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);
+  const obstacle = () => props.offer && findPurchaseObstacle(props.offer, isClubMember());
   return (
     <Switch>
       <Match when={props.controls.warehouse} keyed>
         {(warehouse) => <PlacementBar offer={props.offer} controls={warehouse} />}
       </Match>
-      <Match when={props.offer && isSoldOut(props.offer)}>
+      <Match when={obstacle() === 'soldOut'}>
         <SoldOutBar />
       </Match>
-      <Match when={props.offer && props.offer.clubLevel > 0 && !isClubMember()}>
+      <Match when={obstacle() === 'clubOnly'}>
         <ClubOnlyBar catalogue={props.controls.catalogue} />
       </Match>
       <Match when={props.offer} keyed>

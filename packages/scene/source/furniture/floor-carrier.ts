@@ -61,6 +61,11 @@ export class FloorCarrier {
     this.#fit();
   }
 
+  leave(furniture: FloorFurniture): void {
+    this.release();
+    this.#display.showPreview({ id: furniture.id, furniture });
+  }
+
   release(): void {
     this.#cargo = undefined;
     this.#fittedFurniture = undefined;

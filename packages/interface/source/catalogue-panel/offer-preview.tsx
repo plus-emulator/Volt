@@ -29,6 +29,7 @@ interface OfferPreviewProps {
   readonly songKey?: string | undefined;
   readonly price?: Price | undefined;
   readonly controls: CatalogueControls;
+  readonly onPull?: () => void;
 }
 
 const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'pet', 'effect']);
@@ -62,6 +63,7 @@ const OfferStage = (props: OfferPreviewProps) => {
           product={product()}
           groupLook={props.groupLook}
           openPreview={props.controls.openPreview}
+          onPull={props.onPull}
         />
       )}
     </Show>

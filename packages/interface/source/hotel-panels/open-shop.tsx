@@ -2,6 +2,7 @@ import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { SetAside } from '../set-aside/set-aside.tsx';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelOpening } from './panel-names.ts';
 
@@ -11,6 +12,7 @@ const GiftOrderPanel = lazy(() => import('../gift-order-panel/gift-order-panel.t
 interface OpenShopProps {
   readonly controls: CatalogueControls;
   readonly opening: PanelOpening | undefined;
+  readonly isAside: boolean;
   readonly onClose: () => void;
 }
 
@@ -19,7 +21,9 @@ export const OpenShop = (props: OpenShopProps) => {
   return (
     <>
       <OpenPanel opening={props.opening}>
-        <CataloguePanel controls={props.controls} onClose={props.onClose} />
+        <SetAside isAside={props.isAside} isUnseen={props.controls.placement.hasPlaced()}>
+          <CataloguePanel controls={props.controls} onClose={props.onClose} />
+        </SetAside>
       </OpenPanel>
       <LoadedPanel when={giftOrder()} isKeyed>
         {(order) => <GiftOrderPanel order={order()} controls={props.controls} />}

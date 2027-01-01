@@ -50,6 +50,11 @@ export class WallCarrier {
     this.#display.showPreview({ id, furniture: shownFurniture && hangFurniture(shownFurniture, this.#room) });
   }
 
+  leave(furniture: WallFurniture): void {
+    this.release();
+    this.#display.showPreview({ id: furniture.id, furniture: hangFurniture(furniture, this.#room) });
+  }
+
   release(): void {
     this.#cargo = undefined;
     this.#size = undefined;

@@ -18,6 +18,7 @@ interface ProductStageProps {
   readonly isRaised?: boolean;
   readonly isWithoutWalls?: boolean;
   readonly openPreview: ProductPreviewOpener;
+  readonly onPull?: (() => void) | undefined;
 }
 
 const isSameProduct = (first: StagedProduct, second: StagedProduct): boolean =>
@@ -60,6 +61,9 @@ export const ProductStage = (props: ProductStageProps) => {
           preview = props.openPreview(stage, setTurns);
         }}
         class={styles['stage']}
+        onPointerLeave={({ currentTarget, pointerType }) => {
+          if (pointerType === 'mouse' && currentTarget.matches(':active')) props.onPull?.();
+        }}
       />
       <Show when={props.canTurn && turns() !== 'none'}>
         <StageTurns isBlocked={turns() === 'blocked'} onTurn={turn} />

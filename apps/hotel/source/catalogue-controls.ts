@@ -55,6 +55,7 @@ interface CatalogueSources {
   readonly loadOfferTitles: CatalogueControls['loadOfferTitles'];
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadPetNames: () => Promise<PetNames>;
+  readonly placement: CatalogueControls['placement'];
   readonly view: RoomView;
 }
 
@@ -134,6 +135,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       commands: session.targetedOffers,
       loadTexts: keepText(`${artSources.assetUrl}/packed/targeted-offer-texts.txt`, readMessageTexts),
     },
+    placement: sources.placement,
     locateImage,
     requestCatalogue: () => session.panelCommands.catalogue.request(),
     openPage: (pageId, chosenOfferId) => session.panelCommands.catalogue.openPage(pageId, chosenOfferId),

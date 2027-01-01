@@ -2,6 +2,7 @@ import type { Avatar } from './avatar.ts';
 import type { Room } from './room.ts';
 
 const RIGHTS_HOLDER = 1;
+const GROUP_MEMBER = 2;
 const GROUP_ADMINISTRATOR = 3;
 const ROOM_OWNER = 4;
 
@@ -30,6 +31,9 @@ const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'right
   const hasRights = hasGivenRights({ rightsLevel }) || rightsLevel >= GROUP_ADMINISTRATOR;
   return hasRights && (policies.group !== undefined || policy === 'rightsHolders');
 };
+
+export const canPlaceOffers = ({ policies, rightsLevel }: RoomRules): boolean =>
+  isRoomOwner({ rightsLevel }) || (policies.group !== undefined && rightsLevel >= GROUP_MEMBER);
 
 export const canInviteToRoomGroup = ({ policies, rightsLevel }: RoomRules, { isRoomGroupMember }: Avatar): boolean =>
   policies.group !== undefined && !isRoomGroupMember && rightsLevel >= GROUP_ADMINISTRATOR;
