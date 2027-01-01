@@ -25,7 +25,9 @@ export const ChestCapacity = (props: ChestCapacityProps) => {
       <Show
         when={props.settings.isWired}
         fallback={
-          <span class={styles['faint']}>{readText('wiredchests.space_used2', { count: props.settings.amount })}</span>
+          <span class={styles['faint']}>
+            {readText('wiredchests.space_used2', { count: props.settings.amount, total: props.settings.capacity })}
+          </span>
         }
       >
         <fieldset class={styles['wanted']} disabled={!props.rights.canManage}>
