@@ -15,6 +15,11 @@ const markAnchor = (element: HTMLElement, name: string): (() => void) => {
   return () => element.style.setProperty('anchor-name', ownName);
 };
 
+const findSide = ({ boundingClientRect, isIntersecting }: IntersectionObserverEntry): LandmarkSide | undefined => {
+  if (!isIntersecting) return undefined;
+  return boundingClientRect.top < window.innerHeight / 2 ? 'under' : 'above';
+};
+
 export const followLandmark = (
   landmark: () => Landmark,
   { anchorName, onFound, onMissing }: LandmarkFollower,
@@ -28,7 +33,7 @@ export const followLandmark = (
     }
     const unmark = markAnchor(button, anchorName);
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setSide(entry.boundingClientRect.top < window.innerHeight / 2 ? 'under' : 'above');
+      if (entry) setSide(findSide(entry));
     });
     observer.observe(button);
     onFound(button);

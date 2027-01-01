@@ -22,4 +22,6 @@ Some official names have no control in Volt: the stories button, the mail entry 
 
 The link `helpBubble/add` can name many tips. They wait in one line of at most 40, and the next one shows when the player closes the one before it. A tip is a popover that covers the page, so a press beside the bubble closes it. Escape does too. The place of the bubble comes from a CSS anchor, so it stays at its control when the window changes size.
 
+The arrow is a popover too, because a part of the page cannot take its place from a button in an open menu. It goes away when the player closes that menu, and comes back when the menu opens again. It stays away after a press on the button.
+
 The tips and the arrow load on first use. They are not in the first room's script.

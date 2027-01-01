@@ -21,6 +21,9 @@
     justify-self: anchor-center;
     inline-size: 2.875rem;
     block-size: 2.875rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
     background: var(--icon-signpost) center / 100% 100% no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
