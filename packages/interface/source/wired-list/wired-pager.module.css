@@ -53,6 +53,10 @@
     &[data-icon="right"] {
       content: var(--icon-wired-page-right);
     }
+
+    button:disabled & {
+      opacity: 50%;
+    }
   }
 
   .place {

@@ -4,6 +4,10 @@
     align-items: center;
     gap: 0.375rem;
     min-block-size: 1.625rem;
+
+    & button:disabled > * {
+      opacity: 50%;
+    }
   }
 
   .source {
