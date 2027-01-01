@@ -74,6 +74,7 @@ export type { DailyTask } from './daily-task.ts';
 export * from './earnings.ts';
 export type { PetNews, PlantTreatment } from './pet-news.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
+export type { ServerField, ServerForm } from './server-forms.ts';
 export { type Easing, isFading, readFade } from './fade.ts';
 export {
   changeTiles,

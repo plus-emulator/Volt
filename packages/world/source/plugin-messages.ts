@@ -1,3 +1,5 @@
+import { readServerForms, type ServerForm } from './server-forms.ts';
+
 export interface PluginMessage {
   readonly name: string;
   readonly questionNumber: number;
@@ -12,9 +14,9 @@ const MOST_WAITING_MESSAGES = 100;
 export class PluginMessages {
   #waitingMessages: readonly PluginMessage[] = [];
   #listener: MessageListener | undefined;
-  #wiredForms = '';
+  #wiredForms: readonly ServerForm[] = [];
 
-  get wiredForms(): string {
+  get wiredForms(): readonly ServerForm[] {
     return this.#wiredForms;
   }
 
@@ -25,7 +27,7 @@ export class PluginMessages {
   }
 
   receive(message: PluginMessage): void {
-    if (message.name === WIRED_FORMS_NAME) this.#wiredForms = message.content;
+    if (message.name === WIRED_FORMS_NAME) this.#wiredForms = readServerForms(message.content);
     else if (this.#listener) this.#listener(message);
     else this.#waitingMessages = [...this.#waitingMessages.slice(1 - MOST_WAITING_MESSAGES), message];
   }

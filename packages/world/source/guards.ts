@@ -17,9 +17,9 @@ export const isMissingOr =
     value === undefined || isValue(value);
 
 export const isListOf =
-  <Entry>(isEntry: Guard<Entry>): Guard<readonly Entry[]> =>
+  <Entry>(isEntry: Guard<Entry>, mostEntries = Infinity): Guard<readonly Entry[]> =>
   (value): value is readonly Entry[] =>
-    Array.isArray(value) && value.every(isEntry);
+    Array.isArray(value) && value.length <= mostEntries && value.every(isEntry);
 
 export const isDictionaryOf =
   <Entry>(isEntry: Guard<Entry>): Guard<Readonly<Record<string, Entry>>> =>
