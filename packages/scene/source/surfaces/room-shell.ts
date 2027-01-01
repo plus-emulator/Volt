@@ -58,6 +58,7 @@ export class RoomShell {
   }
 
   tryDecorations(decorations: Decorations | undefined): void {
+    if (decorations === this.#triedDecorations) return;
     this.#triedDecorations = decorations;
     this.#change();
   }
