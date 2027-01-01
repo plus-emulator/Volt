@@ -297,7 +297,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | report source   | Where a report was sent from, such as a room or IM | type, channel      |
 | own report      | A report that this player sent                     | my ticket          |
 | verdict         | How staff close a report                           | resolution         |
-| bully report    | A report that names an unkind player, nothing else | guardian case      |
+| bully report    | A report that names an unkind player, nothing else | help request       |
 | suspect         | A player who spoke near you and may be reported    | reported user      |
 | block           | Keeping a player away from your rooms and gifts    | ban, ignore        |
 | past chat       | The lines spoken since the player signed in        | history, log       |
@@ -309,7 +309,16 @@ Use these words in names. Do not use the words in the last column for the same t
 | account ban     | A sanction that keeps a player out of the hotel    | block, kick        |
 | maintenance     | A time the whole hotel is closed for its staff     | downtime, outage   |
 | closing         | What staff do to a room that breaks the rules      | room action        |
-| ambassador      | A player who may warn others for the hotel         | helper, guide      |
+| ambassador      | A player who may warn others for the hotel         | guide, staff       |
+| guide           | A player who helps others through the help desk    | helper, mentor     |
+| duty            | The kinds of requests a guide takes now            | shift, queue       |
+| help desk       | Where players ask guides and guides answer         | guide tool         |
+| help request    | A question or a tour that a player asks for        | ticket, case       |
+| asker           | The player who sent a help request                 | requester, client  |
+| help session    | The talk between an asker and a guide              | conversation, chat |
+| guardian        | A guide who judges the chat of a suspect           | judge, moderator   |
+| chat review     | Guardians vote on the chat a bully report is about | guardian case      |
+| pending case    | A request or bully report that is not answered yet | open ticket        |
 | entry tile      | The tile behind the door, where visitors appear    | door position      |
 | doorway         | An entry tile outside the walls, seen through them | door opening       |
 | floor plan      | The tiles of a room with their heights             | heightmap, layout  |
