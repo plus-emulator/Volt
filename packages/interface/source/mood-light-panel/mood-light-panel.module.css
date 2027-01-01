@@ -28,10 +28,7 @@
     border-image: var(--art-field);
     image-rendering: pixelated;
     font: var(--font-card);
-
-    @media not (pointer: coarse) {
-      line-height: 0.625rem;
-    }
+    line-height: var(--line-card);
   }
 
   .well {

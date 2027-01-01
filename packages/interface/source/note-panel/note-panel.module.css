@@ -74,11 +74,8 @@
     background: none;
     color: inherit;
     font: var(--font-card);
+    line-height: var(--line-card);
     resize: none;
-
-    @media not (pointer: coarse) {
-      line-height: 0.625rem;
-    }
 
     &:focus-visible {
       outline: none;

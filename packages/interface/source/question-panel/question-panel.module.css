@@ -59,10 +59,7 @@
     [data-look="exchange"] > & {
       padding: 0.125rem 0.5rem 0.125rem 0.6875rem;
       font: bold var(--font-card);
-
-      @media not (pointer: coarse) {
-        line-height: 0.625rem;
-      }
+      line-height: var(--line-card);
     }
 
     [data-look="product"] > & {

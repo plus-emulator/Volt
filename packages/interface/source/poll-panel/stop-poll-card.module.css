@@ -4,11 +4,8 @@
     gap: 0.5625rem;
     padding-block-start: 0.0625rem;
     font: var(--font-card);
+    line-height: var(--line-card);
     text-align: center;
-
-    @media not (pointer: coarse) {
-      line-height: 0.625rem;
-    }
 
     & > strong {
       padding-inline-end: 0.0625rem;
