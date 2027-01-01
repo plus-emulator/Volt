@@ -1,6 +1,6 @@
 import type { CataloguePage } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { PageCommands } from '../catalogue-controls.ts';
 import { type CataloguePath, reachPage } from './catalogue-path.ts';
 
 export interface PagePath {
@@ -13,7 +13,7 @@ export interface PagePath {
 
 export const createPagePath = (
   page: Accessor<CataloguePage | undefined>,
-  openPage: CatalogueControls['openPage'],
+  openPage: PageCommands['openPage'],
 ): PagePath => {
   const [path, setPath] = createSignal<CataloguePath>([]);
   const [isFolded, setIsFolded] = createSignal(false);

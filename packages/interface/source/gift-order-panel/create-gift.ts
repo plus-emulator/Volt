@@ -77,7 +77,7 @@ export const createGift = ({ controls, options, order }: GiftSources): Gift => {
       if (!canPay(price())) return;
       setRecipientUnknown(false);
       confirmation.send(() =>
-        controls.give({
+        controls.commands.give({
           ...order,
           recipientName: recipientName().trim(),
           message: message(),

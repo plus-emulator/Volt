@@ -108,12 +108,12 @@ const BreedOrder = (props: BreedOrderProps) => {
 };
 
 export const PetOrder = (props: PetOrderProps) => {
-  const { catalogue, requestBreeds } = props.controls;
+  const { catalogue, commands } = props.controls;
   const breeds = followSource(catalogue, () => catalogue.findBreeds(props.offer.productCode));
   createEffect(
     () => props.offer.productCode,
     (productCode) => {
-      if (!catalogue.findBreeds(productCode)) requestBreeds(productCode);
+      if (!catalogue.findBreeds(productCode)) commands.requestBreeds(productCode);
     },
   );
   return (

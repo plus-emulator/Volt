@@ -49,7 +49,7 @@ const createNaming = (props: PetPurchaseBarProps, purchase: OngoingPurchase) => 
     },
     check: (): void => {
       if (name() === '') nameCheck.ask(readText('catalog.alert.petname.empty'));
-      else nameCheck.send(() => props.controls.checkPetName(name()));
+      else nameCheck.send(() => props.controls.commands.checkPetName(name()));
     },
     notice: (): string => nameCheck.notice() || purchase.notice(),
   };

@@ -21,13 +21,13 @@ interface FrontPageProps {
 }
 
 const VoucherField = (props: Pick<FrontPageProps, 'controls'>) => {
-  const { catalogue, redeemVoucher } = props.controls;
+  const { catalogue, commands } = props.controls;
   const readText = useWindowTexts();
   const [code, setCode] = createSignal('');
   const [answer, setAnswer] = createSignal<keyof typeof VOUCHER_ANSWERS>();
   const redeem = (): void => {
     if (code().trim() === '') setAnswer('missing');
-    else redeemVoucher(code().trim());
+    else commands.redeemVoucher(code().trim());
     setCode('');
   };
   onCleanup(

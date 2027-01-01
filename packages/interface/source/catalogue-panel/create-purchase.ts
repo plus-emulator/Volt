@@ -85,7 +85,7 @@ export const createPurchase = (controls: CatalogueControls, readTarget: () => Pu
     confirm: ({ quantity, request }) =>
       send(() => {
         const { offer, pageId } = readTarget();
-        controls.buy({ pageId, offerId: offer.id, request, quantity });
+        controls.commands.buy({ pageId, offerId: offer.id, request, quantity });
       }),
   };
 };

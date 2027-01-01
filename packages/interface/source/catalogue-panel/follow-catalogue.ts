@@ -28,10 +28,10 @@ const findLinkedPage = (nodes: readonly CatalogueNode[], wantedLink: string) => 
 };
 
 export const followCatalogue = (props: OpenedCatalogue): CatalogueVisit => {
-  const { catalogue, openPage, requestCatalogue } = props.controls;
+  const { catalogue, pages } = props.controls;
   const [tabs, setTabs] = createSignal<readonly CatalogueNode[]>([]);
   const [page, setPage] = createSignal(catalogue.page);
-  const pagePath = createPagePath(page, openPage);
+  const pagePath = createPagePath(page, pages.openPage);
   const { follow, path } = pagePath;
   const open = (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number): void => {
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
@@ -56,7 +56,7 @@ export const followCatalogue = (props: OpenedCatalogue): CatalogueVisit => {
   );
   onSettled(() => {
     if (catalogue.nodes) showNodes();
-    else requestCatalogue();
+    else pages.request();
   });
   createEffect(
     () => props.opening,

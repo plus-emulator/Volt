@@ -70,7 +70,6 @@ export const createShopControls = (
     loadPetNames,
     loadFurniturePainter: stage.building.loadFurniturePainter,
     placement: createOfferPlacement({ ...world, names, session, stage }),
-    view: stage.view,
   });
   const warehouse = createWarehouseControls({
     ...world,

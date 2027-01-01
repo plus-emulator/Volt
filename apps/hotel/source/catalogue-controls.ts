@@ -9,7 +9,6 @@ import type {
   PetNames,
   MarketplaceControls,
   RecyclerControls,
-  RoomView,
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type {
@@ -57,7 +56,6 @@ interface CatalogueSources {
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadPetNames: () => Promise<PetNames>;
   readonly placement: CatalogueControls['placement'];
-  readonly view: RoomView;
 }
 
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
@@ -139,19 +137,12 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     },
     placement: sources.placement,
     locateImage,
-    requestCatalogue: () => session.panelCommands.catalogue.request(),
-    openPage: (pageId, chosenOfferId) => session.panelCommands.catalogue.openPage(pageId, chosenOfferId),
-    buy: (purchase) => session.panelCommands.catalogue.buy(purchase),
-    requestWrappings: () => session.panelCommands.catalogue.requestWrappings(),
-    give: (gift) => session.panelCommands.catalogue.give(gift),
+    pages: session.panelCommands.catalogue,
+    commands: session.panelCommands.catalogue,
     loadFurniturePainter: sources.loadFurniturePainter,
     badges: sources.badges,
     loadRecolorPalette: createPaletteLoader(artSources.names),
-    requestBreeds: (productCode) => session.panelCommands.catalogue.requestBreeds(productCode),
-    requestOffer: (offerId) => session.panelCommands.catalogue.requestOffer(offerId),
-    checkPetName: (name) => session.panelCommands.catalogue.checkPetName(name),
     loadPetNames: sources.loadPetNames,
-    redeemVoucher: (code) => session.panelCommands.catalogue.redeemVoucher(code),
     loadOfferDescriber: keepLoaded(() => loadDescriberOfOffers(sources)),
     loadShapeFinder: keepLoaded(async () => {
       const { loadShapeFinder } = await import('./furniture-facts.ts');

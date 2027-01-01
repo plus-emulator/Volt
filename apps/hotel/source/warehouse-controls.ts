@@ -39,8 +39,7 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     ...shop,
     title: 'builder.catalog.title',
     catalogue: warehouse.stock,
-    requestCatalogue: () => session.panelCommands.warehouse.request(),
-    openPage: (pageId, chosenOfferId) => session.panelCommands.warehouse.openPage(pageId, chosenOfferId),
+    pages: session.panelCommands.warehouse,
     loadOfferTitles: sources.loadOfferTitles,
     warehouse: {
       warehouse,

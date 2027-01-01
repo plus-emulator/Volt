@@ -59,6 +59,21 @@ interface Purchase {
   readonly quantity: number;
 }
 
+export interface PageCommands {
+  readonly request: () => void;
+  readonly openPage: (pageId: number, chosenOfferId?: number) => void;
+}
+
+interface CatalogueCommands {
+  readonly buy: (purchase: Purchase) => void;
+  readonly requestWrappings: () => void;
+  readonly give: (gift: WrappedGift) => void;
+  readonly requestBreeds: (productCode: string) => void;
+  readonly requestOffer: (offerId: number) => void;
+  readonly checkPetName: (name: string) => void;
+  readonly redeemVoucher: (code: string) => void;
+}
+
 export interface WarehouseControls {
   readonly warehouse: Warehouse;
   readonly room: Room;
@@ -96,17 +111,10 @@ export interface CatalogueControls {
   readonly targeted: TargetedOfferControls;
   readonly badges: BadgeControls;
   readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
-  readonly requestCatalogue: () => void;
-  readonly openPage: (pageId: number, chosenOfferId?: number) => void;
-  readonly buy: (purchase: Purchase) => void;
-  readonly requestWrappings: () => void;
-  readonly give: (gift: WrappedGift) => void;
+  readonly pages: PageCommands;
+  readonly commands: CatalogueCommands;
   readonly loadFurniturePainter: FurniturePainterLoader;
-  readonly requestBreeds: (productCode: string) => void;
-  readonly requestOffer: (offerId: number) => void;
-  readonly checkPetName: (name: string) => void;
   readonly loadPetNames: () => Promise<PetNames>;
-  readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadShapeFinder: () => Promise<ShapeFinder>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;

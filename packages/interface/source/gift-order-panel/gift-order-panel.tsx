@@ -121,12 +121,12 @@ const GiftQuestion = (props: GiftOrderPanelProps & { readonly onConfirm: () => v
 };
 
 const GiftWindow = (props: GiftOrderPanelProps) => {
-  const { catalogue, requestWrappings } = props.controls;
+  const { catalogue, commands } = props.controls;
   const readText = useWindowTexts();
   const options = followSource(catalogue, ({ wrappingOptions }) => wrappingOptions);
   loadPanelArt('alert', 'furniture', 'furniture-warnings', 'recolor');
   onSettled(() => {
-    if (!catalogue.wrappingOptions) requestWrappings();
+    if (!catalogue.wrappingOptions) commands.requestWrappings();
   });
   return (
     <Panel

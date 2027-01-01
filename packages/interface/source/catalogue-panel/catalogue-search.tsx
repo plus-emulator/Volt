@@ -99,7 +99,7 @@ const SearchResults = (props: SearchResultsProps) => {
   const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
   const choose = (offer: SearchedOffer): void => {
     setChosen(offer);
-    props.controls.requestOffer(offer.offerId);
+    props.controls.commands.requestOffer(offer.offerId);
   };
   return (
     <div class={styles['browser']}>
