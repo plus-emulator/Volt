@@ -43,9 +43,7 @@ export const VideoList = (props: VideoListProps) => {
       <div class={styles['videos']}>
         <VirtualList
           count={props.videos.length}
-          firstPosition={0}
           likelyRowHeight={LIKELY_ROW_HEIGHT}
-          isLastRowOwn={false}
           keyOf={(position) => props.videos[position]?.id}
         >
           {(position) => (

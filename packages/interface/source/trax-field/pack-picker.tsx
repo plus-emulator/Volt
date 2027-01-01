@@ -39,12 +39,7 @@ export const PackPicker = (props: PackPickerProps) => {
       >
         <div class={[look['box'], palettes['palettes'], styles['picker']]} data-wired-style={props.wiredStyle}>
           <div class={[styles['packs'], scrollStyles['flat']]}>
-            <VirtualList
-              count={PACK_ROWS.length}
-              firstPosition={0}
-              likelyRowHeight={LIKELY_ROW_HEIGHT}
-              isLastRowOwn={false}
-            >
+            <VirtualList count={PACK_ROWS.length} likelyRowHeight={LIKELY_ROW_HEIGHT}>
               {(position) => (
                 <div class={[styles['packRow'], position > 0 && styles['spaced']]}>
                   <For each={PACK_ROWS[position]}>

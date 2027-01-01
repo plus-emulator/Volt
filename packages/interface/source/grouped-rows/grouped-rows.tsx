@@ -33,13 +33,7 @@ export const GroupedRows = <Group, Entry>(props: GroupedRowsProps<Group, Entry>)
   return (
     <div ref={(list) => observer.observe(list)} class={[props.styles['rows'], scrollStyles['thin']]}>
       <Show when={rows().length > 0}>
-        <VirtualList
-          count={rows().length}
-          firstPosition={0}
-          likelyRowHeight={measureRow}
-          isLastRowOwn={false}
-          keyOf={(position) => rows()[position]?.key}
-        >
+        <VirtualList count={rows().length} likelyRowHeight={measureRow} keyOf={(position) => rows()[position]?.key}>
           {(position) => (
             <Show when={rows()[position]}>
               {(row) => (

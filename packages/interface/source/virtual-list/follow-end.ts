@@ -14,13 +14,13 @@ export interface ListLayout {
 
 const END_TOLERANCE = 2;
 
-export const followPlace = (
-  props: Pick<VirtualListProps, 'count' | 'firstPosition' | 'isLastRowOwn'>,
+export const followEnd = (
+  props: Pick<VirtualListProps, 'count' | 'isLastRowOwn'>,
   layout: ListLayout,
 ): ((top: number) => void) => {
   const { findEnd, findFirstRow, findPosition, findTop, keyOf, viewport } = layout;
   const count = () => props.count;
-  let anchor = { position: 0, key: keyOf(0), top: 0, offset: 0, isAtEnd: false };
+  let anchor = { position: 0, key: keyOf(0), top: 0, offset: 0, isAtEnd: true };
   const rememberAnchor = (top: number): void => {
     const position = findFirstRow(top + Math.max(0, layout.viewportHeight() - 1));
     const isAtEnd = (anchor.isAtEnd && top >= anchor.top) || top + layout.viewportHeight() >= findEnd() - END_TOLERANCE;
@@ -36,16 +36,7 @@ export const followPlace = (
     if (shift !== 0) viewport()?.scrollBy(0, shift);
   };
 
-  onSettled(() => {
-    const firstTop = findTop(props.firstPosition ?? 0);
-    if ((props.firstPosition ?? 0) < count() - 1) {
-      viewport()?.scrollTo(0, firstTop);
-      rememberAnchor(firstTop);
-      return;
-    }
-    anchor = { ...anchor, isAtEnd: true };
-    end();
-  });
+  onSettled(end);
   createEffect(
     () => ({ lastKey: keyOf(count() - 1), tops: layout.rowTops() }),
     ({ lastKey, tops }, before) => {

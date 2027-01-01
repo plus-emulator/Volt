@@ -88,7 +88,6 @@ export const ChatLog = (props: StaffWindowProps & { readonly log: ChatAnswer | u
             count={rows().length}
             firstPosition={findRowBeforeHighlighted(rows())}
             likelyRowHeight={LIKELY_ROW_HEIGHT}
-            isLastRowOwn={false}
           >
             {(position) => (
               <>

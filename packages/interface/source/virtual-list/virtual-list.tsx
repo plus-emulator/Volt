@@ -1,5 +1,5 @@
 import { createMemo, createSignal, type Element as SolidElement, Repeat } from 'solid-js';
-import { followPlace, type ListLayout } from './follow-place.ts';
+import { followEnd, type ListLayout } from './follow-end.ts';
 import { keepFirstRow } from './keep-first-row.ts';
 import { measureRows } from './measure-rows.ts';
 import { MeasuredRow } from './measured-row.tsx';
@@ -10,6 +10,7 @@ export interface VirtualListProps {
   readonly count: number;
   readonly firstPosition?: number;
   readonly likelyRowHeight: number | ((position: number) => number);
+  readonly isFollowingEnd?: boolean;
   readonly isLastRowOwn?: boolean;
   readonly spaceAfter?: number;
   readonly keyOf?: (position: number) => unknown;
@@ -55,7 +56,7 @@ export const VirtualList = (props: VirtualListProps) => {
   const findPosition = (key: unknown): number | undefined =>
     Array.from({ length: props.count }, (_key, position) => position).find((position) => keyOf(position) === key);
   const layout: ListLayout = { keyOf, findPosition, findTop, findEnd, rowTops, findFirstRow, viewportHeight, viewport };
-  const rememberPlace = props.firstPosition === undefined ? keepFirstRow(layout) : followPlace(props, layout);
+  const rememberPlace = props.isFollowingEnd ? followEnd(props, layout) : keepFirstRow(props, layout);
 
   return (
     <div

@@ -25,9 +25,7 @@ export const HabbiconSections = (props: HabbiconSectionsProps) => {
         {(_shownKeys) => (
           <VirtualList
             count={props.rows.length}
-            firstPosition={0}
             likelyRowHeight={ROW_HEIGHT}
-            isLastRowOwn={false}
             keyOf={(position) => props.rows[position]?.key}
           >
             {(position) => (

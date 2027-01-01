@@ -46,7 +46,7 @@ export const PastChatLines = (props: PastChatLinesProps & { readonly isOpen: boo
     <>
       <VirtualList
         count={lines().length}
-        firstPosition={lines().length - 1}
+        isFollowingEnd
         likelyRowHeight={LIKELY_LINE_HEIGHT}
         spaceAfter={SPACE_UNDER_LINES}
         isLastRowOwn={isOwn(lines().at(-1))}

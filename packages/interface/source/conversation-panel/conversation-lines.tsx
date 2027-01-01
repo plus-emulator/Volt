@@ -67,7 +67,7 @@ export const ConversationLines = (props: ConversationLinesProps) => {
     <div class={[styles['viewport'], scrollStyles['thin']]}>
       <VirtualList
         count={lines().length + 1}
-        firstPosition={lines().length}
+        isFollowingEnd
         likelyRowHeight={LIKELY_LINE_HEIGHT}
         isLastRowOwn={lines().at(-1)?.isOwn === true}
         keyOf={(position) => (position === 0 ? Advice : lines()[position - 1])}

@@ -30,12 +30,7 @@ export const ChatStep = (props: ChatStepProps) => {
       onContinue={goOn}
     >
       <div class={styles['lines']}>
-        <VirtualList
-          count={evidence().speeches().length}
-          firstPosition={0}
-          likelyRowHeight={LIKELY_ROW_HEIGHT}
-          isLastRowOwn={false}
-        >
+        <VirtualList count={evidence().speeches().length} likelyRowHeight={LIKELY_ROW_HEIGHT}>
           {(position) => (
             <Show when={evidence().speeches()[position]}>
               {(line) => (
