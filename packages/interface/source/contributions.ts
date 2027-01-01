@@ -2,6 +2,7 @@ import type { Avatar, Friend, PastSpeech, RoomListing } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
 import { type Contribution, ContributionList } from './contribution-list.ts';
+import type { Frame } from './panel/frames.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
 import type { Wording } from './window-texts.tsx';
 
@@ -77,6 +78,7 @@ interface QuestionField {
 }
 
 export interface Question extends Contribution {
+  readonly frame?: Frame | undefined;
   readonly title: Wording;
   readonly text: Wording;
   readonly acceptTitle: Wording;

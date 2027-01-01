@@ -1,5 +1,6 @@
 import { canUseChooser, DONATE_TO_SELF, type Expression, isRoomOwner } from '@volt/world';
 import { askToCollect } from './ask-to-collect.ts';
+import { askToReload } from './ask-to-reload.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { shakeRoom, swingRoom } from './play-room-prank.ts';
 import { saveScreenshot } from './save-screenshot.ts';
@@ -129,6 +130,8 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':pickall', { run: (sources) => askToCollect(sources, ':pickall') }],
   [':pickallbc', { run: (sources) => askToCollect(sources, ':pickallbc') }],
   [':ejectall', { run: (sources) => askToCollect(sources, ':ejectall') }],
+  [':reload', { run: (sources) => askToReload(sources, false) }],
+  [':rollback', { run: (sources) => askToReload(sources, true) }],
   [':client', CLIENT_CARD],
   [':volt', CLIENT_CARD],
   [':nitro', CLIENT_CARD],

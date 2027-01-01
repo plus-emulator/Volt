@@ -20,6 +20,7 @@ export const QuestionCard = (props: QuestionCardProps) => {
   };
   return (
     <ModalCard
+      frame={props.question.frame}
       title={write(props.question.title)}
       text={write(props.question.text)}
       field={(close) =>

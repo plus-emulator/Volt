@@ -1,5 +1,6 @@
 import type { WindowTextKey } from '@volt/interface/window-text-keys';
 import { isRoomOwner } from '@volt/world';
+import { askRoomQuestion } from './ask-room-question.ts';
 import type { ControlSources } from './hotel-controls.ts';
 
 type CollectingCommand = ':pickall' | ':pickallbc' | ':ejectall';
@@ -15,16 +16,10 @@ export const askToCollect = (
 ): void => {
   const isOwner = isRoomOwner(room);
   if (!isOwner && !(command === ':ejectall' && room.canBuild)) return;
-  const close = contributions.questions.add({
+  askRoomQuestion(contributions, {
     id: command,
     title: { key: 'generic.alert.title' },
     text: { key: nameCollection(command, isOwner) },
-    acceptTitle: { key: 'generic.ok' },
-    declineTitle: { key: 'generic.cancel' },
-    field: undefined,
-    onAnswer: (answer) => {
-      close();
-      if (answer !== undefined) session.avatar.speak(command, 'talk');
-    },
+    onAccept: () => session.avatar.speak(command, 'talk'),
   });
 };
