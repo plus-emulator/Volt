@@ -23,6 +23,8 @@ interface PointerOptions {
   readonly pointAt: (owner: SpriteOwner | undefined) => void;
 }
 
+const SECOND_BUTTON = 2;
+
 const readShortcut = ({ altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): BuildingShortcut | undefined => {
   if (altKey) return 'move';
   if (shiftKey) return 'turn';
@@ -54,14 +56,24 @@ export class RoomPointer {
     followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
     followPinch(element, zoom);
     followCarriedKeys({ builder, player, room, scene });
-    element.addEventListener('contextmenu', (event) => event.preventDefault());
+    element.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+      this.#openOverlap(event);
+    });
   }
 
   #press(start: PointerEvent): void {
-    if (!start.isPrimary) return;
+    this.#options.clicks.closeOverlap();
+    if (!start.isPrimary || start.button === SECOND_BUTTON) return;
     const { element } = this.#options.roomCanvas;
     const gesture = this.#startCarrying(start) ?? this.#startArea(start) ?? this.#startPanning(start);
     followGesture(element, start, gesture);
+  }
+
+  #openOverlap(event: MouseEvent): void {
+    const { builder, clicks, roomCanvas } = this.#options;
+    if (event.button !== SECOND_BUTTON || builder.isCarrying()) return;
+    clicks.openOverlap(roomCanvas.locatePointer(event), { x: event.clientX, y: event.clientY });
   }
 
   #startCarrying(start: PointerEvent): Gesture | undefined {

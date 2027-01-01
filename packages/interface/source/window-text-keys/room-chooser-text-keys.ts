@@ -1,4 +1,5 @@
 export const ROOM_CHOOSER_TEXT_KEYS = [
+  'builder.catalog.title',
   'new_chooser.search',
   'new_furni_chooser.amount_indicator',
   'new_furni_chooser.col.id',
@@ -12,6 +13,7 @@ export const ROOM_CHOOSER_TEXT_KEYS = [
   'new_user_chooser.usertype.2',
   'new_user_chooser.usertype.4',
   'new_user_chooser.usertype.all',
+  'temp.catalog.title',
   'widget.chooser.furni.title',
   'widget.chooser.user.title',
   'wiredmenu.table.empty',

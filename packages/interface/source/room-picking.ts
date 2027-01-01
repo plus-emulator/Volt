@@ -1,11 +1,11 @@
-import type { FurnitureReference, Tile, TileArea } from '@volt/world';
+import type { FurnitureReference, HolderReference, Tile, TileArea } from '@volt/world';
 
-export type HighlightColor = 'green' | 'blue' | 'purple';
+export type HighlightColor = 'green' | 'blue' | 'purple' | 'bright' | 'pointed';
 
 export type AreaGesture = 'drag' | 'shiftDrag';
 
 export interface RoomPicking {
-  readonly highlight: (furniture: readonly FurnitureReference[], color: HighlightColor) => () => void;
+  readonly highlight: (holders: readonly HolderReference[], color: HighlightColor) => () => void;
   readonly pickFurniture: (onPick: (furniture: FurnitureReference) => void) => () => void;
   readonly pickAvatar: (onPick: (roomIndex: number) => void) => () => void;
   readonly pickTile: (onPick: (tile: Tile) => void) => () => void;

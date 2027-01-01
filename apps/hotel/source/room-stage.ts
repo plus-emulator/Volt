@@ -77,8 +77,8 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const { openPanel } = requests;
   const links = createLinks({ ...sources, ...requests });
   const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });
-  const selection = new RoomSelection(room, session.loadPanelCommands);
   const picker = new RoomPicker(room, scene);
+  const selection = new RoomSelection({ ...sources, highlight: picker.highlight, user });
   const clickThrough = createKeptSwitch('click-through');
   const clicks = new RoomClicks({ ...sources, scene, selection, user, isClickThrough: clickThrough.isOn });
   const pointer = new RoomPointer({

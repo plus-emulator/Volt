@@ -25,7 +25,7 @@ interface RoomChooserProps {
   readonly everyGroupTitle: string;
   readonly rules: WindowRules;
   readonly columns: readonly WiredColumn<ChoosableHolder>[];
-  readonly groupNames: readonly string[];
+  readonly groupNames?: readonly string[];
   readonly holders: readonly ChoosableHolder[];
   readonly onChoose: (holder: HolderReference) => void;
   readonly onClose: () => void;
@@ -43,32 +43,38 @@ const isSameEntry = (first: ChoosableHolder, second: ChoosableHolder | undefined
 const isSameList = (first: readonly ChoosableHolder[], second: readonly ChoosableHolder[]): boolean =>
   first.length === second.length && first.every((entry, position) => isSameEntry(entry, second[position]));
 
+const compareHolders = (first: ChoosableHolder, second: ChoosableHolder): number => {
+  const [firstName, secondName] = [first.name.toLowerCase(), second.name.toLowerCase()];
+  if (firstName === secondName) return first.holder.id - second.holder.id;
+  return firstName < secondName ? -1 : 1;
+};
+
 const createHolderSearch = (props: RoomChooserProps) => {
   const [words, setWords] = createSignal('');
   const [wantedGroup, setGroup] = createSignal(EVERY_GROUP);
   const holders = createMemo(() => props.holders, { equals: isSameList });
-  const sorted = createMemo(() =>
-    holders().toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id),
-  );
-  const group = () => (props.groupNames.includes(wantedGroup()) ? wantedGroup() : EVERY_GROUP);
+  const sorted = createMemo(() => holders().toSorted(compareHolders));
+  const groupNames = createMemo(() => props.groupNames ?? [...new Set(sorted().map((entry) => entry.group))]);
+  const group = () => (groupNames().includes(wantedGroup()) ? wantedGroup() : EVERY_GROUP);
   const found = createMemo(() => {
-    const parts = words().toLowerCase().split(' ');
+    const phrase = words().toLowerCase();
+    const parts = props.kind === 'furniture' ? phrase.split(' ') : [phrase];
     return sorted().filter(
       (entry) =>
         parts.every((part) => entry.name.toLowerCase().includes(part)) && [EVERY_GROUP, entry.group].includes(group()),
     );
   });
-  return { words, setWords, group, setGroup, found };
+  return { words, setWords, groupNames, group, setGroup, found };
 };
 
 export const RoomChooser = (props: RoomChooserProps) => {
   loadPanelArt('clear-search');
   const readText = useWindowTexts();
   const etchedField = useEtchedField();
-  const { words, setWords, group, setGroup, found } = createHolderSearch(props);
+  const { words, setWords, groupNames, group, setGroup, found } = createHolderSearch(props);
   const groups = createMemo(() => [
     { value: EVERY_GROUP, title: props.everyGroupTitle },
-    ...props.groupNames.map((name) => ({ value: name, title: name })),
+    ...groupNames().map((name) => ({ value: name, title: name })),
   ]);
   const choose = (id: string | number): void => {
     const chosen = found().find((entry) => entry.id === id);
@@ -82,7 +88,7 @@ export const RoomChooser = (props: RoomChooserProps) => {
           look="boxed"
           title={props.groupTitle}
           isTitleHidden
-          isDisabled={props.groupNames.length < 2}
+          isDisabled={groupNames().length < 2}
           options={groups()}
           value={group()}
           onChange={setGroup}

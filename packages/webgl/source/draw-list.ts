@@ -2,7 +2,6 @@ import type {
   Blend,
   DarkArea,
   Frame,
-  HighlightColor,
   Lamp,
   LampLight,
   LightShape,
@@ -16,6 +15,7 @@ import { projectPosition } from '@volt/scene';
 import { ChangedRows, type RowRun } from './changed-rows.ts';
 import { describePlane, describeShape, UNLIT } from './describe-shape.ts';
 import type { FrameAtlas } from './frame-atlas.ts';
+import { HIGHLIGHT_FLAGS } from './highlight-flags.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import { mixTint, OPAQUE, packTint } from './pack-tint.ts';
 import type { PageArea } from './shelf-packer.ts';
@@ -34,7 +34,6 @@ const SHAPE_FLOAT = 14;
 const INITIAL_CAPACITY = 2 * ENTRIES_PER_ROW;
 const GLOW_FLAG = 1;
 const OWN_LIGHT_SHIFT = 8;
-const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
 
 export interface Picture {
   readonly backdrop: number;

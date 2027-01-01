@@ -2,7 +2,6 @@ import { findFurnitureSource, type HolderReference, nameHolder, type Room } from
 import { createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
@@ -10,27 +9,29 @@ import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
 
 interface FurnitureChooserProps {
   readonly building: BuildingControls;
-  readonly picking: RoomPicking;
   readonly room: Room;
   readonly selection: RoomSelection;
   readonly onClose: () => void;
 }
 
 const NOBODY = '-';
+const SOURCE_KEYS = { warehouse: 'builder.catalog.title', wired: 'temp.catalog.title' } as const;
 
 const listFurniture = (
   { floorFurniture, furnitureOwners, wallFurniture }: Room,
   describe: FurnitureDescriber,
+  readText: TextReader,
 ): readonly ChoosableHolder[] => {
   const nameFurniture =
     (kind: 'floor' | 'wall') =>
     ({ id, ownerId, state, typeId }: { id: number; ownerId: number; state: string; typeId: number }) => {
       const holder: HolderReference = { kind, id };
+      const source = findFurnitureSource(id);
       return {
         id: nameHolder(holder),
         holder,
         name: describe({ kind, typeId, state }).title,
-        group: furnitureOwners.findName(ownerId),
+        group: source === 'player' ? furnitureOwners.findName(ownerId) : readText(SOURCE_KEYS[source]),
       };
     };
   return [...floorFurniture.values().map(nameFurniture('floor')), ...wallFurniture.values().map(nameFurniture('wall'))];
@@ -76,17 +77,8 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
       if (kind === 'furniture' || kind === 'cleared') setRoom({ source: props.room });
     }),
   );
-  const holders = createMemo(() => listFurniture(room().source, describer()));
-  const owners = createMemo(() => [...new Set(holders().map(({ group }) => group))].toSorted());
+  const holders = createMemo(() => listFurniture(room().source, describer(), readText));
   const columns = createMemo(() => listColumns(readText));
-  let removeHighlight: (() => void) | undefined;
-  onCleanup(() => removeHighlight?.());
-  const choose = (holder: HolderReference): void => {
-    props.selection.selectHolder(holder);
-    removeHighlight?.();
-    const { id, kind } = holder;
-    removeHighlight = kind === 'avatar' ? undefined : props.picking.highlight([{ kind, id }], 'blue');
-  };
   return (
     <RoomChooser
       kind="furniture"
@@ -95,9 +87,8 @@ export const FurnitureChooser = (props: FurnitureChooserProps) => {
       everyGroupTitle={readText('new_furni_chooser.owner_selector.default')}
       rules={CHOOSER_RULES}
       columns={columns()}
-      groupNames={owners()}
       holders={holders()}
-      onChoose={choose}
+      onChoose={props.selection.chooseHolder}
       onClose={props.onClose}
     />
   );

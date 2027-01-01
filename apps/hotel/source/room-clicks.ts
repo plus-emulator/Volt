@@ -1,8 +1,11 @@
-import type { Point, RoomScene, SpriteOwner, TouchedFurniture } from '@volt/scene';
+import type { ScreenPoint } from '@volt/interface';
+import { listSpriteOwners, type Point, type RoomScene, type SpriteOwner, type TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Player, Room, Tile, WiredRoom } from '@volt/world';
 import type { FurnitureUser } from './furniture-user.ts';
-import type { RoomSelection } from './room-selection.ts';
+import { identifyHolder, type RoomSelection } from './room-selection.ts';
+
+const OVERLAP_DISTANCE = 13;
 
 interface ClickSources {
   readonly isClickThrough: () => boolean;
@@ -70,6 +73,18 @@ export class RoomClicks {
     this.#choose(owner);
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
+
+  openOverlap(point: Point, place: ScreenPoint): void {
+    const { scene, selection } = this.#sources;
+    const holders = listSpriteOwners(scene.layers, point, OVERLAP_DISTANCE)
+      .filter((owner) => this.#findSelectable(owner))
+      .map(identifyHolder);
+    selection.showOverlap(holders.length > 0 ? { ...place, holders } : undefined);
+  }
+
+  closeOverlap(): void {
+    this.#sources.selection.closeOverlap();
+  }
 
   readonly clickAvatar = (roomIndex: number): void => this.#choose({ kind: 'avatar', roomIndex });
 

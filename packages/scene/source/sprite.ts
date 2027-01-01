@@ -16,7 +16,7 @@ export interface Frame {
 
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
-export type HighlightColor = 'green' | 'blue' | 'purple';
+export type HighlightColor = 'green' | 'blue' | 'purple' | 'bright' | 'pointed';
 
 export interface TouchedFurniture extends FurnitureReference {
   readonly layerTag: string;

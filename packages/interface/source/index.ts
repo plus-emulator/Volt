@@ -24,10 +24,11 @@ export type {
   FurnitureTraitFinder,
   FurnitureClass,
   FurnitureClassifier,
+  FurnitureMenuName,
   SelectedFurniture,
 } from './building-controls.ts';
 export type { ProductPreview, ProductSetting, ProductTurns, StagedProduct, TurnStep } from './product-preview.ts';
-export type { CompanionControls, PetNames } from './companion-controls.ts';
+export type { CompanionControls, PetGroomer, PetNames } from './companion-controls.ts';
 export {
   type HotelControls,
   showHotelInterface,
@@ -77,7 +78,7 @@ export type { ProgressControls, ProgressDescriber } from './progress-controls.ts
 export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts';
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
-export type { RoomSelection } from './room-selection.ts';
+export type { Overlap, RoomSelection } from './room-selection.ts';
 export type { BotView, Painters, Portrait, TintedFurniture, TurnedFigure } from './painters.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export type { License, SafetyControls } from './safety-controls.ts';

@@ -13,6 +13,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | trait           | A use furniture has by its kind, such as a seat    | tag, type          |
 | furniture class | The type, design or environment of furniture       | category, line     |
 | chooser         | A list of all avatars or furniture in the room     | picker             |
+| overlap menu    | The avatars and furniture near a right click       | pile, selector     |
 | navigator       | The searchable list of rooms                       | browser            |
 | section         | Rooms under one title in the navigator             | result block       |
 | quest card      | The quest a player works on, shown beside the room | tracker            |
@@ -248,6 +249,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | fish bucket     | The fish that a player caught and can sell         | inventory          |
 | avatar part     | A part that stays above the head of a player       | overlay, tooltip   |
 | avatar menu     | The commands at the head of a selected avatar      | context menu       |
+| furniture menu  | The commands above selected furniture              | context menu       |
 | song            | A piece of music that a player in a room plays     | track, trax        |
 | disc            | Furniture that holds one song                      | song disk, CD      |
 | music player    | Furniture that plays discs, such as a jukebox      | sound machine      |
