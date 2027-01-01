@@ -1,5 +1,6 @@
 import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import type { QuizAnswers } from './create-quiz-attempt.ts';
 import { QuizMark } from './quiz-mark.tsx';
 import styles from './quiz-review.module.css';
@@ -14,7 +15,7 @@ interface QuizReviewProps {
 export const QuizReview = (props: QuizReviewProps) => {
   const answerTo = ({ id }: QuizQuestion): string => props.answers.get(id) ?? '';
   return (
-    <ul class={styles['review']}>
+    <ul class={[styles['review'], scrollStyles['thin']]}>
       <For each={props.questions}>
         {(question) => (
           <li>
@@ -24,7 +25,9 @@ export const QuizReview = (props: QuizReviewProps) => {
               {question.choices.find(({ value }) => value === answerTo(question))?.title}
             </p>
             <div class={styles['explanation']}>
-              <QuizMark url={props.markUrl} dove="help-dove-explaining" />
+              <span class={styles['mark']}>
+                <QuizMark url={props.markUrl} dove="help-dove-explaining" />
+              </span>
               <p>{question.explanations.get(answerTo(question))}</p>
             </div>
           </li>

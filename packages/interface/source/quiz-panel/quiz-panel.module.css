@@ -3,7 +3,7 @@
     display: grid;
     grid-template-rows: 1.0625rem minmax(0, 1fr) auto;
     font-size: 0.6875rem;
-    line-height: 1.2;
+    line-height: 1.12;
     text-shadow: 0 0.0625rem 0 rgb(255 255 255 / 70%);
   }
 
@@ -21,6 +21,7 @@
       block-size: 0.125rem;
       border-block-start: 0.0625rem solid rgb(0 0 0 / 20%);
       box-shadow: inset 0 0.0625rem 0 rgb(255 255 255 / 60%);
+      translate: 0 -0.0625rem;
       content: "";
     }
 
@@ -37,6 +38,7 @@
     display: grid;
     place-items: center;
     inline-size: 1.8125rem;
+    translate: 0 -0.0625rem;
   }
 
   .wait {
@@ -70,7 +72,8 @@
 
     & :disabled {
       color: inherit;
-      opacity: 0.4;
+      opacity: 0.373;
+      -webkit-text-fill-color: currentcolor;
     }
   }
 }

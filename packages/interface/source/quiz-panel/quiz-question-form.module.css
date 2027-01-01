@@ -1,9 +1,10 @@
 @layer components {
   .form {
     display: grid;
-    grid-template-columns: 21.1875rem 1fr;
-    gap: 0;
-    padding: 0.25rem 0 0 1.6875rem;
+    grid-template-columns: minmax(0, 21.1875rem) minmax(0, 7.625rem);
+    justify-content: space-between;
+    min-block-size: 0;
+    padding: 0.25rem 1.25rem 0 1.6875rem;
   }
 
   .question {
@@ -11,16 +12,18 @@
     --icon-chosen: var(--icon-help-answer-chosen);
 
     min-block-size: 0;
-    margin-block-start: 1.6875rem;
+    margin-block-start: 1.3125rem;
     overflow-y: auto;
 
     & legend {
-      margin-block-end: 0.5625rem;
+      margin-block-end: 1rem;
       color: #555;
     }
 
     & label {
       align-items: start;
+      gap: 0.3125rem;
+      padding: 0.125rem 0.125rem 0.0625rem 0;
 
       @media not (pointer: coarse) {
         min-block-size: 0;
@@ -29,11 +32,13 @@
 
     & legend + div {
       gap: 0.625rem;
+      max-inline-size: 19.875rem;
       padding-inline-start: 0.1875rem;
     }
   }
 
   .picture {
-    margin-inline-start: -0.6875rem;
+    block-size: 18.75rem;
+    overflow: clip;
   }
 }
