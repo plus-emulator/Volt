@@ -1,13 +1,13 @@
 import type { ContestantResult } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './ask-friend.module.css';
 
 interface AskFriendProps {
   readonly contestant: ContestantResult;
-  readonly controls: Pick<SnowstormControls, 'friends' | 'player'>;
+  readonly controls: HotelControls;
   readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 

@@ -13,7 +13,7 @@ export const OpenNamedPanels = (props: RoomPanelsProps) => (
   <>
     <OpenQuiz controls={props.controls.safety} />
     <OpenSnowstorm
-      controls={props.controls.snowstorm}
+      controls={props.controls}
       opening={props.openPanels.get('snowstorm')}
       onClose={() => {
         if (props.openPanels.has('snowstorm')) props.onToggle('snowstorm');

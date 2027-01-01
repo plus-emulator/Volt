@@ -1,10 +1,10 @@
 import { type MatchRanking, type MatchRankingScope, type RankedWeek } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createRankingRequest, type RankingPage } from './create-ranking-request.ts';
@@ -13,7 +13,7 @@ import { RankedRow } from './ranked-row.tsx';
 import { WeekReset } from './week-reset.tsx';
 
 interface MatchRankingProps {
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
 }
 
 interface MatchRankingWindowProps extends MatchRankingProps {
@@ -132,7 +132,7 @@ const RankingList = (props: RankingListProps) => (
 
 export const MatchRankingWindow = (props: MatchRankingWindowProps) => {
   const readText = useWindowTexts();
-  const { choose, page, request, shown, turn } = createRankingRequest(props.controls);
+  const { choose, page, request, shown, turn } = createRankingRequest(props.controls.snowstorm);
   return (
     <Panel
       title={readText(request().scope === 'friends' ? 'snowwar.leaderboard.friends' : 'snowwar.leaderboard.all')}

@@ -4,11 +4,11 @@ import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.t
 import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { PurchaseQuestion } from '../catalogue-panel/purchase-question.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 
 interface MatchPurchaseProps {
-  readonly controls: Pick<SnowstormControls, 'commands' | 'shop'>;
+  readonly controls: HotelControls;
   readonly children: (choose: (offer: MatchOffer) => void) => SolidElement;
 }
 
@@ -16,7 +16,8 @@ export const describeMatchOffer = ({ matchCount }: MatchOffer): string =>
   matchCount ? `${matchCount} games` : 'More games';
 
 export const MatchPurchase = (props: MatchPurchaseProps) => {
-  const { commands, shop } = props.controls;
+  const { catalogue: shop } = props.controls;
+  const { commands } = props.controls.snowstorm;
   const [chosen, setChosen] = createSignal<MatchOffer>();
   const { canPay, ...shortage } = createShortage(shop.purse);
   const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(shop.catalogue);

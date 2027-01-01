@@ -1,13 +1,13 @@
 import type { MatchOffer } from '@volt/world';
 import { For } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { describeMatchOffer, MatchPurchase } from '../match-purchase/match-purchase.tsx';
 import { MatchesLeft } from '../match-purchase/matches-left.tsx';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-offers.module.css';
 
 interface MatchOffersProps {
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
   readonly matchesLeft: number;
   readonly offers: readonly MatchOffer[];
 }

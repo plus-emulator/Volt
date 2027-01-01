@@ -1,6 +1,6 @@
 import type { ContestantResult, MatchResult } from '@volt/world';
 import { Show } from 'solid-js';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { MatchAward } from './match-award.tsx';
@@ -12,7 +12,7 @@ import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface MatchResultCardProps {
   readonly result: MatchResult;
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
   readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 
@@ -35,11 +35,13 @@ export const MatchResultCard = (props: MatchResultCardProps) => {
       <div class={styles['awards']}>
         <Show when={findWinner(props.result.mostKnockoutsId, 'knockouts')}>
           {(winner) => (
-            <MatchAward title={readText('snowwar.most_kills')} winner={winner()} controls={props.controls} />
+            <MatchAward title={readText('snowwar.most_kills')} winner={winner()} controls={props.controls.snowstorm} />
           )}
         </Show>
         <Show when={findWinner(props.result.mostHitsId, 'hits')}>
-          {(winner) => <MatchAward title={readText('snowwar.most_hits')} winner={winner()} controls={props.controls} />}
+          {(winner) => (
+            <MatchAward title={readText('snowwar.most_hits')} winner={winner()} controls={props.controls.snowstorm} />
+          )}
         </Show>
       </div>
       <ResultButtons {...props} />

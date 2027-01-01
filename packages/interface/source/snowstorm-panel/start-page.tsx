@@ -4,10 +4,10 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { JoiningRefusal } from '../joining-refusal/joining-refusal.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
@@ -18,13 +18,14 @@ import styles from './snowstorm-panel.module.css';
 export type SnowstormPageName = 'start' | 'lessons' | 'ranking';
 
 interface StartPageProps {
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
   readonly onOpenPage: (name: SnowstormPageName) => void;
 }
 
 export const StartPage = (props: StartPageProps) => {
   loadPanelArt('snowstorm-play');
-  const { commands, shop, snowstorm } = props.controls;
+  const { catalogue: shop } = props.controls;
+  const { commands, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   const facts = followSource(snowstorm, (source) => source.facts);
   const blockedSeconds = createCountdown(() => facts().blockedUntil);

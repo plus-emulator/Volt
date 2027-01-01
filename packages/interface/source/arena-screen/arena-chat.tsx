@@ -3,14 +3,14 @@ import { createEffect, createSignal } from 'solid-js';
 import type { FloatingWords } from '../chat-bubble/chat-bubble.tsx';
 import { BubbleLog } from '../chat-log/bubble-log.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './arena-chat.module.css';
 import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
-  readonly controls: Pick<SnowstormControls, 'hasHiddenBubbles' | 'preferences' | 'say' | 'snowstorm'>;
+  readonly controls: HotelControls;
   readonly askedFriend: TeamMember | undefined;
 }
 
@@ -55,7 +55,8 @@ const SpeechField = (props: { readonly onSay: (text: string) => void }) => {
 };
 
 export const ArenaChat = (props: ArenaChatProps) => {
-  const { hasHiddenBubbles, preferences, say, snowstorm } = props.controls;
+  const { hasHiddenBubbles, preferences } = props.controls.preferences;
+  const { say, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   return (
     <div class={styles['chat']}>

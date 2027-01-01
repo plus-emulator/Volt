@@ -1,9 +1,9 @@
 import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LessonPage } from './lesson-page.tsx';
 import { LobbyPage } from './lobby-page.tsx';
@@ -12,14 +12,14 @@ import styles from './snowstorm-panel.module.css';
 import { type SnowstormPageName, StartPage } from './start-page.tsx';
 
 interface SnowstormPanelProps {
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
 const SNOWSTORM_RULES: WindowRules = { size: [413, 530], place: 'center', margins: [36, 3, 3] };
 
 export const SnowstormPanel = (props: SnowstormPanelProps) => {
-  const { commands, snowstorm } = props.controls;
+  const { commands, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   loadPanelArt('snowstorm');
   const [pageName, setPageName] = createSignal<SnowstormPageName>('start');
@@ -53,7 +53,7 @@ export const SnowstormPanel = (props: SnowstormPanelProps) => {
               </Show>
             }
           >
-            {(opened) => <LobbyPage lobby={opened()} controls={props.controls} />}
+            {(opened) => <LobbyPage lobby={opened()} controls={props.controls.snowstorm} />}
           </Show>
         </div>
       </Panel>

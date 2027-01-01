@@ -1,9 +1,5 @@
-import type { MatchRankingRequest, Player, Preferences, Snowstorm } from '@volt/world';
+import type { MatchRankingRequest, Snowstorm } from '@volt/world';
 import type { Accessor } from 'solid-js';
-import type { CatalogueControls } from './catalogue-controls.ts';
-import type { FriendsControls } from './friends-controls.ts';
-import type { GroupControls } from './group-controls.ts';
-import type { ProfileControls } from './profile-controls.ts';
 
 export type LobStyle = 'quick' | 'shortLob' | 'longLob';
 
@@ -41,13 +37,6 @@ interface SnowstormCommands {
 
 export interface SnowstormControls {
   readonly snowstorm: Snowstorm;
-  readonly player: Player;
-  readonly hasHiddenBubbles: Accessor<boolean>;
-  readonly preferences: Preferences;
-  readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
-  readonly friends: Pick<FriendsControls, 'commands' | 'friends'>;
-  readonly groups: GroupControls;
-  readonly profile: ProfileControls;
   readonly dressForTeam: (figure: string, team: number) => string;
   readonly commands: SnowstormCommands;
   readonly say: (text: string) => void;

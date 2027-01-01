@@ -2,9 +2,9 @@ import type { OpenArena } from '@volt/world';
 import { Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { SnowWheel } from '../snow-wheel/snow-wheel.tsx';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './arena-loading.module.css';
@@ -15,7 +15,7 @@ import { BLUE_TEAM } from './teams.ts';
 
 interface ArenaLoadingProps {
   readonly arena: OpenArena;
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
 }
 
 const PREVIEWED_ARENAS = new Set([8, 9, 10, 11, 12]);
@@ -56,7 +56,8 @@ const WaitingArena = (props: WaitingArenaProps) => {
 };
 
 export const ArenaLoading = (props: ArenaLoadingProps) => {
-  const { commands, player: account, snowstorm } = props.controls;
+  const { player: account } = props.controls;
+  const { commands, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   const lobbyPlayers = followSource(snowstorm, ({ lobby }) => lobby?.players);
   const findLobbyPlayer = (playerId: number) => lobbyPlayers()?.find((player) => player.playerId === playerId);
@@ -72,7 +73,7 @@ export const ArenaLoading = (props: ArenaLoadingProps) => {
         <TeamList
           team={team}
           contestants={contestants()}
-          controls={props.controls}
+          controls={props.controls.snowstorm}
           markedId={account.details?.id}
           describeScore={(playerId) => (
             <Show when={!isReady(playerId)}>

@@ -67,7 +67,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <OpenStaffDesk controls={props.controls} />
       </Show>
       <LoadedPanel when={isPlaying()}>
-        <ArenaScreen controls={snowstorm} />
+        <ArenaScreen controls={props.controls} />
       </LoadedPanel>
       <OpenAnnouncements controls={props.controls} />
     </>

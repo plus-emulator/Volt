@@ -2,18 +2,18 @@ import { type MatchResult, UNLIMITED_MATCHES } from '@volt/world';
 import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { MatchPurchase } from '../match-purchase/match-purchase.tsx';
 import { MatchesLeft } from '../match-purchase/matches-left.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LeaveLink } from './leave-link.tsx';
 import styles from './match-result-card.module.css';
 
 interface ResultButtonsProps {
   readonly result: MatchResult;
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
 }
 
 interface MainButtonProps extends ResultButtonsProps {
@@ -42,7 +42,11 @@ const MainButton = (props: MainButtonProps) => {
         </PushButton>
       </Match>
       <Match when={props.result.canRematch}>
-        <PushButton isMainAction isDisabled={props.hasAskedRematch} onPress={props.controls.commands.requestRematch}>
+        <PushButton
+          isMainAction
+          isDisabled={props.hasAskedRematch}
+          onPress={props.controls.snowstorm.commands.requestRematch}
+        >
           {readText(props.hasAskedRematch ? 'snowwar.please_wait' : 'snowwar.rematch', {
             seconds: secondsToRematch(),
           })}
@@ -53,7 +57,8 @@ const MainButton = (props: MainButtonProps) => {
 };
 
 export const ResultButtons = (props: ResultButtonsProps) => {
-  const { commands, player, snowstorm } = props.controls;
+  const { player } = props.controls;
+  const { commands, snowstorm } = props.controls.snowstorm;
   const readText = useWindowTexts();
   const [isJoining, setIsJoining] = createSignal(false);
   const facts = followSource(snowstorm, (source) => source.facts);

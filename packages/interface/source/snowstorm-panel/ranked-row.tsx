@@ -1,14 +1,14 @@
 import type { MatchRanking, RankedContestant } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import styles from './ranked-row.module.css';
 
 interface RankedRowProps {
   readonly entry: RankedContestant;
   readonly ranking: MatchRanking;
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
 }
 
 export const RankedRow = (props: RankedRowProps) => {

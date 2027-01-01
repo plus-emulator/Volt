@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
-import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
+import type { Arena } from '../snowstorm-controls.ts';
 import { LobChoice } from './lob-choice.tsx';
 import { MatchCountdown } from './match-countdown.tsx';
 import { OwnScore } from './own-score.tsx';
@@ -9,7 +10,7 @@ import { SnowballRack } from './snowball-rack.tsx';
 
 interface MatchBoardProps {
   readonly arena: Arena;
-  readonly controls: SnowstormControls;
+  readonly controls: HotelControls;
 }
 
 export const MatchBoard = (props: MatchBoardProps) => {
