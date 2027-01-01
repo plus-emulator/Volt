@@ -8,7 +8,7 @@ looks=("hr-515-45.hd-600-1.ch-635-92.lg-716-82.sh-735-68|F" "hr-115-42.hd-180-10
 
 [ -d "$worktree" ] || git -C "$repository" worktree add -q -b "$branch" "$worktree"
 cd "$worktree"
-pnpm install --offline --frozen-lockfile >/tmp/install-"$branch".log 2>&1 || pnpm install --frozen-lockfile --prefer-offline >/tmp/install-"$branch".log 2>&1
+.agents/setup >/tmp/install-"$branch".log 2>&1
 pnpm generate:protocol >/dev/null
 pnpm generate:messages >/dev/null
 

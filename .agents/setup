@@ -19,4 +19,4 @@ fi
 
 time pnpm install --frozen-lockfile --prefer-offline
 
-git config core.hooksPath "$PWD/.agents/hooks"
+git config core.hooksPath .agents/hooks
