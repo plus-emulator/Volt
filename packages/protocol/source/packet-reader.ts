@@ -51,7 +51,10 @@ export class PacketReader {
   }
 
   readDecimal(): number {
-    return Number(this.readString());
+    const text = this.readString();
+    const decimal = Number(text);
+    if (!Number.isFinite(decimal)) throw new RangeError(`Bad packet decimal: ${text}`);
+    return decimal;
   }
 
   readList<Entry>(readEntry: (reader: PacketReader) => Entry): readonly Entry[] {
