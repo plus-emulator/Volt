@@ -1,12 +1,11 @@
 import type { PrizeLevel, RecyclerPrize } from '@volt/world';
-import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createMemo, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
+import { GroupedRows } from '../grouped-rows/grouped-rows.tsx';
+import type { GroupSizes } from '../grouped-rows/list-grouped-rows.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
-import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
-import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { countColumns, listPrizeRows, measurePrizeRow } from './list-prize-rows.ts';
 import styles from './prize-rows.module.css';
 
 const LEVEL_NAMES = {
@@ -17,7 +16,16 @@ const LEVEL_NAMES = {
   5: 'recycler.prizes.category.5',
   6: 'recycler.prizes.category.6',
 } as const;
-const SCROLLBAR_WIDTH = matchMedia('(pointer: coarse)').matches ? 0 : 9;
+const PRIZE_SIZES: GroupSizes = {
+  groupWidth: 348,
+  sideEdges: 18,
+  cell: matchMedia('(pointer: coarse)').matches ? 44 : 38,
+  cellGap: 0,
+  groupGap: 11,
+  heading: 33,
+  groupEnd: 7,
+  onlyRowEnd: 7,
+};
 const STAR_COLORS = ['bronze', 'silver', 'gold', 'diamond', 'ruby', 'pink', 'green', 'grey'];
 
 const isNamedLevel = (level: number): level is keyof typeof LEVEL_NAMES => level in LEVEL_NAMES;
@@ -62,50 +70,19 @@ const PrizeCell = (props: PrizeListProps & { readonly prize: RecyclerPrize }) =>
   );
 };
 
-export const PrizeRows = (props: PrizeListProps & { readonly levels: readonly PrizeLevel[] }) => {
-  const [columnCount, setColumnCount] = createSignal(0);
-  const rows = createMemo(() => (columnCount() > 0 ? listPrizeRows(props.levels, columnCount()) : []));
-  const observer = new ResizeObserver(([measured]) => {
-    if (measured) setColumnCount(countColumns(measured.contentRect.width - SCROLLBAR_WIDTH));
-  });
-  onCleanup(() => observer.disconnect());
-  const measureRow = (position: number): number => {
-    const row = rows()[position];
-    return row ? measurePrizeRow(row) : 0;
-  };
-  return (
-    <div ref={(list) => observer.observe(list)} class={[styles['rows'], scrollStyles['thin']]}>
-      <Show when={rows().length > 0}>
-        <VirtualList
-          count={rows().length}
-          firstPosition={0}
-          likelyRowHeight={measureRow}
-          isLastRowOwn={false}
-          keyOf={(position) => rows()[position]?.key}
-        >
-          {(position) => (
-            <Show when={rows()[position]}>
-              {(row) => (
-                <div
-                  class={[
-                    styles['row'],
-                    row().isLater && styles['later'],
-                    row().isFirst && styles['first'],
-                    row().isLast && styles['last'],
-                  ]}
-                >
-                  <Show when={row().isFirst}>
-                    <LevelHeading level={row().level} />
-                  </Show>
-                  <div class={styles['prizes']}>
-                    <For each={row().prizes}>{(prize) => <PrizeCell {...props} prize={prize} />}</For>
-                  </div>
-                </div>
-              )}
-            </Show>
-          )}
-        </VirtualList>
-      </Show>
-    </div>
-  );
-};
+export const PrizeRows = (props: PrizeListProps & { readonly levels: readonly PrizeLevel[] }) => (
+  <GroupedRows
+    groups={props.levels}
+    idOf={({ level }) => level}
+    entriesOf={({ prizes }) => prizes}
+    sizes={PRIZE_SIZES}
+    styles={styles}
+    heading={(level) => <LevelHeading level={level()} />}
+  >
+    {(prizes) => (
+      <div class={styles['prizes']}>
+        <For each={prizes()}>{(prize) => <PrizeCell {...props} prize={prize} />}</For>
+      </div>
+    )}
+  </GroupedRows>
+);
