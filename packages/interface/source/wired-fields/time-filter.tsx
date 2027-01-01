@@ -1,9 +1,8 @@
-import { createSignal } from 'solid-js';
 import type { FieldText } from './field-text.ts';
 import { NumberInput } from '../number-field/number-input.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import type { NumberRange } from './number-fields.tsx';
-import { RadioRows } from './option-rows.tsx';
+import { keptRows } from './plain-fields.tsx';
 import { section } from './section.tsx';
 import styles from './time-filter.module.css';
 
@@ -46,14 +45,12 @@ export const timeFilter = (title: FieldText, places: TimeFilterPlaces): WiredFie
     },
   ] as const;
   return section(title, [
-    (props) => {
-      const [mode, setMode] = createSignal<FilterMode>(readMode(props.form, places));
-      const choose = (chosen: FilterMode): void => {
-        setMode(chosen);
-        props.form.writeNumber(usedAt, chosen === 'skip' ? 0 : 1);
-        if (chosen === 'exact') props.form.writeNumber(firstAt + 1, props.form.readNumber(firstAt));
-      };
-      return <RadioRows form={props.form} options={options} value={mode()} onChange={choose} />;
-    },
+    keptRows<FilterMode>(options, {
+      read: (form) => readMode(form, places),
+      write: (form, mode) => {
+        form.writeNumber(usedAt, mode === 'skip' ? 0 : 1);
+        if (mode === 'exact') form.writeNumber(firstAt + 1, form.readNumber(firstAt));
+      },
+    }),
   ]);
 };

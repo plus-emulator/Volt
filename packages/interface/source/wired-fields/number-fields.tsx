@@ -2,9 +2,9 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import type { FieldText } from './field-text.ts';
 import { NumberInput } from '../number-field/number-input.tsx';
 import { SliderSteps } from '../slider-field/slider-steps.tsx';
-import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import type { WiredField } from '../wired-panel/wired-form.ts';
 import styles from './number-fields.module.css';
-import { named } from './plain-fields.tsx';
+import { boundTo, type BoundValue, named } from './plain-fields.tsx';
 import { type Fold, Section } from './section.tsx';
 
 export interface NumberRange {
@@ -18,11 +18,6 @@ interface SliderLook extends NumberRange {
   readonly name?: string;
   readonly fold?: Fold;
   readonly nameValue?: (value: number) => string | number;
-}
-
-interface BoundNumber {
-  readonly read: (form: WiredForm) => number;
-  readonly write: (form: WiredForm, value: number) => void;
 }
 
 const DECIMALS = 2;
@@ -96,7 +91,7 @@ export const sliderOf =
   (
     title: FieldText,
     { fold, name, scale = 1, nameValue = (value) => scaleNumber(value, scale), ...range }: SliderLook,
-    { read, write }: BoundNumber,
+    { read, write }: BoundValue,
   ): WiredField =>
   (props) => {
     const value = (): number => read(props.form);
@@ -113,10 +108,7 @@ export const sliderOf =
   };
 
 export const slider = (title: FieldText, at: number, look: SliderLook): WiredField =>
-  sliderOf(title, look, {
-    read: (form) => form.readNumber(at),
-    write: (form, value) => form.writeNumber(at, value),
-  });
+  sliderOf(title, look, boundTo(at));
 
 export const number =
   (at: number, title: FieldText, range: NumberRange): WiredField =>

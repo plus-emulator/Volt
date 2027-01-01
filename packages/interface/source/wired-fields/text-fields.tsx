@@ -4,10 +4,9 @@ import { readPlainText } from '../read-plain-text.ts';
 import textStyles from '../text-field/text-field.module.css';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
-import { WiredSelect } from '../wired-select/wired-select.tsx';
 import { LimitedField } from './limited-field.tsx';
 import { OptionRow } from './option-rows.tsx';
-import { type FormOptions, named, nameOptions } from './plain-fields.tsx';
+import { type FormOptions, keptRows, named, selectOf } from './plain-fields.tsx';
 import { section } from './section.tsx';
 import styles from './text-fields.module.css';
 
@@ -114,19 +113,35 @@ export const names = (title: FieldText, longest: number): WiredField =>
     ),
   ]);
 
-export const textSelect =
-  (title: FieldText, options: FormOptions<string>, part = 0): WiredField =>
-  (props) => (
-    <WiredSelect
-      title={props.form.text(title)}
-      options={nameOptions(props.form, options)}
-      value={props.form.readPart(part)}
-      onChange={(chosen) => props.form.writePart(part, chosen)}
-    />
-  );
+export const textSelect = (title: FieldText, options: FormOptions<string>): WiredField =>
+  selectOf(title, options, {
+    read: (form) => form.readPart(0),
+    write: (form, chosen) => form.writePart(0, chosen),
+  });
 
-export const textMenu = (title: FieldText, options: FormOptions<string>, part = 0): WiredField =>
-  section(title, [textSelect(title, options, part)]);
+export const textMenu = (title: FieldText, options: FormOptions<string>): WiredField =>
+  section(title, [textSelect(title, options)]);
+
+interface TextMode {
+  readonly title: FieldText;
+  readonly field?: WiredField;
+}
+
+export const textModes = (title: FieldText, modes: readonly [none: TextMode, some: TextMode]): WiredField => {
+  const options = modes.map(({ field, title: name }, value) => ({
+    value,
+    title: name,
+    ...(field && { below: [field] }),
+  }));
+  return section(title, [
+    keptRows(options, {
+      read: (form) => (form.readPart(0) === '' ? 0 : 1),
+      write: (form, mode) => {
+        if (mode === 0) form.writePart(0, '');
+      },
+    }),
+  ]);
+};
 
 export const variableName = (title: FieldText, { longest, mark }: TextLimits): WiredField =>
   section(title, [

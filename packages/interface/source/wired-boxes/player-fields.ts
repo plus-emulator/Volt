@@ -2,7 +2,7 @@ import { ownWords } from '../wired-fields/field-text.ts';
 import { groupSelect } from '../wired-fields/group-select.tsx';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
 import { type FormOptions, menu, menuOf } from '../wired-fields/plain-fields.tsx';
-import { textModes } from '../wired-fields/text-modes.tsx';
+import { textModes } from '../wired-fields/text-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 
 const NAMED_EFFECTS = [

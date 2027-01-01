@@ -2,9 +2,8 @@ import { ownWords } from '../wired-fields/field-text.ts';
 import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import { area } from '../wired-fields/area-field.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { namedNumber, slider } from '../wired-fields/number-fields.tsx';
-import { check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
-import { randomAmount } from '../wired-fields/random-amount.tsx';
+import { namedNumber, number, slider } from '../wired-fields/number-fields.tsx';
+import { check, checks, keptRows, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { rowAtEnd, section } from '../wired-fields/section.tsx';
 import { names } from '../wired-fields/text-fields.tsx';
 import { nearbyTiles } from '../wired-fields/tile-field.tsx';
@@ -17,6 +16,7 @@ import { describe, describeWith, type WiredDescriptions } from './wired-descript
 
 const SHIFT = { least: -64, most: 64, width: 28 };
 const LONGEST_NAMES = 1000;
+const MOST_STACKS = 20;
 
 const neighbourhood = () =>
   describeWith(
@@ -74,6 +74,23 @@ export const SELECTOR_BOXES: WiredDescriptions = {
       0,
       titled([0, 1], (value) => `wiredfurni.params.remote_selection.type.${value}`),
     ),
-    randomAmount(1),
+    section('wiredfurni.params.remote_selection.filter', [
+      keptRows(
+        [
+          { value: 0, title: 'wiredfurni.params.remote_selection.filter.0' },
+          {
+            value: 1,
+            title: 'wiredfurni.params.remote_selection.filter.1',
+            beside: [
+              number(1, 'wiredfurni.params.remote_selection.filter.1', { least: 0, most: MOST_STACKS, width: 48 }),
+            ],
+          },
+        ],
+        {
+          read: (form) => (form.readNumber(1) === 0 ? 0 : 1),
+          write: (form, mode) => form.writeNumber(1, mode),
+        },
+      ),
+    ]),
   ),
 };

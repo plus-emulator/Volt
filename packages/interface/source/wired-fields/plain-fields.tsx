@@ -1,4 +1,4 @@
-import { createEffect, For } from 'solid-js';
+import { createEffect, createSignal, For } from 'solid-js';
 import { type FieldText, ownWords } from './field-text.ts';
 import { ColorChoice, type ColorChoiceProps, type ColorOption } from '../color-choice/color-choice.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
@@ -88,34 +88,47 @@ export const bitRows = (at: number, options: readonly FieldOption[], columns = 1
   );
 };
 
-export const radioRows =
-  (at: number, options: FormOptions<number>, columns?: number): WiredField =>
+export interface BoundValue<Value = number> {
+  readonly read: (form: WiredForm) => Value;
+  readonly write: (form: WiredForm, value: Value) => void;
+}
+
+export const boundTo = (at: number): BoundValue => ({
+  read: (form) => form.readNumber(at),
+  write: (form, value) => form.writeNumber(at, value),
+});
+
+const rowsOf =
+  (options: FormOptions<number>, { read, write }: BoundValue, columns?: number): WiredField =>
   (props) => (
     <RadioRows
       form={props.form}
       options={readOptions(options, props.form)}
       columns={columns}
-      value={props.form.readNumber(at)}
-      onChange={(value) => props.form.writeNumber(at, value)}
+      value={read(props.form)}
+      onChange={(value) => write(props.form, value)}
     />
   );
 
-interface BoundChoice {
-  readonly read: (form: WiredForm) => number;
-  readonly write: (form: WiredForm, value: number) => void;
-}
+export const radioRows = (at: number, options: FormOptions<number>, columns?: number): WiredField =>
+  rowsOf(options, boundTo(at), columns);
 
-export const radiosOf = (title: FieldText, options: readonly FieldOption[], { read, write }: BoundChoice): WiredField =>
-  section(title, [
-    (props) => (
-      <RadioRows
-        form={props.form}
-        options={options}
-        value={read(props.form)}
-        onChange={(value) => write(props.form, value)}
-      />
-    ),
-  ]);
+export const radiosOf = (title: FieldText, options: readonly FieldOption[], choice: BoundValue): WiredField =>
+  section(title, [rowsOf(options, choice)]);
+
+export const keptRows =
+  <Value extends string | number>(
+    options: readonly FieldOption<Value>[],
+    { read, write }: BoundValue<Value>,
+  ): WiredField =>
+  (props) => {
+    const [chosen, setChosen] = createSignal({ value: read(props.form) });
+    const choose = (value: Value): void => {
+      setChosen({ value });
+      write(props.form, value);
+    };
+    return <RadioRows form={props.form} options={options} value={chosen().value} onChange={choose} />;
+  };
 
 export const radios = (title: FieldText, at: number, options: FormOptions<number>): WiredField =>
   section(title, [radioRows(at, options)]);
@@ -124,24 +137,14 @@ export interface LinkedChoice extends FieldOption {
   readonly follow: (numbers: readonly number[], previous: number) => readonly number[];
 }
 
-const followChoice =
-  (form: WiredForm, at: number, choices: readonly LinkedChoice[]) =>
-  (value: number): void => {
+const linkedTo = (at: number, choices: readonly LinkedChoice[]): BoundValue => ({
+  read: (form) => form.readNumber(at),
+  write: (form, value) => {
     const previous = form.readNumber(at);
     const numbers = form.settings().numbers.with(at, value);
     form.change({ numbers: choices.find((option) => option.value === value)?.follow(numbers, previous) ?? numbers });
-  };
-
-export const linkedSelect =
-  (at: number, title: FieldText, choices: readonly LinkedChoice[]): WiredField =>
-  (props) => (
-    <WiredSelect
-      title={props.form.text(title)}
-      options={nameOptions(props.form, choices)}
-      value={props.form.readNumber(at)}
-      onChange={followChoice(props.form, at, choices)}
-    />
-  );
+  },
+});
 
 export const named =
   (title: FieldText, Field: WiredField, look?: 'fitted'): WiredField =>
@@ -153,7 +156,11 @@ export const named =
   );
 
 export const selectOf =
-  (title: FieldText, options: FormOptions<number>, { read, write }: BoundChoice): WiredField =>
+  <Value extends string | number>(
+    title: FieldText,
+    options: FormOptions<Value>,
+    { read, write }: BoundValue<Value>,
+  ): WiredField =>
   (props) => (
     <WiredSelect
       title={props.form.text(title)}
@@ -164,10 +171,10 @@ export const selectOf =
   );
 
 export const select = (at: number, title: FieldText, options: FormOptions<number>): WiredField =>
-  selectOf(title, options, {
-    read: (form) => form.readNumber(at),
-    write: (form, value) => form.writeNumber(at, value),
-  });
+  selectOf(title, options, boundTo(at));
+
+export const linkedSelect = (at: number, title: FieldText, choices: readonly LinkedChoice[]): WiredField =>
+  selectOf(title, choices, linkedTo(at, choices));
 
 export const fixedSelect =
   (title: FieldText, options: FormOptions<number>): WiredField =>
@@ -181,22 +188,14 @@ export const fixedSelect =
     />
   );
 
-export const menuOf = (title: FieldText, options: FormOptions<number>, choice: BoundChoice): WiredField =>
+export const menuOf = (title: FieldText, options: FormOptions<number>, choice: BoundValue): WiredField =>
   section(title, [selectOf(title, options, choice)]);
 
 export const menu = (title: FieldText, at: number, options: FormOptions<number>): WiredField =>
   section(title, [select(at, title, options)]);
 
-export const linkedRows =
-  (at: number, choices: readonly LinkedChoice[]): WiredField =>
-  (props) => (
-    <RadioRows
-      form={props.form}
-      options={choices}
-      value={props.form.readNumber(at)}
-      onChange={followChoice(props.form, at, choices)}
-    />
-  );
+export const linkedRows = (at: number, choices: readonly LinkedChoice[]): WiredField =>
+  rowsOf(choices, linkedTo(at, choices));
 
 export const linkedRadios = (title: FieldText, at: number, choices: readonly LinkedChoice[]): WiredField =>
   section(title, [linkedRows(at, choices)]);
