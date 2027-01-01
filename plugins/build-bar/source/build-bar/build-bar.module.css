@@ -44,6 +44,10 @@
       &[data-holding] {
         visibility: hidden;
       }
+
+      &:has([data-place]) {
+        z-index: 1;
+      }
     }
   }
 
