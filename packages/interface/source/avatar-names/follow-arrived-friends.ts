@@ -10,7 +10,7 @@ export const ARRIVAL_MILLISECONDS = 8000;
 export const FADE_MILLISECONDS = 500;
 
 export const followArrivedFriends = ({ friends, room }: ArrivalSources): Accessor<readonly number[]> => {
-  const [arrived, setArrived] = createSignal<readonly number[]>([]);
+  const [arrived, setArrived] = createSignal<readonly number[]>([], { ownedWrite: true });
   const seen = new Set<number>();
   const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -31,6 +31,7 @@ export const followArrivedFriends = ({ friends, room }: ArrivalSources): Accesso
     else seen.delete(roomIndex);
   };
 
+  room.avatars.values().forEach(greet);
   onCleanup(
     room.subscribe((change) => {
       if (change.kind === 'avatar') look(change.roomIndex);
