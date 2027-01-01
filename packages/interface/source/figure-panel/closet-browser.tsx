@@ -121,11 +121,12 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
   const offeredGroups = GARMENT_GROUPS.filter(({ icon }) => !hasOnlyClothes || CLOTHES_ICONS.has(icon));
   const [groupIcon, setGroupIcon] = createSignal(offeredGroups[0]?.icon);
   const [chosenType, setChosenType] = createSignal('');
+  const gender = createMemo(() => props.chosen.gender);
   const groups = createMemo(() =>
     offeredGroups
       .map((group) => ({
         ...group,
-        types: group.types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
+        types: group.types.filter(({ type }) => props.tailor.listGarments(type, gender()).length > 0),
       }))
       .filter(({ types }) => types.length > 0),
   );
