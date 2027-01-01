@@ -83,6 +83,14 @@ export interface SanctionOrder {
   readonly sanction: Sanction;
   readonly text: string;
   readonly topicId: number;
+  readonly reportId?: number;
+}
+
+export type NextSanctionOrder = Omit<SanctionOrder, 'sanction'>;
+
+export interface SanctionSubject {
+  readonly accountId?: number;
+  readonly reportId?: number;
 }
 
 export interface RoomClosing {
@@ -91,7 +99,13 @@ export interface RoomClosing {
   readonly isKicking: boolean;
 }
 
+export interface NextSanction {
+  readonly name: string;
+  readonly hours: number;
+}
+
 export type StaffAnswer =
+  | { readonly kind: 'playerSanction' | 'reportSanction'; readonly id: number; readonly sanction: NextSanction }
   | { readonly kind: 'player'; readonly id: number; readonly record: PlayerRecord }
   | { readonly kind: 'visits'; readonly id: number; readonly playerName: string; readonly visits: readonly PastVisit[] }
   | { readonly kind: 'room'; readonly id: number; readonly record: RoomRecord }

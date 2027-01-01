@@ -17,6 +17,12 @@ export const applyStaffPacket = createPanelApplier<StaffDesk>({
     }),
   roomInspected: (desk, { ownerId, ownerName, roomId, ...record }) =>
     desk.answer({ kind: 'room', id: roomId, record: { ...record, owner: { id: ownerId, name: ownerName } } }),
+  nextSanctionShown: (desk, { accountId, hours, name, reportId }) =>
+    desk.answer({
+      kind: reportId > 0 ? 'reportSanction' : 'playerSanction',
+      id: reportId > 0 ? reportId : accountId,
+      sanction: { name, hours },
+    }),
   pastVisitsListed: (desk, { accountId, playerName, visits }) =>
     desk.answer({ kind: 'visits', id: accountId, playerName, visits }),
   playerChatListed: (desk, { accountId, chats, playerName }) =>

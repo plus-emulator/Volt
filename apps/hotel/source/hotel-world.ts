@@ -20,6 +20,7 @@ import {
   GroupMembers,
   Groups,
   Habbicons,
+  HiddenWords,
   HotelNews,
   Inventory,
   Music,
@@ -28,6 +29,7 @@ import {
   NewThings,
   OpenForum,
   Ownership,
+  OwnSanctions,
   Player,
   PluginMessages,
   Preferences,
@@ -79,15 +81,26 @@ const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
   return { preferences, room };
 };
 
+const createSafetyWorld = (
+  room: Room,
+): Pick<HotelWorld, 'blockList' | 'hiddenWords' | 'ownSanctions' | 'quizzes' | 'reports' | 'staffDesk'> => ({
+  blockList: room.blockList,
+  hiddenWords: new HiddenWords(),
+  ownSanctions: new OwnSanctions(),
+  quizzes: new Quizzes(),
+  reports: new Reports(),
+  staffDesk: new StaffDesk(),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const { preferences, room } = createRoomWorld();
   return {
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createSafetyWorld(room),
     announcements: new Announcements(),
     badges: new Badges(player),
-    blockList: room.blockList,
     breeding: new Breeding(room, player),
     camera: new Camera(room),
     chatHistory: new ChatHistory(room),
@@ -116,12 +129,9 @@ export const createHotelWorld = (): HotelWorld => {
     profile: new Profile(),
     progress: new Progress(),
     purse: new Purse(),
-    quizzes: new Quizzes(),
-    reports: new Reports(),
     room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
-    staffDesk: new StaffDesk(),
     roomEvents: new RoomEvents(),
     roomPolls: new RoomPolls(room),
     roomReputation: new RoomReputation(),

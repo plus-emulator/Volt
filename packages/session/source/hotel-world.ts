@@ -11,6 +11,7 @@ import type {
   Effects,
   FurnitureContents,
   Habbicons,
+  HiddenWords,
   HotelNews,
   Inventory,
   Music,
@@ -67,6 +68,7 @@ export interface HotelWorld
   readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
   readonly habbicons: Habbicons;
+  readonly hiddenWords: HiddenWords;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;

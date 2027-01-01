@@ -14,6 +14,7 @@ import { applyHabbiconsPacket } from './apply-habbicons-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyLinksPacket } from './apply-links-packet.ts';
 import { applyMarketplacePacket } from './apply-marketplace-packet.ts';
+import { applyOwnSafetyPacket } from './apply-own-safety-packet.ts';
 import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
@@ -60,4 +61,5 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyStaffPacket(world.staffDesk, packet.kind, packet);
   applyProgressPanelPacket(world, packet.kind, packet);
   applyBullyReportPacket(world.reports, packet.kind, packet);
+  applyOwnSafetyPacket(world, packet.kind, packet);
 };

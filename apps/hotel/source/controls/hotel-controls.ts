@@ -64,6 +64,8 @@ const createHotelFileControls = (
 const createSafetyControls = ({ session, settings, stage, texts, world }: ControlSources): HotelControls['safety'] => ({
   faqUrl: settings.faqUrl,
   reports: world.reports,
+  ownSanctions: world.ownSanctions,
+  hiddenWords: world.hiddenWords,
   reportWindow: stage.reportWindow,
   blockList: world.blockList,
   chatHistory: world.chatHistory,

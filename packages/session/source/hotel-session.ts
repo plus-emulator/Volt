@@ -37,7 +37,7 @@ import type { PanelCommands } from './panel-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { RankingCommands } from './ranking-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
-import { LOGGED_OUT_REASON, SessionEnding, type SessionStatus } from './session-ending.ts';
+import { BANNED_REASON, LOGGED_OUT_REASON, SessionEnding, type SessionStatus } from './session-ending.ts';
 import { TargetedOfferCommands } from './targeted-offer-commands.ts';
 
 const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
@@ -58,6 +58,8 @@ export class HotelSession {
     ping: (session) => session.#socket.send(encodePong()),
     loginAccepted: (session) => session.#welcome(),
     loginRefused: (session, { reason }) => session.#ending.endWithReason(reason, session.#isArriving),
+    banExplained: (session) => session.#ending.endWithReason(BANNED_REASON, false),
+    entryBanned: (session) => session.#ending.endWithReason(BANNED_REASON, false),
     homeRoomChosen: (session, { homeRoomId }) => session.#arrive(homeRoomId),
     maintenanceAnnounced: (session, { isUnderMaintenance }) => session.#ending.announceMaintenance(isUnderMaintenance),
     catalogueChanged: (session) => session.#refreshCatalogue(),

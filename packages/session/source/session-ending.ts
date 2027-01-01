@@ -13,11 +13,12 @@ export type SessionStatus =
   | 'maintenance';
 
 export const LOGGED_OUT_REASON = 0;
+export const BANNED_REASON = 1;
 
 const STATUSES_BY_REASON: ReadonlyMap<number, SessionStatus> = new Map([
   [-2, 'maintenance'],
   [LOGGED_OUT_REASON, 'signedOut'],
-  [1, 'banned'],
+  [BANNED_REASON, 'banned'],
   [10, 'banned'],
   [2, 'elsewhere'],
   [11, 'elsewhere'],

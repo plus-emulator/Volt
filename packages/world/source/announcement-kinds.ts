@@ -15,6 +15,8 @@ export type Alert = Extract<
       | 'refused'
       | 'renamed'
       | 'reportAnswered'
+      | 'reportingDisabled'
+      | 'reportReplied'
       | 'reportSent'
       | 'serverFailed'
       | 'tradeCancelled'
@@ -37,6 +39,8 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'refused',
   'renamed',
   'reportAnswered',
+  'reportingDisabled',
+  'reportReplied',
   'reportSent',
   'serverFailed',
   'tradeCancelled',

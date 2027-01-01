@@ -1,8 +1,6 @@
 import type { RoomVisit } from './room-change.ts';
 import { Subscribable } from './subscribable.ts';
 
-const MOST_SENT_REPORTS = 100;
-
 interface ReportTopic {
   readonly id: number;
   readonly name: string;
@@ -23,6 +21,14 @@ export type ReportSubject =
     }
   | { readonly kind: 'friend'; readonly accountId: number; readonly name: string }
   | { readonly kind: 'room'; readonly roomId: number; readonly name: string }
+  | {
+      readonly kind: 'photo';
+      readonly accountId: number;
+      readonly name: string;
+      readonly furnitureId: number;
+      readonly roomId: number;
+      readonly state: string;
+    }
   | {
       readonly kind: 'forum';
       readonly accountId: number;
@@ -45,16 +51,27 @@ export interface Report {
   readonly evidence: readonly string[];
 }
 
+const HARMLESS_TOPIC = 21;
+
+export const isEndingContact = (topicId: number): boolean => topicId !== HARMLESS_TOPIC;
+
 export type ReportNews = 'tooSoon' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
+
+export type AppealState = 'none' | 'waiting' | 'accepted' | 'rejected';
 
 export interface SentReport {
   readonly id: number;
   readonly subjectName: string;
   readonly topicId: number;
   readonly sentAt: number;
-  readonly decision: { readonly verdict: ReportVerdict; readonly decidedAt: number } | undefined;
+  readonly decidedAt: number | undefined;
+  readonly hasAction: boolean;
+  readonly isDecidedByMachine: boolean;
+  readonly appealState: AppealState;
+  readonly appealedAt: number | undefined;
+  readonly appealDecidedAt: number | undefined;
 }
 
 export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported' | 'invalid';
@@ -67,7 +84,6 @@ export class Reports extends Subscribable<[change?: 'sent']> {
   #topicGroups: readonly ReportTopicGroup[] = [];
   #waitingText: string | undefined;
   #sent: readonly SentReport[] = [];
-  #lastId = 0;
   #answer: ReportAnswer | undefined;
 
   get topicGroups(): readonly ReportTopicGroup[] {
@@ -101,39 +117,33 @@ export class Reports extends Subscribable<[change?: 'sent']> {
     this.announce();
   }
 
-  send({ subject, text, topicId }: Report): void {
-    this.#lastId += 1;
-    const sent = { id: this.#lastId, subjectName: subject.name, topicId, sentAt: Date.now(), decision: undefined };
-    this.#sent = [sent, ...this.#sent].slice(0, MOST_SENT_REPORTS);
+  send({ text }: Report): void {
     this.#waitingText = text;
     this.announce('sent');
   }
 
   refuse(waitingText: string): void {
-    this.#dropUndecided();
     this.#waitingText = waitingText;
     this.#answer = { outcome: 'waiting' };
     this.announce();
   }
 
-  decide(verdict: ReportVerdict): void {
-    const decision = { verdict, decidedAt: Date.now() };
-    this.#sent = this.#sent.map((report) => (report.decision ? report : { ...report, decision }));
-    this.#finish();
-  }
-
-  withdraw(): void {
-    this.#dropUndecided();
-    this.#finish();
-  }
-
-  #dropUndecided(): void {
-    this.#sent = this.#sent.filter(({ decision }) => decision);
-  }
-
-  #finish(): void {
+  finishWaiting(): void {
     this.#waitingText = undefined;
     if (this.#answer?.outcome === 'waiting') this.#answer = undefined;
     this.announce();
+  }
+
+  listSent(sent: readonly SentReport[]): void {
+    this.#sent = sent;
+    this.announce();
+  }
+
+  appeal(reportId: number): void {
+    this.listSent(
+      this.#sent.map((report) =>
+        report.id === reportId ? { ...report, appealState: 'waiting', appealedAt: Date.now() } : report,
+      ),
+    );
   }
 }

@@ -81,7 +81,9 @@ export type Announcement =
   | { readonly kind: 'serverFailed'; readonly errorCode: number }
   | { readonly kind: 'muted'; readonly seconds: number }
   | { readonly kind: 'report'; readonly news: ReportNews }
-  | { readonly kind: 'reportSent' }
+  | { readonly kind: 'reportSent'; readonly text: string }
+  | { readonly kind: 'reportReplied'; readonly text: string }
+  | { readonly kind: 'reportingDisabled'; readonly linkUrl: string }
   | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict; readonly text: string }
   | { readonly kind: 'achieved'; readonly badgeCode: string; readonly category: string }
   | { readonly kind: 'blockChanged'; readonly isBlocked: boolean }
