@@ -7,20 +7,21 @@ const REFUSAL = 'refusal';
 
 export const createTakingBack = ({ commands, marketplace }: Pick<MarketplaceControls, 'commands' | 'marketplace'>) => {
   const answer = createConfirmation(SILENCE);
-  const pendingIds = new Set<number>();
+  const [pendingIds, setPendingIds] = createSignal<ReadonlySet<number>>(new Set());
   let hasRefusal = false;
   const [isAsking, setIsAsking] = createSignal(false);
   const isBusy = (): boolean => answer.stage() === 'waiting';
 
   onCleanup(
     marketplace.subscribe((change) => {
-      if (change.kind !== 'offerCancelled' || !pendingIds.delete(change.offerId)) return;
+      if (change.kind !== 'offerCancelled' || !pendingIds().has(change.offerId)) return;
       if (!change.isAccepted) hasRefusal = true;
-      if (pendingIds.size === 0) answer.settle(hasRefusal ? REFUSAL : '');
+      const stillPending = setPendingIds((ids) => new Set([...ids].filter((id) => id !== change.offerId)));
+      if (stillPending.size === 0) answer.settle(hasRefusal ? REFUSAL : '');
     }),
   );
   return {
-    isPending: (offerId: number): boolean => isBusy() && pendingIds.has(offerId),
+    isPending: (offerId: number): boolean => isBusy() && pendingIds().has(offerId),
     isBusy,
     isAsking,
     isRefused: (): boolean => answer.notice() !== '',
@@ -28,20 +29,19 @@ export const createTakingBack = ({ commands, marketplace }: Pick<MarketplaceCont
     stopAsking: () => setIsAsking(false),
     stopRefusal: answer.cancel,
     takeBack: (offerIds: readonly number[]): void => {
-      if (!isBusy()) {
-        pendingIds.clear();
-        hasRefusal = false;
-      }
-      const fresh = offerIds.filter((id) => !pendingIds.has(id));
-      if (fresh.length === 0) return;
+      const knownIds = isBusy() ? pendingIds() : new Set<number>();
+      const freshIds = offerIds.filter((id) => !knownIds.has(id));
+      if (freshIds.length === 0) return;
       const send = (): void => {
-        for (const id of fresh) {
-          pendingIds.add(id);
-          commands.cancel(id);
-        }
+        setPendingIds(new Set([...knownIds, ...freshIds]));
+        for (const id of freshIds) commands.cancel(id);
       };
-      if (isBusy()) send();
-      else answer.send(send);
+      if (isBusy()) {
+        send();
+        return;
+      }
+      hasRefusal = false;
+      answer.send(send);
     },
   };
 };

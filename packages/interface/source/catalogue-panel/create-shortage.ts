@@ -9,6 +9,7 @@ export interface Shortage {
 
 interface CheckedShortage extends Shortage {
   readonly canPay: (price: Price) => boolean;
+  readonly showShortage: (currency: string) => void;
 }
 
 export const createShortage = (purse: Purse): CheckedShortage => {
@@ -16,6 +17,7 @@ export const createShortage = (purse: Purse): CheckedShortage => {
   return {
     shortCurrency,
     dismissShortage: () => setShortCurrency(''),
+    showShortage: setShortCurrency,
     canPay: (price) => {
       const shortage = purse.findShortage(price);
       if (shortage) setShortCurrency(shortage === 'credits' ? shortage : findPointsName(price.pointsType));

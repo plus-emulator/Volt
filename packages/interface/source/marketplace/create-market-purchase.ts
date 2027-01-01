@@ -25,7 +25,7 @@ export const createMarketPurchase = (
   onSettle: () => void,
 ): MarketPurchase => {
   const readText = useWindowTexts();
-  const { canPay, ...shortage } = createShortage(purse);
+  const { canPay, showShortage, ...shortage } = createShortage(purse);
   const [offer, setOffer] = createSignal<MarketOffer>();
   const [refusal, setRefusal] = createSignal<ShownRefusal>();
   const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
@@ -35,7 +35,7 @@ export const createMarketPurchase = (
         return;
       }
       confirmation.settle('');
-      if (change.refusal === 'credits') canPay(priceInCredits(Number.POSITIVE_INFINITY));
+      if (change.refusal === 'credits') showShortage('credits');
       if (change.refusal === 'gone' || change.refusal === 'replaced') setRefusal(change.refusal);
       onSettle();
     }),
