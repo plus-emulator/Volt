@@ -5,11 +5,12 @@ import { type AvatarCanvas, cutToCanvas, FALLEN_CANVAS, LYING_CANVAS, UPRIGHT_CA
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type ActionName, type BodyPose, poseActions, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE, type PartsByType } from './dress-for-effect.ts';
-import { drawSilhouette, recolorFigure } from './effect-colors.ts';
+import { drawSilhouette, type FigureRecolorer, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { countFrames, findFrameAsset } from './frame-assets.ts';
 import { type BodyRegion, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
+import { RecentPoses } from './recent-poses.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
@@ -119,7 +120,8 @@ const findCanvas = ({ body, posture }: FigurePose): AvatarCanvas => {
   return posture === 'lay' ? LYING_CANVAS : UPRIGHT_CANVAS;
 };
 
-const MOST_POSES = 256;
+const findRecolorer = ({ effect, isSilhouette }: FigurePose): FigureRecolorer | undefined =>
+  isSilhouette ? drawSilhouette : effect?.recolor;
 
 const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string => {
   let description = `${posture},${bodyDirection},${headDirection},${effect?.name},${isSilhouette}`;
@@ -136,7 +138,8 @@ export class FigureArt {
   readonly #parts: readonly FigurePart[];
   readonly #partsByType: PartsByType;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
-  readonly #posedFigures = new Map<string, PosedFigure>();
+  readonly #posedFigures = new RecentPoses<PosedFigure>();
+  readonly #mergedFigures = new RecentPoses<PosedFigure>();
 
   constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
@@ -149,14 +152,12 @@ export class FigureArt {
     return asset && { ...asset, ...SHADOW_PLACEMENT, tint: 0xffffff, blend: 'normal' };
   }
 
-  pose(pose: FigurePose): PosedFigure {
+  pose(pose: FigurePose, frameNumber?: number): PosedFigure {
     const description = describePose(pose);
-    const knownFigure = this.#posedFigures.get(description);
-    if (knownFigure) return knownFigure;
-    const figure = this.#compose(pose);
-    if (this.#posedFigures.size >= MOST_POSES) this.#posedFigures.clear();
-    this.#posedFigures.set(description, figure);
-    return figure;
+    const recolor = findRecolorer(pose);
+    const figures = recolor ? this.#mergedFigures : this.#posedFigures;
+    const usedAt = recolor ? undefined : frameNumber;
+    return figures.find(description, usedAt) ?? figures.keep(description, this.#compose(pose, recolor), usedAt);
   }
 
   portray(direction = PORTRAIT_DIRECTION): FigurePortrait | undefined {
@@ -187,12 +188,12 @@ export class FigureArt {
     return images.length > 0 ? mergeImages(images) : undefined;
   }
 
-  #compose(pose: FigurePose): PosedFigure {
+  #compose(pose: FigurePose, recolor: FigureRecolorer | undefined): PosedFigure {
     const posedParts = this.#poseParts(pose, stackRegions(pose.bodyDirection));
     return {
       images: recolorFigure(
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
+        recolor,
       ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };
