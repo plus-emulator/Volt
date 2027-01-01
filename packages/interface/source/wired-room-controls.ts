@@ -35,6 +35,7 @@ export interface LinkControls {
 }
 
 interface RankingControls {
+  readonly chooseVariable: (rankingId: number, variableId: string) => void;
   readonly follow: (ranking: ShownRanking, parts: readonly number[]) => void;
   readonly draft: Accessor<RankingDraft | undefined>;
   readonly showDraft: (draft: RankingDraft | undefined) => void;

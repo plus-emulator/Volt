@@ -1,13 +1,13 @@
-import { hasRankingPage, listRankingRows, type ShownRanking } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { createClock } from '../create-clock.ts';
 import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './ranking-boards.module.css';
+import { hasRankingPage, listRankingRows, type PagedRanking } from './ranking-pages.ts';
 import { RankingRowCells } from './ranking-row-cells.tsx';
 import { MILLISECONDS_PER_MINUTE } from './write-ranking-fact.ts';
 
 export interface RankingTableProps {
-  readonly ranking: ShownRanking;
+  readonly ranking: PagedRanking;
   readonly onOpenProfile: (accountId: number) => void;
 }
 

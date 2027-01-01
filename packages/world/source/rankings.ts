@@ -60,47 +60,22 @@ export interface RankingPart {
 
 export interface ShownRanking extends Ranking {
   readonly variableId: string;
-  readonly pageNumber: number;
-  readonly pageCount: number;
   readonly rowCount: number | undefined;
   readonly parts: ReadonlyMap<number, readonly RankingRow[]>;
 }
 
-const ROWS_PER_PART = 50;
-
 export const openRanking = (ranking: Ranking, variableId: string): ShownRanking => ({
   ...ranking,
   variableId,
-  pageNumber: 0,
-  pageCount: 1,
   rowCount: undefined,
   parts: new Map(),
 });
 
-export const countRankingPages = (shown: ShownRanking): ShownRanking => {
-  const pageCount = Math.max(1, Math.ceil((shown.rowCount ?? 0) / shown.pageSize));
-  return { ...shown, pageCount, pageNumber: Math.min(shown.pageNumber, pageCount - 1) };
-};
-
-const takePart = (shown: ShownRanking, { part, rowCount, rows }: RankingPart): ShownRanking =>
-  countRankingPages({ ...shown, rowCount, parts: new Map(shown.parts).set(part, rows) });
-
-export const listRankingParts = ({ pageNumber, pageSize }: ShownRanking): readonly number[] => {
-  const firstRow = pageNumber * pageSize;
-  const firstPart = Math.floor(firstRow / ROWS_PER_PART);
-  const lastPart = Math.floor((firstRow + pageSize - 1) / ROWS_PER_PART);
-  return firstPart === lastPart ? [firstPart] : [firstPart, lastPart];
-};
-
-export const hasRankingPage = (shown: ShownRanking): boolean =>
-  listRankingParts(shown).every((part) => shown.parts.has(part));
-
-export const listRankingRows = (shown: ShownRanking): readonly RankingRow[] => {
-  const firstRank = shown.pageNumber * shown.pageSize + 1;
-  return listRankingParts(shown)
-    .flatMap((part) => shown.parts.get(part) ?? [])
-    .filter(({ rank }) => rank >= firstRank && rank < firstRank + shown.pageSize);
-};
+const takePart = (shown: ShownRanking, { part, rowCount, rows }: RankingPart): ShownRanking => ({
+  ...shown,
+  rowCount,
+  parts: new Map(shown.parts).set(part, rows),
+});
 
 export class Rankings extends Subscribable {
   #shown: readonly ShownRanking[] = [];
@@ -134,10 +109,9 @@ export class Rankings extends Subscribable {
     );
   }
 
-  readonly chooseVariable = (id: number, variableId: string): void =>
-    this.#change(id, (shown) => openRanking(shown, variableId));
-
-  readonly turnPage = (id: number, pageNumber: number): void => this.#change(id, (shown) => ({ ...shown, pageNumber }));
+  chooseVariable(id: number, variableId: string): void {
+    this.#change(id, (shown) => (shown.variableId === variableId ? shown : openRanking(shown, variableId)));
+  }
 
   #change(id: number, change: (shown: ShownRanking) => ShownRanking): void {
     this.#replace(this.#shown.map((shown) => (shown.id === id ? change(shown) : shown)));

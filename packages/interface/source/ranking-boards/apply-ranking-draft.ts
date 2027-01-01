@@ -1,4 +1,4 @@
-import { countRankingPages, openRanking, type ShownRanking } from '@volt/world';
+import { openRanking, type ShownRanking } from '@volt/world';
 import type { RankingDraft } from '../ranking-draft.ts';
 
 export const NEW_RANKING = 0;
@@ -8,14 +8,13 @@ const openNewRanking = ({ ranking }: RankingDraft): ShownRanking => ({
   rowCount: 0,
 });
 
-const fillRanking = (shown: ShownRanking, { ranking }: RankingDraft): ShownRanking =>
-  countRankingPages({
-    ...shown,
-    ...ranking,
-    choices: shown.choices.map(
-      (choice) => ranking.choices.find(({ variableId }) => variableId === choice.variableId) ?? choice,
-    ),
-  });
+const fillRanking = (shown: ShownRanking, { ranking }: RankingDraft): ShownRanking => ({
+  ...shown,
+  ...ranking,
+  choices: shown.choices.map(
+    (choice) => ranking.choices.find(({ variableId }) => variableId === choice.variableId) ?? choice,
+  ),
+});
 
 export const applyRankingDraft = (
   rankings: readonly ShownRanking[],

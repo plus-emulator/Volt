@@ -17,9 +17,9 @@ const createLabelControls = (
   return { write, style, styledId, openStyle: (furnitureId) => setStyledId(furnitureId), closeStyle };
 };
 
-const createRankingControls = ({ follow }: HotelSession['rankings']): WiredRoomControls['rankings'] => {
+const createRankingControls = ({ chooseVariable, follow }: HotelSession['rankings']): WiredRoomControls['rankings'] => {
   const [draft, setDraft] = createSignal<RankingDraft>();
-  return { follow, draft, showDraft: (shown) => setDraft(shown) };
+  return { chooseVariable, follow, draft, showDraft: (shown) => setDraft(shown) };
 };
 
 export const createWiredRoomControls = (

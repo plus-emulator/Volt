@@ -1,5 +1,5 @@
-import { listRankingParts, type ShownRanking } from '@volt/world';
-import { createEffect, createMemo, createSignal, For, untrack } from 'solid-js';
+import type { ShownRanking } from '@volt/world';
+import { createEffect, createMemo, createSignal, For } from 'solid-js';
 import { followMedia } from '../follow-media.ts';
 import { followSource } from '../follow-source.ts';
 import type { RankingDraft } from '../ranking-draft.ts';
@@ -10,6 +10,7 @@ import { pinRanking } from './place-ranking.ts';
 import { RankingBoard } from './ranking-board.tsx';
 import styles from './ranking-boards.module.css';
 import { createRankingDrag } from './ranking-drag.ts';
+import { listRankingParts, openRankingPage, type PagedRanking } from './ranking-pages.ts';
 import '../window-foundation.css';
 
 interface PlacedRankingProps {
@@ -21,7 +22,10 @@ const isSmallScreen = followMedia('(width < 60rem) or (height < 30rem)');
 
 let highestLayer = 0;
 
-const hasSameRows = (one: ShownRanking, other: ShownRanking): boolean =>
+const findEdition = ({ pageSize, revision, variableId }: ShownRanking): string =>
+  [revision, variableId, pageSize].join(' ');
+
+const hasSameRows = (one: PagedRanking, other: PagedRanking): boolean =>
   one.revision === other.revision &&
   one.variableId === other.variableId &&
   String(listRankingParts(one)) === String(listRankingParts(other));
@@ -32,7 +36,7 @@ const findState = (draft: RankingDraft | undefined, ownDraft: RankingDraft | und
 };
 
 const PlacedRanking = (props: PlacedRankingProps) => {
-  const { rankings, snapshot } = props.controls.wiredRoom;
+  const { rankings } = props.controls.wiredRoom;
   const { view } = props.controls;
   const ownDraft = () => (rankings.draft()?.ranking.id === props.ranking.id ? rankings.draft() : undefined);
   const grip = createRankingDrag(view, ownDraft);
@@ -43,14 +47,15 @@ const PlacedRanking = (props: PlacedRankingProps) => {
     setLayer(isUnfolded() ? 0 : highestLayer);
     setIsUnfolded(!isUnfolded());
   };
-  const turnPage = (pageNumber: number): void => snapshot.rankings.turnPage(props.ranking.id, pageNumber);
-  const followed = createMemo(() => props.ranking, { equals: hasSameRows });
-  createEffect(followed, (ranking) => {
-    if (ranking.id !== NEW_RANKING) rankings.follow(ranking, listRankingParts(ranking));
+  const edition = createMemo(() => findEdition(props.ranking));
+  const [pageNumber, turnPage] = createSignal(() => {
+    edition();
+    return 0;
   });
-  const pageSize = createMemo(() => props.ranking.pageSize);
-  createEffect(pageSize, () => {
-    if (untrack(() => props.ranking.pageNumber) > 0) turnPage(0);
+  const ranking = createMemo(() => openRankingPage(props.ranking, pageNumber()));
+  const followed = createMemo(ranking, { equals: hasSameRows });
+  createEffect(followed, (shown) => {
+    if (shown.id !== NEW_RANKING) rankings.follow(shown, listRankingParts(shown));
   });
   return (
     <div
@@ -66,10 +71,10 @@ const PlacedRanking = (props: PlacedRankingProps) => {
       onLostPointerCapture={grip.onLostPointerCapture}
     >
       <RankingBoard
-        ranking={props.ranking}
+        ranking={ranking()}
         isOpen={isUnfolded() || !isSmallScreen()}
         onFold={isSmallScreen() ? fold : undefined}
-        onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
+        onChoose={(variableId) => rankings.chooseVariable(props.ranking.id, variableId)}
         onTurn={turnPage}
         onOpenProfile={props.controls.profile.open}
       />

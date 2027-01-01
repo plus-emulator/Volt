@@ -115,7 +115,7 @@ export class HotelSession {
       send(packet);
       this.loadPanelCommands();
     });
-    this.rankings = new RankingCommands(send);
+    this.rankings = new RankingCommands(options.world.wiredRoom.rankings, send);
     this.reputation = new RoomReputationCommands(options.world, send);
     this.targetedOffers = new TargetedOfferCommands(options.world.targetedOffers, send);
     followSocket(options.earlySocket, {

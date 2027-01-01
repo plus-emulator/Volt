@@ -1,10 +1,10 @@
-import type { ShownRanking } from '@volt/world';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './ranking-boards.module.css';
+import type { PagedRanking } from './ranking-pages.ts';
 
 interface RankingPagerProps {
-  readonly ranking: ShownRanking;
+  readonly ranking: PagedRanking;
   readonly onTurn: (pageNumber: number) => void;
 }
 
