@@ -67,8 +67,17 @@ export const readQuestCategory = (sent: SentQuest): QuestCategory => ({
   quest: sent.id === NO_QUEST_ID ? undefined : readQuest(sent),
 });
 
-export const readDailyTask = ({ rewards, secondsLeft, status, ...details }: SentTask): DailyTask => ({
+export const readDailyTask = ({
+  code,
+  imageVersion,
+  rewards,
+  secondsLeft,
+  status,
+  ...details
+}: SentTask): DailyTask => ({
   ...details,
+  code: keepImageName(code),
+  imageVersion: keepImageName(imageVersion),
   rewards: readRewards(rewards),
   rewardStatus: readRewardStatus(status),
   endsAt: secondsLeft < 0 ? undefined : readEnd(secondsLeft),
