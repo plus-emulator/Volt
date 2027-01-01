@@ -19,7 +19,7 @@ import { RulesPage } from './rules-page.tsx';
 import type { SettingsField, SettingsPageProps } from './settings-page-props.ts';
 
 interface RoomSettingsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'openHelpPage' | 'ownership' | 'player' | 'profile'>;
   readonly roomId: number;
   readonly hasGroup: boolean;
   readonly friendsInside?: Friends;

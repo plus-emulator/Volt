@@ -17,7 +17,10 @@ import { ShortageCard } from './shortage-card.tsx';
 interface PurchaseBarProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+  >;
   readonly groupChoice?: GroupChoice | undefined;
   readonly badgeCode?: string | undefined;
 }

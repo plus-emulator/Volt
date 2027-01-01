@@ -7,7 +7,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface OpenAlertProps {
   readonly alert: Alert;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'links'>;
   readonly onClose: () => void;
 }
 

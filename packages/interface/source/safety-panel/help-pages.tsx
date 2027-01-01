@@ -10,7 +10,7 @@ import styles from './safety-panel.module.css';
 import type { SafetyTab } from './safety-tab.ts';
 
 interface HelpPagesProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'player' | 'safety'>;
   readonly chosen: SafetyTab;
   readonly onChoose: (tab: SafetyTab | undefined) => void;
 }

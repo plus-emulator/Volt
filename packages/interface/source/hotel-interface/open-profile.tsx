@@ -6,7 +6,21 @@ import { isUprightPhone } from '../is-phone.ts';
 
 const ProfilePanel = lazy(() => import('../profile-panel/profile-panel.tsx'), { export: 'ProfilePanel' });
 
-export const OpenProfile = (props: { readonly controls: HotelControls }) => {
+export const OpenProfile = (props: {
+  readonly controls: Pick<
+    HotelControls,
+    | 'badges'
+    | 'friends'
+    | 'groups'
+    | 'links'
+    | 'locateImage'
+    | 'navigator'
+    | 'openPanel'
+    | 'player'
+    | 'profile'
+    | 'safety'
+  >;
+}) => {
   const browseRooms = (query: string): void => {
     if (isUprightPhone()) props.controls.profile.commands.close();
     props.controls.navigator.browsing.browse(query);

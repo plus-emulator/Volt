@@ -17,12 +17,15 @@ export const TROPHIES_LAYOUT = 'trophies';
 
 interface TrophiesPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+  >;
 }
 
 interface TrophyStageProps {
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage'>;
   readonly canTurn: boolean;
   readonly onTurn: (step: number) => void;
 }

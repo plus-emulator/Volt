@@ -6,7 +6,10 @@ import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
 
 interface RoomResultsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'contributions' | 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'
+  >;
   readonly running: RunningSearch;
 }
 

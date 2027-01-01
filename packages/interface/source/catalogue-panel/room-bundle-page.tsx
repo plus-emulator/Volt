@@ -13,7 +13,10 @@ export const ROOM_BUNDLE_LAYOUT = 'single_bundle';
 interface RoomBundlePageProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
+  >;
 }
 
 export const RoomBundlePage = (props: RoomBundlePageProps) => {

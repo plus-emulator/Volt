@@ -6,7 +6,7 @@ import { followArrivedFriends } from './follow-arrived-friends.ts';
 const NameTags = lazy(() => import('./name-tags.tsx'), { export: 'NameTags' });
 
 interface AvatarNamesProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'player' | 'room' | 'selection' | 'view'>;
 }
 
 export const AvatarNames = (props: AvatarNamesProps) => {

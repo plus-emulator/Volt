@@ -16,7 +16,19 @@ import { ProfileRelationships } from './profile-relationships.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'badges'
+    | 'friends'
+    | 'groups'
+    | 'links'
+    | 'locateImage'
+    | 'navigator'
+    | 'openPanel'
+    | 'player'
+    | 'profile'
+    | 'safety'
+  >;
   readonly onBrowseRooms: (query: string) => void;
 }
 

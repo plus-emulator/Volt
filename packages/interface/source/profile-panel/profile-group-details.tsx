@@ -11,7 +11,7 @@ import styles from './profile-group-details.module.css';
 
 interface ProfileGroupDetailsProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'links' | 'locateImage' | 'navigator' | 'player'>;
 }
 
 export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {

@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import type { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 
 interface StaffButtonProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player' | 'staff'>;
   readonly button: Component<ComponentProps<typeof ToolbarButton>>;
 }
 

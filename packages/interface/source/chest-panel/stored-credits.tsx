@@ -8,7 +8,7 @@ import styles from './stored-credits.module.css';
 import { WithdrawField } from './withdraw-field.tsx';
 
 interface StoredCreditsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'room'>;
   readonly furnitureId: number;
   readonly credits: number;
   readonly canWithdraw: boolean;

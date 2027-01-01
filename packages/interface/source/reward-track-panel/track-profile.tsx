@@ -9,7 +9,7 @@ import styles from './track-profile.module.css';
 interface TrackProfileProps {
   readonly track: RewardTrack;
   readonly description: ProgressText;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player'>;
 }
 
 const AVATAR_DIRECTION = 2;

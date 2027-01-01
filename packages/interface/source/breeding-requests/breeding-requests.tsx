@@ -7,7 +7,7 @@ import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const BreedingRequests = (props: { readonly controls: HotelControls }) => {
+export const BreedingRequests = (props: { readonly controls: Pick<HotelControls, 'companions' | 'room'> }) => {
   const { companions, room } = props.controls;
   const { breeding, care } = companions;
   const readText = useWindowTexts();

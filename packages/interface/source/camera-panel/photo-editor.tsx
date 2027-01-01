@@ -21,7 +21,7 @@ import { StrengthSlider } from './strength-slider.tsx';
 
 interface PhotoEditorProps {
   readonly shot: CameraPhoto;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'camera' | 'locateImage' | 'openHelpPage' | 'progress'>;
   readonly onOrder: (order: PrintOrder) => void;
   readonly onCancel: () => void;
   readonly onClose: () => void;

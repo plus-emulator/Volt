@@ -14,7 +14,19 @@ import styles from './chest-panel.module.css';
 import { type ChestWindow, OpenChestWindow } from './open-chest-window.tsx';
 
 interface ChestPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'building'
+    | 'contents'
+    | 'links'
+    | 'locateImage'
+    | 'player'
+    | 'profile'
+    | 'purse'
+    | 'room'
+    | 'wired'
+    | 'wiredChests'
+  >;
   readonly chest: OpenChest;
 }
 

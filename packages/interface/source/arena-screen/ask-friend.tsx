@@ -7,7 +7,7 @@ import styles from './ask-friend.module.css';
 
 interface AskFriendProps {
   readonly contestant: ContestantResult;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'player'>;
   readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 

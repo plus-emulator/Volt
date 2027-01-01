@@ -14,7 +14,7 @@ import parts from './wired-parts.module.css';
 
 interface VariableValuesProps {
   readonly title: string;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'wired'>;
   readonly holder: number;
   readonly values: ReadonlyMap<string, number> | undefined;
   readonly isKeptOnly?: boolean;

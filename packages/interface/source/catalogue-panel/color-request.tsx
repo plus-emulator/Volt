@@ -9,7 +9,7 @@ import styles from './offer-browser.module.css';
 
 interface ColorRequestProps {
   readonly product: CatalogueProduct;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents'>;
   readonly onChange: (color: string) => void;
 }
 

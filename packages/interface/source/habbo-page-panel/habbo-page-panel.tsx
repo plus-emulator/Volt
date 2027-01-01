@@ -8,7 +8,7 @@ import styles from './habbo-page-panel.module.css';
 import { readPageBlocks } from './read-page-blocks.ts';
 
 interface HabboPagePanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habboPages' | 'links'>;
   readonly path: string;
   readonly onClose: () => void;
 }

@@ -6,7 +6,7 @@ import { followSource } from '../follow-source.ts';
 const QuestParts = lazy(() => import('../quest-completed/quest-parts.tsx'), { export: 'QuestParts' });
 
 interface OpenQuestProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 export const OpenQuest = (props: OpenQuestProps) => {

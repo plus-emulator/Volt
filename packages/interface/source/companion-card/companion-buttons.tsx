@@ -13,7 +13,7 @@ import { isThirsty, WaterButton } from './water-button.tsx';
 interface CompanionButtonsProps {
   readonly target: Avatar;
   readonly permissions: CompanionPermissions;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'companions' | 'links' | 'player'>;
   readonly onStart: (task: CompanionTask) => void;
 }
 

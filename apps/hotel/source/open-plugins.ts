@@ -10,7 +10,7 @@ interface PluginSources {
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly stage: RoomStage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'building' | 'locateImage' | 'warehouse'>;
   readonly settings: HotelSettings;
 }
 

@@ -10,7 +10,7 @@ const FurnitureChooser = lazy(() => import('../room-chooser/furniture-chooser.ts
 const OverlapMenu = lazy(() => import('../overlap-menu/overlap-menu.tsx'), { export: 'OverlapMenu' });
 
 interface OpenChoosersProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'picking' | 'room' | 'selection'>;
 }
 
 export const OpenChoosers = (props: OpenChoosersProps) => (

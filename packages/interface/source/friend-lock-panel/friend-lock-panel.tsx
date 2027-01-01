@@ -7,7 +7,7 @@ import styles from './friend-lock-panel.module.css';
 
 interface FriendLockPanelProps {
   readonly lock: FriendLockContent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'locateImage'>;
 }
 
 const LOCK_PATH = 'furniextras/unlocked_image.png';

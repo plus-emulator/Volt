@@ -11,7 +11,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 interface FurnitureCommandsProps {
   readonly furniture: SelectedFurniture;
   readonly permissions: FurniturePermissions;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'contributions' | 'wired' | 'wiredRoom'>;
   readonly onSaveBillboard: (() => void) | undefined;
 }
 

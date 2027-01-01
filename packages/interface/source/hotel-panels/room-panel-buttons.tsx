@@ -13,7 +13,19 @@ import { OpenPastChat } from './open-past-chat.tsx';
 import type { PanelName, PanelToggles } from './panel-names.ts';
 
 interface RoomPanelButtonsProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'clickAvatar'
+    | 'contributions'
+    | 'moderation'
+    | 'navigator'
+    | 'player'
+    | 'preferences'
+    | 'reputation'
+    | 'room'
+    | 'safety'
+    | 'view'
+  >;
   readonly visit: RoomVisit;
 }
 

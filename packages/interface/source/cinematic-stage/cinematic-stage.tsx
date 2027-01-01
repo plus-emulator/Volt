@@ -8,7 +8,9 @@ import { SpeechCard } from '../speech-card/speech-card.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './cinematic-stage.module.css';
 
-export const CinematicStage = (props: { readonly controls: HotelControls }) => {
+export const CinematicStage = (props: {
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'view' | 'wired' | 'wiredRoom'>;
+}) => {
   loadPanelArt('cinematic');
   const readText = useWindowTexts();
   const { cinematic } = props.controls.wiredRoom.snapshot;

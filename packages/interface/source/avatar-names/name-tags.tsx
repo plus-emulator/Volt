@@ -7,7 +7,7 @@ import { NameTag } from './name-tag.tsx';
 const POINTED_MILLISECONDS = 3000;
 
 interface NameTagsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'player' | 'room' | 'view'>;
   readonly arrivedFriends: readonly number[];
   readonly pointed: readonly number[];
 }

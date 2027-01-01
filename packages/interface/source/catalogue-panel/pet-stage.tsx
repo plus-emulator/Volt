@@ -11,7 +11,7 @@ interface PetStageProps {
   readonly figure: string;
   readonly breedName: string;
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage'>;
 }
 
 const FRONT_DIRECTION = 2;

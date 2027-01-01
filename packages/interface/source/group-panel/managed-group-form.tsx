@@ -14,7 +14,7 @@ import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { GroupRules } from './group-rules.tsx';
 
 interface ManagedGroupFormProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
   readonly memberCount: number;
   readonly draft: GroupManagement;
   readonly saved: GroupManagement;

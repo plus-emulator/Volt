@@ -12,7 +12,7 @@ interface SectionRoomsProps {
   readonly roomLine: RoomLine;
   readonly rooms: readonly RoomListing[];
   readonly hasEventNames: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'locateImage' | 'navigator'>;
   readonly cardSpot: CardSpot;
 }
 

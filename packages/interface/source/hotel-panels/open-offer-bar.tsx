@@ -7,7 +7,7 @@ const TargetedOfferBar = lazy(() => import('../targeted-offer-bar/targeted-offer
   export: 'TargetedOfferBar',
 });
 
-export const OpenOfferBar = (props: { readonly controls: HotelControls }) => {
+export const OpenOfferBar = (props: { readonly controls: Pick<HotelControls, 'locateImage' | 'targetedOffers'> }) => {
   const { commands, targetedOffers } = props.controls.targetedOffers;
   const offer = followSource(targetedOffers, (source) => source.offer);
   onSettled(commands.request);

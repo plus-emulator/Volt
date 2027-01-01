@@ -10,7 +10,7 @@ import styles from './builders-club-front-page.module.css';
 
 interface BuildersClubFrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'club' | 'links'>;
 }
 
 const MEMBERSHIP_LINK = 'catalog/open/builders_club_membership';

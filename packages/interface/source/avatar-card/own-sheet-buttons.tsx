@@ -5,7 +5,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface OwnSheetButtonsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'avatar' | 'links' | 'openPanel' | 'profile'>;
   readonly accountId: number;
 }
 

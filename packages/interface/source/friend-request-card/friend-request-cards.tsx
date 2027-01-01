@@ -6,7 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { FriendRequestCard } from './friend-request-card.tsx';
 
 export interface FriendRequestCardsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'profile' | 'room' | 'view'>;
 }
 
 const followPresentSenders = (props: FriendRequestCardsProps, senderIds: () => ReadonlySet<number>) => {

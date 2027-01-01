@@ -10,7 +10,7 @@ import { PromotionBrowser } from './promotion-browser.tsx';
 import { Reception } from './reception.tsx';
 
 interface HotelViewProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'hotelNews' | 'links' | 'locateImage' | 'player'>;
 }
 
 const NO_PLACE = {};

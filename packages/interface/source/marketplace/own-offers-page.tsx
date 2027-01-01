@@ -15,7 +15,7 @@ import { OwnOfferRow } from './own-offer-row.tsx';
 import styles from './own-offers.module.css';
 
 interface OwnOffersPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'marketplace'>;
 }
 
 const RefusalCard = (props: { readonly onClose: () => void }) => {

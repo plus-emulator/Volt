@@ -12,7 +12,7 @@ import styles from './club-required-window.module.css';
 
 interface ClubRequiredWindowProps {
   readonly action: 'join' | 'manage';
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'links'>;
 }
 
 const CLUB_REQUIRED_RULES: WindowRules = { size: [428, 215], place: 'center', margins: [33, 0, 3] };

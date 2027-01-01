@@ -6,7 +6,7 @@ import { putNewFirst } from '../put-new-first.ts';
 import { viewNewThings } from '../view-new-things.ts';
 import { type CompanionQuery, EVERY_RARITY, EVERY_TYPE, findCompanions } from './find-companions.ts';
 
-type CompanionSources = HotelControls;
+type CompanionSources = Pick<HotelControls, 'companions' | 'newThings' | 'room'>;
 
 export const createCompanionChoice = (controls: CompanionSources, kind: CompanionReference['kind']) => {
   const { commands, companions } = controls.companions;

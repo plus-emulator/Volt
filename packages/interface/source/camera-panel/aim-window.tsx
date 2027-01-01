@@ -14,7 +14,7 @@ import { createShotChoice } from './create-shot-choice.ts';
 import { ShotRoll } from './shot-roll.tsx';
 
 interface AimWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'camera' | 'openHelpPage'>;
   readonly onEdit: (shot: CameraPhoto) => void;
   readonly onClose: () => void;
 }

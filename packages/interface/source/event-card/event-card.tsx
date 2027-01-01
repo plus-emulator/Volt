@@ -8,7 +8,7 @@ import { EventEditing } from './event-editing.tsx';
 import { EventIcon } from './event-icon.tsx';
 
 export interface EventCardProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'room' | 'roomEvents'>;
   readonly onPromote: () => void;
 }
 

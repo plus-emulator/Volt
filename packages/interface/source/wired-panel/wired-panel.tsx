@@ -29,12 +29,18 @@ import styles from './wired-panel.module.css';
 
 interface WiredPanelProps {
   readonly box: WiredBox;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'announcements' | 'building' | 'groups' | 'picking' | 'preferences' | 'room' | 'wired' | 'wiredRoom'
+  >;
 }
 
 const USUAL_WIDTH = 240;
 
-const nameBox = async (furnitureId: number, { building, room }: HotelControls): Promise<string> => {
+const nameBox = async (
+  furnitureId: number,
+  { building, room }: Pick<HotelControls, 'building' | 'room'>,
+): Promise<string> => {
   const describe = await building.loadDescriber();
   const box = room.floorFurniture.get(furnitureId);
   return box ? describe({ kind: 'floor', typeId: box.typeId }).title : '';

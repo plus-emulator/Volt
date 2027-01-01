@@ -9,7 +9,7 @@ import '../window-foundation.css';
 
 interface FriendTabMenuProps {
   readonly menuId: string;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'profile' | 'progress'>;
   readonly friend: Friend;
   readonly news: readonly FriendNews[] | undefined;
 }

@@ -13,7 +13,7 @@ import { describeClubDays } from './describe-club-days.ts';
 import { ClubGiftQuestion } from './club-gift-question.tsx';
 
 interface ClubGiftsPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'club'>;
 }
 
 interface GiftCountTextProps {
@@ -32,7 +32,7 @@ const GiftCountText = (props: GiftCountTextProps) => {
   return <p class={styles['info']}>{describe()}</p>;
 };
 
-const createGiftChoice = ({ catalogue: { catalogue }, club }: HotelControls) => {
+const createGiftChoice = ({ catalogue: { catalogue }, club }: Pick<HotelControls, 'catalogue' | 'club'>) => {
   const [chosen, setChosen] = createSignal<ClubGift>();
   const readText = useWindowTexts();
   const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));

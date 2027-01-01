@@ -20,7 +20,7 @@ import { listMissing } from './measure-collection.ts';
 interface HabbiconPurchaseProps {
   readonly order: HabbiconOrder;
   readonly book: HabbiconBook;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'habbicons' | 'locateImage' | 'purse'>;
   readonly onClose: () => void;
 }
 

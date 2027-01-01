@@ -9,7 +9,7 @@ const ReachedLevelWindow = lazy(() => import('../reached-level/reached-level-win
 });
 
 interface OpenReachedLevelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 export const OpenReachedLevel = (props: OpenReachedLevelProps) => {

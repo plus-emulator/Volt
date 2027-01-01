@@ -6,7 +6,7 @@ export const RECOLOR_LAYOUT = 'recolorable_furniture';
 
 interface RecoloredPage {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue'>;
 }
 
 export interface Recoloring {

@@ -8,7 +8,7 @@ import styles from './event-card.module.css';
 
 interface EventEditingProps {
   readonly event: RunningEvent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'room' | 'roomEvents'>;
   readonly onPromote: () => void;
 }
 

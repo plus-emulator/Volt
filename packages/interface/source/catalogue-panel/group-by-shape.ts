@@ -54,7 +54,7 @@ const groupByShape = (offers: readonly CatalogueOffer[], findShape: ShapeFinder)
 };
 
 export const followShapes = (
-  props: { readonly page: CataloguePage; readonly controls: HotelControls },
+  props: { readonly page: CataloguePage; readonly controls: Pick<HotelControls, 'catalogue'> },
   offer: Accessor<CatalogueOffer | undefined>,
 ) => {
   const isGrouped = () => props.page.layout === COLOR_LAYOUT;

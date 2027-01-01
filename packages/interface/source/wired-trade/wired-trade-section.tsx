@@ -11,7 +11,7 @@ import { TradeTerms } from './trade-terms.tsx';
 import { WiredOffers } from './wired-offers.tsx';
 
 interface WiredTradeSectionProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'wiredChests'>;
   readonly trade: WiredTrade;
   readonly onCancel: () => void;
 }

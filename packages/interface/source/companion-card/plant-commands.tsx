@@ -9,7 +9,7 @@ import { ShopCommand } from './shop-command.tsx';
 interface PlantCommandsProps {
   readonly petId: number;
   readonly plant: PlantCondition;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'companions' | 'contents' | 'links'>;
   readonly onBreed: () => void;
 }
 

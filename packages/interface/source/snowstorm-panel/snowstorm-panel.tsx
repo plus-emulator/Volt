@@ -12,7 +12,10 @@ import styles from './snowstorm-panel.module.css';
 import { type SnowstormPageName, StartPage } from './start-page.tsx';
 
 interface SnowstormPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'catalogue' | 'groups' | 'links' | 'locateImage' | 'player' | 'profile' | 'purse' | 'snowstorm'
+  >;
   readonly onClose: () => void;
 }
 

@@ -7,7 +7,7 @@ import styles from './speech-card.module.css';
 
 interface SpeakerSignProps {
   readonly speaker: HolderReference;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'room'>;
 }
 
 const AvatarSign = (props: { readonly avatar: Avatar }) => {

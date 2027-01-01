@@ -5,7 +5,10 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 type Presence = 'online' | 'offline' | 'unknown';
 
-export const followPresence = (subject: ReportSubject, { friends, room }: HotelControls): Accessor<Presence> => {
+export const followPresence = (
+  subject: ReportSubject,
+  { friends, room }: Pick<HotelControls, 'friends' | 'room'>,
+): Accessor<Presence> => {
   if (subject.kind === 'room' || subject.kind === 'forum') return () => 'online';
   const isInRoom = followSource(room, ({ avatars }) => findPlayerAvatar(avatars, subject.accountId) !== undefined);
   const friend = followSource(friends.friends, ({ friendsById }) => friendsById.get(subject.accountId));

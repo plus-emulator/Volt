@@ -6,7 +6,18 @@ import { OpenPanel } from './open-panel.tsx';
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
 interface OpenNavigatorProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'contributions'
+    | 'groups'
+    | 'links'
+    | 'locateImage'
+    | 'navigator'
+    | 'openHelpPage'
+    | 'ownership'
+    | 'player'
+    | 'profile'
+  >;
   readonly panels: OpenPanels;
 }
 

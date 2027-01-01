@@ -11,7 +11,10 @@ import { PetCommandList } from './pet-command-list.tsx';
 interface CompanionMenuProps {
   readonly target: Avatar;
   readonly permissions: CompanionPermissions;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'companions' | 'contents' | 'contributions' | 'links' | 'player' | 'room' | 'selection' | 'view'
+  >;
   readonly onStart: (task: CompanionTask) => void;
 }
 

@@ -9,7 +9,7 @@ import { findMembershipStep, type MembershipStep } from './membership-step.ts';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
 }
 
 export const ACCESS_PICTURES: Readonly<Record<GroupAccess, string>> = {

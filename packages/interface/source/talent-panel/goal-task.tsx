@@ -8,7 +8,7 @@ import styles from './talent-goal.module.css';
 interface GoalTaskProps {
   readonly trackName: TalentTrackName;
   readonly badgeCode: string;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'progress'>;
 }
 
 export const GoalTask = (props: GoalTaskProps) => {

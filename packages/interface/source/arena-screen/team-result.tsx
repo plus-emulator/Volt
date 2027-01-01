@@ -10,7 +10,7 @@ import styles from './team-result.module.css';
 interface TeamResultProps {
   readonly team: number;
   readonly result: MatchResult;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'player' | 'snowstorm'>;
   readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 

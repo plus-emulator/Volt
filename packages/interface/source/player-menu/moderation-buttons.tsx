@@ -22,7 +22,7 @@ const BANS = [
 interface ModerationButtonsProps {
   readonly submenu: PlayerSubmenu | undefined;
   readonly target: Avatar;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'moderation' | 'room'>;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;
 }

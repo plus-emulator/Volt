@@ -15,7 +15,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './marketplace.module.css';
 
 interface MarketPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'links' | 'marketplace' | 'purse'>;
 }
 
 const REFUSAL_TEXTS = {

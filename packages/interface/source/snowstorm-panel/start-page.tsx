@@ -18,7 +18,7 @@ import styles from './snowstorm-panel.module.css';
 export type SnowstormPageName = 'start' | 'lessons' | 'ranking';
 
 interface StartPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse' | 'snowstorm'>;
   readonly onOpenPage: (name: SnowstormPageName) => void;
 }
 

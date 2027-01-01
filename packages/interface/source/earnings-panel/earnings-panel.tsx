@@ -14,7 +14,7 @@ import { DucketLimitQuestion } from './ducket-limit-question.tsx';
 import styles from './earnings-panel.module.css';
 
 interface EarningsPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'progress' | 'purse'>;
   readonly onClose: () => void;
 }
 

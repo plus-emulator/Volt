@@ -4,7 +4,7 @@ import type { OngoingPurchase } from './create-purchase.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PlacedOffer {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue'>;
   readonly offer: CatalogueOffer;
 }
 

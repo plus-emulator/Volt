@@ -6,7 +6,7 @@ import styles from './friend-news-list.module.css';
 
 interface FriendNewsListProps {
   readonly news: readonly FriendNews[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'progress'>;
 }
 
 const NEWS_TEXTS = {

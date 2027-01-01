@@ -17,7 +17,11 @@ interface OngoingOrder extends Pick<Confirmation, 'notice' | 'cancel'>, Shortage
 }
 
 export const createHabbiconOrder = (
-  { catalogue: { catalogue }, habbicons: { commands }, purse }: HotelControls,
+  {
+    catalogue: { catalogue },
+    habbicons: { commands },
+    purse,
+  }: Pick<HotelControls, 'catalogue' | 'habbicons' | 'purse'>,
   { habbicon, set }: HabbiconOrder,
   onBought: () => void,
 ): OngoingOrder => {

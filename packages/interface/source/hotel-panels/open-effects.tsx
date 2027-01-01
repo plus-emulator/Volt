@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 const EffectChooser = lazy(() => import('../effect-chooser/effect-chooser.tsx'), { export: 'EffectChooser' });
 
 interface OpenEffectsProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'effects' | 'player' | 'room'>;
 }
 
 export const OpenEffects = (props: OpenEffectsProps) => (

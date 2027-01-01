@@ -7,7 +7,7 @@ import type { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 interface WiredButtonProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'preferences' | 'wired'>;
   readonly button: Component<ComponentProps<typeof ToolbarButton>>;
   readonly visit: RoomVisit;
 }

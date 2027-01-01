@@ -11,7 +11,7 @@ const NewsMark = lazy(() => import('./news-mark.tsx'), { export: 'NewsMark' });
 const FriendTabMenu = lazy(() => import('./friend-tab-menu.tsx'), { export: 'FriendTabMenu' });
 
 interface FriendTabProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'profile' | 'progress'>;
   readonly friend: Friend;
   readonly news: readonly FriendNews[] | undefined;
 }

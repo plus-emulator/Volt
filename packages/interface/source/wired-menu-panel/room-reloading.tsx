@@ -8,7 +8,7 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './room-settings-page.module.css';
 import parts from './wired-parts.module.css';
 
-export const RoomReloading = (props: { readonly controls: HotelControls }) => {
+export const RoomReloading = (props: { readonly controls: Pick<HotelControls, 'room' | 'wired' | 'wiredMenu'> }) => {
   const text = useWiredTexts();
   const { room } = props.controls;
   const { wired } = props.controls.wired;

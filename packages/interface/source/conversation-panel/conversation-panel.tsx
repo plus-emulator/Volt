@@ -15,7 +15,10 @@ import styles from './conversation-panel.module.css';
 import { MessageForm } from './message-form.tsx';
 
 interface ConversationPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'contributions' | 'friends' | 'habbicons' | 'newThings' | 'openPanel' | 'player' | 'profile'
+  >;
   readonly friend: Friend;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly onReport: (friend: Friend) => void;

@@ -8,7 +8,10 @@ import type { PanelOpening } from './panel-names.ts';
 const SnowstormPanel = lazy(() => import('../snowstorm-panel/snowstorm-panel.tsx'), { export: 'SnowstormPanel' });
 
 interface OpenSnowstormProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'catalogue' | 'groups' | 'links' | 'locateImage' | 'player' | 'profile' | 'purse' | 'snowstorm'
+  >;
   readonly opening: PanelOpening | undefined;
   readonly onClose: () => void;
 }

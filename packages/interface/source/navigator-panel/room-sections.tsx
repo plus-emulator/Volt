@@ -20,7 +20,10 @@ const hasEvents = (category: string): boolean =>
 interface RoomSectionsProps {
   readonly found: FoundRooms;
   readonly tileCount: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'contributions' | 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'
+  >;
 }
 
 const followRoomLines = (props: RoomSectionsProps): Accessor<readonly RoomLine[]> => {

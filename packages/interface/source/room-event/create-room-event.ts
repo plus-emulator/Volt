@@ -19,7 +19,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 export interface RoomEventPageProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse' | 'room' | 'roomEvents'>;
 }
 
 type EventDraft = Omit<NewRoomEvent, 'pageId' | 'offerId' | 'isExtending'>;

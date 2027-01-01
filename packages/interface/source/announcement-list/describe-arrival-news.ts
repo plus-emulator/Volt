@@ -16,7 +16,7 @@ type NewsByKind = { readonly [News in ArrivalNews as News['kind']]: News };
 type ArrivalDescribers = {
   readonly [Kind in keyof NewsByKind]: (
     news: NewsByKind[Kind],
-    controls: HotelControls,
+    controls: Pick<HotelControls, 'progress'>,
   ) => ArrivalDescription | Promise<ArrivalDescription>;
 };
 
@@ -64,5 +64,5 @@ const ARRIVAL_DESCRIBERS: ArrivalDescribers = {
 export const describeArrivalNews = <Kind extends keyof NewsByKind>(
   kind: Kind,
   news: NewsByKind[Kind],
-  controls: HotelControls,
+  controls: Pick<HotelControls, 'progress'>,
 ): ArrivalDescription | Promise<ArrivalDescription> => ARRIVAL_DESCRIBERS[kind](news, controls);

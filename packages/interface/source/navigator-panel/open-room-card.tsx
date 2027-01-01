@@ -11,7 +11,7 @@ import styles from './open-room-card.module.css';
 interface OpenRoomCardProps {
   readonly spot: CardSpot;
   readonly found: FoundRooms;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'>;
 }
 
 export const ROOM_CARD_ID = 'room-card';

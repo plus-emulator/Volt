@@ -6,7 +6,7 @@ import { NavigatorAlert } from './navigator-alert.tsx';
 
 interface RoomLimitCardProps {
   readonly mostRooms: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'player'>;
   readonly onClose: () => void;
 }
 

@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 interface RequestFieldProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'links'>;
   readonly onChange: (request: string) => void;
 }
 

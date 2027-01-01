@@ -13,7 +13,7 @@ import styles from './profile-groups.module.css';
 interface ProfileGroupsProps {
   readonly groups: PlayerProfile['groups'];
   readonly isOwnProfile: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'links' | 'locateImage' | 'navigator' | 'player'>;
   readonly onBrowseGroups: () => void;
 }
 

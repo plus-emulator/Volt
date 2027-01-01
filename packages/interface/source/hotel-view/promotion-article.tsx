@@ -10,7 +10,7 @@ import styles from './promotion-article.module.css';
 
 interface PromotionArticleProps {
   readonly promotion: HotelPromotion;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage'>;
 }
 
 export const PromotionArticle = (props: PromotionArticleProps) => {

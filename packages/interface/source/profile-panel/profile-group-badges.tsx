@@ -13,7 +13,7 @@ interface ProfileGroupBadgesProps {
   readonly groups: PlayerProfile['groups'];
   readonly shownId: number | undefined;
   readonly canChooseFavourite: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
   readonly onShow: (groupId: number) => void;
 }
 

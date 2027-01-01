@@ -16,7 +16,7 @@ const VOUCHER_ANSWERS = {
 
 interface FrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'locateImage'>;
   readonly onOpenLink: (link: string) => void;
 }
 

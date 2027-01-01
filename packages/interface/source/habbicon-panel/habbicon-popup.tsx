@@ -12,7 +12,7 @@ interface HabbiconPopupProps {
   readonly habbicon: Habbicon;
   readonly title: string;
   readonly place: PopupPlace;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'locateImage'>;
   readonly onBuy: () => void;
   readonly onAct: () => void;
   readonly onClose: () => void;

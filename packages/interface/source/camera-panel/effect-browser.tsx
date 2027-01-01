@@ -11,7 +11,7 @@ import { EffectCell } from './effect-cell.tsx';
 import styles from './photo-editor.module.css';
 
 interface EffectBrowserProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'camera' | 'locateImage' | 'progress'>;
   readonly photo: HTMLImageElement;
   readonly edit: PhotoEdit;
 }

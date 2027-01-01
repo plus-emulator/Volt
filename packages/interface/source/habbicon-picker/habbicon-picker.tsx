@@ -10,7 +10,7 @@ import { HabbiconSections } from './habbicon-sections.tsx';
 import { listHabbiconRows } from './list-habbicon-rows.ts';
 
 interface HabbiconPickerProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'newThings' | 'openPanel'>;
   readonly onChoose: (habbiconId: number) => void;
   readonly onClose: () => void;
 }

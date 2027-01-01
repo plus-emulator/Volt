@@ -14,7 +14,7 @@ export interface RoomEntryProps {
   readonly listing: RoomListing;
   readonly title: string;
   readonly hasPicture: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'navigator'>;
 }
 
 const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey>>> = {

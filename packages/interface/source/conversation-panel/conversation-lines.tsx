@@ -10,7 +10,7 @@ import styles from './conversation-lines.module.css';
 import { AdviceBox } from './advice-box.tsx';
 
 interface ConversationLinesProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'player' | 'profile'>;
   readonly friend: Friend;
 }
 

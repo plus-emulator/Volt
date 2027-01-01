@@ -14,7 +14,7 @@ import { MembershipQuestion } from './membership-question.tsx';
 
 interface ClubPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'club' | 'links' | 'locateImage' | 'openHelpPage' | 'purse'>;
 }
 
 const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {

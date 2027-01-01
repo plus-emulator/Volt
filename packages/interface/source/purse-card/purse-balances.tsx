@@ -15,7 +15,7 @@ import styles from './purse-balances.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PurseBalancesProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'purse'>;
 }
 
 const SHOP_LINK = 'catalog/open';

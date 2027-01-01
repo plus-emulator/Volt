@@ -10,14 +10,17 @@ import { createContentFinder, type PanelContent } from './create-content-finder.
 
 interface BoxPanelsProps {
   readonly content: PanelContent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'contents' | 'locateImage' | 'openPanel' | 'player' | 'purse' | 'room' | 'selection'
+  >;
 }
 
 const STAR_PATH = 'Quests/ach_receive_star.png';
 
 interface OpenedGiftProps {
   readonly gift: OpenedGiftContent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'contents' | 'locateImage' | 'selection'>;
   readonly onGiveBack: (senderName: string) => void;
 }
 

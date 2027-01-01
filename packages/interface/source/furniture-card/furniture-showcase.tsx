@@ -9,7 +9,7 @@ import { LimitedPlate } from './limited-plate.tsx';
 
 interface FurnitureShowcaseProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'locateImage'>;
 }
 
 export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {

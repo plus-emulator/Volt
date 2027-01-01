@@ -6,7 +6,7 @@ import { WaitingReportPanel } from '../waiting-report/waiting-report-panel.tsx';
 import { ReportPanel } from './report-panel.tsx';
 
 interface ReportWindowsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'openPanel' | 'player' | 'room' | 'safety'>;
 }
 
 export const ReportWindows = (props: ReportWindowsProps) => {

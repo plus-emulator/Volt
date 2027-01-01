@@ -6,7 +6,21 @@ import { followSource } from '../follow-source.ts';
 const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export: 'ChestPanel' });
 const ContractPanel = lazy(() => import('../contract-panel/contract-panel.tsx'), { export: 'ContractPanel' });
 
-export const OpenChests = (props: { readonly controls: HotelControls }) => {
+export const OpenChests = (props: {
+  readonly controls: Pick<
+    HotelControls,
+    | 'building'
+    | 'contents'
+    | 'links'
+    | 'locateImage'
+    | 'player'
+    | 'profile'
+    | 'purse'
+    | 'room'
+    | 'wired'
+    | 'wiredChests'
+  >;
+}) => {
   const content = followSource(props.controls.wiredChests.chests, (source) => source.content);
   return (
     <>

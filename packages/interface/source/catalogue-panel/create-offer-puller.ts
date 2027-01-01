@@ -10,7 +10,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface PullSources {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'club' | 'room'>;
   readonly groupChoice?: GroupChoice;
 }
 

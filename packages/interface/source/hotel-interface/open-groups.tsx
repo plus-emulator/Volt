@@ -10,7 +10,12 @@ const InvitationWindow = lazy(() => import('../group-invitation/invitation-windo
   export: 'InvitationWindow',
 });
 
-export const OpenGroups = (props: { readonly controls: HotelControls }) => {
+export const OpenGroups = (props: {
+  readonly controls: Pick<
+    HotelControls,
+    'friends' | 'groups' | 'links' | 'locateImage' | 'navigator' | 'player' | 'profile' | 'purse'
+  >;
+}) => {
   const { clubNeed, founding, wanted } = props.controls.groups.windows;
   const isOpen = () => wanted() !== undefined || clubNeed() !== undefined;
   const invitation = followSource(props.controls.groups.invitations, (invitations) => invitations.asking);

@@ -19,7 +19,10 @@ export type WiredField = (props: { readonly form: WiredForm }) => SolidElement;
 
 interface FormSources {
   readonly box: WiredBox;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'announcements' | 'groups' | 'picking' | 'preferences' | 'wired' | 'wiredRoom'
+  >;
   readonly rows: readonly SourceRow[];
   readonly style: WiredStyle;
   readonly text: WiredTextReader;
@@ -38,7 +41,10 @@ type FaultReader = () => FieldText | undefined;
 
 export class WiredForm {
   readonly box: WiredBox;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'announcements' | 'groups' | 'picking' | 'preferences' | 'wired' | 'wiredRoom'
+  >;
   readonly rows: readonly SourceRow[];
   readonly style: WiredStyle;
   readonly text: (text: FieldText, values?: TextValues) => string;

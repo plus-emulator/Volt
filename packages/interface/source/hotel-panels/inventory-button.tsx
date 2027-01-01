@@ -6,7 +6,7 @@ import { PanelButton } from './panel-button.tsx';
 import type { ToolbarToggles } from './panel-names.ts';
 
 interface InventoryButtonProps extends ToolbarToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'newThings'>;
   readonly visit: RoomVisit;
 }
 

@@ -15,7 +15,12 @@ const followOpenGroup = (controls: GroupControls): Accessor<GroupDetails | undef
   });
 };
 
-export const GroupWindows = (props: { readonly controls: HotelControls }) => {
+export const GroupWindows = (props: {
+  readonly controls: Pick<
+    HotelControls,
+    'friends' | 'groups' | 'links' | 'locateImage' | 'navigator' | 'player' | 'profile'
+  >;
+}) => {
   const details = followOpenGroup(props.controls.groups);
   return (
     <>

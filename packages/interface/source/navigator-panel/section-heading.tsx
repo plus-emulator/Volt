@@ -8,7 +8,7 @@ import { SectionButtons } from './section-buttons.tsx';
 
 interface SectionHeadingProps {
   readonly roomLine: RoomLine;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'player'>;
 }
 
 export const SectionHeading = (props: SectionHeadingProps) => {

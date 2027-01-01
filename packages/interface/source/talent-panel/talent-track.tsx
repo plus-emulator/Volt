@@ -11,7 +11,7 @@ import styles from './talent-panel.module.css';
 interface TalentTrackProps {
   readonly trackName: TalentTrackName;
   readonly levels: readonly TalentLevel[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'links' | 'locateImage' | 'player' | 'progress'>;
   readonly onLeave: () => void;
   readonly onShowCitizenship: () => void;
 }

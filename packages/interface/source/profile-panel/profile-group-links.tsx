@@ -8,7 +8,7 @@ import styles from './profile-group-details.module.css';
 
 interface ProfileGroupLinksProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'links' | 'navigator' | 'player'>;
 }
 
 const GROUP_FURNITURE_LINK = 'catalog/open/guild_custom_furni';

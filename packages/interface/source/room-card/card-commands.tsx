@@ -30,7 +30,7 @@ const CardCommand = (props: CardCommandProps) => (
 
 interface CardCommandsProps {
   readonly listing: RoomListing;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'player'>;
   readonly onClose: () => void;
 }
 

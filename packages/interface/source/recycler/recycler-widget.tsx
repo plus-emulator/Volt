@@ -10,7 +10,7 @@ import { SwingingPointer } from './swinging-pointer.tsx';
 import styles from './recycler-widget.module.css';
 
 interface RecyclerWidgetProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'recycler'>;
   readonly recycling: Recycling;
   readonly secondsToWait: number;
   readonly isClosed: boolean;
@@ -26,7 +26,7 @@ const Container = (props: { readonly name: string }) => (
   </span>
 );
 
-const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: HotelControls }) => {
+const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: Pick<HotelControls, 'building'> }) => {
   const describer = createMemo(() => props.controls.building.loadDescriber());
   return (
     <img
@@ -39,7 +39,7 @@ const Slot = (props: { readonly furniture: OwnedFurniture; readonly controls: Ho
 };
 
 interface SlotsProps extends Pick<RecyclerWidgetProps, 'recycling' | 'onAdd'> {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'recycler'>;
 }
 
 const Slots = (props: SlotsProps) => {

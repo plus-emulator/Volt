@@ -15,7 +15,7 @@ interface HabbiconSetPageProps {
   readonly title: string;
   readonly description: string;
   readonly choice: HabbiconChoice;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'locateImage'>;
   readonly onBuy: () => void;
 }
 

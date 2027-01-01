@@ -10,7 +10,7 @@ import styles from './finished-quest-tracker.module.css';
 interface FinishedQuestTrackerProps {
   readonly quest: Quest;
   readonly describe: ProgressText;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage'>;
 }
 
 const CHECK_PICTURES = [1, 2, 3, 4, 5, 6, 4];

@@ -7,7 +7,9 @@ const TargetedOfferPanel = lazy(() => import('../targeted-offer-panel/targeted-o
   export: 'TargetedOfferPanel',
 });
 
-export const OpenTargetedOffer = (props: { readonly controls: HotelControls }) => {
+export const OpenTargetedOffer = (props: {
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse' | 'targetedOffers'>;
+}) => {
   const offer = followSource(props.controls.targetedOffers.targetedOffers, (source) => source.offer);
   const openOffer = () => (offer()?.isMinimized ? undefined : offer());
   return (

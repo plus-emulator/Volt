@@ -8,7 +8,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlayerSheetButtonsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'avatar' | 'chatField' | 'friends' | 'player' | 'profile' | 'room' | 'trade'>;
   readonly target: Avatar;
   readonly onClose: () => void;
 }

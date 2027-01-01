@@ -14,7 +14,7 @@ import styles from './groups-panel.module.css';
 import { InvitationSettings } from './invitation-settings.tsx';
 
 interface GroupsPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'groups' | 'links' | 'navigator' | 'player'>;
   readonly onClose: () => void;
 }
 

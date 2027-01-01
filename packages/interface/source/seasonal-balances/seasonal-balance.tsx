@@ -6,7 +6,7 @@ import { createBalanceChange } from './create-balance-change.ts';
 import styles from './seasonal-balances.module.css';
 
 interface SeasonalBalanceProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage'>;
   readonly pointsType: number;
   readonly amount: number;
 }

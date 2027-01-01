@@ -18,7 +18,7 @@ interface PageBrowserProps {
   readonly tabs: readonly CatalogueNode[];
   readonly path: CataloguePath;
   readonly search: CatalogueSearch;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage'>;
   readonly onOpen: (node: CatalogueNode, chosenOfferId?: number) => void;
   readonly isFolded: boolean;
   readonly onFold: (path: CataloguePath) => void;

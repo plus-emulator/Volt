@@ -6,7 +6,7 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 
 const QuizPanel = lazy(() => import('../quiz-panel/quiz-panel.tsx'), { export: 'QuizPanel' });
 
-export const OpenQuiz = (props: { readonly controls: HotelControls }) => {
+export const OpenQuiz = (props: { readonly controls: Pick<HotelControls, 'locateImage' | 'safety'> }) => {
   const quiz = followSource(props.controls.safety.quizzes, ({ started }) => started);
   return (
     <LoadedPanel when={hideDismissed(quiz())} isKeyed>

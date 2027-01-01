@@ -34,7 +34,9 @@ export interface Recycling extends Pick<Spin, 'plan' | 'abort'> {
   readonly spin: () => void;
 }
 
-export const createRecycling = (controls: HotelControls): Recycling => {
+export const createRecycling = (
+  controls: Pick<HotelControls, 'building' | 'purse' | 'recycler' | 'trade'>,
+): Recycling => {
   const { commands, recycler, settings } = controls.recycler;
   const readText = useWindowTexts();
   const { canPay, ...shortage } = createShortage(controls.purse);

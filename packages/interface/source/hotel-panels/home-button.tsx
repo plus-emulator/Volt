@@ -8,7 +8,7 @@ import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { PanelToggles } from './panel-names.ts';
 
 interface HomeButtonProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator'>;
   readonly button: Component<ComponentProps<typeof ToolbarButton>>;
   readonly caption: 'label' | 'tooltip';
   readonly visit: RoomVisit;

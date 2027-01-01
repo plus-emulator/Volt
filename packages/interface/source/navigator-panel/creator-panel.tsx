@@ -14,7 +14,7 @@ import styles from './creator-panel.module.css';
 import { ModelGrid } from './model-grid.tsx';
 
 interface CreatorPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'navigator' | 'player'>;
   readonly onClose: () => void;
 }
 

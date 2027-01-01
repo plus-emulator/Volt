@@ -8,7 +8,7 @@ import styles from './bonus-rare-card.module.css';
 
 interface BonusRareCardProps {
   readonly bonusRare: BonusRare;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'hotelNews' | 'links'>;
 }
 
 const SHOP_LINK = 'catalog/open';

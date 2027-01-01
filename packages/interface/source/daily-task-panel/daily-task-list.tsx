@@ -7,7 +7,7 @@ import styles from './daily-task-list.module.css';
 
 interface DailyTaskListProps {
   readonly tasks: readonly DailyTask[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'progress'>;
 }
 
 export const DailyTaskList = (props: DailyTaskListProps) => {

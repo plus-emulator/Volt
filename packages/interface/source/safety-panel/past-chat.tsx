@@ -12,7 +12,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './safety-panel.module.css';
 
 interface PastChatProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'player' | 'safety'>;
 }
 
 const ROW_HEIGHT = 48;

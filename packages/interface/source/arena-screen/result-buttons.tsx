@@ -13,7 +13,7 @@ import styles from './match-result-card.module.css';
 
 interface ResultButtonsProps {
   readonly result: MatchResult;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'locateImage' | 'player' | 'purse' | 'snowstorm'>;
 }
 
 interface MainButtonProps extends ResultButtonsProps {

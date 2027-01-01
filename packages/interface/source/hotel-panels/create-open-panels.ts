@@ -6,7 +6,7 @@ import type { OpenPanelMap, PanelName } from './panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PanelSources {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'loadPanelCommands' | 'panelRequest'>;
   readonly visit: RoomVisit;
 }
 

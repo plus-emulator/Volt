@@ -6,7 +6,7 @@ import { PanelCall } from '../panel/panel-call.ts';
 const RewardPanel = lazy(() => import('../reward-panel/reward-panel.tsx'), { export: 'RewardPanel' });
 
 interface OpenRewardsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'building' | 'links'>;
 }
 
 export const OpenRewards = (props: OpenRewardsProps) => (

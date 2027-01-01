@@ -10,7 +10,10 @@ import { PhotoCheckout } from './photo-checkout.tsx';
 import { PhotoEditor } from './photo-editor.tsx';
 
 interface CameraPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'camera' | 'locateImage' | 'openHelpPage' | 'openPanel' | 'progress' | 'purse'
+  >;
   readonly onClose: () => void;
 }
 

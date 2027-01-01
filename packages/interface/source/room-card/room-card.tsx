@@ -12,7 +12,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 interface RoomCardProps {
   readonly listing: RoomListing;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'>;
   readonly onClose: () => void;
 }
 

@@ -10,7 +10,7 @@ import { QuestTracker } from './quest-tracker.tsx';
 const QuestDetails = lazy(() => import('./quest-details.tsx'), { export: 'QuestDetails' });
 
 interface QuestCardProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 const NO_QUEST = 0;

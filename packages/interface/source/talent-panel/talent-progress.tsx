@@ -10,7 +10,7 @@ interface TalentProgressProps {
   readonly trackName: TalentTrackName;
   readonly levels: readonly TalentLevel[];
   readonly openIndex: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player' | 'progress'>;
   readonly onShowLevel: (index: number) => void;
 }
 

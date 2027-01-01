@@ -5,7 +5,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface DismountButtonProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'companions' | 'player' | 'room'>;
 }
 
 export const DismountButton = (props: DismountButtonProps) => {

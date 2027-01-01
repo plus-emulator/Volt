@@ -14,7 +14,7 @@ import styles from './quest-details.module.css';
 interface QuestDetailsProps {
   readonly quest: Quest;
   readonly describe: ProgressDescriber;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
   readonly onClose: () => void;
 }
 

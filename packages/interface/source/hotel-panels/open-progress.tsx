@@ -19,7 +19,10 @@ const PROGRESS_PANELS: Readonly<Record<ProgressName, Component<ProgressPanelProp
 };
 
 interface OpenProgressProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'badges' | 'contents' | 'links' | 'locateImage' | 'newThings' | 'player' | 'profile' | 'progress'
+  >;
 }
 
 export const OpenProgress = (props: OpenProgressProps) => (

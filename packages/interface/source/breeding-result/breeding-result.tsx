@@ -13,7 +13,7 @@ import styles from './breeding-result.module.css';
 
 interface BreedingResultProps {
   readonly seeds: readonly BredSeed[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'companions' | 'player'>;
 }
 
 const RESULT_RULES: WindowRules = { size: [275, 'auto'], place: 'center', margins: [36, 3, 0] };

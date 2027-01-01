@@ -9,7 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './message-form.module.css';
 
 interface MessageFormProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'friends' | 'habbicons' | 'newThings' | 'openPanel'>;
   readonly friend: Friend;
 }
 

@@ -9,7 +9,7 @@ import { PickerButton } from '../picker-button/picker-button.tsx';
 const HabbiconPicker = lazy(() => import('./habbicon-picker.tsx'), { export: 'HabbiconPicker' });
 
 interface OpenHabbiconPickerProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'newThings' | 'openPanel'>;
   readonly look: 'field' | 'note';
   readonly onChoose: (habbiconId: number) => void;
 }

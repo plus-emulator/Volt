@@ -12,7 +12,7 @@ import styles from './photo-checkout.module.css';
 import { PhotoOffers } from './photo-offers.tsx';
 
 interface PhotoCheckoutProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'camera' | 'openPanel' | 'purse'>;
   readonly onClose: () => void;
 }
 

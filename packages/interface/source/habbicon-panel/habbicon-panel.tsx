@@ -17,7 +17,7 @@ import { HabbiconPurchase } from './habbicon-purchase.tsx';
 import { HabbiconTray, type TrayName } from './habbicon-tray.tsx';
 
 interface HabbiconPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'habbicons' | 'locateImage' | 'newThings' | 'purse'>;
   readonly onClose: () => void;
 }
 
@@ -29,7 +29,7 @@ const TABS = [
 
 interface HabbiconHubProps {
   readonly book: HabbiconBook;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'locateImage'>;
   readonly onOrder: (order: HabbiconOrder) => void;
 }
 

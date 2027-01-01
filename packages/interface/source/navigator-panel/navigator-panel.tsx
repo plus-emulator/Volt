@@ -11,7 +11,18 @@ import styles from './navigator-panel.module.css';
 import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 
 export interface NavigatorPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'contributions'
+    | 'groups'
+    | 'links'
+    | 'locateImage'
+    | 'navigator'
+    | 'openHelpPage'
+    | 'ownership'
+    | 'player'
+    | 'profile'
+  >;
   readonly onCreate: () => void;
   readonly onClose: () => void;
 }

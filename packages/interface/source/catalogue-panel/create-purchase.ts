@@ -80,7 +80,10 @@ export const createPurchaseConfirmation = (
   };
 };
 
-export const createPurchase = (controls: HotelControls, readTarget: () => PurchaseTarget): OngoingPurchase => {
+export const createPurchase = (
+  controls: Pick<HotelControls, 'catalogue' | 'purse'>,
+  readTarget: () => PurchaseTarget,
+): OngoingPurchase => {
   let picture: Element | undefined;
   const { purse } = controls;
   const { catalogue } = controls.catalogue;

@@ -14,7 +14,7 @@ const POINTER_SPACE = 11;
 const placeOverHead: FramePlacer = ({ x, y }) => ({ x, y: y - POINTER_SPACE });
 
 interface NameTagProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'room' | 'view'>;
   readonly roomIndex: number;
   readonly isArrivedFriend?: boolean;
   readonly shownMilliseconds: (avatar: Avatar) => number | undefined;

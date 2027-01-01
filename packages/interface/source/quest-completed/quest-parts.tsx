@@ -6,7 +6,7 @@ import { QuestCard } from '../quest-card/quest-card.tsx';
 import { QuestCompletedDialog } from './quest-completed-dialog.tsx';
 
 interface QuestPartsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 export const QuestParts = (props: QuestPartsProps) => {

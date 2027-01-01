@@ -28,7 +28,7 @@ type ContentByKind = { readonly [Content in NoticeContent as Content['kind']]: C
 type NoticeDescribers = {
   readonly [Kind in keyof ContentByKind]: (
     content: ContentByKind[Kind],
-    controls: HotelControls,
+    controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress'>,
   ) => NoticeDescription | Promise<NoticeDescription>;
 };
 
@@ -110,5 +110,5 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
 export const describeNotice = <Kind extends keyof ContentByKind>(
   kind: Kind,
   content: ContentByKind[Kind],
-  controls: HotelControls,
+  controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress'>,
 ): NoticeDescription | Promise<NoticeDescription> => NOTICE_DESCRIBERS[kind](content, controls);

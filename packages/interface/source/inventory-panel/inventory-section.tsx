@@ -6,7 +6,10 @@ import { CompanionBrowser } from './companion-browser.tsx';
 import { FurnitureSection } from './furniture-section.tsx';
 
 interface InventorySectionProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'badges' | 'building' | 'catalogue' | 'companions' | 'contributions' | 'music' | 'newThings' | 'player' | 'room'
+  >;
   readonly canBuild: boolean;
   readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;

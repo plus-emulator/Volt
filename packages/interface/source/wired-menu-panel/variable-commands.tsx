@@ -10,7 +10,7 @@ import { isKept, MADE_BY_HOTEL, MADE_BY_PLAYER } from './read-variable.ts';
 import styles from './variables-page.module.css';
 
 interface VariableCommandsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'picking' | 'room' | 'view' | 'wired' | 'wiredMenu'>;
   readonly variable: WiredVariable | undefined;
   readonly onManage: (variableId: string) => void;
 }

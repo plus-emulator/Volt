@@ -29,7 +29,7 @@ interface OfferPreviewProps {
   readonly isWorn?: boolean;
   readonly songKey?: string | undefined;
   readonly price?: Price | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage' | 'music'>;
   readonly onPull?: () => void;
 }
 

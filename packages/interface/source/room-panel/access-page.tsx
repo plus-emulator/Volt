@@ -16,7 +16,7 @@ import type { SettingsPageProps } from './settings-page-props.ts';
 
 interface AccessPageProps extends SettingsPageProps {
   readonly hasGroup: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'openHelpPage' | 'player'>;
 }
 
 interface PasswordFieldProps extends SettingsPageProps {

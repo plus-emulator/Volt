@@ -11,7 +11,7 @@ import parts from './wired-parts.module.css';
 
 const LOCKING_PAUSE = 500;
 
-export const ChestLocks = (props: { readonly controls: HotelControls }) => {
+export const ChestLocks = (props: { readonly controls: Pick<HotelControls, 'room' | 'wired' | 'wiredChests'> }) => {
   const text = useWiredTexts();
   const { room } = props.controls;
   const { wired } = props.controls.wired;

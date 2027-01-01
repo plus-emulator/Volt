@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 
 interface MatchPurchaseProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'locateImage' | 'purse' | 'snowstorm'>;
   readonly children: (choose: (offer: MatchOffer) => void) => SolidElement;
 }
 

@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-offers.module.css';
 
 interface MatchOffersProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'locateImage' | 'purse' | 'snowstorm'>;
   readonly matchesLeft: number;
   readonly offers: readonly MatchOffer[];
 }

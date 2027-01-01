@@ -20,7 +20,7 @@ import styles from './targeted-offer-panel.module.css';
 
 interface TargetedOfferPanelProps {
   readonly offer: TargetedOffer;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse' | 'targetedOffers'>;
 }
 
 const OFFER_RULES: WindowRules = { size: [575, 430], place: 'center', margins: [33, 1, 3] };

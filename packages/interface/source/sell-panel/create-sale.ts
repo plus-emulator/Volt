@@ -9,7 +9,7 @@ import type { TextReader } from '../window-texts.tsx';
 interface SaleOptions {
   readonly stack: FurnitureStack;
   readonly rules: MarketplaceRules;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'marketplace'>;
   readonly readText: TextReader;
 }
 

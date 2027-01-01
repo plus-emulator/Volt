@@ -10,7 +10,7 @@ import { useWiredTexts, WiredTextProvider } from '../wired-texts.tsx';
 import styles from './donation-window.module.css';
 
 interface DonationWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'wired' | 'wiredChests'>;
   readonly onClose: () => void;
 }
 

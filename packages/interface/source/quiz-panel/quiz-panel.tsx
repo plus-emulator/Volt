@@ -17,7 +17,7 @@ import { QuizRule } from './quiz-rule.tsx';
 
 interface QuizPanelProps {
   readonly quiz: Quiz;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'safety'>;
 }
 
 const QUIZ_RULES: WindowRules = { size: [499, 470], place: 'center', margins: [70, 1, 1] };

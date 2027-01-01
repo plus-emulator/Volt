@@ -14,7 +14,7 @@ import { SpeakerSign } from './speaker-sign.tsx';
 
 interface SpeechCardProps {
   readonly card: Card;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'view' | 'wiredRoom'>;
 }
 
 const finishSpeech = ({ card, controls: { room, wiredRoom } }: SpeechCardProps, ending: SpeechEnding): void =>

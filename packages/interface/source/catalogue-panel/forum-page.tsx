@@ -14,7 +14,10 @@ import { useOfferPainter } from './purchase-question.tsx';
 
 interface ForumPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+  >;
   readonly groupChoice: GroupChoice;
 }
 

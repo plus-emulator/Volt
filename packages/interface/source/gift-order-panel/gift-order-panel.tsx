@@ -22,7 +22,10 @@ import { WrappingPicture } from './wrapping-picture.tsx';
 
 interface GiftOrderPanelProps {
   readonly order: GiftOrder;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'friends' | 'links' | 'locateImage' | 'player' | 'purse'
+  >;
 }
 
 interface GiftFormProps extends GiftOrderPanelProps {

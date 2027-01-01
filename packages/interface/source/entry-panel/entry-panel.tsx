@@ -8,7 +8,7 @@ import { RingPanel } from './ring-panel.tsx';
 
 interface EntryPanelProps {
   readonly lockedRoom: RoomListing | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'room'>;
   readonly visit: RoomVisit;
 }
 

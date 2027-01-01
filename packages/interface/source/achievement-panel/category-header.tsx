@@ -8,7 +8,7 @@ interface CategoryHeaderProps {
   readonly title: string;
   readonly group: CategoryGroup;
   readonly missingPictures: MissingPictures;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
   readonly onBack: () => void;
 }
 

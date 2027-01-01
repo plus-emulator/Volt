@@ -7,7 +7,7 @@ import styles from './card-owners.module.css';
 
 interface CardOwnersProps {
   readonly listing: RoomListing;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'profile'>;
   readonly onClose: () => void;
 }
 

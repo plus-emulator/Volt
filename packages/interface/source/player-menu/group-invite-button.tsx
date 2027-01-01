@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupInviteButtonProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'room'>;
   readonly target: Avatar;
 }
 

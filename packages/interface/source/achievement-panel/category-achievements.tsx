@@ -13,7 +13,7 @@ interface CategoryAchievementsProps {
   readonly group: CategoryGroup;
   readonly newIds: ReadonlySet<NewThingId>;
   readonly missingPictures: MissingPictures;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
   readonly onBack: () => void;
 }
 

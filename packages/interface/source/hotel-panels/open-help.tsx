@@ -10,7 +10,7 @@ const SafetyBooklet = lazy(() => import('../help-booklet/safety-booklet.tsx'), {
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface OpenHelpProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'locateImage' | 'player' | 'safety'>;
 }
 
 export const OpenHelp = (props: OpenHelpProps) => (

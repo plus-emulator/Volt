@@ -10,7 +10,7 @@ import { SnowballRack } from './snowball-rack.tsx';
 
 interface MatchBoardProps {
   readonly arena: Arena;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player'>;
 }
 
 export const MatchBoard = (props: MatchBoardProps) => {

@@ -5,7 +5,7 @@ import { FriendsButton } from './friends-button.tsx';
 import type { ToolbarToggles } from './panel-names.ts';
 
 interface ToolbarFriendsProps extends ToolbarToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'preferences' | 'profile' | 'progress'>;
   readonly visit: RoomVisit;
   readonly onFindFriends: () => void;
 }

@@ -24,7 +24,7 @@ const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
 const TOWARDS_THE_COVER = 4;
 
 interface ClubCenterProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'club' | 'links' | 'openHelpPage' | 'player'>;
   readonly onClose: () => void;
 }
 

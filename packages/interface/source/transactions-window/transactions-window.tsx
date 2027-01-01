@@ -14,7 +14,7 @@ import { TransactionsTop } from './transactions-top.tsx';
 import styles from './transactions-window.module.css';
 
 interface TransactionsWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'profile' | 'room' | 'wiredChests'>;
   readonly chestId?: number;
   readonly onClose: () => void;
 }

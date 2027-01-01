@@ -8,7 +8,7 @@ import styles from './calendar-panel.module.css';
 
 interface DayControlsProps {
   readonly calendar: Calendar;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player' | 'progress'>;
   readonly chosenDay: number;
   readonly onChoose: (day: number) => void;
 }

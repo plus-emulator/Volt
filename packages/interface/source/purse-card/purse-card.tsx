@@ -13,7 +13,10 @@ import { PurseBalances } from './purse-balances.tsx';
 import styles from './purse-card.module.css';
 
 interface PurseCardProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'club' | 'contributions' | 'links' | 'locateImage' | 'logOut' | 'progress' | 'purse'
+  >;
   readonly children: SolidElement;
   readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety') => void;
   readonly onOpenSettings: (section: SettingsSection) => void;

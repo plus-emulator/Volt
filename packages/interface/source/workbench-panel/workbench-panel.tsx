@@ -17,7 +17,7 @@ import { WorkbenchStatus } from './workbench-status.tsx';
 
 interface WorkbenchPanelProps {
   readonly workbench: WorkbenchContent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'contents' | 'player' | 'room'>;
 }
 
 const Shelves = (props: { readonly workshop: Workshop }) => {

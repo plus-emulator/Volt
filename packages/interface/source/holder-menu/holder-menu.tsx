@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface HolderMenuProps {
   readonly menu: Menu;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'selection' | 'view' | 'wiredRoom'>;
 }
 
 const HolderName = (props: HolderMenuProps) => {

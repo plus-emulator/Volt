@@ -9,7 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlantBreedingProps {
   readonly plant: Avatar;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'companions' | 'room' | 'selection' | 'view'>;
   readonly onClose: () => void;
 }
 

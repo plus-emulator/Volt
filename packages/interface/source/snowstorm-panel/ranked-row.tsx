@@ -8,7 +8,7 @@ import styles from './ranked-row.module.css';
 interface RankedRowProps {
   readonly entry: RankedContestant;
   readonly ranking: MatchRanking;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'player' | 'profile'>;
 }
 
 export const RankedRow = (props: RankedRowProps) => {

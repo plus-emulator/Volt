@@ -12,7 +12,7 @@ import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface MatchResultCardProps {
   readonly result: MatchResult;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'friends' | 'locateImage' | 'player' | 'purse' | 'snowstorm'>;
   readonly onAskFriend: (contestant: ContestantResult) => void;
 }
 

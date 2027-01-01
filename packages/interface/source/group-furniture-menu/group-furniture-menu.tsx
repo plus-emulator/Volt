@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupFurnitureMenuProps {
   readonly furniture: GroupFurniture;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'groups' | 'navigator' | 'selection' | 'view'>;
 }
 
 export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {

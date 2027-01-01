@@ -23,7 +23,7 @@ const HOURS_PER_DAY = 24;
 
 interface SellPanelProps {
   readonly stack: FurnitureStack;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'marketplace'>;
   readonly onClose: () => void;
 }
 

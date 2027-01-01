@@ -10,7 +10,7 @@ const OpenAlerts = lazy(() => import('./open-alerts.tsx'), { export: 'OpenAlerts
 
 interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress' | 'wiredRoom'>;
 }
 
 export const AnnouncementList = (props: AnnouncementListProps) => {

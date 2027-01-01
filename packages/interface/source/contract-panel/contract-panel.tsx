@@ -12,7 +12,7 @@ import { RewardRequirements } from './reward-requirements.tsx';
 import { RewardSections } from './reward-sections.tsx';
 
 interface ContractPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'wired' | 'wiredChests'>;
   readonly contract: WiredContract;
 }
 

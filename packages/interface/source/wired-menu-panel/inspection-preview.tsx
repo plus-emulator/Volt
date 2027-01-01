@@ -10,7 +10,7 @@ import styles from './inspection-page.module.css';
 import parts from './wired-parts.module.css';
 
 interface InspectionPreviewProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'locateImage' | 'picking' | 'room'>;
   readonly subject: WiredSubject;
   readonly boxIds: readonly number[];
 }

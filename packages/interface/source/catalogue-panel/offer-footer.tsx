@@ -13,7 +13,10 @@ import { PurchaseBar } from './purchase-bar.tsx';
 interface OfferFooterProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
+  >;
   readonly groupChoice: GroupChoice | undefined;
   readonly badgeCode?: string | undefined;
 }

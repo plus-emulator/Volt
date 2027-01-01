@@ -11,7 +11,7 @@ import { PastChatLines } from './past-chat-lines.tsx';
 import styles from './past-chat-tray.module.css';
 
 export interface PastChatTrayProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'clickAvatar' | 'moderation' | 'player' | 'preferences' | 'room' | 'safety'>;
 }
 
 export const PastChatTray = (props: PastChatTrayProps) => {

@@ -4,7 +4,7 @@ import type { RewardDescription } from '../load-reward-describer.ts';
 
 export const describeDoorReward = async (
   doorReward: DoorReward | undefined,
-  controls: HotelControls,
+  controls: Pick<HotelControls, 'contents' | 'locateImage' | 'progress'>,
 ): Promise<RewardDescription | undefined> => {
   if (!doorReward) return undefined;
   const { className, imagePath } = doorReward;

@@ -14,7 +14,7 @@ import { FIRST_PAGE } from '../wired-list/page-field.tsx';
 import { WiredPager } from '../wired-list/wired-pager.tsx';
 
 interface HoldingsWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'profile' | 'wired' | 'wiredMenu'>;
   readonly variableId: string;
   readonly onManage: (owner: HoldingOwner) => void;
   readonly onClose: () => void;

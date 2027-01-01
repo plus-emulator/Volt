@@ -15,7 +15,7 @@ import styles from './profile-identity.module.css';
 interface ProfileIdentityProps {
   readonly shown: PlayerProfile;
   readonly isOwnProfile: boolean;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'links' | 'locateImage' | 'openPanel' | 'player'>;
 }
 
 const FEWEST_UNITS = 3;

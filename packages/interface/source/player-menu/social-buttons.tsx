@@ -9,7 +9,10 @@ import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 interface SocialButtonsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'avatar' | 'chatField' | 'friends' | 'moderation' | 'player' | 'room' | 'safety' | 'trade'
+  >;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
   readonly onOpenSubmenu: (submenu: PlayerSubmenu) => void;

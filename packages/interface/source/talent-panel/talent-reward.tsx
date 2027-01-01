@@ -10,7 +10,7 @@ import styles from './talent-reward.module.css';
 
 interface TalentRewardProps {
   readonly level: TalentLevel;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'progress'>;
 }
 
 export const TalentReward = (props: TalentRewardProps) => {

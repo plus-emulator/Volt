@@ -4,7 +4,7 @@ import type { ToolbarToggles } from './panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface FriendsButtonProps extends ToolbarToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends'>;
 }
 
 export const FriendsButton = (props: FriendsButtonProps) => (

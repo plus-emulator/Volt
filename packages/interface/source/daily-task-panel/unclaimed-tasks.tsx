@@ -9,7 +9,7 @@ import { DailyTaskList } from './daily-task-list.tsx';
 
 interface UnclaimedTasksProps {
   readonly tasks: readonly DailyTask[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'progress'>;
   readonly onClose: () => void;
 }
 

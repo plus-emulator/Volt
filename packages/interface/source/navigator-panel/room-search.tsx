@@ -16,7 +16,10 @@ import { SearchBar } from './search-bar.tsx';
 const TABS = ['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS] as const;
 
 interface RoomSearchProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'contributions' | 'groups' | 'links' | 'locateImage' | 'navigator' | 'player' | 'profile'
+  >;
   readonly running: RunningSearch;
   readonly onCreate: () => void;
   readonly onClose: () => void;

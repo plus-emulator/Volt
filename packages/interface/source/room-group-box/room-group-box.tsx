@@ -11,12 +11,12 @@ import styles from './room-group-box.module.css';
 
 interface RoomGroupBoxProps {
   readonly groupId: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
 }
 
 interface GroupBoxProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
 }
 
 const GroupAction = (props: GroupBoxProps) => {

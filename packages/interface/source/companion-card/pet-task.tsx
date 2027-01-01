@@ -12,7 +12,7 @@ import { PlantBreeding } from './plant-breeding.tsx';
 interface PetTaskProps {
   readonly pet: Avatar;
   readonly task: CompanionTask | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'avatar' | 'companions' | 'openHelpPage' | 'room' | 'selection' | 'view'>;
   readonly onClose: () => void;
 }
 

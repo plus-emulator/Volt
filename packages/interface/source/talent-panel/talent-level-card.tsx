@@ -8,7 +8,7 @@ import styles from './talent-level.module.css';
 interface TalentLevelCardProps {
   readonly trackName: TalentTrackName;
   readonly level: TalentLevel;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage' | 'progress'>;
   readonly onChoose: (task: TalentTask) => void;
 }
 

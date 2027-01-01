@@ -11,7 +11,7 @@ interface RecyclerCardProps {
   readonly boxTypeId: FurnitureReference['id'];
   readonly date?: string;
   readonly prize?: OpenedGiftContent['product'];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'contents' | 'locateImage'>;
   readonly onOpen?: (() => void) | undefined;
   readonly onClose: () => void;
 }

@@ -9,7 +9,10 @@ const GroupFurnitureMenu = lazy(() => import('../group-furniture-menu/group-furn
 });
 
 interface OpenFurnitureMenuProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'contents' | 'groups' | 'navigator' | 'player' | 'selection' | 'view'
+  >;
 }
 
 export const OpenFurnitureMenu = (props: OpenFurnitureMenuProps) => {

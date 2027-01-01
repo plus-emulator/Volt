@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 interface ChosenHabbiconProps {
   readonly book: HabbiconBook;
   readonly choice: PopupChoice;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'locateImage'>;
   readonly isInTray: boolean;
   readonly onOrder: (order: HabbiconOrder) => void;
 }

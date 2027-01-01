@@ -8,7 +8,7 @@ import { PetTask } from './pet-task.tsx';
 interface CompanionTasksProps {
   readonly target: Avatar;
   readonly task: CompanionTask | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'avatar' | 'companions' | 'openHelpPage' | 'room' | 'selection' | 'view'>;
   readonly onClose: () => void;
 }
 

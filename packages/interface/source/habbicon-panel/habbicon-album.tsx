@@ -10,7 +10,7 @@ import { SetRail } from './set-rail.tsx';
 interface HabbiconAlbumProps {
   readonly book: HabbiconBook;
   readonly choice: HabbiconChoice;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'habbicons' | 'locateImage'>;
   readonly chosenSetId: number | undefined;
   readonly onChooseSet: (setId: number) => void;
   readonly onOrder: (order: HabbiconOrder) => void;

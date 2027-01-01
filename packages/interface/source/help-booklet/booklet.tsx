@@ -11,7 +11,7 @@ import { BookletTurns } from './booklet-turns.tsx';
 import styles from './booklet.module.css';
 
 export interface BookletWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'safety'>;
   readonly onClose: () => void;
 }
 

@@ -9,7 +9,7 @@ const PLAIN_IMAGE = 'ctlg_pet_note';
 
 interface NotesPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage'>;
 }
 
 export const NotesPage = (props: NotesPageProps) => (

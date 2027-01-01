@@ -11,7 +11,10 @@ import { MenuEntry } from './menu-entry.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 interface OwnMenuProps extends PanelToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'groups' | 'loadPanelCommands' | 'navigator' | 'player' | 'profile' | 'selection'
+  >;
   readonly isInRoom: boolean;
   readonly movedCount?: number;
   readonly children?: SolidElement;

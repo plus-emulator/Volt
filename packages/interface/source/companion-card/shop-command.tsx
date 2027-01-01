@@ -4,7 +4,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface ShopCommandProps {
   readonly className: string;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'contents' | 'links'>;
   readonly children: SolidElement;
 }
 

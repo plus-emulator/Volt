@@ -49,7 +49,10 @@ const SearchHeader = (props: SearchHeaderProps) => {
 
 interface SearchResultsProps {
   readonly offers: readonly SearchedOffer[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'music' | 'purse' | 'room'
+  >;
 }
 
 const placeOnPage = (pageId: number): CataloguePage => ({
@@ -62,7 +65,10 @@ const placeOnPage = (pageId: number): CataloguePage => ({
   promotions: [],
 });
 
-const SearchedPreview = (props: { readonly offer: CatalogueOffer | undefined; readonly controls: HotelControls }) => {
+const SearchedPreview = (props: {
+  readonly offer: CatalogueOffer | undefined;
+  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage' | 'music'>;
+}) => {
   const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   return (
     <Show

@@ -9,7 +9,7 @@ import { TurnArrow } from './turn-arrow.tsx';
 interface FriendTabsProps {
   readonly capacity: number;
   readonly pagedCapacity: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'profile' | 'progress'>;
 }
 
 const LEAST_TABS = 3;

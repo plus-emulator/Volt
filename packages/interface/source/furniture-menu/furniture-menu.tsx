@@ -14,7 +14,7 @@ interface MenuWords {
 
 interface FurnitureMenuProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'player' | 'selection' | 'view'>;
 }
 
 const WORDS: Readonly<Record<FurnitureMenuName, MenuWords>> = {

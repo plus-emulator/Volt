@@ -13,7 +13,10 @@ const ConversationPanel = lazy(() => import('../conversation-panel/conversation-
 const FriendsPanel = lazy(() => import('../friends-panel/friends-panel.tsx'), { export: 'FriendsPanel' });
 
 interface OpenFriendsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'contributions' | 'friends' | 'habbicons' | 'newThings' | 'openPanel' | 'player' | 'profile' | 'safety'
+  >;
   readonly panels: OpenPanels;
 }
 

@@ -3,5 +3,5 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 export interface OpenGroupProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'friends' | 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'>;
 }

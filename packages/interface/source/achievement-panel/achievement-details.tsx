@@ -11,7 +11,7 @@ import styles from './achievement-details.module.css';
 interface AchievementDetailsProps {
   readonly achievement: Achievement;
   readonly description: BadgeText;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
 }
 
 export const AchievementDetails = (props: AchievementDetailsProps) => {

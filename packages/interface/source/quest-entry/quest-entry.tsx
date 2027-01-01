@@ -14,7 +14,7 @@ interface QuestEntryProps {
   readonly categoryName: string;
   readonly quest: Quest | undefined;
   readonly describe: ProgressDescriber;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'progress'>;
   readonly details?: SolidElement;
 }
 

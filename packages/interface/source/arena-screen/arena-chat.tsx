@@ -10,7 +10,7 @@ import styles from './arena-chat.module.css';
 import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'preferences' | 'snowstorm'>;
   readonly askedFriend: TeamMember | undefined;
 }
 

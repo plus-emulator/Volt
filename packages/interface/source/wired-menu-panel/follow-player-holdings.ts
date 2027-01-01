@@ -6,7 +6,7 @@ import { createSearching } from '../searching-icon/create-searching.ts';
 import type { VariableWrite } from '../wired-menu-controls.ts';
 
 interface PlayerHoldingsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'wiredMenu'>;
   readonly owner: HoldingOwner;
 }
 

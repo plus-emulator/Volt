@@ -7,7 +7,7 @@ import styles from './seasonal-balances.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
 
 export interface SeasonalBalancesProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'purse'>;
 }
 
 const listBalances = ({ points }: Purse) =>

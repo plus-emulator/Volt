@@ -14,7 +14,7 @@ const OPEN_STATE = '1';
 const isOpenBoard = (furniture: FloorFurniture): furniture is ScoreBoard =>
   furniture.highScores !== undefined && furniture.state === OPEN_STATE;
 
-export const OpenHighScores = (props: { readonly controls: HotelControls }) => {
+export const OpenHighScores = (props: { readonly controls: Pick<HotelControls, 'room' | 'view'> }) => {
   const [board, setBoard] = createSignal<ScoreBoard | undefined>(
     [...props.controls.room.floorFurniture.values()].findLast(isOpenBoard),
   );

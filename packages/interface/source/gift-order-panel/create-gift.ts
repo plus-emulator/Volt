@@ -15,7 +15,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 interface GiftSources {
   readonly order: GiftOrder;
   readonly options: WrappingOptions;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'purse'>;
 }
 
 export interface Gift extends Shortage {

@@ -12,7 +12,7 @@ import { DayControls } from './day-controls.tsx';
 import { describeDoorReward } from './describe-door-reward.ts';
 
 interface CalendarPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'locateImage' | 'player' | 'progress'>;
   readonly onClose: () => void;
 }
 

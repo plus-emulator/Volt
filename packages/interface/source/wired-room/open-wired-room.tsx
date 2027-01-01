@@ -14,7 +14,19 @@ const VariablePictures = lazy(() => import('../variable-pictures/variable-pictur
 });
 
 interface OpenWiredRoomProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'building'
+    | 'chatField'
+    | 'navigator'
+    | 'preferences'
+    | 'profile'
+    | 'room'
+    | 'selection'
+    | 'view'
+    | 'wired'
+    | 'wiredRoom'
+  >;
 }
 
 export const OpenWiredRoom = (props: OpenWiredRoomProps) => {

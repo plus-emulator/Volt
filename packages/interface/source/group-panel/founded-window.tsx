@@ -7,7 +7,7 @@ import styles from './founded-window.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface FoundedWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
 }
 
 const FOUNDED_RULES: WindowRules = { size: [358, 381], place: 'center', margins: [33, 0, 3] };

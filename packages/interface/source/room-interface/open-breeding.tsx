@@ -8,7 +8,9 @@ const BreedingRequests = lazy(() => import('../breeding-requests/breeding-reques
 });
 const BreedingResult = lazy(() => import('../breeding-result/breeding-result.tsx'), { export: 'BreedingResult' });
 
-export const OpenBreeding = (props: { readonly controls: HotelControls }) => {
+export const OpenBreeding = (props: {
+  readonly controls: Pick<HotelControls, 'building' | 'companions' | 'player' | 'room'>;
+}) => {
   const content = followSource(props.controls.companions.breeding, (source) => source.content);
   return (
     <>

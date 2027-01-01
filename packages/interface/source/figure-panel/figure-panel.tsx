@@ -6,7 +6,7 @@ import { FigureEditor } from './figure-editor.tsx';
 import styles from './figure-panel.module.css';
 
 interface FigurePanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'effects' | 'figure' | 'links' | 'room'>;
   readonly rules: Promise<string>;
   readonly onClose: () => void;
 }

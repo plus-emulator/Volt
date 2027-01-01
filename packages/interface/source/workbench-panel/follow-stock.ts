@@ -11,7 +11,10 @@ export interface Material {
 
 export type MaterialFinder = (className: string) => Material;
 
-export const followStock = ({ building, contents }: HotelControls): (() => MaterialFinder) => {
+export const followStock = ({
+  building,
+  contents,
+}: Pick<HotelControls, 'building' | 'contents'>): (() => MaterialFinder) => {
   const finder = createMemo(() => contents.loadFurnitureFinder());
   const describer = createMemo(() => building.loadDescriber());
   const inventory = followOwnedFurniture(building.inventory);

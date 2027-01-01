@@ -12,7 +12,7 @@ const WiredScreens = lazy(() => import('../wired-screens/wired-screens.tsx'), { 
 const [isWarningUnderstood, setIsWarningUnderstood] = createSignal(false);
 
 interface OpenScreensProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'chatField' | 'preferences' | 'wiredRoom'>;
 }
 
 export const OpenScreens = (props: OpenScreensProps) => {

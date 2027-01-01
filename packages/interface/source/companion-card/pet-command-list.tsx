@@ -14,7 +14,7 @@ import { WaterButton } from './water-button.tsx';
 
 export interface PetCommandListProps {
   readonly pet: Avatar;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'companions' | 'contents' | 'links' | 'player' | 'room'>;
   readonly permissions: CompanionPermissions;
   readonly onStart: (task: CompanionTask) => void;
 }

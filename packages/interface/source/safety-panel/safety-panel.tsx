@@ -12,7 +12,7 @@ import { HelpStart, type HelpWindow } from './help-start.tsx';
 import type { SafetyPage } from './safety-tab.ts';
 
 interface SafetyPanelProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'player' | 'safety'>;
   readonly onOpen: (name: HelpWindow) => void;
   readonly onClose: () => void;
 }

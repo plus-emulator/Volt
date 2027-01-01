@@ -12,7 +12,7 @@ interface AchievementCategoryProps {
   readonly levelCount: number;
   readonly newCount: number;
   readonly missingPictures: MissingPictures;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
   readonly onPress: () => void;
 }
 

@@ -12,7 +12,7 @@ import styles from './player-holdings-window.module.css';
 import { VariableValues } from './variable-values.tsx';
 
 interface PlayerHoldingsWindowProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'openHelpPage' | 'profile' | 'wired' | 'wiredMenu'>;
   readonly owner: HoldingOwner;
   readonly onClose: () => void;
 }

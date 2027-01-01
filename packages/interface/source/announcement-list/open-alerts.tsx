@@ -5,7 +5,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface OpenAlertsProps {
   readonly shown: readonly Announcement[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'links'>;
 }
 
 export const OpenAlerts = (props: OpenAlertsProps) => {

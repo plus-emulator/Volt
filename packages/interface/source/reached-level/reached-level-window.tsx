@@ -15,7 +15,7 @@ import styles from './reached-level-window.module.css';
 
 interface ReachedLevelWindowProps {
   readonly reached: ReachedLevel;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 const REACHED_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margins: [40, 1, 10] };

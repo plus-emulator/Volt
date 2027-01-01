@@ -6,7 +6,7 @@ import styles from './talent-level.module.css';
 
 interface TalentTaskCardProps {
   readonly task: TalentTask;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges'>;
   readonly onChoose: (task: TalentTask) => void;
 }
 

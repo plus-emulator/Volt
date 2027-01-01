@@ -15,7 +15,7 @@ import styles from './recycler-page.module.css';
 import { RecyclerWidget } from './recycler-widget.tsx';
 
 interface RecyclerPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'links' | 'purse' | 'recycler' | 'room' | 'trade'>;
 }
 
 const RecyclerMachine = () => {

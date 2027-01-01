@@ -48,7 +48,10 @@ const followAnswers = (camera: Camera, readText: TextReader, onPosterBought: () 
   return { alert, confirmation, forgetAlert: () => setAlert(''), hasFailed, isPublished, posterCount };
 };
 
-export const createPhotoOrder = ({ camera: { camera, commands }, purse }: HotelControls, readText: TextReader) => {
+export const createPhotoOrder = (
+  { camera: { camera, commands }, purse }: Pick<HotelControls, 'camera' | 'purse'>,
+  readText: TextReader,
+) => {
   let picture: Element | undefined;
   const print = followSource(camera, (source) => source.print);
   const { confirmation, ...answers } = followAnswers(camera, readText, () =>

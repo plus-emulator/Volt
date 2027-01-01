@@ -11,7 +11,7 @@ import styles from './talent-goal.module.css';
 interface TalentGoalProps {
   readonly trackName: TalentTrackName;
   readonly task: TalentTask;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'links' | 'progress'>;
   readonly onLeave: () => void;
   readonly onClose: () => void;
 }

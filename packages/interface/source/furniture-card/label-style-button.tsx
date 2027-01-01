@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface LabelStyleButtonProps {
   readonly furniture: SelectedFurniture;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'wired' | 'wiredRoom'>;
 }
 
 export const LabelStyleButton = (props: LabelStyleButtonProps) => {

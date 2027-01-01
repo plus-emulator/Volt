@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 const FigurePanel = lazy(() => import('../figure-panel/figure-panel.tsx'), { export: 'FigurePanel' });
 
 interface OpenFigureProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'effects' | 'figure' | 'links' | 'room'>;
   readonly opening: PanelOpening | undefined;
   readonly onClose: () => void;
 }

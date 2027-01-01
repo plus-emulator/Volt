@@ -10,7 +10,7 @@ import { OwnedGrid } from './owned-grid.tsx';
 
 interface CompanionBrowserProps {
   readonly kind: CompanionReference['kind'];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'companions' | 'newThings' | 'room'>;
   readonly onOpenShop: () => void;
 }
 

@@ -8,7 +8,7 @@ import styles from './group-front-page.module.css';
 
 interface GroupFrontPageProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'links' | 'locateImage'>;
 }
 
 export const GroupFrontPage = (props: GroupFrontPageProps) => {

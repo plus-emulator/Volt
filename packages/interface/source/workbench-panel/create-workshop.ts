@@ -61,7 +61,7 @@ const createRecipeChoice = (workbench: Accessor<WorkbenchContent>, findMaterial:
 };
 
 export const createWorkshop = (
-  controls: HotelControls,
+  controls: Pick<HotelControls, 'building' | 'contents'>,
   workbench: Accessor<WorkbenchContent>,
   canChange: Accessor<boolean>,
 ): Workshop => {

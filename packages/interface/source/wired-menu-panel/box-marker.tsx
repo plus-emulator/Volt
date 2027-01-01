@@ -7,7 +7,7 @@ import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './inspection-page.module.css';
 
 interface BoxMarkerProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'picking'>;
   readonly boxIds: readonly number[];
   readonly subject: WiredSubject;
 }

@@ -15,7 +15,7 @@ import '../window-foundation.css';
 
 interface PlacedRankingProps {
   readonly ranking: ShownRanking;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'profile' | 'view' | 'wiredRoom'>;
 }
 
 const isSmallScreen = followMedia('(width < 60rem) or (height < 30rem)');
@@ -82,7 +82,9 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   );
 };
 
-export const RankingBoards = (props: { readonly controls: HotelControls }) => {
+export const RankingBoards = (props: {
+  readonly controls: Pick<HotelControls, 'profile' | 'view' | 'wired' | 'wiredRoom'>;
+}) => {
   const shown = followSource(props.controls.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
   const rankings = createMemo(() => applyRankingDraft(shown(), props.controls.wiredRoom.rankingEdit.draft()));
   return (

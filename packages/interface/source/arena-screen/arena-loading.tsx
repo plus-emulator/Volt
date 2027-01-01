@@ -15,7 +15,7 @@ import { BLUE_TEAM } from './teams.ts';
 
 interface ArenaLoadingProps {
   readonly arena: OpenArena;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'player' | 'snowstorm'>;
 }
 
 const PREVIEWED_ARENAS = new Set([8, 9, 10, 11, 12]);

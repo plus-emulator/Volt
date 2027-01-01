@@ -6,7 +6,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './group-navigation.module.css';
 
 interface FoundingButtonProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'announcements' | 'groups' | 'links' | 'player'>;
 }
 
 export const FoundingButton = (props: FoundingButtonProps) => {

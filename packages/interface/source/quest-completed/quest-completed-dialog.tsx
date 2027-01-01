@@ -13,7 +13,7 @@ import styles from './quest-completed-dialog.module.css';
 
 interface QuestCompletedDialogProps {
   readonly quest: Quest;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'progress'>;
 }
 
 const TRACKER_MILLISECONDS = 1560;

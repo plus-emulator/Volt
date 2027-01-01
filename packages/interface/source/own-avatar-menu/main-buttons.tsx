@@ -14,7 +14,10 @@ const EFFECTS_LINK = 'inventory/open/effects';
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
 
 interface OwnMainButtonsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'avatar' | 'building' | 'links' | 'openPanel' | 'player' | 'room' | 'selection'
+  >;
   readonly danceNumber: number;
   readonly isRiding: boolean;
   readonly hasEffect: boolean;

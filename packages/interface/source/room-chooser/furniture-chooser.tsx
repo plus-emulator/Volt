@@ -16,7 +16,7 @@ import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
 
 interface FurnitureChooserProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'room' | 'selection'>;
   readonly onClose: () => void;
 }
 

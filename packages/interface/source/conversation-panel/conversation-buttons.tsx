@@ -7,7 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './conversation-buttons.module.css';
 
 interface ConversationButtonsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contributions' | 'friends' | 'profile'>;
   readonly friend: Friend;
   readonly onReport: (friend: Friend) => void;
 }

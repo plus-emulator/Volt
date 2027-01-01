@@ -9,7 +9,7 @@ const ACCESS_ICONS = { open: 0, request: 1, closed: 2 } as const;
 
 interface CardGroupMarksProps {
   readonly groupId: number;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage'>;
 }
 
 export const CardGroupMarks = (props: CardGroupMarksProps) => {

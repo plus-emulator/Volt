@@ -15,7 +15,7 @@ const PICTURED_RULES: WindowRules = { size: [280, 160], place: 'center', margins
 
 interface PetPackagePanelProps {
   readonly petPackage: PetPackageContent;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'contents' | 'locateImage'>;
 }
 
 export const PetPackagePanel = (props: PetPackagePanelProps) => {

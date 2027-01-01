@@ -5,7 +5,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface JoiningProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups'>;
 }
 
 export const createJoining = (props: JoiningProps) => {

@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 
 interface PetPickerProps {
   readonly pets: readonly Avatar[];
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'selection' | 'view'>;
   readonly nameCommand: (pet: Avatar) => string;
   readonly onPick: (petId: number) => void;
   readonly onClose: () => void;

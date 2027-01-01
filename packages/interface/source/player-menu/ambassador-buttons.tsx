@@ -15,7 +15,7 @@ const MUTES = [
 interface AmbassadorButtonsProps {
   readonly accountId: number;
   readonly permissions: AvatarPermissions;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'moderation' | 'safety'>;
 }
 
 export const AmbassadorButtons = (props: AmbassadorButtonsProps) => {

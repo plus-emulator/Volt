@@ -13,7 +13,7 @@ interface ClubOfferCardProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly title: string;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
   readonly isDisabled?: boolean;
   readonly question: (purchase: OngoingPurchase, onConfirm: () => void) => SolidElement;
   readonly children: SolidElement;

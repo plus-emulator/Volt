@@ -13,7 +13,19 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 export interface RoomPanelProps {
   readonly wantedPage: string | undefined;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    | 'friends'
+    | 'groups'
+    | 'locateImage'
+    | 'navigator'
+    | 'openHelpPage'
+    | 'ownership'
+    | 'player'
+    | 'profile'
+    | 'reputation'
+    | 'room'
+  >;
   readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;

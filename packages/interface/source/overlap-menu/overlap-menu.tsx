@@ -11,7 +11,7 @@ import styles from './overlap-menu.module.css';
 import { placeOverlapMenu, ROW_GAP, ROW_STEP } from './place-overlap-menu.ts';
 
 interface OverlapMenuProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'picking' | 'room' | 'selection'>;
   readonly overlap: Overlap;
 }
 

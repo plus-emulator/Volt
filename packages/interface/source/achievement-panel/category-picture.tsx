@@ -9,7 +9,7 @@ interface CategoryPictureProps {
   readonly path: string;
   readonly achievements: readonly Achievement[];
   readonly missingPictures: MissingPictures;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
 }
 
 const findOldest = ([first, ...others]: readonly Achievement[]): Achievement | undefined =>

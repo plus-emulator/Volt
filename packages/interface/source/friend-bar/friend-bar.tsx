@@ -11,7 +11,7 @@ import { FriendTabs } from './friend-tabs.tsx';
 import { FriendTools } from './friend-tools.tsx';
 
 interface FriendBarProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'preferences' | 'profile' | 'progress'>;
   readonly children: SolidElement;
   readonly phase: RoomVisit['phase'];
   readonly onFindFriends: () => void;

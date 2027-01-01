@@ -16,7 +16,10 @@ import { MatchResultCard } from './match-result-card.tsx';
 import { RematchLobby } from './rematch-lobby.tsx';
 
 interface ArenaScreenProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'catalogue' | 'friends' | 'locateImage' | 'player' | 'preferences' | 'purse' | 'snowstorm'
+  >;
 }
 
 interface ArenaStageProps extends ArenaScreenProps {

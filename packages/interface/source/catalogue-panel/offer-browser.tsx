@@ -31,7 +31,10 @@ const CELL_GAP = 3;
 
 interface OfferBrowserProps {
   readonly page: CataloguePage;
-  readonly controls: HotelControls;
+  readonly controls: Pick<
+    HotelControls,
+    'badges' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'music' | 'purse' | 'room'
+  >;
   readonly groupChoice?: GroupChoice;
 }
 

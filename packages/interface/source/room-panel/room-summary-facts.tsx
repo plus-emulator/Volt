@@ -8,7 +8,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface RoomSummaryFactsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'profile' | 'reputation'>;
   readonly listing: RoomListing;
 }
 

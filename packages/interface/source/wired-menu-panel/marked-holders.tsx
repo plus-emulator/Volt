@@ -12,7 +12,7 @@ import { describeValue } from './read-variable.ts';
 import { repeatRequest } from './repeat-request.ts';
 
 interface MarkedHoldersProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'picking' | 'room' | 'view' | 'wired' | 'wiredMenu'>;
   readonly variable: WiredVariable;
   readonly onStop: () => void;
 }

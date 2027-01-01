@@ -11,7 +11,7 @@ import styles from './profile-group-details.module.css';
 
 interface ProfileGroupFooterProps {
   readonly details: GroupDetails;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'locateImage' | 'player'>;
 }
 
 const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly titleKey: WindowTextKey }>>> = {

@@ -21,7 +21,7 @@ export interface MarketPurchase {
 }
 
 export const createMarketPurchase = (
-  { marketplace: { commands, marketplace }, purse }: HotelControls,
+  { marketplace: { commands, marketplace }, purse }: Pick<HotelControls, 'marketplace' | 'purse'>,
   onSettle: () => void,
 ): MarketPurchase => {
   const readText = useWindowTexts();

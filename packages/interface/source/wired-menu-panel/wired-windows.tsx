@@ -20,7 +20,7 @@ export interface OpenWiredWindows {
 }
 
 interface WiredWindowsProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'openHelpPage' | 'profile' | 'room' | 'wired' | 'wiredChests' | 'wiredMenu'>;
   readonly opened: OpenWiredWindows;
   readonly onChange: (change: OpenWiredWindows) => void;
 }

@@ -8,7 +8,7 @@ import { PanelButton } from './panel-button.tsx';
 import type { ToolbarToggles } from './panel-names.ts';
 
 interface TravelButtonsProps extends ToolbarToggles {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'navigator' | 'progress'>;
   readonly visit: RoomVisit;
 }
 

@@ -8,7 +8,7 @@ import styles from './card-heading.module.css';
 
 interface CardHeadingProps {
   readonly listing: RoomListing;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'locateImage' | 'player'>;
 }
 
 export const CardHeading = (props: CardHeadingProps) => {

@@ -16,7 +16,7 @@ interface CategoryGridProps {
   readonly newIds: ReadonlySet<NewThingId>;
   readonly describe: ProgressDescriber;
   readonly missingPictures: MissingPictures;
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'badges' | 'locateImage'>;
   readonly onChoose: (category: string) => void;
 }
 

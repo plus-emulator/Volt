@@ -10,7 +10,7 @@ import { type PrizeDescriber, PrizeRows } from './prize-rows.tsx';
 import styles from './recycler-prizes-page.module.css';
 
 interface RecyclerPrizesPageProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'building' | 'player' | 'recycler'>;
 }
 
 interface PrizePreviewProps extends RecyclerPrizesPageProps {

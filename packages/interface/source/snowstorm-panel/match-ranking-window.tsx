@@ -13,7 +13,7 @@ import { RankedRow } from './ranked-row.tsx';
 import { WeekReset } from './week-reset.tsx';
 
 interface MatchRankingProps {
-  readonly controls: HotelControls;
+  readonly controls: Pick<HotelControls, 'groups' | 'player' | 'profile' | 'snowstorm'>;
 }
 
 interface MatchRankingWindowProps extends MatchRankingProps {
