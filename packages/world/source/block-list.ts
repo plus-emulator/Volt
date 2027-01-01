@@ -30,8 +30,10 @@ export class BlockList extends Subscribable {
     this.replace(this.#blockedIds.difference(new Set([accountId])));
   }
 
-  awaitName(accountId: number): void {
+  awaitName(accountId: number): boolean {
+    if (this.#awaitedIds.has(accountId)) return false;
     this.#awaitedIds.add(accountId);
+    return true;
   }
 
   takeAwaitedName({ id, name }: NamedPlayer): boolean {

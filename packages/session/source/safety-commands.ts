@@ -87,8 +87,7 @@ export class SafetyCommands {
   };
 
   readonly requestBlockedName = (accountId: number): void => {
-    this.#blockList.awaitName(accountId);
-    this.#send(encodeOpenProfile({ accountId, canOpen: false }));
+    if (this.#blockList.awaitName(accountId)) this.#send(encodeOpenProfile({ accountId, canOpen: false }));
   };
 
   readonly startQuiz = (code: string): void => this.#send(encodeStartQuiz({ code }));
