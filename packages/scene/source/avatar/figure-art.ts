@@ -1,6 +1,7 @@
 import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
+import { type AvatarCanvas, cutToCanvas, FALLEN_CANVAS, LYING_CANVAS, UPRIGHT_CANVAS } from './avatar-canvas.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type ActionName, type BodyPose, poseActions, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE, type PartsByType } from './dress-for-effect.ts';
@@ -64,6 +65,7 @@ interface PosedPart extends RegionPose {
   readonly posture: Posture;
   readonly effect: AvatarEffect | undefined;
   readonly assetName: string;
+  readonly canvas: AvatarCanvas;
 }
 
 type PartPlacement = Pick<PosedPart, 'artCode' | 'direction' | 'part'>;
@@ -108,6 +110,13 @@ const nameAsset = (posedPart: PartPlacement, artCode: string): string => {
   return isMirrored(posedPart)
     ? `h_${artCode}_${MIRRORED_TYPES[part.type] ?? part.type}_${part.id}_${MIRRORED_DIRECTIONS[direction]}`
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
+};
+
+const FALLEN_ART_CODE = 'swdie';
+
+const findCanvas = ({ body, posture }: FigurePose): AvatarCanvas => {
+  if (body.torso.artCode === FALLEN_ART_CODE) return FALLEN_CANVAS;
+  return posture === 'lay' ? LYING_CANVAS : UPRIGHT_CANVAS;
 };
 
 const MOST_POSES = 256;
@@ -191,6 +200,7 @@ export class FigureArt {
 
   #poseParts(pose: FigurePose, regions: readonly BodyRegion[]): readonly PosedPart[] {
     const { body, bodyDirection, effect, headDirection, posture } = pose;
+    const canvas = findCanvas(pose);
     return regions.flatMap((region) => {
       const regionPose = body[region];
       if (regionPose.isHidden) return [];
@@ -199,30 +209,29 @@ export class FigureArt {
       return dressForEffect(this.#partsByType, { region, posture, pose: regionPose, effect }).map((part) => {
         const { artCode, frameNumber } = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
         const assetName = nameAsset({ artCode, direction, part }, artCode);
-        return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName };
+        return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName, canvas };
       });
     });
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {
-    const { assetName, direction, part, posture, shiftX, shiftY } = posedPart;
+    const { assetName, canvas, direction, part, posture, shiftX, shiftY } = posedPart;
     if (direction === FACELESS_DIRECTION && FACE_TYPES.has(part.type)) return [];
     const assets = this.#findAssets(posedPart);
     const asset =
       findFrameAsset(assets, assetName, posedPart) ??
       findFrameAsset(assets, nameAsset(posedPart, posture === 'lay' ? 'lay' : 'std'), posedPart);
     if (!asset) return [];
-    return [
-      {
-        frame: asset.frame,
-        offsetX: placeAsset(posedPart, asset) + shiftX,
-        offsetY: asset.offsetY + shiftY,
-        isFlipped: isMirrored(posedPart) !== asset.isFlipped,
-        tint: part.tint,
-        alpha: part.alpha,
-        blend: 'normal',
-      },
-    ];
+    const image: SpriteImage = {
+      frame: asset.frame,
+      offsetX: placeAsset(posedPart, asset) + shiftX,
+      offsetY: asset.offsetY + shiftY,
+      isFlipped: isMirrored(posedPart) !== asset.isFlipped,
+      tint: part.tint,
+      alpha: part.alpha,
+      blend: 'normal',
+    };
+    return cutToCanvas(image, canvas);
   }
 
   #countFrames(posedPart: PosedPart): number {
