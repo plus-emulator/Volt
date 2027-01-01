@@ -13,6 +13,10 @@
     color: var(--color-text-on-bubble);
     font-size: var(--font-size-news);
 
+    @media (width < 34rem) {
+      inline-size: 34rem;
+    }
+
     @media (not (pointer: coarse)) and (width >= 34rem) {
       --size-control: 0rem;
 
