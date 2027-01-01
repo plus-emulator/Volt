@@ -1,6 +1,6 @@
 import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
-import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
+import type { Sprite, SpriteImage } from '../sprite.ts';
 import { composeChestContents } from './chest-contents.ts';
 import { findDigit, isDigit } from './digits.ts';
 import { type Animation, type AnimationFrame, findAnimationFrame } from './furniture-animation.ts';
@@ -53,7 +53,7 @@ interface PosedLayer {
   readonly direction: number;
 }
 
-const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | undefined => {
+const composeShadow = ({ art, furniture, kind, opacity }: FurniturePose): Sprite | undefined => {
   const direction = chooseDirection(art, furniture.rotation);
   const asset = art.assets.get(`${art.name}_64_sd_${direction}_0`);
   if (!asset) return undefined;
@@ -61,7 +61,8 @@ const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | und
     ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + DEPTH_PER_TILE,
     images: [{ ...asset, tint: WHITE, alpha: SHADOW_ALPHA * opacity, blend: 'normal' }],
-    owner: undefined,
+    owner: { kind, id: furniture.id, layerTag: '' },
+    isClickThrough: true,
   };
 };
 
@@ -110,11 +111,6 @@ const findBillboardDepth = ({ art, furniture }: FurniturePose, { tag }: Layer): 
 const findTint = ({ art, colorNumber, furniture }: FurniturePose, { layer, layerIndex }: PosedLayer): number =>
   findOwnTint(layer.tag, furniture) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE;
 
-const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): SpriteOwner | undefined =>
-  layer.isClickThrough || art.visualization === BACKGROUND_VISUALIZATION
-    ? undefined
-    : { kind, id: furniture.id, layerTag: layer.tag };
-
 const isSameImage = (shown: SpriteImage | undefined, image: LayerImage): boolean =>
   shown?.frame === image.frame &&
   shown.isFlipped === image.isFlipped &&
@@ -125,7 +121,7 @@ const isShowing = (sprite: Sprite, images: readonly LayerImage[]): boolean =>
   sprite.images.length === images.length && images.every((image, place) => isSameImage(sprite.images[place], image));
 
 const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer, shownSprite: Sprite | undefined): Sprite => {
-  const { furniture, opacity } = pose;
+  const { art, furniture, kind, opacity } = pose;
   const { layer, layerIndex } = posedLayer;
   const isEmblemHidden = layer.tag === WIRED_EMBLEM_LAYER && hasNoWired(furniture);
   const images = isEmblemHidden ? [] : findLayerImages(pose, posedLayer);
@@ -137,7 +133,8 @@ const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer, shownSprite: 
     ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + layerDepth * DEPTH_PER_TILE,
     images: images.map((image) => ({ ...image, tint, alpha: layerOpacity * opacity, blend: layer.blend })),
-    owner: findOwner(pose, layer),
+    owner: { kind, id: furniture.id, layerTag: layer.tag },
+    isClickThrough: layer.isClickThrough || art.visualization === BACKGROUND_VISUALIZATION,
   };
 };
 

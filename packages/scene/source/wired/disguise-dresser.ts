@@ -72,7 +72,7 @@ export class DisguiseDresser implements Dresser {
     const disguisedSprites = (highlight ? this.#shine(highlight, strength, sprites) : sprites).map((sprite) => ({
       ...sprite,
       opacity: visibility,
-      owner: isClickThrough ? undefined : sprite.owner,
+      isClickThrough: isClickThrough || sprite.isClickThrough === true,
     }));
     this.#disguisedSprites.set(sprites, { disguise, visibility, strength, sprites: disguisedSprites });
     return disguisedSprites;
@@ -80,7 +80,7 @@ export class DisguiseDresser implements Dresser {
 
   #shine({ color, style }: Highlight, alpha: number, sprites: readonly Sprite[]): readonly Sprite[] {
     const [farthest, ...nearer] = sprites
-      .filter(({ images, owner }) => owner !== undefined && images.length > 0)
+      .filter(({ images, isClickThrough, owner }) => owner !== undefined && !isClickThrough && images.length > 0)
       .toSorted((first, second) => second.depth - first.depth);
     if (alpha === 0 || !farthest) return sprites;
     const nearest = nearer.at(-1) ?? farthest;
@@ -89,7 +89,7 @@ export class DisguiseDresser implements Dresser {
       if (!silhouette) return [];
       const depth = glow.isInFront ? nearest.depth - DEPTH_STEP : farthest.depth + DEPTH_STEP * (2 - layer);
       const tint = glow.color ?? color;
-      return [{ ...farthest, depth, images: [{ ...silhouette, tint, alpha, blend: 'normal' }], owner: undefined }];
+      return [{ ...farthest, depth, images: [{ ...silhouette, tint, alpha, blend: 'normal' }], isClickThrough: true }];
     });
     return [...sprites, ...glows];
   }

@@ -49,9 +49,10 @@ export class HighlightDresser implements Dresser {
     const looks = this.#looks[holder.kind].get(holder.id);
     if (!looks) return sprites;
     if (holder.kind !== 'avatar') return sprites.map((sprite) => this.#highlight(sprite, looks));
-    return sprites.map((sprite) =>
-      sprite.owner && !sprite.isMark ? this.#highlight(sprite, looks, this.#merge(sprite.images)) : sprite,
-    );
+    return sprites.map((sprite) => {
+      const isBody = sprite.owner !== undefined && !sprite.isClickThrough && !sprite.isMark;
+      return isBody ? this.#highlight(sprite, looks, this.#merge(sprite.images)) : sprite;
+    });
   }
 
   #highlight(sprite: Sprite, looks: ReadonlySet<HighlightLook>, images = sprite.images): Sprite {

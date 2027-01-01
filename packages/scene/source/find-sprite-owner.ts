@@ -26,7 +26,7 @@ const isHit = ({ images, x, y }: Sprite, point: Point): boolean => {
 const findOwner = ({ end, sprites, start }: SpriteRun, point: Point): SpriteOwner | undefined => {
   for (let index = end - 1; index >= start; index -= 1) {
     const sprite = sprites[index];
-    if (sprite?.owner && isHit(sprite, point)) return sprite.owner;
+    if (sprite?.owner && !sprite.isClickThrough && isHit(sprite, point)) return sprite.owner;
   }
   return undefined;
 };

@@ -49,7 +49,7 @@ export const findNextFloat = (
     : Number.POSITIVE_INFINITY;
 
 export const composeChestContents = (
-  { art, elapsedFrames, furniture, opacity, picture }: FurniturePose,
+  { art, elapsedFrames, furniture, kind, opacity, picture }: FurniturePose,
   layerCount: number,
 ): readonly Sprite[] => {
   if (!picture || art.visualization !== CHEST_VISUALIZATION) return [];
@@ -68,7 +68,8 @@ export const composeChestContents = (
         ...projectPosition(furniture.position),
         depth: measureDepth(furniture.position) + depth * DEPTH_PER_TILE,
         images: [{ frame, offsetX, offsetY, isFlipped: false, ...look }],
-        owner: undefined,
+        owner: { kind, id: furniture.id, layerTag: '' },
+        isClickThrough: true,
       },
     ];
   });

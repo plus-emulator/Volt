@@ -29,8 +29,8 @@ export const listSpriteOwners = (
     spriteRuns.flatMap((run) => run.sprites.slice(run.start, run.end)),
   );
   for (const sprite of sprites.toReversed()) {
-    const { images, owner, x, y } = sprite;
-    if (!owner || owners.has(nameOwner(owner))) continue;
+    const { images, isClickThrough, owner, x, y } = sprite;
+    if (!owner || isClickThrough || owners.has(nameOwner(owner))) continue;
     const place = { x: point.x - x, y: point.y - y };
     if (images.some((image) => hasPixelNear(image, place, distance))) owners.set(nameOwner(owner), owner);
   }

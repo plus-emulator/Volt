@@ -41,6 +41,7 @@ export interface Sprite {
   readonly depth: number;
   readonly images: readonly SpriteImage[];
   readonly owner: SpriteOwner | undefined;
+  readonly isClickThrough?: boolean;
   readonly opacity?: number;
   readonly ownLight?: number;
   readonly isMark?: boolean;
