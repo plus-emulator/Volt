@@ -1,4 +1,5 @@
 import type { ShownPicture } from '@volt/world';
+import { DARKENING, LIGHTING } from './bar-design.ts';
 import { type Blending, drawBlended, type Layer } from './layers.ts';
 import { TEAM_COLOR } from './picture-color.ts';
 import type { PaintedContent, PictureToPaint } from './picture-content.ts';
@@ -11,8 +12,6 @@ interface NumberDesign {
   readonly layers: readonly (readonly [name: string, blending: Blending])[];
 }
 
-const DARKENING: readonly [string, Blending] = ['darkening', 'multiply'];
-const LIGHTING: readonly [string, Blending] = ['lighting', 'lighter'];
 const FREEZE: NumberDesign = { height: 21, digitWidth: 16, oneWidth: 13, gap: -4, layers: [] };
 const DESIGNS: ReadonlyMap<string, NumberDesign> = new Map([
   ['blocky', { height: 22, digitWidth: 13, oneWidth: 9, gap: 3, layers: [DARKENING, LIGHTING] }],

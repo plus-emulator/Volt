@@ -2,7 +2,7 @@ import type { VariablePicture } from '@volt/world';
 import { createMemo, createSignal } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { PictureCanvas } from '../variable-pictures/picture-canvas.tsx';
-import type { PaintedSize } from '../variable-pictures/paint-picture.ts';
+import type { LayerSize } from '../variable-pictures/layers.ts';
 import { Fields, Section } from '../wired-fields/section.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './picture-look.module.css';
@@ -19,7 +19,7 @@ const DOUBLE = 2;
 const WIDEST = 280;
 const TALLEST = 96;
 
-const findZoom = ({ height, width }: PaintedSize): number =>
+const findZoom = ({ height, width }: LayerSize): number =>
   width * DOUBLE <= WIDEST && height * DOUBLE <= TALLEST ? DOUBLE : 1;
 
 const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }) => {
@@ -28,7 +28,7 @@ const Preview = (props: { readonly form: WiredForm; readonly kind: PictureKind }
   const previewed = createMemo(() => readPreviewed(props.form, props.kind));
   const shown = createMemo(() => previewPicture(previewed(), value()));
   let zoomedPicture: VariablePicture | undefined;
-  const fitZoom = (size: PaintedSize): void => {
+  const fitZoom = (size: LayerSize): void => {
     const { picture } = previewed();
     if (zoomedPicture === picture) return;
     zoomedPicture = picture;

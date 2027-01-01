@@ -1,9 +1,9 @@
 import type { ShownPicture } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show, untrack } from 'solid-js';
+import { loadPicture } from '../load-picture.ts';
 import { LayerShelf } from './layer-shelf.ts';
-import type { PictureArt } from './layers.ts';
-import { loadArt } from './load-art.ts';
-import { type PaintedSize, paintPicture, type PictureCanvases } from './paint-picture.ts';
+import type { LayerSize, PictureArt } from './layers.ts';
+import { paintPicture, type PictureCanvases } from './paint-picture.ts';
 import type { FillArea } from './picture-content.ts';
 import { findPictureKind, hasWholeArt, listPictureArt } from './picture-kinds.ts';
 import type { PictureMotion } from './picture-motion.ts';
@@ -14,16 +14,21 @@ interface PictureCanvasProps {
   readonly shown: ShownPicture;
   readonly isSeen: boolean;
   readonly locateArt: (name: string) => string;
-  readonly onPaint?: (size: PaintedSize) => void;
+  readonly onPaint?: (size: LayerSize) => void;
 }
 
-const METER_SIZE: PaintedSize = { width: 80, height: 16 };
+const METER_SIZE: LayerSize = { width: 80, height: 16 };
 
 const hasSameLook = (previous: ShownPicture, next: ShownPicture): boolean =>
   previous.picture === next.picture &&
   previous.value === next.value &&
   previous.range === next.range &&
   previous.options === next.options;
+
+const loadArt = async (names: readonly string[], locate: (name: string) => string): Promise<PictureArt> => {
+  const layers = await Promise.all(names.map(async (name) => ({ name, layer: await loadPicture(locate(name)) })));
+  return new Map(layers.flatMap(({ layer, name }) => (layer ? [[name, layer] as const] : [])));
+};
 
 const followArt = (props: PictureCanvasProps) => {
   const [art, setArt] = createSignal<PictureArt>();

@@ -39,8 +39,8 @@ export const LARGE = 3;
 export const EXTRA_LARGE = 4;
 export const HUGE = 100;
 
-const DARKENING: readonly [string, Blending] = ['darkening', 'multiply'];
-const LIGHTING: readonly [string, Blending] = ['lighting', 'lighter'];
+export const DARKENING: readonly [string, Blending] = ['darkening', 'multiply'];
+export const LIGHTING: readonly [string, Blending] = ['lighting', 'lighter'];
 
 export const paintColor: PaintBarPart = (context, { color, height, width }) => {
   context.fillStyle = color;
