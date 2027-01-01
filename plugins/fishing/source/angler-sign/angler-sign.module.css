@@ -1,56 +1,113 @@
 @layer components {
-  .sign {
+  .sign,
+  .caught {
     display: grid;
     justify-items: center;
-    gap: 0.25rem;
-    margin-block-end: 0.5rem;
+    gap: 0.0625rem;
   }
 
-  .bobbing {
-    animation: bob 1.6s ease-in-out infinite alternate;
+  .caught {
+    animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+
+  .float {
+    animation: bob 1.1s steps(2) infinite;
   }
 
   .alarm {
-    color: var(--color-focus);
-    font-size: 1.75rem;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    border: 0.0625rem solid var(--fishing-sign-edge);
+    border-radius: 50%;
+    background: var(--fishing-alarm);
+    color: var(--fishing-sign-edge);
+    font-size: var(--font-size-larger);
+    font-weight: bold;
     line-height: 1;
-    text-shadow: 0 0 0.25rem var(--color-field-border);
-    animation: bob 0.25s ease-in-out infinite alternate;
+    animation: pulse 0.3s ease-in-out infinite alternate;
   }
 
-  .picture {
-    inline-size: 5rem;
-    block-size: 5rem;
+  .fish {
+    filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--rarity) 80%, transparent));
   }
 
   .label {
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--radius-field);
-    background: var(--color-shade);
+    box-sizing: border-box;
+    max-inline-size: 10rem;
+    padding: 0.0625rem 0.375rem;
+    border: 0.0625rem solid var(--fishing-sign-edge);
+    border-radius: var(--radius-window);
+    background: var(--rarity, var(--fishing-escaped));
+    color: #fff;
+    font-size: var(--font-size-fine);
     font-weight: bold;
+    line-height: 0.8125rem;
+    text-overflow: ellipsis;
+    text-shadow: 0 0.0625rem rgb(0 0 0 / 60%);
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .splash {
-    inline-size: 2.5rem;
-    block-size: 1.25rem;
-    border: 0.1875rem solid #8fd4ff;
-    border-radius: 50%;
-    animation: spread 0.8s ease-out 3 both;
+    display: flex;
+    gap: 0.1875rem;
+
+    & > span {
+      box-sizing: border-box;
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border: 0.0625rem solid var(--fishing-sign-edge);
+      border-radius: 50%;
+      background: var(--fishing-drop);
+      animation: pop 0.5s ease-out both;
+
+      &:nth-child(2) {
+        animation-delay: 60ms;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sign * {
+      animation: none;
+    }
+  }
+
+  @keyframes land {
+    from {
+      transform: translateY(2.5rem) scale(0.6) rotate(-14deg);
+      opacity: 0;
+    }
   }
 
   @keyframes bob {
-    to {
-      transform: translateY(0.25rem);
+    50% {
+      transform: translateY(0.125rem);
     }
   }
 
-  @keyframes spread {
-    from {
-      transform: scale(0.1);
+  @keyframes pulse {
+    to {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
     }
 
-    to {
-      opacity: 0;
+    60% {
+      transform: scale(1.12);
+      opacity: 1;
     }
   }
 }
