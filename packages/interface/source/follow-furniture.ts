@@ -12,5 +12,5 @@ const REMOVED_FURNITURE: FloorFurniture = {
   position: { x: 0, y: 0, z: 0 },
 };
 
-export const followFurniture = (props: FurniturePanelProps): Accessor<FloorFurniture> =>
+export const followFurniture = (props: FurniturePanelProps<'room'>): Accessor<FloorFurniture> =>
   followSource(props.controls.room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId) ?? REMOVED_FURNITURE);

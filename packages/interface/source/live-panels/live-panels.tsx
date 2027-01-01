@@ -16,8 +16,9 @@ import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
 import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
 import type { FurniturePanelProps } from '../furniture-panel-props.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
-const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps>>> = {
+const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof HotelControls>>>> = {
   areaHider: AreaHiderPanel,
   backdrop: BackdropPanel,
   badgeDisplay: BadgeDisplayPanel,
@@ -37,7 +38,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps>>> = {
   wantedEngraving: createEngravingPanel('wanted'),
 };
 
-interface LivePanelsProps extends Omit<FurniturePanelProps, 'furnitureId' | 'topic'> {
+interface LivePanelsProps extends Omit<FurniturePanelProps<keyof HotelControls>, 'furnitureId' | 'topic'> {
   readonly content: LiveContent;
 }
 

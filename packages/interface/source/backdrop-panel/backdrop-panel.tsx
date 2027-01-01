@@ -12,7 +12,7 @@ import { type ToneDraft, ToneFields } from './tone-fields.tsx';
 const isComplete = ({ typedColor }: ToneDraft): boolean =>
   typedColor === undefined || readHexColor(typedColor) !== undefined;
 
-export const BackdropPanel = (props: FurniturePanelProps) => {
+export const BackdropPanel = (props: FurniturePanelProps<'contents' | 'room'>) => {
   const { settings, switchFurniture } = props.controls.contents;
   const furniture = followFurniture(props);
   const text = useWindowTexts();

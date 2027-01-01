@@ -74,7 +74,7 @@ const PhotoSignature = (props: PhotoSignatureProps) => (
   </>
 );
 
-export const PhotoPanel = (props: FurniturePanelProps) => {
+export const PhotoPanel = (props: FurniturePanelProps<'contents' | 'profile' | 'room'>) => {
   loadPanelArt('photo');
   const { contents, profile, room } = props.controls;
   const canRemove = followSource(room, isRoomOwner);

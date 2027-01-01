@@ -9,7 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { ClothesQuestion } from './clothes-question.tsx';
 import styles from './one-time-use-panel.module.css';
 
-export const OneTimeUsePanel = (props: FurniturePanelProps) => {
+export const OneTimeUsePanel = (props: FurniturePanelProps<'building' | 'contents' | 'room'>) => {
   loadPanelArt('alert');
   const text = useWindowTexts();
   const furniture = followFurniture(props);

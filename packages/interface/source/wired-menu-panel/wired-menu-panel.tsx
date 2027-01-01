@@ -29,7 +29,7 @@ const RoomSettingsPage = lazy(() => import('./room-settings-page.tsx'), { export
 type PageName = 'monitor' | 'variable_overview' | 'inspection' | 'chests' | 'settings';
 
 const PAGE_NAMES: readonly PageName[] = ['monitor', 'variable_overview', 'inspection', 'chests', 'settings'];
-const PAGES: Readonly<Record<PageName, Component<WiredPageProps>>> = {
+const PAGES: Readonly<Record<PageName, Component<WiredPageProps<keyof HotelControls>>>> = {
   monitor: MonitorPage,
   variable_overview: VariablesPage,
   inspection: InspectionPage,

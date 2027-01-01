@@ -75,7 +75,7 @@ const ScopeChoice = (props: ScopeChoiceProps) => {
   );
 };
 
-export const RecolorPanel = (props: FurniturePanelProps) => {
+export const RecolorPanel = (props: FurniturePanelProps<'building' | 'contents' | 'room'>) => {
   const text = useWindowTexts();
   loadPanelArt('recolor');
   const { building, contents, room } = props.controls;

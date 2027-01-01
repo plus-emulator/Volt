@@ -5,7 +5,7 @@ import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HeightEditor } from './height-editor.tsx';
 
-export const WalkHeightPanel = (props: FurniturePanelProps) => {
+export const WalkHeightPanel = (props: FurniturePanelProps<'contents' | 'room'>) => {
   const furniture = followFurniture(props);
   const text = useWindowTexts();
   const change = (height: number, isShared: boolean): void =>

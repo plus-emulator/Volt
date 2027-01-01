@@ -11,7 +11,7 @@ import styles from './engraving-panel.module.css';
 
 type Design = keyof typeof DESIGNS;
 
-interface EngravedCardProps extends Pick<FurniturePanelProps, 'controls' | 'onClose'> {
+interface EngravedCardProps extends Pick<FurniturePanelProps<'locateImage'>, 'controls' | 'onClose'> {
   readonly engraving: Engraving;
   readonly design: Design;
 }
@@ -66,7 +66,7 @@ const EngravedCard = (props: EngravedCardProps) => {
 };
 
 export const createEngravingPanel =
-  (design: Design): Component<FurniturePanelProps> =>
+  (design: Design): Component<FurniturePanelProps<'locateImage' | 'room'>> =>
   (props) => {
     const furniture = followFurniture(props);
     const text = useWindowTexts();

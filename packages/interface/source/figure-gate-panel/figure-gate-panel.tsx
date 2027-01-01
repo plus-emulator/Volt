@@ -31,7 +31,7 @@ const GateEditor = (props: GateEditorProps) => {
   );
 };
 
-export const FigureGatePanel = (props: FurniturePanelProps) => {
+export const FigureGatePanel = (props: FurniturePanelProps<'contents'>) => {
   const [choice, setChoice] = createSignal<{ readonly furnitureId: number; readonly gender: GateGender }>();
   const figure = createMemo(() => {
     const chosen = choice();

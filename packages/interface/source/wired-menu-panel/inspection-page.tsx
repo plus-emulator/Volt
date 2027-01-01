@@ -12,6 +12,10 @@ import { repeatRequest } from './repeat-request.ts';
 import { VariableValues } from './variable-values.tsx';
 import type { WiredPageProps } from './wired-page-props.ts';
 
+type InspectionPageProps = WiredPageProps<
+  'building' | 'locateImage' | 'picking' | 'room' | 'selection' | 'wired' | 'wiredMenu'
+>;
+
 const NO_FURNITURE = 0;
 const NO_PLAYER = -1;
 const NO_BOXES: readonly number[] = [];
@@ -36,7 +40,7 @@ const followSelected = (selection: RoomSelection, readHolder: () => number) => {
   });
 };
 
-export const InspectionPage = (props: WiredPageProps) => {
+export const InspectionPage = (props: InspectionPageProps) => {
   const text = useWiredTexts();
   const { commands, menu } = props.controls.wiredMenu;
   const [isPinned, setIsPinned] = createSignal(false);

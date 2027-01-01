@@ -5,7 +5,7 @@ import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { Plaque } from '../plaque/plaque.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const BadgeDisplayPanel = (props: FurniturePanelProps) => {
+export const BadgeDisplayPanel = (props: FurniturePanelProps<'badges' | 'room'>) => {
   const readText = useWindowTexts();
   const furniture = followFurniture(props);
   const display = () => readBadgeDisplay(furniture());

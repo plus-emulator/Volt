@@ -52,7 +52,7 @@ const findVariable = (
   return shown.find(({ name }) => name === wantedName) ?? shown.find(({ name }) => name.startsWith(`${wantedName}.`));
 };
 
-export const VariablesPage = (props: WiredPageProps) => {
+export const VariablesPage = (props: WiredPageProps<'picking' | 'room' | 'view' | 'wired' | 'wiredMenu'>) => {
   const text = useWiredTexts();
   const { wired } = props.controls.wired;
   const { checkVariables } = props.controls.wired.commands;

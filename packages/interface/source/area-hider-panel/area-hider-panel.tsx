@@ -9,7 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './area-hider-panel.module.css';
 import { AreaOptions } from './area-options.tsx';
 
-export const AreaHiderPanel = (props: FurniturePanelProps) => {
+export const AreaHiderPanel = (props: FurniturePanelProps<'contents' | 'picking' | 'room'>) => {
   const readText = useWindowTexts();
   const { settings, switchFurniture } = props.controls.contents;
   const furniture = followFurniture(props);

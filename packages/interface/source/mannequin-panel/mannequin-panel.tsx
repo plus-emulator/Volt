@@ -14,7 +14,7 @@ import { createWearing } from './wearing.ts';
 
 const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margins: [36, 3, 3] };
 
-export const MannequinPanel = (props: FurniturePanelProps) => {
+export const MannequinPanel = (props: FurniturePanelProps<'contents' | 'figure' | 'links' | 'player' | 'room'>) => {
   loadPanelArt('mannequin');
   const text = useWindowTexts();
   const { contents, player, room } = props.controls;

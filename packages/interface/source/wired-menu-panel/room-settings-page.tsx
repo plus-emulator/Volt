@@ -13,7 +13,7 @@ import parts from './wired-parts.module.css';
 
 const UNKNOWN_SETTINGS: WiredRoomSettings = { changers: 0, readers: 0, timeZone: '' };
 
-export const RoomSettingsPage = (props: WiredPageProps) => {
+export const RoomSettingsPage = (props: WiredPageProps<'preferences' | 'room' | 'wired' | 'wiredMenu'>) => {
   const text = useWiredTexts();
   const { preferences, room } = props.controls;
   const { commands, menu } = props.controls.wiredMenu;

@@ -15,7 +15,7 @@ import parts from './wired-parts.module.css';
 const CLEARING_PAUSE = 4000;
 const NO_FAULTS: readonly WiredFault[] = [];
 
-export const MonitorPage = (props: WiredPageProps) => {
+export const MonitorPage = (props: WiredPageProps<'wired' | 'wiredMenu'>) => {
   const text = useWiredTexts();
   const { wired } = props.controls.wired;
   const { commands, menu } = props.controls.wiredMenu;

@@ -6,7 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const SeedPanel = (props: FurniturePanelProps) => {
+export const SeedPanel = (props: FurniturePanelProps<'building' | 'contents' | 'room'>) => {
   loadPanelArt('seed');
   const readText = useWindowTexts();
   const seed = followFurniture(props);

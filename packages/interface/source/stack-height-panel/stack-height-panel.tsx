@@ -3,7 +3,7 @@ import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HeightEditor } from './height-editor.tsx';
 
-export const StackHeightPanel = (props: FurniturePanelProps) => {
+export const StackHeightPanel = (props: FurniturePanelProps<'contents' | 'room'>) => {
   const furniture = followFurniture(props);
   const text = useWindowTexts();
   return (

@@ -29,7 +29,10 @@ const followWearChecks = (
   };
 };
 
-export const createWearing = (props: FurniturePanelProps, mannequin: () => Mannequin) => {
+export const createWearing = (
+  props: FurniturePanelProps<'contents' | 'figure' | 'links' | 'player'>,
+  mannequin: () => Mannequin,
+) => {
   const { contents, figure, player } = props.controls;
   const checks = followWearChecks(player, figure.loadFigureRules, mannequin);
   const [askedId, setAskedId] = createSignal<number>();

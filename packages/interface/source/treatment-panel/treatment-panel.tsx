@@ -26,7 +26,9 @@ const followOwnPets = (room: Room, player: Player): Accessor<readonly Avatar[]> 
     isSame: Object.is,
   });
 
-export const TreatmentPanel = (props: FurniturePanelProps) => {
+export const TreatmentPanel = (
+  props: FurniturePanelProps<'building' | 'companions' | 'player' | 'room' | 'selection' | 'view'>,
+) => {
   const { building, companions, player, room } = props.controls;
   const readText = useWindowTexts();
   const placed = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId));

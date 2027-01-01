@@ -14,7 +14,7 @@ import parts from './wired-parts.module.css';
 const MILLISECONDS_BETWEEN_REQUESTS = 20_000;
 const NEWEST = { pageNumber: 1, pageSize: 10 };
 
-export const ChestsPage = (props: WiredPageProps) => {
+export const ChestsPage = (props: WiredPageProps<'profile' | 'room' | 'wired' | 'wiredChests'>) => {
   const text = useWiredTexts();
   const { chests, commands } = props.controls.wiredChests;
   const received = followSource(chests, ({ content }) => content.transactions);

@@ -10,7 +10,7 @@ import { PlayerDiscs } from './player-discs.tsx';
 
 const DISC_SHOP_LINK = 'catalog/open/trax_songs';
 
-export const MusicPanel = (props: FurniturePanelProps) => {
+export const MusicPanel = (props: FurniturePanelProps<'links' | 'locateImage' | 'music'>) => {
   loadPanelArt('music', 'plain-scrollbar');
   const readText = useWindowTexts();
   const { commands, music, previewer } = props.controls.music;
