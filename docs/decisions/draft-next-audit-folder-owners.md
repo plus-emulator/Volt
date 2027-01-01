@@ -1,0 +1,15 @@
+# The app has folders with an order
+
+Accepted on 1 January 2027.
+
+The app held 150 files in one flat folder. The package rules see the app as one unit, so nothing said which file may import which, and a part that draws the room could read the controls of a window.
+
+`apps/hotel/source` now has one folder for each kind of work, and `tools/code-rules/source/app-folders.ts` lists which folders each one may import. `pnpm check` refuses any other import, also of a type, and a folder that is not in the list.
+
+- `hotel-files` reads the files and settings of the hotel. `kept-choices` reads what the browser keeps. They import no other folder.
+- `room-view` holds the room canvas and the art cache of [0031](0031-benchmark.md). It reads only `hotel-files`.
+- `furniture-facts` tells what the files of the hotel say about furniture. It is a folder of its own and not a part of `hotel-files`, because some facts need the art of the room.
+- `previews` paints pictures for windows, `interaction` turns the pointer and the keys into commands, `arena` runs a SnowStorm match, and `links` follows the links of the hotel.
+- `controls` builds what the interface gets. Only this folder and the files that start the hotel, which lie directly in `source`, may import every folder.
+
+The app stays one package. Whether `room-view` becomes a package is a later decision.

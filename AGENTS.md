@@ -54,6 +54,8 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 
 `tools/code-rules/source/package-boundaries.ts` lists every planned package, what it may import and whether it may use browser types. Create a package when its first code exists. Changing a boundary needs a decision record.
 
+Inside the app, `tools/code-rules/source/app-folders.ts` lists which folders of `apps/hotel/source` each folder may import.
+
 - `protocol` holds generated codecs.
 - `session` owns the socket and login.
 - `world` is the only writer of room state. It holds what the hotel knows, never what the interface shows, such as which window is open.

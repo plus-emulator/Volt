@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
+import { findFolderViolations } from './app-folders.ts';
 import { findComments } from './find-comments.ts';
 import { findEscapes } from './find-escapes.ts';
 import { findUnmatchedProperties } from './find-unmatched-properties.ts';
@@ -60,6 +61,7 @@ const findContentViolations = (path: string, content: string): readonly string[]
   const [, folder = ''] = path.split('/');
   return [
     ...findEscapes(path, content).map((target) => `"${target}" leaves the package`),
+    ...findFolderViolations(path, content),
     ...(extname(path) === '.ts'
       ? findGlobalDeclarations(folder, content).map((name) => `a package without a browser may not declare ${name}`)
       : []),
