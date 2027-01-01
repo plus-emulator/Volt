@@ -4,7 +4,7 @@ import { OpenEffects } from './open-effects.tsx';
 import { OpenHelp } from './open-help.tsx';
 import { OpenProgress } from './open-progress.tsx';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 const ChangeName = lazy(() => import('../change-name/change-name.tsx'), { export: 'ChangeName' });
 const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });

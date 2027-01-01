@@ -3,7 +3,7 @@ import { createMemo, For, onSettled } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
-import type { ProgressName } from '../hotel-panels/panel-names.ts';
+import type { ProgressName } from '../panel-names.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import menuStyles from '../icon-menu/icon-menu.module.css';
 import { loadPanelArt } from '../panel-art.ts';

@@ -9,7 +9,7 @@ import { IS_TOUCH } from '../is-phone.ts';
 import { MeMenu } from '../me-menu/me-menu.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { MenuEntry } from './menu-entry.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 interface OwnMenuProps extends PanelToggles {
   readonly controls: Pick<

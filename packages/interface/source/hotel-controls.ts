@@ -24,7 +24,7 @@ import type { GroupControls } from './group-controls.ts';
 import type { HabbiconControls } from './habbicon-controls.ts';
 import type { HabboPageControls } from './habbo-page-controls.ts';
 import type { HotelNewsControls } from './hotel-news-controls.ts';
-import type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
+import type { PanelName, PanelRequest } from './panel-names.ts';
 import type { MarketplaceControls } from './marketplace-controls.ts';
 import type { ModerationControls } from './moderation-controls.ts';
 import type { MusicControls } from './music-controls.ts';

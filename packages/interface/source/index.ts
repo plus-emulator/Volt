@@ -35,7 +35,7 @@ export type { CompanionControls, PetGroomer, PetNames } from './companion-contro
 export type { HotelControls } from './hotel-controls.ts';
 export { showHotelInterface, showHotelMessage } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
-export { createPanelRequests, type PanelName, type PanelRequests } from './hotel-panels/panel-names.ts';
+export { createPanelRequests, type PanelName, type PanelRequests } from './panel-names.ts';
 export { createStaffWindows } from './staff-controls.ts';
 export { createRoomBrowsing } from './navigator-controls.ts';
 export type { EffectControls } from './effect-controls.ts';

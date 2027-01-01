@@ -5,7 +5,7 @@ import { ProgressCount } from '../progress-count/progress-count.tsx';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { HomeButton } from './home-button.tsx';
 import { PanelButton } from './panel-button.tsx';
-import type { ToolbarToggles } from './panel-names.ts';
+import type { ToolbarToggles } from '../panel-names.ts';
 
 interface TravelButtonsProps extends ToolbarToggles {
   readonly controls: Pick<HotelControls, 'navigator' | 'progress'>;

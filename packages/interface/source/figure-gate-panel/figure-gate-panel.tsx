@@ -1,7 +1,7 @@
 import type { GateGender } from '@volt/world';
 import { createMemo, createSignal, lazy, Loading, Show } from 'solid-js';
 import type { FigureControls } from '../figure-controls.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './figure-gate-panel.module.css';
@@ -31,7 +31,7 @@ const GateEditor = (props: GateEditorProps) => {
   );
 };
 
-export const FigureGatePanel = (props: LivePanelProps) => {
+export const FigureGatePanel = (props: FurniturePanelProps) => {
   const [choice, setChoice] = createSignal<{ readonly furnitureId: number; readonly gender: GateGender }>();
   const figure = createMemo(() => {
     const chosen = choice();

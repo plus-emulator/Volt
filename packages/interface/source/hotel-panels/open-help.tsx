@@ -1,7 +1,7 @@
 import { lazy } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 const LicensesPanel = lazy(() => import('../licenses-panel/licenses-panel.tsx'), { export: 'LicensesPanel' });
 const HabboWay = lazy(() => import('../help-booklet/habbo-way.tsx'), { export: 'HabboWay' });

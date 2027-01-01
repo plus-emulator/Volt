@@ -4,7 +4,7 @@ import { lazy, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
 const ShareRoomPanel = lazy(() => import('../share-room-panel/share-room-panel.tsx'), { export: 'ShareRoomPanel' });

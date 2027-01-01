@@ -4,7 +4,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelOpening } from './panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
 const SellPanel = lazy(() => import('../sell-panel/sell-panel.tsx'), { export: 'SellPanel' });

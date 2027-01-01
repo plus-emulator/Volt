@@ -5,7 +5,7 @@ import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 interface HomeButtonProps extends PanelToggles {
   readonly controls: Pick<HotelControls, 'navigator'>;

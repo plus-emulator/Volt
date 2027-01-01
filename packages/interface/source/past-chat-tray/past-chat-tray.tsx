@@ -2,7 +2,7 @@ import { createEffect } from 'solid-js';
 import { describeChatDisplay } from '../chat-log/describe-chat-display.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { PanelToggles } from '../hotel-panels/panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useFirstRoomTexts } from '../first-room-texts.ts';

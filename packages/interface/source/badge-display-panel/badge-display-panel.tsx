@@ -1,11 +1,11 @@
 import { readBadgeDisplay } from '@volt/world';
 import { createMemo, Loading } from 'solid-js';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { Plaque } from '../plaque/plaque.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const BadgeDisplayPanel = (props: LivePanelProps) => {
+export const BadgeDisplayPanel = (props: FurniturePanelProps) => {
   const readText = useWindowTexts();
   const furniture = followFurniture(props);
   const display = () => readBadgeDisplay(furniture());

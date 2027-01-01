@@ -3,7 +3,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { SetAside } from '../set-aside/set-aside.tsx';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelOpening } from './panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const GiftOrderPanel = lazy(() => import('../gift-order-panel/gift-order-panel.tsx'), { export: 'GiftOrderPanel' });

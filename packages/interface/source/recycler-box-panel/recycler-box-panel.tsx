@@ -1,8 +1,8 @@
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { RecyclerCard } from './recycler-card.tsx';
 
-export const RecyclerBoxPanel = (props: LivePanelProps) => {
+export const RecyclerBoxPanel = (props: FurniturePanelProps) => {
   const furniture = followFurniture(props);
   const isOwn = () => furniture().ownerId === props.controls.player.details?.id;
   return (

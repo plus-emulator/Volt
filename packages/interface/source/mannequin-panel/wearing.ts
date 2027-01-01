@@ -4,7 +4,7 @@ import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import { readFigureRules } from '../figure-panel/figure-rules.ts';
 import { followSource } from '../follow-source.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { isClubOutfit } from './club-outfit.ts';
 
 export interface WearChecks {
@@ -29,7 +29,7 @@ const followWearChecks = (
   };
 };
 
-export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin) => {
+export const createWearing = (props: FurniturePanelProps, mannequin: () => Mannequin) => {
   const { contents, figure, player } = props.controls;
   const checks = followWearChecks(player, figure.loadFigureRules, mannequin);
   const [askedId, setAskedId] = createSignal<number>();

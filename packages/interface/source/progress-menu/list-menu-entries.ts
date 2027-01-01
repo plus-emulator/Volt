@@ -1,5 +1,5 @@
 import { countReadyRewards, type Progress } from '@volt/world';
-import type { ProgressName } from '../hotel-panels/panel-names.ts';
+import type { ProgressName } from '../panel-names.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 

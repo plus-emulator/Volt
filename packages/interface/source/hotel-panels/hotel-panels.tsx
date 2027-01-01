@@ -13,7 +13,7 @@ import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenNavigator } from './open-navigator.tsx';
-import type { PanelName } from './panel-names.ts';
+import type { PanelName } from '../panel-names.ts';
 
 interface HotelPanelsProps {
   readonly controls: HotelControls;

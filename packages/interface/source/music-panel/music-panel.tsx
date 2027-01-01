@@ -1,6 +1,6 @@
 import { createSignal, onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,7 +10,7 @@ import { PlayerDiscs } from './player-discs.tsx';
 
 const DISC_SHOP_LINK = 'catalog/open/trax_songs';
 
-export const MusicPanel = (props: LivePanelProps) => {
+export const MusicPanel = (props: FurniturePanelProps) => {
   loadPanelArt('music', 'plain-scrollbar');
   const readText = useWindowTexts();
   const { commands, music, previewer } = props.controls.music;

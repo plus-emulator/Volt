@@ -1,15 +1,15 @@
 import { type AreaHider, readAreaHider } from '@volt/world';
 import { createAreaChoice } from '../create-area-choice.ts';
 import { untrack } from 'solid-js';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './area-hider-panel.module.css';
 import { AreaOptions } from './area-options.tsx';
 
-export const AreaHiderPanel = (props: LivePanelProps) => {
+export const AreaHiderPanel = (props: FurniturePanelProps) => {
   const readText = useWindowTexts();
   const { settings, switchFurniture } = props.controls.contents;
   const furniture = followFurniture(props);

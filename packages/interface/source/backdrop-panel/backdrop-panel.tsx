@@ -1,7 +1,7 @@
 import { readBackdrop } from '@volt/world';
 import { createSignal } from 'solid-js';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { readHexColor } from '../read-hex-color.ts';
@@ -12,7 +12,7 @@ import { type ToneDraft, ToneFields } from './tone-fields.tsx';
 const isComplete = ({ typedColor }: ToneDraft): boolean =>
   typedColor === undefined || readHexColor(typedColor) !== undefined;
 
-export const BackdropPanel = (props: LivePanelProps) => {
+export const BackdropPanel = (props: FurniturePanelProps) => {
   const { settings, switchFurniture } = props.controls.contents;
   const furniture = followFurniture(props);
   const text = useWindowTexts();

@@ -10,7 +10,7 @@ import {
 import { type Accessor, createMemo, createSignal, Show } from 'solid-js';
 import { followHolders } from '../follow-holders.ts';
 import { followSource } from '../follow-source.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { PetPicker } from '../pet-picker/pet-picker.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { nameUse } from './describe-treatment.ts';
@@ -26,7 +26,7 @@ const followOwnPets = (room: Room, player: Player): Accessor<readonly Avatar[]> 
     isSame: Object.is,
   });
 
-export const TreatmentPanel = (props: LivePanelProps) => {
+export const TreatmentPanel = (props: FurniturePanelProps) => {
   const { building, companions, player, room } = props.controls;
   const readText = useWindowTexts();
   const placed = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId));

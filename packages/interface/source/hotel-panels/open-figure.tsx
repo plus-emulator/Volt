@@ -1,6 +1,6 @@
 import { lazy } from 'solid-js';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelOpening } from './panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 const FigurePanel = lazy(() => import('../figure-panel/figure-panel.tsx'), { export: 'FigurePanel' });

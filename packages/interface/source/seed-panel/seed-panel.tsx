@@ -1,12 +1,12 @@
 import { createMemo } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-export const SeedPanel = (props: LivePanelProps) => {
+export const SeedPanel = (props: FurniturePanelProps) => {
   loadPanelArt('seed');
   const readText = useWindowTexts();
   const seed = followFurniture(props);

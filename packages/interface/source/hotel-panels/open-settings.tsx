@@ -1,7 +1,7 @@
 import { lazy } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelOpening } from './panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 
 const SettingsPanel = lazy(() => import('../settings-panel/settings-panel.tsx'), { export: 'SettingsPanel' });
 

@@ -2,7 +2,7 @@ import { lazy } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 
 const AvatarChooser = lazy(() => import('../room-chooser/avatar-chooser.tsx'), { export: 'AvatarChooser' });
 const FurnitureChooser = lazy(() => import('../room-chooser/furniture-chooser.tsx'), { export: 'FurnitureChooser' });

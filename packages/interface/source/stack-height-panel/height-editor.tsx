@@ -1,12 +1,12 @@
 import type { Element as SolidElement } from 'solid-js';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './height-editor.module.css';
 import { HeightField } from './height-field.tsx';
 
-interface HeightEditorProps extends Pick<LivePanelProps, 'controls' | 'furnitureId' | 'onClose'> {
+interface HeightEditorProps extends Pick<FurniturePanelProps, 'controls' | 'furnitureId' | 'onClose'> {
   readonly title: string;
   readonly advice: string;
   readonly height: number;

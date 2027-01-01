@@ -2,7 +2,7 @@ import { type Component, For, lazy } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
 import { OpenPanel } from './open-panel.tsx';
-import { type PanelToggles, PROGRESS_NAMES, type ProgressName } from './panel-names.ts';
+import { type PanelToggles, PROGRESS_NAMES, type ProgressName } from '../panel-names.ts';
 
 const CalendarPanel = lazy(() => import('../calendar-panel/calendar-panel.tsx'), { export: 'CalendarPanel' });
 const ProgressMenu = lazy(() => import('../progress-menu/progress-menu.tsx'), { export: 'ProgressMenu' });

@@ -1,9 +1,9 @@
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HeightEditor } from './height-editor.tsx';
 
-export const StackHeightPanel = (props: LivePanelProps) => {
+export const StackHeightPanel = (props: FurniturePanelProps) => {
   const furniture = followFurniture(props);
   const text = useWindowTexts();
   return (

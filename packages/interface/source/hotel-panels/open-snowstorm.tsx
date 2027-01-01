@@ -3,7 +3,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import { PanelCall } from '../panel/panel-call.ts';
-import type { PanelOpening } from './panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 
 const SnowstormPanel = lazy(() => import('../snowstorm-panel/snowstorm-panel.tsx'), { export: 'SnowstormPanel' });
 

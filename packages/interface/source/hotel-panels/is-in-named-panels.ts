@@ -1,4 +1,4 @@
-import type { PanelName } from './panel-names.ts';
+import type { PanelName } from '../panel-names.ts';
 
 const PANELS_OUTSIDE_GROUP: ReadonlySet<PanelName> = new Set([
   'avatars',

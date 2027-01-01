@@ -2,7 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { FriendBar } from '../friend-bar/friend-bar.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { FriendsButton } from './friends-button.tsx';
-import type { ToolbarToggles } from './panel-names.ts';
+import type { ToolbarToggles } from '../panel-names.ts';
 
 interface ToolbarFriendsProps extends ToolbarToggles {
   readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'preferences' | 'profile' | 'progress'>;

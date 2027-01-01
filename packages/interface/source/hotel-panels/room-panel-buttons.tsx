@@ -10,7 +10,7 @@ import { ZoomRow } from '../room-tools/zoom-row.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { OpenPastChat } from './open-past-chat.tsx';
-import type { PanelName, PanelToggles } from './panel-names.ts';
+import type { PanelName, PanelToggles } from '../panel-names.ts';
 
 interface RoomPanelButtonsProps extends PanelToggles {
   readonly controls: Pick<

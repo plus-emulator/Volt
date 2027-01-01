@@ -1,8 +1,8 @@
 import { type Engraving, readEngraving } from '@volt/world';
 import { type Component, Loading, Show, useContext } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { PainterProvider } from '../painters.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -11,7 +11,7 @@ import styles from './engraving-panel.module.css';
 
 type Design = keyof typeof DESIGNS;
 
-interface EngravedCardProps extends Pick<LivePanelProps, 'controls' | 'onClose'> {
+interface EngravedCardProps extends Pick<FurniturePanelProps, 'controls' | 'onClose'> {
   readonly engraving: Engraving;
   readonly design: Design;
 }
@@ -66,7 +66,7 @@ const EngravedCard = (props: EngravedCardProps) => {
 };
 
 export const createEngravingPanel =
-  (design: Design): Component<LivePanelProps> =>
+  (design: Design): Component<FurniturePanelProps> =>
   (props) => {
     const furniture = followFurniture(props);
     const text = useWindowTexts();

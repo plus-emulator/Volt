@@ -1,7 +1,7 @@
-import type { LiveTopic } from '../opened-furniture.ts';
-import type { HotelControls } from '../hotel-controls.ts';
+import type { LiveTopic } from './opened-furniture.ts';
+import type { HotelControls } from './hotel-controls.ts';
 
-export interface LivePanelProps {
+export interface FurniturePanelProps {
   readonly topic: LiveTopic;
   readonly furnitureId: number;
   readonly controls: HotelControls;

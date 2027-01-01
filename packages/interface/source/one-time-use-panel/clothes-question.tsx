@@ -1,11 +1,11 @@
 import { createMemo, Loading } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { QuestionPanel } from '../question-panel/question-panel.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './clothes-question.module.css';
 
-interface ClothesQuestionProps extends Pick<LivePanelProps, 'controls'> {
+interface ClothesQuestionProps extends Pick<FurniturePanelProps, 'controls'> {
   readonly typeId: number;
   readonly onRefuse: () => void;
   readonly onConsent: () => void;

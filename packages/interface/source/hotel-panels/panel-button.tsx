@@ -3,7 +3,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { type IconPlace, ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import type { FirstRoomTextKey } from '../window-text-keys/first-room-text-keys.ts';
-import type { PanelName, ToolbarToggles } from './panel-names.ts';
+import type { PanelName, ToolbarToggles } from '../panel-names.ts';
 
 interface PanelButtonProps {
   readonly name: PanelName;

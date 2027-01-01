@@ -2,7 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal } from 'solid-js';
 import type { FriendsSection } from '../friends-panel/friends-section.ts';
 import { isInNamedPanels } from './is-in-named-panels.ts';
-import type { OpenPanelMap, PanelName } from './panel-names.ts';
+import type { OpenPanelMap, PanelName } from '../panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PanelSources {

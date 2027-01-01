@@ -2,7 +2,7 @@ import { isRoomOwner, type Photo, readPhoto, type Room } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -74,7 +74,7 @@ const PhotoSignature = (props: PhotoSignatureProps) => (
   </>
 );
 
-export const PhotoPanel = (props: LivePanelProps) => {
+export const PhotoPanel = (props: FurniturePanelProps) => {
   loadPanelArt('photo');
   const { contents, profile, room } = props.controls;
   const canRemove = followSource(room, isRoomOwner);

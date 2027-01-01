@@ -15,9 +15,9 @@ import { SeedPanel } from '../seed-panel/seed-panel.tsx';
 import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
 import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
-import type { LivePanelProps } from './live-panel-props.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 
-const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
+const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps>>> = {
   areaHider: AreaHiderPanel,
   backdrop: BackdropPanel,
   badgeDisplay: BadgeDisplayPanel,
@@ -37,7 +37,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   wantedEngraving: createEngravingPanel('wanted'),
 };
 
-interface LivePanelsProps extends Omit<LivePanelProps, 'furnitureId' | 'topic'> {
+interface LivePanelsProps extends Omit<FurniturePanelProps, 'furnitureId' | 'topic'> {
   readonly content: LiveContent;
 }
 

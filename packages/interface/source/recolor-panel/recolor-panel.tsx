@@ -1,8 +1,8 @@
 import { RECOLOR_SCOPES, type RecolorScope, readChosenColor } from '@volt/world';
 import { createMemo, createSignal, Loading } from 'solid-js';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -75,7 +75,7 @@ const ScopeChoice = (props: ScopeChoiceProps) => {
   );
 };
 
-export const RecolorPanel = (props: LivePanelProps) => {
+export const RecolorPanel = (props: FurniturePanelProps) => {
   const text = useWindowTexts();
   loadPanelArt('recolor');
   const { building, contents, room } = props.controls;

@@ -1,7 +1,7 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, onSettled } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { PanelOpening } from '../hotel-panels/panel-names.ts';
+import type { PanelOpening } from '../panel-names.ts';
 import { findPath, listVisibleChildren } from './catalogue-path.ts';
 import { createPagePath, type PagePath } from './create-page-path.ts';
 

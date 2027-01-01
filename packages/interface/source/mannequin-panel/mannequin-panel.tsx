@@ -1,8 +1,8 @@
 import { isRoomOwner, readMannequin } from '@volt/world';
 import { createSignal, Loading, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { followFurniture } from '../live-panels/follow-furniture.ts';
-import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
+import { followFurniture } from '../follow-furniture.ts';
+import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -14,7 +14,7 @@ import { createWearing } from './wearing.ts';
 
 const MANNEQUIN_RULES: WindowRules = { size: [388, 220], place: 'center', margins: [36, 3, 3] };
 
-export const MannequinPanel = (props: LivePanelProps) => {
+export const MannequinPanel = (props: FurniturePanelProps) => {
   loadPanelArt('mannequin');
   const text = useWindowTexts();
   const { contents, player, room } = props.controls;

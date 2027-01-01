@@ -1,6 +1,6 @@
 import { lazy } from 'solid-js';
 import { OpenPanel } from './open-panel.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelToggles } from '../panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
 const EffectChooser = lazy(() => import('../effect-chooser/effect-chooser.tsx'), { export: 'EffectChooser' });
