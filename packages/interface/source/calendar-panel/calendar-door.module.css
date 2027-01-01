@@ -4,29 +4,29 @@
       margin-block-start: -0.625rem;
     }
 
-    14%,
-    43%,
-    71%,
+    10%,
+    40%,
+    70%,
     100% {
       margin-block-start: 0;
     }
 
-    29% {
-      margin-block-start: -0.4375rem;
-    }
-
-    57% {
-      margin-block-start: -0.25rem;
-    }
-
-    86% {
+    20%,
+    50%,
+    80% {
       margin-block-start: -0.125rem;
     }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .slot {
-      --bounce: bounce 0.8s ease-in-out;
+    30% {
+      margin-block-start: -0.5357rem;
+    }
+
+    60% {
+      margin-block-start: -0.3571rem;
+    }
+
+    90% {
+      margin-block-start: -0.1786rem;
     }
   }
 
@@ -65,7 +65,11 @@
     }
 
     &[data-status="ready"][aria-current] {
-      animation: var(--bounce);
+      animation: bounce 0.8s step-end;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
 
     &:focus-visible {
@@ -75,7 +79,11 @@
 
   .reward {
     translate: 0 -0.375rem;
-    animation: var(--bounce);
+    animation: bounce 0.8s step-end;
     image-rendering: pixelated;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 }
