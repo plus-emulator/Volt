@@ -4,6 +4,7 @@ import { number, type NumberRange } from '../wired-fields/number-fields.tsx';
 import { note } from '../wired-fields/note.tsx';
 import { enabledWhen, section, shownWhen } from '../wired-fields/section.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { NUMBERS } from './leaderboard-record.ts';
 import styles from './leaderboard.module.css';
 
 const LONGEST_SHIFT = 32;
@@ -12,10 +13,10 @@ const place = (at: number, name: string, range: NumberRange): WiredField =>
   number(at, ownWords(name), { ...range, width: 32 });
 
 const WHOLE = { least: SMALLEST_INTEGER, most: LARGEST_INTEGER };
-const TileX = place(10, 'X', WHOLE);
-const TileY = place(11, 'Y', WHOLE);
-const Shift = place(12, 'X offset', { least: -LONGEST_SHIFT, most: LONGEST_SHIFT });
-const Altitude = place(13, 'Altitude', WHOLE);
+const TileX = place(NUMBERS.tileX, 'X', WHOLE);
+const TileY = place(NUMBERS.tileY, 'Y', WHOLE);
+const Shift = place(NUMBERS.shift, 'X offset', { least: -LONGEST_SHIFT, most: LONGEST_SHIFT });
+const Altitude = place(NUMBERS.altitude, 'Altitude', WHOLE);
 
 const readRankingId = ({ box }: WiredForm): number | undefined => box.suggestions.leaderboard?.rankingId;
 const hasRoomView = (form: WiredForm): boolean => readRankingId(form) !== undefined;

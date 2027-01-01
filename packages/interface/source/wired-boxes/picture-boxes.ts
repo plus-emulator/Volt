@@ -23,15 +23,18 @@ import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { ICONS } from './picture-icons.ts';
 import { pictureLook } from './picture-look.tsx';
 import {
+  ICON_SIDE,
   listStyles,
   PICTURE_PARTS,
   PICTURE_STYLES,
   type PictureKind,
   type PicturePart,
   type PictureStyle,
+  SEGMENTS,
   SHAPE,
   SIZE,
   STYLE,
+  SUB_SHAPE,
 } from './picture-styles.ts';
 import { TARGET_HOLDERS } from './shared-choices.ts';
 import { describeWith, type WiredDescription, type WiredDescriptions } from './wired-description.ts';
@@ -40,8 +43,6 @@ const WITH_VARIABLE = 3;
 const WITH_VALUE = 4;
 const LEVEL_WITH_BAR = 0;
 const MOST_SEGMENTS = 100;
-const SEGMENTS = 20;
-const SUB_SHAPE = 21;
 const LEVEL_SHAPE = 20;
 const SEGMENTED_SHAPES = new Set([2, 4, 13]);
 
@@ -221,7 +222,7 @@ export const PICTURE_BOXES: WiredDescriptions = {
       named(
         'wiredfurni.params.variablefx.visualization.icon_alignment',
         select(
-          21,
+          ICON_SIDE,
           'wiredfurni.params.variablefx.visualization.icon_alignment',
           titled([0, 1, 2], (value) => `wiredfurni.params.variablefx.icon_alignment.${value}`),
         ),

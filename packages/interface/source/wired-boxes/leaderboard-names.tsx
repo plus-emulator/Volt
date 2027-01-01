@@ -5,13 +5,11 @@ import textStyles from '../text-field/text-field.module.css';
 import { note } from '../wired-fields/note.tsx';
 import { section } from '../wired-fields/section.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { NUMBERS, PARTS, SLOTS } from './leaderboard-record.ts';
 import styles from './leaderboard.module.css';
 
 type ShownNames = ReadonlyMap<string, string>;
 
-const NAME_COUNT = 9;
-const FIRST_ID = 2;
-const FIRST_NAME = 7;
 const MOST_NAMES = 10;
 const LONGEST_NAME = 22;
 const WORD_ENDS = /[_\-\s]+/;
@@ -26,19 +24,19 @@ export const suggestName = (name: string): string =>
 
 export const readNames = (form: WiredForm): ShownNames =>
   new Map(
-    POSITIONS.slice(0, form.readNumber(NAME_COUNT)).map((position) => [
-      form.readVariable(FIRST_ID + position),
-      form.readPart(FIRST_NAME + position),
+    POSITIONS.slice(0, form.readNumber(NUMBERS.nameCount)).map((position) => [
+      form.readVariable(SLOTS.namedVariables + position),
+      form.readPart(PARTS.variableNames + position),
     ]),
   );
 
 const writeNames = (form: WiredForm, names: ShownNames): void => {
   const written = [...names];
-  form.writeNumber(NAME_COUNT, written.length);
+  form.writeNumber(NUMBERS.nameCount, written.length);
   for (const position of POSITIONS) {
     const [id, name] = written[position] ?? [NO_VARIABLE, ''];
-    form.writeVariable(FIRST_ID + position, id);
-    form.writePart(FIRST_NAME + position, name);
+    form.writeVariable(SLOTS.namedVariables + position, id);
+    form.writePart(PARTS.variableNames + position, name);
   }
 };
 

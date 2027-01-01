@@ -115,6 +115,9 @@ export const STYLE = 6;
 export const COLOR = 7;
 export const SIZE = 8;
 export const SHAPE = 9;
+export const SEGMENTS = 20;
+export const SUB_SHAPE = 21;
+export const ICON_SIDE = 21;
 
 export const listStyles = (styles: readonly PictureStyle[]): readonly LinkedChoice[] =>
   styles.map(({ shapes, title, usualColor, usualSize }, value) => ({

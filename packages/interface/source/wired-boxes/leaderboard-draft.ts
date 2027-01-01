@@ -3,23 +3,20 @@ import { createEffect, createMemo, onCleanup } from 'solid-js';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { readColumns } from './leaderboard-columns.ts';
 import { readNames, suggestName } from './leaderboard-names.tsx';
+import { NUMBERS, PARTS } from './leaderboard-record.ts';
 
-const TITLE = 0;
-const DESCRIPTION = 1;
-const PLACE = 10;
-const PAGE_LENGTH = 18;
 const NO_CHOICE = '0';
 
 const readPlace = (form: WiredForm): RankingPlace => ({
-  x: form.readNumber(PLACE),
-  y: form.readNumber(PLACE + 1),
-  shift: form.readNumber(PLACE + 2),
-  altitude: form.readNumber(PLACE + 3),
+  x: form.readNumber(NUMBERS.tileX),
+  y: form.readNumber(NUMBERS.tileY),
+  shift: form.readNumber(NUMBERS.shift),
+  altitude: form.readNumber(NUMBERS.altitude),
 });
 
 const writePlace = (form: WiredForm, { altitude, shift, x, y }: RankingPlace): void => {
   const numbers = [...form.settings().numbers];
-  numbers.splice(PLACE, 4, x, y, shift, altitude);
+  numbers.splice(NUMBERS.tileX, 4, x, y, shift, altitude);
   form.change({ numbers });
 };
 
@@ -30,8 +27,8 @@ const readDraft = (form: WiredForm): Omit<Ranking, 'revision'> | undefined => {
   const choices = stack.variables.map(({ id, name }) => ({ variableId: id, name: names.get(id) ?? suggestName(name) }));
   return {
     id: stack.rankingId,
-    title: form.readPart(TITLE),
-    description: form.readPart(DESCRIPTION),
+    title: form.readPart(PARTS.title),
+    description: form.readPart(PARTS.description),
     place: readPlace(form),
     columns: readColumns(form).map(({ name, type, width }) => ({
       fact: RANKING_FACTS[type] ?? 'value',
@@ -40,7 +37,7 @@ const readDraft = (form: WiredForm): Omit<Ranking, 'revision'> | undefined => {
     })),
     choices,
     firstVariableId: choices[0]?.variableId ?? NO_CHOICE,
-    pageSize: RANKING_LENGTHS[form.readNumber(PAGE_LENGTH)] ?? RANKING_LENGTHS[0],
+    pageSize: RANKING_LENGTHS[form.readNumber(NUMBERS.pageLength)] ?? RANKING_LENGTHS[0],
   };
 };
 

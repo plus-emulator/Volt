@@ -9,6 +9,7 @@ import { leaderboardDraft } from './leaderboard-draft.ts';
 import { filterFaults, leaderboardFilter } from './leaderboard-filter.tsx';
 import { leaderboardNames } from './leaderboard-names.tsx';
 import { leaderboardPlace } from './leaderboard-place.tsx';
+import { NUMBERS, PARTS } from './leaderboard-record.ts';
 import { leaderboardState } from './leaderboard-state.tsx';
 import { describeWith } from './wired-description.ts';
 
@@ -26,22 +27,23 @@ const VALUE_SORTINGS: ReadonlySet<number> = new Set([0, 1]);
 
 const listSortings: FormOptions<number> = (form) =>
   SORTINGS.filter(
-    ({ value }) => hasLeaderboardValue(form) || !VALUE_SORTINGS.has(value) || value === form.readNumber(0),
+    ({ value }) =>
+      hasLeaderboardValue(form) || !VALUE_SORTINGS.has(value) || value === form.readNumber(NUMBERS.sorting),
   );
 
 export const LEADERBOARD = describeWith(
   { width: 1.35 },
   leaderboardState,
   section('wiredfurni.params.variable_leaderboard.section.general', [
-    namedText('wiredfurni.params.variable_leaderboard.title', { longest: 50 }),
-    namedText('wiredfurni.params.variable_leaderboard.description', { longest: 80, part: 1 }),
+    namedText('wiredfurni.params.variable_leaderboard.title', { longest: 50, part: PARTS.title }),
+    namedText('wiredfurni.params.variable_leaderboard.description', { longest: 80, part: PARTS.description }),
     named(
       'wiredfurni.params.variable_leaderboard.section.sorting',
-      select(0, 'wiredfurni.params.variable_leaderboard.section.sorting', listSortings),
+      select(NUMBERS.sorting, 'wiredfurni.params.variable_leaderboard.section.sorting', listSortings),
     ),
     named(
       'wiredfurni.params.variable_leaderboard.entries_per_page',
-      select(18, 'wiredfurni.params.variable_leaderboard.entries_per_page', PAGE_LENGTHS),
+      select(NUMBERS.pageLength, 'wiredfurni.params.variable_leaderboard.entries_per_page', PAGE_LENGTHS),
     ),
   ]),
   leaderboardColumns,
@@ -50,7 +52,7 @@ export const LEADERBOARD = describeWith(
   leaderboardPlace,
   leaderboardDraft,
   refusedWhen(({ box }) => !box.suggestions.leaderboard, 'wiredfurni.error.variable_leaderboard.missing_context'),
-  refusedWhen((form) => form.readPart(0) === '', 'wiredfurni.error.variable_leaderboard.title_required'),
+  refusedWhen((form) => form.readPart(PARTS.title) === '', 'wiredfurni.error.variable_leaderboard.title_required'),
   refusedWhen(
     (form) => readColumns(form).some(({ name }) => name.length < SHORTEST_COLUMN_NAME),
     'wiredfurni.error.variable_leaderboard.column_name_length',

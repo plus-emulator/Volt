@@ -1,7 +1,7 @@
 import type { ShownPicture, VariablePicture } from '@volt/world';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { ICONS } from './picture-icons.ts';
-import { COLOR, type PictureKind, SHAPE, SIZE, STYLE } from './picture-styles.ts';
+import { COLOR, ICON_SIDE, type PictureKind, SEGMENTS, SHAPE, SIZE, STYLE, SUB_SHAPE } from './picture-styles.ts';
 
 type Options = Readonly<Record<string, string>>;
 
@@ -73,21 +73,21 @@ const readIcon = (form: WiredForm): string => {
 };
 
 const readSegments = (form: WiredForm): Options => {
-  const segments = form.readNumber(20);
+  const segments = form.readNumber(SEGMENTS);
   return segments > 0 ? { segments: String(segments) } : {};
 };
 
 const OPTION_READERS: Readonly<Record<PictureKind, (form: WiredForm) => Options>> = {
   health: (form) => ({ ...(form.readNumber(STYLE) === 0 ? { icon: 'misc_heart' } : {}), ...readSegments(form) }),
   progress: readSegments,
-  level: (form) => ({ sub_renderer: String(form.readNumber(21)), ...readSegments(form) }),
+  level: (form) => ({ sub_renderer: String(form.readNumber(SUB_SHAPE)), ...readSegments(form) }),
   status: (form) => ({ ...STATUS_LOOKS[form.readNumber(STYLE)], ...readSegments(form) }),
   boss: (form) => ({ ...BOSS_LOOKS[form.readNumber(STYLE)], ...readSegments(form) }),
   number: (form) => {
     const icon = readIcon(form);
     return {
       design: DESIGNS[form.readNumber(STYLE)] ?? '',
-      icon_alignment: SIDES[form.readNumber(21)] ?? '',
+      icon_alignment: SIDES[form.readNumber(ICON_SIDE)] ?? '',
       ...(icon ? { icon } : {}),
     };
   },

@@ -4,11 +4,7 @@ import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import styles from './leaderboard.module.css';
 import { startColumns } from './leaderboard-columns.ts';
-
-export const LITERAL_PART = 6;
-const HAS_COMPARISON = 7;
-const TILE_X = 10;
-const TILE_Y = 11;
+import { NUMBERS, PARTS } from './leaderboard-record.ts';
 
 const findWarning = (stack: LeaderboardStack | undefined): WiredTextKey | undefined => {
   if (!stack) return 'wiredfurni.params.variable_leaderboard.warning.missing_context';
@@ -23,8 +19,8 @@ const findWarning = (stack: LeaderboardStack | undefined): WiredTextKey | undefi
 const start = (form: WiredForm): void => {
   const { x = 0, y = 0 } = form.box.suggestions.leaderboard ?? {};
   startColumns(form);
-  form.writeNumber(TILE_X, x);
-  form.writeNumber(TILE_Y, y);
+  form.writeNumber(NUMBERS.tileX, x);
+  form.writeNumber(NUMBERS.tileY, y);
 };
 
 export const leaderboardState: WiredField = (props) => {
@@ -35,9 +31,9 @@ export const leaderboardState: WiredField = (props) => {
     },
   );
   createEffect(
-    () => props.form.readNumber(HAS_COMPARISON) === 1 && props.form.readPart(LITERAL_PART) === '',
+    () => props.form.readNumber(NUMBERS.hasComparison) === 1 && props.form.readPart(PARTS.operand) === '',
     (isMissing) => {
-      if (isMissing) props.form.writePart(LITERAL_PART, '0');
+      if (isMissing) props.form.writePart(PARTS.operand, '0');
     },
   );
   return (

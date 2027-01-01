@@ -4,6 +4,7 @@ import { fixedSelect, named, select, selectOf } from '../wired-fields/plain-fiel
 import { row, section, shownWhen, when } from '../wired-fields/section.tsx';
 import { textBox } from '../wired-fields/text-fields.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { NUMBERS, PARTS } from './leaderboard-record.ts';
 
 interface Column {
   readonly type: number;
@@ -11,10 +12,6 @@ interface Column {
   readonly width: number;
 }
 
-const COUNT = 1;
-const TYPES = 2;
-const WIDTHS = 14;
-const NAMES = 2;
 const UNUSED = -1;
 const NO_COLUMN: Column = { type: UNUSED, name: '', width: 0 };
 const PLAYER_COLUMN: Column = { type: 0, name: 'Username', width: 3 };
@@ -44,19 +41,19 @@ const USUAL_COLUMNS: readonly Column[] = [
 const findUsual = (type: number): Column => USUAL_COLUMNS.find((column) => column.type === type) ?? NO_COLUMN;
 
 export const readColumns = (form: WiredForm): readonly Column[] =>
-  POSITIONS.slice(0, form.readNumber(COUNT)).map((position) => ({
-    type: form.readNumber(TYPES + position),
-    name: form.readPart(NAMES + position),
-    width: form.readNumber(WIDTHS + position),
+  POSITIONS.slice(0, form.readNumber(NUMBERS.columnCount)).map((position) => ({
+    type: form.readNumber(NUMBERS.columnTypes + position),
+    name: form.readPart(PARTS.columnNames + position),
+    width: form.readNumber(NUMBERS.columnWidths + position),
   }));
 
 const writeColumns = (form: WiredForm, columns: readonly Column[]): void => {
-  form.writeNumber(COUNT, columns.length);
+  form.writeNumber(NUMBERS.columnCount, columns.length);
   for (const position of POSITIONS) {
     const { name, type, width } = columns[position] ?? NO_COLUMN;
-    form.writeNumber(TYPES + position, type);
-    form.writeNumber(WIDTHS + position, width);
-    form.writePart(NAMES + position, name);
+    form.writeNumber(NUMBERS.columnTypes + position, type);
+    form.writeNumber(NUMBERS.columnWidths + position, width);
+    form.writePart(PARTS.columnNames + position, name);
   }
 };
 
@@ -85,22 +82,22 @@ export const startColumns = (form: WiredForm): void => writeColumns(form, USUAL_
 
 const column = (position: number): WiredField =>
   when(
-    COUNT,
+    NUMBERS.columnCount,
     POSITIONS.slice(position).map((last) => last + 1),
     [
       row(
         position === 0
           ? fixedSelect('wiredfurni.params.variable_leaderboard.column.username', PLAYER_TYPES)
           : selectOf('wiredfurni.params.variable_leaderboard.section.columns', COLUMN_TYPES, {
-              read: (form) => form.readNumber(TYPES + position),
+              read: (form) => form.readNumber(NUMBERS.columnTypes + position),
               write: (form, type) => changeType(form, position, type),
             }),
         textBox('wiredfurni.params.variable_leaderboard.column_name', {
           longest: 12,
-          part: NAMES + position,
+          part: PARTS.columnNames + position,
           placeholder: 'wiredfurni.params.variable_leaderboard.column_name',
         }),
-        select(WIDTHS + position, 'wiredfurni.params.variablefx.visualization.width', COLUMN_WIDTHS),
+        select(NUMBERS.columnWidths + position, 'wiredfurni.params.variablefx.visualization.width', COLUMN_WIDTHS),
       ),
     ],
   );
@@ -114,7 +111,7 @@ export const leaderboardColumns = section('wiredfurni.params.variable_leaderboar
   named(
     'wiredfurni.params.variable_leaderboard.columns.count',
     selectOf('wiredfurni.params.variable_leaderboard.columns.count', COUNTS, {
-      read: (form) => form.readNumber(COUNT),
+      read: (form) => form.readNumber(NUMBERS.columnCount),
       write: changeCount,
     }),
   ),
