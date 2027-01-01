@@ -3,11 +3,11 @@ import { createEffect, createMemo, createSignal, untrack } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import { createSearching } from '../searching-icon/create-searching.ts';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import { listMemberFilters } from './member-filters.ts';
 import type { TextReader } from '../window-texts.tsx';
 
-export const createMemberSearch = (props: GroupPanelProps, readText: TextReader) => {
+export const createMemberSearch = (props: OpenGroupProps, readText: TextReader) => {
   const groupId = createMemo(() => props.details.id);
   const filters = createMemo(() => listMemberFilters(props.details.role, readText));
   const wantedPart = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedPart);

@@ -9,6 +9,7 @@ import { FoundedWindow } from './founded-window.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
+import { GroupOverview } from './group-overview.tsx';
 import { GroupSummary } from './group-summary.tsx';
 import { ManageWindow } from './manage-window.tsx';
 import { MemberBrowser } from './member-browser.tsx';
@@ -26,11 +27,12 @@ export const GroupPanel = (props: GroupPanelProps) => {
         <Panel title={readText('group.window.title')} rules={SUMMARY_RULES} onClose={() => closePart('summary')}>
           <div class={styles['group']}>
             <GroupSummary
-              onOpenManagement={() => openPart('management')}
-              onOpenMembers={openMembers}
-              onOpenInvitation={() => openPart('invitation')}
               {...props}
-            />
+              onOpenManagement={() => openPart('management')}
+              onOpenInvitation={() => openPart('invitation')}
+            >
+              <GroupOverview {...props} onOpenMembers={openMembers} />
+            </GroupSummary>
           </div>
         </Panel>
       </Show>
@@ -39,16 +41,16 @@ export const GroupPanel = (props: GroupPanelProps) => {
       </Show>
       <Show when={isOpen('management') && props.details.role === 'owner'}>
         <ManageWindow
+          {...props}
           onOpenMembers={() => openMembers('everyone')}
           onClose={() => closePart('management')}
-          {...props}
         />
       </Show>
       <Show when={isOpen('members')}>
-        <MemberBrowser onClose={() => closePart('members')} {...props} />
+        <MemberBrowser {...props} onClose={() => closePart('members')} />
       </Show>
       <Show when={isOpen('invitation') && props.details.canInvite}>
-        <FriendInviter onClose={() => closePart('invitation')} {...props} />
+        <FriendInviter {...props} onClose={() => closePart('invitation')} />
       </Show>
     </>
   );

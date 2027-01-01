@@ -4,6 +4,7 @@ import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { useWindowTexts, useWording } from '../window-texts.tsx';
+import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
 import { nameReason } from '../announcement-list/name-reason.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { SearchBox } from '../search-box/search-box.tsx';
@@ -11,7 +12,6 @@ import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { GROUP_LISTS } from './group-lists.ts';
 import { GroupRow } from './group-row.tsx';
 import styles from './groups-panel.module.css';
-import { RejectAllButton } from './reject-all-button.tsx';
 
 interface GroupResultsProps {
   readonly list: GroupListName;
@@ -68,10 +68,15 @@ export const GroupResults = (props: GroupResultsProps) => {
         </Show>
       </div>
       <Show when={props.list === 'invitations'}>
-        <RejectAllButton
-          isDisabled={invitationCount() === 0 || isDecliningAll()}
-          onReject={props.controls.members.declineAllInvitations}
-        />
+        <span class={styles['rejectAll']}>
+          <ConfirmedButton
+            title={readText('groups.invitation.reject_all')}
+            question={readText('groups.invitation.reject_all.title')}
+            consequence={readText('groups.invitation.reject_all.confirm')}
+            isDisabled={invitationCount() === 0 || isDecliningAll()}
+            onConfirm={props.controls.members.declineAllInvitations}
+          />
+        </span>
       </Show>
       <GroupRows {...props} />
       <Show when={status()}>{(text) => <p class={styles['status']}>{text()}</p>}</Show>

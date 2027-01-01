@@ -6,10 +6,11 @@ import styles from './member-browser.module.css';
 import { MemberFinder } from './member-finder.tsx';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-interface MemberBrowserProps extends GroupPanelProps {
+interface MemberBrowserProps extends OpenGroupProps {
+  readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
 }
 
@@ -37,7 +38,14 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
         />
         <ul class={styles['rows']}>
           <For each={search.memberPage()?.members ?? []} keyed={({ accountId }) => accountId}>
-            {(member) => <MemberRow member={member()} {...props} />}
+            {(member) => (
+              <MemberRow
+                member={member()}
+                details={props.details}
+                controls={props.controls}
+                onOpenProfile={props.onOpenProfile}
+              />
+            )}
           </For>
         </ul>
         <Show when={search.memberPage()}>{(page) => <MemberPager page={page()} onTurn={search.turn} />}</Show>

@@ -4,13 +4,14 @@ import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { canDismissMember } from './find-member-task.ts';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-interface MemberRowProps extends GroupPanelProps {
+interface MemberRowProps extends OpenGroupProps {
   readonly member: GroupMember;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const MemberRow = (props: MemberRowProps) => {
@@ -33,7 +34,7 @@ export const MemberRow = (props: MemberRowProps) => {
         </span>
         <b class={styles['name']}>{props.member.name}</b>
       </button>
-      <MemberActions {...props} />
+      <MemberActions member={props.member} details={props.details} controls={props.controls} />
       <Show when={dismissal()}>
         {(asked) => (
           <ConfirmationCard

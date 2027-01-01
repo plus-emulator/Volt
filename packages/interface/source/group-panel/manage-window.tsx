@@ -7,9 +7,9 @@ import styles from '../group-form/group-window.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { ManagedGroupForm } from './managed-group-form.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 
-interface ManageWindowProps extends GroupPanelProps {
+interface ManageWindowProps extends OpenGroupProps {
   readonly onOpenMembers: () => void;
   readonly onClose: () => void;
 }
@@ -37,11 +37,13 @@ export const ManageWindow = (props: ManageWindowProps) => {
           {(shown) => (
             <Loading>
               <ManagedGroupForm
-                {...props}
+                controls={props.controls}
+                memberCount={props.details.memberCount}
                 draft={shown()}
                 saved={management() ?? shown()}
                 page={page()}
                 onChoosePage={choosePage}
+                onOpenMembers={props.onOpenMembers}
                 onChange={(part) => setDraft({ ...shown(), ...part })}
               />
             </Loading>

@@ -1,11 +1,11 @@
 import type { MemberFilter, WantedGroupPart } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 
 type GroupPart = WantedGroupPart['part'];
 
-export const createOpenParts = (props: GroupPanelProps) => {
+export const createOpenParts = (props: OpenGroupProps) => {
   const wantedPart = followSource(props.controls.openGroup, (openGroup) => openGroup.wantedPart);
   const [openParts, setOpenParts] = createSignal<ReadonlySet<GroupPart>>((previous) => {
     const wanted = wantedPart();

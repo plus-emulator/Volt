@@ -1,5 +1,6 @@
 import type { GroupManagement } from '@volt/world';
 import { createMemo } from 'solid-js';
+import type { GroupControls } from '../group-controls.ts';
 import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import type { GroupFormPage } from '../group-form/group-form-page.ts';
 import { GroupForm } from '../group-form/group-form.tsx';
@@ -10,10 +11,11 @@ import windowStyles from '../group-form/group-window.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
 import { GroupRules } from './group-rules.tsx';
 
-interface ManagedGroupFormProps extends GroupPanelProps {
+interface ManagedGroupFormProps {
+  readonly controls: GroupControls;
+  readonly memberCount: number;
   readonly draft: GroupManagement;
   readonly saved: GroupManagement;
   readonly page: GroupFormPage;
@@ -50,7 +52,7 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
             <span class={identityStyles['members']}>
               <LinkButton onPress={props.onOpenMembers}>
                 {readText('group.membercount', {
-                  totalMembers: String(props.details.memberCount),
+                  totalMembers: String(props.memberCount),
                 })}
               </LinkButton>
             </span>

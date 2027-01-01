@@ -1,3 +1,4 @@
+import type { Friends } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
@@ -9,7 +10,7 @@ import { SearchBox } from '../search-box/search-box.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import { InvitedFriendRow } from './invited-friend-row.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
@@ -17,7 +18,9 @@ const ROW_HEIGHT = 58;
 const LONGEST_NAME = 25;
 const PAGE_SIZE = 50;
 
-interface FriendInviterProps extends GroupPanelProps {
+interface FriendInviterProps extends OpenGroupProps {
+  readonly friends: Friends;
+  readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
 }
 

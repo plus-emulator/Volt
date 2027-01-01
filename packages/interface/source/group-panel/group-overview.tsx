@@ -1,13 +1,15 @@
-import type { MemberFilter } from '@volt/world';
+import type { MemberFilter, Player } from '@volt/world';
 import { Show } from 'solid-js';
 import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
-import { GroupFooter } from './group-footer.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import { GroupDeparture } from './group-departure.tsx';
+import type { OpenGroupProps } from './group-panel-props.ts';
+import { MembershipLine } from './membership-line.tsx';
 import styles from './group-summary.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
-interface GroupOverviewProps extends GroupPanelProps {
+interface GroupOverviewProps extends OpenGroupProps {
+  readonly player: Player;
   readonly onOpenMembers: (filter: MemberFilter) => void;
 }
 
@@ -36,7 +38,11 @@ export const GroupOverview = (props: GroupOverviewProps) => {
           {readText('groups.detail.pending', { count: props.details.requestCount })}
         </button>
       </Show>
-      <GroupFooter {...props} />
+      <footer class={styles['footer']}>
+        <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
+          {(depart) => <MembershipLine details={props.details} onDepart={depart} />}
+        </GroupDeparture>
+      </footer>
     </div>
   );
 };

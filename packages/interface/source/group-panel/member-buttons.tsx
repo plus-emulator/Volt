@@ -1,16 +1,14 @@
-import type { GroupDetails, GroupMember } from '@volt/world';
+import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
-import type { GroupControls } from '../group-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { canDismissMember, findMemberTask } from './find-member-task.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import { GuildPicture } from './guild-picture.tsx';
 import { MemberStanding } from './member-standing.tsx';
 
-interface MemberActionsProps {
+interface MemberActionsProps extends OpenGroupProps {
   readonly member: GroupMember;
-  readonly details: GroupDetails;
-  readonly controls: GroupControls;
 }
 
 const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png', 'guilds/icon_close_down.png'];
