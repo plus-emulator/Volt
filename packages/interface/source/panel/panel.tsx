@@ -1,4 +1,4 @@
-import { createSignal, type Element as SolidElement, Show } from 'solid-js';
+import { createSignal, type Element as SolidElement, onSettled, Show, useContext } from 'solid-js';
 import { createLayer } from './create-layer.ts';
 import { createPlacement } from './create-placement.ts';
 import { createSheetGrip } from './create-sheet-grip.ts';
@@ -11,6 +11,7 @@ import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
 import { ResizeCorner } from './resize-corner.tsx';
 import { describeReach, type WindowRules } from './window-rules.ts';
+import { AskForTexts } from '../window-text-provider.tsx';
 import '../window-foundation.css';
 
 interface PanelProps {
@@ -38,6 +39,7 @@ export const Panel = (props: PanelProps) => {
   const sheetGrip = createSheetGrip(shift, () => props.onClose());
   const { layer, raise } = createLayer(panel);
   holdFocus(panel, () => props.onClose());
+  onSettled(useContext(AskForTexts));
 
   return (
     <>
