@@ -9,12 +9,9 @@ const HOURS_PER_DAY = 24;
 
 const findStep = (secondsLeft: number): number => (secondsLeft < SECONDS_PER_HOUR ? 1 : SECONDS_PER_HOUR);
 
-export const createOfferClock = (
-  readOffer: Accessor<TargetedOffer | undefined>,
-  readText: TextReader,
-): Accessor<string> => {
+export const createOfferClock = (readOffer: Accessor<TargetedOffer>, readText: TextReader): Accessor<string> => {
   const secondsLeft = createCountdown(() => {
-    const endsAt = readOffer()?.endsAt;
+    const { endsAt } = readOffer();
     return endsAt && endsAt.getTime() - performance.timeOrigin;
   }, findStep);
   return () => {

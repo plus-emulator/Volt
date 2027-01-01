@@ -1,6 +1,6 @@
-import { Loading, onSettled, Show } from 'solid-js';
+import type { TargetedOffer } from '@volt/world';
+import { Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { followSource } from '../follow-source.ts';
 import type { TargetedOfferControls } from '../targeted-offer-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createOfferClock } from './create-offer-clock.ts';
@@ -8,6 +8,7 @@ import { createOfferReader } from './create-offer-reader.ts';
 import styles from './targeted-offer-bar.module.css';
 
 interface TargetedOfferBarProps {
+  readonly offer: TargetedOffer;
   readonly controls: TargetedOfferControls;
   readonly locateImage: CatalogueControls['locateImage'];
 }
@@ -15,28 +16,19 @@ interface TargetedOfferBarProps {
 const DEFAULT_ICON = 'targetedoffers/offer_default_icon.png';
 
 export const TargetedOfferBar = (props: TargetedOfferBarProps) => {
-  const { commands, targetedOffers } = props.controls;
   const readText = useWindowTexts();
-  const offer = followSource(targetedOffers, (source) => source.offer);
-  const minimizedOffer = () => (offer()?.isMinimized ? offer() : undefined);
-  const readOfferText = createOfferReader(props.controls, offer);
-  const timeLeft = createOfferClock(offer, readText);
-  onSettled(commands.request);
+  const readOffer = () => props.offer;
+  const readOfferText = createOfferReader(props.controls, readOffer);
+  const timeLeft = createOfferClock(readOffer, readText);
   return (
-    <Loading>
-      <Show when={minimizedOffer()}>
-        {(shown) => (
-          <button class={styles['bar']} type="button" onClick={() => commands.minimize(false)}>
-            <img class={styles['image']} src={props.locateImage(shown().iconPath || DEFAULT_ICON)} alt="" />
-            <span class={styles['title']}>
-              {readOfferText(shown().title)}
-              <Show when={shown().endsAt}>
-                <span>{readText('targeted.offer.minimized.timeleft', { timeleft: timeLeft() })}</span>
-              </Show>
-            </span>
-          </button>
-        )}
-      </Show>
-    </Loading>
+    <button class={styles['bar']} type="button" onClick={() => props.controls.commands.minimize(false)}>
+      <img class={styles['image']} src={props.locateImage(props.offer.iconPath || DEFAULT_ICON)} alt="" />
+      <span class={styles['title']}>
+        {readOfferText(props.offer.title)}
+        <Show when={props.offer.endsAt}>
+          <span>{readText('targeted.offer.minimized.timeleft', { timeleft: timeLeft() })}</span>
+        </Show>
+      </span>
+    </button>
   );
 };
