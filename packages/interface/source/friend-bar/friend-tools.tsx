@@ -4,7 +4,7 @@ import { BarDivider } from '../bar-divider/bar-divider.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
-import { ConversationsButton } from './conversations-button.tsx';
+import { OpenConversationsButton } from './open-conversations-button.tsx';
 import styles from './friend-bar.module.css';
 
 interface FriendToolsProps {
@@ -25,7 +25,7 @@ export const FriendTools = (props: FriendToolsProps) => {
         title={readText('friend.bar.search.title')}
         onPress={props.onFindFriends}
       />
-      <ConversationsButton controls={props.controls} />
+      <OpenConversationsButton controls={props.controls} />
     </div>
   );
 };

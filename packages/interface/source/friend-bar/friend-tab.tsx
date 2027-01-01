@@ -1,13 +1,14 @@
 import type { Friend, FriendNews } from '@volt/world';
-import { lazy, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { lazy } from 'solid-js';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import styles from './friend-tab.module.css';
 import { TabFrame } from './tab-frame.tsx';
 
+const NewsMark = lazy(() => import('./news-mark.tsx'), { export: 'NewsMark' });
 const FriendTabMenu = lazy(() => import('./friend-tab-menu.tsx'), { export: 'FriendTabMenu' });
 
 interface FriendTabProps {
@@ -39,11 +40,9 @@ export const FriendTab = (props: FriendTabProps) => {
           <button class={styles['name']} type="button" title={props.friend.name} popovertarget={menuId}>
             {props.friend.name}
           </button>
-          <Show when={props.news}>
-            <span class={styles['mark']}>
-              <ArtIcon name="friend-news" title="!" />
-            </span>
-          </Show>
+          <LoadedPanel when={props.news !== undefined}>
+            <NewsMark />
+          </LoadedPanel>
         </div>
       )}
       onClose={() => props.controls.friends.forgetNews(props.friend.id)}

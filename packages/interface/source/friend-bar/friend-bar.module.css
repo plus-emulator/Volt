@@ -49,18 +49,4 @@
       }
     }
   }
-
-  .calling > span {
-    animation: call 1s steps(1) infinite;
-  }
-
-  @keyframes call {
-    0% {
-      --icon: var(--icon-conversations-lit);
-    }
-
-    50% {
-      --icon: var(--icon-conversations-dim);
-    }
-  }
 }

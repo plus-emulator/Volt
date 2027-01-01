@@ -1,4 +1,4 @@
-import { ConversationsButton } from '../friend-bar/conversations-button.tsx';
+import { OpenConversationsButton } from '../friend-bar/open-conversations-button.tsx';
 import { followReadyCount } from '../follow-ready-count.ts';
 import { followSource } from '../follow-source.ts';
 import { PhoneBar } from '../toolbar/phone-bar.tsx';
@@ -26,7 +26,7 @@ export const PhoneToolbar = (props: HotelToolbarProps) => {
         <MovedButtons {...props} />
       </OwnMenu>
       <FriendsButton {...props} />
-      <ConversationsButton controls={props.friends} />
+      <OpenConversationsButton controls={props.friends} />
     </PhoneBar>
   );
 };
