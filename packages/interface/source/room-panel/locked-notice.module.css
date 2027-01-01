@@ -20,6 +20,10 @@
       font-size: var(--font-size-large);
     }
 
+    & > .message {
+      padding: 0;
+    }
+
     @media not (pointer: coarse) {
       grid-row: 3 / span 2;
       grid-template-rows: 2rem 4.875rem 1.875rem;

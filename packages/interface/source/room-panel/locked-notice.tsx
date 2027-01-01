@@ -13,7 +13,7 @@ export const LockedNotice = (props: { readonly navigation: NavigatorControls }) 
   return (
     <div class={styles['notice']}>
       <h4>{text('notification.builders_club.room_locked.title')}</h4>
-      <p>{text('notification.builders_club.room_locked.message')}</p>
+      <p class={styles['message']}>{text('notification.builders_club.room_locked.message')}</p>
       <Show when={openHelp}>
         {(open) => <PushButton onPress={open()}>{text('notification.builders_club.room_locked.linkTitle')}</PushButton>}
       </Show>

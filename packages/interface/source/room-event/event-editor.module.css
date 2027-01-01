@@ -6,7 +6,7 @@
     box-sizing: border-box;
     inline-size: 14.6875rem;
     max-inline-size: 100%;
-    padding: 0.25rem 0.5625rem 0.5rem 0.5rem;
+    padding: 0.25rem 0.625rem 0.5rem 0.5rem;
 
     & [role="alert"] {
       inset-block-end: calc(100% - 0.25rem);
@@ -24,7 +24,7 @@
 
     & input,
     & textarea {
-      padding: 0 0.125rem;
+      padding: 0.0625rem 0.0625rem 0;
       border-image-source: none;
       border-radius: 0;
       background: var(--color-field-hovered);
