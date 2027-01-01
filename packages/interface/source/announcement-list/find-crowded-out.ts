@@ -1,5 +1,8 @@
 import type { Notice } from '@volt/world';
 
+const FEWEST_BEFORE_CROWDED = 4;
+const CROWDED_SHARE = 0.65;
+
 type NoticeByKind = { readonly [Shown in Notice as Shown['kind']]: Shown };
 
 type SubjectReaders = { readonly [Kind in keyof NoticeByKind]: (notice: NoticeByKind[Kind]) => string | number };
@@ -33,7 +36,8 @@ const hasSameWords = (first: Notice, second: Notice): boolean =>
 
 const canLeave = ({ kind }: Notice): boolean => kind !== 'clicksPausable';
 
-export const findCrowdedOut = (notices: readonly Notice[], limit: number): ReadonlySet<Notice> => {
+export const findCrowdedOut = (notices: readonly Notice[], slotCount: number): ReadonlySet<Notice> => {
+  const limit = Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount * CROWDED_SHARE));
   const staying = [...notices];
   const crowdedOut = new Set<Notice>();
   while (staying.length > limit) {

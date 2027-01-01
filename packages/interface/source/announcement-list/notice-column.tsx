@@ -1,9 +1,22 @@
 import type { Announcement, Cinematic, Notice } from '@volt/world';
-import { createMemo, createSignal, type Element as SolidElement, For, onSettled } from 'solid-js';
+import {
+  type Accessor,
+  createEffect,
+  createMemo,
+  createSignal,
+  type Element as SolidElement,
+  Errored,
+  For,
+  lazy,
+  Loading,
+  onSettled,
+} from 'solid-js';
 import type { NoticeSources } from './describe-notice.ts';
-import { AnnouncementNotice } from './announcement-notice.tsx';
 import { followSource } from '../follow-source.ts';
+import { NoticeBox } from './notice-box.tsx';
 import styles from './notice-column.module.css';
+
+const DescribedNotice = lazy(() => import('./described-notice.tsx'), { export: 'DescribedNotice' });
 
 interface NoticeColumnProps extends NoticeSources {
   readonly cinematic: Cinematic;
@@ -13,14 +26,10 @@ interface NoticeColumnProps extends NoticeSources {
 }
 
 const NOTICE_SPACING = 74;
-const FEWEST_BEFORE_CROWDED = 4;
-const CROWDED_SHARE = 0.65;
-const NO_NOTICES: ReadonlySet<Notice> = new Set();
+const NEVER_CROWDED = 4;
 
-export const NoticeColumn = (props: NoticeColumnProps) => {
-  const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
+const measureSlots = (column: Accessor<Element | undefined>): Accessor<number> => {
   const [slotCount, setSlotCount] = createSignal(Number.POSITIVE_INFINITY);
-  const hasCinemaBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
   onSettled(() => {
     const element = column();
     const observer = new ResizeObserver(([measured]) => {
@@ -29,26 +38,70 @@ export const NoticeColumn = (props: NoticeColumnProps) => {
     if (element) observer.observe(element);
     return () => observer.disconnect();
   });
+  return slotCount;
+};
+
+const followCrowding = (
+  placed: Accessor<readonly Notice[]>,
+  slotCount: Accessor<number>,
+): Accessor<ReadonlySet<Notice>> => {
+  const [crowdedOut, setCrowdedOut] = createSignal<ReadonlySet<Notice>>(new Set());
+  createEffect(
+    () => [placed(), slotCount()] as const,
+    ([notices, slots]) => {
+      if (notices.length <= NEVER_CROWDED) return;
+      import('./find-crowded-out.ts').then(
+        ({ findCrowdedOut }) => setCrowdedOut(findCrowdedOut(notices, slots)),
+        reportError,
+      );
+    },
+  );
+  return crowdedOut;
+};
+
+export const NoticeColumn = (props: NoticeColumnProps) => {
+  const [column, setColumn] = createSignal<HTMLDivElement | undefined>(undefined, { ownedWrite: true });
+  const slotCount = measureSlots(column);
+  const hasCinemaBar = followSource(props.cinematic, ({ rules }) => rules !== undefined);
   const placed = createMemo(() => props.notices.slice(0, slotCount()));
-  const crowdedOut = createMemo((): ReadonlySet<Notice> | Promise<ReadonlySet<Notice>> => {
-    const notices = placed();
-    const limit = Math.ceil(Math.max(FEWEST_BEFORE_CROWDED, slotCount() * CROWDED_SHARE));
-    if (notices.length <= limit) return NO_NOTICES;
-    return import('./find-crowded-out.ts').then(({ findCrowdedOut }) => findCrowdedOut(notices, limit));
-  });
+  const crowdedOut = followCrowding(placed, slotCount);
   return (
     <div ref={setColumn} class={[styles['column'], hasCinemaBar() && styles['belowCinemaBar']]}>
       {props.children}
       <For each={placed()}>
-        {(notice) => (
-          <AnnouncementNotice
-            notice={notice}
-            controls={props.controls}
-            badges={props.badges}
-            isCrowdedOut={crowdedOut().has(notice)}
-            onFade={() => props.onFade(notice)}
-          />
-        )}
+        {(notice) => {
+          const leave = (): void => props.onFade(notice);
+          if (notice.kind === 'notice') {
+            return (
+              <NoticeBox
+                message={notice.text}
+                imageUrl={notice.imageUrl}
+                onPress={notice.onPress}
+                isCrowdedOut={crowdedOut().has(notice)}
+                onFade={leave}
+              />
+            );
+          }
+          return (
+            <Errored
+              fallback={(error) => {
+                reportError(error());
+                leave();
+                return undefined;
+              }}
+            >
+              <Loading>
+                <DescribedNotice
+                  content={notice}
+                  controls={props.controls}
+                  badges={props.badges}
+                  isCrowdedOut={crowdedOut().has(notice)}
+                  onFade={leave}
+                />
+              </Loading>
+            </Errored>
+          );
+        }}
       </For>
     </div>
   );
