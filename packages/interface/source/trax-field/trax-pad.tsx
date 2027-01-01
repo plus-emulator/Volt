@@ -1,4 +1,4 @@
-import { createEffect, For, onCleanup } from 'solid-js';
+import { createEffect, createMemo, For, onCleanup } from 'solid-js';
 import { useWiredTexts } from '../wired-texts.tsx';
 import styles from './trax-field.module.css';
 import { findPackColor, findSampleId, SAMPLES_PER_PACK } from './trax-packs.ts';
@@ -16,7 +16,8 @@ export const TraxPad = (props: TraxPadProps) => {
   const text = useWiredTexts();
   let stopSample: (() => void) | undefined;
   const stop = (): void => stopSample?.();
-  createEffect(() => props.pack, stop, { defer: true });
+  const pack = createMemo(() => props.pack);
+  createEffect(pack, stop, { defer: true });
   onCleanup(stop);
   return (
     <div class={styles['pad']} style={{ '--color': findPackColor(props.pack) }}>
