@@ -104,11 +104,8 @@ const readMessengerLink =
     else conversationWindow.open(friendId);
   };
 
-export const createShopLinks = ({ catalogue, openPanel }: LinkSources): LinkReaders => {
-  const openShop = (pageLink: string) => (): void => {
-    if (pageLink) catalogue.wantPage(pageLink);
-    openPanel('catalogue');
-  };
+export const createShopLinks = ({ openPanel }: LinkSources): LinkReaders => {
+  const openShop = (pageLink: string) => (): void => openPanel('catalogue', pageLink);
   return {
     catalog: ([action, ...page]) => {
       if (action === 'warehouse') return () => openPanel('warehouse');

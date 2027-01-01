@@ -13,12 +13,12 @@ interface BuildersClubFrontPageProps {
   readonly controls: CatalogueControls;
 }
 
-const MEMBERSHIP_PAGE_LINK = 'builders_club_membership';
+const MEMBERSHIP_LINK = 'catalog/open/builders_club_membership';
 const WAREHOUSE_LINK = 'catalog/warehouse';
 
 export const BuildersClubFrontPage = (props: BuildersClubFrontPageProps) => {
   const readText = useWindowTexts();
-  const { catalogue, club, links } = props.controls;
+  const { club, links } = props.controls;
   const canTry = followSource(club.warehouse, ({ isMember, limit }) => !isMember && limit > 0);
   loadPanelArt('shop');
   return (
@@ -30,7 +30,7 @@ export const BuildersClubFrontPage = (props: BuildersClubFrontPageProps) => {
         when={canTry()}
         fallback={
           <span class={styles['subscribe']}>
-            <LookButton look="thick" onPress={() => catalogue.wantPage(MEMBERSHIP_PAGE_LINK)}>
+            <LookButton look="thick" onPress={() => links.follow(MEMBERSHIP_LINK)}>
               {readText('builder.front_page.join')}
             </LookButton>
           </span>

@@ -66,7 +66,6 @@ export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
   | { readonly kind: 'offerFound' }
-  | { readonly kind: 'pageWanted' }
   | { readonly kind: 'recipientChosen' }
   | { readonly kind: 'giftOrdered' }
   | { readonly kind: 'wrappingsListed' }
@@ -92,7 +91,6 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
   #foundOffer: CatalogueOffer | undefined;
-  #wantedPageLink = '';
   #recipientName = '';
   #giftOrder: GiftOrder | undefined;
   #wrappingOptions: WrappingOptions | undefined;
@@ -149,17 +147,6 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
   showOffer(offer: CatalogueOffer): void {
     this.#foundOffer = offer;
     this.announce({ kind: 'offerFound' });
-  }
-
-  wantPage(pageLink: string): void {
-    this.#wantedPageLink = pageLink;
-    this.announce({ kind: 'pageWanted' });
-  }
-
-  takeWantedPageLink(): string {
-    const pageLink = this.#wantedPageLink;
-    this.#wantedPageLink = '';
-    return pageLink;
   }
 
   listBreeds(productCode: string, breeds: readonly Breed[]): void {

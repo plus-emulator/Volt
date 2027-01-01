@@ -32,7 +32,7 @@ export const OpenShop = (props: OpenShopProps) => {
       <OpenPanel opening={props.opening}>
         <SetAside isAside={props.isAside} isUnseen={props.controls.placement.placedOfferId() !== undefined}>
           <Loading fallback={<ShopWait onWait={props.onWait} />}>
-            <CataloguePanel controls={props.controls} onClose={props.onClose} />
+            <CataloguePanel controls={props.controls} opening={props.opening} onClose={props.onClose} />
           </Loading>
         </SetAside>
       </OpenPanel>
