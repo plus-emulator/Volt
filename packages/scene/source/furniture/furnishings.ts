@@ -58,8 +58,10 @@ export class Furnishings {
   }
 
   get backdrop(): Backdrop | undefined {
-    const backdropFurniture = this.floor.placedFurniture.find(({ look }) => look.art.purpose === 'backdrop');
-    return backdropFurniture && readBackdrop(backdropFurniture.furniture);
+    for (const { furniture, look } of this.floor.placedFurniture) {
+      if (look.art.purpose === 'backdrop') return readBackdrop(furniture);
+    }
+    return undefined;
   }
 
   findArt({ id, kind }: FurnitureReference): FurnitureArt | undefined {

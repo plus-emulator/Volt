@@ -4,7 +4,9 @@ Accepted on 30 December 2026.
 
 ## One animating piece
 
-The display knows which pieces still change and composes only those. The new sprites of a piece take the places of its old ones in the sorted list. This works because an animation step keeps the number of sprites and their depths. When a depth or the number changes, as on a roller, the whole room is sorted again.
+The display knows which pieces still change and composes only those. The new sprites of a piece take the places of its old ones in the sorted list. This works because an animation step keeps the number of sprites and their depths. When a depth or the number changes, as on a roller, the new sprites are merged into the list, see [0150](0150-room-loading.md).
+
+A packet that changes a piece costs the same as an animation step. After it the scene looks for a backdrop again. That search passes every floor piece, so it is a plain loop that makes no object per piece.
 
 The lamps keep the shapes within their reach. A piece that only changes its size replaces its own shape there. A piece that changes its place lights the room again.
 
