@@ -4,6 +4,7 @@ export default {
     'color-named': 'never',
     'declaration-no-important': true,
     'declaration-property-value-disallowed-list': { 'border-image': ['none'] },
+    'declaration-property-unit-disallowed-list': { '/^font(-size)?$|radius$/': ['px'] },
     'declaration-property-value-no-unknown': true,
     'max-nesting-depth': 2,
     'no-unknown-animations': true,

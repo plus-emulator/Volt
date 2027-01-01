@@ -6,6 +6,7 @@ import { findEscapes } from './find-escapes.ts';
 import { findUnmatchedProperties } from './find-unmatched-properties.ts';
 import { findUnreadTexts } from './find-unread-texts.ts';
 import { isTestPath } from './find-test-usage.ts';
+import { findWrittenSizes } from './find-written-sizes.ts';
 import { findDependencyViolations, findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
 import { readPackageManifest, readTypeConfiguration } from './package-manifest.ts';
 import { findVagueWord } from './vague-words.ts';
@@ -78,6 +79,7 @@ const violations = [
   ...[...contents].flatMap(findFileViolations),
   ...findUnmatchedProperties(contents),
   ...findUnreadTexts(contents),
+  ...findWrittenSizes(contents),
 ];
 for (const violation of violations) console.error(violation);
 if (violations.length > 0) process.exitCode = 1;
