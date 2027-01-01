@@ -20,7 +20,6 @@ export class Groups extends Subscribable {
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
   readonly #detailsById = new Map<number, GroupDetails>();
-  #joiningRefusalCount = 0;
 
   get own(): readonly OwnGroup[] | undefined {
     return this.#own;
@@ -50,19 +49,10 @@ export class Groups extends Subscribable {
     return this.#detailsById;
   }
 
-  get joiningRefusalCount(): number {
-    return this.#joiningRefusalCount;
-  }
-
   describe(details: GroupDetails): void {
     this.#detailsById.delete(details.id);
     this.#detailsById.set(details.id, details);
     forgetOldest(this.#detailsById, MOST_KEPT_GROUPS);
-    this.announce();
-  }
-
-  refuseJoining(): void {
-    this.#joiningRefusalCount += 1;
     this.announce();
   }
 
