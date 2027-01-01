@@ -36,6 +36,7 @@ export const KeepingCommands = (props: KeepingCommandsProps) => {
             plant={plant()}
             controls={props.controls}
             onBreed={() => props.onStart('breeding')}
+            onCompost={() => props.onStart('compost')}
           />
         )}
       </Show>

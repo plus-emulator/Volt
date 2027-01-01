@@ -1,1 +1,1 @@
-export type CompanionTask = 'breeding' | 'name' | 'speech' | 'training';
+export type CompanionTask = 'breeding' | 'compost' | 'name' | 'speech' | 'training';

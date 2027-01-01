@@ -1,6 +1,8 @@
 import {
   encodeBreedPlants,
+  encodeCompostPlant,
   encodeGivePetCarriedItem,
+  encodeHarvestPlant,
   encodeRequestPetCondition,
   encodeRidePet,
   encodeScratchPet,
@@ -53,6 +55,14 @@ export class PetCareCommands {
 
   readonly toggleBreedingPermission = (petId: number): void => {
     this.#send(encodeToggleBreedingPermission({ petId }));
+  };
+
+  readonly harvest = (petId: number): void => {
+    this.#send(encodeHarvestPlant({ petId }));
+  };
+
+  readonly compost = (petId: number): void => {
+    this.#send(encodeCompostPlant({ petId }));
   };
 
   readonly breed = (pair: PlantPair): void => {

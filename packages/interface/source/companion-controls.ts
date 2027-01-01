@@ -26,6 +26,8 @@ interface PetCare {
   readonly giveCarriedItem: (petId: number) => void;
   readonly water: (petId: number) => void;
   readonly toggleBreedingPermission: (petId: number) => void;
+  readonly harvest: (petId: number) => void;
+  readonly compost: (petId: number) => void;
   readonly breed: (pair: PlantPair) => void;
   readonly stopWaiting: () => void;
   readonly forgetCancellation: () => void;

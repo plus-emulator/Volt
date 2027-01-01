@@ -1,6 +1,7 @@
 import { createHelpOpener } from '../help-page-opener.ts';
 import type { Avatar } from '@volt/world';
 import { Match, Switch } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -25,6 +26,15 @@ export const PetTask = (props: PetTaskProps) => {
     <Switch>
       <Match when={props.task === 'breeding' && props.pet.canBreed}>
         <PlantBreeding plant={props.pet} controls={props.controls} onClose={props.onClose} />
+      </Match>
+      <Match when={props.task === 'compost'}>
+        <ConfirmationCard
+          question={readText('monsterplant.confirm.title.compost')}
+          consequence={readText('monsterplant.confirm.desc.compost')}
+          confirmTitle={readText('generic.ok')}
+          onConfirm={() => companions.care.compost(props.pet.accountId)}
+          onClose={props.onClose}
+        />
       </Match>
       <Match when={props.task === 'training'}>
         <Panel
