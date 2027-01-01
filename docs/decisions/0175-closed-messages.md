@@ -10,3 +10,13 @@ Some windows open because the hotel sent something: a finished quest, a reached 
 - **One set for the page.** The hotel interface goes away during a SnowStorm match and comes back after it. A signal inside a window would forget what was closed, and the window would open again. The set is weak: it forgets a message as soon as `world` does.
 
 Answering the offer of a poll used to close an open poll too, because `world` forgot both at once. Now it closes only the offer.
+
+## Steps of an action
+
+This rule is for a message that only opens a window. Some notices are a step of an action that `world` follows:
+
+- breeding two plants: the request, the wait, the cancellation and the new seeds
+- saving a Wired box: the reply of the hotel
+- setting up a screen: the setup and its problem
+
+`world` keeps the steps of one action together, and a later packet or the next try changes them. When the player closes such a step, the interface calls a session command, and the session removes the step from `world`. The contents of furniture close the same way, as `0179-furniture-panels-without-hotel.md` says.
