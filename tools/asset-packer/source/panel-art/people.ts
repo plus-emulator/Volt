@@ -7,7 +7,7 @@ export const ETCHED_FIELD = {
   sheet: INPUT_SHEET,
   region: [30, 0, 29, 29],
   slices: [8, 5, 5, 5],
-  cover: { region: [0, 0, 29, 29], top: 0 },
+  cover: { region: [0, 0, 29, 29], top: 0, hasOwnColor: true },
 } as const;
 
 const CONVERSATION_PARTS: readonly SkinPart[] = [

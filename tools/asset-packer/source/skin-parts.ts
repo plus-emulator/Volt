@@ -8,6 +8,7 @@ export interface SkinTint {
 interface SkinCover {
   readonly region: Region;
   readonly top: number;
+  readonly hasOwnColor?: boolean;
 }
 
 export interface SkinPart {
