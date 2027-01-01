@@ -8,6 +8,10 @@
     inset: 0.3125rem 2rem auto auto;
     z-index: 2;
 
+    &[data-has-neighbour] {
+      inset-inline-end: 3.3125rem;
+    }
+
     & > button {
       display: grid;
       place-content: center;
@@ -28,6 +32,10 @@
 
     @media (pointer: coarse) {
       inset-inline-end: 3.125rem;
+
+      &[data-has-neighbour] {
+        inset-inline-end: 6.125rem;
+      }
     }
   }
 }

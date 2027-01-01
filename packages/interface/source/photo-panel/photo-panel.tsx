@@ -7,6 +7,7 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PhotoBin } from './photo-bin.tsx';
+import { PhotoFlag } from './photo-flag.tsx';
 import styles from './photo-panel.module.css';
 
 interface PhotoSize {
@@ -74,7 +75,7 @@ const PhotoSignature = (props: PhotoSignatureProps) => (
   </>
 );
 
-export const PhotoPanel = (props: FurniturePanelProps<'contents' | 'profile' | 'room'>) => {
+export const PhotoPanel = (props: FurniturePanelProps<'contents' | 'profile' | 'room' | 'safety'>) => {
   loadPanelArt('photo');
   const { contents, profile, room } = props.controls;
   const canRemove = followSource(room, isRoomOwner);
@@ -99,7 +100,12 @@ export const PhotoPanel = (props: FurniturePanelProps<'contents' | 'profile' | '
           {({ picture }) => <PhotoPicture photo={picture} size={size()} onSize={setSize} />}
         </Show>
         <Show when={photo().picture} keyed>
-          {(shown) => <PhotoSignature photo={shown} onOpenProfile={profile.commands.open} />}
+          {(shown) => (
+            <>
+              <PhotoSignature photo={shown} onOpenProfile={profile.commands.open} />
+              <PhotoFlag controls={props.controls} photo={shown} furnitureId={shownId()} hasBin={canRemove()} />
+            </>
+          )}
         </Show>
         <Show when={canRemove()}>
           <PhotoBin onRemove={remove} />

@@ -9,6 +9,7 @@ export const PHOTO_ART: PanelArt = {
   icons: [
     { name: 'photo-bin', sheet: 'common_trashcan_small' },
     { name: 'photo-close', sheet: 'habbo_skin_ubuntu_png', region: [140, 10, 19, 20] },
+    { name: 'photo-flag', sheet: 'icons_flag' },
     { name: 'photo-next', sheet: 'camera_browse_ffwd' },
   ],
 };
