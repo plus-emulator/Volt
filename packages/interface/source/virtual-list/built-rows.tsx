@@ -32,31 +32,30 @@ export const BuiltRows = (props: BuiltRowsProps) => {
   const rows = children(() => (
     <For each={builtRows()}>{(position, place) => props.children(position, () => builtRows()[place() - 1])}</For>
   ));
-  let list: HTMLElement | undefined;
+  const [list, setList] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   createRenderEffect(
-    () => rows.toArray(),
-    (shownRows) => list && placeRows(list, shownRows),
+    () => ({ shownList: list(), shownRows: rows.toArray() }),
+    ({ shownList, shownRows }) => {
+      if (shownList) placeRows(shownList, shownRows);
+    },
   );
-  const follow = (element: HTMLElement): void => {
-    list = element;
-  };
   const keepFocused = ({ target }: FocusEvent): void => {
-    const place = [...(list?.children ?? [])].findIndex((row) => target instanceof Node && row.contains(target));
+    const place = [...(list()?.children ?? [])].findIndex((row) => target instanceof Node && row.contains(target));
     setFocusedRow(builtRows()[place]);
   };
   const release = ({ relatedTarget, target }: FocusEvent): void => {
     const hasWindowLostFocus = document.activeElement === target;
-    const isInList = relatedTarget instanceof Node && list?.contains(relatedTarget);
+    const isInList = relatedTarget instanceof Node && list()?.contains(relatedTarget);
     if (!hasWindowLostFocus && !isInList) setFocusedRow(undefined);
   };
   return (
     <Show
       when={props.hasTableRows}
       fallback={
-        <ul ref={follow} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
+        <ul ref={setList} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
       }
     >
-      <div ref={follow} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
+      <div ref={setList} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
     </Show>
   );
 };
