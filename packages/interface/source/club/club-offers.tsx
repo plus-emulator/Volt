@@ -4,8 +4,7 @@ import { createPurchase, type OngoingPurchase } from '../purchase/create-purchas
 import { PurchaseAlert } from '../purchase/purchase-alert.tsx';
 import { ShortageCard } from '../purchase/shortage-card.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
-import { PriceTag } from '../price-tag/price-tag.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-page.module.css';
 
@@ -13,7 +12,9 @@ interface ClubOfferCardProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly title: string;
-  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
+  readonly price: SolidElement;
+  readonly buyTextKey: 'buy' | 'catalog.club.button.buy';
+  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'purse'>;
   readonly isDisabled?: boolean;
   readonly question: (purchase: OngoingPurchase, onConfirm: () => void) => SolidElement;
   readonly children: SolidElement;
@@ -33,22 +34,21 @@ export const ClubOfferCard = (props: ClubOfferCardProps) => {
         {props.children}
         {props.title}
       </h3>
-      <strong class={styles['amount']}>
-        <PriceTag price={props.offer} locateImage={props.controls.locateImage} />
-      </strong>
+      <strong class={styles['amount']}>{props.price}</strong>
       <div class={styles['buy']}>
         <Show when={props.offer.canGift}>
-          <PushButton isDisabled={props.isDisabled === true} onPress={orderGift}>
+          <LookButton look="thick" isMainAction isDisabled={props.isDisabled === true} onPress={orderGift}>
             {readText('catalog.purchase_confirmation.gift')}
-          </PushButton>
+          </LookButton>
         </Show>
-        <PushButton
+        <LookButton
+          look="thick"
           isMainAction
           isDisabled={props.isDisabled === true || purchase.stage() !== 'choosing'}
           onPress={() => purchase.start(1)}
         >
-          {readText('catalog.club.button.buy')}
-        </PushButton>
+          {readText(props.buyTextKey)}
+        </LookButton>
       </div>
       <PurchaseAlert notice={purchase.notice()} onClose={purchase.cancel} />
       <ShortageCard purchase={purchase} links={props.controls.links} />

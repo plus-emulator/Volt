@@ -1,0 +1,15 @@
+@layer components {
+  .price {
+    display: flex;
+    line-height: 1.375rem;
+
+    & > span > span {
+      align-items: start;
+      gap: 0.1875rem;
+    }
+
+    & img {
+      content: var(--icon);
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { MINUTES_PER_DAY } from '../write-duration.ts';
 import { ClubOfferCard } from './club-offers.tsx';
 import styles from './club-page.module.css';
+import { ClubPrice } from './club-price.tsx';
 import { MembershipQuestion } from './membership-question.tsx';
 
 interface ClubPageProps {
@@ -56,6 +57,8 @@ const MembershipCard = (props: MembershipCardProps) => {
       page={props.page}
       offer={props.offer}
       title={describeLength(props.offer)}
+      price={<ClubPrice price={props.offer} locateImage={props.controls.locateImage} />}
+      buyTextKey="catalog.club.button.buy"
       controls={props.controls}
       question={(purchase, onConfirm) => (
         <MembershipQuestion
