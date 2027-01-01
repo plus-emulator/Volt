@@ -12,6 +12,18 @@ interface FollowingFrameProps {
   readonly isOverWindows?: boolean;
 }
 
+interface FrameShift {
+  readonly point: ScreenPoint;
+  readonly edge: ScreenPoint;
+}
+
+const shiftFrame = (frame: HTMLElement, { width }: FrameSize, { edge, point }: FrameShift): void => {
+  const pointerShift = point.x - edge.x;
+  frame.style.setProperty('--pointer-shift', `${pointerShift}px`);
+  frame.toggleAttribute('data-beside', Math.abs(pointerShift) > width / 2);
+  frame.style.translate = `round(calc(${edge.x}px - 50%), 1px) round(calc(${edge.y}px - 100%), 1px)`;
+};
+
 export const FollowingFrame = (props: FollowingFrameProps) => {
   const [frame, setFrame] = createSignal<HTMLElement>();
   const [layer, setLayer] = createSignal(props.isOverWindows ? claimHighestLayer() : undefined);
@@ -25,14 +37,8 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
     let shownPoint: ScreenPoint | undefined;
     let size: FrameSize = { width: 0, height: 0, areaWidth: 0, areaHeight: 0, cards: [] };
     const move = (point: ScreenPoint | undefined): void => {
-      shownPoint = point;
       element.hidden = !point;
-      if (!point) return;
-      const { x, y } = props.place(point, size);
-      const pointerShift = point.x - x;
-      element.style.setProperty('--pointer-shift', `${pointerShift}px`);
-      element.toggleAttribute('data-beside', Math.abs(pointerShift) > size.width / 2);
-      element.style.translate = `round(calc(${x}px - 50%), 1px) round(calc(${y}px - 100%), 1px)`;
+      if (point) shiftFrame(element, size, { point, edge: props.place(point, size) });
     };
     const fitter = new ResizeObserver(() => {
       const area = element.offsetParent;
@@ -44,7 +50,16 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
     if (props.isClearOfCards) {
       for (const card of document.querySelectorAll('[data-keep-clear]')) fitter.observe(card);
     }
-    const stopFollowing = props.follow(move);
+    const stopFollowing = props.follow((point) => {
+      shownPoint = point;
+      if (!point || !element.hasAttribute('data-held')) move(point);
+    });
+    const hold = ({ type }: PointerEvent): void => {
+      element.toggleAttribute('data-held', type === 'pointerenter');
+      move(shownPoint);
+    };
+    element.addEventListener('pointerenter', hold);
+    element.addEventListener('pointerleave', hold);
     return () => {
       fitter.disconnect();
       stopFollowing();
