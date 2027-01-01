@@ -1,6 +1,6 @@
 import type { Guard, PluginMessenger } from '@volt/plugin-api';
 import type { PluginMessage } from '@volt/world';
-import type { PluginLink } from './plugin-link.ts';
+import type { ServerPartConnection } from './server-part-connection.ts';
 import type { PluginRun } from './plugin-run.ts';
 
 const ANSWER_MILLISECONDS = 5000;
@@ -17,16 +17,16 @@ const checkName = (pluginId: string, name: string): void => {
   }
 };
 
-export const createPluginMessenger = (run: PluginRun, link: PluginLink): PluginMessenger => {
+export const createPluginMessenger = (run: PluginRun, connection: ServerPartConnection): PluginMessenger => {
   const send = run.allowUntilEnd((name: string, content: object, questionNumber?: number) =>
-    link.send(name, content, questionNumber),
+    connection.send(name, content, questionNumber),
   );
   const listenersByName = new Map<string, Set<(message: PluginMessage) => void>>();
   const openQuestions = new Map<number, (message: PluginMessage) => void>();
   let lastQuestionNumber = 0;
 
   run.keep(
-    link.connect(run.id, (message) => {
+    connection.listen(run.id, (message) => {
       if (message.questionNumber > 0) openQuestions.get(message.questionNumber)?.(message);
       else for (const listener of listenersByName.get(message.name) ?? []) listener(message);
     }),

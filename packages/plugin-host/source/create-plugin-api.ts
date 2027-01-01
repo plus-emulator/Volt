@@ -26,9 +26,8 @@ import {
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
 import { describeCurrency } from './describe-currency.ts';
-import type { PluginLink } from './plugin-link.ts';
 import { createPluginLighting } from './plugin-lighting.ts';
-import { createPluginMessenger } from './plugin-mailbox.ts';
+import { createPluginMessenger } from './plugin-messenger.ts';
 import { createPluginNotices } from './plugin-notices.ts';
 import { createPluginPicking } from './plugin-picking.ts';
 import type { PluginRun } from './plugin-run.ts';
@@ -37,6 +36,7 @@ import { createPluginStorage } from './plugin-storage.ts';
 import { createPluginTimers } from './plugin-timers.ts';
 import { createPluginWatchers } from './plugin-watchers.ts';
 import { protectPanel, protectPart } from './protected-part.tsx';
+import type { ServerPartConnection } from './server-part-connection.ts';
 
 export interface HostSources extends RewardSources {
   readonly announcements: Announcements;
@@ -62,7 +62,7 @@ export interface HostSources extends RewardSources {
 export interface PluginFiles {
   readonly folderUrl: string;
   readonly texts: Readonly<Record<string, string>>;
-  readonly link: PluginLink;
+  readonly connection: ServerPartConnection;
 }
 
 const COMMAND = /^[a-z\d]+$/;
@@ -205,7 +205,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     lighting: createPluginLighting(run, sources.lighting),
     picking: createPluginPicking(run, sources.picking),
     links: createPluginLinks(run, sources),
-    messages: createPluginMessenger(run, files.link),
+    messages: createPluginMessenger(run, files.connection),
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
     sounds: createPluginSounds(run, sources.soundCues, locateFile),
     storage: createPluginStorage(run.id),

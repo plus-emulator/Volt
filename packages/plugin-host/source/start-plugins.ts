@@ -2,29 +2,29 @@ import type { PluginManifest } from '@volt/plugin-api/description';
 import { createRoot } from 'solid-js';
 import { createPluginApi, type HostSources } from './create-plugin-api.ts';
 import { type LoadedPlugin, loadPlugin } from './load-plugin.ts';
-import { type LinkSources, PluginLink, type ServerPlugin } from './plugin-link.ts';
+import { type ServerPart, ServerPartConnection, type ServerPartSources } from './server-part-connection.ts';
 import { PluginRun } from './plugin-run.ts';
 import { runContained } from './run-contained.ts';
 
 const CLIENT_ONLY_START = 0;
 
-interface PluginOptions extends HostSources, LinkSources {
+interface PluginOptions extends HostSources, ServerPartSources {
   readonly folderUrls: readonly string[];
   readonly onProblem: (folderUrl: string, error: unknown) => void;
 }
 
 class PluginShelf {
   readonly #options: PluginOptions;
-  readonly #link: PluginLink;
+  readonly #connection: ServerPartConnection;
   readonly #loadedPlugins = new Map<string, LoadedPlugin>();
   readonly #claimedFolders = new Map<string, string>();
   readonly #runs = new Map<string, { readonly run: PluginRun; readonly start: number }>();
-  #serverPlugins: ReadonlyMap<string, ServerPlugin> = new Map();
+  #serverParts: ReadonlyMap<string, ServerPart> = new Map();
 
   constructor(options: PluginOptions) {
     this.#options = options;
-    this.#link = new PluginLink(options, (serverPlugins) => {
-      this.#serverPlugins = serverPlugins;
+    this.#connection = new ServerPartConnection(options, (serverParts) => {
+      this.#serverParts = serverParts;
       for (const plugin of this.#loadedPlugins.values()) this.#follow(plugin);
     });
   }
@@ -47,8 +47,8 @@ class PluginShelf {
 
   #findStart({ id, messages }: PluginManifest): number | undefined {
     if (messages === undefined) return CLIENT_ONLY_START;
-    const serverPlugin = this.#serverPlugins.get(id);
-    return serverPlugin?.messages === messages ? serverPlugin.start : undefined;
+    const serverPart = this.#serverParts.get(id);
+    return serverPart?.messages === messages ? serverPart.start : undefined;
   }
 
   #follow(loaded: LoadedPlugin): void {
@@ -71,7 +71,7 @@ class PluginShelf {
         onStop: dispose,
         onError: (kind, error) => {
           this.#options.onProblem(folderUrl, error);
-          if (messages !== undefined) this.#link.reportError(id, kind, error);
+          if (messages !== undefined) this.#connection.reportError(id, kind, error);
         },
       });
       this.#runs.set(id, { run, start });
@@ -82,8 +82,8 @@ class PluginShelf {
   async #activate({ folderUrl, manifest, plugin }: LoadedPlugin, run: PluginRun, start: number): Promise<void> {
     const { id, messages, texts, version } = manifest;
     try {
-      await plugin.activate(createPluginApi(run, this.#options, { folderUrl, texts, link: this.#link }));
-      if (messages !== undefined && !run.isStopped) this.#link.reportReady({ id, messages, start }, version);
+      await plugin.activate(createPluginApi(run, this.#options, { folderUrl, texts, connection: this.#connection }));
+      if (messages !== undefined && !run.isStopped) this.#connection.reportReady({ id, messages, start }, version);
     } catch (error) {
       run.crash('activate', error);
     }
