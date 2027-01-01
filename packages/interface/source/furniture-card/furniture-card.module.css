@@ -2,15 +2,15 @@
   .picture {
     position: relative;
     display: grid;
-    grid-template-rows: minmax(3.4375rem, auto);
+    grid-template: minmax(3.4375rem, auto) / minmax(9.375rem, max-content) 1fr;
     place-items: center;
+    align-content: center;
+    overflow: clip;
+    max-block-size: 13.375rem;
     margin-block-start: 0.125rem;
 
     & canvas {
-      max-inline-size: 8.75rem;
-      max-block-size: 12.5rem;
-      margin: 0.4375rem 1.25rem 0.4375rem 0;
-      object-fit: contain;
+      margin-block: 0.4375rem;
     }
 
     &[data-limited] {
@@ -26,7 +26,6 @@
       background-origin: content-box;
 
       & canvas {
-        max-block-size: 7.5rem;
         margin-block: 0;
       }
 
@@ -52,8 +51,12 @@
       min-block-size: 8.125rem;
     }
 
-    &[data-music] canvas {
-      margin: 0.125rem 1.875rem 0.125rem 0;
+    &[data-music] {
+      grid-template-columns: minmax(8.75rem, max-content) 1fr;
+
+      & canvas {
+        margin-block: 0.125rem;
+      }
     }
   }
 
