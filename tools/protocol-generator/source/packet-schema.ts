@@ -37,8 +37,22 @@ const isPacketSchema = (value: unknown): value is PacketSchema =>
   value['panelPackets'].every(isString) &&
   isRecordOf(value['outgoing'], isPacket);
 
+const checkHeaders = ({ incoming }: PacketSchema): void => {
+  const namesByHeader = Map.groupBy(Object.keys(incoming), (name) => incoming[name]?.header);
+  for (const [header, names] of namesByHeader) {
+    if (names.length > 1) throw new Error(`Incoming packets share header ${header}: ${names.join(', ')}`);
+  }
+};
+
+const checkPanelPackets = ({ incoming, outgoing, panelPackets }: PacketSchema): void => {
+  const unknownNames = panelPackets.filter((name) => !(name in incoming || name in outgoing));
+  if (unknownNames.length > 0) throw new Error(`panelPackets names unknown packets: ${unknownNames.join(', ')}`);
+};
+
 export const readPacketSchema = (path: string): PacketSchema => {
   const schema: unknown = JSON.parse(readFileSync(path, 'utf8'));
   if (!isPacketSchema(schema)) throw new Error(`${path} is not a packet schema`);
+  checkHeaders(schema);
+  checkPanelPackets(schema);
   return schema;
 };
