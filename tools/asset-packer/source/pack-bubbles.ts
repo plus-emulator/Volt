@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { checkFileName } from './check-file-name.ts';
 import { type BubbleStyle, readBubbleStyles } from './read-bubble-styles.ts';
 import { type BundleFile, readHabFiles } from './read-bundle.ts';
 import { stripPng } from './strip-png.ts';
@@ -26,7 +27,10 @@ const listImages = ({
 const listAudienceImages = (bundleFiles: readonly BundleFile[]): readonly (readonly [string, Buffer])[] =>
   bundleFiles
     .filter(({ name }) => name.startsWith(AUDIENCE_PICTURE))
-    .map(({ content, name }) => [`${name.replace(AUDIENCE_PICTURE, 'audience')}.png`, stripPng(content)]);
+    .map(({ content, name }) => [
+      checkFileName(`${name.replace(AUDIENCE_PICTURE, 'audience')}.png`),
+      stripPng(content),
+    ]);
 
 const files = readHabFiles(await readFile(bundlePath));
 const styles = readBubbleStyles(files);

@@ -1,3 +1,4 @@
+import { checkFileName } from './check-file-name.ts';
 import { type JsonObject, readObjects } from './read-json.ts';
 
 const UNDECORATED_ID = '0.0';
@@ -23,7 +24,7 @@ export const splitLandscapes = (landscapeRules: JsonObject, assets: JsonObject):
     };
   };
   const landscapes = new Map(
-    readObjects(landscapeRules['planes']).map((plane) => [String(plane['id']), describe(plane)]),
+    readObjects(landscapeRules['planes']).map((plane) => [checkFileName(String(plane['id'])), describe(plane)]),
   );
   const defaultLandscape = landscapes.get(DEFAULT_ID);
   return defaultLandscape ? landscapes.set(UNDECORATED_ID, defaultLandscape) : landscapes;

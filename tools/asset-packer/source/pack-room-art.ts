@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
+import { checkFileName } from './check-file-name.ts';
 import { encodeBundle } from './encode-bundle.ts';
 import { nameFrame } from './name-frame.ts';
 import { type JsonObject, loadJson, readObject } from './read-json.ts';
@@ -58,7 +59,7 @@ const packLandscape = async (id: string, description: JsonObject): Promise<void>
   const imageNames = new Set(Object.entries(assets).map(([name, asset]) => nameFrame(name, asset)));
   const imagePaths = Array.from(
     imageNames,
-    (name) => [`landscapes/${id}_${name}`, `room/images/room_${name}.png`] as const,
+    (name) => [`landscapes/${id}_${name}`, `room/images/${checkFileName(`room_${name}.png`)}`] as const,
   );
   await packBundle(`landscapes/${id}`, description, new Map(imagePaths));
 };

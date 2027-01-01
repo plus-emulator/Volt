@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { checkFileName } from './check-file-name.ts';
 import { readHabFiles } from './read-bundle.ts';
 import { stripPng } from './strip-png.ts';
 
@@ -10,10 +11,8 @@ const PICTURE_IMAGE = /^variablefx_(?!icon_metadata|renderer_mapping)(.+)$/;
 
 const images = readHabFiles(await readFile(bundlePath)).flatMap(({ content, name }) => {
   const imageName = PICTURE_IMAGE.exec(name)?.[1];
-  return imageName ? [{ imageName, content }] : [];
+  return imageName ? [{ fileName: checkFileName(`${imageName}.png`), content }] : [];
 });
 await mkdir(outputFolder, { recursive: true });
-await Promise.all(
-  images.map(({ content, imageName }) => writeFile(join(outputFolder, `${imageName}.png`), stripPng(content))),
-);
+await Promise.all(images.map(({ content, fileName }) => writeFile(join(outputFolder, fileName), stripPng(content))));
 console.log(`Packed ${images.length} images of variable pictures`);

@@ -1,3 +1,4 @@
+import { checkFileName } from './check-file-name.ts';
 import { nameFrame } from './name-frame.ts';
 import type { SourceBundle } from './read-bundle.ts';
 import { type JsonObject, readObject } from './read-json.ts';
@@ -21,6 +22,8 @@ export const splitSharedBundle = (shared: SourceBundle): ReadonlyMap<string, Sou
   const assetNames = Object.keys({ ...readObject(assets), ...readObject(aliases) });
   const namesByGarment = Map.groupBy(assetNames, (assetName) => GARMENT_ID.exec(assetName)?.[1]);
   return new Map(
-    [...namesByGarment].flatMap(([id, names]) => (id === undefined ? [] : [[id, selectGarment(shared, names)]])),
+    [...namesByGarment].flatMap(([id, names]) =>
+      id === undefined ? [] : [[checkFileName(id), selectGarment(shared, names)]],
+    ),
   );
 };
