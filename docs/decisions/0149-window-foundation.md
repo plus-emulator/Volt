@@ -6,7 +6,7 @@ Accepted on 1 January 2027.
 
 ## Why
 
-Nothing in the first room reads these 38 tokens, and its only part that always scrolls, the toolbar, hides its scrollbar. They still cost every player 0.6 KB. Without them the styles of the first room go from 8714 to 8103 bytes.
+Nothing in the first room reads these tokens, and its only part that always scrolls, the toolbar, hides its scrollbar. They still cost every player 0.6 KB. Without them the styles of the first room go from 8714 to 8103 bytes.
 
 ## Which file imports it
 
@@ -14,11 +14,15 @@ A part that loads later and reads one of these tokens, or scrolls, imports `wind
 
 The client shows a lazy part only after the stylesheets of that part are there, so no window appears without its colours. With this stylesheet held back for three seconds, the first window opened three seconds later and was complete in its first frame.
 
+`pnpm check:window-foundation` reads the build. It fails when the first room reads a token that only this stylesheet sets, and when a lazy part reads one or scrolls without the stylesheet among its static imports.
+
 ## A chunk of its own
 
 `apps/hotel/vite.config.ts` gives the stylesheet its own chunk. The first window asks for one file more, which costs 0.2 KB more than one shared file.
 
 Inside `window-parts` it would need no extra request. But then the bubble picker and the plugin host would load all of `window-parts`, which is 17 KB, for a few colours and a scrollbar.
+
+`window-texts.tsx` must stay in the first scripts for the same reason. It is there because the plugin API reads window texts. If the first scripts lose it, the bundler moves it into `window-parts`, and each lazy part that shows a text loads all of them.
 
 ## What it costs
 

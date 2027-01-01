@@ -1,9 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import { brotliCompressSync } from 'node:zlib';
-import { isJsonObject, type JsonObject, readJsonObject, readStrings } from './json-object.ts';
+import {
+  APP_DIRECTORY,
+  listDownloads,
+  readBuildManifest,
+  readBuiltFile,
+  readDownloadBudget,
+} from './build-manifest.ts';
+import { isJsonObject, readStrings } from './json-object.ts';
 
-const APP_DIRECTORY = 'apps/hotel';
 const BYTES_PER_KILOBYTE = 1024;
 const FONT_EXTENSION = '.woff2';
 const FIRST_ROOM_FILES = `${APP_DIRECTORY}/source/first-room-files.ts`;
@@ -23,32 +29,8 @@ const readBudget = (budget: unknown, extension: string): DownloadBudget => {
   return { brotliKilobytes, requests };
 };
 
-const readBuiltModule = (buildManifest: JsonObject, moduleName: string): JsonObject => {
-  const builtModule = buildManifest[moduleName];
-  if (!isJsonObject(builtModule)) throw new Error(`${moduleName} is not in the build manifest`);
-  return builtModule;
-};
-
-const collectStaticModules = (buildManifest: JsonObject, entryModules: readonly string[]): ReadonlySet<string> => {
-  const moduleNames = new Set(entryModules);
-  for (const moduleName of moduleNames) {
-    const { imports } = readBuiltModule(buildManifest, moduleName);
-    for (const importedModule of readStrings(imports)) moduleNames.add(importedModule);
-  }
-  return moduleNames;
-};
-
-const listDownloads = (buildManifest: JsonObject, entryModules: readonly string[]): ReadonlySet<string> => {
-  const downloads = new Set<string>();
-  for (const moduleName of collectStaticModules(buildManifest, entryModules)) {
-    const { assets, css, file } = readBuiltModule(buildManifest, moduleName);
-    for (const download of readStrings([file, css, assets].flat())) downloads.add(download);
-  }
-  return downloads;
-};
-
 const measureBrotliKilobytes = (download: string): number =>
-  brotliCompressSync(readFileSync(`${APP_DIRECTORY}/dist/${download}`)).byteLength / BYTES_PER_KILOBYTE;
+  brotliCompressSync(readBuiltFile(download)).byteLength / BYTES_PER_KILOBYTE;
 
 const countNames = (listFile: string): number => {
   const names = readFileSync(listFile, 'utf8').match(QUOTED) ?? [];
@@ -56,17 +38,14 @@ const countNames = (listFile: string): number => {
   return names.length;
 };
 
-const { budgets, firstRoomModules, hotelFiles } = readJsonObject(`${APP_DIRECTORY}/download-budget.json`);
+const { budgets, firstRoomModules, hotelFiles } = readDownloadBudget();
 if (!isJsonObject(budgets)) throw new Error('download-budget.json has no budgets');
 if (!isJsonObject(hotelFiles)) throw new Error('download-budget.json has no hotelFiles');
 const { requests: mostHotelFiles, textKeys: mostTextKeys } = hotelFiles;
 if (typeof mostHotelFiles !== 'number' || typeof mostTextKeys !== 'number') {
   throw new Error('hotelFiles has no limit for requests or textKeys');
 }
-const downloads = listDownloads(
-  readJsonObject(`${APP_DIRECTORY}/dist/.vite/manifest.json`),
-  readStrings(firstRoomModules),
-);
+const downloads = listDownloads(readBuildManifest(), readStrings(firstRoomModules));
 
 const extensions = new Set([...downloads].map((download) => extname(download)));
 extensions.delete(FONT_EXTENSION);
