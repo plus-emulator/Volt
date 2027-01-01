@@ -5,7 +5,7 @@ import { createConfirmation } from '../create-confirmation.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { createPurchase, type OngoingPurchase } from './create-purchase.ts';
+import { createPurchase, describePurchaseRefusal, type OngoingPurchase } from './create-purchase.ts';
 import styles from './pet-order.module.css';
 import { PageText } from './page-text.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
@@ -27,7 +27,7 @@ interface PetPurchaseBarProps {
 const createNaming = (props: PetPurchaseBarProps, purchase: OngoingPurchase) => {
   const readText = useWindowTexts();
   const [name, setName] = createSignal('');
-  const nameCheck = createConfirmation('');
+  const nameCheck = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   const isChecking = () => nameCheck.stage() === 'waiting';
   onCleanup(
     props.controls.catalogue.subscribe((change) => {
