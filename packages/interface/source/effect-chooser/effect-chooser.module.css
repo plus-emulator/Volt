@@ -18,7 +18,6 @@
     color: #fff;
     image-rendering: pixelated;
     translate: var(--shift-x) var(--shift-y);
-    user-select: none;
 
     &:focus-visible {
       outline: none;

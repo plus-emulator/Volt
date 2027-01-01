@@ -39,7 +39,6 @@
     block-size: 100%;
     background: var(--tray-backdrop);
     clip-path: inset(0 100% 0 0);
-    user-select: none;
     transition: clip-path 140ms var(--tray-easing);
 
     .tray[data-open] > & {

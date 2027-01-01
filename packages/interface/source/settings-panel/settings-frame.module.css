@@ -17,7 +17,6 @@
     background: var(--settings-fill);
     box-shadow: inset 0 0 0 0.125rem var(--settings-edge);
     color: var(--settings-text);
-    user-select: none;
 
     &[data-name="sound"] {
       inline-size: 19.5rem;

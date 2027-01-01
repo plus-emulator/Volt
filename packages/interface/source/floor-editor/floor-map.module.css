@@ -4,7 +4,6 @@
     position: relative;
     flex: none;
     block-size: 19.75rem;
-    user-select: none;
     overflow: hidden;
 
     &::before {

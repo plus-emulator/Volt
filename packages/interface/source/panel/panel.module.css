@@ -95,7 +95,6 @@
     color: var(--color-window-title);
     cursor: default;
     touch-action: none;
-    user-select: none;
   }
 
   .title {
@@ -160,10 +159,6 @@
 
   .corner {
     display: none;
-  }
-
-  .panel[data-drag-area="window"] {
-    user-select: none;
   }
 
   @media (width >= 60rem) and (height >= 30rem) and (not (pointer: coarse)) {

@@ -84,6 +84,12 @@
     color: var(--color-text-on-backdrop);
     font: var(--font-size-body) var(--font-interface);
     accent-color: var(--color-panel-header);
+    user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
   }
 
   ::placeholder {

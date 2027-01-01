@@ -64,6 +64,7 @@
     padding: 0.25rem;
     background: var(--report-text);
     overflow-wrap: anywhere;
+    user-select: text;
   }
 
   .buttons {
