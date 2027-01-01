@@ -3,6 +3,7 @@ import { readArenaRecord } from '../arena-record.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
 import { readCompletedTransaction } from '../completed-transaction.ts';
+import { readCinematicOrder } from '../cinematic-order.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readGroupInvitationAnswer } from '../group-invitation.ts';
 import { readGroupInvitationChange } from '../group-invitation.ts';
@@ -1121,6 +1122,15 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       furnitureId: reader.readInteger(),
       isReadKey: reader.readBoolean(),
       key: reader.readString(),
+    }),
+  ],
+
+  [
+    891,
+    (reader) => ({
+      kind: 'cinematicOrdered',
+      roomId: reader.readInteger(),
+      orders: reader.readList(readCinematicOrder),
     }),
   ],
 

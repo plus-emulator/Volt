@@ -4685,7 +4685,8 @@
     "requestWeeklyFriendScores",
     "requestWeeklyGroupScores",
     "requestMatchOffers",
-    "buyMatches"
+    "buyMatches",
+    "cinematicOrdered"
   ],
   "outgoing": {
     "clientHello": {

@@ -1,6 +1,6 @@
 import type { CinematicOrder } from '@volt/protocol';
 import type { Cinematic, DarknessOrder, Easing, HolderReference, ScreenEffectName } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 type OrderApplier = (cinematic: Cinematic, numbers: readonly number[], options: OrderOptions) => void;
 
@@ -141,7 +141,7 @@ const ORDER_APPLIERS: ReadonlyMap<number, OrderApplier> = new Map<number, OrderA
 const follow = (cinematic: Cinematic, { code, numbers, text }: CinematicOrder, now: number): void =>
   ORDER_APPLIERS.get(code)?.(cinematic, numbers, { text, now });
 
-export const applyCinematicPacket = createApplier<Cinematic>({
+export const applyCinematicPacket = createPanelApplier<Cinematic>({
   cinematicOrdered: (cinematic, { orders }, now) => {
     for (const order of orders) follow(cinematic, order, now);
   },

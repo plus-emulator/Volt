@@ -74,6 +74,8 @@ A packet that arrives at sign-in or when a player enters a plain room does not b
 
 `staffDeskOpened` and `staffReportChanged` are hotel packets for the same reason. The hotel sends the first one to staff at sign-in, and the toolbar counts the reports that nobody handles. If it waited for the first panel, staff would not see that somebody needs help. As panel packets they cost each staff player 14.3 KB in the first room. As hotel packets they cost every player 0.4 KB.
 
+`cinematicOrdered` is a panel packet although it is about the room. Only rooms with a Wired film send it. The first film of a visit can start a moment later, while the script loads, and every other player saves its code. A film that waits is dropped when the player leaves the room.
+
 ## Rejected
 
 - One chunk for everything that the entries share: 3 scripts and 1 stylesheet fewer, but 3.8 KB more in the first room. [Windows share one chunk of parts](0055-window-parts-chunk.md) replaces this: with a group for the first room it is smaller.

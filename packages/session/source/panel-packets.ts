@@ -2,6 +2,7 @@ import type { IncomingPacket } from '@volt/protocol';
 import { applyBreedingPacket } from './apply-breeding-packet.ts';
 import { applyBullyReportPacket } from './apply-bully-report-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
+import { applyCinematicPacket } from './apply-cinematic-packet.ts';
 import { applyCompanionsPacket } from './apply-companions-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
 import { applyDiscRefusalPacket } from './apply-disc-refusal-packet.ts';
@@ -32,6 +33,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyOwnershipPacket(world.ownership, packet.kind, packet);
   applyBreedingPacket(world.breeding, packet.kind, packet);
   applyCataloguePacket(world, packet.kind, packet);
+  applyCinematicPacket(world.wiredRoom.cinematic, packet.kind, packet);
   applyContentsPacket(world.contents, packet.kind, packet);
   applyCompanionsPacket(world.companions, packet.kind, packet);
   applyDiscRefusalPacket(world.announcements, packet.kind, packet);

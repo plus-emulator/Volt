@@ -1,5 +1,4 @@
 import type { WiredRoom } from '@volt/world';
-import { applyCinematicPacket } from './apply-cinematic-packet.ts';
 import { applyDisguisesPacket } from './apply-disguises-packet.ts';
 import { applyLabelsPacket } from './apply-labels-packet.ts';
 import { applyLinksPacket } from './apply-links-packet.ts';
@@ -14,7 +13,6 @@ export const applyWiredRoomPacket = <Kind extends keyof PacketByKind>(
   kind: Kind,
   packet: PacketByKind[Kind],
 ): void => {
-  applyCinematicPacket(wiredRoom.cinematic, kind, packet);
   applyDisguisesPacket(wiredRoom.disguises, kind, packet);
   applyLabelsPacket(wiredRoom.labels, kind, packet);
   applyLinksPacket(wiredRoom.links, kind, packet);
