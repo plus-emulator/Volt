@@ -1,5 +1,6 @@
 import type { BredSeed } from '@volt/world';
 import { Show } from 'solid-js';
+import windowStyles from '../breeding-window/breeding-window.module.css';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
 import type { FurniturePainterLoader } from '../furniture-painter.ts';
@@ -19,9 +20,9 @@ export const BredSeedCard = (props: BredSeedCardProps) => {
   const readText = useWindowTexts();
   const furniture = () => ({ kind: 'floor', state: '', typeId: props.seed.typeId }) as const;
   return (
-    <figure class={styles['seed']}>
+    <figure class={[windowStyles['card'], styles['seed']]}>
       <strong>{props.describe(furniture()).title}</strong>
-      <span class={styles['preview']}>
+      <span class={[windowStyles['preview'], styles['preview']]}>
         <FurnitureFront furniture={furniture()} loadPainter={props.loadPainter} />
       </span>
       <figcaption>

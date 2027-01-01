@@ -1,5 +1,6 @@
 import type { BredSeed } from '@volt/world';
 import { createMemo, For, onSettled, Show } from 'solid-js';
+import windowStyles from '../breeding-window/breeding-window.module.css';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -37,13 +38,13 @@ export const BreedingResult = (props: BreedingResultProps) => {
   });
   return (
     <Panel title={readText('breedpetsresult.widget.title')} rules={RESULT_RULES} onClose={close}>
-      <div class={styles['result']}>
+      <div class={[windowStyles['window'], styles['result']]}>
         <p>
           {isLucky()
             ? readText('breedpetsresult.widget.text')
             : readText('breedpetsresult.widget.text.sorry', { user: props.seeds[0]?.ownerName ?? '' })}
         </p>
-        <p class={styles['info']}>
+        <p class={windowStyles['info']}>
           {readText(isLucky() ? 'breedpetsresult.widget.info' : 'breedpetsresult.widget.info.sorry')}
         </p>
         <div class={styles['seeds']}>

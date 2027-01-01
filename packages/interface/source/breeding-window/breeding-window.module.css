@@ -1,0 +1,42 @@
+@layer components {
+  .window {
+    display: grid;
+    gap: 0.8125rem;
+
+    & p {
+      margin: 0;
+      padding-inline-start: 0.125rem;
+      font-size: 0.8125rem;
+      line-height: 0.9375rem;
+    }
+  }
+
+  .info {
+    font-style: italic;
+  }
+
+  .card {
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    & > strong {
+      font-weight: normal;
+    }
+
+    & > figcaption {
+      display: grid;
+      gap: 0.3125rem;
+
+      & > :first-child {
+        translate: 0.375rem;
+      }
+    }
+  }
+
+  .preview {
+    inline-size: 7.625rem;
+    block-size: 8.125rem;
+    background: var(--icon-breeding-backdrop) no-repeat;
+  }
+}
