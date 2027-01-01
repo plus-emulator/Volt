@@ -1,5 +1,6 @@
 import type { RoomCanvas } from '@volt/hotel/room-canvas.ts';
 import { RoomRenderer } from '@volt/webgl';
+import { readHeapBytes } from './read-heap-bytes.ts';
 import { watchCalls } from './watch-calls.ts';
 
 const DRAW_FUNCTIONS = ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced'] as const;
@@ -19,6 +20,7 @@ export interface DrawCosts {
   readonly mostDrawCalls: number;
   readonly mostTextureBytes: number;
   readonly longestFrame: FrameWork | undefined;
+  readonly grownHeapBytes: number;
 }
 
 const readNumber = (value: unknown): number => (typeof value === 'number' ? value : 0);
@@ -38,6 +40,7 @@ export class DrawProbe {
   #frameDrawCalls = 0;
   #lastDrawAt = 0;
   #frameStartedAt: number | undefined;
+  #heapBytes = 0;
   #frameWork = startFrameWork();
   #costs: DrawCosts = this.#forgetCosts();
 
@@ -118,6 +121,14 @@ export class DrawProbe {
     }
     this.#frameStartedAt = now;
     this.#frameWork = startFrameWork();
+    this.#followHeap();
+  }
+
+  #followHeap(): void {
+    const heapBytes = readHeapBytes() ?? 0;
+    const grownHeapBytes = this.#costs.grownHeapBytes + Math.max(0, heapBytes - this.#heapBytes);
+    this.#costs = { ...this.#costs, grownHeapBytes };
+    this.#heapBytes = heapBytes;
   }
 
   #forgetCosts(): DrawCosts {
@@ -127,6 +138,7 @@ export class DrawProbe {
       mostDrawCalls: this.#frameDrawCalls,
       mostTextureBytes: this.#textureBytes,
       longestFrame: undefined,
+      grownHeapBytes: 0,
     };
   }
 

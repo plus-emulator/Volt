@@ -11,7 +11,8 @@
     "./pose-avatar.ts": "./source/pose-avatar.ts",
     "./room-art.ts": "./source/room-art.ts",
     "./room-canvas.css": "./source/room-canvas.css",
-    "./room-canvas.ts": "./source/room-canvas.ts"
+    "./room-canvas.ts": "./source/room-canvas.ts",
+    "./wired-view.ts": "./source/wired-view.ts"
   },
   "scripts": {
     "dev": "vite",

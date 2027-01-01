@@ -64,7 +64,7 @@ For a refactoring, the pass mark is zero differing pixels: `compare -metric AE b
 - State one cause you expect and one number that will move, before you change code. Change one thing per measurement.
 - Take before and after in the same session. Alternate the two builds for at least 11 rounds, and run the same build against itself once to learn the spread. A gain smaller than the spread is no gain.
 - Prefer counts to clocks: bytes transferred, requests, draw calls, allocations, layout passes per frame, script time per drawn frame from a performance trace.
-- `pnpm benchmark` runs five room scenes and prints frame times, dropped frames, script time, draw calls and texture memory against the targets for the device. Report the whole table before and after.
+- `pnpm benchmark` runs six room scenes and prints frame times, dropped frames, script time, draw calls, texture memory and the memory made per drawn frame against the targets for the device. Report the whole table before and after.
 - For memory, repeat the action many times (enter and leave 60 rooms, open and close a window 50 times), force a collection, and compare heap snapshots. Flat is the pass mark.
 - For download size, count the requests and compressed bytes of the first room from the network log of a cold load. `pnpm check:download-size` enforces the budget.
 

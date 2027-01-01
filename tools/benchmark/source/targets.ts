@@ -1,9 +1,11 @@
-export const MEGABYTE = 1024 * 1024;
+export const KILOBYTE = 1024;
+export const MEGABYTE = 1024 * KILOBYTE;
 export const CLOCK_TOLERANCE = 1;
 
 export interface Targets {
   readonly device: 'desktop' | 'phone';
   readonly frameMilliseconds: number;
+  readonly scriptMilliseconds: number;
   readonly drawCalls: number;
   readonly textureMegabytes: number;
 }
@@ -15,5 +17,5 @@ export const canReachTarget = (displayInterval: number, { frameMilliseconds }: T
 
 export const chooseTargets = (): Targets =>
   matchMedia('(pointer: coarse)').matches
-    ? { ...ROOM_TARGETS, device: 'phone', frameMilliseconds: 33 }
-    : { ...ROOM_TARGETS, device: 'desktop', frameMilliseconds: 16.7 };
+    ? { ...ROOM_TARGETS, device: 'phone', frameMilliseconds: 33, scriptMilliseconds: 8 }
+    : { ...ROOM_TARGETS, device: 'desktop', frameMilliseconds: 16.7, scriptMilliseconds: 4 };

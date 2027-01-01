@@ -29,7 +29,7 @@ export const BenchmarkPage = () => {
           <main class={styles['welcome']}>
             <h1>How fast is Volt on this device?</h1>
             <p>
-              The benchmark shows five scenes and takes about a minute. Keep this page in front and do not touch the
+              The benchmark shows six scenes and takes about a minute. Keep this page in front and do not touch the
               screen until the table appears.
             </p>
             <PushButton isMainAction onPress={() => void start()}>

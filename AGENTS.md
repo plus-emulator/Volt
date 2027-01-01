@@ -48,7 +48,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - Draw only when something visible changed. An idle room runs no script.
 - The work of one update must not grow with the room. Keep what did not change: no array, map, key string or sprite object is rebuilt for furniture or avatars that stayed the same, and a sprite that stayed the same keeps its object.
 - Pointer moves, scene updates and frames allocate nothing that grows with the room.
-- `pnpm benchmark` (`tools/benchmark`) is the judge. A change to `scene`, `webgl`, `world` or `assets` reports its five scenes before and after, and a slower scene blocks the change.
+- `pnpm benchmark` (`tools/benchmark`) is the judge. A change to `scene`, `webgl`, `world` or `assets` reports its six scenes before and after, and a slower scene blocks the change.
 
 ## Packages
 
