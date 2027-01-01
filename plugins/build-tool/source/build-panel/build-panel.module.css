@@ -1,17 +1,56 @@
+@layer tokens {
+  :root {
+    --buildtool-gap: 0.5rem;
+    --buildtool-key: 1.875rem;
+    --buildtool-line: color-mix(in srgb, currentcolor 18%, transparent);
+    --buildtool-muted: color-mix(in srgb, currentcolor 64%, transparent);
+    --buildtool-danger: #de5347;
+    --buildtool-danger-off: rgb(161 60 51 / 80%);
+    --buildtool-danger-off-edge: rgb(80 30 25 / 80%);
+  }
+}
+
 @layer components {
-  .tool {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-inline-size: 22rem;
+  div:has(> .tool) {
+    min-inline-size: 0;
+    padding: 0.875rem 0.625rem 0.8125rem;
   }
 
-  .row {
-    display: flex;
-    gap: 0.5rem;
+  .tool {
+    --button-padding: 0 0.25rem 0.125rem;
+    --color-text-on-backdrop: var(--color-text-on-dark);
 
-    & > * {
-      flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--buildtool-gap);
+    inline-size: 15.375rem;
+    max-inline-size: 100%;
+    line-height: 1rem;
+
+    @media (pointer: coarse) {
+      inline-size: 19rem;
+      line-height: 1.25rem;
     }
+
+    & > :not(:first-child, output) {
+      padding-block-start: var(--buildtool-gap);
+      border-block-start: 0.0625rem solid var(--buildtool-line);
+    }
+  }
+
+  .pads {
+    display: flex;
+    justify-content: space-around;
+    gap: 0.375rem;
+  }
+
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+  }
+
+  .note {
+    color: var(--buildtool-muted);
   }
 }

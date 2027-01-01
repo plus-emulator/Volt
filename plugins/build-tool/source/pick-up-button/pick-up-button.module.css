@@ -1,0 +1,32 @@
+@layer components {
+  .danger {
+    display: grid;
+
+    & > button {
+      position: relative;
+      isolation: isolate;
+      min-block-size: max(1.75rem, var(--size-control));
+      color: var(--color-text-on-dark);
+      font-weight: bold;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--buildtool-danger);
+        mix-blend-mode: multiply;
+        content: "";
+      }
+
+      &:disabled {
+        border: 0.0625rem solid var(--buildtool-danger-off-edge);
+        border-radius: var(--radius-row);
+        background: var(--buildtool-danger-off) padding-box;
+      }
+
+      &:disabled::before {
+        content: none;
+      }
+    }
+  }
+}

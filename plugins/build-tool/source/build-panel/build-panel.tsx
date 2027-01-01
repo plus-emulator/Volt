@@ -1,7 +1,9 @@
-import { type PluginApi, PushButton } from '@volt/plugin-api';
+import { LookButton, type PluginApi } from '@volt/plugin-api';
+import { Show } from 'solid-js';
 import type { BuildTool } from '../build-tool.ts';
 import { DirectionPad } from '../direction-pad/direction-pad.tsx';
 import { askCopy, askMove, askRedo, askUndo } from '../generated/messages.ts';
+import { PickUpButton } from '../pick-up-button/pick-up-button.tsx';
 import { SelectionFields } from '../selection-fields/selection-fields.tsx';
 import { ValueFields } from '../value-fields/value-fields.tsx';
 import styles from './build-panel.module.css';
@@ -13,16 +15,42 @@ interface BuildPanelProps {
   readonly onPickingChange: (isPicking: boolean) => void;
 }
 
+const ChangeCommands = (props: Pick<BuildPanelProps, 'hotel' | 'tool'> & { readonly canChange: boolean }) => {
+  const { text } = props.hotel;
+  const { isBusy, pickUp, run, selection } = props.tool;
+  return (
+    <div class={styles['commands']}>
+      <LookButton
+        look="thick"
+        isMainAction
+        isDisabled={isBusy() || !selection().canUndo}
+        onPress={() => void run(askUndo(), 'undo')}
+      >
+        {text('undo')}
+      </LookButton>
+      <LookButton
+        look="thick"
+        isMainAction
+        isDisabled={isBusy() || !selection().canRedo}
+        onPress={() => void run(askRedo(), 'redo')}
+      >
+        {text('redo')}
+      </LookButton>
+      <PickUpButton title={text('pick_up')} isDisabled={!props.canChange} onPress={() => void pickUp()} />
+    </div>
+  );
+};
+
 export const BuildPanel = (props: BuildPanelProps) => {
   const { state, text } = props.hotel;
-  const { isBusy, pickUp, report, run, selection } = props.tool;
+  const { isBusy, report, run, selection } = props.tool;
   const canChange = (): boolean => !isBusy() && selection().count > 0;
+  const note = (): string => report() || (state.canBuild() ? '' : text('no_rights'));
 
   return (
     <div class={styles['tool']}>
       <SelectionFields {...props} canChange={canChange()} />
-      <output>{report() || (state.canBuild() ? '' : text('no_rights'))}</output>
-      <div class={styles['row']}>
+      <div class={styles['pads']}>
         <DirectionPad
           title={text('move')}
           isDisabled={!canChange()}
@@ -36,18 +64,11 @@ export const BuildPanel = (props: BuildPanelProps) => {
           onChoose={(direction) => void run(askCopy({ direction }), 'copy')}
         />
       </div>
-      <div class={styles['row']}>
-        <PushButton isDisabled={isBusy() || !selection().canUndo} onPress={() => void run(askUndo(), 'undo')}>
-          {text('undo')}
-        </PushButton>
-        <PushButton isDisabled={isBusy() || !selection().canRedo} onPress={() => void run(askRedo(), 'redo')}>
-          {text('redo')}
-        </PushButton>
-        <PushButton isDisabled={!canChange()} onPress={() => void pickUp()}>
-          {text('pick_up')}
-        </PushButton>
-      </div>
       <ValueFields run={run} isDisabled={!canChange()} text={text} />
+      <ChangeCommands hotel={props.hotel} tool={props.tool} canChange={canChange()} />
+      <Show when={note()}>
+        <output class={styles['note']}>{note()}</output>
+      </Show>
     </div>
   );
 };

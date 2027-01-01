@@ -1,9 +1,11 @@
-import { PushButton, TextField } from '@volt/plugin-api';
-import { createSignal, For } from 'solid-js';
+import { LookButton, TextField } from '@volt/plugin-api';
+import { createSignal, For, Show } from 'solid-js';
+import { Arrow } from '../arrow/arrow.tsx';
 import styles from './value-field.module.css';
 
 interface ValueCommand {
   readonly title: string;
+  readonly arrowDegrees?: number;
   readonly run: (value: number) => void;
 }
 
@@ -25,20 +27,28 @@ export const ValueField = (props: ValueFieldProps) => {
     value() >= 0 && value() <= props.highest && (props.step === 'any' || Number.isInteger(value()));
 
   return (
-    <div class={styles['row']}>
+    <>
       <span class={styles['title']}>{props.title}</span>
       <div class={styles['field']}>
         <TextField type="text" label={props.title} text={text()} longestText={LONGEST_VALUE} onInput={setText} />
       </div>
       <span class={styles['commands']}>
         <For each={props.commands}>
-          {({ run, title }) => (
-            <PushButton isDisabled={props.isDisabled || !isPossible()} onPress={() => run(value())}>
-              {title}
-            </PushButton>
+          {({ arrowDegrees, run, title }) => (
+            <LookButton
+              look="thick"
+              isMainAction
+              label={title}
+              isDisabled={props.isDisabled || !isPossible()}
+              onPress={() => run(value())}
+            >
+              <Show when={arrowDegrees !== undefined} fallback={title}>
+                <Arrow degrees={arrowDegrees ?? 0} />
+              </Show>
+            </LookButton>
           )}
         </For>
       </span>
-    </div>
+    </>
   );
 };

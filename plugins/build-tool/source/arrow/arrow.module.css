@@ -1,0 +1,12 @@
+@layer components {
+  .arrow {
+    display: block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    margin: auto;
+
+    :disabled > & {
+      opacity: 0.5;
+    }
+  }
+}

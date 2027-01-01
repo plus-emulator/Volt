@@ -1,0 +1,12 @@
+@layer components {
+  .values {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 4.5rem;
+    align-items: center;
+    gap: 0.375rem;
+
+    @media (pointer: coarse) {
+      grid-template-columns: auto minmax(0, 1fr) 7rem;
+    }
+  }
+}

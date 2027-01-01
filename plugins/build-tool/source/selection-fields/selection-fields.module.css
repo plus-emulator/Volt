@@ -1,10 +1,17 @@
 @layer components {
-  .buttons {
+  .selection {
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
 
-    & > * {
-      flex: 1;
-    }
+  .note {
+    color: var(--buildtool-muted);
+  }
+
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
   }
 }
