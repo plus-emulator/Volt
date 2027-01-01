@@ -1,4 +1,5 @@
 import type { HotelControls } from '../hotel-controls.ts';
+import { EVENT_SHOP_LINK } from '../link-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { OpenPanels } from './create-open-panels.ts';
 import { OpenEvent } from './open-event.tsx';
@@ -18,7 +19,7 @@ export const HotelPurse = (props: HotelPurseProps) => (
     onTogglePanel={props.panels.toggle}
     onOpenSettings={(section) => props.panels.open('settings', section)}
   >
-    <OpenEvent controls={props.controls} onPromote={() => props.controls.links.follow('catalog/open/room_ad')} />
+    <OpenEvent controls={props.controls} onPromote={() => props.controls.links.follow(EVENT_SHOP_LINK)} />
     <OpenQuest controls={props.controls} />
     <OpenReachedLevel controls={props.controls} />
     <OpenRoomGroup controls={props.controls} />

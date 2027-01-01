@@ -1,5 +1,5 @@
 import { OWN_ROOMS } from '@volt/world';
-import type { LinkControls } from '../link-controls.ts';
+import { EVENT_SHOP_LINK, type LinkControls } from '../link-controls.ts';
 import { Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -17,7 +17,6 @@ interface FooterButtonProps {
   readonly onPress: () => void;
 }
 
-const EVENT_SHOP_LINK = 'catalog/open/room_ad';
 const EVENT_CATEGORIES = new Set(['roomads_view', OWN_ROOMS]);
 
 const FooterButton = (props: FooterButtonProps) => {

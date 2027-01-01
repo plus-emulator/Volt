@@ -1,6 +1,7 @@
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import { MenuCommand } from '../menu-frame/menu-command.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import { writeOfferLink } from '../link-controls.ts';
 
 interface ShopCommandProps {
   readonly className: string;
@@ -18,9 +19,7 @@ export const ShopCommand = (props: ShopCommandProps) => {
   return (
     <Loading>
       <Show when={offerId()}>
-        {(id) => (
-          <MenuCommand onPress={() => links.follow(`catalog/open/offerId/${id()}`)}>{props.children}</MenuCommand>
-        )}
+        {(id) => <MenuCommand onPress={() => links.follow(writeOfferLink(id()))}>{props.children}</MenuCommand>}
       </Show>
     </Loading>
   );

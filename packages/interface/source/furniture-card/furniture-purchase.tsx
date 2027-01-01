@@ -1,4 +1,4 @@
-import type { LinkControls } from '../link-controls.ts';
+import { type LinkControls, writeOfferLink } from '../link-controls.ts';
 import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
@@ -20,7 +20,7 @@ export const FurniturePurchase = (props: FurniturePurchaseProps) => {
       <Show when={offerId()}>
         {(id) => (
           <div class={styles['purchase']}>
-            <PushButton onPress={() => props.links.follow(`catalog/open/offerId/${id()}`)}>
+            <PushButton onPress={() => props.links.follow(writeOfferLink(id()))}>
               <ArtIcon name="buy-one" title="" />
               {readText('infostand.button.buy')}
             </PushButton>
