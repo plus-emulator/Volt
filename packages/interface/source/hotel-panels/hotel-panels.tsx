@@ -1,5 +1,5 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
-import { type Accessor, createSignal, lazy } from 'solid-js';
+import { type Accessor, createSignal } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
@@ -40,14 +40,11 @@ import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
-import { OpenCreator } from './open-creator.tsx';
 import { OpenNamedPanels } from './open-named-panels.tsx';
-import { OpenPanel } from './open-panel.tsx';
+import { OpenNavigator } from './open-navigator.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
-
-const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
 interface HotelPanelsProps {
   readonly announcements: AnnouncementControls;
@@ -109,10 +106,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onToggle={toggle}
         onFindFriends={panels.findFriends}
       />
-      <OpenPanel opening={findOpening('navigator')}>
-        <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
-      </OpenPanel>
-      <OpenCreator controls={props.navigation} />
+      <OpenNavigator {...props} panels={panels} />
       <OpenShop
         controls={props.shop}
         opening={findOpening('catalogue')}

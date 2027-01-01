@@ -18,7 +18,7 @@ export const createNavigatorLinks = ({ browsing, navigator, openPanel, session }
     tag: (path) => search(`tag:${path.join('/')}`),
     tab: ([tab = '']) => search('', TABS.has(tab) ? tab : OWN_ROOMS),
     me: () => search('', OWN_ROOMS),
-    create: () => session.navigator.startCreating,
+    create: () => () => openPanel('create-room'),
   };
   return {
     navigator: ([action = '', ...path]) => {

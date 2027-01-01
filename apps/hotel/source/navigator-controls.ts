@@ -60,7 +60,10 @@ export const createNavigatorControls = ({
   leaveRoom: () => session.leaveRoom(),
   leaveDoor: () => navigator.stopAtDoor(undefined),
   forgetRefusal: room.forgetRefusal,
-  changeFavourite: session.navigator.changeFavourite,
+  changeFavourite: (roomId, isFavourite) => {
+    if (isFavourite && navigator.hasMostFavourites) openPanel('favourites-full');
+    else session.navigator.changeFavourite(roomId, isFavourite);
+  },
   locatePicture: locateImage,
   locateModelImage: (modelName) => locateImage(`newroom/${modelName}.png`),
 });

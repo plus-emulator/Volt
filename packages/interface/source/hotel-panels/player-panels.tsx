@@ -17,10 +17,14 @@ import { OpenPanel } from './open-panel.tsx';
 
 const ChangeName = lazy(() => import('../change-name/change-name.tsx'), { export: 'ChangeName' });
 const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });
+const CreatorPanel = lazy(() => import('../navigator-panel/creator-panel.tsx'), { export: 'CreatorPanel' });
 const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-adoption-panel.tsx'), {
   export: 'DragonAdoptionPanel',
 });
 const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'), { export: 'EarningsPanel' });
+const FavouritesFullCard = lazy(() => import('../navigator-alert/favourites-full-card.tsx'), {
+  export: 'FavouritesFullCard',
+});
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
@@ -63,6 +67,12 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenProgress {...props} />
     <OpenPanel opening={props.openPanels.get('change-name')}>
       <ChangeName avatar={props.avatar} player={props.player} onClose={() => props.onToggle('change-name')} />
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('create-room')}>
+      <CreatorPanel controls={props.navigation} onClose={() => props.onToggle('create-room')} />
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('favourites-full')}>
+      <FavouritesFullCard onClose={() => props.onToggle('favourites-full')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('club')}>
       <ClubCenter

@@ -14,6 +14,7 @@ import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 export interface NavigatorPanelProps {
   readonly controls: NavigatorControls;
   readonly ownership: OwnershipControls;
+  readonly onCreate: () => void;
   readonly onClose: () => void;
 }
 
@@ -39,12 +40,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
           onHelp={createHelpOpener(props.controls, 'navigator')}
           onClose={props.onClose}
         >
-          <RoomSearch
-            controls={props.controls}
-            running={running}
-            onCreate={props.controls.commands.startCreating}
-            onClose={props.onClose}
-          />
+          <RoomSearch controls={props.controls} running={running} onCreate={props.onCreate} onClose={props.onClose} />
         </Panel>
       </div>
       <Show when={editedRoom()} keyed>

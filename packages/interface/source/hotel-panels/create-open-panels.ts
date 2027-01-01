@@ -22,6 +22,8 @@ export interface OpenPanels {
 
 const PANELS_WITHOUT_COMMANDS: ReadonlySet<PanelName> = new Set([
   'avatars',
+  'create-room',
+  'favourites-full',
   'friends',
   'furniture',
   'navigator',
@@ -37,7 +39,10 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const phase = createMemo(() => props.visit.phase);
   const [openPanels, setOpenPanels] = createSignal<OpenPanelMap>((panels) => {
     const shown = new Map(panels);
-    if (phase() !== 'outside') shown.delete('navigator');
+    if (phase() !== 'outside') {
+      shown.delete('navigator');
+      shown.delete('create-room');
+    }
     if (phase() !== 'inside') {
       shown.delete('floor');
       shown.delete('wired');

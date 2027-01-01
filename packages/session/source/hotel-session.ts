@@ -135,7 +135,6 @@ export class HotelSession {
 
   enterRoom(roomId: number, password = ''): void {
     this.#options.world.navigator.stopAtDoor(undefined);
-    this.#options.world.navigator.stopCreating();
     this.#options.world.room.startEntry(roomId, password !== '');
     this.#socket.send(encodeEnterRoom({ roomId, password }));
   }

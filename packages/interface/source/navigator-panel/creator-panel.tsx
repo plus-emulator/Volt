@@ -1,5 +1,7 @@
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import { RoomLimitCard } from '../navigator-alert/room-limit-card.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -12,6 +14,7 @@ import { ModelGrid } from './model-grid.tsx';
 
 interface CreatorPanelProps {
   readonly controls: NavigatorControls;
+  readonly onClose: () => void;
 }
 
 const CREATOR_RULES: WindowRules = { size: [585, 367], place: 'center', margins: [25, 6, 7] };
@@ -42,7 +45,7 @@ const RoomCreator = (props: CreatorPanelProps) => {
           <LookButton look="plain" isMainAction onPress={create}>
             {text('navigator.createroom.create')}
           </LookButton>
-          <LookButton look="plain" onPress={navigator.stopCreating}>
+          <LookButton look="plain" onPress={props.onClose}>
             {text('generic.cancel')}
           </LookButton>
         </div>
@@ -62,13 +65,22 @@ const RoomCreator = (props: CreatorPanelProps) => {
 export const CreatorPanel = (props: CreatorPanelProps) => {
   loadPanelArt('navigator');
   const text = useWindowTexts();
+  props.controls.commands.startCreating();
+  const ownRoomLimit = followSource(props.controls.navigator, (navigator) => navigator.ownRoomLimit);
   return (
-    <Panel
-      title={text('navigator.createroom.title')}
-      rules={CREATOR_RULES}
-      onClose={props.controls.navigator.stopCreating}
-    >
-      <RoomCreator {...props} />
-    </Panel>
+    <Show when={ownRoomLimit()}>
+      {(limit) => (
+        <Show
+          when={limit().isReached}
+          fallback={
+            <Panel title={text('navigator.createroom.title')} rules={CREATOR_RULES} onClose={props.onClose}>
+              <RoomCreator {...props} />
+            </Panel>
+          }
+        >
+          <RoomLimitCard mostRooms={limit().most} navigation={props.controls} onClose={props.onClose} />
+        </Show>
+      )}
+    </Show>
   );
 };

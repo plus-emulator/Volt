@@ -1,5 +1,5 @@
 import type { NewRoom } from '@volt/world';
-import { createEffect, createSignal } from 'solid-js';
+import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 
@@ -11,11 +11,7 @@ export const createRoomDraft = ({ commands, navigator }: NavigatorControls) => {
   const [hasNameError, setHasNameError] = createSignal(false);
   const models = followSource(navigator, (source) => source.models);
   const categories = followSource(navigator, (source) => source.categories);
-  const ownRoomLimit = followSource(navigator, (source) => source.ownRoomLimit);
   let sentDraft: Partial<NewRoom> | undefined;
-  createEffect(ownRoomLimit, () => {
-    sentDraft = undefined;
-  });
   const room = (): NewRoom => ({
     ...EMPTY_ROOM,
     category: categories().find(({ canChoose }) => canChoose)?.id ?? 0,

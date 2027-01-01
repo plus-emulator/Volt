@@ -26,8 +26,6 @@ export interface NavigatorWindow {
   readonly resultsMode: number;
 }
 
-export type NavigatorRefusal = 'roomLimit' | 'favouritesFull';
-
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 
 const MOST_FAVOURITES = 30;
@@ -36,9 +34,6 @@ const ALWAYS_UNFOLDED: ReadonlySet<string> = new Set(['popular']);
 
 export class Navigator extends Subscribable {
   #window: NavigatorWindow | undefined;
-  #refusal: NavigatorRefusal | undefined;
-  #isAskingToCreate = false;
-  #isCreating = false;
   #lockedRoom: RoomListing | undefined;
   #askedRoomId = 0;
   #describedRoom: RoomListing | undefined;
@@ -56,16 +51,8 @@ export class Navigator extends Subscribable {
     return this.#window;
   }
 
-  get refusal(): NavigatorRefusal | undefined {
-    return this.#refusal;
-  }
-
   get hasMostFavourites(): boolean {
     return this.#favouriteIds.size >= MOST_FAVOURITES;
-  }
-
-  get isCreating(): boolean {
-    return this.#isCreating;
   }
 
   get lockedRoom(): RoomListing | undefined {
@@ -109,26 +96,6 @@ export class Navigator extends Subscribable {
     this.announce();
   }
 
-  refuse(refusal: NavigatorRefusal): void {
-    this.#refusal = refusal;
-    this.announce();
-  }
-
-  readonly forgetRefusal = (): void => {
-    this.#refusal = undefined;
-    this.announce();
-  };
-
-  askToCreate(): void {
-    this.#isAskingToCreate = true;
-  }
-
-  readonly stopCreating = (): void => {
-    this.#isAskingToCreate = false;
-    this.#isCreating = false;
-    this.announce();
-  };
-
   stopAtDoor(room: RoomListing | undefined): void {
     this.#lockedRoom = room;
     this.announce();
@@ -168,10 +135,8 @@ export class Navigator extends Subscribable {
     this.announce();
   }
 
-  limitOwnRooms(ownRoomLimit: OwnRoomLimit): void {
+  limitOwnRooms(ownRoomLimit: OwnRoomLimit | undefined): void {
     this.#ownRoomLimit = ownRoomLimit;
-    if (ownRoomLimit.isReached) this.#refusal = 'roomLimit';
-    else this.#isCreating = this.#isAskingToCreate;
     this.announce();
   }
 
