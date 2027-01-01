@@ -52,13 +52,14 @@ export const createPurchaseConfirmation = (
   const confirmation = createConfirmation(() => describePurchaseRefusal(readText, 'unavailable'));
   onCleanup(
     catalogue.subscribe((change) => {
+      if (confirmation.stage() !== 'waiting') return;
       if (change.kind === 'purchaseRefused') {
         confirmation.settle(describePurchaseRefusal(readText, change.reason));
         onRefused?.(change.reason);
+      } else if (change.kind === 'purchaseCompleted') {
+        confirmation.settle(successNotice);
+        onBought?.();
       }
-      if (change.kind !== 'purchaseCompleted' || confirmation.stage() !== 'waiting') return;
-      confirmation.settle(successNotice);
-      onBought?.();
     }),
   );
   return confirmation;
