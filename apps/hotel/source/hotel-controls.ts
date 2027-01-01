@@ -7,7 +7,6 @@ import { createCommandReader } from './chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from './group-controls.ts';
-import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelArt } from './hotel-art.ts';
 import type { HotelSettings } from './hotel-settings.ts';
@@ -139,13 +138,9 @@ const createConnectionControls = ({
 });
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { art, artSources, figure, session, settings, stage, world } = sources;
-  const newThings = { newThings: world.newThings, commands: session.panelCommands.newThings };
+  const { art, artSources, figure, session, settings, stage, texts, world } = sources;
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
-  const groups = createGroupControls({ ...sources, ...world, ...settings, ...artSources });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
-  const preferences = createPreferenceControls(sources);
-  const friends = createFriendsControls(sources);
   return {
     ...createHotelFileControls(sources, companions),
     ...createConnectionControls(sources),
@@ -157,21 +152,25 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     effects: createEffectControls(sources),
     figure,
     firstRoomTexts: sources.firstRoomTexts,
-    friends,
-    groups,
-    habbicons: createHabbiconControls(sources),
+    friends: createFriendsControls(sources),
+    groups: createGroupControls({ ...sources, ...world, ...settings, ...artSources }),
+    habbicons: {
+      habbicons: world.habbicons,
+      commands: session.panelCommands.habbicons,
+      loadTitles: texts.loadHabbiconTitles,
+    },
     links: stage.links,
     locateImage: sources.locateImage,
     music: sources.music,
     navigator: createNavigatorControls({ ...sources, ...world, ...stage }),
-    newThings,
+    newThings: { newThings: world.newThings, commands: session.panelCommands.newThings },
     hotelNews: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
     openHelpPage: settings.habboPagesUrl ? (page) => stage.links.follow(`habbopages/${page}`) : undefined,
     openPanel: stage.openPanel,
     panelRequest: stage.panelRequest,
     player: world.player,
-    preferences,
+    preferences: createPreferenceControls(sources),
     profile: { profile: world.profile, commands: session.profile },
     ...createRoomControls(sources),
     safety: createSafetyControls(sources),
