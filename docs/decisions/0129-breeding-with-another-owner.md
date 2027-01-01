@@ -1,5 +1,7 @@
 # Breeding with the plant of another owner
 
+Accepted on 31 December 2026.
+
 A player can breed a plant with the plant of another owner who allows it. PlusEMU asks that owner first, and both owners get a seed. The windows and their words follow the official client.
 
 The plant request, the wait and the bred seeds belong to one room visit. They are cleared when the player leaves the room. A packet counts only when its first plant is the player's own, its second plant has another owner and both stand in the room. Any other packet does nothing.

@@ -1,5 +1,7 @@
 # Three looks of the etched button
 
+Accepted on 31 December 2026.
+
 The official client draws its etched buttons in three styles with the same face. Style 101 has a grey glow under the pointer, style 100 has a white glow, and style 102 has no glow but a lighter face. `LookButton` has one look for each: `etched`, `etched-bright` and `etched-flat`. They share one rule and one stylesheet of art. The white glow is the grey one made brighter, so it needs no picture of its own.
 
 The glow is a `border-image-outset`. An element that reaches 12 px over the button would count as content of the window. In the bully report it made a scrollbar appear under the pointer, and the button moved 8 px.

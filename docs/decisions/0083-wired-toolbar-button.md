@@ -1,6 +1,6 @@
 # The toolbar shows Wired only to players who turned it on
 
-Draft of 30 December 2026.
+Accepted on 30 December 2026.
 
 The official toolbar shows its Wired button when three things hold: the hotel has the Wired menu, the player may read the Wired of the room, and the player turned on the toolbar button in the settings of the Wired menu. PlusEMU keeps that choice in `users_settings.wired_menu_button` and sends it with the other preferences. A new player has it off.
 

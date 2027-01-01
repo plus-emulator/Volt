@@ -1,5 +1,7 @@
 # Volter is rebuilt by the packer in a hard and a soft face
 
+Accepted on 30 December 2026.
+
 Proposed on 30 December 2026. It replaces the section "Cards use the pixel font of the official client" of 0023.
 
 The official client draws Volter itself, on a canvas. We keep real text, which a player can select and a screen reader can read. `pack:skin` builds fonts that give the same pixels. No text is drawn by our own script.

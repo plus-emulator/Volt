@@ -1,6 +1,6 @@
 # Furniture shows its menu with the first press
 
-Draft of 30 December 2026. Rewritten on 31 December 2026.
+Accepted on 30 December 2026. Rewritten on 31 December 2026.
 
 Furniture of a group shows a menu above it with the name of the group, Join, Go To Homeroom and Open Group Forum. Its look, its words and what each button does follow `guild_furni_menu` of the official client. The first press on the furniture asks the hotel for the group and opens the menu, as the official client does. A double press only uses the furniture, such as a group gate.
 

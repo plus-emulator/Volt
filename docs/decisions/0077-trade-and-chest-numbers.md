@@ -1,5 +1,7 @@
 # Where the numbers of the trade and the chest come from
 
+Accepted on 30 December 2026.
+
 The byte offsets are in the script of the AIR 56 client, `HabboAirLauncher.app.js`.
 
 - **Longest name.** A name from a packet keeps 125 letters. PlusEMU stores a player's name in `users.username`, a `varchar(125)`.

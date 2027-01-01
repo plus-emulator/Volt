@@ -1,6 +1,6 @@
 # What the settings windows leave out and add
 
-Draft of 30 December 2026.
+Accepted on 30 December 2026.
 
 The sound, chat and other settings follow the official windows `me_menu_sound_settings_xml`, `toolbar_chat_settings_xml` and `me_menu_other_settings_xml`. These differences are on purpose.
 

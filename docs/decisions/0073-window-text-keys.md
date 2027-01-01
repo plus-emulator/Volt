@@ -1,5 +1,7 @@
 # One list names the texts that windows show
 
+Accepted on 30 December 2026.
+
 The lists in `packages/interface/source/window-text-keys` hold each key that a window reads from the hotel's texts. `useWindowTexts` accepts only these keys, so the type check finds a key that a window reads and no list holds. `pnpm check:repository` finds a listed key that no window reads. A key with a filled part, such as `widget.memenu.dance${danceNumber}`, works when the part has a type with known values.
 
 ## How to add a key

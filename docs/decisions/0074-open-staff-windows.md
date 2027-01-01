@@ -1,6 +1,6 @@
 # The interface holds which staff windows are open
 
-Draft of 30 December 2026.
+Accepted on 30 December 2026.
 
 This adds to [0072](0072-staff-windows.md).
 

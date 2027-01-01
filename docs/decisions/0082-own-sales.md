@@ -1,6 +1,6 @@
 # Own sales with the packets PlusEMU has
 
-Draft of 30 December 2026.
+Accepted on 30 December 2026.
 
 The official own sales page (`layout_marketplace_own_items`) sends four messages: the own offers of one status, take back one offer, recall all, and mark as seen. PlusEMU has only the first without a status, and take back one offer (`GetOwnOffersEvent`, `CancelOfferEvent`).
 

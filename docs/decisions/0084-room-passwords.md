@@ -1,6 +1,6 @@
 # A room with a password asks for it again on every change
 
-Draft of 30 December 2026.
+Accepted on 30 December 2026.
 
 The official client sends no password when the password fields are empty, and its hotel keeps the old one. PlusEMU writes the password of every save into the room, and it opens a room whose password is empty (`HabboHotel/Rooms/RoomSettingsService.cs`). A change of the name alone would open the room to everybody.
 
