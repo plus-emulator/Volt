@@ -30,7 +30,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
     props.controls.safety.reportWindow.open({ kind: 'friend', accountId: id, name });
   return (
     <>
-      <OpenPanel opening={props.panels.openPanels().get('friends')}>
+      <OpenPanel opening={props.panels.openPanels.get('friends')}>
         <FriendsPanel
           controls={props.controls.friends}
           player={props.controls.player}

@@ -13,7 +13,6 @@ import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenNavigator } from './open-navigator.tsx';
-import type { PanelName } from '../panel-names.ts';
 
 interface HotelPanelsProps {
   readonly controls: HotelControls;
@@ -27,7 +26,6 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   const { open, openPanels, toggle } = panels;
   const [isShopWaiting, setIsShopWaiting] = createSignal(false);
   const isShopAside = () => building.isCarrying() && (IS_TOUCH || !building.furnitureTaker());
-  const findOpening = (name: PanelName) => openPanels().get(name);
   return (
     <>
       <HotelPurse controls={props.controls} panels={panels} />
@@ -35,7 +33,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         controls={props.controls}
         visit={props.visit}
         isShopWaiting={isShopWaiting()}
-        openPanels={openPanels()}
+        openPanels={openPanels}
         onApproach={panels.approach}
         onToggle={toggle}
         onFindFriends={panels.findFriends}
@@ -43,7 +41,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenNavigator controls={props.controls} panels={panels} />
       <OpenShop
         controls={props.controls}
-        opening={findOpening('catalogue')}
+        opening={openPanels.get('catalogue')}
         isAside={isShopAside()}
         onWait={setIsShopWaiting}
         onClose={() => toggle('catalogue')}
@@ -52,15 +50,15 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenInventory
         controls={props.controls}
         canBuild={props.canBuild}
-        opening={findOpening('inventory')}
+        opening={openPanels.get('inventory')}
         onOpenShop={() => open('catalogue')}
         onStartTrade={() => open('inventory', 'furniture')}
         onClose={() => toggle('inventory')}
       />
-      <OpenFigure controls={props.controls} opening={findOpening('figure')} onClose={() => toggle('figure')} />
+      <OpenFigure controls={props.controls} opening={openPanels.get('figure')} onClose={() => toggle('figure')} />
       <OpenFriends controls={props.controls} panels={panels} />
-      <OpenSettings controls={props.controls} opening={findOpening('settings')} onClose={() => toggle('settings')} />
-      <OpenNamedPanels controls={props.controls} visit={props.visit} openPanels={openPanels()} onToggle={toggle} />
+      <OpenSettings controls={props.controls} opening={openPanels.get('settings')} onClose={() => toggle('settings')} />
+      <OpenNamedPanels controls={props.controls} visit={props.visit} openPanels={openPanels} onToggle={toggle} />
     </>
   );
 };

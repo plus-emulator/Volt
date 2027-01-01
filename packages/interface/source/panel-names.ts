@@ -64,7 +64,7 @@ export interface PanelOpening {
   readonly section: string | undefined;
 }
 
-export type OpenPanelMap = ReadonlyMap<PanelName, PanelOpening>;
+export type OpenPanelMap = Pick<ReadonlyMap<PanelName, PanelOpening>, 'get' | 'has' | 'keys'>;
 
 export interface PanelToggles {
   readonly openPanels: OpenPanelMap;
