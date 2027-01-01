@@ -10,6 +10,7 @@ export interface KeptSwitch {
 export interface PreferenceControls {
   readonly arrowWalking: KeptSwitch;
   readonly clickThrough: KeptSwitch;
+  readonly hasHiddenBubbles: Accessor<boolean>;
   readonly preferences: Preferences;
   readonly theme: ThemeControls;
   readonly changeVolumes: (volumes: Partial<Volumes>) => void;

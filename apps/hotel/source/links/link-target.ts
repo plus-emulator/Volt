@@ -19,6 +19,8 @@ export interface LinkSources extends HotelWorld {
   readonly session: HotelSession;
   readonly settings: Pick<HotelSettings, 'hasDailyTasks'>;
   readonly forumWindow: ForumWindow;
+  readonly hasHiddenBubbles: () => boolean;
+  readonly hideBubbles: (isHidden: boolean) => void;
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly reportWindow: ReportWindow;
   readonly staff: Pick<StaffControls, 'commands' | 'windows'>;

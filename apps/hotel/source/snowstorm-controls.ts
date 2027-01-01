@@ -16,12 +16,13 @@ interface NeededControls {
 }
 
 export const createSnowstormControls = (sources: ControlSources, controls: NeededControls): SnowstormControls => {
-  const { artSources, session, settings, world } = sources;
+  const { artSources, session, settings, stage, world } = sources;
   const { contestant, snowstorm } = session.panelCommands;
   return {
     ...controls,
     snowstorm: world.snowstorm,
     player: world.player,
+    hasHiddenBubbles: stage.hasHiddenBubbles,
     preferences: world.preferences,
     commands: snowstorm,
     dressForTeam,

@@ -3,14 +3,13 @@ import { createSignal } from 'solid-js';
 import type { FloatingWords } from '../chat-bubble/chat-bubble.tsx';
 import { BubbleLog } from '../chat-log/bubble-log.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
-import { followSource } from '../follow-source.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './arena-chat.module.css';
 import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
-  readonly controls: Pick<SnowstormControls, 'preferences' | 'say' | 'snowstorm'>;
+  readonly controls: Pick<SnowstormControls, 'hasHiddenBubbles' | 'preferences' | 'say' | 'snowstorm'>;
 }
 
 const LONGEST_SPEECH = 100;
@@ -54,8 +53,7 @@ const SpeechField = (props: { readonly onSay: (text: string) => void }) => {
 };
 
 export const ArenaChat = (props: ArenaChatProps) => {
-  const { preferences, say, snowstorm } = props.controls;
-  const hasHiddenBubbles = followSource(preferences, (source) => source.hasHiddenBubbles);
+  const { hasHiddenBubbles, preferences, say, snowstorm } = props.controls;
   return (
     <div class={styles['chat']}>
       <BubbleLog

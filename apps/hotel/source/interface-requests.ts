@@ -32,6 +32,8 @@ export interface InterfaceRequests {
   readonly conversationWindow: ConversationWindow;
   readonly forumWindow: ForumWindow;
   readonly groupWindows: GroupControls['windows'];
+  readonly hasHiddenBubbles: Accessor<boolean>;
+  readonly hideBubbles: (isHidden: boolean) => void;
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly reportWindow: ReportWindow;
@@ -43,6 +45,7 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
   const { conversations, groups, reports, room, session, staffDesk, wiredChests } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const openPanel: InterfaceRequests['openPanel'] = (name, section) => setPanelRequest({ name, section });
+  const [hasHiddenBubbles, hideBubbles] = createSignal(false);
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
     if (change === 'opened') windows.open({ kind: 'start' });
@@ -55,6 +58,8 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     conversationWindow: createConversationWindow(conversations, session.friends),
     forumWindow: createForumWindow(sources, session.panelCommands.forums),
     groupWindows: createGroupWindows(groups),
+    hasHiddenBubbles,
+    hideBubbles,
     openPanel,
     panelRequest,
     reportWindow: createReportWindow(reports),

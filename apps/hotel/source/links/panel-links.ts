@@ -1,5 +1,5 @@
 import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
-import { DONATE_TO_SELF, canUseChooser, chooseVisitedRoom, isRoomOwner, type Preferences } from '@volt/world';
+import { DONATE_TO_SELF, canUseChooser, chooseVisitedRoom, isRoomOwner } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -29,15 +29,16 @@ const BUBBLE_CHOICES: ReadonlyMap<string, (isHidden: boolean) => boolean> = new 
 ]);
 
 const readBubbleLink =
-  (preferences: Preferences): LinkReader =>
+  ({ hasHiddenBubbles, hideBubbles }: LinkSources): LinkReader =>
   ([choice = '']) => {
     const choose = BUBBLE_CHOICES.get(choice);
-    return choose && (() => preferences.hideBubbles(choose(preferences.hasHiddenBubbles)));
+    return choose && (() => hideBubbles(choose(hasHiddenBubbles())));
   };
 
 const ignoreLink = (): void => undefined;
 
-export const createToolLinks = ({ openPanel, player, preferences, room }: LinkSources): LinkReaders => {
+export const createToolLinks = (sources: LinkSources): LinkReaders => {
+  const { openPanel, player, room } = sources;
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
@@ -52,7 +53,7 @@ export const createToolLinks = ({ openPanel, player, preferences, room }: LinkSo
     habbopages: (path) =>
       path.every((part) => PAGE_PATH_PART.test(part)) ? () => openPanel('habbo-page', path.join('/')) : undefined,
     'user-chooser': open('avatars', canUseChooser(room)),
-    voltbubblehidden: readBubbleLink(preferences),
+    voltbubblehidden: readBubbleLink(sources),
     selfdonation: open('donation', player.permissions.has(DONATE_TO_SELF)),
     settings: open('settings'),
     'user-settings':

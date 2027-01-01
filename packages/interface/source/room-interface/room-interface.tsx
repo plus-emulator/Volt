@@ -34,13 +34,12 @@ const NO_PLACE = {};
 
 export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
-  const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
   return (
     <>
       <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
       <ChatLog
         clickAvatar={props.clickAvatar}
-        isHidden={cinematicRules()?.hasRoomChat === false || hasHiddenBubbles()}
+        isHidden={cinematicRules()?.hasRoomChat === false || props.preferences.hasHiddenBubbles()}
         room={props.room}
         preferences={props.preferences.preferences}
         view={props.view}

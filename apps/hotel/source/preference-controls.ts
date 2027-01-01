@@ -9,6 +9,7 @@ export const createPreferenceControls = (sources: ControlSources): PreferenceCon
   return {
     arrowWalking,
     clickThrough: stage.clickThrough,
+    hasHiddenBubbles: stage.hasHiddenBubbles,
     preferences: world.preferences,
     theme,
     changeVolumes: preferences.changeVolumes,

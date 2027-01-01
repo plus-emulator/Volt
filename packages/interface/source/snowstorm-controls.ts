@@ -42,6 +42,7 @@ interface SnowstormCommands {
 export interface SnowstormControls {
   readonly snowstorm: Snowstorm;
   readonly player: Player;
+  readonly hasHiddenBubbles: Accessor<boolean>;
   readonly preferences: Preferences;
   readonly shop: Pick<CatalogueControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
   readonly friends: Pick<FriendsControls, 'commands' | 'friends'>;
