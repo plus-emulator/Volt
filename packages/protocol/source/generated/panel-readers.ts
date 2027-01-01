@@ -1816,8 +1816,6 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
-  [1710, (reader) => ({ kind: 'arenaLoadingRequested', gameType: reader.readInteger() })],
-
   [
     334,
     (reader) => ({

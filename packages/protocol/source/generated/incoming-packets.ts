@@ -3823,11 +3823,6 @@ export interface ArenaEnteredPacket {
   readonly furniture: readonly ArenaFurniture[];
 }
 
-export interface ArenaLoadingRequestedPacket {
-  readonly kind: 'arenaLoadingRequested';
-  readonly gameType: number;
-}
-
 export interface ArenaLoadingCountedPacket {
   readonly kind: 'arenaLoadingCounted';
   readonly percentage: number;
@@ -4353,7 +4348,6 @@ export type IncomingPacket =
   | JoiningBlockedPacket
   | MatchPreparedPacket
   | ArenaEnteredPacket
-  | ArenaLoadingRequestedPacket
   | ArenaLoadingCountedPacket
   | MatchCountdownStartedPacket
   | MatchStartedPacket
@@ -4543,7 +4537,6 @@ export type PanelPacket =
   | JoiningBlockedPacket
   | MatchPreparedPacket
   | ArenaEnteredPacket
-  | ArenaLoadingRequestedPacket
   | ArenaLoadingCountedPacket
   | MatchCountdownStartedPacket
   | MatchStartedPacket

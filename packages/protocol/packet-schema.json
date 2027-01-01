@@ -4052,12 +4052,6 @@
         "furniture": "ArenaFurniture[]"
       }
     },
-    "arenaLoadingRequested": {
-      "header": 1710,
-      "fields": {
-        "gameType": "integer"
-      }
-    },
     "arenaLoadingCounted": {
       "header": 334,
       "fields": {
@@ -4373,7 +4367,6 @@
     "joiningBlocked",
     "matchPrepared",
     "arenaEntered",
-    "arenaLoadingRequested",
     "arenaLoadingCounted",
     "matchCountdownStarted",
     "matchStarted",
