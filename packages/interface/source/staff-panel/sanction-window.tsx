@@ -9,9 +9,9 @@ import { LongTextField } from '../text-field/long-text-field.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import styles from './sanction-window.module.css';
 import { StaffAlert } from './staff-alert.tsx';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 
-interface SanctionWindowProps extends StaffPageProps {
+interface SanctionWindowProps extends StaffWindowProps {
   readonly id: number;
 }
 
@@ -45,7 +45,7 @@ const SANCTION_CHOICES: readonly SanctionChoice[] = [
 
 const NO_TOPIC = 0;
 
-interface TopicFieldProps extends StaffPageProps {
+interface TopicFieldProps extends StaffWindowProps {
   readonly topicId: number;
   readonly onChange: (topicId: number) => void;
 }

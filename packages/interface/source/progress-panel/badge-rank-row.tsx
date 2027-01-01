@@ -1,9 +1,9 @@
 import type { RankedPlayer } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
-import styles from './ranking-section.module.css';
+import styles from './badge-ranking-section.module.css';
 
-interface RankedPlayerRowProps {
+interface BadgeRankRowProps {
   readonly player: RankedPlayer;
   readonly emblem: string;
   readonly isOwn?: boolean;
@@ -13,7 +13,7 @@ interface RankedPlayerRowProps {
 const MEDALS = ['', 'gold', 'silver', 'bronze'];
 const writeRank = (rank: number): string => (rank < 0 ? '--' : String(rank));
 
-export const RankedPlayerRow = (props: RankedPlayerRowProps) => {
+export const BadgeRankRow = (props: BadgeRankRowProps) => {
   const row = (
     <button
       class={styles['row']}

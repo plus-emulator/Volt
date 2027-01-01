@@ -9,7 +9,7 @@ import { ReportHandler } from './report-handler.tsx';
 import { MessageWindow } from './message-window.tsx';
 import { RoomToolWindow } from './room-tool-window.tsx';
 import { SanctionWindow } from './sanction-window.tsx';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import styles from './staff-windows.module.css';
 import { StartPanel } from './start-panel.tsx';
 import { PlayerRecordWindow } from './player-record-window.tsx';
@@ -22,7 +22,7 @@ const nameWindow = (window: StaffWindow): string => `${window.kind}:${findId(win
 const findChatKind = ({ kind }: StaffWindow) =>
   kind === 'playerChat' || kind === 'reportChat' || kind === 'roomChat' ? kind : undefined;
 
-const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow }) => {
+const StaffWindowView = (props: StaffWindowProps & { readonly window: StaffWindow }) => {
   const id = (): number => findId(props.window);
   const answer = followStaffAnswer(props.controls.staff.desk, props.window.kind, id());
   return (
@@ -58,7 +58,7 @@ const StaffWindowView = (props: StaffPageProps & { readonly window: StaffWindow 
   );
 };
 
-export const StaffWindows = (props: StaffPageProps) => {
+export const StaffWindows = (props: StaffWindowProps) => {
   loadPanelArt('staff', 'plain-buttons');
   return (
     <div class={styles['desk']}>

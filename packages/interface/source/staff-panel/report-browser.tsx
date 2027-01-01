@@ -12,7 +12,7 @@ import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { splitSeconds } from '../write-duration.ts';
 import styles from './report-browser.module.css';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 
 type ReportTab = 'open' | 'mine' | 'picked';
 
@@ -62,7 +62,7 @@ export const ReportAge = (props: { readonly report: StaffReport; readonly now: n
   return <span title={`Open for ${units().join(' ')}`}>{shortAge()}</span>;
 };
 
-interface ReportRowProps extends StaffPageProps {
+interface ReportRowProps extends StaffWindowProps {
   readonly report: StaffReport;
   readonly topic: string;
   readonly now: number;
@@ -128,7 +128,7 @@ const listMostUrgentFirst = (reports: Iterable<StaffReport>): readonly StaffRepo
 export const findNextReport = (reports: Iterable<StaffReport>): StaffReport | undefined =>
   listMostUrgentFirst(reports).find(({ handler }) => !handler);
 
-interface ReportListProps extends StaffPageProps {
+interface ReportListProps extends StaffWindowProps {
   readonly reports: readonly StaffReport[];
   readonly tab: ReportTab;
 }
@@ -156,7 +156,7 @@ const ReportList = (props: ReportListProps) => {
   );
 };
 
-export const ReportBrowser = (props: StaffPageProps) => {
+export const ReportBrowser = (props: StaffWindowProps) => {
   const { staff } = props.controls;
   const [tab, setTab] = createSignal<ReportTab>('open');
   const reportsById = followSource(staff.desk, (desk) => desk.reportsById);

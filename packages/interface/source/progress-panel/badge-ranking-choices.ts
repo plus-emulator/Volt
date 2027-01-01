@@ -4,7 +4,7 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 type RarityScope = 'uncommon' | 'rare' | 'epic' | 'mythical' | 'legendary' | 'unique';
 
-export interface RankingChoice {
+export interface BadgeRankingChoice {
   readonly value: RankingScope;
   readonly frame: Frame;
   readonly emblem: string;
@@ -15,7 +15,7 @@ export interface RankingChoice {
   readonly rarity?: WindowTextKey;
 }
 
-const chooseRarity = (value: RarityScope, rowEmblem: string): RankingChoice => ({
+const chooseRarity = (value: RarityScope, rowEmblem: string): BadgeRankingChoice => ({
   value,
   frame: `ranking-${value}`,
   emblem: `${rowEmblem}-extended`,
@@ -26,7 +26,7 @@ const chooseRarity = (value: RarityScope, rowEmblem: string): RankingChoice => (
   rarity: `badge.rarity.${value}`,
 });
 
-export const RANKING_CHOICES: readonly [RankingChoice, ...RankingChoice[]] = [
+export const BADGE_RANKING_CHOICES: readonly [BadgeRankingChoice, ...BadgeRankingChoice[]] = [
   {
     value: 'allBadges',
     frame: 'ranking-all',

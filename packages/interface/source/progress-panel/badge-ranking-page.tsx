@@ -1,18 +1,18 @@
 import type { BadgeRanking } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
-import { RankedPlayerRow } from './ranked-player-row.tsx';
-import styles from './ranking-section.module.css';
+import { BadgeRankRow } from './badge-rank-row.tsx';
+import styles from './badge-ranking-section.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
-interface RankingPageProps {
+interface BadgeRankingPageProps {
   readonly ranking: BadgeRanking | undefined;
   readonly emblem: string;
   readonly onPage: (page: number) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-export const RankingPage = (props: RankingPageProps) => {
+export const BadgeRankingPage = (props: BadgeRankingPageProps) => {
   const text = useWindowTexts();
   const page = () => props.ranking?.page ?? 0;
   const hasNextPage = () => (page() + 1) * (props.ranking?.pageSize ?? 0) < (props.ranking?.playerCount ?? 0);
@@ -24,16 +24,11 @@ export const RankingPage = (props: RankingPageProps) => {
             <ol class={styles['list']}>
               <For each={ranking().players} keyed={({ accountId }) => accountId}>
                 {(player) => (
-                  <RankedPlayerRow player={player()} emblem={props.emblem} onOpenProfile={props.onOpenProfile} />
+                  <BadgeRankRow player={player()} emblem={props.emblem} onOpenProfile={props.onOpenProfile} />
                 )}
               </For>
             </ol>
-            <RankedPlayerRow
-              player={ranking().ownRank}
-              emblem={props.emblem}
-              isOwn
-              onOpenProfile={props.onOpenProfile}
-            />
+            <BadgeRankRow player={ranking().ownRank} emblem={props.emblem} isOwn onOpenProfile={props.onOpenProfile} />
           </>
         )}
       </Show>

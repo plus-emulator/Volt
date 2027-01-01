@@ -8,12 +8,12 @@ import { PushButton } from '../push-button/push-button.tsx';
 import styles from './room-tool-window.module.css';
 import { createStaffMessage } from './create-staff-message.ts';
 import { StaffAlert } from './staff-alert.tsx';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import { StaffTextField } from './staff-text-field.tsx';
 import staffStyles from './staff-windows.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
-interface RoomToolWindowProps extends StaffPageProps {
+interface RoomToolWindowProps extends StaffWindowProps {
   readonly id: number;
   readonly record: RoomRecord | undefined;
 }

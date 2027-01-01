@@ -4,11 +4,11 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { createStaffMessage } from './create-staff-message.ts';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import styles from './message-window.module.css';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import { StaffAlert } from './staff-alert.tsx';
 import { StaffTextField } from './staff-text-field.tsx';
 
-interface MessageWindowProps extends StaffPageProps {
+interface MessageWindowProps extends StaffWindowProps {
   readonly id: number;
 }
 

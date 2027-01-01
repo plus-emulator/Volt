@@ -8,13 +8,13 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './report-handler.module.css';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import { ChatLog } from './chat-log-window.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import { PlayerRecordFacts } from './player-record-window.tsx';
 import { describeReportSource, findNextReport, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
 
-interface ReportHandlerProps extends StaffPageProps {
+interface ReportHandlerProps extends StaffWindowProps {
   readonly id: number;
 }
 
@@ -29,7 +29,7 @@ const REPORT_HANDLER_RULES: WindowRules = {
   resize: { height: [390] },
 };
 
-const PartyRecord = (props: StaffPageProps & { readonly id: number }) => {
+const PartyRecord = (props: StaffWindowProps & { readonly id: number }) => {
   props.controls.staff.commands.inspectPlayer(props.id);
   const record = followStaffAnswer(props.controls.staff.desk, 'player', props.id).playerRecord;
   return <PlayerRecordFacts {...props} record={record()} />;

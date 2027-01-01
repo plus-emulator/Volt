@@ -5,12 +5,12 @@ import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import styles from './start-panel.module.css';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import { openStaffWindow } from './open-staff-window.ts';
 
 const START_PANEL_RULES: WindowRules = { size: [170, 170], place: [120, 64] };
 
-export const StartPanel = (props: StaffPageProps) => {
+export const StartPanel = (props: StaffWindowProps) => {
   const { loadCommands, windows } = props.controls.staff;
   const roomId = followSource(props.controls.room, ({ visit }) => (visit.phase === 'inside' ? visit.roomId : 0));
   const player = createMemo<Avatar | undefined>((lastChosen) => {

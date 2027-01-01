@@ -5,11 +5,11 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import { describeStaffAge } from './describe-staff-age.ts';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import styles from './player-record-window.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
-interface PlayerRecordWindowProps extends StaffPageProps {
+interface PlayerRecordWindowProps extends StaffWindowProps {
   readonly id: number;
   readonly record: PlayerRecord | undefined;
 }

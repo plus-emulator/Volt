@@ -5,13 +5,13 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import styles from './chat-log-window.module.css';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import staffStyles from './staff-windows.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
 type ChatAnswer = Extract<StaffAnswer, { readonly subject: string }>;
 
-interface ChatLogWindowProps extends StaffPageProps {
+interface ChatLogWindowProps extends StaffWindowProps {
   readonly kind: 'playerChat' | 'reportChat' | 'roomChat';
   readonly id: number;
   readonly log: ChatAnswer | undefined;
@@ -40,7 +40,7 @@ const listRows = (chats: readonly ChatRecord[]): readonly ChatRow[] =>
 const findRowBeforeHighlighted = (rows: readonly ChatRow[]): number =>
   Math.max(0, rows.findIndex(({ line }) => line?.isHighlighted) - 1);
 
-const RoomHeader = (props: StaffPageProps & { readonly chat: ChatRecord }) => (
+const RoomHeader = (props: StaffWindowProps & { readonly chat: ChatRecord }) => (
   <div class={styles['room']}>
     <strong>{props.chat.roomName ? `Room: ${props.chat.roomName}` : `Room #${props.chat.roomId}`}</strong>
     <Show when={props.chat.roomId > 0}>
@@ -57,7 +57,7 @@ const nameSpeaker = ({ accountId, playerName }: ChatRecordLine): string => {
   return accountId === 0 ? 'Bot / pet' : '-';
 };
 
-interface ChatLineProps extends StaffPageProps {
+interface ChatLineProps extends StaffWindowProps {
   readonly chatLine: ChatRecordLine;
   readonly isStriped: boolean;
   readonly partyRole: PartyRole | undefined;
@@ -78,7 +78,7 @@ const ChatLine = (props: ChatLineProps) => (
   </p>
 );
 
-export const ChatLog = (props: StaffPageProps & { readonly log: ChatAnswer | undefined }) => {
+export const ChatLog = (props: StaffWindowProps & { readonly log: ChatAnswer | undefined }) => {
   const rows = createMemo(() => listRows(props.log?.chats ?? []));
   return (
     <div class={styles['log']}>

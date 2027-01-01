@@ -3,12 +3,12 @@ import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { writeClockPart } from '../write-duration.ts';
-import type { StaffPageProps } from './staff-page-props.ts';
+import type { StaffWindowProps } from './staff-window-props.ts';
 import staffStyles from './staff-windows.module.css';
 import styles from './visits-window.module.css';
 import { openStaffWindow } from './open-staff-window.ts';
 
-interface VisitsWindowProps extends StaffPageProps {
+interface VisitsWindowProps extends StaffWindowProps {
   readonly id: number;
   readonly visited: Extract<StaffAnswer, { readonly kind: 'visits' }> | undefined;
 }

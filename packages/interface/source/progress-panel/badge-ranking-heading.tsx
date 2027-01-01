@@ -1,15 +1,15 @@
 import type { RankingScope } from '@volt/world';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
-import styles from './ranking-section.module.css';
+import styles from './badge-ranking-section.module.css';
 
-interface RankingHeadingProps {
+interface BadgeRankingHeadingProps {
   readonly title: string;
   readonly options: readonly SelectOption<RankingScope>[];
   readonly value: RankingScope;
   readonly onChange: (scope: RankingScope) => void;
 }
 
-export const RankingHeading = (props: RankingHeadingProps) => (
+export const BadgeRankingHeading = (props: BadgeRankingHeadingProps) => (
   <div class={styles['heading']}>
     <span aria-hidden="true">{props.title}</span>
     <span class={styles['opener']}>
