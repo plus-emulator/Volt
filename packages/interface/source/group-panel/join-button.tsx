@@ -1,9 +1,11 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { Show } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { createJoining } from './create-joining.ts';
+import { findMembershipOffer, type MembershipOffer } from './membership-offer.ts';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
@@ -17,34 +19,28 @@ export const TYPE_ICONS: Readonly<Record<GroupAccess, string>> = {
   closed: 'guilds/grouptype_icon_2.png',
 };
 
-const TypeIcon = (props: Pick<JoinButtonProps, 'details' | 'locateImage'>) => (
-  <img src={props.locateImage(TYPE_ICONS[props.details.access])} alt="" data-group-type />
-);
+const TITLE_KEYS: Readonly<Partial<Record<MembershipOffer, WindowTextKey>>> = {
+  join: 'group.join',
+  request: 'groups.detail.request',
+  closed: 'groups.detail.closed',
+};
 
 export const JoinButton = (props: JoinButtonProps) => {
   const readText = useWindowTexts();
   const { isAsked, join } = createJoining(props, (groupId) => props.onJoin(groupId));
+  const offer = () => findMembershipOffer(props.details);
+  const titleKey = () => {
+    const offered = offer();
+    return offered && TITLE_KEYS[offered];
+  };
   return (
-    <Switch>
-      <Match when={props.details.role !== 'none'}>{undefined}</Match>
-      <Match when={props.details.access === 'open'}>
-        <PushButton isDisabled={isAsked()} onPress={join}>
-          <TypeIcon {...props} />
-          {readText('group.join')}
+    <Show when={titleKey()}>
+      {(key) => (
+        <PushButton isDisabled={offer() === 'closed' || isAsked()} onPress={join}>
+          <img src={props.locateImage(TYPE_ICONS[props.details.access])} alt="" data-group-type />
+          {readText(key())}
         </PushButton>
-      </Match>
-      <Match when={props.details.access === 'request'}>
-        <PushButton isDisabled={isAsked()} onPress={join}>
-          <TypeIcon {...props} />
-          {readText('groups.detail.request')}
-        </PushButton>
-      </Match>
-      <Match when={props.details.access === 'closed'}>
-        <PushButton isDisabled onPress={join}>
-          <TypeIcon {...props} />
-          {readText('groups.detail.closed')}
-        </PushButton>
-      </Match>
-    </Switch>
+      )}
+    </Show>
   );
 };

@@ -2,6 +2,7 @@ import type { GroupDetails, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { findMembershipOffer } from './membership-offer.ts';
 import styles from './membership-line.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -16,8 +17,6 @@ const ROLE_ICONS: Readonly<Partial<Record<GroupRole, string>>> = {
   owner: 'group-list-owned',
 };
 
-const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);
-
 const ROLE_KEYS: Readonly<Record<GroupRole, WindowTextKey>> = {
   none: 'groups.detail.not_member',
   invited: 'groups.detail.not_member',
@@ -29,17 +28,17 @@ const ROLE_KEYS: Readonly<Record<GroupRole, WindowTextKey>> = {
 
 export const MembershipLine = (props: MembershipLineProps) => {
   const readText = useWindowTexts();
-  const isOwner = () => props.details.role === 'owner';
+  const offer = () => findMembershipOffer(props.details);
   return (
     <>
       <span class={styles['role']}>
         <ArtIcon name={ROLE_ICONS[props.details.role] ?? 'group-list-joined'} title="" />
         {readText(ROLE_KEYS[props.details.role])}
       </span>
-      <Show when={MEMBER_ROLES.has(props.details.role)}>
-        <span class={styles['action']} data-owner={isOwner() ? '' : undefined}>
+      <Show when={offer() === 'leave' || offer() === 'delete'}>
+        <span class={styles['action']} data-owner={offer() === 'delete' ? '' : undefined}>
           <LinkButton onPress={props.onDepart}>
-            {isOwner() ? readText('group.delete') : readText('group.leave')}
+            {readText(offer() === 'delete' ? 'group.delete' : 'group.leave')}
           </LinkButton>
         </span>
       </Show>

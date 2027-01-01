@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { createJoining } from '../group-panel/create-joining.ts';
+import { findMembershipOffer } from '../group-panel/membership-offer.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-group-box.module.css';
@@ -22,14 +23,14 @@ const GroupAction = (props: GroupBoxProps) => {
   const readText = useWindowTexts();
   const { commands } = props.controls;
   const { isAsked, join } = createJoining(props, commands.join);
-  const canAsk = () => props.details.role === 'none' && props.details.access !== 'closed';
+  const offer = () => findMembershipOffer(props.details);
   return (
     <Show
       when={props.details.role === 'owner'}
       fallback={
-        <Show when={canAsk()}>
+        <Show when={offer() === 'join' || offer() === 'request'}>
           <LookButton look="thick" isDisabled={isAsked()} onPress={join}>
-            {readText(props.details.access === 'open' ? 'group.join' : 'group.requestmembership')}
+            {readText(offer() === 'join' ? 'group.join' : 'group.requestmembership')}
           </LookButton>
         </Show>
       }

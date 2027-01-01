@@ -3,6 +3,7 @@ import { Match, Show, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
 import { createJoining } from '../group-panel/create-joining.ts';
 import { GroupDeparture } from '../group-panel/group-departure.tsx';
+import { findMembershipOffer } from '../group-panel/membership-offer.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-details.module.css';
@@ -22,8 +23,7 @@ const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; r
 export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
   const readText = useWindowTexts();
   const { isAsked, join } = createJoining(props, props.controls.commands.join);
-  const canLeave = () => props.details.role === 'member' || props.details.role === 'administrator';
-  const isStranger = () => props.details.role === 'none';
+  const offer = () => findMembershipOffer(props.details);
   return (
     <footer class={styles['footer']}>
       <Show when={ROLE_IMAGES[props.details.role]}>
@@ -32,7 +32,7 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
         )}
       </Show>
       <Switch>
-        <Match when={canLeave()}>
+        <Match when={offer() === 'leave'}>
           <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
             {(depart) => (
               <LookButton look="thick" onPress={depart}>
@@ -41,15 +41,15 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
             )}
           </GroupDeparture>
         </Match>
-        <Match when={props.details.role === 'requested'}>{readText('group.membershippending')}</Match>
-        <Match when={isStranger() && props.details.access === 'open'}>
+        <Match when={offer() === 'pending'}>{readText('group.membershippending')}</Match>
+        <Match when={offer() === 'join'}>
           <LookButton look="thick" isDisabled={isAsked()} onPress={join}>
             {readText('group.join')}
           </LookButton>
         </Match>
-        <Match when={isStranger() && props.details.access === 'request'}>
+        <Match when={offer() === 'request'}>
           <span class={styles['request']}>
-            <LookButton look="thick" onPress={join}>
+            <LookButton look="thick" isDisabled={isAsked()} onPress={join}>
               {readText('group.requestmembership')}
             </LookButton>
           </span>
