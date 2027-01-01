@@ -16,6 +16,30 @@
     background: var(--badge-backdrop, none);
     cursor: default;
 
+    &[data-rarity="uncommon"] {
+      --glow: #b36e07;
+    }
+
+    &[data-rarity="rare"] {
+      --glow: #85f97f;
+    }
+
+    &[data-rarity="epic"] {
+      --glow: #66baff;
+    }
+
+    &[data-rarity="mythical"] {
+      --glow: #c376d6;
+    }
+
+    &[data-rarity="legendary"] {
+      --glow: #d62f24;
+    }
+
+    &[data-rarity="unique"] {
+      --glow: #cc9200;
+    }
+
     @media (width >= 48rem) and (height >= 36rem) {
       position: relative;
     }

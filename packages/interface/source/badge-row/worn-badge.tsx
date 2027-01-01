@@ -23,6 +23,7 @@ export const WornBadge = (props: WornBadgeProps) => {
       class={styles['badge']}
       type="button"
       aria-label={`Badge ${props.badge.code}`}
+      data-rarity={props.badge.rarity}
       onPointerEnter={() => {
         props.onDescribe(props.badge);
         glow();

@@ -10,8 +10,6 @@ interface ReportColumnSources {
   readonly onAsk: (id: number) => void;
 }
 
-const NAMELESS_COLOR = '#d20000';
-
 export const listReportColumns = ({
   describeTopic,
   isAsked,
@@ -29,7 +27,7 @@ export const listReportColumns = ({
     share: 0.18,
     alignment: 'start',
     read: ({ subjectName }) =>
-      subjectName ? { text: subjectName } : { text: readText('report.status.deleted'), color: NAMELESS_COLOR },
+      subjectName ? { text: subjectName } : { text: readText('report.status.deleted'), color: 'var(--color-nameless)' },
   },
   {
     title: readText('report.status.col.reason'),
