@@ -1,5 +1,5 @@
 import type { ForumRules } from '@volt/world';
-import { createSignal, untrack } from 'solid-js';
+import { createSignal } from 'solid-js';
 import type { Place } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { fitRules } from './fit-rules.ts';
@@ -16,12 +16,12 @@ interface RulesWindowProps extends OpenForumProps {
 
 export const RulesWindow = (props: RulesWindowProps) => {
   const readText = useWindowTexts();
-  const [rules, setRules] = createSignal(untrack(() => fitRules(props.forum.rules)));
+  const [rules, setRules] = createSignal(() => fitRules(props.forum.rules));
   const change = (changed: Partial<ForumRules>): void => {
     setRules((current) => fitRules({ ...current, ...changed }));
   };
   const save = (): void => {
-    props.groups.forums.commands.changeRules(rules());
+    props.groups.forums.commands.changeRules(props.forum.groupId, rules());
     props.onClose();
   };
   return (

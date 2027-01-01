@@ -13,7 +13,7 @@ interface ForumCommands {
   readonly changeThread: (thread: Pick<ForumThread, 'id' | 'isLocked' | 'isPinned'>) => void;
   readonly moderateThread: (thread: ForumThread) => void;
   readonly moderateMessage: (threadId: number, message: ForumMessage) => void;
-  readonly changeRules: (rules: ForumRules) => void;
+  readonly changeRules: (groupId: number, rules: ForumRules) => void;
   readonly markListRead: () => void;
   readonly markForumRead: () => void;
 }

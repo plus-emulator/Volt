@@ -1,4 +1,5 @@
-import { createSignal, Show } from 'solid-js';
+import type { Forum } from '@volt/world';
+import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -25,7 +26,7 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
   const draft = createMessageDraft();
   const forum = followSource(openForum, (source) => (source.threadPage ? source.forum : undefined));
   const [corner, setCorner] = createSignal<Corner>({ x: 0, y: 0 });
-  const [settledGroupId, setSettledGroupId] = createSignal<number>();
+  const [settledForum, setSettledForum] = createSignal<Forum>();
   let content: HTMLElement | undefined;
   const measureCorner = (): void => {
     const box = content?.closest('section')?.getBoundingClientRect();
@@ -33,7 +34,7 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
   };
   const change = (): void => {
     measureCorner();
-    setSettledGroupId(forum()?.groupId);
+    setSettledForum(forum());
   };
   return (
     <>
@@ -52,18 +53,14 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
           <ForumBrowser {...props} forum={forum()} draft={draft} onWrite={measureCorner} onChangeRules={change} />
         </div>
       </Panel>
-      <Show when={forum()}>
-        {(shown) => (
-          <SideWindows
-            {...props}
-            forum={shown()}
-            draft={draft}
-            corner={corner()}
-            isSettling={settledGroupId() === shown().groupId}
-            onSettled={() => setSettledGroupId(undefined)}
-          />
-        )}
-      </Show>
+      <SideWindows
+        {...props}
+        forum={forum()}
+        settledForum={settledForum()}
+        draft={draft}
+        corner={corner()}
+        onSettled={() => setSettledForum(undefined)}
+      />
     </>
   );
 };

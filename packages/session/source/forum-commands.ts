@@ -106,10 +106,10 @@ export class ForumCommands {
     );
   };
 
-  readonly changeRules = ({ moderators, readers, repliers, starters }: ForumRules): void => {
+  readonly changeRules = (groupId: number, { moderators, readers, repliers, starters }: ForumRules): void => {
     this.#send(
       encodeChangeForumSettings({
-        groupId: this.#groupId,
+        groupId,
         readers: FORUM_AUDIENCES.indexOf(readers),
         repliers: FORUM_AUDIENCES.indexOf(repliers),
         starters: FORUM_AUDIENCES.indexOf(starters),
