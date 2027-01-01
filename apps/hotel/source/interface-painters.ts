@@ -1,18 +1,17 @@
-import type { FigureControls, Painters, PetGroomer } from '@volt/interface';
+import type { Painters, PetGroomer } from '@volt/interface';
 import { paintImage } from './paint-image.ts';
 import { paintPet } from './paint-pet.ts';
 import { paintPortrait } from './paint-portrait.ts';
-import { type ArtSources, dressPlainly, type RoomArt } from './room-art.ts';
+import type { ArtSources, RoomArt } from './room-art.ts';
 
 interface PainterSources {
   readonly art: RoomArt;
   readonly artSources: Pick<ArtSources, 'badgeComposer' | 'openHabbicons'>;
 }
 
-const FACE_PREFIX = 'hd-';
 const PET_BACKDROP = 'transparent';
 
-const loadPortrait =
+const createPortraitLoader =
   (art: RoomArt): Painters['loadPortrait'] =>
   async ({ figure, kind }) => {
     if (kind === 'pet') {
@@ -23,30 +22,23 @@ const loadPortrait =
     return portrait && paintPortrait(portrait);
   };
 
-export const createFigurePainters = (
-  art: RoomArt,
-): Pick<ReturnType<FigureControls['openPainter']>, 'loadFigureImage' | 'loadGarmentImage'> => ({
-  loadFigureImage: async ({ figure, kind, petPosture }, direction) => {
+export const createFigureImageLoader =
+  (art: RoomArt): Painters['loadFigureImage'] =>
+  async ({ figure, kind, petPosture }, direction) => {
     if (kind === 'pet') return paintPet((await art.loadPetOf(figure))?.drawFullFigure(figure, direction, petPosture));
     const image = (await art.loadPlainFigure(figure)).drawFullFigure(direction);
     return image && paintImage(image);
-  },
-  loadGarmentImage: async (garment) => {
-    const garmentArt = await art.findFigureArt(dressPlainly(garment));
-    const image = garment.startsWith(FACE_PREFIX) ? garmentArt?.portray()?.head : garmentArt?.drawGarment();
-    return image && paintImage(image);
-  },
-});
+  };
 
 export const createInterfacePainters = (
   { art, artSources: { badgeComposer, openHabbicons } }: PainterSources,
   loadPetGroomer: () => Promise<PetGroomer>,
 ): Painters => ({
-  loadPortrait: loadPortrait(art),
+  loadPortrait: createPortraitLoader(art),
   loadCompanionHead: async (companion) => (await import('./painting.ts')).loadCompanionHead(art, companion),
   loadBotImage: async (figure, view) => (await import('./painting.ts')).loadBotImage(art, figure, view),
   loadTintedIcon: async (furniture) => (await import('./painting.ts')).loadTintedIcon(art, furniture),
-  loadFigureImage: createFigurePainters(art).loadFigureImage,
+  loadFigureImage: createFigureImageLoader(art),
   loadTurnedFigure: async (figure, direction) => {
     const image = (await art.loadPlainFigure(figure)).drawFullFigure(direction);
     return image && { picture: paintImage(image), x: image.offsetX, y: image.offsetY };
