@@ -16,7 +16,10 @@ export interface FriendPages {
   readonly shownPage: number;
 }
 
-export type FriendEntry = Friend | FriendHeading | FriendPages;
+export type FriendEntry =
+  | { readonly kind: 'friend'; readonly friend: Friend }
+  | { readonly kind: 'heading'; readonly heading: FriendHeading }
+  | { readonly kind: 'pages'; readonly pages: FriendPages };
 
 interface FriendArrangement {
   readonly categories: readonly FriendCategory[];
@@ -45,20 +48,24 @@ export const findFriends = (sortedFriends: readonly Friend[], searchText: string
 
 const readCategoryId = ({ categoryId, isOnline }: Friend): number => (isOnline ? categoryId : OFFLINE_CATEGORY_ID);
 
+const listFriends = (friends: readonly Friend[]): readonly FriendEntry[] =>
+  friends.map((friend) => ({ kind: 'friend', friend }));
+
 const turnPages = (
   friends: readonly Friend[],
   { categoryId, pageSize, wantedPage }: { categoryId: number; pageSize: number; wantedPage: number },
 ): readonly FriendEntry[] => {
   const pageCount = Math.ceil(friends.length / pageSize);
-  if (pageCount < 2) return friends;
+  if (pageCount < 2) return listFriends(friends);
   const shownPage = Math.min(wantedPage, pageCount - 1);
   const start = shownPage * pageSize;
   const linksPerRow = pageCount > SHORT_LINK_COUNT ? LONG_LINKS_PER_ROW : SHORT_LINKS_PER_ROW;
-  const pageRows = Array.from({ length: Math.ceil(pageCount / linksPerRow) }, (_unused, row) => {
+  const pageRows = Array.from({ length: Math.ceil(pageCount / linksPerRow) }, (_unused, row): FriendEntry => {
     const firstPage = row * linksPerRow;
-    return { categoryId, firstPage, linkCount: Math.min(linksPerRow, pageCount - firstPage), shownPage };
+    const linkCount = Math.min(linksPerRow, pageCount - firstPage);
+    return { kind: 'pages', pages: { categoryId, firstPage, linkCount, shownPage } };
   });
-  return [...pageRows, ...friends.slice(start, start + pageSize)];
+  return [...pageRows, ...listFriends(friends.slice(start, start + pageSize))];
 };
 
 export const arrangeFriends = (
@@ -70,7 +77,10 @@ export const arrangeFriends = (
     const friends = friendsByCategory.get(id) ?? [];
     const isFolded = foldedIds.has(id);
     const friendIds = new Set(friends.map((friend) => friend.id));
-    const heading = { categoryId: id, name, friendCount: friends.length, friendIds, isFolded };
+    const heading: FriendEntry = {
+      kind: 'heading',
+      heading: { categoryId: id, name, friendCount: friends.length, friendIds, isFolded },
+    };
     if (isFolded) return [heading];
     const wantedPage = pagesByCategory.get(id) ?? 0;
     return [heading, ...turnPages(friends, { categoryId: id, pageSize, wantedPage })];
@@ -79,8 +89,8 @@ export const arrangeFriends = (
 
 export const stripeEntries = (entries: readonly FriendEntry[]): readonly boolean[] => {
   let isStriped = false;
-  return entries.map((entry) => {
-    if (!('shownPage' in entry)) isStriped = !isStriped;
+  return entries.map(({ kind }) => {
+    if (kind !== 'pages') isStriped = !isStriped;
     return isStriped;
   });
 };
