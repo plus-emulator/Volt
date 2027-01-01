@@ -37,6 +37,11 @@ const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>
     linkTitle: '',
   });
 
+const readLinkedRoomId = (): number => {
+  const roomId = Number(new URLSearchParams(location.search).get('room'));
+  return Number.isInteger(roomId) && roomId > 0 ? roomId : 0;
+};
+
 export const startHotel = async (container: Element, { earlySocket, loader, settings }: Connection): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
@@ -47,10 +52,9 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const loadDescriber = createDescriberLoader(settings, names);
   const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
-  const linkedRoomId = Number(new URLSearchParams(location.search).get('room'));
   const session = new HotelSession({
     earlySocket,
-    firstRoomId: Number.isInteger(linkedRoomId) && linkedRoomId > 0 ? linkedRoomId : 0,
+    firstRoomId: readLinkedRoomId(),
     world,
     onStatusChange: (newStatus) => {
       setStatus(newStatus);
