@@ -45,7 +45,9 @@ const canTrade = (room: RoomRules): boolean =>
   room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isRoomOwner(room));
 
 const canKick = (room: RoomRules): boolean =>
-  hasPower(room, 'rightsHolders') || (room.policies.kick === 'everyone' && !room.policies.group);
+  room.policies.kick === 'everyone'
+    ? hasPower(room, 'rightsHolders') || !room.policies.group
+    : hasPower(room, room.policies.kick);
 
 export const findAvatarPermissions = (room: RoomRules, target: Avatar): AvatarPermissions => {
   const isProtected = isRoomOwner(target);

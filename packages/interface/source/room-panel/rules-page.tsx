@@ -20,7 +20,7 @@ const POWER_OPTIONS: readonly (readonly [RoomSettings['mutePolicy'], WindowTextK
   ['rightsHolders', 'navigator.roomsettings.moderation.rights'],
 ];
 const KICK_OPTIONS: readonly (readonly [RoomSettings['kickPolicy'], WindowTextKey])[] = [
-  ['rightsHolders', 'navigator.roomsettings.moderation.rights'],
+  ...POWER_OPTIONS,
   ['everyone', 'navigator.roomsettings.moderation.all'],
 ];
 

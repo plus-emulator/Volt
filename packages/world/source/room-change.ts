@@ -14,7 +14,7 @@ export interface RoomAppearance {
 
 export interface RoomPolicies {
   readonly trade: 'nobody' | 'owner' | 'everyone';
-  readonly kick: 'rightsHolders' | 'everyone';
+  readonly kick: 'owner' | 'rightsHolders' | 'everyone';
   readonly mute: 'owner' | 'rightsHolders';
   readonly ban: 'owner' | 'rightsHolders';
   readonly isMuted: boolean;

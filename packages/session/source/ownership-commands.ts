@@ -84,7 +84,7 @@ export class OwnershipCommands {
         password: draft.access === 'password' ? draft.password : '',
         tradePolicy: TRADE_POLICIES.indexOf(draft.tradePolicy),
         mutePolicy: POWER_POLICIES.indexOf(draft.mutePolicy),
-        kickPolicy: KICK_POLICIES.lastIndexOf(draft.kickPolicy),
+        kickPolicy: KICK_POLICIES.indexOf(draft.kickPolicy),
         banPolicy: POWER_POLICIES.indexOf(draft.banPolicy),
         floodFilter: FLOOD_FILTERS.indexOf(draft.floodFilter),
       }),
