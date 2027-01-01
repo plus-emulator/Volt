@@ -1,5 +1,6 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { LinkControls } from '../link-controls.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-gift-card.module.css';
 
@@ -12,10 +13,11 @@ interface ClubGiftCardProps {
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 
 export const ClubGiftCard = (props: ClubGiftCardProps) => {
+  loadPanelArt('gift-card');
   const readText = useWindowTexts();
   return (
     <section class={styles['card']} aria-label={readText('notifications.title.club_gift')}>
-      <ArtIcon name="club" title="" />
+      <ArtIcon name="gift-card-club" title="" />
       <p class={styles['text']}>{readText('notifications.text.club_gift')}</p>
       <div class={styles['commands']}>
         <button class={styles['later']} type="button" onClick={() => props.onPutOff()}>

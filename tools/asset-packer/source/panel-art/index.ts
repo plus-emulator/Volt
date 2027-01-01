@@ -27,6 +27,7 @@ export {
   OPENED_GIFT_ART,
   RECOLOR_ART,
 } from './furniture.ts';
+export { GIFT_CARD_ART } from './gift-card.ts';
 export { GROUP_PAGE_ART, GROUPS_ART } from './groups.ts';
 export { HABBICONS_ART } from './habbicons.ts';
 export { HELP_ART } from './help.ts';
