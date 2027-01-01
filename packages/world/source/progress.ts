@@ -139,11 +139,6 @@ export class Progress extends Subscribable {
     this.announce();
   }
 
-  readonly dismissFinishedQuest = (): void => {
-    this.#finishedQuest = undefined;
-    this.announce();
-  };
-
   listDailyTasks(tasks: readonly DailyTask[]): void {
     this.#dailyTasks = new Map(tasks.map((task) => [task.id, task]));
     this.announce();
@@ -181,11 +176,6 @@ export class Progress extends Subscribable {
     this.#reachedLevel = level;
     this.announce();
   }
-
-  readonly dismissReachedLevel = (): void => {
-    this.#reachedLevel = undefined;
-    this.announce();
-  };
 
   showCalendar(calendar: Calendar): void {
     this.#calendar = calendar;

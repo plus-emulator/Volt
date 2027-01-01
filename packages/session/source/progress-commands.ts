@@ -53,7 +53,6 @@ export class ProgressCommands {
   };
 
   readonly startNextQuest = (): void => {
-    this.#progress.dismissFinishedQuest();
     this.#send(encodeStartNextQuest());
   };
 

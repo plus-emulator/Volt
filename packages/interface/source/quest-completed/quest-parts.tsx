@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { hideDismissed } from '../dismissals.ts';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -15,7 +16,7 @@ export const QuestParts = (props: QuestPartsProps) => {
   return (
     <>
       <QuestCard controls={props.controls} links={props.links} />
-      <Show when={finished()} keyed>
+      <Show when={hideDismissed(finished())} keyed>
         {(quest) => <QuestCompletedDialog quest={quest} controls={props.controls} links={props.links} />}
       </Show>
     </>

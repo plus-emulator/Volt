@@ -1,8 +1,8 @@
 import type { Quest } from '@volt/world';
 import { Show } from 'solid-js';
+import { dismiss } from '../dismissals.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { findPointsName } from '../currency.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -12,8 +12,8 @@ import styles from './quest-completed-dialog.module.css';
 interface QuestCompletedCommandsProps {
   readonly quest: Quest;
   readonly isCampaignFinished: boolean;
-  readonly controls: ProgressControls;
   readonly links: LinkControls;
+  readonly onStartNext: () => void;
 }
 
 const QUESTS_LINK = 'quests';
@@ -22,7 +22,7 @@ const SHOP_LINK = 'catalog/open';
 export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
   const text = useWindowTexts();
   const showMoreQuests = (): void => {
-    props.controls.progress.dismissFinishedQuest();
+    dismiss(props.quest);
     props.links.follow(QUESTS_LINK);
   };
   return (
@@ -43,7 +43,7 @@ export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
               )}
             </Show>
             <span class={styles['nextQuest']}>
-              <LookButton look="thick" onPress={props.controls.commands.startNextQuest}>
+              <LookButton look="thick" onPress={props.onStartNext}>
                 {text('quests.completed.next')}
               </LookButton>
             </span>

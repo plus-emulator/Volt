@@ -1,6 +1,7 @@
 import { Portal } from '@solidjs/web';
 import type { ReachedLevel } from '@volt/world';
 import { createMemo } from 'solid-js';
+import { dismiss } from '../dismissals.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
@@ -22,23 +23,19 @@ interface ReachedLevelWindowProps {
 const REACHED_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margins: [40, 1, 10] };
 
 export const ReachedLevelWindow = (props: ReachedLevelWindowProps) => {
-  const { loadDescriber, locateImage, progress } = props.controls;
+  const { loadDescriber, locateImage } = props.controls;
   loadPanelArt('progress');
   const text = useWindowTexts();
   const describer = createMemo(() => loadDescriber());
   const described = () => describer()(`talent.track.${props.reached.trackName}.level.${props.reached.level}`);
+  const close = (): void => dismiss(props.reached);
   const showTrack = (): void => {
-    progress.dismissReachedLevel();
+    close();
     props.links.follow(`talent/open/${props.reached.trackName}`);
   };
   return (
     <Portal>
-      <Panel
-        title={text('talent.track.common.levelup.caption')}
-        frame="illumina"
-        rules={REACHED_RULES}
-        onClose={progress.dismissReachedLevel}
-      >
+      <Panel title={text('talent.track.common.levelup.caption')} frame="illumina" rules={REACHED_RULES} onClose={close}>
         <div class={styles['reached']}>
           <h2>{text('talent.track.common.levelup.title')}</h2>
           <p class={styles['message']}>{text(`talent.track.${props.reached.trackName}.levelup.message`)}</p>
@@ -53,7 +50,7 @@ export const ReachedLevelWindow = (props: ReachedLevelWindowProps) => {
           <LookButton look="etched" onPress={showTrack}>
             {text('talent.track.common.levelup.check')}
           </LookButton>
-          <LinkButton onPress={progress.dismissReachedLevel}>{text('alert.close.button')}</LinkButton>
+          <LinkButton onPress={close}>{text('alert.close.button')}</LinkButton>
         </div>
       </Panel>
     </Portal>

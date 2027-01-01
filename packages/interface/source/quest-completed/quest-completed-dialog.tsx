@@ -1,6 +1,7 @@
 import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup, Show } from 'solid-js';
+import { dismiss } from '../dismissals.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -35,6 +36,10 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const isShown = createDelay(DIALOG_MILLISECONDS);
   const isCampaignFinished = () => props.quest.finishedCount >= props.quest.questCount;
   const describeQuest = () => describer()(`quests.${props.quest.category}.${props.quest.name}`);
+  const startNext = (): void => {
+    dismiss(props.quest);
+    props.controls.commands.startNextQuest();
+  };
   const kind = () => (isCampaignFinished() ? 'campaign' : 'quest');
   return (
     <Show
@@ -51,7 +56,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
             category: describer()(`quests.${props.quest.category}`).title,
           })}
           rules={DIALOG_RULES}
-          onClose={props.controls.commands.startNextQuest}
+          onClose={startNext}
         >
           <div class={styles['dialog']}>
             <QuestCompletedBand
@@ -63,8 +68,8 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
             <QuestCompletedCommands
               quest={props.quest}
               isCampaignFinished={isCampaignFinished()}
-              controls={props.controls}
               links={props.links}
+              onStartNext={startNext}
             />
           </div>
         </Panel>
