@@ -7,10 +7,10 @@ export const SongCredits = (props: { readonly song: Song | undefined }) => {
   loadPanelArt('music');
   return (
     <>
-      <strong class={styles['songLine']}>
+      <span class={styles['songLine']}>
         <ArtIcon name="music-song" title="" />
         {props.song?.title}
-      </strong>
+      </span>
       <span class={styles['songLine']}>
         <ArtIcon name="music-composer" title="" />
         {props.song?.creator}

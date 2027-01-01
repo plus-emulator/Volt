@@ -75,6 +75,7 @@
   .song {
     display: grid;
     gap: 0.3125rem;
+    padding-block-start: 0.4375rem;
   }
 
   .songLine {
