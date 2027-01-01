@@ -15,7 +15,6 @@ import { projectPosition } from '@volt/scene';
 import { ChangedRows, type RowRun } from './changed-rows.ts';
 import { describePlane, describeShape, UNLIT } from './describe-shape.ts';
 import type { FrameAtlas } from './frame-atlas.ts';
-import { HIGHLIGHT_FLAGS } from './highlight-flags.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import { mixTint, OPAQUE, packTint } from './pack-tint.ts';
 import type { PageArea } from './shelf-packer.ts';
@@ -182,7 +181,7 @@ export class DrawList {
   }
 
   #addImage(sprite: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
-    const { highlight, opacity = 1, ownLight = 0, x, y } = sprite;
+    const { opacity = 1, ownLight = 0, x, y } = sprite;
     const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
     const area = atlas.locate(frame);
     if (!area) return;
@@ -197,7 +196,7 @@ export class DrawList {
     floats.fill(0, start + 6, start + 8);
     floats[start + 8] = frame.width;
     floats[start + 9] = frame.height;
-    const flags = (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0);
+    const flags = blend === 'add' ? GLOW_FLAG : 0;
     this.#setAtlasArea(frame, area, flags | (Math.round(ownLight * OPAQUE) << OWN_LIGHT_SHIFT));
     this.#setShape(shape);
     this.#finishEntry(packTint(tint, alpha * opacity), chooseBlendGroup(blend));

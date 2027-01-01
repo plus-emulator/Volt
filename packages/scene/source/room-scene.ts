@@ -8,10 +8,10 @@ import { DressedFurniture } from './furniture/dressed-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import { Furnishings, type FurnitureArtSource } from './furniture/furnishings.ts';
 import type { FurnitureArt } from './furniture/furniture-art.ts';
-import type { Highlights } from './furniture/highlights.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
+import { Highlights } from './highlights.ts';
 import type { LampLight } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
@@ -50,6 +50,7 @@ export class RoomScene {
   readonly companionCarrier: CompanionCarrier;
   readonly tileMarks: TileMarks;
   readonly lamps = new RoomLamps(() => this.#refresh());
+  readonly highlights = new Highlights();
   readonly #room: Room;
   readonly #onChange: () => void;
   readonly #furnishings: Furnishings;
@@ -93,10 +94,6 @@ export class RoomScene {
     this.#avatars = new AvatarCast(room, artSource, onChange);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
-  }
-
-  get highlights(): Highlights {
-    return this.#dressedFurniture.highlights;
   }
 
   get furnitureFinder(): Pick<Furnishings, 'findPoint' | 'findTop' | 'findBounds'> {
@@ -220,7 +217,7 @@ export class RoomScene {
       windowViews: this.#scenery.windowViews,
       furniture: this.#dressedFurniture,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#shell.patterns.tileCursor),
-      avatars: this.highlights.applyToAvatars(this.#dressers.dressAvatars(this.#avatars.members)),
+      avatars: this.#dressers.dressAvatars(this.#avatars.members),
     });
     this.#isStale = false;
   }

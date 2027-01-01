@@ -24,6 +24,10 @@ const onFirstChange = (source: Source, open: () => Promise<void>): void => {
 export const dressRoom = (roomCanvas: RoomCanvas, { art, player, room, wiredRoom }: DressSources): void => {
   const { cinematic, disguises } = wiredRoom;
   openRareMarksWhenNeeded({ scene: roomCanvas.scene, room, player, loadRareMarks: art.loadRareMarks });
+  onFirstChange(roomCanvas.scene.highlights, async () => {
+    const { highlightHolders } = await import('./wired-view.ts');
+    highlightHolders(roomCanvas);
+  });
   onFirstChange(disguises, async () => {
     const { disguiseHolders } = await import('./wired-view.ts');
     disguiseHolders(roomCanvas, disguises);

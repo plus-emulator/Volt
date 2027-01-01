@@ -39,6 +39,14 @@
     }
   }
 
+  .furniture {
+    display: grid;
+
+    &[data-halved] {
+      zoom: 0.5;
+    }
+  }
+
   .instruction {
     opacity: 0.6;
   }

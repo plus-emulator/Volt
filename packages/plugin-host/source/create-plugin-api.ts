@@ -110,7 +110,7 @@ const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSo
 });
 
 const createPluginPicking = (run: PluginRun, picking: RoomPicking): PluginApi['picking'] => ({
-  highlight: (furniture, color) => run.keep(picking.highlight(furniture, color)),
+  highlight: (holders, look) => run.keep(picking.highlight(holders, look)),
   pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
   pickTile: (onPick) => run.keep(picking.pickTile(run.protect(onPick))),
   pickArea: (onPick, gesture) => run.keep(picking.pickArea(run.protect(onPick), gesture)),

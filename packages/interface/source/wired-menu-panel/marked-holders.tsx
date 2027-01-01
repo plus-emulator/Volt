@@ -36,27 +36,28 @@ export const MarkedHolders = (props: MarkedHoldersProps) => {
     const limit = variable().hasValue ? MOST_VALUES : MOST_HOLDERS;
     return listed?.variableId === variable().id && listed.values.size > limit;
   });
+  const readHolder = (objectId: number): HolderReference =>
+    variable().holder === FURNITURE_HOLDER ? readPick(objectId) : { kind: 'avatar', id: objectId };
   const marked = createMemo((): readonly MarkedHolder[] => {
     const listed = holders();
     if (listed?.variableId !== variable().id || isTooMany()) return [];
-    const isFurniture = variable().holder === FURNITURE_HOLDER;
     return [...listed.values].map(([objectId, value]) => ({
-      holder: isFurniture ? readPick(objectId) : { kind: 'avatar', id: objectId },
+      holder: readHolder(objectId),
       objectId,
       value,
     }));
   });
   repeatRequest(() => variable().id, commands.requestHolders);
-  const markedFurniture = createMemo(
-    () => (variable().holder === FURNITURE_HOLDER ? marked().map(({ objectId }) => objectId) : []),
-    { equals: hasSameItems },
-  );
+  const markedIds = createMemo(() => marked().map(({ objectId }) => objectId), { equals: hasSameItems });
   createEffect(isTooMany, (hasTooMany) => {
     if (!hasTooMany) return;
     showNotice(text('wiredmenu.variable_overview.highlight.error.too_many'));
     props.onStop();
   });
-  createEffect(markedFurniture, (furniture) => picking.highlight(furniture.map(readPick), 'blue'));
+  createEffect(
+    () => markedIds().map(readHolder),
+    (wanted) => picking.highlight(wanted, 'marked'),
+  );
   return (
     <Show when={variable().hasValue}>
       <Portal>

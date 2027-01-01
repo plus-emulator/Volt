@@ -16,6 +16,11 @@ interface InspectionPreviewProps {
 }
 
 const FRONT = 4;
+const WIDEST_IMAGE = 134;
+const TALLEST_IMAGE = 219;
+
+const isTooLarge = (image: ImageData | undefined): boolean =>
+  image !== undefined && (image.width > WIDEST_IMAGE || image.height > TALLEST_IMAGE);
 
 const FurniturePreview = (props: Pick<InspectionPreviewProps, 'controls' | 'subject'>) => {
   const image = createMemo(async () => {
@@ -28,7 +33,9 @@ const FurniturePreview = (props: Pick<InspectionPreviewProps, 'controls' | 'subj
   });
   return (
     <Loading>
-      <PaintedImage image={image()} />
+      <span class={styles['furniture']} data-halved={isTooLarge(image()) ? '' : undefined}>
+        <PaintedImage image={image()} />
+      </span>
     </Loading>
   );
 };

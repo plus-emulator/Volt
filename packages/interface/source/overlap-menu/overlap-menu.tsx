@@ -20,7 +20,12 @@ interface OverlapMenuProps extends OverlapRowSources {
 export const OverlapMenu = (props: OverlapMenuProps) => {
   loadPanelArt('furniture-card');
   const [pointed, setPointed] = createSignal<HolderReference | undefined>();
-  createEffect(pointed, (holder) => holder && props.picking.highlight([holder], 'pointed'));
+  const isPlayer = ({ id, kind }: HolderReference): boolean =>
+    kind === 'avatar' && props.room.avatars.get(id)?.kind === 'player';
+  createEffect(
+    pointed,
+    (holder) => holder && props.picking.highlight([holder], isPlayer(holder) ? 'pointedPlayer' : 'pointed'),
+  );
   const holders = followSource(props.room, (room) =>
     props.overlap.holders.filter(({ id, kind }) =>
       kind === 'avatar' ? room.avatars.has(id) : room.findFurniture({ id, kind }) !== undefined,

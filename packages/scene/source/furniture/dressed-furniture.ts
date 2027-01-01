@@ -4,7 +4,6 @@ import type { Dressers } from '../dressers.ts';
 import type { Sprite } from '../sprite.ts';
 import type { Furnishings, FurnitureChange } from './furnishings.ts';
 import type { RedrawnFurniture } from './furniture-display.ts';
-import { Highlights } from './highlights.ts';
 
 const FADED_OPACITY = 0.2;
 
@@ -15,7 +14,6 @@ interface DressOptions {
 }
 
 export class DressedFurniture {
-  readonly highlights = new Highlights(() => this.dressAgain());
   readonly #options: DressOptions;
   readonly #order = new DepthOrder();
   #sprites: Sprite[] = [];
@@ -63,7 +61,7 @@ export class DressedFurniture {
   }
 
   #dress(furniture: FurnitureReference, sprites: readonly Sprite[]): readonly Sprite[] {
-    const dressed = this.highlights.apply(furniture, this.#options.dressers.dressFurniture(furniture, sprites));
+    const dressed = this.#options.dressers.dressFurniture(furniture, sprites);
     return this.#isFaded ? dressed.map((sprite) => this.#fade(sprite)) : dressed;
   }
 

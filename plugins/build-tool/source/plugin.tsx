@@ -50,7 +50,7 @@ export const plugin: Plugin = {
       (selectedIds) =>
         picking.highlight(
           selectedIds.map((id) => ({ kind: 'floor', id })),
-          'green',
+          'picked',
         ),
     );
   },

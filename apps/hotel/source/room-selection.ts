@@ -108,7 +108,7 @@ export class RoomSelection implements SelectionControls {
 
   readonly chooseHolder = (holder: HolderReference): void => {
     this.selectHolder(holder);
-    if (holder.kind !== 'avatar') this.#stopHighlight = this.#sources.highlight([holder], 'bright');
+    if (holder.kind !== 'avatar') this.#stopHighlight = this.#sources.highlight([holder], 'chosen');
   };
 
   readonly selectPlayer = (playerId: number): void => {

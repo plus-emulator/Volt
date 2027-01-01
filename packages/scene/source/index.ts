@@ -41,7 +41,7 @@ export { RoomScene } from './room-scene.ts';
 export type {
   Blend,
   Frame,
-  HighlightColor,
+  HighlightLook,
   PixelSheet,
   Sprite,
   SpriteImage,

@@ -1,4 +1,4 @@
-import { DarknessDresser, DisguiseDresser, locateHolder } from '@volt/scene/wired';
+import { DarknessDresser, DisguiseDresser, HighlightDresser, locateHolder } from '@volt/scene/wired';
 import type { Cinematic, Disguises } from '@volt/world';
 import { CinematicDirector } from './cinematic-director.ts';
 import type { RoomCanvas } from './room-canvas.ts';
@@ -11,3 +11,6 @@ export const directRoom = (roomCanvas: RoomCanvas, cinematic: Cinematic): void =
 
 export const disguiseHolders = ({ scene }: RoomCanvas, disguises: Disguises): void =>
   scene.addDresser(new DisguiseDresser(disguises), disguises);
+
+export const highlightHolders = ({ scene }: RoomCanvas): void =>
+  scene.addDresser(new HighlightDresser(scene.highlights), scene.highlights);

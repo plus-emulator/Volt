@@ -20,7 +20,7 @@ export const BoxMarker = (props: BoxMarkerProps) => {
   const [markedSubject, setMarkedSubject] = createSignal<WiredSubject>();
   const isMarking = () => markedSubject() === props.subject;
   const marked = createMemo(() => (isMarking() ? props.boxIds : NO_BOXES), { equals: hasSameItems });
-  createEffect(marked, (boxIds) => picking.highlight(boxIds.map(readPick), 'blue'));
+  createEffect(marked, (boxIds) => picking.highlight(boxIds.map(readPick), 'marked'));
   return (
     <span class={styles['mark']}>
       <PushButton

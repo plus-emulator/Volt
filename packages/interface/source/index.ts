@@ -76,7 +76,7 @@ export type { Theme, ThemeControls } from './theme-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
 export type { ProgressControls, ProgressDescriber } from './progress-controls.ts';
 export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts';
-export type { AreaGesture, HighlightColor, MarkedArea, RoomPicking } from './room-picking.ts';
+export type { AreaGesture, HighlightLook, MarkedArea, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { Overlap, RoomSelection } from './room-selection.ts';
 export type { BotView, Painters, Portrait, TintedFurniture, TurnedFigure } from './painters.ts';

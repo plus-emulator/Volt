@@ -16,7 +16,15 @@ export interface Frame {
 
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
-export type HighlightColor = 'green' | 'blue' | 'purple' | 'bright' | 'pointed';
+export type HighlightLook =
+  | 'picked'
+  | 'firstPicks'
+  | 'secondPicks'
+  | 'opened'
+  | 'marked'
+  | 'chosen'
+  | 'pointed'
+  | 'pointedPlayer';
 
 export interface TouchedFurniture extends FurnitureReference {
   readonly layerTag: string;
@@ -40,7 +48,6 @@ export interface Sprite {
   readonly depth: number;
   readonly images: readonly SpriteImage[];
   readonly owner: SpriteOwner | undefined;
-  readonly highlight?: HighlightColor;
   readonly opacity?: number;
   readonly ownLight?: number;
 }

@@ -1,4 +1,5 @@
 import type { TileArea } from '@volt/world';
+import { ChangedFrames } from '../changed-frames.ts';
 import type { Frame, PixelSheet } from '../sprite.ts';
 import { tintPalette } from '../tint-palette.ts';
 import type { Surface } from './surface.ts';
@@ -42,16 +43,10 @@ const changeSheet = (sheet: PixelSheet, tint: number, tone: AreaTone): PixelShee
   palette: Uint32Array.from(tintPalette(sheet.palette, tint), (pixel) => changePixel(pixel, CHANGES[tone])),
 });
 
-const changedFrames = new WeakMap<Frame, Map<string, Frame>>();
+const changedFrames = new ChangedFrames();
 
-const changeFrame = (frame: Frame, tint: number, tone: AreaTone): Frame => {
-  const key = `${tone} ${tint}`;
-  const known = changedFrames.get(frame) ?? new Map<string, Frame>();
-  changedFrames.set(frame, known);
-  const changed = known.get(key) ?? { ...frame, sheet: changeSheet(frame.sheet, tint, tone) };
-  known.set(key, changed);
-  return changed;
-};
+const changeFrame = (frame: Frame, tint: number, tone: AreaTone): Frame =>
+  changedFrames.find(frame, `${tone} ${tint}`, () => ({ ...frame, sheet: changeSheet(frame.sheet, tint, tone) }));
 
 export const changeTone = (surface: Surface, tone: AreaTone): Surface => ({
   ...surface,
