@@ -58,7 +58,7 @@ export const QuickPollCard = (props: QuickPollCardProps) => {
         </Show>
       </aside>
       <For each={[...props.quickPoll.votes]} keyed={([accountId]) => accountId}>
-        {(cast) => <VoteMark accountId={cast()[0]} vote={cast()[1]} followAvatar={props.view.followAvatar} />}
+        {(cast) => <VoteMark accountId={cast()[0]} vote={cast()[1]} followFigure={props.view.followFigure} />}
       </For>
     </>
   );

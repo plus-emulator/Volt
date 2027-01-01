@@ -8,6 +8,8 @@ import {
   type Speech,
 } from '@volt/world';
 import type { Sprite } from '../sprite.ts';
+import { outline } from '../outline.ts';
+import { type Point, projectPosition } from '../projection.ts';
 import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
@@ -19,6 +21,7 @@ import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
 import type { PetArt } from './pet-art.ts';
 import { readPetFigure } from './pet-figure.ts';
+import { type AvatarTop, measureAvatarHeight } from './place-avatar.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
@@ -32,6 +35,7 @@ export interface AvatarArtSource {
 }
 
 export interface CastMember {
+  readonly avatar: Avatar;
   readonly roomIndex: number;
   readonly position: Position;
   readonly sprites: readonly Sprite[];
@@ -44,7 +48,8 @@ const OWN_AVATAR_RANK = -1;
 const STAND_IN_FIGURE: EquippedFigure = { figure: BARE_BODY, carriedItemId: 0, signNumber: undefined };
 const FIRST_POSES_PER_UPDATE = 3;
 
-const fade = ({ position, roomIndex, sprites }: CastMember): CastMember => ({
+const fade = ({ avatar, position, roomIndex, sprites }: CastMember): CastMember => ({
+  avatar,
   position,
   roomIndex,
   sprites: sprites.map((sprite) => ({
@@ -86,8 +91,16 @@ export class AvatarCast {
       .reduce((earliest, { nextChangeAt }) => Math.min(earliest, nextChangeAt), Number.POSITIVE_INFINITY);
   }
 
-  locate(roomIndex: number): Position | undefined {
-    return this.#actors.get(roomIndex)?.position;
+  findPoint(roomIndex: number): Point | undefined {
+    const position = this.#actors.get(roomIndex)?.position;
+    return position && projectPosition(position);
+  }
+
+  measureHeight(roomIndex: number, top: AvatarTop): number {
+    const actor = this.#actors.get(roomIndex);
+    if (!actor) return 0;
+    const { avatar, position, sprites } = actor;
+    return avatar.kind === 'pet' ? -outline(sprites, position, 0).top : measureAvatarHeight(avatar, top);
   }
 
   showPreview(preview: Avatar | undefined): void {

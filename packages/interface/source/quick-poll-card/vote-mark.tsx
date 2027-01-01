@@ -9,7 +9,7 @@ import styles from './vote-mark.module.css';
 interface VoteMarkProps {
   readonly accountId: number;
   readonly vote: keyof VoteCounts;
-  readonly followAvatar: RoomView['followAvatar'];
+  readonly followFigure: RoomView['followFigure'];
 }
 
 export const VoteMark = (props: VoteMarkProps) => {
@@ -17,7 +17,7 @@ export const VoteMark = (props: VoteMarkProps) => {
   return (
     <Show when={isShown()}>
       <FollowingFrame
-        follow={(onMove) => props.followAvatar({ accountId: props.accountId, kind: 'player' }, onMove)}
+        follow={(onMove) => props.followFigure({ accountId: props.accountId, kind: 'player' }, onMove)}
         place={placeOnHead}
       >
         <span

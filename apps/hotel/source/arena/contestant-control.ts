@@ -37,7 +37,7 @@ export class ContestantControl {
     const owner = stage.roomCanvas.scene.findOwnerAt(point);
     if (owner?.kind === 'avatar') return contestants.find(({ id }) => id === owner.roomIndex);
     const distances = contestants.map((contestant) => {
-      const feet = stage.roomCanvas.scene.findAvatarPoint(contestant.id);
+      const feet = stage.roomCanvas.scene.avatars.findPoint(contestant.id);
       const distance = feet ? Math.hypot(feet.x - point.x, feet.y - CHEST_HEIGHT - point.y) : Number.POSITIVE_INFINITY;
       return { contestant, distance };
     });

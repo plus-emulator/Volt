@@ -122,7 +122,7 @@ export class ProductFraming {
   #findBounds(): Bounds | undefined {
     const { scene } = this.#canvas;
     const { position, room, roomIndex } = this.#spot;
-    if (scene.findAvatarPoint(roomIndex)) return boundAvatar(projectPosition(position));
+    if (scene.avatars.findPoint(roomIndex)) return boundAvatar(projectPosition(position));
     return scene.furnitureFinder.findBounds({
       id: roomIndex,
       kind: room.floorFurniture.has(roomIndex) ? 'floor' : 'wall',

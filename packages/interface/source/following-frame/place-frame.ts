@@ -61,6 +61,11 @@ export const placeInView: FramePlacer = ({ x, y }, size) => ({
   y: Math.max(size.height, y),
 });
 
+export const placeOnScreen: FramePlacer = (head, size) => ({
+  x: keepAcross(head.x, size),
+  y: keepBetween(size.height, head.y, size.areaHeight),
+});
+
 const placeBesideAvatar: FramePlacer = (head, size) => {
   const { height, width } = size;
   const lowestEdge = size.areaHeight - TOOLBAR_HEIGHT;

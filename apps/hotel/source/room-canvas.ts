@@ -139,12 +139,12 @@ export class RoomCanvas {
   }
 
   locateSpeaker(roomIndex: number): number {
-    return (this.scene.findAvatarPoint(roomIndex)?.x ?? 0) * this.pixelSize();
+    return (this.scene.avatars.findPoint(roomIndex)?.x ?? 0) * this.pixelSize();
   }
 
   #findPlayerPoint(playerId: number): Point | undefined {
     const avatar = findPlayerAvatar(this.#room.avatars, playerId);
-    return avatar && this.scene.findAvatarPoint(avatar.roomIndex);
+    return avatar && this.scene.avatars.findPoint(avatar.roomIndex);
   }
 
   #followKeptPlayer(): void {

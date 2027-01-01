@@ -39,7 +39,7 @@ export const HolderMenu = (props: HolderMenuProps) => {
       look="wired"
       label="Wired menu"
       name={<HolderName {...props} />}
-      follow={(onMove) => view.followHolder(props.menu.holder, onMove)}
+      follow={(onMove) => view.followHolderFrame(props.menu.holder, onMove)}
       onOpenName={undefined}
     >
       <For each={props.menu.entries}>

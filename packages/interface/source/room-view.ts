@@ -13,10 +13,14 @@ export interface RoomZoom {
   readonly change: (steps: number) => void;
 }
 
+type Follower<Target> = (target: Target, onMove: (top: ScreenPoint | undefined) => void) => () => void;
+
 export interface RoomView {
   readonly zoom: RoomZoom;
-  readonly followAvatar: (avatar: FollowedAvatar, onMove: (head: ScreenPoint | undefined) => void) => () => void;
-  readonly followHolder: (holder: HolderReference, onMove: (top: ScreenPoint | undefined) => void) => () => void;
+  readonly followAvatar: Follower<FollowedAvatar>;
+  readonly followFigure: Follower<FollowedAvatar>;
+  readonly followHolder: Follower<HolderReference>;
+  readonly followHolderFrame: Follower<HolderReference>;
   readonly roomShift: () => ScreenPoint;
   readonly locatePosition: (position: Position) => ScreenPoint;
   readonly locateSpeaker: (roomIndex: number) => number;

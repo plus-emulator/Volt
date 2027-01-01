@@ -8,7 +8,7 @@ import type { RoomView } from '../room-view.ts';
 
 interface AvatarPartsProps {
   readonly parts: ContributionList<AvatarPart>;
-  readonly followAvatar: RoomView['followAvatar'];
+  readonly followFigure: RoomView['followFigure'];
 }
 
 export const AvatarParts = (props: AvatarPartsProps) => {
@@ -17,7 +17,7 @@ export const AvatarParts = (props: AvatarPartsProps) => {
     <For each={parts()}>
       {({ component: Part, isKeptInView, playerId }) => (
         <FollowingFrame
-          follow={(onMove) => props.followAvatar({ accountId: playerId, kind: 'player' }, onMove)}
+          follow={(onMove) => props.followFigure({ accountId: playerId, kind: 'player' }, onMove)}
           place={isKeptInView ? placeInView : placeOnHead}
         >
           <Part />

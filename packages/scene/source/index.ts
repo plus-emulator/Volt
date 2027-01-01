@@ -5,6 +5,7 @@ export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figu
 export { type HabbiconArt, readHabbicons } from './avatar/habbicon-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { readPetFigure } from './avatar/pet-figure.ts';
+export type { AvatarTop } from './avatar/place-avatar.ts';
 export { BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
 export {
   chooseDirection,
@@ -22,6 +23,7 @@ export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furnit
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
 export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
 export type { DarkArea } from './dark-area.ts';
+export { listSpriteOwners } from './find-sprite-owner.ts';
 export { findTile } from './find-tile.ts';
 export {
   type Lamp,

@@ -7,6 +7,9 @@ const LAYING_DEPTH = -1.309 * DEPTH_PER_TILE;
 const SEAT_DROP = 32;
 export const STANDARD_LAYING_DROP = 64;
 const HORSE_HEIGHT = 1;
+const FRAME_HEIGHT = 120;
+const LAYING_FRAME_HEIGHT = 70;
+const SPACE_OVER_FIGURE = 28;
 const NO_SHIFT = { x: 0, y: 0 };
 const LAYING_SHIFTS: Readonly<Record<number, Point>> = {
   2: { x: 22, y: 17 },
@@ -29,6 +32,13 @@ const isLow = ({ posture }: Avatar): boolean => posture === 'sit' || posture ===
 
 export const findGroundShift = (avatar: Avatar): number =>
   avatar.postureHeight * HEIGHT_UNIT - (isLow(avatar) ? SEAT_DROP : 0);
+
+export type AvatarTop = 'figure' | 'frame';
+
+export const measureAvatarHeight = (avatar: Avatar, top: AvatarTop): number => {
+  const frameHeight = avatar.posture === 'lay' ? LAYING_FRAME_HEIGHT : FRAME_HEIGHT;
+  return frameHeight + findGroundShift(avatar) - (top === 'figure' ? SPACE_OVER_FIGURE : 0);
+};
 
 const measureAvatarDepth = (avatar: Avatar, position: Position): number => {
   const ground = isRiding(avatar) ? { ...position, z: position.z - HORSE_HEIGHT } : position;

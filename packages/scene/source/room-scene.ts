@@ -15,7 +15,7 @@ import { findTile } from './find-tile.ts';
 import type { LampLight } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
 import { LayerArranger } from './layer-arranger.ts';
-import { type Point, projectPosition } from './projection.ts';
+import type { Point } from './projection.ts';
 import type { SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { Landscape } from './surfaces/landscape.ts';
@@ -147,9 +147,8 @@ export class RoomScene {
     return findSpriteOwner(this.#layers, point);
   }
 
-  findAvatarPoint(roomIndex: number): Point | undefined {
-    const position = this.#avatars.locate(roomIndex);
-    return position && projectPosition(position);
+  get avatars(): Pick<AvatarCast, 'findPoint' | 'measureHeight'> {
+    return this.#avatars;
   }
 
   findFurnitureArt(furniture: FurnitureReference): FurnitureArt | undefined {
@@ -220,7 +219,7 @@ export class RoomScene {
       windowViews: this.#scenery.windowViews,
       furniture: this.#dressedFurniture,
       tileMarks: this.tileMarks.place(this.#room.floorPlan, this.#patterns.tileCursor),
-      avatars: this.#dressers.dressAvatars(this.#avatars.members),
+      avatars: this.highlights.applyToAvatars(this.#dressers.dressAvatars(this.#avatars.members)),
     });
     this.#isStale = false;
   }

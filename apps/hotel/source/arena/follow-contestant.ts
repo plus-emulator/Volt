@@ -10,7 +10,7 @@ const findExcess = (position: number, lowest: number, highest: number): number =
 };
 
 export const keepContestantInView = (roomCanvas: RoomCanvas, playerId: number): void => {
-  roomCanvas.followers.followAvatar({ accountId: playerId, kind: 'player' }, (head) => {
+  roomCanvas.followers.followFigure({ accountId: playerId, kind: 'player' }, (head) => {
     const { clientHeight, clientWidth } = roomCanvas.element.parentElement ?? {};
     if (!head || !clientWidth || !clientHeight) return;
     const edge = clientWidth < NARROWEST_WIDE_SCREEN ? NARROW_EDGE : WIDE_EDGE;

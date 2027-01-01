@@ -9,7 +9,7 @@ import type { RoomView } from '../room-view.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './friend-request-card.module.css';
 
-const POINTER_OVER_HEAD = 10;
+const POINTER_OVER_HEAD = 16;
 
 const placeOverHead: FramePlacer = ({ x, y }) => ({ x, y: y + POINTER_OVER_HEAD });
 
