@@ -123,11 +123,10 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    font-size: 0.625rem;
+    font: var(--font-card);
 
     & > text {
-      fill: var(--color-text-on-field);
-      text-anchor: end;
+      fill: #000;
     }
 
     & > line {
