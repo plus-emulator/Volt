@@ -1,10 +1,10 @@
 import type { Quiz } from '@volt/world';
 import { createMemo, Match, Show, Switch } from 'solid-js';
 import { dismiss } from '../dismissals.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { SafetyControls } from '../safety-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createQuizAttempt } from './create-quiz-attempt.ts';
 import { QuizButtons } from './quiz-buttons.tsx';
@@ -17,14 +17,14 @@ import { QuizRule } from './quiz-rule.tsx';
 
 interface QuizPanelProps {
   readonly quiz: Quiz;
-  readonly controls: SafetyControls;
+  readonly controls: HotelControls;
 }
 
 const QUIZ_RULES: WindowRules = { size: [499, 470], place: 'center', margins: [70, 1, 1] };
 
 export const QuizPanel = (props: QuizPanelProps) => {
   const readText = useWindowTexts();
-  const attempt = createQuizAttempt(() => props.quiz, props.controls);
+  const attempt = createQuizAttempt(() => props.quiz, props.controls.safety);
   const look = createMemo(() => findQuizLook(props.quiz.code));
   const markUrl = () => look().markPath && props.controls.locateImage(look().markPath ?? '');
   const close = (): void => dismiss(props.quiz);

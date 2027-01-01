@@ -1,11 +1,11 @@
-import type { GroupControls } from '../group-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './no-groups.module.css';
 
 interface NoGroupsProps {
   readonly isOwnProfile: boolean;
-  readonly locateImage: GroupControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
   readonly onBrowse: () => void;
 }
 

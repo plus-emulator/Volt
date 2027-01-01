@@ -25,9 +25,9 @@ export const ContentPanel = (props: ContentPanelProps) => {
           {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
         </Match>
         <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
-        <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
+        <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={props.controls} />}</Match>
         <Match when={find('petPackage')}>
-          {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}
+          {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={props.controls} />}
         </Match>
       </Switch>
       <LoadedContent {...props} />

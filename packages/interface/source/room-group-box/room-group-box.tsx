@@ -2,21 +2,21 @@ import type { GroupDetails } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followGroupDetails } from '../follow-group-details.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { GroupControls } from '../group-controls.ts';
 import { createJoining } from '../group-panel/create-joining.ts';
 import { findMembershipStep } from '../group-panel/membership-step.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './room-group-box.module.css';
 
 interface RoomGroupBoxProps {
   readonly groupId: number;
-  readonly controls: GroupControls;
+  readonly controls: HotelControls;
 }
 
 interface GroupBoxProps {
   readonly details: GroupDetails;
-  readonly controls: GroupControls;
+  readonly controls: HotelControls;
 }
 
 const GroupAction = (props: GroupBoxProps) => {
@@ -36,7 +36,7 @@ const GroupAction = (props: GroupBoxProps) => {
     >
       <LookButton
         look="thick"
-        onPress={() => props.controls.windows.openPart({ groupId: props.details.id, part: 'management' })}
+        onPress={() => props.controls.groups.windows.openPart({ groupId: props.details.id, part: 'management' })}
       >
         {readText('group.manage')}
       </LookButton>
@@ -46,7 +46,8 @@ const GroupAction = (props: GroupBoxProps) => {
 
 const GroupBox = (props: GroupBoxProps) => {
   const readText = useWindowTexts();
-  const { locateImage, windows } = props.controls;
+  const { locateImage } = props.controls;
+  const { windows } = props.controls.groups;
   const [foldedDetails, setFoldedDetails] = createSignal<GroupDetails>();
   const isUnfolded = () => foldedDetails() !== props.details;
   const toggle = (): void => {
@@ -77,6 +78,6 @@ const GroupBox = (props: GroupBoxProps) => {
 };
 
 export const RoomGroupBox = (props: RoomGroupBoxProps) => {
-  const details = followGroupDetails(props.controls, () => props.groupId);
+  const details = followGroupDetails(props.controls.groups, () => props.groupId);
   return <Show when={details()}>{(shown) => <GroupBox details={shown()} controls={props.controls} />}</Show>;
 };

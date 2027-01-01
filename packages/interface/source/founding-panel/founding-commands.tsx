@@ -20,7 +20,7 @@ interface FoundingCommandsProps extends FoundingPanelProps {
 export const FoundingCommands = (props: FoundingCommandsProps) => {
   const readText = useWindowTexts();
   const [problem, setProblem] = createSignal<IdentityProblem | undefined>();
-  const purchase = createFoundingPurchase(props.controls.groups);
+  const purchase = createFoundingPurchase(props.controls.groups.groups);
   let warnedRoomId = 0;
   const isLastStep = () => props.stepIndex === GROUP_FORM_PAGES.length - 1;
   const goOn = (): void => {
@@ -36,7 +36,7 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
         <Show
           when={props.stepIndex > 0}
           fallback={
-            <LinkButton onPress={props.controls.windows.closeFounding}>{readText('generic.cancel')}</LinkButton>
+            <LinkButton onPress={props.controls.groups.windows.closeFounding}>{readText('generic.cancel')}</LinkButton>
           }
         >
           <LinkButton onPress={() => props.onChangeStep(props.stepIndex - 1)}>

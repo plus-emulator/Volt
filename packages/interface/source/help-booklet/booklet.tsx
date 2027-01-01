@@ -1,17 +1,17 @@
 import type { QuizCode } from '@volt/world';
 import { createEffect, createSignal, type Element as SolidElement, For, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { SafetyControls } from '../safety-controls.ts';
 import { BookletMarks } from './booklet-marks.tsx';
 import { BookletTurns } from './booklet-turns.tsx';
 import styles from './booklet.module.css';
 
 export interface BookletWindowProps {
-  readonly controls: SafetyControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -34,7 +34,8 @@ interface BookletProps<Page extends number> extends BookletWindowProps {
 }
 
 export const Booklet = <Page extends number>(props: BookletProps<Page>) => {
-  const { commands, locateImage, quizzes } = props.controls;
+  const { locateImage } = props.controls;
+  const { commands, quizzes } = props.controls.safety;
   const [position, setPosition] = createSignal(0);
   const isAtEnd = () => position() === props.pages.length;
   const quiz = followSource(quizzes, ({ started }) => started);

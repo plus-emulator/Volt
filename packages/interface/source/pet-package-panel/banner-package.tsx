@@ -1,6 +1,6 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
-import type { ContentsControls } from '../contents-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LONGEST_PET_NAME, type PackageForm } from './package-form.ts';
@@ -9,7 +9,7 @@ import styles from './pet-package-panel.module.css';
 
 const PACKAGE_PATH = 'client_static/petpackage_box.png';
 
-export const BannerPackage = (props: PackageForm & Pick<ContentsControls, 'locateImage'>) => {
+export const BannerPackage = (props: PackageForm & Pick<HotelControls, 'locateImage'>) => {
   const text = useWindowTexts();
   return (
     <div class={styles['package']}>

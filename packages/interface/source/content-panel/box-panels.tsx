@@ -15,7 +15,7 @@ interface BoxPanelsProps {
 const STAR_PATH = 'Quests/ach_receive_star.png';
 
 export const BoxPanels = (props: BoxPanelsProps) => {
-  const { building, contents, player, room, selection } = props.controls;
+  const { building, contents, locateImage, player, purse, room, selection } = props.controls;
   const { close } = contents;
   const find = createContentFinder(() => props.content);
   return (
@@ -45,8 +45,8 @@ export const BoxPanels = (props: BoxPanelsProps) => {
         {(box) => (
           <MysteryBoxPanel
             isOwn={room.floorFurniture.get(box().furnitureId)?.ownerId === player.details?.id}
-            keys={contents.readMysteryKeys()}
-            starUrl={contents.locateImage(STAR_PATH)}
+            keys={purse.mysteryKeys}
+            starUrl={locateImage(STAR_PATH)}
             onRelease={contents.commands.releaseMysteryBox}
           />
         )}
@@ -55,7 +55,7 @@ export const BoxPanels = (props: BoxPanelsProps) => {
         {(prize) => (
           <MysteryPrizePanel
             product={prize().product}
-            starUrl={contents.locateImage(STAR_PATH)}
+            starUrl={locateImage(STAR_PATH)}
             loadFurniturePainter={building.loadFurniturePainter}
             onClose={close}
           />

@@ -14,14 +14,7 @@ export const OpenProfile = (props: { readonly controls: HotelControls }) => {
   const shown = followSource(props.controls.profile.profile, (profile) => profile.shown);
   return (
     <LoadedPanel when={shown()}>
-      {(profile) => (
-        <ProfilePanel
-          shown={profile()}
-          people={props.controls}
-          onBrowseRooms={browseRooms}
-          onEnterRoom={props.controls.navigator.enterRoom}
-        />
-      )}
+      {(profile) => <ProfilePanel shown={profile()} people={props.controls} onBrowseRooms={browseRooms} />}
     </LoadedPanel>
   );
 };

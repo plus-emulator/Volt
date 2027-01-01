@@ -21,7 +21,7 @@ interface ProfileIdentityProps {
 const FEWEST_UNITS = 3;
 
 export const ProfileIdentity = (props: ProfileIdentityProps) => {
-  const { badges, groups } = props.people;
+  const { badges, locateImage } = props.people;
   const readText = useWindowTexts();
   const describeLastVisit = (): string => {
     const { amount, unit } = measureAge(props.shown.secondsSinceVisit, FEWEST_UNITS);
@@ -52,7 +52,7 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => {
         <div class={styles['state']}>
           <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>
             <img
-              src={groups.locateImage(`guilds/${props.shown.isOnline ? 'online' : 'offline'}_icon.png`)}
+              src={locateImage(`guilds/${props.shown.isOnline ? 'online' : 'offline'}_icon.png`)}
               alt={readText(props.shown.isOnline ? 'friendlist.online' : 'friendlist.offline')}
             />
           </span>

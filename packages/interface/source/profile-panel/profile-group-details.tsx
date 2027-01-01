@@ -12,11 +12,9 @@ import styles from './profile-group-details.module.css';
 interface ProfileGroupDetailsProps {
   readonly details: GroupDetails;
   readonly people: HotelControls;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
-  const { groups, player } = props.people;
   const readText = useWindowTexts();
   const founding = () => ({
     date: props.details.foundedOn ? describeDay(props.details.foundedOn).replaceAll('/', '-') : '',
@@ -29,23 +27,17 @@ export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => {
       </span>
       <div class={styles['about']}>
         <div class={styles['name']}>
-          <img src={groups.locateImage(ACCESS_PICTURES[props.details.access])} alt="" />
+          <img src={props.people.locateImage(ACCESS_PICTURES[props.details.access])} alt="" />
           <Show when={props.details.canMembersDecorate}>
-            <img src={groups.locateImage('guilds/group_decorate_icon.png')} alt="" />
+            <img src={props.people.locateImage('guilds/group_decorate_icon.png')} alt="" />
           </Show>
           <strong>{props.details.name}</strong>
         </div>
         <small>{readText('group.created', founding())}</small>
         <p class={styles['description']}>{props.details.description}</p>
       </div>
-      <ProfileGroupLinks
-        details={props.details}
-        controls={groups}
-        links={props.people.links}
-        player={player}
-        onEnterRoom={props.onEnterRoom}
-      />
-      <ProfileGroupFooter details={props.details} controls={groups} player={player} />
+      <ProfileGroupLinks details={props.details} controls={props.people} />
+      <ProfileGroupFooter details={props.details} controls={props.people} />
     </article>
   );
 };

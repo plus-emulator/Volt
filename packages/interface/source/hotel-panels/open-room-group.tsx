@@ -9,7 +9,7 @@ export const OpenRoomGroup = (props: { readonly controls: HotelControls }) => {
   const groupId = followSource(props.controls.room, ({ policies }) => policies.group?.id);
   return (
     <LoadedPanel isKeyed when={groupId()}>
-      {(id) => <RoomGroupBox groupId={id()} controls={props.controls.groups} />}
+      {(id) => <RoomGroupBox groupId={id()} controls={props.controls} />}
     </LoadedPanel>
   );
 };

@@ -1,7 +1,7 @@
 import type { ContentsControls, FigureControls, GiftControls, PanelName } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
+import type { FurnitureContents, Room, VideoScreen } from '@volt/world';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurniturePanel } from './furniture-panel.ts';
 import type { FurnitureUser } from './furniture-user.ts';
@@ -17,10 +17,8 @@ interface ContentsSources {
   readonly figure: FigureControls;
   readonly furniturePanel: FurniturePanel;
   readonly loadDresser: () => Promise<FigureDresser>;
-  readonly purse: Purse;
   readonly room: Room;
   readonly session: HotelSession;
-  readonly locateImage: ContentsControls['locateImage'];
   readonly videoScreen: VideoScreen;
   readonly scene: RoomScene;
   readonly user: FurnitureUser;
@@ -60,7 +58,7 @@ const createGiftOpening = (
 };
 
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
-  const { figure, furniturePanel, gifts, openPanel, purse, room, scene, session, user } = sources;
+  const { figure, furniturePanel, gifts, openPanel, room, scene, session, user } = sources;
   const { names } = sources.artSources;
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
@@ -77,10 +75,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
       openPanel('catalogue');
     },
     consumeFurniture: user.consume,
-    loadFigureRules: figure.loadFigureRules,
     loadDressedFigure: createFigureDresser(sources),
-    readMysteryKeys: () => purse.mysteryKeys,
-    locateImage: sources.locateImage,
     videoScreen: sources.videoScreen,
     switchFurniture: (furnitureId) => session.furniture.use({ kind: 'floor', id: furnitureId }),
     loadFurnitureFinder: keepLoaded(async () => createFurnitureFinder(await names)),

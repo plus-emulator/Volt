@@ -6,7 +6,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { createOpenParts } from './create-open-parts.ts';
 import { FoundedWindow } from './founded-window.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
-import type { GroupPanelProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { GroupOverview } from './group-overview.tsx';
 import { GroupSummary } from './group-summary.tsx';
@@ -15,11 +15,11 @@ import { MemberBrowser } from './member-browser.tsx';
 
 const SUMMARY_RULES: WindowRules = { size: [430, 'auto'], place: 'center', margins: [33, 1, 1] };
 
-export const GroupPanel = (props: GroupPanelProps) => {
+export const GroupPanel = (props: OpenGroupProps) => {
   loadPanelArt('groups', 'group-page', 'people', 'alert');
   const { closePart, isOpen, openMembers, openPart } = createOpenParts(props);
   const readText = useWindowTexts();
-  onCleanup(props.controls.members.stopFollowing);
+  onCleanup(props.controls.groups.members.stopFollowing);
   return (
     <>
       <Show when={isOpen('summary')}>
@@ -35,7 +35,7 @@ export const GroupPanel = (props: GroupPanelProps) => {
           </div>
         </Panel>
       </Show>
-      <Show when={props.controls.windows.foundedId() === props.details.id}>
+      <Show when={props.controls.groups.windows.foundedId() === props.details.id}>
         <FoundedWindow controls={props.controls} />
       </Show>
       <Show when={isOpen('management') && props.details.role === 'owner'}>

@@ -1,4 +1,3 @@
-import type { Friends } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
@@ -19,8 +18,6 @@ const LONGEST_NAME = 25;
 const PAGE_SIZE = 50;
 
 interface FriendInviterProps extends OpenGroupProps {
-  readonly friends: Friends;
-  readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
 }
 
@@ -28,7 +25,7 @@ const INVITER_RULES: WindowRules = { size: [370, 437], place: 'center', margins:
 
 export const FriendInviter = (props: FriendInviterProps) => {
   const readText = useWindowTexts();
-  const friendsById = followSource(props.friends, (source) => source.friendsById);
+  const friendsById = followSource(props.controls.friends.friends, (source) => source.friendsById);
   const [searchText, setSearchText] = createSignal('');
   const [wantedPage, setWantedPage] = createSignal(0);
   const friends = createMemo(() => findFriends(sortFriends(friendsById()), searchText()));
@@ -57,8 +54,8 @@ export const FriendInviter = (props: FriendInviterProps) => {
                 <InvitedFriendRow
                   friend={friend()}
                   groupId={props.details.id}
-                  controls={props.controls}
-                  onOpenProfile={props.onOpenProfile}
+                  controls={props.controls.groups}
+                  onOpenProfile={props.controls.profile.open}
                 />
               )}
             </VirtualGrid>

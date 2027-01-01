@@ -11,7 +11,7 @@ const NamedPanels = lazy(() => import('./named-panels.tsx'), { export: 'NamedPan
 
 export const OpenNamedPanels = (props: RoomPanelsProps) => (
   <>
-    <OpenQuiz controls={props.controls.safety} />
+    <OpenQuiz controls={props.controls} />
     <OpenSnowstorm
       controls={props.controls}
       opening={props.openPanels.get('snowstorm')}

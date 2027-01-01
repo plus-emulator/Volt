@@ -6,7 +6,7 @@ import type { OpenGroupProps } from './group-panel-props.ts';
 type GroupPart = WantedGroupPart['part'];
 
 export const createOpenParts = (props: OpenGroupProps) => {
-  const { close, openPart, wanted } = props.controls.windows;
+  const { close, openPart, wanted } = props.controls.groups.windows;
   const groupId = createMemo(() => props.details.id);
   const [openParts, setOpenParts] = createSignal<ReadonlySet<GroupPart>>((previous = new Set()) => {
     const part = wanted();

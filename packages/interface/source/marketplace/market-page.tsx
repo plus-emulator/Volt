@@ -4,7 +4,6 @@ import type { FurnitureDescriber } from '../building-controls.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
-import type { LinkControls } from '../link-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { MarketFilters } from './market-filters.tsx';
 import { createMarketSearch } from './create-market-search.ts';
@@ -17,7 +16,6 @@ import styles from './marketplace.module.css';
 
 interface MarketPageProps {
   readonly controls: HotelControls;
-  readonly links: LinkControls;
 }
 
 const REFUSAL_TEXTS = {
@@ -56,7 +54,7 @@ const PurchaseCards = (props: PurchaseCardsProps) => {
         )}
       </Show>
       <PurchaseAlert notice={props.purchase.silence()} onClose={props.purchase.cancel} />
-      <ShortageCard purchase={props.purchase.shortage} links={props.links} />
+      <ShortageCard purchase={props.purchase.shortage} links={props.controls.links} />
     </>
   );
 };

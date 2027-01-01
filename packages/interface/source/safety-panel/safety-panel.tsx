@@ -1,19 +1,18 @@
-import type { Player, ReportSubject } from '@volt/world';
+import type { ReportSubject } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
 import { BullyReportPanel } from '../bully-report/bully-report-panel.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PlayerPicker } from '../report-panel/player-picker.tsx';
-import type { SafetyControls } from '../safety-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { HelpPages } from './help-pages.tsx';
 import { HelpStart, type HelpWindow } from './help-start.tsx';
 import type { SafetyPage } from './safety-tab.ts';
 
 interface SafetyPanelProps {
-  readonly controls: SafetyControls;
-  readonly player: Player;
+  readonly controls: HotelControls;
   readonly onOpen: (name: HelpWindow) => void;
   readonly onClose: () => void;
 }
@@ -29,21 +28,23 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
   };
   const report = (subject: ReportSubject): void => {
     props.onClose();
-    props.controls.reportWindow.open(subject);
+    props.controls.safety.reportWindow.open(subject);
   };
   loadPanelArt('help');
   return (
     <Show
       when={page() !== 'bully'}
-      fallback={<BullyReportPanel controls={props.controls} player={props.player} onClose={props.onClose} />}
+      fallback={
+        <BullyReportPanel controls={props.controls.safety} player={props.controls.player} onClose={props.onClose} />
+      }
     >
       <Panel title={readText('help.button.cfh')} rules={HELP_RULES} onClose={props.onClose}>
         <Switch
           fallback={
             <HelpStart
-              chatHistory={props.controls.chatHistory}
-              player={props.player}
-              faqUrl={props.controls.faqUrl}
+              chatHistory={props.controls.safety.chatHistory}
+              player={props.controls.player}
+              faqUrl={props.controls.safety.faqUrl}
               onChoose={setPage}
               onOpen={props.onOpen}
             />
@@ -51,17 +52,15 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
         >
           <Match when={page() === 'player'}>
             <PlayerPicker
-              chatHistory={props.controls.chatHistory}
-              player={props.player}
+              chatHistory={props.controls.safety.chatHistory}
+              player={props.controls.player}
               chosenId={undefined}
               onBack={() => setPage(undefined)}
               onPick={report}
             />
           </Match>
           <Match when={tab()}>
-            {(chosen) => (
-              <HelpPages controls={props.controls} player={props.player} chosen={chosen()} onChoose={setPage} />
-            )}
+            {(chosen) => <HelpPages controls={props.controls} chosen={chosen()} onChoose={setPage} />}
           </Match>
         </Switch>
       </Panel>

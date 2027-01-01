@@ -1,6 +1,5 @@
 import type { GroupManagement } from '@volt/world';
 import { createMemo } from 'solid-js';
-import type { GroupControls } from '../group-controls.ts';
 import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GROUP_FORM_PAGES, type GroupFormPage } from '../group-form/group-form-page.ts';
 import { GroupForm } from '../group-form/group-form.tsx';
@@ -8,13 +7,14 @@ import { DraftBadgeBox } from '../group-form/group-look-boxes.tsx';
 import { EDITING_STEPS } from '../group-form/group-steps.ts';
 import identityStyles from '../group-form/identity-step.module.css';
 import windowStyles from '../group-form/group-window.module.css';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { GroupRules } from './group-rules.tsx';
 
 interface ManagedGroupFormProps {
-  readonly controls: GroupControls;
+  readonly controls: HotelControls;
   readonly memberCount: number;
   readonly draft: GroupManagement;
   readonly saved: GroupManagement;
@@ -40,7 +40,7 @@ export const ManagedGroupForm = (props: ManagedGroupFormProps) => {
         draft={props.draft}
         saved={props.saved}
         page={props.page}
-        controls={props.controls}
+        controls={props.controls.groups}
         identityExtra={(badgeKit) => (
           <>
             <span class={identityStyles['badgeBox']}>

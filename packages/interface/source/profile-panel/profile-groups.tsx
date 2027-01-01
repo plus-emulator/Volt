@@ -14,7 +14,6 @@ interface ProfileGroupsProps {
   readonly groups: PlayerProfile['groups'];
   readonly isOwnProfile: boolean;
   readonly people: HotelControls;
-  readonly onEnterRoom: (roomId: number) => void;
   readonly onBrowseGroups: () => void;
 }
 
@@ -37,7 +36,7 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           groups={props.groups}
           shownId={shownId()}
           canChooseFavourite={props.isOwnProfile}
-          controls={groups}
+          controls={props.people}
           onShow={setChosenId}
         />
       </div>
@@ -47,13 +46,13 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           fallback={
             <NoGroups
               isOwnProfile={props.isOwnProfile}
-              locateImage={groups.locateImage}
+              locateImage={props.people.locateImage}
               onBrowse={props.onBrowseGroups}
             />
           }
         >
           <Show when={details()} fallback={<p class={styles['loading']}>{readText('generic.loading')}</p>}>
-            {(shown) => <ProfileGroupDetails details={shown()} people={props.people} onEnterRoom={props.onEnterRoom} />}
+            {(shown) => <ProfileGroupDetails details={shown()} people={props.people} />}
           </Show>
         </Show>
       </div>

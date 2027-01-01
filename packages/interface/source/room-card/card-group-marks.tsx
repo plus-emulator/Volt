@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followGroupDetails } from '../follow-group-details.ts';
-import type { GroupControls } from '../group-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './card-group-marks.module.css';
 
@@ -9,13 +9,13 @@ const ACCESS_ICONS = { open: 0, request: 1, closed: 2 } as const;
 
 interface CardGroupMarksProps {
   readonly groupId: number;
-  readonly controls: GroupControls;
+  readonly controls: HotelControls;
 }
 
 export const CardGroupMarks = (props: CardGroupMarksProps) => {
   loadPanelArt('groups');
   const { locateImage } = props.controls;
-  const details = followGroupDetails(props.controls, () => props.groupId);
+  const details = followGroupDetails(props.controls.groups, () => props.groupId);
   return (
     <Show when={details()}>
       {(group) => (

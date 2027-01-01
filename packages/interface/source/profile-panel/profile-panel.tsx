@@ -18,7 +18,6 @@ interface ProfilePanelProps {
   readonly shown: PlayerProfile;
   readonly people: HotelControls;
   readonly onBrowseRooms: (query: string) => void;
-  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
@@ -52,7 +51,6 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
           groups={props.shown.groups}
           isOwnProfile={isOwnProfile()}
           people={props.people}
-          onEnterRoom={props.onEnterRoom}
           onBrowseGroups={() => props.onBrowseRooms('group:')}
         />
         <Show when={!isOwnProfile()}>

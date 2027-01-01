@@ -1,7 +1,7 @@
 import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
-import type { ContentsControls } from '../contents-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './furniture-card.module.css';
 
@@ -9,7 +9,7 @@ export const WIRED_ICON_PATH = 'catalogue/icon_80.png';
 
 interface ChestMarksProps {
   readonly isLocked: boolean;
-  readonly locateImage: ContentsControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 export const ChestMarks = (props: ChestMarksProps) => (

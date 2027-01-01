@@ -63,16 +63,7 @@ const createHotelFileControls = (
   painters: createInterfacePainters({ art, artSources }, loadPetGroomer),
 });
 
-const createSafetyControls = ({
-  contributions,
-  locateImage,
-  session,
-  settings,
-  stage,
-  texts,
-  world,
-}: ControlSources): HotelControls['safety'] => ({
-  buttons: contributions.buttons.pastSpeech,
+const createSafetyControls = ({ session, settings, stage, texts, world }: ControlSources): HotelControls['safety'] => ({
   faqUrl: settings.faqUrl,
   reports: world.reports,
   reportWindow: stage.reportWindow,
@@ -81,7 +72,6 @@ const createSafetyControls = ({
   quizzes: world.quizzes,
   commands: session.panelCommands.safety,
   openHelp: () => stage.openPanel('safety'),
-  locateImage,
   loadLicenses: async () => (await import('./load-licenses.ts')).loadLicenses(),
   loadQuizTexts: texts.loadQuizTexts,
   loadTopicTexts: texts.loadTopicTexts,

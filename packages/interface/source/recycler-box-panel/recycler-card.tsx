@@ -25,13 +25,13 @@ const CARD_RULES: WindowRules = { dragArea: 'window' };
 
 const Card = (props: RecyclerCardProps) => {
   const text = useWindowTexts();
-  const { building, contents } = props.controls;
+  const { building, contents, locateImage } = props.controls;
   const describer = createMemo(() => building.loadDescriber());
   const finder = createMemo(() => contents.loadFurnitureFinder());
   const box = () => (finder()(ECOTRON_CLASS)?.typeId === props.boxTypeId ? 'ecotronbox' : 'furnimaticbox');
   const prize = () => props.prize && describer()(props.prize);
   return (
-    <div class={styles['card']} style={{ '--card': `url("${contents.locateImage(CARD_PATHS[box()])}")` }}>
+    <div class={styles['card']} style={{ '--card': `url("${locateImage(CARD_PATHS[box()])}")` }}>
       <span class={styles['date']}>{props.date}</span>
       <Show when={prize()}>{(shown) => <img class={styles['prize']} src={shown().iconUrl} alt="" />}</Show>
       <p class={styles['message']}>{prize()?.title ?? text(`widget.furni.${box()}.title`)}</p>

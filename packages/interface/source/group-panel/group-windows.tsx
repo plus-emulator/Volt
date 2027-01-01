@@ -19,18 +19,7 @@ export const GroupWindows = (props: { readonly controls: HotelControls }) => {
   const details = followOpenGroup(props.controls.groups);
   return (
     <>
-      <Show when={details()}>
-        {(shown) => (
-          <GroupPanel
-            details={shown()}
-            controls={props.controls.groups}
-            player={props.controls.player}
-            friends={props.controls.friends.friends}
-            onEnterRoom={props.controls.navigator.enterRoom}
-            onOpenProfile={props.controls.profile.open}
-          />
-        )}
-      </Show>
+      <Show when={details()}>{(shown) => <GroupPanel details={shown()} controls={props.controls} />}</Show>
       <Show when={props.controls.groups.windows.clubNeed()}>
         {(action) => <ClubRequiredWindow action={action()} controls={props.controls} />}
       </Show>

@@ -1,7 +1,6 @@
-import type { Player } from '@volt/world';
 import { Match, Switch } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LargeButton } from '../large-button/large-button.tsx';
-import type { SafetyControls } from '../safety-controls.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -11,8 +10,7 @@ import styles from './safety-panel.module.css';
 import type { SafetyTab } from './safety-tab.ts';
 
 interface HelpPagesProps {
-  readonly controls: SafetyControls;
-  readonly player: Player;
+  readonly controls: HotelControls;
   readonly chosen: SafetyTab;
   readonly onChoose: (tab: SafetyTab | undefined) => void;
 }
@@ -30,10 +28,10 @@ export const HelpPages = (props: HelpPagesProps) => {
       <div class={styles['page']}>
         <Switch>
           <Match when={props.chosen === 'chat'}>
-            <PastChat controls={props.controls} player={props.player} />
+            <PastChat controls={props.controls} />
           </Match>
           <Match when={props.chosen === 'blocked'}>
-            <BlockedPlayers controls={props.controls} />
+            <BlockedPlayers controls={props.controls.safety} />
           </Match>
         </Switch>
       </div>

@@ -1,9 +1,9 @@
-import type { GroupDetails, GroupRole, Player } from '@volt/world';
+import type { GroupDetails, GroupRole } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
-import type { GroupControls } from '../group-controls.ts';
 import { createJoining } from '../group-panel/create-joining.ts';
 import { GroupDeparture } from '../group-panel/group-departure.tsx';
 import { findMembershipStep } from '../group-panel/membership-step.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -11,8 +11,7 @@ import styles from './profile-group-details.module.css';
 
 interface ProfileGroupFooterProps {
   readonly details: GroupDetails;
-  readonly controls: GroupControls;
-  readonly player: Player;
+  readonly controls: HotelControls;
 }
 
 const ROLE_IMAGES: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly titleKey: WindowTextKey }>>> = {
@@ -38,7 +37,7 @@ export const ProfileGroupFooter = (props: ProfileGroupFooterProps) => {
       </Show>
       <Switch>
         <Match when={step() === 'leave'}>
-          <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
+          <GroupDeparture details={props.details} controls={props.controls.groups} player={props.controls.player}>
             {(depart) => (
               <LookButton look="thick" onPress={depart}>
                 {readText('group.leave')}

@@ -4,7 +4,6 @@ import type {
   FurnitureContents,
   GateGender,
   MoodLightPreset,
-  MysteryKeys,
   NoteContent,
   OpenedGiftContent,
   OwnedFurniture,
@@ -55,10 +54,7 @@ export interface ContentsControls {
   readonly takeOpenedGift: (furnitureId: number) => boolean;
   readonly giveBack: (recipientName: string) => void;
   readonly consumeFurniture: (furnitureId: number) => void;
-  readonly loadFigureRules: () => Promise<string>;
   readonly loadDressedFigure: (typeId: number) => Promise<string>;
-  readonly readMysteryKeys: () => MysteryKeys;
-  readonly locateImage: (path: string) => string;
   readonly videoScreen: VideoScreen;
   readonly switchFurniture: (furnitureId: number) => void;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;

@@ -44,7 +44,7 @@ const EngravedCard = (props: EngravedCardProps) => {
   const right = () => props.engraving.friends[1];
   return (
     <div class={styles['card']} data-design={props.design}>
-      <img class={styles['picture']} src={props.controls.contents.locateImage(design().picturePath)} alt="" />
+      <img class={styles['picture']} src={props.controls.locateImage(design().picturePath)} alt="" />
       <div class={styles['friends']}>
         <EngravedFigure figure={left().figure} direction={RIGHTWARDS} />
         <EngravedFigure figure={right().figure} direction={LEFTWARDS} />

@@ -2,7 +2,7 @@ import { findFurnitureSource } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
-import type { ContentsControls } from '../contents-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { WIRED_ICON_PATH } from './chest-facts.tsx';
 import styles from './furniture-card.module.css';
@@ -11,7 +11,7 @@ interface FurnitureOriginProps {
   readonly furniture: SelectedFurniture;
   readonly onOpenProfile: (playerId: number) => void;
   readonly building: BuildingControls;
-  readonly locateImage: ContentsControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 const WAREHOUSE_ICON_PATH = 'catalogue/icon_193.png';

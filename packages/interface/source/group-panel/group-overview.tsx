@@ -1,4 +1,4 @@
-import type { MemberFilter, Player } from '@volt/world';
+import type { MemberFilter } from '@volt/world';
 import { Show } from 'solid-js';
 import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
@@ -9,7 +9,6 @@ import styles from './group-summary.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface GroupOverviewProps extends OpenGroupProps {
-  readonly player: Player;
   readonly onOpenMembers: (filter: MemberFilter) => void;
 }
 
@@ -30,7 +29,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
           title={readText('groups.detail.forum')}
           note={readText('groups.detail.discussions')}
           isDisabled={!props.details.hasForum}
-          onOpen={() => props.controls.forums.forumWindow.open(props.details.id)}
+          onOpen={() => props.controls.groups.forums.forumWindow.open(props.details.id)}
         />
       </div>
       <Show when={canManageMembers(props.details.role) && props.details.requestCount > 0}>
@@ -39,7 +38,7 @@ export const GroupOverview = (props: GroupOverviewProps) => {
         </button>
       </Show>
       <footer class={styles['footer']}>
-        <GroupDeparture details={props.details} controls={props.controls} player={props.player}>
+        <GroupDeparture details={props.details} controls={props.controls.groups} player={props.controls.player}>
           {(depart) => <MembershipLine details={props.details} onDepart={depart} />}
         </GroupDeparture>
       </footer>

@@ -1,8 +1,8 @@
 import type { PlayerProfile } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { IS_TOUCH } from '../is-phone.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -13,7 +13,7 @@ interface ProfileGroupBadgesProps {
   readonly groups: PlayerProfile['groups'];
   readonly shownId: number | undefined;
   readonly canChooseFavourite: boolean;
-  readonly controls: GroupControls;
+  readonly controls: HotelControls;
   readonly onShow: (groupId: number) => void;
 }
 
@@ -24,7 +24,7 @@ const FAVOURITE_WIDTH = IS_TOUCH ? 42 : 0;
 export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
   const readText = useWindowTexts();
   const changeFavourite = (groupId: number, isFavourite: boolean): void => {
-    props.controls.commands.changeFavourite(groupId, isFavourite);
+    props.controls.groups.commands.changeFavourite(groupId, isFavourite);
     props.onShow(groupId);
   };
   return (

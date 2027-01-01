@@ -56,7 +56,7 @@ export const RoomCard = (props: RoomCardProps) => {
           )}
         </For>
         <Show when={props.listing.group}>
-          {(group) => <CardGroupMarks groupId={group().id} controls={props.controls.groups} />}
+          {(group) => <CardGroupMarks groupId={group().id} controls={props.controls} />}
         </Show>
       </div>
       <Show when={props.listing.event}>{(event) => <CardEvent event={event()} />}</Show>

@@ -1,6 +1,6 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
 import { Show } from 'solid-js';
-import type { GroupControls } from '../group-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -9,7 +9,7 @@ import { findMembershipStep, type MembershipStep } from './membership-step.ts';
 
 interface JoinButtonProps {
   readonly details: GroupDetails;
-  readonly controls: Pick<GroupControls, 'commands' | 'locateImage'>;
+  readonly controls: HotelControls;
 }
 
 export const ACCESS_PICTURES: Readonly<Record<GroupAccess, string>> = {

@@ -17,8 +17,7 @@ export const OpenHelp = (props: OpenHelpProps) => (
   <>
     <OpenPanel opening={props.openPanels.get('safety')}>
       <SafetyPanel
-        controls={props.controls.safety}
-        player={props.controls.player}
+        controls={props.controls}
         onOpen={(name) => {
           props.onToggle('safety');
           if (!props.openPanels.has(name)) props.onToggle(name);
@@ -27,10 +26,10 @@ export const OpenHelp = (props: OpenHelpProps) => (
       />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('safety-booklet')}>
-      <SafetyBooklet controls={props.controls.safety} onClose={() => props.onToggle('safety-booklet')} />
+      <SafetyBooklet controls={props.controls} onClose={() => props.onToggle('safety-booklet')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('habbo-way')}>
-      <HabboWay controls={props.controls.safety} onClose={() => props.onToggle('habbo-way')} />
+      <HabboWay controls={props.controls} onClose={() => props.onToggle('habbo-way')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('own-reports')}>
       <OwnReportsWindow controls={props.controls.safety} onClose={() => props.onToggle('own-reports')} />

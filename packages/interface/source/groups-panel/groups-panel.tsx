@@ -6,14 +6,15 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { createGroupSearch } from './create-group-search.ts';
 import { GroupListHeader } from './group-list-header.tsx';
 import { readListWords } from './group-lists.ts';
-import { FoundingButton, type FoundingControls } from './founding-button.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
+import { FoundingButton } from './founding-button.tsx';
 import { GroupNavigation } from './group-navigation.tsx';
 import { GroupResults } from './group-results.tsx';
 import styles from './groups-panel.module.css';
 import { InvitationSettings } from './invitation-settings.tsx';
 
-interface GroupsPanelProps extends FoundingControls {
-  readonly onEnterRoom: (roomId: number) => void;
+interface GroupsPanelProps {
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -22,11 +23,12 @@ const GROUPS_RULES: WindowRules = { size: [706, 636], place: 'center', margins: 
 export const GroupsPanel = (props: GroupsPanelProps) => {
   loadPanelArt('groups', 'people');
   const readText = useWindowTexts();
-  const groupSearch = createGroupSearch(props.controls);
+  const { groups } = props.controls;
+  const groupSearch = createGroupSearch(groups);
   const [isSetting, setIsSetting] = createSignal(false);
   const listWords = () => readListWords(readText, groupSearch.list());
 
-  onCleanup(props.controls.commands.stopSearching);
+  onCleanup(groups.commands.stopSearching);
 
   return (
     <>
@@ -38,22 +40,22 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
             settingsTitle={readText('groups.settings.title')}
             onOpenSettings={() => setIsSetting(true)}
           />
-          <GroupNavigation chosen={groupSearch.list()} controls={props.controls} onChoose={groupSearch.chooseList}>
-            <FoundingButton {...props} />
+          <GroupNavigation chosen={groupSearch.list()} controls={groups} onChoose={groupSearch.chooseList}>
+            <FoundingButton controls={props.controls} />
           </GroupNavigation>
           <GroupResults
             list={groupSearch.list()}
             page={groupSearch.page()}
             isLoading={groupSearch.isLoading()}
-            controls={props.controls}
+            controls={groups}
             onSearch={groupSearch.search}
-            onEnterRoom={props.onEnterRoom}
+            onEnterRoom={props.controls.navigator.enterRoom}
             onTurn={groupSearch.turn}
           />
         </div>
       </Panel>
       <Show when={isSetting()}>
-        <InvitationSettings controls={props.controls} onClose={() => setIsSetting(false)} />
+        <InvitationSettings controls={groups} onClose={() => setIsSetting(false)} />
       </Show>
     </>
   );

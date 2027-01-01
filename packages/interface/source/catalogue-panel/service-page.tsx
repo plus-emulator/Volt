@@ -51,7 +51,7 @@ export const ServicePage = (props: ServicePageProps) => (
       <ClubGiftsPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace'}>
-      <MarketPage controls={props.controls} links={props.controls.links} />
+      <MarketPage controls={props.controls} />
     </LoadedPanel>
     <LoadedPanel when={props.page.layout === 'marketplace_own_items'}>
       <OwnOffersPage controls={props.controls} />

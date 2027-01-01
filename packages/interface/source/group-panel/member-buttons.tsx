@@ -16,7 +16,7 @@ const CLOSE_PICTURES = ['guilds/icon_close_off.png', 'guilds/icon_close_over.png
 
 export const MemberActions = (props: MemberActionsProps) => {
   const readText = useWindowTexts();
-  const { members } = props.controls;
+  const { members } = props.controls.groups;
   const task = () => findMemberTask(props.details.role, props.member.role);
   const act = (): void => {
     const { accountId } = props.member;

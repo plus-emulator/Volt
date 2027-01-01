@@ -1,6 +1,5 @@
 import type { BlockList, ChatHistory, Quizzes, QuizCode, Report, Reports, ReportSubject } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import type { Contributions } from './contributions.ts';
 
 interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
@@ -29,7 +28,6 @@ export interface ReportWindow {
 }
 
 export interface SafetyControls {
-  readonly buttons: Contributions['buttons']['pastSpeech'];
   readonly faqUrl: string | undefined;
   readonly reports: Reports;
   readonly reportWindow: ReportWindow;
@@ -38,7 +36,6 @@ export interface SafetyControls {
   readonly quizzes: Quizzes;
   readonly commands: SafetyCommands;
   readonly openHelp: () => void;
-  readonly locateImage: (path: string) => string;
   readonly loadLicenses: () => Promise<readonly License[]>;
   readonly loadQuizTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly loadTopicTexts: () => Promise<ReadonlyMap<string, string>>;

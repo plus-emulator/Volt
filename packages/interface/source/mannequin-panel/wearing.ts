@@ -1,7 +1,7 @@
 import type { Mannequin, Player } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
-import type { ContentsControls } from '../contents-controls.ts';
+import type { FigureControls } from '../figure-controls.ts';
 import { readFigureRules } from '../figure-panel/figure-rules.ts';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
@@ -15,7 +15,7 @@ export interface WearChecks {
 
 const followWearChecks = (
   player: Player,
-  loadFigureRules: ContentsControls['loadFigureRules'],
+  loadFigureRules: FigureControls['loadFigureRules'],
   mannequin: () => Mannequin,
 ): WearChecks => {
   const wearerGender = followSource(player, ({ details }) => details?.gender.toUpperCase());
@@ -30,8 +30,8 @@ const followWearChecks = (
 };
 
 export const createWearing = (props: LivePanelProps, mannequin: () => Mannequin) => {
-  const { contents, player } = props.controls;
-  const checks = followWearChecks(player, contents.loadFigureRules, mannequin);
+  const { contents, figure, player } = props.controls;
+  const checks = followWearChecks(player, figure.loadFigureRules, mannequin);
   const [askedId, setAskedId] = createSignal<number>();
   const isAsked = () => askedId() === props.furnitureId;
   const isAllowed = () => checks.canWear() && !checks.isClubLocked();

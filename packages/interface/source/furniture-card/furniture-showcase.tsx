@@ -14,7 +14,7 @@ interface FurnitureShowcaseProps {
 
 export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {
   loadPanelArt('furniture-card');
-  const { building, contents } = props.controls;
+  const { building, locateImage } = props.controls;
   return (
     <div
       class={styles['picture']}
@@ -32,7 +32,7 @@ export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {
         <b class={styles['rarity']}>{props.furniture.seedRarity}</b>
       </Show>
       <Show when={props.furniture.chest?.isWired}>
-        <ChestMarks isLocked={props.furniture.chest?.isLocked ?? false} locateImage={contents.locateImage} />
+        <ChestMarks isLocked={props.furniture.chest?.isLocked ?? false} locateImage={locateImage} />
       </Show>
     </div>
   );

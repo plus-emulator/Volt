@@ -11,13 +11,12 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberRowProps extends OpenGroupProps {
   readonly member: GroupMember;
-  readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const MemberRow = (props: MemberRowProps) => {
   const readText = useWindowTexts();
   const { ask, close, confirm, removal } = createRemoval(
-    props.controls,
+    props.controls.groups,
     () => props.details.id,
     () => props.member.accountId,
   );
@@ -28,7 +27,7 @@ export const MemberRow = (props: MemberRowProps) => {
         type="button"
         title={readText('group.members.showinfo')}
         aria-label={`Profile of ${props.member.name}`}
-        onClick={() => props.onOpenProfile(props.member.accountId)}
+        onClick={() => props.controls.profile.open(props.member.accountId)}
       >
         <span class={[styles['face'], faceStyles['cropped']]}>
           <Show when={props.member.figure}>{(figure) => <PlayerFace figure={figure()} />}</Show>

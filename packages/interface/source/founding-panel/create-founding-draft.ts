@@ -22,7 +22,7 @@ export const createFoundingDraft = (props: FoundingPanelProps) => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
   const matchColorsToBadge = async (): Promise<void> => {
-    change(matchGroupColors(await props.controls.loadBadgeKit(), draft().badgePieces));
+    change(matchGroupColors(await props.controls.groups.loadBadgeKit(), draft().badgePieces));
   };
   const changeStep = (chosenIndex: number): void => {
     setStepIndex(chosenIndex);

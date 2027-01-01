@@ -13,8 +13,8 @@ interface FoundingPurchaseProps extends FoundingPanelProps {
 
 export const FoundingPurchase = (props: FoundingPurchaseProps) => {
   const readText = useWindowTexts();
-  const isClubMember = followSource(props.player, (player) => player.isClubMember);
-  const credits = followSource(props.purse, (purse) => purse.credits);
+  const isClubMember = followSource(props.controls.player, (player) => player.isClubMember);
+  const credits = followSource(props.controls.purse, (purse) => purse.credits);
   const canBuy = () => isClubMember() && credits() >= props.options.price && props.purchase.stage() !== 'waiting';
   return (
     <div class={styles['buy']} data-locked={isClubMember() ? undefined : ''}>
@@ -26,7 +26,7 @@ export const FoundingPurchase = (props: FoundingPurchaseProps) => {
       </span>
       <PushButton
         isDisabled={!canBuy()}
-        onPress={() => props.purchase.send(() => props.controls.commands.found(props.draft))}
+        onPress={() => props.purchase.send(() => props.controls.groups.commands.found(props.draft))}
       >
         {readText('group.create.confirm.buy')}
       </PushButton>

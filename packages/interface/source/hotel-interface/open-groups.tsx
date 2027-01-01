@@ -23,15 +23,7 @@ export const OpenGroups = (props: { readonly controls: HotelControls }) => {
         <GroupWindows controls={props.controls} />
       </LoadedPanel>
       <LoadedPanel when={founding()}>
-        {(options) => (
-          <FoundingPanel
-            options={options()}
-            controls={props.controls.groups}
-            player={props.controls.player}
-            purse={props.controls.purse}
-            links={props.controls.links}
-          />
-        )}
+        {(options) => <FoundingPanel options={options()} controls={props.controls} />}
       </LoadedPanel>
     </>
   );

@@ -80,7 +80,6 @@ export interface GroupControls {
   readonly members: MemberCommands;
   readonly forums: ForumControls;
   readonly loadBadgeKit: () => Promise<BadgeKit>;
-  readonly locateImage: (path: string) => string;
 }
 
 export const createGroupWindows = (groups: Groups): GroupWindows => {

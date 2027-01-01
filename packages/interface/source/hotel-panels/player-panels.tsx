@@ -45,13 +45,7 @@ const SmallPlayerPanels = (props: PlayerPanelsProps) => (
 export const PlayerPanels = (props: PlayerPanelsProps) => (
   <>
     <OpenPanel opening={props.openPanels.get('groups')}>
-      <GroupsPanel
-        controls={props.controls.groups}
-        announcements={props.controls}
-        player={props.controls.player}
-        onEnterRoom={props.controls.navigator.enterRoom}
-        onClose={() => props.onToggle('groups')}
-      />
+      <GroupsPanel controls={props.controls} onClose={() => props.onToggle('groups')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('habbicons')}>
       <HabbiconPanel controls={props.controls} onClose={() => props.onToggle('habbicons')} />
@@ -65,12 +59,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     </OpenPanel>
     <OpenProgress controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenPanel opening={props.openPanels.get('club')}>
-      <ClubCenter
-        controls={props.controls}
-        badges={props.controls.badges}
-        player={props.controls.player}
-        onClose={() => props.onToggle('club')}
-      />
+      <ClubCenter controls={props.controls} onClose={() => props.onToggle('club')} />
     </OpenPanel>
     <OpenEffects controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenPanel opening={props.openPanels.get('earnings')}>

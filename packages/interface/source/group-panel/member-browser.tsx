@@ -10,7 +10,6 @@ import type { OpenGroupProps } from './group-panel-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberBrowserProps extends OpenGroupProps {
-  readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
 }
 
@@ -36,14 +35,7 @@ export const MemberBrowser = (props: MemberBrowserProps) => {
         />
         <ul class={styles['rows']}>
           <For each={search.memberPage()?.members ?? []} keyed={({ accountId }) => accountId}>
-            {(member) => (
-              <MemberRow
-                member={member()}
-                details={props.details}
-                controls={props.controls}
-                onOpenProfile={props.onOpenProfile}
-              />
-            )}
+            {(member) => <MemberRow member={member()} details={props.details} controls={props.controls} />}
           </For>
         </ul>
         <Show when={search.memberPage()}>{(page) => <MemberPager page={page()} onTurn={search.turn} />}</Show>

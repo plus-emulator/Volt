@@ -9,7 +9,6 @@ import { JoinButton } from './join-button.tsx';
 
 interface GroupSummaryProps extends OpenGroupProps {
   readonly children: SolidElement;
-  readonly onEnterRoom: (roomId: number) => void;
   readonly onOpenManagement: () => void;
   readonly onOpenInvitation: () => void;
 }
@@ -35,7 +34,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
         <div class={styles['buttons']}>
           <Show when={props.details.roomId > 0}>
             <span class={styles['visit']}>
-              <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>
+              <PushButton onPress={() => props.controls.navigator.enterRoom(props.details.roomId)}>
                 {readText('groups.detail.homeroom')}
               </PushButton>
             </span>

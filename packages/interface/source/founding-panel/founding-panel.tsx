@@ -23,7 +23,7 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
     <Panel
       title={readText('group.window.title')}
       rules={GROUP_WINDOW_RULES}
-      onClose={props.controls.windows.closeFounding}
+      onClose={props.controls.groups.windows.closeFounding}
     >
       <div class={styles['window']}>
         <GroupFormHeading page={page()} isEditing={false} locateImage={locateImage}>
@@ -33,19 +33,24 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
           <GroupForm
             draft={draft()}
             page={page()}
-            controls={props.controls}
+            controls={props.controls.groups}
             identityExtra={() => (
               <GroupRoomField
                 rooms={props.options.rooms}
                 chosenId={draft().roomId}
                 onChoose={(roomId) => change({ roomId })}
-                onCreateRoom={() => props.links.follow('navigator/create')}
+                onCreateRoom={() => props.controls.links.follow('navigator/create')}
               />
             )}
             onChange={change}
           >
             {(badgeKit) => (
-              <FoundingSummary badgeKit={badgeKit()} draft={draft()} player={props.player} links={props.links} />
+              <FoundingSummary
+                badgeKit={badgeKit()}
+                draft={draft()}
+                player={props.controls.player}
+                links={props.controls.links}
+              />
             )}
           </GroupForm>
         </Loading>

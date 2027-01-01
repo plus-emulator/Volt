@@ -11,12 +11,12 @@ export const createMemberSearch = (props: OpenGroupProps, readText: TextReader) 
   const groupId = createMemo(() => props.details.id);
   const filters = createMemo(() => listMemberFilters(props.details.role, readText));
   const [filter, setFilter] = createSignal<MemberFilter>((previous) => {
-    const wanted = props.controls.windows.wanted();
+    const wanted = props.controls.groups.windows.wanted();
     if (wanted?.part !== 'members' || wanted.groupId !== groupId()) return previous ?? 'everyone';
     return untrack(() => filters().find(({ value }) => value === wanted.filter)?.value ?? 'everyone');
   });
   const [query, setQuery] = createSignal('');
-  const memberPage = followSource(props.controls.groupMembers, ({ page }) =>
+  const memberPage = followSource(props.controls.groups.groupMembers, ({ page }) =>
     page?.groupId === groupId() ? page : undefined,
   );
   const { isSearching, start } = createSearching(memberPage);
@@ -28,10 +28,10 @@ export const createMemberSearch = (props: OpenGroupProps, readText: TextReader) 
   });
   const turn = (pageNumber: number): void => {
     start();
-    props.controls.members.search(describeSearch(pageNumber));
+    props.controls.groups.members.search(describeSearch(pageNumber));
   };
 
   createEffect(() => describeSearch(0), start);
-  followSearch(() => describeSearch(0), props.controls.members.search);
+  followSearch(() => describeSearch(0), props.controls.groups.members.search);
   return { filters, filter, setFilter, setQuery, memberPage, isSearching, turn };
 };

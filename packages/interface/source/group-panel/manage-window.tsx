@@ -16,15 +16,15 @@ interface ManageWindowProps extends OpenGroupProps {
 
 export const ManageWindow = (props: ManageWindowProps) => {
   const readText = useWindowTexts();
-  const management = followSource(props.controls.groups, (groups) =>
+  const management = followSource(props.controls.groups.groups, (groups) =>
     groups.management?.groupId === props.details.id ? groups.management : undefined,
   );
   const [page, setPage] = createSignal<GroupFormPage>('identity');
   const [draft, setDraft] = createSignal<GroupManagement | undefined>(() => management());
-  onSettled(() => props.controls.commands.requestManagement(props.details.id));
+  onSettled(() => props.controls.groups.commands.requestManagement(props.details.id));
   const save = (): void => {
     const changed = draft();
-    if (changed && changed !== management()) props.controls.commands.change(changed);
+    if (changed && changed !== management()) props.controls.groups.commands.change(changed);
   };
   const choosePage = (chosen: GroupFormPage): void => {
     if (chosen === page()) return;

@@ -51,7 +51,7 @@ const createBillboardDraft = (props: FurnitureCardProps, isAllowed: () => boolea
 };
 
 export const FurnitureCard = (props: FurnitureCardProps) => {
-  const { building, contents, contributions, groups, music, profile, selection } = props.controls;
+  const { building, contributions, groups, locateImage, music, profile, selection } = props.controls;
   const permissions = followPermissions(props);
   const billboard = createBillboardDraft(props, () => permissions().canChangeBillboard);
   return (
@@ -73,7 +73,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <FurnitureOrigin
         furniture={props.furniture}
         building={building}
-        locateImage={contents.locateImage}
+        locateImage={locateImage}
         onOpenProfile={profile.open}
       />
       <FurnitureFacts furniture={props.furniture} />

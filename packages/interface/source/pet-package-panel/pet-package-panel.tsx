@@ -1,7 +1,7 @@
 import type { PetPackageContent } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import type { ContentsControls } from '../contents-controls.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
@@ -15,7 +15,7 @@ const PICTURED_RULES: WindowRules = { size: [280, 160], place: 'center', margins
 
 interface PetPackagePanelProps {
   readonly petPackage: PetPackageContent;
-  readonly controls: ContentsControls;
+  readonly controls: HotelControls;
 }
 
 export const PetPackagePanel = (props: PetPackagePanelProps) => {
@@ -24,10 +24,10 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
   const [refusal, setRefusal] = createSignal<string | undefined>(
     () => props.petPackage.refusal && describePetNameRefusal(text, props.petPackage.refusal),
   );
-  const { close } = props.controls;
+  const { close } = props.controls.contents;
   const unpack = (): void => {
     const chosen = name().trim();
-    if (chosen) props.controls.commands.unpackPet(props.petPackage.furnitureId, chosen);
+    if (chosen) props.controls.contents.commands.unpackPet(props.petPackage.furnitureId, chosen);
     else setRefusal(text('catalog.alert.petname.short'));
   };
   const form = (): PackageForm => ({ name: name(), onInput: setName, onUnpack: unpack, onCancel: close });
