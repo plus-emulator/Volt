@@ -1,5 +1,5 @@
 import type { Membership, Payday } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
+import { Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -33,23 +33,25 @@ export const ClubStatus = (props: ClubStatusProps) => {
       <div>
         <h3>{readText(`hccenter.status.${status()}`)}</h3>
         <p>
-          <Switch>
-            <Match when={status() === 'none'}>
-              <LinkedText markup={readText('hccenter.status.none.info')} links={props.links} />
-            </Match>
-            <Match when={props.payday}>
-              {(payday) => (
-                <StyledText
-                  name={`hccenter.status.${status()}.info`}
-                  values={{
-                    timeleft: describeClubTime(readText, props.membership?.minutesLeft ?? 0),
-                    joindate: payday().joinedOn,
-                    streakduration: describeClubTime(readText, payday().streakDays * MINUTES_PER_DAY),
-                  }}
-                />
-              )}
-            </Match>
-          </Switch>
+          <Show when={props.payday}>
+            {(payday) => (
+              <Show
+                when={status() === 'none'}
+                fallback={
+                  <StyledText
+                    name={`hccenter.status.${status()}.info`}
+                    values={{
+                      timeleft: describeClubTime(readText, props.membership?.minutesLeft ?? 0),
+                      joindate: payday().joinedOn,
+                      streakduration: describeClubTime(readText, payday().streakDays * MINUTES_PER_DAY),
+                    }}
+                  />
+                }
+              >
+                <LinkedText markup={readText('hccenter.status.none.info')} links={props.links} />
+              </Show>
+            )}
+          </Show>
         </p>
       </div>
     </section>
