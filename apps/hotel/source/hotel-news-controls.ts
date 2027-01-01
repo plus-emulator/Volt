@@ -1,9 +1,7 @@
 import type { HotelNewsControls } from '@volt/interface';
-import { createFurnitureFinder } from './furniture-names.ts';
 import type { ControlSources } from './hotel-controls.ts';
 
 export const createHotelNewsControls = ({
-  artSources,
   loadDescriber,
   locateImage,
   session,
@@ -16,7 +14,7 @@ export const createHotelNewsControls = ({
   requestPromotions: session.navigator.requestHotelPromotions,
   requestBonusRare: session.navigator.requestBonusRare,
   describeRare: async (className) => {
-    const furniture = createFurnitureFinder(await artSources.names)(className);
+    const furniture = (await stage.contents.loadFurnitureFinder())(className);
     return furniture && (await loadDescriber())(furniture);
   },
   links: stage.links,

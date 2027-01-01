@@ -27,6 +27,11 @@ export const createWiredChestControls = ({
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,
   loadCreditTypeIds: async () => {
     const { floor } = await artSources.names;
-    return new Set(floor.keys().filter((typeId) => floor.get(typeId)?.className.startsWith(CREDIT_FURNITURE_PREFIX)));
+    return new Set(
+      floor
+        .entries()
+        .filter(([, { className }]) => className.startsWith(CREDIT_FURNITURE_PREFIX))
+        .map(([typeId]) => typeId),
+    );
   },
 });

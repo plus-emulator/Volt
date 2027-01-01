@@ -5,6 +5,7 @@ import type { Catalogue, FurnitureContents, Purse, Room, VideoScreen } from '@vo
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import type { ArtSources } from './room-art.ts';
 
@@ -71,7 +72,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     chooseVideo: contents.chooseVideo,
     skipVideo: contents.skipVideo,
     switchFurniture: (furnitureId) => session.furniture.use({ kind: 'floor', id: furnitureId }),
-    loadFurnitureFinder: async () => createFurnitureFinder(await names),
+    loadFurnitureFinder: keepLoaded(async () => createFurnitureFinder(await names)),
     loadColorNumber: async (typeId) => (await names).floor.get(typeId)?.colorNumber ?? 0,
     loadRecolorPalette: createPaletteLoader(names),
     openGateFigure: createGateFigureControls({ figure, room, settings: furnitureSettings }),

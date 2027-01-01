@@ -85,5 +85,5 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   showHotelInterface(container, controls);
   stage.attachTo(container);
   void openSounds({ ...world, settings, furnitureSounds: stage.furnitureSounds });
-  await openPlugins({ world, session, chatField, contributions, settings, stage, controls, names });
+  await openPlugins({ world, session, chatField, contributions, settings, stage, controls });
 };

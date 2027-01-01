@@ -70,8 +70,14 @@ class PackedNames implements FurnitureNameList {
   }
 
   get(typeId: number): FurnitureName | undefined {
-    const position = this.#typeIds.indexOf(typeId);
-    return position < 0 ? undefined : this.#read(position);
+    let position = 0;
+    let end = this.#typeIds.length;
+    while (position < end) {
+      const middle = (position + end) >>> 1;
+      if ((this.#typeIds[middle] ?? 0) < typeId) position = middle + 1;
+      else end = middle;
+    }
+    return this.#typeIds[position] === typeId ? this.#read(position) : undefined;
   }
 
   keys(): MapIterator<number> {

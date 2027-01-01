@@ -1,16 +1,15 @@
 import type { WiredControls } from '@volt/interface';
 import { SoundOwner } from '@volt/world';
-import { createFurnitureFinder } from './furniture-names.ts';
 import type { ControlSources } from './hotel-controls.ts';
 
 export const createTraxControls = ({
-  artSources,
   loadDescriber,
   settings,
+  stage,
   world,
 }: ControlSources): Pick<WiredControls, 'loadTraxPacks' | 'playTraxSample'> => ({
   loadTraxPacks: async () => {
-    const [describe, find] = [await loadDescriber(), createFurnitureFinder(await artSources.names)];
+    const [describe, find] = [await loadDescriber(), await stage.contents.loadFurnitureFinder()];
     return (pack) => {
       const furniture = find(`sound_set_${pack}`);
       return furniture ? describe(furniture) : { title: '', iconUrl: '' };

@@ -1,6 +1,5 @@
 import type { ChatField, Contributions, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import type { FurnitureNames } from './furniture-names.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { RoomStage } from './room-stage.ts';
 
@@ -11,12 +10,11 @@ interface PluginSources {
   readonly contributions: Contributions;
   readonly stage: RoomStage;
   readonly controls: HotelControls;
-  readonly names: Promise<FurnitureNames>;
   readonly settings: HotelSettings;
 }
 
 export const openPlugins = async (sources: PluginSources): Promise<void> => {
-  const { chatField, contributions, controls, names, session, settings, stage, world } = sources;
+  const { chatField, contributions, controls, session, settings, stage, world } = sources;
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
   const { loadDescriber, loadSearch } = controls.building;
@@ -25,8 +23,10 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     ...world,
     chatField,
     contributions,
-    loadFurnitureType: async (className) =>
-      (await names).floor.entries().find(([, name]) => name.className === className)?.[0],
+    loadFurnitureType: async (className) => {
+      const furniture = (await stage.contents.loadFurnitureFinder())(className);
+      return furniture?.kind === 'floor' ? furniture.typeId : undefined;
+    },
     loadFurniturePainter: stage.building.loadFurniturePainter,
     badgeControls: controls.badges,
     loadFurnitureDescriber: loadDescriber,
