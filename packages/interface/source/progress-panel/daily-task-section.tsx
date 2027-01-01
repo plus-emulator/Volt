@@ -32,6 +32,7 @@ export const DailyTaskSection = (props: SectionProps) => {
   const current = createMemo(() => putBonusLast([...tasks().values()].filter(({ endsAt }) => endsAt !== undefined)));
   const unclaimed = createMemo(() => [...tasks().values()].filter(({ endsAt }) => endsAt === undefined));
   const refreshesAt = createMemo(() => Math.max(0, ...current().map(({ endsAt = 0 }) => endsAt)));
+  const isOutdated = createMemo(() => refreshesAt() < now());
   const describeTitle = (): string => {
     const secondsLeft = (refreshesAt() - now()) / MILLISECONDS_PER_SECOND;
     if (secondsLeft <= 0) return text('dailytasks.title');
@@ -39,12 +40,9 @@ export const DailyTaskSection = (props: SectionProps) => {
     const time = text(`friendlytime.${unit}`, { amount });
     return `${text('dailytasks.title')} - ${text('dailytasks.refreshes', { time })}`;
   };
-  createEffect(
-    () => refreshesAt() < now(),
-    (isOutdated) => {
-      if (isOutdated) commands.requestDailyTasks();
-    },
-  );
+  createEffect(isOutdated, (mustRefresh) => {
+    if (mustRefresh) commands.requestDailyTasks();
+  });
   return (
     <SectionWindow
       title={describeTitle()}
