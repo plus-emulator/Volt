@@ -17,6 +17,7 @@ export const ROOM_CARD_ID = 'room-card';
 
 const SHOWN_SECONDS = 4;
 const IN_USE = ':hover, :has(:focus-visible)';
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 
 export const OpenRoomCard = (props: OpenRoomCardProps) => {
   const readText = useWindowTexts();
@@ -26,7 +27,7 @@ export const OpenRoomCard = (props: OpenRoomCardProps) => {
   createEffect(
     () => props.spot.isOpen() && props.spot.listing(),
     (listing) => {
-      if (!listing) return undefined;
+      if (!listing || IS_TOUCH) return undefined;
       let secondsLeft = SHOWN_SECONDS;
       const timer = setInterval(() => {
         secondsLeft -= 1;
