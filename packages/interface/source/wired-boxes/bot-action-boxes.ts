@@ -19,7 +19,12 @@ const botName = section('wiredfurni.params.bot.name', [nameBox]);
 
 const bot = { sources: [BOTS] };
 
-const speech = (secondVolume: 'shout' | 'whisper') =>
+const SECOND_VOLUMES = {
+  shout: 'wiredfurni.params.shout',
+  whisper: 'wiredfurni.params.whisper',
+} as const;
+
+const speech = (secondVolume: keyof typeof SECOND_VOLUMES) =>
   describeWith(
     bot,
     botName,
@@ -34,7 +39,7 @@ const speech = (secondVolume: 'shout' | 'whisper') =>
       }),
       radioRows(0, [
         { value: 0, title: 'wiredfurni.params.talk' },
-        { value: 1, title: `wiredfurni.params.${secondVolume}` },
+        { value: 1, title: SECOND_VOLUMES[secondVolume] },
       ]),
       check(2, 'wiredfurni.params.bot_talk.hide_bot_name'),
     ]),
