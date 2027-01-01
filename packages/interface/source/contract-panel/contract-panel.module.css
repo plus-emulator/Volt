@@ -8,10 +8,6 @@
     &:disabled {
       opacity: 0.5;
     }
-
-    &[data-locked] {
-      pointer-events: none;
-    }
   }
 
   .rules,
