@@ -1,4 +1,4 @@
-import type { ControlSources } from './controls/hotel-controls.ts';
+import type { ControlSources } from '../controls/hotel-controls.ts';
 import { offerInspection } from './offer-inspection.ts';
 
 export type RuleSources = Pick<ControlSources, 'contributions' | 'session' | 'stage' | 'world'>;

@@ -14,7 +14,7 @@ import { loadFirstRoomTexts } from './load-first-room-texts.ts';
 import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './sounds/open-sounds.ts';
-import { startRoomRules } from './room-rules.ts';
+import { startRoomRules } from './room-rules/room-rules.ts';
 import { createRoomStage } from './controls/room-stage.ts';
 import { SongPreviewer } from './sounds/song-previewer.ts';
 import { startTheme } from './controls/theme-controls.ts';

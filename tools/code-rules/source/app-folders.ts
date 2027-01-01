@@ -13,6 +13,7 @@ const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   'kept-choices': [],
   links: ['hotel-files'],
   previews: ['hotel-files', 'room-view'],
+  'room-rules': ['controls'],
   'room-view': ['hotel-files'],
   'shared-modules': [],
   sounds: ['hotel-files'],

@@ -13,5 +13,6 @@ The app held 150 files in one flat folder. The package rules see the app as one 
 - `sounds` plays the sounds and songs of the hotel. It reads only `hotel-files`.
 - `controls` builds what the interface gets. Only this folder and the files that start the hotel, which lie directly in `source`, may import every folder.
 - `chat-commands` runs the chat commands of the client. `controls` offers them to the interface, and a command uses the controls, so these two folders import each other.
+- `room-rules` follows the room and asks the player a question, or offers a button, when something in it changes. It reads the types of `controls`, and no folder imports it.
 
 The app stays one package. Whether `room-view` becomes a package is a later decision.
