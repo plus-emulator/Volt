@@ -65,12 +65,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
       }
       details={<ChosenFurniture {...props} choice={choice} />}
     >
-      <OwnedGrid
-        things="furniture"
-        ownedCount={furniture()?.size}
-        isEmpty={foundStacks().length === 0}
-        onOpenShop={props.onOpenShop}
-      >
+      <OwnedGrid ownedCount={furniture()?.size} isEmpty={foundStacks().length === 0} onOpenShop={props.onOpenShop}>
         <StackGrid
           stacks={foundStacks()}
           selectedKey={selectedStack()?.key}

@@ -31,7 +31,7 @@ export const FigurePanel = (props: FigurePanelProps) => {
       onClose={props.onClose}
     >
       <div class={styles['figure']}>
-        <Loading fallback={<p class={styles['notice']}>Loading your clothes…</p>}>
+        <Loading fallback={<p class={styles['notice']}>{readText('generic.loading')}</p>}>
           <FigureEditor controls={controls} rules={props.rules} />
         </Loading>
       </div>

@@ -2,10 +2,8 @@ import type { Element as SolidElement } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './owned-browser.module.css';
 
-export type OwnedThings = 'furniture' | 'pets' | 'bots' | 'badges';
-
 interface OwnedBrowserProps {
-  readonly things: OwnedThings;
+  readonly things: 'furniture' | 'pets' | 'bots' | 'badges';
   readonly search: SolidElement;
   readonly children: SolidElement;
   readonly details: SolidElement;

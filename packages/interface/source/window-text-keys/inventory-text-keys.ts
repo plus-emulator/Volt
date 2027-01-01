@@ -1,6 +1,7 @@
 export const INVENTORY_TEXT_KEYS = [
   'avatareditor.effects.active.permanent',
   'catalog.search',
+  'generic.other',
   'inventory.badges.activebadges',
   'inventory.badges.clearbadge',
   'inventory.badges.filter.achievements',

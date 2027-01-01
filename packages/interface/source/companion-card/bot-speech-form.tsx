@@ -34,7 +34,7 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
     <div class={styles['speech']}>
       <LabelledField title={readText('bot.skill.chatter.configuration.chat.text')}>
         <LongTextField
-          label="Chat text"
+          label={readText('bot.skill.chatter.configuration.chat.text')}
           hint={readText('bot.skill.chatter.configuration.text.placeholder')}
           text={draft().lines.join('\n')}
           longestText={LONGEST_SPEECH}

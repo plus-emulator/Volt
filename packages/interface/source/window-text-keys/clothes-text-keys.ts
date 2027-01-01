@@ -34,5 +34,7 @@ export const CLOTHES_TEXT_KEYS = [
   'avatareditor.save.to.activate',
   'avatareditor.title',
   'avatareditor.wardrobe.title',
+  'generic.more',
+  'generic.other',
   'inventory.effects',
 ] as const;

@@ -17,11 +17,11 @@ export const PhotoPrice = (props: PhotoPriceProps) => {
       {readText('catalog.purchase.confirmation.dialog.cost')}
       <Show when={props.credits !== undefined}>
         <strong>{props.credits}</strong>
-        <ArtIcon name="reward-credits" title="credits" />
+        <ArtIcon name="reward-credits" title={readText('tooltip.credits')} />
       </Show>
       <Show when={props.credits === undefined || props.duckets > 0}>
         <strong>{props.duckets}</strong>
-        <ArtIcon name="reward-duckets" title="duckets" />
+        <ArtIcon name="reward-duckets" title={readText('tooltip.duckets')} />
       </Show>
     </span>
   );

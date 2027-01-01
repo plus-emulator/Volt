@@ -43,11 +43,11 @@ export const GARMENT_GROUPS: readonly GarmentGroup[] = [
     ],
   },
   {
-    title: 'More',
+    title: { key: 'generic.more' },
     icon: 'misc',
     types: [
       { type: 'pt', title: 'Companions' },
-      { type: 'mc', title: 'Other' },
+      { type: 'mc', title: { key: 'generic.other' } },
     ],
   },
 ];

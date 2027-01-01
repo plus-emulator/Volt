@@ -2,11 +2,9 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import type { OwnedThings } from './owned-browser.tsx';
 import styles from './owned-grid.module.css';
 
 interface OwnedGridProps {
-  readonly things: OwnedThings;
   readonly ownedCount: number | undefined;
   readonly isEmpty: boolean;
   readonly onOpenShop?: (() => void) | undefined;
@@ -44,7 +42,7 @@ export const OwnedGrid = (props: OwnedGridProps) => {
           keyed
           fallback={
             <p class={styles['notice']}>
-              {props.ownedCount === undefined ? `Loading your ${props.things}…` : readText('inventory.search.notfound')}
+              {readText(props.ownedCount === undefined ? 'generic.loading' : 'inventory.search.notfound')}
             </p>
           }
         >

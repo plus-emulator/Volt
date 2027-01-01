@@ -31,7 +31,12 @@ export const EffectChooser = (props: EffectChooserProps) => {
       <header class={styles['header']} {...followPointer(() => shift)}>
         <h2 class={styles['title']}>{readText('widget.memenu.effects')}</h2>
       </header>
-      <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
+      <button
+        class={styles['close']}
+        type="button"
+        aria-label={readText('generic.close')}
+        onClick={() => props.onClose()}
+      >
         <ArtIcon name="close" title="×" />
       </button>
       <div class={styles['list']}>

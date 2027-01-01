@@ -25,7 +25,7 @@ export const BotNameForm = (props: BotNameFormProps) => {
       <LabelledField title={readText('bot.skill.name.configuration.new.name')}>
         <TextField
           type="text"
-          label="Name of the bot"
+          label={readText('bot.skill.name.configuration.new.name')}
           hint=""
           text={draft()}
           longestText={LONGEST_NAME}

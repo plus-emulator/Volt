@@ -95,7 +95,7 @@ export const PLACE_OPTIONS = [
   { value: 'clothingType', key: 'inventory.filter.clothingtype' },
   { value: 'design', key: 'inventory.filter.design' },
   { value: 'environment', key: 'inventory.filter.environment' },
-  { value: 'others', title: 'Other' },
+  { value: 'others', key: 'generic.other' },
 ] as const;
 
 const ANY_TYPE = { value: 'any', key: 'inventory.furni.filter.type.any' } as const;
