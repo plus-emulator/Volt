@@ -12,6 +12,7 @@ export const listMemberFilters = (role: GroupRole, readText: TextReader): readon
   return [
     ...everyone,
     { value: 'requested', title: readText('group.members.search.pending') },
+    { value: 'blocked', title: readText('group.members.search.blocked') },
     { value: 'invited', title: readText('group.members.search.invited') },
   ];
 };

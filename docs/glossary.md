@@ -6,6 +6,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | --------------- | -------------------------------------------------- | ------------------ |
 | hotel           | One PlusEMU server and its website                 | server, site       |
 | room            | A place that avatars enter                         | map, level         |
+| player class    | A word for staff that says what a player is        | tag, role          |
 | avatar          | A figure in a room: a player, bot or pet           | unit, user         |
 | player          | The person who is signed in                        | user, habbo        |
 | figure          | The clothes and body parts of an avatar            | look, outfit       |
@@ -70,6 +71,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | closet          | The sold garments and saved figures of a player    | wardrobe           |
 | fitting         | The worn and chosen figure, and unanswered saves   | draft              |
 | saved figure    | A figure a player keeps to wear another day        | outfit, look       |
+| popular figure  | A figure that many players wear at the moment      | hot look           |
 | equipped figure | A figure with its carried item and sign            | look, outfit       |
 | gesture         | A short mood on a face, such as a smile            | emotion            |
 | roller          | Furniture that carries what stands on it           | conveyor           |
@@ -105,6 +107,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | upright phone   | A phone that is less than 600 pixels wide now      | portrait           |
 | motto           | The line a player shows under their name           | status, bio        |
 | respect         | A thumbs-up a player gives a few times a day       | like               |
+| respect refill  | A payment that gives the daily respects back       | replenish          |
 | rights          | The owner's permission to build in a room          | controller         |
 | rights level    | How much a player may do in a room, 0 to 4         | role, rank         |
 | policy          | Who may trade, kick, mute or ban in a room         | setting            |
@@ -127,6 +130,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | content         | What a piece of furniture shows when used          | widget, data       |
 | note            | A small paper on a wall that holds a text          | sticky, post-it    |
 | plaque          | The engraved metal sheet of a trophy               | sign, certificate  |
+| mystery trophy  | A trophy that gets its text when a player opens it | surprise           |
+| sticky pole     | Furniture on which every player may hang a note    | spam wall          |
 | mood light      | Wall furniture that colours the room               | dimmer             |
 | preset          | One of the three stored colours of a mood light    | slot               |
 | gift            | Furniture wrapped in a box with a message          | present            |
@@ -163,6 +168,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | slot            | One of the nine places on the build bar            | cell, hotkey       |
 | member          | A player who belongs to a group                    | user               |
 | administrator   | A member who manages the members of a group        | admin, manager     |
+| blocked player  | A player who may not join a group again            | banned member      |
 | founding        | Making a new group for credits                     | creation, buying   |
 | group room      | The room that belongs to a group                   | headquarters       |
 | group access    | How a player becomes a member of a group           | group type         |
@@ -192,6 +198,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | area hider      | Furniture that hides a part of the room            | area hide          |
 | billboard       | Furniture that shows a picture from the web        | ad, branding       |
 | badge display   | Furniture that shows a badge of its owner          | badge case         |
+| badge request   | Asking for a badge that a promotion gives away     | claim              |
 | photo           | Wall furniture with a picture a player took        | external image     |
 | high scores     | The best results of a game, shown in the room      | leaderboard        |
 | friend lock     | Furniture that two friends close together          | love lock          |
@@ -363,6 +370,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | partner         | The second plant when two plants breed             | mate               |
 | plant request   | A question to the owner of the partner to breed    | invitation         |
 | nest            | Furniture in which two pets breed                  | breeding box       |
+| baby            | The pet that two pets in a nest get                | offspring          |
+| compost         | Turning a dead plant into furniture                | recycle            |
+| harvest         | Taking the seeds of a grown plant                  | collect            |
 | effect          | A look around an avatar that lasts for some time   | enable, FX         |
 | effect stage    | One effect in a short row, such as a splash        | phase              |
 | team game       | A game that players join in a room, such as Banzai | minigame           |

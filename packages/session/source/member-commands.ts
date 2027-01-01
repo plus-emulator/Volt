@@ -1,5 +1,6 @@
 import {
   encodeAcceptGroupMember,
+  encodeAcceptGroupRequests,
   encodeAnswerGroupInvitation,
   encodeCancelGroupInvitation,
   encodeChangeGroupInvitationPolicy,
@@ -13,6 +14,7 @@ import {
   encodeRemoveGroupMember,
   encodeRequestGroupInvitationPolicy,
   encodeRequestGroupMembers,
+  encodeUnblockGroupMember,
 } from '@volt/protocol/panel-packets.ts';
 import type { MemberFurnitureCountedPacket } from '@volt/protocol';
 import type {
@@ -72,6 +74,10 @@ export class MemberCommands {
     this.#send(encodeAcceptGroupMember({ groupId, accountId }));
   };
 
+  readonly acceptAll = (groupId: number): void => {
+    this.#send(encodeAcceptGroupRequests({ groupId }));
+  };
+
   readonly decline = (groupId: number, accountId: number): void => {
     this.#send(encodeDeclineGroupMember({ groupId, accountId }));
   };
@@ -90,7 +96,15 @@ export class MemberCommands {
   };
 
   readonly remove = (groupId: number, accountId: number): void => {
-    this.#send(encodeRemoveGroupMember({ groupId, accountId }));
+    this.#send(encodeRemoveGroupMember({ groupId, accountId, isBlocking: false }));
+  };
+
+  readonly block = (groupId: number, accountId: number): void => {
+    this.#send(encodeRemoveGroupMember({ groupId, accountId, isBlocking: true }));
+  };
+
+  readonly unblock = (groupId: number, accountId: number): void => {
+    this.#send(encodeUnblockGroupMember({ groupId, accountId }));
   };
 
   readonly inviteFriend = (groupId: number, accountId: number): void => {

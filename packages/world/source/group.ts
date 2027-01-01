@@ -1,6 +1,6 @@
 import type { BadgePiece } from './group-badge.ts';
 
-export type GroupRole = 'none' | 'requested' | 'invited' | 'member' | 'administrator' | 'owner';
+export type GroupRole = 'none' | 'requested' | 'invited' | 'blocked' | 'member' | 'administrator' | 'owner';
 
 export type GroupAccess = 'open' | 'request' | 'closed';
 
@@ -74,7 +74,7 @@ export interface GroupMember {
   readonly invitationId: number;
 }
 
-export type MemberFilter = 'everyone' | 'administrators' | 'requested' | 'invited';
+export type MemberFilter = 'everyone' | 'administrators' | 'requested' | 'blocked' | 'invited';
 
 export interface MemberSearch {
   readonly groupId: number;

@@ -16,6 +16,13 @@ interface MemberStandingProps {
 const ADMINISTRATOR_STAR = 'guilds/icon_admin_off.png';
 const MEMBER_STAR = 'guilds/icon_admin_over.png';
 
+const TASK_TITLES = {
+  accept: 'group.members.accept',
+  promote: 'group.members.giverights',
+  demote: 'group.members.removerights',
+  unblock: 'group.members.unblock',
+} as const;
+
 export const MemberStanding = (props: MemberStandingProps) => {
   const readText = useWindowTexts();
   const pictures = (): readonly string[] => {
@@ -29,10 +36,6 @@ export const MemberStanding = (props: MemberStandingProps) => {
     if (!date) return '';
     return readText(role === 'invited' ? 'groups.invitation.since' : 'group.members.since', { date });
   };
-  const taskTitle = (task: MemberTask): string => {
-    if (task === 'accept') return readText('group.members.accept');
-    return readText(task === 'promote' ? 'group.members.giverights' : 'group.members.removerights');
-  };
   return (
     <span class={styles['standing']} data-role={props.member.role}>
       <Show when={pictures().length > 0}>
@@ -43,7 +46,7 @@ export const MemberStanding = (props: MemberStandingProps) => {
         />
       </Show>
       <Show when={props.task} fallback={<span class={styles['since']}>{since()}</span>}>
-        {(task) => <LinkButton onPress={props.onAct}>{taskTitle(task())}</LinkButton>}
+        {(task) => <LinkButton onPress={props.onAct}>{readText(TASK_TITLES[task()])}</LinkButton>}
       </Show>
     </span>
   );

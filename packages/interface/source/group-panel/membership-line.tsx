@@ -20,6 +20,7 @@ const ROLE_ICONS: Readonly<Partial<Record<GroupRole, string>>> = {
 const ROLE_KEYS: Readonly<Record<GroupRole, WindowTextKey>> = {
   none: 'groups.detail.not_member',
   invited: 'groups.detail.not_member',
+  blocked: 'groups.detail.not_member',
   requested: 'group.membershippending',
   member: 'groups.detail.role.member',
   administrator: 'groups.detail.role.admin',

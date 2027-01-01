@@ -20,7 +20,7 @@ export const GroupDeparture = (props: GroupDepartureProps) => {
   const { ask, close, confirm, removal } = createRemoval(props.controls, () => props.details.id, ownId);
   const depart = (): void => {
     if (props.details.role === 'owner') setDeleting(true);
-    else ask();
+    else ask(false);
   };
   return (
     <>

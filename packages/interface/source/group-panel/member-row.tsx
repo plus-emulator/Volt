@@ -1,9 +1,9 @@
 import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
-import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import faceStyles from '../player-face/cropped-face.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { createRemoval } from './create-removal.ts';
+import { RemovalQuestion } from './removal-question.tsx';
 import type { OpenGroupProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
@@ -15,7 +15,7 @@ interface MemberRowProps extends OpenGroupProps {
 
 export const MemberRow = (props: MemberRowProps) => {
   const readText = useWindowTexts();
-  const { ask, close, confirm, removal } = createRemoval(
+  const question = createRemoval(
     props.controls.groups,
     () => props.details.id,
     () => props.member.accountId,
@@ -34,22 +34,13 @@ export const MemberRow = (props: MemberRowProps) => {
         </span>
         <b class={styles['name']}>{props.member.name}</b>
       </button>
-      <MemberActions member={props.member} details={props.details} controls={props.controls} onAskRemoval={ask} />
-      <Show when={removal()}>
-        {(asked) => (
-          <ConfirmationCard
-            question={readText('group.kickconfirm.title')}
-            consequence={
-              asked().furnitureCount > 0
-                ? readText('group.kickconfirm.desc', { user: props.member.name, amount: asked().furnitureCount })
-                : readText('group.kickconfirm_nofurni.desc', { user: props.member.name })
-            }
-            confirmTitle={readText('generic.ok')}
-            onConfirm={confirm}
-            onClose={close}
-          />
-        )}
-      </Show>
+      <MemberActions
+        member={props.member}
+        details={props.details}
+        controls={props.controls}
+        onAskRemoval={question.ask}
+      />
+      <RemovalQuestion name={props.member.name} question={question} />
     </li>
   );
 };
