@@ -2,6 +2,7 @@ import type { FigureControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Closet, Player } from '@volt/world';
 import { keepText } from './keep-loaded.ts';
+import { createFigurePainters } from './interface-painters.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 
 interface FigureSources {
@@ -19,8 +20,7 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
   openPainter: () => {
     const art = new RoomArt(artSources);
     return {
-      loadGarmentImage: art.loadGarmentImage,
-      loadFigureImage: art.loadFigureImage,
+      ...createFigurePainters(art),
       openPreview: async (stage, zoom) =>
         (await import('./figure-preview.ts')).openFigurePreview(stage, zoom, new RoomArt(artSources)),
       releaseOldArt: () => art.leaveRoom(),

@@ -11,11 +11,11 @@ import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import type { HotelTexts } from './hotel-texts.ts';
+import { createInterfacePainters } from './interface-painters.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { locateMessageImage } from './locate-message-image.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
-import { paintImage } from './paint-image.ts';
 import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
@@ -43,24 +43,6 @@ export interface ControlSources {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
-const createHabbiconPainters = ({
-  openHabbicons,
-}: ArtSources): Pick<
-  HotelControls['painters'],
-  'loadHabbiconImage' | 'loadHabbiconSetImage' | 'loadRightFacingHabbicon'
-> => ({
-  loadHabbiconImage: async (habbiconId) => {
-    const picture = await (await openHabbicons()).loadPicture(habbiconId);
-    return picture && paintImage(picture);
-  },
-  loadRightFacingHabbicon: async (habbiconId) =>
-    (await import('./right-facing-habbicon.ts')).loadRightFacingHabbicon(await openHabbicons(), habbiconId),
-  loadHabbiconSetImage: async (setId) => {
-    const icon = await (await openHabbicons()).loadSetIcon(setId);
-    return icon && paintImage(icon);
-  },
-});
-
 const createHotelFileControls = (
   { art, artSources, session, settings, stage, texts, world }: ControlSources,
   {
@@ -86,19 +68,7 @@ const createHotelFileControls = (
   loadPanelCommands: session.loadPanelCommands,
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
   loadWindowTexts: texts.loadWindowTexts,
-  painters: {
-    loadPortrait: art.loadPortrait,
-    loadCompanionHead: async (companion) => (await import('./painting.ts')).loadCompanionHead(art, companion),
-    loadBotImage: async (figure, view) => (await import('./painting.ts')).loadBotImage(art, figure, view),
-    loadTintedIcon: async (furniture) => (await import('./painting.ts')).loadTintedIcon(art, furniture),
-    loadFigureImage: art.loadFigureImage,
-    loadTurnedFigure: art.loadTurnedFigure,
-    loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),
-    loadTreatedHorse: async (productTypeId) =>
-      (await import('./painting.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
-    loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
-    ...createHabbiconPainters(artSources),
-  },
+  painters: createInterfacePainters({ art, artSources }, loadPetGroomer),
 });
 
 const createSafetyControls = ({
@@ -132,9 +102,33 @@ const createProfileControls = ({ session, stage, world }: ControlSources): Hotel
   requestRelationships: session.profile.requestRelationships,
 });
 
-const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelControls, 'polls' | 'reputation'> => ({
+const createRoomControls = ({
+  session,
+  stage,
+  world,
+}: ControlSources): Pick<
+  HotelControls,
+  | 'avatar'
+  | 'building'
+  | 'clickAvatar'
+  | 'contents'
+  | 'picking'
+  | 'polls'
+  | 'reputation'
+  | 'room'
+  | 'selection'
+  | 'view'
+> => ({
+  avatar: session.avatar,
+  building: stage.building,
+  clickAvatar: stage.clickAvatar,
+  contents: stage.contents,
+  picking: stage.picking,
   polls: { roomPolls: world.roomPolls, commands: session.panelCommands.polls },
   reputation: { reputation: world.roomReputation, commands: session.reputation },
+  room: world.room,
+  selection: stage.selection,
+  view: stage.view,
 });
 
 const createStaffControls = ({
@@ -146,11 +140,6 @@ const createStaffControls = ({
   staff: { desk: world.staffDesk, ...stage.staff },
 });
 
-const createAvatarControls = ({ session, stage }: ControlSources): Pick<HotelControls, 'avatar' | 'clickAvatar'> => ({
-  avatar: session.avatar,
-  clickAvatar: stage.clickAvatar,
-});
-
 const createChatControls = (
   sources: ControlSources,
 ): Pick<HotelControls, 'chatField' | 'openChatHelp' | 'readChatCommand'> => ({
@@ -159,18 +148,6 @@ const createChatControls = (
     ? () => sources.stage.links.follow('habbopages/chat/commands')
     : undefined,
   readChatCommand: createCommandReader(sources),
-});
-
-const createConnectionControls = ({
-  connection,
-  session,
-  settings,
-  waitingLines,
-}: ControlSources): Pick<HotelControls, 'connection' | 'logOut' | 'logoutUrl' | 'waitingLines'> => ({
-  connection,
-  logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
-  logoutUrl: settings.logoutUrl,
-  waitingLines,
 });
 
 const createOwnershipControls = ({ session, settings, stage, world }: ControlSources): HotelControls['ownership'] => ({
@@ -192,14 +169,11 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const progress = createProgressControls(sources, { badges, newThings });
   return {
     ...createHotelFileControls(sources, { ...companions, ...progress }),
-    ...createAvatarControls(sources),
     badges,
-    building: stage.building,
     camera: createCameraControls(sources, shopControls.shop),
     ...createChatControls(sources),
     companions,
-    ...createConnectionControls(sources),
-    contents: stage.contents,
+    connection: sources.connection,
     contributions: sources.contributions,
     effects: createEffectControls(sources),
     figure,
@@ -207,26 +181,25 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     friends: session.friends,
     groups,
     habbicons: createHabbiconControls(sources, newThings),
+    logOut: () => void import('./log-out.ts').then(({ logOut }) => logOut(session, settings)),
+    logoutUrl: settings.logoutUrl,
     music: session.music,
     navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
     newThings,
     news: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
     panelRequest: stage.panelRequest,
-    picking: stage.picking,
     player: world.player,
     preferences,
-    ...createOpinionControls(sources),
     profile,
-    room: world.room,
+    ...createRoomControls(sources),
     safety: createSafetyControls(sources),
-    selection: stage.selection,
     progress,
     ...shopControls,
     snowstorm: createSnowstormControls(sources, { friends: session.friends, groups, profile, shop: shopControls.shop }),
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
-    view: stage.view,
+    waitingLines: sources.waitingLines,
     ...createWiredToolControls(sources, preferences),
   };
 };

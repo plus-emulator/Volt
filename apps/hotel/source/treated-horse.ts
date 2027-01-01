@@ -1,6 +1,7 @@
 import type { PetGroomer } from '@volt/interface';
 import { readPetFigure } from '@volt/scene';
 import { groomHorse } from '@volt/world';
+import { paintPet } from './paint-pet.ts';
 import type { RoomArt } from './room-art.ts';
 
 const HORSE_DIRECTION = 2;
@@ -19,5 +20,5 @@ export const loadTreatedHorse = async (
   productTypeId: number | undefined,
 ): Promise<ImageData | undefined> => {
   const figure = productTypeId === undefined ? PLAIN_HORSE : treatHorse(await groomer, productTypeId);
-  return art.loadFigureImage({ kind: 'pet', figure }, HORSE_DIRECTION);
+  return paintPet((await art.loadPetOf(figure))?.drawFullFigure(figure, HORSE_DIRECTION));
 };

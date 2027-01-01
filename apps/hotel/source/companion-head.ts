@@ -2,7 +2,7 @@ import type { Painters } from '@volt/interface';
 import { readPetFigure } from '@volt/scene';
 import { paintImage } from './paint-image.ts';
 import { paintPet } from './paint-pet.ts';
-import { dressPlainly, type RoomArt } from './room-art.ts';
+import type { RoomArt } from './room-art.ts';
 
 const FRONT_DIRECTION = 3;
 const WHOLE_PET_DIRECTIONS: ReadonlyMap<number, number> = new Map([
@@ -23,7 +23,7 @@ const paintPetHead = async (art: RoomArt, figure: string) => {
 };
 
 const paintHead = async (art: RoomArt, figure: string) => {
-  const head = (await art.loadFigureArt(dressPlainly(figure))).portray(FRONT_DIRECTION)?.head;
+  const head = (await art.loadPlainFigure(figure)).portray(FRONT_DIRECTION)?.head;
   return head && paintImage(head);
 };
 

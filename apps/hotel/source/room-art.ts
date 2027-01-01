@@ -1,4 +1,3 @@
-import type { Painters, Portrait, TurnedFigure } from '@volt/interface';
 import {
   type ArtBundle,
   type AvatarEffect,
@@ -31,14 +30,9 @@ import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
 import { keepText } from './keep-loaded.ts';
 import { loadText } from './load-text.ts';
-import { paintImage } from './paint-image.ts';
-import { paintPet } from './paint-pet.ts';
-import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
-const FACE_PREFIX = 'hd-';
 const DEFAULT_LANDSCAPE = 'default';
-const PET_BACKDROP = 'transparent';
 const EMPTY_BUNDLE: ArtBundle = {
   description: undefined,
   palette: new Uint32Array(),
@@ -61,8 +55,6 @@ export interface ArtSources {
 }
 
 const loadStandIns = () => import('./stand-in-art.ts');
-
-type Likeness = Parameters<Painters['loadFigureImage']>[0];
 
 const readLines = (text: string): readonly string[] => text.split('\n');
 
@@ -101,7 +93,7 @@ export class RoomArt {
       locateBadge,
       locateIcon: async ({ kind, typeId }) =>
         `${furnitureIconUrl}/${nameFurnitureIcon((await names)[kind].get(typeId)?.className ?? '')}`,
-      loadFigure: (figure) => this.#loadPlainFigure(figure),
+      loadFigure: (figure) => this.loadPlainFigure(figure),
     });
     this.loadPicture = this.#pictures.load;
     this.forgetPicture = this.#pictures.forget;
@@ -165,36 +157,14 @@ export class RoomArt {
     });
 
   readonly loadFigureArt = async (equippedFigure: EquippedFigure): Promise<FigureArt> =>
-    (await this.#findFigureArt(equippedFigure)) ?? (await loadStandIns()).STAND_IN_FIGURE;
+    (await this.findFigureArt(equippedFigure)) ?? (await loadStandIns()).STAND_IN_FIGURE;
 
-  readonly loadPortrait = async ({ figure, kind }: Likeness): Promise<Portrait | undefined> => {
-    if (kind === 'pet') {
-      const face = await paintPet((await this.#loadPetOf(figure))?.portray(figure));
-      return face && { face, shirtColor: PET_BACKDROP };
-    }
-    const portrait = (await this.#loadPlainFigure(figure)).portray();
-    return portrait && paintPortrait(portrait);
-  };
+  readonly loadPlainFigure = (figure: string): Promise<FigureArt> => this.loadFigureArt(dressPlainly(figure));
 
-  readonly loadFigureImage = async (
-    { figure, kind, petPosture }: Likeness,
-    direction?: number,
-  ): Promise<ImageData | undefined> => {
-    if (kind === 'pet') return paintPet((await this.#loadPetOf(figure))?.drawFullFigure(figure, direction, petPosture));
-    const image = (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
-    return image && paintImage(image);
-  };
+  readonly loadPetOf = (figure: string): Promise<PetArt | undefined> => this.loadPetArt(readPetFigure(figure).typeId);
 
-  readonly loadTurnedFigure = async (figure: string, direction: number): Promise<TurnedFigure | undefined> => {
-    const image = (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
-    return image && { picture: paintImage(image), x: image.offsetX, y: image.offsetY };
-  };
-
-  readonly loadGarmentImage = async (garment: string): Promise<ImageData | undefined> => {
-    const art = await this.#findFigureArt(dressPlainly(garment));
-    const image = garment.startsWith(FACE_PREFIX) ? art?.portray()?.head : art?.drawGarment();
-    return image && paintImage(image);
-  };
+  readonly findFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt | undefined> =>
+    this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const name = (await this.#names)[kind].get(typeId) ?? UNKNOWN_FURNITURE;
@@ -212,18 +182,6 @@ export class RoomArt {
     return this.#furnitureArt.find(artName, async () =>
       readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
     );
-  }
-
-  #loadPetOf(figure: string): Promise<PetArt | undefined> {
-    return this.loadPetArt(readPetFigure(figure).typeId);
-  }
-
-  #loadPlainFigure(figure: string): Promise<FigureArt> {
-    return this.loadFigureArt(dressPlainly(figure));
-  }
-
-  #findFigureArt(equippedFigure: EquippedFigure): Promise<FigureArt | undefined> {
-    return this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
   }
 
   async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt | undefined> {

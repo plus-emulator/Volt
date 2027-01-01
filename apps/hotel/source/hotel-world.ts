@@ -53,11 +53,6 @@ import {
   WiredMenu,
 } from '@volt/world';
 
-const createSafetyWorld = (): Pick<HotelWorld, 'quizzes' | 'reports'> => ({
-  quizzes: new Quizzes(),
-  reports: new Reports(),
-});
-
 const createShopWorld = (): Pick<
   HotelWorld,
   'catalogue' | 'dragonAdoption' | 'marketplace' | 'recycler' | 'targetedOffers' | 'warehouse'
@@ -88,7 +83,6 @@ export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const { preferences, room } = createRoomWorld();
   return {
-    ...createSafetyWorld(),
     ...createShopWorld(),
     ...createWiredWorld(room),
     announcements: new Announcements(),
@@ -122,6 +116,8 @@ export const createHotelWorld = (): HotelWorld => {
     profile: new Profile(),
     progress: new Progress(),
     purse: new Purse(),
+    quizzes: new Quizzes(),
+    reports: new Reports(),
     room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),

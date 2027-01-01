@@ -1,7 +1,7 @@
 import type { BotView } from '@volt/interface';
 import type { FigureArt } from '@volt/scene';
 import { paintImage } from './paint-image.ts';
-import { dressPlainly, type RoomArt } from './room-art.ts';
+import type { RoomArt } from './room-art.ts';
 
 const drawBot: Readonly<Record<BotView, (art: FigureArt) => Parameters<typeof paintImage>[0] | undefined>> = {
   head: (art) => art.portray()?.head,
@@ -10,6 +10,6 @@ const drawBot: Readonly<Record<BotView, (art: FigureArt) => Parameters<typeof pa
 };
 
 export const loadBotImage = async (art: RoomArt, figure: string, view: BotView): Promise<ImageData | undefined> => {
-  const image = drawBot[view](await art.loadFigureArt(dressPlainly(figure)));
+  const image = drawBot[view](await art.loadPlainFigure(figure));
   return image && paintImage(image);
 };

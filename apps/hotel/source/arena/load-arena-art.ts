@@ -15,7 +15,7 @@ export const loadArenaArt = (art: RoomArt, { scenery, players, types }: NeededAr
   Promise.race([
     Promise.allSettled([
       ...types.names.floor.keys().map((typeId) => art.loadFurnitureLook('floor', { typeId, state: '0' })),
-      ...players.map(({ figure, team }) => art.loadFigureImage({ figure: dressForTeam(figure, team), kind: 'player' })),
+      ...players.map(({ figure, team }) => art.loadPlainFigure(dressForTeam(figure, team))),
       scenery?.decode(),
     ]),
     new Promise((resolve) => setTimeout(resolve, LONGEST_WAIT_MILLISECONDS)),
