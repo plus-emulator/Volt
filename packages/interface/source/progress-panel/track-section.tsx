@@ -1,4 +1,4 @@
-import type { PremiumOffer, RewardTrack } from '@volt/world';
+import type { RewardTrack } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { Frame } from '../panel/frames.ts';
@@ -29,7 +29,7 @@ export const TrackSection = (props: SectionProps) => {
   const text = useWindowTexts();
   const tracks = followSource(progress, ({ rewardTracks }) => rewardTracks);
   const describer = createMemo(() => loadDescriber());
-  const [upgradingOffer, setUpgradingOffer] = createSignal<PremiumOffer>();
+  const [upgradingId, setUpgradingId] = createSignal<string>();
   const shown = (): RewardTrack | undefined => tracks().get(props.section ?? '') ?? tracks().values().next().value;
   const listed = () => [shown()].filter((track) => track !== undefined);
   return (
@@ -48,19 +48,11 @@ export const TrackSection = (props: SectionProps) => {
                 description={describer()(`reward_track.${track().id}`)}
                 controls={props.controls}
               />
-              <TrackPrizes
-                track={track()}
-                controls={props.controls}
-                onUpgrade={() => setUpgradingOffer(track().premiumOffer)}
-              />
+              <TrackPrizes track={track()} controls={props.controls} onUpgrade={() => setUpgradingId(track().id)} />
             </header>
-            <TrackTasks
-              track={track()}
-              describe={describer()}
-              onUpgrade={() => setUpgradingOffer(track().premiumOffer)}
-            />
-            <Show when={upgradingOffer() !== undefined && upgradingOffer() === track().premiumOffer}>
-              <PremiumCard track={track()} controls={props.controls} onClose={() => setUpgradingOffer(undefined)} />
+            <TrackTasks track={track()} describe={describer()} onUpgrade={() => setUpgradingId(track().id)} />
+            <Show when={upgradingId() === track().id}>
+              <PremiumCard track={track()} controls={props.controls} onClose={() => setUpgradingId(undefined)} />
             </Show>
           </div>
         )}
