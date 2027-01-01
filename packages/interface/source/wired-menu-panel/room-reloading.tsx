@@ -29,6 +29,7 @@ export const RoomReloading = (props: { readonly controls: WiredMenuControls }) =
       </div>
       <Show when={isAsking()}>
         <ConfirmationCard
+          frame="red"
           question={text('wiredmenu.settings.room_state.roll_back')}
           consequence={text('wiredmenu.settings.room_state.roll_back.warning')}
           confirmTitle={text('generic.ok')}

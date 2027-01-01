@@ -28,6 +28,7 @@ export const ClearVariable = (props: ClearVariableProps) => {
       <Show when={pendingId()} keyed>
         {(variableId) => (
           <ConfirmationCard
+            frame="red"
             question={text('wiredmenu.variable_overview.delete_all.title')}
             consequence={text('wiredmenu.variable_overview.delete_all.desc')}
             confirmTitle={text('generic.ok')}
