@@ -5,13 +5,14 @@ import { ModerationCommands, SubmenuButton } from '../menu-frame/menu-group.tsx'
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { RefillButton } from './refill-button.tsx';
 import { RespectButton } from './respect-button.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
 
 interface SocialButtonsProps {
   readonly controls: Pick<
     HotelControls,
-    'avatar' | 'chatField' | 'friends' | 'moderation' | 'player' | 'room' | 'safety' | 'trade'
+    'askForRespects' | 'avatar' | 'chatField' | 'friends' | 'moderation' | 'player' | 'room' | 'safety' | 'trade'
   >;
   readonly target: Avatar;
   readonly permissions: AvatarPermissions;
@@ -47,6 +48,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
         {readText('infostand.button.whisper')}
       </MenuCommand>
       <RespectButton controls={props.controls} accountId={accountId()} />
+      <RefillButton controls={props.controls} />
       <Show when={isFriend()}>
         <SubmenuButton onPress={() => props.onOpenSubmenu('relationship')}>
           {readText('infostand.link.relationship')}

@@ -17,6 +17,7 @@ export interface HotelSettings {
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
   readonly ducketLimit?: number;
+  readonly respectRefillPrice?: number;
   readonly hotelNews?: NewsColors;
 }
 
@@ -95,6 +96,7 @@ const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
   hasQuests: isOptional(isSwitch),
   hasDailyTasks: isOptional(isSwitch),
   ducketLimit: isOptional(isCount),
+  respectRefillPrice: isOptional(isCount),
   hotelNews: isOptional(isNewsColors),
 };
 

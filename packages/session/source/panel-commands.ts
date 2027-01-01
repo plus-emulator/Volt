@@ -28,6 +28,7 @@ import { PollCommands } from './poll-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
+import { RespectCommands } from './respect-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ScreenCommands } from './screen-commands.ts';
@@ -59,6 +60,7 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   petCare: new PetCareCommands(world.breeding, send),
   preferences: new PreferenceCommands(world, send),
   progress: new ProgressCommands(world.progress, send),
+  respects: new RespectCommands(send),
   trade: new TradeCommands(send),
 });
 

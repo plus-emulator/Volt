@@ -21,6 +21,7 @@ import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
 import { applyRecyclerPacket } from './apply-recycler-packet.ts';
 import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
+import { applyScratchRefusalPacket } from './apply-scratch-refusal-packet.ts';
 import { applyServerFailurePacket } from './apply-server-failure-packet.ts';
 import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
@@ -64,4 +65,5 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyProgressPanelPacket(world, packet.kind, packet);
   applyBullyReportPacket(world.reports, packet.kind, packet);
   applyOwnSafetyPacket(world, packet.kind, packet);
+  applyScratchRefusalPacket(world, packet.kind, packet);
 };

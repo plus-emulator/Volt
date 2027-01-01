@@ -52,6 +52,7 @@ import type { WiredRoomControls } from './wired-room-controls.ts';
 
 export interface HotelControls {
   readonly announcements: AnnouncementControls;
+  readonly askForRespects: () => void;
   readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
   readonly building: BuildingControls;

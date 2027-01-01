@@ -4,11 +4,15 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import { RefillButton } from '../player-menu/refill-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface PlayerSheetButtonsProps {
-  readonly controls: Pick<HotelControls, 'avatar' | 'chatField' | 'friends' | 'player' | 'profile' | 'room' | 'trade'>;
+  readonly controls: Pick<
+    HotelControls,
+    'askForRespects' | 'avatar' | 'chatField' | 'friends' | 'player' | 'profile' | 'room' | 'trade'
+  >;
   readonly target: Avatar;
   readonly onClose: () => void;
 }
@@ -51,6 +55,9 @@ export const PlayerSheetButtons = (props: PlayerSheetButtonsProps) => {
           {readText('infostand.button.respect', { count: respectsLeft() })}
         </PushButton>
       </Show>
+      <RefillButton controls={props.controls}>
+        <ArtIcon name="favourite-chosen" title="" />
+      </RefillButton>
       <PushButton onPress={() => profile.commands.open(props.target.accountId)}>
         <ArtIcon name="friend-open-homepage" title="" />
         Profile

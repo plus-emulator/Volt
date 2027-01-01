@@ -9,6 +9,7 @@ export interface PlayerDetails {
   readonly respectsLeft: number;
   readonly scratchesLeft: number;
   readonly canChangeName: boolean;
+  readonly respectRefillsLeft: number;
 }
 
 export type NameVerdict = 'free' | 'short' | 'long' | 'invalid' | 'taken';
@@ -86,6 +87,10 @@ export class Player extends Subscribable {
 
   spendScratch(): void {
     if (this.#details) this.describe({ ...this.#details, scratchesLeft: this.#details.scratchesLeft - 1 });
+  }
+
+  regainScratch(): void {
+    if (this.#details) this.describe({ ...this.#details, scratchesLeft: this.#details.scratchesLeft + 1 });
   }
 
   permit(permissions: Iterable<string>): void {

@@ -87,6 +87,13 @@ const ALERT_DESCRIBERS: AlertDescribers = {
   }),
   reportReplied: ({ text }) => ({ title: { key: 'help.cfh.reply.title' }, text }),
   reportSent: ({ text }) => ({ title: { key: 'help.cfh.sent.title' }, text: text || { key: 'help.cfh.sent.text' } }),
+  scratchRefused: ({ accountDays, requiredDays }) => ({
+    title: { key: 'error.title' },
+    text: {
+      key: 'room.error.pets.respectfailed',
+      values: { required_age: requiredDays, avatar_age: accountDays },
+    },
+  }),
   serverFailed: ({ errorCode }) =>
     errorCode === ROOM_IN_MAINTENANCE
       ? { title: { key: 'connection.room.maintenance.title' }, text: { key: 'connection.room.maintenance.desc' } }
