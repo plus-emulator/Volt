@@ -1,4 +1,4 @@
-import { encodeCountUnreadForums, type IncomingPacket } from '@volt/protocol';
+import { encodeCountUnreadForums } from '@volt/protocol';
 import {
   encodeChangeForumSettings,
   encodeChangeForumThread,
@@ -22,14 +22,21 @@ import {
 } from '@volt/world';
 import type { ForumsWorld } from './apply-forums-packet.ts';
 import { FORUM_LISTS, FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const NEW_THREAD = 0;
 const NO_GROUP = 0;
 
+type StartedThread = Pick<ForumThread, 'id' | 'lastMessageId' | 'messageCount'>;
+
 const writeLines = (text: string): string => text.replaceAll('\n', '\r');
 
 export class ForumCommands {
+  static readonly follow = createPanelApplier<ForumCommands>({
+    forumReplySent: (forums, { message, threadId }) => forums.#showReply(threadId, message.position),
+    forumThreadStarted: (forums, { groupId, thread }) => forums.#showNewThread(groupId, thread),
+  });
   readonly #forums: Forums;
   readonly #openForum: OpenForum;
   readonly #send: PacketSender;
@@ -135,16 +142,16 @@ export class ForumCommands {
     else this.close();
   };
 
-  follow(packet: IncomingPacket): void {
-    if (packet.kind === 'forumReplySent' && packet.threadId === this.#openForum.openThread?.thread.id) {
-      this.requestMessages(Math.floor(packet.message.position / FORUM_PAGE_SIZE));
-    }
-    if (packet.kind === 'forumThreadStarted' && packet.groupId === this.#openForum.groupId) {
-      const { id, lastMessageId, messageCount } = packet.thread;
-      this.#openForum.markRead(id, messageCount, lastMessageId);
-      this.#openForum.leaveThread();
-      this.requestThreads(0);
-    }
+  #showReply(threadId: number, position: number): void {
+    if (threadId !== this.#openForum.openThread?.thread.id) return;
+    this.requestMessages(Math.floor(position / FORUM_PAGE_SIZE));
+  }
+
+  #showNewThread(groupId: number, { id, lastMessageId, messageCount }: StartedThread): void {
+    if (groupId !== this.#openForum.groupId) return;
+    this.#openForum.markRead(id, messageCount, lastMessageId);
+    this.#openForum.leaveThread();
+    this.requestThreads(0);
   }
 
   #choose(groupId: number | undefined): void {

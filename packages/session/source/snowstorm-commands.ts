@@ -1,4 +1,3 @@
-import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeBuyMatches,
   encodeJoinLobby,
@@ -15,6 +14,7 @@ import {
   encodeRequestWeeklyScores,
 } from '@volt/protocol/panel-packets.ts';
 import { type MatchRankingRequest, RANKING_PAGE_SIZE, type Room, type Snowstorm } from '@volt/world';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const SNOWSTORM = 0;
@@ -45,6 +45,12 @@ export interface RoomDoors {
 }
 
 export class SnowstormCommands {
+  static readonly follow = createPanelApplier<SnowstormCommands>({
+    arenaEntered: (snowstorm) => snowstorm.#leaveRoom(),
+    previousRoomReturned: (snowstorm) => {
+      if (snowstorm.#world.snowstorm.arena) snowstorm.#returnToRoom();
+    },
+  });
   readonly #world: PlayedWorld;
   readonly #doors: RoomDoors;
   readonly #send: PacketSender;
@@ -81,13 +87,10 @@ export class SnowstormCommands {
     this.#rankingTimer = setTimeout(() => this.#sendRankingRequest(request), delay);
   };
 
-  follow(kind: IncomingPacket['kind']): void {
-    const { room, snowstorm } = this.#world;
-    if (kind === 'arenaEntered') {
-      if (room.visit.phase !== 'outside') this.#previousRoomId = room.visit.roomId;
-      this.#doors.leaveRoom();
-    }
-    if (kind === 'previousRoomReturned' && snowstorm.arena) this.#returnToRoom();
+  #leaveRoom(): void {
+    const { phase, roomId } = this.#world.room.visit;
+    if (phase !== 'outside') this.#previousRoomId = roomId;
+    this.#doors.leaveRoom();
   }
 
   #returnToRoom(): void {

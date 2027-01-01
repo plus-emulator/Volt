@@ -17,7 +17,6 @@ import {
   encodeSaveSearch,
   encodeSearchRooms,
   encodeUnfoldSection,
-  type IncomingPacket,
 } from '@volt/protocol';
 import {
   joinRoomQuery,
@@ -28,6 +27,7 @@ import {
   type RoomSearch,
   splitRoomQuery,
 } from '@volt/world';
+import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
 import { shortenTag } from './room-tags.ts';
@@ -35,11 +35,6 @@ import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
 const CLOSED_PANE_WIDTH = 425;
 const OPEN_PANE_WIDTH = 578;
-const CLOSED_ROOM_ANSWERS: ReadonlySet<IncomingPacket['kind']> = new Set([
-  'doorbellRung',
-  'doorKeptShut',
-  'hotelError',
-]);
 
 interface NavigatorWorld {
   readonly navigator: Navigator;
@@ -47,6 +42,13 @@ interface NavigatorWorld {
 }
 
 export class NavigatorCommands {
+  static readonly follow = createApplier<NavigatorCommands>({
+    roomEntered: (navigator, { roomId }) => navigator.requestRoomDetails(roomId),
+    roomChanged: (navigator, { roomId }) => navigator.requestRoomDetails(roomId),
+    doorbellRung: (navigator) => navigator.#nameClosedRoom(),
+    doorKeptShut: (navigator) => navigator.#nameClosedRoom(),
+    hotelError: (navigator) => navigator.#nameClosedRoom(),
+  });
   readonly #navigator: Navigator;
   readonly #room: Room;
   readonly #send: PacketSender;
@@ -56,11 +58,6 @@ export class NavigatorCommands {
     this.#room = room;
     this.#send = send;
   }
-
-  readonly follow = (packet: IncomingPacket): void => {
-    if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.requestRoomDetails(packet.roomId);
-    if (CLOSED_ROOM_ANSWERS.has(packet.kind)) this.#nameClosedRoom();
-  };
 
   readonly requestRoomDetails = (roomId: number): void => {
     this.#send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));

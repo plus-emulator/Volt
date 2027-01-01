@@ -1,9 +1,14 @@
-import type { IncomingPacket, InventoryListedPacket } from '@volt/protocol';
+import type { InventoryListedPacket } from '@volt/protocol';
 import { encodeRequestInventory } from '@volt/protocol/panel-packets.ts';
 import type { Inventory } from '@volt/world';
+import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 export class InventoryCommands {
+  static readonly follow = createApplier<InventoryCommands>({
+    inventoryOutdated: (inventory) => inventory.#refresh(),
+    inventoryListed: (inventory, packet) => inventory.#finish(packet),
+  });
   readonly #inventory: Inventory;
   readonly #send: PacketSender;
   #isAwaited = false;
@@ -12,11 +17,6 @@ export class InventoryCommands {
   constructor(inventory: Inventory, send: PacketSender) {
     this.#inventory = inventory;
     this.#send = send;
-  }
-
-  follow(packet: IncomingPacket): void {
-    if (packet.kind === 'inventoryOutdated') this.#refresh();
-    if (packet.kind === 'inventoryListed') this.#finish(packet);
   }
 
   readonly request = (): void => {

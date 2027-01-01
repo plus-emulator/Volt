@@ -108,14 +108,14 @@ export const createPanelCommands = (sources: CommandSources) => ({
 export type PanelCommands = ReturnType<typeof createPanelCommands>;
 
 export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacket): void => {
-  commands.forums.follow(packet);
-  commands.groups.follow(packet.kind);
-  commands.members.follow(packet.kind);
-  commands.moderation.follow(packet);
-  commands.inventory.follow(packet);
-  commands.companions.follow(packet);
-  if (packet.kind === 'wiredVariablesHashed') commands.wired.refreshVariables(packet.hash);
-  commands.wiredChests.follow(packet);
-  commands.wiredTrade.follow(packet);
-  commands.snowstorm.follow(packet.kind);
+  ForumCommands.follow(commands.forums, packet.kind, packet);
+  GroupCommands.follow(commands.groups, packet.kind, packet);
+  MemberCommands.follow(commands.members, packet.kind, packet);
+  ModerationCommands.follow(commands.moderation, packet.kind, packet);
+  InventoryCommands.follow(commands.inventory, packet.kind, packet);
+  CompanionCommands.follow(commands.companions, packet.kind, packet);
+  WiredCommands.follow(commands.wired, packet.kind, packet);
+  WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
+  WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);
+  SnowstormCommands.follow(commands.snowstorm, packet.kind, packet);
 };

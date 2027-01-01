@@ -17,7 +17,6 @@ import {
   type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
-  type ServerFailedPacket,
 } from '@volt/protocol';
 import type { PluginMessage } from '@volt/world';
 import { AvatarCommands } from './avatar-commands.ts';
@@ -31,6 +30,7 @@ import type { HotelWorld } from './hotel-world.ts';
 import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import type { EarlySocket } from './open-socket.ts';
+import { createApplier } from './packet-appliers.ts';
 import { PacketIntake } from './packet-intake.ts';
 import type { PacketSender } from './packet-sender.ts';
 import type { PanelCommands } from './panel-commands.ts';
@@ -40,7 +40,6 @@ import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { LOGGED_OUT_REASON, SessionEnding, type SessionStatus } from './session-ending.ts';
 import { TargetedOfferCommands } from './targeted-offer-commands.ts';
 
-const EARNINGS_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set(['earningsAdded', 'earningsClaimed']);
 const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
 const FIRST_CLOSING_CODE = 1001;
 const LAST_CLOSING_CODE = 1019;
@@ -55,6 +54,22 @@ interface SessionOptions {
 }
 
 export class HotelSession {
+  static readonly #follow = createApplier<HotelSession>({
+    ping: (session) => session.#socket.send(encodePong()),
+    loginAccepted: (session) => session.#welcome(),
+    loginRefused: (session, { reason }) => session.#ending.endWithReason(reason, session.#isArriving),
+    homeRoomChosen: (session, { homeRoomId }) => session.#arrive(homeRoomId),
+    maintenanceAnnounced: (session, { isUnderMaintenance }) => session.#ending.announceMaintenance(isUnderMaintenance),
+    catalogueChanged: (session) => session.#refreshCatalogue(),
+    roomForwarded: (session, { roomId }) => session.enterRoom(roomId),
+    roomCreated: (session, { roomId }) => session.enterRoom(roomId),
+    doorOpened: (session, packet) => session.#enterOpenedRoom(packet),
+    roomEntered: (session) => session.rankings.requestAll(),
+    groupFounded: (session, packet) => session.#showFoundedGroup(packet),
+    earningsAdded: (session) => session.#requestEarnings(),
+    earningsClaimed: (session) => session.#requestEarnings(),
+    pluginMessageReceived: (session, packet) => session.#options.world.pluginMessages.receive(packet),
+  });
   readonly avatar: AvatarCommands;
   readonly clicks: ClickCommands;
   readonly club: ClubCommands;
@@ -83,9 +98,7 @@ export class HotelSession {
       world: options.world,
       doors: this,
       send,
-      handle: (packet) => {
-        if (!this.#isBlockedName(packet)) this.#handle(packet);
-      },
+      handle: (packet) => this.#handle(packet),
     });
     this.panelCommands = deferCommands(this.#intake.runCommand);
     this.avatar = new AvatarCommands(options.world.player, send);
@@ -176,31 +189,15 @@ export class HotelSession {
   }
 
   #handle(packet: IncomingPacket): void {
-    if (packet.kind === 'ping') this.#socket.send(encodePong());
-    else if (packet.kind === 'loginAccepted') this.#welcome();
-    else if (packet.kind === 'loginRefused') this.#ending.endWithReason(packet.reason, this.#isArriving);
-    else if (packet.kind === 'serverFailed') this.#receiveFailure(packet);
-    else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
-    else if (packet.kind === 'roomForwarded' || packet.kind === 'roomCreated') this.enterRoom(packet.roomId);
-    else this.#apply(packet);
-  }
-
-  #receiveFailure(packet: ServerFailedPacket): void {
-    if (isClosingCode(packet.errorCode)) this.disconnect();
-    else this.#apply(packet);
-  }
-
-  #apply(packet: IncomingPacket): void {
-    if (packet.kind === 'maintenanceAnnounced') this.#ending.announceMaintenance(packet.isUnderMaintenance);
-    if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
-    if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
-    if (packet.kind === 'homeRoomChosen') this.#arrive(packet.homeRoomId);
-    if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
+    if (this.#isBlockedName(packet)) return;
+    if (packet.kind === 'serverFailed' && isClosingCode(packet.errorCode)) {
+      this.disconnect();
+      return;
+    }
     this.#intake.apply(packet);
-    this.navigator.follow(packet);
-    this.music.follow(packet);
-    if (EARNINGS_CHANGES.has(packet.kind)) this.#requestEarnings();
-    if (packet.kind === 'roomEntered') this.rankings.requestAll();
+    NavigatorCommands.follow(this.navigator, packet.kind, packet);
+    MusicCommands.follow(this.music, packet.kind, packet);
+    HotelSession.#follow(this, packet.kind, packet);
   }
 
   #arrive(homeRoomId: number): void {

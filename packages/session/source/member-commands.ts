@@ -1,4 +1,3 @@
-import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeAcceptGroupMember,
   encodeAnswerGroupInvitation,
@@ -17,19 +16,11 @@ import {
 } from '@volt/protocol/panel-packets.ts';
 import type { GroupInvitationPolicy, GroupInvitations, MemberSearch, OpenGroup } from '@volt/world';
 import { GROUP_INVITATION_POLICIES, MEMBER_FILTERS } from './group-numbers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const ACCEPT = 0;
 const DECLINE = 1;
-
-const MEMBER_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
-  'groupMemberChanged',
-  'groupMemberRemoved',
-  'groupMemberRefused',
-  'groupMembershipRequested',
-  'groupInvitationAnswered',
-  'groupInvitationSent',
-]);
 
 interface MemberWorld {
   readonly groupInvitations: GroupInvitations;
@@ -37,6 +28,14 @@ interface MemberWorld {
 }
 
 export class MemberCommands {
+  static readonly follow = createPanelApplier<MemberCommands>({
+    groupMemberChanged: (members) => members.#searchAgain(),
+    groupMemberRemoved: (members) => members.#searchAgain(),
+    groupMemberRefused: (members) => members.#searchAgain(),
+    groupMembershipRequested: (members) => members.#searchAgain(),
+    groupInvitationAnswered: (members) => members.#searchAgain(),
+    groupInvitationSent: (members) => members.#searchAgain(),
+  });
   readonly #invitations: GroupInvitations;
   readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
@@ -111,8 +110,8 @@ export class MemberCommands {
     this.#send(encodeChangeGroupInvitationPolicy({ policy: GROUP_INVITATION_POLICIES.indexOf(policy) }));
   };
 
-  follow(kind: IncomingPacket['kind']): void {
+  #searchAgain(): void {
     const { memberPage } = this.#openGroup;
-    if (MEMBER_CHANGES.has(kind) && memberPage) this.search(memberPage);
+    if (memberPage) this.search(memberPage);
   }
 }

@@ -7,29 +7,28 @@ import {
   encodeRequestPlaylist,
   encodeRequestSongs,
   encodeUseFurniture,
-  type IncomingPacket,
 } from '@volt/protocol';
 import type { Music } from '@volt/world';
+import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const MOST_SONGS_PER_REQUEST = 100;
 const FIRST_POSITION = 0;
 
-const SONG_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set(['playlistListed', 'discsListed', 'songStarted']);
-
 export class MusicCommands {
+  static readonly follow = createApplier<MusicCommands>({
+    roomEntered: (music) => music.#send(encodeRequestCurrentSong()),
+    officialSongFound: (music, { songId }) => music.#requestUnknownSongs(songId),
+    playlistListed: (music) => music.#requestUnknownSongs(),
+    discsListed: (music) => music.#requestUnknownSongs(),
+    songStarted: (music) => music.#requestUnknownSongs(),
+  });
   readonly music: Music;
   readonly #send: PacketSender;
 
   constructor(music: Music, send: PacketSender) {
     this.music = music;
     this.#send = send;
-  }
-
-  follow(packet: IncomingPacket): void {
-    if (packet.kind === 'roomEntered') this.#send(encodeRequestCurrentSong());
-    if (packet.kind === 'officialSongFound') this.#requestUnknownSongs(packet.songId);
-    if (SONG_CHANGES.has(packet.kind)) this.#requestUnknownSongs();
   }
 
   readonly requestTracks = (): void => {

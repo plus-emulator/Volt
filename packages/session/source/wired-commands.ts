@@ -12,6 +12,7 @@ import {
   encodeShareWiredAddons,
 } from '@volt/protocol/panel-packets.ts';
 import type { Wired, WiredBox, WiredCategory, WiredSettings } from '@volt/world';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 type SavedWired = WiredSettings & Pick<WiredBox, 'furnitureId'>;
@@ -26,6 +27,9 @@ const SAVE_ENCODERS: Readonly<Record<WiredCategory, (saved: SavedWired) => Uint8
 };
 
 export class WiredCommands {
+  static readonly follow = createPanelApplier<WiredCommands>({
+    wiredVariablesHashed: (wired, { hash }) => wired.refreshVariables(hash),
+  });
   readonly #wired: Wired;
   readonly #send: PacketSender;
 

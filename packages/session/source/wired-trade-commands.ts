@@ -1,4 +1,3 @@
-import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeAcceptWiredTrade,
   encodeCancelWiredTrade,
@@ -7,19 +6,19 @@ import {
   encodeSaveContract,
 } from '@volt/protocol/panel-packets.ts';
 import type { WiredChests, WiredContract } from '@volt/world';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 export class WiredTradeCommands {
+  static readonly follow = createPanelApplier<WiredTradeCommands>({
+    contractOffered: (trade, packet) => trade.#send(encodeOpenContract(packet)),
+  });
   readonly #chests: WiredChests;
   readonly #send: PacketSender;
 
   constructor(chests: WiredChests, send: PacketSender) {
     this.#chests = chests;
     this.#send = send;
-  }
-
-  follow(packet: IncomingPacket): void {
-    if (packet.kind === 'contractOffered') this.#send(encodeOpenContract(packet));
   }
 
   readonly offer = (furnitureIds: readonly number[]): void =>

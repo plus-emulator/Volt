@@ -1,4 +1,3 @@
-import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeGroupBadge,
   encodeChangeGroupColors,
@@ -28,30 +27,12 @@ import {
   type WantedMembers,
 } from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
+import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const PAGE_SIZE = 20;
 const UNUSED_REQUEST_ID = 0;
 const NO_PART = 0;
-
-const GROUP_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
-  'groupChanged',
-  'groupMemberChanged',
-  'groupMemberRemoved',
-  'groupMemberRefused',
-  'groupMembershipRequested',
-  'groupJoinRefused',
-  'favouriteGroupChanged',
-  'groupInvitationAnswered',
-  'ownGroupsListed',
-]);
-const LIST_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
-  'groupDeleted',
-  'groupFounded',
-  'groupMemberRemoved',
-  'groupInvitationAnswered',
-  'groupInvitationChanged',
-]);
 
 const writePieces = (pieces: readonly BadgePiece[]): readonly number[] =>
   pieces
@@ -59,6 +40,20 @@ const writePieces = (pieces: readonly BadgePiece[]): readonly number[] =>
     .flatMap(({ colorId, partId, position }) => [partId, colorId, position]);
 
 export class GroupCommands {
+  static readonly follow = createApplier<GroupCommands>({
+    groupChanged: (groups) => groups.#refreshGroup(),
+    groupMemberChanged: (groups) => groups.#refreshGroup(),
+    groupMemberRefused: (groups) => groups.#refreshGroup(),
+    groupMembershipRequested: (groups) => groups.#refreshGroup(),
+    groupJoinRefused: (groups) => groups.#refreshGroup(),
+    favouriteGroupChanged: (groups) => groups.#refreshGroup(),
+    ownGroupsListed: (groups) => groups.#refreshGroup(),
+    groupMemberRemoved: (groups) => groups.#refreshAll(),
+    groupInvitationAnswered: (groups) => groups.#refreshAll(),
+    groupInvitationChanged: (groups) => groups.#searchAgain(),
+    groupDeleted: (groups) => groups.#searchAgain(),
+    groupFounded: (groups) => groups.#searchAgain(),
+  });
   readonly #groups: Groups;
   readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
@@ -160,14 +155,18 @@ export class GroupCommands {
     this.#send(encodeDeleteGroup({ groupId }));
   };
 
-  follow(kind: IncomingPacket['kind']): void {
-    if (GROUP_CHANGES.has(kind)) this.#refreshGroup();
-    if (LIST_CHANGES.has(kind) && this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
-  }
-
   #openPart(wanted: WantedGroupPart): void {
     this.#openGroup.wantPart(wanted);
     this.#send(encodeRequestGroup({ groupId: wanted.groupId, isOpening: true }));
+  }
+
+  #refreshAll(): void {
+    this.#refreshGroup();
+    this.#searchAgain();
+  }
+
+  #searchAgain(): void {
+    if (this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
   }
 
   #refreshGroup(): void {

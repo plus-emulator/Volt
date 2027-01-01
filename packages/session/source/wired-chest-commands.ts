@@ -1,4 +1,3 @@
-import type { IncomingPacket } from '@volt/protocol';
 import {
   encodeChangeChestNotices,
   encodeChangeChestSafety,
@@ -16,11 +15,15 @@ import {
   encodeWithdrawChestFurniture,
 } from '@volt/protocol/panel-packets.ts';
 import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, TransactionPage, WiredChests } from '@volt/world';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const TRANSACTIONS_PAUSE_MILLISECONDS = 280;
 
 export class WiredChestCommands {
+  static readonly follow = createPanelApplier<WiredChestCommands>({
+    chestOffered: (chests, packet) => chests.#send(encodeOpenChest(packet)),
+  });
   readonly #chests: WiredChests;
   readonly #send: PacketSender;
   #nextTransactionsRequestAt = Number.NEGATIVE_INFINITY;
@@ -28,10 +31,6 @@ export class WiredChestCommands {
   constructor(chests: WiredChests, send: PacketSender) {
     this.#chests = chests;
     this.#send = send;
-  }
-
-  follow(packet: IncomingPacket): void {
-    if (packet.kind === 'chestOffered') this.#send(encodeOpenChest(packet));
   }
 
   readonly close = (): void => {
