@@ -13,13 +13,14 @@
     box-sizing: border-box;
     padding: 0 1.8125rem 1.25rem 1.875rem;
     font-size: 0.6875rem;
-    line-height: 1.2;
+    line-height: 1.12;
     text-shadow: 0 0.0625rem 0 rgb(255 255 255 / 70%);
     overflow: visible;
 
     & h3 {
       margin: 0;
       font-size: 0.875rem;
+      line-height: 1.2;
     }
 
     & p {
@@ -35,6 +36,7 @@
     gap: 0.1875rem;
     block-size: 1.5625rem;
     margin-block-start: -1.125rem;
+    margin-inline-end: 0.0625rem;
     pointer-events: none;
   }
 
