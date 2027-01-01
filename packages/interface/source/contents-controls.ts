@@ -6,13 +6,16 @@ import type {
   MoodLightPreset,
   MysteryKeys,
   NoteContent,
+  OpenedGiftContent,
   OwnedFurniture,
   SkipDirection,
   VideoScreen,
   WorkbenchContent,
 } from '@volt/world';
+import type { Accessor } from 'solid-js';
 import type { FigureControls } from './figure-controls.ts';
 import type { FurnitureSettings } from './furniture-settings.ts';
+import type { OpenedFurniture } from './opened-furniture.ts';
 
 export type FurnitureFinder = (className: string) => Pick<OwnedFurniture, 'kind' | 'typeId'> | undefined;
 
@@ -25,6 +28,9 @@ export interface WorkbenchControls {
 
 export interface ContentsControls {
   readonly contents: FurnitureContents;
+  readonly opened: Accessor<OpenedFurniture | undefined>;
+  readonly close: () => void;
+  readonly closeGroup: () => void;
   readonly settings: FurnitureSettings;
   readonly workbench: WorkbenchControls;
   readonly writeNote: (note: NoteContent) => void;
@@ -33,8 +39,11 @@ export interface ContentsControls {
   readonly changeMoodLight: (preset: MoodLightPreset) => void;
   readonly previewMoodLight: (preset: MoodLightPreset | undefined) => void;
   readonly redeemCredits: (furnitureId: number) => void;
-  readonly openGift: (furnitureId: number, senderName: string) => void;
-  readonly openRecyclerBox: (furnitureId: number, typeId: number) => void;
+  readonly openGift: (
+    furnitureId: number,
+    wrapping: Partial<Pick<OpenedGiftContent, 'recyclerBoxTypeId' | 'senderFigure' | 'senderName'>>,
+  ) => void;
+  readonly takeOpenedGift: (furnitureId: number) => boolean;
   readonly giveBack: (recipientName: string) => void;
   readonly consumeFurniture: (furnitureId: number) => void;
   readonly loadFigureRules: () => Promise<string>;

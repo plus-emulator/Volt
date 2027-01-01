@@ -13,36 +13,11 @@ export interface NoteContent {
   readonly text: string;
 }
 
-export interface TrophyContent {
-  readonly kind: 'trophy';
-  readonly furnitureId: number;
-  readonly typeId: number;
-  readonly winnerName: string;
-  readonly date: string;
-  readonly text: string;
-}
-
 export interface MoodLightContent {
   readonly kind: 'moodLight';
   readonly furnitureId: number;
   readonly presetNumber: number;
   readonly presets: readonly MoodLightPreset[];
-}
-
-export interface CreditsContent {
-  readonly kind: 'credits';
-  readonly furnitureId: number;
-  readonly credits: number;
-}
-
-export interface GiftContent {
-  readonly kind: 'gift';
-  readonly furnitureId: number;
-  readonly message: string;
-  readonly senderName: string;
-  readonly senderFigure: string;
-  readonly isFromStaff: boolean;
-  readonly canOpen: boolean;
 }
 
 export interface OpenedGiftContent {
@@ -87,51 +62,17 @@ export interface GroupFurniture {
   readonly hasForum: boolean;
 }
 
-export type LiveTopic =
-  | 'areaHider'
-  | 'backdrop'
-  | 'badgeDisplay'
-  | 'engraving'
-  | 'figureGate'
-  | 'mannequin'
-  | 'musicPlayer'
-  | 'oneTimeUse'
-  | 'photo'
-  | 'recolorable'
-  | 'recyclerBox'
-  | 'seed'
-  | 'skullEngraving'
-  | 'stackHeight'
-  | 'treatment'
-  | 'walkHeight'
-  | 'wantedEngraving';
-
-export interface LiveContent {
-  readonly kind: 'live';
-  readonly topic: LiveTopic;
-  readonly furnitureId: number;
-}
-
 export type FurnitureContent =
   | NoteContent
-  | TrophyContent
   | MoodLightContent
-  | CreditsContent
-  | GiftContent
   | OpenedGiftContent
   | FriendLockContent
   | MysteryBoxContent
   | MysteryPrizeContent
   | PetPackageContent
-  | WorkbenchContent
-  | LiveContent;
+  | WorkbenchContent;
 
 export class FurnitureContents extends Subscribable {
-  lastSenderName = '';
-  lastSenderFigure = '';
-  lastGiftId: number | undefined;
-  lastRecyclerBoxTypeId: number | undefined;
-  lastUsedFurnitureId = 0;
   #shown: FurnitureContent | undefined;
   #group: GroupFurniture | undefined;
 
@@ -161,13 +102,13 @@ export class FurnitureContents extends Subscribable {
     this.announce();
   }
 
-  readonly close = (): void => {
+  close(): void {
     if (this.#shown) this.show(undefined);
-  };
+  }
 
-  readonly closeGroup = (): void => {
+  closeGroup(): void {
     if (this.#group) this.describeGroup(undefined);
-  };
+  }
 
   #loseFurniture(hasLeftRoom: boolean): void {
     const shown = this.#shown;

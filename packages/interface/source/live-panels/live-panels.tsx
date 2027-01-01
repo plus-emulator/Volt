@@ -1,4 +1,3 @@
-import type { LiveContent, LiveTopic } from '@volt/world';
 import { type Component, Show } from 'solid-js';
 import { AreaHiderPanel } from '../area-hider-panel/area-hider-panel.tsx';
 import { BackdropPanel } from '../backdrop-panel/backdrop-panel.tsx';
@@ -8,6 +7,7 @@ import { FigureGatePanel } from '../figure-gate-panel/figure-gate-panel.tsx';
 import { MannequinPanel } from '../mannequin-panel/mannequin-panel.tsx';
 import { MusicPanel } from '../music-panel/music-panel.tsx';
 import { OneTimeUsePanel } from '../one-time-use-panel/one-time-use-panel.tsx';
+import type { LiveContent, LiveTopic } from '../opened-furniture.ts';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
 import { RecolorPanel } from '../recolor-panel/recolor-panel.tsx';
 import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';

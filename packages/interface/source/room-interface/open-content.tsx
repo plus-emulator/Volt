@@ -14,7 +14,9 @@ interface OpenContentProps {
 }
 
 export const OpenContent = (props: OpenContentProps) => {
-  const content = followSource(props.controls.contents.contents, ({ shown }) => shown);
+  const { contents, opened } = props.controls.contents;
+  const sent = followSource(contents, ({ shown }) => shown);
+  const content = () => opened() ?? sent();
   followPickedUp(props.controls);
   return (
     <>

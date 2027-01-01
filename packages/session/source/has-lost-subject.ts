@@ -7,6 +7,7 @@ import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
 import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
 import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
+import { ContentsCommands } from './contents-commands.ts';
 import { WiredChestCommands } from './wired-chest-commands.ts';
 import { WiredTradeCommands } from './wired-trade-commands.ts';
 
@@ -21,6 +22,7 @@ const ROOM_APPLIERS = [
   applyWiredPacket,
   applyWiredChestsPacket,
   applyWiredMenuPacket,
+  ContentsCommands.follow,
   WiredChestCommands.follow,
   WiredTradeCommands.follow,
 ];

@@ -1,14 +1,15 @@
 import type { Contributions, FurnitureMenuName, PanelName } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import { type FurnitureContents, type FurnitureReference, type Player, readEngraving, type Room } from '@volt/world';
+import { type FurnitureReference, type Player, readEngraving, type Room } from '@volt/world';
+import type { FurniturePanel } from './furniture-panel.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
 export interface UserOptions {
   readonly room: Room;
   readonly player: Player;
-  readonly contents: FurnitureContents;
+  readonly furniturePanel: FurniturePanel;
   readonly session: HotelSession;
   readonly scene: RoomScene;
   readonly contributions: Contributions;
@@ -73,9 +74,7 @@ export class FurnitureUser {
   };
 
   use(furniture: TouchedFurniture): void {
-    const { contents, scene } = this.#options;
-    contents.lastUsedFurnitureId = furniture.id;
-    const art = scene.findFurnitureArt(furniture);
+    const art = this.#options.scene.findFurnitureArt(furniture);
     if (!art?.purpose) this.switch(furniture);
     else if (this.hasPurposeForPlayer(furniture)) void this.#usePurpose(furniture, art, art.purpose);
   }

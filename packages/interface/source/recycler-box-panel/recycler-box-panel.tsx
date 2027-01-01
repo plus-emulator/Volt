@@ -11,7 +11,9 @@ export const RecyclerBoxPanel = (props: LivePanelProps) => {
       date={furniture().state}
       controls={props.controls}
       onOpen={
-        isOwn() ? () => props.controls.contents.openRecyclerBox(props.furnitureId, furniture().typeId) : undefined
+        isOwn()
+          ? () => props.controls.contents.openGift(props.furnitureId, { recyclerBoxTypeId: furniture().typeId })
+          : undefined
       }
       onClose={props.onClose}
     />

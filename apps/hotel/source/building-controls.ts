@@ -7,18 +7,19 @@ import type {
 } from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, Inventory, Room } from '@volt/world';
+import type { Inventory, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createColumnLoaders } from './furniture-columns.ts';
+import type { FurniturePanel } from './furniture-panel.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
 interface ControlSources {
   readonly room: Room;
-  readonly contents: FurnitureContents;
   readonly inventory: Inventory;
   readonly session: HotelSession;
+  readonly furniturePanel: FurniturePanel;
   readonly user: FurnitureUser;
   readonly builder: RoomBuilder;
   readonly artSources: Pick<ArtSources, 'assetUrl' | 'names'>;
@@ -76,7 +77,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     requestInventory: session.panelCommands.inventory.request,
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     ...createFurnitureTaking(),
-    treatPet: ({ id }) => sources.contents.show({ kind: 'live', topic: 'treatment', furnitureId: id }),
+    treatPet: ({ id }) => sources.furniturePanel.open({ kind: 'live', topic: 'treatment', furnitureId: id }),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
     pickUp: (furniture) => builder.pickUp(furniture),

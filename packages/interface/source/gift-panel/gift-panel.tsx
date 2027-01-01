@@ -1,7 +1,7 @@
-import type { GiftContent } from '@volt/world';
 import { Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
+import type { GiftContent } from '../opened-furniture.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -29,7 +29,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
           : text('widget.furni.present.window.title')
       }
       rules={GIFT_RULES}
-      onClose={props.controls.contents.close}
+      onClose={props.controls.close}
     >
       <div class={styles['gift']}>
         <GiftAdvice isFromStaff={props.gift.isFromStaff} senderName={props.gift.senderName} />
@@ -38,7 +38,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
           <LookButton
             look="thick"
             isMainAction
-            onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}
+            onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift)}
           >
             {text('widget.furni.present.open_gift')}
           </LookButton>

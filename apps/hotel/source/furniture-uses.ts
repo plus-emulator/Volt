@@ -1,5 +1,6 @@
+import type { LiveTopic } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
-import { type LiveTopic, readBillboard, readEngraving } from '@volt/world';
+import { readBillboard, readEngraving } from '@volt/world';
 import type { FurnitureUser, UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -27,7 +28,7 @@ export class FurnitureUses {
       badgeDisplay: this.#show('badgeDisplay'),
       billboard: ({ id }) => this.#openWebsite(id),
       counterClock: (clock) => switchFurniture(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
-      credits: ({ id }, { credits }) => options.contents.show({ kind: 'credits', furnitureId: id, credits }),
+      credits: ({ id }, { credits }) => options.furniturePanel.open({ kind: 'credits', furnitureId: id, credits }),
       dice: (dice) => this.#playDice(dice),
       figureGate: this.#show('figureGate'),
       forum: ({ id }) => this.#openForum(id),
@@ -39,7 +40,7 @@ export class FurnitureUses {
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
       musicPlayer: (player) => this.#useMusicPlayer(player),
-      mysteryBox: (box) => furniture.use(box),
+      mysteryBox: ({ id }) => contents.openMysteryBox(id),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: this.#show('oneTimeUse'),
       petTreatment: this.#show('treatment'),
@@ -70,7 +71,7 @@ export class FurnitureUses {
   }
 
   #show(topic: LiveTopic): (furniture: TouchedFurniture) => void {
-    return ({ id }) => this.#options.contents.show({ kind: 'live', topic, furnitureId: id });
+    return ({ id }) => this.#options.furniturePanel.open({ kind: 'live', topic, furnitureId: id });
   }
 
   #openWebsite(id: number): void {
@@ -116,17 +117,17 @@ export class FurnitureUses {
   }
 
   #readTrophy(id: number): void {
-    const { contents, room } = this.#options;
+    const { furniturePanel, room } = this.#options;
     const trophy = room.floorFurniture.get(id);
     if (!trophy) return;
     const [winnerName = '', date = '', ...lines] = trophy.state.split(TROPHY_LINE_SEPARATOR);
     const text = lines.join(TROPHY_LINE_SEPARATOR);
-    contents.show({ kind: 'trophy', furnitureId: id, typeId: trophy.typeId, winnerName, date, text });
+    furniturePanel.open({ kind: 'trophy', furnitureId: id, typeId: trophy.typeId, winnerName, date, text });
   }
 
   #lookAtGift(id: number): void {
-    const { contents, player, room } = this.#options;
-    contents.show({
+    const { furniturePanel, player, room } = this.#options;
+    furniturePanel.open({
       kind: 'gift',
       furnitureId: id,
       message: this.#readProperty(id, 'MESSAGE'),

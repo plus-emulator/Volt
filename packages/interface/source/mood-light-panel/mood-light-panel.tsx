@@ -27,7 +27,7 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
   const changePreset = (changed: MoodLightPreset): void => {
     setPresets((current) => current.map((preset) => (preset.number === changed.number ? changed : preset)));
   };
-  const { changeMoodLight, contents, previewMoodLight, switchMoodLight } = props.controls;
+  const { changeMoodLight, close, previewMoodLight, switchMoodLight } = props.controls;
   const text = useWindowTexts();
   createEffect(() => (isOn() ? draft() : undefined), previewMoodLight);
   onCleanup(() => previewMoodLight(undefined));
@@ -36,7 +36,7 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
     if (preset) changeMoodLight(preset);
   };
   return (
-    <Panel title={text('widget.dimmer.title')} frame="blue" onClose={contents.close}>
+    <Panel title={text('widget.dimmer.title')} frame="blue" onClose={close}>
       <div class={styles['light']}>
         <Show
           when={isOn() && draft()}

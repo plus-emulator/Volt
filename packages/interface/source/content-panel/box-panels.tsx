@@ -1,4 +1,3 @@
-import type { FurnitureContent } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { GiftPanel } from '../gift-panel/gift-panel.tsx';
 import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
@@ -6,10 +5,10 @@ import { MysteryPrizePanel } from '../mystery-prize-panel/mystery-prize-panel.ts
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
 import { RecyclerCard } from '../recycler-box-panel/recycler-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
-import { createContentFinder } from './create-content-finder.ts';
+import { createContentFinder, type PanelContent } from './create-content-finder.ts';
 
 interface BoxPanelsProps {
-  readonly content: FurnitureContent;
+  readonly content: PanelContent;
   readonly controls: RoomControls;
 }
 
@@ -17,7 +16,7 @@ const STAR_PATH = 'Quests/ach_receive_star.png';
 
 export const BoxPanels = (props: BoxPanelsProps) => {
   const { building, contents, player, room, selection } = props.controls;
-  const { close } = contents.contents;
+  const { close } = contents;
   const find = createContentFinder(() => props.content);
   return (
     <Switch>

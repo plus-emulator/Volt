@@ -1,6 +1,6 @@
-import type { TrophyContent } from '@volt/world';
 import { createMemo } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
+import type { TrophyContent } from '../opened-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Plaque, type PlaqueMetal } from '../plaque/plaque.tsx';
 
@@ -24,7 +24,7 @@ export const TrophyPanel = (props: TrophyPanelProps) => {
       text={props.trophy.text}
       date={props.trophy.date}
       name={props.trophy.winnerName}
-      onClose={props.controls.contents.close}
+      onClose={props.controls.close}
     />
   );
 };

@@ -1,7 +1,7 @@
-import type { GiftContent } from '@volt/world';
 import { Loading, Show, useContext } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import type { GiftContent } from '../opened-furniture.ts';
 import { PainterProvider } from '../painters.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './gift-panel.module.css';

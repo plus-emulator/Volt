@@ -1,4 +1,4 @@
-import type { LiveTopic } from '@volt/world';
+import type { LiveTopic } from '../opened-furniture.ts';
 import type { RoomControls } from '../room-controls.ts';
 
 export interface LivePanelProps {

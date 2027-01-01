@@ -9,7 +9,7 @@ export const followPickedUp = (controls: RoomControls): void => {
       if (change.kind !== 'pickedUp' || change.playerId !== player.details?.id) return;
       const { furniture } = change;
       const removed = room.findFurniture(furniture);
-      if (!removed || contents.contents.lastGiftId === furniture.id) return;
+      if (!removed || contents.takeOpenedGift(furniture.id)) return;
       let wallPlace: ScreenPoint | undefined;
       if (furniture.kind === 'wall') view.followHolder(furniture, (top) => (wallPlace = top))();
       import('../toolbar-flight/fly-picked-up.ts')

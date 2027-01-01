@@ -3,6 +3,7 @@ import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { FurnitureContents, Purse, Room, VideoScreen } from '@volt/world';
 import { createFurnitureFinder, type FurnitureNames } from './furniture-names.ts';
+import type { FurniturePanel } from './furniture-panel.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import { createGateFigureControls } from './gate-figure-controls.ts';
 import { keepLoaded } from './keep-loaded.ts';
@@ -14,6 +15,7 @@ interface ContentsSources {
   readonly gifts: Pick<GiftControls, 'setRecipientName'>;
   readonly contents: FurnitureContents;
   readonly figure: FigureControls;
+  readonly furniturePanel: FurniturePanel;
   readonly loadDresser: () => Promise<FigureDresser>;
   readonly purse: Purse;
   readonly room: Room;
@@ -40,12 +42,32 @@ const createFigureDresser =
     return details ? (dress(details, typeId) ?? details.figure) : '';
   };
 
+const createGiftOpening = (
+  contents: HotelSession['panelCommands']['contents'],
+): Pick<ContentsControls, 'openGift' | 'takeOpenedGift'> => {
+  let openedGiftId: number | undefined;
+  return {
+    openGift: (furnitureId, wrapping) => {
+      openedGiftId = furnitureId;
+      contents.openGift(furnitureId, wrapping);
+    },
+    takeOpenedGift: (furnitureId) => {
+      const isOpened = furnitureId === openedGiftId;
+      if (isOpened) openedGiftId = undefined;
+      return isOpened;
+    },
+  };
+};
+
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
-  const { figure, gifts, openPanel, purse, room, scene, session, user } = sources;
+  const { figure, furniturePanel, gifts, openPanel, purse, room, scene, session, user } = sources;
   const { names } = sources.artSources;
   const { contents, furnitureSettings, workbench } = session.panelCommands;
   return {
     contents: sources.contents,
+    opened: furniturePanel.opened,
+    close: furniturePanel.close,
+    closeGroup: contents.closeGroup,
     settings: furnitureSettings,
     workbench,
     writeNote: contents.writeNote,
@@ -54,8 +76,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     changeMoodLight: contents.changeMoodLight,
     previewMoodLight: (preset) => scene.previewLight(preset),
     redeemCredits: contents.redeemCredits,
-    openGift: contents.openGift,
-    openRecyclerBox: contents.openRecyclerBox,
+    ...createGiftOpening(contents),
     giveBack: (recipientName) => {
       gifts.setRecipientName(recipientName);
       openPanel('catalogue');

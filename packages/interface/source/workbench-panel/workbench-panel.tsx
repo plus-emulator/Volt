@@ -97,12 +97,7 @@ export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
   loadPanelArt('crafting');
   const text = useWindowTexts();
   return (
-    <Panel
-      title={text('crafting.title')}
-      frame="teal"
-      rules={WORKBENCH_RULES}
-      onClose={props.controls.contents.contents.close}
-    >
+    <Panel title={text('crafting.title')} frame="teal" rules={WORKBENCH_RULES} onClose={props.controls.contents.close}>
       <Loading fallback={<PanelBody>{text('crafting.info.working')}</PanelBody>}>
         <Workbench workbench={props.workbench} controls={props.controls} />
       </Loading>

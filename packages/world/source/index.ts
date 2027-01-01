@@ -108,6 +108,7 @@ export {
   type WallSpot,
   writePick,
 } from './furniture.ts';
+export { hasLostFurniture } from './furniture-loss.ts';
 export { DONATE_TO_SELF, findFurniturePermissions, type FurniturePermissions } from './furniture-permissions.ts';
 export { type FurnitureSource, findFurnitureSource } from './furniture-source.ts';
 export * from './furniture-contents.ts';
@@ -221,14 +222,7 @@ export {
   type StaffReport,
 } from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';
-export {
-  type Craftable,
-  EMPTY_MIXER,
-  EMPTY_WORKBENCH,
-  failCrafting,
-  type Ingredient,
-  type WorkbenchContent,
-} from './workbench.ts';
+export * from './workbench.ts';
 export { Subscribable } from './subscribable.ts';
 export { type RunningVideo, type SkipDirection, type Video, VideoScreen } from './video-screen.ts';
 export { canShareTile } from './share-tile.ts';

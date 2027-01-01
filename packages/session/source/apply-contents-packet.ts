@@ -1,24 +1,15 @@
-import {
-  EMPTY_MIXER,
-  type FurnitureContents,
-  type FurnitureReference,
-  type MoodLightPreset,
-  type WorkbenchContent,
-} from '@volt/world';
+import { EMPTY_MIXER, type FurnitureContents, type MoodLightPreset, type WorkbenchContent } from '@volt/world';
 import { SURFACES_COVERAGE } from './mood-light-coverages.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
+import { readProductKind } from './read-product-kind.ts';
 import { writePetFigure } from './write-pet-figure.ts';
 
 const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
 const DEFAULT_NOTE_COLOR = 'FFFF33';
 const UNKNOWN_FURNITURE = 0;
-const WALL_PRODUCT = /^[iw]/i;
 
 const readColor = (color: string): number => Number(color.replace('#', '0x')) || 0;
-
-const readProductKind = (productKind: string): FurnitureReference['kind'] =>
-  WALL_PRODUCT.test(productKind) ? 'wall' : 'floor';
 
 const updateWorkbench = (contents: FurnitureContents, change: Partial<WorkbenchContent>): void => {
   const { shown } = contents;
@@ -44,18 +35,6 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
         }),
       ),
     }),
-  giftOpened: (contents, { furnitureId, isInRoom, productKind, typeId }) => {
-    contents.lastGiftId = undefined;
-    contents.show({
-      kind: 'openedGift',
-      furnitureId,
-      senderName: contents.lastSenderName,
-      senderFigure: contents.lastSenderFigure,
-      product: { kind: readProductKind(productKind), typeId },
-      isInRoom,
-      recyclerBoxTypeId: contents.lastRecyclerBoxTypeId,
-    });
-  },
   friendLockStarted: (contents, { furnitureId }) => contents.show({ kind: 'friendLock', furnitureId }),
   friendLockClosed: (contents) => {
     if (contents.shown?.kind === 'friendLock') contents.close();
@@ -81,7 +60,6 @@ export const applyContentsPacket = createPanelApplier<FurnitureContents>({
     else contents.close();
   },
   groupFurnitureDescribed: (contents, group) => contents.describeGroup(group),
-  mysteryBoxWaits: (contents) => contents.show({ kind: 'mysteryBox', furnitureId: contents.lastUsedFurnitureId }),
   mysteryBoxReleased: (contents) => {
     if (contents.shown?.kind === 'mysteryBox') contents.close();
   },

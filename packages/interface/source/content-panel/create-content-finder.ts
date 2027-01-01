@@ -1,15 +1,18 @@
 import type { FurnitureContent } from '@volt/world';
+import type { OpenedFurniture } from '../opened-furniture.ts';
 
-type ContentOfKind<Kind extends FurnitureContent['kind']> = Extract<FurnitureContent, { readonly kind: Kind }>;
+export type PanelContent = FurnitureContent | OpenedFurniture;
 
-const hasKind = <Kind extends FurnitureContent['kind']>(
-  content: FurnitureContent,
+type ContentOfKind<Kind extends PanelContent['kind']> = Extract<PanelContent, { readonly kind: Kind }>;
+
+const hasKind = <Kind extends PanelContent['kind']>(
+  content: PanelContent,
   kind: Kind,
 ): content is ContentOfKind<Kind> => content.kind === kind;
 
 export const createContentFinder =
-  (readContent: () => FurnitureContent) =>
-  <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined => {
+  (readContent: () => PanelContent) =>
+  <Kind extends PanelContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined => {
     const content = readContent();
     return hasKind(content, kind) ? content : undefined;
   };

@@ -31,7 +31,7 @@ export const NotePanel = (props: NotePanelProps) => {
   };
   const isPlain = () => paper() === PLAIN_PAPER;
   return (
-    <Panel title="Note" art={`note-${paper()}`} onClose={props.controls.contents.close}>
+    <Panel title="Note" art={`note-${paper()}`} onClose={props.controls.close}>
       <div
         class={styles['note']}
         data-paper={paper()}

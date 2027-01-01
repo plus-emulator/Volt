@@ -13,7 +13,7 @@ interface GroupFurnitureMenuProps {
 
 export const GroupFurnitureMenu = (props: GroupFurnitureMenuProps) => {
   const { contents, groups, selection, view } = props.controls;
-  const close = contents.contents.closeGroup;
+  const close = contents.closeGroup;
   const readText = useWindowTexts();
   createEffect(
     () => selection.furniture()?.id === props.furniture.furnitureId,

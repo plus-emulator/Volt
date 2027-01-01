@@ -24,7 +24,7 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
   const [refusal, setRefusal] = createSignal<string | undefined>(
     () => props.petPackage.refusal && describePetNameRefusal(text, props.petPackage.refusal),
   );
-  const { close } = props.controls.contents;
+  const { close } = props.controls;
   const unpack = (): void => {
     const chosen = name().trim();
     if (chosen) props.controls.unpackPet(props.petPackage.furnitureId, chosen);

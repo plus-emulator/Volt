@@ -113,6 +113,7 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   MemberCommands.follow(commands.members, packet.kind, packet);
   InventoryCommands.follow(commands.inventory, packet.kind, packet);
   CompanionCommands.follow(commands.companions, packet.kind, packet);
+  ContentsCommands.follow(commands.contents, packet.kind, packet);
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);

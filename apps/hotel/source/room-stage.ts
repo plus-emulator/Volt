@@ -18,6 +18,7 @@ import { createContentsControls } from './contents-controls.ts';
 import { createKeptSwitch } from './create-kept-switch.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
+import { createFurniturePanel } from './furniture-panel.ts';
 import type { HotelArt } from './hotel-art.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import type { HotelSettings } from './hotel-settings.ts';
@@ -69,9 +70,10 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   );
   const builder = new RoomBuilder({ player, room, inventory, session, scene });
   const requests = createInterfaceRequests(sources);
-  const { openPanel } = requests;
   const links = createLinks({ ...sources, ...requests });
-  const user = new FurnitureUser({ ...sources, scene, followLink: links.follow, openPanel });
+  const furniturePanel = createFurniturePanel(sources);
+  const userOptions = { ...sources, ...requests, scene, followLink: links.follow, furniturePanel };
+  const user = new FurnitureUser(userOptions);
   const picker = new RoomPicker(room, scene);
   const selection = new RoomSelection({ ...sources, highlight: picker.highlight, user });
   const clickThrough = createKeptSwitch('click-through');
@@ -89,13 +91,13 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     ...viewing,
-    building: createBuildingControls({ ...sources, builder, followLink: links.follow, openPanel, scene, user }),
+    building: createBuildingControls({ ...userOptions, builder, user }),
     clickAvatar: clicks.clickAvatar,
     clickThrough,
     links,
     ...requests,
     furnitureSounds: scene.furnitureSounds,
-    contents: createContentsControls({ ...sources, ...requests, scene, user }),
+    contents: createContentsControls({ ...userOptions, user }),
     lighting: lightRoom(scene),
     picking: picker,
     selection,

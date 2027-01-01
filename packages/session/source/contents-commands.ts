@@ -1,3 +1,4 @@
+import { encodeUseFurniture, type GiftOpenedPacket } from '@volt/protocol';
 import {
   encodeAnswerFriendLock,
   encodeChangeMoodLight,
@@ -21,12 +22,15 @@ import type {
   FurnitureContents,
   MoodLightPreset,
   NoteContent,
+  OpenedGiftContent,
   SkipDirection,
   VideoScreen,
 } from '@volt/world';
 import type { HotelWorld } from './hotel-world.ts';
 import { EVERYTHING_COVERAGE, SURFACES_COVERAGE } from './mood-light-coverages.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
+import { readProductKind } from './read-product-kind.ts';
 
 const COLOR_DIGITS = 6;
 const EVERY_OWNER = -1;
@@ -34,10 +38,18 @@ const SKIP_DIRECTIONS = { previous: 0, next: 1 } as const;
 
 const writeColor = (color: number): string => `#${color.toString(16).padStart(COLOR_DIGITS, '0').toUpperCase()}`;
 
+type GiftWrapping = Pick<OpenedGiftContent, 'recyclerBoxTypeId' | 'senderFigure' | 'senderName'>;
+
 export class ContentsCommands {
+  static readonly follow = createPanelApplier<ContentsCommands>({
+    giftOpened: (contents, packet) => contents.#showOpenedGift(packet),
+    mysteryBoxWaits: (contents) => contents.#contents.show({ kind: 'mysteryBox', furnitureId: contents.#mysteryBoxId }),
+  });
   readonly #contents: FurnitureContents;
   readonly #videoScreen: VideoScreen;
   readonly #send: PacketSender;
+  #wrapping: GiftWrapping = { recyclerBoxTypeId: undefined, senderFigure: '', senderName: '' };
+  #mysteryBoxId = 0;
 
   constructor({ contents, videoScreen }: Pick<HotelWorld, 'contents' | 'videoScreen'>, send: PacketSender) {
     this.#contents = contents;
@@ -82,19 +94,24 @@ export class ContentsCommands {
     this.#send(encodeRedeemCredits({ furnitureId }));
   };
 
-  readonly openGift = (furnitureId: number, senderName: string): void => {
-    const { shown } = this.#contents;
-    this.#contents.lastGiftId = furnitureId;
-    this.#contents.lastSenderName = senderName;
-    this.#contents.lastSenderFigure = shown?.kind === 'gift' ? shown.senderFigure : '';
-    this.#contents.lastRecyclerBoxTypeId = undefined;
+  openGift(
+    furnitureId: number,
+    { recyclerBoxTypeId, senderFigure = '', senderName = '' }: Partial<GiftWrapping>,
+  ): void {
+    this.#wrapping = { recyclerBoxTypeId, senderFigure, senderName };
     this.#send(encodeOpenGift({ furnitureId }));
-  };
+  }
 
-  readonly openRecyclerBox = (furnitureId: number, typeId: number): void => {
-    this.openGift(furnitureId, '');
-    this.#contents.lastRecyclerBoxTypeId = typeId;
-  };
+  openMysteryBox(furnitureId: number): void {
+    this.#mysteryBoxId = furnitureId;
+    this.#send(encodeUseFurniture({ furnitureId, parameter: 0 }));
+  }
+
+  close(): void {
+    this.#contents.close();
+  }
+
+  readonly closeGroup = (): void => this.#contents.closeGroup();
 
   readonly unpackGarment = (furnitureId: number): void => {
     this.#send(encodeUnpackGarment({ furnitureId }));
@@ -130,4 +147,9 @@ export class ContentsCommands {
   readonly skipVideo = (furnitureId: number, direction: SkipDirection): void => {
     this.#send(encodeSkipVideo({ furnitureId, direction: SKIP_DIRECTIONS[direction] }));
   };
+
+  #showOpenedGift({ furnitureId, isInRoom, productKind, typeId }: GiftOpenedPacket): void {
+    const product = { kind: readProductKind(productKind), typeId };
+    this.#contents.show({ kind: 'openedGift', ...this.#wrapping, furnitureId, isInRoom, product });
+  }
 }
