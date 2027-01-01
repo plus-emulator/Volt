@@ -7,6 +7,7 @@ interface PushButtonProps {
   readonly isDisabled?: boolean | undefined;
   readonly isPressed?: boolean;
   readonly isMainAction?: boolean;
+  readonly hasFirstFocus?: boolean;
   readonly onPress: () => void;
 }
 
@@ -17,6 +18,7 @@ export const PushButton = (props: PushButtonProps) => (
     aria-label={props.label}
     title={props.label}
     disabled={props.isDisabled}
+    autofocus={props.hasFirstFocus ?? false}
     aria-pressed={props.isPressed ? 'true' : undefined}
     data-main-action={props.isMainAction ? '' : undefined}
     onClick={() => props.onPress()}

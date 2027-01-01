@@ -6,4 +6,4 @@ Volt draws the room on every tick of a ticker, so its chat commands `:fps <n>` a
 
 The two commands therefore change nothing. They answer with a short notice instead of being said aloud, so a player who types them out of habit does not post them to the room.
 
-`:volt` and `:client` open a card that says what the client is, with its version, its build and its licence (decisions 0003 and 0202). `:clientplugins` lists the plugin folders and themes the hotel configured, for players with the permission `moderation.tool`; for others it is said aloud, as in Volt.
+`:volt` and `:client` open a card with the version and links to the source and the Discord (decision 0202). `:clientplugins` lists the plugin folders and themes the hotel configured, for players with the permission `moderation.tool`; for others it is said aloud, as in Volt.

@@ -4,7 +4,7 @@ Accepted on 1 January 2027.
 
 The `version` in `apps/hotel/package.json` is the version of the client. It follows semantic versioning and starts at 2.0.0, because the client before this one uses the versions 1.x. The commit that prepares a release changes it.
 
-`index.html` carries the version in `<meta name="version">`, next to the commit of the build (decision 0168). The card of `:volt` shows both.
+`index.html` carries the version in `<meta name="version">`, next to the commit of the build (decision 0168). The card of `:volt` shows the version only.
 
 ## Why
 
