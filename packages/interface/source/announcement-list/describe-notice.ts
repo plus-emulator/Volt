@@ -87,14 +87,10 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     const { link, ...description } = await describeArrivalNews(news.kind, news, controls);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
   },
-  clicksChanged: async ({ isIgnored }, { controls }) => {
-    const texts = await controls.loadMessageTexts();
-    const keys = [...(isIgnored ? ['notification.click_settings_ignored'] : []), CLICKS_CHANGED];
-    return {
-      message: keys.map((key) => texts.get(key) ?? key).join(' '),
-      wiredTiming: { shownMilliseconds: 10_800 },
-    };
-  },
+  clicksChanged: ({ isIgnored }) => ({
+    message: { key: CLICKS_CHANGED },
+    wiredTiming: { shownMilliseconds: 10_800, isIgnored },
+  }),
   clicksPausable: ({ clicks }) => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { clicks } }),
   wired: ({ news }, { controls }) => {
     const { link, ...description } = describeWiredNews(news);

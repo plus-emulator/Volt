@@ -9,6 +9,7 @@ import styles from './wired-notice.module.css';
 export interface WiredNoticeTiming {
   readonly shownMilliseconds?: number;
   readonly clicks?: Clicks;
+  readonly isIgnored?: boolean;
 }
 
 interface WiredNoticeProps extends NoticePlaceProps {
@@ -22,6 +23,7 @@ export const WiredNotice = (props: WiredNoticeProps) => {
   const Words = () => (
     <>
       <span class={styles['title']}>{readText('product.type.wired')}</span>
+      {props.timing.isIgnored && `${readText('notification.click_settings_ignored')} `}
       {props.message}
     </>
   );

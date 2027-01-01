@@ -58,6 +58,7 @@ export const NOTICE_TEXT_KEYS = [
   'notification.chatstyles.added',
   'notification.chatstyles.removed',
   'notification.click_settings',
+  'notification.click_settings_ignored',
   'notification.earning.new',
   'notification.new.achievement',
   'notification.resume',
