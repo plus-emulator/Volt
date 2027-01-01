@@ -11,13 +11,27 @@ interface RoomToolsProps {
   readonly beside: SolidElement;
 }
 
+const LIST_AWAY = '-9.125rem';
+const SLIDE: KeyframeAnimationOptions = { duration: 140, easing: 'cubic-bezier(0.333, 1, 0.667, 1)' };
+
 export const RoomTools = (props: RoomToolsProps) => {
   const isWantedOpen = followSource(props.controls.preferences, ({ hasRoomTools }) => hasRoomTools);
   const [isOpenOnPhone, setIsOpenOnPhone] = createSignal(false);
   const isOpen = () => (IS_PHONE ? isOpenOnPhone() : isWantedOpen());
+  let list: HTMLElement | undefined;
+  const slide = (from: string, to: string): Animation | undefined =>
+    list?.animate({ marginInlineStart: [from, to] }, SLIDE);
   const toggle = (): void => {
-    if (IS_PHONE) setIsOpenOnPhone(!isOpen());
-    else props.controls.showRoomTools(!isOpen());
+    if (IS_PHONE) {
+      setIsOpenOnPhone(!isOpen());
+      return;
+    }
+    if (isOpen()) {
+      slide('0', LIST_AWAY)?.addEventListener('finish', () => props.controls.showRoomTools(false));
+      return;
+    }
+    slide(LIST_AWAY, '0');
+    props.controls.showRoomTools(true);
   };
   return (
     <section class={styles['tools']} aria-label="Room tools">
@@ -30,7 +44,13 @@ export const RoomTools = (props: RoomToolsProps) => {
       >
         <ArtIcon name="tools-arrow" title="‹" />
       </button>
-      <div class={styles['list']} hidden={!isOpen()}>
+      <div
+        ref={(element) => {
+          list = element;
+        }}
+        class={styles['list']}
+        hidden={!isOpen()}
+      >
         {props.children}
       </div>
       {props.beside}

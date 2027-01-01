@@ -52,7 +52,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         <ZoomRow zoom={props.view.zoom} />
         <PanelTool icon="room" name="room" title={readText('room.settings.button.text')} />
         <PanelTool icon="past-chat" name="past-chat" title={readText('room.chathistory.button.text')} />
-        <PraiseTool controls={props.reputation} />
+        <PraiseTool roomId={props.visit.roomId} controls={props.reputation} />
         <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
         <ContributedButtons button={RoomTool} buttons={props.contributions.roomTools} />
         <TrailRow navigation={props.navigation} />

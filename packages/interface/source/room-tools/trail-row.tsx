@@ -12,8 +12,6 @@ interface TrailRowProps {
   readonly navigation: Pick<NavigatorControls, 'enterRoom' | 'trail'>;
 }
 
-const MOST_SHOWN = 8;
-
 export const TrailRow = (props: TrailRowProps) => {
   const readText = useFirstRoomTexts();
   const { enterRoom, trail } = props.navigation;
@@ -26,7 +24,7 @@ export const TrailRow = (props: TrailRowProps) => {
   return (
     <div class={styles['trail']}>
       <LoadedPanel when={listsRooms()}>
-        <VisitedRooms rooms={visitedRooms().slice(0, MOST_SHOWN).toReversed()} onEnter={enterRoom} />
+        <VisitedRooms rooms={visitedRooms()} onEnter={enterRoom} />
       </LoadedPanel>
       <button
         class={styles['end']}

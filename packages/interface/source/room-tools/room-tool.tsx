@@ -5,6 +5,7 @@ interface RoomToolProps {
   readonly icon: SolidElement;
   readonly title: string;
   readonly isPressed?: boolean;
+  readonly isDisabled?: boolean;
   readonly children?: SolidElement;
   readonly onPress: () => void;
 }
@@ -13,6 +14,7 @@ export const RoomTool = (props: RoomToolProps) => (
   <button
     class={styles['tool']}
     type="button"
+    disabled={props.isDisabled}
     aria-pressed={props.isPressed ? 'true' : undefined}
     onClick={() => props.onPress()}
   >
