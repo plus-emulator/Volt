@@ -1,12 +1,12 @@
 import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { MINUTES_PER_DAY } from '../club-center/describe-club-time.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { MINUTES_PER_DAY } from '../write-duration.ts';
 import { ClubOfferCard } from './club-offers.tsx';
 import styles from './club-page.module.css';
 import { MembershipQuestion } from './membership-question.tsx';
