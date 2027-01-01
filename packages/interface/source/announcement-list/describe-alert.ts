@@ -63,6 +63,10 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     isFound
       ? { title: { key: 'friendbar.find.success.title' }, text: { key: 'friendbar.find.success.text' } }
       : { title: { key: 'friendbar.find.error.title' }, text: { key: 'friendbar.find.error.text' } },
+  friendListFull: ({ clubLimit, limit }) => ({
+    title: { key: 'friendlist.listfull.title' },
+    text: { key: 'friendlist.listfull.text', values: { mylimit: limit, clublimit: clubLimit } },
+  }),
   message: describeMessage,
   questExpired: () => ({ title: { key: 'quests.expired.title' }, text: { key: 'quests.expired.body' } }),
   refused: describeRefusal,

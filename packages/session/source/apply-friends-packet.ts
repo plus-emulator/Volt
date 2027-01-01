@@ -94,8 +94,8 @@ const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {
 };
 
 export const applyFriendsPacket = createApplier<FriendsWorld>({
-  friendLimits: ({ friends }, { categories, limit }) => {
-    friends.limit(limit);
+  friendLimits: ({ friends }, { categories, clubLimit, limit }) => {
+    friends.limit({ limit, clubLimit });
     friends.listCategories(categories);
   },
   friendsListed: ({ friends }, packet) => friends.describe(packet.friends.map(readFriend)),

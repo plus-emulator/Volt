@@ -27,7 +27,6 @@ import type { PacketSender } from './packet-sender.ts';
 
 const MOST_ACCEPTED_AT_ONCE = 50;
 const MOST_REMOVED_AT_ONCE = 100;
-const OWN_LIST_FULL = 1;
 
 interface FriendsSurroundings {
   readonly announcements: Announcements;
@@ -151,6 +150,6 @@ export class FriendCommands {
   }
 
   #refuseFullList(): void {
-    this.#announcements.add({ kind: 'refused', action: 'befriending', reason: OWN_LIST_FULL });
+    this.#announcements.add({ kind: 'friendListFull', ...this.friends.limits });
   }
 }

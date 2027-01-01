@@ -10,6 +10,8 @@ export const REFUSAL_TEXT_KEYS = [
   'friendlist.followerror.notfriend',
   'friendlist.followerror.offline',
   'friendlist.followerror.prevented',
+  'friendlist.listfull.text',
+  'friendlist.listfull.title',
   'gotobreedingnestfailure.caption',
   'gotobreedingnestfailure.subtitle',
   'group.edit.fail.title',

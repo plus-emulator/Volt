@@ -1,3 +1,4 @@
+import type { FriendLimits } from './friends.ts';
 import { isAlert, isBlockingAlert, isNotice, isReward } from './announcement-kinds.ts';
 import type { ArrivalNews } from './arrival-news.ts';
 import type { ForumRefusal } from './forum.ts';
@@ -52,6 +53,7 @@ export type Announcement =
   | { readonly kind: 'friendInSameRoom' }
   | { readonly kind: 'contractRefused' }
   | { readonly kind: 'friendMeeting'; readonly isFound: boolean }
+  | ({ readonly kind: 'friendListFull' } & FriendLimits)
   | {
       readonly kind: 'refused';
       readonly action: RefusedAction;

@@ -40,6 +40,13 @@ export interface FriendNews {
   readonly subject: string;
 }
 
+export interface FriendLimits {
+  readonly limit: number;
+  readonly clubLimit: number;
+}
+
+const NO_LIMIT: FriendLimits = { limit: Number.POSITIVE_INFINITY, clubLimit: Number.POSITIVE_INFINITY };
+
 export class Friends extends Subscribable {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
   #onlineFriendIds: ReadonlySet<number> = new Set();
@@ -48,7 +55,7 @@ export class Friends extends Subscribable {
   #foundPlayers: readonly FoundPlayer[] | undefined;
   #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
-  #limit = Number.POSITIVE_INFINITY;
+  #limits = NO_LIMIT;
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
@@ -79,11 +86,15 @@ export class Friends extends Subscribable {
   }
 
   hasRoomFor(friendCount: number): boolean {
-    return this.#friendsById.size + friendCount <= this.#limit;
+    return this.#friendsById.size + friendCount <= this.#limits.limit;
   }
 
-  limit(limit: number): void {
-    this.#limit = limit;
+  get limits(): FriendLimits {
+    return this.#limits;
+  }
+
+  limit(limits: FriendLimits): void {
+    this.#limits = limits;
   }
 
   listCategories(categories: readonly FriendCategory[]): void {
