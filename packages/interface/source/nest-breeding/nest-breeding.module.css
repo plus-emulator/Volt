@@ -1,0 +1,120 @@
+@layer components {
+  .nest {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem 0.5rem;
+
+    & p {
+      margin: 0;
+      line-height: 1rem;
+    }
+  }
+
+  .parents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    padding: 0.4375rem 0.625rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: var(--radius-inner);
+  }
+
+  .parent {
+    display: grid;
+    gap: 0.0625rem;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    & > figcaption {
+      display: grid;
+    }
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    block-size: 4.375rem;
+    overflow: hidden;
+  }
+
+  .naming {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .chances {
+    display: grid;
+    gap: 0.25rem;
+
+    & > div {
+      display: grid;
+      gap: 0.3125rem;
+      padding: 0.625rem;
+      border: 0.0625rem solid var(--color-well-edge);
+      border-radius: var(--radius-inner);
+    }
+
+    & ul {
+      display: grid;
+      gap: 0.125rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-block-size: 1.5625rem;
+    }
+  }
+
+  .breeds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.125rem;
+  }
+
+  .buttons {
+    display: grid;
+    justify-items: center;
+    gap: 0.1875rem;
+
+    & > :first-child {
+      min-inline-size: 7.625rem;
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+
+  .baby {
+    display: grid;
+    justify-items: center;
+    padding: 0.625rem;
+    text-align: center;
+
+    & > p {
+      margin: 0;
+    }
+
+    & > button {
+      min-inline-size: 10.75rem;
+      min-block-size: max(2rem, var(--size-control));
+      margin-block-start: 0.25rem;
+    }
+  }
+
+  .glow {
+    display: grid;
+    place-items: center;
+    inline-size: 5.125rem;
+    block-size: 5.1875rem;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+}

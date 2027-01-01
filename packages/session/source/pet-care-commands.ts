@@ -1,6 +1,8 @@
 import {
   encodeBreedPlants,
+  encodeCancelNest,
   encodeCompostPlant,
+  encodeConfirmNest,
   encodeGivePetCarriedItem,
   encodeHarvestPlant,
   encodeRequestPetCondition,
@@ -75,6 +77,19 @@ export class PetCareCommands {
   readonly forgetCancellation = (): void => this.#breeding.show({ isCancelled: false });
 
   readonly forgetBredSeeds = (): void => this.#breeding.show({ bredSeeds: undefined });
+
+  readonly confirmNest = (nestId: number, name: string, pair: PlantPair): void => {
+    this.#send(encodeConfirmNest({ nestId, name, ...pair }));
+  };
+
+  readonly cancelNest = (nestId: number): void => {
+    this.#breeding.show({ nestQuestion: undefined });
+    this.#send(encodeCancelNest({ nestId }));
+  };
+
+  readonly forgetNestProblem = (): void => this.#breeding.show({ nestProblem: undefined });
+
+  readonly forgetBaby = (): void => this.#breeding.show({ baby: undefined });
 
   readonly cancelBreeding = (pair: PlantPair): void => {
     if (this.#breeding.close(pair)) this.#send(encodeBreedPlants({ state: BREEDING_STATES.cancelled, ...pair }));

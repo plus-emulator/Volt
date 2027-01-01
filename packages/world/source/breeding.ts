@@ -19,7 +19,38 @@ export interface PlantPair {
   readonly partnerId: number;
 }
 
+export interface NestParent {
+  readonly petId: number;
+  readonly name: string;
+  readonly level: number;
+  readonly figure: string;
+  readonly ownerName: string;
+}
+
+export interface BabyChance {
+  readonly percentage: number;
+  readonly paletteNumbers: readonly number[];
+}
+
+export interface NestQuestion {
+  readonly nestId: number;
+  readonly firstParent: NestParent;
+  readonly secondParent: NestParent;
+  readonly chances: readonly BabyChance[];
+  readonly babyTypeId: number;
+}
+
+export type NestProblem = 'nest' | 'parents' | 'name';
+
+export interface Baby {
+  readonly petId: number;
+  readonly rarity: number;
+}
+
 interface BreedingContent {
+  readonly nestQuestion: NestQuestion | undefined;
+  readonly nestProblem: NestProblem | undefined;
+  readonly baby: Baby | undefined;
   readonly request: PlantPair | undefined;
   readonly awaited: PlantPair | undefined;
   readonly isCancelled: boolean;
@@ -70,6 +101,12 @@ export class Breeding extends RoomContent<BreedingContent> {
 
   closeRequest(pair: PlantPair): void {
     if (isSamePair(pair, this.content.request)) this.show({ request: undefined });
+  }
+
+  answerNest(nestId: number, nestProblem: NestProblem | undefined): void {
+    const { nestQuestion } = this.content;
+    if (nestQuestion?.nestId !== nestId) return;
+    this.show({ nestProblem, nestQuestion: nestProblem === 'name' ? nestQuestion : undefined });
   }
 
   awaitAnswer(awaited: PlantPair): void {

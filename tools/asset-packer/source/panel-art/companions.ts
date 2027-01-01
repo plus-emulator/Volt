@@ -20,6 +20,7 @@ export const COMPANIONS_ART: PanelArt = {
   icons: [
     ...PET_PICTURES.map((picture) => ({ ...picture, bundle: ROOM_BUNDLE })),
     { name: 'rarity-plate', sheet: 'rarity_item_rarity_preview_bg' },
+    { name: 'baby-glow', sheet: 'icons_hilighter_yellow' },
     { name: 'clock-cell', sheet: 'illumina_light_clock_background_png' },
     { name: 'bot-circuit', sheet: 'infostand_bot_info_bg' },
     { name: 'bot-switch-on', sheet: SWITCH_SHEET, region: [0, 0, 38, 21] },

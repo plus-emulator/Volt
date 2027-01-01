@@ -32,6 +32,10 @@ interface PetCare {
   readonly stopWaiting: () => void;
   readonly forgetCancellation: () => void;
   readonly forgetBredSeeds: () => void;
+  readonly confirmNest: (nestId: number, name: string, pair: PlantPair) => void;
+  readonly cancelNest: (nestId: number) => void;
+  readonly forgetNestProblem: () => void;
+  readonly forgetBaby: () => void;
   readonly cancelBreeding: (pair: PlantPair) => void;
   readonly acceptBreeding: (pair: PlantPair) => void;
 }
