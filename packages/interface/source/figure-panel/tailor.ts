@@ -16,15 +16,13 @@ interface ColorChoice {
 
 export class Tailor {
   readonly #rules: FigureRules;
+  readonly #types: readonly string[];
   readonly #wearer: Wearer;
 
   constructor(rules: FigureRules, wearer: Wearer) {
     this.#rules = rules;
+    this.#types = [...rules.keys()];
     this.#wearer = wearer;
-  }
-
-  get types(): readonly string[] {
-    return [...this.#rules.keys()];
   }
 
   canWear({ isClubOnly }: Garment | FigureColor): boolean {
@@ -55,7 +53,7 @@ export class Tailor {
   }
 
   describe(figure: ChosenFigure): SavedFigure {
-    const garments = this.types
+    const garments = this.#types
       .filter((type) => figure.garmentIds.has(type))
       .map((type) => this.describeGarment(type, figure));
     return { figure: garments.join('.'), gender: figure.gender };
@@ -86,7 +84,7 @@ export class Tailor {
 
   changeGender(figure: ChosenFigure, gender: string): ChosenFigure {
     let changedFigure: ChosenFigure = { ...figure, gender };
-    for (const type of this.types) {
+    for (const type of this.#types) {
       const garments = this.listGarments(type, gender);
       const garmentId = figure.garmentIds.get(type);
       const isMissing = garmentId === undefined && !this.canOmit(type, gender);
@@ -98,12 +96,12 @@ export class Tailor {
   }
 
   hasClubParts(figure: ChosenFigure): boolean {
-    return this.types.some((type) => this.#findClubGarment(figure, type) || this.#hasClubColor(figure, type));
+    return this.#types.some((type) => this.#findClubGarment(figure, type) || this.#hasClubColor(figure, type));
   }
 
   stripClubParts(figure: ChosenFigure): ChosenFigure {
     let strippedFigure = figure;
-    for (const type of this.types) {
+    for (const type of this.#types) {
       if (this.#findClubGarment(strippedFigure, type)) strippedFigure = this.#replaceGarment(strippedFigure, type);
       if (this.#hasClubColor(strippedFigure, type)) strippedFigure = this.#replaceClubColors(strippedFigure, type);
     }

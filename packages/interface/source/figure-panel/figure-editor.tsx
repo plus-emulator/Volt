@@ -54,8 +54,9 @@ interface FigureModelProps {
   readonly controls: FigureControls;
   readonly painter: FigurePainter;
   readonly tailor: Tailor;
-  readonly worn: ChosenFigure;
   readonly chosen: ChosenFigure;
+  readonly wornFigure: SavedFigure;
+  readonly chosenFigure: SavedFigure;
   readonly effectChoice: EffectChoice | undefined;
   readonly onChoose: (figure: ChosenFigure) => void;
   readonly onWear: (figure: SavedFigure) => void;
@@ -63,19 +64,18 @@ interface FigureModelProps {
 
 const FigureModel = (props: FigureModelProps) => {
   const [isClubAsked, setIsClubAsked] = createSignal(false);
-  const chosenFigure = createMemo(() => props.tailor.describe(props.chosen));
   const links = props.controls.links;
   const openClubPage = links && (() => links.follow(`catalog/open/${CLUB_PAGE_LINK}`));
   return (
     <section class={styles['model']} aria-label="Preview">
       <FigurePreview
-        figure={chosenFigure().figure}
+        figure={props.chosenFigure.figure}
         effectNumber={props.effectChoice?.chosenId() ?? NO_EFFECT}
         painter={props.painter}
       />
       <WearButton
-        worn={props.tailor.describe(props.worn)}
-        chosen={chosenFigure()}
+        worn={props.wornFigure}
+        chosen={props.chosenFigure}
         canWearAgain={props.controls.hasOnlyClothes ?? false}
         hasOtherEffect={props.effectChoice?.hasChanged() ?? false}
         hasClubParts={props.tailor.hasClubParts(props.chosen)}
@@ -102,6 +102,8 @@ export const FigureEditor = (props: FigureEditorProps) => {
   const effectChoice = createEffectChoice(props.controls);
   const name = followSource(player, ({ details }) => details?.name ?? '');
   const { worn, chosen, choose, wear } = createFitting(props.controls, tailor);
+  const wornFigure = createMemo(() => tailor().describe(worn()));
+  const chosenFigure = createMemo(() => tailor().describe(chosen()));
   const hasCloset = !props.controls.hasOnlyClothes;
   const [isClosetOpen, setIsClosetOpen] = createSignal(hasCloset);
   return (
@@ -125,21 +127,16 @@ export const FigureEditor = (props: FigureEditorProps) => {
           controls={props.controls}
           painter={painter}
           tailor={tailor()}
-          worn={worn()}
           chosen={chosen()}
+          wornFigure={wornFigure()}
+          chosenFigure={chosenFigure()}
           effectChoice={effectChoice}
           onChoose={choose}
           onWear={wear}
         />
       </div>
       <Show when={isClosetOpen()}>
-        <SavedFigures
-          controls={props.controls}
-          painter={painter}
-          tailor={tailor()}
-          chosen={chosen()}
-          onChoose={choose}
-        />
+        <SavedFigures controls={props.controls} painter={painter} chosenFigure={chosenFigure()} onChoose={choose} />
       </Show>
     </div>
   );
