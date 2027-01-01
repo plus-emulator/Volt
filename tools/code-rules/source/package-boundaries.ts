@@ -6,16 +6,31 @@ interface PackageBoundary {
   readonly allowedDependencies: readonly string[];
 }
 
-const PLUGIN_BOUNDARY: PackageBoundary = { canUseBrowser: true, allowedDependencies: ['@volt/plugin-api'] };
+const INTERFACE_LIBRARIES = ['@solidjs/web', 'solid-js', 'vite'];
+const PLUGIN_BOUNDARY: PackageBoundary = {
+  canUseBrowser: true,
+  allowedDependencies: ['@volt/plugin-api', ...INTERFACE_LIBRARIES],
+};
 
 const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
-  '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: ['@volt/assets', '@volt/interface'] },
+  '@volt/asset-packer': {
+    canUseBrowser: false,
+    allowedDependencies: ['@volt/assets', '@volt/interface', '@types/node'],
+  },
   '@volt/assets': { canUseBrowser: true, allowedDependencies: [] },
   '@volt/benchmark': {
     canUseBrowser: true,
-    allowedDependencies: ['@volt/assets', '@volt/hotel', '@volt/interface', '@volt/webgl', '@volt/world'],
+    allowedDependencies: [
+      '@volt/assets',
+      '@volt/hotel',
+      '@volt/interface',
+      '@volt/webgl',
+      '@volt/world',
+      '@solidjs/vite-plugin',
+      ...INTERFACE_LIBRARIES,
+    ],
   },
-  '@volt/code-rules': { canUseBrowser: false, allowedDependencies: [] },
+  '@volt/code-rules': { canUseBrowser: false, allowedDependencies: ['@oxlint/plugins', '@types/node', 'oxc-parser'] },
   '@volt/hotel': {
     canUseBrowser: true,
     allowedDependencies: [
@@ -29,9 +44,12 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
       '@volt/sound',
       '@volt/webgl',
       '@volt/world',
+      '@fontsource/ubuntu',
+      '@solidjs/vite-plugin',
+      ...INTERFACE_LIBRARIES,
     ],
   },
-  '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
+  '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/world', ...INTERFACE_LIBRARIES] },
   '@volt/battle-pass': PLUGIN_BOUNDARY,
   '@volt/build-bar': PLUGIN_BOUNDARY,
   '@volt/build-tool': PLUGIN_BOUNDARY,
@@ -41,20 +59,38 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/friend-categories': PLUGIN_BOUNDARY,
   '@volt/habbo-retros': PLUGIN_BOUNDARY,
   '@volt/lamp-glow': PLUGIN_BOUNDARY,
-  '@volt/plugin-api': { canUseBrowser: true, allowedDependencies: ['@volt/interface', '@volt/world'] },
-  '@volt/plugin-builder': { canUseBrowser: false, allowedDependencies: ['@volt/plugin-api'] },
+  '@volt/plugin-api': {
+    canUseBrowser: true,
+    allowedDependencies: ['@volt/interface', '@volt/world', ...INTERFACE_LIBRARIES],
+  },
+  '@volt/plugin-builder': {
+    canUseBrowser: false,
+    allowedDependencies: ['@volt/plugin-api', '@solidjs/vite-plugin', '@types/node', 'vite'],
+  },
   '@volt/plugin-host': {
     canUseBrowser: true,
-    allowedDependencies: ['@volt/interface', '@volt/plugin-api', '@volt/world'],
+    allowedDependencies: ['@volt/interface', '@volt/plugin-api', '@volt/world', ...INTERFACE_LIBRARIES],
   },
   '@volt/protocol': { canUseBrowser: false, allowedDependencies: [] },
-  '@volt/protocol-generator': { canUseBrowser: false, allowedDependencies: [] },
+  '@volt/protocol-generator': { canUseBrowser: false, allowedDependencies: ['@types/node'] },
   '@volt/scene': { canUseBrowser: false, allowedDependencies: ['@volt/world'] },
   '@volt/session': { canUseBrowser: true, allowedDependencies: ['@volt/protocol', '@volt/world'] },
   '@volt/snowstorm': { canUseBrowser: false, allowedDependencies: ['@volt/world'] },
   '@volt/sound': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
-  '@volt/webgl': { canUseBrowser: true, allowedDependencies: ['@volt/scene'] },
+  '@volt/webgl': { canUseBrowser: true, allowedDependencies: ['@volt/scene', 'vite'] },
   '@volt/world': { canUseBrowser: false, allowedDependencies: [] },
+  volt: {
+    canUseBrowser: false,
+    allowedDependencies: [
+      '@biomejs/biome',
+      'knip',
+      'oxlint',
+      'oxlint-tsgolint',
+      'stylelint',
+      'stylelint-config-standard',
+      'typescript',
+    ],
+  },
 };
 
 interface PackageUsage {
@@ -81,18 +117,18 @@ const findConfigurationViolations = (folder: string, configuration: TypeConfigur
   ];
 };
 
-export const findPackageViolations = ({ configuration, folder, manifest }: PackageUsage): readonly string[] => {
-  const boundary = PACKAGE_BOUNDARIES[manifest.name];
-  if (!boundary) return [`${manifest.name} has no entry in package-boundaries.ts`];
-  const { allowedDependencies } = boundary;
-  return [
-    ...(manifest.name === `@volt/${folder}` ? [] : [`${manifest.name} must have the name of its folder`]),
-    ...manifest.dependencies
-      .filter((dependency) => dependency.startsWith('@volt/') && !allowedDependencies.includes(dependency))
-      .map((dependency) => `${manifest.name} may not depend on ${dependency}`),
-    ...findConfigurationViolations(folder, configuration),
-  ];
+export const findDependencyViolations = ({ dependencies, name }: PackageManifest): readonly string[] => {
+  const boundary = PACKAGE_BOUNDARIES[name];
+  if (!boundary) return [`${name} has no entry in package-boundaries.ts`];
+  return dependencies
+    .filter((dependency) => !boundary.allowedDependencies.includes(dependency))
+    .map((dependency) => `${name} may not depend on ${dependency}`);
 };
+
+export const findPackageViolations = ({ configuration, folder, manifest }: PackageUsage): readonly string[] => [
+  ...(manifest.name === `@volt/${folder}` ? [] : [`${manifest.name} must have the name of its folder`]),
+  ...findConfigurationViolations(folder, configuration),
+];
 
 export const findGlobalDeclarations = (folder: string, content: string): readonly string[] =>
   canUseBrowser(folder)

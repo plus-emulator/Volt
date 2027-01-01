@@ -5,8 +5,8 @@ import { findComments } from './find-comments.ts';
 import { findEscapes } from './find-escapes.ts';
 import { findUnmatchedProperties } from './find-unmatched-properties.ts';
 import { findUnreadTexts } from './find-unread-texts.ts';
-import { isTestPackage, isTestPath } from './find-test-usage.ts';
-import { findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
+import { isTestPath } from './find-test-usage.ts';
+import { findDependencyViolations, findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
 import { readPackageManifest, readTypeConfiguration } from './package-manifest.ts';
 import { findVagueWord } from './vague-words.ts';
 
@@ -39,7 +39,7 @@ const findPathViolations = (path: string): readonly string[] => {
 const findManifestViolations = (path: string): readonly string[] => {
   const manifest = readPackageManifest(path);
   return [
-    ...manifest.dependencies.filter(isTestPackage).map((dependency) => `test library ${dependency} is not allowed`),
+    ...findDependencyViolations(manifest),
     ...manifest.aliases.map((dependency) => `${dependency} needs an exact version, not another name or path`),
     ...manifest.fieldNames.filter((name) => CHECK_FIELDS.has(name)).map((name) => `${name} is configured in the root`),
     ...(path === 'package.json'
