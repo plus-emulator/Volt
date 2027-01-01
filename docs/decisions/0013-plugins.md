@@ -39,7 +39,7 @@ An avatar part stays above the head of one player. The room canvas tells it the 
 
 The host catches errors in handlers, components, effects and messages, and reports them to the server part. After three errors it stops the plugin and removes everything the plugin added, also what the plugin still adds afterwards. A question that the hotel does not answer within five seconds gives `undefined`, and that is not an error.
 
-Two errors stop a plugin at once: one in `activate`, and one in an effect that `activate` created. Solid stops the whole client when an effect outside every error boundary throws, so each plugin runs inside a boundary of its own. An effect that a plugin creates after an `await` has no owner and would escape it. The shared `createEffect` refuses it.
+Two errors stop a plugin at once: one in `activate`, and one in an effect that `activate` created. Solid stops the whole client when an effect outside every error boundary throws, so each plugin runs inside a boundary of its own. An effect that a plugin creates after an `await` has no owner and would escape it. JSX that reads a signal is such an effect too. The shared `createEffect`, `effect` and `insert` refuse it.
 
 A part that waits for data has its own loading boundary. Without one it kept the furniture card or the whole room interface from appearing.
 

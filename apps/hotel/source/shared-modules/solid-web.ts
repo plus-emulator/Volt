@@ -1,13 +1,12 @@
+export { effect, insert } from '../owned-effects.ts';
 export {
   addEvent,
   claimElement,
   className,
   createComponent,
   delegateEvents,
-  effect,
   getOwner,
   heldRead,
-  insert,
   memo,
   mergeProps,
   readShallow,

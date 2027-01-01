@@ -96,7 +96,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 
 ## Limits
 
-- Create effects in a component, or in `activate` before the first `await`; the shared `createEffect` refuses others.
+- Create effects, and JSX that reads a signal, in a component or in `activate` before the first `await`. Anywhere else the shared Solid throws an error.
 - An answer of the server part that takes more than five seconds gives `undefined`.
 - Listeners and timers that a plugin adds to the page itself outlive it, unless they take `hotel.stopSignal`. A stylesheet stays until the page reloads.
 - The client speaks one language, and a plugin cannot change links, menus or notices of the client or another plugin ([why](decisions/0034-plugin-reach.md)).

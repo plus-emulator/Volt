@@ -1,4 +1,4 @@
-export { createEffect } from '../create-effect.ts';
+export { createEffect } from '../owned-effects.ts';
 export {
   createMemo,
   createSignal,
