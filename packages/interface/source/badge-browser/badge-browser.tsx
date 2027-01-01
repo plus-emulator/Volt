@@ -17,34 +17,42 @@ interface BadgeBrowserProps {
   readonly newThings: NewThingsControls;
 }
 
-export const BadgeBrowser = (props: BadgeBrowserProps) => {
+interface WornAndChosenProps extends Pick<BadgeBrowserProps, 'controls'> {
+  readonly choice: ReturnType<typeof createBadgeChoice>;
+}
+
+const WornAndChosen = (props: WornAndChosenProps) => {
   const readText = useWindowTexts();
-  const { chosenBadge, chosenCode, describer, query, setChosenCode, setQuery, shownBadges, slots, writeNotice } =
-    createBadgeChoice(props);
+  return (
+    <>
+      <div class={styles['worn']}>
+        <strong>{readText('inventory.badges.activebadges')}</strong>
+        <WornBadges
+          slots={props.choice.slots()}
+          chosenCode={props.choice.chosenCode()}
+          locateBadge={props.controls.locateBadge}
+          onChoose={props.choice.setChosenCode}
+        />
+      </div>
+      <div class={styles['chosen']}>
+        <Loading>
+          <BadgeCommands badge={props.choice.chosenBadge()} slots={props.choice.slots()} controls={props.controls} />
+        </Loading>
+      </div>
+    </>
+  );
+};
+
+export const BadgeBrowser = (props: BadgeBrowserProps) => {
+  const choice = createBadgeChoice(props);
+  const { chosenCode, describer, query, rarities, setChosenCode, setQuery, shownBadges, slots, writeNotice } = choice;
 
   return (
     <div class={styles['frame']}>
       <OwnedBrowser
         things="badges"
-        search={<BadgeSearch query={query()} onChange={setQuery} />}
-        details={
-          <>
-            <div class={styles['worn']}>
-              <strong>{readText('inventory.badges.activebadges')}</strong>
-              <WornBadges
-                slots={slots()}
-                chosenCode={chosenCode()}
-                locateBadge={props.controls.locateBadge}
-                onChoose={setChosenCode}
-              />
-            </div>
-            <div class={styles['chosen']}>
-              <Loading>
-                <BadgeCommands badge={chosenBadge()} slots={slots()} controls={props.controls} />
-              </Loading>
-            </div>
-          </>
-        }
+        search={<BadgeSearch query={query()} rarities={rarities()} onChange={setQuery} />}
+        details={<WornAndChosen choice={choice} controls={props.controls} />}
       >
         <div class={styles['badges']}>
           <Loading>

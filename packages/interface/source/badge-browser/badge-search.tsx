@@ -1,4 +1,4 @@
-import { BADGE_RARITIES } from '@volt/world';
+import type { BadgeRarity } from '@volt/world';
 import { type KeyedOption, nameOptions } from '../name-options.ts';
 import { SearchRow } from '../search-row/search-row.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
@@ -7,6 +7,7 @@ import type { BadgeQuery } from './find-badges.ts';
 
 interface BadgeSearchProps {
   readonly query: BadgeQuery;
+  readonly rarities: readonly BadgeRarity[];
   readonly onChange: (query: BadgeQuery) => void;
 }
 
@@ -16,9 +17,9 @@ const KIND_OPTIONS: readonly KeyedOption<BadgeQuery['kind']>[] = [
   { value: 'achievement', title: 'inventory.badges.filter.achievements' },
 ];
 
-const RARITY_OPTIONS: readonly KeyedOption<BadgeQuery['rarity']>[] = [
+const listRarityOptions = (rarities: readonly BadgeRarity[]): readonly KeyedOption<BadgeQuery['rarity']>[] => [
   { value: 'all', title: 'inventory.badges.filter.rarity.all' },
-  ...BADGE_RARITIES.map((rarity) => ({ value: rarity, title: `badge.rarity.${rarity}` as const })),
+  ...rarities.map((rarity) => ({ value: rarity, title: `badge.rarity.${rarity}` as const })),
 ];
 
 export const BadgeSearch = (props: BadgeSearchProps) => {
@@ -35,7 +36,8 @@ export const BadgeSearch = (props: BadgeSearchProps) => {
       <SelectField
         title="Rarity"
         isTitleHidden
-        options={nameOptions(RARITY_OPTIONS, readText)}
+        options={nameOptions(listRarityOptions(props.rarities), readText)}
+        isDisabled={props.rarities.length < 2}
         value={props.query.rarity}
         onChange={(rarity) => props.onChange({ ...props.query, rarity })}
       />
