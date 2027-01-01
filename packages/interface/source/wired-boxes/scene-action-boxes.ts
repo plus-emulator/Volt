@@ -1,4 +1,3 @@
-import type { FieldText } from '../wired-fields/field-text.ts';
 import { PLAYER_HOLDER } from '@volt/world';
 import { traxField } from '../trax-field/trax-field.tsx';
 import { note, usage } from '../wired-fields/note.tsx';
@@ -9,19 +8,11 @@ import { messageBox } from '../wired-fields/message-field.tsx';
 import { amount, variableSelect } from '../wired-fields/variable-fields.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import { hasAmount, OPERATIONS } from './operations.ts';
-import { referTo, TARGET_HOLDERS } from './shared-choices.ts';
+import { LONGEST_EFFECT, referTo, SHORTEST_EFFECT } from './shared-choices.ts';
+import { targetRow, VIEWERS, watchedTarget } from './shared-sources.ts';
 import { describeWith, type WiredDescriptions } from './wired-description.ts';
 
-const LONGEST_EFFECT = 60_000;
-const SHORTEST_EFFECT = 1000;
 const LONGEST_SPEECH = 400;
-const viewers = playerRow(0, 'wiredfurni.params.cinematic.viewers');
-
-const subject = (title: FieldText, holderAt: number) => ({
-  sources: [{ title, holderAt, furniture: 0, player: 1, holders: TARGET_HOLDERS }, viewers],
-  hasOpenSources: true,
-  hasPicksInSources: true,
-});
 
 const lightVariable = (optionAt: number, slot: number, most: number) =>
   referTo({
@@ -64,7 +55,7 @@ const sample = referTo({
   most: 9,
 });
 
-const speech = subject('wiredfurni.params.cinematic.speech.speakers', 0);
+const speech = watchedTarget('wiredfurni.params.cinematic.speech.speakers', 0);
 
 export const SCENE_ACTION_BOXES: WiredDescriptions = {
   79: describeWith(
@@ -73,14 +64,10 @@ export const SCENE_ACTION_BOXES: WiredDescriptions = {
         darkness,
         radius,
         {
-          title: 'wiredfurni.params.darkness.target',
-          holderAt: 10,
-          furniture: 2,
-          player: 3,
-          holders: TARGET_HOLDERS,
+          ...targetRow('wiredfurni.params.darkness.target', 10, [2, 3]),
           isUsed: (form) => form.readNumber(0) === 0,
         },
-        viewers,
+        VIEWERS,
       ],
       hasOpenSources: true,
       hasPicksInSources: true,

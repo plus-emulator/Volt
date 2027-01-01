@@ -11,7 +11,8 @@ import { variable } from '../wired-fields/variable-fields.tsx';
 import { MATCHED_VALUE, matchedValue } from './matched-value.ts';
 import { groupChoice } from './player-fields.ts';
 import { carriedItem } from '../wired-fields/carried-item-field.tsx';
-import { ANY_TEAM, AVATAR_KINDS, CARRIED_ITEMS, compare, TARGET_HOLDERS } from './shared-choices.ts';
+import { ALTITUDE, ANY_TEAM, AVATAR_KINDS, CARRIED_ITEMS, compare } from './shared-choices.ts';
+import { targetRow } from './shared-sources.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const SHIFT = { least: -64, most: 64, width: 28 };
@@ -21,15 +22,7 @@ const MOST_STACKS = 20;
 const neighbourhood = () =>
   describeWith(
     {
-      sources: [
-        {
-          title: 'wiredfurni.params.sources.merged.title.neighborhood',
-          holderAt: 0,
-          furniture: 0,
-          player: 0,
-          holders: TARGET_HOLDERS,
-        },
-      ],
+      sources: [targetRow('wiredfurni.params.sources.merged.title.neighborhood', 0, [0, 0])],
       hasOpenSources: true,
       hasPicksInSources: true,
     },
@@ -65,7 +58,7 @@ export const SELECTOR_BOXES: WiredDescriptions = {
   13: describe(area),
   14: describe(carriedItem('wiredfurni.tooltip.handitem', CARRIED_ITEMS)),
   15: describe(groupChoice),
-  16: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, { least: 0, most: 8000, scale: 0.01 })),
+  16: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, ALTITUDE)),
   17: matching(FURNITURE_HOLDER),
   18: matching(PLAYER_HOLDER),
   19: describe(

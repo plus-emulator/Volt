@@ -9,8 +9,9 @@ import { describeNotice, messageBox } from '../wired-fields/message-field.tsx';
 import { removeEmoji } from '../wired-fields/remove-emoji.ts';
 import { text } from '../wired-fields/text-fields.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
-import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { playerRow } from '../wired-panel/source-rows.ts';
 import { BUBBLE_WIDTHS } from './shared-choices.ts';
+import { LINK_ENDS, OPEN_SCREENS } from './shared-sources.ts';
 import { listSentSources, sentRows } from './link-rows.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
@@ -43,16 +44,7 @@ const logBox = describeWith(
 );
 
 const windowBox = (group: FieldText, option: FieldText, fold?: Fold) =>
-  describeWith(
-    {
-      sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title.wired_ui')],
-      hasOpenSources: true,
-      hasPicksInSources: true,
-    },
-    checks(group, [check(0, option)], fold),
-  );
-
-const links = furnitureRow(0, 'wiredfurni.params.link.endpoints');
+  describeWith(OPEN_SCREENS, checks(group, [check(0, option)], fold));
 
 const MOST_MESSAGE_BYTES = 1000;
 
@@ -91,7 +83,7 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
   49: logBox,
   50: logBox,
   63: describeWith(
-    { sources: [links], hasPicksInSources: true },
+    { sources: [LINK_ENDS], hasPicksInSources: true },
     radios('wiredfurni.params.link.message_source', 0, [
       { value: 0, title: 'wiredfurni.params.link.from_trigger' },
       { value: 1, title: 'wiredfurni.params.link.custom_message' },
@@ -102,7 +94,7 @@ export const MESSAGE_ACTION_BOXES: WiredDescriptions = {
     ),
     enabledWhen(isOwnMessage, [messageBox({ longest: 1000, height: 60, isUsed: isOwnMessage })]),
   ),
-  64: describeWith({ sources: [links, ...listSentSources()], hasPicksInSources: true, width: 1.4 }, ...sentRows),
+  64: describeWith({ sources: [LINK_ENDS, ...listSentSources()], hasPicksInSources: true, width: 1.4 }, ...sentRows),
   67: windowBox('wired.ui.replacement', 'wiredfurni.params.open_ui.option'),
   68: windowBox('wired.ui.window_id', 'wiredfurni.params.close_ui.option', 'folded'),
   82: describeWith(

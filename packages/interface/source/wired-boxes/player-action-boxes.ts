@@ -7,10 +7,11 @@ import { rewardLimit, rewardRows } from '../wired-fields/reward-fields.tsx';
 import { enabledWhen, section, shownWhen } from '../wired-fields/section.tsx';
 import { namedText, text } from '../wired-fields/text-fields.tsx';
 import { amount } from '../wired-fields/variable-fields.tsx';
-import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
+import { furnitureRow } from '../wired-panel/source-rows.ts';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { effectChoice, groupNumber, hasEffectFurniture } from './player-fields.ts';
 import { DIRECTIONS, referTo, TEAMS } from './shared-choices.ts';
+import { WALKERS } from './shared-sources.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_CODE = 100;
@@ -113,13 +114,7 @@ export const PLAYER_ACTION_BOXES: WiredDescriptions = {
     section('wiredfurni.params.rotateuser', [radioRows(1, TURNS, 4)]),
   ),
   43: describeWith(
-    {
-      sources: [
-        furnitureRow(0, 'wiredfurni.params.sources.furni.title.mv.1'),
-        playerRow(0, 'wiredfurni.params.sources.furni.title.mv_user2'),
-      ],
-      hasOpenSources: true,
-    },
+    { sources: WALKERS, hasOpenSources: true },
     radios(
       'wiredfurni.params.user_move.walkmode',
       0,

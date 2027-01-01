@@ -3,11 +3,12 @@ import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
 import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { STACK_HOLDER } from '../wired-fields/holder-choice.tsx';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
-import { radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
+import { check, checks, radioRows, radios, titled } from '../wired-fields/plain-fields.tsx';
 import { section } from '../wired-fields/section.tsx';
 import { slider, sliderOf } from '../wired-fields/number-fields.tsx';
 import { usesVariable } from '../wired-fields/variable-fields.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';
+import { describeWith } from './wired-description.ts';
 
 export const LONGEST_NAME = 32;
 export const LONGEST_VARIABLE_NAME = 40;
@@ -46,6 +47,20 @@ export const DIRECTIONS: readonly FieldOption[] = [
   '↖ Up left',
   '↑ Up',
 ].map((title, value) => ({ value, title: ownWords(title), icon: `move-${value}` }));
+
+export const ALTITUDE = { least: 0, most: 8000, scale: 0.01 };
+export const LONGEST_EFFECT = 60_000;
+export const SHORTEST_EFFECT = 1000;
+
+export const SNAPSHOT = describeWith(
+  { link: 'snapshot' },
+  checks('wiredfurni.params.conditions', [
+    check(0, 'wiredfurni.params.condition.state'),
+    check(1, 'wiredfurni.params.condition.direction'),
+    check(2, 'wiredfurni.params.condition.position'),
+    check(3, 'wiredfurni.params.condition.altitude'),
+  ]),
+);
 
 const COMPARISONS = titled([0, 1, 2], (value) => `wiredfurni.params.comparison.${value}`);
 

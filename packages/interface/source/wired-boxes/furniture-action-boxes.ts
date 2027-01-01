@@ -8,24 +8,17 @@ import { enabledWhen, section } from '../wired-fields/section.tsx';
 import { amount, usesVariable, variableSelect } from '../wired-fields/variable-fields.tsx';
 import { directedTiles } from '../wired-fields/directed-tiles.tsx';
 import { furnitureRow, playerRow, type SourceRow } from '../wired-panel/source-rows.ts';
-import { clockTime, EXACT, DIRECTIONS, referTo, TARGET_HOLDERS } from './shared-choices.ts';
+import { ALTITUDE, clockTime, EXACT, DIRECTIONS, referTo, SNAPSHOT } from './shared-choices.ts';
+import { targetRow } from './shared-sources.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const SHIFT = { least: -64, most: 64 };
-const HIGHEST = 8000;
-const HUNDREDTH = 0.01;
-const HEIGHT = { least: 0, most: HIGHEST, scale: HUNDREDTH };
+
+const MOVE_NUMBERS = [4, 8, 5, 9, 6, 10, 7, 11];
 
 const MOVES: readonly FieldOption[] = [
   { value: 0, title: 'wiredfurni.params.movefurni.0', isWholeRow: true },
-  { value: 4, title: ownWords('↗ Up right'), icon: 'move-0' },
-  { value: 8, title: ownWords('→ Right'), icon: 'move-1' },
-  { value: 5, title: ownWords('↘ Down right'), icon: 'move-2' },
-  { value: 9, title: ownWords('↓ Down'), icon: 'move-3' },
-  { value: 6, title: ownWords('↙ Down left'), icon: 'move-4' },
-  { value: 10, title: ownWords('← Left'), icon: 'move-5' },
-  { value: 7, title: ownWords('↖ Up left'), icon: 'move-6' },
-  { value: 11, title: ownWords('↑ Up'), icon: 'move-7' },
+  ...DIRECTIONS.map((direction) => ({ ...direction, value: MOVE_NUMBERS[direction.value] ?? 0 })),
   { value: 2, title: ownWords('↘ or ↖'), icon: 'move-diag' },
   { value: 3, title: ownWords('↗ or ↙'), icon: 'move-vrt' },
   { value: 1, title: ownWords('In a random direction'), icon: 'move-rnd' },
@@ -66,11 +59,7 @@ const operator = (at: number) =>
   );
 
 const destination = (isUsed?: SourceRow['isUsed']): SourceRow => ({
-  title: 'wiredfurni.params.sources.merged.title.target_location',
-  holderAt: 0,
-  furniture: 1,
-  player: 0,
-  holders: TARGET_HOLDERS,
+  ...targetRow('wiredfurni.params.sources.merged.title.target_location', 0, [1, 0]),
   ...(isUsed && { isUsed }),
 });
 
@@ -100,15 +89,7 @@ export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
     ),
   ),
   1: describeWith({ width: 1.06 }),
-  3: describeWith(
-    { link: 'snapshot' },
-    checks('wiredfurni.params.conditions', [
-      check(0, 'wiredfurni.params.condition.state'),
-      check(1, 'wiredfurni.params.condition.direction'),
-      check(2, 'wiredfurni.params.condition.position'),
-      check(3, 'wiredfurni.params.condition.altitude'),
-    ]),
-  ),
+  3: SNAPSHOT,
   4: describe(
     section('wiredfurni.params.movefurni', [radioRows(0, MOVES, 4)]),
     radios('wiredfurni.params.rotatefurni', 1, TURNS),
@@ -138,7 +119,7 @@ export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
       titled([0, 1, 2, 3, 4], (value) => `wiredfurni.params.clock_control.${value}`),
     ),
   ),
-  29: describe(operator(1), slider('wiredfurni.params.setaltitude', 0, HEIGHT)),
+  29: describe(operator(1), slider('wiredfurni.params.setaltitude', 0, ALTITUDE)),
   30: signal,
   33: describe(
     directedTiles('horizontal', 0, { forward: 'move-2', backward: 'move-6' }),
@@ -162,7 +143,7 @@ export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
       1,
       titled([0, 1], (value) => `wiredfurni.params.override_height.type.${value}`),
     ),
-    enabledWhen((form) => form.readNumber(1) === 0, [slider('wiredfurni.params.override_height.height', 0, HEIGHT)]),
+    enabledWhen((form) => form.readNumber(1) === 0, [slider('wiredfurni.params.override_height.height', 0, ALTITUDE)]),
   ),
   55: describeWith(
     {
@@ -204,9 +185,8 @@ export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
         namedNumber(3, 'wiredfurni.params.place_furni.offsets.x', SHIFT),
         namedNumber(4, 'wiredfurni.params.place_furni.offsets.y', SHIFT),
         namedNumber(5, 'wiredfurni.params.place_furni.offsets.altitude', {
-          least: -HIGHEST,
-          most: HIGHEST,
-          scale: HUNDREDTH,
+          ...ALTITUDE,
+          least: -ALTITUDE.most,
         }),
       ],
       'folded',

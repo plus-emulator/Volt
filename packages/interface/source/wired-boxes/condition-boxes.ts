@@ -11,6 +11,7 @@ import { timeFilter } from '../wired-fields/time-filter.tsx';
 import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import { effectChoice, groupChoice, hasEffectFurniture } from './player-fields.ts';
 import {
+  ALTITUDE,
   ANY_TEAM,
   AVATAR_KINDS,
   CARRIED_ITEMS,
@@ -20,8 +21,9 @@ import {
   ELAPSED,
   LONGEST_NAME,
   OWN_TEAM,
-  TARGET_HOLDERS,
+  SNAPSHOT,
 } from './shared-choices.ts';
+import { OPEN_SCREENS, targetRow } from './shared-sources.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_BADGE = 100;
@@ -30,16 +32,6 @@ const MOST_EFFECT = 10_000;
 
 const everyOrOne = (choices: readonly FieldOption[]) => describe(radios('wiredfurni.params.requireall', 0, choices));
 const nameRequired = (value: 0 | 1) => `wiredfurni.params.requireall.${value}` as const;
-
-const snapshot = describeWith(
-  { link: 'snapshot' },
-  checks('wiredfurni.params.conditions', [
-    check(0, 'wiredfurni.params.condition.state'),
-    check(1, 'wiredfurni.params.condition.direction'),
-    check(2, 'wiredfurni.params.condition.position'),
-    check(3, 'wiredfurni.params.condition.altitude'),
-  ]),
-);
 
 const userCount = describe(
   slider('wiredfurni.params.usercountmin', 0, { least: 0, most: MOST_USERS, name: 'value' }),
@@ -113,18 +105,14 @@ const timeZone = textMenu('wiredfurni.params.time.timezone_selection', [
 ]);
 
 const openWindow = describeWith(
-  {
-    sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title.wired_ui')],
-    hasOpenSources: true,
-    hasPicksInSources: true,
-  },
+  OPEN_SCREENS,
   checks('wired.ui.window_id', [check(0, 'wiredfurni.params.ui_is_open.option')], 'folded'),
 );
 
 const camera = describeWith({ hasOpenSources: true });
 
 export const CONDITION_BOXES: WiredDescriptions = {
-  0: snapshot,
+  0: SNAPSHOT,
   1: everyOrOne([
     { value: 0, title: 'wiredfurni.params.requireall.2' },
     { value: 1, title: 'wiredfurni.params.requireall.3' },
@@ -139,7 +127,7 @@ export const CONDITION_BOXES: WiredDescriptions = {
   10: group,
   11: badge,
   12: effectNumber,
-  13: snapshot,
+  13: SNAPSHOT,
   14: describe(
     radios('wiredfurni.params.requireall', 0, [
       { value: 1, title: 'wiredfurni.params.not_requireall.2' },
@@ -213,19 +201,11 @@ export const CONDITION_BOXES: WiredDescriptions = {
     slider('wiredfurni.params.setscore2', 1, { least: 0, most: 1000 }),
   ),
   35: describe(compare(3), ...clockTime(0, ELAPSED)),
-  36: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, { least: 0, most: 8000, scale: 0.01 })),
+  36: describe(compare(1), slider('wiredfurni.params.setaltitude', 0, ALTITUDE)),
   37: describe(section('wiredfurni.params.direction_selection', [bitRows(0, DIRECTIONS, 4)])),
   38: describeWith(
     {
-      sources: [
-        {
-          title: 'wiredfurni.params.sources.merged.title',
-          holderAt: 0,
-          furniture: 0,
-          player: 0,
-          holders: TARGET_HOLDERS,
-        },
-      ],
+      sources: [targetRow('wiredfurni.params.sources.merged.title', 0, [0, 0])],
       hasOpenSources: true,
     },
     compare(2),

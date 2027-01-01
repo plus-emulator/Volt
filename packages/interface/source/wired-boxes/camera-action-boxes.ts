@@ -4,14 +4,12 @@ import { namedNumber, number } from '../wired-fields/number-fields.tsx';
 
 import { check, checks, radiosOf, select, titled } from '../wired-fields/plain-fields.tsx';
 import { section, shownWhen } from '../wired-fields/section.tsx';
-import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
-import { TARGET_HOLDERS } from './shared-choices.ts';
+import { LONGEST_EFFECT, SHORTEST_EFFECT } from './shared-choices.ts';
+import { VIEWERS, WALKERS, watchedTarget } from './shared-sources.ts';
 import { describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_MOVE = 20_000;
-const LONGEST_EFFECT = 60_000;
-const SHORTEST_EFFECT = 1000;
 const CLEAR_EFFECTS = 8;
 const SHOCK = 5;
 const STAYING_EFFECTS = [1, 2, 6, 9];
@@ -24,15 +22,7 @@ const EFFECTS = titled(
 
 const MOVEMENTS = titled([1, 2, 3, 4], (easing) => `wiredfurni.params.cinematic.easing.${easing}`);
 
-const viewers = playerRow(0, 'wiredfurni.params.cinematic.viewers');
-
-const watched = { sources: [viewers], hasOpenSources: true };
-
-const subject = (title: FieldText, holderAt: number) => ({
-  sources: [{ title, holderAt, furniture: 0, player: 1, holders: TARGET_HOLDERS }, viewers],
-  hasOpenSources: true,
-  hasPicksInSources: true,
-});
+const watched = { sources: [VIEWERS], hasOpenSources: true };
 
 const zoom = (at: number, title: FieldText) => namedNumber(at, title, { least: 50, most: 1600, scale: 0.01 });
 
@@ -77,13 +67,13 @@ export const CAMERA_ACTION_BOXES: WiredDescriptions = {
     ]),
   ),
   72: describeWith(
-    subject('wiredfurni.params.cinematic.subject', 2),
+    watchedTarget('wiredfurni.params.cinematic.subject', 2),
     section('wiredfurni.params.cinematic.movement', [
       select(1, 'wiredfurni.params.cinematic.movement', MOVEMENTS),
       milliseconds(0, 'wiredfurni.params.cinematic.duration', 100),
     ]),
   ),
-  73: describeWith(subject('wiredfurni.params.cinematic.subject', 0)),
+  73: describeWith(watchedTarget('wiredfurni.params.cinematic.subject', 0)),
   74: describeWith(
     watched,
     section('wiredfurni.params.cinematic.camera', [
@@ -125,14 +115,7 @@ export const CAMERA_ACTION_BOXES: WiredDescriptions = {
     ]),
   ),
   78: describeWith(
-    {
-      sources: [
-        furnitureRow(0, 'wiredfurni.params.sources.furni.title.mv.1'),
-        playerRow(0, 'wiredfurni.params.sources.furni.title.mv_user2'),
-      ],
-      hasOpenSources: true,
-      hasPicksInSources: true,
-    },
+    { sources: WALKERS, hasOpenSources: true, hasPicksInSources: true },
     usage(ownWords('The users walk to the target furni.')),
   ),
 };

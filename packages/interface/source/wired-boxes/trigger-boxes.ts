@@ -8,27 +8,17 @@ import { section, when } from '../wired-fields/section.tsx';
 import { inputNames } from '../wired-fields/input-rows.tsx';
 import { text, textMenu } from '../wired-fields/text-fields.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
-import { furnitureRow, playerRow } from '../wired-panel/source-rows.ts';
 import { receivedRows } from './link-rows.ts';
 import { groupChoice } from './player-fields.ts';
 import { ANY_TEAM, clockTime, ELAPSED, LONGEST_NAME, TARGET_HOLDERS } from './shared-choices.ts';
+import { BOTS, LINK_ENDS, OPEN_SCREENS } from './shared-sources.ts';
 import { describe, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_KEYWORD = 100;
 const PICKED_BOXES = 1;
 const NOT_CHOSEN = { value: '', title: 'wiredfurni.context_menu.unconfigured' } as const;
 const botName = text('wiredfurni.params.bot.name', { longest: LONGEST_NAME, hint: 'wiredfurni.tooltip.botname' });
-const bot = playerRow(0, 'wiredfurni.params.sources.users.title.bots');
-const windows = {
-  sources: [furnitureRow(0, 'wiredfurni.params.sources.furni.title.wired_ui')],
-  hasOpenSources: true,
-  hasPicksInSources: true,
-};
-const links = {
-  sources: [furnitureRow(0, 'wiredfurni.params.link.endpoints')],
-  hasOpenSources: true,
-  hasPicksInSources: true,
-};
+const links = { sources: [LINK_ENDS], hasOpenSources: true, hasPicksInSources: true };
 
 export const TRIGGER_BOXES: WiredDescriptions = {
   0: describe(
@@ -59,8 +49,8 @@ export const TRIGGER_BOXES: WiredDescriptions = {
   ),
   11: describe(),
   12: describe(slider('wiredfurni.params.settime3', 0, { least: 1, most: 120, scale: 5 })),
-  13: describeWith({ sources: [bot] }, botName),
-  14: describeWith({ sources: [bot] }, botName),
+  13: describeWith({ sources: [BOTS] }, botName),
+  14: describeWith({ sources: [BOTS] }, botName),
   15: describe(...clockTime(0, ELAPSED)),
   16: describe(...avatarAction),
   17: describe(),
@@ -140,8 +130,8 @@ export const TRIGGER_BOXES: WiredDescriptions = {
       { value: 1, title: 'wiredfurni.params.group_membership_change.leave' },
     ]),
   ),
-  32: describeWith(windows),
-  33: describeWith({ ...windows, width: 1.2 }, ...inputNames),
+  32: describeWith(OPEN_SCREENS),
+  33: describeWith({ ...OPEN_SCREENS, width: 1.2 }, ...inputNames),
   34: describe(),
   35: describeWith(
     { hasPicksInSources: true, holder: { holderAt: 0, holders: TARGET_HOLDERS } },

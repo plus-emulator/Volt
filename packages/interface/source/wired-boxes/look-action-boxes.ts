@@ -16,7 +16,7 @@ import {
 import { enabledWhen, section, shownWhen, when } from '../wired-fields/section.tsx';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { playerRow } from '../wired-panel/source-rows.ts';
-import { TARGET_HOLDERS } from './shared-choices.ts';
+import { targetRow } from './shared-sources.ts';
 import { type BoxLook, describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const DARKEN = 2;
@@ -116,13 +116,7 @@ const nameStrength = (strength: number, position: number, isGraded: boolean): Fi
 
 const look = (holderAt: number): BoxLook => ({
   sources: [
-    {
-      title: 'wiredfurni.params.sources.merged.title.target',
-      holderAt,
-      furniture: 0,
-      player: 1,
-      holders: TARGET_HOLDERS,
-    },
+    targetRow('wiredfurni.params.sources.merged.title.target', holderAt, [0, 1]),
     playerRow(0, 'wiredfurni.params.furni_visualization.audience', (form) => form.readNumber(0) === CHOSEN_USERS),
   ],
   hasOpenSources: true,

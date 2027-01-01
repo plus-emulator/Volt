@@ -7,6 +7,7 @@ import { removeEmoji } from '../wired-fields/remove-emoji.ts';
 import { optionalText, text, textBox } from '../wired-fields/text-fields.tsx';
 import { playerRow } from '../wired-panel/source-rows.ts';
 import { BUBBLE_WIDTHS, CARRIED_ITEMS, LONGEST_NAME } from './shared-choices.ts';
+import { BOTS } from './shared-sources.ts';
 import { describeWith, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_MESSAGE = 400;
@@ -16,7 +17,7 @@ const nameBox = textBox('wiredfurni.params.bot.name', { longest: LONGEST_NAME, h
 
 const botName = section('wiredfurni.params.bot.name', [nameBox]);
 
-const bot = { sources: [playerRow(0, 'wiredfurni.params.sources.users.title.bots')] };
+const bot = { sources: [BOTS] };
 
 const speech = (secondVolume: 'shout' | 'whisper') =>
   describeWith(
