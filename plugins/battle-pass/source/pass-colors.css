@@ -25,6 +25,14 @@
     --battlepass-progress-dark: #379000;
     --battlepass-progress-groove: #39454c;
     --battlepass-progress-edge: #182623;
+    --battlepass-card: linear-gradient(#24494e, #183436);
+    --battlepass-card-hovered: #31555a;
+    --battlepass-card-pressed: #152f32;
+    --battlepass-card-progress: linear-gradient(#9ee786 40%, #62d83c 40%);
+    --battlepass-card-groove: #163438;
+    --battlepass-card-divider: #0c2022;
+    --battlepass-card-free: #65cfed;
+    --battlepass-card-gold: #ffda36;
     --battlepass-empty: linear-gradient(#2c617a, #1e4253);
   }
 }
