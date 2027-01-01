@@ -7,6 +7,7 @@ import { Panel } from '../panel/panel.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PurchaseAlert } from '../catalogue-panel/purchase-alert.tsx';
+import { isPurchaseOut } from '../catalogue-panel/create-purchase.ts';
 import { createShortage } from '../catalogue-panel/create-shortage.ts';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
 import { PurchaseQuestion, useOfferPainter } from '../catalogue-panel/purchase-question.tsx';
@@ -44,10 +45,7 @@ const GiftOrderCommands = (props: GiftFormProps & { readonly gift: Gift }) => {
         </LinkButton>
       </span>
       <span class={styles['give']}>
-        <PushButton
-          isDisabled={props.gift.recipientName().trim() === '' || props.gift.confirmation.stage() === 'waiting'}
-          onPress={props.gift.give}
-        >
+        <PushButton isDisabled={props.gift.recipientName().trim() === '' || isPurchaseOut()} onPress={props.gift.give}>
           {readText('catalog.gift_wrapping.give_gift')}
         </PushButton>
       </span>

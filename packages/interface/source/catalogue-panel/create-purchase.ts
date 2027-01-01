@@ -1,5 +1,5 @@
 import { type Catalogue, type CatalogueOffer, findSingleProduct, priceOffer, type PurchaseRefusal } from '@volt/world';
-import { onCleanup } from 'solid-js';
+import { createEffect, createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
@@ -41,6 +41,10 @@ const REFUSAL_TEXTS = {
   blocked: 'catalog.alert.purchaseerror.description.13',
 } as const satisfies Record<PurchaseRefusal, string>;
 
+const [isPurchaseOut, setPurchaseOut] = createSignal(false);
+
+export { isPurchaseOut };
+
 export const describePurchaseRefusal = (readText: TextReader, refusal: PurchaseRefusal): string =>
   readText(REFUSAL_TEXTS[refusal]);
 
@@ -62,7 +66,18 @@ export const createPurchaseConfirmation = (
       }
     }),
   );
-  return confirmation;
+  createEffect(confirmation.stage, (stage) => {
+    if (stage !== 'waiting') return undefined;
+    setPurchaseOut(true);
+    return () => setPurchaseOut(false);
+  });
+  return {
+    ...confirmation,
+    stage: () => (confirmation.stage() === 'confirming' && isPurchaseOut() ? 'waiting' : confirmation.stage()),
+    send: (sendCommand) => {
+      if (!isPurchaseOut()) confirmation.send(sendCommand);
+    },
+  };
 };
 
 export const createPurchase = (controls: CatalogueControls, readTarget: () => PurchaseTarget): OngoingPurchase => {

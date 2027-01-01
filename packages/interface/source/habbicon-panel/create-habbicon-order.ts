@@ -1,6 +1,6 @@
 import type { Habbicon, HabbiconSet, Price } from '@volt/world';
 import type { Accessor } from 'solid-js';
-import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
+import { createPurchaseConfirmation, isPurchaseOut } from '../catalogue-panel/create-purchase.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import type { Confirmation } from '../create-confirmation.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
@@ -22,7 +22,7 @@ export const createHabbiconOrder = (
   onBought: () => void,
 ): OngoingOrder => {
   const { price } = habbicon ?? set;
-  const { cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { onBought });
+  const { cancel, notice, send } = createPurchaseConfirmation(catalogue, { onBought });
   const { canPay, ...shortage } = createShortage(purse);
   const order = (): void => (habbicon ? commands.buy(habbicon.id) : commands.buySet(set.id));
   return {
@@ -30,7 +30,7 @@ export const createHabbiconOrder = (
     notice,
     cancel,
     ...shortage,
-    isWaiting: () => stage() === 'waiting',
+    isWaiting: isPurchaseOut,
     buy: () => {
       if (canPay(price)) send(order);
     },
