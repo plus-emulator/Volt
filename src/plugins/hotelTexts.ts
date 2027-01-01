@@ -215,13 +215,19 @@ export const replaceHotelTexts = (pluginId: string, entries: Record<string, unkn
 
 /** Removes the replacements of a plugin. From now on Volt reports each missing text to this plugin again. */
 export const clearHotelTexts = (pluginId: string) => {
+    const own = replacementsByPlugin.get(pluginId);
+    // Volt never drew with these replacements, so it does not draw their texts again either.
+    const undrawn = [...(own?.keys() ?? [])].filter((text) => !replacements.has(text));
+
     if (replacementsByPlugin.delete(pluginId)) textsChanged();
 
     for (const listener of missingListeners) {
         if (listener.pluginId !== pluginId) continue;
 
-        listener.seen.clear();
-        listener.queue.length = 0;
+        listener.seen = new Set([...listener.queue, ...undrawn]);
+        listener.queue = [...listener.seen];
+
+        if (listener.queue.length) startBatch();
     }
 };
 
