@@ -12,7 +12,7 @@ export interface ColorChoiceProps {
   readonly options: readonly ColorOption[];
   readonly chosenCode: string;
   readonly onChoose: (code: string) => void;
-  readonly look?: 'swatch';
+  readonly look?: 'palette' | 'swatch';
 }
 
 export const ColorChoice = (props: ColorChoiceProps) => (

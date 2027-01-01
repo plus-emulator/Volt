@@ -160,12 +160,4 @@
       --chosen: var(--art-pick-2-chosen);
     }
   }
-
-  .refusal {
-    margin: 0;
-    padding-inline: 0.3125rem;
-    color: var(--color-refused);
-    font-weight: bold;
-    white-space: pre-line;
-  }
 }

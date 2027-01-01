@@ -8,11 +8,11 @@ A description is a title and a list of fields. A field knows its position in the
 
 Descriptions load with the editor. The first room does not wait for them.
 
-The hotel sends the allowed sources, the usual settings and the most furniture a box can hold. The form uses those and does not repeat them. Ranges and choices are not sent, so the descriptions hold them. The hotel checks every save again, and the form shows its refusal.
+The hotel sends the allowed sources, the usual settings and the most furniture a box can hold. The form uses those and does not repeat them. Ranges and choices are not sent, so the descriptions hold them. The hotel checks every save again.
 
 A list of chosen furniture appears only while a visible source asks for it. PlusEMU drops a save with more than the allowed furniture without an answer, so the form never exceeds the limit.
 
-Few choices are radio buttons and sources are a row with arrows, as in the official window. "Ready" closes the window when the hotel has saved the box. A refusal keeps it open.
+Few choices are radio buttons and sources are a row with arrows, as in the official window. "Ready" closes the window when the hotel has saved the box. It is off while the hotel has not answered. A refusal keeps the window open and shows the official alert with the reason. Wrong typed values and a wrong range of a picture show the same alert, and the client sends nothing.
 
 A box without a description shows a short explanation, because an emulator can be newer than the client.
 

@@ -2,6 +2,7 @@
   .warning {
     margin: 0;
     padding: var(--section-gap) var(--section-inset);
+    color: var(--color-alarmed);
     line-height: var(--text-line);
   }
 

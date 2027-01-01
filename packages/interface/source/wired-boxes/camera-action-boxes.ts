@@ -1,5 +1,5 @@
 import { type FieldText, ownWords } from '../wired-fields/field-text.ts';
-import { note, usage } from '../wired-fields/note.tsx';
+import { caution, note, usage } from '../wired-fields/note.tsx';
 import { namedNumber, number } from '../wired-fields/number-fields.tsx';
 
 import { check, checks, radiosOf, select, titled } from '../wired-fields/plain-fields.tsx';
@@ -95,7 +95,7 @@ export const CAMERA_ACTION_BOXES: WiredDescriptions = {
     watched,
     section('wiredfurni.params.cinematic.fx.type', [
       select(0, 'wiredfurni.params.cinematic.fx.type', EFFECTS),
-      shownWhen(hasEffect(FULL_CAMERA_EFFECTS), [note('wiredfurni.params.cinematic.fx.camera_control_warning')]),
+      shownWhen(hasEffect(FULL_CAMERA_EFFECTS), [caution('wiredfurni.params.cinematic.fx.camera_control_warning')]),
     ]),
     effectTime,
     shownWhen(

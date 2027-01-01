@@ -16,7 +16,7 @@ import {
   selectOf,
   titled,
 } from '../wired-fields/plain-fields.tsx';
-import { enabledWhen, row, section, when } from '../wired-fields/section.tsx';
+import { enabledWhen, refusedWhen, row, section, when } from '../wired-fields/section.tsx';
 import { textSelect } from '../wired-fields/text-fields.tsx';
 import { variableOf, variableSelect } from '../wired-fields/variable-fields.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
@@ -111,6 +111,7 @@ const valueRange = section('wiredfurni.params.variablefx.value_range', [
     longNumber(10, 11, 'wiredfurni.params.variablefx.value_range.min'),
     longNumber(12, 13, 'wiredfurni.params.variablefx.value_range.max'),
   ),
+  refusedWhen((form) => form.readLong(12, 13) <= form.readLong(10, 11), 'wiredfurni.error.variable_fx.value_range'),
 ]);
 
 const rangeOverrides = checks(

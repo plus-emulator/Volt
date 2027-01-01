@@ -1,4 +1,4 @@
-import { For } from 'solid-js';
+import { createEffect, For } from 'solid-js';
 import { type FieldText, ownWords } from './field-text.ts';
 import { ColorChoice, type ColorChoiceProps, type ColorOption } from '../color-choice/color-choice.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
@@ -121,14 +121,15 @@ export const radios = (title: FieldText, at: number, options: FormOptions<number
   section(title, [radioRows(at, options)]);
 
 export interface LinkedChoice extends FieldOption {
-  readonly follow: (numbers: readonly number[]) => readonly number[];
+  readonly follow: (numbers: readonly number[], previous: number) => readonly number[];
 }
 
 const followChoice =
   (form: WiredForm, at: number, choices: readonly LinkedChoice[]) =>
   (value: number): void => {
+    const previous = form.readNumber(at);
     const numbers = form.settings().numbers.with(at, value);
-    form.change({ numbers: choices.find((option) => option.value === value)?.follow(numbers) ?? numbers });
+    form.change({ numbers: choices.find((option) => option.value === value)?.follow(numbers, previous) ?? numbers });
   };
 
 export const linkedSelect =
@@ -205,19 +206,24 @@ export const linkedMenu = (title: FieldText, at: number, choices: readonly Linke
 
 const Swatches = (props: ColorChoiceProps) => (
   <div class={optionStyles['colors']}>
-    <ColorChoice {...props} />
+    <ColorChoice {...props} look="palette" />
   </div>
 );
 
 export const color =
   (at: number, options: readonly ColorOption[]): WiredField =>
-  (props) => (
-    <Swatches
-      options={options}
-      chosenCode={writeColorCode(props.form.readNumber(at))}
-      onChoose={(hexCode) => props.form.writeNumber(at, Number.parseInt(hexCode, 16))}
-    />
-  );
+  (props) => {
+    const write = (hexCode: string): void => props.form.writeNumber(at, Number.parseInt(hexCode, 16));
+    const chosenCode = () => writeColorCode(props.form.readNumber(at));
+    const [first] = options;
+    createEffect(
+      () => options.some(({ hexCode }) => hexCode === chosenCode()),
+      (isOffered) => {
+        if (!isOffered && first) write(first.hexCode);
+      },
+    );
+    return <Swatches options={options} chosenCode={chosenCode()} onChoose={write} />;
+  };
 
 export const indexedColor =
   (at: number, options: readonly ColorOption[]): WiredField =>

@@ -26,7 +26,6 @@ import { WiredFooter } from './wired-footer.tsx';
 import { WiredForm } from './wired-form.ts';
 import { WiredHeading } from './wired-heading.tsx';
 import styles from './wired-panel.module.css';
-import { WiredRefusalText } from './wired-refusal-text.tsx';
 
 interface WiredPanelProps {
   readonly box: WiredBox;
@@ -76,7 +75,7 @@ const WiredEditor = (props: WiredPanelProps) => {
   const name = createMemo(() => nameBox(box.furnitureId, props.controls));
   if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
   const reply = followSource(wired, (source) => source.reply);
-  const { isPastingInto, save, saveAndStay, setIsPastingInto } = followSaving(form, reply);
+  const { isPastingInto, isSaving, save, saveAndStay, setIsPastingInto } = followSaving(form, reply);
   return (
     <Panel
       title="Wired"
@@ -104,8 +103,7 @@ const WiredEditor = (props: WiredPanelProps) => {
         <Show when={form.revision()} keyed>
           <BoxFields form={form} description={description} canChange={canChange()} isPastingInto={isPastingInto()} />
         </Show>
-        <WiredRefusalText reply={reply()} />
-        <WiredFooter form={form} canChange={canChange()} onSave={save} onClose={wired.close} />
+        <WiredFooter form={form} canChange={canChange() && !isSaving()} onSave={save} onClose={wired.close} />
       </div>
     </Panel>
   );

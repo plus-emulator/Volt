@@ -14,6 +14,7 @@ import type { WiredControls } from '../wired-controls.ts';
 import type { FieldText, TextValues } from '../wired-fields/field-text.ts';
 import type { WiredStyle } from '../wired-styles.ts';
 import type { WiredTextReader } from '../wired-texts.tsx';
+import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import { type HolderRow, locateSource, type SourceKind, type SourceRow } from './source-rows.ts';
 
 export type WiredField = (props: { readonly form: WiredForm }) => SolidElement;
@@ -34,6 +35,8 @@ const WORD_RANGE = 2 ** WORD_BITS;
 const replaceAt = <Value>(values: readonly Value[], position: number, value: Value): readonly Value[] =>
   values.map((previous, place) => (place === position ? value : previous));
 
+type FaultReader = () => WiredTextKey | undefined;
+
 export class WiredForm {
   readonly box: WiredBox;
   readonly controls: WiredControls;
@@ -50,6 +53,7 @@ export class WiredForm {
   readonly setWidth: Setter<number | undefined>;
   readonly #setSettings: Setter<WiredSettings>;
   readonly #setRevision: Setter<number>;
+  readonly #faults = new Set<FaultReader>();
 
   constructor({ box, controls, picking, rows, style, text }: FormSources) {
     const [settings, setSettings] = createSignal(box.settings);
@@ -133,6 +137,17 @@ export class WiredForm {
     this.writeNumber(holderAt, holder);
     if (slot !== undefined) this.writeVariable(slot, NO_VARIABLE);
     if (sameHolderAt !== undefined) this.writeNumber(sameHolderAt, 0);
+  }
+
+  watchFault(read: FaultReader): () => void {
+    this.#faults.add(read);
+    return () => {
+      this.#faults.delete(read);
+    };
+  }
+
+  findFault(): WiredTextKey | undefined {
+    return [...this.#faults].map((read) => read()).find((fault) => fault !== undefined);
   }
 
   isRowUsed(row: SourceRow): boolean {

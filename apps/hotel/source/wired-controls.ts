@@ -44,6 +44,8 @@ export const createWiredControls = (
   loadTexts,
   pictureArtUrl,
   announce: (result) => announcements.add({ kind: 'wiredEdited', result }),
+  showAlert: (title, text) =>
+    announcements.add({ kind: 'message', topic: '', title, text, linkUrl: '', linkTitle: '' }),
   openMenu: (place) => followLink(`wiredmenu/${place}`),
   save: commands.save,
   refreshVariables: commands.refreshVariables,

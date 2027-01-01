@@ -1,6 +1,7 @@
+import { PLAYER_HOLDER } from '@volt/world';
 import { type FieldText, filled } from '../wired-fields/field-text.ts';
 import type { ColorOption } from '../color-choice/color-choice.tsx';
-import { note } from '../wired-fields/note.tsx';
+import { caution } from '../wired-fields/note.tsx';
 import {
   check,
   checks,
@@ -8,10 +9,12 @@ import {
   type LinkedChoice,
   linkedMenu,
   menu,
+  menuOf,
   radios,
   titled,
 } from '../wired-fields/plain-fields.tsx';
-import { enabledWhen, section, when } from '../wired-fields/section.tsx';
+import { enabledWhen, section, shownWhen, when } from '../wired-fields/section.tsx';
+import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { playerRow } from '../wired-panel/source-rows.ts';
 import { TARGET_HOLDERS } from './shared-choices.ts';
 import { type BoxLook, describeWith, type WiredDescriptions } from './wired-description.ts';
@@ -19,31 +22,38 @@ import { type BoxLook, describeWith, type WiredDescriptions } from './wired-desc
 const DARKEN = 2;
 const TINT = 3;
 const BRIGHTEN = 4;
-const YELLOW = 0xffea00;
+const BRIGHT = 38;
 const PULSE = 1;
 const CHOSEN_USERS = 0;
+const EVERYONE = 1;
 
 const HIGHLIGHTS = [
   { value: 0, strengths: [0, 100] },
   { value: 1, strengths: [0, 100] },
   { value: DARKEN, strengths: [0] },
   { value: TINT, strengths: [0, 25, 50, 75, 100] },
-  { value: BRIGHTEN, strengths: [0, 38] },
+  { value: BRIGHTEN, strengths: [0, BRIGHT] },
   { value: 5, strengths: [0, 100] },
 ] as const;
+
+const findNearest = (strengths: readonly number[], wanted: number): number =>
+  strengths.reduce((nearest, strength) =>
+    Math.abs(strength - wanted) <= Math.abs(nearest - wanted) ? strength : nearest,
+  );
 
 const HIGHLIGHT_CHOICES: readonly LinkedChoice[] = HIGHLIGHTS.map(({ strengths, value }) => ({
   value,
   title: `wiredfurni.params.set_furni_highlight.type.${value}`,
-  follow: (numbers) => {
-    const fitted = numbers.with(2, strengths.at(-1) ?? 0).with(3, YELLOW);
+  follow: (numbers, previous) => {
+    const [, , strength = 0] = numbers;
+    const shown = previous === BRIGHTEN ? strength * 2 : strength;
+    const fitted = numbers.with(2, value === BRIGHTEN && shown > 0 ? BRIGHT : findNearest(strengths, shown));
     return value === BRIGHTEN ? fitted.with(4, PULSE) : fitted;
   },
 }));
 
 const TINT_COLORS: readonly ColorOption[] = [
-  { name: 'Yellow', hexCode: 'ffea00' },
-  { name: 'Lemon', hexCode: 'ffef2e' },
+  { name: 'Yellow', hexCode: 'ffef2e' },
   { name: 'Amber', hexCode: 'ffb700' },
   { name: 'Orange', hexCode: 'ff8a00' },
   { name: 'Coral', hexCode: 'ff5a36' },
@@ -71,10 +81,31 @@ const VISIBILITY_EASINGS = titled(
 );
 const HIGHLIGHT_EASINGS = titled([0, 1, 2, 3, 4], (easing) => `wiredfurni.params.set_furni_highlight.easing.${easing}`);
 
-const audience = menu('wiredfurni.params.furni_visualization.audience', 0, [
-  { value: CHOSEN_USERS, title: 'wiredfurni.params.furni_visualization.audience.selected_users' },
-  { value: 1, title: 'wiredfurni.params.furni_visualization.audience.everyone' },
-]);
+const explained = new WeakSet<WiredForm>();
+
+const explainReload = (form: WiredForm): void => {
+  if (explained.has(form) || form.box.settings.numbers[0] === EVERYONE) return;
+  explained.add(form);
+  form.controls.showAlert(
+    form.text('wiredfurni.params.furni_visualization.audience.everyone_info.title'),
+    form.text('wiredfurni.params.furni_visualization.audience.everyone_info.body'),
+  );
+};
+
+const audience = menuOf(
+  'wiredfurni.params.furni_visualization.audience',
+  [
+    { value: CHOSEN_USERS, title: 'wiredfurni.params.furni_visualization.audience.selected_users' },
+    { value: EVERYONE, title: 'wiredfurni.params.furni_visualization.audience.everyone' },
+  ],
+  {
+    read: (form) => form.readNumber(0),
+    write: (form, chosen) => {
+      form.writeNumber(0, chosen);
+      if (chosen === EVERYONE) explainReload(form);
+    },
+  },
+);
 
 const nameStrength = (strength: number, position: number, isGraded: boolean): FieldText => {
   if (strength === 0) return 'wiredfurni.params.set_furni_highlight.off';
@@ -115,7 +146,10 @@ export const LOOK_ACTION_BOXES: WiredDescriptions = {
     look(6),
     audience,
     linkedMenu('wiredfurni.params.set_furni_highlight.type', 1, HIGHLIGHT_CHOICES),
-    when(1, [TINT], [note('wiredfurni.params.set_furni_highlight.normal_furni_warning')]),
+    shownWhen(
+      (form) => form.readNumber(1) === TINT && form.readNumber(6) !== PLAYER_HOLDER,
+      [caution('wiredfurni.params.set_furni_highlight.normal_furni_warning')],
+    ),
     menu('wiredfurni.params.set_furni_highlight.strength', 2, (form) => {
       const strengths = HIGHLIGHTS[form.readNumber(1)]?.strengths ?? [];
       return strengths.map((strength, position) => ({

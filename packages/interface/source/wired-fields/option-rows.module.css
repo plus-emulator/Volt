@@ -45,6 +45,9 @@
     --choice-gap: 0.1875rem;
     --size-control: var(--size-touch);
     --color-panel-header: var(--color-text-on-field);
+    --palette-size: max(var(--choice-size), var(--size-control));
+
+    max-inline-size: calc(10 * var(--palette-size) + 9 * var(--choice-gap));
   }
 
   .named {

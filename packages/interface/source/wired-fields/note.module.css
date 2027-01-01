@@ -6,5 +6,13 @@
     line-height: var(--text-line);
     white-space: pre-line;
     overflow-wrap: anywhere;
+
+    &[data-tone="cautious"] {
+      color: var(--color-warned);
+    }
+
+    &[data-tone="alarming"] {
+      color: var(--color-alarmed);
+    }
   }
 }

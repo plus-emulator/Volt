@@ -45,6 +45,8 @@ export const WIRED_ACTION_TEXT_KEYS = [
   'wiredfurni.params.freeze.effect.3',
   'wiredfurni.params.freeze.effect.4',
   'wiredfurni.params.freeze.effect_selection',
+  'wiredfurni.params.furni_visualization.audience.everyone_info.body',
+  'wiredfurni.params.furni_visualization.audience.everyone_info.title',
   'wiredfurni.params.give_effect.id',
   'wiredfurni.params.give_effect.priority',
   'wiredfurni.params.give_effect.type',

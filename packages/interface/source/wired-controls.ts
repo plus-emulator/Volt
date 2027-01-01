@@ -13,6 +13,7 @@ export interface WiredControls {
   readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
   readonly openMenu: (place: string) => void;
   readonly announce: (result: WiredEdit) => void;
+  readonly showAlert: (title: string, text: string) => void;
   readonly save: (box: WiredBox, settings: WiredSettings) => void;
   readonly refreshVariables: (hash: number) => void;
   readonly applySnapshot: (furnitureId: number) => void;

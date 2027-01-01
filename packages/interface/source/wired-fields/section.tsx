@@ -1,6 +1,7 @@
-import { createSignal, type Element as SolidElement, For, Show, untrack } from 'solid-js';
+import { createSignal, type Element as SolidElement, For, onCleanup, Show, untrack } from 'solid-js';
 import type { FieldText } from './field-text.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './section.module.css';
 
@@ -77,6 +78,13 @@ export const shownWhen =
 
 export const when = (at: number, values: readonly number[], fields: readonly WiredField[]): WiredField =>
   shownWhen((form) => values.includes(form.readNumber(at)), fields);
+
+export const refusedWhen =
+  (isFaulty: (form: WiredForm) => boolean, fault: WiredTextKey): WiredField =>
+  (props) => {
+    onCleanup(props.form.watchFault(() => (isFaulty(props.form) ? fault : undefined)));
+    return undefined;
+  };
 
 export const enabledWhen =
   (isEnabled: (form: WiredForm) => boolean, fields: readonly WiredField[]): WiredField =>

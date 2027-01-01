@@ -1,5 +1,5 @@
 import { NO_VARIABLE, type WiredVariable } from '@volt/world';
-import { createMemo, createSignal } from 'solid-js';
+import { createMemo, createSignal, onCleanup } from 'solid-js';
 import type { WiredTextKey } from '../window-text-keys/wired-text-keys.ts';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import {
@@ -22,6 +22,7 @@ export interface ValueInputProps {
 export const createTyping = (props: ValueInputProps) => {
   const [typed, setTyped] = createSignal<string>();
   const [problem, setProblem] = createSignal<WiredTextKey>();
+  onCleanup(props.form.watchFault(problem));
   const variables = createMemo(() => listVariables(props.form, props.row));
   const chosen = () => variables().find(({ id }) => id === props.form.readVariable(props.row.slot));
   const canChoose = (offered: WiredVariable): boolean => offered[props.row.need ?? 'hasValue'];
