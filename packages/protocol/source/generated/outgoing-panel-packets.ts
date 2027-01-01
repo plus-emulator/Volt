@@ -1005,6 +1005,9 @@ export const encodeBuyPremium = (packet: { readonly trackId: string }): Uint8Arr
 export const encodeRequestTalentTrack = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1055).writeString(packet.name).finish();
 
+export const encodeCheckTalentTrackLevel = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2238).writeString(packet.name).finish();
+
 export const encodeOpenCalendarDoor = (packet: {
   readonly calendarName: string;
   readonly day: number;

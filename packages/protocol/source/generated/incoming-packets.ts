@@ -2862,6 +2862,13 @@ export interface TalentLevelReachedPacket {
   readonly rewards: readonly TalentReward[];
 }
 
+export interface TalentTrackLevelCheckedPacket {
+  readonly kind: 'talentTrackLevelChecked';
+  readonly name: string;
+  readonly level: number;
+  readonly highestLevel: number;
+}
+
 export interface CalendarShownPacket {
   readonly kind: 'calendarShown';
   readonly name: string;
@@ -4316,6 +4323,7 @@ export type IncomingPacket =
   | PremiumBoughtPacket
   | TalentTrackListedPacket
   | TalentLevelReachedPacket
+  | TalentTrackLevelCheckedPacket
   | CalendarShownPacket
   | CalendarDoorOpenedPacket
   | BadgeRankingListedPacket
@@ -4585,6 +4593,7 @@ export type PanelPacket =
   | PremiumBoughtPacket
   | TalentTrackListedPacket
   | TalentLevelReachedPacket
+  | TalentTrackLevelCheckedPacket
   | CalendarShownPacket
   | CalendarDoorOpenedPacket
   | BadgeRankingListedPacket

@@ -1411,6 +1411,16 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [
+    3922,
+    (reader) => ({
+      kind: 'talentTrackLevelChecked',
+      name: reader.readString(),
+      level: reader.readInteger(),
+      highestLevel: reader.readInteger(),
+    }),
+  ],
+
+  [
     1091,
     (reader) => ({
       kind: 'calendarShown',

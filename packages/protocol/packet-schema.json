@@ -2958,6 +2958,14 @@
         "rewards": "TalentReward[]"
       }
     },
+    "talentTrackLevelChecked": {
+      "header": 3922,
+      "fields": {
+        "name": "string",
+        "level": "integer",
+        "highestLevel": "integer"
+      }
+    },
     "calendarShown": {
       "header": 1091,
       "fields": {
@@ -4411,6 +4419,7 @@
     "premiumBought",
     "talentTrackListed",
     "talentLevelReached",
+    "talentTrackLevelChecked",
     "calendarShown",
     "calendarDoorOpened",
     "badgeRankingListed",
@@ -4682,6 +4691,7 @@
     "claimTrackReward",
     "buyPremium",
     "requestTalentTrack",
+    "checkTalentTrackLevel",
     "openCalendarDoor",
     "openCalendarDoorAsStaff",
     "requestBadgeRanking",
@@ -6413,6 +6423,12 @@
     },
     "requestTalentTrack": {
       "header": 1055,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "checkTalentTrackLevel": {
+      "header": 2238,
       "fields": {
         "name": "string"
       }
