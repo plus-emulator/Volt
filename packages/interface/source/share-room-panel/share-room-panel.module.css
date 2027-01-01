@@ -98,4 +98,11 @@
       inline-size: 100%;
     }
   }
+
+  @media (pointer: coarse) {
+    .link {
+      align-content: center;
+      min-block-size: var(--size-control);
+    }
+  }
 }
