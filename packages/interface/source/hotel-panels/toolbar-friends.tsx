@@ -11,14 +11,7 @@ interface ToolbarFriendsProps extends ToolbarToggles {
 }
 
 export const ToolbarFriends = (props: ToolbarFriendsProps) => (
-  <FriendBar
-    controls={props.controls.friends}
-    phase={props.visit.phase}
-    preferences={props.controls.preferences}
-    progress={props.controls.progress}
-    onFindFriends={props.onFindFriends}
-    onOpenProfile={props.controls.profile.open}
-  >
+  <FriendBar controls={props.controls} phase={props.visit.phase} onFindFriends={props.onFindFriends}>
     <FriendsButton {...props} />
   </FriendBar>
 );

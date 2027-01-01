@@ -24,7 +24,8 @@ const putBonusLast = (tasks: readonly DailyTask[]): readonly DailyTask[] =>
   tasks.toSorted((left, right) => Number(left.isBonus) - Number(right.isBonus));
 
 export const DailyTaskPanel = (props: ProgressPanelProps) => {
-  const { commands, player, progress } = props.controls;
+  const { player } = props.controls;
+  const { commands, progress } = props.controls.progress;
   const tasks = followSource(progress, ({ dailyTasks }) => dailyTasks);
   const text = useWindowTexts();
   const now = createClock(MILLISECONDS_PER_SECOND);

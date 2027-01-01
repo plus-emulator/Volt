@@ -1,7 +1,8 @@
 import type { Quest } from '@volt/world';
 import { For } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
-import type { ProgressControls, ProgressText } from '../progress-controls.ts';
+import type { ProgressText } from '../progress-controls.ts';
 import { findQuestImagePath } from '../quest-card/find-quest-image-path.ts';
 import { QuestTracker } from '../quest-card/quest-tracker.tsx';
 import styles from './finished-quest-tracker.module.css';
@@ -9,7 +10,7 @@ import styles from './finished-quest-tracker.module.css';
 interface FinishedQuestTrackerProps {
   readonly quest: Quest;
   readonly describe: ProgressText;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 const CHECK_PICTURES = [1, 2, 3, 4, 5, 6, 4];

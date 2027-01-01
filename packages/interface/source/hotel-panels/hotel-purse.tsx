@@ -23,8 +23,8 @@ export const HotelPurse = (props: HotelPurseProps) => (
       locateImage={props.controls.locateImage}
       onPromote={() => props.controls.links.follow('catalog/open/room_ad')}
     />
-    <OpenQuest controls={props.controls.progress} links={props.controls.links} />
-    <OpenReachedLevel controls={props.controls.progress} links={props.controls.links} />
+    <OpenQuest controls={props.controls} links={props.controls.links} />
+    <OpenReachedLevel controls={props.controls} links={props.controls.links} />
     <OpenRoomGroup controls={props.controls} />
     <OpenOfferBar controls={props.controls} />
   </PurseCard>

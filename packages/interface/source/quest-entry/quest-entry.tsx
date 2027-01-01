@@ -1,7 +1,8 @@
 import type { Quest } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
-import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
+import type { ProgressDescriber } from '../progress-controls.ts';
 import { findQuestImagePath } from '../quest-card/find-quest-image-path.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { QuestCampaign } from './quest-campaign.tsx';
@@ -13,7 +14,7 @@ interface QuestEntryProps {
   readonly categoryName: string;
   readonly quest: Quest | undefined;
   readonly describe: ProgressDescriber;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly details?: SolidElement;
 }
 
@@ -47,7 +48,7 @@ export const QuestEntry = (props: QuestEntryProps) => {
               <p class={styles['text']}>{describeQuest(quest()).text}</p>
               {props.details}
             </div>
-            <QuestCommands quest={quest()} controls={props.controls} />
+            <QuestCommands quest={quest()} controls={props.controls.progress} />
           </div>
         )}
       </Show>

@@ -1,12 +1,12 @@
 import type { TalentTask } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import cardStyles from './talent-card.module.css';
 import styles from './talent-level.module.css';
 
 interface TalentTaskCardProps {
   readonly task: TalentTask;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onChoose: (task: TalentTask) => void;
 }
 

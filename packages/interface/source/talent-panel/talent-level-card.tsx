@@ -1,6 +1,6 @@
 import type { TalentLevel, TalentTask, TalentTrackName } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { TalentReward } from './talent-reward.tsx';
 import { TalentTaskCard } from './talent-task-card.tsx';
 import styles from './talent-level.module.css';
@@ -8,7 +8,7 @@ import styles from './talent-level.module.css';
 interface TalentLevelCardProps {
   readonly trackName: TalentTrackName;
   readonly level: TalentLevel;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onChoose: (task: TalentTask) => void;
 }
 
@@ -18,7 +18,7 @@ const splitRows = (tasks: readonly TalentTask[]): readonly (readonly TalentTask[
 ];
 
 export const TalentLevelCard = (props: TalentLevelCardProps) => {
-  const describer = createMemo(() => props.controls.loadDescriber());
+  const describer = createMemo(() => props.controls.progress.loadDescriber());
   const [isPictureMissing, setIsPictureMissing] = createSignal(false);
   const rows = createMemo(() => splitRows(props.level.tasks));
   const described = () => describer()(`talent.track.${props.trackName}.level.${props.level.level}`);

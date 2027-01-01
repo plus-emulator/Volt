@@ -1,13 +1,13 @@
 import type { TalentReward } from '@volt/world';
 import { Show } from 'solid-js';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './talent-product.module.css';
 
 interface TalentProductProps {
   readonly reward: TalentReward;
-  readonly locateImage: ProgressControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 const findProductPath = (code: string): string =>

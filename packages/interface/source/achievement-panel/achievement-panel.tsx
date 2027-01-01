@@ -12,7 +12,8 @@ import { ProgressWindow } from '../progress-window/progress-window.tsx';
 const ACHIEVEMENT_RULES: WindowRules = { size: [389, 'auto'], place: ['center', 20], margins: [33, 0, 3] };
 
 export const AchievementPanel = (props: ProgressPanelProps) => {
-  const { commands, loadDescriber, newThings, progress } = props.controls;
+  const { newThings } = props.controls;
+  const { commands, loadDescriber, progress } = props.controls.progress;
   const achievements = followSource(progress, (source) => source.achievements);
   const score = followSource(progress, (source) => source.achievementScore);
   const { markSeen, newIds } = viewNewThings(newThings, 'achievement');

@@ -1,7 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { FindFriendsTab } from './find-friends-tab.tsx';
 import { FriendTab } from './friend-tab.tsx';
 import styles from './friend-tabs.module.css';
@@ -10,9 +9,7 @@ import { TurnArrow } from './turn-arrow.tsx';
 interface FriendTabsProps {
   readonly capacity: number;
   readonly pagedCapacity: number;
-  readonly controls: FriendsControls;
-  readonly progress: ProgressControls;
-  readonly onOpenProfile: (accountId: number) => void;
+  readonly controls: HotelControls;
 }
 
 const LEAST_TABS = 3;
@@ -21,9 +18,9 @@ const countFinderTabs = (capacity: number, friendTabCount: number): number =>
   Math.max(1, Math.min(LEAST_TABS, capacity) - friendTabCount);
 
 export const FriendTabs = (props: FriendTabsProps) => {
-  const friendsById = followSource(props.controls.friends, (source) => source.friendsById);
-  const newsByFriend = followSource(props.controls.friends, (source) => source.newsByFriend);
-  const onlineFriendIds = followSource(props.controls.friends, (source) => source.onlineFriendIds);
+  const friendsById = followSource(props.controls.friends.friends, (source) => source.friendsById);
+  const newsByFriend = followSource(props.controls.friends.friends, (source) => source.newsByFriend);
+  const onlineFriendIds = followSource(props.controls.friends.friends, (source) => source.onlineFriendIds);
   const onlineFriends = createMemo(() => [...onlineFriendIds()].flatMap((id) => friendsById().get(id) ?? []));
   const [wantedPosition, setWantedPosition] = createSignal(0);
   const capacity = () => (onlineFriends().length < props.capacity ? props.capacity : props.pagedCapacity);
@@ -47,10 +44,10 @@ export const FriendTabs = (props: FriendTabsProps) => {
         />
       </Show>
       <For each={shownFriends()} keyed={({ id }) => id}>
-        {(friend) => <FriendTab {...props} friend={friend()} news={newsByFriend().get(friend().id)} />}
+        {(friend) => <FriendTab controls={props.controls} friend={friend()} news={newsByFriend().get(friend().id)} />}
       </For>
       <For each={finderSlots()} keyed={false}>
-        {() => <FindFriendsTab onMeetPlayers={props.controls.commands.meetPlayers} />}
+        {() => <FindFriendsTab onMeetPlayers={props.controls.friends.commands.meetPlayers} />}
       </For>
       <Show when={lastPosition() > 0}>
         <TurnArrow

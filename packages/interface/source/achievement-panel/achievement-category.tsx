@@ -1,6 +1,6 @@
 import type { Achievement } from '@volt/world';
 import { CountBadge } from '../count-badge/count-badge.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import styles from './achievement-category.module.css';
 import { CategoryPicture, type MissingPictures } from './category-picture.tsx';
 
@@ -12,7 +12,7 @@ interface AchievementCategoryProps {
   readonly levelCount: number;
   readonly newCount: number;
   readonly missingPictures: MissingPictures;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onPress: () => void;
 }
 

@@ -2,16 +2,16 @@ import type { Quest } from '@volt/world';
 import { createMemo, createSignal, lazy, Show } from 'solid-js';
 import { createTimedHold } from '../create-timed-hold.ts';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
 import { findLaterImagePaths, findQuestImagePath } from './find-quest-image-path.ts';
 import { QuestTracker } from './quest-tracker.tsx';
 
 const QuestDetails = lazy(() => import('./quest-details.tsx'), { export: 'QuestDetails' });
 
 interface QuestCardProps {
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
 }
 
@@ -19,7 +19,8 @@ const NO_QUEST = 0;
 const LEAVE_MILLISECONDS = 184;
 
 export const QuestCard = (props: QuestCardProps) => {
-  const { loadQuestDescriber, locateImage, progress } = props.controls;
+  const { locateImage } = props.controls;
+  const { loadQuestDescriber, progress } = props.controls.progress;
   const { isHeld: isLeaving, shown: active } = createTimedHold(
     followSource(progress, ({ activeQuest }) => activeQuest),
     (shown, latest) =>

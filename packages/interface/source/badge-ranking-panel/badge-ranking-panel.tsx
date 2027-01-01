@@ -16,7 +16,7 @@ type BadgeRankingPart = 'explanation' | 'option' | 'title';
 const BADGE_RANKING_RULES: WindowRules = { size: [412, 650], place: 'center', margins: [56, 18, 17] };
 
 export const BadgeRankingPanel = (props: ProgressPanelProps) => {
-  const { commands, progress } = props.controls;
+  const { commands, progress } = props.controls.progress;
   const text = useWindowTexts();
   const [choice, setChoice] = createSignal(BADGE_RANKING_CHOICES[0]);
   const ranking = followSource(progress, ({ badgeRanking }) => badgeRanking);

@@ -1,6 +1,6 @@
 import { type Achievement, findFirstBadge } from '@volt/world';
 import { createSignal, Show, type Signal } from 'solid-js';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export type MissingPictures = Signal<ReadonlySet<string>>;
 
@@ -9,7 +9,7 @@ interface CategoryPictureProps {
   readonly path: string;
   readonly achievements: readonly Achievement[];
   readonly missingPictures: MissingPictures;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 const findOldest = ([first, ...others]: readonly Achievement[]): Achievement | undefined =>

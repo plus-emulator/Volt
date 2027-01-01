@@ -167,7 +167,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const preferences = createPreferenceControls(sources);
   const profile = createProfileControls(sources);
   const friends = createFriendsControls(sources);
-  const progress = createProgressControls(sources, { badges, newThings });
   return {
     ...createHotelFileControls(sources, companions),
     badges,
@@ -197,7 +196,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     profile,
     ...createRoomControls(sources),
     safety: createSafetyControls(sources),
-    progress,
+    progress: createProgressControls(sources, badges),
     purse: world.purse,
     ...createShopControls(sources),
     snowstorm: createSnowstormControls(sources),

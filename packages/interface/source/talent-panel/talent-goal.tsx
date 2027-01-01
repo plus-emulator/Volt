@@ -1,10 +1,10 @@
 import { Portal } from '@solidjs/web';
 import type { TalentTask, TalentTrackName } from '@volt/world';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { GoalTask } from './goal-task.tsx';
 import styles from './talent-goal.module.css';
@@ -12,7 +12,7 @@ import styles from './talent-goal.module.css';
 interface TalentGoalProps {
   readonly trackName: TalentTrackName;
   readonly task: TalentTask;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
   readonly onLeave: () => void;
   readonly onClose: () => void;

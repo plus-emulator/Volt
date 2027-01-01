@@ -1,5 +1,5 @@
 import { CategoryPicture, type MissingPictures } from './category-picture.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './category-achievements.module.css';
 import { type CategoryGroup, countLevels, countReached } from './group-by-category.ts';
@@ -8,7 +8,7 @@ interface CategoryHeaderProps {
   readonly title: string;
   readonly group: CategoryGroup;
   readonly missingPictures: MissingPictures;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onBack: () => void;
 }
 

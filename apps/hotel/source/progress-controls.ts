@@ -1,20 +1,16 @@
-import type { ProgressControls } from '@volt/interface';
+import type { HotelControls, ProgressControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 import { keepText } from './keep-loaded.ts';
 import { createProgressDescriber } from './progress-describer.ts';
 
 export const createProgressControls = (
-  { loadDescriber, locateImage, session, settings, stage, world }: ControlSources,
-  { badges, newThings }: Pick<ProgressControls, 'badges' | 'newThings'>,
+  { loadDescriber, locateImage, session, settings, world }: ControlSources,
+  badges: HotelControls['badges'],
 ): ProgressControls => {
   const { assetUrl, ducketLimit = Number.POSITIVE_INFINITY, hasDailyTasks = true, hasQuests = true } = settings;
   const packedUrl = `${assetUrl}/packed`;
   return {
-    player: world.player,
     progress: world.progress,
-    purse: world.purse,
-    badges,
-    newThings,
     hasQuests,
     hasDailyTasks,
     ducketLimit,
@@ -28,7 +24,5 @@ export const createProgressControls = (
         rewards,
       );
     },
-    loadFurnitureFinder: stage.contents.loadFurnitureFinder,
-    locateImage,
   };
 };

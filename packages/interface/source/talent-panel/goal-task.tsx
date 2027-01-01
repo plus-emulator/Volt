@@ -1,6 +1,6 @@
 import type { TalentTrackName } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import cardStyles from './talent-card.module.css';
 import styles from './talent-goal.module.css';
@@ -8,11 +8,12 @@ import styles from './talent-goal.module.css';
 interface GoalTaskProps {
   readonly trackName: TalentTrackName;
   readonly badgeCode: string;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 export const GoalTask = (props: GoalTaskProps) => {
-  const { badges, loadDescriber } = props.controls;
+  const { badges } = props.controls;
+  const { loadDescriber } = props.controls.progress;
   const text = useWindowTexts();
   const describer = createMemo(() => loadDescriber());
   const describeBadge = createMemo(() => badges.loadAchievementDescriber());

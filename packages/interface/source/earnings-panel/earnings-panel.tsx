@@ -3,18 +3,18 @@ import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { DUCKETS } from '../currency.ts';
 import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DucketLimitQuestion } from './ducket-limit-question.tsx';
 import styles from './earnings-panel.module.css';
 
 interface EarningsPanelProps {
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -49,7 +49,8 @@ const countDuckets = (earnings: readonly Earning[], source: EarningSource | unde
 export const EarningsPanel = (props: EarningsPanelProps) => {
   loadPanelArt('earnings', 'reward-pictures');
   const readText = useWindowTexts();
-  const { commands, ducketLimit, progress, purse } = props.controls;
+  const { purse } = props.controls;
+  const { commands, ducketLimit, progress } = props.controls.progress;
   const [question, setQuestion] = createSignal<{ readonly source: EarningSource | undefined }>();
   const earnings = followSource(progress, (source) => source.earnings ?? []);
   const findAmounts = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.amounts;

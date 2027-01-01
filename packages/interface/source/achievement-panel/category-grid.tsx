@@ -3,8 +3,9 @@ import { createMemo, For, Repeat } from 'solid-js';
 import { AchievementCategory } from './achievement-category.tsx';
 import categoryStyles from './achievement-category.module.css';
 import type { MissingPictures } from './category-picture.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
-import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
+import type { ProgressDescriber } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { type CategoryGroup, countLevels, countReached, WIRED_GAMES } from './group-by-category.ts';
 import styles from './category-grid.module.css';
@@ -15,7 +16,7 @@ interface CategoryGridProps {
   readonly newIds: ReadonlySet<NewThingId>;
   readonly describe: ProgressDescriber;
   readonly missingPictures: MissingPictures;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onChoose: (category: string) => void;
 }
 

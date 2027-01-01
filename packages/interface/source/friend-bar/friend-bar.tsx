@@ -2,24 +2,19 @@ import type { RoomVisit } from '@volt/world';
 import { createEffect, createSignal, type Element as SolidElement, onCleanup } from 'solid-js';
 import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { IS_TOUCH } from '../is-phone.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { PreferenceControls } from '../preference-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import { slideAlong } from '../slide-along.ts';
 import styles from './friend-bar.module.css';
 import { FriendTabs } from './friend-tabs.tsx';
 import { FriendTools } from './friend-tools.tsx';
 
 interface FriendBarProps {
-  readonly controls: FriendsControls;
+  readonly controls: HotelControls;
   readonly children: SolidElement;
   readonly phase: RoomVisit['phase'];
-  readonly preferences: PreferenceControls;
-  readonly progress: ProgressControls;
   readonly onFindFriends: () => void;
-  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const ARRIVAL_PAUSE_MILLISECONDS = 1000;
@@ -45,10 +40,10 @@ const measureCapacity = () => {
 export const FriendBar = (props: FriendBarProps) => {
   const [hasArrived, setHasArrived] = createSignal(false);
   const { observe, pagedCapacity, tabCapacity } = measureCapacity();
-  const isFolded = followSource(props.preferences.preferences, ({ hasFriendBar }) => !hasFriendBar);
+  const isFolded = followSource(props.controls.preferences.preferences, ({ hasFriendBar }) => !hasFriendBar);
   let bar: HTMLElement | undefined;
   const turn = (): void => {
-    if (bar) slideAlong(bar, () => props.preferences.showFriendBar(isFolded()));
+    if (bar) slideAlong(bar, () => props.controls.preferences.showFriendBar(isFolded()));
   };
 
   createEffect(
@@ -68,17 +63,11 @@ export const FriendBar = (props: FriendBarProps) => {
       }}
       class={styles['bar']}
     >
-      <FriendTools controls={props.controls} onFindFriends={props.onFindFriends}>
+      <FriendTools controls={props.controls.friends} onFindFriends={props.onFindFriends}>
         {props.children}
       </FriendTools>
       <LoadedPanel when={hasArrived() && pagedCapacity() > 0 && !isFolded()}>
-        <FriendTabs
-          capacity={tabCapacity()}
-          pagedCapacity={pagedCapacity()}
-          controls={props.controls}
-          progress={props.progress}
-          onOpenProfile={props.onOpenProfile}
-        />
+        <FriendTabs capacity={tabCapacity()} pagedCapacity={pagedCapacity()} controls={props.controls} />
       </LoadedPanel>
       <FoldArrow
         side="end"

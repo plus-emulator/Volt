@@ -1,15 +1,15 @@
 import { Portal } from '@solidjs/web';
 import type { DailyTask } from '@volt/world';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import scrollStyles from '../steady-scrollbar/steady-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DailyTaskList } from './daily-task-list.tsx';
 
 interface UnclaimedTasksProps {
   readonly tasks: readonly DailyTask[];
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 

@@ -1,6 +1,7 @@
 import type { RewardTrack } from '@volt/world';
+import type { HotelControls } from '../hotel-controls.ts';
 import { OwnFigure } from '../own-figure/own-figure.tsx';
-import type { ProgressControls, ProgressText } from '../progress-controls.ts';
+import type { ProgressText } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import boxStyles from './track-box.module.css';
 import styles from './track-profile.module.css';
@@ -8,7 +9,7 @@ import styles from './track-profile.module.css';
 interface TrackProfileProps {
   readonly track: RewardTrack;
   readonly description: ProgressText;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 const AVATAR_DIRECTION = 2;

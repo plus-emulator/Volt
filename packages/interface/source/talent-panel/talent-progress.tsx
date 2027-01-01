@@ -1,7 +1,7 @@
 import type { TalentLevel, TalentTrackName } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './talent-progress.module.css';
@@ -10,7 +10,7 @@ interface TalentProgressProps {
   readonly trackName: TalentTrackName;
   readonly levels: readonly TalentLevel[];
   readonly openIndex: number;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onShowLevel: (index: number) => void;
 }
 
@@ -37,7 +37,7 @@ export const TalentProgress = (props: TalentProgressProps) => {
     const open = props.levels[props.openIndex];
     return open ? Math.min(1, (props.openIndex + measureLevel(open)) / props.levels.length) : 0;
   };
-  const describer = createMemo(() => props.controls.loadDescriber());
+  const describer = createMemo(() => props.controls.progress.loadDescriber());
   return (
     <div class={styles['progress']} style={{ '--progress': progress() }}>
       <strong>{text(`talent.track.${props.trackName}.progress.title`)}</strong>

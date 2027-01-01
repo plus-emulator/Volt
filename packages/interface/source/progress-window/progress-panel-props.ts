@@ -1,8 +1,8 @@
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 
 export interface ProgressPanelProps {
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
   readonly onOpenProfile: (accountId: number) => void;
   readonly section?: string | undefined;

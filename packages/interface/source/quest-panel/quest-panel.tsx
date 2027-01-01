@@ -12,7 +12,8 @@ import { ProgressWindow } from '../progress-window/progress-window.tsx';
 const QUEST_RULES: WindowRules = { size: [512, 448], place: 'center', margins: [43, 8, 6] };
 
 export const QuestPanel = (props: ProgressPanelProps) => {
-  const { commands, loadQuestDescriber, player, progress } = props.controls;
+  const { player } = props.controls;
+  const { commands, loadQuestDescriber, progress } = props.controls.progress;
   const categories = followSource(progress, (source) => source.questCategories);
   const describer = createMemo(() => loadQuestDescriber());
   const text = useWindowTexts();

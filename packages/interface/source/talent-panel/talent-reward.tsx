@@ -1,6 +1,6 @@
 import type { TalentLevel } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { TalentProduct } from '../talent-product/talent-product.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
@@ -10,12 +10,12 @@ import styles from './talent-reward.module.css';
 
 interface TalentRewardProps {
   readonly level: TalentLevel;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 export const TalentReward = (props: TalentRewardProps) => {
   const text = useWindowTexts();
-  const describer = createMemo(() => props.controls.loadDescriber());
+  const describer = createMemo(() => props.controls.progress.loadDescriber());
   return (
     <div class={[cardStyles['card'], styles['reward']]}>
       <Show when={props.level.status === 'finished'}>

@@ -38,7 +38,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
           <OpenPanel opening={props.openPanels.get(name)}>
             <ProgressPanel
               section={props.openPanels.get(name)?.section}
-              controls={props.controls.progress}
+              controls={props.controls}
               links={props.controls.links}
               onOpenProfile={props.controls.profile.open}
               onClose={() => props.onToggle(name)}
@@ -48,7 +48,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
       }}
     </For>
     <OpenPanel opening={props.openPanels.get('calendar')}>
-      <CalendarPanel controls={props.controls.progress} onClose={() => props.onToggle('calendar')} />
+      <CalendarPanel controls={props.controls} onClose={() => props.onToggle('calendar')} />
     </OpenPanel>
   </>
 );

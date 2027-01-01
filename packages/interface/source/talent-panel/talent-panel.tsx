@@ -13,7 +13,7 @@ const TRACK_LETTERS: Readonly<Record<TalentTrackName, string>> = { citizenship: 
 const DESKTOP_BESIDE = 200;
 
 export const TalentPanel = (props: ProgressPanelProps) => {
-  const { commands, progress } = props.controls;
+  const { commands, progress } = props.controls.progress;
   const text = useWindowTexts();
   const tracks = followSource(progress, ({ talentTracks }) => talentTracks);
   const rules: WindowRules = { size: [innerWidth - DESKTOP_BESIDE, 445], place: ['center', 40] };

@@ -2,19 +2,20 @@ import type { Calendar } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { followSource } from '../follow-source.ts';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './calendar-panel.module.css';
 
 interface DayControlsProps {
   readonly calendar: Calendar;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly chosenDay: number;
   readonly onChoose: (day: number) => void;
 }
 
 export const DayControls = (props: DayControlsProps) => {
-  const { commands, player } = props.controls;
+  const { player } = props.controls;
+  const { commands } = props.controls.progress;
   const isStaff = followSource(player, ({ permissions }) => permissions.has('campaign.calendar.force'));
   return (
     <>

@@ -1,8 +1,9 @@
+import type { HotelControls } from '../hotel-controls.ts';
 import type { ReachedLevel } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { createSmoothScroll, WHEEL_PIXELS_PER_LINE } from '../create-smooth-scroll.ts';
-import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
+import type { ProgressDescriber } from '../progress-controls.ts';
 import { TalentProduct } from '../talent-product/talent-product.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './reached-level-window.module.css';
@@ -10,7 +11,7 @@ import styles from './reached-level-window.module.css';
 interface LevelRewardsProps {
   readonly reached: ReachedLevel;
   readonly describe: ProgressDescriber;
-  readonly locateImage: ProgressControls['locateImage'];
+  readonly locateImage: HotelControls['locateImage'];
 }
 
 type RowWheelEvent = WheelEvent & { readonly currentTarget: HTMLElement };

@@ -3,15 +3,15 @@ import { Show } from 'solid-js';
 import { AwaitedBadge } from '../awaited-badge/awaited-badge.tsx';
 import type { BadgeText } from '../badge-controls.ts';
 import { locatePointsImage } from '../currency.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './achievement-details.module.css';
 
 interface AchievementDetailsProps {
   readonly achievement: Achievement;
   readonly description: BadgeText;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 export const AchievementDetails = (props: AchievementDetailsProps) => {

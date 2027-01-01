@@ -1,11 +1,12 @@
 import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
+import type { ProgressDescriber } from '../progress-controls.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +15,7 @@ import styles from './quest-details.module.css';
 interface QuestDetailsProps {
   readonly quest: Quest;
   readonly describe: ProgressDescriber;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
   readonly onClose: () => void;
 }

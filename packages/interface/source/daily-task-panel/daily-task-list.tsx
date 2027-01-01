@@ -1,17 +1,18 @@
 import type { DailyTask } from '@volt/world';
 import { createMemo, For } from 'solid-js';
 import { DailyTaskCard } from './daily-task-card.tsx';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './daily-task-list.module.css';
 
 interface DailyTaskListProps {
   readonly tasks: readonly DailyTask[];
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
 }
 
 export const DailyTaskList = (props: DailyTaskListProps) => {
-  const { commands, loadDescriber, locateImage } = props.controls;
+  const { locateImage } = props.controls;
+  const { commands, loadDescriber } = props.controls.progress;
   const describer = createMemo(() => loadDescriber());
   const text = useWindowTexts();
   const describe = ({ code }: DailyTask) => describer()(`dailytask.${code}`);
@@ -29,7 +30,7 @@ export const DailyTaskList = (props: DailyTaskListProps) => {
             title={describe(task()).title}
             text={describe(task()).text}
             hint={describe(task()).hint}
-            controls={props.controls}
+            controls={props.controls.progress}
             onClaim={() => commands.claimDailyTask(task().id)}
           />
         )}

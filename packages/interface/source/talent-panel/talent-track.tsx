@@ -1,7 +1,7 @@
 import type { TalentLevel, TalentTrackName } from '@volt/world';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { TalentBeginning } from './talent-beginning.tsx';
 import { TalentGoal } from './talent-goal.tsx';
@@ -12,7 +12,7 @@ import styles from './talent-panel.module.css';
 interface TalentTrackProps {
   readonly trackName: TalentTrackName;
   readonly levels: readonly TalentLevel[];
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
   readonly onLeave: () => void;
   readonly onShowCitizenship: () => void;

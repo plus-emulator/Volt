@@ -1,10 +1,10 @@
 import { type Calendar, listDoors } from '@volt/world';
 import { createMemo, createSignal, For, Loading, Show, untrack } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { loadPanelArt } from '../panel-art.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import { CalendarDoor } from './calendar-door.tsx';
 import { CalendarHeading } from './calendar-heading.tsx';
 import styles from './calendar-panel.module.css';
@@ -12,14 +12,14 @@ import { DayControls } from './day-controls.tsx';
 import { describeDoorReward } from './describe-door-reward.ts';
 
 interface CalendarPanelProps {
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
 const CALENDAR_RULES: WindowRules = { size: ['auto', 607], margins: [36, 3, 3] };
 
 const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar }) => {
-  const { commands, progress } = props.controls;
+  const { commands, progress } = props.controls.progress;
   const doorReward = followSource(progress, (source) => source.doorReward);
   const [chosenDay, setChosenDay] = createSignal(untrack(() => props.calendar.today));
   const statuses = createMemo(() => listDoors(props.calendar));
@@ -59,7 +59,7 @@ const CalendarDoors = (props: CalendarPanelProps & { readonly calendar: Calendar
 
 export const CalendarPanel = (props: CalendarPanelProps) => {
   loadPanelArt('calendar');
-  const calendar = followSource(props.controls.progress, (source) => source.calendar);
+  const calendar = followSource(props.controls.progress.progress, (source) => source.calendar);
   return (
     <div class={styles['place']}>
       <Panel title="Calendar" rules={calendar() && CALENDAR_RULES} onClose={props.onClose}>

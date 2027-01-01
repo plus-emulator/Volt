@@ -2,10 +2,10 @@ import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup, Show } from 'solid-js';
 import { dismiss } from '../dismissals.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import type { ProgressControls } from '../progress-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FinishedQuestTracker } from './finished-quest-tracker.tsx';
 import { QuestCompletedBand } from './quest-completed-band.tsx';
@@ -14,7 +14,7 @@ import styles from './quest-completed-dialog.module.css';
 
 interface QuestCompletedDialogProps {
   readonly quest: Quest;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly links: LinkControls;
 }
 
@@ -31,14 +31,14 @@ const createDelay = (milliseconds: number): Accessor<boolean> => {
 
 export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const text = useWindowTexts();
-  const describer = createMemo(() => props.controls.loadQuestDescriber());
+  const describer = createMemo(() => props.controls.progress.loadQuestDescriber());
   const isTrackerGone = createDelay(TRACKER_MILLISECONDS);
   const isShown = createDelay(DIALOG_MILLISECONDS);
   const isCampaignFinished = () => props.quest.finishedCount >= props.quest.questCount;
   const describeQuest = () => describer()(`quests.${props.quest.category}.${props.quest.name}`);
   const startNext = (): void => {
     dismiss(props.quest);
-    props.controls.commands.startNextQuest();
+    props.controls.progress.commands.startNextQuest();
   };
   const kind = () => (isCampaignFinished() ? 'campaign' : 'quest');
   return (

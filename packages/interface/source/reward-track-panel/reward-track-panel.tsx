@@ -25,7 +25,7 @@ const THEME_FRAMES: Readonly<Record<RewardTrack['theme'], Frame>> = {
 
 export const RewardTrackPanel = (props: ProgressPanelProps) => {
   loadPanelArt('reward-track');
-  const { loadDescriber, progress } = props.controls;
+  const { loadDescriber, progress } = props.controls.progress;
   const text = useWindowTexts();
   const tracks = followSource(progress, ({ rewardTracks }) => rewardTracks);
   const describer = createMemo(() => loadDescriber());
@@ -48,11 +48,19 @@ export const RewardTrackPanel = (props: ProgressPanelProps) => {
                 description={describer()(`reward_track.${track().id}`)}
                 controls={props.controls}
               />
-              <TrackPrizes track={track()} controls={props.controls} onUpgrade={() => setUpgradingId(track().id)} />
+              <TrackPrizes
+                track={track()}
+                controls={props.controls.progress}
+                onUpgrade={() => setUpgradingId(track().id)}
+              />
             </header>
             <TrackTasks track={track()} describe={describer()} onUpgrade={() => setUpgradingId(track().id)} />
             <Show when={upgradingId() === track().id}>
-              <PremiumCard track={track()} controls={props.controls} onClose={() => setUpgradingId(undefined)} />
+              <PremiumCard
+                track={track()}
+                controls={props.controls.progress}
+                onClose={() => setUpgradingId(undefined)}
+              />
             </Show>
           </div>
         )}

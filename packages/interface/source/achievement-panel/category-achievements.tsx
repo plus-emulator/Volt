@@ -2,7 +2,7 @@ import { type Achievement, findReachedBadge, type NewThingId } from '@volt/world
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { MissingPictures } from './category-picture.tsx';
 import { createTimedHold } from '../create-timed-hold.ts';
-import type { ProgressControls } from '../progress-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { AchievementDetails } from './achievement-details.tsx';
 import { AchievementGrid } from './achievement-grid.tsx';
 import { CategoryHeader } from './category-header.tsx';
@@ -13,7 +13,7 @@ interface CategoryAchievementsProps {
   readonly group: CategoryGroup;
   readonly newIds: ReadonlySet<NewThingId>;
   readonly missingPictures: MissingPictures;
-  readonly controls: ProgressControls;
+  readonly controls: HotelControls;
   readonly onBack: () => void;
 }
 
