@@ -41,11 +41,12 @@
   }
 
   .label {
+    padding: 0 0 0.125rem 0.125rem;
     color: var(--color-placeholder);
 
     &:not(:first-child) {
       grid-column: 3;
-      padding-inline-start: 1.25rem;
+      padding-inline-start: 1.375rem;
     }
   }
 
