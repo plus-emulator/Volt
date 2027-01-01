@@ -4,13 +4,13 @@ import {
   followSource,
   type FurniturePainterLoader,
   type FurnitureSearch,
-  loadRewardDescriber,
   type RewardSources,
   type RoomLighting,
   type RoomPicking,
   type RoomSelection,
   type WarehouseControls,
 } from '@volt/interface';
+import { loadRewardDescriber } from '@volt/interface/reward-describer';
 import { type HotelState, isText, type PluginApi, type PluginLinks, type PluginWarehouse } from '@volt/plugin-api';
 import {
   type Announcements,

@@ -9,6 +9,7 @@
     "./parts": "./source/parts.ts",
     "./painted-image": "./source/painted-image/painted-image.tsx",
     "./push-button": "./source/push-button/push-button.tsx",
+    "./reward-describer": "./source/load-reward-describer.ts",
     "./first-room-text-keys": "./source/window-text-keys/first-room-text-keys.ts",
     "./window-text-keys": "./source/window-text-keys/window-text-keys.ts",
     "./wired-text-keys": "./source/window-text-keys/wired-text-keys.ts",

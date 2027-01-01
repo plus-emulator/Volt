@@ -1,4 +1,4 @@
-import { type BadgeControls, type HotelControls, loadRewardDescriber, type ProgressControls } from '@volt/interface';
+import type { BadgeControls, HotelControls, ProgressControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 import { keepText } from './keep-loaded.ts';
 import { createProgressDescriber } from './progress-describer.ts';
@@ -27,8 +27,13 @@ export const createProgressControls = (
     commands: session.panelCommands.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),
     loadQuestDescriber: keepText(`${packedUrl}/quest-texts.txt`, createProgressDescriber),
-    loadRewardDescriber: (rewards) =>
-      loadRewardDescriber({ badgeControls: badges, loadFurnitureDescriber: loadDescriber, locateImage }, rewards),
+    loadRewardDescriber: async (rewards) => {
+      const { loadRewardDescriber } = await import('@volt/interface/reward-describer');
+      return loadRewardDescriber(
+        { badgeControls: badges, loadFurnitureDescriber: loadDescriber, locateImage },
+        rewards,
+      );
+    },
     loadFurnitureFinder: stage.contents.loadFurnitureFinder,
     locateImage,
   };
