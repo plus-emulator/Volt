@@ -21,12 +21,12 @@
 
   .blue {
     inset-inline-start: 1.8125rem;
-    -webkit-text-stroke: 0.25rem var(--color-blue-team);
   }
 
   .red {
+    --outline: var(--color-red-team);
+
     inset-inline-start: 6.5rem;
-    -webkit-text-stroke: 0.25rem var(--color-red-team);
   }
 
   .time {
@@ -36,7 +36,6 @@
     font-size: 1.5625rem;
     font-weight: bold;
     line-height: 1.9375rem;
-    -webkit-text-stroke: 0.25rem var(--color-blue-team);
 
     &[data-hurry] {
       animation: blink-time 1s steps(1) infinite;

@@ -4,6 +4,7 @@ import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AskFriend } from './ask-friend.tsx';
 import { ContestantRow } from './contestant-row.tsx';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './team-result.module.css';
 
 interface TeamResultProps {
@@ -35,9 +36,9 @@ export const TeamResult = (props: TeamResultProps) => {
         >
           <dl class={styles['counts']} data-team={props.team}>
             <dt>{readText('snowwar.results.hits')}</dt>
-            <dd>{contestant().hits}</dd>
+            <dd class={outlineStyles['outlined']}>{contestant().hits}</dd>
             <dt>{readText('snowwar.results.kills')}</dt>
-            <dd>{contestant().knockouts}</dd>
+            <dd class={outlineStyles['outlined']}>{contestant().knockouts}</dd>
           </dl>
         </ContestantRow>
       )}

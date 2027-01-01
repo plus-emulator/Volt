@@ -3,6 +3,7 @@ import { type Element as SolidElement, useContext } from 'solid-js';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './contestant-row.module.css';
 import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
@@ -35,9 +36,9 @@ export const ContestantRow = (props: ContestantRowProps) => (
       {props.corner}
     </span>
     <div class={styles['facts']}>
-      <b class={styles['name']}>{props.contestant.name}</b>
+      <b class={[styles['name'], outlineStyles['outlined']]}>{props.contestant.name}</b>
       {props.children}
     </div>
-    <span class={styles['score']}>{props.score}</span>
+    <span class={[styles['score'], outlineStyles['outlined']]}>{props.score}</span>
   </div>
 );

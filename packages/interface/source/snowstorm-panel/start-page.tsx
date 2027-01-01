@@ -12,6 +12,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
 import { MatchOffers } from './match-offers.tsx';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './snowstorm-panel.module.css';
 
 export type SnowstormPageName = 'start' | 'lessons' | 'ranking';
@@ -30,7 +31,7 @@ export const StartPage = (props: StartPageProps) => {
   const canPress = () => facts().isAvailable && blockedSeconds() === 0;
   return (
     <div class={styles['start']}>
-      <h3 class={styles['headline']}>{readText('snowwar.descriptionHeader')}</h3>
+      <h3 class={[styles['headline'], outlineStyles['outlined']]}>{readText('snowwar.descriptionHeader')}</h3>
       <p class={styles['pitch']}>
         {facts().isAvailable ? readText('snowwar.descriptionBody') : 'SnowStorm is closed at the moment.'}
       </p>

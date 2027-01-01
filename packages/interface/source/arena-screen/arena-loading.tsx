@@ -6,6 +6,7 @@ import { loadPanelArt } from '../panel-art.ts';
 import { SnowWheel } from '../snow-wheel/snow-wheel.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './arena-loading.module.css';
 import { LeaveLink } from './leave-link.tsx';
 import { MatchFrame } from './match-frame.tsx';
@@ -35,7 +36,7 @@ const WaitingArena = (props: WaitingArenaProps) => {
   const readText = useWindowTexts();
   return (
     <div class={styles['waiting']}>
-      <strong class={styles['status']}>
+      <strong class={[styles['status'], outlineStyles['outlined']]}>
         {readText(props.isEveryoneReady ? 'snowwar.loading_arena' : 'snowwar.waiting_players')}
       </strong>
       <span class={styles['preview']}>

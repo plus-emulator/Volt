@@ -8,7 +8,6 @@
     max-block-size: calc(100dvb - 9rem);
     background: var(--icon-snowstorm-ranking) 0 0 / 26.9375rem 29.5rem no-repeat;
     image-rendering: pixelated;
-    paint-order: stroke fill;
     color: var(--color-text-on-bright);
     overflow: auto;
 
@@ -148,6 +147,8 @@
   }
 
   .reset {
+    --outline-width: 0.1875rem;
+
     position: absolute;
     inset-block-start: 24.8125rem;
     inset-inline-start: 15.6875rem;
@@ -156,7 +157,6 @@
     font-size: var(--font-size-large);
     font-weight: bold;
     white-space: nowrap;
-    -webkit-text-stroke: 0.1875rem var(--color-blue-team);
   }
 
   .scopes {

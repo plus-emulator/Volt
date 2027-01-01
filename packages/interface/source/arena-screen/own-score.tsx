@@ -3,6 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { OwnContestant } from '../snowstorm-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './own-score.module.css';
 
 interface OwnScoreProps {
@@ -39,7 +40,7 @@ export const OwnScore = (props: OwnScoreProps) => {
       </span>
       <Show when={standing()} keyed>
         {({ score, turn }) => (
-          <b class={styles['score']} data-turn={turn}>
+          <b class={[styles['score'], outlineStyles['outlined']]} data-turn={turn}>
             {score}
           </b>
         )}

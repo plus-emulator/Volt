@@ -1,0 +1,6 @@
+@layer components {
+  .outlined {
+    -webkit-text-stroke: var(--outline-width, 0.25rem) var(--outline, var(--color-blue-team));
+    paint-order: stroke fill;
+  }
+}

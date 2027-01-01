@@ -1,5 +1,6 @@
 import { type Element as SolidElement, For } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './match-frame.module.css';
 import { TEAMS } from './teams.ts';
 
@@ -21,14 +22,14 @@ export const MatchFrame = (props: MatchFrameProps) => {
           <div class={styles['top']}>
             <For each={TEAMS}>
               {(team) => (
-                <span class={styles['teamScore']} data-team={team}>
+                <span class={[styles['teamScore'], outlineStyles['outlined']]} data-team={team}>
                   {props.teamScores?.[team - 1]}
                 </span>
               )}
             </For>
             <span class={styles['logo']} />
           </div>
-          <h2 class={styles['title']} data-team={props.titleTeam}>
+          <h2 class={[styles['title'], outlineStyles['outlined']]} data-team={props.titleTeam}>
             {props.title}
           </h2>
           <For each={TEAMS}>

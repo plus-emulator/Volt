@@ -45,7 +45,6 @@
     block-size: 3.5625rem;
     color: var(--color-text-on-dark);
     font-size: 1.5rem;
-    -webkit-text-stroke: 0.25rem var(--color-blue-team);
 
     &[data-turn="gained"] {
       --flash: var(--icon-own-score-gained);

@@ -6,6 +6,7 @@ import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { SnowWheel } from '../snow-wheel/snow-wheel.tsx';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './lobby-page.module.css';
 
 interface LobbyPageProps {
@@ -28,7 +29,7 @@ export const LobbyPage = (props: LobbyPageProps) => {
     Array.from({ length: props.lobby.capacity }, (_place, position) => props.lobby.players[position]);
   return (
     <div class={styles['lobby']}>
-      <output class={styles['status']}>{describeWaiting()}</output>
+      <output class={[styles['status'], outlineStyles['outlined']]}>{describeWaiting()}</output>
       <ul class={styles['players']} aria-label="Players">
         <For each={listPlaces()} keyed={false}>
           {(player) => (

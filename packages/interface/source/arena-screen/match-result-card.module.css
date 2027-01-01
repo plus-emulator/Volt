@@ -36,7 +36,6 @@
     font-weight: bold;
     line-height: 1.75rem;
     white-space: nowrap;
-    -webkit-text-stroke: 0.25rem var(--outline);
   }
 
   .awardPlace {
@@ -47,13 +46,14 @@
   }
 
   .awardName {
+    --outline-width: 0.1875rem;
+
     max-inline-size: 100%;
     min-inline-size: 0;
     margin-block-start: 0.125rem;
     padding-inline: 0.1875rem;
     overflow: clip visible;
     font-size: var(--font-size-large);
-    -webkit-text-stroke: 0.1875rem var(--outline);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
