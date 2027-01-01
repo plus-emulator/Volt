@@ -10,7 +10,7 @@ interface BubbleBoxProps {
   readonly onClose?: () => void;
 }
 
-const CLOSING = matchMedia('(width < 48rem)').matches ? 'auto' : 'manual';
+const findClosing = () => (matchMedia('(width < 48rem)').matches ? 'auto' : 'manual');
 
 export const BubbleBox = (props: BubbleBoxProps) => {
   loadPanelArt('help-bubble');
@@ -23,7 +23,7 @@ export const BubbleBox = (props: BubbleBoxProps) => {
       ref={setBubble}
       id={props.id}
       class={styles['bubble']}
-      popover={CLOSING}
+      popover={findClosing()}
       data-replaced={props.isReplaced ? '' : undefined}
       onToggle={(event) => {
         if (event.newState === 'closed') props.onClose?.();

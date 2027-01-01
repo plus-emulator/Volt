@@ -1,5 +1,6 @@
 import { listRankingParts, type ShownRanking } from '@volt/world';
 import { createEffect, createMemo, createSignal, For, untrack } from 'solid-js';
+import { followMedia } from '../follow-media.ts';
 import { followSource } from '../follow-source.ts';
 import type { RankingDraft } from '../ranking-draft.ts';
 import type { RoomControls } from '../room-controls.ts';
@@ -16,7 +17,7 @@ interface PlacedRankingProps {
   readonly controls: RoomControls;
 }
 
-const SMALL_SCREEN = matchMedia('(width < 60rem) or (height < 30rem)');
+const isSmallScreen = followMedia('(width < 60rem) or (height < 30rem)');
 
 let highestLayer = 0;
 
@@ -35,12 +36,12 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   const { view } = props.controls;
   const ownDraft = () => (rankings.draft()?.ranking.id === props.ranking.id ? rankings.draft() : undefined);
   const grip = createRankingDrag(view, ownDraft);
-  const [isOpen, setIsOpen] = createSignal(!SMALL_SCREEN.matches);
+  const [isUnfolded, setIsUnfolded] = createSignal(false);
   const [layer, setLayer] = createSignal(0);
   const fold = (): void => {
     highestLayer += 1;
-    setLayer(isOpen() ? 0 : highestLayer);
-    setIsOpen(!isOpen());
+    setLayer(isUnfolded() ? 0 : highestLayer);
+    setIsUnfolded(!isUnfolded());
   };
   const turnPage = (pageNumber: number): void => snapshot.rankings.turnPage(props.ranking.id, pageNumber);
   const followed = createMemo(() => props.ranking, { equals: hasSameRows });
@@ -56,16 +57,16 @@ const PlacedRanking = (props: PlacedRankingProps) => {
       class={styles['place']}
       data-state={findState(rankings.draft(), ownDraft())}
       style={{
-        translate: pinRanking(view, props.ranking.place, SMALL_SCREEN.matches),
-        scale: SMALL_SCREEN.matches ? undefined : view.roomScale(),
+        translate: pinRanking(view, props.ranking.place, isSmallScreen()),
+        scale: isSmallScreen() ? undefined : view.roomScale(),
         'z-index': layer(),
       }}
       {...grip}
     >
       <RankingBoard
         ranking={props.ranking}
-        isOpen={isOpen()}
-        onFold={SMALL_SCREEN.matches ? fold : undefined}
+        isOpen={isUnfolded() || !isSmallScreen()}
+        onFold={isSmallScreen() ? fold : undefined}
         onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
         onTurn={turnPage}
         onOpenProfile={props.controls.profile.open}
