@@ -35,8 +35,6 @@ interface PictureRequest {
 
 type PictureFinder = (furniture: FloorFurniture, art: FurnitureArt) => PictureRequest | undefined;
 
-const PHOTO_BORDER = 20;
-const WALL_SLOPE = 0.5;
 const LEFT_WALL_DIRECTION = 2;
 const BILLBOARDS: ReadonlySet<string> = new Set(['furniture_bb', 'furniture_bg']);
 
@@ -64,19 +62,8 @@ const findPhoto: PictureFinder = ({ rotation, state }, art) => {
   return {
     name: [path, art.name, rotation].join(),
     load: async () => {
-      const image = await loadImage(path);
-      const framedWidth = image.width + 2 * PHOTO_BORDER;
-      const framedHeight = image.height + 2 * PHOTO_BORDER;
-      const scale = Math.min(area.width / framedWidth, area.height / framedHeight);
-      const width = Math.ceil(framedWidth * scale);
-      const rise = width * WALL_SLOPE;
       const isOnLeftWall = chooseDirection(art, rotation) === LEFT_WALL_DIRECTION;
-      const slope = isOnLeftWall ? -WALL_SLOPE : WALL_SLOPE;
-      return cutPicture({ width, height: Math.ceil(framedHeight * scale + rise) }, (context) => {
-        context.setTransform(scale, slope * scale, 0, scale, 0, isOnLeftWall ? rise : 0);
-        context.fillRect(0, 0, framedWidth, framedHeight);
-        context.drawImage(image, PHOTO_BORDER, PHOTO_BORDER);
-      });
+      return (await import('./draw-photo.ts')).drawPhoto(path, { area, isOnLeftWall });
     },
   };
 };
