@@ -1,7 +1,8 @@
 import type { HolderReference } from '@volt/world';
-import { createEffect, createSignal } from 'solid-js';
+import { createEffect, createMemo, createSignal } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
+import { hasSameItems } from '../has-same-items.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { Overlap, RoomSelection } from '../room-selection.ts';
@@ -26,11 +27,12 @@ export const OverlapMenu = (props: OverlapMenuProps) => {
     pointed,
     (holder) => holder && props.picking.highlight([holder], isPlayer(holder) ? 'pointedPlayer' : 'pointed'),
   );
-  const holders = followSource(props.room, (room) =>
+  const present = followSource(props.room, (room) =>
     props.overlap.holders.filter(({ id, kind }) =>
       kind === 'avatar' ? room.avatars.has(id) : room.findFurniture({ id, kind }) !== undefined,
     ),
   );
+  const holders = createMemo(present, { equals: hasSameItems });
   const place = () =>
     placeOverlapMenu({ ...props.overlap, holders: holders() }, { width: innerWidth, height: innerHeight });
   const choose = (holder: HolderReference): void => {
