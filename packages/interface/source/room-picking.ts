@@ -1,14 +1,7 @@
 import type { FurnitureReference, HolderReference, Tile, TileArea } from '@volt/world';
 
 export type HighlightLook =
-  | 'picked'
-  | 'firstPicks'
-  | 'secondPicks'
-  | 'opened'
-  | 'marked'
-  | 'chosen'
-  | 'pointed'
-  | 'pointedPlayer';
+  'picked' | 'firstPicks' | 'secondPicks' | 'opened' | 'marked' | 'chosen' | 'pointed' | 'pointedPlayer';
 
 export type AreaGesture = 'drag' | 'shiftDrag';
 

@@ -47,8 +47,7 @@ export class Dressers {
 
   dressAvatars(members: IteratorObject<CastMember>): IteratorObject<CastMember> {
     if (this.#dressers.length === 0) return members;
-    return members.map(({ avatar, position, roomIndex, sprites }) => ({
-      avatar,
+    return members.map(({ position, roomIndex, sprites }) => ({
       position,
       roomIndex,
       sprites: dressWith(this.#dressers, { kind: 'avatar', id: roomIndex }, sprites),

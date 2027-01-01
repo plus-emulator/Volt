@@ -26,14 +26,6 @@
     }
   }
 
-  .thrown {
-    position: fixed;
-    z-index: 1;
-    inline-size: 7.5rem;
-    block-size: 7.5rem;
-    pointer-events: none;
-  }
-
   .state,
   .disclaimer {
     margin: 0;

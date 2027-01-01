@@ -17,6 +17,7 @@ import { concealAvatar } from './conceal-avatar.ts';
 import type { Dance } from './dance.ts';
 import { planEffect } from './effect-stages.ts';
 import type { FigureArt } from './figure-art.ts';
+import { FirstPoses } from './first-poses.ts';
 import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
 import type { PetArt } from './pet-art.ts';
@@ -35,7 +36,6 @@ export interface AvatarArtSource {
 }
 
 export interface CastMember {
-  readonly avatar: Avatar;
   readonly roomIndex: number;
   readonly position: Position;
   readonly sprites: readonly Sprite[];
@@ -44,12 +44,9 @@ export interface CastMember {
 type Actor = AvatarActor | PetActor;
 
 const FADED_OPACITY = 0.5;
-const OWN_AVATAR_RANK = -1;
 const STAND_IN_FIGURE: EquippedFigure = { figure: BARE_BODY, carriedItemId: 0, signNumber: undefined };
-const FIRST_POSES_PER_UPDATE = 3;
 
-const fade = ({ avatar, position, roomIndex, sprites }: CastMember): CastMember => ({
-  avatar,
+const fade = ({ position, roomIndex, sprites }: CastMember): CastMember => ({
   position,
   roomIndex,
   sprites: sprites.map((sprite) => ({
@@ -68,7 +65,7 @@ export class AvatarCast {
   readonly #artSource: AvatarArtSource;
   readonly #onChange: () => void;
   readonly #actors = new Map<number, Actor>();
-  readonly #firstPoses: Actor[] = [];
+  readonly #firstPoses: FirstPoses;
   #marks: AvatarMarks = new Map();
   #standIn: FigureArt | undefined;
   #preview: Avatar | undefined;
@@ -77,6 +74,7 @@ export class AvatarCast {
     this.#room = room;
     this.#artSource = artSource;
     this.#onChange = onChange;
+    this.#firstPoses = new FirstPoses(room);
     void this.#loadMarks();
     void this.#loadStandIn();
   }
@@ -119,37 +117,14 @@ export class AvatarCast {
   }
 
   update(now: number): boolean {
-    this.#chooseFirstPoses(now);
+    this.#firstPoses.choose(this.#actors.values(), now);
     let hasChanged = false;
     for (const actor of this.#actors.values()) {
-      if (actor.nextChangeAt > now || (actor.hasUnshownArt && !this.#firstPoses.includes(actor))) continue;
+      if (actor.nextChangeAt > now || (actor.hasUnshownArt && !this.#firstPoses.has(actor))) continue;
       actor.update(now, this.#marks, this.#standIn);
       hasChanged = true;
     }
     return hasChanged;
-  }
-
-  #chooseFirstPoses(now: number): void {
-    const chosen = this.#firstPoses;
-    chosen.length = 0;
-    for (const actor of this.#actors.values()) {
-      if (!actor.hasUnshownArt || actor.nextChangeAt > now) continue;
-      const rank = this.#rankFirstPose(actor);
-      let place = chosen.length;
-      for (let before = chosen[place - 1]; before && rank < this.#rankFirstPose(before); ) {
-        chosen[place] = before;
-        place -= 1;
-        before = chosen[place - 1];
-      }
-      chosen[place] = actor;
-      chosen.length = Math.min(chosen.length, FIRST_POSES_PER_UPDATE);
-    }
-  }
-
-  #rankFirstPose({ avatar, position }: Actor): number {
-    if (avatar.isOwn) return OWN_AVATAR_RANK;
-    const door = this.#room.entryTile;
-    return door ? (position.x - door.x) ** 2 + (position.y - door.y) ** 2 : 0;
   }
 
   #isFaded(avatar: Avatar): boolean {

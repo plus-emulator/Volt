@@ -17,14 +17,7 @@ export interface Frame {
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
 export type HighlightLook =
-  | 'picked'
-  | 'firstPicks'
-  | 'secondPicks'
-  | 'opened'
-  | 'marked'
-  | 'chosen'
-  | 'pointed'
-  | 'pointedPlayer';
+  'picked' | 'firstPicks' | 'secondPicks' | 'opened' | 'marked' | 'chosen' | 'pointed' | 'pointedPlayer';
 
 export interface TouchedFurniture extends FurnitureReference {
   readonly layerTag: string;
