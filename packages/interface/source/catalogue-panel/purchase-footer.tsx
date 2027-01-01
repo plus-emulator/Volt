@@ -9,7 +9,6 @@ import { PurchaseQuestion, type PurchaseQuestionProps, type PurchaseSummary } fr
 
 interface PurchaseFooterProps {
   readonly purchase: PurchaseQuestionProps['purchase'];
-  readonly title?: string;
   readonly notice: string;
   readonly price?: Price | undefined;
   readonly summary?: PurchaseSummary;
@@ -40,7 +39,7 @@ export const PurchaseFooter = (props: PurchaseFooterProps) => {
           isDisabled={!props.canStart || props.purchase.stage() !== 'choosing'}
           onPress={props.onStart}
         >
-          {props.title ?? readText('catalog.purchase_confirmation.buy')}
+          {readText('catalog.purchase_confirmation.buy')}
         </PushButton>
       </div>
       <Show when={props.purchase.stage() !== 'choosing'}>
