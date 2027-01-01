@@ -78,11 +78,11 @@ const createHotelFileControls = (
       (await import('./treated-horse.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     loadHabbiconImage: async (habbiconId) => {
-      const picture = await artSources.habbicons.loadPicture(habbiconId);
+      const picture = await (await artSources.openHabbicons()).loadPicture(habbiconId);
       return picture && paintImage(picture);
     },
     loadHabbiconSetImage: async (setId) => {
-      const icon = await artSources.habbicons.loadSetIcon(setId);
+      const icon = await (await artSources.openHabbicons()).loadSetIcon(setId);
       return icon && paintImage(icon);
     },
   },

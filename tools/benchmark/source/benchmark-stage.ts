@@ -21,6 +21,7 @@ export class BenchmarkStage {
   constructor(container: Element) {
     const loader = new BundleLoader();
     this.#loader = new WatchedLoader(loader);
+    const habbicons = new HabbiconLoader(loader, `${ASSET_URL}/packed/habbicons.volt`);
     const art = new RoomArt({
       assetUrl: ASSET_URL,
       furnitureIconUrl: `${ASSET_URL}/icons`,
@@ -31,7 +32,7 @@ export class BenchmarkStage {
         groups: new Groups(),
         requestBadgeKit: () => undefined,
       }),
-      habbicons: new HabbiconLoader(loader, `${ASSET_URL}/packed/habbicons.volt`),
+      openHabbicons: () => Promise.resolve(habbicons),
       locateBadge: (code) => code,
       names: Promise.resolve(FURNITURE_NAMES),
       wardrobe: this.#wardrobe,

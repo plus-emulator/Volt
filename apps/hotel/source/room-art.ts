@@ -57,7 +57,7 @@ export interface ArtSources {
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
   readonly badgeComposer: GroupBadgeComposer;
-  readonly habbicons: HabbiconLoader;
+  readonly openHabbicons: () => Promise<HabbiconLoader>;
 }
 
 const loadStandIns = () => import('./stand-in-art.ts');
@@ -95,7 +95,7 @@ export class RoomArt {
   readonly #loadPetNames: () => Promise<readonly string[]>;
 
   constructor(sources: ArtSources) {
-    const { assetUrl, badgeComposer, furnitureIconUrl, habbicons, loader, locateBadge, names, wardrobe } = sources;
+    const { assetUrl, badgeComposer, furnitureIconUrl, loader, locateBadge, names, openHabbicons, wardrobe } = sources;
     this.#pictures = new FurniturePictures({
       composeGroupBadge: badgeComposer.compose,
       locateBadge,
@@ -105,7 +105,7 @@ export class RoomArt {
     });
     this.loadPicture = this.#pictures.load;
     this.forgetPicture = this.#pictures.forget;
-    this.loadHabbicon = habbicons.load;
+    this.loadHabbicon = async (habbiconId) => (await openHabbicons()).load(habbiconId);
     this.#assetUrl = assetUrl;
     this.#loader = loader;
     this.#names = names;
