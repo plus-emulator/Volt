@@ -65,6 +65,7 @@ export interface PluginFiles {
   readonly link: PluginLink;
 }
 
+const COMMAND = /^[a-z\d]+$/;
 const NO_COUNT = (): number => 0;
 const BUTTON_LISTS = { toolbar: 'toolbarButtons', roomTools: 'roomTools' } as const;
 const isAlways = (): boolean => true;
@@ -156,8 +157,10 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
           ...(button.isVisible && { isVisible: run.protectChoice(button.isVisible) }),
         }),
       ),
-    addChatCommand: (command, onUse) =>
-      run.keep(contributions.chatCommands.add({ id: `${run.id}-${command}`, onUse: run.protect(onUse) })),
+    addChatCommand: (command, onUse) => {
+      if (!COMMAND.test(command)) throw new TypeError(`The chat command ${command} may have only a-z and digits`);
+      return run.keep(contributions.chatCommands.add({ id: `${run.id}-${command}`, onUse: run.protect(onUse) }));
+    },
     addPanel: ({ component, id, ...panel }) => {
       const [isOpen, setIsOpen] = createSignal(false, { ownedWrite: true });
       const close = (): void => {

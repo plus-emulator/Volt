@@ -81,7 +81,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 - `addButton` adds a button to an avatar, companion, friend, furniture, owned furniture, chat line or room listing.
 - `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player.
 - `addSetting` adds a switch to the settings and returns whether it is on.
-- `addChatCommand` answers `:<id>-<command>`; `chatField` reads, changes and suggests what the player types.
+- `addChatCommand` answers `:<id>-<command>`, where the command has only lower-case letters and digits; `chatField` reads, changes and suggests what the player types.
 - `state` follows the player, club, permissions, rights, room visit, purse, inventory, badges and selection.
 - `watchRoom` follows avatars and furniture, also those already there; `watchSpeech` follows chat.
 - `picking` lets the player point at furniture, a tile or an area. Its `highlight` marks furniture or avatars with a look, such as `picked`, `chosen` or `pointed`. An unknown look or kind of holder is an error, also the former colours `green`, `blue` and `purple`.
