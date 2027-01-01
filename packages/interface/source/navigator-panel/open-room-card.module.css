@@ -1,4 +1,8 @@
 @layer components {
+  [data-has-card] > span {
+    anchor-name: --room-card;
+  }
+
   .place {
     position-anchor: --room-card;
     box-sizing: border-box;
@@ -14,7 +18,7 @@
     @media (width >= 48rem) {
       @supports (position-area: right) {
         position-area: right;
-        margin: 0.25rem 0.375rem;
+        margin: 0.25rem 0.75rem;
       }
     }
   }
@@ -31,7 +35,7 @@
         position: fixed;
         position-anchor: --room-card;
         inset-block-start: calc(anchor(center) - 0.5625rem);
-        inset-inline-start: calc(anchor(right) - 0.125rem);
+        inset-inline-start: calc(anchor(right) + 0.25rem);
         content: var(--icon-room-card-pointer, "");
       }
     }

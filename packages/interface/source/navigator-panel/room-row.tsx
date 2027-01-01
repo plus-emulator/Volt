@@ -25,7 +25,7 @@ export const RoomRow = (props: RoomRowProps) => {
         aria-label={`About ${props.listing.name}`}
         popovertarget={ROOM_CARD_ID}
         popovertargetaction={hasCard() && props.cardSpot.isOpen() ? 'hide' : 'show'}
-        style={hasCard() ? { 'anchor-name': '--room-card' } : undefined}
+        data-has-card={hasCard() ? '' : undefined}
         onClick={() => props.cardSpot.moveTo(props.listing)}
       >
         <ArtIcon name="room-card" title="i" />
