@@ -115,7 +115,15 @@ export class FurniturePictures {
   readonly load: PictureLoader = (art, furniture) => {
     if (BILLBOARDS.has(art.visualization)) return this.#billboards.find(furniture);
     const request = this.#finders[art.visualization]?.(furniture, art);
-    return request && this.#pictures.find(request.name, () => request.load().catch(() => undefined));
+    if (!request) return undefined;
+    return this.#pictures.find(request.name, async (forget) => {
+      try {
+        return await request.load();
+      } catch {
+        forget();
+        return undefined;
+      }
+    });
   };
 
   readonly forget = (furnitureId: number): void => this.#billboards.forget(furnitureId);

@@ -127,9 +127,9 @@ export class RoomArt {
   readonly loadLandscape = (id: string): Promise<Landscape | undefined> =>
     this.#landscapes.find(
       id,
-      async () =>
-        readLandscape(await this.#loadBundle('packed/landscapes', encodeURIComponent(id))) ??
-        readLandscape(await this.#loadBundle('packed/landscapes', DEFAULT_LANDSCAPE)),
+      async (forget) =>
+        readLandscape(await this.#loadBundle('packed/landscapes', encodeURIComponent(id), forget)) ??
+        readLandscape(await this.#loadBundle('packed/landscapes', DEFAULT_LANDSCAPE, forget)),
     );
 
   readonly loadAvatarMarks = async (): Promise<AvatarMarks> =>
@@ -139,20 +139,24 @@ export class RoomArt {
     readAvatarMarks(await this.#loadBundle('packed', 'rare-marks'));
 
   readonly loadDance = (danceNumber: number): Promise<Dance> =>
-    this.#dances.find(String(danceNumber), async () =>
-      readDance((await this.#loadBundle('effect', `Dance${danceNumber}`)).description),
+    this.#dances.find(String(danceNumber), async (forget) =>
+      readDance((await this.#loadBundle('effect', `Dance${danceNumber}`, forget)).description),
     );
 
   readonly loadEffect = (effectNumber: number): Promise<AvatarEffect | undefined> =>
-    this.#effects.find(String(effectNumber), async () => {
+    this.#effects.find(String(effectNumber), async (forget) => {
       const [{ loadEffectArt }, names] = await Promise.all([import('./effect-art.ts'), this.#loadEffectNames()]);
-      return loadEffectArt(effectNumber, { names, loadBundle: (name) => this.#loadBundle('effect', name) });
+      const loadBundle = (name: string) => this.#loadBundle('effect', name, forget);
+      const effect = await loadEffectArt(effectNumber, { names, loadBundle });
+      if (!effect) forget();
+      return effect;
     });
 
   readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
-    this.#petArt.find(String(typeId), async () => {
+    this.#petArt.find(String(typeId), async (forget) => {
       const name = (await this.#loadPetNames())[typeId];
-      const art = name && readPetArt(name, await this.#loadBundle('pet', name));
+      if (!name) forget();
+      const art = name && readPetArt(name, await this.#loadBundle('pet', name, forget));
       return art || (await loadStandIns()).STAND_IN_PET;
     });
 
@@ -164,7 +168,7 @@ export class RoomArt {
   readonly loadPetOf = (figure: string): Promise<PetArt | undefined> => this.loadPetArt(readPetFigure(figure).typeId);
 
   readonly findFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt | undefined> =>
-    this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
+    this.#figureArt.find(Object.values(equippedFigure).join(), (forget) => this.#composeFigure(equippedFigure, forget));
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const name = (await this.#names)[kind].get(typeId) ?? UNKNOWN_FURNITURE;
@@ -179,29 +183,32 @@ export class RoomArt {
   };
 
   #findFurnitureArt(artName: string): Promise<FurnitureArt | undefined> {
-    return this.#furnitureArt.find(artName, async () =>
-      readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
+    return this.#furnitureArt.find(artName, async (forget) =>
+      readFurnitureArt(artName, await this.#loadBundle('furniture', artName, forget)),
     );
   }
 
-  async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt | undefined> {
+  async #composeFigure(equippedFigure: EquippedFigure, forget: () => void): Promise<FigureArt | undefined> {
     const parts = (await this.#wardrobe).dress(equippedFigure);
     const bundleNames = new Set(parts.map(({ bundleName }) => bundleName)).add(BODY_BUNDLE);
     const bundles = await Promise.all(
       [...bundleNames].map(async (bundleName) => [bundleName, await this.#findFigureAssets(bundleName)] as const),
     );
+    if (bundles.some(([, { size }]) => size === 0)) forget();
     const assetsByBundle = new Map(bundles);
     const hasArt = parts.some(({ bundleName, id }) => id !== '' && assetsByBundle.get(bundleName)?.size);
     return hasArt ? new FigureArt(parts, assetsByBundle) : undefined;
   }
 
   #findFigureAssets(bundleName: string): Promise<FigureAssets> {
-    return this.#figureAssets.find(bundleName, async () =>
-      readSpriteAssets(await this.#loadBundle('figure', bundleName)),
+    return this.#figureAssets.find(bundleName, async (forget) =>
+      readSpriteAssets(await this.#loadBundle('figure', bundleName, forget)),
     );
   }
 
-  async #loadBundle(directory: string, bundleName: string): Promise<ArtBundle> {
-    return (await this.#loader.load(`${this.#assetUrl}/${directory}/${bundleName}.volt`)) ?? EMPTY_BUNDLE;
+  async #loadBundle(directory: string, bundleName: string, onMissing?: () => void): Promise<ArtBundle> {
+    const bundle = await this.#loader.load(`${this.#assetUrl}/${directory}/${bundleName}.volt`);
+    if (!bundle) onMissing?.();
+    return bundle ?? EMPTY_BUNDLE;
   }
 }
