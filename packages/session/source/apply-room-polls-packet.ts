@@ -1,6 +1,6 @@
 import type { PollQuestion as QuestionEntry, VoteCount } from '@volt/protocol';
 import type { PollQuestion, RoomPolls, VoteCounts } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const QUESTION_KINDS: Readonly<Record<number, PollQuestion['kind']>> = { 1: 'single', 2: 'several' };
 const YES = '1';
@@ -21,7 +21,7 @@ const readCounts = (counts: readonly VoteCount[]): VoteCounts => {
   return { yes: countAnswer(YES), no: countAnswer(NO) };
 };
 
-export const applyRoomPollsPacket = createApplier<RoomPolls>({
+export const applyRoomPollsPacket = createPanelApplier<RoomPolls>({
   pollOffered: (roomPolls, offer) => roomPolls.offerPoll(offer),
   pollDescribed: (roomPolls, { farewell, isScored, pollId, questions, title }) =>
     roomPolls.openPoll({

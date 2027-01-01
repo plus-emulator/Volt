@@ -18,6 +18,7 @@ import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
 import { applyRecyclerPacket } from './apply-recycler-packet.ts';
+import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
 import { applyServerFailurePacket } from './apply-server-failure-packet.ts';
 import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
@@ -48,6 +49,7 @@ export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): voi
   applyLinksPacket(world.wiredRoom.links, packet.kind, packet);
   applyMarketplacePacket(world.marketplace, packet.kind, packet);
   applyRecyclerPacket(world.recycler, packet.kind, packet);
+  applyRoomPollsPacket(world.roomPolls, packet.kind, packet);
   applyTradePacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);

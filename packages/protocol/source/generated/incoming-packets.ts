@@ -4558,6 +4558,27 @@ export type PanelPacket =
   | WeeklyGroupScoresListedPacket
   | MatchOffersListedPacket
   | BullyReportAnsweredPacket
+  | SavedFiguresListedPacket
+  | VideosListedPacket
+  | ScreenSetupOpenedPacket
+  | ScreenSetupAnsweredPacket
+  | PromotableRoomsListedPacket
+  | EventCategoriesListedPacket
+  | NestRefusedPacket
+  | PetPlacementRefusedPacket
+  | QuizStartedPacket
+  | QuizGradedPacket
+  | WarehousePlacementQuestionedPacket
+  | EarningsClaimedPacket
+  | ClubOffersListedPacket
+  | ClubGiftsListedPacket
+  | ClubGiftTakenPacket
+  | PaydayDescribedPacket
+  | PollOfferedPacket
+  | PollDescribedPacket
+  | QuickPollStartedPacket
+  | QuickPollAnsweredPacket
+  | QuickPollFinishedPacket
   | CinematicOrderedPacket
   | LinkOpenedPacket
   | LinkListedPacket

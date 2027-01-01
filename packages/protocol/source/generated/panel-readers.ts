@@ -1,5 +1,6 @@
 import { readArenaEvent } from '../arena-event.ts';
 import { readArenaRecord } from '../arena-record.ts';
+import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
 import { readCompletedTransaction } from '../completed-transaction.ts';
@@ -20,17 +21,21 @@ import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readQuest } from '../quest.ts';
 import { readStoredFurniture } from '../stored-furniture.ts';
 import { readTradeSide } from '../trade-side.ts';
+import { readWarehousePlacement } from '../warehouse-placement.ts';
 import { readWiredContext } from '../wired-context.ts';
 import { readWiredContract } from '../wired-contract.ts';
 import { readWiredTradeTerms } from '../wired-trade-terms.ts';
 import { readWiredVariable } from '../wired-variable.ts';
+import { readWiredScreen } from '../wired-screen.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   CatalogueNode,
+  CatalogueOffer,
   BadgeRarityCount,
   RelationshipSummary,
   ProfileGroup,
   NamedPlayer,
+  SavedFigure,
   OwnedPet,
   OwnedBot,
   Breed,
@@ -38,6 +43,7 @@ import type {
   FoundingRoom,
   Craftable,
   Ingredient,
+  Video,
   WiredRefusalDetail,
   WiredSources,
   WiredRules,
@@ -52,8 +58,12 @@ import type {
   OccupiedTile,
   MarketOffer,
   MarketDay,
+  ClubOffer,
+  ClubGiftRule,
   RecyclerProduct,
   RecyclerLevel,
+  PromotableRoom,
+  EventCategory,
   Forum,
   ForumThread,
   ForumMessage,
@@ -61,6 +71,10 @@ import type {
   HabbiconSet,
   OwnHabbicon,
   BredSeed,
+  PollChoice,
+  PollQuestion,
+  PollQuestionGroup,
+  VoteCount,
   WiredFault,
   RoomLogLine,
   HolderValue,
@@ -79,7 +93,7 @@ import type {
   MatchOffer,
   IncomingPacket,
 } from './incoming-packets.ts';
-import { readCatalogueOffer, readPetPart, readAchievement } from './incoming-readers.ts';
+import { readPetPart, readAchievement } from './incoming-readers.ts';
 
 const readCatalogueNode = (reader: PacketReader): CatalogueNode => ({
   isVisible: reader.readBoolean(),
@@ -89,6 +103,22 @@ const readCatalogueNode = (reader: PacketReader): CatalogueNode => ({
   title: reader.readString(),
   offerIds: reader.readList((entry) => entry.readInteger()),
   children: reader.readList(readCatalogueNode),
+});
+
+const readCatalogueOffer = (reader: PacketReader): CatalogueOffer => ({
+  id: reader.readInteger(),
+  productCode: reader.readString(),
+  isRental: reader.readBoolean(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  silver: reader.readInteger(),
+  canGift: reader.readBoolean(),
+  products: reader.readList(readCatalogueProduct),
+  clubLevel: reader.readInteger(),
+  canChooseQuantity: reader.readBoolean(),
+  isPet: reader.readBoolean(),
+  imagePath: reader.readString(),
 });
 
 const readBadgeRarityCount = (reader: PacketReader): BadgeRarityCount => ({
@@ -118,6 +148,12 @@ const readProfileGroup = (reader: PacketReader): ProfileGroup => ({
 const readNamedPlayer = (reader: PacketReader): NamedPlayer => ({
   id: reader.readInteger(),
   name: reader.readString(),
+});
+
+const readSavedFigure = (reader: PacketReader): SavedFigure => ({
+  slot: reader.readInteger(),
+  figure: reader.readString(),
+  gender: reader.readString(),
 });
 
 const readOwnedPet = (reader: PacketReader): OwnedPet => ({
@@ -169,6 +205,12 @@ const readCraftable = (reader: PacketReader): Craftable => ({
 const readIngredient = (reader: PacketReader): Ingredient => ({
   amount: reader.readInteger(),
   className: reader.readString(),
+});
+
+const readVideo = (reader: PacketReader): Video => ({
+  id: reader.readString(),
+  title: reader.readString(),
+  text: reader.readString(),
 });
 
 const readWiredRefusalDetail = (reader: PacketReader): WiredRefusalDetail => ({
@@ -273,6 +315,30 @@ const readMarketDay = (reader: PacketReader): MarketDay => ({
   soldCount: reader.readInteger(),
 });
 
+const readClubOffer = (reader: PacketReader): ClubOffer => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  isReserved: reader.readBoolean(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  isBest: reader.readBoolean(),
+  months: reader.readInteger(),
+  extraDays: reader.readInteger(),
+  canGift: reader.readBoolean(),
+  daysLeft: reader.readInteger(),
+  endYear: reader.readInteger(),
+  endMonth: reader.readInteger(),
+  endDay: reader.readInteger(),
+});
+
+const readClubGiftRule = (reader: PacketReader): ClubGiftRule => ({
+  offerId: reader.readInteger(),
+  isForClub: reader.readBoolean(),
+  neededDays: reader.readInteger(),
+  isUnlocked: reader.readBoolean(),
+});
+
 const readRecyclerProduct = (reader: PacketReader): RecyclerProduct => ({
   code: reader.readString(),
   amount: reader.readInteger(),
@@ -284,6 +350,18 @@ const readRecyclerLevel = (reader: PacketReader): RecyclerLevel => ({
   level: reader.readInteger(),
   odds: reader.readInteger(),
   products: reader.readList(readRecyclerProduct),
+});
+
+const readPromotableRoom = (reader: PacketReader): PromotableRoom => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  isUnavailable: reader.readBoolean(),
+});
+
+const readEventCategory = (reader: PacketReader): EventCategory => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  canChoose: reader.readBoolean(),
 });
 
 const readForum = (reader: PacketReader): Forum => ({
@@ -371,6 +449,32 @@ const readBredSeed = (reader: PacketReader): BredSeed => ({
   ownerName: reader.readString(),
   rarity: reader.readInteger(),
   hasMutation: reader.readBoolean(),
+});
+
+const readPollChoice = (reader: PacketReader): PollChoice => ({
+  value: reader.readString(),
+  title: reader.readString(),
+  category: reader.readInteger(),
+});
+
+const readPollQuestion = (reader: PacketReader): PollQuestion => ({
+  id: reader.readInteger(),
+  order: reader.readInteger(),
+  type: reader.readInteger(),
+  text: reader.readString(),
+  category: reader.readInteger(),
+  answerType: reader.readInteger(),
+  choices: reader.readList(readPollChoice),
+});
+
+const readPollQuestionGroup = (reader: PacketReader): PollQuestionGroup => ({
+  question: readPollQuestion(reader),
+  followUps: reader.readList(readPollQuestion),
+});
+
+const readVoteCount = (reader: PacketReader): VoteCount => ({
+  answer: reader.readString(),
+  count: reader.readInteger(),
 });
 
 const readWiredFault = (reader: PacketReader): WiredFault => ({
@@ -760,6 +864,15 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [
+    105,
+    (reader) => ({
+      kind: 'savedFiguresListed',
+      reserved: reader.readInteger(),
+      savedFigures: reader.readList(readSavedFigure),
+    }),
+  ],
+
+  [
     3863,
     (reader) => ({
       kind: 'petsListed',
@@ -774,6 +887,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   [700, (reader) => ({ kind: 'petRemoved', petId: reader.readInteger() })],
 
   [3725, (reader) => ({ kind: 'botsListed', bots: reader.readList(readOwnedBot) })],
+
+  [3787, (reader) => ({ kind: 'petPlacementRefused', reason: reader.readInteger() })],
 
   [
     386,
@@ -832,6 +947,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   [2154, (reader) => ({ kind: 'breedsListed', productCode: reader.readString(), breeds: reader.readList(readBreed) })],
 
   [1133, (reader) => ({ kind: 'petNameChecked', reason: reader.readInteger(), detail: reader.readString() })],
+
+  [423, (reader) => ({ kind: 'warehousePlacementQuestioned', placement: readWarehousePlacement(reader) })],
 
   [
     3763,
@@ -1026,6 +1143,16 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
 
   [3220, (reader) => ({ kind: 'mysteryPrizeWon', productKind: reader.readString(), typeId: reader.readInteger() })],
 
+  [
+    112,
+    (reader) => ({
+      kind: 'videosListed',
+      furnitureId: reader.readInteger(),
+      videos: reader.readList(readVideo),
+      chosenVideoId: reader.readString(),
+    }),
+  ],
+
   [1577, (reader) => ({ kind: 'cameraReplied', details: reader.readString() })],
 
   [2864, () => ({ kind: 'posterBought' })],
@@ -1159,6 +1286,13 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       isReadKey: reader.readBoolean(),
       key: reader.readString(),
     }),
+  ],
+
+  [3878, (reader) => ({ kind: 'screenSetupOpened', screen: readWiredScreen(reader) })],
+
+  [
+    2001,
+    (reader) => ({ kind: 'screenSetupAnswered', furnitureId: reader.readInteger(), problem: reader.readInteger() }),
   ],
 
   [
@@ -1306,6 +1440,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       ownRank: readRankedPlayer(reader),
     }),
   ],
+
+  [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
 
   [1788, (reader) => ({ kind: 'bullyReportAnswered', outcome: reader.readInteger() })],
 
@@ -1457,6 +1593,43 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
 
   [2243, (reader) => ({ kind: 'marketOfferAnswered', answer: reader.readInteger() })],
 
+  [
+    2876,
+    (reader) => ({ kind: 'clubOffersListed', offers: reader.readList(readClubOffer), windowId: reader.readInteger() }),
+  ],
+
+  [
+    1271,
+    (reader) => ({
+      kind: 'clubGiftsListed',
+      daysUntilNext: reader.readInteger(),
+      availableCount: reader.readInteger(),
+      offers: reader.readList(readCatalogueOffer),
+      rules: reader.readList(readClubGiftRule),
+    }),
+  ],
+
+  [
+    2581,
+    (reader) => ({ kind: 'clubGiftTaken', name: reader.readString(), products: reader.readList(readCatalogueProduct) }),
+  ],
+
+  [
+    3178,
+    (reader) => ({
+      kind: 'paydayDescribed',
+      streakDays: reader.readInteger(),
+      joinedOn: reader.readString(),
+      rewardShare: reader.readDouble(),
+      missedCredits: reader.readInteger(),
+      rewardedCredits: reader.readInteger(),
+      spentCredits: reader.readInteger(),
+      streakBonus: reader.readInteger(),
+      spendingBonus: reader.readInteger(),
+      minutesUntilPayday: reader.readInteger(),
+    }),
+  ],
+
   [447, (reader) => ({ kind: 'recyclerDescribed', status: reader.readInteger(), secondsToWait: reader.readInteger() })],
 
   [599, (reader) => ({ kind: 'recyclingFinished', answer: reader.readInteger(), boxId: reader.readInteger() })],
@@ -1475,6 +1648,17 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       freeBoxTypeIds: reader.readList((entry) => entry.readInteger()),
     }),
   ],
+
+  [
+    1538,
+    (reader) => ({
+      kind: 'promotableRoomsListed',
+      isOpen: reader.readBoolean(),
+      rooms: reader.readList(readPromotableRoom),
+    }),
+  ],
+
+  [2569, (reader) => ({ kind: 'eventCategoriesListed', categories: reader.readList(readEventCategory) })],
 
   [
     3011,
@@ -1574,6 +1758,65 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
+  [473, (reader) => ({ kind: 'nestRefused', reason: reader.readInteger() })],
+
+  [
+    44,
+    (reader) => ({
+      kind: 'pollOffered',
+      pollId: reader.readInteger(),
+      type: reader.readString(),
+      title: reader.readString(),
+      summary: reader.readString(),
+    }),
+  ],
+
+  [
+    881,
+    (reader) => ({
+      kind: 'pollDescribed',
+      pollId: reader.readInteger(),
+      title: reader.readString(),
+      farewell: reader.readString(),
+      questions: reader.readList(readPollQuestionGroup),
+      isScored: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    3261,
+    (reader) => ({
+      kind: 'quickPollStarted',
+      type: reader.readString(),
+      pollId: reader.readInteger(),
+      questionId: reader.readInteger(),
+      milliseconds: reader.readInteger(),
+      repeatedId: reader.readInteger(),
+      order: reader.readInteger(),
+      answerType: reader.readInteger(),
+      text: reader.readString(),
+    }),
+  ],
+
+  [
+    2210,
+    (reader) => ({
+      kind: 'quickPollAnswered',
+      accountId: reader.readInteger(),
+      answer: reader.readString(),
+      counts: reader.readList(readVoteCount),
+    }),
+  ],
+
+  [
+    2895,
+    (reader) => ({
+      kind: 'quickPollFinished',
+      questionId: reader.readInteger(),
+      counts: reader.readList(readVoteCount),
+    }),
+  ],
+
   [
     1122,
     (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger(), pet: readOptionalPackagedPet(reader) }),
@@ -1586,6 +1829,24 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       furnitureId: reader.readInteger(),
       reason: reader.readInteger(),
       detail: reader.readString(),
+    }),
+  ],
+
+  [
+    2381,
+    (reader) => ({
+      kind: 'quizStarted',
+      code: reader.readString(),
+      questionIds: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    3468,
+    (reader) => ({
+      kind: 'quizGraded',
+      code: reader.readString(),
+      wrongIds: reader.readList((entry) => entry.readInteger()),
     }),
   ],
 

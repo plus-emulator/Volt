@@ -19,7 +19,6 @@ import { applyProgressPacket } from './apply-progress-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomEventsPacket } from './apply-room-events-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
-import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
 import { applyRoomReputationPacket } from './apply-room-reputation-packet.ts';
 import { applySafetyPacket } from './apply-safety-packet.ts';
 import { applyStaffReportsPacket } from './apply-staff-reports-packet.ts';
@@ -50,7 +49,6 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyFriendsPacket(world, packet.kind, packet);
   applyHotelNewsPacket(world.hotelNews, packet.kind, packet);
   applyRoomEventsPacket(world.roomEvents, packet.kind, packet);
-  applyRoomPollsPacket(world.roomPolls, packet.kind, packet);
   applyRoomReputationPacket(world, packet.kind, packet);
   applyStaffReportsPacket(world.staffDesk, packet.kind, packet);
   applyTargetedOffersPacket(world.targetedOffers, packet.kind, packet);

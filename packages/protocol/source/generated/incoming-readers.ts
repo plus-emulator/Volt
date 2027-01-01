@@ -1,5 +1,4 @@
 import { readAvatarDetails } from '../avatar-details.ts';
-import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
@@ -13,7 +12,6 @@ import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
-import { readWarehousePlacement } from '../warehouse-placement.ts';
 import { readWiredMove } from '../wired-move.ts';
 import { readWiredScreen } from '../wired-screen.ts';
 import type { PacketReader } from '../packet-reader.ts';
@@ -31,7 +29,6 @@ import type {
   Avatar,
   AvatarStatus,
   RoomSection,
-  CatalogueOffer,
   PointsBalance,
   OwnedBadge,
   WornBadge,
@@ -41,12 +38,10 @@ import type {
   RoomCategory,
   Perk,
   Permission,
-  SavedFigure,
   PetPart,
   BadgePart,
   GroupBadge,
   NumberedColor,
-  Video,
   Recoloring,
   FurnitureStateChange,
   RankingColumn,
@@ -69,17 +64,9 @@ import type {
   OwnReport,
   ReportPattern,
   StaffReport,
-  ClubOffer,
-  ClubGiftRule,
-  PromotableRoom,
   HotelPromotion,
-  EventCategory,
   NewThingsCategory,
   OwnedEffect,
-  PollChoice,
-  PollQuestion,
-  PollQuestionGroup,
-  VoteCount,
   SavedSearch,
   IncomingPacket,
 } from './incoming-packets.ts';
@@ -201,22 +188,6 @@ const readRoomSection = (reader: PacketReader): RoomSection => ({
   rooms: reader.readList(readRoomListing),
 });
 
-export const readCatalogueOffer = (reader: PacketReader): CatalogueOffer => ({
-  id: reader.readInteger(),
-  productCode: reader.readString(),
-  isRental: reader.readBoolean(),
-  credits: reader.readInteger(),
-  points: reader.readInteger(),
-  pointsType: reader.readInteger(),
-  silver: reader.readInteger(),
-  canGift: reader.readBoolean(),
-  products: reader.readList(readCatalogueProduct),
-  clubLevel: reader.readInteger(),
-  canChooseQuantity: reader.readBoolean(),
-  isPet: reader.readBoolean(),
-  imagePath: reader.readString(),
-});
-
 const readPointsBalance = (reader: PacketReader): PointsBalance => ({
   pointsType: reader.readInteger(),
   amount: reader.readInteger(),
@@ -275,12 +246,6 @@ const readPermission = (reader: PacketReader): Permission => ({
   level: reader.readInteger(),
 });
 
-const readSavedFigure = (reader: PacketReader): SavedFigure => ({
-  slot: reader.readInteger(),
-  figure: reader.readString(),
-  gender: reader.readString(),
-});
-
 export const readPetPart = (reader: PacketReader): PetPart => ({
   layerNumber: reader.readInteger(),
   partNumber: reader.readInteger(),
@@ -301,12 +266,6 @@ const readGroupBadge = (reader: PacketReader): GroupBadge => ({
 const readNumberedColor = (reader: PacketReader): NumberedColor => ({
   id: reader.readInteger(),
   hexCode: reader.readString(),
-});
-
-const readVideo = (reader: PacketReader): Video => ({
-  id: reader.readString(),
-  title: reader.readString(),
-  text: reader.readString(),
 });
 
 const readRecoloring = (reader: PacketReader): Recoloring => ({
@@ -510,36 +469,6 @@ const readStaffReport = (reader: PacketReader): StaffReport => ({
   patterns: reader.readList(readReportPattern),
 });
 
-const readClubOffer = (reader: PacketReader): ClubOffer => ({
-  id: reader.readInteger(),
-  name: reader.readString(),
-  isReserved: reader.readBoolean(),
-  credits: reader.readInteger(),
-  points: reader.readInteger(),
-  pointsType: reader.readInteger(),
-  isBest: reader.readBoolean(),
-  months: reader.readInteger(),
-  extraDays: reader.readInteger(),
-  canGift: reader.readBoolean(),
-  daysLeft: reader.readInteger(),
-  endYear: reader.readInteger(),
-  endMonth: reader.readInteger(),
-  endDay: reader.readInteger(),
-});
-
-const readClubGiftRule = (reader: PacketReader): ClubGiftRule => ({
-  offerId: reader.readInteger(),
-  isForClub: reader.readBoolean(),
-  neededDays: reader.readInteger(),
-  isUnlocked: reader.readBoolean(),
-});
-
-const readPromotableRoom = (reader: PacketReader): PromotableRoom => ({
-  id: reader.readInteger(),
-  name: reader.readString(),
-  isUnavailable: reader.readBoolean(),
-});
-
 const readHotelPromotion = (reader: PacketReader): HotelPromotion => ({
   id: reader.readInteger(),
   title: reader.readString(),
@@ -548,12 +477,6 @@ const readHotelPromotion = (reader: PacketReader): HotelPromotion => ({
   linkType: reader.readInteger(),
   link: reader.readString(),
   imagePath: reader.readString(),
-});
-
-const readEventCategory = (reader: PacketReader): EventCategory => ({
-  id: reader.readInteger(),
-  name: reader.readString(),
-  canChoose: reader.readBoolean(),
 });
 
 const readNewThingsCategory = (reader: PacketReader): NewThingsCategory => ({
@@ -568,32 +491,6 @@ const readOwnedEffect = (reader: PacketReader): OwnedEffect => ({
   quantity: reader.readInteger(),
   secondsLeft: reader.readInteger(),
   isPermanent: reader.readBoolean(),
-});
-
-const readPollChoice = (reader: PacketReader): PollChoice => ({
-  value: reader.readString(),
-  title: reader.readString(),
-  category: reader.readInteger(),
-});
-
-const readPollQuestion = (reader: PacketReader): PollQuestion => ({
-  id: reader.readInteger(),
-  order: reader.readInteger(),
-  type: reader.readInteger(),
-  text: reader.readString(),
-  category: reader.readInteger(),
-  answerType: reader.readInteger(),
-  choices: reader.readList(readPollChoice),
-});
-
-const readPollQuestionGroup = (reader: PacketReader): PollQuestionGroup => ({
-  question: readPollQuestion(reader),
-  followUps: reader.readList(readPollQuestion),
-});
-
-const readVoteCount = (reader: PacketReader): VoteCount => ({
-  answer: reader.readString(),
-  count: reader.readInteger(),
 });
 
 const readSavedSearch = (reader: PacketReader): SavedSearch => ({
@@ -1201,17 +1098,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [
-      105,
-      (reader) => ({
-        kind: 'savedFiguresListed',
-        reserved: reader.readInteger(),
-        savedFigures: reader.readList(readSavedFigure),
-      }),
-    ],
-
-    [3787, (reader) => ({ kind: 'petPlacementRefused', reason: reader.readInteger() })],
-
-    [
       2932,
       (reader) => ({
         kind: 'petGainedExperience',
@@ -1243,8 +1129,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [3665, (reader) => ({ kind: 'warehousePlacedCounted', placedCount: reader.readInteger() })],
-
-    [423, (reader) => ({ kind: 'warehousePlacementQuestioned', placement: readWarehousePlacement(reader) })],
 
     [
       2549,
@@ -1324,16 +1208,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         startSeconds: reader.readInteger(),
         endSeconds: reader.readInteger(),
         playback: reader.readInteger(),
-      }),
-    ],
-
-    [
-      112,
-      (reader) => ({
-        kind: 'videosListed',
-        furnitureId: reader.readInteger(),
-        videos: reader.readList(readVideo),
-        chosenVideoId: reader.readString(),
       }),
     ],
 
@@ -1501,13 +1375,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [1148, (reader) => ({ kind: 'screenSetupOffered', furnitureId: reader.readInteger() })],
 
-    [3878, (reader) => ({ kind: 'screenSetupOpened', screen: readWiredScreen(reader) })],
-
-    [
-      2001,
-      (reader) => ({ kind: 'screenSetupAnswered', furnitureId: reader.readInteger(), problem: reader.readInteger() }),
-    ],
-
     [3169, (reader) => ({ kind: 'screenShown', screen: readWiredScreen(reader) })],
 
     [1101, (reader) => ({ kind: 'screenClosed', furnitureId: reader.readInteger() })],
@@ -1644,8 +1511,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [2, (reader) => ({ kind: 'earningsListed', earnings: reader.readList(readEarning) })],
 
-    [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
-
     [
       3142,
       (reader) => ({ kind: 'bubbleStyleChanged', isAdded: reader.readBoolean(), bubbleStyle: reader.readInteger() }),
@@ -1709,52 +1574,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
-    [
-      2876,
-      (reader) => ({
-        kind: 'clubOffersListed',
-        offers: reader.readList(readClubOffer),
-        windowId: reader.readInteger(),
-      }),
-    ],
-
-    [
-      1271,
-      (reader) => ({
-        kind: 'clubGiftsListed',
-        daysUntilNext: reader.readInteger(),
-        availableCount: reader.readInteger(),
-        offers: reader.readList(readCatalogueOffer),
-        rules: reader.readList(readClubGiftRule),
-      }),
-    ],
-
     [855, (reader) => ({ kind: 'clubGiftsCounted', giftCount: reader.readInteger() })],
-
-    [
-      2581,
-      (reader) => ({
-        kind: 'clubGiftTaken',
-        name: reader.readString(),
-        products: reader.readList(readCatalogueProduct),
-      }),
-    ],
-
-    [
-      3178,
-      (reader) => ({
-        kind: 'paydayDescribed',
-        streakDays: reader.readInteger(),
-        joinedOn: reader.readString(),
-        rewardShare: reader.readDouble(),
-        missedCredits: reader.readInteger(),
-        rewardedCredits: reader.readInteger(),
-        spentCredits: reader.readInteger(),
-        streakBonus: reader.readInteger(),
-        spendingBonus: reader.readInteger(),
-        minutesUntilPayday: reader.readInteger(),
-      }),
-    ],
 
     [27, (reader) => ({ kind: 'hotelPromotionsListed', promotions: reader.readList(readHotelPromotion) })],
 
@@ -1792,17 +1612,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [2394, () => ({ kind: 'targetedOfferMissing' })],
-
-    [
-      1538,
-      (reader) => ({
-        kind: 'promotableRoomsListed',
-        isOpen: reader.readBoolean(),
-        rooms: reader.readList(readPromotableRoom),
-      }),
-    ],
-
-    [2569, (reader) => ({ kind: 'eventCategoriesListed', categories: reader.readList(readEventCategory) })],
 
     [1605, (reader) => ({ kind: 'unreadForumsCounted', unreadCount: reader.readInteger() })],
 
@@ -1850,8 +1659,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
-    [473, (reader) => ({ kind: 'nestRefused', reason: reader.readInteger() })],
-
     [2288, (reader) => ({ kind: 'newThingsArrived', categories: reader.readList(readNewThingsCategory) })],
 
     [522, (reader) => ({ kind: 'effectsListed', effects: reader.readList(readOwnedEffect) })],
@@ -1895,63 +1702,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         minutesOld: reader.readInteger(),
         minutesLeft: reader.readInteger(),
         categoryId: reader.readInteger(),
-      }),
-    ],
-
-    [
-      44,
-      (reader) => ({
-        kind: 'pollOffered',
-        pollId: reader.readInteger(),
-        type: reader.readString(),
-        title: reader.readString(),
-        summary: reader.readString(),
-      }),
-    ],
-
-    [
-      881,
-      (reader) => ({
-        kind: 'pollDescribed',
-        pollId: reader.readInteger(),
-        title: reader.readString(),
-        farewell: reader.readString(),
-        questions: reader.readList(readPollQuestionGroup),
-        isScored: reader.readBoolean(),
-      }),
-    ],
-
-    [
-      3261,
-      (reader) => ({
-        kind: 'quickPollStarted',
-        type: reader.readString(),
-        pollId: reader.readInteger(),
-        questionId: reader.readInteger(),
-        milliseconds: reader.readInteger(),
-        repeatedId: reader.readInteger(),
-        order: reader.readInteger(),
-        answerType: reader.readInteger(),
-        text: reader.readString(),
-      }),
-    ],
-
-    [
-      2210,
-      (reader) => ({
-        kind: 'quickPollAnswered',
-        accountId: reader.readInteger(),
-        answer: reader.readString(),
-        counts: reader.readList(readVoteCount),
-      }),
-    ],
-
-    [
-      2895,
-      (reader) => ({
-        kind: 'quickPollFinished',
-        questionId: reader.readInteger(),
-        counts: reader.readList(readVoteCount),
       }),
     ],
 
@@ -2024,36 +1774,19 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         name: reader.readString(),
       }),
     ],
-
-    [
-      2381,
-      (reader) => ({
-        kind: 'quizStarted',
-        code: reader.readString(),
-        questionIds: reader.readList((entry) => entry.readInteger()),
-      }),
-    ],
-
-    [
-      3468,
-      (reader) => ({
-        kind: 'quizGraded',
-        code: reader.readString(),
-        wrongIds: reader.readList((entry) => entry.readInteger()),
-      }),
-    ],
   ],
 );
 
 export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   34, 1748, 2957, 1825, 2856, 1880, 3224, 3377, 1513, 3594, 2658, 3458, 2083, 1367, 2191, 1434, 1223, 2503, 2280, 3601,
-  24, 1746, 1262, 139, 2699, 2153, 3979, 748, 462, 2282, 1462, 2667, 2545, 1949, 106, 3863, 1874, 700, 3725, 386, 903,
-  3667, 2154, 1133, 3763, 2281, 2767, 15, 3872, 3616, 3071, 2317, 179, 869, 1806, 2593, 1487, 18, 1779, 1549, 2366,
-  3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 1577, 2864, 947, 1199, 1851, 2824, 321,
-  2444, 1584, 59, 1300, 268, 3200, 615, 940, 1020, 799, 891, 2590, 1174, 2915, 3118, 3679, 2242, 437, 1571, 1816, 3675,
-  3917, 847, 1091, 1309, 3153, 1788, 2730, 2729, 912, 2980, 918, 1643, 634, 2680, 2526, 2404, 3760, 3793, 2086, 1483,
-  2243, 447, 599, 3658, 42, 3011, 734, 2295, 2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 1122, 2228, 2936, 1292,
-  1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315, 2013,
-  1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222, 334,
-  1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
+  24, 1746, 1262, 139, 2699, 2153, 3979, 748, 462, 2282, 1462, 2667, 2545, 1949, 106, 105, 3863, 1874, 700, 3725, 3787,
+  386, 903, 3667, 2154, 1133, 423, 3763, 2281, 2767, 15, 3872, 3616, 3071, 2317, 179, 869, 1806, 2593, 1487, 18, 1779,
+  1549, 2366, 3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 112, 1577, 2864, 947, 1199,
+  1851, 2824, 321, 2444, 1584, 59, 1300, 268, 3200, 615, 940, 1020, 799, 3878, 2001, 891, 2590, 1174, 2915, 3118, 3679,
+  2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309, 3153, 197, 1788, 2730, 2729, 912, 2980, 918, 1643, 634, 2680,
+  2526, 2404, 3760, 3793, 2086, 1483, 2243, 2876, 1271, 2581, 3178, 447, 599, 3658, 42, 1538, 2569, 3011, 734, 2295,
+  2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 473, 44, 881, 3261, 2210, 2895, 1122, 2228, 2381, 3468, 2936,
+  1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315,
+  2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222,
+  334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
 ]);

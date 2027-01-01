@@ -70,7 +70,9 @@ A room packet can still overtake a panel packet about the same thing. A player o
 
 If the download fails, the client tries it two more times, 1.5 seconds apart. Everything that waits keeps waiting, in the same order. After the third failure the client discards the waiting panel commands and panel packets. It still applies the waiting hotel packets. The client then asks the player to open the room or window again. A new request retries the download without replaying old commands.
 
-The answers about a photo, its poster and its publishing are panel packets, because each one follows a command of the panel script.
+An answer to a command of the panel script is a panel packet, such as the answers about a photo, a quiz or the saved clothes. The script is there before the answer, so nothing waits. The answers for the club windows are panel packets too. Opening such a window also loads the script, so the script and the answer travel together.
+
+The polls of a room are panel packets, because few rooms have one. The first poll of a visit can show a moment later, while the script loads. A poll that waits is dropped when the player leaves the room.
 
 A packet that arrives at sign-in or when a player enters a plain room does not belong in the list. The parts of group badges do not either, because group furniture needs them.
 
