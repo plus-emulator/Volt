@@ -73,7 +73,7 @@ export class RoomPointer {
   #openOverlap(event: MouseEvent): void {
     const { builder, clicks, roomCanvas } = this.#options;
     if (event.button !== SECOND_BUTTON || builder.isCarrying()) return;
-    clicks.openOverlap(roomCanvas.locatePointer(event), { x: event.clientX, y: event.clientY });
+    void clicks.openOverlap(roomCanvas.locatePointer(event), { x: event.clientX, y: event.clientY });
   }
 
   #startCarrying(start: PointerEvent): Gesture | undefined {

@@ -7,6 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./source/index.ts",
+    "./list-sprite-owners.ts": "./source/list-sprite-owners.ts",
     "./marks": "./source/marks/index.ts",
     "./wired": "./source/wired/index.ts"
   },

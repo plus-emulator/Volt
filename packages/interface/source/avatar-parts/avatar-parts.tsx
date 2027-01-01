@@ -6,7 +6,7 @@ import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeInView, placeOnHead } from '../following-frame/place-frame.ts';
 import type { RoomView } from '../room-view.ts';
 
-interface AvatarPartsProps {
+export interface AvatarPartsProps {
   readonly parts: ContributionList<AvatarPart>;
   readonly followFigure: RoomView['followFigure'];
 }

@@ -10,11 +10,9 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { SafetyControls } from '../safety-controls.ts';
-import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenEffects, type OpenEffectsProps } from './open-effects.tsx';
 import { OpenHelp } from './open-help.tsx';
 import { OpenProgress } from './open-progress.tsx';
-import { OpenSnowstorm } from './open-snowstorm.tsx';
 import { OpenPanel } from './open-panel.tsx';
 
 const ChangeName = lazy(() => import('../change-name/change-name.tsx'), { export: 'ChangeName' });
@@ -27,7 +25,7 @@ const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { exp
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 
-interface PlayerPanelsProps extends OpenEffectsProps {
+export interface PlayerPanelsProps extends OpenEffectsProps {
   readonly announcements: AnnouncementControls;
   readonly avatar: AvatarControls;
   readonly groups: GroupControls;
@@ -38,7 +36,6 @@ interface PlayerPanelsProps extends OpenEffectsProps {
   readonly progress: ProgressControls;
   readonly safety: SafetyControls;
   readonly shop: CatalogueControls;
-  readonly snowstorm: SnowstormControls;
   readonly view: RoomView;
 }
 
@@ -83,12 +80,5 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel controls={props.shop.dragonAdoption} onClose={() => props.onToggle('dragon-adoption')} />
     </OpenPanel>
-    <OpenSnowstorm
-      controls={props.snowstorm}
-      opening={props.openPanels.get('snowstorm')}
-      onClose={() => {
-        if (props.openPanels.has('snowstorm')) props.onToggle('snowstorm');
-      }}
-    />
   </>
 );

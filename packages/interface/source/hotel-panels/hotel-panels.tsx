@@ -41,10 +41,9 @@ import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import { OpenCreator } from './open-creator.tsx';
+import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenPanel } from './open-panel.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
-import { PlayerPanels } from './player-panels.tsx';
-import { RoomPanels } from './room-panels.tsx';
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
@@ -135,8 +134,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         opening={findOpening('settings')}
         onClose={() => toggle('settings')}
       />
-      <PlayerPanels {...props} openPanels={openPanels()} onToggle={toggle} />
-      <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
+      <OpenNamedPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );
 };

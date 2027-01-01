@@ -49,6 +49,7 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   });
   const approach = (name: PanelName): void => {
     if (!PANELS_WITHOUT_COMMANDS.has(name)) props.loadPanelCommands();
+    import('./named-panels.tsx').catch(() => undefined);
   };
   createEffect(openPanels, (panels) => {
     for (const name of panels.keys()) approach(name);

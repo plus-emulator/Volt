@@ -1,5 +1,5 @@
 import type { ScreenPoint } from '@volt/interface';
-import { listSpriteOwners, type Point, type RoomScene, type SpriteOwner, type TouchedFurniture } from '@volt/scene';
+import type { Point, RoomScene, SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Player, Room, Tile, WiredRoom } from '@volt/world';
 import type { FurnitureUser } from './furniture-user.ts';
@@ -74,8 +74,9 @@ export class RoomClicks {
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
 
-  openOverlap(point: Point, place: ScreenPoint): void {
+  async openOverlap(point: Point, place: ScreenPoint): Promise<void> {
     const { scene, selection } = this.#sources;
+    const { listSpriteOwners } = await import('@volt/scene/list-sprite-owners.ts');
     const holders = listSpriteOwners(scene.layers, point, OVERLAP_DISTANCE)
       .filter((owner) => this.#findSelectable(owner))
       .map(identifyHolder);

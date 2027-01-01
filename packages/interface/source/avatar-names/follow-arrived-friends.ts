@@ -1,6 +1,5 @@
 import type { Avatar, Friends, Room } from '@volt/world';
 import { type Accessor, createSignal, onCleanup } from 'solid-js';
-import { FADE_MILLISECONDS } from './name-tag.tsx';
 
 interface ArrivalSources {
   readonly friends: Friends;
@@ -8,6 +7,7 @@ interface ArrivalSources {
 }
 
 export const ARRIVAL_MILLISECONDS = 8000;
+export const FADE_MILLISECONDS = 500;
 
 export const followArrivedFriends = ({ friends, room }: ArrivalSources): Accessor<readonly number[]> => {
   const [arrived, setArrived] = createSignal<readonly number[]>([]);

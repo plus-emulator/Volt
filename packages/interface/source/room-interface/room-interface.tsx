@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { AvatarNames } from '../avatar-names/avatar-names.tsx';
-import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
+import { OpenAvatarParts } from '../avatar-parts/open-avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
@@ -57,7 +57,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       />
       <OpenWiredRoom {...props} />
       <AvatarNames {...props} />
-      <AvatarParts parts={props.contributions.avatarParts} followFigure={props.view.followFigure} />
+      <OpenAvatarParts parts={props.contributions.avatarParts} followFigure={props.view.followFigure} />
       <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
       <Show when={cinematicRules()?.canChat !== false}>
         <ChatBar

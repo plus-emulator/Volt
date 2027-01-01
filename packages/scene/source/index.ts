@@ -23,7 +23,6 @@ export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furnit
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';
 export { findPictureArea, type LayerPicture } from './furniture/layer-picture.ts';
 export type { DarkArea } from './dark-area.ts';
-export { listSpriteOwners } from './find-sprite-owner.ts';
 export { findTile } from './find-tile.ts';
 export {
   type Lamp,

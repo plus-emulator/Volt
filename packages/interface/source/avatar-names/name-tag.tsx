@@ -6,9 +6,9 @@ import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import type { FramePlacer } from '../following-frame/place-frame.ts';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import { FADE_MILLISECONDS } from './follow-arrived-friends.ts';
 import styles from './avatar-names.module.css';
 
-export const FADE_MILLISECONDS = 500;
 const POINTER_SPACE = 11;
 
 const placeOverHead: FramePlacer = ({ x, y }) => ({ x, y: y - POINTER_SPACE });

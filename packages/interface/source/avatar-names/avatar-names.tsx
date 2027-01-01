@@ -1,10 +1,9 @@
-import type { Avatar } from '@volt/world';
-import { For } from 'solid-js';
+import { lazy } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
-import { ARRIVAL_MILLISECONDS, followArrivedFriends } from './follow-arrived-friends.ts';
-import { NameTag } from './name-tag.tsx';
+import { followArrivedFriends } from './follow-arrived-friends.ts';
 
-const POINTED_MILLISECONDS = 3000;
+const NameTags = lazy(() => import('./name-tags.tsx'), { export: 'NameTags' });
 
 export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'player' | 'room' | 'selection' | 'view'>) => {
   const arrivedFriends = followArrivedFriends({ friends: props.friends.friends, room: props.room });
@@ -15,23 +14,9 @@ export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'player' | 'ro
     const isTagged = holder?.kind !== 'avatar' || arrivedFriends().includes(holder.id);
     return isTagged || !isUnselected(holder.id) ? [] : [holder.id];
   };
-  const findPointedTime = ({ accountId, kind }: Avatar): number | undefined =>
-    kind === 'player' && accountId === props.player.details?.id ? undefined : POINTED_MILLISECONDS;
   return (
-    <>
-      <For each={shownFriends()}>
-        {(roomIndex) => (
-          <NameTag
-            isArrivedFriend
-            roomIndex={roomIndex}
-            controls={props}
-            shownMilliseconds={() => ARRIVAL_MILLISECONDS}
-          />
-        )}
-      </For>
-      <For each={pointed()}>
-        {(roomIndex) => <NameTag roomIndex={roomIndex} controls={props} shownMilliseconds={findPointedTime} />}
-      </For>
-    </>
+    <LoadedPanel when={shownFriends().length > 0 || pointed().length > 0}>
+      <NameTags controls={props} arrivedFriends={shownFriends()} pointed={pointed()} />
+    </LoadedPanel>
   );
 };

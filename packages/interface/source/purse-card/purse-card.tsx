@@ -8,7 +8,7 @@ import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
-import { SeasonalBalances } from '../seasonal-balances/seasonal-balances.tsx';
+import { OpenSeasonalBalances } from '../seasonal-balances/open-seasonal-balances.tsx';
 import { ClubButton } from './club-button.tsx';
 import { EarningsButton } from './earnings-button.tsx';
 import { PurseBalances } from './purse-balances.tsx';
@@ -60,7 +60,7 @@ export const PurseCard = (props: PurseCardProps) => {
           <SettingsMenu openerClass={styles['settings']} onOpen={props.onOpenSettings} />
         </div>
       </div>
-      <SeasonalBalances {...props.controls} />
+      <OpenSeasonalBalances {...props.controls} />
       <Show when={hasMysteryKeys()}>
         <Loading>
           <MysteryKeys purse={props.controls.purse} />
