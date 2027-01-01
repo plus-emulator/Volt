@@ -1,15 +1,16 @@
-import type { ChatHistory, Report, ReportSubject } from '@volt/world';
+import type { Report, ReportSubject } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import { chooseEvidence } from './choose-evidence.ts';
+import { chooseEvidence, type EvidenceSources } from './choose-evidence.ts';
 
 export type ReportPage = 'players' | 'chat' | 'topics' | 'message' | 'summary';
 
-export const createDraftReport = (chatHistory: ChatHistory, subject: Accessor<ReportSubject>) => {
-  const firstPage = (): ReportPage => (subject().kind === 'player' ? 'chat' : 'topics');
+export const createDraftReport = (sources: EvidenceSources, subject: Accessor<ReportSubject>) => {
+  const hasLines = () => subject().kind === 'player' || subject().kind === 'friend';
+  const firstPage = (): ReportPage => (hasLines() ? 'chat' : 'topics');
   const [page, setPage] = createSignal<ReportPage>(firstPage);
   const [topicId, setTopicId] = createSignal(0);
   const [text, setText] = createSignal('');
-  const evidence = chooseEvidence(chatHistory, subject);
+  const evidence = chooseEvidence(sources, subject);
   const chooseTopic = (chosenId: number): void => {
     setTopicId(chosenId);
     setPage('message');

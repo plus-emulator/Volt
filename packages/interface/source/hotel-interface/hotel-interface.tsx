@@ -60,11 +60,14 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
 };
 
 const HotelInterface = (props: HotelInterfaceProps) => {
-  const { connection, logoutUrl, waitingLines } = props.controls;
+  const { connection, logoutUrl, safety, waitingLines } = props.controls;
+  const ban = followSource(safety.ownSanctions, (source) => source.ban);
   return (
     <Show
       when={connection() === 'signedIn'}
-      fallback={<ConnectionScreen status={connection()} waitingLines={waitingLines()} logoutUrl={logoutUrl} />}
+      fallback={
+        <ConnectionScreen status={connection()} ban={ban()} waitingLines={waitingLines()} logoutUrl={logoutUrl} />
+      }
     >
       <SignedInInterface controls={props.controls} />
     </Show>

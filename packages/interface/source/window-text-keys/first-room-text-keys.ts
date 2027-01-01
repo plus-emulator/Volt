@@ -23,6 +23,8 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'friendlytime.years.short',
   'infostand.profile.link.tooltip',
   'letter.currency.name',
+  'login.banned.reason',
+  'login.banned.until',
   'mod.chatdisclaimer',
   'navigator.embed.caption',
   'popsicles.currency.name',
@@ -65,6 +67,7 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'widget.memenu.settings.other',
   'widget.memenu.talents',
   'widgets.chatinput.default',
+  'word_filter.settings.title',
 ] as const;
 
 export type FirstRoomTextKey = (typeof FIRST_ROOM_TEXT_KEYS)[number];

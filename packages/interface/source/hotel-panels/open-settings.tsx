@@ -6,7 +6,7 @@ import type { PanelOpening } from '../panel-names.ts';
 const SettingsPanel = lazy(() => import('../settings-panel/settings-panel.tsx'), { export: 'SettingsPanel' });
 
 interface OpenSettingsProps {
-  readonly controls: Pick<HotelControls, 'contributions' | 'preferences'>;
+  readonly controls: Pick<HotelControls, 'contributions' | 'preferences' | 'safety'>;
   readonly opening: PanelOpening | undefined;
   readonly onClose: () => void;
 }
@@ -16,6 +16,7 @@ export const OpenSettings = (props: OpenSettingsProps) => (
     <SettingsPanel
       controls={props.controls.preferences}
       contributions={props.controls.contributions}
+      safety={props.controls.safety}
       section={props.opening?.section}
       onClose={props.onClose}
     />

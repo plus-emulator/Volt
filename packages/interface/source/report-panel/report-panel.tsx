@@ -1,4 +1,4 @@
-import type { ReportSubject } from '@volt/world';
+import { findPlayerAvatar, type ReportSubject } from '@volt/world';
 import { Show, untrack } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -21,18 +21,25 @@ const REPORT_RULES: WindowRules = { size: [448, 522], place: 'center', margins: 
 export const ReportPanel = (props: ReportPanelProps) => {
   const readText = useWindowTexts();
   const { chatHistory, reportWindow } = props.controls.safety;
-  const draft = createDraftReport(chatHistory, () => props.subject);
-  const isSilent = untrack(() => props.subject.kind === 'player' && draft.evidence.speeches().length === 0);
+  const draft = createDraftReport(props.controls, () => props.subject);
+  const isSilent = untrack(() => draft.firstPage() === 'chat' && draft.evidence.lines().length === 0);
   const reportedId = () => (props.subject.kind === 'player' ? props.subject.accountId : undefined);
   const figure = () => {
-    if (props.subject.kind !== 'friend') return draft.evidence.speeches()[0]?.speaker.figure;
-    return props.controls.friends.friends.friendsById.get(props.subject.accountId)?.figure;
+    if (props.subject.kind !== 'photo') return draft.evidence.lines()[0]?.figure;
+    return findPlayerAvatar(props.controls.room.avatars, props.subject.accountId)?.figure;
+  };
+  const goBack = (): void => {
+    if (reportedId() === undefined) reportWindow.close();
+    else draft.setPage('players');
   };
   const leave = (): void => {
     reportWindow.close();
     props.controls.openPanel('safety');
   };
-  if (isSilent) return <PlainAlert text={readText('help.cfh.error.no_user_data')} onClose={reportWindow.close} />;
+  if (isSilent) {
+    const problem = props.subject.kind === 'friend' ? 'help.cfh.error.nochathistory' : 'help.cfh.error.no_user_data';
+    return <PlainAlert text={readText(problem)} onClose={reportWindow.close} />;
+  }
   return (
     <Panel title={readText('help.button.cfh')} rules={REPORT_RULES} onClose={reportWindow.close}>
       <div class={styles['report']}>
@@ -53,7 +60,7 @@ export const ReportPanel = (props: ReportPanelProps) => {
             figure={figure()}
             onChange={reportedId() === undefined ? undefined : () => draft.setPage('players')}
           />
-          <ReportSteps subject={props.subject} controls={props.controls} draft={draft} />
+          <ReportSteps subject={props.subject} controls={props.controls} draft={draft} onLeave={goBack} />
         </Show>
       </div>
     </Panel>

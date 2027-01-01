@@ -1,9 +1,25 @@
-import type { BlockList, ChatHistory, Quizzes, QuizCode, Report, Reports, ReportSubject } from '@volt/world';
+import type {
+  BlockList,
+  ChatHistory,
+  HiddenWords,
+  OwnSanctions,
+  Quizzes,
+  QuizCode,
+  Report,
+  Reports,
+  ReportSubject,
+} from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
   readonly withdrawReport: () => void;
+  readonly requestSentReports: () => void;
+  readonly appealReport: (reportId: number) => void;
+  readonly requestOwnSanctions: () => void;
+  readonly requestHiddenWords: () => void;
+  readonly hideWord: (word: string) => void;
+  readonly showWord: (word: string) => void;
   readonly dismissAnswer: () => void;
   readonly sendBullyReport: (accountId: number) => void;
   readonly block: (accountId: number) => void;
@@ -30,6 +46,8 @@ export interface ReportWindow {
 export interface SafetyControls {
   readonly faqUrl: string | undefined;
   readonly reports: Reports;
+  readonly ownSanctions: OwnSanctions;
+  readonly hiddenWords: HiddenWords;
   readonly reportWindow: ReportWindow;
   readonly blockList: BlockList;
   readonly chatHistory: ChatHistory;

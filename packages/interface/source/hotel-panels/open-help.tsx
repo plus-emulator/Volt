@@ -6,11 +6,14 @@ import type { PanelToggles } from '../panel-names.ts';
 const LicensesPanel = lazy(() => import('../licenses-panel/licenses-panel.tsx'), { export: 'LicensesPanel' });
 const HabboWay = lazy(() => import('../help-booklet/habbo-way.tsx'), { export: 'HabboWay' });
 const OwnReportsWindow = lazy(() => import('../own-reports/own-reports-window.tsx'), { export: 'OwnReportsWindow' });
+const OwnSanctionsWindow = lazy(() => import('../own-sanctions/own-sanctions-window.tsx'), {
+  export: 'OwnSanctionsWindow',
+});
 const SafetyBooklet = lazy(() => import('../help-booklet/safety-booklet.tsx'), { export: 'SafetyBooklet' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface OpenHelpProps extends PanelToggles {
-  readonly controls: Pick<HotelControls, 'contributions' | 'locateImage' | 'player' | 'safety'>;
+  readonly controls: Pick<HotelControls, 'contributions' | 'links' | 'locateImage' | 'player' | 'safety'>;
 }
 
 export const OpenHelp = (props: OpenHelpProps) => (
@@ -32,7 +35,10 @@ export const OpenHelp = (props: OpenHelpProps) => (
       <HabboWay controls={props.controls} onClose={() => props.onToggle('habbo-way')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('own-reports')}>
-      <OwnReportsWindow controls={props.controls.safety} onClose={() => props.onToggle('own-reports')} />
+      <OwnReportsWindow controls={props.controls} onClose={() => props.onToggle('own-reports')} />
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('own-sanctions')}>
+      <OwnSanctionsWindow controls={props.controls.safety} onClose={() => props.onToggle('own-sanctions')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('licenses')}>
       <LicensesPanel loadLicenses={props.controls.safety.loadLicenses} onClose={() => props.onToggle('licenses')} />

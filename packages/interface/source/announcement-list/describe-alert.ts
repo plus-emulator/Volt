@@ -78,7 +78,15 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'mod.alert.title' },
     text: text || { key: `help.cfh.closed.${verdict}` },
   }),
-  reportSent: () => ({ title: { key: 'help.cfh.sent.title' }, text: { key: 'help.cfh.sent.text' } }),
+  reportingDisabled: ({ linkUrl }) => ({
+    look: 'summarised',
+    title: { key: 'help.emergency.global_mute.caption' },
+    summary: { key: 'help.emergency.global_mute.subtitle' },
+    text: { key: 'help.emergency.global_mute.message' },
+    link: linkUrl === '' ? undefined : { url: linkUrl, title: { key: 'help.emergency.global_mute.link' } },
+  }),
+  reportReplied: ({ text }) => ({ title: { key: 'help.cfh.reply.title' }, text }),
+  reportSent: ({ text }) => ({ title: { key: 'help.cfh.sent.title' }, text: text || { key: 'help.cfh.sent.text' } }),
   serverFailed: ({ errorCode }) =>
     errorCode === ROOM_IN_MAINTENANCE
       ? { title: { key: 'connection.room.maintenance.title' }, text: { key: 'connection.room.maintenance.desc' } }

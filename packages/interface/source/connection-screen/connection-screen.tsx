@@ -1,3 +1,4 @@
+import type { HotelBan } from '@volt/world';
 import { Errored, lazy, Loading, Show } from 'solid-js';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { UNREACHABLE_MESSAGE } from './unreachable-message.ts';
@@ -22,6 +23,7 @@ interface ConnectionScreenProps {
   readonly status: ConnectionStatus;
   readonly waitingLines: readonly string[];
   readonly logoutUrl: string | undefined;
+  readonly ban: HotelBan | undefined;
 }
 
 export const ConnectionScreen = (props: ConnectionScreenProps) => {
@@ -32,7 +34,7 @@ export const ConnectionScreen = (props: ConnectionScreenProps) => {
       {(shown) => (
         <Errored fallback={() => <LoadingScreen {...UNREACHABLE_MESSAGE} hasPhoto logoutUrl={props.logoutUrl} />}>
           <Loading fallback={waitingScreen()}>
-            <EndedScreen ending={shown()} logoutUrl={props.logoutUrl} />
+            <EndedScreen ending={shown()} ban={props.ban} logoutUrl={props.logoutUrl} />
           </Loading>
         </Errored>
       )}

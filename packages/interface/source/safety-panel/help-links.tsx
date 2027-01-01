@@ -32,6 +32,11 @@ export const HelpLinks = (props: HelpStartProps) => {
         <LinkButton onPress={() => props.onOpen('own-reports')}>{readText('help.main.my.reports.status')}</LinkButton>
       </HelpLink>
       <HelpLink>
+        <LinkButton onPress={() => props.onOpen('own-sanctions')}>
+          {readText('help.main.my.sanction.status')}
+        </LinkButton>
+      </HelpLink>
+      <HelpLink>
         <LinkButton onPress={() => props.onOpen('licenses')}>{readText('memenu.settings.other.licenses')}</LinkButton>
       </HelpLink>
     </ul>

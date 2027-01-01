@@ -5,7 +5,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './settings-frame.module.css';
 
-export type SettingsSection = 'sound' | 'chat' | 'other';
+export type SettingsSection = 'sound' | 'chat' | 'other' | 'words';
 
 interface SettingsFrameProps {
   readonly name: SettingsSection;

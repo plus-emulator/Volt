@@ -1,4 +1,3 @@
-import type { ReportSubject } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
@@ -9,7 +8,6 @@ import styles from './report-panel.module.css';
 import { ReportStep } from './report-step.tsx';
 
 interface MessageStepProps {
-  readonly subject: ReportSubject;
   readonly draft: DraftReport;
 }
 
@@ -45,9 +43,6 @@ export const MessageStep = (props: MessageStepProps) => {
           longestText={LONGEST_TEXT}
           onInput={props.draft.setText}
         />
-        <Show when={props.subject.kind === 'friend'}>
-          <p>The hotel staff cannot read your conversation, so quote what your friend wrote.</p>
-        </Show>
       </div>
       <Show when={problem()}>
         {(key) => <PlainAlert text={readText(key())} onClose={() => setProblem(undefined)} />}

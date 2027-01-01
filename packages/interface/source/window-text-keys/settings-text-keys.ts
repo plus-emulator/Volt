@@ -41,4 +41,5 @@ export const SETTINGS_TEXT_KEYS = [
   'wired.ui.safety.ignore.message',
   'wired.ui.safety.ignore.note',
   'wired.ui.safety.ignore.title',
+  'word_filter.settings.title',
 ] as const;

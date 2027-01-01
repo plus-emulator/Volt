@@ -11,9 +11,11 @@ interface SubjectBandProps {
   readonly onChange: (() => void) | undefined;
 }
 
+const PERSON_KINDS: ReadonlySet<ReportSubject['kind']> = new Set(['friend', 'photo', 'player']);
+
 export const SubjectBand = (props: SubjectBandProps) => {
   const readText = useWindowTexts();
-  const isPerson = () => props.subject.kind === 'player' || props.subject.kind === 'friend';
+  const isPerson = () => PERSON_KINDS.has(props.subject.kind);
   return (
     <header class={styles['band']}>
       <span class={styles['face']}>

@@ -296,14 +296,19 @@ Use these words in names. Do not use the words in the last column for the same t
 | evidence        | The spoken lines a player adds to a report         | proof, log         |
 | report source   | Where a report was sent from, such as a room or IM | type, channel      |
 | own report      | A report that this player sent                     | my ticket          |
+| appeal          | A player asks staff to look at a report again      | complaint          |
 | verdict         | How staff close a report                           | resolution         |
 | bully report    | A report that names an unkind player, nothing else | guardian case      |
 | suspect         | A player who spoke near you and may be reported    | reported user      |
 | block           | Keeping a player away from your rooms and gifts    | ban, ignore        |
+| hidden word     | A word this player does not want to read in chat   | custom filter      |
 | past chat       | The lines spoken since the player signed in        | history, log       |
 | staff desk      | The reports and records that hotel staff work with | mod tools          |
 | record          | What staff see about a player or room              | user info          |
 | sanction        | A measure staff take against a player              | punishment         |
+| own sanction    | A sanction against this player                     | my penalty         |
+| next sanction   | The sanction that follows by the rules             | default sanction   |
+| probation       | The time in which the next sanction gets stronger  | trial              |
 | caution         | A sanction that only warns                         | alert              |
 | trade lock      | A sanction that forbids trading for some time      | trade ban          |
 | account ban     | A sanction that keeps a player out of the hotel    | block, kick        |

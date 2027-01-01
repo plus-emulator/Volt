@@ -1,4 +1,5 @@
 import type { SentReport } from '@volt/world';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { describeDay } from '../describe-time.ts';
 import type { TextReader } from '../window-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
@@ -9,6 +10,11 @@ interface ReportColumnSources {
   readonly isAsked: (id: number) => boolean;
   readonly onAsk: (id: number) => void;
 }
+
+const nameStatus = ({ appealState, decidedAt }: SentReport): WindowTextKey => {
+  if (appealState === 'waiting') return 'report.status.state.appealed';
+  return decidedAt === undefined ? 'report.status.state.pending' : 'report.status.state.decided';
+};
 
 export const listReportColumns = ({
   describeTopic,
@@ -39,11 +45,13 @@ export const listReportColumns = ({
     title: readText('report.status.col.appeal_status'),
     share: 0.18,
     alignment: 'start',
-    read: ({ decision, id, subjectName }) => ({
-      text: readText(decision ? 'report.status.state.decided' : 'report.status.state.pending'),
-      ...(subjectName && {
-        question: { title: readText('report.status.info.title'), isAsked: isAsked(id), onAsk: () => onAsk(id) },
-      }),
+    read: (report) => ({
+      text: readText(nameStatus(report)),
+      question: {
+        title: readText('report.status.info.title'),
+        isAsked: isAsked(report.id),
+        onAsk: () => onAsk(report.id),
+      },
     }),
   },
 ];

@@ -1,8 +1,16 @@
 @layer components {
+  .empty {
+    position: absolute;
+    inset: 4rem 0 auto;
+    margin: 0;
+    text-align: center;
+  }
+
   .reports {
     --bubble-gap: 0.0625rem;
     --color-nameless: #d20000;
 
+    position: relative;
     box-sizing: border-box;
     inline-size: 33.625rem;
     max-inline-size: 100%;

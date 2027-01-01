@@ -1,0 +1,42 @@
+@layer components {
+  .words {
+    display: grid;
+    grid-template-columns: 1fr 4.125rem;
+    gap: 0.4375rem 0.3125rem;
+    margin-block-start: 0.625rem;
+  }
+
+  .word {
+    align-self: center;
+    color: var(--color-text);
+
+    @media not (pointer: coarse) {
+      --size-control: 1.5rem;
+    }
+  }
+
+  .list,
+  .remove {
+    display: grid;
+    grid-column: 1 / -1;
+  }
+
+  .list {
+    --list-row: 12.5rem;
+
+    block-size: 6.25rem;
+    color: var(--color-text);
+
+    @media (pointer: coarse) {
+      block-size: 11rem;
+    }
+  }
+
+  .remove {
+    inline-size: 13.125rem;
+
+    & > button {
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}

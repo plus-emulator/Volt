@@ -1,0 +1,61 @@
+@layer components {
+  .window {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    block-size: 100%;
+    padding: 0.625rem;
+    font-size: var(--font-size-large);
+  }
+
+  .sanctions {
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    line-height: 1.1875rem;
+  }
+
+  .sanction {
+    & + & {
+      margin-block-start: 0.5rem;
+      padding-block-start: 0.5rem;
+      border-block-start: 0.0625rem solid var(--color-field-border);
+    }
+
+    & > p {
+      margin: 0;
+      white-space: pre-line;
+    }
+  }
+
+  .bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.1875rem;
+    align-items: end;
+    min-block-size: 2.5rem;
+  }
+
+  .disclaimer {
+    margin: 0;
+    color: #696969;
+    font-size: var(--font-size-body);
+  }
+
+  .link {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-weight: bold;
+
+    & > a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
+  }
+}

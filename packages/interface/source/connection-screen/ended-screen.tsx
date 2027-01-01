@@ -1,4 +1,6 @@
+import type { HotelBan } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { describeDate } from '../describe-time.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';
@@ -48,7 +50,15 @@ const CONNECTION_MESSAGES: Readonly<Record<ConnectionEnding, ConnectionMessage>>
 interface EndedScreenProps {
   readonly ending: ConnectionEnding;
   readonly logoutUrl: string | undefined;
+  readonly ban: HotelBan | undefined;
 }
+
+const describeBan = (ban: HotelBan, readText: (key: FirstRoomTextKey) => string): string => {
+  if ('message' in ban) return ban.message;
+  const ending = ban.endsAt ? `${readText('login.banned.until')} ${describeDate(ban.endsAt)}` : '';
+  const reason = ban.reason === '' ? '' : `${readText('login.banned.reason')} ${ban.reason}`;
+  return [ending, reason].filter((part) => part !== '').join(' ');
+};
 
 export const EndedScreen = (props: EndedScreenProps) => {
   const [isAlertClosed, setIsAlertClosed] = createSignal(false);
@@ -58,16 +68,18 @@ export const EndedScreen = (props: EndedScreenProps) => {
     const { title: words } = message();
     return typeof words === 'string' ? words : readText(words.key);
   };
+  const explanation = () =>
+    (props.ending === 'banned' && props.ban && describeBan(props.ban, readText)) || message().explanation;
   return (
     <Show
       when={isAlertClosed()}
       fallback={
-        <ModalCard title={title()} text={message().explanation} onClose={() => setIsAlertClosed(true)}>
+        <ModalCard title={title()} text={explanation()} onClose={() => setIsAlertClosed(true)}>
           {(close) => <PushButton onPress={close}>OK</PushButton>}
         </ModalCard>
       }
     >
-      <LoadingScreen title={title()} explanation={message().explanation} hasPhoto logoutUrl={props.logoutUrl} />
+      <LoadingScreen title={title()} explanation={explanation()} hasPhoto logoutUrl={props.logoutUrl} />
     </Show>
   );
 };

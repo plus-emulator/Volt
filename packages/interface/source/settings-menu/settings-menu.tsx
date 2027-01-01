@@ -8,6 +8,7 @@ const SECTIONS = [
   ['sound', 'widget.memenu.settings.audio'],
   ['chat', 'widget.memenu.settings.chat'],
   ['other', 'widget.memenu.settings.other'],
+  ['words', 'word_filter.settings.title'],
 ] as const;
 
 interface SettingsMenuProps {
