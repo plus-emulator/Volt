@@ -13,7 +13,6 @@ export const StackHeightPanel = (props: LivePanelProps) => {
       height={furniture().position.z}
       furnitureId={props.furnitureId}
       controls={props.controls}
-      canBuild={props.canBuild}
       onClose={props.onClose}
       onChange={(height) =>
         props.controls.contents.settings.changeStackHeight({ furnitureId: props.furnitureId, height })

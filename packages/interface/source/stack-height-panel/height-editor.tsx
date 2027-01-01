@@ -6,7 +6,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './height-editor.module.css';
 import { HeightField } from './height-field.tsx';
 
-interface HeightEditorProps extends Omit<LivePanelProps, 'topic'> {
+interface HeightEditorProps extends Pick<LivePanelProps, 'controls' | 'furnitureId' | 'onClose'> {
   readonly title: string;
   readonly advice: string;
   readonly height: number;
