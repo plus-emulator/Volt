@@ -105,8 +105,11 @@ export class NavigatorCommands {
     this.#send(encodeChangeSectionView({ code, viewMode: hasPictures ? PICTURE_VIEW : LIST_VIEW }));
   };
 
-  readonly requestHotelNews = (): void => {
+  readonly requestHotelPromotions = (): void => {
     this.#send(encodeRequestHotelPromotions());
+  };
+
+  readonly requestBonusRare = (): void => {
     this.#send(encodeRequestBonusRare());
   };
 

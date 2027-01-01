@@ -16,6 +16,8 @@ interface PromotionBrowserProps {
 const FADE_MILLISECONDS = 500;
 const MOST_PROMOTIONS = 10;
 
+const [chosenId, choose] = createSignal<number>();
+
 const holdEarlier = (
   shown: HotelPromotion | undefined,
   latest: HotelPromotion | undefined,
@@ -24,7 +26,6 @@ const holdEarlier = (
 export const PromotionBrowser = (props: PromotionBrowserProps) => {
   loadPanelArt('hotel-view');
   const readText = useWindowTexts();
-  const [chosenId, choose] = createSignal<number>();
   const chosen = createMemo(() => props.promotions.find(({ id }) => id === chosenId()) ?? props.promotions[0]);
   const { isHeld: isLeaving, shown } = createTimedHold(chosen, holdEarlier, () => FADE_MILLISECONDS);
   return (

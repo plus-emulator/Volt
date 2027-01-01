@@ -7,6 +7,7 @@ import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
+import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
 import { PromotionBrowser } from './promotion-browser.tsx';
 import { readNewsColors } from './read-news-colors.ts';
 import { Reception } from './reception.tsx';
@@ -23,7 +24,12 @@ export const HotelView = (props: HotelViewProps) => {
   const promotions = followSource(props.news.hotelNews, (hotelNews) => hotelNews.promotions);
   const bonusRare = followSource(props.news.hotelNews, (hotelNews) => hotelNews.bonusRare);
   const colors = readNewsColors(props.news.colors);
-  onSettled(() => props.news.request());
+  onSettled(() => {
+    props.news.requestBonusRare();
+    if (hasFreshPromotions()) return;
+    notePromotionRequest();
+    props.news.requestPromotions();
+  });
   return (
     <main
       class={styles['view']}

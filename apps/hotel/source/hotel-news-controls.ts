@@ -8,7 +8,8 @@ export const createHotelNewsControls = (
 ): HotelNewsControls => ({
   hotelNews: world.hotelNews,
   colors: settings.hotelNews,
-  request: session.navigator.requestHotelNews,
+  requestPromotions: session.navigator.requestHotelPromotions,
+  requestBonusRare: session.navigator.requestBonusRare,
   describeRare: async (className) => {
     const furniture = createFurnitureFinder(await artSources.names)(className);
     return furniture && (await loadDescriber())(furniture);

@@ -9,7 +9,8 @@ interface RareDescription {
 export interface HotelNewsControls {
   readonly hotelNews: HotelNews;
   readonly colors: unknown;
-  readonly request: () => void;
+  readonly requestPromotions: () => void;
+  readonly requestBonusRare: () => void;
   readonly describeRare: (className: string) => Promise<RareDescription | undefined>;
   readonly links: LinkControls;
   readonly locateImage: (path: string) => string;
