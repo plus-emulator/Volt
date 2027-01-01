@@ -13,7 +13,7 @@ export interface OwnGroup extends RoomGroup, GroupLook {
 
 export type GroupsChange =
   | { readonly kind: 'foundingOffered'; readonly options: FoundingOptions }
-  | { readonly kind: 'founded'; readonly groupId: number }
+  | { readonly kind: 'founded' | 'forgotten'; readonly groupId: number }
   | { readonly kind: 'clubNeeded'; readonly action: 'join' | 'manage' };
 
 export class Groups extends Subscribable<[change?: GroupsChange]> {
@@ -63,7 +63,7 @@ export class Groups extends Subscribable<[change?: GroupsChange]> {
 
   forget(groupId: number): void {
     this.#detailsById.delete(groupId);
-    this.announce();
+    this.announce({ kind: 'forgotten', groupId });
   }
 
   get badgesByGroupId(): ReadonlyMap<number, string> {

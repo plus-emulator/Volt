@@ -93,6 +93,10 @@ export const createGroupWindows = (groups: Groups): GroupWindows => {
   const closeFounded = (): void => {
     setFoundedId(undefined);
   };
+  const close = (): void => {
+    setWanted(undefined);
+    closeFounded();
+  };
   const closeFounding = (): void => {
     setFounding(undefined);
   };
@@ -104,6 +108,9 @@ export const createGroupWindows = (groups: Groups): GroupWindows => {
     setFoundedId(change.groupId);
     open(change.groupId);
   });
+  groups.subscribe((change) => {
+    if (change?.kind === 'forgotten' && change.groupId === wanted()?.groupId) close();
+  });
   return {
     wanted,
     foundedId,
@@ -113,10 +120,7 @@ export const createGroupWindows = (groups: Groups): GroupWindows => {
     openPart: (part) => {
       setWanted(part);
     },
-    close: () => {
-      setWanted(undefined);
-      closeFounded();
-    },
+    close,
     closeFounded,
     closeFounding,
     closeClubNeed: () => {
