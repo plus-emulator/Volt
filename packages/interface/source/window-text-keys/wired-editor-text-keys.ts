@@ -141,6 +141,8 @@ export const WIRED_EDITOR_TEXT_KEYS = [
   'wiredfurni.params.web_api.permissions',
   'wiredfurni.params.web_api.permissions.bulk_delete',
   'wiredfurni.params.web_api.permissions.bulk_delete.info',
+  'wiredfurni.params.web_api.permissions.bulk_delete.warning.desc',
+  'wiredfurni.params.web_api.permissions.bulk_delete.warning.title',
   'wiredfurni.params.web_api.regenerate',
   'wiredfurni.params.write_to_logs.view',
   'wiredfurni.pickfurnis.caption',

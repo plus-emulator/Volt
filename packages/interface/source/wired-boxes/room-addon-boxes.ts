@@ -3,7 +3,7 @@ import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { note, usage } from '../wired-fields/note.tsx';
 import { namedNumber } from '../wired-fields/number-fields.tsx';
 import { check, checks, linkedRadios } from '../wired-fields/plain-fields.tsx';
-import { webKey, webPermissions } from '../wired-fields/special-fields.tsx';
+import { webKey, webPermissions } from '../wired-fields/web-key-fields.tsx';
 import { longText, textBox, variableName } from '../wired-fields/text-fields.tsx';
 import { CONTEXT_MENU_ITEM } from './context-menu-box.ts';
 import { LONGEST_NAME } from './shared-choices.ts';
