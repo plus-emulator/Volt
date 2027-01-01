@@ -8,7 +8,7 @@ The hotel and every client work out the same match. The hotel sends the events o
 
 `snowstorm` therefore holds only rules. It takes a state and the events of a turn and returns the state after each subturn. It knows no clock, no packets and no drawing, so a recorded match can be replayed in a script. All numbers are whole, and every division drops the remainder, as in PlusEMU.
 
-The sine and direction of a throw come from short formulas. They give the same numbers as the tables of the official client.
+The steps of a throw come from the two tables of the official client, one number for each degree. A sine is not exact in every browser, and at 30 and 150 degrees its last digit decides between 127 and 128. The same value at 60 and 210 degrees is 128, so one table for a quarter turn cannot replace them. The direction of a throw comes from a short formula, which never comes close to a rounding edge and gives the same numbers as the official table.
 
 More than seventeen thousand recorded turns in the three arenas gave no difference, with ray guns and restored states among them. One turn takes less than 0.1 ms.
 

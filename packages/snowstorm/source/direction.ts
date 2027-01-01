@@ -10,8 +10,6 @@ const RATIO_STEPS = 256;
 const STEEPEST_RATIO = RATIO_STEPS - 1;
 const RADIANS_PER_DEGREE = Math.PI / HALF_TURN;
 
-export const HEADING_LENGTH = 255;
-
 export const normalizeAngle = (angle: number): number => {
   if (angle >= FULL_TURN) return angle % FULL_TURN;
   return angle < 0 ? FULL_TURN + (angle % FULL_TURN) : angle;
@@ -36,8 +34,3 @@ export const turnRotation = (rotation: number, steps: number): number => (rotati
 
 export const findRotation = (angle: number): number =>
   turnRotation(divide(normalizeAngle(angle - NEAREST_ROTATION_SHIFT), EIGHTH_TURN), 1);
-
-export const findHeading = (angle: number): { readonly x: number; readonly y: number } => ({
-  x: Math.trunc(Math.sin(angle * RADIANS_PER_DEGREE) * RATIO_STEPS),
-  y: Math.trunc(-Math.cos(angle * RADIANS_PER_DEGREE) * RATIO_STEPS),
-});

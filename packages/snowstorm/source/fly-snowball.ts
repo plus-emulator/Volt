@@ -1,7 +1,8 @@
 import { findNeighbour, toTileNumber, UNITS_PER_TILE } from './arena.ts';
 import type { ArenaDraft, Impact } from './arena-draft.ts';
 import { type ArenaBody, type Contestant, type Snowball, THROW_STYLES, type ThrowStyle } from './arena-objects.ts';
-import { findAngle, findHeading, findRotation, HEADING_LENGTH, normalizeAngle, turnRotation } from './direction.ts';
+import { findAngle, findRotation, normalizeAngle, turnRotation } from './direction.ts';
+import { findHeading, HEADING_LENGTH } from './headings.ts';
 import { stopContestant } from './move-contestant.ts';
 import { divide, findSquareRoot } from './whole-numbers.ts';
 
