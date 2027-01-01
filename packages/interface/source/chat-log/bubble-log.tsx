@@ -27,7 +27,7 @@ export const BubbleLog = <Words extends FloatingWords>(props: BubbleLogProps<Wor
     readDisplay: () => props.preferences.chatDisplay,
   });
   const stopListening = props.listen((speech, speakerCenter) => {
-    if (!document.hidden) flow.add(speech, speakerCenter);
+    if (!document.hidden && !props.isHidden) flow.add(speech, speakerCenter);
   });
   onCleanup(() => {
     stopListening();
