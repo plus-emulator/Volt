@@ -1,5 +1,5 @@
 import { createMemo, onSettled } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { followOwnedFurniture } from '../follow-owned-furniture.ts';
 import type { RoomControls } from '../room-controls.ts';
 
 export interface Material {
@@ -14,7 +14,7 @@ export type MaterialFinder = (className: string) => Material;
 export const followStock = ({ building, contents }: RoomControls): (() => MaterialFinder) => {
   const finder = createMemo(() => contents.loadFurnitureFinder());
   const describer = createMemo(() => building.loadDescriber());
-  const inventory = followSource(building.inventory, ({ furniture }) => furniture);
+  const inventory = followOwnedFurniture(building.inventory);
   const idsByType = createMemo(() =>
     Map.groupBy(inventory()?.values() ?? [], ({ kind, typeId }) => `${kind}${typeId}`),
   );

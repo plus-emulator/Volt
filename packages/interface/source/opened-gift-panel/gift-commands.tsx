@@ -43,7 +43,7 @@ interface GiftCommandsProps extends OpenedGiftPanelProps {
 
 const PlacingCommands = (props: OpenedGiftPanelProps) => {
   const text = useWindowTexts();
-  const owned = followSource(props.building.inventory, ({ furniture }) => furniture?.get(props.gift.furnitureId));
+  const owned = followSource(props.building.inventory, (inventory) => inventory.find(props.gift.furnitureId));
   const store = (): void => {
     props.building.pickUp({ kind: props.gift.product.kind, id: props.gift.furnitureId });
     props.onClose();

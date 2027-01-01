@@ -1,7 +1,7 @@
 import type { OwnedFurniture } from '@volt/world';
 import { createMemo, createSignal, onSettled } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import { followSource } from '../follow-source.ts';
+import { followOwnedFurniture } from '../follow-owned-furniture.ts';
 import { putNewFirst } from '../put-new-first.ts';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import type { NewThingsView } from '../view-new-things.ts';
@@ -20,7 +20,7 @@ export interface FurnitureSources {
 }
 
 export const createFurnitureChoice = (props: FurnitureSources) => {
-  const furniture = followSource(props.building.inventory, (inventory) => inventory.furniture);
+  const furniture = followOwnedFurniture(props.building.inventory);
   const [selectedKey, setSelectedKey] = createSignal<string>();
   const [searchText, setSearchText] = createSignal('');
   const [query, setQuery] = createSignal<FurnitureQuery>({ place: 'all', type: 'any', order: 'default' });

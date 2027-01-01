@@ -30,7 +30,7 @@ export const TreatmentPanel = (props: LivePanelProps) => {
   const { building, companions, player, room } = props.controls;
   const readText = useWindowTexts();
   const placed = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.furnitureId));
-  const owned = followSource(building.inventory, ({ furniture }) => furniture?.get(props.furnitureId));
+  const owned = followSource(building.inventory, (inventory) => inventory.find(props.furnitureId));
   const product = createMemo(() => ({ kind: 'floor', typeId: (placed() ?? owned())?.typeId ?? 0 }) as const);
   const className = createMemo(() => building.loadClassName(product()));
   const describer = createMemo(() => building.loadDescriber());

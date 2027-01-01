@@ -217,10 +217,10 @@ export class RoomBuilder {
   }
 
   #continueStack(): void {
-    const { furniture } = this.#options.inventory;
-    if (this.#carried?.kind !== 'owned' || !furniture || furniture.has(this.#carried.furniture.id)) return;
+    const { inventory } = this.#options;
+    if (this.#carried?.kind !== 'owned' || inventory.find(this.#carried.furniture.id)) return;
     const stackKey = findStackKey(this.#carried.furniture);
-    const nextFurniture = furniture.values().find((owned) => findStackKey(owned) === stackKey);
+    const nextFurniture = inventory.furniture?.values().find((owned) => findStackKey(owned) === stackKey);
     if (nextFurniture) this.#carryOwned(nextFurniture, this.#options.scene.floorCarrier.fittedFurniture?.rotation ?? 0);
     else this.stopCarrying();
   }

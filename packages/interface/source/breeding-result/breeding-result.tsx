@@ -1,7 +1,7 @@
 import type { BredSeed } from '@volt/world';
 import { createMemo, For, onSettled, Show } from 'solid-js';
 import windowStyles from '../breeding-window/breeding-window.module.css';
-import { followSource } from '../follow-source.ts';
+import { followOwnedFurniture } from '../follow-owned-furniture.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -23,7 +23,7 @@ export const BreedingResult = (props: BreedingResultProps) => {
   loadPanelArt('companions');
   const readText = useWindowTexts();
   const describer = createMemo(() => building.loadDescriber());
-  const furniture = followSource(building.inventory, ({ furniture: owned }) => owned);
+  const furniture = followOwnedFurniture(building.inventory);
   const isOwn = (seed: BredSeed): boolean => seed.ownerId === player.details?.id;
   const isLucky = () => props.seeds.some(isOwn);
   const close = (): void => companions.breeding.forgetBredSeeds();

@@ -39,40 +39,45 @@ interface InventoryPage {
 }
 
 export class Inventory extends Subscribable {
-  #furniture: ReadonlyMap<number, OwnedFurniture> | undefined;
+  #furniture: Map<number, OwnedFurniture> | undefined;
+  #isShared = false;
   #arrivingFurniture: readonly OwnedFurniture[] = [];
 
   get furniture(): ReadonlyMap<number, OwnedFurniture> | undefined {
+    this.#isShared = true;
     return this.#furniture;
+  }
+
+  find(furnitureId: number): OwnedFurniture | undefined {
+    return this.#furniture?.get(furnitureId);
   }
 
   receivePage({ furniture, pageCount, pageNumber }: InventoryPage): void {
     this.#arrivingFurniture = pageNumber === 0 ? furniture : [...this.#arrivingFurniture, ...furniture];
     if (pageNumber < pageCount - 1) return;
-    this.#replace(this.#arrivingFurniture);
+    this.#furniture = new Map(this.#arrivingFurniture.map((owned) => [owned.id, owned]));
+    this.#isShared = false;
     this.#arrivingFurniture = [];
+    this.announce();
   }
 
   add(addedFurniture: readonly OwnedFurniture[]): void {
-    if (!this.#furniture) return;
-    const furniture = new Map(this.#furniture);
-    for (const owned of addedFurniture) furniture.set(owned.id, owned);
-    this.#keep(furniture);
+    this.#change((furniture) => {
+      for (const owned of addedFurniture) furniture.set(owned.id, owned);
+    });
   }
 
   remove(removedIds: readonly number[]): void {
+    this.#change((furniture) => {
+      for (const id of removedIds) furniture.delete(id);
+    });
+  }
+
+  #change(apply: (furniture: Map<number, OwnedFurniture>) => void): void {
     if (!this.#furniture) return;
-    const furniture = new Map(this.#furniture);
-    for (const id of removedIds) furniture.delete(id);
-    this.#keep(furniture);
-  }
-
-  #replace(furniture: readonly OwnedFurniture[]): void {
-    this.#keep(new Map(furniture.map((owned) => [owned.id, owned])));
-  }
-
-  #keep(furniture: ReadonlyMap<number, OwnedFurniture>): void {
-    this.#furniture = furniture;
+    if (this.#isShared) this.#furniture = new Map(this.#furniture);
+    this.#isShared = false;
+    apply(this.#furniture);
     this.announce();
   }
 }
