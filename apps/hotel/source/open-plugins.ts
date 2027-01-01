@@ -14,7 +14,7 @@ interface PluginSources {
   readonly settings: HotelSettings;
 }
 
-const loadStartPlugins = async ({ announcements }: HotelWorld): Promise<typeof startPlugins | undefined> => {
+const loadStartPlugins = async ({ announcements }: HotelSession): Promise<typeof startPlugins | undefined> => {
   try {
     return (await import('@volt/plugin-host')).startPlugins;
   } catch (error) {
@@ -30,9 +30,10 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
   const { loadDescriber, loadSearch } = controls.building;
-  const start = await loadStartPlugins(world);
+  const start = await loadStartPlugins(session);
   start?.({
     ...world,
+    announcements: session.announcements,
     chatField,
     contributions,
     loadFurnitureType: async (className) => {

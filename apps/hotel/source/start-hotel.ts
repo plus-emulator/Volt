@@ -29,7 +29,6 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   addStylesheet(`${assetUrl}/packed/skin.css`);
   addStylesheet(`${assetUrl}/packed/bubbles/bubbles.css`);
   const world = createHotelWorld();
-  const firstRoomTexts = loadFirstRoomTexts(world, `${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const loadingExtras = createLoadingExtras(`${assetUrl}/packed`, status);
   const session = new HotelSession({
@@ -41,6 +40,7 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
       if (newStatus !== 'signedIn') loadingExtras.loadPhoto();
     },
   });
+  const firstRoomTexts = loadFirstRoomTexts(world.room, session, `${assetUrl}/packed`);
   const hotelArt = createHotelArt({ loader, session, settings, world });
   const figure = createFigureControls({ ...world, ...hotelArt, session });
   const contributions = createContributions();
@@ -64,6 +64,6 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   startRoomRules({ contributions, session, stage, world });
   showHotelInterface(container, controls);
   stage.attachTo(container);
-  void openSounds({ ...world, music, settings, furnitureSounds: stage.furnitureSounds });
+  void openSounds({ ...world, session, music, settings, furnitureSounds: stage.furnitureSounds });
   void openPlugins({ world, session, chatField, contributions, settings, stage, controls });
 };

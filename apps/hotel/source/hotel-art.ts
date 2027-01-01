@@ -12,7 +12,7 @@ interface HotelArtSources {
   readonly loader: BundleLoader;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
-  readonly world: Pick<HotelWorld, 'announcements' | 'groups'>;
+  readonly world: Pick<HotelWorld, 'groups'>;
 }
 
 export interface HotelArt {
@@ -23,7 +23,7 @@ export interface HotelArt {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
-const createMissingArtNotice = ({ announcements }: HotelArtSources['world']): (() => void) => {
+const createMissingArtNotice = ({ announcements }: HotelSession): (() => void) => {
   let isShown = false;
   return () => {
     if (isShown) return;
@@ -50,7 +50,7 @@ const createDescriberLoader = ({ assetUrl, furnitureIconUrl, names }: ArtSources
 export const createHotelArt = ({ loader, session, settings, world }: HotelArtSources): HotelArt => {
   const { assetUrl, furnitureIconUrl, imageUrl } = settings;
   const { requestBadgeKit } = session;
-  const announceMissingArt = createMissingArtNotice(world);
+  const announceMissingArt = createMissingArtNotice(session);
   void loader.failure.then(announceMissingArt);
   const artSources: ArtSources = {
     assetUrl,

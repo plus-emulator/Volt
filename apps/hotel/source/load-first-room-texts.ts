@@ -1,4 +1,5 @@
-import type { HotelWorld } from '@volt/session';
+import type { HotelSession } from '@volt/session';
+import type { Room } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import { keepText } from './hotel-files/keep-loaded.ts';
 import { readMessageTexts } from './hotel-files/message-texts.ts';
@@ -6,7 +7,8 @@ import { readMessageTexts } from './hotel-files/message-texts.ts';
 type FirstRoomTexts = ReadonlyMap<string, string>;
 
 export const loadFirstRoomTexts = (
-  { announcements, room }: Pick<HotelWorld, 'announcements' | 'room'>,
+  room: Room,
+  { announcements }: HotelSession,
   packedUrl: string,
 ): Accessor<FirstRoomTexts | undefined> => {
   const [texts, setTexts] = createSignal<FirstRoomTexts>();

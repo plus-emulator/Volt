@@ -4,7 +4,7 @@ import type { Announcements } from '@volt/world';
 import type { PluginRun } from './plugin-run.ts';
 
 interface NoticeSources {
-  readonly announcements: Announcements;
+  readonly announcements: Pick<Announcements, 'add'>;
   readonly questions: ContributionList<Question>;
 }
 

@@ -1,10 +1,10 @@
 import type { WiredControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Announcements, Player, PluginMessages, Room, Wired } from '@volt/world';
+import type { Player, PluginMessages, Room, Wired } from '@volt/world';
 import { findPlayerAvatar } from '@volt/world';
 
 interface WiredSources {
-  readonly announcements: Announcements;
+  readonly announcements: HotelSession['announcements'];
   readonly commands: HotelSession['panelCommands']['wired'];
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
@@ -13,12 +13,10 @@ interface WiredSources {
   readonly trax: Pick<WiredControls, 'loadTraxPacks' | 'playTraxSample'>;
   readonly loadTexts: WiredControls['loadTexts'];
   readonly pictureArtUrl: string;
-  readonly announce: WiredControls['announce'];
   readonly followLink: (link: string) => void;
 }
 
 export const createWiredControls = ({
-  announce,
   announcements,
   commands,
   followLink,
@@ -34,7 +32,7 @@ export const createWiredControls = ({
   commands,
   loadTexts,
   pictureArtUrl,
-  announce,
+  announce: (news) => announcements.add({ kind: 'wired', news }),
   showAlert: (title, text) =>
     announcements.add({ kind: 'message', topic: '', title, text, linkUrl: '', linkTitle: '' }),
   openMenu: (place) => followLink(`wiredmenu/${place}`),

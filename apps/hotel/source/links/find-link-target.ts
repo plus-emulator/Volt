@@ -29,7 +29,7 @@ export const followLink = (link: string, sources: LinkSources): void => {
   const open = findLinkTarget(link, sources);
   if (open) open();
   else {
-    sources.announcements.add({
+    sources.session.announcements.add({
       kind: 'message',
       topic: '',
       title: 'This link leads nowhere yet',

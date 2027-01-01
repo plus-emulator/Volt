@@ -1,9 +1,10 @@
+import type { HotelSession } from '@volt/session';
 import type { SongPreview, SoundPlayer } from '@volt/sound';
-import type { Announcements, Playback, Preferences, Song } from '@volt/world';
+import type { Playback, Preferences, Song } from '@volt/world';
 import type { HotelMusic } from './open-sounds.ts';
 
 interface ConductorOptions extends HotelMusic {
-  readonly announcements: Announcements;
+  readonly announcements: HotelSession['announcements'];
   readonly preferences: Preferences;
   readonly player: SoundPlayer;
 }

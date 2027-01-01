@@ -11,10 +11,10 @@ export const createWiredToolControls = (
   return {
     wired: createWiredControls({
       ...world,
+      announcements: session.announcements,
       loadTexts: texts.loadWiredTexts,
       pictureArtUrl: `${settings.assetUrl}/packed/pictures`,
       commands: session.panelCommands.wired,
-      announce: (news) => world.announcements.add({ kind: 'wired', news }),
       trax: createTraxControls(sources),
       followLink: stage.links.follow,
     }),

@@ -1,7 +1,7 @@
 import type { MusicControls } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Announcements, Preferences, Room, SoundCues } from '@volt/world';
+import type { Preferences, Room, SoundCues } from '@volt/world';
 import { announceSongs } from './announce-songs.ts';
 import type { HotelSettings } from './hotel-files/hotel-settings.ts';
 import type { playSounds } from './play-sounds.ts';
@@ -13,11 +13,11 @@ export interface HotelMusic extends MusicControls {
 }
 
 export interface SoundSources {
-  readonly announcements: Announcements;
   readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly music: HotelMusic;
   readonly preferences: Preferences;
   readonly room: Room;
+  readonly session: Pick<HotelSession, 'announcements'>;
   readonly settings: HotelSettings;
   readonly soundCues: SoundCues;
 }
@@ -53,9 +53,9 @@ const loadPlaySounds = async (): Promise<typeof playSounds> => {
 };
 
 export const openSounds = async (sources: SoundSources): Promise<void> => {
-  const { announcements, furnitureSounds, music, soundCues } = sources;
+  const { furnitureSounds, music, session, soundCues } = sources;
   furnitureSounds.subscribe((sound) => soundCues.give({ kind: 'sample', channel: 'furniture', ...sound }));
-  announceSongs(music, announcements);
+  announceSongs(music, session.announcements);
   const context = await waitForGesture(startAudio);
   const play = await loadPlaySounds();
   play(context, sources);

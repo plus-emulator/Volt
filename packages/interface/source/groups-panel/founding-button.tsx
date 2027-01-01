@@ -17,7 +17,7 @@ export const FoundingButton = (props: FoundingButtonProps) => {
       return;
     }
     props.controls.links.follow(CLUB_CENTER_LINK);
-    props.controls.announcements.commands.announceClubNeed();
+    props.controls.announcements.commands.add({ kind: 'group', news: { kind: 'clubNeeded' } });
   };
   return (
     <button class={[etchedStyles['box'], styles['choice']]} type="button" onClick={prepareFounding}>

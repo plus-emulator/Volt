@@ -5,7 +5,7 @@ export interface AnnouncementControls {
   readonly announcements: Announcements;
   readonly commands: {
     readonly dismiss: (announcement: Announcement) => void;
-    readonly announceClubNeed: () => void;
+    readonly add: (announcement: Announcement) => void;
   };
   readonly rewardWindows: RewardWindows;
   readonly locateMessageImage: (message: Pick<HotelMessage, 'image' | 'topic'>) => string | undefined;

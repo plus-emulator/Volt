@@ -36,8 +36,8 @@ const openWiredMenu = (place = ''): ChatCommand => ({
 
 const CLIENT_CARD: ChatCommand = { run: showClientCard };
 const FRAME_RATE: ChatCommand = {
-  run: ({ world }) =>
-    world.announcements.add({
+  run: ({ session }) =>
+    session.announcements.add({
       kind: 'notice',
       text: 'Volt 2 draws only when something changes, so it has no frame rate to set.',
       imageUrl: undefined,

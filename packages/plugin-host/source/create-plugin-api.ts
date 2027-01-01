@@ -41,7 +41,7 @@ import { protectPanel, protectPart } from './protected-part.tsx';
 import type { ServerPartConnection } from './server-part-connection.ts';
 
 export interface HostSources extends RewardSources {
-  readonly announcements: Announcements;
+  readonly announcements: Pick<Announcements, 'add'>;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly inventory: Inventory;

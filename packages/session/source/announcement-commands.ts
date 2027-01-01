@@ -9,5 +9,5 @@ export class AnnouncementCommands {
 
   readonly dismiss = (announcement: Announcement): void => this.#announcements.dismiss(announcement);
 
-  readonly announceClubNeed = (): void => this.#announcements.add({ kind: 'group', news: { kind: 'clubNeeded' } });
+  readonly add = (announcement: Announcement): void => this.#announcements.add(announcement);
 }
