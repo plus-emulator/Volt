@@ -1,4 +1,4 @@
-import type { FloorPlan, Tile } from '@volt/world';
+import type { Doorway, FloorPlan } from '@volt/world';
 import { HEIGHT_UNIT, projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import { type Pattern, PLAIN_PATTERN } from './surface-patterns.ts';
@@ -9,7 +9,7 @@ const WEST_BRIGHTNESS = 0xcccccc;
 const NORTH_BRIGHTNESS = 0xffffff;
 const TOP_BRIGHTNESS = 0x999999;
 
-export interface Entrance extends Tile {
+export interface Entrance extends Doorway {
   readonly height: number;
 }
 
@@ -72,13 +72,10 @@ const hasOuterCorner = (run: WallRun, crossingRuns: readonly WallRun[]): boolean
   crossingRuns.some(({ length, line, start }) => line === run.start + run.length && start + length === run.line);
 
 const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
-  const hasDoor =
-    run.side === 'west' &&
-    entrance?.x === run.line - 1 &&
-    entrance.y >= run.start &&
-    entrance.y < run.start + run.length;
-  if (!hasDoor) return [run];
-  const { height, y: door } = entrance;
+  if (entrance?.side !== run.side) return [run];
+  const { height, x, y } = entrance;
+  const [line, door] = run.side === 'west' ? [x, y] : [y, x];
+  if (line !== run.line - 1 || door < run.start || door >= run.start + run.length) return [run];
   return [
     { ...run, length: door - run.start },
     { ...run, start: door, length: 1, bottom: height + DOOR_HEIGHT },

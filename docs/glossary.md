@@ -305,6 +305,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | closing         | What staff do to a room that breaks the rules      | room action        |
 | ambassador      | A player who may warn others for the hotel         | helper, guide      |
 | entry tile      | The tile behind the door, where visitors appear    | door position      |
+| doorway         | An entry tile outside the walls, seen through them | door opening       |
 | floor plan      | The tiles of a room with their heights             | heightmap, layout  |
 | brush           | What pressing a tile does in the floor editor      | tool, mode         |
 | marketplace     | Where players sell furniture to each other         | auction, bazaar    |

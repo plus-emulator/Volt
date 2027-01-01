@@ -7,10 +7,10 @@ const RIGHT_WALL_ROTATION = 4;
 
 export const hangFurniture = (
   { id, spot, state, typeId }: WallFurniture,
-  { entryTile, floorPlan, wallStepsPerTile }: Room,
+  { doorway, floorPlan, wallStepsPerTile }: Room,
 ): PositionedFurniture => {
   const { stepsAcross, stepsDown, side, x, y } = spot;
-  const isDoor = entryTile?.x === x && entryTile.y === y;
+  const isDoor = doorway?.x === x && doorway.y === y;
   const top = (isDoor ? undefined : floorPlan.heightAt(spot)) ?? findWallTop(floorPlan);
   const isLeft = side === 'left';
   const slope = (isLeft ? wallStepsPerTile - stepsAcross : stepsAcross) / 2;

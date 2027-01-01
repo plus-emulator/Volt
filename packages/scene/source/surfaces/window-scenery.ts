@@ -1,4 +1,4 @@
-import type { FloorPlan, Room, Tile } from '@volt/world';
+import type { Doorway, FloorPlan, Room } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureArt } from '../furniture/furniture-art.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
@@ -24,7 +24,7 @@ interface HungFurniture {
 
 interface InteriorWalls {
   readonly floorPlan: FloorPlan;
-  readonly entryTile: Tile | undefined;
+  readonly doorway: Doorway | undefined;
   readonly walls: readonly ViewedWall[];
 }
 
@@ -116,10 +116,10 @@ export class WindowScenery {
   }
 
   #findWalls(): readonly ViewedWall[] {
-    const { entryTile, floorPlan } = this.#room;
-    if (this.#interior?.floorPlan !== floorPlan || this.#interior.entryTile !== entryTile) {
-      const interiorFloor = entryTile ? floorPlan.withoutTile(entryTile) : floorPlan;
-      this.#interior = { floorPlan, entryTile, walls: findViewedWalls(interiorFloor) };
+    const { doorway, floorPlan } = this.#room;
+    if (this.#interior?.floorPlan !== floorPlan || this.#interior.doorway !== doorway) {
+      const interiorFloor = doorway ? floorPlan.withoutTile(doorway) : floorPlan;
+      this.#interior = { floorPlan, doorway, walls: findViewedWalls(interiorFloor) };
     }
     return this.#interior.walls;
   }

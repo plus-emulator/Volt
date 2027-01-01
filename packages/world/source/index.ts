@@ -83,6 +83,7 @@ export {
   writeHeightmap,
   writeTileKey,
 } from './floor-plan-draft.ts';
+export type { Doorway } from './find-doorway.ts';
 export { FloorPlan, type Tile } from './floor-plan.ts';
 export {
   type FoundPlayer,

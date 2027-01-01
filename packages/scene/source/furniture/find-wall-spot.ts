@@ -57,10 +57,10 @@ const fitOnRun = (
 
 export const findWallSpot = (
   point: Point,
-  { entryTile, floorPlan, wallStepsPerTile }: Room,
+  { doorway, floorPlan, wallStepsPerTile }: Room,
   size: FurnitureSize,
 ): WallSpot | undefined => {
-  const interiorFloor = entryTile ? floorPlan.withoutTile(entryTile) : floorPlan;
+  const interiorFloor = doorway ? floorPlan.withoutTile(doorway) : floorPlan;
   const top = findWallTop(floorPlan);
   for (const run of [...findWallRuns(interiorFloor, 'west'), ...findWallRuns(interiorFloor, 'north')]) {
     const wallPoint = fitOnRun(run, projectOntoWall(run, point), { ...size, top });

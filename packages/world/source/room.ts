@@ -1,9 +1,10 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
 import { BlockList } from './block-list.ts';
-import { type EntryTile, FloorPlan } from './floor-plan.ts';
+import type { Doorway } from './find-doorway.ts';
+import type { EntryTile, FloorPlan } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { FurnitureOwners } from './furniture-owners.ts';
-import { concealAreas, type HiddenArea } from './hidden-area.ts';
+import type { HiddenArea } from './hidden-area.ts';
 import {
   type AvatarAct,
   DEFAULT_APPEARANCE,
@@ -18,17 +19,16 @@ import {
   STRICT_POLICIES,
 } from './room-change.ts';
 import { RoomAvatars } from './room-avatars.ts';
+import { RoomFloor } from './room-floor.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 import { VisitorsAtDoor } from './visitors-at-door.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
   #visit = NO_VISIT;
-  #floorPlan = new FloorPlan('');
-  readonly #hiddenAreas = new Map<number, HiddenArea>();
+  readonly #floor = new RoomFloor();
   #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
-  #entryTile: EntryTile | undefined;
   #rightsLevel = 0;
   #isPlayTest = false;
   #policies = STRICT_POLICIES;
@@ -45,11 +45,11 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get floorPlan(): FloorPlan {
-    return this.#floorPlan;
+    return this.#floor.plan;
   }
 
   get shownFloor(): FloorPlan {
-    return concealAreas(this.#floorPlan, this.#hiddenAreas.values());
+    return this.#floor.shownPlan;
   }
 
   get stackingMap(): StackingMap {
@@ -57,7 +57,11 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get entryTile(): EntryTile | undefined {
-    return this.#entryTile;
+    return this.#floor.entryTile;
+  }
+
+  get doorway(): Doorway | undefined {
+    return this.#floor.doorway;
   }
 
   get rightsLevel(): number {
@@ -101,11 +105,9 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   clear(): void {
-    this.#floorPlan = new FloorPlan('');
-    this.#hiddenAreas.clear();
+    this.#floor.clear();
     this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
-    this.#entryTile = undefined;
     this.#rightsLevel = 0;
     this.#policies = STRICT_POLICIES;
     this.visitorsAtDoor.clear();
@@ -142,18 +144,17 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   markEntryTile(entryTile: EntryTile): void {
-    this.#entryTile = entryTile;
+    this.#floor.markEntryTile(entryTile);
   }
 
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
     this.#wallStepsPerTile = wallStepsPerTile;
-    this.#floorPlan = floorPlan;
+    this.#floor.build(floorPlan);
     this.announce({ kind: 'floorPlan' });
   }
 
   hideArea(furnitureId: number, area: HiddenArea | undefined): void {
-    if (area) this.#hiddenAreas.set(furnitureId, area);
-    else this.#hiddenAreas.delete(furnitureId);
+    this.#floor.hideArea(furnitureId, area);
     this.announce({ kind: 'surfaces' });
   }
 

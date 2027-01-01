@@ -14,11 +14,10 @@ interface SceneParts extends Pick<SceneLayer, 'windowViews'> {
   readonly avatars: Iterable<CastMember>;
 }
 
-const DOORSTEP = 0.5;
 const BEHIND_ROOM_DEPTH = 2000 * DEPTH_PER_TILE;
 
-const isInDoorway = ({ appearance, entryTile }: Room, { x, y }: Position): boolean =>
-  !appearance.hasHiddenWalls && entryTile?.y === Math.round(y) && x < entryTile.x + DOORSTEP;
+const isInDoorway = ({ appearance, doorway }: Room, { x, y }: Position): boolean =>
+  !appearance.hasHiddenWalls && doorway?.x === Math.round(x) && doorway.y === Math.round(y);
 
 const countBehindRoom = (sprites: readonly Sprite[]): number => {
   const count = sprites.findIndex(({ depth }) => depth <= BEHIND_ROOM_DEPTH);
