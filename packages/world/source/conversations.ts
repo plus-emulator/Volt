@@ -91,7 +91,7 @@ export class Conversations extends Subscribable<[change?: ConversationChange]> {
   }
 
   receive(friendId: number, line: ConversationLine): void {
-    const { lines, unreadCount } = this.find(friendId);
+    const { lines } = this.find(friendId);
     const isConfirmation = ({ confirmationId, isOwn }: ConversationLine): boolean =>
       isOwn && line.isOwn && confirmationId > 0 && confirmationId === line.confirmationId;
     if (lines.some(isConfirmation)) {
@@ -100,10 +100,7 @@ export class Conversations extends Subscribable<[change?: ConversationChange]> {
       });
       return;
     }
-    this.#append(friendId, line);
-    if (line.isOwn) return;
-    this.#change(friendId, { unreadCount: unreadCount + 1 });
-    this.announce({ kind: 'received', friendId, lineKind: line.kind });
+    this.#append(friendId, line, line.isOwn ? undefined : { kind: 'received', friendId, lineKind: line.kind });
   }
 
   receiveInvitation(friendId: number, text: string): void {
@@ -149,13 +146,18 @@ export class Conversations extends Subscribable<[change?: ConversationChange]> {
     return true;
   }
 
-  #append(friendId: number, line: ConversationLine): void {
-    const { history, lines } = this.find(friendId);
+  #append(friendId: number, line: ConversationLine, received?: ConversationChange): void {
+    const { history, lines, unreadCount } = this.find(friendId);
     const isFull = lines.length >= LONGEST_CONVERSATION;
-    this.#change(friendId, {
-      lines: [...lines.slice(1 - LONGEST_CONVERSATION), line],
-      history: isFull && history === 'complete' ? 'partial' : history,
-    });
+    this.#change(
+      friendId,
+      {
+        lines: [...lines.slice(1 - LONGEST_CONVERSATION), line],
+        history: isFull && history === 'complete' ? 'partial' : history,
+        unreadCount: received ? unreadCount + 1 : unreadCount,
+      },
+      received,
+    );
   }
 
   #keep(conversationsById: ReadonlyMap<number, Conversation>): void {
@@ -163,9 +165,10 @@ export class Conversations extends Subscribable<[change?: ConversationChange]> {
     this.#conversationsById = conversationsById;
   }
 
-  #change(friendId: number, change: Partial<Conversation>): void {
+  #change(friendId: number, change: Partial<Conversation>, received?: ConversationChange): void {
     const isNew = !this.#conversationsById.has(friendId);
     this.#keep(new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change }));
-    this.announce(isNew ? { kind: 'started', friendId } : undefined);
+    if (isNew) this.announce({ kind: 'started', friendId });
+    if (received || !isNew) this.announce(received);
   }
 }
