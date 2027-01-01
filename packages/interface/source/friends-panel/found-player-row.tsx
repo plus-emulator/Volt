@@ -5,6 +5,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import { isPhone } from '../is-phone.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { ChatButton } from './friend-contact.tsx';
 import styles from './player-row.module.css';
 import { ProfileButton } from './profile-button.tsx';
 import { ProfileChoice } from './profile-choice.tsx';
@@ -56,13 +57,7 @@ export const FoundPlayerRow = (props: FoundPlayerRowProps) => {
         />
       </Show>
       <Show when={props.isFriend}>
-        <ArtButton
-          icon={isPhone() ? 'conversations' : 'friend-start-chat'}
-          title="✉"
-          label={`${readText('friendlist.tip.im')}: ${props.player.name}`}
-          tip={readText('friendlist.tip.im')}
-          onPress={() => props.controls.openConversation(props.player.id)}
-        />
+        <ChatButton friend={props.player} controls={props.controls} />
       </Show>
     </div>
   );

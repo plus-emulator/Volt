@@ -10,6 +10,11 @@ interface FriendContactProps {
   readonly controls: FriendsControls;
 }
 
+interface ChatButtonProps {
+  readonly friend: Pick<Friend, 'id' | 'name'>;
+  readonly controls: FriendsControls;
+}
+
 const FollowButton = (props: FriendContactProps) => {
   const readText = useWindowTexts();
   return (
@@ -25,7 +30,7 @@ const FollowButton = (props: FriendContactProps) => {
   );
 };
 
-const ChatButton = (props: FriendContactProps) => {
+export const ChatButton = (props: ChatButtonProps) => {
   const readText = useWindowTexts();
   return (
     <ArtButton
