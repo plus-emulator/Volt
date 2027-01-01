@@ -1,35 +1,33 @@
 import type {
   AvatarPart,
   BadgeControls,
-  ButtonTargets,
   ChatField,
   Contribution,
   FurnitureDescriber,
   FurniturePainterLoader,
   FurnitureSearch,
-  PartPlaces,
   PlacedPart,
   RewardDescriber,
   RoomLighting,
   RoomPicking,
-  RoomSelection,
   TargetButton,
   WarehouseControls,
 } from '@volt/interface';
+import type { Guard, Purse, Tile } from '@volt/world';
+import type { Accessor, Component } from 'solid-js';
 import type {
   Avatar,
   Badge,
+  ButtonTargets,
   FloorFurniture,
-  Guard,
-  Inventory,
+  OwnedFurniture,
+  PartPlaces,
   PlayerDetails,
-  Purse,
   RoomVisit,
+  SelectedFurniture,
   Speech,
-  Tile,
   WallFurniture,
-} from '@volt/world';
-import type { Accessor, Component } from 'solid-js';
+} from './hotel-things.ts';
 import type { PluginMessenger } from './messages.ts';
 
 export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress' | 'title'> {
@@ -129,10 +127,10 @@ export interface HotelState {
   readonly canUseWarehouse: Accessor<boolean>;
   readonly credits: Accessor<Purse['credits']>;
   readonly points: Accessor<Purse['points']>;
-  readonly ownedFurniture: Accessor<Inventory['furniture']>;
+  readonly ownedFurniture: Accessor<ReadonlyMap<number, OwnedFurniture> | undefined>;
   readonly ownedBadges: Accessor<readonly Badge[] | undefined>;
-  readonly selectedAvatar: RoomSelection['avatar'];
-  readonly selectedFurniture: RoomSelection['furniture'];
+  readonly selectedAvatar: Accessor<Avatar | undefined>;
+  readonly selectedFurniture: Accessor<SelectedFurniture | undefined>;
 }
 
 export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>;

@@ -75,7 +75,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 
 ## The API
 
-`activate` gets one object, [`PluginApi`](../packages/plugin-api/source/plugin.ts), and may be `async`. The `add`, `watch` and `pick` functions return a function that removes the thing again, except `addPanel`, which returns `open` and `close`, and `addSetting`.
+`activate` gets one object, [`PluginApi`](../packages/plugin-api/source/plugin.ts), and may be `async`. The `add`, `watch` and `pick` functions return a function that removes the thing again, except `addPanel`, which returns `open` and `close`, and `addSetting`. The [types of avatars, furniture and the rest](../packages/plugin-api/source/hotel-things.ts) name every field that stays the same within one API version. Do not read others.
 
 - `addPanel` adds a window and `addToolbarButton` a button for the toolbar or, with `place: 'roomTools'`, for the room tools.
 - `addButton` adds a button to an avatar, companion, friend, furniture, owned furniture, chat line or room listing.

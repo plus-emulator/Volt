@@ -21,9 +21,13 @@ The client shares a chosen list of Solid's functions. The list costs about 3 KB 
 ## Boundaries
 
 - `interface` owns the lists that plugins add to: panels, buttons, chat commands, questions and parts. It does not know what a plugin is.
-- `plugin-api` holds the public types, the guards and a few interface parts. It may import `interface` and `world`, because plugins get the same types as the client.
+- `plugin-api` holds the public types, the guards and a few interface parts. It may import `interface` and `world`. Avatars, furniture, rooms, players and friends reach a plugin as the client's own objects, but `plugin-api` names the few fields that a plugin may read. The client can change every other field.
 - `plugin-host` loads, starts and stops plugins and carries their messages.
 - A package in `plugins` may import only `plugin-api`.
+
+## When the API version changes
+
+Raise the API version when a plugin that is already built could stop working: a promised field, a function of `PluginApi`, a shared part or a shared function of Solid is renamed or removed, or it means something else. An addition keeps the version. A rename in `world` or `interface` that no longer compiles in `plugin-api` is the sign that a promised field changes.
 
 ## Parts in the room
 

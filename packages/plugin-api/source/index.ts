@@ -18,21 +18,18 @@ export const TextField = lazy(loadParts, { export: 'TextField' });
 export const VirtualGrid = lazy(loadParts, { export: 'VirtualGrid' });
 export type {
   AvatarPart,
-  ButtonTargets,
   FurniturePainter,
   LampSettings,
   FoundFurniture,
   FurnitureSearch,
-  PartPlaces,
   PlacedPart,
   RewardDescriber,
   RewardDescription,
-  TargetButton,
 } from '@volt/interface';
 export { followTimeLeft } from './follow-time-left.ts';
+export type * from './hotel-things.ts';
 export {
   CREDITS_TYPE,
-  type Friend,
   type Guard,
   isDictionaryOf,
   isListOf,
