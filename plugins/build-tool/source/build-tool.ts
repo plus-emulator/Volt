@@ -42,7 +42,6 @@ export const createBuildTool = ({ messages, notices, text }: PluginApi): BuildTo
       title: text('pick_up'),
       text: text('pick_up.confirm', { count: selection().count }),
       acceptTitle: text('pick_up'),
-      declineTitle: text('cancel'),
     });
     if (isSure) await run(askPickUp(), 'pick_up');
   };

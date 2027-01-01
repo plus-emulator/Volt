@@ -27,7 +27,6 @@
     "undo": "Undo",
     "redo": "Redo",
     "pick_up": "Pick up",
-    "cancel": "Cancel",
     "pick_up.confirm": "Pick up %count% pieces of furniture? Each one goes to the inventory of its owner.",
     "done.grow": "%done% added to the selection.",
     "done.move": "%done% moved.",

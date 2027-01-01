@@ -5,7 +5,6 @@
   "texts": {
     "delete": "Delete",
     "title": "Delete furniture",
-    "cancel": "Cancel",
     "amount": "You have %owned% × %name%. How many do you want to delete, from 1 to %highest%?",
     "confirm": "Delete %count% × %name%? Deleted furniture is gone for good.",
     "done": "%count% × %name% deleted.",

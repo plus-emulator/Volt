@@ -14,7 +14,6 @@ const chooseAmount = async (hotel: PluginApi, owned: number, name: string): Prom
     text: hotel.text('amount', { owned, name, highest }),
     highest,
     acceptTitle: hotel.text('delete'),
-    declineTitle: hotel.text('cancel'),
   });
 };
 
@@ -26,7 +25,7 @@ const deleteFurniture = async (hotel: PluginApi, { furniture, top }: Stack): Pro
   const count = await chooseAmount(hotel, furniture.length, name);
   if (count === undefined) return;
   const question = { title, text: text('confirm', { count, name }), acceptTitle: text('delete') };
-  if (!(await notices.confirm({ ...question, declineTitle: text('cancel') }))) return;
+  if (!(await notices.confirm(question))) return;
 
   const answer = await hotel.messages.ask(askDelete({ furni: furniture.slice(-count).map(({ id }) => id) }));
   if (answer?.ok) notices.show(text('done', { count: answer.deleted, name }));

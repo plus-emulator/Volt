@@ -10,6 +10,11 @@ interface NoticeSources {
 
 type AskedQuestion = Omit<Question, 'id' | 'onAnswer'>;
 
+const CLOSE = { key: 'generic.close' } as const;
+const CANCEL = { key: 'generic.cancel' } as const;
+const OK = { key: 'generic.ok' } as const;
+const SAVE = { key: 'save' } as const;
+
 export const createPluginNotices = (run: PluginRun, { announcements, questions }: NoticeSources): PluginNotices => {
   const ask = (question: AskedQuestion): Promise<string | undefined> => {
     const { promise, resolve } = Promise.withResolvers<string | undefined>();
@@ -32,17 +37,17 @@ export const createPluginNotices = (run: PluginRun, { announcements, questions }
       announcements.add({ kind: 'notice', text, imageUrl, onPress: onPress && run.protect(onPress) });
     },
     alert: async ({ text, title }) => {
-      await ask({ title, text, acceptTitle: 'Close', declineTitle: undefined, field: undefined });
+      await ask({ title, text, acceptTitle: CLOSE, declineTitle: undefined, field: undefined });
     },
-    confirm: async ({ acceptTitle = 'Yes', declineTitle = 'Cancel', text, title }) =>
+    confirm: async ({ acceptTitle = OK, declineTitle = CANCEL, text, title }) =>
       (await ask({ title, text, acceptTitle, declineTitle, field: undefined })) !== undefined,
-    askNumber: async ({ acceptTitle = 'OK', declineTitle = 'Cancel', highest, text, title }) => {
+    askNumber: async ({ acceptTitle = OK, declineTitle = CANCEL, highest, text, title }) => {
       const longestText = String(highest).length;
       const field = { type: 'number', text: '1', longestText } as const;
       const answer = await ask({ title, text, acceptTitle, declineTitle, field });
       return answer === undefined ? undefined : Math.min(highest, Math.max(1, Math.trunc(Number(answer))));
     },
-    askText: ({ acceptTitle = 'Save', declineTitle = 'Cancel', longestText, startText = '', text, title }) =>
+    askText: ({ acceptTitle = SAVE, declineTitle = CANCEL, longestText, startText = '', text, title }) =>
       ask({ title, text, acceptTitle, declineTitle, field: { type: 'text', text: startText, longestText } }),
   };
 };

@@ -80,7 +80,6 @@ export const createFishBucket = (hotel: PluginApi): FishBucket => {
       title: text('bucket'),
       text: fish ? text('sell.confirm', { name: fish.name }) : text('sell.confirm_all'),
       acceptTitle: text('bucket.sell'),
-      declineTitle: text('cancel'),
     });
     if (!isSure || isSelling()) return;
     setIsSelling(true);

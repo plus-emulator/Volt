@@ -35,7 +35,6 @@
     "bucket.no_price": "Cannot be sold",
     "bucket.empty": "This hotel has no fish yet.",
     "bucket.tip": "Stand next to deep water in a room and cast your line to catch your first fish.",
-    "cancel": "Cancel",
     "sell.confirm": "Sell all your %name%?",
     "sell.confirm_all": "Sell all your fish that have a price?",
     "sell.done": "You sold %count% fish for %paid%.",
