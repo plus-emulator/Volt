@@ -12,6 +12,7 @@
   .reached {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     padding: 0 0.625rem;
     overflow: hidden;
@@ -130,7 +131,7 @@
 
   .decoration {
     position: absolute;
-    inset: auto auto -0.875rem 17.4375rem;
+    inset: auto -6.9375rem -0.875rem auto;
     display: grid;
     place-items: end center;
     inline-size: 16.25rem;
