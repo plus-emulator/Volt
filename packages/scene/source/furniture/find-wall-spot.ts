@@ -1,6 +1,7 @@
 import type { Room, WallSpot } from '@volt/world';
 import { HEIGHT_UNIT, type Point, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
 import { findWallRuns, findWallTop, type WallRun } from '../surfaces/wall-runs.ts';
+import { type Entrance, findEntrance, splitAtDoor } from '../surfaces/wall-surfaces.ts';
 import type { FurnitureSize } from './furniture-art.ts';
 
 const TILE_RADIUS = 0.5;
@@ -40,18 +41,23 @@ const writeSpot = (
   };
 };
 
+const isOnWall = (run: WallRun, { along, z }: WallPoint, top: number): boolean => {
+  const start = run.start - TILE_RADIUS;
+  return along >= start && along <= start + run.length && z >= run.bottom && z <= top;
+};
+
 const fitOnRun = (
   run: WallRun,
-  { along, z }: WallPoint,
-  { height, top, width }: FurnitureSize & { readonly top: number },
+  point: WallPoint,
+  { entrance, height, top, width }: FurnitureSize & { readonly entrance: Entrance | undefined; readonly top: number },
 ): WallPoint | undefined => {
   const start = run.start - TILE_RADIUS;
   const end = start + run.length;
-  const isOnRun = along >= start && along <= end && z >= run.bottom && z <= top;
-  if (!isOnRun || width > run.length || height > top - run.bottom) return undefined;
+  const isOnFace = splitAtDoor(run, entrance).some((part) => isOnWall(part, point, top));
+  if (!isOnFace || width > run.length || height > top - run.bottom) return undefined;
   return {
-    along: keepInside(along, start + width / 2, end - width / 2),
-    z: keepInside(z, run.bottom + height / 2, top - height / 2),
+    along: keepInside(point.along, start + width / 2, end - width / 2),
+    z: keepInside(point.z, run.bottom + height / 2, top - height / 2),
   };
 };
 
@@ -61,9 +67,10 @@ export const findWallSpot = (
   size: FurnitureSize,
 ): WallSpot | undefined => {
   const interiorFloor = doorway ? floorPlan.withoutTile(doorway) : floorPlan;
+  const entrance = findEntrance(doorway, floorPlan);
   const top = findWallTop(floorPlan);
   for (const run of [...findWallRuns(interiorFloor, 'west'), ...findWallRuns(interiorFloor, 'north')]) {
-    const wallPoint = fitOnRun(run, projectOntoWall(run, point), { ...size, top });
+    const wallPoint = fitOnRun(run, projectOntoWall(run, point), { ...size, entrance, top });
     if (wallPoint) return writeSpot(run, wallPoint, { top, wallStepsPerTile });
   }
   return undefined;

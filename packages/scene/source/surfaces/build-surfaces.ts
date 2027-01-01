@@ -1,9 +1,9 @@
-import type { Doorway, FloorPlan, Room, RoomAppearance } from '@volt/world';
+import type { FloorPlan, Room, RoomAppearance } from '@volt/world';
 import { buildFloorSurfaces, buildTile } from './floor-surfaces.ts';
 import type { MarkedArea } from './marked-area.ts';
 import { measureThickness, type Surface } from './surface.ts';
 import { PLAIN_PATTERN, type SurfacePatterns } from './surface-patterns.ts';
-import { buildWallSurfaces, type Entrance } from './wall-surfaces.ts';
+import { buildWallSurfaces, findEntrance } from './wall-surfaces.ts';
 
 export interface RoomSurfaces {
   readonly doorway: readonly Surface[];
@@ -15,11 +15,6 @@ interface ShellLook {
   readonly patterns: SurfacePatterns;
   readonly markedArea: MarkedArea | undefined;
 }
-
-const findEntrance = (doorway: Doorway | undefined, floorPlan: FloorPlan): Entrance | undefined => {
-  const height = doorway && floorPlan.heightAt(doorway);
-  return doorway && height !== undefined ? { ...doorway, height } : undefined;
-};
 
 export const buildSurfaces = (
   { doorway, floorPlan, shownFloor }: Room,

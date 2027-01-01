@@ -13,6 +13,11 @@ export interface Entrance extends Doorway {
   readonly height: number;
 }
 
+export const findEntrance = (doorway: Doorway | undefined, floorPlan: FloorPlan): Entrance | undefined => {
+  const height = doorway && floorPlan.heightAt(doorway);
+  return doorway && height !== undefined ? { ...doorway, height } : undefined;
+};
+
 interface WallStyle {
   readonly pattern: Pattern;
   readonly thickness: number;
@@ -71,7 +76,7 @@ const coverCorner = (run: WallRun, crossingRuns: readonly WallRun[], thickness: 
 const hasOuterCorner = (run: WallRun, crossingRuns: readonly WallRun[]): boolean =>
   crossingRuns.some(({ length, line, start }) => line === run.start + run.length && start + length === run.line);
 
-const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
+export const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
   if (entrance?.side !== run.side) return [run];
   const { height, x, y } = entrance;
   const [line, door] = run.side === 'west' ? [x, y] : [y, x];
