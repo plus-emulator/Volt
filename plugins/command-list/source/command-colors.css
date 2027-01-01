@@ -1,0 +1,21 @@
+@layer tokens {
+  :root {
+    --commandlist-surface: #dfdfdf;
+    --commandlist-edge: #0f1b22;
+    --commandlist-text: #151515;
+    --commandlist-muted: color-mix(in srgb, var(--commandlist-text) 74%, transparent);
+    --commandlist-select: #63c5e9;
+    --commandlist-highlight: color-mix(in srgb, var(--commandlist-select) 24%, var(--commandlist-surface));
+    --commandlist-radius: var(--radius-field);
+    --commandlist-note: #4b5563;
+    --commandlist-search: #fff;
+    --commandlist-search-edge: #a8a8a8;
+    --commandlist-search-focused-edge: #6b7280;
+    --commandlist-search-hint: #d7e0e8;
+    --commandlist-row: rgb(255 255 255 / 55%);
+    --commandlist-row-shaded: rgb(0 0 0 / 4%);
+    --commandlist-row-hovered: #fff6d6;
+    --commandlist-row-hovered-edge: #d8a72a;
+    --commandlist-row-pressed: #ffe9a8;
+  }
+}

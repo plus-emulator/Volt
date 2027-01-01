@@ -22,7 +22,10 @@ export const CommandOption = (props: CommandOptionProps) => (
     onMouseMove={() => props.onHighlight()}
     onClick={() => props.onPick()}
   >
-    <strong>:{props.command.name}</strong> <span>{writeUsage(props.command.usage)}</span>
+    <span class={styles['line']}>
+      <strong>:{props.command.name}</strong>
+      <span class={styles['usage']}>{writeUsage(props.command.usage)}</span>
+    </span>
     <span class={styles['description']}>{props.command.description}</span>
   </button>
 );

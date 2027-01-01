@@ -4,6 +4,11 @@
   "api": "2.0",
   "texts": {
     "title": "Commands",
-    "count": "%{count||1 command|%% commands}"
+    "count": "%{count||1 command|%% commands}",
+    "list.title": "Messages for you",
+    "list.intro": "This is the list of commands you have available:",
+    "list.search": "search",
+    "list.none": "No results found",
+    "list.close": "Close"
   }
 }
