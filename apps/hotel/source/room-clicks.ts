@@ -1,4 +1,4 @@
-import type { ScreenPoint } from '@volt/interface';
+import type { Overlap, ScreenPoint } from '@volt/interface';
 import type { Point, RoomScene, SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Player, Room, Tile, WiredRoom } from '@volt/world';
@@ -74,13 +74,8 @@ export class RoomClicks {
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
 
-  async openOverlap(point: Point, place: ScreenPoint): Promise<void> {
-    const { scene, selection } = this.#sources;
-    const { listSpriteOwners } = await import('@volt/scene/list-sprite-owners.ts');
-    const holders = listSpriteOwners(scene.layers, point, OVERLAP_DISTANCE)
-      .filter((owner) => this.#findSelectable(owner))
-      .map(identifyHolder);
-    selection.showOverlap(holders.length > 0 ? { ...place, holders } : undefined);
+  openOverlap(point: Point, place: ScreenPoint): Promise<void> {
+    return this.#sources.selection.openOverlap(this.#loadOverlap(point, place));
   }
 
   closeOverlap(): void {
@@ -88,6 +83,14 @@ export class RoomClicks {
   }
 
   readonly clickAvatar = (roomIndex: number): void => this.#choose({ kind: 'avatar', roomIndex });
+
+  async #loadOverlap(point: Point, place: ScreenPoint): Promise<Overlap | undefined> {
+    const { listSpriteOwners } = await import('@volt/scene/list-sprite-owners.ts');
+    const holders = listSpriteOwners(this.#sources.scene.layers, point, OVERLAP_DISTANCE)
+      .filter((owner) => this.#findSelectable(owner))
+      .map(identifyHolder);
+    return holders.length > 0 ? { ...place, holders } : undefined;
+  }
 
   #choose(owner: SpriteOwner | undefined): void {
     const { session, wiredRoom } = this.#sources;

@@ -59,6 +59,7 @@ export class RoomSelection implements SelectionControls {
   readonly #sources: SelectionSources;
   #stopHighlight: (() => void) | undefined;
   #owner: SpriteOwner | undefined;
+  #loadingOverlap: Promise<Overlap | undefined> | undefined;
   #shownFurniture: FloorFurniture | WallFurniture | undefined;
 
   constructor(sources: SelectionSources) {
@@ -91,11 +92,16 @@ export class RoomSelection implements SelectionControls {
     this.#setPointed(owner && identifyHolder(owner));
   }
 
-  showOverlap(overlap: Overlap | undefined): void {
-    this.#setOverlap(overlap);
+  async openOverlap(loadingOverlap: Promise<Overlap | undefined>): Promise<void> {
+    this.#loadingOverlap = loadingOverlap;
+    const overlap = await loadingOverlap;
+    if (this.#loadingOverlap === loadingOverlap) this.#setOverlap(overlap);
   }
 
-  readonly closeOverlap = (): void => this.showOverlap(undefined);
+  readonly closeOverlap = (): void => {
+    this.#loadingOverlap = undefined;
+    this.#setOverlap(undefined);
+  };
 
   readonly deselect = (): void => this.select(undefined);
 
