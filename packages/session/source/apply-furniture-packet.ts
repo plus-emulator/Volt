@@ -48,6 +48,7 @@ const readState = (state: FurnitureState) => ({
 
 const readFloorFurniture = ({
   extra,
+  height,
   id,
   ownerId,
   rotation,
@@ -63,6 +64,7 @@ const readFloorFurniture = ({
   typeId,
   position: { x, y, z },
   rotation,
+  height: height > 0 ? height : undefined,
   ...readState(state),
   wrapping: extra,
   ownerId,

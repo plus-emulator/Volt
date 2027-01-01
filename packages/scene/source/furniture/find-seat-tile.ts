@@ -1,15 +1,18 @@
 import type { Tile } from '@volt/world';
 import { type Point, unprojectPoint } from '../projection.ts';
-import { isOnFurniture } from './footprint.ts';
+import { findNearestTile, isOnFurniture } from './footprint.ts';
 import type { LookedFurniture } from './play-furniture.ts';
 
 const SEAT_DEPTH = 0.5;
 
 export const measureSeatHeight = ({ furniture, look: { art, posture } }: LookedFurniture): number | undefined =>
-  posture && furniture.position.z + art.size.height - (posture === 'sit' ? SEAT_DEPTH : 0);
+  posture && furniture.position.z + (furniture.height ?? art.size.height) - (posture === 'sit' ? SEAT_DEPTH : 0);
 
 export const findSeatTile = (looked: LookedFurniture, point: Point): Tile | undefined => {
+  const { furniture, look } = looked;
   const height = measureSeatHeight(looked);
-  const tile = height === undefined ? undefined : unprojectPoint(point, height);
-  return tile && isOnFurniture(tile, looked.furniture, looked.look.art.size) ? tile : undefined;
+  if (height === undefined) return undefined;
+  const tile = unprojectPoint(point, height);
+  if (look.posture === 'lay') return findNearestTile(tile, furniture, look.art.size);
+  return isOnFurniture(tile, furniture, look.art.size) ? tile : undefined;
 };

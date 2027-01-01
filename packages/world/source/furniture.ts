@@ -31,6 +31,7 @@ export interface FloorFurniture extends Movement {
   readonly id: number;
   readonly typeId: number;
   readonly rotation: number;
+  readonly height: number | undefined;
   readonly state: string;
   readonly rolledAt: number | undefined;
   readonly ownerId: number;
@@ -48,6 +49,7 @@ export interface FloorFurniture extends Movement {
 
 export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' | 'rotation' | 'state'> = {
   step: undefined,
+  height: undefined,
   rolledAt: undefined,
   ownerId: 0,
   wrapping: 0,

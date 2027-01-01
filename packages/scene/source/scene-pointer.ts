@@ -34,9 +34,7 @@ export class ScenePointer {
   }
 
   readonly findWalkTile: WalkTileFinder = (point, owner) => {
-    const { furnishings, room } = this.#options;
-    if (owner?.kind === 'floor') return furnishings.floor.findSeatTile(owner.id, point);
-    return owner ? undefined : findTile(point, room.floorPlan);
+    return this.#findSeatTile(point, owner) ?? findTile(point, this.#options.room.floorPlan);
   };
 
   pointAt(point: Point | undefined, findMarkedTile = this.findWalkTile): void {
@@ -60,8 +58,12 @@ export class ScenePointer {
     return floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined || companionCarrier.isCarrying;
   }
 
+  #findSeatTile(point: Point, owner: SpriteOwner | undefined): Tile | undefined {
+    return owner?.kind === 'floor' ? this.#options.furnishings.floor.findSeatTile(owner.id, point) : undefined;
+  }
+
   #findSeatHeight(point: Point): number | undefined {
-    const isOverSeat = this.findWalkTile(point, this.#pointedOwner) !== undefined;
+    const isOverSeat = this.#findSeatTile(point, this.#pointedOwner) !== undefined;
     return isOverSeat ? this.#options.furnishings.findSeatHeight(this.#pointedOwner) : undefined;
   }
 }
