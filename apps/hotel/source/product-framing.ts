@@ -1,4 +1,4 @@
-import { type Bounds, joinBounds, type Point, projectPosition } from '@volt/scene';
+import { type Bounds, joinBounds, measureBounds, type Point, projectPosition } from '@volt/scene';
 import type { Position } from '@volt/world';
 import type { RoomCanvas } from './room-canvas.ts';
 import type { StageSpot } from './staged-player.ts';
@@ -123,9 +123,7 @@ export class ProductFraming {
     const { scene } = this.#canvas;
     const { position, room, roomIndex } = this.#spot;
     if (scene.avatars.findPoint(roomIndex)) return boundAvatar(projectPosition(position));
-    return scene.furnitureFinder.findBounds({
-      id: roomIndex,
-      kind: room.floorFurniture.has(roomIndex) ? 'floor' : 'wall',
-    });
+    const kind = room.floorFurniture.has(roomIndex) ? 'floor' : 'wall';
+    return measureBounds(scene.furnitureFinder.findSprites({ id: roomIndex, kind }));
   }
 }

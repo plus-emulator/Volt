@@ -89,7 +89,7 @@ export class RoomScene {
     room.subscribe((change) => this.#follow(change));
   }
 
-  get furnitureFinder(): Pick<Furnishings, 'findPoint' | 'findTop' | 'findBounds'> {
+  get furnitureFinder(): Pick<Furnishings, 'findPoint' | 'findTop' | 'findSprites'> {
     return this.#furnishings;
   }
 

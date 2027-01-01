@@ -36,7 +36,7 @@ export {
   MOST_BLOCKERS,
   MOST_LAMPS,
 } from './lamps/lamp-light.ts';
-export { type Bounds, joinBounds } from './measure-bounds.ts';
+export { type Bounds, joinBounds, measureBounds } from './measure-bounds.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { indexPixels } from './index-pixels.ts';
 export { RoomScene } from './room-scene.ts';

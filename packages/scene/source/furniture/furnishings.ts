@@ -1,8 +1,7 @@
 import { type Backdrop, type FurnitureReference, readBackdrop, type Room, type RoomChange } from '@volt/world';
 import type { DrawUrgency, FrameBudget } from '../frame-budget.ts';
-import { type Bounds, measureBounds } from '../measure-bounds.ts';
 import type { Point } from '../projection.ts';
-import type { SpriteOwner } from '../sprite.ts';
+import type { Sprite, SpriteOwner } from '../sprite.ts';
 import { FirstBuild } from './first-build.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 import { type FurnitureChange, FurnitureDisplay } from './furniture-display.ts';
@@ -76,8 +75,8 @@ export class Furnishings {
     return this[kind].findTop(id);
   }
 
-  findBounds({ id, kind }: FurnitureReference): Bounds | undefined {
-    return measureBounds(this[kind].findSprites(id));
+  findSprites({ id, kind }: FurnitureReference): readonly Sprite[] {
+    return this[kind].findSprites(id);
   }
 
   findSeatHeight(owner: SpriteOwner | undefined): number | undefined {
