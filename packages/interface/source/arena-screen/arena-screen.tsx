@@ -1,10 +1,10 @@
 import type { TeamMember } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { JoiningRefusal } from '../joining-refusal/joining-refusal.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { Arena, SnowstormControls } from '../snowstorm-controls.ts';
-import { JoiningRefusal } from '../snowstorm-panel/joining-refusal.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ArenaChat } from './arena-chat.tsx';
 import { ArenaLoading } from './arena-loading.tsx';

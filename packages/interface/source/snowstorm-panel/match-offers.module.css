@@ -26,16 +26,6 @@
     }
   }
 
-  .number {
-    color: var(--color-text-on-dark);
-    font-size: var(--font-size-heading-large);
-    -webkit-text-stroke: 0.25rem var(--color-blue-team);
-
-    &[data-empty] {
-      -webkit-text-stroke-color: #f00;
-    }
-  }
-
   .choices {
     display: flex;
     align-items: center;

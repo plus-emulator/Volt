@@ -1,9 +1,10 @@
 import type { MatchOffer } from '@volt/world';
 import { For } from 'solid-js';
+import { describeMatchOffer, MatchPurchase } from '../match-purchase/match-purchase.tsx';
+import { MatchesLeft } from '../match-purchase/matches-left.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './match-offers.module.css';
-import { describeMatchOffer, MatchPurchase } from './match-purchase.tsx';
 
 interface MatchOffersProps {
   readonly controls: SnowstormControls;
@@ -47,10 +48,7 @@ export const MatchOffers = (props: MatchOffersProps) => {
     <section class={styles['offers']} aria-label="Games">
       <p class={styles['label']}>
         <span>
-          {readText('snowwar.games_left')}{' '}
-          <b class={styles['number']} data-empty={props.matchesLeft === 0 ? '' : undefined}>
-            {props.matchesLeft}
-          </b>
+          <MatchesLeft count={props.matchesLeft} />
         </span>
         <span>{readText('snowwar.buy_more_games')}</span>
       </p>

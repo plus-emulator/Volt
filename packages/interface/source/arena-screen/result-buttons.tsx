@@ -3,9 +3,10 @@ import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
+import { MatchPurchase } from '../match-purchase/match-purchase.tsx';
+import { MatchesLeft } from '../match-purchase/matches-left.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
-import { MatchPurchase } from '../snowstorm-panel/match-purchase.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LeaveLink } from './leave-link.tsx';
 import styles from './match-result-card.module.css';
@@ -23,23 +24,6 @@ interface MainButtonProps extends ResultButtonsProps {
 }
 
 const SMALLEST_OFFER = 10;
-
-const MatchesLeft = (props: { readonly matchesLeft: number; readonly onBuy: () => void }) => {
-  const readText = useWindowTexts();
-  return (
-    <>
-      <p>
-        {readText('snowwar.games_left')}{' '}
-        <b class={styles['matchesCount']} data-empty={props.matchesLeft === 0 ? '' : undefined}>
-          {props.matchesLeft}
-        </b>
-      </p>
-      <span class={styles['more']}>
-        <LinkButton onPress={props.onBuy}>{readText('snowwar.buy_x_games')}</LinkButton>
-      </span>
-    </>
-  );
-};
 
 const MainButton = (props: MainButtonProps) => {
   const readText = useWindowTexts();
@@ -70,6 +54,7 @@ const MainButton = (props: MainButtonProps) => {
 
 export const ResultButtons = (props: ResultButtonsProps) => {
   const { commands, player, snowstorm } = props.controls;
+  const readText = useWindowTexts();
   const [isJoining, setIsJoining] = createSignal(false);
   const facts = followSource(snowstorm, (source) => source.facts);
   const hasAskedRematch = () => props.result.rematchIds.has(player.details?.id ?? 0);
@@ -89,7 +74,12 @@ export const ResultButtons = (props: ResultButtonsProps) => {
           <div class={styles['commands']}>
             <div class={styles['matchesLeft']}>
               <Show when={facts().matchesLeft !== UNLIMITED_MATCHES && !hasAskedRematch() && !isJoining()}>
-                <MatchesLeft matchesLeft={facts().matchesLeft} onBuy={buy} />
+                <p>
+                  <MatchesLeft count={facts().matchesLeft} />
+                </p>
+                <span class={styles['more']}>
+                  <LinkButton onPress={buy}>{readText('snowwar.buy_x_games')}</LinkButton>
+                </span>
               </Show>
             </div>
             <LeaveLink onLeave={commands.leave} />

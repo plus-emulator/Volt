@@ -4,13 +4,13 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
+import { JoiningRefusal } from '../joining-refusal/joining-refusal.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { writeMinutes } from '../write-duration.ts';
-import { JoiningRefusal } from './joining-refusal.tsx';
 import { MatchOffers } from './match-offers.tsx';
 import styles from './snowstorm-panel.module.css';
 
