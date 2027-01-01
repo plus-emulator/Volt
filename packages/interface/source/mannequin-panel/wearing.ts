@@ -2,6 +2,7 @@ import type { Mannequin, Player } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import type { ContentsControls } from '../contents-controls.ts';
+import { readFigureRules } from '../figure-panel/figure-rules.ts';
 import { followSource } from '../follow-source.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { isClubOutfit } from './club-outfit.ts';
@@ -19,7 +20,7 @@ const followWearChecks = (
 ): WearChecks => {
   const wearerGender = followSource(player, ({ details }) => details?.gender.toUpperCase());
   const isClubMember = followSource(player, (source) => source.isClubMember);
-  const figureRules = createMemo(() => loadFigureRules());
+  const figureRules = createMemo(async () => readFigureRules(await loadFigureRules()));
   const isClubWear = (clothes: string): boolean => isClubOutfit(figureRules(), clothes);
   return {
     isClubWear,
