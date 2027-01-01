@@ -25,12 +25,6 @@ const RECYCLED = 1;
 const PLACEMENT_TOPIC = 'furni_placement_error';
 const PLACEMENT_BLOCKED = '${room.error.cant_set_item}';
 
-const PLACEMENT_REFUSALS: ReadonlySet<string> = new Set([
-  PLACEMENT_BLOCKED,
-  '${room.error.cant_set_not_owner}',
-  '${room.error.type_limit}',
-]);
-
 const PET_REFUSALS: ReadonlyMap<number, string> = new Map([
   [1, '${room.error.pets.forbidden_in_flat}'],
   [2, '${room.error.max_pets}'],
@@ -86,12 +80,9 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   moderatorSpoke: ({ announcements }, { linkUrl, text }) =>
     announcements.add({ ...readMessage('', { message: text, linkUrl }), isFromModerator: true }),
   noticeShown: ({ announcements }, { details, topic }) => {
-    if (topic !== PLACEMENT_TOPIC) {
-      announcements.add(readMessage(topic, Object.fromEntries(details.map(({ name, text }) => [name, text]))));
-      return;
-    }
-    const reason = details[0]?.text ?? '';
-    if (PLACEMENT_REFUSALS.has(reason)) refusePlacement(announcements, reason);
+    const texts: NoticeTexts = Object.fromEntries(details.map(({ name, text }) => [name, text]));
+    if (topic === PLACEMENT_TOPIC) refusePlacement(announcements, texts.message || PLACEMENT_BLOCKED);
+    else announcements.add(readMessage(topic, texts));
   },
   petPlacementRefused: ({ announcements }, { reason }) =>
     refusePlacement(announcements, PET_REFUSALS.get(reason) ?? PLACEMENT_BLOCKED),
