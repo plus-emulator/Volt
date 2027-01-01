@@ -1,5 +1,6 @@
 import type { DailyTask, Reward } from '@volt/world';
 import { createMemo, For, Show } from 'solid-js';
+import { countReward } from '../count-reward.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import { createConfirmation } from '../create-confirmation.ts';
 import { createHeldValue } from '../create-held-value.ts';
@@ -27,8 +28,6 @@ const findLook = ({ isBonus, rewardStatus }: DailyTask): string => {
 
 const holdFullBar = (shown: DailyTask, latest: DailyTask): DailyTask | undefined =>
   shown.rewardStatus === 'ahead' && latest.rewardStatus === 'ready' ? { ...shown, progress: latest.goal } : undefined;
-
-const countReward = (reward: Reward): number => ('amount' in reward ? reward.amount : 1);
 
 interface TaskPrizesProps {
   readonly rewards: readonly Reward[];

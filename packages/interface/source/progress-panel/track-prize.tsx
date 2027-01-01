@@ -1,5 +1,6 @@
 import { findRewardStatus, type RewardTrack, type TrackReward } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
+import { countReward } from '../count-reward.ts';
 import { createConfirmation } from '../create-confirmation.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { RewardPicture } from '../reward-picture/reward-picture.tsx';
@@ -15,8 +16,6 @@ interface TrackPrizeProps {
   readonly controls: ProgressControls;
   readonly onUpgrade: () => void;
 }
-
-const countReward = ({ reward }: TrackReward): number => ('amount' in reward ? reward.amount : 1);
 
 const findTooltipKey = (track: RewardTrack, reward: TrackReward, isLocked: boolean): WindowTextKey => {
   if (reward.isClaimed) return 'reward_track.rewards.reward_tooltip.claimed';
@@ -48,13 +47,13 @@ export const TrackPrize = (props: TrackPrizeProps) => {
         class={styles['cell']}
         type="button"
         title={text(findTooltipKey(props.track, props.reward, isLocked()))}
-        data-has-amount={countReward(props.reward) > 1 ? '' : undefined}
+        data-has-amount={countReward(props.reward.reward) > 1 ? '' : undefined}
         disabled={claim.stage() === 'waiting'}
         onClick={press}
       >
         <RewardPicture reward={props.reward.reward} describe={describe()} />
-        <Show when={countReward(props.reward) > 1}>
-          <span class={styles['quantity']}>{countReward(props.reward)}</span>
+        <Show when={countReward(props.reward.reward) > 1}>
+          <span class={styles['quantity']}>{countReward(props.reward.reward)}</span>
         </Show>
       </button>
       <Show when={isLocked()}>
