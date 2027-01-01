@@ -42,6 +42,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   LongNumber: '../long-number.ts',
   MoodLightSettings: '../mood-light-settings.ts',
   OptionalLinkChoice: '../link-choice.ts',
+  OptionalPackagedPet: '../packaged-pet.ts',
   OptionalRider: '../roller-rider.ts',
   OptionalText: '../optional-text.ts',
   OwnMarketOffer: '../own-market-offer.ts',

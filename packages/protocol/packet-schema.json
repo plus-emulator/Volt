@@ -3720,7 +3720,8 @@
     "petPackageOpened": {
       "header": 1122,
       "fields": {
-        "furnitureId": "integer"
+        "furnitureId": "integer",
+        "pet": "OptionalPackagedPet"
       }
     },
     "petPackageAnswered": {

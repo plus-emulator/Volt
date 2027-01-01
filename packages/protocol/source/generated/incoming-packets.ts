@@ -20,6 +20,7 @@ import type { MessageContent } from '../message-content.ts';
 import type { LongNumber } from '../long-number.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalLinkChoice } from '../link-choice.ts';
+import type { OptionalPackagedPet } from '../packaged-pet.ts';
 import type { OptionalRider } from '../roller-rider.ts';
 import type { OptionalText } from '../optional-text.ts';
 import type { OwnMarketOffer } from '../own-market-offer.ts';
@@ -3533,6 +3534,7 @@ export interface PetScratchedPacket {
 export interface PetPackageOpenedPacket {
   readonly kind: 'petPackageOpened';
   readonly furnitureId: number;
+  readonly pet: OptionalPackagedPet;
 }
 
 export interface PetPackageAnsweredPacket {

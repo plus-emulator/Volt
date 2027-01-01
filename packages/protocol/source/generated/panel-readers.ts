@@ -12,6 +12,7 @@ import { readHashedVariable } from '../wired-variable.ts';
 import { readInspectedObject } from '../inspected-object.ts';
 import { readMarketFurniture } from '../market-furniture.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
+import { readOptionalPackagedPet } from '../packaged-pet.ts';
 import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readQuest } from '../quest.ts';
@@ -1478,7 +1479,10 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
     }),
   ],
 
-  [1122, (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger() })],
+  [
+    1122,
+    (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger(), pet: readOptionalPackagedPet(reader) }),
+  ],
 
   [
     2228,

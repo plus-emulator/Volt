@@ -1,20 +1,17 @@
 import type { PetPackageContent } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
-import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { PackagePicture } from './package-picture.tsx';
-import styles from './pet-package-panel.module.css';
+import { BannerPackage } from './banner-package.tsx';
+import type { PackageForm } from './package-form.ts';
+import { PicturedPackage } from './pictured-package.tsx';
 
-const LONGEST_NAME = 16;
-const PACKAGE_PATH = 'client_static/petpackage_box.png';
-const PACKAGE_RULES: WindowRules = { place: 'center', isKeptInside: true };
+const BANNER_RULES: WindowRules = { place: 'center', isKeptInside: true };
+const PICTURED_RULES: WindowRules = { size: [280, 160], place: 'center', margins: [25, 6, 7] };
 
 interface PetPackagePanelProps {
   readonly petPackage: PetPackageContent;
@@ -33,37 +30,29 @@ export const PetPackagePanel = (props: PetPackagePanelProps) => {
     if (chosen) props.controls.unpackPet(props.petPackage.furnitureId, chosen);
     else setRefusal(text('catalog.alert.petname.short'));
   };
+  const form = (): PackageForm => ({ name: name(), onInput: setName, onUnpack: unpack, onCancel: close });
   return (
-    <Panel title={text('widgets.petpackage.name.title')} frame="light" rules={PACKAGE_RULES} onClose={close}>
-      <div class={styles['package']}>
-        <BannerHeader
-          picture={<PackagePicture path={props.controls.locateImage(PACKAGE_PATH)} />}
-          title={text('petpackage.header.title')}
-          text={text('widgets.petpackage.name.select')}
-        />
-        <div class={styles['naming']}>
-          <TextField
-            type="text"
-            label={text('widgets.petpackage.name.select')}
-            hint=""
-            text={name()}
-            longestText={LONGEST_NAME}
-            onInput={setName}
-            onEnter={unpack}
+    <Panel
+      title={text('widgets.petpackage.name.title')}
+      frame={props.petPackage.figure ? 'blue' : 'light'}
+      rules={props.petPackage.figure ? PICTURED_RULES : BANNER_RULES}
+      onClose={close}
+    >
+      <Show
+        when={props.petPackage.figure}
+        fallback={<BannerPackage {...form()} locateImage={props.controls.locateImage} />}
+      >
+        {(figure) => <PicturedPackage {...form()} figure={figure()} />}
+      </Show>
+      <Show when={refusal()}>
+        {(reason) => (
+          <PlainAlert
+            title={text('widgets.petpackage.alert.petname.title')}
+            text={reason()}
+            onClose={() => setRefusal(undefined)}
           />
-          <ArtIcon name="name-pen" title="" />
-        </div>
-        <BannerChoice consent={text('widgets.petpackage.name.pick')} onCancel={close} onConsent={unpack} />
-        <Show when={refusal()}>
-          {(reason) => (
-            <PlainAlert
-              title={text('widgets.petpackage.alert.petname.title')}
-              text={reason()}
-              onClose={() => setRefusal(undefined)}
-            />
-          )}
-        </Show>
-      </div>
+        )}
+      </Show>
     </Panel>
   );
 };

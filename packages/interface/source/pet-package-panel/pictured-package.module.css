@@ -1,0 +1,60 @@
+@layer components {
+  .package {
+    --package-edge: rgb(0 0 0 / 60%);
+
+    display: grid;
+    grid-template: 4rem 1fr / 4rem minmax(0, 1fr);
+    gap: 0.5rem;
+    box-sizing: border-box;
+    min-block-size: 8rem;
+    margin-inline-end: 0.0625rem;
+    padding: 0.625rem 0.5rem 0.5rem 0.625rem;
+    border: 0.0625rem solid var(--package-edge);
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered) padding-box;
+  }
+
+  .pet {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--package-edge);
+    border-radius: var(--radius-field);
+    background: #f0f0f0;
+    overflow: hidden;
+
+    & > span {
+      place-items: center;
+      inline-size: 3.75rem;
+      block-size: 3.75rem;
+    }
+  }
+
+  .naming {
+    & > p {
+      min-block-size: 1.875rem;
+      margin: 0.4375rem 0 0.0625rem 0.1875rem;
+      font-weight: bold;
+    }
+
+    & > input {
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: max(1.5625rem, var(--size-control));
+    }
+  }
+
+  .choice {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    align-self: end;
+    justify-content: space-between;
+    margin-inline-start: 0.8125rem;
+
+    & > :last-child > button {
+      min-inline-size: 7.8125rem;
+      min-block-size: max(1.75rem, var(--size-control));
+    }
+  }
+}
