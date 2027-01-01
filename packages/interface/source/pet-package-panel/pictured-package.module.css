@@ -50,7 +50,7 @@
     align-items: center;
     align-self: end;
     justify-content: space-between;
-    margin-inline-start: 0.8125rem;
+    margin-inline: 0.8125rem 0.125rem;
 
     & > :last-child > button {
       min-inline-size: 7.8125rem;
