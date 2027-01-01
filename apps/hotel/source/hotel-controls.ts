@@ -10,7 +10,6 @@ import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
-import { keepLoaded } from './keep-loaded.ts';
 import type { FigureDresser } from './load-figure-dresser.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { locateMessageImage } from './locate-message-image.ts';
@@ -42,14 +41,12 @@ export interface ControlSources {
   readonly loadDresser: () => Promise<FigureDresser>;
 }
 
-const createLazyHorsePainter = (art: RoomArt, artSources: ArtSources) => {
-  const loadPainter = keepLoaded(async () => (await import('./treated-horse.ts')).createHorsePainter(art, artSources));
-  return async (treatmentTypeId: number | undefined) => (await loadPainter())(treatmentTypeId);
-};
-
 const createHotelFileControls = (
   { art, artSources, session, settings, stage, world }: ControlSources,
-  { loadRewardDescriber }: Pick<HotelControls['progress'], 'loadRewardDescriber'>,
+  {
+    loadPetGroomer,
+    loadRewardDescriber,
+  }: Pick<HotelControls['companions'], 'loadPetGroomer'> & Pick<HotelControls['progress'], 'loadRewardDescriber'>,
 ): Pick<
   HotelControls,
   'announcements' | 'habboPages' | 'loadPanelArt' | 'loadPanelCommands' | 'loadWindowTexts' | 'painters'
@@ -77,7 +74,8 @@ const createHotelFileControls = (
     loadFigureImage: art.loadFigureImage,
     loadTurnedFigure: art.loadTurnedFigure,
     loadBreedColors: async (typeId) => (await art.loadPetArt(typeId))?.breedColors ?? new Map(),
-    loadTreatedHorse: createLazyHorsePainter(art, artSources),
+    loadTreatedHorse: async (productTypeId) =>
+      (await import('./treated-horse.ts')).loadTreatedHorse(art, loadPetGroomer(), productTypeId),
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     loadHabbiconImage: async (habbiconId, isPlain = false) => {
       const picture = await artSources.habbicons.loadPicture(habbiconId, isPlain);
@@ -175,7 +173,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const profile = createProfileControls(sources);
   const progress = createProgressControls(sources, { badges, shop: shopControls.shop });
   return {
-    ...createHotelFileControls(sources, progress),
+    ...createHotelFileControls(sources, { ...companions, ...progress }),
     ...createAvatarControls(sources),
     badges,
     building: stage.building,

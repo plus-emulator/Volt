@@ -22,9 +22,7 @@ export const TreatmentPanel = (props: LivePanelProps) => {
   const [pickedId, setPickedId] = createSignal<number>();
   const groomer = createMemo(() => companions.loadPetGroomer());
   const groom = (pet: Avatar, treatment: Treatment): Avatar =>
-    isHorseTreatment(treatment)
-      ? { ...pet, figure: groomer()({ figure: pet.figure, treatment, typeId: product().typeId }) }
-      : pet;
+    isHorseTreatment(treatment) ? { ...pet, figure: groomer()(pet.figure, product().typeId) } : pet;
   const choice = createMemo(() => {
     const pet = patients().find(({ accountId }) => accountId === pickedId());
     const treatment = findTreatment(className());

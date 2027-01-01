@@ -2,9 +2,12 @@ import { packFurnitureColumn } from './pack-furniture-column.ts';
 import type { JsonObject } from './read-json.ts';
 
 const COAT_TYPE = 13;
-const HAIRSTYLE_TYPE = 14;
 const HAIR_DYE_TYPE = 15;
-const SADDLE_TYPE = 16;
+const PART_TREATMENTS: ReadonlyMap<unknown, string> = new Map([
+  [14, 'hairstyle'],
+  [HAIR_DYE_TYPE, 'hairDye'],
+  [16, 'saddle'],
+]);
 const COATS =
   'Null Black White Grey Red Orange Pink Green Lime Blue Light-Blue Dark-Blue Yellow Brown Dark-Brown Beige Cyan Purple Gold'.split(
     ' ',
@@ -26,8 +29,10 @@ const packParts = (layers = '', shapes = '', palettes = ''): string => {
 const packTreatment = ({ customparams, specialtype }: JsonObject): string => {
   const [, first = '', second, third] = String(customparams).split(' ');
   if (specialtype === COAT_TYPE) return COATS.includes(first) ? `coat ${COATS.indexOf(first)}` : '';
-  if (specialtype === HAIR_DYE_TYPE) return packParts(first, '', second);
-  return specialtype === HAIRSTYLE_TYPE || specialtype === SADDLE_TYPE ? packParts(first, second, third) : '';
+  const treatment = PART_TREATMENTS.get(specialtype);
+  if (!treatment) return '';
+  const parts = specialtype === HAIR_DYE_TYPE ? packParts(first, '', second) : packParts(first, second, third);
+  return parts && `${treatment} ${parts}`;
 };
 
 export const packTreatments = ({ roomitemtypes }: JsonObject): string =>

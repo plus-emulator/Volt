@@ -3,7 +3,6 @@ import type {
   BotSpeech,
   Breeding,
   CompanionReference,
-  HorseTreatment,
   Companions,
   OwnedCompanion,
   PlantPair,
@@ -16,11 +15,7 @@ export interface PetNames {
   readonly nameTrick: (trick: number) => string;
 }
 
-export type PetGroomer = (product: {
-  readonly figure: string;
-  readonly treatment: HorseTreatment;
-  readonly typeId: number;
-}) => string;
+export type PetGroomer = (figure: string, productTypeId: number) => string;
 
 export interface PetCare {
   readonly mount: (petId: number) => void;

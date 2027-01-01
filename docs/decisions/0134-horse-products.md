@@ -2,8 +2,8 @@
 
 Draft of 1 January 2027.
 
-The window that treats a horse shows the horse after the treatment, as the official client does. The client must know which parts a saddle, a hairstyle or a dye changes. The hotel's furniture data says this, but the client does not load that large file.
+The window that treats a horse and the shop both show the horse after the treatment, as the official client does. The client must know which parts a saddle, a hairstyle or a dye changes. The hotel's furniture data says this, but the client does not load that large file.
 
-`pack:assets` therefore writes `pet-products.txt`, one line for each floor furniture, in the order of the other furniture columns. The client loads it when the player opens a treatment.
+`pack:assets` therefore writes `furniture-treatments.txt`, one line for each floor furniture, in the order of the other furniture columns. A line names the treatment and its numbers, such as `coat 12` or `saddle 4 9 0`. The client loads it when the player opens a treatment or a shop page with horse products. One groomer reads it for both.
 
 A hotel must pack its assets again before the preview works.

@@ -40,14 +40,5 @@ export const readBreedColors = (palettes: unknown): ReadonlyMap<number, BreedCol
     };
   });
 
-const FIRST_BREED = 1;
-
-export const readCoats = (palettes: unknown): ReadonlyMap<number, number> =>
-  new Map(
-    [...mapNumberedEntries(palettes, ({ breed, colorTag }) => ({ breed, coat: readNumber(colorTag, -1) }))]
-      .filter(([, { breed }]) => breed === FIRST_BREED)
-      .map(([paletteNumber, { coat }]) => [coat, paletteNumber]),
-  );
-
 export const recolorPalette = (palette: ArrayLike<number>, colors: ColorPalette): Uint32Array =>
   Uint32Array.from(palette, (color) => (color & ALPHA_MASK) | (colors[(color >>> GREEN_SHIFT) & CHANNEL_MASK] ?? 0));

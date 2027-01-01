@@ -21,7 +21,6 @@ import {
   type BreedColors,
   type ColorPalette,
   readBreedColors,
-  readCoats,
   readColorPalettes,
   recolorPalette,
 } from './recolor-palette.ts';
@@ -56,7 +55,6 @@ interface PetArtOptions {
   readonly gestures: AnimationNumbers;
   readonly palettes: ReadonlyMap<number, ColorPalette>;
   readonly breedColors: ReadonlyMap<number, BreedColors>;
-  readonly coats: ReadonlyMap<number, number>;
 }
 
 export interface PosedPet {
@@ -87,10 +85,6 @@ export class PetArt {
 
   get breedColors(): ReadonlyMap<number, BreedColors> {
     return this.#options.breedColors;
-  }
-
-  get coats(): ReadonlyMap<number, number> {
-    return this.#options.coats;
   }
 
   findShadow({ bodyRotation }: Avatar): SpriteImage | undefined {
@@ -239,7 +233,6 @@ export const readPetArt = (name: string, bundle: ArtBundle): PetArt | undefined 
       gestures: readAnimationNumbers(gestures),
       palettes: readColorPalettes(palettes),
       breedColors: readBreedColors(palettes),
-      coats: readCoats(palettes),
     })
   );
 };
