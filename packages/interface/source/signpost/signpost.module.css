@@ -1,0 +1,42 @@
+@keyframes arrive {
+  from {
+    transform: translateY(var(--arrival));
+  }
+}
+
+@keyframes sway {
+  50% {
+    translate: 0 var(--sway);
+  }
+}
+
+@layer components {
+  .arrow {
+    --arrival: -25rem;
+    --sway: -0.3125rem;
+
+    position: fixed;
+    position-anchor: --signpost;
+    inset: auto auto calc(anchor(top) + 0.625rem);
+    justify-self: anchor-center;
+    inline-size: 2.875rem;
+    block-size: 2.875rem;
+    background: var(--icon-signpost) center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+    animation:
+      arrive 0.45s linear,
+      sway 1.047s 0.45s infinite;
+
+    &[data-side="under"] {
+      --sway: 0.3125rem;
+
+      inset-block: calc(anchor(bottom) + 0.625rem) auto;
+      scale: 1 -1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
