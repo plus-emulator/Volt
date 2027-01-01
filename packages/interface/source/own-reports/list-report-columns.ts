@@ -41,9 +41,11 @@ export const listReportColumns = ({
     title: readText('report.status.col.appeal_status'),
     share: 0.18,
     alignment: 'start',
-    read: ({ decision, id }) => ({
+    read: ({ decision, id, subjectName }) => ({
       text: readText(decision ? 'report.status.state.decided' : 'report.status.state.pending'),
-      question: { title: readText('report.status.info.title'), isAsked: isAsked(id), onAsk: () => onAsk(id) },
+      ...(subjectName && {
+        question: { title: readText('report.status.info.title'), isAsked: isAsked(id), onAsk: () => onAsk(id) },
+      }),
     }),
   },
 ];
