@@ -1,5 +1,6 @@
 import type { EarnedKind, Earning, EarningSource } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
+import { DUCKETS } from '../currency.ts';
 import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
 import { LookButton } from '../look-button/look-button.tsx';
@@ -38,7 +39,6 @@ const EARNING_ROWS: readonly EarningChoice[] = [
   { source: 'agencies', titleKey: 'earnings.agency.label', kinds: ['credits'] },
 ];
 
-const DUCKETS = 0;
 const EARNINGS_RULES: WindowRules = { size: [422, 536], place: 'center', margins: [35, 6, 6] };
 
 const countDuckets = (earnings: readonly Earning[], source: EarningSource | undefined): number =>

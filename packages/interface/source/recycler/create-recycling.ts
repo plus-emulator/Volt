@@ -2,12 +2,12 @@ import type { OwnedFurniture, Price } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { DUCKETS } from '../currency.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { createSpin, type Spin } from './create-spin.ts';
 
-const DUCKETS = 0;
 const WILD_CLASS = 'wf_act_reset_timers';
 
 type Refusal = 'catalog.alert.recycler.inventory' | 'recycler.alert.privateroom' | 'recycler.alert.trading';

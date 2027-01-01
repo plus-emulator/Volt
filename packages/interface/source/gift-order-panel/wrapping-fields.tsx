@@ -3,6 +3,7 @@ import { createMemo, Loading, Show } from 'solid-js';
 import type { ShapeFinder } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
+import { priceInCredits } from '../price-in-credits.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './gift-order-panel.module.css';
@@ -97,10 +98,7 @@ export const WrappingFields = (props: WrappingFieldsProps) => {
       <span class={styles['boxPrice']}>
         <Show when={isPaid()} fallback={readText('catalog.gift_wrapping_new.freeprice')}>
           {readText('catalog.gift_wrapping_new.price', { price: '' })}
-          <PriceTag
-            price={{ credits: props.options.price, points: 0, pointsType: 0 }}
-            locateImage={props.locateImage}
-          />
+          <PriceTag price={priceInCredits(props.options.price)} locateImage={props.locateImage} />
         </Show>
       </span>
       <Stepper
