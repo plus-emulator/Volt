@@ -7,10 +7,12 @@ import type {
     MenuName,
     PluginChat,
     PluginChatField,
+    PluginChatLines,
     PluginEvents,
     PluginGameData,
     PluginHandle,
     PluginHooks,
+    PluginHotelTexts,
     PluginMenus,
     PluginNotifications,
     PluginRoomTools,
@@ -24,9 +26,11 @@ import type {
 } from '../../packages/plugin-sdk';
 import { LocalizeBadgeName, localizeWithFallback, PlaySound, WiredSelectionVisualizer } from '../api';
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
-import { folderFileUrl, isComponent, versionedUrl } from './loading';
+import { folderFileUrl, isComponent, isPlainObject, versionedUrl } from './loading';
 import { addChatFieldKeyHandler, setChatFieldPopup, setChatFieldText, useChatFieldState } from './chatField';
-import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
+import { setChatLineText } from './chatLines';
+import { addMissingTextsHandler, clearHotelTexts, replaceHotelTexts } from './hotelTexts';
+import { addChatCommand, changedText, COMMAND_RULE, escapeHtml, hasVisibleText, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
 import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
@@ -37,7 +41,7 @@ import { watchRoomTile } from './roomTile';
 
 type ExtensionApi = Pick<
     VoltPluginApi,
-    'menus' | 'roomTools' | 'chat' | 'settings' | 'screen' | 'notifications' | 'sounds' | 'state' | 'gameData' | 'events' | 'hooks'
+    'menus' | 'roomTools' | 'chat' | 'settings' | 'screen' | 'notifications' | 'sounds' | 'state' | 'gameData' | 'hotelTexts' | 'events' | 'hooks'
 >;
 
 interface PluginTools {
@@ -355,8 +359,17 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
+    const lines: PluginChatLines = {
+        setText: (id, text) => {
+            const shown = changedText({ 'chat.lines.setText()': text }, 'chat.lines.setText()', '');
+
+            return !plugin.stopped && hasVisibleText(shown) && setChatLineText(id, shown);
+        }
+    };
+
     const chat: PluginChat = {
         field,
+        lines,
         registerCommand: (command, handler) => {
             if (!isOwnCommand(pluginId, command)) throw new Error(`The command "${command}" is not allowed: ${COMMAND_RULE}`);
 
@@ -496,6 +509,32 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
+    let areTextsRecorded = false;
+
+    const hotelTexts: PluginHotelTexts = {
+        replace: (replacements) => {
+            if (!isPlainObject(replacements)) throw new TypeError('hotelTexts.replace() needs an object of hotel texts and the texts to show');
+
+            if (plugin.stopped) return 0;
+
+            if (!areTextsRecorded) {
+                areTextsRecorded = true;
+                record(() => clearHotelTexts(pluginId));
+            }
+
+            return replaceHotelTexts(pluginId, replacements);
+        },
+        clear: () => {
+            if (!plugin.stopped) clearHotelTexts(pluginId);
+        },
+        onMissing: (handler) => {
+            checkFunction(handler, 'hotelTexts.onMissing()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            return { remove: record(addMissingTextsHandler(pluginId, guard(plugin, 'the missing texts handler', handler))) };
+        }
+    };
 
     const events: PluginEvents = {
         on: (name, handler) => {
@@ -525,5 +564,5 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
-    return { menus, roomTools, chat, settings, screen, notifications, sounds, state: readOnlyState, gameData: gameDataApi, events, hooks };
+    return { menus, roomTools, chat, settings, screen, notifications, sounds, state: readOnlyState, gameData: gameDataApi, hotelTexts, events, hooks };
 };

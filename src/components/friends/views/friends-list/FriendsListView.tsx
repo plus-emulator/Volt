@@ -1,11 +1,12 @@
 import { RemoveFriendComposer, SendRoomInviteComposer } from '@volt/renderer';
-import { CSSProperties, FC, PointerEvent, ReactNode, RefObject, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FC, PointerEvent, ReactNode, RefObject, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, IsPhoneLayout, LocalizeText, MessengerFriend, MessengerRequest, OpenUrl, SendMessageComposer, useVoltLayout } from '../../../../api';
 import thumbDefault from '../../../../assets/images/habbo-skin/slices/scroll-thumb-v.png';
 import thumbPressed from '../../../../assets/images/habbo-skin/slices/scroll-thumb-v-pressed.png';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { getClassicScrollbarMetrics } from '../../../../common/scroll-area/classicScrollbar.helpers';
 import { useFriends, useFriendsListWindow, useNotificationActions } from '../../../../hooks';
+import { getHotelTextsRevision, subscribeHotelTexts } from '../../../../plugins/hotelTexts';
 import './FriendsListView.css';
 import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationView';
 import { FRIENDS_DIALOG_SIZES, FriendsDialogSnapshot, FriendsRoomInviteView } from './FriendsListRoomInviteView';
@@ -167,7 +168,9 @@ export const FriendsListView: FC<{}> = (props) => {
     };
     const stopResize = () => { resizeStart.current = null; };
 
-    const sections = useMemo(() => getFriendListSections(onlineFriends, offlineFriends, settings?.categories), [onlineFriends, offlineFriends, settings]);
+    // The names of the two fixed sections are hotel texts.
+    const textsRevision = useSyncExternalStore(subscribeHotelTexts, getHotelTextsRevision);
+    const sections = useMemo(() => getFriendListSections(onlineFriends, offlineFriends, settings?.categories), [onlineFriends, offlineFriends, settings, textsRevision]);
     const categories = useMemo(() => {
         const filter = (friend: MessengerFriend) => !appliedFriendSearch || friend.name.toLowerCase().includes(appliedFriendSearch);
         return sections.map((section) => ({ id: section.id, name: section.name, allFriends: section.friends, friends: section.friends.filter(filter) }));

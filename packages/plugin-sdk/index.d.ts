@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.10. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.11. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -33,6 +33,8 @@ export interface VoltPluginApi {
     readonly state: PluginStateApi;
     /** Since API 1.2. */
     readonly gameData: PluginGameData;
+    /** Since API 1.11. */
+    readonly hotelTexts: PluginHotelTexts;
     /** Since API 1.2. */
     readonly events: PluginEvents;
     /** Since API 1.2. */
@@ -407,6 +409,18 @@ export interface PluginChat {
     registerCommand(command: string, handler: (args: string[], text: string) => void): PluginHandle;
     /** Since API 1.6. */
     readonly field: PluginChatField;
+    /** Since API 1.11. */
+    readonly lines: PluginChatLines;
+}
+
+/** Since API 1.11. The chat lines of the room the player is in. */
+export interface PluginChatLines {
+    /**
+     * Changes the text of a chat line in the room and in the chat history. `id` comes from the event `chat.received`. The text is plain text
+     * of at most 1,000 characters. The player can still see the original text: as a hover hint on a computer, and as a second line in the chat history
+     * on a phone. A report always sends the original text. False when nothing can show the text any more, or the text has no visible character.
+     */
+    setText(id: number, text: string): boolean;
 }
 
 /** The text and the focus of the chat field of the room. */
@@ -627,6 +641,33 @@ export interface PluginGameData {
     currency(type: number): CurrencyInfo;
 }
 
+/**
+ * Since API 1.11. Shows other texts in the place of the hotel texts: the localization texts, the names and descriptions of furni and
+ * products, and the captions and texts of catalog pages. Texts of players are never part of this.
+ */
+export interface PluginHotelTexts {
+    /**
+     * Gives Volt replacements: the key is a hotel text exactly as the hotel has it, the value is the text to show in its place.
+     * New entries come on top of the earlier ones. Returns how many Volt took, and throws a `TypeError` for a value that is not an object.
+     *
+     * Volt drops a replacement that does not have the same HTML tags in the same order, does not have the same `%name%` parameters, has more
+     * line breaks, starts with `event:`, `http://`, `https://`, `/` or `:` or like another address, has `${`, `%{` or `<!` in it, is the key
+     * of a hotel text, or is much longer than the hotel text. The page "Extension points" has the full list.
+     */
+    replace(replacements: Record<string, string>): number;
+    /**
+     * Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts to this plugin
+     * again. A text that Volt drew but did not report or replace yet comes in the next batch.
+     */
+    clear(): void;
+    /**
+     * Calls the handler with hotel texts that Volt drew and that no plugin has a replacement for.
+     * Texts come in batches, at most every 250 ms. Each handler gets a text once until its plugin calls `clear()`, and only texts that Volt
+     * draws after the handler was added. Links, paths, commands and other values that the client uses never come.
+     */
+    onMissing(handler: (texts: string[]) => void): PluginHandle;
+}
+
 /** An avatar in the room: a player, a pet or a bot. */
 export interface RoomAvatar {
     kind: 'user' | 'pet' | 'bot' | 'rentable-bot';
@@ -640,6 +681,8 @@ export interface RoomAvatar {
 export type AvatarClicked = RoomAvatar;
 
 export interface ChatReceived {
+    /** Since API 1.11. The id of this chat line, for `volt.chat.lines.setText`. */
+    id: number;
     roomIndex: number;
     /** The user id, or -1 for a pet or a bot. */
     userId: number;

@@ -1,6 +1,6 @@
 import { RoomObjectVariable } from '@volt/renderer';
 import { FC, useMemo } from 'react';
-import { GetOwnRoomObject, LocalizeText } from '../../../api';
+import { GetOwnRoomObject, LocalizeText, localizeWithFallback } from '../../../api';
 import { Button, Text } from '../../../common';
 import { WiredDropdown } from './WiredDropdown';
 import { useWiredNative } from './WiredNativeContext';
@@ -47,14 +47,7 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
         return values;
     }, [handItemId, extraItemIds]);
 
-    const getLabel = (value: number) => {
-        const key = `handitem${value}`;
-        const localized = LocalizeText(key);
-
-        if (localized && localized !== key) return localized;
-
-        return `${value}`;
-    };
+    const getLabel = (value: number) => localizeWithFallback(`handitem${value}`, `${value}`);
 
     const copyOwnHandItem = () => {
         const roomObject = GetOwnRoomObject();

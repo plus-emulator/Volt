@@ -52,7 +52,7 @@ export const AvatarInfoPetTrainingPanelView: FC<{}> = (props) => {
                             <Button
                                 key={index}
                                 disabled={!petTrainInformation.enabledCommands.includes(command)}
-                                onClick={() => processPetAction(petData.name, LocalizeText(`pet.command.${command}`))}
+                                onClick={() => processPetAction(petData.name, LocalizeText(`pet.command.${command}`, null, null, true))}
                             >
                                 {LocalizeText(`pet.command.${command}`)}
                             </Button>

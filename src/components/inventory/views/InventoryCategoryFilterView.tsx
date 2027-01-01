@@ -7,7 +7,7 @@ import {
     furniMainFilterKey,
     furniTypeFilterKey,
     IsTouchLayout,
-    LocalizeText,
+    localizeWithFallback,
     useVoltLayout
 } from '../../../api';
 
@@ -64,15 +64,7 @@ const FILTER_LABELS: Record<string, string> = {
 };
 
 // The v75 captions are fixed external texts, so they win over whatever the hotel texts spell differently.
-const localizeOr = (key: string, fallback: string) => {
-    if (FILTER_LABELS[key]) return FILTER_LABELS[key];
-
-    const value = LocalizeText(key);
-
-    if (value && value !== key) return value;
-
-    return fallback;
-};
+const localizeOr = (key: string, fallback: string) => FILTER_LABELS[key] || localizeWithFallback(key, fallback);
 
 export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> = (props) => {
     const {

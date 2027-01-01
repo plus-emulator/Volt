@@ -2,7 +2,7 @@ import { IObjectData, IRoomEngine } from '@volt/renderer';
 import floorIcon from '../../assets/images/inventory/air/furni-icon-floor.png';
 import landscapeIcon from '../../assets/images/inventory/air/furni-icon-landscape.png';
 import wallpaperIcon from '../../assets/images/inventory/air/furni-icon-wallpaper.png';
-import { LocalizeText } from '../utils';
+import { LocalizeText, localizeWithFallback } from '../utils';
 import { FurniCategory } from './FurniCategory';
 import { FurnitureItem } from './FurnitureItem';
 import { IFurnitureItem } from './IFurnitureItem';
@@ -337,9 +337,7 @@ export class GroupItem {
         if (this._category === FurniCategory.POSTER) key = 'poster_' + k.stuffData.getLegacyString() + '_desc';
         else key = (this.isWallItem ? 'wallItem.desc.' : 'roomItem.desc.') + k.type;
 
-        const value = LocalizeText(key);
-
-        this._description = value && value !== key ? value : '';
+        this._description = localizeWithFallback(key, '');
     }
 
     private setIcon(): void {

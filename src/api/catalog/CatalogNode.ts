@@ -1,4 +1,5 @@
 import { NodeData } from '@volt/renderer';
+import { hotelText } from '../../plugins/hotelTexts';
 import { ICatalogNode } from './ICatalogNode';
 
 let nextNodeId = 1;
@@ -52,6 +53,10 @@ export class CatalogNode implements ICatalogNode {
     }
 
     public get localization(): string {
+        return hotelText(this._localization);
+    }
+
+    public get hotelLocalization(): string {
         return this._localization;
     }
 

@@ -32,7 +32,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
 
             if (!normalizedSearch.length) return true;
 
-            return `${chat.name} ${chat.message || ''}`.toLowerCase().includes(normalizedSearch);
+            return `${chat.name} ${chat.message || ''} ${chat.changedMessage ?? ''}`.toLowerCase().includes(normalizedSearch);
         });
     }, [chatHistory, roomSession?.roomId, hidePets, search]);
 
@@ -73,7 +73,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
         if (!contentRef.current || !isAutoScrollEnabled) return;
 
         scrollToLatest();
-    }, [roomChatHistory.length, isAutoScrollEnabled, scrollToLatest]);
+    }, [roomChatHistory.length, roomChatHistory.at(-1)?.changedMessage, isAutoScrollEnabled, scrollToLatest]);
 
     return (
         <VoltCardView
@@ -143,13 +143,13 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                     />
                                 )}
                                 {hideBalloons && (
-                                    <div onClick={onClickChat}>
+                                    <div title={chat.originalText} onClick={onClickChat}>
                                         <b>{chat.name}: </b>
-                                        <span className={messageClassName} dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(chat.message) }} />
+                                        <span className={messageClassName} dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(chat.changedMessage ?? chat.message) }} />
                                     </div>
                                 )}
                                 {!hideBalloons && (
-                                    <div className="bubble-container relative inline-flex items-start">
+                                    <div className="bubble-container relative inline-flex items-start" title={chat.originalText}>
                                         {chat.style === 0 && (
                                             <div
                                                 className="absolute -top-px left-px w-[30px] h-[calc(100%-0.5px)] rounded-[7px] z-1"
@@ -174,7 +174,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                                 <b className="username">{chat.name}: </b>
                                                 <span
                                                     className={messageClassName}
-                                                    dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(`${chat.message}`) }}
+                                                    dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(chat.changedMessage ?? `${chat.message}`) }}
                                                     onClick={onClickChat}
                                                 />
                                             </div>

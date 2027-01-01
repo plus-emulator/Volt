@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { LocalizeText } from '../../api';
+import { localizeWithFallback } from '../../api';
 import { Base, Column, Text } from '../../common';
 import { getDisconnectReasonKey, getReconnectPresentation, useConnectionState } from '../../hooks';
 
@@ -15,12 +15,6 @@ const DISCONNECT_FALLBACKS: Record<string, { title: string, info: string }> = {
     idle: { title: 'Idle disconnection!', info: 'You were away for too long, so the hotel closed your session.' },
     incompatible_client_version: { title: 'Old version. Please update!', info: 'Please reload the page to get the latest version.' },
     generic: { title: 'Disconnected', info: 'You have been disconnected. Please try again.' }
-};
-
-const localizeOr = (key: string, fallback: string): string => {
-    const value = LocalizeText(key);
-
-    return (!value || (value === key)) ? fallback : value;
 };
 
 export const ReconnectView: FC<{}> = () => {
@@ -40,17 +34,17 @@ export const ReconnectView: FC<{}> = () => {
                         &#9888;
                     </Text>
                     <Text fontSizeCustom={18} variant="white" className="text-center font-semibold">
-                        {localizeOr('disconnected.' + key, fallback.title)}
+                        {localizeWithFallback('disconnected.' + key, fallback.title)}
                     </Text>
                     <Text fontSizeCustom={14} variant="white" className="text-center opacity-70">
-                        {localizeOr('disconnected.info.' + key, fallback.info)}
+                        {localizeWithFallback('disconnected.info.' + key, fallback.info)}
                     </Text>
                     <Base className="mt-2 flex gap-3">
                         <a
                             href={window.location.origin + '/'}
                             className="px-6 py-2 rounded-lg bg-[#3b82f6] text-white font-semibold cursor-pointer hover:bg-[#2563eb] transition-colors no-underline"
                         >
-                            {localizeOr('disconnected.back_to_hotel', 'Back to Hotel')}
+                            {localizeWithFallback('disconnected.back_to_hotel', 'Back to Hotel')}
                         </a>
                     </Base>
                 </Column>

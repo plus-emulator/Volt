@@ -426,6 +426,7 @@ export default defineConfig({
     base: process.env.VITE_BASE || './',
     plugins: [
         react({
+            // Parts that the compiler caches keep their old hotel texts: the redraw in src/App.tsx does not reach them.
             babel: {
                 plugins: [
                     [ 'babel-plugin-react-compiler', ReactCompilerConfig ]

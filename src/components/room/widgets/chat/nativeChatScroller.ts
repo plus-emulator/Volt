@@ -168,6 +168,9 @@ export class NativeChatScroller {
     private speakerX = new Map<number, number | null>();
     // The last simulate() ended without a collision, so nothing moves until the next insert, scroll or cleanup.
     private settled = true;
+    // Chats whose text a plugin changed since they were placed.
+    private newTexts = new WeakSet<ChatBubbleMessage>();
+    private mustSettle = false;
 
     configure(mode: number, speed: number, fontScale = 1) {
         this.line = mode === 1;
@@ -176,8 +179,7 @@ export class NativeChatScroller {
             this.fontScale = fontScale;
             for (const bubble of this.bubbles) {
                 if (!bubble.chat) continue;
-                const geometry = getNativeChatGeometry(bubble.chat.styleId);
-                bubble.body.height = (geometry.unlimitedHeight ? stackHeight(bubble.chat) : Math.min(Math.trunc(108 * fontScale), stackHeight(bubble.chat))) - 10 - bubble.overlap.y - bubble.overlap.height;
+                bubble.body.height = this.getBodyHeight(bubble.chat);
             }
         }
     }
@@ -194,10 +196,10 @@ export class NativeChatScroller {
 
     register(chat: ChatBubbleMessage, mode: number) {
         const existing = this.bubbles.find((bubble) => bubble.chat === chat);
-        const geometry = getNativeChatGeometry(chat.styleId);
-        const overlap = geometry.overlap;
+        const overlap = getNativeChatGeometry(chat.styleId).overlap;
         const width = chat.width - overlap.x - overlap.width;
-        const height = (geometry.unlimitedHeight ? stackHeight(chat) : Math.min(Math.trunc(108 * this.fontScale), stackHeight(chat))) - 10 - overlap.y - overlap.height;
+        const height = this.getBodyHeight(chat);
+        const hasNewText = this.newTexts.delete(chat);
         if (existing) {
             // A remeasured bubble keeps its centred reflow without changing collider mode.
             existing.body.x += (existing.body.width - width) / 2;
@@ -213,6 +215,7 @@ export class NativeChatScroller {
             chat.left = existing.writtenLeft;
             chat.top = existing.writtenTop;
             if (chat.elementRef) chat.elementRef.style.visibility = this.clock - existing.created > 150 ? 'visible' : 'hidden';
+            if (hasNewText) this.mustSettle = true;
             return;
         }
         const line = mode === 1;
@@ -251,6 +254,30 @@ export class NativeChatScroller {
         this.writeVisual(bubble, initialX, body.y - overlap.y);
         if (chat.elementRef) chat.elementRef.style.visibility = 'hidden';
         if (line) this.lastScroll = this.clock;
+    }
+
+    markNewText(chat: ChatBubbleMessage) { this.newTexts.add(chat); }
+
+    // A changed text can be taller than any line a user can type, so its whole bubble counts.
+    private getBodyHeight(chat: ChatBubbleMessage) {
+        const { overlap, unlimitedHeight } = getNativeChatGeometry(chat.styleId);
+        const height = stackHeight(chat);
+        return (unlimitedHeight || chat.originalText !== null ? height : Math.min(Math.trunc(108 * this.fontScale), height)) - 10 - overlap.y - overlap.height;
+    }
+
+    // A changed text takes its place, and pushes its neighbours, at once. The usual slow move would leave it over them.
+    private settleNow() {
+        this.mustSettle = false;
+        this.settled = this.simulate();
+        for (const bubble of this.bubbles) {
+            if (!bubble.chat) continue;
+            const shiftX = Math.trunc(bubble.body.x - bubble.overlap.x) - bubble.targetX;
+            const shiftY = Math.trunc(bubble.body.y - bubble.overlap.y) - bubble.targetY;
+            if (!shiftX && !shiftY) continue;
+            bubble.visualX += shiftX; bubble.startX += shiftX; bubble.targetX += shiftX;
+            bubble.visualY += shiftY; bubble.startY += shiftY; bubble.targetY += shiftY;
+            this.writeVisual(bubble, bubble.visualX, bubble.visualY);
+        }
     }
 
     private moveX(bubble: Collider, amount: number) {
@@ -329,6 +356,7 @@ export class NativeChatScroller {
     advance(elapsed: number, chats: readonly ChatBubbleMessage[]): number[] {
         this.clock += elapsed;
         this.speakerX.clear();
+        if (this.mustSettle) this.settleNow();
         const live = new Set(chats);
         this.bubbles = this.bubbles.filter((bubble) => !bubble.chat || live.has(bubble.chat));
         for (const bubble of this.bubbles) {

@@ -106,24 +106,19 @@ export const PurseView: FC<{}> = (props) => {
         return types;
     }, []);
 
-    const joinLabel = useMemo(() => localizeWithFallback('purse.clubdays.zero.amount.text', 'Get'), []);
+    const joinLabel = localizeWithFallback('purse.clubdays.zero.amount.text', 'Get');
 
     // Purse club indicator (DMe): "Join" while periods * 31 + days is below one, else the minutes left under a day or the days.
     const clubDaysLeft = purse ? (purse.clubPeriods * 31) + purse.clubDays : 0;
-    const clubLabel = useMemo(() => {
-        if (!purse || clubDaysLeft < 1) return joinLabel;
-        if (purse.minutesUntilExpiration > -1 && purse.minutesUntilExpiration < 60 * 24) {
-            return FriendlyTime.shortFormat(purse.minutesUntilExpiration * 60);
-        }
-        return FriendlyTime.shortFormat(clubDaysLeft * 86400);
-    }, [purse, clubDaysLeft, joinLabel]);
+    const isLastClubDay = purse?.minutesUntilExpiration > -1 && purse.minutesUntilExpiration < 60 * 24;
+    const clubLabel = clubDaysLeft < 1 ? joinLabel : FriendlyTime.shortFormat(isLastClubDay ? purse.minutesUntilExpiration * 60 : clubDaysLeft * 86400);
 
-    const earningsLabel = useMemo(() => localizeWithFallback('earnings.title', 'Earnings'), []);
-    const helpLabel = useMemo(() => localizeWithFallback('toolbar.help', 'Help'), []);
+    const earningsLabel = localizeWithFallback('earnings.title', 'Earnings');
+    const helpLabel = localizeWithFallback('toolbar.help', 'Help');
     const helpLabelWidth = useHelpLabelWidth(helpLabel);
-    const logoutLabel = useMemo(() => localizeWithFallback('toolbar.logout', 'Log out'), []);
-    const settingsLabel = useMemo(() => localizeWithFallback('widget.memenu.settings', 'Settings'), []);
-    const clubTitle = useMemo(() => localizeWithFallback('catalog.club.hc', 'Habbo Club'), []);
+    const logoutLabel = localizeWithFallback('toolbar.logout', 'Log out');
+    const settingsLabel = localizeWithFallback('widget.memenu.settings', 'Settings');
+    const clubTitle = localizeWithFallback('catalog.club.hc', 'Habbo Club');
     const hasClubTime = clubDaysLeft >= 1;
 
     const openClub = useCallback((event: React.MouseEvent) => {

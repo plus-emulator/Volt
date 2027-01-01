@@ -1,6 +1,6 @@
 import { OpenPetPackageMessageComposer, PetFigureData, RoomSessionPetPackageEvent } from '@volt/renderer';
 import { useRef, useState } from 'react';
-import { LocalizeText, NotificationAlertType, SendMessageComposer } from '../../../api';
+import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../api';
 import { useVoltEvent } from '../../events';
 import { useNotification } from '../../notification';
 
@@ -21,10 +21,9 @@ export const getPetPackageNameError = (errorCode: number, info: string = null): 
     const key = `catalog.alert.petname.${PET_NAME_ERRORS[errorCode] ?? 'bobba'}`;
 
     if (info && info.length) {
-        const additionalKey = `${key}.additionalInfo`;
-        const additional = LocalizeText(additionalKey, ['additional_info'], [info]);
+        const additional = localizeWithFallback(`${key}.additionalInfo`, '', ['additional_info'], [info]);
 
-        if (additional && additional.length && additional !== additionalKey) return additional;
+        if (additional) return additional;
     }
 
     return LocalizeText(key);

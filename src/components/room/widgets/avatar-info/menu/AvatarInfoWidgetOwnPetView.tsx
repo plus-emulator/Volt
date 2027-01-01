@@ -96,7 +96,7 @@ export const AvatarInfoWidgetOwnPetView: FC<AvatarInfoWidgetOwnPetViewProps> = (
                     roomSession.removePetSaddle(avatarInfo.id);
                     break;
                 case 'breed':
-                    if (mode === MODE_NORMAL) roomSession.sendChatMessage(`${avatarInfo.name} ${LocalizeText('pet.command.46')}`, chatStyleId);
+                    if (mode === MODE_NORMAL) roomSession.sendChatMessage(`${avatarInfo.name} ${LocalizeText('pet.command.46', null, null, true)}`, chatStyleId);
                     else if (mode === MODE_MONSTER_PLANT) onRequestBreed?.(avatarInfo.id);
                     break;
                 case 'harvest':

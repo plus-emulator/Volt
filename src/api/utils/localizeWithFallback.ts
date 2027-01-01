@@ -17,4 +17,11 @@ export const localizeWithFallback = (
     fallback: string,
     parameters: string[] = null,
     replacements: string[] = null,
-): string => resolveLocalized(LocalizeText(key, parameters, replacements), key, fallback);
+): string => {
+    const localized = LocalizeText(key, parameters, replacements);
+
+    // Only the hotel's own text can tell that a text is missing: the replacement of a plugin can be equal to the key.
+    if (localized === key && LocalizeText(key, parameters, replacements, true) !== key) return localized;
+
+    return resolveLocalized(localized, key, fallback);
+};

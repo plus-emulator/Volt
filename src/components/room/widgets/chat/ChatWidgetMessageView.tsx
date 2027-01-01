@@ -19,12 +19,13 @@ const AIR_STYLE_IMAGES = Object.fromEntries(Object.entries(import.meta.glob('../
 const getTextLineHeight = (size: number) => Math.floor(19087 * size / 20480 * 20) / 20 + Math.floor(3891 * size / 20480 * 20) / 20;
 
 // Rendered lines: the native canvas is ceil(lines * (line + 1)) + 4 tall; HTML text yields one rect per line box.
-const countTextLines = (element: HTMLElement, lineHeight: number): number => {
+const countTextLines = (element: HTMLElement, lineHeight: number, isTextChanged: boolean): number => {
     const native = element.querySelector<HTMLElement>('.native-chat-text[data-native-chat-text="rendered"]');
 
     if (native) return Math.max(1, Math.round((native.offsetHeight - 4) / lineHeight));
 
-    const text = element.querySelector('.chat-text');
+    // A changed text can switch to letters the native font lacks, and the browser then draws it.
+    const text = element.querySelector(isTextChanged ? '.chat-text, .native-chat-text-accessible' : '.chat-text');
 
     if (!text) return 1;
 
@@ -42,7 +43,7 @@ const countTextLines = (element: HTMLElement, lineHeight: number): number => {
 
 interface ChatWidgetMessageViewProps {
     chat: ChatBubbleMessage;
-    makeRoom: (chat: ChatBubbleMessage, creationMode: number) => void;
+    makeRoom: (chat: ChatBubbleMessage, creationMode: number, hasNewText?: boolean) => void;
     mode?: number;
     bubbleWidth?: number;
     showPointer?: boolean;
@@ -50,9 +51,10 @@ interface ChatWidgetMessageViewProps {
     // makeRoom measures the bubble itself (once per frame for every new bubble), so the bubble
     // does not force a layout of its own when it mounts.
     measuredByMakeRoom?: boolean;
-    // The face and its colour are written onto chat after the bubble mounts. Passing them lets memo see that change.
+    // The face, its colour and a changed text are written onto chat after the bubble mounts. Passing them lets memo see that change.
     imageUrl?: string;
     color?: string;
+    formattedText?: string;
 }
 
 const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
@@ -82,6 +84,8 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     const anonymous = isNativeAnonymousStyle(chat.styleId);
     // Styles drawn from their AIR regpoints (PooledChatBubble.recreate, AIR PooledChatBubble.as:116-283).
     const airStyle = AIR_CHAT_BUBBLE_STYLES[chat.styleId] ?? null;
+    // style_normal's tint mask ends before the 2px TextField gutter; shirt colour cannot alter the text surface.
+    const nativeTextEnabled = (chat.styleId === 0 || (airStyle?.notification && anonymous)) && fontScale === 1;
 
     // PooledChatBubble adds the pointer to every non-anonymous bubble, so the sprite height the chat flow stacks with
     // (displayedHeight) includes the part of the pointer below the bubble (PooledChatBubble.as:228-233, 356-359).
@@ -89,6 +93,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     const [lineCount, setLineCount] = useState(1);
     const elementRef = useRef<HTMLDivElement>(null);
     const makeRoomRef = useRef(makeRoom);
+    const placedTextRef = useRef(chat.formattedText);
     const { onClickChat } = useOnClickChat();
     const formattedText = useMemo(() => SanitizeChatHtml(`${chat.formattedText}`), [chat.formattedText]);
 
@@ -108,6 +113,10 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         }
     }, [bubbleWidth, layout]);
 
+    const updateLineCount = (element: HTMLElement) => {
+        if (airStyle) setLineCount(countTextLines(element, getTextLineHeight(airStyle.fontSize * fontScale) + 1, chat.originalText !== null));
+    };
+
     useEffect(() => {
         const element = elementRef.current;
         if (!element) return;
@@ -118,14 +127,13 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
 
         chat.elementRef = element;
 
-        if (airStyle) setLineCount(countTextLines(element, getTextLineHeight(airStyle.fontSize * fontScale) + 1));
+        updateLineCount(element);
 
         setIsReady(true);
 
         makeRoomRef.current?.(chat, creationMode);
     }, [
         chat,
-        chat.formattedText,
         chatTextSize,
         isVisible,
         showPointer,
@@ -134,6 +142,26 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         airStyle,
         fontScale
     ]);
+
+    // Runs before the browser paints, so a new text, its height and its place show in the same frame.
+    const placeNewText = () => {
+        const element = elementRef.current;
+
+        if (!element) return;
+
+        updateLineCount(element);
+
+        makeRoomRef.current?.(chat, creationMode, true);
+    };
+
+    useLayoutEffect(() => {
+        if (placedTextRef.current === chat.formattedText) return;
+
+        placedTextRef.current = chat.formattedText;
+
+        // A native text reports when it is drawn. The old drawing stays until then.
+        if (!nativeTextEnabled) placeNewText();
+    }, [chat.formattedText]);
 
     useEffect(() => {
         if (chat.styleId !== 0) return;
@@ -156,7 +184,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         const observer = new ResizeObserver(() => {
             const { offsetWidth: width, offsetHeight: height } = element;
 
-            if (airStyle) setLineCount(countTextLines(element, getTextLineHeight(airStyle.fontSize * fontScale) + 1));
+            updateLineCount(element);
 
             if (width === chat.width && height === chat.height) return;
 
@@ -190,8 +218,6 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
 
     const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 2 ? ' font-bold' : ''}`;
     const maxBubbleWidth = layout === 'history' ? 335 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN ? 240 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE ? 2000 : 350;
-    // style_normal's tint mask ends before the 2px TextField gutter; shirt colour cannot alter the text surface.
-    const nativeTextEnabled = (chat.styleId === 0 || (airStyle?.notification && anonymous)) && fontScale === 1;
     const unlimitedHeight = getNativeChatGeometry(chat.styleId).unlimitedHeight;
 
     if (airStyle) {
@@ -231,6 +257,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
             <div
                 ref={elementRef}
                 className={`bubble-container native-room-bubble chat-text-size ${layout === 'history' ? 'native-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
+                title={chat.originalText}
                 style={{ '--chat-text-size': `${fontSize}px`, transition: 'none' } as CSSProperties}
                 onClick={() => {
                     if (!anonymous) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
@@ -288,6 +315,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
                                 transparent={chat.styleId !== 0}
                                 className={messageClassName}
                                 onClick={onClickChat}
+                                onTextChanged={placeNewText}
                             />
                         )}
                         {!nativeTextEnabled && (
@@ -307,6 +335,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         <div
             ref={elementRef}
             className={`bubble-container native-room-bubble chat-text-size ${layout === 'history' ? 'native-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
+            title={chat.originalText}
             style={{ '--chat-text-size': `${12 * fontScale}px`, transition: 'none' } as CSSProperties}
             onClick={() => {
                 if (!anonymous) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);

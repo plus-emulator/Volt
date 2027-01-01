@@ -1,5 +1,5 @@
 import { GetSessionDataManager, IFurnitureData } from '@volt/renderer';
-import { LocalizeText } from '../utils';
+import { localizeWithFallback } from '../utils';
 import { FurniCategory } from './FurniCategory';
 import { GroupItem } from './GroupItem';
 
@@ -156,9 +156,7 @@ const getDescription = (item: GroupItem): string => {
             key = `${item.isWallItem ? 'wallItem' : 'roomItem'}.desc.${item.type}`;
     }
 
-    const localized = LocalizeText(key);
-
-    return localized === key ? (getFurniData(item)?.description ?? '') : localized;
+    return localizeWithFallback(key, '') || (getFurniData(item)?.description ?? '');
 };
 
 export const filterFurnitureGroupItems = (groupItems: GroupItem[], searchValue: string, mainFilter: FurniMainFilter, typeFilter: string): GroupItem[] => {

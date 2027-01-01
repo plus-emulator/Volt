@@ -15,6 +15,7 @@ import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../.
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { getNodesByOfferIdFromMap } from '../../../../../hooks/catalog/useCatalog.helpers';
 import { readCatalogIndex } from '../../../../../hooks/catalog/useCatalogQueries';
+import { hotelText, searchHotelTexts } from '../../../../../plugins/hotelTexts';
 import {
     CATALOG_SEARCH_DEBOUNCE_MS,
     filterCatalogSearchNodes,
@@ -23,11 +24,12 @@ import {
     shouldRunCatalogSearch
 } from './catalogSearch.helpers';
 
-/** HabboCatalog.ensureSearchEntries: a furni is found by its name and by its product data name. */
-const getSearchTerms = (furniture: IFurnitureData): string[] => [
-    furniture.name,
-    (GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className))?.name
-];
+/** HabboCatalog.ensureSearchEntries: a furni is found by its name and by its product data name, in the words of the hotel and as Volt shows them. */
+const getSearchTerms = (furniture: IFurnitureData): string[] => {
+    const productData = GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className);
+
+    return [furniture.name, hotelText(furniture.name), productData?.hotelName, productData?.name];
+};
 
 export interface CatalogSearchViewProps {
     onSearchSubmit?: () => void;
@@ -53,18 +55,20 @@ export const CatalogSearchView: FC<CatalogSearchViewProps> = ({ onSearchSubmit }
 
             const index = readCatalogIndex(currentType);
             const nodesByOfferId = (offerId: number) => getNodesByOfferIdFromMap(offerId, index?.offersToNodes, true);
-            const matches = findCatalogSearchMatches(furnitureDatas, search, currentType, nodesByOfferId, getSearchTerms);
+            const matches = searchHotelTexts(() => findCatalogSearchMatches(furnitureDatas, search, currentType, nodesByOfferId, getSearchTerms));
             const offers: IPurchasableOffer[] = matches.offers.map((match) => new FurnitureOffer(match.furniture, match.offerId, match.isRent));
+            const nodes = searchHotelTexts(() => filterCatalogSearchNodes(search, matches.furniLines, matches.pageIds, rootNode));
 
             useCatalogStore.setState({ activeNodes: [], openNodes: [] });
-            setSearchResult(new SearchResult(search, offers, filterCatalogSearchNodes(search, matches.furniLines, matches.pageIds, rootNode)));
+            setSearchResult(new SearchResult(search, offers, nodes));
             setCurrentPage(
                 new CatalogPage(
                     -1,
                     'default_3x3',
                     new PageLocalization(
                         ['catalog_header_roombuilder', 'credits_v3_teaser'],
-                        [LocalizeText('catalog.search.results', ['count', 'needle'], [String(offers.length), search])]
+                        [LocalizeText('catalog.search.results', ['count', 'needle'], [String(offers.length), search])],
+                        false
                     ),
                     offers,
                     false,

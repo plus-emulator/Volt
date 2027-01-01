@@ -12,5 +12,6 @@
     "tour.report": "Report",
     "tour.rate": "Rate this room",
     "tour.level": "%name% is on the tour.",
-    "tour.hint": "Press Tab for :tour-roll"
+    "tour.hint": "Press Tab for :tour-roll",
+    "tour.brb": "be right back"
 }

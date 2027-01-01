@@ -10,7 +10,7 @@ import {
     VoltEventType
 } from '@volt/renderer';
 import { CSSProperties, FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { GetConfigurationValue, IsTouchLayout, LocalizeText, SendMessageComposer, useVoltLayout } from '../../api';
+import { GetConfigurationValue, IsTouchLayout, LocalizeText, localizeWithFallback, SendMessageComposer, useVoltLayout } from '../../api';
 import imgAchievements from '../../assets/images/vault/achievements.png';
 import imgAgency from '../../assets/images/vault/agency.png';
 import imgBonusbag from '../../assets/images/vault/bonusbag.png';
@@ -31,12 +31,6 @@ import { NativeText } from '../../common/native-text/NativeText';
 import { useMessageEvent, useNotification, usePurse, useVoltEvent } from '../../hooks';
 import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { useVaultWindowStore } from '../../state';
-
-const localizeWithFallback = (key: string, fallback: string) =>
-{
-    const text = LocalizeText(key);
-    return text && text !== key ? text : fallback;
-};
 
 // A native slot of a row: duckets and credits are the two fixed icons of vault_view_xml, the product slot counts bonus-bag style items.
 type SlotKind = 'duckets' | 'credits' | 'product';

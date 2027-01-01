@@ -1,4 +1,5 @@
 import { GetProductOfferComposer, IFurnitureData } from '@volt/renderer';
+import { hotelText } from '../../plugins/hotelTexts';
 import { GetProductDataForLocalization, SendMessageComposer } from '../volt';
 import { ICatalogPage } from './ICatalogPage';
 import { IProduct } from './IProduct';
@@ -97,7 +98,7 @@ export class FurnitureOffer implements IPurchasableOffer {
     }
 
     public get localizationName(): string {
-        return this._furniData?.name ?? '';
+        return hotelText(this._furniData?.hotelName ?? this._furniData?.name ?? '');
     }
 
     // AIR FurnitureDataParser passes an empty description (FurnitureDataParser.as:257), so search results show none.

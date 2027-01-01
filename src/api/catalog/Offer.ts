@@ -1,4 +1,5 @@
 import { GetFurnitureData, GetProductDataForLocalization, LocalizeText, ProductTypeEnum } from '..';
+import { hotelText } from '../../plugins/hotelTexts';
 import { ICatalogPage } from './ICatalogPage';
 import { IProduct } from './IProduct';
 import { IPurchasableOffer } from './IPurchasableOffer';
@@ -159,10 +160,14 @@ export class Offer implements IPurchasableOffer {
 
     // The shop name of the offer, which can differ from the name of its furni.
     public get localizationName(): string {
-        const productName = GetProductDataForLocalization(this._localizationId)?.name;
-        const furniName = this.usesSharedOfferLocalization ? null : this.product?.furnitureData?.name;
+        const productData = GetProductDataForLocalization(this._localizationId);
+        const furnitureData = this.usesSharedOfferLocalization ? null : this.product?.furnitureData;
 
-        return (!isPlaceholderName(productName) && productName) || furniName || LocalizeText(this._localizationId);
+        return (
+            (!isPlaceholderName(productData?.hotelName ?? productData?.name) && productData?.name) ||
+            hotelText(furnitureData?.hotelName ?? furnitureData?.name) ||
+            LocalizeText(this._localizationId)
+        );
     }
 
     // AIR ProductData keeps no description (session/product/ProductData.as:10-31) and Offer.localizationDescription

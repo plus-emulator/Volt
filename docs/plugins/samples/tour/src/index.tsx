@@ -233,6 +233,16 @@ const stateAndGameData = (volt: VoltPluginApi) => {
     const badgeName = volt.gameData.badge('ADM').name;
     // #endregion game-data
 
+    // #region hotel-texts
+    const ownWords: Record<string, string> = { Friends: 'Buddies', Inventory: 'My things' };
+
+    volt.hotelTexts.onMissing((texts) => {
+        const known = texts.filter((text) => Object.hasOwn(ownWords, text));
+
+        volt.hotelTexts.replace(Object.fromEntries(known.map((text) => [text, ownWords[text]])));
+    });
+    // #endregion hotel-texts
+
     return { RoomName, Reward, player, isStaff, hotelName, badgeName };
 };
 
@@ -243,6 +253,14 @@ const eventsAndHooks = (volt: VoltPluginApi) => {
         if (chat.text.includes('tour')) volt.notifications.bubble({ message: `${chat.name} talks about the tour.` });
     });
     // #endregion events
+
+    // #region chat-lines
+    volt.events.on('chat.received', (chat) => {
+        if (!chat.text.includes('brb')) return;
+
+        volt.chat.lines.setText(chat.id, chat.text.replaceAll('brb', volt.text('tour.brb')));
+    });
+    // #endregion chat-lines
 
     // #region events-room
     volt.events.on('avatar.joined', (avatar) => console.info(`[tour] ${avatar.name} came in`));

@@ -35,6 +35,7 @@ import {
     UseProductItem
 } from '../../../api';
 import { useWiredUiStore } from '../../../components/wired-ui/wiredUiStore';
+import { subscribeHotelTexts } from '../../../plugins/hotelTexts';
 import { useMessageEvent, useVoltEvent, useUiEvent } from '../../events';
 import { useFriends } from '../../friends';
 import { useWired } from '../../wired';
@@ -420,6 +421,18 @@ const useAvatarInfoWidgetState = () => {
 
         return () => window.removeEventListener('volt-localization-updated', refreshFurnitureInfo);
     }, []);
+
+    useEffect(
+        () =>
+            subscribeHotelTexts(() =>
+                setAvatarInfo((prevValue) => {
+                    const info = prevValue instanceof AvatarInfoFurni && AvatarInfoUtilities.getFurniInfo(prevValue.id, prevValue.category);
+
+                    return info && (info.name !== prevValue.name || info.description !== prevValue.description) ? info : prevValue;
+                })
+            ),
+        []
+    );
 
     useEffect(() => {
         if (!roomSession) return;

@@ -193,7 +193,7 @@ const useWiredState = () => {
                 getInteractionTypeName(furniData),
                 typeof furniData.className === 'string' ? furniData.className.toLowerCase() : null,
                 typeof furniData.fullName === 'string' ? furniData.fullName.toLowerCase() : null,
-                typeof furniData.name === 'string' ? furniData.name.toLowerCase() : null
+                typeof furniData.name === 'string' ? (furniData.hotelName ?? furniData.name).toLowerCase() : null
             ];
 
             return values.filter((value, index, array): value is string => !!value && array.indexOf(value) === index);
@@ -250,7 +250,7 @@ const useWiredState = () => {
             }
 
             const matchFurniLine = sourceFurniData.furniLine;
-            const matchName = sourceFurniData.name;
+            const matchName = sourceFurniData.hotelName ?? sourceFurniData.name;
 
             const isSameGroup = (id: number): boolean => {
                 const obj = GetRoomEngine().getRoomObject(roomId, id, RoomObjectCategory.FLOOR);
@@ -263,7 +263,7 @@ const useWiredState = () => {
                 if (!isAllowedInteraction(fd)) return false;
 
                 const furniLineMatch = matchFurniLine && matchFurniLine.length > 0 && fd.furniLine === matchFurniLine;
-                return furniLineMatch || fd.name === matchName;
+                return furniLineMatch || (fd.hotelName ?? fd.name) === matchName;
             };
 
             setFurniIds((prevValue) => {
@@ -292,7 +292,7 @@ const useWiredState = () => {
                     if (!isAllowedInteraction(fd)) continue;
 
                     const furniLineMatch = matchFurniLine && matchFurniLine.length > 0 && fd.furniLine === matchFurniLine;
-                    const matches = furniLineMatch || fd.name === matchName;
+                    const matches = furniLineMatch || (fd.hotelName ?? fd.name) === matchName;
 
                     if (matches && !newIds.includes(obj.id)) newIds.push(obj.id);
                 }

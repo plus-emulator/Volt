@@ -11,12 +11,14 @@ const MESSENGER_HISTORY_MAX = 1000;
 
 let CHAT_HISTORY_COUNTER: number = 0;
 let MESSENGER_HISTORY_COUNTER: number = 0;
+let FIRST_KEPT_CHAT_ID: number = 0;
 
 const CHAT_HISTORY_STORAGE_KEYS = ['chatHistory', 'roomHistory', 'messengerHistory', 'needsRoomInsert'];
 
 export const ClearStoredChatHistory = () => {
     CHAT_HISTORY_COUNTER = 0;
     MESSENGER_HISTORY_COUNTER = 0;
+    FIRST_KEPT_CHAT_ID = 0;
 
     ClearAccountLocalStorage(CHAT_HISTORY_STORAGE_KEYS);
 };
@@ -61,8 +63,9 @@ const useChatHistoryState = () => {
         return entry.id;
     };
 
+    /** False when the history does not hold the entry any more. */
     const updateChatEntry = (entryId: number, partial: Partial<IChatEntry>) => {
-        if (entryId < 0) return;
+        if (entryId < 0 || entryId < FIRST_KEPT_CHAT_ID) return false;
 
         setChatHistory((prevValue) => {
             const index = prevValue.findIndex((entry) => entry.id === entryId);
@@ -75,9 +78,14 @@ const useChatHistoryState = () => {
 
             return newValue;
         });
+
+        return true;
     };
 
-    const clearChatHistory = () => setChatHistory([]);
+    const clearChatHistory = () => {
+        FIRST_KEPT_CHAT_ID = CHAT_HISTORY_COUNTER;
+        setChatHistory([]);
+    };
 
     const addRoomHistoryEntry = (entry: IRoomHistoryEntry) => {
         setRoomHistory((prevValue) => {

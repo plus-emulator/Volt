@@ -11,7 +11,7 @@ import {
     VoltEventType,
     VoltLogger
 } from '@volt/renderer';
-import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react';
 import { HOTEL_SESSION_CHANNEL } from './api/user/LogOut';
 import { GetAppViewportSize } from './api/utils/AppViewportSize';
 import { REMEMBERED_KEYS_STORAGE_KEY } from './api/wired/variablesExplorer';
@@ -22,6 +22,7 @@ import { LoadingView } from './components/loading/LoadingView';
 import { MainView } from './components/MainView';
 import { ReconnectView } from './components/reconnect/ReconnectView';
 import { clearRoomToolsHistory } from './components/room/widgets/room-tools/roomToolsHistoryStore';
+import { getHotelTextsRevision, subscribeHotelTexts } from './plugins/hotelTexts';
 import { themeReady } from './plugins/startTheme';
 import {
     ClearAccountLocalStorage,
@@ -60,6 +61,10 @@ const clearAccountStorage = () => {
 };
 
 export const App: FC<{}> = (props) => {
+    // Every part reads its hotel texts while it draws, so drawing from the root shows the new ones.
+    // This needs parts that the React compiler does not cache.
+    useSyncExternalStore(subscribeHotelTexts, getHotelTextsRevision);
+
     const connectionState = useConnectionState();
     const devicePixelRatio = useDevicePixelRatio();
     const [isReady, setIsReady] = useState(false);

@@ -29,6 +29,8 @@ import {
 import { AIR_CHAT_BUBBLE_STYLES } from '../../../components/room/widgets/chat/airChatStyles';
 import { captureNativeChatCreation } from '../../../components/room/widgets/chat/nativeChatScroller';
 import { getChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
+import { closeChatLine, connectChatLine, forgetChatLines } from '../../../plugins/chatLines';
+import { hasEventListeners } from '../../../plugins/pluginHooks';
 import { useChatHistory } from './../../chat-history';
 import { useMessageEvent, useVoltEvent } from '../../events';
 import { useChatPreferences } from '../../useChatPreferences';
@@ -61,6 +63,11 @@ const useChatWidgetState = () => {
     const roomTokenRef = useRef(0);
     const lineQueueRef = useRef(createChatLineQueue<ChatBubbleMessage>());
     const lineFlushFrameRef = useRef(0);
+    const chatMessagesRef = useRef(chatMessages);
+    const newestShownIdRef = useRef(-1);
+
+    chatMessagesRef.current = chatMessages;
+    newestShownIdRef.current = Math.max(newestShownIdRef.current, chatMessages.at(-1)?.id ?? -1);
 
     const cancelLineFlush = () => {
         if (!lineFlushFrameRef.current) return;
@@ -107,6 +114,13 @@ const useChatWidgetState = () => {
         settleChatLine(lineQueueRef.current, seq, null);
         scheduleLineFlush();
     };
+
+    const redrawMessage = (chatMessage: ChatBubbleMessage, roomToken: number) =>
+        setChatMessages((prevValue) => {
+            if (isDisposed.current || roomToken !== roomTokenRef.current || !prevValue.includes(chatMessage)) return prevValue;
+
+            return [...prevValue];
+        });
 
     const getScrollSpeed = useMemo(() => {
         if (!chatSettings) return 6000;
@@ -286,6 +300,22 @@ const useChatWidgetState = () => {
                   })
                 : -1;
 
+        if (hasEventListeners('chat.received')) {
+            connectChatLine(event, (newText) => {
+                if (isDisposed.current || roomToken !== roomTokenRef.current) return false;
+
+                chatMessage.originalText ??= chatMessage.text;
+                chatMessage.text = newText;
+                chatMessage.formattedText = RoomChatFormatter(newText);
+                redrawMessage(chatMessage, roomToken);
+
+                // Bubbles enter the list in the order of their ids, so a newer id is a bubble that still has to come.
+                const hasBubble = chatMessage.id > newestShownIdRef.current || chatMessagesRef.current.includes(chatMessage);
+
+                return updateChatEntry(chatEntryId, { changedMessage: chatMessage.formattedText, originalText: chatMessage.originalText }) || hasBubble;
+            });
+        }
+
         if (imagePromise) {
             void imagePromise.then((resolvedImageUrl) => {
                 if (!resolvedImageUrl || isDisposed.current || roomToken !== roomTokenRef.current) return;
@@ -293,11 +323,7 @@ const useChatWidgetState = () => {
                 // This same object may still be in the RAF queue or already in live state.
                 chatMessage.imageUrl = resolvedImageUrl;
                 chatMessage.color = '#' + (ChatBubbleUtilities.AVATAR_COLOR_CACHE.get(userData.figure) ?? 0xffffff).toString(16).padStart(6, '0');
-                setChatMessages((prevValue) => {
-                    if (isDisposed.current || roomToken !== roomTokenRef.current || !prevValue.includes(chatMessage)) return prevValue;
-
-                    return [...prevValue];
-                });
+                redrawMessage(chatMessage, roomToken);
                 if (chatEntryId >= 0) updateChatEntry(chatEntryId, { imageUrl: resolvedImageUrl, color: chatMessage.color });
             }).catch(() => {});
         }
@@ -314,6 +340,7 @@ const useChatWidgetState = () => {
         } finally {
             // Settlement is idempotent: preserve queued text, or close a failed/skipped slot.
             abandonLine(seq);
+            if (hasEventListeners('chat.received')) closeChatLine(event);
         }
     });
 
@@ -335,6 +362,7 @@ const useChatWidgetState = () => {
         roomTokenRef.current += 1;
         resetChatLineQueue(lineQueueRef.current);
         cancelLineFlush();
+        forgetChatLines();
         setChatMessages([]);
     }, [roomSession?.roomId]);
 
@@ -346,6 +374,7 @@ const useChatWidgetState = () => {
             roomTokenRef.current += 1;
             resetChatLineQueue(lineQueueRef.current);
             cancelLineFlush();
+            forgetChatLines();
         };
     }, []);
 

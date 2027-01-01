@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { LocalizeText } from '../../../api';
+import { LocalizeText, localizeWithFallback } from '../../../api';
 import { LayoutLoadingSpinnerView } from '../../../common';
 
 interface CatalogLoadingStateViewProps {
@@ -7,20 +7,14 @@ interface CatalogLoadingStateViewProps {
     onRetry?: () => void;
 }
 
-const localizedOrFallback = (key: string, fallback: string) => {
-    const localized = LocalizeText(key);
-
-    return !localized || localized === key ? fallback : localized;
-};
-
 export const CatalogLoadingStateView: FC<CatalogLoadingStateViewProps> = ({ error = null, onRetry = null }) => {
     if (error) {
         return (
             <div aria-live="assertive" className="volt-catalog-loading-state is-error" role="alert">
-                <span>{localizedOrFallback('catalog.loading.timeout', 'The catalog page took too long to load.')}</span>
+                <span>{localizeWithFallback('catalog.loading.timeout', 'The catalog page took too long to load.')}</span>
                 {!!onRetry && (
                     <button className="volt-catalog-standard-button" type="button" onClick={onRetry}>
-                        {localizedOrFallback('generic.retry', 'Retry')}
+                        {localizeWithFallback('generic.retry', 'Retry')}
                     </button>
                 )}
             </div>

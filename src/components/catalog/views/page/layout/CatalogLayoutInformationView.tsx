@@ -1,5 +1,5 @@
 import { FC, ReactNode } from 'react';
-import { GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHotelHtml, localizeWithFallback } from '../../../../../api';
+import { GetConfigurationValue, LocalizeText, localizeWithFallback, OpenUrl, resolveLocalized, SanitizeHotelHtml } from '../../../../../api';
 import duckatIcon from '../../../../../assets/images/purse-swf/icons/2381_duckat_icon_0_png$7c0915a94ebd1a1746053f94976b8ba1-1879246012.png';
 import { useNotification } from '../../../../../hooks';
 import { CatalogAirHtmlTextView } from './CatalogAirHtmlTextView';
@@ -157,7 +157,7 @@ const MonkeyLayout: FC<CatalogLayoutProps> = ({ page }) => {
     const [linkKey, linkDefault] = MONKEY_LINKS[page.layoutCode] ?? MONKEY_LINKS.monkey;
 
     const openLink = () => {
-        const url = localizeWithFallback(linkKey, linkDefault);
+        const url = resolveLocalized(LocalizeText(linkKey, null, null, true), linkKey, linkDefault);
 
         if (!url) return;
 

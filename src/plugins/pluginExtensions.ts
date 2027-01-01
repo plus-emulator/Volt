@@ -17,6 +17,7 @@ import {
 import type { ChatReceived, FurniTarget, InfoStandName, MenuName, MenuTargets, PluginHookValues, RoomAvatar } from '../../packages/plugin-sdk';
 import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, ChatMessageTypeEnum, GetRoomSession } from '../api';
 import { getPlainNotificationText } from '../components/notification-center/views/native/getPlainNotificationText';
+import { getChatLineId } from './chatLines';
 import { PLUGIN_STATUS_LINK } from './pluginParts';
 import { defineEventSource, emitPluginEvent, hasHooks, runHooks } from './pluginHooks';
 import { guard, PluginInstance } from './pluginRuntime';
@@ -28,7 +29,13 @@ const LONGEST_HOOK_TEXT = 1000;
 /** A plugin text is plain text, never HTML. */
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
-const changedText = (answer: object, key: string, current: string) => {
+/** Letters that draw as an empty place. */
+const BLANK_LETTERS = /[\u115F\u1160\u2800\u3164\uFFA0]/g;
+
+/** False for a text that shows as nothing, so a chat line never becomes an empty bubble. */
+export const hasVisibleText = (text: string) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(text.replace(BLANK_LETTERS, ''));
+
+export const changedText = (answer: object, key: string, current: string) => {
     if (!(key in answer)) return current;
 
     const value = (answer as Record<string, unknown>)[key];
@@ -320,6 +327,7 @@ defineEventSource('chat.received', () =>
         const user = event.session?.userDataManager.getUserDataByIndex(event.objectId);
 
         emitPluginEvent('chat.received', {
+            id: getChatLineId(event),
             roomIndex: event.objectId,
             userId: user?.type === RoomObjectType.USER ? user.webID : -1,
             name: user?.name ?? '',

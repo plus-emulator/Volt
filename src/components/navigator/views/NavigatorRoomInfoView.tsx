@@ -153,7 +153,8 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = ({ onCloseC
     const embedSource = LocalizeText(
         'navigator.embed.src',
         ['roomType', 'embedCode', 'roomId'],
-        ['private', GetConfigurationValue<string>('user.hash', ''), String(roomId)]
+        ['private', GetConfigurationValue<string>('user.hash', ''), String(roomId)],
+        true
     ).replace('${url.prefix}', GetConfigurationValue<string>('url.prefix', ''));
 
     const processAction = (action: string, value?: string) => {

@@ -16,7 +16,7 @@ export const NavigatorRoomLinkView: FC<NavigatorRoomLinkViewProps> = (props) => 
     const roomLink = useMemo(() => {
         if (!navigatorData.enteredGuestRoom) return '';
 
-        return LocalizeText('navigator.embed.src', ['roomId'], [navigatorData.enteredGuestRoom.roomId.toString()]).replace(
+        return LocalizeText('navigator.embed.src', ['roomId'], [navigatorData.enteredGuestRoom.roomId.toString()], true).replace(
             '${url.prefix}',
             GetConfigurationValue<string>('url.prefix', '')
         );
