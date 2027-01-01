@@ -1,6 +1,7 @@
 export { CheckField } from './check-field/check-field.tsx';
 export { FigureImage } from './figure-image/figure-image.tsx';
 export { IconCell } from './icon-cell/icon-cell.tsx';
+export { LookButton } from './look-button/look-button.tsx';
 export { NumberInput } from './number-field/number-input.tsx';
 export { PaintedImage } from './painted-image/painted-image.tsx';
 export { LabelledField } from './labelled-field/labelled-field.tsx';

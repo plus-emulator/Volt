@@ -8,6 +8,7 @@ export const CheckField = lazy(loadParts, { export: 'CheckField' });
 export const FigureImage = lazy(loadParts, { export: 'FigureImage' });
 export const IconCell = lazy(loadParts, { export: 'IconCell' });
 export const LabelledField = lazy(loadParts, { export: 'LabelledField' });
+export const LookButton = lazy(loadParts, { export: 'LookButton' });
 export const NumberInput = lazy(loadParts, { export: 'NumberInput' });
 export const ProgressBar = lazy(loadParts, { export: 'ProgressBar' });
 export const RewardImage = lazy(loadParts, { export: 'RewardImage' });
@@ -26,6 +27,7 @@ export type {
   RewardDescriber,
   RewardDescription,
 } from '@volt/interface';
+export { loadPanelArt } from '@volt/interface';
 export { followTimeLeft } from './follow-time-left.ts';
 export type * from './hotel-things.ts';
 export {

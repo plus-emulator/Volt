@@ -56,6 +56,7 @@ export {
 } from './contributions.ts';
 export { createCountdown } from './create-countdown.ts';
 export { fillText } from './fill-text.ts';
+export { loadPanelArt } from './panel-art.ts';
 export { followOwnedFurniture } from './follow-owned-furniture.ts';
 export { followSource } from './follow-source.ts';
 export type { DragonPreview } from './dragon-adoption-controls.ts';

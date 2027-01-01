@@ -92,7 +92,8 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File nam
 - `storage` keeps values in this browser, and reads them back through a guard such as `isNumber`.
 - `messages` talks to the server part; `wait` and `repeat` run code later; `handleKeys` sees keys first.
 - `text`, `locateFile`, `describeCurrency` and the `load…` and `locateBadge` functions give texts, files, names and pictures. `text` fills `%name%` with a value and chooses a form with `%{count|none|one|%% many}`.
-- The package also exports guards and shared parts such as `PushButton`, `TabBar`, `SelectField` and `NumberInput`, which follow the hotel's theme.
+- The package also exports guards and shared parts such as `PushButton`, `LookButton`, `TabBar`, `SelectField` and `NumberInput`, which follow the hotel's theme.
+- `loadPanelArt` loads one of the hotel's packed art sheets, such as `reward-track`. Call it in a component. The pictures are then there as CSS variables, such as `--icon-track-reward-gift`. A hotel without the sheet shows no picture.
 
 ## Limits
 
