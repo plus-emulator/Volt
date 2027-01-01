@@ -69,6 +69,7 @@ export class MemberCommands {
   };
 
   readonly askRemoval = (groupId: number, accountId: number): void => {
+    this.#openGroup.askRemoval({ groupId, accountId });
     this.#send(encodeCountMemberFurniture({ groupId, accountId }));
   };
 

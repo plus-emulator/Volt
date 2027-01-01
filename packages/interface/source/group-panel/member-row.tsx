@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
+import { canDismissMember } from './find-member-task.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
@@ -15,9 +16,10 @@ interface MemberRowProps extends GroupPanelProps {
 
 export const MemberRow = (props: MemberRowProps) => {
   const readText = useWindowTexts();
-  const removal = followSource(props.controls.openGroup, (openGroup) =>
-    openGroup.removal?.accountId === props.member.accountId ? openGroup.removal : undefined,
+  const removal = followSource(props.controls.openGroup, ({ findRemoval }) =>
+    findRemoval(props.details.id, props.member.accountId),
   );
+  const dismissal = () => (canDismissMember(props.details.role, props.member.role) ? removal() : undefined);
   return (
     <li class={styles['row']}>
       <button
@@ -33,7 +35,7 @@ export const MemberRow = (props: MemberRowProps) => {
         <b class={styles['name']}>{props.member.name}</b>
       </button>
       <MemberActions {...props} />
-      <Show when={removal()}>
+      <Show when={dismissal()}>
         {(asked) => (
           <ConfirmationCard
             question={readText('group.kickconfirm.title')}

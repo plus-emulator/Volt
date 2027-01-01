@@ -31,7 +31,7 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   groupManagementOpened: ({ openGroup }, packet) => openGroup.manage(readGroupManagement(packet)),
   groupMembersListed: ({ openGroup }, packet) => openGroup.listMembers(readMemberPage(packet)),
   memberFurnitureCounted: ({ openGroup }, { accountId, furnitureCount }) =>
-    openGroup.askRemoval({ accountId, furnitureCount }),
+    openGroup.countRemoval({ accountId, furnitureCount }),
   groupDeleted: ({ groups, openGroup }, { groupId }) => {
     if (groups.roomGroupId === groupId) groups.followRoomGroup(undefined);
     if (openGroup.details?.id === groupId) openGroup.close();

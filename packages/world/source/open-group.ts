@@ -1,4 +1,5 @@
 import type {
+  AskedRemoval,
   GroupDetails,
   GroupManagement,
   InvitationProgress,
@@ -14,6 +15,7 @@ export class OpenGroup extends Subscribable {
   #management: GroupManagement | undefined;
   #memberPage: MemberPage | undefined;
   #memberSearch: MemberSearch | undefined;
+  #askedRemoval: AskedRemoval | undefined;
   #removal: MemberRemoval | undefined;
   #wantedPart: WantedGroupPart | undefined;
   #foundedId: number | undefined;
@@ -42,10 +44,6 @@ export class OpenGroup extends Subscribable {
 
   get isFounded(): boolean {
     return this.#foundedId !== undefined && this.#foundedId === this.#details?.id;
-  }
-
-  get removal(): MemberRemoval | undefined {
-    return this.#removal;
   }
 
   open(details: GroupDetails): void {
@@ -104,12 +102,21 @@ export class OpenGroup extends Subscribable {
     this.announce();
   }
 
-  askRemoval(removal: MemberRemoval): void {
-    this.#removal = removal;
+  askRemoval(asked: AskedRemoval): void {
+    this.#askedRemoval = asked;
+  }
+
+  countRemoval({ accountId, furnitureCount }: Omit<MemberRemoval, 'groupId'>): void {
+    if (this.#askedRemoval?.accountId !== accountId) return;
+    this.#removal = { ...this.#askedRemoval, furnitureCount };
     this.announce();
   }
 
+  readonly findRemoval = (groupId: number, accountId: number): MemberRemoval | undefined =>
+    this.#removal?.groupId === groupId && this.#removal.accountId === accountId ? this.#removal : undefined;
+
   readonly forgetRemoval = (): void => {
+    this.#askedRemoval = undefined;
     this.#removal = undefined;
     this.announce();
   };

@@ -18,8 +18,8 @@ export const GroupDeparture = (props: GroupDepartureProps) => {
   const [isDeparting, setDeparting] = createSignal(false);
   const isOwner = () => props.details.role === 'owner';
   const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
-  const removal = followSource(openGroup, (source) => source.removal);
-  const leaving = () => (isDeparting() && removal()?.accountId === ownId() ? removal() : undefined);
+  const removal = followSource(openGroup, ({ findRemoval }) => findRemoval(props.details.id, ownId()));
+  const leaving = () => (isDeparting() ? removal() : undefined);
   const depart = (): void => {
     setDeparting(true);
     if (!isOwner()) members.askRemoval(props.details.id, ownId());

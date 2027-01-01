@@ -98,8 +98,12 @@ export interface MemberPage extends MemberSearch {
   readonly pageCount: number;
 }
 
-export interface MemberRemoval {
+export interface AskedRemoval {
+  readonly groupId: number;
   readonly accountId: number;
+}
+
+export interface MemberRemoval extends AskedRemoval {
   readonly furnitureCount: number;
 }
 
