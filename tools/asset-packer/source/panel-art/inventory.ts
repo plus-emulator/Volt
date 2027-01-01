@@ -17,6 +17,7 @@ export const INVENTORY_ART: PanelArt = {
   icons: [
     { name: 'can-trade', sheet: 'inventory_furni_trade_icon' },
     { name: 'can-recycle', sheet: 'inventory_furni_recycle_icon' },
+    { name: 'recycle-mark', sheet: 'inventory_thumb_icon_recycle' },
     { name: 'popup-arrow', bundle: 'habbo-inventory-com.hab', sheet: 'popup_arrow_left_png' },
     { name: 'credit-pile', sheet: 'inventory_furni_icon_credits' },
     { name: 'limited-label', sheet: 'unique_item_label_1' },

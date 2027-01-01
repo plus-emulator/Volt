@@ -14,14 +14,43 @@ interface FurnitureBrowserProps extends FurnitureSources {
   readonly openPreview?: ProductPreviewOpener | undefined;
   readonly findSong?: DiscSongFinder;
   readonly onOpenShop?: () => void;
+  readonly canRecycle?: boolean;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;
+  readonly onPlace?: (stack: FurnitureStack) => void;
+  readonly onPull?: (stack: FurnitureStack) => void;
 }
+
+interface ChosenFurnitureProps extends FurnitureBrowserProps {
+  readonly choice: ReturnType<typeof createFurnitureChoice>;
+}
+
+const ChosenFurniture = (props: ChosenFurnitureProps) => (
+  <Show when={props.choice.selectedStack()}>
+    {(stack) => (
+      <FurnitureDetails
+        stack={stack()}
+        describe={props.choice.describer()}
+        loadDescriptions={props.building.loadDescriptions}
+        openPreview={props.openPreview}
+        song={props.findSong?.(stack().top)}
+        onPlace={props.onPlace}
+        onPull={props.onPull}
+      >
+        {props.children(stack)}
+      </FurnitureDetails>
+    )}
+  </Show>
+);
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const choice = createFurnitureChoice(props);
   const { describer, foundStacks, furniture, hasNewFurniture, select, selectedStack, setSearchText } = choice;
 
+  const pull = (stack: FurnitureStack): void => {
+    select(stack);
+    props.onPull?.(stack);
+  };
   return (
     <OwnedBrowser
       things="furniture"
@@ -34,21 +63,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
           </SearchRow>
         </Show>
       }
-      details={
-        <Show when={selectedStack()}>
-          {(stack) => (
-            <FurnitureDetails
-              stack={stack()}
-              describe={describer()}
-              loadDescriptions={props.building.loadDescriptions}
-              openPreview={props.openPreview}
-              song={props.findSong?.(stack().top)}
-            >
-              {props.children(stack)}
-            </FurnitureDetails>
-          )}
-        </Show>
-      }
+      details={<ChosenFurniture {...props} choice={choice} />}
     >
       <OwnedGrid
         things="furniture"
@@ -62,7 +77,9 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
           describe={describer()}
           hasNewFurniture={hasNewFurniture}
           onSelect={select}
+          canRecycle={props.canRecycle}
           onChoose={props.onChoose}
+          onPull={props.onPull && pull}
         />
       </OwnedGrid>
     </OwnedBrowser>

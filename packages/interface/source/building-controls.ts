@@ -3,6 +3,7 @@ import type {
   ChestSettings,
   FloorFurniture,
   FurnitureReference,
+  GroupLook,
   Inventory,
   OwnedFurniture,
 } from '@volt/world';
@@ -67,15 +68,27 @@ export interface SelectedFurniture
   readonly chest: Pick<ChestSettings, 'amount' | 'isLocked' | 'isWired' | 'name'> | undefined;
 }
 
+export type FurnitureLook = Pick<OwnedFurniture, 'kind' | 'typeId' | 'state'> & {
+  readonly groupLook?: GroupLook | undefined;
+};
+
 export interface Carrying {
   readonly kind: 'floor' | 'wall' | 'companion';
   readonly isPlaced: boolean;
+  readonly look?: FurnitureLook;
+  readonly owned?: OwnedFurniture;
+}
+
+export interface FurnitureTaker {
+  readonly takenIds: Accessor<ReadonlySet<number>>;
+  readonly take: (furniture: readonly OwnedFurniture[]) => void;
 }
 
 export interface BuildingControls {
   readonly inventory: Inventory;
   readonly isCarrying: Accessor<boolean>;
   readonly carrying: Accessor<Carrying | undefined>;
+  readonly hasSpotForCarried: () => boolean;
   readonly placeCarried: () => void;
   readonly turnCarried: () => void;
   readonly pickUpCarried: () => void;
@@ -91,6 +104,8 @@ export interface BuildingControls {
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadSearch: () => Promise<FurnitureSearch>;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
+  readonly furnitureTaker: Accessor<FurnitureTaker | undefined>;
+  readonly giveFurnitureTo: (taker: FurnitureTaker) => () => void;
   readonly treatPet: (furniture: OwnedFurniture) => void;
   readonly carryFromRoom: (furniture: FurnitureReference) => void;
   readonly turn: (furniture: FurnitureReference) => void;

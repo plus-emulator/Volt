@@ -30,7 +30,6 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   const readText = useWindowTexts();
   const [wanted, setWanted] = createSignal(1);
   const offeredIds = createMemo(() => new Set(props.ownSide.furniture.map(({ id }) => id)));
-  const canShow = (owned: OwnedFurniture): boolean => !offeredIds().has(owned.id) && (props.canOffer?.(owned) ?? true);
   const offerFrom = (stack: FurnitureStack, amount: number): void => {
     const offered = findTradable(stack).slice(0, Math.min(amount, MOST_IN_TRADE - offeredIds().size));
     if (!props.isLocked && offered.length > 0) props.onOffer(offered.map(({ id }) => id));
@@ -39,7 +38,8 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   return (
     <FurnitureBrowser
       building={props.building}
-      canShow={canShow}
+      canShow={props.canOffer}
+      takenIds={offeredIds()}
       loadTraits={props.building.loadTraits}
       loadClassifier={props.building.loadClassifier}
       openPreview={props.openPreview}

@@ -20,7 +20,8 @@ interface CompanionBrowserProps {
 const THINGS = { pet: 'pets', bot: 'bots' } as const;
 
 export const CompanionBrowser = (props: CompanionBrowserProps) => {
-  const { canPlace, newIds, owned, place, query, select, selected, setQuery, shown } = createCompanionChoice(props);
+  const { canPlace, newIds, owned, place, pull, query, select, selected, setQuery, shown } =
+    createCompanionChoice(props);
 
   return (
     <OwnedBrowser
@@ -61,6 +62,7 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
           selectedId={selected()?.id}
           onSelect={select}
           onChoose={place}
+          onPull={pull}
         />
       </OwnedGrid>
     </OwnedBrowser>

@@ -1,7 +1,8 @@
 import type { OwnedCompanion } from '@volt/world';
-import { createMemo, useContext } from 'solid-js';
+import { createMemo, Show, useContext } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { GrabRegion } from '../grab-region/grab-region.tsx';
 import { PainterProvider } from '../painters.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -33,6 +34,13 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
           avatar={props.companion}
           loadFigureImage={(companion) => loadFigureImage(companion, PREVIEW_DIRECTION)}
         />
+        <Show when={!IS_COARSE}>
+          <GrabRegion
+            title={readText(PLACE_TITLES[props.companion.kind])}
+            onPress={props.onPlace}
+            onPull={props.onPlace}
+          />
+        </Show>
       </div>
       <span class={styles['text']}>{describe(props.companion)}</span>
       <div class={styles['place']}>

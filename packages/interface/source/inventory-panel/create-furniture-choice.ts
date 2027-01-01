@@ -11,7 +11,8 @@ import { sortStacks } from './sort-stacks.ts';
 
 export interface FurnitureSources {
   readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'loadDescriptions' | 'requestInventory'>;
-  readonly canShow?: (furniture: OwnedFurniture) => boolean;
+  readonly canShow?: ((furniture: OwnedFurniture) => boolean) | undefined;
+  readonly takenIds?: ReadonlySet<number> | undefined;
   readonly loadTraits?: BuildingControls['loadTraits'] | undefined;
   readonly loadClassifier?: BuildingControls['loadClassifier'] | undefined;
   readonly newThings?: NewThingsView;
@@ -38,7 +39,7 @@ export const createFurnitureChoice = (props: FurnitureSources) => {
     stacked.some(({ id }) => props.newThings?.newIds().has(id));
   const isFirst = ({ furniture: stacked }: FurnitureStack): boolean =>
     stacked.some(({ id }) => props.newThings?.firstIds().has(id));
-  const stacks = createMemo(() => stackFurniture(shownFurniture()).filter(isWanted));
+  const stacks = createMemo(() => stackFurniture(shownFurniture(), props.takenIds).filter(isWanted));
   const sortedStacks = createMemo(() => putNewFirst(sortStacks(stacks(), query().order, describer()), isFirst));
   const foundStacks = createMemo(() => searchStacks(sortedStacks(), searchText(), describer()));
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()) ?? foundStacks()[0]);

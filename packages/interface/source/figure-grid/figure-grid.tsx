@@ -1,10 +1,10 @@
 import type { Avatar, NewThingId } from '@volt/world';
 import { Show, useContext } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { PlateNumber } from '../furniture-card/limited-plate.tsx';
 import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { PainterProvider } from '../painters.ts';
+import { RarityMark } from '../rarity-mark/rarity-mark.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './figure-grid.module.css';
 
@@ -23,6 +23,7 @@ interface FigureGridProps<Figure> {
   readonly selectedId: number | undefined;
   readonly onSelect: (id: number) => void;
   readonly onChoose?: (figure: Figure) => void;
+  readonly onPull?: (figure: Figure) => void;
 }
 
 export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Figure>) => {
@@ -42,14 +43,13 @@ export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Fi
           isSelected={entry().id === props.selectedId}
           onSelect={() => props.onSelect(entry().id)}
           onChoose={() => props.onChoose?.(entry())}
+          onPull={props.onPull && (() => props.onPull?.(entry()))}
         >
           <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
             <FigureImage avatar={entry()} loadFigureImage={props.isFramed ? loadCompanionHead : undefined} />
           </span>
           <Show when={entry().plantRarity !== undefined}>
-            <span class={styles['rarity']}>
-              <PlateNumber value={entry().plantRarity ?? 0} />
-            </span>
+            <RarityMark level={entry().plantRarity ?? 0} />
           </Show>
         </IconCell>
       )}

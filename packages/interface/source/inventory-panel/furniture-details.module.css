@@ -1,5 +1,6 @@
 @layer components {
-  .plaque {
+  .plaque,
+  .rarity {
     display: none;
   }
 
@@ -7,6 +8,12 @@
     .plaque {
       position: absolute;
       inset: 0.25rem auto auto 7.4375rem;
+      display: block;
+    }
+
+    .rarity {
+      position: absolute;
+      inset: 0.3125rem auto auto 7.25rem;
       display: block;
     }
   }

@@ -69,6 +69,10 @@
     }
   }
 
+  .framed[data-faded] > :is(img, canvas) {
+    opacity: 0.2;
+  }
+
   .icon,
   .cell > canvas,
   .framed > canvas {

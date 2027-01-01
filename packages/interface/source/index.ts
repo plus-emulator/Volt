@@ -18,6 +18,7 @@ export type {
   FurnitureDescriber,
   FurnitureDescriptionFinder,
   FurnitureSearch,
+  FurnitureTaker,
   FurnitureTraitFinder,
   FurnitureClass,
   FurnitureClassifier,

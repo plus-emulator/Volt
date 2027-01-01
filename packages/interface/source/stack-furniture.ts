@@ -6,8 +6,17 @@ export interface FurnitureStack {
   readonly furniture: readonly OwnedFurniture[];
 }
 
-export const stackFurniture = (furniture: Iterable<OwnedFurniture>): readonly FurnitureStack[] =>
+const NOTHING_TAKEN: ReadonlySet<number> = new Set();
+
+export const stackFurniture = (
+  furniture: Iterable<OwnedFurniture>,
+  takenIds = NOTHING_TAKEN,
+): readonly FurnitureStack[] =>
   Map.groupBy(furniture, findStackKey)
     .entries()
-    .flatMap(([key, stacked]) => (stacked[0] ? [{ key, top: stacked[0], furniture: stacked }] : []))
+    .flatMap(([key, stacked]) => {
+      const free = stacked.filter(({ id }) => !takenIds.has(id));
+      const top = free[0] ?? stacked[0];
+      return top ? [{ key, top, furniture: free }] : [];
+    })
     .toArray();

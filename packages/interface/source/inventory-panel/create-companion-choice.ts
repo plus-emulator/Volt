@@ -39,10 +39,14 @@ export const createCompanionChoice = (props: CompanionSources) => {
   const place = (companion: OwnedCompanion): void => {
     if (canPlace()) props.companions.carry(companion);
   };
+  const pull = (companion: OwnedCompanion): void => {
+    select(companion.id);
+    place(companion);
+  };
 
   onSettled(() => {
     if (!ownedById()) commands.requestOwned(props.kind);
   });
 
-  return { canPlace, newIds, owned, place, query, select, selected, setQuery, shown };
+  return { canPlace, newIds, owned, place, pull, query, select, selected, setQuery, shown };
 };

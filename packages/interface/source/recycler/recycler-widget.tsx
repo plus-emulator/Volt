@@ -44,32 +44,44 @@ interface SlotsProps extends Pick<RecyclerWidgetProps, 'recycling' | 'onAdd'> {
 
 const Slots = (props: SlotsProps) => {
   const readText = useWindowTexts();
+  const { building, settings } = props.controls;
+  const hasDropped = (position: number): boolean => {
+    const carrying = building.carrying();
+    if (!carrying) return false;
+    if (carrying.isPlaced) props.recycling.refuse('catalog.alert.recycler.inventory');
+    else if (carrying.owned) props.recycling.choose([carrying.owned], position);
+    building.stopCarrying();
+    return true;
+  };
+  const press = (position: number): void => {
+    if (hasDropped(position)) return;
+    if (props.recycling.chosen()[position]) props.recycling.putBack(position);
+    else props.onAdd();
+  };
   return (
     <>
       <Container name="slots" />
       <div class={styles['slots']}>
-        <Repeat count={props.controls.settings.slotCount}>
+        <Repeat count={settings.slotCount}>
           {(position) => (
             <span class={styles['slot']}>
               <ArtIcon name="recycler-slot" title="" />
-              <Show
-                when={props.recycling.chosen()[position]}
-                fallback={
-                  <button
-                    type="button"
-                    class={styles['take']}
-                    aria-label={readText('navigator.roomsettings.roomfilter.addword')}
-                    disabled={props.recycling.isSpinning()}
-                    onClick={props.onAdd}
-                  />
+              <button
+                type="button"
+                class={styles['take']}
+                aria-label={
+                  props.recycling.chosen()[position] ? undefined : readText('navigator.roomsettings.roomfilter.addword')
                 }
+                disabled={props.recycling.isSpinning()}
+                onClick={() => press(position)}
+                onPointerUp={({ currentTarget }) => {
+                  if (!currentTarget.matches(':active')) hasDropped(position);
+                }}
               >
-                {(furniture) => (
-                  <button type="button" class={styles['take']} onClick={() => props.recycling.putBack(furniture().id)}>
-                    <Slot furniture={furniture()} controls={props.controls} />
-                  </button>
-                )}
-              </Show>
+                <Show when={props.recycling.chosen()[position]}>
+                  {(furniture) => <Slot furniture={furniture()} controls={props.controls} />}
+                </Show>
+              </button>
             </span>
           )}
         </Repeat>

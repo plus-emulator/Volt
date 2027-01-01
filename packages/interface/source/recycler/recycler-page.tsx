@@ -1,13 +1,15 @@
-import { createMemo, createSignal, onSettled, Show } from 'solid-js';
+import { createEffect, createSignal, onSettled, Show } from 'solid-js';
+import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
+import { followSource } from '../follow-source.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { createRecycling } from './create-recycling.ts';
+import { createRecycling, type Recycling } from './create-recycling.ts';
 import { followRest } from './follow-rest.ts';
 import styles from './recycler-page.module.css';
 import { RecyclerWidget } from './recycler-widget.tsx';
@@ -26,31 +28,52 @@ const RecyclerMachine = () => {
   );
 };
 
-export const RecyclerPage = (props: RecyclerPageProps) => {
+interface RecyclableBrowserProps {
+  readonly building: BuildingControls;
+  readonly recycling: Recycling;
+}
+
+const RecyclableBrowser = (props: RecyclableBrowserProps) => {
   const readText = useWindowTexts();
-  const { building, commands, settings } = props.controls.recycling;
+  return (
+    <FurnitureBrowser
+      building={props.building}
+      canShow={({ canRecycle = false, id }) => canRecycle && !props.recycling.chosenIds().has(id)}
+      onChoose={({ furniture }) => props.recycling.choose(furniture)}
+    >
+      {(stack) => (
+        <PushButton onPress={() => props.recycling.choose(stack().furniture)}>
+          {readText('navigator.roomsettings.roomfilter.addword')}
+        </PushButton>
+      )}
+    </FurnitureBrowser>
+  );
+};
+
+export const RecyclerPage = (props: RecyclerPageProps) => {
+  const { building, commands, room, settings } = props.controls.recycling;
   const recycling = createRecycling(props.controls);
-  const { chosen, confirmation } = recycling;
-  const chosenIds = createMemo(() => new Set(chosen().map(({ id }) => id)));
+  const { choose, chosenIds, confirmation } = recycling;
+  const isInRoom = followSource(room, ({ visit }) => visit.phase === 'inside');
   const rest = followRest(props.controls.recycling);
   const [isAdding, setIsAdding] = createSignal(false);
-  const isFull = () => chosen().length === settings.slotCount;
+  const isFull = () => chosenIds().size === settings.slotCount;
   onSettled(commands.requestStatus);
+  createEffect(
+    () => rest.status() === 'open' || rest.status() === 'resting',
+    (isRunning) => (isRunning ? building.giveFurnitureTo({ takenIds: chosenIds, take: choose }) : undefined),
+  );
+  createEffect(
+    () => rest.status() === 'open' && !isInRoom(),
+    (isOutside) => {
+      if (isOutside) recycling.refuse('recycler.alert.privateroom');
+    },
+  );
   return (
     <div class={styles['recycler']}>
       <div class={styles['stage']}>
         <Show when={isAdding() && !isFull()} fallback={<RecyclerMachine />}>
-          <FurnitureBrowser
-            building={building}
-            canShow={({ canRecycle = false, id }) => canRecycle && !chosenIds().has(id)}
-            onChoose={recycling.choose}
-          >
-            {(stack) => (
-              <PushButton onPress={() => recycling.choose(stack())}>
-                {readText('navigator.roomsettings.roomfilter.addword')}
-              </PushButton>
-            )}
-          </FurnitureBrowser>
+          <RecyclableBrowser building={building} recycling={recycling} />
         </Show>
       </div>
       <RecyclerWidget
@@ -59,7 +82,7 @@ export const RecyclerPage = (props: RecyclerPageProps) => {
         secondsToWait={rest.secondsLeft()}
         onAdd={() => setIsAdding((isShown) => !isShown)}
         isClosed={rest.status() === 'closed'}
-        canRecycle={isFull() && rest.status() === 'open' && confirmation.stage() === 'choosing'}
+        canRecycle={isFull() && isInRoom() && rest.status() === 'open' && confirmation.stage() === 'choosing'}
       />
       <Show when={confirmation.notice()}>
         {(notice) => <PlainAlert text={notice()} onClose={confirmation.cancel} />}

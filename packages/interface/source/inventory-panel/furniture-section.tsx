@@ -10,6 +10,7 @@ import { followDiscSongs } from '../song-preview/follow-disc-songs.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { isDecoration } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { UseOnPet } from './use-on-pet.tsx';
@@ -29,8 +30,16 @@ interface FurnitureSectionProps {
 
 export const FurnitureSection = (props: FurnitureSectionProps) => {
   const readText = useWindowTexts();
-  const place = ({ top }: FurnitureStack): void => {
-    if (props.canBuild) props.building.carryFromInventory(top);
+  const place = ({ furniture, top }: FurnitureStack): void => {
+    if (props.canBuild && furniture.length > 0) props.building.carryFromInventory(top);
+  };
+  const choose = (stack: FurnitureStack): void => {
+    const taker = props.building.furnitureTaker();
+    if (taker) taker.take(stack.furniture);
+    else place(stack);
+  };
+  const pull = (stack: FurnitureStack): void => {
+    if (!isDecoration(stack.top)) place(stack);
   };
   const findSong = followDiscSongs(props.building.inventory, props.music);
   const newThings = viewNewThings(props.newThings, 'furniture');
@@ -44,7 +53,11 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
         openPreview={props.openPreview}
         findSong={findSong}
         onOpenShop={props.onOpenShop}
-        onChoose={place}
+        takenIds={props.building.furnitureTaker()?.takenIds()}
+        canRecycle={props.building.furnitureTaker() !== undefined}
+        onChoose={choose}
+        onPlace={place}
+        onPull={pull}
       >
         {(stack) => (
           <>

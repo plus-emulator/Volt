@@ -1,0 +1,11 @@
+@layer components {
+  .plate {
+    display: block;
+    inline-size: 2.25rem;
+    block-size: 1.75rem;
+    background: var(--icon-rarity-plate) no-repeat;
+    color: #333301;
+    line-height: 1.625rem;
+    text-align: center;
+  }
+}

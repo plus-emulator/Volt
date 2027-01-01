@@ -1,6 +1,7 @@
 import type { PlantCondition } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { nameRarity } from '../name-rarity.ts';
+import { RarityPlate } from '../rarity-plate/rarity-plate.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { splitSeconds, writeClockPart } from '../write-duration.ts';
 import { Gauge } from './gauge.tsx';
@@ -46,7 +47,9 @@ export const PlantFacts = (props: { readonly plant: PlantCondition }) => {
           level: nameRarity(readText, props.plant.rarity),
         })}
       </p>
-      <b class={styles['rarity']}>{props.plant.rarity}</b>
+      <span class={styles['rarity']}>
+        <RarityPlate level={props.plant.rarity} />
+      </span>
     </div>
   );
 };

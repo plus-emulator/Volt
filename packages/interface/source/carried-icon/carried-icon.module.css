@@ -1,0 +1,18 @@
+@layer components {
+  .icon {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    translate: round(-50%, 1px) round(-50%, 1px);
+    image-rendering: pixelated;
+    overflow: visible;
+    pointer-events: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

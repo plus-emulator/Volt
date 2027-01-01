@@ -1,4 +1,10 @@
 @layer components {
+  .recyclable {
+    position: absolute;
+    inset: 0.1875rem auto auto 0.125rem;
+    display: grid;
+  }
+
   .size {
     --color-count: #fff;
     --color-count-text: #2f6982;

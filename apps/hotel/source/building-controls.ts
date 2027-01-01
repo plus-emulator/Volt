@@ -1,7 +1,14 @@
-import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
+import type {
+  BuildingControls,
+  FurnitureDescriber,
+  FurniturePainterLoader,
+  FurnitureTaker,
+  PanelName,
+} from '@volt/interface';
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { FurnitureContents, Inventory, Room } from '@volt/world';
+import { createSignal } from 'solid-js';
 import { createColumnLoaders } from './furniture-columns.ts';
 import type { FurnitureUser } from './furniture-user.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
@@ -32,12 +39,26 @@ const createPainterLoader =
     return look && createFurniturePainter(look, details);
   };
 
+const createFurnitureTaking = (): Pick<BuildingControls, 'furnitureTaker' | 'giveFurnitureTo'> => {
+  const [furnitureTaker, setFurnitureTaker] = createSignal<FurnitureTaker>();
+  return {
+    furnitureTaker,
+    giveFurnitureTo: (taker) => {
+      setFurnitureTaker(taker);
+      return () => {
+        setFurnitureTaker((current) => (current === taker ? undefined : current));
+      };
+    },
+  };
+};
+
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
   const { artSources, builder, inventory, followLink, loadDescriber, session, user } = sources;
   return {
     inventory,
     isCarrying: builder.isCarrying,
     carrying: builder.carrying,
+    hasSpotForCarried: () => builder.hasSpot,
     placeCarried: () => builder.drop(),
     turnCarried: () => builder.turnCarried(1),
     pickUpCarried: () => builder.pickUpCarried(),
@@ -54,6 +75,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     loadFurniturePainter: createPainterLoader(sources.art),
     requestInventory: session.panelCommands.inventory.request,
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
+    ...createFurnitureTaking(),
     treatPet: ({ id }) => sources.contents.show({ kind: 'live', topic: 'treatment', furnitureId: id }),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),

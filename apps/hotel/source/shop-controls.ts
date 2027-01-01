@@ -51,6 +51,7 @@ export const createShopControls = (
     market,
     recycling: {
       recycler: world.recycler,
+      room: world.room,
       settings: settings.recycler,
       building: stage.building,
       commands: session.panelCommands.recycler,

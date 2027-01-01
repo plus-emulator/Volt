@@ -6,6 +6,7 @@ interface IconCellProps {
   readonly label: string;
   readonly iconUrl?: string | undefined;
   readonly isFramed?: boolean | undefined;
+  readonly isFaded?: boolean | undefined;
   readonly isNew?: boolean | undefined;
   readonly isSelected: boolean;
   readonly children?: SolidElement;
@@ -21,6 +22,7 @@ export const IconCell = (props: IconCellProps) => (
     title={props.title}
     aria-label={props.isNew ? `${props.label}, new` : props.label}
     data-new={props.isNew ? '' : undefined}
+    data-faded={props.isFaded ? '' : undefined}
     aria-pressed={props.isSelected ? 'true' : 'false'}
     onClick={() => props.onSelect()}
     onDblClick={() => props.onChoose?.()}

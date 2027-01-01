@@ -24,15 +24,4 @@
   .figure[data-framed="pet"] canvas {
     object-fit: scale-down;
   }
-
-  .rarity {
-    position: absolute;
-    inset: auto 0 0.125rem;
-    display: grid;
-    place-items: center;
-    inline-size: 2.25rem;
-    block-size: 0.5625rem;
-    margin-inline: auto;
-    background: var(--icon-rarity-label) no-repeat;
-  }
 }

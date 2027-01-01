@@ -8,6 +8,7 @@
   }
 
   .figure {
+    position: relative;
     display: grid;
     grid-area: figure;
     place-content: center;
